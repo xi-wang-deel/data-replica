@@ -20,12 +20,21 @@ with recursive
 tickets as (
     select
         t.ticket_id,
-        -- if we have a transferred from ticket and an escalated ticket, we take only the transferred from ticket because the escalated from ticket is incorrect
-        -- (ie. it refer to the escalation BEFORE the transfer)
-        iff(t.transferred_from_ticket_id is not null, null, t.escalated_from_ticket_id) as escalated_from_ticket_id,
-        t.deel_ai_conversation_id,
+        -- when follow ups/escalations/transfers happen, we sometimes see tickets inherit the fields from the original ticket
+        -- ie. ticket A escalated to ticket B, ticket B transferred to ticket C.
+        -- both ticket B and ticket C will have escalated_from_ticket_id = A.
+        -- in order to not count both these movements, we establish a hierarchy of movements to take into account
+        -- this order is; follow up, transfer, escalation.
+        -- therefore, if we have a transferred from ticket and an escalated ticket, we take only the transferred from ticket because the escalated from ticket is incorrect
+        -- and if we have a followup and a transfer ticket, we take only the followup from ticket
+        iff(
+            t.transferred_from_ticket_id is not null or t.follow_up_from_ticket_id is not null,
+            null,
+            t.escalated_from_ticket_id
+        ) as escalated_from_ticket_id,
         t.follow_up_from_ticket_id,
-        t.transferred_from_ticket_id,
+        iff(t.follow_up_from_ticket_id is not null, null, t.transferred_from_ticket_id) as transferred_from_ticket_id,
+        t.deel_ai_conversation_id,
         t.escalator_user_id,
         t.created_at,
         t.status,
@@ -79,6 +88,7 @@ original_tickets as (
     where
         escalated_from_ticket_id is null
         and transferred_from_ticket_id is null
+        and follow_up_from_ticket_id is null
 ),
 /*
     This CTE combines escalated ZD tickets, transferred ZD tickets and escalated Jira issues.
@@ -113,6 +123,17 @@ moved_tickets as (
         'transfer' as movement_type
     from tickets
     where transferred_from_ticket_id is not null
+
+
+    union
+
+    select distinct
+        ticket_id as linked_ticket_id,
+        null as escalated_issue_key,
+        follow_up_from_ticket_id as original_ticket_id,
+        'follow_up' as movement_type
+    from tickets
+    where follow_up_from_ticket_id is not null
 ),
 
 chain as (
@@ -199,8 +220,7 @@ movements as (
     where
         c.chain_depth = 0
         or (
-            l.follow_up_from_ticket_id is null -- remove follow ups
-            and not (moved_to_group = 'reviews' and l.is_reviews_dsat_ticket) -- remove tickets created for the review team due to DSATs
+            not (moved_to_group = 'reviews' and l.is_reviews_dsat_ticket) -- remove tickets created for the review team due to DSATs
             and not (moved_from_level = 'L1' and moved_to_level = 'L1')-- remove transfers between CX and CX
         )
 ),

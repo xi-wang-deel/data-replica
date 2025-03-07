@@ -86,7 +86,8 @@ with final as (
         'handling',
         'escalation',
         'deescalation',
-        'transfer'
+        'transfer',
+        'follow_up'
     ) -- selecting only the event categories that we want to surface to marts
 )
 

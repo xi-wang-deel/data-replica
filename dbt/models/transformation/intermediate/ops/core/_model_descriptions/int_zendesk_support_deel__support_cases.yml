@@ -52,9 +52,13 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__distinct_tickets_involved") }}
 
-      - name: escalations
+      - name: transfers
         description: |
-          {{ doc("int_zendesk_support_deel__support_cases__escalations") }}
+          {{ doc("int_zendesk_support_deel__support_cases__transfers") }}
+
+      - name: follow_ups
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__follow_ups") }}
 
       - name: first_reply_time_business_seconds
         description: |
@@ -147,3 +151,7 @@ models:
       - name: escalated_to_zd_at
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__escalated_to_zd_at") }}
+
+      - name: contact_entry_point
+        description: |
+          {{ doc("int_zendesk_support_deel_tickets__contact_entry_point") }}

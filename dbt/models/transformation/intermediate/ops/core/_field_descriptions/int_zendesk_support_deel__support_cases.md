@@ -37,6 +37,14 @@ Number of distinct ZD tickets linked to the support case
 Number of escalations within the support case (can be to ZD or Jira)
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__support_cases__transfers %}
+Number of transfers within the support case
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__follow_ups %}
+Number of follow ups within the support case
+{% enddocs %}
+
 {% docs int_zendesk_support_deel__support_cases__frt_business_seconds %}
 First reply time of the support case in business seconds (excluding weekends).
 This is the embedded ZD calc of the FRT on the root ticket.

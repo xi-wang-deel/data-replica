@@ -15,6 +15,11 @@ tickets_base as (
     select * from {{ ref('base_zendesk_support_deel__tickets') }}
 ),
 
+int_users as (
+    select *
+    from {{ ref('int_zendesk_support_deel__users') }}
+),
+
 mapped_tagged_events as (
     select *
     from {{ ref('base_int_zendesk_support_deel__tags_events') }}
@@ -118,6 +123,29 @@ final as (
             when via_channel in ('side_conversation', 'sample_ticket') then 'internal'
             else t.via_channel_category
         end as via_channel_category,
+        case
+            when t.all_tags_aggregated ilike '%::%'
+                 and t.all_tags_aggregated ilike '%formcrafts_support_form%'
+                then 'external_support_form'
+            when t.all_tags_aggregated ilike '%internal_form%'
+                then 'internal_support_form'
+            when requester.email ilike '%@deel.com%'
+                 and requester.agent_department = 'COGS - Customer Success'
+                then 'csm_forwarded_to_client_support'
+            when t.all_tags_aggregated ilike '%zowie_email_flow%'
+                then 'email_created_by_chatbot'
+            when t.all_tags_aggregated ilike '%in-app-message%'
+                then 'gp_comms_center'
+            when t.all_tags_aggregated ilike '%email_ticket%'
+                 and t.all_tags_aggregated not ilike '%::%'
+                 and t.all_tags_aggregated not ilike '%formcrafts_support_form%'
+                 and t.all_tags_aggregated not ilike '%internal_form%'
+                 and t.all_tags_aggregated not ilike '%zowie_email_flow%'
+                 and t.all_tags_aggregated not ilike '%in-app-message%'
+                 and (requester.email not ilike '%@deel.com%' or requester.agent_department != 'COGS - Customer Success')
+                then 'direct_email'
+            else 'other'
+        end as contact_entry_point,
         t.via_source_from_id,
         t.via_source_from_title,
         t.relationship_to_source,
@@ -328,6 +356,7 @@ final as (
         t.is_spam_root_cause,
         coalesce(datediff('second', t.created_at, field_history.first_closed_at) < 2, false) as was_closed_in_under_1_sec,
         (t.is_spam_root_cause or was_closed_in_under_1_sec) as exclude_from_analytics,
+        (submitter.role in ('agent', 'admin')) as is_submitted_by_deel,
 
         field_history.first_group_ever,
         field_history.first_group_id_ever,
@@ -357,6 +386,10 @@ final as (
             on tg.ticket_linked_organization_id = admin_tags.organization_id
         left join satisfaction_ratings as csat
             on t.ticket_id = csat.ticket_id
+        left join int_users as submitter
+            on t.submitter_id = submitter.user_id
+        left join int_users as requester
+            on t.requester_id = requester.user_id
 )
 
 select *

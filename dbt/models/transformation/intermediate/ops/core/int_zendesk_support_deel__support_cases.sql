@@ -55,8 +55,10 @@ ticket_movement_and_linked_ticket_metrics as (
         e.root_ticket_id,
         min(e.event_started_at) as zd_ticket_first_created_at,
         max(case when e.event_category_activity_rank_desc = 1 then e.event_ended_at end) as solved_at,
-        count(case when e.event_category in ('escalation', 'transfer', 'deescalation') then 1 end) as movements,
+        count(case when e.event_category in ('escalation', 'transfer', 'deescalation', 'follow_up') then 1 end) as movements,
         count(case when e.event_category in ('escalation') then 1 end) as escalations,
+        count(case when e.event_category in ('follow_up') then 1 end) as follow_ups,
+        count(case when e.event_category in ('transfer') then 1 end) as transfers,
         count(distinct case when e.movement_event_moved_to_tool = 'zendesk' then e.event_ending_value_raw::string end) as distinct_tickets_involved,
         count(distinct case when e.movement_event_moved_to_tool = 'jira' then e.event_ending_value_raw::string end) as distinct_issues_involved,
         max(case when e.event_category_activity_rank_desc = 1 then e.event_ending_value_raw::string end) as last_movement_linked_id,
@@ -114,6 +116,7 @@ final as (
         root_ticket.first_group_category_ever as initial_group_category,
         root_ticket.via_channel,
         root_ticket.via_channel_category,
+        root_ticket.contact_entry_point,
         root_ticket.custom_root_cause_support as root_cause_support,
         root_ticket.custom_domain as domain,
         root_ticket.custom_product_team as product_team, --will update name later
@@ -133,6 +136,8 @@ final as (
             end
         ) as support_case_status,
         case
+            when tm.last_group_category = 'Mobility' and root_ticket.custom_domain != 'Mobility'
+                then 'Other Mobility'
             {% for group_category, case_type in case_type_mapping.items() %}
                 when tm.last_group_category = '{{ group_category }}'
                     then '{{ case_type }}'
@@ -143,6 +148,8 @@ final as (
         -- Numerics
         tm.movements,
         tm.escalations,
+        tm.follow_ups,
+        tm.transfers,
         tm.distinct_tickets_involved,
         tm.distinct_issues_involved,
         tm.csats_submitted,
@@ -202,6 +209,7 @@ final as (
     where
         root_ticket.exclude_from_analytics = false
         and root_ticket.via_channel_category != 'internal'
+        and root_ticket.is_submitted_by_deel = false -- remove outbound support cases
 )
 
 select *
