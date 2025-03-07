@@ -108,6 +108,29 @@ explore: zendesk_support_deel__events_history_event {
   }
 }
 
+explore: zendesk_support_deel__agent_tickets_daily_activity {
+  label: "Zendesk Agent Daily Activity"
+  view_label: "» Zendesk Agent Daily Activity"
+  description: ""
+
+  join: tickets {
+    view_label: "Ticket Filters"
+    type: left_outer
+    sql_on:${zendesk_support_deel__agent_tickets_daily_activity.ticket_id} = ${tickets.id};;
+    relationship: many_to_one
+    fields: [tickets.via_channel, tickets.via_channel_category, tickets.pod_name, tickets.custom_root_cause_support, tickets.domain_product_team, tickets.domain, tickets.deel_organization_id]
+  }
+
+  join: agent {
+    from: users
+    view_label: "Agent Details"
+    type: left_outer
+    sql_on:${zendesk_support_deel__agent_tickets_daily_activity.agent_user_id} = ${agent.id};;
+    relationship: many_to_one
+    fields: [agent.name,agent.email,agent.support_team, agent.pod_affiliation, agent.user_age, agent.agent_cohort_starting_flag_date, agent.agent_cohort_starting_flag_week, agent.agent_department, agent.agent_direct_manager_email]
+  }
+}
+
 explore: tickets {
   view_label: "» Tickets"
   persist_for: "3 hours"

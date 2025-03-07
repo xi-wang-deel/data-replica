@@ -1,0 +1,460 @@
+include: "../base/zendesk_support_deel__agent_tickets_daily_activity.view.lkml"
+view: +zendesk_support_deel__agent_tickets_daily_activity {
+
+############
+#---SETS---#
+############
+
+#{
+  set: ticket_details {
+    fields: [
+
+    ]
+  }
+#}
+
+
+#################
+#--- MEASURES ---#
+#################
+
+#{
+
+  measure: sum_times_handled_by_agent {
+    label: "Total # Ticket Handlings"
+    group_label: "ZD Actions"
+    type: sum
+    sql: ${times_handled_by_agent} ;;
+    description: "Number of times the agent handled Zendesk tickets"
+  }
+
+  measure: sum_times_assigned_to_agent {
+    label: "Total # Tickets Assigned"
+    group_label: "ZD Actions"
+    type: sum
+    sql: ${times_assigned_to_agent} ;;
+    description: "Number of tickets the agent has been assigned to"
+  }
+
+  measure: sum_times_solved_by_agent {
+    label: "Total # Tickets Solved"
+    group_label: "ZD Actions"
+    type: sum
+    sql: ${times_solved_by_agent} ;;
+    description: "Number of tickets solved by the agent (and not reopened again)"
+  }
+
+  measure: pct_assigned_tickets_solved {
+    label: "% Solved"
+    group_label: "ZD Actions"
+    type: number
+    sql: ${sum_times_solved_by_agent} / nullif(${sum_times_assigned_to_agent}, 0) ;;
+    description: "Percentage of tickets assigned to this agent that were solved by this agent"
+    value_format_name: percent_2
+  }
+
+  measure: sum_tickets_with_csat {
+    label: "Total # Tickets with CSAT"
+    group_label: "ZD CSAT"
+    type: count_distinct
+    sql: ${ticket_id} ;;
+    filters: [has_csat: "yes"]
+    description: "Number of tickets with CSAT evaluations"
+  }
+
+  measure: sum_tickets_with_positive_csat {
+    label: "Total # Positive CSAT Tickets"
+    type: count_distinct
+    sql: ${ticket_id} ;;
+    filters: [has_positive_csat: "yes"]
+    description: "Number of tickets with positive CSAT evaluations"
+    group_label: "ZD CSAT"
+  }
+
+  measure: sum_tickets_with_neutral_csat {
+    label: "Total # Neutral CSAT Tickets"
+    group_label: "ZD CSAT"
+    type: count_distinct
+    sql: ${ticket_id} ;;
+    filters: [has_neutral_csat: "yes"]
+    description: "Number of tickets with neutral CSAT evaluations"
+  }
+
+  measure: sum_tickets_with_negative_csat {
+    label: "Total # Negative CSAT Tickets"
+    group_label: "ZD CSAT"
+    type: count_distinct
+    sql: ${ticket_id} ;;
+    filters: [has_negative_csat: "yes"]
+    description: "Number of tickets with negative CSAT evaluations"
+  }
+
+  measure: sum_tickets_with_qa {
+    label: "Total # Tickets with QA"
+    group_label: "ZD QA"
+    type: count_distinct
+    sql: ${ticket_id} ;;
+    filters: [has_qa: "yes"]
+    description: "Number of Zendesk tickets with QA evaluations"
+  }
+
+  measure: sum_tickets_with_passed_qa {
+    label: "Total # Passed QA Tickets"
+    group_label: "ZD QA"
+    type: count_distinct
+    sql: ${ticket_id} ;;
+    filters: [is_qa_passed: "yes"]
+    description: "Number of Zendesk tickets with QA evaluations that passed"
+  }
+
+  measure: sum_ticket_csat_score {
+    type: sum
+    hidden: yes
+    sql: ${ticket_csat_score_for_agent} ;;
+    description: "Total of CSAT score for this agent"
+    group_label: "ZD CSAT"
+  }
+
+  measure: sum_agent_qa_score {
+    type: sum
+    sql: ${agent_qa_score} ;;
+    hidden: yes
+    description: "Total of QA scores for this agent"
+    group_label: "ZD QA"
+  }
+
+  measure: avg_csat_score {
+    label: "Avg CSAT Score"
+    group_label: "ZD CSAT"
+    type: number
+    sql: ${sum_ticket_csat_score}/nullif(${sum_tickets_with_csat}, 0) ;;
+    description: "Average Zendesk CSAT score"
+    value_format_name: decimal_2
+  }
+
+  measure: avg_qa_score {
+    label: "Avg QA Score"
+    group_label: "ZD QA"
+    type: number
+    sql: ${sum_agent_qa_score}/nullif(${sum_tickets_with_qa}, 0) ;;
+    description: "Average Zendesk QA score"
+    value_format_name: decimal_2
+  }
+
+  measure: sum_frt_breaches {
+    label: "Total # FRT Breaches"
+    group_label: "ZD SLA Breaches"
+    type: sum
+    sql: ${first_reply_breach_count_by_agent} ;;
+    description: "Number of FRT breaches by the agent"
+  }
+
+  measure: sum_nrt_breaches {
+    label: "Total # NRT Breaches"
+    group_label: "ZD SLA Breaches"
+    type: sum
+    sql: ${next_reply_breach_count_by_agent} ;;
+    description: "Number of NRT breaches by the agent"
+  }
+
+  measure: sum_tpt_breaches {
+    label: "Total # TPT Breaches"
+    group_label: "ZD SLA Breaches"
+    type: sum
+    sql: ${requester_wait_time_breach_count_by_agent} ;;
+    description: "Number of TPT breaches by the agent"
+  }
+
+  measure: sum_trt_breaches {
+    label: "Total # TRT Breaches"
+    group_label: "ZD SLA Breaches"
+    type: sum
+    sql: ${resolution_time_breach_count_by_agent} ;;
+    description: "Number of TRT breaches by the agent"
+  }
+
+  measure: sum_frt_fulfillments {
+    label: "Total # FRT Fulfillments"
+    group_label: "ZD SLA Fulfillments"
+    type: sum
+    sql: ${first_reply_time_sla_fulfilled_count_by_agent} ;;
+    description: "Total number of FRT fulfillments by the agent"
+  }
+
+  measure: sum_nrt_fulfillments {
+    label: "Total # NRT Fulfillments"
+    group_label: "ZD SLA Fulfillments"
+    type: sum
+    sql: ${next_reply_time_sla_fulfilled_count_by_agent} ;;
+    description: "Total number of NRT breaches by the agent"
+  }
+
+  measure: sum_tpt_fulfillments {
+    label: "Total # TPT Fulfillments"
+    group_label: "ZD SLA Fulfillments"
+    type: sum
+    sql: ${requester_wait_time_sla_fulfilled_count_by_agent} ;;
+    description: "Total number of TPT breaches by the agent"
+  }
+
+  measure: sum_trt_fulfillments {
+    label: "Total # TRT Fulfillments"
+    group_label: "ZD SLA Fulfillments"
+    type: sum
+    sql: ${resolution_time_sla_fulfilled_count_by_agent} ;;
+    description: "Total number of TRT breaches by the agent"
+  }
+
+  measure: sum_frt_breached_fulfillments {
+    label: "Total # FRT Breached Responses"
+    group_label: "ZD SLA Breaches"
+    type: sum
+    sql: ${first_reply_time_sla_breached_fulfillment_count_by_agent} ;;
+    description: "Total number of FRT responses by the agent that they breached"
+  }
+
+  measure: sum_nrt_breached_fulfillments {
+    label: "Total # NRT Breached Responses"
+    group_label: "ZD SLA Breaches"
+    type: sum
+    sql: ${next_reply_time_sla_breached_fulfillment_count_by_agent} ;;
+    description: "Total number of NRT responses by the agent that they breached"
+  }
+
+  measure: sum_total_business_seconds_used_to_fulfill_frt {
+    label: "Total ZD FRT Business Seconds"
+    group_label: "ZD Metric Times"
+    type: sum
+    sql: ${total_business_seconds_used_to_fulfill_frt_by_agent} ;;
+    description: "Total number of business seconds used to fulfill FRT across all tickets"
+    hidden: yes
+  }
+
+  measure: sum_total_business_seconds_used_to_fulfill_nrt {
+    label: "Total ZD NRT Business Seconds"
+    group_label: "ZD Metric Times"
+    type: sum
+    sql: ${total_business_seconds_used_to_fulfill_nrt_by_agent} ;;
+    description: "Total number of business seconds used to fulfill NRT across all tickets"
+    hidden: yes
+  }
+
+  measure: sum_total_business_seconds_used_to_fulfill_tpt {
+    label: "Total ZD TPT Business Seconds"
+    group_label: "ZD Metric Times"
+    type: sum
+    sql: ${total_business_seconds_used_to_fulfill_tpt_by_agent} ;;
+    description: "Total number of business seconds used to fulfill TPT across all tickets"
+    hidden: yes
+  }
+
+  measure: sum_total_business_seconds_used_to_fulfill_trt {
+    label: "Total ZD TRT Business Seconds"
+    group_label: "ZD Metric Times"
+    type: sum
+    sql: ${total_business_seconds_used_to_fulfill_trt_by_agent} ;;
+    description: "Total number of business seconds used to fulfill TRT across all tickets"
+    hidden: yes
+  }
+
+  measure: sum_public_comments {
+    label: "Total # Public Comments"
+    group_label: "ZD Comments"
+    type: sum
+    sql: ${public_comment_count_by_agent} ;;
+    description: "Total number of public comments by the agent"
+  }
+
+  measure: sum_internal_comments {
+    label: "Total # Internal Comments"
+    group_label: "ZD Comments"
+    type: sum
+    sql: ${internal_comment_count_by_agent} ;;
+    description: "Total number of internal comments by the agent"
+  }
+
+  measure: pct_tickets_with_passed_qa {
+    label: "% ZD Tickets with Passed QA"
+    type: number
+    value_format_name: percent_2
+    sql: ${sum_tickets_with_passed_qa}/nullif(${sum_tickets_with_qa}, 0) ;;
+    description: "Percentage of ZD tickets that were assessed for QA, that passed"
+    group_label: "ZD QA"
+  }
+
+  measure: pct_tickets_with_positive_csat {
+    label: "% ZD Tickets with Positive CSAT"
+    type: number
+    value_format_name: percent_2
+    sql: ${sum_tickets_with_positive_csat}/nullif(${sum_tickets_with_csat}, 0) ;;
+    description: "Percentage of ZD tickets with CSAT that were positive (scored 4 or 5)"
+    group_label: "ZD CSAT"
+  }
+
+  measure: pct_tickets_with_negative_csat {
+    label: "% ZD Tickets with Negative CSAT"
+    type: number
+    value_format_name: percent_2
+    sql: ${sum_tickets_with_negative_csat}/nullif(${sum_tickets_with_csat}, 0) ;;
+    description: "Percentage of ZD tickets with CSAT that were negative (scored 1 or 2)"
+    group_label: "ZD CSAT"
+  }
+
+  measure: pct_frt_breached_responses {
+    label: "% ZD FRT Responses with SLA Breach"
+    type: number
+    value_format_name: percent_2
+    sql: ${sum_frt_breached_fulfillments}/nullif(${sum_frt_fulfillments}, 0) ;;
+    description: "Percentage of ZD replies with FRT SLA breach"
+    group_label: "ZD SLA Breaches"
+  }
+
+  measure: pct_nrt_breached_responses {
+    label: "% ZD NRT Responses with SLA Breach"
+    type: number
+    value_format_name: percent_2
+    sql: ${sum_nrt_breached_fulfillments}/nullif(${sum_nrt_fulfillments}, 0) ;;
+    description: "Percentage of ZD replies with NRT SLA breach"
+    group_label: "ZD SLA Breaches"
+  }
+
+  measure: pct_frt_adhered_responses {
+    label: "% ZD FRT Response Adherence"
+    type: number
+    value_format_name: percent_2
+    sql: 1- ${pct_frt_breached_responses} ;;
+    description: "Percentage of ZD replies with FRT SLA adhered to"
+    group_label: "ZD SLA Fulfillments"
+  }
+
+  measure: pct_nrt_adhered_responses {
+    label: "% ZD NRT Response Adherence"
+    type: number
+    value_format_name: percent_2
+    sql: 1- ${pct_nrt_breached_responses} ;;
+    description: "Percentage of ZD replies with NRT SLA adhered to"
+    group_label: "ZD SLA Fulfillments"
+  }
+
+  measure: avg_business_seconds_used_to_fulfill_frt {
+    label: "Avg FRT (Business Seconds)"
+    type: number
+    value_format_name: decimal_2
+    sql: ${sum_total_business_seconds_used_to_fulfill_frt}/nullif(${sum_frt_fulfillments}, 0) ;;
+    description: "Average first reply time in business seconds on replies sent by the agent"
+    group_label: "ZD Metric Times"
+  }
+
+  measure: avg_business_seconds_used_to_fulfill_nrt {
+    label: "Avg NRT (Business Seconds)"
+    type: number
+    value_format_name: decimal_2
+    sql: ${sum_total_business_seconds_used_to_fulfill_nrt}/nullif(${sum_nrt_fulfillments}, 0) ;;
+    description: "Average next reply time in business seconds on replies sent by the agent"
+    group_label: "ZD Metric Times"
+  }
+
+  measure: avg_business_minutes_used_to_fulfill_frt {
+    label: "Avg FRT (Business Minutes)"
+    type: number
+    value_format_name: decimal_2
+    sql: ${avg_business_seconds_used_to_fulfill_frt}/60.0 ;;
+    description: "Average next reply time in business minutes on replies sent by the agent"
+    group_label: "ZD Metric Times"
+  }
+
+  measure: avg_business_minutes_used_to_fulfill_nrt {
+    label: "Avg NRT (Business Minutes)"
+    type: number
+    value_format_name: decimal_2
+    sql: ${avg_business_seconds_used_to_fulfill_nrt}/60.0 ;;
+    description: "Average next reply time in business minutes on replies sent by the agent"
+    group_label: "ZD Metric Times"
+  }
+
+  measure: avg_business_hours_used_to_fulfill_frt {
+    label: "Avg FRT (Business Hours)"
+    type: number
+    value_format_name: decimal_2
+    sql: ${avg_business_seconds_used_to_fulfill_frt}/3600.0 ;;
+    description: "Average next reply time in business hours on replies sent by the agent"
+    group_label: "ZD Metric Times"
+  }
+
+  measure: avg_business_hours_used_to_fulfill_nrt {
+    label: "Avg NRT (Business Hours)"
+    type: number
+    value_format_name: decimal_2
+    sql: ${avg_business_seconds_used_to_fulfill_nrt}/3600.0 ;;
+    description: "Average next reply time in business hours on replies sent by the agent"
+    group_label: "ZD Metric Times"
+  }
+
+  measure: sum_escalations_to_zd {
+    label: "Total # Escalations to ZD"
+    group_label: "ZD Escalations"
+    type: sum
+    sql: ${escalations_to_zd_by_agent} ;;
+    description: "Number of escalations made from Zendesk tickets to other Zendesk tickets"
+  }
+
+  measure: sum_incorrect_escalations_to_zd {
+    label: "Total # Incorrect Escalations to ZD"
+    group_label: "ZD Escalations"
+    type: sum
+    sql: ${incorrect_escalations_to_zd_by_agent} ;;
+    description: "Number of incorrect escalations made from Zendesk tickets to other Zendesk tickets"
+  }
+
+  measure: sum_escalations_to_jira {
+    label: "Total # Escalations to Jira"
+    group_label: "ZD Escalations"
+    type: sum
+    sql: ${escalations_to_jira_by_agent} ;;
+    description: "Number of escalations made from Zendesk tickets to Jira"
+  }
+
+  measure: sum_incorrect_escalations_to_jira {
+    label: "Total # Incorrect Escalations to Jira"
+    group_label: "ZD Escalations"
+    type: sum
+    sql: ${incorrect_escalations_to_jira_by_agent} ;;
+    description: "Number of escalations made from Zendesk tickets to Jira"
+  }
+
+  measure: sum_escalations {
+    label: "Total # Escalations"
+    group_label: "ZD Escalations"
+    type: number
+    sql: ${escalations_by_agent} ;;
+    description: "Number of escalations made from Zendesk tickets to Jira or Zendesk"
+  }
+
+  measure: sum_incorrect_escalations {
+    label: "Total # Incorrect Escalations"
+    group_label: "ZD Escalations"
+    type: sum
+    sql: ${incorrect_escalations_by_agent} ;;
+    description: "Number of incorrect escalations made from Zendesk tickets to Jira or Zendesk"
+  }
+
+  measure: pct_assigned_tickets_escalated {
+    label: "Escalation Rate"
+    group_label: "ZD Escalations"
+    type: number
+    sql: ${sum_escalations} / nullif(${sum_times_assigned_to_agent}, 0);;
+    description: "Proportion of tickets assigned to the agent that were escalated by the agent."
+    value_format_name: percent_2
+  }
+
+  measure: pct_incorrect_escalations {
+    label: "Incorrect Escalation Rate"
+    group_label: "ZD Escalations"
+    type: number
+    sql: ${sum_incorrect_escalations} / nullif(${sum_escalations}, 0);;
+    description: "Proportion of escalations by the agent that were incorrect"
+    value_format_name: percent_2
+  }
+
+#}
+}
