@@ -30,6 +30,8 @@ OBSOLETE_DBT_MODEL_EXCEPTIONS = [
     "stg_snowflake_security_monitoring__query_history_archive",
     "stg_snowflake_security_monitoring__t_users_archive",
     "stg_snowflake_security_monitoring__users_active",
+    "internal_jobtitles",
+    "external_salary_jobtitles",
 ]
 
 OBSOLETE_SNOWFLAKE_TABLES_EXCEPTIONS = {
