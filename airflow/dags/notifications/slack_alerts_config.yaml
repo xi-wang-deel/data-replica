@@ -78,8 +78,7 @@
     https://deel.cloud.looker.com/looks/5956
     
     Please investigate!
-  query_path: alert_queries/empty_utm_mediums.sql
-  dbt_command: "dbt --use-experimental-parser build --select empty_utm_mediums"
+  model: alert_empty_utm_mediums
 
 - name: zd_audit_log_changes
   owner: ops
