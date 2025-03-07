@@ -14,9 +14,9 @@ models:
         description: |
           {{ doc("stg_deel_time_off__policy_profiles__policy_profile_id") }}
       
-      - name: employment_id
+      - name: time_off_employment_id
         description: |
-          {{ doc("stg_deel_time_off__policy_profiles__employment_id") }}
+          {{ doc("stg_deel_time_off__policy_profiles__time_off_employment_id") }}
       
       - name: time_off_profile_id
         description: |

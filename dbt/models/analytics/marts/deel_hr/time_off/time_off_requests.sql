@@ -164,7 +164,7 @@ time_off_details as ( --combining all tables from above
             on ed.policy_id = p.policy_id
         left join approvals as a
             on ed.time_off_id = a.time_off_id
-        left join {{ ref('int_deel_time_off_policy_worker_assignment') }} as wa
+        left join {{ ref('int_time_off_policy_profile_contract') }} as wa
             on
                 ed.policy_id = wa.policy_id
                 and rcp.hris_profile_oid = wa.hris_profile_oid

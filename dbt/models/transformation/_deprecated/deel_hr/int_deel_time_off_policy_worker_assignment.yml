@@ -6,9 +6,7 @@ models:
       group: deelhr_engage_onboarding
     description: |
       Int table for time off policy worker assignment
-
       Granularity: policy_id, contract_id
-
     columns:
       - name: policy_worker_assignment_id
         description: |
@@ -20,75 +18,57 @@ models:
       - name: policy_id
         description: |
           {{ doc("deel_time_off_policy_worker_assignment__policy_id") }}
-
       - name: policy_uid
         description: |
           {{ doc("deel_time_off_policy_worker_assignment__policy_uid") }}
-
       - name: profile_id
         description: |
           {{ doc("deel_time_off_policy_worker_assignment__profile_id") }}
-
       - name: profile_uid
         description: |
           {{ doc("deel_time_off_policy_worker_assignment__profile_uid") }}
-
       - name: employment_id
         description: |
           {{ doc("deel_time_off_policy_worker_assignment__employment_id") }}
-
       - name: employment_uid
         description: |
           {{ doc("deel_time_off_policy_worker_assignment__employment_uid") }}
-
       - name: is_profile_active
         description: |
           {{ doc("deel_time_off_policy_worker_assignment__is_profile_active") }}
-
       - name: hris_profile_oid
         description: |
           {{ doc("deel_time_off_policy_worker_assignment__hris_profile_oid") }}
-
       - name: organization_id
         description: |
           {{ doc("deel_time_off_policy_worker_assignment__organization_id") }}
-
       - name: contract_oid
         description: |
           {{ doc("deel_time_off_policy_worker_assignment__contract_oid") }}
-
       - name: worker_type
         description: |
           {{ doc("deel_time_off_policy_worker_assignment__worker_type") }}
-
       - name: country
         description: |
           {{ doc("deel_time_off_policy_worker_assignment__country") }}
-
       - name: state
         description: |
           {{ doc("deel_time_off_policy_worker_assignment__state") }}
-
       - name: employment_start_date
         description: |
           {{ doc("deel_time_off_policy_worker_assignment__employment_start_date") }}
-
       - name: employment_end_date
         description: |
           {{ doc("deel_time_off_policy_worker_assignment__employment_end_date") }}
-
       - name: accrual_start_date
         description: |
           {{ doc("deel_time_off_policy_worker_assignment__accrual_start_date") }}
-
       - name: request_start_date
         description: |
           {{ doc("deel_time_off_policy_worker_assignment__request_start_date") }}
-
       - name: part_time_percentage
         description: |
           {{ doc("deel_time_off_policy_worker_assignment__part_time_percentage") }}
-
       - name: is_ended
         description: |
           {{ doc("deel_time_off_policy_worker_assignment__is_ended") }}

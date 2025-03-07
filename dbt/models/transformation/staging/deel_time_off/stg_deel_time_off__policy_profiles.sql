@@ -14,7 +14,7 @@ with final as (
 
         -- IDs
         id as policy_profile_id,
-        employment_id,
+        employment_id as time_off_employment_id,
         profile_id as time_off_profile_id,
         organization_id,
         policy_id,
