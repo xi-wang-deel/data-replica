@@ -44,8 +44,8 @@ final as (
         div0(abs((three_day_forecast_usd - previous_three_day_forecast_usd)), previous_three_day_forecast_usd) as pct_change,
         case
             when previous_three_day_forecast_usd is null then '�\x8d First Data Point'
-            when pct_change > 0.05
-                then 'Variation > 5%'
+            when pct_change > 0.15
+                then 'Variation > 15%'
             else 'Stable (<5%)'
         end as variation_alert
     from table_2
