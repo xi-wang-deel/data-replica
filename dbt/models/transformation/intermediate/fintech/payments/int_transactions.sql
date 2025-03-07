@@ -35,6 +35,9 @@ with transactions as (
         _fivetran_synced
     from {{ ref('stg_deel_public__transactions') }}
     where deleted_at is null
+    {% if is_incremental() %}
+        and _fivetran_synced >= (select max(_fivetran_synced)::date from {{ this }})
+    {% endif %}
 ),
 
 invoices as (
@@ -47,6 +50,9 @@ invoices as (
         payment_method,
         _fivetran_synced
     from {{ ref('stg_deel_public__invoice') }}
+    {% if is_incremental() %}
+        where _fivetran_synced >= (select max(_fivetran_synced)::date from {{ this }})
+    {% endif %}
 ),
 
 contracts as (
