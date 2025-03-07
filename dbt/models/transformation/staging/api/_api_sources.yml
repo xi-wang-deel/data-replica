@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: api
-    database: RAW
+    database: raw
     tables:
       - name: forex_rates
       - name: zd_jira_links
@@ -78,6 +78,7 @@ sources:
       - name: typeform_questions
       - name: jira_audit_logs
       - name: zd_ticket_audit_logs
+      - name: api_audit_log
 
   - name: slack_api
     database: RAW

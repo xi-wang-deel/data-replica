@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: fact_api_ingestions
+    config:
+      group: data_platform
+    description: |
+      A fact table for API ingestion logs. One row represents one ingestion event.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_api__api_audit_log__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+      - name: dag_id
+        description: |
+          {{ doc("stg_api__api_audit_log__dag_id") }}
+      
+      - name: task_id
+        description: |
+          {{ doc("stg_api__api_audit_log__task_id") }}
+      
+      - name: url
+        description: |
+          {{ doc("stg_api__api_audit_log__url") }}
+      
+      - name: payload
+        description: |
+          {{ doc("stg_api__api_audit_log__payload") }}
+      
+      - name: parameters
+        description: |
+          {{ doc("stg_api__api_audit_log__parameters") }}
+      
+      - name: request_method
+        description: |
+          {{ doc("stg_api__api_audit_log__request_method") }}
+      
+      - name: error_message
+        description: |
+          {{ doc("stg_api__api_audit_log__error_message") }}
+      
+      - name: operator
+        description: |
+          {{ doc("stg_api__api_audit_log__operator") }}
+      
+      - name: status_code
+        description: |
+          {{ doc("stg_api__api_audit_log__status_code") }}
+      
+      - name: rows_retrieved
+        description: |
+          {{ doc("stg_api__api_audit_log__rows_retrieved") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_api__api_audit_log__created_at") }}
+      
+      - name: request_duration_seconds
+        description: |
+          {{ doc("fact_api_ingestions__request_duration_seconds") }}
+      
+      - name: success
+        description: |
+          {{ doc("fact_api_ingestions__success") }}
+      
+      - name: created_date
+        description: |
+          {{ doc("fact_api_ingestions__created_date") }}
