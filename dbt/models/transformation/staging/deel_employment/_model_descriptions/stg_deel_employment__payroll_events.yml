@@ -79,3 +79,7 @@ models:
       - name: payroll_payment_method
         description: |
           {{ doc("stg_deel_employment__payroll_events___payroll_payment_method") }}
+
+      - name: metadata
+        description: |
+          {{ doc("stg_deel_employment__payroll_events___metadata") }}          

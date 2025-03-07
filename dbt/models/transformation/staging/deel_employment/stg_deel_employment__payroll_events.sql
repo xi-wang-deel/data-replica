@@ -38,9 +38,10 @@ with final as (
         -- Timestamps
         "LOCK" as cycle_lock_at,
         created_at,
-        updated_at
+        updated_at,
 
         -- Semi-structured data
+        metadata -- to be transformed downstream
 
     from {{ ref('deel_employment__payroll_events_snapshot') }}
     where

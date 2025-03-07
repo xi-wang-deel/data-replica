@@ -135,3 +135,35 @@ models:
       - name: invoice_issued_at
         description: |
           {{ doc("rpt_eor_reconciliation__invoice_issued_at") }}
+
+      - name: contract_fx_rate
+        description: |
+          {{ doc("rpt_eor_reconciliation__contract_fx_rate") }}
+
+      - name: contract_fx_conversion_date
+        description: |
+          {{ doc("rpt_eor_reconciliation__contract_fx_conversion_date") }}
+
+      - name: contract_fx_destination_currency
+        description: |
+          {{ doc("rpt_eor_reconciliation__contract_fx_destination_currency") }}
+
+      - name: contract_fx_source_currency
+        description: |
+          {{ doc("rpt_eor_reconciliation__contract_fx_source_currency") }}          
+
+      - name: g2n_amount_contract_currency
+        description: |
+          {{ doc("rpt_eor_reconciliation__g2n_amount_contract_currency") }}
+
+      - name: g2n_funding_amount_contract_currency
+        description: |
+          {{ doc("rpt_eor_reconciliation__g2n_funding_amount_contract_currency") }}                    
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("rpt_eor_reconciliation__client_legal_entity_id") }}                    
+
+      - name: client_entity_name
+        description: |
+          {{ doc("rpt_eor_reconciliation__client_entity_name") }}                    

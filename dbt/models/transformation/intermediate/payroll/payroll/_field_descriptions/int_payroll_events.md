@@ -134,3 +134,23 @@ The roles considered as PIM are: PIM, PIM Backup and PIM Team Lead
 {% docs int_payroll_events__payroll_last_step_state %}
 Last payroll cycle step coming from public.payroll_event_steps data source. Only applies to PEO and GP cycles
 {% enddocs %}
+
+{% docs int_payroll_events__fx_destination_currency %}
+The currency to which the rate is converted. 
+Cycles with payment in a currency other than the local currency will proceed with a currency conversion 
+{% enddocs %}
+
+{% docs int_payroll_events__fx_source_currency %}
+The currency from which the conversion starts.
+Cycles with payment in a currency other than the local currency will proceed with a currency conversion
+{% enddocs %}
+
+{% docs int_payroll_events__fx_rate %}
+FX rate used for conversion.
+Cycles with payment in a currency other than the local currency will proceed with a currency conversion
+{% enddocs %}
+
+{% docs int_payroll_events__fx_conversion_date %}
+The date of the fx conversion.
+Cycles with payment in a currency other than the local currency will proceed with a currency conversion
+{% enddocs %}

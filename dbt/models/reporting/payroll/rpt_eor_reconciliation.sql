@@ -9,7 +9,10 @@
 ) }}
 
 /* creating a list of fields to use in WHERE statement in two different CTEs */
-{% set hourly_report_types = ['anytime_payroll_fee', 'deposit', 'local_collection_fee', 'management_fee'] %}
+{% set hourly_report_types = [
+    'anytime_payroll_fee', 'deposit', 'local_collection_fee',
+    'management_fee', 'eor_funding_statement', 'mobility_immigration_dependant',
+    'mobility_immigration_work_permit', 'mobility_immigration_dependant_renewal'] %}
 
 /* creating a list of EOR entity ID to be added in report */
 /*
@@ -19,16 +22,25 @@
      EOR Australia = 27661 | EOR New Zealand = 27654 | EOR Egypt = 27669
      EOR Jordan = 56607 | EOR UAE = 34824 | EOR India = 27692 | EOR Bulgaria = 27700
      EOR Bangladesh = 30949 | EOR Luxembourg = 31796 | EOR Mexico = 27667
-     EOR Austria = 27677
+     EOR Austria = 27677 | EOR Belgium = 28583 | EOR Singapore = 27708 and 60130
 */
 {% set validated_eor_entity_id = [
     '27670', '27644', '27689', '27673', '27672', '27639', '27638',
     '43769', '27692', '45436', '27661', '27654', '27669', '56607',
-    '34824', '27692', '27700', '30949', '31796', '27667', '27677'
+    '34824', '27692', '27700', '30949', '31796', '27667', '27677',
+    '28583', '27708', '60130',
     ] %} -- Todo: add a mapping of EOR ID and Country
 
 with date_spine as (
     select distinct first_day_of_month from {{ ref('dim_date') }}
+),
+
+dim_contracts as (
+    select
+        contract_id,
+        contract_oid,
+        client_legal_entity_id
+    from {{ ref('dim_contracts') }}
 ),
 
 off_cycles as (
@@ -132,7 +144,7 @@ invoice_components_joined as (
             on ipc.payment_cycle_id = pc.payment_cycle_id
         left join off_cycles as off
             on ic.invoice_id = off.invoice_id
-        left join {{ ref('dim_contracts') }} as contracts
+        left join dim_contracts as contracts
             on fact_invoices.contract_id = contracts.contract_id
 ),
 
@@ -171,7 +183,7 @@ adjustments as (
             on ua.on_demand_payroll_id = odp.on_demand_payroll_id
         left join {{ ref('fact_payroll_cycles') }} as pc
             on pea.payroll_event_id = pc.payroll_event_id
-        left join {{ ref('dim_contracts') }} as contracts
+        left join dim_contracts as contracts
             on ua.contract_oid = contracts.contract_oid
     -- only adjustments REIMBURSED to worker/contract
     where ua.adjustment_status = 'REIMBURSED'
@@ -204,34 +216,81 @@ agg_adjustments_cycle_level as (
     group by all
 ),
 
-prep_g2n_regular_cycles as (
+g2n_currency as (
+    select
+        g2n_report_id,
+        g2n_currency_code
+    from {{ ref('int_g2n_reports') }}
+    where g2n_deleted_at is null
+),
+
+g2n as (
     select
         ri.*,
-        /*
-            payroll_event_external_id should be in string format to be used by OFF CYCLE records to join with OFF CYCLE invoices.
-            REGULAR records don't use this ID for downstream transformation so it can be kept as a list in string format
-        */
-        listagg(r.payroll_event_external_id, ' | ') within group (order by r.g2n_created_at asc)
-            over (partition by date_trunc(month, r.g2n_created_at), ri.contract_id)
-            as payroll_event_external_id,
+        r.payroll_event_external_id,
+        r.g2n_created_at,
         pc.payroll_legal_entity_id,
         pc.payroll_legal_entity_country_code,
         pc.payroll_event_type,
-        /*
-            invoice connects with payment database that is MONTHLY regardless of the G2N generation being MONTHLY or BIWEEKLY.
-            Therefore I am adjusting the cycle start date of both cycles to be YYYY-MM-01 and cycle end date to be YYYY-MM-LAST_DAY
-             what makes it possible to join downstream with payment and invoice data.
-        */
-        date_trunc(month, pc.cycle_start_date) as cycle_start_date,
-        last_day(pc.cycle_end_date, month) as cycle_end_date
+        pc.cycle_start_date,
+        pc.cycle_end_date,
+        pc.fx_conversion_date as cycle_fx_conversion_date,
+        pc.fx_rate as cycle_fx_rate,
+        pc.fx_destination_currency as cycle_fx_destination_currency,
+        pc.fx_source_currency as cycle_fx_source_currency,
+
+        --coalesce for cases where don't have information about the contract currency
+        --it is a good assumption to consider the currency as the local currency since any change in contract currency will be, from the first time, from local currency to another currency (usually USD)
+        coalesce(et.compensation_currency, currency.g2n_currency_code) as contract_currency,
+        coalesce(contract_currency != pc.fx_destination_currency, false) as has_contract_fx_conversion --coalesce since some cycles don't have conversion
     from {{ ref('gross_to_net_payroll_report_items') }} as ri
         inner join {{ ref('gross_to_net_payroll_reports') }} as r
             on ri.g2n_report_id = r.g2n_report_id
         inner join {{ ref('fact_payroll_cycles') }} as pc
             on r.payroll_event_external_id = pc.payroll_event_id
-    where
-        pc.payroll_event_type = 'REGULAR'
-        and ri.contract_id is not null
+        left join g2n_currency as currency
+            on ri.g2n_report_id = currency.g2n_report_id
+        left join {{ ref('int_employment_terms_scd') }} as et
+            on
+                ri.contract_id = et.contract_id
+                and pc.cycle_lock_at::date between et.effective_from::date and coalesce(et.effective_to::date, '2999-01-01')
+    where ri.contract_id is not null
+),
+/*
+    Code below in next CTEs are to get the G2N amounts converted by FX when the contract has the converions
+    It impacts contracts that are get paid in a currency different from G2N currency
+ */
+{% set column_names = dbt_utils.get_filtered_columns_in_relation(
+    from=ref('gross_to_net_payroll_report_items'),
+    except=["g2n_report_item_id", "g2n_report_id", "contract_id", "contract_oid", "employee_name", "created_at", "updated_at"]
+) %}
+
+g2n_with_converted_amounts as (
+    select
+        g2n.* exclude (cycle_fx_conversion_date, cycle_fx_rate, cycle_fx_destination_currency, cycle_fx_source_currency, has_contract_fx_conversion),
+        iff(g2n.has_contract_fx_conversion = false, null, g2n.cycle_fx_rate) as contract_fx_rate,
+        iff(g2n.has_contract_fx_conversion = false, null, g2n.cycle_fx_conversion_date) as contract_fx_conversion_date,
+        iff(g2n.has_contract_fx_conversion = false, null, g2n.cycle_fx_destination_currency) as contract_fx_destination_currency,
+        iff(g2n.has_contract_fx_conversion = false, null, g2n.cycle_fx_source_currency) as contract_fx_source_currency,
+        {% for column_name in column_names %}
+            to_number(round({{ column_name }} / coalesce(contract_fx_rate, 1), 2), 18, 2) as {{ column_name|lower }}_contract_currency
+        {% if not loop.last %},{% endif %}
+        {% endfor %}
+    from g2n
+),
+
+prep_g2n_regular_cycles as (
+    select
+        * exclude (cycle_start_date, cycle_end_date),
+        /*
+            invoice connects with payment database that is MONTHLY regardless of the G2N generation being MONTHLY or BIWEEKLY.
+            Therefore I am adjusting the cycle start date of both cycles to be YYYY-MM-01 and cycle end date to be YYYY-MM-LAST_DAY
+             what makes it possible to join downstream with payment and invoice data.
+        */
+        date_trunc(month, cycle_start_date) as cycle_start_date,
+        last_day(cycle_end_date, month) as cycle_end_date
+    from g2n_with_converted_amounts
+    where payroll_event_type = 'REGULAR'
 ),
 
 /*
@@ -240,7 +299,6 @@ prep_g2n_regular_cycles as (
 */
 g2n_regular_cycles as (
     select
-        payroll_event_external_id,
         payroll_legal_entity_id,
         payroll_legal_entity_country_code,
         payroll_event_type,
@@ -249,61 +307,17 @@ g2n_regular_cycles as (
         contract_id,
         contract_oid,
         listagg(g2n_report_id, ' | ') within group (order by g2n_report_id asc) as g2n_report_id,
-        array_agg(g2n_report_item_id) within group (order by created_at asc, g2n_report_item_id asc) as g2n_report_item_id,
-        sum(base_salary) as base_salary,
-        sum(gross_pay) as gross_pay,
-        sum(remote_working_expenses) as remote_working_expenses,
-        sum(expense_reimbursement_not_taxable) as expense_reimbursement_not_taxable,
-        sum(wage_additions___country_specific) as wage_additions___country_specific,
-        sum(eor_ops_employer_contributions) as eor_ops_employer_contributions,
-        sum(bonus___country_specific) as bonus___country_specific,
-        sum(net_addition) as net_addition,
-        sum(eor_ops_vacation_accrual_payout) as eor_ops_vacation_accrual_payout,
-        sum(total_severance_pay) as total_severance_pay,
-        sum(eor_ops_severance_payout) as eor_ops_severance_payout,
-        sum(private_medical_insurance) as private_medical_insurance,
-        sum(health_and_safety_training) as health_and_safety_training,
-        sum(_13th_14th_month) as _13th_14th_month,
-        sum(bonus___other) as bonus___other,
-        sum(sign_on_bonus) as sign_on_bonus,
-        sum(bonus_payment) as bonus_payment,
-        sum(taxable_allowance___other) as taxable_allowance___other,
-        sum(allowance___other) as allowance___other,
-        sum(other_taxes_er) as other_taxes_er,
-        sum(er___social_security) as er___social_security,
-        sum(health__wellness_allowance) as health__wellness_allowance,
-        sum(remote_work_allowance) as remote_work_allowance,
-        sum(life_insurance_benefit) as life_insurance_benefit,
-        sum(funding_amount) as funding_amount,
-        sum(expenses) as expenses,
-        sum(healthcare_benefit_in_kind) as healthcare_benefit_in_kind,
-        sum(life_insurance) as life_insurance,
-        sum(expenses_net) as expenses_net,
-        sum(notice_pay) as notice_pay,
-        sum(sales_commission_transaction_bonus) as sales_commission_transaction_bonus,
-        sum(allianz_health_ins) as allianz_health_ins,
-        sum(allianz_life_ins) as allianz_life_ins,
-        sum(allowance_txb) as allowance_txb,
-        sum(er_rrsp) as er_rrsp,
-        sum(car_allowances) as car_allowances,
-        sum(fixed_allowance) as fixed_allowance,
-        sum(childcare_allowance) as childcare_allowance,
-        sum(meal_allowances) as meal_allowances,
-        sum(bik_deduction) as bik_deduction,
-        sum(net_pay) as net_pay,
-        sum(worker_and_contribution) as worker_and_contribution,
-        sum(wfh_allowance) as wfh_allowance,
-        sum(child_care_and_education_allowance) as child_care_and_education_allowance,
-        sum(discretionary_bonus) as discretionary_bonus,
-        sum(allowance) as allowance,
-        sum(northern_allowance) as northern_allowance,
-        sum(bonus) as bonus,
-        sum(health__wellness_allowance_allowance) as health__wellness_allowance_allowance,
-        sum(other_wage_additions) as other_wage_additions,
-        sum(statutory_bonus) as statutory_bonus,
-        sum(gross_deduction) as gross_deduction,
-        sum(phone_allowance_allowance) as phone_allowance_allowance,
-        sum(internet_allowance_allowance) as internet_allowance_allowance
+        listagg(payroll_event_external_id, ' | ') within group (order by g2n_report_id asc) as payroll_event_external_id,
+        array_agg(contract_fx_conversion_date::string) within group (order by created_at asc, g2n_report_item_id asc) as contract_fx_conversion_date, --need to by array to show empty values as []
+        array_agg(contract_fx_rate::string) within group (order by created_at asc, g2n_report_item_id asc) as contract_fx_rate, --need to by array to show empty values as []
+        array_agg(contract_fx_destination_currency) within group (order by created_at asc, g2n_report_item_id asc) as contract_fx_destination_currency, --need to by array to show empty values as []
+        array_agg(contract_fx_source_currency) within group (order by created_at asc, g2n_report_item_id asc) as contract_fx_source_currency, --need to by array to show empty values as []
+        array_agg(g2n_report_item_id) within group (order by created_at asc, g2n_report_item_id asc) as g2n_report_item_id, --need to by array to show empty values as []
+        {% for column_name in column_names %}
+            round(sum({{ column_name|lower }}), 2) as {{ column_name|lower }},
+            round(sum({{ column_name|lower }}_contract_currency), 2) as {{ column_name|lower }}_contract_currency
+        {% if not loop.last %},{% endif %}
+        {% endfor %}
 
     from prep_g2n_regular_cycles
     group by all
@@ -315,79 +329,28 @@ g2n_regular_cycles as (
 */
 g2n_off_cycles as (
     select
-        r.payroll_event_external_id,
-        pc.payroll_legal_entity_id,
-        pc.payroll_legal_entity_country_code,
-        pc.payroll_event_type,
-        pc.cycle_start_date,
-        pc.cycle_end_date,
-        ri.contract_id,
-        ri.contract_oid,
-        ri.g2n_report_id,
-        array_agg(ri.g2n_report_item_id) within group (order by ri.created_at asc) as g2n_report_item_id,
-        sum(ri.base_salary) as base_salary,
-        sum(ri.gross_pay) as gross_pay,
-        sum(ri.remote_working_expenses) as remote_working_expenses,
-        sum(ri.expense_reimbursement_not_taxable) as expense_reimbursement_not_taxable,
-        sum(ri.wage_additions___country_specific) as wage_additions___country_specific,
-        sum(ri.eor_ops_employer_contributions) as eor_ops_employer_contributions,
-        sum(ri.bonus___country_specific) as bonus___country_specific,
-        sum(ri.net_addition) as net_addition,
-        sum(ri.eor_ops_vacation_accrual_payout) as eor_ops_vacation_accrual_payout,
-        sum(ri.total_severance_pay) as total_severance_pay,
-        sum(ri.eor_ops_severance_payout) as eor_ops_severance_payout,
-        sum(ri.private_medical_insurance) as private_medical_insurance,
-        sum(ri.health_and_safety_training) as health_and_safety_training,
-        sum(ri._13th_14th_month) as _13th_14th_month,
-        sum(ri.bonus___other) as bonus___other,
-        sum(ri.sign_on_bonus) as sign_on_bonus,
-        sum(ri.bonus_payment) as bonus_payment,
-        sum(ri.taxable_allowance___other) as taxable_allowance___other,
-        sum(ri.allowance___other) as allowance___other,
-        sum(ri.other_taxes_er) as other_taxes_er,
-        sum(ri.er___social_security) as er___social_security,
-        sum(ri.health__wellness_allowance) as health__wellness_allowance,
-        sum(ri.remote_work_allowance) as remote_work_allowance,
-        sum(ri.life_insurance_benefit) as life_insurance_benefit,
-        sum(ri.funding_amount) as funding_amount,
-        sum(ri.expenses) as expenses,
-        sum(ri.healthcare_benefit_in_kind) as healthcare_benefit_in_kind,
-        sum(ri.life_insurance) as life_insurance,
-        sum(ri.expenses_net) as expenses_net,
-        sum(ri.notice_pay) as notice_pay,
-        sum(ri.sales_commission_transaction_bonus) as sales_commission_transaction_bonus,
-        sum(ri.allianz_health_ins) as allianz_health_ins,
-        sum(ri.allianz_life_ins) as allianz_life_ins,
-        sum(ri.allowance_txb) as allowance_txb,
-        sum(ri.er_rrsp) as er_rrsp,
-        sum(ri.car_allowances) as car_allowances,
-        sum(ri.fixed_allowance) as fixed_allowance,
-        sum(ri.childcare_allowance) as childcare_allowance,
-        sum(ri.meal_allowances) as meal_allowances,
-        sum(ri.bik_deduction) as bik_deduction,
-        sum(ri.net_pay) as net_pay,
-        sum(ri.worker_and_contribution) as worker_and_contribution,
-        sum(ri.wfh_allowance) as wfh_allowance,
-        sum(ri.child_care_and_education_allowance) as child_care_and_education_allowance,
-        sum(ri.discretionary_bonus) as discretionary_bonus,
-        sum(ri.allowance) as allowance,
-        sum(ri.northern_allowance) as northern_allowance,
-        sum(ri.bonus) as bonus,
-        sum(ri.health__wellness_allowance_allowance) as health__wellness_allowance_allowance,
-        sum(ri.other_wage_additions) as other_wage_additions,
-        sum(ri.statutory_bonus) as statutory_bonus,
-        sum(ri.gross_deduction) as gross_deduction,
-        sum(ri.phone_allowance_allowance) as phone_allowance_allowance,
-        sum(ri.internet_allowance_allowance) as internet_allowance_allowance
+        payroll_legal_entity_id,
+        payroll_legal_entity_country_code,
+        payroll_event_type,
+        cycle_start_date,
+        cycle_end_date,
+        contract_id,
+        contract_oid,
+        g2n_report_id,
+        payroll_event_external_id,
+        array_agg(contract_fx_conversion_date::string) within group (order by created_at asc, g2n_report_item_id asc) as contract_fx_conversion_date, --need to by array union all with REGULAR cte above
+        array_agg(contract_fx_rate::string) within group (order by created_at asc, g2n_report_item_id asc) as contract_fx_rate, --need to by array union all with REGULAR cte above
+        array_agg(contract_fx_destination_currency) within group (order by created_at asc, g2n_report_item_id asc) as contract_fx_destination_currency, --need to by array union all with REGULAR cte above
+        array_agg(contract_fx_source_currency) within group (order by created_at asc, g2n_report_item_id asc) as contract_fx_source_currency, --need to by array union all with REGULAR cte above
+        array_agg(g2n_report_item_id) within group (order by created_at asc) as g2n_report_item_id, --need to by array union all with REGULAR cte above
+        {% for column_name in column_names %}
+            round(sum({{ column_name|lower }}), 2) as {{ column_name|lower }},
+            round(sum({{ column_name|lower }}_contract_currency), 2) as {{ column_name|lower }}_contract_currency
+        {% if not loop.last %},{% endif %}
+        {% endfor %}
 
-    from {{ ref('gross_to_net_payroll_report_items') }} as ri
-        inner join {{ ref('gross_to_net_payroll_reports') }} as r
-            on ri.g2n_report_id = r.g2n_report_id
-        inner join {{ ref('fact_payroll_cycles') }} as pc
-            on r.payroll_event_external_id = pc.payroll_event_id
-    where
-        pc.payroll_event_type = 'OFFCYCLE'
-        and ri.contract_id is not null
+    from g2n_with_converted_amounts
+    where payroll_event_type = 'OFFCYCLE'
     group by all
 ),
 
@@ -449,7 +412,7 @@ all_invoices_joined_g2n as (
 ),
 
 /* creating reconciliation fields, comparing invoice with g2n */
-reconciliation as ( -- TODO: separate offcycle from regular cycle logic
+reconciliation_in_g2n_currency as ( -- TODO: separate offcycle from regular cycle logic
     select
             --- General fields
         {{ dbt_utils.generate_surrogate_key(['  date_spine.first_day_of_month',
@@ -475,6 +438,10 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
         ig2n.cycle_start_date,
         ig2n.cycle_end_date,
         eorc.contract_owning_legal_entity_id in ('{{ validated_eor_entity_id | join("', '") }}') as is_entity_validated, --noqa
+        ig2n.contract_fx_rate,
+        ig2n.contract_fx_conversion_date,
+        ig2n.contract_fx_destination_currency,
+        ig2n.contract_fx_source_currency,
 
         --- Invoice fields
         ig2n.invoice_id,
@@ -488,6 +455,8 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
         --- Reconciliation fields
         ig2n.invoice_component_type,
         ig2n.invoice_component_amount,
+
+        -- case when logic to get the g2n amount in local currency
         case
             when ig2n.invoice_component_type = 'total'
                 then
@@ -566,12 +535,108 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
 
         end as g2n_amount,
 
-        ig2n.funding_amount as g2n_funding_amount,
+        -- case when logic for g2n value in a currency other than the local currency when there is an fx conversion
+        -- only G2N values should be converted; allowance is calculated in the invoice currency already
+        case
+            when ig2n.invoice_component_type = 'total'
+                then
+                    ig2n.base_salary_contract_currency --WORK component type
+                    + ig2n.total_adjustment_amount --ALLOWANCE, EXPENSES, BONUSES, SALARY ADVANCE component type
+                    + ig2n.eor_ops_employer_contributions_contract_currency --EMPLOYER CONTRIBUTION component type
+                    + ig2n.eor_ops_vacation_accrual_payout_contract_currency --ACCRUED HOLIDAY component type
+                    + ig2n.eor_ops_severance_payout_contract_currency --SEVERANCE component type
 
-        ig2n.invoice_component_amount - coalesce(g2n_amount, 0) as diff_invoice_g2n,
-        round(diff_invoice_g2n / ig2n.invoice_currency_fx_rate, 2) as diff_invoice_g2n_usd,
-        ig2n.invoice_component_amount - coalesce(g2n_funding_amount, 0) as diff_invoice_g2n_funding,
-        round(diff_invoice_g2n_funding / ig2n.invoice_currency_fx_rate, 2) as diff_invoice_g2n_funding_usd,
+            when ig2n.invoice_component_type = 'allowance' then ig2n.adjustment_amount
+            when ig2n.invoice_component_type = 'salary_advance' then ig2n.adjustment_amount
+            when
+                ig2n.invoice_component_type = 'employer_cost'
+                then
+                    /*
+                        Indirect calculation of employer contribution for EOR Spain in Au-24
+                        For some reason this month is the only one with value 0 in field employer contribution which is wrong
+                    */
+                    case
+                        when ig2n.eor_ops_employer_contributions_contract_currency = 0
+                            then
+                                (
+                                    ig2n.wage_additions___country_specific_contract_currency
+                                    + ig2n.other_taxes_er_contract_currency
+                                    + ig2n.er___social_security_contract_currency
+                                    + ig2n.health_and_safety_training_contract_currency
+                                )
+                        else
+                            (
+                                ig2n.wage_additions___country_specific_contract_currency
+                                + ig2n.eor_ops_employer_contributions_contract_currency
+                                + ig2n.health_and_safety_training_contract_currency
+                            )
+                    end
+            when ig2n.invoice_component_type = 'expense' then ig2n.adjustment_amount
+            when ig2n.invoice_component_type = 'work' then ig2n.base_salary_contract_currency
+            when ig2n.invoice_component_type = 'bonus' then ig2n.adjustment_amount
+            when ig2n.invoice_component_type = 'health_allowance'
+                then
+                    case
+                        when ig2n.payroll_legal_entity_id = '27673' then ig2n.allianz_health_ins_contract_currency
+                        else ig2n.private_medical_insurance_contract_currency + ig2n.health__wellness_allowance_contract_currency + ig2n.healthcare_benefit_in_kind_contract_currency
+                    end
+            when ig2n.invoice_component_type = 'accrued_holiday' then ig2n.eor_ops_vacation_accrual_payout_contract_currency
+            when ig2n.invoice_component_type = 'severance' then ig2n.eor_ops_severance_payout_contract_currency
+            when ig2n.invoice_component_type = '13th_14th_month_salary' then ig2n._13th_14th_month_contract_currency
+            when ig2n.invoice_component_type = 'life_insurance'
+                then
+                    case
+                        when ig2n.payroll_legal_entity_id = '27673' then ig2n.allianz_life_ins_contract_currency
+                        else ig2n.life_insurance_benefit_contract_currency + ig2n.life_insurance_contract_currency
+                    end
+            -- to address records for EOR South Africa (27689)
+            when ig2n.invoice_component_type = 'other' then ig2n.notice_pay_contract_currency
+            when ig2n.invoice_component_type = 'pension'
+                then
+                    case
+                        when ig2n.payroll_legal_entity_id = '27672' then ig2n.er_rrsp_contract_currency --mapped for Canada
+                        else 0 -- to be mapped other countries
+                    end
+            when ig2n.invoice_component_type = 'signing_bonus'
+                then
+                    case
+                        /* few records with invoice signing_bonus and G2N considering bonus country specific as bonus value */
+                        when ig2n.payroll_legal_entity_id = '27670' then ig2n.sign_on_bonus_contract_currency + ig2n.bonus___country_specific_contract_currency
+                        /* few records have signing_bonus in invoice with G2N bonus_payment matching the value */
+                        when ig2n.payroll_legal_entity_id in ('27689', '27673') then ig2n.bonus_payment_contract_currency
+                        else ig2n.sign_on_bonus_contract_currency
+                    end
+            when ig2n.invoice_component_type = 'g2n_net_pay' then ig2n.net_pay_contract_currency
+            when ig2n.invoice_component_type = 'g2n_employer_contributions' then ig2n.eor_ops_employer_contributions_contract_currency
+            when ig2n.invoice_component_type = 'g2n_worker_tax_and_contributions' then ig2n.worker_and_contribution_contract_currency
+            when ig2n.invoice_component_type = 'g2n_eor_net_pay_without_expenses' then ig2n.net_pay_contract_currency
+            when ig2n.invoice_component_type = 'g2n_total_expenses' then ig2n.expenses_net_contract_currency
+            else 0
+
+        end as g2n_amount_contract_currency,
+
+        ig2n.funding_amount as g2n_funding_amount,
+        ig2n.funding_amount_contract_currency as g2n_funding_amount_contract_currency
+
+    from date_spine
+        inner join all_invoices_joined_g2n as ig2n
+            on date_spine.first_day_of_month = date_trunc(month, ig2n.invoice_issued_at::date)
+        left join dim_contracts as c
+            on ig2n.contract_id = c.contract_id
+        left join {{ ref('dim_eor_contracts') }} as eorc
+            on c.contract_oid = eorc.contract_oid
+        inner join {{ ref('dim_legal_entity') }} as le
+            on eorc.contract_owning_legal_entity_id = le.legal_entity_id
+),
+
+reconciliation_in_invoice_currency as (
+    select
+        *,
+        -- reconciliation fields
+        invoice_component_amount - coalesce(g2n_amount_contract_currency, 0) as diff_invoice_g2n,
+        round(diff_invoice_g2n / invoice_currency_fx_rate, 2) as diff_invoice_g2n_usd,
+        invoice_component_amount - coalesce(g2n_funding_amount_contract_currency, 0) as diff_invoice_g2n_funding,
+        round(diff_invoice_g2n_funding / invoice_currency_fx_rate, 2) as diff_invoice_g2n_funding_usd,
 
         case
             when diff_invoice_g2n = 0 then 'invoiced_correctly'
@@ -585,61 +650,76 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
             when diff_invoice_g2n_funding < 0 then 'under_invoiced'
         end as funding_reconciliation_status
 
-    from date_spine
-        inner join all_invoices_joined_g2n as ig2n
-            on date_spine.first_day_of_month = date_trunc(month, ig2n.invoice_issued_at::date)
-        left join {{ ref('dim_contracts') }} as c
-            on ig2n.contract_id = c.contract_id
-        left join {{ ref('dim_eor_contracts') }} as eorc
-            on c.contract_oid = eorc.contract_oid
-        inner join {{ ref('dim_legal_entity') }} as le
-            on eorc.contract_owning_legal_entity_id = le.legal_entity_id
+    from reconciliation_in_g2n_currency
+),
+
+deel_internal_contracts as (
+    select
+        he.contract_oid
+    from {{ ref('dim_deelers_categorization') }} as deeler
+        inner join {{ ref('stg_deel_public__hris_employments') }} as he
+            on deeler.hris_employment_id = he.hris_employment_id
 ),
 
 final as (
     select
         --- General fields
-        unique_key,
-        first_day_of_month,
+        r.unique_key,
+        r.first_day_of_month,
 
         --- Contract fields
-        contract_id,
-        contract_oid,
+        r.contract_id,
+        r.contract_oid,
 
         --- Payroll fields
-        payroll_legal_entity_id,
-        legal_entity_name,
-        payroll_legal_entity_country_code,
-        g2n_report_id,
-        g2n_report_item_id,
-        payroll_event_external_id,
-        payroll_event_type,
-        cycle_start_date,
-        cycle_end_date,
-        is_entity_validated,
+        r.payroll_legal_entity_id,
+        c.client_legal_entity_id,
+        r.legal_entity_name,
+        le.legal_entity_name as client_entity_name,
+        r.payroll_legal_entity_country_code,
+        r.g2n_report_id,
+        r.g2n_report_item_id,
+        r.payroll_event_external_id,
+        r.payroll_event_type,
+        r.cycle_start_date,
+        r.cycle_end_date,
+        r.is_entity_validated,
+        r.contract_fx_rate,
+        r.contract_fx_conversion_date,
+        r.contract_fx_destination_currency,
+        r.contract_fx_source_currency,
 
         --- Invoice fields
-        invoice_id,
-        invoice_oid,
-        invoice_currency,
-        invoice_currency_fx_rate,
-        is_invoice_paid,
-        invoice_paid_at,
-        invoice_issued_at,
+        r.invoice_id,
+        r.invoice_oid,
+        r.invoice_currency,
+        r.invoice_currency_fx_rate,
+        r.is_invoice_paid,
+        r.invoice_paid_at,
+        r.invoice_issued_at,
 
         --- Reconciliation fields
-        invoice_component_type,
-        to_decimal(invoice_component_amount, 38, 2) as invoice_component_amount,
-        to_decimal(g2n_amount, 38, 2) as g2n_amount,
-        to_decimal(g2n_funding_amount, 38, 2) as g2n_funding_amount,
-        to_decimal(diff_invoice_g2n, 38, 2) as diff_invoice_g2n,
-        to_decimal(diff_invoice_g2n_usd, 38, 2) as diff_invoice_g2n_usd,
-        to_decimal(diff_invoice_g2n_funding, 38, 2) as diff_invoice_g2n_funding,
-        to_decimal(diff_invoice_g2n_funding_usd, 38, 2) as diff_invoice_g2n_funding_usd,
-        reconciliation_status,
-        funding_reconciliation_status
+        r.invoice_component_type,
+        to_decimal(r.invoice_component_amount, 38, 2) as invoice_component_amount,
+        to_decimal(r.g2n_amount, 38, 2) as g2n_amount,
+        to_decimal(r.g2n_amount_contract_currency, 38, 2) as g2n_amount_contract_currency,
+        to_decimal(r.g2n_funding_amount, 38, 2) as g2n_funding_amount,
+        to_decimal(r.g2n_funding_amount_contract_currency, 38, 2) as g2n_funding_amount_contract_currency,
+        to_decimal(r.diff_invoice_g2n, 38, 2) as diff_invoice_g2n,
+        to_decimal(r.diff_invoice_g2n_usd, 38, 2) as diff_invoice_g2n_usd,
+        to_decimal(r.diff_invoice_g2n_funding, 38, 2) as diff_invoice_g2n_funding,
+        to_decimal(r.diff_invoice_g2n_funding_usd, 38, 2) as diff_invoice_g2n_funding_usd,
+        r.reconciliation_status,
+        r.funding_reconciliation_status
 
-    from reconciliation
+    from reconciliation_in_invoice_currency as r
+        left join deel_internal_contracts as deeler
+            on r.contract_oid = deeler.contract_oid
+        left join dim_contracts as c
+            on r.contract_id = c.contract_id
+        left join {{ ref('dim_legal_entity') }} as le
+            on c.client_legal_entity_id = le.legal_entity_id
+    where deeler.contract_oid is null
 )
 
 select *

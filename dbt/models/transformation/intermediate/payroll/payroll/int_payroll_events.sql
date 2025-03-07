@@ -122,9 +122,12 @@ final as (
         ps.experience_type,
         cycle_steps_prm_users.payroll_cycle_prm,
         cycle_steps_pim_users.payroll_cycle_pim,
+        pe.metadata:centralBankFxRate.destinationCurrency::string as fx_destination_currency,
+        pe.metadata:centralBankFxRate.sourceCurrency::string as fx_source_currency,
 
         -- Numerics
         pe.payroll_current_version,
+        to_number(pe.metadata:centralBankFxRate.rate::string, 12, 4) as fx_rate,
 
         -- Booleans
         ps.is_payroll_entity_setting_active,
@@ -138,6 +141,7 @@ final as (
         -- Dates
         pe.cycle_start_date,
         pe.cycle_end_date,
+        pe.metadata:centralBankFxRate.date::date as fx_conversion_date,
 
         -- Timestamps
         pe.cycle_lock_at,

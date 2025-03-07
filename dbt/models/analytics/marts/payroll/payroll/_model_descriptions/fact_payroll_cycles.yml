@@ -573,3 +573,19 @@ models:
       - name: has_payroll_calendar_issue
         description: |
           {{ doc("fact_payroll_cycles__has_payroll_calendar_issue") }}
+
+      - name: fx_destination_currency
+        description: |
+          {{ doc("int_payroll_events__fx_destination_currency") }}
+
+      - name: fx_source_currency
+        description: |
+          {{ doc("int_payroll_events__fx_source_currency") }}
+
+      - name: fx_rate
+        description: |
+          {{ doc("int_payroll_events__fx_rate") }}
+
+      - name: fx_conversion_date
+        description: |
+          {{ doc("int_payroll_events__fx_conversion_date") }}

@@ -536,6 +536,8 @@ final as (
         vm.vendor,
         ca.last_cycle_status_action,
         funding.funding_status,
+        pe.fx_destination_currency,
+        pe.fx_source_currency,
 
         -- Numerics
         calendar_comparison.payroll_submission_datediff,
@@ -573,6 +575,7 @@ final as (
         employee_status.count_leaver_contracts,
         pre_submission_documents.count_pre_submission_documents,
         expenses.count_contracts_with_expense,
+        pe.fx_rate,
 
         -- Booleans
         pe.has_gl_generation_error, --flag with accurate information from 16th Feb, the date when the database in the backend was created
@@ -643,6 +646,7 @@ final as (
         calendar.expected_payslips_published_date,
         calendar.expected_pay_date,
         calendar.calendar_cycle_start_date,
+        pe.fx_conversion_date,
 
         -- Timestamps
         pe.payroll_event_created_at,

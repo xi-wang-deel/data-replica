@@ -1,5 +1,3 @@
-
-
 # stg_deel_employment__payroll_events
 
 {% docs stg_deel_employment__payroll_events__payroll_calendar_id %}
@@ -69,4 +67,8 @@ Global Ledger Log ID
 
 {% docs stg_deel_employment__payroll_events___payroll_payment_method %}
 The entity responsible for paying the payroll, DEEL or the client themselves (SELF)
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_events___metadata %}
+Semi-structured data with various information, including exchange rates and currencies for cycles with payment in a currency other than the local currency
 {% enddocs %}

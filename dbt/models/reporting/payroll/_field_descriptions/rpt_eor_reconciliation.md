@@ -82,11 +82,12 @@ Invoice component amount. For TOTAL, it is the invoice amount
 {% enddocs %}
 
 {% docs rpt_eor_reconciliation__g2n_amount %}
-The amount employer should be invoiced for payroll component described in the invoices
+The payroll amount that employer should be invoiced for payroll component described in the invoices for contracts without FX conversion.
+For contracts with FX conversion, the G2N amount should be converted to the contract currency
 {% enddocs %}
 
 {% docs rpt_eor_reconciliation__diff_invoice_g2n %}
-Difference between the invoice component and g2n component, in local currency
+Difference between the invoice component and g2n component, using the contract currency to compare
 {% enddocs %}
 
 {% docs rpt_eor_reconciliation__diff_invoice_g2n_usd %}
@@ -109,7 +110,7 @@ The funding amount included in G2N report
 {% enddocs %}
 
 {% docs rpt_eor_reconciliation__diff_invoice_g2n_funding %}
-Difference between the invoice component and g2n funding amount, in local currency
+Difference between the invoice component and g2n funding amount, using the contract currency to compare
 {% enddocs %}
 
 {% docs rpt_eor_reconciliation__diff_invoice_g2n_funding_usd %}
@@ -124,9 +125,41 @@ Status of the difference between invoice component and g2n funding amount.
 {% enddocs %}
 
 {% docs rpt_eor_reconciliation__is_entity_validated %}
-Boolean field to identify the entity IDs validated in the EOR reconciliation project with finance team 
+Boolean field to identify the entity IDs validated in the EOR reconciliation project with accounting ops team 
 {% enddocs %}
 
 {% docs rpt_eor_reconciliation__invoice_issued_at %}
 Date when the invoice was issued  
+{% enddocs %}
+
+{% docs rpt_eor_reconciliation__contract_fx_rate %}
+The FX rate used for currency conversion for contracts with it enabled
+{% enddocs %}
+
+{% docs rpt_eor_reconciliation__contract_fx_conversion_date %}
+The date of FX rate used for currency conversion for contracts with it enabled
+{% enddocs %}
+
+{% docs rpt_eor_reconciliation__contract_fx_destination_currency %}
+The destination currency of the FX conversion
+{% enddocs %}
+
+{% docs rpt_eor_reconciliation__contract_fx_source_currency %}
+The source currency of the FX conversion
+{% enddocs %}
+
+{% docs rpt_eor_reconciliation__g2n_amount_contract_currency %}
+The payroll amount that employer should be invoiced for payroll component described in the invoices
+{% enddocs %}
+
+{% docs rpt_eor_reconciliation__g2n_funding_amount_contract_currency %}
+The G2N funding amount in contract currency
+{% enddocs %}
+
+{% docs rpt_eor_reconciliation__client_legal_entity_id %}
+The entity id of the EOR client
+{% enddocs %}
+
+{% docs rpt_eor_reconciliation__client_entity_name %}
+The name of entity of the EOR client
 {% enddocs %}
