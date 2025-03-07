@@ -131,6 +131,9 @@ models:
       - name: year_5
         data_type: number
 
+      - name: crediting_owner_id
+        data_type: text
+
       - name: crediting_owner_name
         data_type: text
         description: |

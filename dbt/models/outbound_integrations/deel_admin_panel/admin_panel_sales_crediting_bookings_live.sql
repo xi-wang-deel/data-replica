@@ -42,6 +42,7 @@ select
     year_3,
     year_4,
     year_5,
+    crediting_owner_id,
     crediting_owner_name,
     crediting_owner_email,
     dbt_valid_from as updated_at
