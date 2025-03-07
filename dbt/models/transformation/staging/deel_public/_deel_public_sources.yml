@@ -381,3 +381,4 @@ sources:
       - name: my_sales_bookings
       - name: work_statement_payment_policies
       - name: my_sales_bookings_audited_multipliers
+      - name: payroll_adjustments
