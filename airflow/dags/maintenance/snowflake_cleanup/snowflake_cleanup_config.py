@@ -26,6 +26,10 @@ OBSOLETE_DBT_MODEL_EXCEPTIONS = [
     "organization_access_entitlements",
     "fact_organization_activity",
     "coralogix_unload_audit",
+    "stg_snowflake_security_monitoring__access_history_archive",
+    "stg_snowflake_security_monitoring__query_history_archive",
+    "stg_snowflake_security_monitoring__t_users_archive",
+    "stg_snowflake_security_monitoring__users_active",
 ]
 
 OBSOLETE_SNOWFLAKE_TABLES_EXCEPTIONS = {
