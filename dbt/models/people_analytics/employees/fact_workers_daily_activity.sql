@@ -116,6 +116,7 @@ final as (
         org.department_route,
         ddl.control_mapping as business_control,
         mi.manager_route,
+        coalesce(d.base_date = coalesce(dd.completion_date, dd.termination_end_date), false) as was_terminated_this_day,
         coalesce(
             date_trunc(month, coalesce(dd.completion_date, dd.termination_end_date)) = d.base_month,
             false
@@ -132,25 +133,24 @@ final as (
         date_trunc(quarter, dd.start_date) = d.base_quarter as was_hired_this_quarter,
         date_trunc(year, dd.start_date) = d.base_year as was_hired_this_year,
         d.base_date = dd.start_date as was_hired_this_day,
-        coalesce(d.base_date = coalesce(dd.completion_date, dd.termination_end_date), false) as was_terminated_this_day,
         max(coalesce(
             dd.contract_start_date <= d.base_date
             and coalesce(least(dd.completion_date, dd.termination_end_date) > d.base_date, true)
             and d.base_date = d.last_day_of_month,
             false
-        )) over (partition by dd.contract_oid, d.base_month) as was_active_last_day_of_month,
+        )) over (partition by dd.worker_id, d.base_month) as was_active_last_day_of_month,
         max(coalesce(
             dd.contract_start_date <= d.base_date
             and coalesce(least(dd.completion_date, dd.termination_end_date) > d.base_date, true)
             and d.base_date = d.last_day_of_quarter,
             false
-        )) over (partition by dd.contract_oid, d.base_quarter) as was_active_last_day_of_quarter,
+        )) over (partition by dd.worker_id, d.base_quarter) as was_active_last_day_of_quarter,
         max(coalesce(
             dd.contract_start_date <= d.base_date
             and coalesce(least(dd.completion_date, dd.termination_end_date) > d.base_date, true)
             and d.base_date = d.last_day_of_year,
             false
-        )) over (partition by dd.contract_oid, d.base_year) as was_active_last_day_of_year,
+        )) over (partition by dd.worker_id, d.base_year) as was_active_last_day_of_year,
         dd.contract_start_date <= d.base_month
         and coalesce(least(dd.completion_date, dd.termination_end_date) > d.base_month, true) as was_active_first_day_of_month,
         dd.contract_start_date <= d.base_quarter
@@ -160,44 +160,12 @@ final as (
         (was_active_last_day_of_month and was_active_first_day_of_month) as was_active_whole_month,
         (was_active_last_day_of_quarter and was_active_first_day_of_quarter) as was_active_whole_quarter,
         (was_active_last_day_of_year and was_active_first_day_of_year) as was_active_whole_year,
-        coalesce(lead(dd.job_title) over (partition by dd.contract_oid order by d.base_date desc) != dd.job_title, false)
+        coalesce(lead(dd.job_title) over (partition by dd.worker_id order by d.base_date desc) != dd.job_title, false)
             as was_job_title_changed_this_day,
-        coalesce(lead(dd.job_title) over (partition by dd.contract_oid, d.base_month order by d.base_month desc) != dd.job_title, false)
-            as was_job_title_changed_this_month,
-        coalesce(lead(dd.job_title) over (partition by dd.contract_oid, d.base_quarter order by d.base_quarter desc) != dd.job_title, false)
-            as was_job_title_changed_this_quarter,
-        coalesce(lead(dd.job_title) over (partition by dd.contract_oid, d.base_year order by d.base_year desc) != dd.job_title, false)
-            as was_job_title_changed_this_year,
-        coalesce(lead(mi.manager_preferred_name) over (partition by dd.contract_oid order by d.base_date desc) != mi.manager_preferred_name, false)
+        coalesce(lead(mi.manager_preferred_name) over (partition by dd.worker_id order by d.base_date desc) != mi.manager_preferred_name, false)
             as was_manager_changed_this_day,
-        coalesce(
-            lead(mi.manager_preferred_name) over (partition by dd.contract_oid, d.base_month order by d.base_month desc) != mi.manager_preferred_name,
-            false
-        )
-            as was_manager_changed_this_month,
-        coalesce(
-            lead(mi.manager_preferred_name) over (partition by dd.contract_oid, d.base_quarter order by d.base_quarter desc)
-            != mi.manager_preferred_name,
-            false
-        )
-            as was_manager_changed_this_quarter,
-        coalesce(
-            lead(mi.manager_preferred_name) over (partition by dd.contract_oid, d.base_year order by d.base_year desc) != mi.manager_preferred_name,
-            false
-        )
-            as was_manager_changed_this_year,
-        coalesce(lead(org.department_route) over (partition by dd.contract_oid order by d.base_date desc) != org.department_route, false)
-            as was_department_changed_this_day,
-        coalesce(
-            lead(org.department_route) over (partition by dd.contract_oid, d.base_month order by d.base_month desc) != org.department_route, false
-        )
-            as was_department_changed_this_month,
-        coalesce(
-            lead(org.department_route) over (partition by dd.contract_oid, d.base_quarter order by d.base_quarter desc) != org.department_route, false
-        )
-            as was_department_changed_this_quarter,
-        coalesce(lead(org.department_route) over (partition by dd.contract_oid, d.base_year order by d.base_year desc) != org.department_route, false)
-            as was_department_changed_this_year,
+        coalesce(lead(org.department_route) over (partition by dd.worker_id order by d.base_date desc) != org.department_route, false)
+            as was_department_route_changed_this_day,
         (lower(dd.job_title) like any ('%president%', '%director%', '%head%')) as is_key_hire,
         dd.monthly_compensation_estimated_usd + dd.on_target_bonus_monthly_usd + dd.on_target_commission_monthly_usd as ote_usd,
         case when dd.contract_type_main != 'ic' then cr.worker_flc_multiplier else 1 end as flc_multiplier,
@@ -208,10 +176,9 @@ final as (
             else 0
         end as monthly_benefits_plan_cost_usd,
         (ote_usd * flc_multiplier + monthly_benefits_plan_cost_usd) as worker_cost_usd_estimated,
-        row_number() over (partition by dd.contract_oid order by d.base_date desc) = 1
+        row_number() over (partition by dd.worker_id order by d.base_date desc) = 1
         and (dd.termination_end_date is not null or dd.completion_date is not null) as is_last_row,
         coalesce(dd.et_effective_from > d.base_date, false) as is_amendment_extrapolated
-
 
     from date_base as d
         inner join deelers_data as dd
@@ -281,5 +248,16 @@ final as (
             on lower(org.department) = lower(ddl.department_hr)
 )
 
-select *
+select
+    *,
+    max(was_department_route_changed_this_day) over (partition by worker_id, base_month) as was_department_route_changed_this_month,
+    max(was_department_route_changed_this_day) over (partition by worker_id, base_quarter) as was_department_route_changed_this_quarter,
+    max(was_department_route_changed_this_day) over (partition by worker_id, base_year) as was_department_route_changed_this_year,
+    max(was_job_title_changed_this_day) over (partition by worker_id, base_month) as was_job_title_changed_this_month,
+    max(was_job_title_changed_this_day) over (partition by worker_id, base_quarter) as was_job_title_changed_this_quarter,
+    max(was_job_title_changed_this_day) over (partition by worker_id, base_year) as was_job_title_changed_this_year,
+    max(was_manager_changed_this_day) over (partition by worker_id, base_month) as was_manager_changed_this_month,
+    max(was_manager_changed_this_day) over (partition by worker_id, base_quarter) as was_manager_changed_this_quarter,
+    max(was_manager_changed_this_day) over (partition by worker_id, base_year) as was_manager_changed_this_year
+
 from final

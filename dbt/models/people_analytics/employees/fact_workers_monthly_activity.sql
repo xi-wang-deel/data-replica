@@ -43,18 +43,16 @@ with base as (
             as total_benefits_plan_cost_usd,
         round(sum(case when base_date = base_month and was_active_first_day_of_month then worker_cost_usd_estimated else 0 end), 2)
             as total_worker_cost_usd_estimated,
-        count(distinct case when was_active_first_day_of_month then worker_id end) as total_active_workers,
-        count(distinct case when was_hired_this_month then worker_id end) as total_hired_workers,
-        count(distinct case when was_terminated_this_month then worker_id end) as total_terminated_workers,
-        count(distinct case when was_active_whole_month then worker_id end) as total_whole_month_workers,
-        count(distinct case when was_job_title_changed_this_month then worker_id end) as total_changed_job_titles,
-        count(distinct case when is_key_hire then worker_id end) as total_key_hires
+        count(distinct case when base_date = base_month and was_active_first_day_of_month then worker_id end) as total_active_workers,
+        -- Using was_*_this_day instead of was_*_this_month will prevent the metric being counted twice if a worker changes department within the month
+        count(distinct case when was_hired_this_day then worker_id end) as total_hired_workers,
+        count(distinct case when was_terminated_this_day then worker_id end) as total_terminated_workers,
+        count(distinct case when was_job_title_changed_this_day then worker_id end) as total_changed_job_titles,
+        count(distinct case when base_date = base_month and is_key_hire then worker_id end) as total_key_hires
     from {{ ref('fact_workers_daily_activity') }}
-
     group by all
 
-)
-,
+),
 
 final as (
     select
@@ -64,7 +62,6 @@ final as (
             as unique_key,
         *
     from base
-
 )
 
 select *
