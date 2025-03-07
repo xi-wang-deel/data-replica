@@ -1,7 +1,7 @@
 --base_zendesk_ops_slack_alerts_log.sql
 
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'ops',
     tags = ['zendesk_support']
 ) }}
@@ -12,10 +12,10 @@ with sent_results as (
         r.unique_key,
         r.run_id,
         r.dag_name,
-        f.value['SLACK_MESSAGE'] as slack_message,
-        f.value['TICKET_ID'] as zendesk_ticket_id,
-        f.value['OPS_ALERT_TYPE'] as ops_alert_type,
-        f.value['OPS_PLATFORM'] as ops_platform,
+        f.value['SLACK_MESSAGE']::varchar as slack_message,
+        f.value['TICKET_ID']::int as zendesk_ticket_id,
+        f.value['OPS_ALERT_TYPE']::varchar as ops_alert_type,
+        f.value['OPS_PLATFORM']::varchar as ops_platform,
         r.created_at
     from {{ ref('stg_deel_airflow__slack_alert_results') }} as r,
         lateral flatten(input => r.query_results) as f

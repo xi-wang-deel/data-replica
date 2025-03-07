@@ -449,6 +449,7 @@
   channel: C082FCE9NMB
   message: None
   model: alert_zendesk_cx_core_reachout
+  dbt_command: "dbt --use-experimental-parser build -s +base_zendesk_ops_slack_alerts_log.sql"
 
 - name: ddd_skysystems_ic_work_w_time_tracked
   owner: data_platform
@@ -508,6 +509,7 @@
   channel: C0858LUFPDK
   message: None
   model: alert_zendesk_abusive_worker_alert
+  dbt_command: "dbt --use-experimental-parser build -s +base_zendesk_ops_slack_alerts_log.sql"
 
 - name: payroll_it_cycles_rejected
   owner: payroll
@@ -536,14 +538,6 @@
     :bell: Here are today’s FR payroll cycle rejections:
   model: alert_payroll_fr_cycles_rejected
 
-- name: zendesk_client_dsat_payroll
-  owner: ops
-  type: query_output_to_message
-  schedule_interval: '0 * * * *'
-  channel: C087YT9SSEN
-  message: None
-  model: alert_zendesk_client_dsat_payroll
-
 - name: zendesk_client_dsat
   owner: ops
   type: query_output_to_message
@@ -551,6 +545,16 @@
   channel: C08747KP6CU
   message: None
   model: alert_zendesk_client_dsat
+  dbt_command: "dbt --use-experimental-parser build -s +base_zendesk_ops_slack_alerts_log.sql"
+
+- name: zendesk_client_dsat_payroll
+  owner: ops
+  type: query_output_to_message
+  schedule_interval: '0 * * * *'
+  channel: C087YT9SSEN
+  message: None
+  model: alert_zendesk_client_dsat_payroll
+  dbt_command: "dbt --use-experimental-parser build -s +base_zendesk_ops_slack_alerts_log.sql"
 
 - name: deel_hr_time_off_approval_issue
   owner: ops
@@ -567,6 +571,7 @@
   channel: C0883SSVCNR
   message: None
   model: alert_zendesk_customer_follow_up_message
+  dbt_command: "dbt --use-experimental-parser build -s +base_zendesk_ops_slack_alerts_log.sql"
 
 - name: zendesk_customer_follow_up_message_payroll
   owner: ops
@@ -575,6 +580,7 @@
   channel: C0883SSVCNR
   message: None
   model: alert_zendesk_customer_follow_up_message_payroll
+  dbt_command: "dbt --use-experimental-parser build -s +base_zendesk_ops_slack_alerts_log.sql"
 
 - name: payments_alviere_payment_statements_limit
   owner: payments
