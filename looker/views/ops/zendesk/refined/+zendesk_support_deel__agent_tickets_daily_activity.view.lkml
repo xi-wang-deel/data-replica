@@ -425,7 +425,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
   measure: sum_escalations {
     label: "Total # Escalations"
     group_label: "ZD Escalations"
-    type: number
+    type: sum
     sql: ${escalations_by_agent} ;;
     description: "Number of escalations made from Zendesk tickets to Jira or Zendesk"
   }
