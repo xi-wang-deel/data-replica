@@ -12,6 +12,7 @@ view: fact_admin_payment_transaction_info {
 
   dimension: payments_transaction_id {
     type: number
+    primary_key: yes
     sql: ${TABLE}."PAYMENTS_TRANSACTION_ID" ;;
   }
 
