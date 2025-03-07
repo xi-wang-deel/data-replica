@@ -1,4 +1,4 @@
-view: dim_vendors {
+view: fact_talent_partners {
   sql_table_name:
    -- if dev -- dev_analytics.extras.fact_talent_partners
    -- if prod -- analytics.extras.fact_talent_partners
@@ -11,9 +11,9 @@ view: dim_vendors {
 #{
 
 ## Owner:'JONNY_DRODGE' ;;
-## Created date:08/23/24;;
-## Updated date:11/01/24;;
-## Description:'This view contains vendor data for the VMS product';;
+## Created date:2024-08-23;;
+## Updated date:2025-03-05;;
+## Description:'This view contains Vendor / Deel Talent Partner data for the Deel Talent / VMS product';;
 
 #}
 
@@ -38,18 +38,18 @@ view: dim_vendors {
     description: "System public id"
   }
 
-  dimension: vendor_owner_organization_id {
+  dimension: talent_partner_organization_id {
     group_label: "IDs"
     type: number
     sql: ${TABLE}.talent_partner_organization_id ;;
-    description: "If an organization became a vendor - we create record in vendor table with reference to organization by organization_id. This is vendor record owner."
+    description: "If an organization became a vendor - we create record in vendor table with reference to the organization by organization_id. This is vendor record owner."
   }
 
-  dimension: partner_organization_id {
+  dimension: organization_id {
     group_label: "IDs"
     type: number
     sql: ${TABLE}.organization_id ;;
-    description: "Id of organization with whom this vendor working with"
+    description: "Id of organization with whom this talent partner working with"
   }
 
   dimension: vendor_name {

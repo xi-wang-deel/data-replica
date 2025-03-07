@@ -4,11 +4,13 @@ connection: "snowflake_analytics"
 
 include: "/looker/views/contracts/extra/base/dim_candidates.view.lkml"
 include: "/looker/views/contracts/extra/base/dim_requisitions.view.lkml"
-include: "/looker/views/contracts/extra/base/dim_vendors.view.lkml"
+include: "/looker/views/contracts/extra/base/fact_talent_partners.view.lkml"
+include: "/looker/views/contracts/extra/base/dim_vendor_requisitions.view.lkml"
 include: "/looker/views/contracts/extra/base/ic_health_insurance.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 include: "/looker/views/core/base/dim_contracts.view.lkml"
+include: "/looker/views/core/base/dim_organization.view.lkml"
 include: "/looker/views/core/refined/+dim_contracts.view.lkml"
 include: "/looker/views/core/utilities/base/dim_country.view.lkml"
 
@@ -26,16 +28,61 @@ access_grant: can_access_pii_data {
 #---EXPLORES---#
 ################
 
-explore: dim_candidates {
-  view_label: "» Candidates"
-}
-
 explore: dim_requisitions {
-  view_label: "» Requisitions"
-}
+  label: "Deel Talent"
+  from: dim_requisitions
+  view_label: "Requisitions"
 
-explore: dim_vendors {
-  view_label: "» Vendors"
+  join: dim_vendor_requisitions {
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_requisitions.requisition_id} = ${dim_vendor_requisitions.requisition_id} ;;
+    view_label: "Vendor Requisitions"
+  }
+
+  join: fact_talent_partners {
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_vendor_requisitions.vendor_id} = ${fact_talent_partners.vendor_id} ;;
+    view_label: "Talent Partners"
+  }
+
+  join: dim_candidates {
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_vendor_requisitions.vendor_requisition_id} = ${dim_candidates.vendor_requisition_id} ;;
+    view_label: "Candidates"
+  }
+
+  join: organization {
+    view_label: "Organizations"
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_requisitions.organization_id} = ${organization.id} ;;
+    fields: [organization.company_name]
+  }
+
+  join: contracts {
+    view_label: "Contracts"
+    from: dim_contracts
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_candidates.contract_id} = ${contracts.contract_id} ;;
+    fields: [
+        contracts.activated_at_date,
+        contracts.activated_at_month,
+        contracts.contract_oid,
+        contracts.contract_type_group,
+        contracts.contract_type_main,
+        contracts.contract_type,
+        contracts.created_at_date,
+        contracts.created_at_month,
+        contracts.is_shielded,
+        contracts.start_date,
+        contracts.status
+      ]
+  }
 }
 
 explore: ic_health_insurance {
