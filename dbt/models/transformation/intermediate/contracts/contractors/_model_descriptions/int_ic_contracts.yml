@@ -1216,6 +1216,10 @@ models:
         description: |
           {{ doc("deel_public_shield_agreements__is_deel_assign") }}
 
+      - name: fee_revenue_last_complete_month
+        description: |
+          {{ doc("int_ic_contracts__fee_revenue_last_complete_month") }}
+
 
 
 

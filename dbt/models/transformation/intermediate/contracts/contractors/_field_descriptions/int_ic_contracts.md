@@ -99,3 +99,7 @@ True if the contract had an approved contract creation approval policy.
 {% docs int_ic_contracts__work_statement_payment_policy_id %}
 Reference to work_statement_payment_policies table. Shows whether there is an invoicing policy set related to this contract.
 {% enddocs %}
+
+{% docs int_ic_contracts__fee_revenue_last_complete_month %}
+Fee Revenue generated for the last complete month for COR and IC contracts. Revenue streams, Deel Shield Monthly fee (5), Contractor monthly fee (28) and Contractor Monthly Variable Fee (29) are considered.
+{% enddocs %}

@@ -7,7 +7,6 @@
     tags = ['hourly']
   ) 
 }}
--- daily tag for now 
 
 with active_work_statements as (
     select
@@ -93,6 +92,17 @@ invoicing_policies as (
             on wsp.work_statement_payment_policy_id = ws.work_statement_payment_policy_id
 ),
 
+last_month_revenue as (
+    select
+        contract_id,
+        sum(revenue_in_usd) as fee_revenue_last_complete_month
+    from {{ ref('fact_revenues_base') }}
+    where
+        revenue_date between date_trunc('month', dateadd(month, -1, current_date)) and last_day(dateadd(month, -1, current_date))
+        and revenue_stream_id in (5, 28, 29) -- Deel Shield Monthly fee, Contractor monthly fee and Contractor Monthly Variable Fee
+    group by all
+),
+
 base_contracts as (
     select
         -- Fields taken directly from int_contracts
@@ -155,8 +165,10 @@ base_contracts as (
         shield_taxes.prt_value as shield_au_prt_value,
         shield_taxes.super_value as shield_au_super_value,
         shield_taxes.is_prt_applicable as is_shield_au_prt_applicable,
-        shield_taxes.is_super_applicable as is_shield_au_super_applicable
+        shield_taxes.is_super_applicable as is_shield_au_super_applicable,
 
+        -- Revenue
+        round(coalesce(lmr.fee_revenue_last_complete_month, 0), 0) as fee_revenue_last_complete_month
 
     from
         {{ ref('int_contracts') }} as c
@@ -222,7 +234,8 @@ base_contracts as (
             on c.contract_oid = ccap.contract_oid
         left join invoicing_policies as ip
             on c.contract_id = ip.contract_id
-
+        left join last_month_revenue as lmr
+            on c.contract_id = lmr.contract_id
     where c.contract_type_main = 'ic'
 ),
 
