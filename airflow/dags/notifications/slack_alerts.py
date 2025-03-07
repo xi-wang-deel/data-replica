@@ -1,3 +1,5 @@
+import time
+
 from airflow.decorators import dag, task
 from airflow.operators.python_operator import BranchPythonOperator
 from airflow.utils.dag_parsing_context import get_parsing_context
@@ -255,6 +257,11 @@ for alert in alert_configs:
                         slack.send_file(
                             file_path=file_name, message=message, channel=channel
                         )
+
+                        log.info(
+                            "The message was sent successfully. Waiting 5 seconds before sending to the next user."
+                        )
+                        time.sleep(5)
             else:
                 raise ValueError("Slack alert type unknown")
 
