@@ -246,7 +246,7 @@ view: rpt_eor_reconciliation {
     type: yesno
     group_label: "Flags"
     sql: ${TABLE}.is_entity_validated ;;
-    description: "Boolean field to identify the entity IDs validated in the EOR reconciliation project with finance team"
+    description: "Boolean field to identify the entity IDs validated in the EOR reconciliation project with accounting ops team"
   }
 
   dimension: payroll_legal_entity_country_code {
@@ -254,6 +254,62 @@ view: rpt_eor_reconciliation {
     group_label: "Payroll and Entity Information"
     sql: ${TABLE}.payroll_legal_entity_country_code ;;
     description: "Country, in alpha 2 format, of the entity running the payroll"
+  }
+
+  dimension: contract_fx_rate {
+    type: string
+    group_label: "FX fields"
+    sql: ${TABLE}.contract_fx_rate ;;
+    description: "The FX rate used for currency conversion for contracts with it enabled"
+  }
+
+  dimension: contract_fx_conversion_date {
+    type: string
+    group_label: "FX fields"
+    sql: ${TABLE}.contract_fx_conversion_date ;;
+    description: "The date of FX rate used for currency conversion for contracts with it enabled"
+  }
+
+  dimension: contract_fx_destination_currency {
+    type: string
+    group_label: "FX fields"
+    sql: ${TABLE}.contract_fx_destination_currency ;;
+    description: "The destination currency of the FX conversion"
+  }
+
+  dimension: contract_fx_source_currency {
+    type: string
+    group_label: "FX fields"
+    sql: ${TABLE}.contract_fx_source_currency ;;
+    description: "The source currency of the FX conversion"
+  }
+
+  dimension: g2n_amount_contract_currency {
+    type: string
+    group_label: "FX fields"
+    sql: ${TABLE}.g2n_amount_contract_currency ;;
+    description: "The payroll amount that employer should be invoiced for payroll component described in the invoices"
+  }
+
+  dimension: g2n_funding_amount_contract_currency {
+    type: string
+    group_label: "FX fields"
+    sql: ${TABLE}.g2n_funding_amount_contract_currency ;;
+    description: "The G2N funding amount in contract currency"
+  }
+
+  dimension: client_legal_entity_id {
+    type: string
+    group_label: "Payroll and Entity Information"
+    sql: ${TABLE}.client_legal_entity_id ;;
+    description: "The entity id of the EOR client"
+  }
+
+  dimension: client_entity_name {
+    type: string
+    group_label: "Payroll and Entity Information"
+    sql: ${TABLE}.client_entity_name ;;
+    description: "The name of entity of the EOR client"
   }
 
 #}
@@ -283,7 +339,7 @@ view: rpt_eor_reconciliation {
     group_label: "Amounts"
     value_format_name: decimal_2
     sql: ${g2n_amount} ;;
-    description: "Sum of g2n component amount"
+    description: "The payroll amount that employer should be invoiced for payroll component described in the invoices for contracts without FX conversion.For contracts with FX conversion, the G2N amount should be converted to the contract currency"
   }
 
   measure: sum_g2n_funding_amounts {
@@ -299,7 +355,7 @@ view: rpt_eor_reconciliation {
     group_label: "Difference Metrics"
     value_format_name: decimal_2
     sql: ${diff_invoice_g2n} ;;
-    description: "Sum of difference between invoice and g2n, in local currency"
+    description: "Difference between the invoice component and g2n component, using the contract currency to compare"
   }
 
   measure: sum_diff_funding {
@@ -307,7 +363,7 @@ view: rpt_eor_reconciliation {
     group_label: "Difference Metrics"
     value_format_name: decimal_2
     sql: ${diff_invoice_g2n_funding} ;;
-    description: "Sum of difference between invoice and g2n funding amount, in local currency"
+    description: "Difference between the invoice component and g2n funding amount, using the contract currency to compare"
   }
 
   measure: sum_diff_usd {
