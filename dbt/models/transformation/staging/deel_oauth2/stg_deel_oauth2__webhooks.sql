@@ -4,7 +4,6 @@
   config(
     materialized = 'view',
     schema = 'deel_oauth2',
-    tags = ['daily']
   )
 }}
 

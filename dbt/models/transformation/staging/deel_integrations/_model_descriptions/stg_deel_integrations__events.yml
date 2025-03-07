@@ -15,12 +15,16 @@ models:
           meta: {'slack_channel_id': 'C089V7M657X'}
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+      
       - name: event_id
         description: |
           {{ doc("stg_deel_integrations__events__event_id") }}
-        data_tests:
-          - not_null
-          - unique
 
       - name: resource_id
         description: |

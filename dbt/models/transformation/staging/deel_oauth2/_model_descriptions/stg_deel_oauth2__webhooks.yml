@@ -5,9 +5,7 @@ models:
     config:
       group: connectivity
     description: |
-      This model returns webhook subscriptions.
-      Webhooks are messages sent to a specific URL, allowing clients to get notified when there's a data update in Deel.
-      For more info [here](https://developer.deel.com/docs/webhooks).
+      This model returns webhook subscriptions until 2025-03-02. Data now resides in stg_deel_integrations__oauth2_webhooks after source migration.
 
     columns:
       - name: webhook_id
@@ -16,7 +14,7 @@ models:
         data_tests:
           - not_null
           - unique:
-              where: "valid_to is null"
+              where: "is_current_version = true"
 
       - name: organization_id
         description: |

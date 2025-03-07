@@ -1,8 +1,7 @@
 {% snapshot deel_oauth2__webhooks_snapshot %}
-
+-- Snapshot retained for reference; source table no longer updates, exclude from runs
 {{
   config(
-    tags = ['daily'],
     target_schema = 'deel_oauth2',
     strategy = 'timestamp',
     unique_key = 'id',

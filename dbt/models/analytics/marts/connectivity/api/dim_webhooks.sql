@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'connectivity',
-    tags = ['bi_daily']
+    tags = ['daily']
 ) }}
 
 with final as (
@@ -28,7 +28,7 @@ with final as (
         created_at,
         updated_at
 
-    from {{ ref('stg_deel_oauth2__webhooks') }}
+    from {{ ref('int_webhooks_unioned') }}
 
     where is_current_version = true
 

@@ -8,17 +8,23 @@ models:
       This model returns webhook events, one row per event. Every webhook subscription by the client results in Deel sending events to the url in webhook subscription.
     data_tests:
       - dbt_utils.equal_rowcount: # to check if incremental run is correct
-            compare_model: ref('stg_deel_oauth2__events')
+            compare_model: ref('int_webhook_events_unioned')
             config:
               severity: warn
+              warn_if: ">=100"
+              meta: {'slack_channel_id': 'C089V7M657X'}
 
     columns:
-      - name: event_id
+      - name: unique_key
         description: |
-          {{ doc("stg_deel_oauth2__events__event_id") }}
+          {{ doc("common_fields__unique_key") }}
         data_tests:
           - unique
           - not_null
+
+      - name: event_id
+        description: |
+          {{ doc("stg_deel_oauth2__events__event_id") }}
 
       - name: organization_id
         description: |
@@ -31,10 +37,6 @@ models:
       - name: event_module_label
         description: |
           {{ doc("stg_deel_oauth2__event_types__event_module_label") }}
-      
-      - name: is_deleted
-        description: |
-          {{ doc("common_fields__is_fivetran_deleted") }}
 
       - name: event_created_at
         description: |

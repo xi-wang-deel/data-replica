@@ -13,3 +13,6 @@ sources:
       - name: integrations_base
         identifier: analytics
       - name: integration_transactions
+      - name: raw_events
+      - name: event_types
+      - name: webhooks

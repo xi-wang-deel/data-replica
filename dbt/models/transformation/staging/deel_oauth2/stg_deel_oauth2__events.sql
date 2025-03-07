@@ -4,7 +4,6 @@
   config(
     materialized = 'view',
     schema = 'deel_oauth2',
-    tags = ['bi_daily']
   )
 }}
 
@@ -12,6 +11,7 @@ with final as (
 
     select
         -- IDs
+        {{ dbt_utils.generate_surrogate_key(['id', 'event_type_id', 'organization_id']) }} as unique_key,
         id::varchar as event_id,
         event_type_id::varchar as event_type_id,
         organization_id::varchar as organization_id,

@@ -5,24 +5,19 @@ models:
     config:
       group: connectivity
     description: |
-      This model returns webhook events.
-      Webhooks are messages sent to a specific URL, allowing clients to get notified when there's a data update in Deel.
-      For more info [here](https://developer.deel.com/docs/webhooks).
-    data_tests:
-      - dbt_expectations.expect_table_row_count_to_be_between:
-          min_value: 4000
-          max_value: 85000
-          row_condition: "event_created_at::date = current_date - interval '1 day'"
-          severity: warn
-          meta: {'slack_channel_id': 'C089V7M657X'}
+      This model returns webhook events until 2025-03-02. Data now resides in stg_deel_integrations__oauth2_events after source migration.
 
     columns:
-      - name: event_id
+      - name: unique_key
         description: |
-          {{ doc("stg_deel_oauth2__events__event_id") }}
+          {{ doc("common_fields__unique_key") }}
         data_tests:
           - unique
           - not_null
+      
+      - name: event_id
+        description: |
+          {{ doc("stg_deel_oauth2__events__event_id") }}
 
       - name: event_type_id
         description: |

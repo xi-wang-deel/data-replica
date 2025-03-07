@@ -21,7 +21,7 @@ with all_months as (
 enabled_webhooks_monthly as (
 
     select *
-    from {{ ref('stg_deel_oauth2__webhooks') }}
+    from {{ ref('int_webhooks_unioned') }}
     where webhook_status = 'enabled'
 
 ),
