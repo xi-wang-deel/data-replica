@@ -150,7 +150,6 @@ explore: dim_contracts {
     -organization.account_csm_segment,
     -organization.account_id,
     -organization.account_name,
-    -organization.company_name,
     -organization.company_segment,
     -organization.csm_email,
     -organization.industry,

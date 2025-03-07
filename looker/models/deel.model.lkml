@@ -1639,6 +1639,19 @@ explore: organization {
     sql_on: ${organization.id} = ${dim_organization_profiles.organization_id} ;;
   }
 
+  join: organization_profile_information {
+    from: dim_profile
+    view_label: "Dim Organization Profiles"
+    type: left_outer
+    relationship: many_to_one
+    fields: [
+      organization_profile_information.citizen_country,
+      organization_profile_information.tax_residence_country,
+      organization_profile_information.users_id
+    ]
+    sql_on: ${dim_organization_profiles.profile_id} = ${organization_profile_information.profile_id} ;;
+  }
+
   join: dim_team_profiles {
     from: dim_team_profiles
     type: left_outer
