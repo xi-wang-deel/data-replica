@@ -19,8 +19,16 @@ opportunities as (
     select * from {{ ref('stg_salesforce_deel__opportunities') }}
 ),
 
+users as (
+    select * from {{ ref('stg_salesforce_deel__users') }}
+),
+
 accounts_daily as (
     select * from {{ ref('int_salesforce_accounts_daily') }}
+),
+
+account_activities as (
+    select * from {{ ref('int_salesforce_activities') }}
 ),
 
 demandbase_abm_account as (
@@ -44,6 +52,24 @@ account_opportunities as (
         min(case when opportunity_type = 'New Business' then opportunity_created_at end) as first_new_biz_opp_created_at
     from
         opportunities
+    group by 1
+),
+
+last_activity_by_role as (
+    select
+        a.account_id,
+        max(a.activity_date) as last_activity_date,
+        max(case when u.sales_role = 'GWC SDR' then a.activity_date end) as last_activity_date_gwc_sdr,
+        max(case when u.sales_role = 'AE' then a.activity_date end) as last_activity_date_ae,
+        max(case when u.sales_role = 'GWC' then a.activity_date end) as last_activity_date_gwc,
+        max(case when u.sales_role = 'SDR' then a.activity_date end) as last_activity_date_sdr
+    from account_activities as a
+        left join users as u
+            on a.activity_owner_id = u.user_id
+    where
+        a.is_past = true -- task completed in the past
+        and a.activity_type is not null -- reviewed and seemed irrelevant
+        and a.activity_type != 'Other' -- mostly outreach task reminders
     group by 1
 ),
 
@@ -118,6 +144,12 @@ final as (
         accounts.bda_account_status_date,
         accounts.crunchbase_latest_round_date,
         account_opportunities.first_new_biz_opp_created_at,
+        last_activity_by_role.last_activity_date,
+        last_activity_by_role.last_activity_date_gwc_sdr,
+        last_activity_by_role.last_activity_date_ae,
+        last_activity_by_role.last_activity_date_gwc,
+        last_activity_by_role.last_activity_date_sdr,
+
         -- Demandbase Account Data
         accounts.demandbase_journey_stage_status,
         accounts.demandbase_pipeline_prediction_score,
@@ -134,6 +166,8 @@ final as (
             on accounts.account_id = account_opportunities.account_id
         left join demandbase_abm_account
             on accounts.account_id = demandbase_abm_account.account_id
+        left join last_activity_by_role
+            on accounts.account_id = last_activity_by_role.account_id
 )
 
 select * from final
