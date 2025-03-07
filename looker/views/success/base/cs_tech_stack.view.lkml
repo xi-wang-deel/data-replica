@@ -159,6 +159,12 @@ view: cs_tech_stack {
     description: "Defines if organization has completed the onboarding process by the reporting date."
   }
 
+  dimension: is_escalations_only {
+    type: yesno
+    sql: ${TABLE}.is_escalations_only ;;
+    description: "Defines if the organization's CSM journey is 'Escalations Only'."
+  }
+
   dimension: is_included_in_portfolio {
     group_label: "Tech Stack Flags"
     type: yesno

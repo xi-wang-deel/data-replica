@@ -281,6 +281,12 @@ view: cs_engagement {
     description: "Defines if organization has a Slack channel in the reporting date."
   }
 
+  dimension: is_escalations_only {
+    type: yesno
+    sql: ${TABLE}.is_escalations_only ;;
+    description: "Defines if the organization's CSM journey is 'Escalations Only'."
+  }
+
   dimension: is_csm_scaled_pooled {
     type: yesno
     sql: ${TABLE}.is_csm_scaled_pooled ;;
@@ -337,6 +343,13 @@ view: cs_engagement {
     hidden: yes
     sql: ${TABLE}.was_included_in_portfolio_end_last_quarter ;;
     description: "Boolean that flags whether or not the organization should have been included in portfolio reports at the end of the previous quarter (organization must have been active in the reporting month and not having belonged to the 'Pooled Scale' segment)."
+  }
+
+  dimension: is_included_in_report {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_included_in_report ;;
+    description: "Boolean that flags whether or not the organization should be included in any reports (is_included_in_portfolio or (was_included_in_portfolio_end_last_quarter AND was_csm_scaled_pooled_end_last_quarter))."
   }
 
   dimension: reporting_date {

@@ -103,6 +103,30 @@ view: +rpt_cs_onboarding_readiness {
     value_format_name: decimal_0
   }
 
+  measure: count_cor_contracts_created_total {
+    label: "Count COR Contracts Created"
+    description: "Count of shielded IC contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
+    sql: ${count_cor_contracts_created} ;;
+    type: sum
+    value_format_name: decimal_0
+  }
+
+  measure: count_eor_contracts_created_total {
+    label: "Count EOR Contracts Created"
+    description: "Count of EOR contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
+    sql: ${count_eor_contracts_created} ;;
+    type: sum
+    value_format_name: decimal_0
+  }
+
+  measure: count_ic_contracts_created_total {
+    label: "Count IC Contracts Created"
+    description: "Count of non-shielded IC contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
+    sql: ${count_ic_contracts_created} ;;
+    type: sum
+    value_format_name: decimal_0
+  }
+
 #}
 
 }

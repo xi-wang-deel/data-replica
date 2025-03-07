@@ -188,6 +188,25 @@ view: rpt_cs_onboarding_readiness {
     description: "The date that the success plan started."
   }
 
+  dimension_group: employee_onboarding_step_completion {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.employee_onboarding_step_completion_date ;;
+    description: "Date when the client onboarded their employee(s):
+    * COR / Shield: Earliest Start Date of the organization's first shielded IC contract, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan.
+    * EOR: Earliest Start Date of the organization's first EOR contract, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan.
+    * GP: Date when the client added employees.
+    * IC: Earliest Start Date of the organization's first non-shielded IC contract, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan.
+    * PEO: Date when the client added employees.
+    * USP: Date when the client added employees."
+  }
+
   dimension_group: client_ready {
     type: time
     timeframes: [
@@ -203,7 +222,7 @@ view: rpt_cs_onboarding_readiness {
     * EOR: Earliest Creation Date of the organization's first EOR contract, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan.
     * GP: Date when the organization uploaded the documents required for onboarding.
     * IC: Earliest Creation Date of the organization's first non-shielded IC contract, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan.
-    * PEO: Date when an OBM was assigned to the Onboarding Project
+    * PEO: Date when an OBM was assigned to the Onboarding Project.
     * USP: Date when the organization uploaded the documents required for onboarding."
   }
 
@@ -433,6 +452,26 @@ view: rpt_cs_onboarding_readiness {
     ;;
   }
 
+  dimension: count_cor_contracts_created {
+    group_label: "Metrics"
+    type: string
+    sql: ${TABLE}.count_cor_contracts_created ;;
+    description: "Count of shielded IC contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
+  }
+
+  dimension: count_eor_contracts_created {
+    group_label: "Metrics"
+    type: string
+    sql: ${TABLE}.count_eor_contracts_created ;;
+    description: "Count of EOR contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
+  }
+
+  dimension: count_ic_contracts_created {
+    group_label: "Metrics"
+    type: string
+    sql: ${TABLE}.count_ic_contracts_created ;;
+    description: "Count of non-shielded IC contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
+  }
 #}
 
 }
