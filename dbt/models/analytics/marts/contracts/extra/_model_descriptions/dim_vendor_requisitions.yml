@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: dim_vendor_requisitions
+    config:
+      group: contractors
+    description: |
+
+      DEV Owner: Rostislav Azarenok, Back-end Engineer | Extra-2
+
+      Final model for the deel_vsm.vendor_requisitions source. Store connections between requisitions, candidates and vendors.
+
+    columns:
+      - name: vendor_requisition_id
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisitions__vendor_requisition_id") }}
+
+      - name: created_by_id
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisitions__created_by_id") }}
+
+      - name: organization_vendor_id
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisitions__organization_vendor_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisitions__public_id") }}
+
+      - name: requisition_id
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisitions__requisition_id") }}
+
+      - name: updated_by_id
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisitions__updated_by_id") }}
+
+      - name: vendor_id
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisitions__vendor_id") }}
+
+      - name: fee_description
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisitions__fee_description") }}
+
+      - name: fee_title
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisitions__fee_title") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisitions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisitions__updated_at") }}
