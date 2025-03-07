@@ -873,6 +873,12 @@ view: dim_deel_employees_hris_cleaned {
     description: "The generation that the worker belongs depending on their year of birth"
   }
 
+  dimension: is_accredited_investor {
+    type: yesno
+    sql: ${TABLE}.is_accredited_investor ;;
+    description: ""
+  }
+
 #}
 
 }
