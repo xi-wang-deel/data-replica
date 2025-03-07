@@ -687,6 +687,7 @@ final as (
         -- Booleans --
         is_active_in_month,
         is_onboarding_complete,
+        is_escalations_only,
         is_month_last_day_or_yesterday,
         is_included_in_portfolio,
         is_hris_provider_known,

@@ -44,13 +44,23 @@ Onboarding Project ID for the Success Plan.
 This field indicates which data points are missing in order for the record to be considered 'complete' (related to the is_data_available flag).
 {% enddocs %}
 
+{% docs rpt_cs_onboarding_readiness__employee_onboarding_step_completion_date %}
+Date when the client onboarded their employee(s):
+* COR / Shield: Earliest Start Date of the organization's first shielded IC contract, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan.
+* EOR: Earliest Start Date of the organization's first EOR contract, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan.
+* GP: Date when the client added employees.
+* IC: Earliest Start Date of the organization's first non-shielded IC contract, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan.
+* PEO: Date when the client added employees.
+* USP: Date when the client added employees.
+{% enddocs %}
+
 {% docs rpt_cs_onboarding_readiness__client_ready_date %}
 Date from which the client is considered ready to be onboarded:
 * COR / Shield: Earliest Creation Date of the organization's first shielded IC contract, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan.
 * EOR: Earliest Creation Date of the organization's first EOR contract, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan.
 * GP: Date when the organization uploaded the documents required for onboarding.
 * IC: Earliest Creation Date of the organization's first non-shielded IC contract, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan.
-* PEO: Date when an OBM was assigned to the Onboarding Project
+* PEO: Date when an OBM was assigned to the Onboarding Project.
 * USP: Date when the organization uploaded the documents required for onboarding.
 {% enddocs %}
 

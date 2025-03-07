@@ -12,6 +12,7 @@ with
 contracts as (
     select distinct
         organization_id,
+        contract_id,
         lower(contract_type_main) as contract_type,
         is_shielded,
         created_at::date as contract_creation_date,
@@ -83,31 +84,45 @@ cso_enriched as (
         cso.due_date as success_plan_due_date,
         cso.actual_go_live_date_corrected,
         dsaoe.gp_upload_documents_step_at::date as gp_upload_documents_step_date,
+        dsaoe.gp_add_people_step_at::date as gp_add_people_step_date,
+        dsaoe.peo_add_people_step_at::date as peo_add_people_step_date,
         --dsaoe.usp_upload_documents_step_at::date as usp_upload_documents_step_date,
         min(c1.contract_creation_date) as min_cor_contract_creation_date,
         min(
             case
-                when date_trunc(month, c1.contract_creation_date) = date_trunc(month, cso.sales_expected_go_live_date) then c1.contract_creation_date
+                when date_trunc(month, c1.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date) then c1.contract_creation_date
             end
         ) as min_cor_contract_creation_date_within_first_cycle,
+        min(c1.contract_start_date) as min_cor_contract_start_date,
+        count(distinct 
+            case 
+                when date_trunc(month, c1.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date) then c1.contract_id
+            end
+        ) as count_cor_contracts_created,
         min(c2.contract_creation_date) as min_eor_contract_creation_date,
         min(
             case
-                when date_trunc(month, c2.contract_creation_date) = date_trunc(month, cso.sales_expected_go_live_date) then c2.contract_creation_date
+                when date_trunc(month, c2.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date) then c2.contract_creation_date
             end
         ) as min_eor_contract_creation_date_within_first_cycle,
+        min(c2.contract_start_date) as min_eor_contract_start_date,
+        count(distinct 
+            case 
+                when date_trunc(month, c2.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date) then c1.contract_id
+            end
+        ) as count_eor_contracts_created,
         min(c3.contract_creation_date) as min_ic_contract_creation_date,
         min(
             case
-                when date_trunc(month, c3.contract_creation_date) = date_trunc(month, cso.sales_expected_go_live_date) then c3.contract_creation_date
+                when date_trunc(month, c3.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date) then c3.contract_creation_date
             end
         ) as min_ic_contract_creation_date_within_first_cycle,
-        min(c4.contract_creation_date) as min_core_contract_creation_date,
-        min(
-            case
-                when date_trunc(month, c4.contract_creation_date) = date_trunc(month, cso.sales_expected_go_live_date) then c4.contract_creation_date
+        min(c3.contract_start_date) as min_ic_contract_start_date,
+        count(distinct 
+            case 
+                when date_trunc(month, c3.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date) then c3.contract_id
             end
-        ) as min_core_contract_creation_date_within_first_cycle
+        ) as count_ic_contracts_created,
 
     from
         {{ ref('cs_onboarding') }} as cso
@@ -139,11 +154,6 @@ cso_enriched as (
                 and c3.contract_type = 'ic'
                 and not c3.is_shielded
                 and date_trunc(month, c3.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
-        left join contracts as c4
-            on
-                cso.organization_id = c4.organization_id
-                and c4.contract_type in ('eor', 'ic')
-                and date_trunc(month, c4.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
 
     where
         -- List of products to be included in the report
@@ -157,7 +167,98 @@ cso_enriched as (
         all
 ),
 
-csoe_enhanced as (
+aux as (
+    select 
+        success_plan_id,
+        count(distinct opportunity_line_item_id) as count_opportunity_line_items_sp_level
+
+    from 
+        cso_enriched
+
+    group by
+        1
+),
+
+-- Change granularity to success_plan_id level - in the future, this change should happen upstream
+csoe_transformed as (
+    -- Non-Core SPs only have 1 product per success_plan_id - no adjustments required
+    select csoe.*
+    from cso_enriched as csoe
+    where csoe.success_plan_type <> 'core'
+
+    union all
+
+    -- Core SPs only have 3 product per success_plan_id
+
+    -- If there is a match for an opportunity line item, we take that product
+    select csoe.*
+    from 
+        cso_enriched as csoe
+        inner join aux on csoe.success_plan_id = aux.success_plan_id
+    where 
+        csoe.success_plan_type = 'core'
+        and aux.count_opportunity_line_items_sp_level = 1
+        and csoe.opportunity_line_item_id is not null
+
+    union all
+
+    -- If there is no match for an opportunity line item, we manually add a 'core' product
+    select distinct
+        min(csoe.unique_key) as unique_key,
+        min(csoe.organization_id) as organization_id,
+        min(csoe.ao_segment) as ao_segment,
+        csoe.success_plan_id,
+        min(csoe.entity_id) as entity_id,
+        'core' as success_plan_product,
+        min(csoe.success_plan_type) as success_plan_type,
+        min(csoe.is_specialized_gp) as is_specialized_gp,
+        min(csoe.success_plan_status) as success_plan_status,
+        min(csoe.cor_opportunity_line_item_id) as cor_opportunity_line_item_id,
+        min(csoe.eor_opportunity_line_item_id) as eor_opportunity_line_item_id,
+        min(csoe.gp_opportunity_line_item_id) as gp_opportunity_line_item_id,
+        min(csoe.ic_opportunity_line_item_id) as ic_opportunity_line_item_id,
+        min(csoe.peo_opportunity_line_item_id) as peo_opportunity_line_item_id,
+        min(csoe.usp_opportunity_line_item_id) as usp_opportunity_line_item_id,
+        min(csoe.opportunity_line_item_id) as opportunity_line_item_id,
+        min(csoe.opportunity_id) as opportunity_id,
+        min(csoe.onboarding_project_id) as onboarding_project_id,
+        min(csoe.onboarding_date) as onboarding_date,
+        min(csoe.success_plan_created_date) as success_plan_created_date,
+        min(csoe.success_plan_start_date) as success_plan_start_date,
+        min(csoe.order_form_signed_date) as order_form_signed_date,
+        min(csoe.order_form_start_date) as order_form_start_date,
+        min(csoe.sales_expected_go_live_date) as sales_expected_go_live_date,
+        min(csoe.current_expected_go_live_date) as current_expected_go_live_date,
+        min(csoe.success_plan_due_date) as success_plan_due_date,
+        min(csoe.actual_go_live_date_corrected) as actual_go_live_date_corrected,
+        min(csoe.gp_upload_documents_step_date) as gp_upload_documents_step_date,
+        min(csoe.gp_add_people_step_date) as gp_add_people_step_date,
+        min(csoe.peo_add_people_step_date) as peo_add_people_step_date,
+        min(csoe.min_cor_contract_creation_date) as min_cor_contract_creation_date,
+        min(csoe.min_cor_contract_creation_date_within_first_cycle) as min_cor_contract_creation_date_within_first_cycle,
+        min(csoe.min_cor_contract_start_date) as min_cor_contract_start_date,
+        min(count_cor_contracts_created) as count_cor_contracts_created,
+        min(csoe.min_eor_contract_creation_date) as min_eor_contract_creation_date,
+        min(csoe.min_eor_contract_creation_date_within_first_cycle) as min_eor_contract_creation_date_within_first_cycle,
+        min(csoe.min_eor_contract_start_date) as min_eor_contract_start_date,
+        min(count_eor_contracts_created) as count_eor_contracts_created,
+        min(csoe.min_ic_contract_creation_date) as min_ic_contract_creation_date,
+        min(csoe.min_ic_contract_creation_date_within_first_cycle) as min_ic_contract_creation_date_within_first_cycle,
+        min(csoe.min_ic_contract_start_date) as min_ic_contract_start_date,
+        min(count_ic_contracts_created) as count_ic_contracts_created
+
+    from 
+        cso_enriched as csoe
+        inner join aux on csoe.success_plan_id = aux.success_plan_id
+    where 
+        csoe.success_plan_type = 'core'
+        and aux.count_opportunity_line_items_sp_level = 0
+
+    group by
+        all
+),
+
+csoet_enhanced as (
     select
         unique_key,
         organization_id,
@@ -180,6 +281,22 @@ csoe_enhanced as (
         onboarding_date,
         success_plan_created_date,
         success_plan_start_date,
+        case
+            when success_plan_product in ('cor', 'shield')
+                then min_cor_contract_start_date
+            when success_plan_product = 'core'
+                then coalesce(min_cor_contract_start_date, min_eor_contract_start_date, min_ic_contract_start_date)
+            when success_plan_product = 'eor'
+                then min_eor_contract_start_date
+            when success_plan_product = 'gp'
+                then gp_add_people_step_date
+            when success_plan_product = 'ic'
+                then min_ic_contract_start_date
+            when success_plan_product = 'peo'
+                then peo_add_people_step_date
+            -- Pending reference field for USP
+            else null
+        end as employee_onboarding_step_completion_date,
         case
             when success_plan_product in ('cor', 'shield')
                 then min_cor_contract_creation_date
@@ -363,9 +480,8 @@ csoe_enhanced as (
             false
         ) as is_onboarding_before_order_form
 
-
     from
-        cso_enriched
+        csoe_transformed
 ),
 
 final as (
@@ -396,6 +512,7 @@ final as (
         onboarding_date,
         success_plan_created_date,
         success_plan_start_date,
+        employee_onboarding_step_completion_date,
         client_ready_date,
         client_ready_deadline_date_sales_gld,
         client_ready_deadline_date_current_gld,
@@ -417,7 +534,7 @@ final as (
         is_onboarding_before_order_form
 
     from
-        csoe_enhanced
+        csoet_enhanced
 )
 
 select *

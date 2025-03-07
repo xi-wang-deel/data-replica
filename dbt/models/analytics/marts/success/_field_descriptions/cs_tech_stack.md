@@ -56,6 +56,10 @@ Defines if organization is classified as Active by CS standpoint. Has already ge
 Defines if organization has completed the onboarding process by the reporting date.
 {% enddocs %}
 
+{% docs cs_tech_stack__is_escalations_only %}
+Defines if organization's CSM Journey is 'Escalations Only'.
+{% enddocs %}
+
 {% docs cs_tech_stack__is_month_last_day_or_yesterday %}
 Boolean that flags whether or not the Reporting Date corresponds to the last day of the month or to the previous day (compared to the current date).
 {% enddocs %}

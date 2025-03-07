@@ -80,6 +80,10 @@ Boolean that flags whether or not the organization should be included in portfol
 Boolean that flags whether or not the organization should have been included in portfolio reports at the end of the previous quarter (organization must have been active in the reporting month and not having belonged to the 'Pooled Scale' segment).
 {% enddocs %}
 
+{% docs cs_engagement__is_included_in_report %}
+Boolean that flags whether or not the organization should be included in any reports (is_included_in_portfolio or (was_included_in_portfolio_end_last_quarter AND was_csm_scaled_pooled_end_last_quarter)).
+{% enddocs %}
+
 {% docs cs_engagement__onboarding_completion_date %}
 Date when the organization completed the onboarding process.
 {% enddocs %}

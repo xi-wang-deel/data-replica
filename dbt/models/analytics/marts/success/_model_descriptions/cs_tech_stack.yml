@@ -67,6 +67,10 @@ models:
         description: |
           {{ doc("cs_tech_stack__is_onboarding_complete") }}
 
+      - name: is_escalations_only
+        description: |
+          {{ doc("cs_tech_stack__is_escalations_only") }}
+
       - name: is_month_last_day_or_yesterday
         description: |
           {{ doc("cs_tech_stack__is_month_last_day_or_yesterday") }} 

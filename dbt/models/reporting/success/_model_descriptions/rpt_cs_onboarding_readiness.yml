@@ -96,6 +96,10 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__start_date") }}
 
+      - name: employee_onboarding_step_completion_date
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__employee_onboarding_step_completion_date") }}
+
       - name: client_ready_date
         description: |
           {{ doc("rpt_cs_onboarding_readiness__client_ready_date") }}

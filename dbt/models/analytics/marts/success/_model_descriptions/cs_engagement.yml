@@ -197,6 +197,10 @@ models:
         description: |
           {{ doc("cs_engagement__was_included_in_portfolio_end_last_quarter") }}
 
+      - name: is_included_in_report
+        description: |
+          {{ doc("cs_engagement__is_included_in_report") }}
+
       - name: is_csm_scaled_pooled
         description: |
           {{ doc("int_organization_engagement_daily__is_csm_scaled_pooled") }}

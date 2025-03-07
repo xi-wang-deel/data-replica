@@ -222,6 +222,13 @@ final as (
             )
         ) as was_included_in_portfolio_end_last_quarter,
         (
+            is_included_in_portfolio
+            or (
+                was_included_in_portfolio_end_last_quarter
+                and was_csm_scaled_pooled_end_last_quarter
+            )
+        ) as is_included_in_report,
+        (
             coalesce(de.account_csm_name, 'other') <> coalesce(tb.account_csm_name_end_last_quarter, 'other')
             and de.account_csm_name is not null
             and tb.account_csm_name_end_last_quarter is null
@@ -261,14 +268,6 @@ final as (
             on
                 de.reporting_date between jt_fallback.title_valid_from and jt_fallback.title_valid_until_or_today
                 and de.account_csm_email = jt_fallback.work_email
-
-    where
-        is_included_in_portfolio
-        or (
-            -- we need to include active / fully onboarded clients EOLQ to properly calculate target for 'Scaled Pooled'
-            was_included_in_portfolio_end_last_quarter
-            and was_csm_scaled_pooled_end_last_quarter
-        )
 )
 
 select * from final
