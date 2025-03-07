@@ -478,7 +478,10 @@ csoet_enhanced as (
             and onboarding_date is not null
             and order_form_signed_date is not null,
             false
-        ) as is_onboarding_before_order_form
+        ) as is_onboarding_before_order_form,
+        count_cor_contracts_created,
+        count_eor_contracts_created,
+        count_ic_contracts_created
 
     from
         csoe_transformed
@@ -531,7 +534,12 @@ final as (
         is_client_ready,
         is_client_readiness_delay_sales_gld,
         is_client_readiness_delay_current_gld,
-        is_onboarding_before_order_form
+        is_onboarding_before_order_form,
+
+        -- Numbers --
+        count_cor_contracts_created,
+        count_eor_contracts_created,
+        count_ic_contracts_created
 
     from
         csoet_enhanced

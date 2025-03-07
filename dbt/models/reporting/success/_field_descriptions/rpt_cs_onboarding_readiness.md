@@ -118,6 +118,17 @@ Flag that determines whether or not the client's not ready for onboarding on tim
 Flag that determines whether or not the onboarding started before an order form was created (comparison between Onboarding Date and Order Form Signed Date).
 {% enddocs %}
 
+{% docs rpt_cs_onboarding_readiness__count_cor_contracts_created %}
+Count of shielded IC contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after.
+{% enddocs %}
+
+{% docs rpt_cs_onboarding_readiness__count_eor_contracts_created %}
+Count of EOR contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after.
+{% enddocs %}
+
+{% docs rpt_cs_onboarding_readiness__count_ic_contracts_created %}
+Count of non-shielded IC contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after.
+{% enddocs %}
 
 
 
