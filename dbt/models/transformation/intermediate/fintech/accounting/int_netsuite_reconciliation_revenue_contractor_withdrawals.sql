@@ -205,8 +205,8 @@ union_data as ( /* union data from withdrawal with reconciliations that are ns o
         ns_payout_variable_usd,
         ns_payout_fixed_lc,
         ns_payout_fixed_usd,
-        ns_payout_fx_spread_usd,
         ns_payout_fx_spread_lc,
+        ns_payout_fx_spread_usd,
         ns_payout_cross_border_lc,
         ns_payout_cross_border_usd,
 
