@@ -495,6 +495,12 @@ view: dim_employee_contract_additional_info {
     description: "Italy-specific - End year of Impats tax"
   }
 
+  dimension: NPS_CCD2 {
+    type: string
+    group_label: "India Specific fields"
+    sql: ${TABLE}.nps_ccd2 ;;
+    description: "India-specific - Benefit offered as part of the National Pension Scheme"
+  }
   ####### MEASURES ##########
 
   measure: count {
