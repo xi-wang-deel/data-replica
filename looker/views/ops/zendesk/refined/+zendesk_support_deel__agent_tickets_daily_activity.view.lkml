@@ -8,7 +8,66 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
 #{
   set: ticket_details {
     fields: [
+      ticket_id,
+      tickets.via_channel_category,
+    ]
+  }
 
+  set: csat_details {
+    fields: [
+      agent.email,
+      ticket_id,
+      sum_tickets_with_csat,
+      sum_tickets_with_positive_csat,
+      sum_tickets_with_negative_csat,
+      avg_csat_score
+    ]
+  }
+
+  set: sla_details {
+    fields: [
+      agent.email,
+      ticket_id,
+      sum_frt_breaches,
+      sum_nrt_breaches,
+      sum_tpt_breaches,
+      sum_trt_breaches,
+      sum_frt_fulfillments,
+      sum_nrt_fulfillments,
+      sum_tpt_fulfillments,
+      sum_trt_fulfillments
+    ]
+  }
+
+  set: comment_details {
+    fields: [
+      agent.email,
+      ticket_id,
+      sum_public_comments,
+      sum_internal_comments
+    ]
+  }
+
+  set: metric_details {
+    fields: [
+      agent.email,
+      ticket_id,
+      avg_business_minutes_used_to_fulfill_frt,
+      avg_business_minutes_used_to_fulfill_nrt,
+      avg_business_hours_used_to_fulfill_frt,
+      avg_business_hours_used_to_fulfill_nrt
+    ]
+  }
+
+  set: escalation_details {
+    fields: [
+      agent.email,
+      ticket_id,
+      sum_escalations,
+      sum_incorrect_escalations,
+      sum_times_assigned_to_agent,
+      pct_assigned_tickets_escalated,
+      pct_incorrect_escalations
     ]
   }
 #}
@@ -26,6 +85,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     type: sum
     sql: ${times_handled_by_agent} ;;
     description: "Number of times the agent handled Zendesk tickets"
+    drill_fields: [ticket_details*]
   }
 
   measure: sum_times_assigned_to_agent {
@@ -34,6 +94,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     type: sum
     sql: ${times_assigned_to_agent} ;;
     description: "Number of tickets the agent has been assigned to"
+    drill_fields: [ticket_details*]
   }
 
   measure: sum_times_solved_by_agent {
@@ -42,6 +103,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     type: sum
     sql: ${times_solved_by_agent} ;;
     description: "Number of tickets solved by the agent (and not reopened again)"
+    drill_fields: [ticket_details*]
   }
 
   measure: pct_assigned_tickets_solved {
@@ -51,6 +113,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     sql: ${sum_times_solved_by_agent} / nullif(${sum_times_assigned_to_agent}, 0) ;;
     description: "Percentage of tickets assigned to this agent that were solved by this agent"
     value_format_name: percent_2
+    drill_fields: [ticket_details*]
   }
 
   measure: sum_tickets_with_csat {
@@ -60,6 +123,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     sql: ${ticket_id} ;;
     filters: [has_csat: "yes"]
     description: "Number of tickets with CSAT evaluations"
+    drill_fields: [csat_details*]
   }
 
   measure: sum_tickets_with_positive_csat {
@@ -69,6 +133,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     filters: [has_positive_csat: "yes"]
     description: "Number of tickets with positive CSAT evaluations"
     group_label: "ZD CSAT"
+    drill_fields: [csat_details*]
   }
 
   measure: sum_tickets_with_neutral_csat {
@@ -78,6 +143,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     sql: ${ticket_id} ;;
     filters: [has_neutral_csat: "yes"]
     description: "Number of tickets with neutral CSAT evaluations"
+    drill_fields: [csat_details*]
   }
 
   measure: sum_tickets_with_negative_csat {
@@ -87,6 +153,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     sql: ${ticket_id} ;;
     filters: [has_negative_csat: "yes"]
     description: "Number of tickets with negative CSAT evaluations"
+    drill_fields: [csat_details*]
   }
 
   measure: sum_tickets_with_qa {
@@ -96,6 +163,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     sql: ${ticket_id} ;;
     filters: [has_qa: "yes"]
     description: "Number of Zendesk tickets with QA evaluations"
+    drill_fields: [ticket_details*]
   }
 
   measure: sum_tickets_with_passed_qa {
@@ -105,6 +173,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     sql: ${ticket_id} ;;
     filters: [is_qa_passed: "yes"]
     description: "Number of Zendesk tickets with QA evaluations that passed"
+    drill_fields: [ticket_details*]
   }
 
   measure: sum_ticket_csat_score {
@@ -113,6 +182,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     sql: ${ticket_csat_score_for_agent} ;;
     description: "Total of CSAT score for this agent"
     group_label: "ZD CSAT"
+    drill_fields: [csat_details*]
   }
 
   measure: sum_agent_qa_score {
@@ -121,6 +191,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     hidden: yes
     description: "Total of QA scores for this agent"
     group_label: "ZD QA"
+    drill_fields: [ticket_details*]
   }
 
   measure: avg_csat_score {
@@ -130,6 +201,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     sql: ${sum_ticket_csat_score}/nullif(${sum_tickets_with_csat}, 0) ;;
     description: "Average Zendesk CSAT score"
     value_format_name: decimal_2
+    drill_fields: [csat_details*]
   }
 
   measure: avg_qa_score {
@@ -139,6 +211,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     sql: ${sum_agent_qa_score}/nullif(${sum_tickets_with_qa}, 0) ;;
     description: "Average Zendesk QA score"
     value_format_name: decimal_2
+    drill_fields: [ticket_details*]
   }
 
   measure: sum_frt_breaches {
@@ -147,6 +220,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     type: sum
     sql: ${first_reply_breach_count_by_agent} ;;
     description: "Number of FRT breaches by the agent"
+    drill_fields: [sla_details*]
   }
 
   measure: sum_nrt_breaches {
@@ -155,6 +229,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     type: sum
     sql: ${next_reply_breach_count_by_agent} ;;
     description: "Number of NRT breaches by the agent"
+    drill_fields: [sla_details*]
   }
 
   measure: sum_tpt_breaches {
@@ -163,6 +238,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     type: sum
     sql: ${requester_wait_time_breach_count_by_agent} ;;
     description: "Number of TPT breaches by the agent"
+    drill_fields: [sla_details*]
   }
 
   measure: sum_trt_breaches {
@@ -171,6 +247,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     type: sum
     sql: ${resolution_time_breach_count_by_agent} ;;
     description: "Number of TRT breaches by the agent"
+    drill_fields: [sla_details*]
   }
 
   measure: sum_frt_fulfillments {
@@ -179,6 +256,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     type: sum
     sql: ${first_reply_time_sla_fulfilled_count_by_agent} ;;
     description: "Total number of FRT fulfillments by the agent"
+    drill_fields: [sla_details*]
   }
 
   measure: sum_nrt_fulfillments {
@@ -187,6 +265,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     type: sum
     sql: ${next_reply_time_sla_fulfilled_count_by_agent} ;;
     description: "Total number of NRT breaches by the agent"
+    drill_fields: [sla_details*]
   }
 
   measure: sum_tpt_fulfillments {
@@ -195,6 +274,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     type: sum
     sql: ${requester_wait_time_sla_fulfilled_count_by_agent} ;;
     description: "Total number of TPT breaches by the agent"
+    drill_fields: [sla_details*]
   }
 
   measure: sum_trt_fulfillments {
@@ -203,6 +283,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     type: sum
     sql: ${resolution_time_sla_fulfilled_count_by_agent} ;;
     description: "Total number of TRT breaches by the agent"
+    drill_fields: [sla_details*]
   }
 
   measure: sum_frt_breached_fulfillments {
@@ -211,6 +292,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     type: sum
     sql: ${first_reply_time_sla_breached_fulfillment_count_by_agent} ;;
     description: "Total number of FRT responses by the agent that they breached"
+    drill_fields: [sla_details*]
   }
 
   measure: sum_nrt_breached_fulfillments {
@@ -219,6 +301,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     type: sum
     sql: ${next_reply_time_sla_breached_fulfillment_count_by_agent} ;;
     description: "Total number of NRT responses by the agent that they breached"
+    drill_fields: [sla_details*]
   }
 
   measure: sum_total_business_seconds_used_to_fulfill_frt {
@@ -263,6 +346,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     type: sum
     sql: ${public_comment_count_by_agent} ;;
     description: "Total number of public comments by the agent"
+    drill_fields: [comment_details*]
   }
 
   measure: sum_internal_comments {
@@ -271,6 +355,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     type: sum
     sql: ${internal_comment_count_by_agent} ;;
     description: "Total number of internal comments by the agent"
+    drill_fields: [comment_details*]
   }
 
   measure: pct_tickets_with_passed_qa {
@@ -280,6 +365,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     sql: ${sum_tickets_with_passed_qa}/nullif(${sum_tickets_with_qa}, 0) ;;
     description: "Percentage of ZD tickets that were assessed for QA, that passed"
     group_label: "ZD QA"
+    drill_fields: [ticket_details*]
   }
 
   measure: pct_tickets_with_positive_csat {
@@ -289,6 +375,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     sql: ${sum_tickets_with_positive_csat}/nullif(${sum_tickets_with_csat}, 0) ;;
     description: "Percentage of ZD tickets with CSAT that were positive (scored 4 or 5)"
     group_label: "ZD CSAT"
+    drill_fields: [csat_details*]
   }
 
   measure: pct_tickets_with_negative_csat {
@@ -298,6 +385,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     sql: ${sum_tickets_with_negative_csat}/nullif(${sum_tickets_with_csat}, 0) ;;
     description: "Percentage of ZD tickets with CSAT that were negative (scored 1 or 2)"
     group_label: "ZD CSAT"
+    drill_fields: [csat_details*]
   }
 
   measure: pct_frt_breached_responses {
@@ -307,6 +395,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     sql: ${sum_frt_breached_fulfillments}/nullif(${sum_frt_fulfillments}, 0) ;;
     description: "Percentage of ZD replies with FRT SLA breach"
     group_label: "ZD SLA Breaches"
+    drill_fields: [sla_details*]
   }
 
   measure: pct_nrt_breached_responses {
@@ -316,6 +405,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     sql: ${sum_nrt_breached_fulfillments}/nullif(${sum_nrt_fulfillments}, 0) ;;
     description: "Percentage of ZD replies with NRT SLA breach"
     group_label: "ZD SLA Breaches"
+    drill_fields: [sla_details*]
   }
 
   measure: pct_frt_adhered_responses {
@@ -325,6 +415,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     sql: 1- ${pct_frt_breached_responses} ;;
     description: "Percentage of ZD replies with FRT SLA adhered to"
     group_label: "ZD SLA Fulfillments"
+    drill_fields: [sla_details*]
   }
 
   measure: pct_nrt_adhered_responses {
@@ -334,6 +425,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     sql: 1- ${pct_nrt_breached_responses} ;;
     description: "Percentage of ZD replies with NRT SLA adhered to"
     group_label: "ZD SLA Fulfillments"
+    drill_fields: [sla_details*]
   }
 
   measure: avg_business_seconds_used_to_fulfill_frt {
@@ -343,6 +435,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     sql: ${sum_total_business_seconds_used_to_fulfill_frt}/nullif(${sum_frt_fulfillments}, 0) ;;
     description: "Average first reply time in business seconds on replies sent by the agent"
     group_label: "ZD Metric Times"
+    drill_fields: [metric_details*]
   }
 
   measure: avg_business_seconds_used_to_fulfill_nrt {
@@ -352,6 +445,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     sql: ${sum_total_business_seconds_used_to_fulfill_nrt}/nullif(${sum_nrt_fulfillments}, 0) ;;
     description: "Average next reply time in business seconds on replies sent by the agent"
     group_label: "ZD Metric Times"
+    drill_fields: [metric_details*]
   }
 
   measure: avg_business_minutes_used_to_fulfill_frt {
@@ -361,6 +455,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     sql: ${avg_business_seconds_used_to_fulfill_frt}/60.0 ;;
     description: "Average next reply time in business minutes on replies sent by the agent"
     group_label: "ZD Metric Times"
+    drill_fields: [metric_details*]
   }
 
   measure: avg_business_minutes_used_to_fulfill_nrt {
@@ -370,6 +465,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     sql: ${avg_business_seconds_used_to_fulfill_nrt}/60.0 ;;
     description: "Average next reply time in business minutes on replies sent by the agent"
     group_label: "ZD Metric Times"
+    drill_fields: [metric_details*]
   }
 
   measure: avg_business_hours_used_to_fulfill_frt {
@@ -379,6 +475,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     sql: ${avg_business_seconds_used_to_fulfill_frt}/3600.0 ;;
     description: "Average next reply time in business hours on replies sent by the agent"
     group_label: "ZD Metric Times"
+    drill_fields: [metric_details*]
   }
 
   measure: avg_business_hours_used_to_fulfill_nrt {
@@ -388,6 +485,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     sql: ${avg_business_seconds_used_to_fulfill_nrt}/3600.0 ;;
     description: "Average next reply time in business hours on replies sent by the agent"
     group_label: "ZD Metric Times"
+    drill_fields: [metric_details*]
   }
 
   measure: sum_escalations_to_zd {
@@ -396,6 +494,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     type: sum
     sql: ${escalations_to_zd_by_agent} ;;
     description: "Number of escalations made from Zendesk tickets to other Zendesk tickets"
+    drill_fields: [escalation_details*]
   }
 
   measure: sum_incorrect_escalations_to_zd {
@@ -404,6 +503,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     type: sum
     sql: ${incorrect_escalations_to_zd_by_agent} ;;
     description: "Number of incorrect escalations made from Zendesk tickets to other Zendesk tickets"
+    drill_fields: [escalation_details*]
   }
 
   measure: sum_escalations_to_jira {
@@ -412,6 +512,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     type: sum
     sql: ${escalations_to_jira_by_agent} ;;
     description: "Number of escalations made from Zendesk tickets to Jira"
+    drill_fields: [escalation_details*]
   }
 
   measure: sum_incorrect_escalations_to_jira {
@@ -420,6 +521,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     type: sum
     sql: ${incorrect_escalations_to_jira_by_agent} ;;
     description: "Number of escalations made from Zendesk tickets to Jira"
+    drill_fields: [escalation_details*]
   }
 
   measure: sum_escalations {
@@ -428,6 +530,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     type: sum
     sql: ${escalations_by_agent} ;;
     description: "Number of escalations made from Zendesk tickets to Jira or Zendesk"
+    drill_fields: [escalation_details*]
   }
 
   measure: sum_incorrect_escalations {
@@ -436,6 +539,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     type: sum
     sql: ${incorrect_escalations_by_agent} ;;
     description: "Number of incorrect escalations made from Zendesk tickets to Jira or Zendesk"
+    drill_fields: [escalation_details*]
   }
 
   measure: pct_assigned_tickets_escalated {
@@ -445,6 +549,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     sql: ${sum_escalations} / nullif(${sum_times_assigned_to_agent}, 0);;
     description: "Proportion of tickets assigned to the agent that were escalated by the agent."
     value_format_name: percent_2
+    drill_fields: [escalation_details*]
   }
 
   measure: pct_incorrect_escalations {
@@ -454,6 +559,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     sql: ${sum_incorrect_escalations} / nullif(${sum_escalations}, 0);;
     description: "Proportion of escalations by the agent that were incorrect"
     value_format_name: percent_2
+    drill_fields: [escalation_details*]
   }
 
 #}
