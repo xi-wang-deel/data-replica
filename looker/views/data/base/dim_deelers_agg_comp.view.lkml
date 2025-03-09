@@ -1,0 +1,76 @@
+view: dim_deelers_agg_comp {
+  sql_table_name: 
+   -- if dev -- dev_analytics.data_internal.dim_deelers_agg_comp
+   -- if prod -- analytics.data_internal.dim_deelers_agg_comp
+   ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+    
+#{
+
+## Owner:'MARLON_MORO' ;;
+## Created date:03/09/25;;
+## Updated date:03/09/25;;
+## Description:'';;
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+    
+#{
+
+  dimension: unique_key {
+    type: string
+    sql: ${TABLE}.unique_key ;;
+    description: "Surrogate key consisting of the month, department tiers 2 and 3."
+  }
+
+  dimension: base_month {
+    type: date
+    sql: ${TABLE}.base_month ;;
+    description: "The month being evaluated"
+  }
+
+  dimension: department_tier_2 {
+    type: string
+    sql: ${TABLE}.department_tier_2 ;;
+    description: "The second department in the department route hierarchy"
+  }
+
+  dimension: department_tier_3 {
+    type: string
+    sql: ${TABLE}.department_tier_3 ;;
+    description: "The third department in the department route hierarchy"
+  }
+
+  dimension: headcount {
+    type: number
+    sql: ${TABLE}.headcount ;;
+    description: "The total of workers that were active on the first day of a given month"
+  }
+
+  dimension: starters {
+    type: number
+    sql: ${TABLE}.starters ;;
+    description: "The total of workers that were hired throughout a given month"
+  }
+
+  dimension: terminated_workers {
+    type: number
+    sql: ${TABLE}.terminated_workers ;;
+    description: "The total of workers that were terminated throughout a given month"
+  }
+
+  dimension: worker_cost_usd {
+    type: number
+    sql: ${TABLE}.worker_cost_usd ;;
+    description: "The total estimated worker cost, in USD, of a given month. The Worker Cost is the sum of OTE * FLC (fully loaded cost) multiplier + benefits plan cost"
+  }
+
+#}
+
+}

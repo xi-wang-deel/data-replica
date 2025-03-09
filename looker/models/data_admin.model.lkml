@@ -151,6 +151,12 @@ explore: dim_deelers_categorization{
   view_label: "Deelers Categorization"
 }
 
+explore: dim_deelers_agg_comp{
+  label: "Aggregated Department Costs"
+  description: "This model brings information of costs split by departments"
+  view_label: "Aggregated Department Costs"
+}
+
 ####### BASE JOIN to add documentation to all Looker Explores #############
 
 explore: fact_looker_model_explores {
