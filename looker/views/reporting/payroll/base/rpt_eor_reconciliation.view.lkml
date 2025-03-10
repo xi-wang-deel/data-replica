@@ -271,6 +271,7 @@ view: rpt_eor_reconciliation {
   }
 
   dimension: contract_fx_destination_currency {
+    label: "Contract currency"
     type: string
     group_label: "FX fields"
     sql: ${TABLE}.contract_fx_destination_currency ;;
@@ -340,6 +341,14 @@ view: rpt_eor_reconciliation {
     value_format_name: decimal_2
     sql: ${g2n_amount} ;;
     description: "The payroll amount that employer should be invoiced for payroll component described in the invoices for contracts without FX conversion.For contracts with FX conversion, the G2N amount should be converted to the contract currency"
+  }
+
+  measure: sum_g2n_amount_contract_currency {
+    type: sum
+    group_label: "Amounts"
+    value_format_name: decimal_2
+    sql: ${g2n_amount_contract_currency} ;;
+    description: "The payroll amount that employer should be invoiced for payroll component described in the invoices"
   }
 
   measure: sum_g2n_funding_amounts {
