@@ -35,6 +35,12 @@ view: dim_deelers_agg_comp {
     description: "The month being evaluated"
   }
 
+  dimension: department_top_level {
+    type: string
+    sql: ${TABLE}.department_top_level ;;
+    description: "The top level department in the department hierarchy. Some examples are: R&D, S&M, G&A"
+  }
+
   dimension: department_tier_2 {
     type: string
     sql: ${TABLE}.department_tier_2 ;;

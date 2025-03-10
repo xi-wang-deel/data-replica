@@ -12,6 +12,7 @@
 with base as (
     select
         base_month,
+        department_top_level,
         department_tier_2,
         department_tier_3,
         sum(total_active_workers) as headcount,
@@ -20,14 +21,12 @@ with base as (
         sum(total_terminated_workers) as terminated_workers,
     from {{ ref('fact_workers_monthly_activity') }}
     group by
-        base_month,
-        department_tier_2,
-        department_tier_3
+        all
 ),
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['base_month', 'department_tier_2', 'department_tier_3']) }}
+        {{ dbt_utils.generate_surrogate_key(['base_month','department_top_level', 'department_tier_2', 'department_tier_3']) }}
             as unique_key,
         base_month,
         department_tier_2,
