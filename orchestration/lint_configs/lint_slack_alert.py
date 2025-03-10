@@ -30,7 +30,6 @@ def define_schema() -> JsonType:
                 "schedule_interval": {"type": "string"},
                 "channel": {"type": "string"},
                 "message": {"type": "string"},
-                "query_path": {"type": "string"},
                 "model": {"type": "string"},
                 "dbt_command": {"type": "string"},
                 "slack_users_column": {"type": "string"},
@@ -43,6 +42,7 @@ def define_schema() -> JsonType:
                 "schedule_interval",
                 "channel",
                 "message",
+                "model",
             ],
             "additionalProperties": False,
         },
@@ -128,17 +128,6 @@ def validate_alert_configs(
         return True
 
 
-def check_model_and_query_path(alert_configs: List[Dict[str, str]]):
-    for alert in alert_configs:
-        if alert.get("model") and alert.get("query_path"):
-            logging.error("""
-                We only need model going forward, which is already defined in the alert configuration.
-                Please remove query_path from the alert configuration.
-            """)
-
-    return True
-
-
 def main() -> None:
     yaml_path = get_script_directory()
     alert_configs = get_config_yaml(yaml_path)
@@ -146,8 +135,7 @@ def main() -> None:
     valid = validate_alert_configs(alert_configs, schema)
     valid_alert_name = check_unique_name(alert_configs)
     valid_owner = check_dag_owner(alert_configs)
-    valid_model_query = check_model_and_query_path(alert_configs)
-    if not valid or not valid_alert_name or not valid_owner or not valid_model_query:
+    if not valid or not valid_alert_name or not valid_owner:
         sys.exit(1)
 
 

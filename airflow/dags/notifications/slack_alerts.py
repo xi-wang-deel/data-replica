@@ -78,7 +78,6 @@ for alert in alert_configs:
             log.info("Checking if to run dbt before executing query")
             log.info("input to be eveluated if it is a dbt command: ", kwargs)
             dbt_command = kwargs.get("dbt_command") is not None
-            model = kwargs.get("model") is not None
             if kwargs["check"] == "dbt_command":
                 if dbt_command:
                     log.info("dbt command found. Preparing dbt run")
@@ -86,25 +85,11 @@ for alert in alert_configs:
                 else:
                     log.info("No dbt command to run. Skipping dbt")
                     return "skip_dbt"
-            elif kwargs["check"] == "model":
-                if model:
-                    log.info("model found. Preparing dbt run")
-                    return "refresh_model"
-                else:
-                    log.info("No model to run. Skipping dbt")
-                    return "skip_model_refresh"
 
         branch_task = BranchPythonOperator(
             task_id="checking_dbt_commands",
             python_callable=dbt_command_check,
             op_kwargs={"check": "dbt_command", "dbt_command": alert.get("dbt_command")},
-        )
-
-        branch_task_2 = BranchPythonOperator(
-            task_id="checking_model",
-            python_callable=dbt_command_check,
-            op_kwargs={"check": "model", "model": alert.get("model")},
-            trigger_rule="one_success",
         )
 
         run_dbt = DbtCoreOperator(
@@ -117,6 +102,7 @@ for alert in alert_configs:
             task_id="refresh_model",
             dbt_command=f"dbt build --use-experimental-parser -s {alert.get('model')} {DBT_CONFIG}",
             on_success_callback=dbt_post_execution_callback,
+            trigger_rule="one_success",
         )
 
         @task
@@ -126,17 +112,12 @@ for alert in alert_configs:
             """
             log.info("Skipping dbt run sice no dbt command provided")
 
-        @task(trigger_rule="one_success")
-        def run_query(query_path: str, model: str = None):
+        @task()
+        def run_query(model: str = None):
             """
             Takes in a query path and returns a df of the results
             """
-            if model:
-                query = f"select * from {SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB}.dbt_slack_alerts.{model}"
-            else:
-                abs_query_path = os.path.join(current_dir, query_path)
-                with open(abs_query_path, "r") as query:
-                    query = query.read()
+            query = f"select * from {SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB}.dbt_slack_alerts.{model}"
 
             result = execute_query(query, returns_results=True, warehouse=WAREHOUSE)
             # dump the results as a json string to avoid issues with xcom datetime enconding,
@@ -306,10 +287,7 @@ for alert in alert_configs:
 
         t_start_task = start_task()
         t_skip_dbt = skip_dbt()
-        t_skip_model_refresh = skip_dbt.override(task_id="skip_model_refresh")()
-        t_run_query = run_query(
-            query_path=alert.get("query_path"), model=alert.get("model")
-        )
+        t_run_query = run_query(model=alert.get("model"))
         t_log_query_results = log_query_results()
         t_send_alert = send_slack_alert(
             alert_type=alert["type"],
@@ -325,8 +303,7 @@ for alert in alert_configs:
             t_start_task
             >> branch_task
             >> [run_dbt, t_skip_dbt]
-            >> branch_task_2
-            >> [refresh_model, t_skip_model_refresh]
+            >> refresh_model
             >> t_run_query
             >> t_send_alert
             >> t_log_query_results
