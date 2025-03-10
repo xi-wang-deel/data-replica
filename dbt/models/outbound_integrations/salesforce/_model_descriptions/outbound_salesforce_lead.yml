@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: outbound_salesforce_lead
+    config:
+      group: marketing
+    description: |
+      Outbound integration model to send enriched contact data to Salesforce
+
+    columns:
+      - name: lead_id
+        description: |
+          {{ doc("stg_salesforce_deel_leads__lead_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: account_user_last_marketing_qualified_reason
+        description: |
+          {{ doc("int_account_users_enriched__account_user_last_marketing_qualified_reason") }}
+
+      - name: account_user_last_marketing_qualified_at
+        description: |
+          {{ doc("int_account_users_enriched__account_user_last_marketing_qualified_at") }}
+
+      - name: last_marketing_qualified_reason_details
+        description: |
+          {{ doc("int_account_users_enriched__account_user_event_history") }}
+

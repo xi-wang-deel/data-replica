@@ -59,14 +59,14 @@ event_history as (
     group by 1
 ),
 
-last_srl_record as (
+last_marketing_qualified_record as (
     select
-         account_user_id,
-         -- get last SRL Date & Reason for each user
-        max(property_assigned_at) as account_user_last_srl_date,
-        max_by(property_value, property_assigned_at) as account_user_last_srl_reason
+        account_user_id,
+        -- get last marketing_qualified Date & Reason for each user
+        max(property_assigned_at) as account_user_last_marketing_qualified_at,
+        max_by(property_value, property_assigned_at) as account_user_last_marketing_qualified_reason
     from property_assignments
-    where property = 'srl_reason'
+    where property = 'marketing_qualified_reason'
     group by 1
 ),
 
@@ -76,15 +76,15 @@ final as (
         au.contact_id,
         au.lead_id,
         au.account_id,
-        lsr.account_user_last_srl_date,
-        lsr.account_user_last_srl_reason,
+        lsr.account_user_last_marketing_qualified_at,
+        lsr.account_user_last_marketing_qualified_reason,
         eh.account_user_total_score,
         eh.account_user_event_history
     from account_users as au
         left join event_history as eh
-            on eh.account_user_id = au.account_user_id
-        left join last_srl_record as lsr
-            on lsr.account_user_id = au.account_user_id
+            on au.account_user_id = eh.account_user_id
+        left join last_marketing_qualified_record as lsr
+            on au.account_user_id = lsr.account_user_id
 )
 
 select * from final

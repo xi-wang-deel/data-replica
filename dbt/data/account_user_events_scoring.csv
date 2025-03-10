@@ -1,4 +1,4 @@
-event_action,event_category,event_engagement_level,event_score,srl_reason
+event_action,event_category,event_engagement_level,event_score,marketing_qualified_reason
 ad_clicked,,,25,
 ad_clicked,conversion,,35,
 event_attended,webinar,,100,Deel Hosted Webinar

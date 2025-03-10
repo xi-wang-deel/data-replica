@@ -1,3 +1,5 @@
+-- account_user_events_scoring_snapshot
+
 {% snapshot account_user_events_scoring_snapshot %} -- noqa
 
 {{ config(

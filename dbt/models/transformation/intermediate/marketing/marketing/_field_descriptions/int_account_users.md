@@ -1,7 +1,7 @@
 # int_account_users
 
 {% docs int_account_users__account_user_id %}
-Surrogate key of based on contact_id | lead_id
+Surrogate key generated from lead_id if one exists, otherwise contact_id
 {% enddocs %}
 
 {% docs int_account_users__account_id %}

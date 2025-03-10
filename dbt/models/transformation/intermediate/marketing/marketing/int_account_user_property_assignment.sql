@@ -7,7 +7,7 @@
  )
 }}
 
-{% set srl_score_threshold = 100 %}
+{% set marketing_qualified_score_threshold = 100 %}
 
 with scores as (
     select * from {{ ref('account_user_events_scoring_snapshot') }}
@@ -21,7 +21,7 @@ events_scored as (
     select
         e.*,
         s.event_score,
-        s.srl_reason
+        s.marketing_qualified_reason
     from events as e
         inner join scores as s
             on e.event_unique_key = s.unique_key
@@ -41,21 +41,25 @@ with_reset_group as (
     select
         *,
         -- create brackets/ groups by the size of threshold to reset the accumulated score when threshold value is reached
-        floor(rolling_user_score / {{ srl_score_threshold }}) as score_reset_group,
+        floor(rolling_user_score / {{ marketing_qualified_score_threshold }}) as score_reset_group,
         -- to reset every time it reaches ≥ threshold from the last time, need lag
         lag(score_reset_group, 1, 0) over (partition by account_user_id order by event_at) as prev_score_reset_group
     from with_rolling_score
 )
 
-, property_flagged as (
+,
+
+property_flagged as (
     select
         *,
         -- accumulate the score for every reset group of user to ensure each instance of reaching ≥ threshold is flagged
         sum(event_score) over (partition by account_user_id, prev_score_reset_group order by event_at) as reset_group_event_score,
-        -- get the last valid srl reason of the reset group
-        last_value(srl_reason ignore nulls) over (partition by account_user_id, prev_score_reset_group order by event_at) as reset_group_last_srl_reason,
-        -- currently only property is srl reason
-        iff(reset_group_event_score >= {{ srl_score_threshold }}, 'srl_reason', null) as property
+        -- get the last valid marketing_qualified reason of the reset group
+        last_value(marketing_qualified_reason ignore nulls)
+            over (partition by account_user_id, prev_score_reset_group order by event_at)
+            as reset_group_last_marketing_qualified_reason,
+        -- currently only property is marketing_qualified reason
+        iff(reset_group_event_score >= {{ marketing_qualified_score_threshold }}, 'marketing_qualified_reason', null) as property
     from with_reset_group
 ),
 
@@ -65,11 +69,12 @@ final as (
         account_user_id,
         property,
         event_at as property_assigned_at,
-        -- if the last event doesn't have a direct associated SRL reason, fallback to the last of the reset group
-        coalesce(srl_reason, reset_group_last_srl_reason) as property_value
+        -- if the last event doesn't have a direct associated marketing_qualified reason, fallback to the last of the reset group
+        coalesce(marketing_qualified_reason, reset_group_last_marketing_qualified_reason) as property_value
     from property_flagged
     -- only records with property assignments
-    where property is not null
+    where
+        property is not null
         and property_value is not null
 )
 

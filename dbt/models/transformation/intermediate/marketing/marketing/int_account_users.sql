@@ -36,11 +36,13 @@ profile_users as (
 ),
 
 contact_users as (  -- One row for each lead + contact combination. Note that this is a 1:many join; multiple leads can
-    -- be connected to the same contact on Salesforce and in this case this model should include all of them
+    -- be connected to the same contact on Salesforce and in this case this model should include all of them. If a lead exist,
+    -- this should be used for the final surrogate key below
     select
         -- IDs
         contacts.contact_id,
         leads.lead_id,
+        coalesce(leads.lead_id, contacts.contact_id) as lead_contact_id,
         contacts.account_id,
         accounts.organization_id,
         contacts.hubspot_id,
@@ -73,6 +75,7 @@ lead_users as ( -- Extract only leads with no converted contact - these will not
         -- IDs
         null as contact_id,
         leads.lead_id,
+        leads.lead_id as lead_contact_id,
         null as account_id,
         null as organization_id,
         leads.hubspot_id,
@@ -103,9 +106,10 @@ unioned as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['contact_id', 'lead_id']) }} as account_user_id,
+        {{ dbt_utils.generate_surrogate_key(['lead_contact_id']) }} as account_user_id,
         *,
-        iff(amplitude_device_id is not null and amplitude_session_id is not null,
+        iff(
+            amplitude_device_id is not null and amplitude_session_id is not null,
             amplitude_session_id || ' | ' || amplitude_device_id,
             null
         ) as account_user_session_join_key,

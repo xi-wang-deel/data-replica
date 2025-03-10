@@ -5,7 +5,7 @@ Surrogate key based on account_user_id | property_assigned_at | property
 {% enddocs %}
 
 {% docs int_account_user_property_assignment__property %}
-The property assignment of the account user e.g., srl reason
+The property assignment of the account user e.g., marketing_qualified reason
 {% enddocs %}
 
 {% docs int_account_user_property_assignment__property_assigned_at %}

@@ -1,11 +1,11 @@
 # int_account_users_enriched
 
-{% docs int_account_users_enriched__account_user_last_srl_reason %}
-The most recent SRL reason assigned to account user.
+{% docs int_account_users_enriched__account_user_last_marketing_qualified_reason %}
+The most recent marketing_qualified reason assigned to account user.
 {% enddocs %}
 
-{% docs int_account_users_enriched__account_user_last_srl_date %}
-The most recent SRL date stamped to account user.
+{% docs int_account_users_enriched__account_user_last_marketing_qualified_at %}
+The most recent marketing_qualified time stamped to account user.
 {% enddocs %}
 
 

@@ -6,7 +6,7 @@ models:
       group: marketing
     description: |
 
-      This model consolidates enriched user properties from enrichment tools, the total score accumulated through user interactions, and the most recent SRL reason.
+      This model consolidates enriched user properties from enrichment tools, the total score accumulated through user interactions, and the most recent marketing_qualified reason.
       It aims to provide sales teams with valuable context before engaging with users.
 
     columns:
@@ -29,13 +29,13 @@ models:
         description: |
           {{ doc("int_account_users__account_id") }}
 
-      - name: account_user_last_srl_reason
+      - name: account_user_last_marketing_qualified_reason
         description: |
-          {{ doc("int_account_users_enriched__account_user_last_srl_reason") }}
+          {{ doc("int_account_users_enriched__account_user_last_marketing_qualified_reason") }}
 
-      - name: account_user_last_srl_date
+      - name: account_user_last_marketing_qualified_at
         description: |
-          {{ doc("int_account_users_enriched__account_user_last_srl_date") }}
+          {{ doc("int_account_users_enriched__account_user_last_marketing_qualified_at") }}
 
       - name: account_user_total_score
         description: |
@@ -47,4 +47,4 @@ models:
         data_tests:
           - not_null:
               config:
-                where: "account_user_last_srl_reason is not null"
+                where: "account_user_last_marketing_qualified_reason is not null"

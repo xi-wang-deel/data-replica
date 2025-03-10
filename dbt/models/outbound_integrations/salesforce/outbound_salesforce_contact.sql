@@ -1,0 +1,31 @@
+-- outbound_salesforce_contact.sql
+
+{{ config(
+    materialized = 'incremental',
+    transient = false,
+    unique_key = 'contact_id',
+    database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
+    schema = 'outbound_salesforce',
+    tags = ['daily']
+) }}
+
+with contacts as (
+    select *
+    from {{ ref('int_account_users_enriched') }}
+    where
+        contact_id is not null
+    {% if is_incremental() %} --noqa
+        and account_user_last_marketing_qualified_at >= (select max(updated_at::date) from {{ this }}) --noqa
+    {% endif %} --noqa
+),
+
+final as (
+    select distinct
+        contact_id,
+        account_user_last_marketing_qualified_at as last_marketing_qualified_at,
+        account_user_last_marketing_qualified_reason as last_marketing_qualified_reason,
+        right(account_user_event_history, 2000) as last_marketing_qualified_reason_details
+    from contacts
+)
+
+select * from final
