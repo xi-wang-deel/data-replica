@@ -135,12 +135,21 @@ final as (
         tb.csm_client_segment_end_last_quarter,
         -- If the CSM ID is null or corresponds to 'Scaled Pooled' or 'CSM Team', we cannot assign a job title and the score target level must be specific to such groups
         iff(
-            coalesce(de.account_csm_name, 'other') in ('csm urgent assist', 'csm team', 'support team', 'other'),
+            coalesce(de.account_csm_name, 'other') in (
+                'csm urgent assist',
+                'csm team',
+                'support team',
+                'other',
+                'scaled pooled',
+                'pooled scale',
+                'scale',
+                'pooled'
+            ),
             '',
             coalesce(jt.job_title, jt_fallback.job_title)
         ) as account_csm_job_title_end_last_quarter,
         iff(
-            coalesce(de.account_csm_name, 'other') in ('csm urgent assist'),
+            coalesce(de.account_csm_name, 'other') in ('csm urgent assist', 'scaled pooled', 'pooled scale', 'scale', 'pooled'),
             '',
             coalesce(jt.job_title_adjusted, jt_fallback.job_title_adjusted)
         ) as account_csm_job_title_adjusted_end_last_quarter,
@@ -148,7 +157,13 @@ final as (
             coalesce(de.account_csm_name, 'other') in ('csm team', 'support team', 'other'),
             'no_target',
             iff(
-                coalesce(de.account_csm_name, 'other') in ('csm urgent assist'),
+                coalesce(de.account_csm_name, 'other') in (
+                    'csm urgent assist',
+                    'scaled pooled',
+                    'pooled scale',
+                    'scale',
+                    'pooled'
+                ),
                 'scaled_pooled',
                 coalesce(jt.engagement_score_target_level, jt_fallback.engagement_score_target_level)
             )

@@ -358,8 +358,8 @@ daily_client_engagement_base_enriched as ( -- Defines engagement level booleans
             when is_disengaged
                 then 'disengaged'
         end as client_engagement_status,
-        framework.framework_status as csm_engagement_framework_status,
-        framework.framework_score as csm_engagement_framework_score
+        iff(base.has_order_form, '5. Has Order Form', framework.framework_status) as csm_engagement_framework_status,
+        iff(base.has_order_form, 4, framework.framework_score) as csm_engagement_framework_score
     from daily_client_engagement_base as base
     left join {{ ref('cs_engagement_framework') }} as framework
             on client_engagement_status = framework.framework_engagement
