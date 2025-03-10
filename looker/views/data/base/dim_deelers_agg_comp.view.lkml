@@ -25,6 +25,7 @@ view: dim_deelers_agg_comp {
 
   dimension: unique_key {
     type: string
+    primary_key: yes
     sql: ${TABLE}.unique_key ;;
     description: "Surrogate key consisting of the month, department tiers 2 and 3."
   }

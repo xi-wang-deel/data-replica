@@ -15,6 +15,8 @@ with base as (
         department_top_level,
         department_tier_2,
         department_tier_3,
+        contract_country,
+        job_title,
         sum(total_active_workers) as headcount,
         sum(total_worker_cost_usd_estimated) as worker_cost_usd,
         sum(total_hired_workers) as starters,
@@ -26,7 +28,8 @@ with base as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['base_month','department_top_level', 'department_tier_2', 'department_tier_3']) }}
+        {{ dbt_utils.generate_surrogate_key(['base_month','department_top_level', 'department_tier_2', 'department_tier_3', 'contract_country', 'job_title']) }}
+
             as unique_key,
         base_month,
         department_tier_2,

@@ -35,6 +35,14 @@ models:
         description: |
           {{ doc('dim_deel_employees_hris__department_tier_3') }}
 
+      - name: contract_country
+        description: |
+          {{ doc('dim_deel_employees_hris__contract_country') }}
+          
+      - name: job_title
+        description: |
+          {{ doc('stg_deel_public__hris_employments__job_title') }}
+
       - name: headcount
         description: |
           {{ doc('fact_workers_monthly_activity__total_active_workers') }}
