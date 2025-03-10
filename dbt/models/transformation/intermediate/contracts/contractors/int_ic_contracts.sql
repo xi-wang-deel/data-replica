@@ -131,8 +131,8 @@ base_contracts as (
         saasfee.trial_end_at as trial_end_at,
 
         -- Client fields
-        le.name as client_entity,
-        o.name as client_organization,
+        le.name as client_entity_name,
+        o.name as client_company_name,
         t.name as client_group,
 
         -- Payment details

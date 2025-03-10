@@ -16,11 +16,11 @@ Type of the contract price applied. (Eg. month/contract)
 Trial price end date
 {% enddocs %}
 
-{% docs int_ic_contracts__client_entity %}
+{% docs int_ic_contracts__client_entity_name %}
 Client entity that is associated with this contract as shown in the contract page in admin
 {% enddocs %}
 
-{% docs int_ic_contracts__client_organization %}
+{% docs int_ic_contracts__client_company_name %}
 Client organization that is associated with this contract as shown in the contract page in admin
 {% enddocs %}
 

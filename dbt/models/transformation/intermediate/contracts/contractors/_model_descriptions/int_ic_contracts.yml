@@ -1112,13 +1112,13 @@ models:
         description: |
           {{ doc("int_ic_contracts__trial_end_at") }}
 
-      - name: client_entity
+      - name: client_entity_name
         description: |
-          {{ doc("int_ic_contracts__client_entity") }}
+          {{ doc("int_ic_contracts__client_entity_name") }}
 
-      - name: client_organization
+      - name: client_company_name
         description: |
-          {{ doc("int_ic_contracts__client_organization") }}
+          {{ doc("int_ic_contracts__client_company_name") }}
 
       - name: client_group
         description: |
