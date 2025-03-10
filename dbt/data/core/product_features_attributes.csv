@@ -57,7 +57,7 @@ eor_equity_service,IC Data Analytics,feature,FALSE,TRUE,TRUE,,sales
 contracts_hofy_equipment,IC Data Analytics,feature,TRUE,FALSE,TRUE,,sales
 contracts_wework,IC Data Analytics,feature,FALSE,FALSE,TRUE,,
 deel_card,Data Payments Analytics,feature,TRUE,FALSE,TRUE,,csm
-deel_advance,Data Payments Analytics,feature,FALSE,FALSE,TRUE,,
+deel_advance,Data Payments Analytics,feature,TRUE,FALSE,TRUE,,
 early_withdrawals,Data Payments Analytics,feature,FALSE,FALSE,TRUE,,
 bgc_request_us_criminal_record_check_tier_1,"Deel HR, Engage & Onboarding",feature,FALSE,FALSE,TRUE,,
 bgc_request_education_verification,"Deel HR, Engage & Onboarding",feature,FALSE,FALSE,TRUE,,
