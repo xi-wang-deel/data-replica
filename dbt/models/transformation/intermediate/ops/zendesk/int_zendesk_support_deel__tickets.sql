@@ -108,44 +108,52 @@ final as (
         t.url,
         case
             when t.via_channel in ('native_messaging', 'sunshine_conversations_api', 'chat') then 'native_messaging'
-            when t.via_channel in ('email', 'api', 'web', 'system') and tg.is_tagged_escalated_to_phone_support is null then 'email'
             when t.via_channel in ('api', 'web') and tg.is_tagged_escalated_to_phone_support = 1 then 'voice'
+
+            -- Email categories breakdown
+            when
+                t.via_channel in ('email', 'api', 'web', 'system') and tg.is_tagged_escalated_to_phone_support is null
+                and t.all_tags_aggregated ilike '%formcrafts_support_form%' then 'external_form_email'
+
+            when
+                t.via_channel in ('email', 'api', 'web', 'system') and tg.is_tagged_escalated_to_phone_support is null
+                and t.all_tags_aggregated ilike '%internal_form%' then 'internal_support_form_email'
+
+            when
+                t.via_channel in ('email', 'api', 'web', 'system') and tg.is_tagged_escalated_to_phone_support is null
+                and requester.email ilike '%@deel.com%'
+                and requester.agent_department = 'COGS - Customer Success' then 'csm_forwarded_to_client_support_email'
+
+            when
+                t.via_channel in ('email', 'api', 'web', 'system') and tg.is_tagged_escalated_to_phone_support is null
+                and t.all_tags_aggregated ilike '%zowie_email_flow%' then 'created_by_chatbot_email'
+
+            when
+                t.via_channel in ('email', 'api', 'web', 'system') and tg.is_tagged_escalated_to_phone_support is null
+                and t.all_tags_aggregated ilike '%in-app-message%' then 'gp_comms_center_email'
+
+            when
+                t.via_channel in ('email', 'api', 'web', 'system') and tg.is_tagged_escalated_to_phone_support is null
+                and t.all_tags_aggregated ilike '%email_ticket%'
+                and t.all_tags_aggregated not ilike '%formcrafts_support_form%'
+                and t.all_tags_aggregated not ilike '%internal_form%'
+                and t.all_tags_aggregated not ilike '%zowie_email_flow%'
+                and t.all_tags_aggregated not ilike '%in-app-message%'
+                and (requester.email not ilike '%@deel.com%' or requester.agent_department != 'COGS - Customer Success')
+                then 'direct_email'
             else t.via_channel
         end as via_channel,
+
         case
             when via_channel in ('native_messaging', 'sunshine_conversations_api', 'chat') then 'native_messaging'
-            when via_channel in ('email', 'api', 'web', 'system') then 'email'
-            when
-                via_channel in ('instagram_dm', 'sunshine_conversations_facebook_messenger', 'sunshine_conversations_twitter_dm', 'whatsapp')
+            when via_channel ilike '%_email' then 'email'
+            when via_channel in ('instagram_dm', 'sunshine_conversations_facebook_messenger', 'sunshine_conversations_twitter_dm', 'whatsapp')
                 then 'social_media'
             when via_channel = 'voice' then 'voice'
             when via_channel in ('sms', 'mobile') then 'mobile'
             when via_channel in ('side_conversation', 'sample_ticket') then 'internal'
             else t.via_channel_category
         end as via_channel_category,
-        case
-            when t.all_tags_aggregated ilike '%::%'
-                 and t.all_tags_aggregated ilike '%formcrafts_support_form%'
-                then 'external_support_form'
-            when t.all_tags_aggregated ilike '%internal_form%'
-                then 'internal_support_form'
-            when requester.email ilike '%@deel.com%'
-                 and requester.agent_department = 'COGS - Customer Success'
-                then 'csm_forwarded_to_client_support'
-            when t.all_tags_aggregated ilike '%zowie_email_flow%'
-                then 'email_created_by_chatbot'
-            when t.all_tags_aggregated ilike '%in-app-message%'
-                then 'gp_comms_center'
-            when t.all_tags_aggregated ilike '%email_ticket%'
-                 and t.all_tags_aggregated not ilike '%::%'
-                 and t.all_tags_aggregated not ilike '%formcrafts_support_form%'
-                 and t.all_tags_aggregated not ilike '%internal_form%'
-                 and t.all_tags_aggregated not ilike '%zowie_email_flow%'
-                 and t.all_tags_aggregated not ilike '%in-app-message%'
-                 and (requester.email not ilike '%@deel.com%' or requester.agent_department != 'COGS - Customer Success')
-                then 'direct_email'
-            else 'other'
-        end as contact_entry_point,
         t.via_source_from_id,
         t.via_source_from_title,
         t.relationship_to_source,

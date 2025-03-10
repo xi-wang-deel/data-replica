@@ -115,28 +115,14 @@ view: fact_ops_support_cases {
     group_label: "Root Ticket fields"
     type: string
     sql: ${TABLE}.channel ;;
-    description: "The channel of the root ticket"
+    description: "Contact entry point, how the end-user reached out to us (Internal Form, External Form, App, etc.) for the root ticket"
   }
 
   dimension: channel_category {
     group_label: "Root Ticket fields"
     type: string
     sql: ${TABLE}.channel_category ;;
-    description: "The channel category of the root ticket"
-  }
-
-  dimension: contact_entry_point {
-    group_label: "Root Ticket fields"
-    type: string
-    sql: ${TABLE}.contact_entry_point ;;
-    description: "How the requester contacted Deel. Current options are
-          - direct_email: emailed a Deel support email address directly
-          - external_form
-          - internal_form
-          - csm_forwarded_to_client_support
-          - email_created_by_chatbot
-          - gp_comms_center
-          - other"
+    description: "The Category of the Channel/Tool(email, Voice, Chat, etc) the end-user used to communicate with us for the root ticket"
   }
 
   dimension: support_root_cause {

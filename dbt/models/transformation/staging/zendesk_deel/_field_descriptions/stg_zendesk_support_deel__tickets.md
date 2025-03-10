@@ -101,22 +101,7 @@ The API url of this ticket
 {% enddocs %}
 
 {% docs zendesk_support_deel_tickets__via_channel %} 
-Channel the enduser used to contact us:
-1.api
-2.chat
-3.email
-4.instagram_dm
-5.mobile
-6.native_messaging
-7.sample_ticket
-8.side_conversation
-9.sms
-10.sunshine_conversations_facebook_messenger
-11.sunshine_conversations_twitter_dm
-12.system
-13.voice
-14.web
-15.whatsapp
+Contact entry point, how they reached out to us (Internal Form, Chat, etc.)
 {% enddocs %}
 
 {% docs zendesk_support_deel_tickets__via_source_from_id %} 

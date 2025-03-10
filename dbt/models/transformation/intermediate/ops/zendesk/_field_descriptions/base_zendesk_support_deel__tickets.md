@@ -1,9 +1,9 @@
 # base_zendesk_support_deel__tickets
 
 {% docs base_zendesk_support_deel__tickets__via_channel_category %}
-Category of the channel that the ticket came in from
+Category of the channel/Tool they used to communicate with us:
 1.native_messaging: 'native_messaging', 'sunshine_conversations_api', 'chat'
-2.email: 'email', 'api', 'web', 'system'
+2.email: 'email', 'api', 'web', 'system', etc.
 3.social_media: 'instagram_dm', 'sunshine_conversations_facebook_messenger', 'sunshine_conversations_twitter_dm', 'whatsapp'
 4.voice: voice
 5.mobile: 'sms', 'mobile'

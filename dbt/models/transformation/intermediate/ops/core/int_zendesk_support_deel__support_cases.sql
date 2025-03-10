@@ -116,7 +116,6 @@ final as (
         root_ticket.first_group_category_ever as initial_group_category,
         root_ticket.via_channel,
         root_ticket.via_channel_category,
-        root_ticket.contact_entry_point,
         root_ticket.custom_root_cause_support as root_cause_support,
         root_ticket.custom_domain as domain,
         root_ticket.custom_product_team as product_team, --will update name later

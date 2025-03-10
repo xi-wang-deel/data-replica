@@ -151,7 +151,3 @@ models:
       - name: escalated_to_agent_at
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__escalated_to_zd_at") }}
-
-      - name: contact_entry_point
-        description: |
-          {{ doc("int_zendesk_support_deel_tickets__contact_entry_point") }}

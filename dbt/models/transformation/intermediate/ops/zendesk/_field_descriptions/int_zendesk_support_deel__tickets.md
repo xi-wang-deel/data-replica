@@ -284,17 +284,6 @@ True if the time between ticket created and ticket first closed is less than 1 s
 True if the ticket either has a spam root cause or was closed in less than 1 second
 {% enddocs %}
 
-{% docs int_zendesk_support_deel_tickets__contact_entry_point %}
-How the requester contacted Deel. Current options are
-- direct_email: emailed a Deel support email address directly
-- external_form
-- internal_form
-- csm_forwarded_to_client_support
-- email_created_by_chatbot
-- gp_comms_center
-- other
-{% enddocs %}
-
 {% docs int_zendesk_support_deel_tickets__is_submitted_by_deel %}
 Boolean to indicate if the ticket was submitted by an agent or admin user
 {% enddocs %}
