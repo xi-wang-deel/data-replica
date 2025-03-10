@@ -124,6 +124,18 @@ view: dim_deel_engage_ats_locations {
     description: "Count of Jobs Locations ID"
   }
 
+  measure: count_jobs {
+    type: count_distinct
+    sql: ${TABLE}.job_id ;;
+    description: "Count of Jobs with locations"
+  }
+
+  measure: count_location_organizations {
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "Count of Location Organizations"
+  }
+
 #}
 
 }

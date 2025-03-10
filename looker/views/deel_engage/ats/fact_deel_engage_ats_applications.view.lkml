@@ -207,6 +207,18 @@ view: fact_deel_engage_ats_applications {
     description: "Count of Applications"
   }
 
+  measure: count_jobs_with_applications {
+    type: count_distinct
+    sql: ${TABLE}.job_id ;;
+    description: "Count of jobs"
+  }
+
+  measure: count_candidates {
+    type: count_distinct
+    sql: ${TABLE}.candidate_id ;;
+    description: "Count of candidates"
+  }
+
 
 #}
 

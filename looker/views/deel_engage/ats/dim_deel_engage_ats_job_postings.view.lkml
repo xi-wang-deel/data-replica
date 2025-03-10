@@ -139,7 +139,7 @@ view: dim_deel_engage_ats_job_postings {
 #---MEASURES---#
 ##################
 
-  measure: count_job_postings_id {
+  measure: count_job_postings {
     type: count_distinct
     sql: ${TABLE}.job_postings_id ;;
     description: "Count of distinct job postings"

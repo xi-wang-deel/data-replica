@@ -169,13 +169,37 @@ view: dim_deel_engage_ats_jobs {
   }
 
 ##################
-#---DIMENSIONS---#
+#---MEASURES---#
 ##################
 
   measure: count_job_employment_type{
     type: count_distinct
     sql: ${TABLE}.job_employment_type_id ;;
     description: "Count of Job Employment Types"
+  }
+
+  measure: count_jobs{
+    type: count_distinct
+    sql: ${TABLE}.job_id ;;
+    description: "Count of Jobs"
+  }
+
+  measure: count_closure_reasons{
+    type: count_distinct
+    sql: ${TABLE}.closure_reason_id ;;
+    description: "Count of Closure Reasons"
+  }
+
+  measure: count_approval_rules {
+    type: count_distinct
+    sql: ${TABLE}.approval_rule_id ;;
+    description: "Count of Approval Rules"
+  }
+
+  measure: count_organizations_with_jobs {
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "Count of Organizations"
   }
 
 #}

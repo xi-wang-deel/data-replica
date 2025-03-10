@@ -359,20 +359,20 @@ explore: dim_deel_engage_cs_onboarding_organizations {
 }
 
 
-explore: fact_deel_engage_ats_applications {
+explore: dim_deel_engage_ats_jobs {
   label: "Deel Engage ATS"
-  view_label: "Applications"
+  view_label: "Jobs"
 
   join: dim_deel_engage_ats_job_postings {
     view_label: "Job Postings"
-    from: fact_deel_engage_ats_applications
+    from: dim_deel_engage_ats_job_postings
     type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_deel_engage_ats_applications.job_id} = ${dim_deel_engage_ats_job_postings.job_id} ;;
+    relationship: many_to_many
+    sql_on: ${dim_deel_engage_ats_jobs.job_id} = ${dim_deel_engage_ats_job_postings.job_id} ;;
   }
 
-  join: dim_deel_engage_ats_jobs {
-    view_label: "Jobs"
+  join: fact_deel_engage_ats_applications {
+    view_label: "Applications"
     from: fact_deel_engage_ats_applications
     type: left_outer
     relationship: many_to_many
@@ -381,7 +381,7 @@ explore: fact_deel_engage_ats_applications {
 
   join: dim_deel_engage_ats_interview_plans {
     view_label: "Interview Plans"
-    from: dim_deel_engage_ats_jobs
+    from: dim_deel_engage_ats_interview_plans
     type: left_outer
     relationship: many_to_one
     sql_on: ${dim_deel_engage_ats_jobs.job_id} = ${dim_deel_engage_ats_interview_plans.job_id} ;;
@@ -389,10 +389,10 @@ explore: fact_deel_engage_ats_applications {
 
   join: dim_deel_engage_ats_organizations {
     view_label: "ATS Organizations"
-    from: dim_deel_engage_ats_jobs
+    from: dim_deel_engage_ats_organizations
     type: left_outer
     relationship: many_to_many
-    sql_on: ${dim_deel_engage_ats_jobs.organization_id } = ${dim_deel_engage_ats_organizations.job_id} ;;
+    sql_on: ${dim_deel_engage_ats_jobs.organization_id} = ${dim_deel_engage_ats_organizations.organization_id} ;;
   }
 
   join: dim_deel_engage_ats_locations {
@@ -401,6 +401,14 @@ explore: fact_deel_engage_ats_applications {
     type: left_outer
     relationship: many_to_many
     sql_on: ${dim_deel_engage_ats_locations.organization_id} = ${dim_deel_engage_ats_organizations.organization_id} ;;
+  }
+
+  join: dim_organization {
+    view_label: "Organzations"
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_deel_engage_ats_jobs.organization_id} = ${dim_organization.organization_uuid} ;;
   }
 
 }
