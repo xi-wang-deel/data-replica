@@ -193,6 +193,7 @@ final as (
         contracts.team_id,
         contracts.hris_profile_id,
         contracts.eor_id,
+        contracts.worker_name_birthdate_id,
 
         -- Contract Core Info
         contracts.contract_type,
@@ -215,6 +216,7 @@ final as (
         contracts.is_initiating_contract_of_transition_flow,
         contracts.is_created_through_contract_transition_flow,
         contracts.is_likely_fake_contract,
+        contracts.rank_of_contract,
 
         -- Contract Main Milestones
         c.created_at,

@@ -1315,3 +1315,11 @@ models:
       - name: is_created_through_vms
         description: |
           {{ doc("int_contracts__is_created_through_vms") }}
+      
+      - name: worker_name_birthdate_id
+        description: |
+          {{ doc("int_contracts__worker_name_birthdate_id") }}
+
+      - name: rank_of_contract
+        description: |
+          {{ doc("int_contracts__rank_of_contract") }}

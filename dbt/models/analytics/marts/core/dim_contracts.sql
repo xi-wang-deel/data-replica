@@ -51,6 +51,7 @@ with final as (
         contracts.msa_document_id,
         contracts.case_type_id,
         contracts.document_type_id,
+        contracts.worker_name_birthdate_id,
 
         -- Contract Core Info
         -- This group collects info mainly from the source contract table and for mainly fields that are common to all contract types.
@@ -97,6 +98,7 @@ with final as (
         contracts.is_created_through_contract_transition_flow,
         contracts.is_created_through_vms,
         contracts.is_likely_fake_contract,
+        contracts.rank_of_contract,
 
         -- Contract Main Milestones
         -- This group is for main milestone points of a contract within its whole lifecycle.

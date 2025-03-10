@@ -537,3 +537,12 @@ based on whether the contract has been flagged as fake upon manual review.
 Flag indicating if the given contract is created through the vms flow (vendor management system).
 {% enddocs %}
 
+{% docs int_contracts__worker_name_birthdate_id %}
+Generated person identifier based on first and last name and birth date. This can be used to identify the person across different organizations 
+even when the hris_profile_id, user_id, profile_id changes.
+{% enddocs %}
+
+{% docs int_contracts__rank_of_contract %}
+Rank of contracts per worker_name_birthdate_id based on the activation date of the contracts.
+{% enddocs %}
+

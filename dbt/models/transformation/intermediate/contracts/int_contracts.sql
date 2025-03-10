@@ -313,8 +313,6 @@ last_contract_per_worker as (
             on c.contract_id = wp.contract_id
 ),
 
-
-
 contract_revenues as (
     select
         truncate(contract_id) as contract_id,
@@ -434,6 +432,35 @@ approval_framework as (
 
 ),
 
+worker_names as (
+    select
+        contracts.contract_id,
+        lower(coalesce(worker_profiles.first_name, peo_contracts.first_name, hris_profiles.first_name)) as worker_first_name,
+        lower(coalesce(worker_profiles.last_name, peo_contracts.last_name, hris_profiles.last_name)) as worker_last_name,
+        coalesce(hris_profiles.date_of_birth, worker_profiles.birth_date) as worker_date_of_birth
+    from contracts as contracts
+        left join {{ ref('stg_deel_peo__peo_contracts') }} as peo_contracts
+            on contracts.contract_id = peo_contracts.deel_contract_id
+        left join {{ ref('int_worker_profile_to_contract_mapping') }} as worker_profiles
+            on contracts.contract_id = worker_profiles.contract_id
+        left join {{ ref('stg_deel_public__hris_profiles') }} as hris_profiles
+            on contracts.hris_profile_id = hris_profiles.hris_profile_id
+),
+
+-- Identify the person across multiple organizations
+person_identification as (
+    select
+        contract_id,
+        {{ dbt_utils.generate_surrogate_key(['worker_first_name', 'worker_last_name', 'worker_date_of_birth']) }} as worker_name_birthdate_id
+    from worker_names
+    where
+        -- filter out people that don't have the info necessary for id generation
+        worker_first_name is not null
+        and worker_last_name is not null
+        and worker_date_of_birth is not null
+        and worker_first_name != 'Auto' -- these are some kind of auto generated test contracts made in 2021
+),
+
 final as (
     select
         -- Grouping is made according to context except IDs.
@@ -479,6 +506,7 @@ final as (
             when contracts.contract_type_main = 'gp' then contracts.client_legal_entity_id
         end as payroll_legal_entity_id, -- TO DO: check payroll entity for other contract types
         contracts.signature_request_id,
+        pi.worker_name_birthdate_id,
 
         -- Employment Country Data
         coalesce(et.country, eor_contracts.employment_country) as employment_country,
@@ -562,6 +590,7 @@ final as (
         iff(ctr_new.new_contract_oid is not null, true, false) as is_created_through_contract_transition_flow,
         iff(vms.contract_id is not null, true, false) as is_created_through_vms,
         coalesce(fake.is_manually_reviewed_fake_contract, fake.is_probable_fake_contract) as is_likely_fake_contract,
+        rank() over (partition by pi.worker_name_birthdate_id order by milestones.activated_at asc) as rank_of_contract,
 
         -- Contract Main Milestones
         -- This group is for main milestone points of a contract within its whole lifecycle.
@@ -718,9 +747,9 @@ final as (
         -- Fields related to the information about the worker profile of the contract.
         worker_profiles.worker_profile_type,
         coalesce(worker_profiles.name, eor_sow.employee_legal_name) as worker_name,
-        coalesce(worker_profiles.first_name, peo_contracts.first_name) as worker_first_name,
+        coalesce(worker_profiles.first_name, peo_contracts.first_name, hris_profiles.first_name) as worker_first_name,
         worker_profiles.middle_name as worker_middle_name,
-        coalesce(worker_profiles.last_name, peo_contracts.last_name) as worker_last_name,
+        coalesce(worker_profiles.last_name, peo_contracts.last_name, hris_profiles.last_name) as worker_last_name,
         coalesce(worker_profiles.email, eor_sow.employee_email) as worker_email,
         worker_country.alpha_2 as worker_country,
         worker_country.name as worker_country_full_name,
@@ -1068,6 +1097,8 @@ final as (
             on contracts.contract_oid = c_visas.contract_oid
         left join approval_framework as approval_framework
             on contracts.contract_id = approval_framework.contract_id
+        left join person_identification as pi
+            on contracts.contract_id = pi.contract_id
 
         -- Joins on Seeds
         left join {{ ref('stg_seeds_countries') }} as org_country

@@ -69,6 +69,7 @@ final as (
         contracts_activity.team_id,
         contracts_activity.contract_owning_legal_entity_id,
         contracts_activity.client_legal_entity_id,
+        contracts_activity.worker_name_birthdate_id,
 
         -- Contract Core Info
         -- This group collects info mainly from the source contract table and for mainly fields that are common to all contract types.
@@ -91,6 +92,7 @@ final as (
         contracts_activity.is_usp_embedded_contract,
         contracts_activity.is_contract_created_via_api,
         contracts_activity.is_likely_fake_contract,
+        contracts_activity.rank_of_contract,
 
         -- Contract Main Milestones
         -- This group is for main milestone points of a contract within its whole lifecycle.

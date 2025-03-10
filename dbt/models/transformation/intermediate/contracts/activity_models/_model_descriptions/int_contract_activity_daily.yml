@@ -569,4 +569,12 @@ models:
       - name: has_multiple_signatories
         description: |
           {{ doc("int_contract_activity_daily__has_multiple_signatories") }}
+          
+      - name: worker_name_birthdate_id
+        description: |
+          {{ doc("int_contracts__worker_name_birthdate_id") }}
+
+      - name: rank_of_contract
+        description: |
+          {{ doc("int_contracts__rank_of_contract") }}
 
