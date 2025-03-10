@@ -24,19 +24,19 @@ high_risk_industries as (
         {{ ref('aml_industry_risk') }} as ris
         inner join
             {{ source('deel_public', 'legalentities') }} as leg
-            on ris.sic_code = leg.sic_number
+            on ris.sic_code::varchar = leg.sic_number
 ),
 
 ubo_info as (
     select
         cddcore.cdd_core_id,
         max(case
-            when array_contains('owner', cddusers.responsibilities::array (varchar))
+            when array_contains('owner'::variant, cddusers.responsibilities)
                 then country_risk.risk_value
             else 0
         end) as max_owner_risk,
         max(case
-            when array_contains('controllingOfficer', cddusers.responsibilities::array (varchar))
+            when array_contains('controllingOfficer'::variant, cddusers.responsibilities)
                 then country_risk.risk_value
             else 0
         end) as max_controlling_officer_risk

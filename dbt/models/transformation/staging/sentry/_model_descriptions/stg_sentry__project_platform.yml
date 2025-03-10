@@ -7,13 +7,17 @@ models:
     description: |
       This staging file is for preparing the raw.sentry.project_platform source for downstream data modeling.
     columns:
-      - name: project_id
+      - name: unique_key
         description: |
-          {{ doc("stg_sentry__project_platform__project_id") }}
+          {{ doc("stg_sentry__project_platform__unique_key") }}
         data_tests:
           - not_null
           - unique
-      
+
+      - name: project_id
+        description: |
+          {{ doc("stg_sentry__project_platform__project_id") }}
+
       - name: platform
         description: |
           {{ doc("stg_sentry__project_platform__platform") }}

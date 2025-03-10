@@ -13,6 +13,7 @@ with final as (
         -- Primary Key
 
         -- IDs
+        {{ dbt_utils.generate_surrogate_key(['project_id', 'platform']) }} as unique_key,
         project_id,
 
         -- Strings
