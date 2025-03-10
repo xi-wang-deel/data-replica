@@ -8,9 +8,9 @@
 ) }}
 
 
-with max_reporting_date as (
-    select max(reporting_date) as max_date
-    from {{ ref('int_organization_product_features_usage_daily') }}
+with max_reporting_month as (
+    select max(reporting_month) as max_month
+    from {{ ref('int_organization_product_features_usage_monthly') }}
 ),
 
 organizations_with_api_integration as (
@@ -28,10 +28,10 @@ organizations_with_total_contracts as (
         organization_id,
         output_metric::int as total_active_contracts,
         is_adopted as has_active_contracts
-    from {{ ref('int_organization_product_features_usage_daily') }}
+    from {{ ref('int_organization_product_features_usage_monthly') }}
     where
         true
-        and reporting_date = (select max_date from max_reporting_date)
+        and reporting_month = (select max_month from max_reporting_month)
         and feature_name = 'total_contracts'
 ),
 
@@ -100,12 +100,13 @@ organizations_documents_engagement as (
         coalesce(opud.adoption_status, 'no_adoption') as documents_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_documents_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'documents_engagement'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- background_check
@@ -117,12 +118,13 @@ organizations_background_check as (
         coalesce(opud.adoption_status, 'no_adoption') as background_check_usage_level,
         coalesce(opud.is_adopted, false) as has_background_check_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'background_checks'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- contracts_travel_insurance
@@ -135,12 +137,13 @@ organizations_contracts_travel_insurance as (
         coalesce(opud.adoption_status, 'no_adoption') as travel_insurance_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_travel_insurance_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'contracts_travel_insurance'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 
 ),
 
@@ -154,12 +157,13 @@ organizations_eor_expenses as (
         coalesce(opud.adoption_status, 'no_adoption') as expenses_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_expenses_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'eor_expenses'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- equity_grants
@@ -172,12 +176,13 @@ organizations_equity_grants as (
         coalesce(opud.adoption_status, 'no_adoption') as equity_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_equity_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'equity_grants'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- deel_hr_time_off
@@ -190,12 +195,13 @@ organizations_deel_hr_time_off as (
         coalesce(opud.adoption_status, 'no_adoption') as time_off_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_time_off_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'deel_hr_time_off'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- deel_hr_custom_fields
@@ -208,12 +214,13 @@ organizations_deel_hr_custom_fields as (
         coalesce(opud.adoption_status, 'no_adoption') as custom_field_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_custom_field_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'deel_hr_custom_fields'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- eor_benefits
@@ -226,12 +233,13 @@ organizations_eor_benefits as (
         coalesce(opud.adoption_status, 'no_adoption') as benefits_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_benefits_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'eor_benefits'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- misclassification_assessment
@@ -244,12 +252,13 @@ organizations_misclassification_assessment as (
         coalesce(opud.adoption_status, 'no_adoption') as misclassification_assessment_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_misclassification_assessment_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'misclassification_assessment'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- deel_ai
@@ -261,12 +270,13 @@ organizations_deel_ai as (
         coalesce(opud.adoption_status, 'no_adoption') as deel_ai_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_deel_ai_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'deel_ai'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- peo_autopayroll
@@ -278,12 +288,13 @@ organizations_peo_autopayroll as (
         coalesce(opud.adoption_status, 'no_adoption') as peo_autopayroll_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_peo_autopayroll_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'peo_autopayroll'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- deel_hr_workflows_adoption
@@ -295,12 +306,13 @@ organizations_deel_hr_workflows as (
         coalesce(opud.adoption_status, 'no_adoption') as workflows_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_workflows_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'deel_hr_workflows_adoption'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- deel_hr_org_chart_relationships
@@ -311,12 +323,13 @@ organizations_deel_hr_org_chart_relationships as (
         coalesce(opud.adoption_status, 'no_adoption') as org_chart_usage_level,
         coalesce(opud.is_adopted, false) as is_org_chart_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'deel_hr_org_chart_relationships'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- deel_hr_setup
@@ -327,12 +340,13 @@ organizations_deel_hr_setup as (
         coalesce(opud.adoption_status, 'no_adoption') as deel_hr_usage_level,
         coalesce(opud.is_adopted, false) as is_deel_hr_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'deel_hr_setup'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- contracts_provided_equipment
@@ -345,12 +359,13 @@ organizations_contracts_provided_equipment as (
         coalesce(opud.adoption_status, 'no_adoption') as equipment_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_equipment_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'contracts_provided_equipment'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- client_payment_autopay
@@ -362,12 +377,13 @@ organizations_client_payment_autopay as (
         coalesce(opud.adoption_status, 'no_adoption') as autopay_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_autopay_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'client_payment_automated_payments'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- roles
@@ -380,12 +396,13 @@ organizations_roles as (
         coalesce(opud.adoption_status, 'no_adoption') as roles_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_roles_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'roles'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- ic_contracts
@@ -398,12 +415,13 @@ organizations_ic_contracts as (
         coalesce(opud.adoption_status, 'no_adoption') as ic_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_ic_contracts_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'ic_contracts'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- gp_contracts
@@ -416,12 +434,13 @@ organizations_gp_contracts as (
         coalesce(opud.adoption_status, 'no_adoption') as gp_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_gp_contracts_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'gp_contracts'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- hris_contracts
@@ -434,12 +453,13 @@ organizations_hris_contracts as (
         coalesce(opud.adoption_status, 'no_adoption') as hris_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_hris_contracts_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'hris_contracts'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 
@@ -453,12 +473,13 @@ organizations_eor_contracts as (
         coalesce(opud.adoption_status, 'no_adoption') as eor_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_eor_contracts_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'eor_contracts'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- peo_contracts
@@ -471,12 +492,13 @@ organizations_peo_contracts as (
         coalesce(opud.adoption_status, 'no_adoption') as peo_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_peo_contracts_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'peo_contracts'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- ic_shielded_contracts
@@ -489,12 +511,13 @@ organizations_ic_shielded_contracts as (
         coalesce(opud.adoption_status, 'no_adoption') as ic_shielded_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_ic_shielded_contracts_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'ic_shielded_contracts'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- eor_mobility_contracts
@@ -507,12 +530,13 @@ organizations_eor_mobility_contracts as (
         coalesce(opud.adoption_status, 'no_adoption') as eor_mobility_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_eor_mobility_contracts_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'eor_mobility_contracts'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- eor_hourly_contracts
@@ -525,12 +549,13 @@ organizations_eor_hourly_contracts as (
         coalesce(opud.adoption_status, 'no_adoption') as hourly_eor_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_hourly_eor_contracts_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'eor_hourly_contracts'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- integrations_ats
@@ -543,12 +568,13 @@ organizations_integrations_ats as (
         coalesce(opud.adoption_status, 'no_adoption') as integrations_ats_usage_level,
         coalesce(opud.is_adopted, false) as has_integration_ats_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'integrations_ats'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- integrations_accounting
@@ -561,12 +587,13 @@ organizations_integrations_accounting as (
         coalesce(opud.adoption_status, 'no_adoption') as integrations_accounting_usage_level,
         coalesce(opud.is_adopted, false) as has_integration_accounting_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'integrations_accounting'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- integrations_calendar
@@ -579,12 +606,13 @@ organizations_integrations_calendar as (
         coalesce(opud.adoption_status, 'no_adoption') as integrations_calendar_usage_level,
         coalesce(opud.is_adopted, false) as has_integration_calendar_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'integrations_calendar'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- integrations_company_communications
@@ -597,12 +625,13 @@ organizations_integrations_company_communications as (
         coalesce(opud.adoption_status, 'no_adoption') as company_communications_integrations_usage_level,
         coalesce(opud.is_adopted, false) as has_integration_company_communications_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'integrations_company_communications'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- integrations_expense_management
@@ -615,12 +644,13 @@ organizations_integrations_expense_management as (
         coalesce(opud.adoption_status, 'no_adoption') as integrations_expense_management_usage_level,
         coalesce(opud.is_adopted, false) as has_integration_expense_management_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'integrations_expense_management'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- integrations_hris
@@ -633,12 +663,13 @@ organizations_integrations_hris as (
         coalesce(opud.adoption_status, 'no_adoption') as integrations_hris_usage_level,
         coalesce(opud.is_adopted, false) as has_integration_hris_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'integrations_hris'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- integrations_sso
@@ -651,12 +682,13 @@ organizations_integrations_sso as (
         coalesce(opud.adoption_status, 'no_adoption') as sso_integrations_usage_level,
         coalesce(opud.is_adopted, false) as has_sso_integrationso_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'integrations_sso'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- integrations_equity
@@ -669,12 +701,13 @@ organizations_integrations_equity as (
         coalesce(opud.adoption_status, 'no_adoption') as integrations_equity_usage_level,
         coalesce(opud.is_adopted, false) as has_integration_equity_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'integrations_equity'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- eor_equity_service
@@ -687,12 +720,13 @@ organizations_eor_equity_service as (
         coalesce(opud.adoption_status, 'no_adoption') as eor_equity_service_usage_level,
         coalesce(opud.is_adopted, false) as has_eor_equity_service_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
             on
                 ob.organization_id = opud.organization_id
-                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.reporting_month = (select max_month from max_reporting_month)
                 and opud.feature_name = 'eor_equity_service'
-        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 )
 
 select

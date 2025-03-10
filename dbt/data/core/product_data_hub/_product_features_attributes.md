@@ -31,3 +31,7 @@ Description of what it means for the product feature to be adopted
 {% docs product_features_attributes__recommendation_ownership %}
 Owner team of the feature
 {% enddocs %}
+
+{% docs product_features_attributes__category %}
+Category of the feature
+{% enddocs %}

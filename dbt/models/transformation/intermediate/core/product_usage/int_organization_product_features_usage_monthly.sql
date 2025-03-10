@@ -1,15 +1,35 @@
 -- int_organization_product_features_usage_monthly.sql
-{{
-  config(
-    materialized = 'table',
+
+-- depends_on: {{ ref('stg_dbt_artifacts__model_executions') }}
+
+{{ config(
+    materialized = 'incremental',
     schema = 'core',
-    tags = ['core', 'product_data_hub']
-  )
+    unique_key = 'unique_key',
+    tags = ['core', 'product_data_hub'],
+    incremental_strategy='delete+insert',
+    on_schema_change = 'sync_all_columns',
+    cluster_by = 'reporting_month',
+    transient = false,
+    )
 }}
 
-with final as (
+with incremental_cte as (
+    select *
+    from {{ ref('int_organization_product_features_usage_daily') }}
+    {% if is_incremental() %} --noqa
+        where reporting_date >= (
+            select max(dbt_run_completed_at) as last_run_completed_at
+            from {{ ref('stg_dbt_artifacts__model_executions') }}
+            where
+                node_id = 'model.snowflake.int_organization_product_features_usage_monthly'
+                and status = 'success' and dbt_run_completed_at is not null
+            ) --noqa
+    {% endif %} --noqa
+),
+
+final as (
     select
-        unique_key,
         date_trunc(month, reporting_date) as reporting_month,
         organization_id,
         feature_category,
@@ -22,8 +42,7 @@ with final as (
         output_metric,
         adoption_status,
         is_adopted
-    from {{ ref('int_organization_product_features_usage_daily') }}
-
+    from incremental_cte
     -- see int_organization_product_features_usage_monthly__reporting_month for more details
     where iff(
         date_trunc(month, reporting_date) = date_trunc(month, current_date),
@@ -36,5 +55,8 @@ with final as (
     )
 )
 
-select *
+select
+    {{ dbt_utils.generate_surrogate_key(
+            ['reporting_month', 'organization_id', 'feature_category', 'feature_name']) }} as unique_key,
+    *
 from final

@@ -1,0 +1,15 @@
+version: 2
+
+seeds:
+  - name: feature_metric_types
+    config:
+      enabled: true
+      persist_docs: { "relation": true, "columns": true }
+
+    columns:
+      - name: feature_type
+        tests:
+          - accepted_values:
+              values: ["product", "feature", "integration"]
+
+      - name: metric_category

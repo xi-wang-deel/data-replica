@@ -6,7 +6,8 @@ models:
       group: data_platform
     description: |
       This model is a long table of final metrics at the organization / feature / month granularity.
-      See int_organization_product_features_usage_monthly__reporting_month for more details on how the model is built.  
+      See int_organization_product_features_usage_monthly__reporting_month for more details on how the model is built.
+      See this documentation for more details on the reload strategy: https://docs.google.com/document/d/1J2fnCwGdRB7nyBZwhB2Fcpx56M32oEAuDwX8CrJcagw/edit?tab=t.0
 
     columns:
       - name: unique_key

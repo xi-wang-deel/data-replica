@@ -19,7 +19,8 @@ with final as (
         is_revenue_generating,
         is_golden_deel_feature,
         adoption_threshold_definition,
-        recommendation_ownership
+        recommendation_ownership,
+        category
     from {{ ref('int_product_features') }}
 )
 

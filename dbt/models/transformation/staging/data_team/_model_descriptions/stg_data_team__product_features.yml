@@ -22,3 +22,6 @@ models:
         data_tests:
           - unique
           - not_null
+          - relationships:
+              to: ref('stg_data_team__product_features')
+              field: feature_name

@@ -63,3 +63,8 @@ models:
         data_type: string
         description: |
           {{ doc("product_features_attributes__recommendation_ownership") }}
+
+      - name: category
+        data_type: string
+        description: |
+          {{ doc("product_features_attributes__category") }}

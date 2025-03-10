@@ -244,12 +244,12 @@ final as (
             )
         ) as is_included_in_report,
         (
-            coalesce(de.account_csm_name, 'other') <> coalesce(tb.account_csm_name_end_last_quarter, 'other')
+            coalesce(de.account_csm_name, 'other') != coalesce(tb.account_csm_name_end_last_quarter, 'other')
             and de.account_csm_name is not null
             and tb.account_csm_name_end_last_quarter is null
         ) as is_csm_first_assigned_in_quarter,
         (
-            coalesce(de.account_csm_name, 'other') <> coalesce(tb.account_csm_name_end_last_quarter, 'other')
+            coalesce(de.account_csm_name, 'other') != coalesce(tb.account_csm_name_end_last_quarter, 'other')
             and de.account_csm_name is not null
             and tb.account_csm_name_end_last_quarter is not null
         ) as is_csm_reassigned_in_quarter,
