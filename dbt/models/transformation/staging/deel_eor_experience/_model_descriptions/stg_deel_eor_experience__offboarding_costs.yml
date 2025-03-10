@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__offboarding_costs
+    config:
+      group: eor
+    description:  |
+
+      Table containing individual costs associated with Offboarding calculations
+
+    columns:
+      - name: offboarding_cost_id
+        description: |
+          {{ doc("stg_deel_eor_experience__offboarding_costs__offboarding_cost_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: offboarding_costs_calculations_contract_id
+        description: |
+          {{ doc("stg_deel_eor_experience__offboarding_costs__offboarding_costs_calculations_contract_id") }}
+
+      - name: used_formula_id
+        description: |
+          {{ doc("stg_deel_eor_experience__offboarding_costs__used_formula_id") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_eor_experience__offboarding_costs__amount") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("stg_deel_eor_experience__offboarding_costs__amount_usd") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_eor_experience__offboarding_costs__description") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_eor_experience__offboarding_costs__name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_eor_experience__offboarding_costs__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_eor_experience__offboarding_costs__updated_at") }}

@@ -29,6 +29,9 @@ sources:
       - name: employment_verification_letter_requests
       - name: fixed_adjustments
       - name: incentive_plans
+      - name: offboarding_costs
+      - name: offboarding_costs_calculations
+      - name: offboarding_costs_calculations_contract
       - name: organization_settings
       - name: payroll_verification_details
       - name: taxreduction
