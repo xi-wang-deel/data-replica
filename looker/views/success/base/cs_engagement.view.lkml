@@ -347,7 +347,6 @@ view: cs_engagement {
 
   dimension: is_included_in_report {
     type: yesno
-    hidden: yes
     sql: ${TABLE}.is_included_in_report ;;
     description: "Boolean that flags whether or not the organization should be included in any reports (is_included_in_portfolio or (was_included_in_portfolio_end_last_quarter AND was_csm_scaled_pooled_end_last_quarter))."
   }
