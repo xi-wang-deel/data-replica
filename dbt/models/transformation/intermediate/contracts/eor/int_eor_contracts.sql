@@ -557,6 +557,7 @@ final as (
         ) as management_fee_usd,
         coalesce(es.eor_management_fee, es.management_fee) as management_fee,
         es.health_benefit,
+        es.work_hours_per_week,
         ec.is_consultant_contract,
         aco.ammendments_count,
         case

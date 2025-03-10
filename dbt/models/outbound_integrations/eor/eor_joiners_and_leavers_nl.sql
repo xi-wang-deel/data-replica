@@ -7,7 +7,24 @@
     tags = ['hourly', 'eor']
 ) }}
 
-with eor_contracts as (
+with initials as (
+
+    select
+        eor.contract_oid,
+        eor.worker_name,
+        array_to_string(
+            array_agg(distinct left(trim(word.value), 1)),
+            ''
+        ) as initials
+    from {{ ref('int_eor_contracts') }} as eor,
+        table(
+            split_to_table(eor.worker_name, ' ')
+        ) as word
+    group by eor.worker_name, eor.contract_oid
+
+),
+
+eor_contracts as (
 
     select *
     from {{ ref('int_eor_contracts') }}
@@ -37,19 +54,54 @@ additional_info as (
 
 joiners as (
     select
-        'joiner' as joiner_or_leaver,
-        eor.contract_oid,
-        eor.worker_name,
-        eor.worker_first_name,
-        eor.worker_last_name,
-        eor.start_date,
-        pii.dob as date_of_birth,
-        pii.employee_address,
-        es.work_hours_per_week,
-        eor.job_title,
-        eor.end_date,
-        cai.bsn,
-        eor.description
+        eor.payroll_legal_entity_id as "Code_Employer",
+        cai.bsn as social_security_number,
+        eor.contract_oid as "Personnel_Number",
+        eor.contract_oid as "EmployeeID",
+        eor.worker_last_name as "Birth_surname",
+        '' as "Surname_prefix",
+        '' as "Partner_surname",
+        '' as "Partner_prefix",
+        '' as "Name_notation_preference",
+        i.initials as "Initials",
+        eor.worker_first_name as "First_name",
+        pii.gender as "Gender",
+        to_char(pii.dob, 'DD-MM-YYYY') as "Birth_date",
+        '' as "Date_of_death",
+        array_to_string(regexp_substr_all(pii.employee_address, '[A-Za-z]+( [A-Za-z]+)?( [A-Za-z]+)?'), ', ') as "address",
+        array_to_string(regexp_substr_all(pii.employee_address, '\\b\\w*\\d+\\w*\\b'), ', ') as "house_number",
+        '' as "House_number_suffix",
+        pii.zip as "Postal_code",
+        pii.city as "City",
+        eor.employment_country as "Land_Code",
+        '' as "Phone_work",
+        '' as "Phone_private",
+        '' as "Phone_mobile",
+        '' as "Email_address_work",
+        '' as "Email_address_private",
+        to_char(eor.start_date, 'DD-MM-YYYY') as "Start_date_of_labor_contract",
+        to_char(eor.end_date, 'DD-MM-YYYY') as "End_date_of_labor_contract",
+        '' as "SupervisorID",
+        eor.contract_oid as "EM_number",
+        '' as "Code_Department",
+        '' as "Name_Department",
+        '' as "Code_Function",
+        '' as "Name_Function",
+        '' as "Function_Group",
+        eor.work_hours_per_week as "Scope_employment",
+        to_char(eor.start_date, 'DD-MM-YYYY') as "Start_date_of_employment",
+        to_char(eor.end_date, 'DD-MM-YYYY') as "End_date_of_employment",
+        '' as "Gross_wage",
+        '' as "Payroll_tax_number",
+        '' as "Sector_code",
+        '' as "Risk_premium_group",
+        '' as "Employment_Category_code_1",
+        '' as "Employment_Category_code_2",
+        '' as "Employment_Category_code_3",
+        '' as "Employment_Category_code_4",
+        '' as "Employment_Category_code_5",
+        '' as "Employment_type",
+        '' as "No_Risk_status"
     from eor_contracts as eor
         left join eor_sow as es
             on
@@ -59,6 +111,8 @@ joiners as (
             on eor.contract_id = pii.contract_id
         left join additional_info as cai
             on eor.eor_employee_contract_id = cai.employee_contract_id
+        left join initials as i
+            on eor.contract_oid = i.contract_oid
     where
         eor.start_date >= current_date() - interval '30 days' and eor.start_date < current_date()
         and eor.employment_country = 'NL'
@@ -71,19 +125,54 @@ joiners as (
 
 leavers as (
     select
-        'leaver' as joiner_or_leaver,
-        eor.contract_oid,
-        eor.worker_name,
-        eor.worker_first_name,
-        eor.worker_last_name,
-        eor.start_date,
-        pii.dob as date_of_birth,
-        pii.employee_address,
-        es.work_hours_per_week,
-        eor.job_title,
-        eor.end_date,
-        cai.bsn,
-        eor.description
+        eor.payroll_legal_entity_id as "Code_Employer",
+        cai.bsn as social_security_number,
+        eor.contract_oid as "Personnel_Number",
+        eor.contract_oid as "EmployeeID",
+        eor.worker_last_name as "Birth_surname",
+        '' as "Surname_prefix",
+        '' as "Partner_surname",
+        '' as "Partner_prefix",
+        '' as "Name_notation_preference",
+        i.initials as "Initials",
+        eor.worker_first_name as "First_name",
+        pii.gender as "Gender",
+        to_char(pii.dob, 'DD-MM-YYYY') as "Birth_date",
+        '' as "Date_of_death",
+        array_to_string(regexp_substr_all(pii.employee_address, '[A-Za-z]+( [A-Za-z]+)?( [A-Za-z]+)?'), ', ') as "address",
+        array_to_string(regexp_substr_all(pii.employee_address, '\\b\\w*\\d+\\w*\\b'), ', ') as "house_number",
+        '' as "House_number_suffix",
+        pii.zip as "Postal_code",
+        pii.city as "City",
+        eor.employment_country as "Land_Code",
+        '' as "Phone_work",
+        '' as "Phone_private",
+        '' as "Phone_mobile",
+        '' as "Email_address_work",
+        '' as "Email_address_private",
+        to_char(eor.start_date, 'DD-MM-YYYY') as "Start_date_of_labor_contract",
+        to_char(eor.end_date, 'DD-MM-YYYY') as "End_date_of_labor_contract",
+        '' as "SupervisorID",
+        eor.contract_oid as "EM_number",
+        '' as "Code_Department",
+        '' as "Name_Department",
+        '' as "Code_Function",
+        '' as "Name_Function",
+        '' as "Function_Group",
+        eor.work_hours_per_week as "Scope_employment",
+        to_char(eor.start_date, 'DD-MM-YYYY') as "Start_date_of_employment",
+        to_char(eor.end_date, 'DD-MM-YYYY') as "End_date_of_employment",
+        '' as "Gross_wage",
+        '' as "Payroll_tax_number",
+        '' as "Sector_code",
+        '' as "Risk_premium_group",
+        '' as "Employment_Category_code_1",
+        '' as "Employment_Category_code_2",
+        '' as "Employment_Category_code_3",
+        '' as "Employment_Category_code_4",
+        '' as "Employment_Category_code_5",
+        '' as "Employment_type",
+        '' as "No_Risk_status"
     from eor_contracts as eor
         left join eor_sow as es
             on
@@ -93,6 +182,8 @@ leavers as (
             on eor.contract_id = pii.contract_id
         left join additional_info as cai
             on eor.eor_employee_contract_id = cai.employee_contract_id
+        left join initials as i
+            on eor.contract_oid = i.contract_oid
     where
         eor.end_date >= current_date() - interval '30 days' and eor.end_date < current_date()
         and eor.employment_country = 'NL'
@@ -100,6 +191,7 @@ leavers as (
         and eor.is_probable_fake_quote = false
         and eor.is_duplicate = false
         and eor.eor_type = 'deel'
+        and eor.status not in ('rejected', 'cancelled', 'user_cancelled')
 
 ),
 
