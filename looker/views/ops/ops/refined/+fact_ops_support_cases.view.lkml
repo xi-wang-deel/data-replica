@@ -53,7 +53,8 @@ view: +fact_ops_support_cases {
       created_at_date,
       was_escalated_from_ai,
       escalations,
-      movements,
+      follow_ups,
+      transfers,
       escalated_groups_list,
       ticket_ids
     ]
@@ -111,7 +112,21 @@ view: +fact_ops_support_cases {
     group_label: "Movements"
     type: yesno
     sql: ${escalations} > 0 ;;
-    description: "Boolean to show if the support case has zendesk escalations (ie. an agent escalated the case in Zendesk"
+    description: "Boolean to show if the support case has zendesk escalations (ie. an agent escalated the case in Zendesk)"
+  }
+
+  dimension: has_zendesk_transfers {
+    group_label: "Movements"
+    type: yesno
+    sql: ${transfers} > 0 ;;
+    description: "Boolean to show if the support case has zendesk transfers (ie. an agent transferred the case to another team in ZD)"
+  }
+
+  dimension: has_zendesk_follow_ups {
+    group_label: "Movements"
+    type: yesno
+    sql: ${follow_ups} > 0 ;;
+    description: "Boolean to show if the support case has zendesk escalations (ie. the case was reopened as a followup)"
   }
 
   dimension: was_escalated_from_ai {
@@ -429,6 +444,26 @@ view: +fact_ops_support_cases {
     drill_fields: [escalations*]
   }
 
+  measure: count_support_cases_with_zd_transfers {
+    label: "Count Cases with ZD Transfers"
+    type: count_distinct
+    sql: ${support_case_id} ;;
+    group_label: "Transfers"
+    filters: [has_zendesk_transfers: "yes"]
+    description: "Unique count of support cases that were transferred by an agent in Zendesk."
+    drill_fields: [escalations*]
+  }
+
+  measure: count_support_cases_with_zd_follow_ups {
+    label: "Count Cases with ZD Follow-ups"
+    type: count_distinct
+    sql: ${support_case_id} ;;
+    group_label: "Follow-ups"
+    filters: [has_zendesk_follow_ups: "yes"]
+    description: "Unique count of support cases that have a followup"
+    drill_fields: [escalations*]
+  }
+
   measure: count_support_cases_with_ai_escalation {
     label: "Count Cases with AI Escalation"
     type: count_distinct
@@ -436,6 +471,33 @@ view: +fact_ops_support_cases {
     group_label: "AI Escalation"
     filters: [was_escalated_from_ai: "yes"]
     description: "Unique count of support cases that were escalated to an agent by ai"
+    drill_fields: [escalations*]
+  }
+
+  measure: sum_zd_escalations {
+    label: "Count ZD Escalations"
+    type: sum
+    sql: ${escalations} ;;
+    group_label: "Agent Escalations"
+    description: "Total number of ZD escalations across the support cases"
+    drill_fields: [escalations*]
+  }
+
+  measure: sum_zd_transfers {
+    label: "Count ZD Transfers"
+    type: sum
+    sql: ${transfers} ;;
+    group_label: "Transfers"
+    description: "Total number of ZD transfers across the support cases"
+    drill_fields: [escalations*]
+  }
+
+  measure: sum_zd_follow_ups {
+    label: "Count ZD Follow-ups"
+    type: sum
+    sql: ${follow_ups} ;;
+    group_label: "Follow-ups"
+    description: "Total number of ZD follow-ups across the support cases"
     drill_fields: [escalations*]
   }
 
@@ -1154,7 +1216,7 @@ measure: p95_time_to_close_business_hours {
 # Total Escalation Rate SMA (recalculating the rate from sums)
   measure: sma7_total_escalation_rate {
     label: "SMA7 Escalation %"
-    group_label: "Escalations"
+    group_label: "Escalations (AI + Agent)"
     group_item_label: "SMA7"
     type: number
     sql: (
@@ -1177,7 +1239,7 @@ measure: p95_time_to_close_business_hours {
 
   measure: sma28_total_escalation_rate {
     label: "SMA28 Escalation %"
-    group_label: "Escalations"
+    group_label: "Escalations (AI + Agent)"
     group_item_label: "SMA28"
     type: number
     sql: (
@@ -1201,7 +1263,7 @@ measure: p95_time_to_close_business_hours {
 # Escalations Net Number SMA (averaging counts is acceptable)
   measure: sma7_escalation_net_number {
     label: "SMA7 Escalations Net Number"
-    group_label: "Escalations"
+    group_label: "Escalations (AI + Agent)"
     group_item_label: "SMA7"
     type: number
     sql: AVG(${count_support_cases_with_zd_escalation} + ${count_support_cases_with_ai_escalation})
@@ -1213,7 +1275,7 @@ measure: p95_time_to_close_business_hours {
 
   measure: sma28_escalation_net_number {
     label: "SMA28 Escalations Net Number"
-    group_label: "Escalations"
+    group_label: "Escalations (AI + Agent)"
     group_item_label: "SMA28"
     type: number
     sql: AVG(${count_support_cases_with_zd_escalation} + ${count_support_cases_with_ai_escalation})

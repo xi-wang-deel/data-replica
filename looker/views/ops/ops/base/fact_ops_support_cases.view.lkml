@@ -125,6 +125,20 @@ view: fact_ops_support_cases {
     description: "The channel category of the root ticket"
   }
 
+  dimension: contact_entry_point {
+    group_label: "Root Ticket fields"
+    type: string
+    sql: ${TABLE}.contact_entry_point ;;
+    description: "How the requester contacted Deel. Current options are
+          - direct_email: emailed a Deel support email address directly
+          - external_form
+          - internal_form
+          - csm_forwarded_to_client_support
+          - email_created_by_chatbot
+          - gp_comms_center
+          - other"
+  }
+
   dimension: support_root_cause {
     group_label: "Root Ticket fields"
     type: string
@@ -186,6 +200,20 @@ view: fact_ops_support_cases {
     type: number
     sql: ${TABLE}.escalations ;;
     description: "Number of escalations within the support case (can be to ZD or Jira)"
+  }
+
+  dimension: transfers {
+    group_label: "Movements"
+    type: number
+    sql: ${TABLE}.transfers ;;
+    description: "Number of transfers within the support case"
+  }
+
+  dimension: follow_ups {
+    group_label: "Movements"
+    type: number
+    sql: ${TABLE}.follow_ups ;;
+    description: "Number of transfers within the support case"
   }
 
   dimension: distinct_zd_tickets {
