@@ -6,15 +6,9 @@ models:
       group: eor
     description:  |
 
-      Table description
+      Final Table for EOR Time-Offs in Netherlands
 
     columns:
-      - name: time_off_id
-        description: |
-          {{ doc("eor_time_off_requests_nl__time_off_id") }}
-        data_tests:
-          - unique
-          - not_null
 
       - name: contract_oid
         description: |
