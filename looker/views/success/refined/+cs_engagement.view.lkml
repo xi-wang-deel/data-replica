@@ -328,7 +328,7 @@ view: +cs_engagement {
   }
 
   measure: total_active_clients_senior_csm {
-    label: "# Active Clients with 'Senior CSM' target (3.5)"
+    label: "# Active Clients with 'Senior CSM' target (3.0)"
     description: "Number of CS Active clients assigned to a CSM that was Senior-level (or higher) at the end of the previous quarter. A CS Active Client is a client that has started generating SaaS Revenue and is not churned or churning in the reporting month."
     label_from_parameter: reporting_timeframe
     sql: ${organization_id};;
@@ -339,7 +339,7 @@ view: +cs_engagement {
   }
 
   measure: total_active_clients_in_portfolio_senior_csm {
-    label: "# Active Clients with 'Senior CSM' target (3.5)"
+    label: "# Active Clients with 'Senior CSM' target (3.0)"
     description: "Number of CS Active clients assigned to a CSM that was Senior-level (or higher) at the end of the previous quarter. A CS Active Client is a client that has started generating SaaS Revenue and is not churned or churning in the reporting month. Clients that haven't completed their onboarding or whose journey is 'Escalations Only' are excluded."
     label_from_parameter: reporting_timeframe
     sql: ${organization_id};;
@@ -392,7 +392,28 @@ view: +cs_engagement {
     hidden: yes
     value_format_name: decimal_0
   }
-  ###
+
+  measure: total_active_clients_scaled_pooled {
+    label: "# Active Clients with 'Scaled Pooled' target"
+    description: "Number of CS Active clients to the 'Scaled Pooled' CSM. A CS Active Client is a client that has started generating SaaS Revenue and is not churned or churning in the reporting month."
+    label_from_parameter: reporting_timeframe
+    sql: ${organization_id};;
+    filters: [is_active_in_month : "yes", engagement_score_target_level: "scaled_pooled"]
+    type: count_distinct
+    hidden: yes
+    value_format_name: decimal_0
+  }
+
+  measure: total_active_clients_in_portfolio_scaled_pooled {
+    label: "# Active Clients with 'Scaled Pooled' target"
+    description: "Number of CS Active clients assigned to the 'Scaled Pooled' CSM. A CS Active Client is a client that has started generating SaaS Revenue and is not churned or churning in the reporting month. Clients that haven't completed their onboarding or whose journey is 'Escalations Only' are excluded."
+    label_from_parameter: reporting_timeframe
+    sql: ${organization_id};;
+    filters: [is_included_in_portfolio : "yes", engagement_score_target_level: "scaled_pooled"]
+    type: count_distinct
+    hidden: yes
+    value_format_name: decimal_0
+  }
 
   measure: csm_engagement_framework_score_final {
     label: "CSM Engagement Portfolio Score"
@@ -460,7 +481,7 @@ view: +cs_engagement {
     ;;
     ## Prevent target from being displayed if 'Scaled Pooled' or 'CSM Team' are included in the target (doesn't affect the Scaled Pooled Target Score tile)
     html:
-      {% if total_active_clients_in_portfolio_end_last_quarter._value > 0 %}
+      {% if total_active_clients_scaled_pooled_end_last_quarter._value > 0 %}
         <p style="color: white; background-color: white;">{{ value }}</p>
       {% else %}
         <p style="color: black;">{{ value }}</p>
