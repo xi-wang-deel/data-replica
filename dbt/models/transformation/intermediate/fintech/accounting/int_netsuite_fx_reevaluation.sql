@@ -15,6 +15,7 @@ with final as (
         {{ dbt_utils.generate_surrogate_key(['t.transaction_id', 'tal.transaction_line_id']) }} as unique_key,
         t.transaction_id,
         tal.transaction_line_id,
+        t.journal_entry_id,
 
         -- Strings
         nsacc.account_number as account_number,

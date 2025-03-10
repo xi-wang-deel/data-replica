@@ -20,6 +20,10 @@ models:
         description: |
           {{ doc("stg_netsuite_deel__transactions__transaction_id") }}
 
+      - name: journal_entry_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__journal_entry_id") }}          
+
       - name: transaction_line_id
         description: |
           {{ doc("stg_netsuite_deel__transaction_accountingline__transaction_line_id") }}
