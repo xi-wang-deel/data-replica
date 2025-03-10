@@ -37,6 +37,11 @@ view: +dim_whitelabel_resellers {
 #################
 
 #{
+  measure: count_organizations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    description: "Count distinct number of organizations"
+  }
 
   measure: count_resellers {
     type: count_distinct
@@ -57,6 +62,13 @@ view: +dim_whitelabel_resellers {
     filters: [is_whitelabel_enabled: "yes"]
     sql: ${organization_id} ;;
     description: "Count distinct number of organizations enabled white label"
+  }
+
+  measure: count_white_label_reseller_orgs {
+    type: count_distinct
+    filters: [client_category: "white-label reseller"]
+    sql: ${organization_id} ;;
+    description: "Count distinct number of organizations that are white-label reseller"
   }
 
   measure: count_white_label_only_orgs {
