@@ -42,6 +42,8 @@ explore: dim_snowflake_users {}
 
 explore: dim_snowflake_grants {}
 
+explore: fact_api_ingestions {}
+
 explore: fact_dbt_executions_models_enriched {
   label: "dbt Pipeline Executions"
   description: "Explore containing dbt executions for the last 3 months."
