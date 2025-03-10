@@ -256,6 +256,13 @@ view: dim_ic_contracts {
     description: "FK to the signatures table. This is not null when this contract has multiple client signatories requested to sign. Only valid for ic contracts."
   }
 
+  dimension: worker_name_birthdate_id {
+    type: string
+    group_label: "IDs"
+    sql: ${TABLE}.worker_name_birthdate_id ;;
+    description: "Generated person identifier based on first and last name and birth date. This can be used to identify the person across different organizations even when the hris_profile_id, user_id, profile_id changes."
+  }
+
   dimension: contract_type {
     type: string
     group_label: "Contract Core Info"
@@ -555,6 +562,13 @@ view: dim_ic_contracts {
     group_label: "Contract Core Info"
     sql: ${TABLE}.is_created_through_vms ;;
     description: "Flag indicating if the given contract is created through the vms flow (vendor management system)."
+  }
+
+  dimension: rank_of_contract {
+    type: string
+    group_label: "Contract Core Info"
+    sql: ${TABLE}.rank_of_contract ;;
+    description: "Rank of contracts per worker_name_birthdate_id based on the activation date of the contracts."
   }
 
   dimension: is_likely_fake_contract {
@@ -2295,14 +2309,14 @@ view: dim_ic_contracts {
   dimension: client_entity {
     type: string
     group_label: "Contract Core Info"
-    sql: ${TABLE}.client_entity ;;
+    sql: ${TABLE}.client_entity_name ;;
     description: "Client entity that is associated with this contract as shown in the contract page in admin"
   }
 
   dimension: client_organization {
     type: string
     group_label: "Contract Core Info"
-    sql: ${TABLE}.client_organization ;;
+    sql: ${TABLE}.client_company_name ;;
     description: "Client organization that is associated with this contract as shown in the contract page in admin"
   }
 
@@ -2458,6 +2472,13 @@ view: dim_ic_contracts {
     group_label: "COR"
     sql: ${TABLE}.is_shield_au_super_applicable ;;
     description: "Reflect that Superannuation taxes are applicable to the contract or not"
+  }
+
+  dimension: fee_revenue_last_complete_month {
+    type: number
+    group_label: "Contract Revenue"
+    sql: ${TABLE}.fee_revenue_last_complete_month ;;
+    description: "Fee Revenue generated for the last complete month for COR and IC contracts. Revenue streams, Deel Shield Monthly fee (5), Contractor monthly fee (28) and Contractor Monthly Variable Fee (29) are considered."
   }
 
 

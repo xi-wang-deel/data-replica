@@ -120,6 +120,13 @@ Shows the Deel Hiring LE for Shield (Deel INC) and EOR, shows the client hiring 
     description: "ID of the team of the organization that the worker works in. FK to the teams table."
   }
 
+  dimension: worker_name_birthdate_id {
+    type: string
+    group_label: "IDs"
+    sql: ${TABLE}.worker_name_birthdate_id ;;
+    description: "Generated person identifier based on first and last name and birth date. This can be used to identify the person across different organizations even when the hris_profile_id, user_id, profile_id changes."
+  }
+
   dimension: contract_type {
     type: string
     group_label: "Contract Core Info"

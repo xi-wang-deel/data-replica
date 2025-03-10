@@ -256,6 +256,13 @@ view: dim_contracts {
       description: "Document ID of the MSA contract. Can be joined to stg_deel_public__supporting_legal_documents. Only available for IC (Shield) and EOR MSA's."
     }
 
+    dimension: worker_name_birthdate_id {
+      type: string
+      group_label: "IDs"
+      sql: ${TABLE}.worker_name_birthdate_id ;;
+      description: "Generated person identifier based on first and last name and birth date. This can be used to identify the person across different organizations even when the hris_profile_id, user_id, profile_id changes."
+    }
+
     dimension: contract_type {
       group_label: "Contract Core Info"
       type: string
@@ -595,6 +602,13 @@ view: dim_contracts {
       description: "Flag indicating if contract is probably fake based on having hit one of the hard-coded rules (i.e. containing at least one of the substrings 'test', 'TBD', 'TBC', 'sample', 'example', 'fake') or based on whether the contract has been flagged as fake upon manual review."
     }
 
+    dimension: rank_of_contract {
+      type: string
+      group_label: "Contract Core Info"
+      sql: ${TABLE}.rank_of_contract ;;
+      description: "Rank of contracts per worker_name_birthdate_id based on the activation date of the contracts."
+    }
+
     dimension_group: created_at {
       group_label: "Contract Main Milestones"
       type: time
@@ -861,7 +875,7 @@ view: dim_contracts {
     }
 
     dimension_group: shield_sow_client_signed_at {
-      group_label: "Contract IC specific info"
+      group_label: "Contract COR specific info"
       type: time
       timeframes: [
         time,
@@ -982,7 +996,7 @@ view: dim_contracts {
     }
 
     dimension: is_shielded {
-      group_label: "Contract Addons/Features"
+      group_label: "Contract COR specific info"
       type: yesno
       sql: ${TABLE}.is_shielded ;;
       description: "Boolean flag to identify if contract is shielded"
@@ -2063,7 +2077,7 @@ view: dim_contracts {
     }
 
     dimension: shield_has_early_termination_mta {
-      group_label: "Contract IC specific info"
+      group_label: "Contract COR specific info"
       type: yesno
       sql: ${TABLE}.shield_has_early_termination_mta ;;
       description: "Shows true if the shielded (COR) contract has mutual agreement for early termination."
