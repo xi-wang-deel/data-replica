@@ -12,7 +12,7 @@ models:
     columns:
       - name: primary_key
         description: |
-          {{ doc("rpt_product_pipeline_stage_analysis_primary_key") }}
+          {{ doc("rpt_product_pipeline_stage_analysis__primary_key") }}
         data_tests:
           - unique
           - not_null
@@ -44,12 +44,15 @@ models:
       - name: opportunity_close_date
         description: |
           {{ doc("stg_salesforce_deel_opportunities__opportunity_close_date") }}
-      - name: stage_name_ordered
+      - name: stage_index
         description: |
-          {{ doc("stg_salesforce_deel_opportunities__stage_name_ordered") }}
+          {{ doc("rpt_product_pipeline_stage_analysis__stage_index") }}
       - name: stage_name
         description: |
           {{ doc("stg_salesforce_deel_opportunities__stage_name") }}
+      - name: is_reached_stage_date_interpolated
+        description: |
+          {{ doc("rpt_product_pipeline_stage_analysis__is_reached_stage_date_interpolated") }}
       - name: reached_stage_date
         description: |
           {{ doc("rpt_product_pipeline_stage_analysis__reached_stage_date") }}

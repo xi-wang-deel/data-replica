@@ -133,9 +133,12 @@ models:
           {{ doc("rpt_product_pipeline_sales_forecast__dynamic_avg_winrate_6_month") }}
       - name: dynamic_is_stale_opportunity
       - name: dynamic_estimated_start_date
+      - name: dynamic_adjusted_estimated_start_date_no_buffer
+      - name: dynamic_estimated_start_date_single_buffer
       - name: dynamic_later_naive_or_estimated_start_date
+      - name: dynamic_adjusted_estimated_start_date_single_buffer
       - name: dynamic_is_unrealistic_later_start_date
-      - name: dynamic_adjusted_estimated_start_date
+      - name: dynamic_adjusted_estimated_start_date_double_buffer
       - name: dynamic_adjusted_quantity
       - name: dynamic_adjusted_entity_quantity
       - name: dynamic_mrr
