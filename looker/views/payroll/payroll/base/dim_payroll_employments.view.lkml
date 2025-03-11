@@ -214,6 +214,18 @@ Synced date identifies the date when the contract was synced in the vendor softw
     description: "count of employees"
   }
 
+  measure: max_created_date {
+    type: date
+    description: "Last time when employment created"
+    sql: max(${TABLE}.employment_created_at) ;;
+  }
+
+  measure: min_created_date {
+    type: date
+    description: "First time when employment created"
+    sql: min(${TABLE}.employment_created_at) ;;
+  }
+
 #}
 
 }

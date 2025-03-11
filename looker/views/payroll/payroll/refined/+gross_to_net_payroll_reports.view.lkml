@@ -92,4 +92,18 @@ view: +gross_to_net_payroll_reports {
     drill_fields: [detail*]
   }
 
+  measure: max_created_date {
+    type: date
+    sql: max(${TABLE}.g2n_created_at) ;;
+    description: "Last date when G2N have been created"
+    drill_fields: [detail*]
+  }
+
+  measure: min_created_date {
+    type: date
+    sql: min(${TABLE}.g2n_created_at) ;;
+    description: "First date when G2N have been created"
+    drill_fields: [detail*]
+  }
+
 }

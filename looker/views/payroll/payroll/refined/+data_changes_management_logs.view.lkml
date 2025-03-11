@@ -34,4 +34,16 @@ view: +data_changes_management_logs {
     filters: [is_integrated_api: "yes"]
   }
 
+  measure: max_created_date {
+    type: date
+    description: "Last data change created"
+    sql: max(${TABLE}.created_at) ;;
+  }
+
+  measure: min_created_date {
+    type: date
+    description: "First data change created"
+    sql: min(${TABLE}.created_at) ;;
+  }
+
 }
