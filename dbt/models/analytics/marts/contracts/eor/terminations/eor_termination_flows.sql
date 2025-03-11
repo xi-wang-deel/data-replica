@@ -112,6 +112,7 @@ with final as (
         is_deel_pto_confirmed,
         is_pto_auto_confirmed,
         is_eligible_for_rehire,
+        has_support_thread,
 
         --dates
         desired_end_date,

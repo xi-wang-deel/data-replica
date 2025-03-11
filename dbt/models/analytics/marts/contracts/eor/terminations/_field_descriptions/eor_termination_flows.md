@@ -1,5 +1,4 @@
-
-## EOR Termination Flows
+# eor_termination_flows
 
 {% docs eor_termination_flows__ex_assignee_email %}
 Email of EX assignee to termination flow
@@ -206,4 +205,8 @@ ID to join to termination_impacts table
 
 {% docs eor_termination_flows__termination_flows__is_eligible_for_rehire %}
 Boolean indicating if the worker is eligible for being rehired
+{% enddocs %}
+
+{% docs eor_termination_flows__has_support_thread %}
+Flag indicating if a support thread was opened for the termination
 {% enddocs %}

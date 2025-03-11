@@ -48,5 +48,6 @@ sources:
       - name: termination_flows
       - name: termination_next_employer_trackers
       - name: termination_statuses
+      - name: termination_support_thread_messages
       - name: termination_transition_logs
       - name: variable_compensations

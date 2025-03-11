@@ -637,6 +637,13 @@ steps_duration as (
     group by 1
 ),
 
+support_threads as (
+
+    select distinct termination_flow_id
+    from {{ ref('stg_deel_eor_experience__termination_support_thread_messages') }}
+
+),
+
 final as (
     select
 
@@ -848,6 +855,7 @@ final as (
         base_termination_flows.is_pto_auto_confirmed,
         base_termination_flows.has_client_accepted_resignation_request,
         base_termination_flows.is_eligible_for_rehire,
+        support_threads.termination_flow_id is not null as has_support_thread,
 
         --dates
         base_termination_flows.desired_end_date,
@@ -923,6 +931,8 @@ final as (
     from base_termination_flows
         left join steps_duration
             on base_termination_flows.termination_id = steps_duration.termination_id
+        left join support_threads
+            on base_termination_flows.termination_id = support_threads.termination_flow_id
 )
 
 select *

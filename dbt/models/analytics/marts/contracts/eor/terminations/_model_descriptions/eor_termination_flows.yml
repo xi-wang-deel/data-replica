@@ -407,3 +407,7 @@ models:
       - name: is_eligible_for_rehire
         description: |
             {{ doc("eor_termination_flows__termination_flows__is_eligible_for_rehire") }}
+
+      - name: has_support_thread
+        description: |
+          {{ doc("eor_termination_flows__has_support_thread") }}
