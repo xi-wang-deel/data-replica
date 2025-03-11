@@ -33,5 +33,5 @@ Owner team of the feature
 {% enddocs %}
 
 {% docs product_features_attributes__category %}
-Category of the feature
+Category of the feature 
 {% enddocs %}

@@ -1,0 +1,40 @@
+version: 2
+models:
+- name: int_pdh_feature_eor_equity_service
+  config:
+    group: contractors
+    contract:
+      enforced: true
+  description: TBD
+  columns:
+  - name: unique_key
+    data_type: string
+    data_tests:
+    - unique
+    - not_null
+  - name: reporting_date
+    data_type: date
+  - name: organization_id
+    data_type: string
+  - name: feature_category
+    data_type: string
+  - name: feature_name
+    data_type: string
+    tests:
+    - relationships:
+        to: ref('int_product_features')
+        field: feature_name
+  - name: metric_category
+    data_type: string
+    tests:
+    - relationships:
+        to: ref('feature_metric_types')
+        field: metric_category
+  - name: metric_name
+    data_type: string
+  - name: metric_value
+    data_type: numeric(38, 6)
+  - name: feature_metric_status
+    data_type: string
+  - name: is_observed
+    data_type: boolean

@@ -51,3 +51,7 @@ models:
       - name: recommendation_ownership
         description: |
           {{ doc("product_features_attributes__recommendation_ownership") }}
+
+      - name: category
+        description: |
+          {{ doc("product_features_attributes__category") }}

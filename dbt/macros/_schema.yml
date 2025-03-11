@@ -71,5 +71,26 @@ macros:
         description: The PascalCase string to convert
 
   - name: generate_golden_deel_history_features_columns
-    description: |
+    description:
       Generates the new/ongoing/churned adopter columns at day/week/month grain for all features in `int_gd_csm_scoring` model
+
+  - name: compare_pdh_feature_migration
+    arguments:
+      - name: database
+        type: string
+        description: "Name of the database in which the table is for the comparison"
+      - name: feature_name
+        type: string
+        description: "Name of the feature to compare"
+      - name: metric_category
+        type: string
+        description: "Metric category to compare (default is `adoption`)"
+      - name: max_avg_pct_cnt_orgs_diff
+        type: numeric
+        description: "When comparing the total number of organizations in both table, max average percentage difference
+          we allow to have before considering it is significant (default is 0.5%)"
+      - name: max_avg_pp_adoption_diff
+        type: numeric
+        description: "When comparing the pct of organizations that have the feature metric observed,
+          max average number of percentage points of difference we allow to have before considering
+          it is significant (default is 0.5pp)"

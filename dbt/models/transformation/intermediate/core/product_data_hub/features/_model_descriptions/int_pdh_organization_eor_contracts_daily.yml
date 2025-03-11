@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: int_pdh_organization_eor_contracts_daily
+    config:
+      group: eor
+    description: |
+      TBD
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+      - name: reporting_date
+      - name: organization_id

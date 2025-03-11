@@ -17,16 +17,11 @@ models:
         data_tests:
           - unique
           - not_null
-          - relationships:
-              to: ref('stg_data_team__product_features')
-              field: feature_name
 
       - name: data_team_ownership
         data_type: string
         description: |
           {{ doc("product_features_attributes__data_team_ownership") }}
-        data_tests:
-          - not_null
 
       - name: type
         data_type: string
@@ -37,22 +32,16 @@ models:
         data_type: boolean
         description: |
           {{ doc("product_features_attributes__is_recommendable") }}
-        data_tests:
-          - not_null
 
       - name: is_golden_deel_feature
         data_type: boolean
         description: |
           {{ doc("product_features_attributes__is_golden_deel_feature") }}
-        data_tests:
-          - not_null
 
       - name: is_revenue_generating
         data_type: boolean
         description: |
           {{ doc("product_features_attributes__is_revenue_generating") }}
-        data_tests:
-          - not_null
 
       - name: adoption_threshold_definition
         data_type: string

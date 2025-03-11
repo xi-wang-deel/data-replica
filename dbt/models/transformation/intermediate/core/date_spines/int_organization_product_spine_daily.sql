@@ -39,7 +39,7 @@ with date_base as (
     from {{ ref('int_date') }}
     where
         date >= '2018-11-11'
-        and date <= current_date() - interval '1 day'
+        and date <= current_date()
 
     {% if is_incremental() %}
         /* utilize incremental flag for the date import, this way we ingest only a single day to perform transformations and insert */

@@ -55,7 +55,8 @@ seeds:
           {{ doc("product_features_attributes__recommendation_ownership") }}
 
       - name: category
-        tests:
+        data_tests:
+          - not_null
           - accepted_values:
               values: ["connectivity", "contract_type", "contracts", "deel_engage", "eor", "equity", "fintech",
                                "hr", "onboarding", "peo", "platform", "temp_hr_habit_calculation"]
