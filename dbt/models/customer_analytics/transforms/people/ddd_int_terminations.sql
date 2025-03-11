@@ -47,13 +47,19 @@ terminations as (
         contract_terminations.custom_termination_reason_id,
         contract_terminations.termination_impact_id,
         contract_terminations.contract_id,
+        null as termination_executed_by_deel_people_id,
         contracts.contract_type,
         contracts.contract_type_main,
         termination_reasons.termination_reason,
+        null as termination_executed_by_name,
         case
             when contract_terminations.initiated_by_side = 'CONTRACTOR' then 'WORKER'
             else contract_terminations.initiated_by_side
         end as termination_initiated_by,
+        case
+            when contract_terminations.initiated_by_side = 'CONTRACTOR' then 'RESIGNATION'
+            else 'TERMINATION'
+        end as termination_type,
         contract_terminations.description as termination_description,
         case
             when letters.signature_requirement_type = 'LETTER_ALREADY_SIGNED' then 'Added - File Contains Signatures'
@@ -100,6 +106,7 @@ terminations as (
         t.custom_termination_reason_id,
         null as termination_impact_id, -- t.termination_impact_id,
         ec.contract_id,
+        null as termination_executed_by_deel_people_id,
         c.contract_type,
         c.contract_type_main,
         null as termination_reason, -- initcap(replace(t.request_step__reason, '_', ' ')) as termination_reason,
@@ -107,7 +114,9 @@ terminations as (
         --             when t.type = 'TERMINATION' then 'CLIENT'
         --             when t.type = 'RESIGNATION' then 'WORKER'
         --         end as termination_initiated_by,
+        null as termination_executed_by_name,
         null as termination_initiated_by,
+        t.type as termination_type,
         null as termination_description, -- t.request_step__reason_detail as termination_description,
         null as contractor_termination_letter_status,
         null as hris_confirmed_vacation_days_used,
@@ -156,13 +165,16 @@ terminations as (
         end as custom_termination_reason_id,
         t.termination_impact_id,
         peo.deel_contract_id as contract_id,
+        null as termination_executed_by_deel_people_id,
         c.contract_type,
         c.contract_type_main,
         htr.termination_reason,
+        null as termination_executed_by_name,
         case
             when t.type = 'TERMINATION' then 'CLIENT'
             when t.type = 'RESIGNATION' then 'WORKER'
         end as termination_initiated_by,
+        t.type as termination_type,
         t.reason as termination_description,
         null as contractor_termination_letter_status,
         null as hris_confirmed_vacation_days_used,
@@ -196,13 +208,19 @@ terminations as (
         t.custom_termination_reason_id,
         t.termination_impact_id,
         t.contract_id,
+        executed_by_profile.hris_profile_oid as termination_executed_by_deel_people_id,
         c.contract_type,
         c.contract_type_main,
         htr.termination_reason,
+        executed_by_profile.preferred_name as termination_executed_by_name,
         case
             when t.is_voluntary = true then 'WORKER'
             when t.is_voluntary = false then 'CLIENT'
         end as termination_initiated_by,
+        case
+            when t.is_voluntary = true then 'RESIGNATION'
+            when t.is_voluntary = false then 'TERMINATION'
+        end as termination_type,
         null as termination_description,
         null as contractor_termination_letter_status,
         t.confirmed_vacation_days_used as hris_confirmed_vacation_days_used,
@@ -222,6 +240,8 @@ terminations as (
             on t.termination_reason_id = htr.termination_reason_id
         left join {{ ref('stg_deel_public__hris_termination_severance_requests') }} as htsr
             on t.termination_id = htsr.termination_details_id
+        left join {{ ref('stg_deel_public__hris_profiles') }} as executed_by_profile
+            on t.executed_by = executed_by_profile.user_id
         inner join contracts as c
             on t.contract_id = c.contract_id
     where t.status != 'CANCELED'
@@ -256,6 +276,9 @@ final as (
         ctr.description as custom_termination_description,
         term_impact.termination_impact,
         t.termination_initiated_by,
+        t.termination_executed_by_deel_people_id,
+        t.termination_executed_by_name,
+        t.termination_type,
         t.termination_description,
         t.contractor_termination_letter_status,
 

@@ -83,3 +83,23 @@ Name of the group that the Worker's contract is in. Groups can be created by a c
 Flag indicating if worker has added a withdrawal method
 {% enddocs %}
 
+{% docs ddd_int_worker_contracts__termination_notice_days %}
+Notice Days of contract
+{% enddocs %}
+
+{% docs ddd_int_worker_contracts__next_payment_due_date %}
+Due date of the contract's next payment
+{% enddocs %}
+
+{% docs ddd_int_worker_contracts__remaining_days_until_final_payment %}
+Remaining days until final payment for the contract
+{% enddocs %}
+
+{% docs ddd_int_worker_contracts__final_cycle_start_date %}
+Start date of contract's final payment cycle
+{% enddocs %}
+
+{% docs ddd_int_worker_contracts__final_cycle_end_date %}
+End date of contract's final payment cycle
+{% enddocs %}
+

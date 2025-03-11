@@ -32,6 +32,9 @@ with final as (
         t.termination_initiated_by,
         t.termination_description,
         t.contractor_termination_letter_status,
+        t.termination_executed_by_deel_people_id,
+        t.termination_executed_by_name,
+        t.termination_type,
 
         -- Numerics
         t.number_of_offboarding_reminders_sent,

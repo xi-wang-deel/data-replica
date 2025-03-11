@@ -100,3 +100,15 @@ Flag indicating if the contract is eligible to be re-hired.
 {% docs ddd_int_terminations__eor_desired_end_date %}
 Applies to EOR Contracts only. Original desired end date.
 {% enddocs %}
+
+{% docs ddd_int_terminations__termination_executed_by_deel_people_id %}
+Profile ID of admin who executed the termination
+{% enddocs %}
+
+{% docs ddd_int_terminations__termination_executed_by_name %}
+Name of admin who executed the termination
+{% enddocs %}
+
+{% docs ddd_int_terminations__termination_type %}
+Indicates whether the termination is a RESIGNATION or a TERMINATION
+{% enddocs %}

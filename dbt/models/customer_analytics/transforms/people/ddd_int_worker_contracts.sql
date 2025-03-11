@@ -30,6 +30,29 @@ withdrawal_method_profiles as (
 
 ),
 
+payment_cycles as (
+
+    select
+        contract_id,
+        due_at
+    from {{ ref('stg_deel_public__payment_cycle') }}
+    where status in ('active', 'overdue', 'awaiting_payment')
+    qualify row_number() over (partition by contract_id order by due_at desc) = 1
+
+),
+
+final_payments as (
+
+    select
+        contract_id,
+        max(remaining_days) as remaining_days_until_final_payment,
+        max(final_cycle_start) as final_cycle_start_date,
+        max(final_cycle_end) as final_cycle_end_date
+    from {{ ref('stg_deel_public__final_payments') }}
+    group by 1
+
+),
+
 contracts as (
 
     select
@@ -78,8 +101,10 @@ contracts as (
         he.compensation_currency,
         he.compensation_scale,
         he.compensation_rate,
+        c.termination_notice_days,
         he.annualized_compensation_estimated,
         onbt.number_of_onboarding_reminders_sent,
+        fp.remaining_days_until_final_payment,
         he.start_date,
         coalesce(he.start_date, c.effective_date) as first_work_date,
         c.effective_date,
@@ -87,6 +112,9 @@ contracts as (
         bec.start_date as eor_start_date,
         ct.termination_end_date,
         coalesce(he.expected_end_date, c.completion_date) as expected_end_date,
+        convert_timezone(c.timezone, pc.due_at) as next_payment_due_date,
+        fp.final_cycle_start_date,
+        fp.final_cycle_end_date,
         -- Nullify actual_end_dates in the future.
         -- Future termination_end_dates will always match with expected_end_dates
         iff(
@@ -133,6 +161,10 @@ contracts as (
             on c.contract_id = bec.contract_id
         left join withdrawal_method_profiles as wmp
             on c.contractor_profile_id = wmp.profile_id
+        left join payment_cycles as pc
+            on c.contract_id = pc.contract_id
+        left join final_payments as fp
+            on c.contract_id = fp.contract_id
     where c.contract_type_main is not null -- Also removes Employee contracts so as not to double EOR contracts
 
 ),
@@ -359,6 +391,8 @@ final as (
         c.compensation_rate,
         c.annualized_compensation_estimated,
         c.number_of_onboarding_reminders_sent,
+        c.termination_notice_days,
+        c.remaining_days_until_final_payment,
         c.status = 'in_progress' and current_date between m.first_work_date and coalesce(m.end_date, current_date) as is_contract_active,
         c.has_withdrawal_or_payment_method,
         c.has_performed_withdrawal,
@@ -371,7 +405,10 @@ final as (
         m.created_at,
         c.invite_sent_at,
         m.onboarding_due_date,
+        c.next_payment_due_date,
         c.last_login_at,
+        c.final_cycle_start_date,
+        c.final_cycle_end_date,
         ccf.custom_fields
     from contracts as c
         left join all_milestones as m

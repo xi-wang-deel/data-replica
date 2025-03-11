@@ -129,3 +129,15 @@ models:
       - name: eor_desired_end_date
         description: |
           {{ doc("ddd_int_terminations__eor_desired_end_date") }}
+
+      - name: termination_executed_by_deel_people_id
+        description: |
+          {{ doc("ddd_int_terminations__termination_executed_by_deel_people_id") }}
+
+      - name: termination_executed_by_name
+        description: |
+          {{ doc("ddd_int_terminations__termination_executed_by_name") }}
+
+      - name: termination_type
+        description: |
+          {{ doc("ddd_int_terminations__termination_type") }}

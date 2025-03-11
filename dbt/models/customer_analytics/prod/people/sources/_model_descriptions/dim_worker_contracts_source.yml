@@ -186,3 +186,23 @@ models:
       - name: payroll_division
         description: |
           {{ doc("ddd_int_employment_terms__payroll_division") }}
+
+      - name: termination_notice_days
+        description: |
+          {{ doc("ddd_int_worker_contracts__termination_notice_days") }}
+
+      - name: next_payment_due_date
+        description: |
+          {{ doc("ddd_int_worker_contracts__next_payment_due_date") }}
+
+      - name: remaining_days_until_final_payment
+        description: |
+          {{ doc("ddd_int_worker_contracts__remaining_days_until_final_payment") }}
+
+      - name: final_cycle_start_date
+        description: |
+          {{ doc("ddd_int_worker_contracts__final_cycle_start_date") }}
+
+      - name: final_cycle_end_date
+        description: |
+          {{ doc("ddd_int_worker_contracts__final_cycle_end_date") }}

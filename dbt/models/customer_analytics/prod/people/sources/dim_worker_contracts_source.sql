@@ -39,6 +39,8 @@ with final as (
         compensation_rate,
         annualized_compensation_estimated,
         number_of_onboarding_reminders_sent,
+        termination_notice_days,
+        remaining_days_until_final_payment,
         is_primary_employment,
         is_hourly_compensation,
         is_contract_active,
@@ -53,7 +55,10 @@ with final as (
         created_at,
         invite_sent_at,
         onboarding_due_date,
+        next_payment_due_date,
         last_login_at,
+        final_cycle_start_date,
+        final_cycle_end_date,
         custom_fields
     from {{ ref('ddd_int_worker_contracts') }}
     where organization_id is not null
