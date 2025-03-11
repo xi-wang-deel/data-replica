@@ -18,7 +18,7 @@ first_account_assignation as (
     select
         account_id,
         min(partition_date) as first_account_date
-    from {{ ref('int_salesforce_accounts_daily')}}
+    from {{ ref('int_salesforce_accounts_daily') }}
     where account_owner_id is not null
     group by 1
 ),
@@ -42,7 +42,7 @@ no_owner_accounts as (
     select distinct bas.organization_id
     from
         first_account_assignation as fa
-    inner join {{ ref('base_organization') }} as bas
+        inner join {{ ref('base_organization') }} as bas
             on fa.account_id = bas.account_id
         inner join {{ ref('int_organization_onboarding_pivoted') }} as piv
             on
@@ -59,10 +59,8 @@ final as (
         onb.signup_completed_at,
         onb.first_paid_invoice_at,
         onb.setup_basic_completed_at,
-        onb.hris_completed_at,
         onb.hris_activation_list_completed_at,
         onb.is_setup_basic_completed,
-        onb.is_hris_completed,
         onb.is_hris_activation_list_completed,
         onb.basic_create_client_account_step_at,
         onb.first_user_verified_step_at,
@@ -70,9 +68,7 @@ final as (
         onb.basic_company_details_step_at,
         onb.first_profile_completed_step_at,
         onb.basic_add_people_step_at,
-        onb.deel_hr_setup_time_off_step_at,
         onb.basic_setup_payment_step_at,
-        onb.deel_hr_add_people_step_at,
         onb.first_personal_details_completed_step_at,
         onb.hris_activation_setup_time_off_step_at,
         onb.hris_activation_add_more_people_step_at,
@@ -84,16 +80,13 @@ final as (
         onb.is_basic_company_details_step_completed,
         onb.is_first_profile_completed_step_completed,
         onb.is_basic_add_people_step_completed,
-        onb.is_deel_hr_setup_time_off_step_completed,
         onb.is_basic_setup_payment_step_completed,
-        onb.is_deel_hr_add_people_step_completed,
         onb.is_first_personal_details_completed_step_completed,
         onb.is_hris_activation_setup_time_off_step_completed,
         onb.is_hris_activation_add_more_people_step_completed,
         onb.is_hris_activation_create_workflow_step_completed,
         onb.is_hris_activation_customize_worker_data_step_completed,
         onb.minutes_in_onboarding,
-        onb.minutes_in_deel_hr,
         onb.is_activated_30days_after_onboarding,
         onb.is_activated_60days_after_onboarding,
         po.has_perfect_onboarding,

@@ -158,9 +158,7 @@ organization_onboarding as (
     select
         organization_id,
         setup_basic_completed_at::timestamp_ntz as onboarding_completed_at,
-        hris_completed_at::timestamp_ntz as deel_hr_onboarding_completed_at,
-        is_setup_basic_completed as is_onboarding_completed,
-        is_hris_completed as is_deel_hr_onboarding_completed
+        is_setup_basic_completed as is_onboarding_completed
     from {{ ref('dim_signup_and_onboarding_organizations') }}
 ),
 
@@ -496,7 +494,6 @@ final as (
         base_organization.is_daily_digest_active,
         base_organization.is_support_enabled,
         oo.is_onboarding_completed,
-        oo.is_deel_hr_onboarding_completed,
         base_organization.is_opted_out_of_reference_participation,
         base_organization.has_mandatory_overdue_fee,
 
@@ -590,7 +587,6 @@ final as (
 
         -- Timestamps
         oo.onboarding_completed_at,
-        oo.deel_hr_onboarding_completed_at,
         base_organization.deel_hr_access_status_changed_at,
         base_organization.first_due_date,
         base_organization.first_real_invoice_created_at,

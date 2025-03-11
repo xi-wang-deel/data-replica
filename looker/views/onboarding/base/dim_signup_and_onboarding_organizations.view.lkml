@@ -120,21 +120,6 @@ Take into account that there is an issue with account duplications, where some p
     description: "Checklist completion Timestamp"
   }
 
-  dimension_group: hris_completed_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.hris_completed_at ;;
-    description: "Checklist completion Timestamp"
-  }
-
   dimension_group: hris_activation_list_completed_at {
     type: time
     timeframes: [
@@ -153,12 +138,6 @@ Take into account that there is an issue with account duplications, where some p
   dimension: is_onboarding_completed {
     type: yesno
     sql: ${TABLE}.is_setup_basic_completed ;;
-    description: "Checklist completion Boolean"
-  }
-
-  dimension: is_hris_completed {
-    type: yesno
-    sql: ${TABLE}.is_hris_completed ;;
     description: "Checklist completion Boolean"
   }
 
@@ -258,21 +237,6 @@ Take into account that there is an issue with account duplications, where some p
     description: "Step completion Timestamp"
   }
 
-  dimension_group: deel_hr_setup_time_off_step_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.deel_hr_setup_time_off_step_at ;;
-    description: "Step completion Timestamp"
-  }
-
   dimension_group: basic_setup_payment_step_at {
     type: time
     timeframes: [
@@ -285,21 +249,6 @@ Take into account that there is an issue with account duplications, where some p
       year
     ]
     sql: ${TABLE}.basic_setup_payment_step_at ;;
-    description: "Step completion Timestamp"
-  }
-
-  dimension_group: deel_hr_add_people_step_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.deel_hr_add_people_step_at ;;
     description: "Step completion Timestamp"
   }
 
@@ -414,21 +363,9 @@ Take into account that there is an issue with account duplications, where some p
     description: "Step completion Boolean"
   }
 
-  dimension: is_deel_hr_setup_time_off_step_completed {
-    type: yesno
-    sql: ${TABLE}.is_deel_hr_setup_time_off_step_completed ;;
-    description: "Step completion Boolean"
-  }
-
   dimension: is_basic_setup_payment_step_completed {
     type: yesno
     sql: ${TABLE}.is_basic_setup_payment_step_completed ;;
-    description: "Step completion Boolean"
-  }
-
-  dimension: is_deel_hr_add_people_step_completed {
-    type: yesno
-    sql: ${TABLE}.is_deel_hr_add_people_step_completed ;;
     description: "Step completion Boolean"
   }
 
@@ -465,12 +402,6 @@ Take into account that there is an issue with account duplications, where some p
   dimension: minutes_in_onboarding {
     type: number
     sql: ${TABLE}.minutes_in_onboarding ;;
-    description: "Time spent in checklist onboarding"
-  }
-
-  dimension: minutes_in_deel_hr {
-    type: number
-    sql: ${TABLE}.minutes_in_deel_hr ;;
     description: "Time spent in checklist onboarding"
   }
 

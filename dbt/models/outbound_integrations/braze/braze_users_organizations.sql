@@ -25,7 +25,7 @@
     'count_invoices_gp_pending', 'count_invoices_eor_outstanding',  'count_invoices_ic_pending', 'count_invoices_peo_outstanding', 'is_deel_engage_enabled', 'has_usp_enabled', 'is_golden_organization',
     'has_hourly_compensated_worker', 'count_invoices_usp_outstanding', 'total_amount_usd_invoices_usp_outstanding', 'has_ic_invoice_outstanding_5d_plus', 'has_gp_invoice_outstanding_3d_plus',
      'has_gp_invoice_pending_2d_plus', 'has_ic_invoice_pending_2d_plus', 'has_peo_invoice_outstanding_3d_plus', 'has_usp_invoice_outstanding_3d_plus','kyc','tax_residence_country',
-     'onboarding_completed_at', 'deel_hr_onboarding_completed_at', 'legal_entity_country_list', 'is_whitelabel_enabled', 'is_deel_it_enabled', 'recommended_product_list_3',
+     'onboarding_completed_at', 'legal_entity_country_list', 'is_whitelabel_enabled', 'is_deel_it_enabled', 'recommended_product_list_3',
      'recommended_product_list_1', 'recommended_product_list_2', 'has_active_integration'] %}
 
 {% set old_column_names = get_column_names_in_table(this) %}
@@ -85,7 +85,6 @@ organization_properties as (
         organizations.count_entities > 1 as has_multiple_entities,
         organizations.industry as industry,
         organizations.onboarding_completed_at,
-        organizations.deel_hr_onboarding_completed_at,
         organizations.is_whitelabel_enabled,
         organizations.is_deel_it_enabled,
         salesforce_gainsight.salesforce_account_name,
@@ -255,7 +254,6 @@ users_all_orgs as (
         organization_properties.dhr_aha_date as dhr_aha_date,
         organization_properties.dhr_habit_date as dhr_habit_date,
         organization_properties.onboarding_completed_at,
-        organization_properties.deel_hr_onboarding_completed_at,
         coalesce(profiles.profile_id = organization_properties.poc_profile_id, false) as is_main_poc,
         roles.profile_id is not null
         or is_main_poc as is_poc

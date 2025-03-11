@@ -1,7 +1,7 @@
 include: "../base/dim_signup_and_onboarding_organizations.view.lkml"
 view: +dim_signup_and_onboarding_organizations {
 
-#### There are many commentted out metrics as the onboarding product analytics team is working on refactoring the core model for this view
+#### There are many commented out metrics as the onboarding product analytics team is working on refactoring the core model for this view
 
 
 ##################
@@ -27,11 +27,6 @@ view: +dim_signup_and_onboarding_organizations {
   dimension: days_to_activate {
     type: number
     sql: datediff('days', ${organization_created_at_raw}, ${first_paid_invoice_at_raw}) ;;
-  }
-
-  dimension: days_to_deel_hr {
-    type: number
-    sql: datediff('days', ${organization_created_at_raw}, ${hris_completed_at_raw}) ;;
   }
 
   dimension: days_to_deel_hr_activation {
@@ -307,28 +302,10 @@ view: +dim_signup_and_onboarding_organizations {
 
 ## Base Metrics
 
-  measure: count_deel_hr_onboarding_completions {
-    label: "Count Deel HR Onboarding completions"
-    type: count_distinct
-    sql:  case when ${hris_completed_at_raw} is not null then ${organization_id} end ;;
-  }
-
   measure: count_deel_hr_activation_completions {
     label: "Count Deel HR Activation completions"
     type: count_distinct
     sql:  case when ${hris_activation_list_completed_at_raw} is not null then ${organization_id} end ;;
-  }
-
-  measure: AVG_days_to_deel_hr {
-    type: average
-    value_format: "0.00"
-    sql: ${days_to_deel_hr} ;;
-  }
-
-  measure: median_days_to_deel_hr {
-    type: median
-    value_format: "0.00"
-    sql: ${days_to_deel_hr} ;;
   }
 
   measure: AVG_days_to_deel_hr_activation {
