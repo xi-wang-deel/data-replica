@@ -135,4 +135,30 @@ MODELS_CONFIG = {
             "money_received_at_str": "MONEY_RECEIVED_AT__C",
         },
     },
+    "contact": {
+        "table_name": "outbound_integrations.dbt_outbound_salesforce.outbound_salesforce_contact",
+        "pk": "ID",
+        "schedule_interval": "0 */8 * * *",
+        "salesforce_object": "Contact",
+        "ingestion_type": "upsert",
+        "column_mappings": {
+            "contact_id": "ID",
+            "last_marketing_qualified_at": "Sales_Ready_Lead_Date__c",
+            "last_marketing_qualified_reason": "MQL_Reason__c",
+            "last_marketing_qualified_reason_details": "MQL_Reason_Details__c",
+        },
+    },
+    "lead": {
+        "table_name": "outbound_integrations.dbt_outbound_salesforce.outbound_salesforce_lead",
+        "pk": "ID",
+        "schedule_interval": "0 */8 * * *",
+        "salesforce_object": "Lead",
+        "ingestion_type": "upsert",
+        "column_mappings": {
+            "lead_id": "ID",
+            "last_marketing_qualified_at": "Sales_Ready_Lead_Date__c",
+            "last_marketing_qualified_reason": "MQL_Reason__c",
+            "last_marketing_qualified_reason_details": "MQL_Reason_Details__c",
+        },
+    },
 }
