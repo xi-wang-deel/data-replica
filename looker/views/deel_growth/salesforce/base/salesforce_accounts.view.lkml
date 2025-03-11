@@ -195,6 +195,85 @@ view: salesforce_accounts {
     sql: ${TABLE}.crunchbase_all_investors ;;
   }
 
+  dimension_group: last_activity {
+    type: time
+    timeframes: [date, week, month, quarter, year]
+    sql: ${TABLE}.last_activity_date ;;
+    description: "Last Activity Date on this Account. Valid activities must have an Activity Type that is not 'Other'."
+  }
+
+  dimension: days_since_last_activity {
+    type: number
+    group_label: "Days Since Last Activity"
+    sql:datediff(day, ${last_activity_date}, current_date()) ;;
+    description: "Days since the Last Activity on this Account. Valid activities must have an Activity Type that is not 'Other'."
+  }
+
+  dimension_group: last_activity_gwc_sdr {
+    type: time
+    timeframes: [date, week, month, quarter, year]
+    label: "Last GWC SDR Activity"
+    sql: ${TABLE}.last_activity_date_gwc_sdr ;;
+    description: "Last Activity Date on this Account where the Activity Owner is a GWC SDR. Valid activities must have an Activity Type that is not 'Other'."
+  }
+
+  dimension: days_since_last_activity_gwc_sdr {
+    type: number
+    group_label: "Days Since Last Activity"
+    label: "Days Since Last GWC SDR Activity"
+    sql:datediff(day, ${last_activity_gwc_sdr_date}, current_date()) ;;
+    description: "Days since the Last Activity on this Account  where the Activity Owner is a GWC SDR. Valid activities must have an Activity Type that is not 'Other'."
+  }
+
+
+  dimension_group: last_activity_ae {
+    type: time
+    timeframes: [date, week, month, quarter, year]
+    label: "Last AE Activity"
+    sql: ${TABLE}.last_activity_date_ae ;;
+    description: "Last Activity Date on this Account where the Activity Owner is an AE. Valid activities must have an Activity Type that is not 'Other'."
+  }
+
+  dimension: days_since_last_activity_ae {
+    type: number
+    group_label: "Days Since Last Activity"
+    label: "Days Since Last AE Activity"
+    sql:datediff(day, ${last_activity_ae_date}, current_date()) ;;
+    description: "Days since the Last Activity on this Account where the Activity Owner is an AE. Valid activities must have an Activity Type that is not 'Other'."
+  }
+
+  dimension_group: last_activity_gwc {
+    type: time
+    timeframes: [date, week, month, quarter, year]
+    label: "Last GWC Activity"
+    sql: ${TABLE}.last_activity_date_gwc ;;
+    description: "Last Activity Date on this Account where the Activity Owner is a GWC. Valid activities must have an Activity Type that is not 'Other'."
+  }
+
+  dimension: days_since_last_activity_gwc {
+    type: number
+    group_label: "Days Since Last Activity"
+    label: "Days Since Last GWC Activity"
+    sql:datediff(day, ${last_activity_gwc_date}, current_date()) ;;
+    description: "Days since the Last Activity on this Account where the Activity Owner is a GWC. Valid activities must have an Activity Type that is not 'Other'."
+  }
+
+  dimension_group: last_activity_sdr {
+    type: time
+    timeframes: [date, week, month, quarter, year]
+    label: "Last SDR Activity"
+    sql: ${TABLE}.last_activity_date_sdr ;;
+    description: "Last Activity Date on this Account where the Activity Owner is a SDR. Valid activities must have an Activity Type that is not 'Other'."
+  }
+
+  dimension: days_since_last_activity_sdr {
+    type: number
+    group_label: "Days Since Last Activity"
+    label: "Days Since Last SDR Activity"
+    sql:datediff(day, ${last_activity_sdr_date}, current_date()) ;;
+    description: "Days since the Last Activity on this Account where the Activity Owner is a SDR. Valid activities must have an Activity Type that is not 'Other'."
+  }
+
   dimension: current_eor_provider {
     type: string
     sql: ${TABLE}."CURRENT_CONTRACTOR_EOR_PROVIDER" ;;
