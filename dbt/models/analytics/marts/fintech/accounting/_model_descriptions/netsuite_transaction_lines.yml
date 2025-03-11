@@ -48,6 +48,10 @@ models:
           {{ doc("stg_netsuite_deel__transaction_lines__entity_id") }}
         data_type: varchar
 
+      - name: internal_org_id
+        description: |
+          {{ doc("int_netsuite_transaction_lines__internal_org_id") }}
+
       - name: transaction_line_invoice_id
         description: |
           {{ doc("stg_netsuite_deel__transaction_lines__invoice_id") }}

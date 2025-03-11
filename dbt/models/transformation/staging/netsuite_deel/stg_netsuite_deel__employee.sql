@@ -19,6 +19,7 @@ with final as (
         email,
         firstname as first_name,
         lastname as last_name,
+        lower(split_part(externalid, ':', 1)) as external_id_type,
 
         -- Numerics
 

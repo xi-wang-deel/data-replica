@@ -30,7 +30,12 @@ final as (
         t.transaction_id,
         tl.entity_id,
         tl.transaction_line_invoice_id,
-        iff(cu.external_id_type in ('contractor'), cu.external_id, null) as profile_id,
+        case
+            when cu.external_id_type in ('contractor') then cu.external_id
+            when et.external_id_type in ('internal_contractor') then split_part(et.external_id, ':', 2)
+            when ve.external_id_type in ('vendor') then split_part(ve.external_id, ':', 2)
+            else null
+        end as profile_id,
         iff(cu.external_id_type in ('organization'), cu.external_id, null) as organization_id,
         case
             when cu.details_external_id is null and et.external_id is null then cu.custentity_deel_legacy_id
@@ -81,6 +86,8 @@ final as (
             on tl.entity_id = et.employee_id
         left join {{ ref('stg_netsuite_deel__customer') }} as cu
             on tl.entity_id = cu.customer_id
+        left join {{ ref('stg_netsuite_deel__vendor') }} as ve
+            on tl.entity_id = ve.vendor_id
 )
 
 select *

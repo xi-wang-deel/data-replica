@@ -38,6 +38,7 @@ with final as (
         is_amount_consistent,
         is_tms_reconciled,
         is_date_match,
+        is_withdrawal_with_many_reconciliations,
         -- Dates
         ns_transaction_date,
         tms_transaction_date,

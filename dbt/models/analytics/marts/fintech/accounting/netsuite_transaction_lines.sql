@@ -19,6 +19,7 @@ with final as (
         transaction_line_invoice_id,
         profile_id,
         organization_id,
+        internal_org_id,
 
         -- Strings
         account_description,

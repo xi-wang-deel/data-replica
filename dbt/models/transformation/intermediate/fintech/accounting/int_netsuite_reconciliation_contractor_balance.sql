@@ -80,6 +80,7 @@ ns_balance_daily as (
 
     from ns_date_profile_spine as p
         left join ns_balance_by_profile as b on p.profile_id = b.profile_id and p.date = b.date
+    qualify ns_balance_usd != 0 -- We filter out empty balances
 ),
 
 joined_balance as (
@@ -100,7 +101,9 @@ joined_balance as (
 
 
     from platform_profile_balance_daily as b
-        full outer join ns_balance_daily as ns on b.profile_id = ns.ns_profile_id and b.date = ns.ns_date
+        full outer join ns_balance_daily as ns
+            on b.profile_id = ns.ns_profile_id
+                and b.date = ns.ns_date
 ),
 
 final as (

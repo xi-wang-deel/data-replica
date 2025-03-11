@@ -15,3 +15,7 @@ NS employee first name
 {% docs stg_netsuite_deel__employee__last_name %}
 NS employee last name
 {% enddocs %}
+
+{% docs stg_netsuite_deel__employee__external_id_type %}
+NS type from external id
+{% enddocs %}

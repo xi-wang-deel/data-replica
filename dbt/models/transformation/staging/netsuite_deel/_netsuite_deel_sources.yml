@@ -44,3 +44,4 @@ sources:
       - name: employee
       - name: transactionaccountingline
       - name: previoustransactionaccountinglinelink
+      - name: vendor

@@ -83,6 +83,7 @@ netsuite_by_advance_repayment as ( /* ns group by early payout fee id and transa
 
 load_contractor_balances as (  /* contractor balances joined with withdrawals and transaction */
     select
+        distinct
         b.*,
         m.tms_reconciliation_id,
         m.tms_transaction_date,
@@ -151,6 +152,7 @@ payout_withdrawals as (  /* source: payout_withdrawals -  contractor withdrawals
         coalesce(b.tms_reconciliation_id is not null, false) as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
         coalesce(ns.ns_transaction_date::date = b.tms_transaction_date::date, false) as is_date_match,
+        iff(count(distinct b.tms_reconciliation_id) over (partition by b.transaction_id) > 1, true, false) as is_withdrawal_with_many_reconciliations,
 
         -- Dates
         ns.ns_transaction_date,
@@ -200,7 +202,8 @@ payout_client_refund as ( /* source: payout_client_refund - refunds joined with 
         coalesce(b.profile_id = ns.ns_internal_org_id, false) as has_same_profile_id,
         coalesce(b.tms_reconciliation_id is not null, false) as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
-        coalesce(ns.ns_transaction_date::date = b.tms_transaction_date::date, false) as is_date_match,
+        coalesce(ns.ns_transaction_date::date = b.paid_at::date, false) as is_date_match,
+        false as is_withdrawal_with_many_reconciliations,
 
         -- Dates
         ns.ns_transaction_date,
@@ -249,7 +252,8 @@ early_payout_revenue as ( /* source: early_payout_revenues -  */
         coalesce(b.profile_id = ns.ns_internal_org_id, false) as has_same_profile_id,
         coalesce(b.tms_reconciliation_id is not null, false) as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
-        coalesce(ns.ns_transaction_date::date = b.tms_transaction_date::date, false) as is_date_match,
+        coalesce(ns.ns_transaction_date::date = b.paid_at::date, false) as is_date_match,
+        false as is_withdrawal_with_many_reconciliations,
 
         -- Dates
         ns.ns_transaction_date,
@@ -298,7 +302,8 @@ deel_advance_payout_and_fee as ( /* source: deel_advance_payout_and_fee -  */
         coalesce(b.profile_id = ns.ns_internal_org_id, false) as has_same_profile_id,
         coalesce(b.tms_reconciliation_id is not null, false) as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
-        coalesce(ns.ns_transaction_date::date = b.tms_transaction_date::date, false) as is_date_match,
+        coalesce(ns.ns_transaction_date::date = b.paid_at::date, false) as is_date_match,
+        false as is_withdrawal_with_many_reconciliations,
 
         -- Dates
         ns.ns_transaction_date,
@@ -314,7 +319,59 @@ deel_advance_payout_and_fee as ( /* source: deel_advance_payout_and_fee -  */
             on b.profile_id = ns.ns_internal_org_id and b.transaction_id = ns.ns_advance_repayment_id
 ),
 
+payout_null_subtype as ( /* source: payout_null_subtype  */
+    select
+        -- IDs
+        b.transaction_id,
+        b.profile_id,
+        b.tms_reconciliation_id,
+        null as ns_journal_entry_id,
+        null as ns_internal_org_id,
+        null as ns_transaction_id,
+        null as ns_transaction_line_id,
+        null as ns_external_id,
+        null as ns_list_transaction_id,
+        null as ns_repayment_id,
+        null as ns_payout_fee_id,
+        null as ns_advance_repayment_id,
+
+        -- Strings
+        'payout_null_subtype' as source,
+        b.transaction_currency,
+
+        -- Numerics
+        b.amount_local_currency as amount_lc,
+        b.amount_usd,
+        null as ns_amount_lc,
+        null as ns_amount_usd,
+        b.amount_local_currency as diff_lc,
+        b.amount_usd as diff_usd,
+
+        -- Booleans
+        false as has_same_profile_id,
+        null as is_tms_reconciled,
+        false as is_amount_consistent,
+        false as is_date_match,
+        false as is_withdrawal_with_many_reconciliations,
+
+        -- Dates
+        null as ns_transaction_date,
+        b.tms_transaction_date,
+
+        -- Timestamps
+        b.paid_at
+
+        -- Semi-structured data
+
+    from load_contractor_balances as b
+    where b.transaction_subtype is null
+        and b.contract_id not in (-204, -218)
+),
+
 unioned_platform as ( /* union of all logic */
+    select *
+    from payout_null_subtype
+    union all
     select *
     from payout_withdrawals
     union all
@@ -388,6 +445,7 @@ transaction_netsuite_only as (
         null as is_tms_reconciled,
         null as is_amount_consistent,
         null as is_date_match,
+        false as is_withdrawal_with_many_reconciliations,
 
         -- Dates
         ns.transaction_date as ns_transaction_date,
@@ -455,6 +513,7 @@ final as ( /* final table */
         transaction_currency,
         case
             when source = 'payout_withdrawals' and is_tms_reconciled = false then 'Case 01: Not TMS Reconciled'
+            when source = 'payout_withdrawals' and is_withdrawal_with_many_reconciliations = true then 'Case 01: Withdrawal with many reconciliation'
             when ns_journal_entry_id is null then 'Case 02: Missing in NS'
             -- LC Amount not matching
             when abs(diff_lc) > 1 and has_same_profile_id = true then 'Case 03: LC Amount Not Matching | Same profile'
@@ -481,6 +540,7 @@ final as ( /* final table */
         is_amount_consistent,
         is_tms_reconciled,
         is_date_match,
+        is_withdrawal_with_many_reconciliations,
 
         -- Dates
         ns_transaction_date,

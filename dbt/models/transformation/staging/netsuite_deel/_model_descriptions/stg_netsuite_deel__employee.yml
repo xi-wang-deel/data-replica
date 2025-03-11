@@ -26,3 +26,7 @@ models:
       - name: last_name
         description: |
           {{ doc("stg_netsuite_deel__employee__last_name") }}
+
+      - name: external_id_type
+        description: |
+          {{ doc("stg_netsuite_deel__employee__external_id_type") }}
