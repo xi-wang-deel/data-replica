@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: gainsight_legal_entities
+    description: |
+      Data Owner: CS Analytics Engineering      
+
+      Model Description: This model is for presenting legal entities information. This model is then ingested into the Gainsight environment and presented to the CS team as Entity data. 
+      See below for column descriptions of each field.
+
+    columns:
+      - name: entity_id
+        description: |
+          {{ doc("outbound_salesforce_legal_entity__legal_entity_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: related_organization_id
+        description: |
+          {{ doc("base_organization__organization_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("base_organization__account_id") }}
+      
+      - name: legal_entity_name
+        description: |
+          {{ doc("outbound_salesforce_legal_entity__legal_entity_name") }}
+      
+      - name: legal_type
+        description: |
+          {{ doc("outbound_salesforce_legal_entity__legal_type") }}
+      
+      - name: entity_type
+        description: |
+          {{ doc("outbound_salesforce_legal_entity__entity_type") }}
+      
+      - name: entity_country
+        description: |
+          {{ doc("gainsight_legal_entities__entity_country") }}
+      
+      - name: entity_created_at
+        description: |
+          {{ doc("outbound_salesforce_legal_entity__entity_created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("outbound_salesforce_legal_entity__updated_at") }}

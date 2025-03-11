@@ -23,3 +23,35 @@ models:
       - name: account_id
         description: |
           {{ doc("base_organization__account_id") }}
+      
+      - name: legal_entity_name
+        description: |
+          {{ doc("outbound_salesforce_legal_entity__legal_entity_name") }}
+      
+      - name: legal_type
+        description: |
+          {{ doc("outbound_salesforce_legal_entity__legal_type") }}
+      
+      - name: entity_type
+        description: |
+          {{ doc("outbound_salesforce_legal_entity__entity_type") }}
+      
+      - name: country_code
+        description: |
+          {{ doc("outbound_salesforce_legal_entity__country_code") }}
+      
+      - name: street
+        description: |
+          {{ doc("stg_deel_public__legal_entities__postaladdress_street") }}
+      
+      - name: entity_created_at_str
+        description: |
+          {{ doc("outbound_salesforce_legal_entity__entity_created_at_str") }}
+      
+      - name: entity_created_at
+        description: |
+          {{ doc("outbound_salesforce_legal_entity__entity_created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("outbound_salesforce_legal_entity__updated_at") }}

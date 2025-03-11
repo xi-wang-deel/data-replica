@@ -6,6 +6,7 @@
     unique_key = 'legal_entity_id',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'outbound_salesforce',
+    on_schema_change = "append_new_columns",
     tags = ['daily'],
 ) }}
 
