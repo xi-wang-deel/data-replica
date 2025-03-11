@@ -23,6 +23,7 @@ with final as (
         status,
         country,
         redirect_to_url,
+        lower(origin) as task_origin,
 
         -- Numerics
         sla_time as sla_time_seconds_historic,

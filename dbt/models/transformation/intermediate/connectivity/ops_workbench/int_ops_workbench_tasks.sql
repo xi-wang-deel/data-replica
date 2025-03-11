@@ -53,10 +53,8 @@ task_actors as (
         task_id,
         max(creation_actor_type) as creation_actor_type,
         max(conclusion_actor_type) as conclusion_actor_type
-
     from ops_workbench_task_logs
-
-    group by task_id
+    group by 1
 ),
 
 reopened_tasks as (
@@ -131,6 +129,7 @@ final as (
         task_configs.source_type,
         task_configs.task_type_name,
         tasks.status,
+        tasks.task_origin,
         assignee_ops.email as assignee_email,
         creator_ops.email as created_by_user_email,
         tasks.country,
@@ -146,6 +145,7 @@ final as (
         tasks.is_task_completed,
         reopened.task_id is not null as is_reopened,
         task_configs.source_type is null as is_deprecated_task,
+        task_configs.is_jira_form_mirrored,
 
         -- Numerics
         status_time.time_in_escalated_minutes,
@@ -188,7 +188,7 @@ final as (
             on tasks.task_configuration_id = task_configs.task_configuration_id
         left join {{ ref('stg_deel_ops_workbench__ops_teams') }} as ops_teams
             on task_configs.team_id = ops_teams.ops_team_id
-         left join {{ ref('stg_seeds_countries') }} as countries
+        left join {{ ref('stg_seeds_countries') }} as countries
             on tasks.country = countries.alpha_2
     where
         tasks.created_at > '2023-09-05 12:30' --select tasks that were created after the introduction of ops_workbench_task_logs table --noqa

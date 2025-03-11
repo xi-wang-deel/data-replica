@@ -26,6 +26,7 @@ with final as (
         source_type,
         task_type_name,
         status,
+        task_origin,
         assignee_email,
         created_by_user_email,
         country,
@@ -47,6 +48,7 @@ with final as (
         is_breached_sla,
         is_close_to_breach_sla,
         is_reopened,
+        is_jira_form_mirrored,
 
         -- Dates
 

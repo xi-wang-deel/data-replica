@@ -63,3 +63,11 @@ Task statuses for which the SLA should start.
 {% docs stg_deel_ops_workbench__task_configurations__sla_pause_statuses %}
 Task statuses for which the SLA should pause.
 {% enddocs %}
+
+{% docs stg_deel_ops_workbench__task_configurations__jira_request_type_id %}
+The external ID of a Jira Service Desk form migrated to Workbench.
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__task_configurations__is_jira_form_mirrored %}
+Indicates whether the task configuration is mirroring a Jira Service Desk form.
+{% enddocs %}

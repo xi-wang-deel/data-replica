@@ -75,3 +75,7 @@ When the record was synced via Fivetran
 {% docs stg_deel_ops_workbench__ops_workbench_tasks__is_task_completed %}
 Indicates if the task has been marked as completed or closed.
 {% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_workbench_tasks__task_origin %}
+Origin of the task.
+{% enddocs %}

@@ -19,6 +19,10 @@ models:
         description: |
           {{ doc("stg_deel_ops_workbench__task_configurations___team_id") }}
 
+      - name: jira_request_type_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__task_configurations__jira_request_type_id") }}
+
       - name: task_type_name
         description: |
           {{ doc("stg_deel_ops_workbench__task_configurations__task_type_name") }}
@@ -54,6 +58,10 @@ models:
       - name: is_sla_excluding_weekends
         description: |
           {{ doc("stg_deel_ops_workbench__task_configurations__is_sla_excluding_weekends") }}
+
+      - name: is_jira_form_mirrored
+        description: |
+          {{ doc("stg_deel_ops_workbench__task_configurations__is_jira_form_mirrored") }}
 
       - name: task_config_created_at
         description: |
