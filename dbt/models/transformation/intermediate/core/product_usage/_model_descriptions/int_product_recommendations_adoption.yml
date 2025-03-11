@@ -4,9 +4,8 @@ models:
   - name: int_product_recommendations_adoption
     config:
       group: data_platform
-    description: |
-      This model is a long table of final metrics at the organization / feature / month granularity.
-      See int_organization_product_features_usage_monthly__reporting_month for more details on how the model is built.  
+    description: |  
+      This model shows the product recommendation cycles and adoption status to track the success of recommendations made through various channels.  
 
     columns:
       - name: unique_key
