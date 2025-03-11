@@ -9,7 +9,7 @@
 
 with countries as (
     select
-        alpha_3 as country_code,
+        alpha_2 as country_code,
         name as entity_country
     from {{ ref('stg_seeds_countries') }}
 ),
