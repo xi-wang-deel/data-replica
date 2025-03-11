@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: int_balance_sheet
+    config:
+      group: finance
+    description:  |
+
+      Consolidates cumulative account balances in USD for each balance date (end of month) 
+      Segmented by transaction type—including standard and reversal journal entries and FX revaluations
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: account_balance_usd
+        description: |
+          {{ doc("int_balance_sheet__account_balance_usd") }}
+
+      - name: account_name
+        description: |
+          {{ doc("stg_netsuite_deel__accounts__account_name") }}
+
+      - name: account_number
+        description: |
+          {{ doc("stg_netsuite_deel__accounts__account_number") }}
+
+      - name: fx_reevaluation_reversal_balance_usd
+        description: |
+          {{ doc("int_balance_sheet__fx_reevaluation_reversal_balance_usd") }}
+
+      - name: fx_reevaluation_standard_balance_usd
+        description: |
+          {{ doc("int_balance_sheet__fx_reevaluation_standard_balance_usd") }}
+
+      - name: je_reversal_balance_usd
+        description: |
+          {{ doc("int_balance_sheet__je_reversal_balance_usd") }}
+
+      - name: je_standard_balance_usd
+        description: |
+          {{ doc("int_balance_sheet__je_standard_balance_usd") }}
+
+      - name: balance_date
+        description: |
+          {{ doc("int_balance_sheet__balance_date") }}

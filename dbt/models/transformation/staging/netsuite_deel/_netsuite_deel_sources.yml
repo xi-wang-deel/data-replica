@@ -38,6 +38,7 @@ sources:
       - name: transaction
       - name: transactionline
       - name: account
+      - name: accountingperiod
       - name: customer
       - name: currency
       - name: employee

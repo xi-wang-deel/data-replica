@@ -25,12 +25,14 @@ with final as (
 
         -- Dates
         t.transaction_date,
-        t.reversal_date
+        t.reversal_date,
+        ap.posting_date
 
     from {{ ref('stg_netsuite_deel__transactions') }} as t
         left join {{ ref('stg_netsuite_deel__transaction_lines') }} as tl
-            on
-                t.transaction_id = tl.transaction_id
+            on t.transaction_id = tl.transaction_id
+        left join {{ ref('stg_netsuite_deel__accounting_period') }} as ap
+            on t.posting_period_id = ap.posting_period_id
         left join {{ ref('stg_netsuite_deel__accounts') }} as nsacc
             on tl.account_id = nsacc.account_id
         left join {{ ref('stg_netsuite_deel__transaction_accountingline') }} as tal

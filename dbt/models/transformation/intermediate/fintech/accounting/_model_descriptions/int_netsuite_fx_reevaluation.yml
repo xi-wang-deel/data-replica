@@ -43,3 +43,7 @@ models:
       - name: transaction_date
         description: |
           {{ doc("stg_netsuite_deel__transactions__transaction_date") }}
+
+      - name: posting_period
+        description: |
+          {{ doc("stg_netsuite_deel__accounting_period__posting_date") }}

@@ -19,6 +19,7 @@ with final as (
         currency as currency_id,
         externalid as external_id,
         createdby as created_by_employee_id,
+        postingperiod as posting_period_id,
 
         -- Strings
         custbody_deel_link_to_inv as link_to_inv,

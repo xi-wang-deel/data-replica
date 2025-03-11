@@ -60,8 +60,8 @@ final as (
 
         -- Timestamps
         t.transaction_date,
-        t.reversal_date
-
+        t.reversal_date,
+        ap.posting_date
         -- Semi-structured data
 
     from
@@ -74,7 +74,8 @@ final as (
             on t.currency_id = c.currency_id
         left join {{ ref('stg_netsuite_deel__employee') }} as e
             on t.created_by_employee_id = e.employee_id
-
+        left join {{ ref('stg_netsuite_deel__accounting_period') }} as ap
+            on t.posting_period_id = ap.posting_period_id
         /* join for the internal_org_id*/
         left join {{ ref('stg_netsuite_deel__employee') }} as et
             on tl.entity_id = et.employee_id

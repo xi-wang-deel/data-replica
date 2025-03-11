@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: int_netsuite_balance_sheet_transactions
+    config:
+      group: finance
+    description:  |
+
+      List all JE that will impact the balance sheet
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: journal_entry_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__journal_entry_id") }}
+
+      - name: transaction_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__transaction_id") }}
+
+      - name: account_number
+        description: |
+          {{ doc("stg_netsuite_deel__accounts__account_number") }}
+
+      - name: transaction_type
+        description: |
+          {{ doc("int_netsuite_balance_sheet_transactions__transaction_type") }}
+
+      - name: transaction_year
+        description: |
+          {{ doc("int_netsuite_balance_sheet_transactions__transaction_year") }}
+
+      - name: usd_amount
+        description: |
+          {{ doc("int_netsuite_transaction_lines__usd_amount") }}
+
+      - name: posting_date
+        description: |
+          {{ doc("stg_netsuite_deel__accounting_period__posting_date") }}
+
+      - name: reversal_date
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__reversal_date") }}
+
+      - name: transaction_date
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__transaction_date") }}

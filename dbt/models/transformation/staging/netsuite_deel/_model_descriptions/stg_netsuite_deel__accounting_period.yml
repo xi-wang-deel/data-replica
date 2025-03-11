@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_netsuite_deel__accounting_period
+    config:
+      group: finance
+    description: |
+      
+      Staging model for NetSuite account period
+
+    columns:
+      - name: posting_period_id
+        description: |
+          {{ doc("stg_netsuite_deel__accounting_period__posting_period_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: posting_period_name
+        description: |
+          {{ doc("stg_netsuite_deel__accounting_period__posting_period_name") }}
+
+      - name: posting_date
+        description: |
+          {{ doc("stg_netsuite_deel__accounting_period__posting_date") }}

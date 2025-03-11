@@ -122,3 +122,7 @@ models:
         description: |
           {{ doc("stg_netsuite_deel__transactions__reversal_date") }}
         data_type: date
+
+      - name: posting_period
+        description: |
+          {{ doc("stg_netsuite_deel__accounting_period__posting_date") }}
