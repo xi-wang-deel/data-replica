@@ -132,6 +132,18 @@ view: netsuite_transaction_lines {
     description: "Organization id"
   }
 
+  dimension: internal_org_id {
+    type: string
+    sql: ${TABLE}.internal_org_id ;;
+    description: "Internal org id"
+  }
+
+  dimension: entity_id {
+    type: string
+    sql: ${TABLE}.entity_id ;;
+    description: "Entity id"
+  }
+
   dimension: memo {
     type: string
     sql: ${TABLE}.memo ;;

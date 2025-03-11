@@ -197,6 +197,13 @@ It can compare amounts for: margin models, deel cards (TMS amount), and deel adv
     description: "Compares if NS and platform date match"
   }
 
+  dimension: is_withdrawal_with_many_reconciliations {
+    type: yesno
+    group_label: " Boolean"
+    sql: ${TABLE}.is_withdrawal_with_many_reconciliations ;;
+    description: "Indicates if a given withdrawal has more than 1 reconciliation"
+  }
+
   dimension_group: paid_at {
     type: time
     timeframes: [

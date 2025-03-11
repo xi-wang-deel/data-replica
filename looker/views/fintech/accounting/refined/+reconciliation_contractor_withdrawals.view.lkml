@@ -92,7 +92,7 @@ view: +reconciliation_contractor_withdrawals {
             coalesce({% parameter min_date_parameter %} <= ${paid_at_date}, true) and
             coalesce({% parameter max_date_parameter %} > ${paid_at_date}, true))
           or
-          (${source} in ('payout_client_refund', 'early_payout_revenue', 'deel_advance_payout_and_fee')
+          (${source} in ('payout_client_refund', 'early_payout_revenue', 'deel_advance_payout_and_fee', 'payout_null_subtype')
             and ${paid_at_date} is not null
             and coalesce({% parameter min_date_parameter %} <= ${paid_at_date}, true)
             and coalesce({% parameter max_date_parameter %} > ${paid_at_date}, true))) ;;

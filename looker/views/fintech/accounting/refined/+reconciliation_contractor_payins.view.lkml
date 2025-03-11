@@ -84,18 +84,12 @@ view: +reconciliation_contractor_payins {
 #{
   dimension: is_date_within_parameters {
     type: yesno
-    sql: (
-          (${source} in ('payin_invoice', 'payin_invoice_reconciled_by_transaction')
-            and ${invoice_paid_date} is not null
-            and coalesce({% parameter min_date_parameter %} <= ${invoice_paid_date}, true)
-            and coalesce({% parameter max_date_parameter %} > ${invoice_paid_date}, true))
-          or
-          (${source} in ('payin_funding_transaction')
+    sql: ((${source} in ('payin_funding_transaction')
             and ${tms_transaction_date} is not null
             and coalesce({% parameter min_date_parameter %} <= ${tms_transaction_date}, true)
             and coalesce({% parameter max_date_parameter %} > ${tms_transaction_date}, true))
           or
-           (${source} in ('payin_deel_advance', 'pay_in_commission_microverse')
+           (${source} in ('payin_deel_advance', 'pay_in_commission_microverse', 'payin_null_subtype', 'payin_invoice', 'payin_invoice_reconciled_by_transaction')
             and ${paid_date} is not null
             and coalesce({% parameter min_date_parameter %} <= ${paid_date}, true)
             and coalesce({% parameter max_date_parameter %} > ${paid_date}, true))) ;;
@@ -132,7 +126,7 @@ view: +reconciliation_contractor_payins {
     sql: case
           when ${source} in ('payin_invoice', 'payin_invoice_reconciled_by_transaction') then ${invoice_paid_raw}
           when ${source} in ('payin_funding_transaction') then ${tms_transaction_raw}
-          when ${source} in ('payin_deel_advance', 'pay_in_commission_microverse') then ${paid_raw}
+          when ${source} in ('payin_deel_advance', 'pay_in_commission_microverse', 'payin_null_subtype', 'payin_invoice', 'payin_invoice_reconciled_by_transaction') then ${paid_raw}
           else null
          end ;;
     description: "Platform dynamic date"
