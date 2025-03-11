@@ -12,7 +12,7 @@ view: rpt_product_pipeline_stage_analysis {
 
 ## Owner:'DANIEL_KO' ;;
 ## Created date:11/11/24;;
-## Updated date:12/30/24;;
+## Updated date:10/03/25;;
 ## Description:'';;
 
 #}
@@ -112,10 +112,10 @@ view: rpt_product_pipeline_stage_analysis {
     description: "The date of when the opportunity was closed (with any outcome)"
   }
 
-  dimension: stage_name_ordered {
+  dimension: stage_index {
     type: string
-    sql: ${TABLE}.stage_name_ordered ;;
-    description: "Same as stage_name, but with an integer before stage name to know the chronological order of the stages"
+    sql: ${TABLE}.stage_index ;;
+    description: "Integer index from stage_name_ordered"
   }
 
   dimension: stage_name {
@@ -135,6 +135,12 @@ view: rpt_product_pipeline_stage_analysis {
     | First Client to Deel     | It is first client to Deel.                                    |"
   }
 
+  dimension: is_reached_stage_date_interpolated {
+    type: yesno
+    sql: ${TABLE}.is_reached_stage_date_interpolated ;;
+    description: "Whether or not reached_stage_date has been calculated from surrounding reached_stage_date"
+  }
+
   dimension: reached_stage_date {
     type: date
     sql: ${TABLE}.reached_stage_date ;;
@@ -144,19 +150,19 @@ view: rpt_product_pipeline_stage_analysis {
   dimension: days_to_next_stage {
     type: number
     sql: ${TABLE}.days_to_next_stage ;;
-    description: "Days it took for opportunity to reach the next stage. NULL if reached_stage_date is NULL or no daily snapshots of opportunity in the next stage exists"
+    description: "Days it took for opportunity to reach the next stage. NULL if reached_stage_date cannot be interpolated from surrounding reached_stage_date"
   }
 
   dimension: days_to_onboarding {
     type: number
     sql: ${TABLE}.days_to_onboarding ;;
-    description: "Days it took for opportunity to reach onboarding. NULL if reached_stage_date is NULL or no daily snapshots of opportunity in onboarding exists"
+    description: "Days it took for opportunity to reach onboarding. NULL if reached_stage_date cannot be interpolated from surrounding reached_stage_date"
   }
 
   dimension: days_to_closed_won {
     type: number
     sql: ${TABLE}.days_to_closed_won ;;
-    description: "Days it took for opportunity to reach closed won. NULL if reached_stage_date is NULL or no daily snapshots of opportunity in closed won exists"
+    description: "Days it took for opportunity to reach closed won. NULL if no daily snapshots of opportunity in closed won exists"
   }
 
 #}

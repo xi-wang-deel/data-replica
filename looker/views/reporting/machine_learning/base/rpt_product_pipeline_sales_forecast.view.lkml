@@ -12,7 +12,7 @@ view: rpt_product_pipeline_sales_forecast {
 
 ## Owner:'DANIEL_KO' ;;
 ## Created date:11/11/24;;
-## Updated date:12/30/24;;
+## Updated date:10/03/25;;
 ## Description:'';;
 
 #}
@@ -23,8 +23,17 @@ view: rpt_product_pipeline_sales_forecast {
 
 #{
 
-  parameter: sales_forecast_type {
-    label: "Sales Forecast Business Logic"
+  parameter: sales_timing_forecast_type {
+    label: "Sales Timing Business Logic"
+    type: string
+    allowed_value: { value: "Hardcoded" }
+    allowed_value: { value: "Dynamic no buffer" }
+    allowed_value: { value: "Dynamic single buffer" }
+    allowed_value: { value: "Dynamic double buffer" }
+  }
+
+  parameter: sales_winrate_forecast_type {
+    label: "Sales Winrate Business Logic"
     type: string
     allowed_value: { value: "Hardcoded" }
     allowed_value: { value: "Dynamic" }
@@ -379,11 +388,35 @@ view: rpt_product_pipeline_sales_forecast {
     description: ""
   }
 
+  dimension_group: dynamic_adjusted_estimated_start_date_no_buffer {
+    group_label: "Dynamic Forecast Timings"
+    type: time
+    timeframes: [raw, date, week, month, quarter, year]
+    sql: ${TABLE}.dynamic_adjusted_estimated_start_date_no_buffer ;;
+    description: ""
+  }
+
+  dimension_group: dynamic_estimated_start_date_single_buffer {
+    group_label: "Dynamic Forecast Timings"
+    type: time
+    timeframes: [raw, date, week, month, quarter, year]
+    sql: ${TABLE}.dynamic_estimated_start_date_single_buffer ;;
+    description: ""
+  }
+
   dimension_group: dynamic_later_naive_or_estimated_start {
     group_label: "Dynamic Forecast Timings"
     type: time
     timeframes: [raw, date, week, month, quarter, year]
     sql: ${TABLE}.dynamic_later_naive_or_estimated_start_date ;;
+    description: ""
+  }
+
+  dimension_group: dynamic_adjusted_estimated_start_date_single_buffer {
+    group_label: "Dynamic Forecast Timings"
+    type: time
+    timeframes: [raw, date, week, month, quarter, year]
+    sql: ${TABLE}.dynamic_adjusted_estimated_start_date_single_buffer ;;
     description: ""
   }
 
@@ -394,11 +427,11 @@ view: rpt_product_pipeline_sales_forecast {
     description: ""
   }
 
-  dimension_group: dynamic_adjusted_estimated_start {
+  dimension_group: dynamic_adjusted_estimated_start_date_double_buffer {
     group_label: "Dynamic Forecast Timings"
     type: time
     timeframes: [raw, date, week, month, quarter, year]
-    sql: ${TABLE}.dynamic_adjusted_estimated_start_date ;;
+    sql: ${TABLE}.dynamic_adjusted_estimated_start_date_double_buffer ;;
     description: ""
   }
 
@@ -431,8 +464,10 @@ view: rpt_product_pipeline_sales_forecast {
     type: time
     timeframes: [raw, date, week, month, quarter, year]
     sql: case
-        when {% parameter sales_forecast_type %} = 'Hardcoded' then ${adjusted_estimated_start_raw}
-        when {% parameter sales_forecast_type %} = 'Dynamic' then ${dynamic_adjusted_estimated_start_raw}
+        when {% parameter sales_timing_forecast_type %} = 'Hardcoded' then ${adjusted_estimated_start_raw}
+        when {% parameter sales_timing_forecast_type %} = 'Dynamic no buffer' then ${dynamic_adjusted_estimated_start_date_no_buffer_raw}
+        when {% parameter sales_timing_forecast_type %} = 'Dynamic single buffer' then ${dynamic_adjusted_estimated_start_date_single_buffer_raw}
+        when {% parameter sales_timing_forecast_type %} = 'Dynamic double buffer' then ${dynamic_adjusted_estimated_start_date_double_buffer_raw}
       end ;;
     description: ""
   }
@@ -442,8 +477,8 @@ view: rpt_product_pipeline_sales_forecast {
     type: number
     value_format_name: decimal_2
     sql: case
-        when {% parameter sales_forecast_type %} = 'Hardcoded' then ${adjusted_quantity}
-        when {% parameter sales_forecast_type %} = 'Dynamic' then ${dynamic_adjusted_quantity}
+        when {% parameter sales_winrate_forecast_type %} = 'Hardcoded' then ${adjusted_quantity}
+        when {% parameter sales_winrate_forecast_type %} = 'Dynamic' then ${dynamic_adjusted_quantity}
       end ;;
     description: ""
   }
@@ -453,8 +488,8 @@ view: rpt_product_pipeline_sales_forecast {
     type: number
     value_format_name: usd
     sql: case
-        when {% parameter sales_forecast_type %} = 'Hardcoded' then ${mrr}
-        when {% parameter sales_forecast_type %} = 'Dynamic' then ${dynamic_mrr}
+        when {% parameter sales_winrate_forecast_type %} = 'Hardcoded' then ${mrr}
+        when {% parameter sales_winrate_forecast_type %} = 'Dynamic' then ${dynamic_mrr}
       end ;;
     description: ""
   }
@@ -464,8 +499,8 @@ view: rpt_product_pipeline_sales_forecast {
     type: number
     value_format_name: decimal_2
     sql: case
-          when {% parameter sales_forecast_type %} = 'Hardcoded' then ${adjusted_entity_quantity}
-          when {% parameter sales_forecast_type %} = 'Dynamic' then ${dynamic_adjusted_entity_quantity}
+          when {% parameter sales_winrate_forecast_type %} = 'Hardcoded' then ${adjusted_entity_quantity}
+          when {% parameter sales_winrate_forecast_type %} = 'Dynamic' then ${dynamic_adjusted_entity_quantity}
         end ;;
     description: ""
   }
