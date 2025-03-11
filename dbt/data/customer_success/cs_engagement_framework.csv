@@ -1,9 +1,9 @@
 framework_engagement,framework_status,framework_score
-not_active,'0. Inactive',0
-golden_expanding,'4. Golden / Expanding',3
-golden_growing,'3. Golden / Not Expanding',2
-golden_flat,'3. Golden / Not Expanding',2
-high_engagement, '2. Engaged / Not Golden',1
-low_engagement, '2. Engaged / Not Golden',1
-disengaged,'1. Disengaged',0
-order_form,'5. Has Order Form',4
+not_active,0. Inactive,0
+golden_expanding,4. Golden / Expanding,3
+golden_growing,3. Golden / Not Expanding,2
+golden_flat,3. Golden / Not Expanding,2
+high_engagement,2. Engaged / Not Golden,1
+low_engagement,2. Engaged / Not Golden,1
+disengaged,1. Disengaged,0
+order_form,5. Has Order Form,4
