@@ -711,9 +711,8 @@ view: fact_invoices {
     group_label: "» Credit Control"
     type: date
     hidden: yes
-    sql: case when ${payment_method_type} = 'pull' then ${paid_date}
-              when ${payment_method_type} = 'push' then ${money_received_date}
-              else current_date() end;;
+    sql: coalesce(case when ${payment_method_type} = 'pull' then ${paid_date}
+              when ${payment_method_type} = 'push' then ${money_received_date} end, current_date());;
   }
 
   dimension: days_past_due_date {
