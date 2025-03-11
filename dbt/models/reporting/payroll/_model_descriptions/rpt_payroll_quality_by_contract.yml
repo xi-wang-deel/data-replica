@@ -459,3 +459,11 @@ models:
       - name: has_net_pay_variance_post_approval
         description: |
           {{ doc("rpt_payroll_quality_by_contract__has_net_pay_variance_post_approval") }}
+      
+      - name: prm_assigned_email
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__prm_assigned_email") }}
+      
+      - name: prm_assigned_name
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__prm_assigned_name") }}

@@ -325,6 +325,18 @@ va_agg as (
     group by pp.payroll_event_id, pp.contract_id
 ),
 
+agg_assignment as (
+    select
+        calendar_activity_date,
+        legal_entity_id,
+        listagg(distinct assigned_email, ', ') as prm_assigned_email,
+        listagg(distinct assigned_full_name, ', ') as prm_assigned_name
+
+    from {{ ref('int_entity_assignments_activity') }}
+    where assigned_role = 'PRM'
+    group by calendar_activity_date, legal_entity_id
+),
+
 quality_join as (
     select
         pp.* exclude (unique_key),
@@ -382,7 +394,7 @@ quality_join as (
         coalesce(pc.first_payroll_reverted_at is not null, false) as was_payroll_reverted,
         coalesce(date_trunc(day, pp.last_request_created_at) <= pc.expected_pay_date, false) as was_payment_ontime,
         coalesce(cc.error_pcc_messages_per_contract > 0, false) as has_customer_contact,
-        coalesce(gc.count_g2n = 1, false) as has_single_g2n_uploaded,
+        coalesce(gcc.count_g2n_content_changed, false) as has_single_g2n_uploaded,
         coalesce(gc.count_g2n > 2, false) as g2n_regen_over_2,
         coalesce(pd.count_payslips_uploaded_after_publishing_date > 0, false) as has_payslip_reuploaded_after_publishing_date,
         gc.count_g2n,
@@ -394,7 +406,7 @@ quality_join as (
         rcc.count_liabilities_content_changed,
         coalesce(rcc.count_liabilities_content_changed > 2, false) as liability_content_changed_2plus,
         coalesce(gcc.count_g2n_content_changed > 2, false) as has_g2n_content_changed_2plus,
-        coalesce(lr.count_liability = 1, false) as has_single_liability_uploaded,
+        coalesce(rcc.count_liabilities_content_changed = 1, false) as has_single_liability_uploaded,
         r.count_rejection,
         r.count_rejected_by_client,
         i.count_items_adjusted_on_payroll_report,
@@ -412,8 +424,9 @@ quality_join as (
         case when rerun.count_drivers > 1 then 'Both' else rerun.rerun_driver end as rerun_driver,
         rerun.count_reruns,
         va.count_variances_post_approval,
-        coalesce(va.count_variances_post_approval > 0, false) as has_net_pay_variance_post_approval
-
+        coalesce(va.count_variances_post_approval > 0, false) as has_net_pay_variance_post_approval,
+        ea.prm_assigned_email,
+        ea.prm_assigned_name
     from
         {{ ref('fact_payroll_processing') }} as pp
         left join
@@ -467,6 +480,10 @@ quality_join as (
             on
                 pp.payroll_event_id = va.payroll_event_id
                 and pp.contract_id = va.contract_id
+        left join agg_assignment as ea
+            on
+                pp.payroll_legal_entity_id = ea.legal_entity_id
+                and pp.cycle_end_date = ea.calendar_activity_date
 ),
 
 quality_cat as (
@@ -715,7 +732,9 @@ final as (
         contract_payroll_quality_v2,
         payroll_external_timeliness,
         payroll_accuracy,
-        rerun_driver
+        rerun_driver,
+        prm_assigned_email,
+        prm_assigned_name
 
 
 

@@ -473,3 +473,11 @@ Count the number of G2N variances on Net Pay that were created post the first pa
 {% docs rpt_payroll_quality_by_contract__has_net_pay_variance_post_approval %}
 TRUE if the contract has Net Pay G2N variance post the first payroll approval
 {% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__prm_assigned_email %}
+The aggregated list of all assigned PRM's emails
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__prm_assigned_name %}
+The aggregated list of all assigned PRM's names
+{% enddocs %}
