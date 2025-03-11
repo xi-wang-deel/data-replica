@@ -59,6 +59,7 @@ organic,true,false,content,content
 email-lifecycle,false,false,customer_braze_communications,lifecycle
 print-ad,false,false,paid_other,paid
 event,false,false,event,event
+hosted-shared-event,false,false,event,event
 int-partner,false,false,regional,regional
 int-social,false,false,regional,regional
 banner-lifecycle,false,false,customer_braze_communications,lifecycle
