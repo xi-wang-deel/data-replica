@@ -11,6 +11,7 @@ with revenue_stream_mapping as (
     select
         m.revenue_stream_id,
         m.netsuite_account_number as ns_account_number,
+        m.is_primary_netsuite_account_number as is_primary_ns_account_number,
         rs.new_revenue_stream as revenue_stream_name
     from {{ ref('revenue_reconciliation_mapping') }} as m
         left join {{ ref('dim_revenue_stream') }} as rs
@@ -22,6 +23,7 @@ fr_data_with_invoices as (
         'fact_revenues' as source,
         fr.revenue_stream_id,
         m.ns_account_number,
+        m.is_primary_ns_account_number,
 
         -- entry identifiers
         fr.invoice_id,
@@ -52,6 +54,7 @@ fr_data_no_invoices as (
         'fact_revenues' as source,
         fr.revenue_stream_id,
         m.ns_account_number,
+        m.is_primary_ns_account_number,
 
         -- identifiers
         null as invoice_id,
@@ -170,7 +173,6 @@ match_base as (
         iff(count(distinct source) = 2, 'both', min(source)) as source
     from rev_union
     group by all
-
 ),
 
 match_fill as (
@@ -205,6 +207,10 @@ match_fill as (
             on
                 mb.ns_account_number = ns.ns_account_number
                 and mb.invoice_id = ns.invoice_id
+
+    -- when the source is fact_revenues only, only keep the row where is_primary_ns_account_number
+    -- this matters when 1 revenue stream is mapped to many netsuite account numbers
+    where iff(coalesce(mb.source, fr.source, ns.source) = 'fact_revenues', fr.is_primary_ns_account_number = true, true)
 ),
 
 match_enrich as (
