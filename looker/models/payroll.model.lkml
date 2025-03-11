@@ -782,6 +782,17 @@ explore: dim_gp_employments {
     sql_on: ${time_off_requests.recipient_profile_id} = ${dim_gp_employments.contractor_profile_id};;
   }
 
+  join: dim_contracts {
+    view_label: "Dim Contracts"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_contracts.contract_oid} = ${dim_gp_employments.contract_oid} ;;
+    fields: [
+      dim_contracts.is_active_now,
+      dim_contracts.activated_at_date,
+      dim_contracts.deactivated_at_date]
+  }
+
 }
 
 explore: dim_gp_entities {
