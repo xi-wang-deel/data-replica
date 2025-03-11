@@ -20,7 +20,7 @@ with base as (
         sum(total_active_workers) as headcount,
         sum(total_worker_cost_usd_estimated) as worker_cost_usd,
         sum(total_hired_workers) as starters,
-        sum(total_terminated_workers) as terminated_workers,
+        sum(total_terminated_workers) as terminated_workers
     from {{ ref('fact_workers_monthly_activity') }}
     group by
         all
@@ -28,12 +28,14 @@ with base as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['base_month','department_top_level', 'department_tier_2', 'department_tier_3', 'contract_country', 'job_title']) }}
-
-            as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['base_month','department_top_level', 'department_tier_2', 
+            'department_tier_3', 'contract_country', 'job_title']) }} as unique_key,
         base_month,
+        department_top_level,
         department_tier_2,
         department_tier_3,
+        contract_country,
+        job_title,
         headcount,
         starters,
         terminated_workers,
