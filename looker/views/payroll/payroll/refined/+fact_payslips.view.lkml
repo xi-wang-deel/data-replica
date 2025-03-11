@@ -26,6 +26,18 @@ view: +fact_payslips {
     drill_fields: [contract.admin_payslip_link, payslip_id, payslip_created_date, cycle_start_date, cycle_end_date, payslip_status]
   }
 
+  measure: max_created_date {
+    type: date
+    sql: max(${payslip_created_date});;
+    drill_fields: [contract.admin_payslip_link, payslip_id, payslip_created_date, cycle_start_date, cycle_end_date, payslip_status]
+  }
+
+  measure: min_created_date {
+    type: date
+    sql: min(${payslip_created_date});;
+    drill_fields: [contract.admin_payslip_link, payslip_id, payslip_created_date, cycle_start_date, cycle_end_date, payslip_status]
+  }
+
   measure: count_payslip_packages {
     type: count_distinct
     sql: ${payroll_package_id} ;;
