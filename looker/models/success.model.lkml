@@ -41,6 +41,8 @@ include: "/looker/views/reporting/success/*/*rpt_gainsight_disengaged_clients.vi
 ################
 
 explore: churn_and_retention {
+  hidden: yes
+  description: "🚨 [DEPRECATED] This explore will be removed end of March 2025."
   view_label: "Churn Metrics Monthly"
   join: dim_organization {
     view_label: "Organization"
