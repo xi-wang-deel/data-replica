@@ -66,6 +66,7 @@ with my_sales_bookings as ( --data from MySales for Bookings with credit audits
 my_sales_bookings_audited_multipliers as ( --MySales Bookings Audited Multiplier to overide the calculation if needed
     select *
     from {{ ref('stg_deel_public__my_sales_bookings_audited_multipliers') }}
+    qualify row_number() over (partition by opportunity_id order by created_at desc) = 1 --short term fix to remove duplicate rows while its being fix in postgres
 ),
 
 quota_multipliers as ( --Seed with logic for Multiplier based on number of product categories
