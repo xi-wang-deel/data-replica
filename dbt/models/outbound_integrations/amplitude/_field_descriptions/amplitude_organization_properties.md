@@ -14,7 +14,6 @@ A dictionary to map status to value, based on dim_organization:
     cs_customer_tier: cs_customer_tier,
     is_onboarding_completed: is_onboarding_completed,
     is_deel_hr_enabled: is_deel_hr_enabled,
-    is_deel_hr_onboarding_completed: is_deel_hr_onboarding_completed,
     is_global_payroll_enabled: is_global_payroll_enabled,,
     deel_organization_id, organizations.organization_id,
     org_age_in_months, organizations.org_age_in_months,
