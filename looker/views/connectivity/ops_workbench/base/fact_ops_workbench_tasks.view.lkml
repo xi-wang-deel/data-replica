@@ -304,6 +304,12 @@ view: fact_ops_workbench_tasks {
     description: "Checks if task was concluded by System or User"
   }
 
+  dimension: task_origin {
+    type: string
+    sql: ${TABLE}."TASK_ORIGIN" ;;
+    description: "Indicates origin by which the task was created: internal_request, admin, nats, request_portal or alicia_redirected"
+  }
+
 #}
 
 #################
