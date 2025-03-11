@@ -428,10 +428,29 @@ view: +dim_eor_contracts {
 
   measure: avg_employee_experience_processing_time_business_days {
     type: average
-    label: "Avg business days (excluding weekends) of offboarding processing by HRX team"
+    label: "Avg days of offboarding processing by HRX team"
     group_label: "Termination Durations"
     value_format_name: duration_days
     sql: ${termination_employee_experience_processing_time_hours} / 24 ;;
+    drill_fields: [detail*]
+  }
+
+  measure: p95_employee_experience_processing_time_days {
+    type: percentile
+    percentile: 95
+    label: "P95 days of offboarding processing by HRX team"
+    group_label: "Termination Durations"
+    value_format_name: duration_days
+    sql: (${termination_employee_experience_processing_time_hours}/ 24);;
+    drill_fields: [detail*]
+  }
+
+  measure: median_employee_experience_processing_time_days {
+    type: number
+    label: "Median days of offboarding processing by HRX team"
+    group_label: "Termination Durations"
+    value_format_name: duration_days
+    sql: median(${termination_employee_experience_processing_time_hours}/ 24);;
     drill_fields: [detail*]
   }
 

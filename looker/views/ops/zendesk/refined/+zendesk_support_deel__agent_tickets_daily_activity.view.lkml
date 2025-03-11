@@ -65,7 +65,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
       ticket_id,
       sum_escalations,
       sum_incorrect_escalations,
-      sum_times_assigned_to_agent,
+      count_tickets_assigned_to_agent,
       pct_assigned_tickets_escalated,
       pct_incorrect_escalations
     ]
@@ -93,6 +93,16 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     group_label: "ZD Actions"
     type: sum
     sql: ${times_assigned_to_agent} ;;
+    description: "Number of times the agent has been assigned to tickets"
+    drill_fields: [ticket_details*]
+  }
+
+  measure: count_tickets_assigned_to_agent {
+    label: "Distinct # Tickets Assigned"
+    group_label: "ZD Actions"
+    type: count_distinct
+    sql: ${ticket_id} ;;
+    filters: [times_assigned_to_agent: "> 0"]
     description: "Number of tickets the agent has been assigned to"
     drill_fields: [ticket_details*]
   }
@@ -106,11 +116,21 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     drill_fields: [ticket_details*]
   }
 
+  measure: count_tickets_solved_by_agent {
+    label: "Distinct # Tickets Solved"
+    group_label: "ZD Actions"
+    type: count_distinct
+    sql: ${ticket_id} ;;
+    filters: [was_finally_solved_by_agent: "yes"]
+    description: "Number of tickets solved by the agent (and not reopened again)"
+    drill_fields: [ticket_details*]
+  }
+
   measure: pct_assigned_tickets_solved {
     label: "% Solved"
     group_label: "ZD Actions"
     type: number
-    sql: ${sum_times_solved_by_agent} / nullif(${sum_times_assigned_to_agent}, 0) ;;
+    sql: ${count_tickets_solved_by_agent} / nullif(${count_tickets_assigned_to_agent}, 0) ;;
     description: "Percentage of tickets assigned to this agent that were solved by this agent"
     value_format_name: percent_2
     drill_fields: [ticket_details*]

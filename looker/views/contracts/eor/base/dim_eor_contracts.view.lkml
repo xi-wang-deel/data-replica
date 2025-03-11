@@ -4356,12 +4356,10 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_employee_experience_processing_time_hours {
-    hidden: yes
-    group_label: "Termination details"
+    group_label: "Termination Durations"
     type: number
     description: "Processing time in hours by HRX team. It includes steps: EX review, end details, offboarding payments, doucuments, unenrollment."
     sql: ${TABLE}.termination_employee_experience_processing_time_hours ;;
-
   }
 
   dimension: termination_employee_experience_processing_time_business_hours {

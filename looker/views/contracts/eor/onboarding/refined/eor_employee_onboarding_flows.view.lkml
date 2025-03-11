@@ -228,6 +228,17 @@ view: +dim_eor_contracts {
     description: "AVG duration of employee onboarding in days. Calculated as a difference between SOW signed date and EA countersigned by Deel. Only for completed onboardings."
   }
 
+  measure: p95_onboaring_duration_days {
+    type: percentile
+    percentile: 95
+    label: "P95 onboarding duration [days]."
+    group_label: "Onboarding Durations"
+    sql: ${onboarding_onboarding_duration_days} ;;
+    value_format_name: duration_days
+    drill_fields: [detail*]
+    description: "P95 duration of employee onboarding in days. Calculated as a difference between SOW signed date and EA countersigned by Deel. Only for completed onboardings."
+  }
+
   measure: pct_onboaring_duration_above_x_days {
     type: number
     group_label: "Onboarding Counts and %"

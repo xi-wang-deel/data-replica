@@ -418,7 +418,7 @@ view: +fact_ops_support_cases {
     type: count_distinct
     sql: ${support_case_id} ;;
     group_label: "Count Support Cases"
-    group_item_label: "Handled by Agent"
+    group_item_label: "Closed by Agent"
     filters: [support_case_closed_by: "agent"]
     description: "Unique count of support cases that were handled by an agent"
     drill_fields: [support_case_overview*]
@@ -428,17 +428,39 @@ view: +fact_ops_support_cases {
     type: count_distinct
     sql: ${support_case_id} ;;
     group_label: "Count Support Cases"
-    group_item_label: "Handled by AI"
+    group_item_label: "Closed by AI"
     filters: [support_case_closed_by: "AI"]
     description: "Unique count of support cases that were handled by an AI, and not escalated to an agent"
     drill_fields: [ai_case_overview*]
+  }
+
+  measure: pct_support_cases_closed_by_agent {
+    label: "% Support Cases Closed by Agent"
+    type: number
+    sql: ${count_support_cases_handled_by_agent}/ nullif(${count_support_cases},0) ;;
+    group_label: "Count Support Cases"
+    group_item_label: "% Closed by Agent"
+    description: "% of support cases that were closed by an agent."
+    drill_fields: [support_case_overview*]
+    value_format_name: percent_2
+  }
+
+  measure: pct_support_cases_closed_by_ai {
+    label: "% Support Cases Closed by AI"
+    type: number
+    sql: ${count_support_cases_handled_by_ai}/ nullif(${count_support_cases},0) ;;
+    group_label: "Count Support Cases"
+    group_item_label: "% Closed by AI"
+    description: "% of support cases that were closed by AI."
+    drill_fields: [ai_case_overview*]
+    value_format_name: percent_2
   }
 
   measure: count_support_cases_with_zd_escalation {
     label: "Count Cases with Agent Escalation"
     type: count_distinct
     sql: ${support_case_id} ;;
-    group_label: "Agent Escalation"
+    group_label: "Escalations (Agent)"
     filters: [has_zendesk_escalations: "yes"]
     description: "Unique count of support cases that were escalated by an agent in Zendesk."
     drill_fields: [escalations*]
@@ -468,7 +490,7 @@ view: +fact_ops_support_cases {
     label: "Count Cases with AI Escalation"
     type: count_distinct
     sql: ${support_case_id} ;;
-    group_label: "AI Escalation"
+    group_label: "Escalations (AI)"
     filters: [was_escalated_from_ai: "yes"]
     description: "Unique count of support cases that were escalated to an agent by ai"
     drill_fields: [escalations*]
@@ -478,7 +500,7 @@ view: +fact_ops_support_cases {
     label: "Count ZD Escalations"
     type: sum
     sql: ${escalations} ;;
-    group_label: "Agent Escalations"
+    group_label: "Escalations (Agent)"
     description: "Total number of ZD escalations across the support cases"
     drill_fields: [escalations*]
   }
@@ -574,7 +596,7 @@ view: +fact_ops_support_cases {
   }
 
   measure: agent_escalation_rate {
-    group_label: "Agent Escalation"
+    group_label: "Escalations (Agent)"
     type: number
     sql: ${count_support_cases_with_zd_escalation}/nullif(${count_support_cases_handled_by_agent}, 0) ;;
     value_format_name: percent_2
@@ -583,7 +605,7 @@ view: +fact_ops_support_cases {
   }
 
   measure: ai_escalation_rate {
-    group_label: "AI Escalation"
+    group_label: "Escalations (AI)"
     type: number
     sql: ${count_support_cases_with_ai_escalation}/nullif(${count_support_cases_from_ai}, 0) ;;
     value_format_name: percent_2
