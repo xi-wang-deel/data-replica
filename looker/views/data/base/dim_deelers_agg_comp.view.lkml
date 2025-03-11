@@ -54,26 +54,26 @@ view: dim_deelers_agg_comp {
     description: "The third department in the department route hierarchy"
   }
 
-  dimension: headcount {
-    type: number
+  measure: headcount {
+    type: sum
     sql: ${TABLE}.headcount ;;
     description: "The total of workers that were active on the first day of a given month"
   }
 
-  dimension: starters {
-    type: number
+  measure: starters {
+    type: sum
     sql: ${TABLE}.starters ;;
     description: "The total of workers that were hired throughout a given month"
   }
 
-  dimension: terminated_workers {
-    type: number
+  measure: terminated_workers {
+    type: sum
     sql: ${TABLE}.terminated_workers ;;
     description: "The total of workers that were terminated throughout a given month"
   }
 
-  dimension: worker_cost_usd {
-    type: number
+  measure: worker_cost_usd {
+    type: sum
     sql: ${TABLE}.worker_cost_usd ;;
     description: "The total estimated worker cost, in USD, of a given month. The Worker Cost is the sum of OTE * FLC (fully loaded cost) multiplier + benefits plan cost"
   }
