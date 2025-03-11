@@ -39,7 +39,7 @@ final as (
         headcount,
         starters,
         terminated_workers,
-        case when headcount < 5 then 0 else worker_cost_usd end as worker_cost_usd
+        worker_cost_usd
     from base
 )
 
