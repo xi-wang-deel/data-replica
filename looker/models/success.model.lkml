@@ -254,6 +254,12 @@ explore: fact_retention_worker_monthly {
 explore: fact_success_organization_monthly {
   label: "[IN DEVELOPMENT] Fact Success Organization Monthly"
   view_label: ">> 1.0. Fact Success Organization Monthly"
+  join: dim_organization {
+    view_label: "1.1. Dim Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_success_organization_monthly.organization_id} = ${dim_organization.organization_id} ;;
+  }
 }
 
 explore: gainsight_activity_timeline {

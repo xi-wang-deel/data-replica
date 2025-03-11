@@ -7,7 +7,95 @@ view: +fact_success_organization_monthly {
 ##################
 
 #{
+  parameter: engagement_charts_dimension_parameter {
+    type: unquoted
+    allowed_value: {
+      label: "Engagement Strength"
+      value: "engagement_strength"
+    }
+    allowed_value: {
+      label: "Engagement Strength 2M Before"
+      value: "engagement_strength_2m"
+    }
+    allowed_value: {
+      label: "Engagement Status"
+      value: "engagement_status"
+    }
+    allowed_value: {
+      label: "Engagement Status 2M Before"
+      value: "engagement_status_2m"
+    }
+    allowed_value: {
+      label: "Engagement Framework Status"
+      value: "engagement_framework_status"
+    }
+    allowed_value: {
+      label: "Engagement Framework Status 2M Before"
+      value: "engagement_framework_status_2m"
+    }
+    default_value: "engagement_framework_status_2m"
+    description: "Select an option for the CS Engagement charts."
+  }
 
+  parameter: tech_stack_charts_dimension_parameter {
+    type: unquoted
+    allowed_value: {
+      label: "Data Score"
+      value: "data_score"
+    }
+    allowed_value: {
+      label: "Data Score 2M Before"
+      value: "data_score_2m"
+    }
+    allowed_value: {
+      label: "Risk Score"
+      value: "risk_score"
+    }
+    allowed_value: {
+      label: "Risk Score 2M Before"
+      value: "risk_score_2m"
+    }
+    allowed_value: {
+      label: "Tech Stack Score"
+      value: "tech_stack_score"
+    }
+    allowed_value: {
+      label: "Tech Stack Score 2M Before"
+      value: "tech_stack_score_2m"
+    }
+    default_value: "data_score_2m"
+    description: "Select an option for the CS Tech Stack charts."
+  }
+
+  parameter: high_growth_client_definition {
+    type: unquoted
+    allowed_value: {
+      label: "3M - Initial Segment"
+      value: "3m_initial_segment"
+    }
+    allowed_value: {
+      label: "3M - Final Segment"
+      value: "3m_final_segment"
+    }
+    allowed_value: {
+      label: "6M - Initial Segment"
+      value: "6m_initial_segment"
+    }
+    allowed_value: {
+      label: "6M - Final Segment"
+      value: "6m_final_segment"
+    }
+    allowed_value: {
+      label: "12M - Initial Segment"
+      value: "12m_initial_segment"
+    }
+    allowed_value: {
+      label: "12M - Final Segment"
+      value: "12m_final_segment"
+    }
+    default_value: "12m_final_segment"
+    description: "Select an option for the high growth client definition (should the comparison look at 3, 6 or 12m; should the growth threshold be based on the segment at the beginning / end of the comparison timeframe)."
+  }
 #}
 
 ##################
@@ -50,6 +138,164 @@ view: +fact_success_organization_monthly {
       end
     ;;
   }
+
+  dimension: client_engagement_status_vlooker {
+    group_label: "Organization Dimensions"
+    label: "Client Engagement Status"
+    type: string
+    sql:
+      case
+        when ${client_engagement_status} = 'disengaged' then '1. disengaged'
+        when ${client_engagement_status} = 'low_engagement' then '2. low engagement'
+        when ${client_engagement_status} = 'high_engagement' then '3. high engagement'
+        when ${client_engagement_status} = 'golden_flat' then '4. golden flat'
+        when ${client_engagement_status} = 'golden_growing' then '5. golden growing'
+        when ${client_engagement_status} = 'golden_expanding' then '6. golden expanding'
+      end
+    ;;
+  }
+
+  dimension: client_engagement_status_2m_vlooker {
+    group_label: "Organization Dimensions"
+    label: "Client Engagement Status"
+    type: string
+    sql:
+      case
+        when ${client_engagement_status_2m} = 'disengaged' then '1. disengaged'
+        when ${client_engagement_status_2m} = 'low_engagement' then '2. low engagement'
+        when ${client_engagement_status_2m} = 'high_engagement' then '3. high engagement'
+        when ${client_engagement_status_2m} = 'golden_flat' then '4. golden flat'
+        when ${client_engagement_status_2m} = 'golden_growing' then '5. golden growing'
+        when ${client_engagement_status_2m} = 'golden_expanding' then '6. golden expanding'
+      end
+    ;;
+  }
+
+  dimension: data_score_group {
+    group_label: "Organization Dimensions"
+    label: "Data Score Group"
+    type: string
+    sql:
+      case
+        when ${data_score} <= 1 then '1. 0 - 1 points'
+        when ${data_score} <= 3 then '2. 1 - 3 points'
+        when ${data_score} <= 5 then '3. 3 - 5 points'
+      end
+    ;;
+  }
+
+  dimension: data_score_2m_group {
+    group_label: "Organization Dimensions"
+    label: "Data Score 2M Group"
+    type: string
+    sql:
+      case
+        when ${data_score_2m} <= 1 then '1. 0 - 1 points'
+        when ${data_score_2m} <= 3 then '2. 1 - 3 points'
+        when ${data_score_2m} <= 5 then '3. 3 - 5 points'
+      end
+    ;;
+  }
+
+  dimension: risk_score_group {
+    group_label: "Organization Dimensions"
+    label: "Risk Score Group"
+    type: string
+    sql:
+      case
+        when ${risk_score} < 2 then '1. 0 - 2 points'
+        when ${risk_score} < 3 then '2. 2 - 3 points'
+        when ${risk_score} <= 4 then '3. 3 - 4 points'
+      end
+    ;;
+  }
+
+  dimension: risk_score_2m_group {
+    group_label: "Organization Dimensions"
+    label: "Risk Score 2M Group"
+    type: string
+    sql:
+      case
+        when ${risk_score_2m} < 2 then '1. 0 - 2 points'
+        when ${risk_score_2m} < 3 then '2. 2 - 3 points'
+        when ${risk_score_2m} <= 4 then '3. 3 - 4 points'
+      end
+    ;;
+  }
+
+  dimension: tech_stack_score_group {
+    group_label: "Organization Dimensions"
+    label: "Tech Stack Score Group"
+    type: string
+    sql:
+      case
+        when ${tech_stack_score} < 3 then '1. 0 - 3 points'
+        when ${tech_stack_score} < 6 then '2. 3 - 6 points'
+        when ${tech_stack_score} <= 9 then '3. 6 - 9 points'
+      end
+    ;;
+  }
+
+  dimension: tech_stack_score_2m_group {
+    group_label: "Organization Dimensions"
+    label: "Tech Stack Score 2M Group"
+    type: string
+    sql:
+      case
+        when ${tech_stack_score_2m} < 3 then '1. 0 - 3 points'
+        when ${tech_stack_score_2m} < 6 then '2. 3 - 6 points'
+        when ${tech_stack_score_2m} <= 9 then '3. 6 - 9 points'
+      end
+    ;;
+  }
+
+  dimension: engagement_charts_dimension {
+    group_label: "Dashboard Dimensions"
+    label: "CS Engagement Charts Dimension"
+    type: string
+    sql:
+      case
+        when '{% parameter engagement_charts_dimension_parameter %}' = 'engagement_strength' then ${engagement_strength_vlooker}
+        when '{% parameter engagement_charts_dimension_parameter %}' = 'engagement_status' then ${client_engagement_status_vlooker}
+        when '{% parameter engagement_charts_dimension_parameter %}' = 'engagement_framework_status' then ${csm_engagement_framework_status}
+        when '{% parameter engagement_charts_dimension_parameter %}' = 'engagement_strength_2m' then ${engagement_strength_2m_vlooker}
+        when '{% parameter engagement_charts_dimension_parameter %}' = 'engagement_status_2m' then ${client_engagement_status_2m_vlooker}
+        when '{% parameter engagement_charts_dimension_parameter %}' = 'engagement_framework_status_2m' then ${csm_engagement_framework_status_2m}
+      end
+    ;;
+  }
+
+  dimension: tech_stack_charts_dimension {
+    group_label: "Dashboard Dimensions"
+    label: "CS Tech Stack Charts Dimension"
+    type: string
+    sql:
+      case
+        when '{% parameter tech_stack_charts_dimension_parameter %}' = 'data_score' then ${data_score_group}
+        when '{% parameter tech_stack_charts_dimension_parameter %}' = 'risk_score' then ${risk_score_group}
+        when '{% parameter tech_stack_charts_dimension_parameter %}' = 'tech_stack_score' then ${tech_stack_score_group}
+        when '{% parameter tech_stack_charts_dimension_parameter %}' = 'data_score_2m' then ${data_score_2m_group}
+        when '{% parameter tech_stack_charts_dimension_parameter %}' = 'risk_score_2m' then ${risk_score_2m_group}
+        when '{% parameter tech_stack_charts_dimension_parameter %}' = 'tech_stack_score_2m' then ${tech_stack_score_2m_group}
+      end
+    ;;
+  }
+
+  dimension: is_high_growth_client {
+    group_label: "Organization Flags"
+    label: "Is High Growth"
+    type: yesno
+    sql:
+      case
+        when '{% parameter high_growth_client_definition %}' = '3m_initial_segment' then ${is_high_growth_client_3m_based_on_initial_segment}
+        when '{% parameter high_growth_client_definition %}' = '6m_initial_segment' then ${is_high_growth_client_6m_based_on_initial_segment}
+        when '{% parameter high_growth_client_definition %}' = '12m_initial_segment' then ${is_high_growth_client_12m_based_on_initial_segment}
+        when '{% parameter high_growth_client_definition %}' = '3m_final_segment' then ${is_high_growth_client_3m_based_on_final_segment}
+        when '{% parameter high_growth_client_definition %}' = '6m_final_segment' then ${is_high_growth_client_6m_based_on_final_segment}
+        when '{% parameter high_growth_client_definition %}' = '12m_final_segment' then ${is_high_growth_client_12m_based_on_final_segment}
+      end
+    ;;
+  }
 #}
 
 ##################
@@ -57,102 +303,7 @@ view: +fact_success_organization_monthly {
 ##################
 
 #{
-  measure: mrr_at_risk {
-    label: "MRR At Risk"
-    description: "MRR flagged as at risk, indicating revenue from orgs/products at risk compared to the previous month."
-    sql: ${mrr_at_risk_mom};;
-    type: sum
-    value_format_name: usd_0
-  }
-
-  measure: mrr_churned {
-    label: "MRR Churned"
-    description: "MRR lost due to organizations/products churned, compared to the previous month."
-    sql: ${mrr_churned_mom};;
-    type: sum
-    value_format_name: usd_0
-  }
-
-  measure: mrr_contracted {
-    label: "MRR Contracted"
-    description: "MRR reduction from current customers compared to the previous month."
-    sql: ${mrr_contracted_mom};;
-    type: sum
-    value_format_name: usd_0
-  }
-
-  measure: mrr_expanded {
-    label: "MRR Expanded"
-    description: "MRR expansion among existing customers compared to the previous month."
-    sql: ${mrr_expanded_mom};;
-    type: sum
-    value_format_name: usd_0
-  }
-
-  measure: mrr_new {
-    label: "MRR New"
-    description: "MRR gained from new business, reflecting revenue from new SaaS orgs/products compared to the previous month."
-    sql: ${mrr_new_mom};;
-    type: sum
-    value_format_name: usd_0
-  }
-
-  measure: mrr_returned {
-    label: "MRR Returned"
-    description: "MRR returned, reflecting revenue from organizations/products that returned to active SaaS this month after previously being at risk. Compared to the previous month."
-    sql: ${mrr_returned_mom};;
-    type: sum
-    value_format_name: usd_0
-  }
-
-  measure: mrr_won_back {
-    label: "MRR Won Back"
-    description: "MRR regained from won-back organizations/products, compared to the previous month."
-    sql: ${mrr_won_back_mom};;
-    type: sum
-    value_format_name: usd_0
-  }
-
-  measure: mrr {
-    label: "MRR"
-    description: "Monthly Recurring Revenue - Sum of all SaaS Revenue in USD."
-    sql: ${saas_revenue_usd_0m};;
-    type: sum
-    value_format_name: usd_0
-  }
-
-  measure: arr {
-    label: "ARR"
-    description: "Annual Recurring Revenue - MRR multiplied by 12 (months)."
-    sql: ${mrr} * 12;;
-    type: number
-    value_format_name: usd_0
-  }
-
-  measure: sum_saas_revenue_0m {
-    label: "Sum SaaS Revenue 0M"
-    description: "Total SaaS revenue in the Reporting Month, for all organizations that had revenue 12 months before."
-    sql: ${saas_revenue_usd_0m};;
-    type: sum
-    value_format_name: usd_0
-  }
-
-  measure: sum_saas_revenue_12m {
-    label: "Sum SaaS Revenue 12M"
-    description: "Total SaaS revenue 12 months prior to the Reporting Month."
-    sql: ${saas_revenue_usd_12m};;
-    type: sum
-    value_format_name: usd_0
-  }
-
-  measure: nrr {
-    label: "% NRR"
-    description: "Net revenue retention (NRR) is calculated by comparing the saas revenue at the start of a period with the saas revenue at the end of that period. As our standard version, we use a 12-month window for comparison."
-    sql: ${sum_saas_revenue_0m} / nullif(${sum_saas_revenue_12m},0) ;;
-    type: number
-    value_format_name: percent_0
-  }
-
+  ### COUNTs ###
   measure: count_organizations {
     label: "Count Organizations"
     description: "Number of organizations."
@@ -179,12 +330,133 @@ view: +fact_success_organization_monthly {
     value_format_name: decimal_0
   }
 
-  measure: perc_organizations_churned {
-    label: "% Organizations >$500 Churned"
-    description: "Percentage of churned organizations with revenue higher than $500."
-    sql: ${count_organizations_500_churned} / nullif(${count_organizations_500_active_start_of_month},0) ;;
-    type: number
-    value_format_name: percent_2
+  ### SUMs ###
+  measure: sum_mrr_at_risk_mom {
+    label: "Sum MRR At Risk"
+    description: "MRR flagged as at risk, indicating revenue from orgs/products at risk compared to the previous month."
+    sql: ${mrr_at_risk_mom};;
+    type: sum
+    value_format_name: usd_0
+  }
+
+  measure: sum_mrr_churned_mom {
+    label: "Sum MRR Churned"
+    description: "MRR lost due to organizations/products churned, compared to the previous month."
+    sql: ${mrr_churned_mom};;
+    type: sum
+    value_format_name: usd_0
+  }
+
+  measure: sum_mrr_contracted_mom {
+    label: "Sum MRR Contracted"
+    description: "MRR reduction from current customers compared to the previous month."
+    sql: ${mrr_contracted_mom};;
+    type: sum
+    value_format_name: usd_0
+  }
+
+  measure: sum_mrr_expanded_mom {
+    label: "Sum MRR Expanded"
+    description: "MRR expansion among existing customers compared to the previous month."
+    sql: ${mrr_expanded_mom};;
+    type: sum
+    value_format_name: usd_0
+  }
+
+  measure: sum_mrr_new_mom {
+    label: "Sum MRR New"
+    description: "MRR gained from new business, reflecting revenue from new SaaS orgs/products compared to the previous month."
+    sql: ${mrr_new_mom};;
+    type: sum
+    value_format_name: usd_0
+  }
+
+  measure: sum_mrr_returned_mom {
+    label: "Sum MRR Returned"
+    description: "MRR returned, reflecting revenue from organizations/products that returned to active SaaS this month after previously being at risk. Compared to the previous month."
+    sql: ${mrr_returned_mom};;
+    type: sum
+    value_format_name: usd_0
+  }
+
+  measure: sum_mrr_won_back_mom {
+    label: "Sum MRR Won Back"
+    description: "MRR regained from won-back organizations/products, compared to the previous month."
+    sql: ${mrr_won_back_mom};;
+    type: sum
+    value_format_name: usd_0
+  }
+
+  measure: sum_mrr_expanded_yoy {
+    label: "Sum MRR Expanded YoY"
+    description: "Expanded MRR, reflecting the growth in SaaS revenue from existing customers over the past year. Only applies to organizations generating SaaS Revenue 12 months before the reprting date"
+    sql: ${mrr_expanded_yoy};;
+    type: sum
+    value_format_name: usd_0
+  }
+
+  measure: sum_mrr_contracted_yoy {
+    label: "Sum MRR Contracted YoY"
+    description: "Expanded MRR, reflecting the growth in SaaS revenue from existing customers over the past year. Only applies to organizations generating SaaS Revenue 12 months before the Reporting Month."
+    sql: ${mrr_contracted_yoy};;
+    type: sum
+    value_format_name: usd_0
+  }
+
+  measure: sum_mrr_churned_yoy {
+    label: "Sum MRR Churned YoY"
+    description: "SaaS revenue lost from organizations/products that churned by the end of this month, based on their revenue 12 months ago. Represents MRR churned year-over-year. Only applies to organizations generating SaaS Revenue 12 months before the Reporting Month."
+    sql: ${mrr_churned_yoy};;
+    type: sum
+    value_format_name: usd_0
+  }
+
+  measure: sum_mrr_cross_sell_yoy {
+    label: "Sum MRR Cross-Sell YoY"
+    description: "SaaS revenue lost from organizations/products that churned by the end of this month, based on their revenue 12 months ago. Represents MRR churned year-over-year. Only applies to organizations generating SaaS Revenue 12 months before the Reporting Month."
+    sql: ${mrr_churned_yoy};;
+    type: sum
+    value_format_name: usd_0
+  }
+
+  measure: sum_saas_revenue_usd_0m {
+    label: "Sum SaaS Revenue 0M"
+    description: "Total SaaS revenue in the Reporting Month, for all organizations that had revenue 12 months before."
+    sql: ${saas_revenue_usd_0m};;
+    type: sum
+    value_format_name: usd_0
+  }
+
+  measure: sum_saas_revenue_usd_12m {
+    label: "Sum SaaS Revenue 12M"
+    description: "Total SaaS revenue 12 months prior to the Reporting Month."
+    sql: ${saas_revenue_usd_12m};;
+    type: sum
+    value_format_name: usd_0
+  }
+
+  measure: mrr {
+    label: "MRR"
+    description: "Monthly Recurring Revenue - Sum of all SaaS Revenue in USD."
+    sql: ${saas_revenue_usd_0m};;
+    type: sum
+    value_format_name: usd_0
+  }
+
+  measure: count_workers_active_start_of_month {
+    label: "Count Workers Active Start Of Month"
+    description: "Number of active workers at the start of the Reporting Month."
+    sql: ${workers_active_start_of_month};;
+    type: sum
+    value_format_name: decimal_0
+  }
+
+  measure: count_workers_churned {
+    label: "Count Workers Churned"
+    description: "Number of churned workers on the Reporting Month."
+    sql: ${workers_churn_mom};;
+    type: sum
+    value_format_name: decimal_0
   }
 
   measure: count_overdue_invoices {
@@ -227,6 +499,72 @@ view: +fact_success_organization_monthly {
     value_format_name: decimal_0
   }
 
+  measure: total_time_to_close_escalations {
+    label: "Total Time To Close Escalations"
+    description: "Total amount of time spent (in days) to close the escalations created on the Reporting Month."
+    sql: ${total_days_to_close};;
+    type: sum
+    value_format_name: decimal_0
+    hidden: yes
+  }
+
+  ### PERCENTAGEs ###
+  measure: nrr {
+    label: "% NRR"
+    description: "Net revenue retention (NRR) is calculated by comparing the saas revenue at the start of a period with the saas revenue at the end of that period. As our standard version, we use a 12-month window for comparison."
+    sql: ${sum_saas_revenue_usd_0m} / nullif(${sum_saas_revenue_usd_12m},0) ;;
+    type: number
+    value_format_name: percent_1
+  }
+
+  measure: perc_mrr_expanded_yoy {
+    label: "% MRR Expanded YoY"
+    type: number
+    sql: ${sum_mrr_expanded_yoy} / nullif(${sum_saas_revenue_usd_12m},0)  ;;
+    description: "Percentage of NRR variance attributed to Expansion of existing products."
+    value_format_name: percent_1
+  }
+
+  measure: perc_mrr_contracted_yoy {
+    label: "% MRR Contracted YoY"
+    type: number
+    sql: -${sum_mrr_contracted_yoy} / nullif(${sum_saas_revenue_usd_12m},0)  ;;
+    description: "Percentage of NRR variance attributed to Contraction of existing products."
+    value_format_name: percent_1
+  }
+
+  measure: perc_mrr_churned_yoy {
+    label: "% MRR Churned YoY"
+    type: number
+    sql: -${sum_mrr_churned_yoy} / nullif(${sum_saas_revenue_usd_12m},0)  ;;
+    description: "Percentage of NRR variance attributed to Churned products."
+    value_format_name: percent_1
+  }
+
+  measure: perc_mrr_cross_sell_yoy {
+    label: "% MRR Cross-Sell YoY"
+    type: number
+    sql: ${sum_mrr_cross_sell_yoy} / nullif(${sum_saas_revenue_usd_12m},0)  ;;
+    description: "Percentage of NRR variance attributed to Cross-Selling products."
+    value_format_name: percent_1
+  }
+
+  measure: perc_organizations_churned {
+    label: "% Organizations >$500 Churned"
+    description: "Percentage of churned organizations with revenue higher than $500."
+    sql: ${count_organizations_500_churned} / nullif(${count_organizations_500_active_start_of_month},0) ;;
+    type: number
+    value_format_name: percent_2
+  }
+
+  measure: perc_workers_churned {
+    label: "% Workers Churned"
+    description: "Percentage of churned workers."
+    sql: ${count_workers_churned} / nullif(${count_workers_active_start_of_month},0) ;;
+    type: number
+    value_format_name: percent_2
+  }
+
   measure: perc_closed_escalations {
     label: "% Closed Escalations"
     description: "Percentage of closed escalations out of all escalations created on the Reporting Month."
@@ -235,13 +573,45 @@ view: +fact_success_organization_monthly {
     value_format_name: decimal_2
   }
 
-  measure: total_time_to_close_escalations {
-    label: "Total Time To Close Escalations"
-    description: "Total amount of time spent (in days) to close the escalations created on the Reporting Month."
-    sql: ${closed_escalations};;
-    type: sum
-    value_format_name: decimal_0
-    hidden: yes
+  ### OTHER ###
+  measure: arr {
+    label: "ARR"
+    description: "Annual Recurring Revenue - MRR multiplied by 12 (months)."
+    sql: ${mrr} * 12;;
+    type: number
+    value_format_name: usd_0
+  }
+
+  measure: avg_csm_engagement_framework_score {
+    label: "AVG Engagement Score"
+    description: "Average Engagement Score."
+    sql: ${csm_engagement_framework_score} ;;
+    type: average
+    value_format_name: decimal_2
+  }
+
+  measure: avg_data_score {
+    label: "AVG Data Score"
+    description: "Average Data Score."
+    sql: ${data_score} ;;
+    type: average
+    value_format_name: decimal_1
+  }
+
+  measure: avg_risk_score {
+    label: "AVG Risk Score"
+    description: "Average Risk Score."
+    sql: ${risk_score} ;;
+    type: average
+    value_format_name: decimal_1
+  }
+
+  measure: avg_tech_stack_score {
+    label: "AVG Tech Stack Score"
+    description: "Average Tech Stack Score."
+    sql: ${tech_stack_score} ;;
+    type: average
+    value_format_name: decimal_1
   }
 
   measure: avg_time_to_close_escalations {
