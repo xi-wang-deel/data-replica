@@ -2247,3 +2247,23 @@ explore: rpt_payroll_forecast {
     sql_on: ${dim_organization.organization_id} = ${rpt_payroll_forecast.organization_id};;
   }
 }
+
+explore: rpt_payroll_processing_time_efficiency {
+  label: "Payroll Processing TIme Efficiency"
+  view_label: "» GP&Payroll Processing TIme Efficiency"
+  description: "This is a reporting table aggregated at the payroll cycle level to measure efficiency in payroll processing, specifically in terms of time and PRM assignments"
+
+  join: dim_payroll_entities {
+    view_label: "Legal Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_payroll_entities.payroll_legal_entity_id}  = ${rpt_payroll_processing_time_efficiency.payroll_legal_entity_id};;
+  }
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_payroll_cycles.payroll_event_id}  = ${rpt_payroll_processing_time_efficiency.payroll_event_id};;
+  }
+}

@@ -837,6 +837,18 @@ view: rpt_payroll_quality_by_contract {
     description: "TRUE if the employee has Net Pay variance created post first payroll approval"
   }
 
+  dimension: prm_assigned_email {
+    type: string
+    sql: ${TABLE}.prm_assigned_email ;;
+    description: "List of PRM assigned emails, seperated by ','"
+  }
+
+  dimension: prm_assigned_name {
+    type: string
+    sql: ${TABLE}.prm_assigned_name ;;
+    description: "List of PRM assigned names, seperated by ','"
+  }
+
   measure: count_payroll_cycles_drilldown {
     type: count_distinct
     sql: ${TABLE}.payroll_event_id ;;
