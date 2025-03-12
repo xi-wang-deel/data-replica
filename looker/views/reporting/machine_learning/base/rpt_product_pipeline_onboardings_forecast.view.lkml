@@ -166,6 +166,12 @@ view: rpt_product_pipeline_onboardings_forecast {
     sql: ${adjusted_quantity} ;;
   }
 
+  measure: sum_gp_active_contracts {
+    description: "Sum of number of gp active contracts"
+    type: sum
+    sql: ${num_gp_active_contracts} ;;
+  }
+
   measure: count_new_entity {
     description: "Count of new entities"
     type: count
