@@ -2,7 +2,7 @@ MODELS_CONFIG = {
     "legal_entities": {
         "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.OUTBOUND_SALESFORCE_LEGAL_ENTITY",
         "pk": "Legal_Entity_ID__c",
-        "schedule_interval": "0 */8 * * *",
+        "schedule_interval": "0 */6 * * *",
         "ingestion_type": "upsert",
         "salesforce_object": "LegalEntity__c",
         "column_mappings": {
@@ -20,7 +20,7 @@ MODELS_CONFIG = {
     "accounts": {
         "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.OUTBOUND_SALESFORCE_ACCOUNT",
         "pk": "ID",
-        "schedule_interval": "0 */8 * * *",
+        "schedule_interval": "0 */6 * * *",
         "salesforce_object": "Account",
         "ingestion_type": "upsert",
         "column_mappings": {
@@ -45,7 +45,7 @@ MODELS_CONFIG = {
     "cross_sell_eligibility": {
         "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.outbound_salesforce_cross_sell_eligibility",
         "pk": "Account__c",
-        "schedule_interval": "0 */8 * * *",
+        "schedule_interval": "0 */6 * * *",
         "ingestion_type": "delete_insert",
         "salesforce_object": "CrossSellEligibility__c",
         "column_mappings": {
@@ -57,7 +57,7 @@ MODELS_CONFIG = {
         "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.outbound_salesforce_referral",
         "pk": "Unique_Key__c",
         "ingestion_type": "upsert",
-        "schedule_interval": "0 */8 * * *",
+        "schedule_interval": "0 */6 * * *",
         "salesforce_object": "Referral__c",
         "column_mappings": {
             "unique_key": "Unique_Key__c",
@@ -79,7 +79,7 @@ MODELS_CONFIG = {
         "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.OUTBOUND_SALESFORCE_ACCOUNT_PRODUCT_INSIGHTS",
         "pk": "Unique_Key__c",
         "ingestion_type": "upsert",
-        "schedule_interval": "0 */8 * * *",
+        "schedule_interval": "0 */6 * * *",
         "salesforce_object": "Account_Product_Insights__c",
         "column_mappings": {
             "unique_key": "Unique_Key__c",
@@ -93,7 +93,7 @@ MODELS_CONFIG = {
     "accounts_organizations": {
         "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.OUTBOUND_SALESFORCE_ACCOUNT_ORGANIZATIONS",
         "pk": "ID",
-        "schedule_interval": "0 */8 * * *",
+        "schedule_interval": "0 */6 * * *",
         "salesforce_object": "Account",
         "ingestion_type": "upsert",
         "column_mappings": {
@@ -106,7 +106,7 @@ MODELS_CONFIG = {
         "pk": "ID",
         "where_clause": "OLD_ACCOUNT_ID is not null",
         "salesforce_object": "Account",
-        "schedule_interval": "0 */8 * * *",
+        "schedule_interval": "0 */6 * * *",
         "ingestion_type": "upsert",
         "column_mappings": {
             "OLD_ACCOUNT_ID": "ID",
@@ -116,7 +116,7 @@ MODELS_CONFIG = {
     "accounts_invoice": {
         "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.outbound_salesforce_account_invoice",
         "pk": "Invoice_ID__c",
-        "schedule_interval": "0 */8 * * *",
+        "schedule_interval": "0 */6 * * *",
         "salesforce_object": "Installments__c",
         "ingestion_type": "upsert",
         "column_mappings": {
@@ -138,7 +138,7 @@ MODELS_CONFIG = {
     "contact": {
         "table_name": "outbound_integrations.dbt_outbound_salesforce.outbound_salesforce_contact",
         "pk": "ID",
-        "schedule_interval": "0 */8 * * *",
+        "schedule_interval": "0 */6 * * *",
         "salesforce_object": "Contact",
         "ingestion_type": "upsert",
         "column_mappings": {
@@ -151,7 +151,7 @@ MODELS_CONFIG = {
     "lead": {
         "table_name": "outbound_integrations.dbt_outbound_salesforce.outbound_salesforce_lead",
         "pk": "ID",
-        "schedule_interval": "0 */8 * * *",
+        "schedule_interval": "0 */6 * * *",
         "salesforce_object": "Lead",
         "ingestion_type": "upsert",
         "column_mappings": {
