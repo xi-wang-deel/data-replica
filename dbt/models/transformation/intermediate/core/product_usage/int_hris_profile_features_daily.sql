@@ -160,13 +160,13 @@ hr__count_org_chart_adoption as (
         spine.hris_profile_id,
         'hr' as feature_category,
         'deel_hr_org_chart_adoption' as feature_name,
-        'org_chart_key_actions_30d' as metric_name,
+        'org_chart_key_actions_180d' as metric_name,
         sum(events.count_key_actions_events) as metric_result
     from daily_hris_profile_spine as spine
         inner join hr_count_org_chart_adoption_step1 as events
             on
                 spine.hris_profile_id = events.hris_profile_id
-                and events.event_date between spine.reporting_date::date - 30 and spine.reporting_date::date
+                and events.event_date between spine.reporting_date::date - 180 and spine.reporting_date::date
     where spine.count_active_contracts_on_date > 0
     group by all
 ),

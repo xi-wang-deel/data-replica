@@ -26,29 +26,27 @@ org_chart_events_by_profile as (
         ) then 1 end) > 0 as has_active_contracts_on_date,
         count(events.event_uuid) as count_total_org_chart_events,
         count(case
-            when events.event_type = 'Org Chart - Add Filter'
-                then events.event_uuid
-        end) as count_filter_events,
-        count(case
-            when events.event_type = 'Org Chart - Search Launched'
-                then events.event_uuid
-        end) as count_search_events,
-        count(case
-            when events.event_type = 'Org Chart - Group By Structure'
-                then events.event_uuid
-        end) as count_group_by_events,
-        count(case
-            when
-                events.event_type in (
-                    'Org Chart - Search Person Highlight',
-                    'Org Chart - Open employee drawer from OrgChart'
-                )
-                then events.event_uuid
-        end) as count_open_profile_events,
-        count_filter_events
-        + count_search_events
-        + count_group_by_events
-        + count_open_profile_events as count_key_actions_events
+            when events.event_type in (
+                'Org Chart - Expand Direct Reports',
+                'Org Chart - Close Orphan Drawer',
+                'Org Chart - Click on Zoom',
+                'Org Chart - Search Launched',
+                'Org Chart - Click on orphan node from Org Chart',
+                'Org Chart - Group By Structure',
+                'Org Chart - Click on Add Manager',
+                'Org Chart - Search Person Highlight',
+                'Org Chart - Choose Manager Card',
+                'Org Chart - Confirm Assigned Manager',
+                'Org Chart - Collapse or Expand All',
+                'Org Chart - Click on Add worker account',
+                'Org Chart - Click on Export',
+                'Org Chart - Add Filter',
+                'Org Chart - Minimap Interaction',
+                'Org Chart - Click on Add Orphan To Group',
+                'Org Chart - Click on Find Me CTA'
+            ) then
+                events.event_uuid
+        end) as count_key_actions_events
 
 
     from {{ ref('int_amplitude_events') }} as events
@@ -61,7 +59,9 @@ org_chart_events_by_profile as (
 
     where
         events.is_deel_internal = false
+        and events.event_product = 'Org Chart'
         and contains(events.page_path, '/organization-chart')
+      and not contains(events.event_type, 'Exit')
 
     group by all
 
@@ -75,10 +75,6 @@ final as (
         org_chart_events_by_profile.event_date,
         org_chart_events_by_profile.has_active_contracts_on_date,
         org_chart_events_by_profile.count_total_org_chart_events,
-        org_chart_events_by_profile.count_filter_events,
-        org_chart_events_by_profile.count_search_events,
-        org_chart_events_by_profile.count_group_by_events,
-        org_chart_events_by_profile.count_open_profile_events,
         org_chart_events_by_profile.count_key_actions_events,
         array_agg(act.contract_id) as contract_ids,
         array_agg(distinct act.hris_profile_id) as hris_profile_ids

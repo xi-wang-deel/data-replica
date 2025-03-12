@@ -1572,20 +1572,20 @@ hr__count_org_structure_usage_30d as (
     group by all
 ),
 
-hr__count_org_chart_usage_30d as (
+hr__count_org_chart_usage_90d as (
     select
         org.reporting_date::date as start_date,
         org.reporting_date::date as end_date,
         org.organization_id,
         'hr' as feature_category,
         'deel_hr_org_chart_usage' as feature_name,
-        'count_org_chart_key_actions_30d' as metric_name,
+        'count_org_chart_key_actions_90d' as metric_name,
         sum(events.count_key_actions_events) as metric_result
     from daily_organization_spine as org
         inner join {{ ref('int_deel_hr__profile_org_chart_events_daily') }} as events
             on
                 org.organization_id = events.organization_id
-                and events.event_date between org.reporting_date::date - 30 and org.reporting_date::date
+                and events.event_date between org.reporting_date::date - 90 and org.reporting_date::date
     where events.count_key_actions_events > 0
     group by all
 ),
@@ -1937,7 +1937,7 @@ organization_feature_union as ( -- Union all organization feature CTE's into one
     union all
 
     select *
-    from hr__count_org_chart_usage_30d
+    from hr__count_org_chart_usage_90d
 
     union all
     select *

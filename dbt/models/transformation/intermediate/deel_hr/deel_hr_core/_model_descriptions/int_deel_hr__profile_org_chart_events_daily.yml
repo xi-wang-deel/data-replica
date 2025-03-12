@@ -16,22 +16,6 @@ models:
         description: |
           {{ doc('int_deel_hr__profile_org_chart_events_daily_count_total_org_chart_events') }}
 
-      - name: count_filter_events
-        description: |
-          {{ doc('int_deel_hr__profile_org_chart_events_daily_count_filter_events') }}
-
-      - name: count_search_events
-        description: |
-          {{ doc('int_deel_hr__profile_org_chart_events_daily_count_search_events') }}
-
-      - name: count_group_by_events
-        description: |
-          {{ doc('int_deel_hr__profile_org_chart_events_daily_count_group_by_events') }}
-
-      - name: count_open_profile_events
-        description: |
-          {{ doc('int_deel_hr__profile_org_chart_events_daily_count_open_profile_events') }}
-
       - name: count_key_actions_events
         description: |
           {{ doc('int_deel_hr__profile_org_chart_events_daily_count_key_actions_events') }}
