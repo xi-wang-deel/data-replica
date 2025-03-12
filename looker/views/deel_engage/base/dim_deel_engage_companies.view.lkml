@@ -37,6 +37,7 @@ view: dim_deel_engage_companies {
 #{
 
   dimension: company_id {
+    primary_key: yes
     type: number
     sql: ${TABLE}.company_id ;;
     description: "A unique identifier for the company within the Zavvy system"
@@ -309,14 +310,14 @@ view: dim_deel_engage_companies {
   dimension: days_1st_to_10th_assignment {
     label: "Days 1 to 10 Assignment"
     type: number
-    sql: date_diff('day',${TABLE}.first_assignment_created_at ,${TABLE}.tenth_assignment_at ;;
+    sql: datediff('day',${TABLE}.first_assignment_created_at ,${TABLE}.tenth_assignment_at) ;;
     description: "The number of days from 1st to 10th Assignment"
   }
 
   dimension: days_10th_to_50th_assignment {
     label: "Days 10 to 50 Assignment"
     type: number
-    sql: date_diff('day', ${TABLE}.tenth_assignment_at, ${TABLE}.fiftieth_assignment_at ;;
+    sql: datediff('day', ${TABLE}.tenth_assignment_at, ${TABLE}.fiftieth_assignment_at) ;;
     description: "The number of days from 10th to 50th Assignment"
   }
 

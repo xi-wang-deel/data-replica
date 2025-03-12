@@ -78,18 +78,18 @@ view: +dim_deel_engage_companies {
   }
 
   measure: avg_days_first_to_tenth_assignment {
-    label: "Avg Days to 10th Assignment"
+    label: "Avg Days 1st to 10th Assignment"
     type: average
-    sql: ${TABLE}.days_1st_to_10th_assignment ;;
+    sql: ${days_1st_to_10th_assignment} ;;
     value_format: "0.#"
     filters: [days_1st_to_10th_assignment: ">0"]
     description: "The average number of days from 1st to 10th assignment"
   }
 
   measure: avg_days_tenth_to_fiftieth_assignment {
-    label: "Avg Days to 10th Assignment"
+    label: "Avg Days 10th to 50th Assignment"
     type: average
-    sql: ${TABLE}.days_10th_to_50th_assignment ;;
+    sql: ${days_10th_to_50th_assignment} ;;
     value_format: "0.#"
     filters: [days_10th_to_50th_assignment: ">0"]
     description: "The average number of days from 10th to 50th assignment"

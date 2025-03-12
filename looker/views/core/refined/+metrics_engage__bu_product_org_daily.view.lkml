@@ -215,7 +215,7 @@ view: +metrics_engage__bu_product_org_daily {
   measure: count_order_form_total_seats {
     group_label: "Core Metrics"
     group_item_label: "Count of Order Form Seats"
-    type: sum
+    type: sum_distinct
     sql: ${TABLE}.total_seats ;;
     description: "The current of seats purchased on the Engage order form by an organization"
   }
