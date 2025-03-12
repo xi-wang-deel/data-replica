@@ -8,21 +8,36 @@
   )
 }}
 
-with payment_request_parts as (
+with automations as (
     select
-        p.payment_id,
-        p.payment_request_id,
-        p.currency,
-        p.result as psp_response_payload,
+        pa.payment_id,
         pa.status as automation_status,
         pa.automation_result_message,
         pa.automation_result_name,
         pa.automation_result_reason,
         pa.automation_result_error_code,
-        p.method_uuid,
         pa.result as automation_result,
         pa.payment_id is not null as is_automation_triggered,
-        pa.initiation_date as execution_date,
+        pa.initiation_date as execution_date
+    from {{ ref('stg_deel_payments__payment_automations') }} as pa
+    where pa.is_dry_run = false
+),
+
+payment_request_parts as (
+    select
+        p.payment_id,
+        p.payment_request_id,
+        p.currency,
+        p.result as psp_response_payload,
+        pa.automation_status,
+        pa.automation_result_message,
+        pa.automation_result_name,
+        pa.automation_result_reason,
+        pa.automation_result_error_code,
+        p.method_uuid,
+        pa.automation_result,
+        pa.is_automation_triggered,
+        pa.execution_date,
         p.debtor_details as debtor_details,
         p.initiated_at as request_initiated_at,
         p.provider,
@@ -31,9 +46,8 @@ with payment_request_parts as (
         p.provider_ref is not null as is_package_executed_via_api,
         p.manual_provider as manual_psp
     from {{ ref('stg_deel_payments__payment') }} as p
-        left join {{ ref('stg_deel_payments__payment_automations') }} as pa
+        left join automations as pa
             on p.payment_id = pa.payment_id
-    where pa.is_dry_run = false
     -- -- This filter insures that we only have the most up-to-date row / payment_request_id
     qualify row_number() over (partition by p.payment_request_id order by p.updated_at desc) = 1
 ),
