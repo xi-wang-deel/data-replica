@@ -128,7 +128,7 @@ final as (
         products.employees_onboarded,
         products.sales_price_cpq,
         products.sales_expected_first_pay_cycle_quantity,
-        products.sales_expected_first_pay_cycle_quantity * products.sales_price_cpq as initial_mrr_sales,
+        success_plan.initial_mrr_sales,
         products.employees_onboarded * products.sales_price_cpq as initial_mrr_obm,
         success_plan.monday_com_board,
 

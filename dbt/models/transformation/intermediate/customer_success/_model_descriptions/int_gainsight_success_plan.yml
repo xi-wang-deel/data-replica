@@ -537,3 +537,7 @@ models:
       - name: monday_com_board
         description: |
           {{ doc("stg_gainsight_deel__success_plan__monday_com_board") }}
+
+      - name: initial_mrr_sales
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__initial_mrr_sales") }}

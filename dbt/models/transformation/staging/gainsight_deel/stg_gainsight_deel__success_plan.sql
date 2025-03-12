@@ -72,6 +72,7 @@ with final as (
         total_objective_count as objective_total,
         open_task_count as task_open,
         closed_task_count as task_closed,
+        initial_mrr_gc as initial_mrr_sales,
 
         {% set product = {
             "gp" : "gp",

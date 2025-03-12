@@ -191,6 +191,7 @@ final as (
         success_plan.task_open,
         success_plan.task_closed,
         success_plan.percent_complete,
+        success_plan.initial_mrr_sales,
 
         {% set product = ["gp", "eor", "hris", "ic", "shield", "peo", "usp"] %}
         {% for field in product %}

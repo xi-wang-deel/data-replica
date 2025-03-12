@@ -1,4 +1,3 @@
-
 # int_gainsight_success_plan_by_product
 
 {% docs int_gainsight_success_plan_by_product__product %}
@@ -21,9 +20,6 @@ Sales price in the first year from CPQ. Auto-populated from Salesforce. Unpivote
 First paycycle expected sales quantity. Auto-populated from Salesforce. Unpivoted from product specific total expected sales quantities.
 {% enddocs %}
 
-{% docs int_gainsight_success_plan_by_product__initial_mrr_sales %}
-Calculated field by product for the expected MRR from a sales perspective. It is determined by multiplying the expected quantity for the first pay cycle by the sales price.
-{% enddocs %}
 
 {% docs int_gainsight_success_plan_by_product__initial_mrr_obm %}
 Calculated field by product for the expected MRR from a OBM perspective. It is determined by multiplying the onboarded employees by the sales price.

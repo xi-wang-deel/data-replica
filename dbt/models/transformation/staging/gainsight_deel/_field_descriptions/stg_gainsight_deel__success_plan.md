@@ -444,3 +444,7 @@ Onboarding status for the employees included in the success plan.
 {% docs stg_gainsight_deel__success_plan__monday_com_board %}
 Link to Monday board.
 {% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__initial_mrr_sales %}
+Initial MRR defined in Gainsight.
+{% enddocs %}

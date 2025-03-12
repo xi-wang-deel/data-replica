@@ -190,7 +190,7 @@ models:
 
       - name: initial_mrr_sales
         description: |
-          {{ doc("int_gainsight_success_plan_by_product__initial_mrr_sales") }}
+          {{ doc("stg_gainsight_deel__success_plan__initial_mrr_sales") }}
 
       - name: initial_mrr_obm
         description: |
