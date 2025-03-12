@@ -661,7 +661,6 @@ view: salesforce_opportunities {
   }
 
   dimension: competitor_detail {
-    hidden: yes
     group_label: "Closed Won/Loss Reason"
     type: string
     sql: ${TABLE}."COMPETITOR_DETAIL" ;;
@@ -933,13 +932,6 @@ view: salesforce_opportunities {
     description: "Details about the opportunitiy champion"
     type: string
     sql: ${TABLE}."CHAMPION_DETAILS" ;;
-  }
-
-  dimension: competitor_details {
-    group_label: "MEDDICC"
-    description: "Details about the opportunitiy competitor"
-    type: string
-    sql: ${TABLE}."COMPETITOR_DETAILS" ;;
   }
 
   dimension: partnership_sub_type {
