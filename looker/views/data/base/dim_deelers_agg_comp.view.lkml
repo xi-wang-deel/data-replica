@@ -54,6 +54,16 @@ view: dim_deelers_agg_comp {
     description: "The third department in the department route hierarchy"
   }
 
+ dimension: job_title {
+    type: string
+    sql: ${TABLE}.job_title ;;
+  }
+
+ dimension: contract_country {
+    type: string
+    sql: ${TABLE}.contract_country ;;
+  }
+
   measure: headcount {
     type: sum
     sql: ${TABLE}.headcount ;;
