@@ -74,10 +74,10 @@ view: fact_contracts_payroll_calculations {
     description: "Reference to entity database"
   }
 
-  dimension: organization_id {
+  dimension: payroll_organization_id {
     type: string
-    sql: ${TABLE}.organization_id ;;
-    description: "Reference to organization table"
+    sql: ${TABLE}.payroll_organization_id ;;
+    description: "It is the organization of payroll entity running the payroll cycle"
   }
 
   dimension: employee_name {

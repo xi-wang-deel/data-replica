@@ -49,7 +49,7 @@ view: +dim_public_files {
     type: number
     value_format: "0.00%"
     label: "Orgs with Uploaded GP MSA on Total Active GP Orgs - Ratio %"
-    sql: ${organizations_with_uploaded_msa} / ${fact_gp_employments_activity.count_active_organizations} ;;
+    sql: ${organizations_with_uploaded_msa} / ${fact_gp_employments_activity.count_active_payroll_organizations} ;;
     description: "Organizations with uploaded GP MSA over total Active GP Orgs - ratio"
     drill_fields: [detail*]
   }

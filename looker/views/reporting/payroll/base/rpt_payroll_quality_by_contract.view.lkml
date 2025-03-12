@@ -82,10 +82,10 @@ view: rpt_payroll_quality_by_contract {
     description: "Reference to entity database"
   }
 
-  dimension: organization_id {
+  dimension: payroll_organization_id {
     type: number
-    sql: ${TABLE}.organization_id ;;
-    description: "Reference to organization database"
+    sql: ${TABLE}.payroll_organization_id ;;
+    description: "Organization of the payroll entity running the payroll cycle"
   }
 
   dimension: g2n_report_id {
@@ -183,10 +183,10 @@ view: rpt_payroll_quality_by_contract {
     description: "The entity responsible for paying the payroll, DEEL or the client themselves (SELF)"
   }
 
-  dimension: organization_name {
+  dimension: payroll_organization_name {
     type: string
-    sql: ${TABLE}.organization_name ;;
-    description: "Name of organization"
+    sql: ${TABLE}.payroll_organization_name ;;
+    description: "Name of organization of payroll entity running payroll cycle"
   }
 
   dimension: payroll_legal_entity_name {

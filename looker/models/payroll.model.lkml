@@ -930,7 +930,7 @@ explore: fact_gp_employments_activity {
     view_label: "Organizations"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_gp_employments_activity.organization_id} = ${dim_organization.organization_id} ;;
+    sql_on: ${fact_gp_employments_activity.payroll_organization_id} = ${dim_organization.organization_id} ;;
   }
 
   join: payslips {
@@ -945,7 +945,7 @@ explore: fact_gp_employments_activity {
     view_label: "GP MSAs"
     from: dim_public_files
     type: left_outer
-    sql_on: ${fact_gp_employments_activity.organization_id} = ${dim_public_files.organization_id} and ${dim_public_files.public_file_key} like '%_msa.pdf%';;
+    sql_on: ${fact_gp_employments_activity.payroll_organization_id} = ${dim_public_files.organization_id} and ${dim_public_files.public_file_key} like '%_msa.pdf%';;
     relationship: many_to_many
   }
 
@@ -974,7 +974,7 @@ explore: fact_gp_employments_activity {
     view_label: "Organization Tag"
     type: left_outer
     relationship: many_to_many
-    sql_on: ${fact_gp_employments_activity.organization_id} = ${fact_admin_tags.organization_id}  ;;
+    sql_on: ${fact_gp_employments_activity.payroll_organization_id} = ${fact_admin_tags.organization_id}  ;;
   }
 
   join: contracts {
@@ -1951,7 +1951,7 @@ explore: fact_payroll_processing {
     view_label: "Organization Tag"
     type: left_outer
     relationship: many_to_many
-    sql_on: ${fact_payroll_processing.organization_id} = ${fact_admin_tags.organization_id}  ;;
+    sql_on: ${fact_payroll_processing.payroll_organization_id} = ${fact_admin_tags.organization_id}  ;;
   }
 
   join:  employee_tax_documents {

@@ -15,10 +15,10 @@ view: +fact_gp_employments_activity {
     description: "Count of active GP entities. It includes entities running parallel payroll"
   }
 
-  measure: count_active_organizations {
+  measure: count_active_payroll_organizations {
     type: count_distinct
-    sql: ${organization_id} ;;
-    description: "Count of active organization with at least one entity running Global Payroll"
+    sql: ${payroll_organization_id} ;;
+    description: "Count of active payroll organization with at least one entity running Global Payroll"
   }
 
 }

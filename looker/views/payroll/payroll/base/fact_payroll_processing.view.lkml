@@ -71,13 +71,25 @@ view: fact_payroll_processing {
   dimension: payroll_legal_entity_id {
     type: string
     sql: ${TABLE}.payroll_legal_entity_id ;;
+    description: "ID of the legal entity handling the payroll for this contract"
+  }
+
+  dimension: client_legal_entity_id {
+    type: string
+    sql: ${TABLE}.client_legal_entity_id ;;
     description: "Reference to entity database"
   }
 
-  dimension: organization_id {
+  dimension: payroll_organization_id {
     type: string
-    sql: ${TABLE}.organization_id ;;
-    description: "Reference to organization database"
+    sql: ${TABLE}.payroll_organization_id ;;
+    description: "It is the ID of the organization of the legal entity handling the payroll for this contract"
+  }
+
+  dimension: client_organization_id {
+    type: string
+    sql: ${TABLE}.client_organization_id ;;
+    description: "Organization ID of the legal entity that the worker is doing the work for. Always shows the client LE entity that the contract is associated with for all contract types."
   }
 
   dimension: g2n_report_id {
@@ -175,22 +187,46 @@ view: fact_payroll_processing {
     description: "The entity responsible for paying the payroll, DEEL or the client themselves (SELF)"
   }
 
-  dimension: organization_name {
+  dimension: payroll_organization_name {
     type: string
-    sql: ${TABLE}.organization_name ;;
-    description: "Name of organization"
+    sql: ${TABLE}.payroll_organization_name ;;
+    description: "Name of the organization of the legal entity handling the payroll for this contract"
+  }
+
+  dimension: client_organization_name {
+    type: string
+    sql: ${TABLE}.client_organization_name ;;
+    description: "Organization name of the legal entity that the worker is doing the work for. Always shows the client LE entity that the contract is associated with for all contract types."
   }
 
   dimension: payroll_legal_entity_name {
     type: string
     sql: ${TABLE}.payroll_legal_entity_name ;;
-    description: "Payroll legal entity name"
+    description: "Name of the legal entity handling the payroll for this contract"
+  }
+
+  dimension: client_legal_entity_name {
+    type: string
+    sql: ${TABLE}.client_legal_entity_name ;;
+    description: "Legal entity name that the worker is doing the work for. Always shows the client LE entity that the contract is associated with for all contract types."
   }
 
   dimension: payroll_legal_entity_country_code {
     type: string
     sql: ${TABLE}.payroll_legal_entity_country_code ;;
-    description: "Payroll legal entity country code in alpha-2 format"
+    description: "country code in alpha-2 format of the legal entity handling the payroll for this contract"
+  }
+
+  dimension: client_legal_entity_country_code {
+    type: string
+    sql: ${TABLE}.client_legal_entity_country_code ;;
+    description: "Alpha-2 format country code of the legal entity that the worker is doing the work for. Always shows the client LE entity that the contract is associated with for all contract types."
+  }
+
+  dimension: payout_request_currency_code {
+    type: string
+    sql: ${TABLE}.payout_request_currency_code ;;
+    description: "country code in alpha-2 format of the contract payout request"
   }
 
   dimension: payout_request_status {

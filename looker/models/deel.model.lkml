@@ -1724,7 +1724,7 @@ explore: organization {
 
   join: fact_gp_employments_activity {
     type: left_outer
-    sql_on: ${dim_public_files.organization_id} = ${fact_gp_employments_activity.organization_id} ;;
+    sql_on: ${dim_public_files.organization_id} = ${fact_gp_employments_activity.payroll_organization_id} ;;
     relationship: one_to_many
   }
 
