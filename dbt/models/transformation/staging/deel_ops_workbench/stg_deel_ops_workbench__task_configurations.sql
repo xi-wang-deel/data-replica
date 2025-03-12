@@ -45,7 +45,7 @@ with final as (
     from {{ source('deel_ops_workbench', 'task_configurations') }}
     where
         _fivetran_deleted = false
-        and is_archived != true -- exclude deprecated tasks
+        and is_archived is distinct from true -- exclude deprecated tasks
 
 )
 

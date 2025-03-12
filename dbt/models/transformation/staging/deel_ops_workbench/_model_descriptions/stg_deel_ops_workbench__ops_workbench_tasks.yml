@@ -52,6 +52,7 @@ models:
               values: ['admin', 'internal_request', 'nats']
               config:
                 severity: warn
+                meta: {'slack_channel_id': 'C089V7M657X'}
 
       - name: country
         description: |
