@@ -155,6 +155,12 @@ issues_with_allocation_amount: issues, amount to be allocated is negative (it's 
 ALLOCATION_STATUS, FULLY_ALLOCATED, UNALLOCATED, or PARTIALLY_ALLOCATED          "
   }
 
+  dimension: resource_type {
+    type: string
+    sql: ${TABLE}.resource_type ;;
+    description: "from payments_transaction_allocations, describes the source: MANUAL_REFUND, CLIENT_BALANCE,PAYMENT_STATEMENT"
+  }
+
   dimension: allocated_to_balance {
     type: number
     value_format_name: decimal_2
