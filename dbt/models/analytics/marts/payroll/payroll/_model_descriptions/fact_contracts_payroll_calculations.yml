@@ -28,9 +28,9 @@ models:
         description: |
           {{ doc("fact_contracts_payroll_calculations__g2n_report_id") }}
 
-      - name: organization_id
+      - name: payroll_organization_id
         description: |
-          {{ doc("fact_contracts_payroll_calculations__organization_id") }}
+          {{ doc("fact_contracts_payroll_calculations__payroll_organization_id") }}
 
       - name: payroll_event_external_id
         description: |

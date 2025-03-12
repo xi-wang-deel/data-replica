@@ -137,7 +137,10 @@ final as (
         acc.payroll_event_id,
         /* client fields */
         payrolls.payroll_legal_entity_id,
-        payrolls.organization_id,
+        -- only EOR should have payroll entity <> than client entity
+        iff(contracts.contract_type_main = 'eor', client_entity.client_legal_entity_id, payrolls.payroll_legal_entity_id) as client_legal_entity_id,
+        payrolls.payroll_organization_id,
+        iff(contracts.contract_type_main = 'eor', client_org.organization_id, payrolls.payroll_organization_id) as client_organization_id,
         /* G2N fields */
         g2n_items.g2n_report_id,
         /* payout request fields */
@@ -160,10 +163,13 @@ final as (
         payrolls.cycle_action_state,
         payrolls.payroll_last_step_state,
         payrolls.payroll_payment_method,
-        /* client fields */
-        org.name as organization_name,
+        /* client and payroll entity fields */
         payrolls.payroll_legal_entity_name,
         payrolls.payroll_legal_entity_country_code,
+        payroll_org.name as payroll_organization_name,
+        iff(contracts.contract_type_main = 'eor', client_entity.client_legal_entity_name, payrolls.payroll_legal_entity_name) as client_legal_entity_name,
+        iff(contracts.contract_type_main = 'eor', client_entity.client_legal_entity_country, payrolls.payroll_legal_entity_country_code) as client_legal_entity_country,
+        iff(contracts.contract_type_main = 'eor', client_org.name, payroll_org.name) as client_organization_name,
         /* G2N fields */
         g2nr.g2n_currency_code,
         g2nv.g2n_validation_category,
@@ -243,8 +249,8 @@ final as (
             on acc.payroll_event_id = payrolls.payroll_event_id
         inner join {{ ref('int_contracts') }} as contracts
             on acc.contract_oid = contracts.contract_oid
-        left join {{ ref('base_organization') }} as org
-            on payrolls.organization_id = org.organization_id
+        left join {{ ref('base_organization') }} as payroll_org
+            on payrolls.payroll_organization_id = payroll_org.organization_id
         left join employment_payroll_events as epe
             on
                 acc.contract_oid = epe.contract_oid
@@ -271,6 +277,15 @@ final as (
                 and acc.contract_oid = g2nv.contract_oid
         left join payroll_packages as pp
             on acc.payroll_event_id = pp.payroll_event_external_id
+        left join {{ ref('int_contract_client_entity_scd') }} as client_entity
+            on
+                acc.contract_oid = client_entity.contract_oid
+                -- using lock date since it is the last date in a payroll cycle to make changes that affects payroll
+                and payrolls.cycle_lock_at::date between client_entity.effective_from and client_entity.effective_to
+        left join {{ ref('int_legal_entity') }} as client_le
+            on client_entity.client_legal_entity_id = client_le.legal_entity_id --to get org ID to join with dim_organization
+        left join {{ ref('base_organization') }} as client_org
+            on client_le.organization_id = client_org.organization_id
     where deel_contracts.engage_org_profile_id is null --PK is null to remove deel employees
 )
 

@@ -12,8 +12,8 @@ LIst of all Global Ledger report IDs for each payroll cycle
 Reference to ICP database
 {% enddocs %}
 
-{% docs int_payroll_events__organization_id %}
-Reference to organization table
+{% docs int_payroll_events__payroll_organization_id %}
+The organization ID of the entity running the payroll
 {% enddocs %}
 
 {% docs int_payroll_events__payroll_calendar_id %}

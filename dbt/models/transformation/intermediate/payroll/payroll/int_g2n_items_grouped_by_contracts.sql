@@ -54,7 +54,7 @@ final as (
         item.g2n_report_id,
         g2n.payroll_event_external_id,
         pe.payroll_legal_entity_id,
-        pe.organization_id,
+        pe.payroll_organization_id,
 
         -- Strings
         term.employee_name,

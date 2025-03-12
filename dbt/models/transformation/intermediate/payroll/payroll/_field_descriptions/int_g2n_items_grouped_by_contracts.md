@@ -16,8 +16,8 @@ Hashed ID for the contract, used on Deel Platform
 Reference to G2NReport table
 {% enddocs %}
 
-{% docs int_g2n_items_grouped_by_contracts__organization_id %}
-Reference to organization table
+{% docs int_g2n_items_grouped_by_contracts__payroll_organization_id %}
+The organization ID of the entity running the payroll
 {% enddocs %}
 
 {% docs int_g2n_items_grouped_by_contracts__payroll_event_external_id %}

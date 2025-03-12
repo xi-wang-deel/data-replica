@@ -583,7 +583,7 @@ final as (
         payroll_event_id,
         /* client fields */
         payroll_legal_entity_id,
-        organization_id,
+        payroll_organization_id,
         /* G2N fields */
         g2n_report_id,
         /* payout request fields */
@@ -606,7 +606,7 @@ final as (
         cycle_action_state,
         payroll_payment_method,
         /* client fields */
-        organization_name,
+        payroll_organization_name,
         payroll_legal_entity_name,
         payroll_legal_entity_country_code,
         /* G2N fields */

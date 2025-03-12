@@ -32,9 +32,9 @@ models:
         description: |
           {{ doc("fact_gp_employments_activity__gp_contract_id") }}
 
-      - name: organization_id
+      - name: payroll_organization_id
         description: |
-          {{ doc("int_contract_activity_daily__organization_id") }}
+          {{ doc("int_payroll_events__payroll_organization_id") }}
 
       - name: payroll_event_id
         description: |

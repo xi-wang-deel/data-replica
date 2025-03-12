@@ -34,7 +34,7 @@ final as (
         pej.payroll_legal_entity_id,
         pej.payroll_event_id,
         pej.payroll_event_type,
-        pe.organization_id,
+        pe.payroll_organization_id,
 
         -- Booleans
         pej.payroll_event_type = 'PARALLEL' as is_parallel_payroll,

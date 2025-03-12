@@ -15,7 +15,7 @@ with daily_entity_spine as ( -- import date / contract_id values for date spine
     select distinct
         date::date as date,
         payroll_legal_entity_id,
-        organization_id
+        payroll_organization_id as organization_id
     from {{ ref('int_payroll_entity_activity') }}
 ),
 

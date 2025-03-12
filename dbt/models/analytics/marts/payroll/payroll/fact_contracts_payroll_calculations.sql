@@ -19,7 +19,7 @@ with final as (
         g2n_report_id,
         payroll_event_external_id,
         payroll_legal_entity_id,
-        organization_id,
+        payroll_organization_id,
 
         -- Strings
         employee_name,

@@ -1,3 +1,4 @@
+# int_entity_features_daily
 
 {% docs int_entity_features_daily__unique_key %}
 This is a unique md5 hash on date, payroll_legal_entity_id, feature_name, and metric_name.

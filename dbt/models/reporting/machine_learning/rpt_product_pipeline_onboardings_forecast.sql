@@ -10,7 +10,7 @@
 with active_payrolls_month as (
     -- Deel admin for getting current month gp activity on org/country grain
     select
-        fgea.organization_id,
+        fgea.payroll_organization_id,
         dge.country_code,
         count(
             distinct case
@@ -29,7 +29,7 @@ with active_payrolls_month as (
         left join {{ ref('fact_payroll_cycles') }} as fpc
             on fgea.payroll_event_id = fpc.payroll_event_id
         left join {{ ref('fact_admin_tags') }} as fat
-            on fgea.organization_id = fat.organization_id
+            on fgea.payroll_organization_id = fat.organization_id
     where
         fgea.activity_date >= date_trunc('month', current_date())
         and fgea.activity_date < dateadd('month', 1, date_trunc('month', current_date()))
@@ -103,7 +103,7 @@ final as (
         left join active_payrolls_month as apm
             on
                 co.coalesced_country_code = apm.country_code
-                and co.organization_id = apm.organization_id
+                and co.organization_id = apm.payroll_organization_id
 )
 
 select *

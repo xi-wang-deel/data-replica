@@ -24,8 +24,8 @@ Employment payroll event id
 Reference to G2N database
 {% enddocs %}
 
-{% docs rpt_payroll_quality_by_contract__organization_id %}
-Reference to organization database
+{% docs rpt_payroll_quality_by_contract__payroll_organization_id %}
+The organization ID of the entity running the payroll
 {% enddocs %}
 
 {% docs rpt_payroll_quality_by_contract__payout_package_id %}
@@ -186,8 +186,8 @@ Net pay, also known as take-home pay, is the amount of money an employee receive
 The amount of money an employee receives that is not paid through Deel
 {% enddocs %}
 
-{% docs rpt_payroll_quality_by_contract__organization_name %}
-Name of organization
+{% docs rpt_payroll_quality_by_contract__payroll_organization_name %}
+Name of organization of the entity running the payroll
 {% enddocs %}
 
 {% docs rpt_payroll_quality_by_contract__paid_through_deel %}

@@ -36,9 +36,9 @@ models:
         description: |
           {{ doc("rpt_payroll_quality_by_contract__g2n_report_id") }}
 
-      - name: organization_id
+      - name: payroll_organization_id
         description: |
-          {{ doc("rpt_payroll_quality_by_contract__organization_id") }}
+          {{ doc("rpt_payroll_quality_by_contract__payroll_organization_id") }}
 
       - name: payout_package_id
         description: |
@@ -188,9 +188,9 @@ models:
         description: |
           {{ doc("rpt_payroll_quality_by_contract__not_paid_through_deel") }}
 
-      - name: organization_name
+      - name: payroll_organization_name
         description: |
-          {{ doc("rpt_payroll_quality_by_contract__organization_name") }}
+          {{ doc("rpt_payroll_quality_by_contract__payroll_organization_name") }}
 
       - name: paid_through_deel
         description: |

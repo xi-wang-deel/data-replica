@@ -24,8 +24,8 @@ Primary key
 Reference to G2N database
 {% enddocs %}
 
-{% docs fact_payroll_processing__organization_id %}
-Reference to organization database
+{% docs fact_payroll_processing__payroll_organization_id %}
+The organization ID of the entity running the payroll
 {% enddocs %}
 
 {% docs fact_payroll_processing__payout_package_id %}
@@ -142,8 +142,8 @@ Net pay, also known as take-home pay, is the amount of money an employee receive
 ""
 {% enddocs %}
 
-{% docs fact_payroll_processing__organization_name %}
-Name of organization
+{% docs fact_payroll_processing__payroll_organization_name %}
+Name of organization of the entity running the payroll
 {% enddocs %}
 
 {% docs fact_payroll_processing__paid_through_deel %}
@@ -267,4 +267,14 @@ TRUE value means the contract cycle has a Deel G2N report generated but with blo
 
 {% docs fact_payroll_processing__payout_request_currency_code %}
 Payout request currency alpha_2 code. The source of the dimension is deel.employment.payout_packages.currency
+{% enddocs %}
+
+{% docs fact_payroll_processing__client_organization_id %}
+This is the organization ID of legal entity that the worker is doing the work for.
+Always shows the client LE entity that the contract is associated with for all contract types.
+{% enddocs %}
+
+{% docs fact_payroll_processing__client_organization_name %}
+Name of the organization of the legal entity that the worker is doing the work for.
+Always shows the client LE entity that the contract is associated with for all contract types.
 {% enddocs %}

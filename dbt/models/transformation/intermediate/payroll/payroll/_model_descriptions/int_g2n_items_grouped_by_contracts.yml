@@ -28,9 +28,9 @@ models:
         description: |
           {{ doc("int_g2n_items_grouped_by_contracts__g2n_report_id") }}
 
-      - name: organization_id
+      - name: payroll_organization_id
         description: |
-          {{ doc("int_g2n_items_grouped_by_contracts__organization_id") }}
+          {{ doc("int_g2n_items_grouped_by_contracts__payroll_organization_id") }}
 
       - name: payroll_event_external_id
         description: |

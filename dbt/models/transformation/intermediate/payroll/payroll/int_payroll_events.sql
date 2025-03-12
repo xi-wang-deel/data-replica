@@ -104,7 +104,7 @@ final as (
         pe.payroll_schedule_id,
         pe.payroll_calendar_id,
         ps.payroll_legal_entity_id,
-        le.organization_id,
+        le.organization_id as payroll_organization_id,
         ps.icp_id,
         pe.global_ledger_log_id,
 

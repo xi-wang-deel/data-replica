@@ -28,9 +28,9 @@ models:
         description: |
           {{ doc("int_payroll_events__icp_id") }}
 
-      - name: organization_id
+      - name: payroll_organization_id
         description: |
-          {{ doc("int_payroll_events__organization_id") }}
+          {{ doc("int_payroll_events__payroll_organization_id") }}
 
       - name: payroll_calendar_id
         description: |
