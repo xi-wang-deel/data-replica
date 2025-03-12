@@ -6039,7 +6039,12 @@ view: dim_eor_contracts {
     sql: ${TABLE}.EMPLOYEE_AGREEMENT_SENT_AT ;;
   }
 
-
+  dimension: termination_has_support_thread {
+    type: yesno
+    description: "Flag indicating if a support thread was opened for the termination."
+    group_label: "Termination Info"
+    sql: ${TABLE}."TERMINATION_HAS_SUPPORT_THREAD" ;;
+  }
 
 
 #}
