@@ -42,7 +42,6 @@ funding_transfers_destination_transactions_month as (
     from {{ ref('stg_deel_treasury__transfers') }}
     where
         status = 'EXECUTED'
-        and creator_type = 'Admin'
     group by all
 ),
 

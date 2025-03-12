@@ -64,8 +64,9 @@ with final as (
         client_signed_at,
         contractor_signed_at
     from {{ source('deel_public', 'contract') }}
-    where _fivetran_deleted = false
-    and deleted_at is null
+    where
+        _fivetran_deleted = false
+        and deleted_at is null
 )
 
 select *

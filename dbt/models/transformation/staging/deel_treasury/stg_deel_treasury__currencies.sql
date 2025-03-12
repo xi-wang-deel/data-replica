@@ -25,8 +25,9 @@ with final as (
         _fivetran_synced
         -- semi-structured data
     from {{ source('deel_treasury', 'currencies') }}
-    where not _fivetran_deleted
-    and deletedat is null
+    where
+        not _fivetran_deleted
+        and deletedat is null
 )
 
 select *

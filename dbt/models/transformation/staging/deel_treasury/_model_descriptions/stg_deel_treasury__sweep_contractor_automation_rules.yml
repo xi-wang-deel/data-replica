@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: stg_deel_treasury__sweep_contractor_automation_rules
+    config:
+      group: finance
+    description:  |
+
+      Table storing all sweep operations for IC funding.
+
+    columns:
+      - name: sweep_contractor_automation_rules_id
+        description: |
+          {{ doc("stg_deel_treasury__sweep_contractor_automation_rules__sweep_contractor_automation_rules_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contractor_financial_account_id
+        description: |
+          {{ doc("stg_deel_treasury__sweep_contractor_automation_rules__contractor_financial_account_id") }}
+
+      - name: funding_financial_account_id
+        description: |
+          {{ doc("stg_deel_treasury__sweep_contractor_automation_rules__funding_financial_account_id") }}
+
+      - name: creator_id
+        description: |
+          {{ doc("stg_deel_treasury__sweep_contractor_automation_rules__creator_id") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_treasury__sweep_contractor_automation_rules__name") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_treasury__sweep_contractor_automation_rules__status") }}
+
+      - name: threshold_type
+        description: |
+          {{ doc("stg_deel_treasury__sweep_contractor_automation_rules__threshold_type") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_deel_treasury__sweep_contractor_automation_rules__due_date") }}
+
+      - name: authorization
+        description: |
+          {{ doc("stg_deel_treasury__sweep_contractor_automation_rules__authorization") }}
+
+      - name: threshold_value
+        description: |
+          {{ doc("stg_deel_treasury__sweep_contractor_automation_rules__threshold_value") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_treasury__sweep_contractor_automation_rules__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_treasury__sweep_contractor_automation_rules__updated_at") }}

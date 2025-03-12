@@ -63,7 +63,7 @@ final as (
             tfa.financial_institution_id = 2099         -- Deel's FBO accounts reflection of all the sub-accounts.
             or tfa.master_financial_account_id = 7383,  -- Alviere accounts (sub-accounts)
             false)
-        as is_subledger_account,
+            as is_subledger_account,
         -- Dates
         tfa.opening_date,
         tfa.closing_date,

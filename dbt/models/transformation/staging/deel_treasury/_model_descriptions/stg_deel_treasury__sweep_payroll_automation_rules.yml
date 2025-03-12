@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: stg_deel_treasury__sweep_payroll_automation_rules
+    config:
+      group: finance
+    description:  |
+
+      Table storing all sweep operations for EOR & GP funding.
+
+    columns:
+      - name: sweep_payroll_automation_rules_id
+        description: |
+          {{ doc("stg_deel_treasury__sweep_payroll_automation_rules__sweep_payroll_automation_rules_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: financial_account_id
+        description: |
+          {{ doc("stg_deel_treasury__sweep_payroll_automation_rules__financial_account_id") }}
+
+      - name: creator_id
+        description: |
+          {{ doc("stg_deel_treasury__sweep_payroll_automation_rules__creator_id") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_treasury__sweep_payroll_automation_rules__name") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_treasury__sweep_payroll_automation_rules__status") }}
+
+      - name: payout_type
+        description: |
+          {{ doc("stg_deel_treasury__sweep_payroll_automation_rules__payout_type") }}
+
+      - name: rule_type
+        description: |
+          {{ doc("stg_deel_treasury__sweep_payroll_automation_rules__rule_type") }}
+
+      - name: authorization
+        description: |
+          {{ doc("stg_deel_treasury__sweep_payroll_automation_rules__authorization") }}
+
+      - name: rule_method
+        description: |
+          {{ doc("stg_deel_treasury__sweep_payroll_automation_rules__rule_method") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_treasury__sweep_payroll_automation_rules__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_treasury__sweep_payroll_automation_rules__updated_at") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_deel_treasury__sweep_payroll_automation_rules__due_date") }}
+
+      - name: product
+        description: |
+          {{ doc("stg_deel_treasury__sweep_payroll_automation_rules__product") }}

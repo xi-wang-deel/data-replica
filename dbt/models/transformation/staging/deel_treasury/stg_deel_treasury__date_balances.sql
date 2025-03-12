@@ -17,7 +17,7 @@ with final as (
         creator_type as creator_type,
         case
             when financial_account_id is null
-            then {{ dbt_utils.generate_surrogate_key(['provider', 'name','currency']) }}
+                then {{ dbt_utils.generate_surrogate_key(['provider', 'name','currency']) }}
             else {{ dbt_utils.generate_surrogate_key(['financial_account_id']) }}
         end as financial_account_key,
         provider,
@@ -40,7 +40,7 @@ with final as (
 
 
     from
-         {{ source('deel_treasury', 'date_balances') }}
+        {{ source('deel_treasury', 'date_balances') }}
     where _fivetran_deleted = false
 )
 

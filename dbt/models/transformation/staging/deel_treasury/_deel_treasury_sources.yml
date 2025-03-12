@@ -31,6 +31,8 @@ sources:
       - name: vendors
       - name: vendor_deel_legal_entity_relationships
       - name: ap_mappings
+      - name: sweep_contractor_automation_rules
+      - name: sweep_payroll_automation_rules
   - name: deelquicksync_treasury
     database: RAW
     tables:
