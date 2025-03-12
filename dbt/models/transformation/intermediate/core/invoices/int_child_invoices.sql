@@ -265,7 +265,8 @@ final as (
         -- Timestamps
         refunds.first_refund_issued_date,
         refunds.last_refund_issued_date,
-        {{ child_invoices_due_date_logic('i.issued_at', 'i.due_date', 'netx.netx_days_until_payment_due') }} as due_date,
+        iff(i.due_date::date <= '2024-12-18', dateadd('day', coalesce(netx.netx_days_until_payment_due, 0), i.due_date), i.due_date)
+            as due_date,
         i.issued_at,
         i.paid_at,
         i.money_received_at,

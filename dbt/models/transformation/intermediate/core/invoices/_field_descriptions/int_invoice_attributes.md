@@ -84,10 +84,6 @@ Whether or not the invoice contains a (EOR) management fee line item
 Flags if the payment statement is paid through a transaction using alviere
 {% enddocs %}
 
-{% docs int_invoice_attributes__is_first_time_parent_invoice_per_client %}
-Whether or not the (parent) invoice is the first parent invoice for a given client
-{% enddocs %}
-
 {% docs int_invoice_attributes__client_balance_transactions_amount %}
 The amount of invoice paid using client balance
 {% enddocs %}

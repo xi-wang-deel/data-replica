@@ -148,12 +148,6 @@ view: dim_invoice_attributes {
     description: "Flags if the payment statement is paid through a transaction using alviere"
   }
 
-  dimension: is_first_time_parent_invoice_per_client {
-    type: yesno
-    sql: ${TABLE}.is_first_time_parent_invoice_per_client ;;
-    description: "Whether or not the (parent) invoice is the first parent invoice for a given client"
-  }
-
   dimension: client_balance_transactions_amount {
     type: number
     value_format: "$0.00"

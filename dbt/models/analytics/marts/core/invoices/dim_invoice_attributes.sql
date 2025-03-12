@@ -45,7 +45,6 @@ with final as (
         is_eor_invoice,
         is_management_fee,
         is_alviere_transaction,
-        is_first_time_parent_invoice_per_client,
         is_net_payment_terms,
         is_paid_with_correct_amount,
         is_perfectly_paid_parent_invoice,
@@ -57,7 +56,6 @@ with final as (
         -- Dates
         days_since_due_date,
         days_paid_before_due,
-        due_date_netx,
         saas_fees_service_report_period,
         one_off_tool_invoice_service_period_date
 

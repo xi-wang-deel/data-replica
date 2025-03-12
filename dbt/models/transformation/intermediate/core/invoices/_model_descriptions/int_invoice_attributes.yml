@@ -100,10 +100,6 @@ models:
         description: |
           {{ doc("int_invoice_attributes__transformed_client_profile_id") }}
 
-      - name: is_first_time_parent_invoice_per_client
-        description: |
-          {{ doc("int_invoice_attributes__is_first_time_parent_invoice_per_client") }}
-
       - name: client_balance_transactions_amount
         description: |
           {{ doc("int_invoice_attributes__client_balance_transactions_amount") }}

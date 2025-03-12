@@ -10,14 +10,21 @@
 
 -- Adding logic to get contract type attributes for invoices in this model, to join whenever needed
 
-with invoices as (
+with base_invoices as (
+    {{ dbt_utils.union_relations([
+        ref('int_child_invoices'),
+        ref('int_payment_statements'),
+        ref('int_credit_notes'),
+        ref('int_refund_statements')
+    ]) }}
+),
+
+invoices as (
     select
         invoice_id,
         invoice_oid,
-        iff(type not in ('CREDIT_NOTE', 'CREDIT_STATEMENT') and contract_id not in (-223, -200, -218), true, false) as is_child_invoice,
-        iff(contract_id in (-223, -200), true, false) as is_payment_statement,
         organization_id,
-        root_invoice_id as parent_invoice_id,
+        parent_invoice_id,
         organization_payment_terms_id,
         contract_id,
         description,
@@ -40,7 +47,7 @@ with invoices as (
         automation_rule_id,
         iff(is_parent_invoice, invoice_id, parent_invoice_id) as consolidated_invoice_id,
         shield_shielded_status
-    from {{ ref('stg_deel_public__invoice') }}
+    from base_invoices
 ),
 
 shield_contracts as (
@@ -178,18 +185,6 @@ alviere_transactions as (
     group by all
 ),
 
-parent_paid_invoice_number_per_client as (
-    select
-        i.invoice_id,
-        count(case when i.status = 'paid' then 1 end) over (partition by i.profile_id) as number_of_paid_parent_invoice_per_client,
-        min(i.paid_at) over (partition by i.profile_id order by i.invoice_id) as first_paid_date_per_client
-    from invoices as i
-    where
-        i.is_parent_invoice = true
-        and i.status = 'paid'
-        and i.type != 'REFUND_STATEMENT' -- don't include parent refund statements
-),
-
 client_balance_transactions as (
     select
         balance_transactions.item_id as invoice_id,
@@ -263,58 +258,6 @@ prepaid_billing_names as (-- this logic is from Juliano and this model ANALYTICS
             on cc.prepaid_billing_client_contract_id = bp.prepaid_billing_client_contract_id
     where bp.invoice_id is not null
     qualify row_number() over (partition by bp.invoice_id order by contract_start_date desc) = 1
-),
-
-due_dates as (
-    select
-        parent_invoice_id,
-        min(due_date) as due_date
-    from invoices
-    where is_child_invoice
-    group by all
-),
-
-netx_payment_terms as (
-    select
-        id as organization_payment_terms_id,
-        description as netx_description,
-        type as netx_type,
-        days_until_payment_due as netx_days_until_payment_due,
-        dbt_valid_to
-    from {{ ref('deel_public__organization_payment_terms_snapshot') }}
-    where
-        status = 'ACTIVE'
-        and type != 'NA'
-        and dbt_valid_to is null
-),
-
-netx_payment_statements as (
-    select
-        ps.invoice_id,
-        ps.organization_payment_terms_id,
-        pt.netx_description,
-        pt.netx_type,
-        pt.netx_days_until_payment_due,
-        pt.dbt_valid_to,
-        ps.due_date
-    from invoices as ps
-        left join netx_payment_terms as pt
-            on ps.organization_payment_terms_id = pt.organization_payment_terms_id
-    where ps.is_payment_statement
-),
-
-child_netx as (
-    select
-        netx.*,
-        ci.parent_invoice_id
-    from invoices as ci
-        inner join netx_payment_statements as netx
-            on ci.organization_payment_terms_id = netx.organization_payment_terms_id
-    where
-        ci.issued_at::date >= '2024-12-19'
-        and ci.is_child_invoice
-    -- choose one child invoice as they all have identical payment_terms_id
-    qualify row_number() over (partition by ci.parent_invoice_id order by netx.dbt_valid_to desc) = 1
 ),
 
 contract_po_number as (
@@ -468,31 +411,19 @@ invoice_contract_type_attributes as (
         early_payout.early_payout_fee,
         coalesce(alv.is_alviere_transaction, false) as is_alviere_transaction,
         alv.payment_method_custom,
-        iff(i.issued_at::date >= '2024-12-19', child_netx.netx_days_until_payment_due, netx.netx_days_until_payment_due)
-            as netx_days_until_payment_due_child,
-        iff(i.due_date::date <= '2024-12-18', netx.netx_days_until_payment_due, npt.netx_days_until_payment_due)
-            as netx_days_until_payment_due_parent,
-        case
-            when i.is_child_invoice
-                then {{ child_invoices_due_date_logic('issued_at', 'i.due_date', 'netx.netx_days_until_payment_due') }}
-            when i.is_payment_statement
-                then {{ payment_statements_due_dates_logic('i.issued_at', 'i.due_date', 'dd.due_date', 'i.organization_payment_terms_id') }}
-            else i.due_date
-        end as due_date_netx,
-
         case
             when i.payment_method_type = 'pull'
                 then
                     datediff(
                         'day',
-                        due_date_netx,
+                        i.due_date,
                         coalesce(i.paid_at, current_timestamp)
                     )
             when i.payment_method_type = 'push' and i.is_net_payment_terms = false
                 then
                     datediff(
                         'day',
-                        due_date_netx,
+                        i.due_date,
                         coalesce(i.money_received_at, current_timestamp)
                     )
             when i.payment_method_type = 'push' and i.is_net_payment_terms = true
@@ -500,31 +431,23 @@ invoice_contract_type_attributes as (
                     datediff(
                         'day',
                         coalesce(i.money_received_at, current_timestamp),
-                        due_date_netx
+                        i.due_date
                     )
             else
                 datediff(
                     'day',
-                    due_date_netx,
+                    i.due_date,
                     coalesce(i.money_received_at, current_timestamp)
                 )
         end as days_since_due_date,
         case
             when i.payment_method_type = 'pull'
                 then
-                    datediff('day', i.paid_at, due_date_netx)
+                    datediff('day', i.paid_at, i.due_date)
             when i.payment_method_type = 'push'
                 then
-                    datediff('day', coalesce(i.money_received_at, i.paid_at), due_date_netx)
+                    datediff('day', coalesce(i.money_received_at, i.paid_at), i.due_date)
         end as days_paid_before_due,
-        iff(
-            pinpc.number_of_paid_parent_invoice_per_client = 0
-            or (
-                pinpc.number_of_paid_parent_invoice_per_client = 1
-                and i.status = 'paid'
-            ),
-            true, false)
-            as is_first_time_parent_invoice_per_client,
         cbt.client_balance_transactions_amount,
         sum(i.payment_amount) over (partition by transactions_totals.payments_transaction_id) as total_payment_amount,
         transactions_totals.invoice_transactions_amount * i.payment_amount / total_payment_amount as invoice_transactions_amount,
@@ -574,7 +497,7 @@ invoice_contract_type_attributes as (
                 and i.shield_shielded_status = 'pending'
                 and i.contract_id > 0
                 and i.amount > 0
-                and current_timestamp() > due_date_netx then 'overdue'
+                and current_timestamp() > i.due_date then 'overdue'
         end as initial_receivable_status,
         case
             when cs.contract_type in ('shield_msa', 'gp_client_agreement') and initial_receivable_status in ('pending', 'overdue') then null
@@ -626,18 +549,8 @@ invoice_contract_type_attributes as (
             on i.invoice_id = cbt.invoice_id
         left join invoice_transactions_totals as transactions_totals
             on i.invoice_id = transactions_totals.invoice_id
-        left join parent_paid_invoice_number_per_client as pinpc
-            on i.invoice_id = pinpc.invoice_id
         left join prepaid_billing_names as pbn
             on i.invoice_id = pbn.invoice_id
-        left join netx_payment_statements as netx
-            on i.parent_invoice_id = netx.invoice_id
-        left join netx_payment_terms as npt
-            on i.organization_payment_terms_id = npt.organization_payment_terms_id
-        left join due_dates as dd
-            on i.invoice_id = dd.parent_invoice_id
-        left join child_netx
-            on i.invoice_id = child_netx.parent_invoice_id
         left join contract_po_number
             on i.contract_id = contract_po_number.contract_id
         left join {{ ref('stg_deel_public__invoice_data_dumps') }} as invoice_po_number
@@ -699,7 +612,6 @@ final as (
         is_eor_invoice,
         is_management_fee,
         is_alviere_transaction,
-        is_first_time_parent_invoice_per_client,
         is_net_payment_terms,
         is_paid_with_correct_amount,
         is_perfectly_paid_parent_invoice,
@@ -713,7 +625,6 @@ final as (
         days_paid_before_due,
         contract_start_date,
         contract_end_date,
-        due_date_netx,
         saas_fees_service_report_period,
         one_off_tool_invoice_service_period_date,
 
