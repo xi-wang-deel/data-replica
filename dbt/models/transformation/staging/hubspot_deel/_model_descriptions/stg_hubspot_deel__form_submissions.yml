@@ -41,3 +41,11 @@ models:
       - name: page_path
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_page_path") }}
+
+      - name: page_url_struct
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_page_url_struct") }}
+
+      - name: page_host
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_page_host") }}

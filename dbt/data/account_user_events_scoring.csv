@@ -9,6 +9,7 @@ page_viewed,pricing,,30,
 form_submitted,demo,,100,Website Direct Demo
 form_submitted,partner,,100,Partner Demo
 form_submitted,sdr_demo,,100,SDR Outbound Demo
+form_submitted,linkedin_demo,,100,LinkedIn Direct Demo
 event_attended,partner_sponsored_event,,50,Partner Sponsored Event
 event_attended,partner_tradeshow,,50,Partner Tradeshow
 event_attended,partner_tradeshow,attended_event,50,Partner Tradeshow
@@ -32,5 +33,6 @@ event_watched,webinar,,100,Deel Hosted Webinar
 content_downloaded,bofu,,100,Content Download
 content_downloaded,mofu,,100,Content Download
 content_downloaded,tofu,,50,Content Download
+content_downloaded,partner_contributed_content,,5,Partner Content Download
 signup_completed,in_app,,100,In App Demo
 signup_completed,self_sign_up,,100,Free Account Sign Up

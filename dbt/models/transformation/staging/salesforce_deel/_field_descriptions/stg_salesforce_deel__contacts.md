@@ -21,6 +21,10 @@ User Identifier in Heap (our old events tracking platform, before Amplitude)
 Email address of a lead in Salesforce
 {% enddocs %}
 
+{% docs stg_salesforce_deel_contacts__email_domain %}
+The email domain of the email address of the contact
+{% enddocs %}
+
 {% docs stg_salesforce_deel_contacts__name %}
 Full name
 {% enddocs %}

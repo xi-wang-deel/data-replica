@@ -1,3 +1,5 @@
+# stg_salesforce_deel__leads
+
 {% docs stg_salesforce_deel_leads__lead_id %}
 Identifier for a lead in Salesforce
 {% enddocs %}
@@ -8,6 +10,10 @@ Identifier for a contact in Salesforce
 
 {% docs stg_salesforce_deel_leads__email %}
 Email address of a lead in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_leads__email_domain %}
+The email domain of the email address of the contact
 {% enddocs %}
 
 {% docs stg_salesforce_deel_leads__name %}

@@ -39,8 +39,10 @@ cleaned as (
         fs.lead_source_detail,
         fs.funnel_type,
         fs.utm_medium,
+        fs.utm_source,
         fs.page_url,
         fs.page_path,
+        fs.page_host,
 
         -- Boolean
         -- flag genuine form submissions from the updates on submitted forms- not applied to content downlaads
@@ -66,10 +68,12 @@ final as (
         -- Strings
         c.page_url,
         c.page_path,
+        c.page_host,
         -- for gated content pieces, the funnel type is not available in the form submission data as not set in CMS
         coalesce(c.funnel_type, mf.funnel_type) as content_funnel_type,
         case
             when f.form_name like '%demo%' and c.utm_medium = 'sdr' then 'sdr_demo'
+            when f.form_name like '%demo%' and c.utm_source = 'linkedin' and c.page_host = 'www.linkedin.com' then 'linkedin_demo'
             when f.form_name like '%demo%' then 'demo'
             when f.form_name = 'partners form' then 'partner'
             when f.form_name like '%download%' and content_funnel_type in ('bofu', 'mofu', 'tofu') then content_funnel_type
@@ -78,7 +82,7 @@ final as (
             when event_category in ('bofu', 'mofu', 'tofu') then 'content_downloaded'
             when event_category in ('demo', 'sdr_demo', 'partner') then 'form_submitted'
         end as event_action,
-        f.form_name as event_label,
+        iff(event_category in ('bofu', 'mofu', 'tofu'), c.page_path, f.form_name) as event_label,
 
         -- Timestamps
         c.form_submitted_at as event_at

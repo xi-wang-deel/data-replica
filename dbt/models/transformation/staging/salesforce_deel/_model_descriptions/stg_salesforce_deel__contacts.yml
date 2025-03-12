@@ -59,6 +59,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_contacts__email") }}
 
+      - name: email_domain
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__email_domain") }}
+
       - name: title
         description: |
           {{ doc("stg_salesforce_deel_contacts__title") }}

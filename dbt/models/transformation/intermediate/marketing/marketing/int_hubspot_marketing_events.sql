@@ -34,7 +34,7 @@ signups as (
 
         -- Strings
         'signup_completed' as event_action,
-        replace(conversion_type, '-', '_') as event_category,
+        conversion_type as event_category,
         null as event_engagement_level,
         null as event_label,
 
@@ -43,7 +43,7 @@ signups as (
         -- list uploads can be created after the event, to catch these events in int_account_user_events we need to use created_at
         created_at
     from events_with_contacts
-    where conversion_type in ('self-sign-up', 'in-app')
+    where conversion_type in ('self_sign_up', 'in_app')
     -- dedup same events happening on the same day
     qualify row_number() over (
         partition by hubspot_id, event_at::date, event_category order by event_at desc
@@ -57,12 +57,12 @@ attendances as (
 
         -- Strings
         case
-            when event_type = 'partner webinar' and event_status in ('registered', 'attended')
+            when event_type = 'partner_webinar' and event_status in ('registered', 'attended')
                 then concat('event_', event_status)
             else 'event_attended'
         end as event_action,
-        replace(event_type, ' ', '_') as event_category,
-        replace(event_engagement_level, ' ', '_') as event_engagement_level,
+        event_type as event_category,
+        event_engagement_level,
         event_name as event_label,
 
         -- Timestamps
@@ -72,11 +72,31 @@ attendances as (
     from events_with_contacts
     where
         event_type in
-        ('deel hosted event', 'partner hosted event', 'tradeshow', 'partner tradeshow', 'partner sponsored event', 'partner webinar')
+        ('deel_hosted_event', 'partner_hosted_event', 'tradeshow', 'partner_tradeshow', 'partner_sponsored_event', 'partner_webinar')
     -- dedup same events happening on the same day
     qualify row_number() over (
         partition by hubspot_id, event_at::date, event_action, event_category, event_engagement_level order by event_at
     ) = 1
+),
+
+downloads as (
+    select
+        -- IDs
+        hubspot_id,
+
+        -- Strings
+        'content_downloaded' as event_action,
+        event_type  as event_category,
+        null as event_engagement_level,
+        event_name as event_label,
+
+        -- Timestamps
+        event_at,
+        -- list uploads can be created after the event, to catch these events in int_account_user_events we need to use created_at
+        created_at
+    from events_with_contacts
+    where
+        event_type = 'partner_contributed_content'
 ),
 
 unioned as (
@@ -85,6 +105,10 @@ unioned as (
     union all
 
     select * from attendances
+
+    union all
+
+    select * from downloads
 ),
 
 final as (

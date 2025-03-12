@@ -8,7 +8,6 @@ The most recent marketing_qualified reason assigned to account user.
 The most recent marketing_qualified time stamped to account user.
 {% enddocs %}
 
-
 {% docs int_account_users_enriched__account_user_total_score %}
 The cumulative score earned by the account user based on their interactions.
 {% enddocs %}

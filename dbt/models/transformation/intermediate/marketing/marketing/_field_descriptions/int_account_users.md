@@ -45,3 +45,7 @@ The creation timestamp of the user's Contact or Lead, whichever is first
 {% docs int_account_users__account_user_session_join_key %}
 Mapping of account users tied to Amplitude sessions based on session ID and device ID
 {% enddocs %}
+
+{% docs int_account_users__account_user_email_domain %}
+The email domain of the email address of the accout user.
+{% enddocs %}

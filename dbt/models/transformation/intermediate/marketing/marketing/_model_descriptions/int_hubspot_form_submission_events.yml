@@ -44,6 +44,10 @@ models:
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_page_path") }}
 
-      - name: funnel_type
+      - name: page_host
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_page_host") }}
+
+      - name: content_funnel_type
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_funnel_type") }}

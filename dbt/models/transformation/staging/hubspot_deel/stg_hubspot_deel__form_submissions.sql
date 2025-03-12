@@ -18,10 +18,13 @@ with final as (
 
         -- Strings
         lower(property_field_utm_medium_0_1_84d6d71b) as utm_medium,
+        lower(property_field_utm_source_0_1_58ee4c81) as utm_source,
         lower(property_field_funnel_type_0_1_23d89ffe) as funnel_type,
         lower(property_field_lead_source_detail_0_1_e6375deb) as lead_source_detail,
         lower(property_hs_page_url) as page_url,
-        parse_url(page_url, 1):path::string as page_path,
+        parse_url(page_url, 1) as page_url_struct,
+        page_url_struct:host::string as page_host,
+        page_url_struct:path::string as page_path,
 
 
         -- Timestamps

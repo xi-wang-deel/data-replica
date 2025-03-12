@@ -53,6 +53,7 @@ contact_users as (  -- One row for each lead + contact combination. Note that th
 
         -- Strings
         contacts.email as account_user_email,
+        contacts.email_domain as account_user_email_domain,
 
         -- Timestamps
         leads.lead_created_at,
@@ -86,6 +87,7 @@ lead_users as ( -- Extract only leads with no converted contact - these will not
 
         -- Strings
         leads.email as account_user_email,
+        leads.email_domain as account_user_email_domain,
 
         -- Timestamps
         leads.lead_created_at,
@@ -108,8 +110,7 @@ final as (
     select
         {{ dbt_utils.generate_surrogate_key(['lead_contact_id']) }} as account_user_id,
         *,
-        iff(
-            amplitude_device_id is not null and amplitude_session_id is not null,
+        iff(amplitude_device_id is not null and amplitude_session_id is not null,
             amplitude_session_id || ' | ' || amplitude_device_id,
             null
         ) as account_user_session_join_key,

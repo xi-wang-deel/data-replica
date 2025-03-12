@@ -32,6 +32,7 @@ with final as (
         -- Strings
         name,
         email,
+        split_part(email, '@', 2) as email_domain,
         industry,
         title,
         country as country_name,

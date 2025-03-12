@@ -62,6 +62,10 @@ models:
         description: |
           {{ doc("int_account_users__account_user_email") }}
 
+      - name: account_user_email_domain
+        description: |
+          {{ doc("int_account_users__account_user_email_domain") }}
+
       - name: contact_created_at
         description: |
           {{ doc("stg_salesforce_deel_contacts__contact_created_at") }}

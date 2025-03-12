@@ -24,6 +24,14 @@ Timestamp when the form was submitted.
 The URL of the page where the form was submitted.
 {% enddocs %}
 
+{% docs stg_hubspot_deel__form_submissions_page_url_struct %}
+The URL of the page parsed into its components.
+{% enddocs %}
+
+{% docs stg_hubspot_deel__form_submissions_page_host %}
+The host/domain name that serves as the main address where form URL is hosted.
+{% enddocs %}
+
 {% docs stg_hubspot_deel__form_submissions_page_path %}
 The path of the page where the form was submitted.
 {% enddocs %}

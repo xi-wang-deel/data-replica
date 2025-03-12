@@ -67,6 +67,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_leads__email") }}
 
+      - name: email_domain
+        description: |
+          {{ doc("stg_salesforce_deel_leads__email_domain") }}
+
       - name: industry
         description: |
           {{ doc("stg_salesforce_deel_leads__industry") }}
