@@ -80,7 +80,7 @@ final as (
         end as event_category,
         case
             when event_category in ('bofu', 'mofu', 'tofu') then 'content_downloaded'
-            when event_category in ('demo', 'sdr_demo', 'partner') then 'form_submitted'
+            when event_category in ('demo', 'sdr_demo', 'linkedin_demo', 'partner') then 'form_submitted'
         end as event_action,
         iff(event_category in ('bofu', 'mofu', 'tofu'), c.page_path, f.form_name) as event_label,
 
