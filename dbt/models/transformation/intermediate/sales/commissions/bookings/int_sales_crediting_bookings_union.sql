@@ -171,31 +171,39 @@ credit_working as (
 ),
 
 deel_it_credits as (
-    select *
+    select * exclude (uid)
     from {{ ref('int_sales_crediting_bookings_deel_it') }}
 ),
 
-union_data as (
+union_deel_core as (
     select
         'CORE' as crediting_owner_type,
         'CORE' as crediting_owner_subtype,
         *
     from credit_working
+    where
+        opportunity_owner_id not in ( -- SCs could also be Opp Owners but they can only get SPECIALIST credit
+            global_payroll_account_owner_id,
+            opportunity_hr_solutions_consultant_id,
+            global_payroll_solution_engineer_user_id,
+            peo_solutions_consultant_id
+        )
 
     union all
+
     select
         'SPECIALIST' as crediting_owner_type,
         'ACCOUNT_OWNER' as crediting_owner_subtype,
         *
     from credit_working
     where product_category_comp in ('GP', 'US_PAYROLL', 'ENGAGE', 'DEEL_ATS')
+),
 
-    union all
-
+union_deel_it as (
     select
         'CORE' as crediting_owner_type,
         'CORE' as crediting_owner_subtype,
-        * exclude (uid)
+        *
     from deel_it_credits
 
     union all
@@ -203,8 +211,140 @@ union_data as (
     select
         'SPECIALIST' as crediting_owner_type,
         'ACCOUNT_OWNER' as crediting_owner_subtype,
-        * exclude (uid)
+        *
     from deel_it_credits
+),
+
+union_data as (
+    select
+        crediting_owner_type,
+        crediting_owner_subtype,
+
+        --IDs
+        organization_id,
+        account_id,
+        opportunity_id,
+        opportunity_owner_id,
+        original_opportunity_id,
+        global_payroll_account_owner_id,
+        opportunity_hr_solutions_consultant_id,
+        global_payroll_solution_engineer_user_id,
+        peo_solutions_consultant_id,
+        account_owner_id,
+        prepaid_contract_ids,
+
+        -- STRINGS
+        company_name,
+        opportunity_stage,
+        quote_status,
+        product_name_sfdc,
+        product_category_comp,
+        product_credit_type,
+        is_product_credit_eligible,
+        is_product_sor,
+        product_code,
+        primary_product_code,
+        superseding_product_type,
+
+        -- NUMERICS
+        quote_number,
+        quote_payment_frequency,
+        quote_agreement_term,
+        year_1,
+        year_2,
+        year_3,
+        year_4,
+        year_5,
+        total_commitment_usd,
+        prior_commitment_usd,
+        incremental_commitment_usd,
+
+        -- DATES
+        closed_won_date,
+        signed_date,
+        first_contract_created_date,
+        first_payment_date,
+        product_first_start_month,
+
+        --BOOLEANS
+        is_superseding,
+        is_renewal,
+        is_superseded,
+        is_renewed,
+        has_valid_contract,
+        is_signed,
+        is_closed_won,
+        is_synced,
+        is_payment_initiated,
+        is_monthly_in_arrears,
+        is_contract_in_other_org
+    from union_deel_core
+
+    union all
+
+    select
+        crediting_owner_type,
+        crediting_owner_subtype,
+
+        --IDs
+        organization_id,
+        account_id,
+        opportunity_id,
+        opportunity_owner_id,
+        original_opportunity_id,
+        global_payroll_account_owner_id,
+        opportunity_hr_solutions_consultant_id,
+        global_payroll_solution_engineer_user_id,
+        peo_solutions_consultant_id,
+        account_owner_id,
+        prepaid_contract_ids,
+
+        -- STRINGS
+        company_name,
+        opportunity_stage,
+        quote_status,
+        product_name_sfdc,
+        product_category_comp,
+        product_credit_type,
+        is_product_credit_eligible,
+        is_product_sor,
+        product_code,
+        primary_product_code,
+        superseding_product_type,
+
+        -- NUMERICS
+        quote_number,
+        quote_payment_frequency,
+        quote_agreement_term,
+        year_1,
+        year_2,
+        year_3,
+        year_4,
+        year_5,
+        total_commitment_usd,
+        prior_commitment_usd,
+        incremental_commitment_usd,
+
+        -- DATES
+        closed_won_date,
+        signed_date,
+        first_contract_created_date,
+        first_payment_date,
+        product_first_start_month,
+
+        --BOOLEANS
+        is_superseding,
+        is_renewal,
+        is_superseded,
+        is_renewed,
+        has_valid_contract,
+        is_signed,
+        is_closed_won,
+        is_synced,
+        is_payment_initiated,
+        is_monthly_in_arrears,
+        is_contract_in_other_org
+    from union_deel_it
 ),
 
 final as (
