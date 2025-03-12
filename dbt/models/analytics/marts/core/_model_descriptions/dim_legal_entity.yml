@@ -304,3 +304,7 @@ models:
       - name: sic_number
         description: |
           {{ doc("stg_deel_public__legal_entities__sic_number") }}
+      
+      - name: payroll_implementation_tracker_board_id
+        description: |
+          {{ doc("stg_deel_public__legal_entities__payroll_implementation_tracker_board_id") }}

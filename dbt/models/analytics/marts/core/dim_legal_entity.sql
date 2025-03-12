@@ -15,6 +15,7 @@ with final as (
         organization_id,
         vat_id,
         insurance_buyer_id,
+        payroll_implementation_tracker_board_id,
 
         -- Strings
         legal_entity_name,

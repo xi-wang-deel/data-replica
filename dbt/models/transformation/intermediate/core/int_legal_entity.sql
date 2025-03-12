@@ -194,6 +194,7 @@ final as (
         le.organization_id,
         le.vat_id,
         cs.insurance_buyer_id,
+        le.payroll_implementation_tracker_board_id,
 
         -- Strings
         le.name as legal_entity_name,
