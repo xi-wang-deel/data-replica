@@ -26,11 +26,6 @@ view: +dim_treasury_transfers_automated {
   set: detail {
     fields: [
         transfers_id,
-        creator_id,
-        creator_type,
-        source_financial_account_id,
-        destination_financial_account_id,
-        status,
         is_transfer_automated,
         has_gp_eor_funding_task,
         is_eor_gp_transfer_after_mapping,
@@ -60,7 +55,7 @@ view: +dim_treasury_transfers_automated {
 #{
 
   measure: count_eor_gp_automated_transfers {
-    type: count
+    type: count_distinct
     sql: ${transfers_id} ;;
     filters: {
         field: is_eor_gp_automated_transfer
@@ -73,7 +68,7 @@ view: +dim_treasury_transfers_automated {
   }
 
   measure: count_eor_gp_eligible_transfers {
-    type: count
+    type: count_distinct
     sql: ${transfers_id} ;;
     filters: {
         field: is_eor_gp_eligible_transfer
@@ -112,7 +107,7 @@ view: +dim_treasury_transfers_automated {
   }
 
   measure: count_ic_automated_transfers {
-    type: count
+    type: count_distinct
     sql: ${transfers_id} ;;
     filters: {
         field: is_ic_automated_transfer
@@ -125,7 +120,7 @@ view: +dim_treasury_transfers_automated {
   }
 
   measure: count_ic_eligible_transfers {
-    type: count
+    type: count_distinct
     sql: ${transfers_id} ;;
     filters: {
         field: is_ic_eligible_transfer
