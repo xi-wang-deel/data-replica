@@ -60,12 +60,20 @@ hubspot_deel_webinar_events as (
     {% endif %}
 ),
 
+/* this a manual upload process prone to human errors;
+    - sometimes list is uploaded days after the event date -> use created_at to catch these events
+    - sometimes list is uploaded days before the real event date -> use event_at to catch these events.
+        there is event_at::date <= current_date in the upstream that filters out events from the future so they dont mess the incremental logic here.
+        however when that date arrives, we need to catch these events as well.
+*/
 hubspot_marketing_events as (
     select * from {{ ref('int_hubspot_marketing_events') }}
     where
         event_action is not null
     {% if is_incremental() %}
-        and created_at > dateadd('day', -1, (select max(event_at)::date from {{ this }})) -- noqa
+        and (created_at > dateadd('day', -1, (select max(event_at)::date from {{ this }})) -- noqa
+            or event_at > dateadd('day', -1, (select max(event_at)::date from {{ this }})) -- noqa
+            )
     {% endif %}
 ),
 
