@@ -99,6 +99,7 @@ tms_base as ( --base CTE with all TMS data
     where
         t.direction = 'OUTGOING'
         and reconc.deel_platform_type = 'Withdrawal'
+        and reconc.receiver_id is null /*exclude refunds*/
 ),
 
 base_new_cards_ids as (

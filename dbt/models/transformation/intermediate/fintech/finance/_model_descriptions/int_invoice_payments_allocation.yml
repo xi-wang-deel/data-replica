@@ -64,13 +64,17 @@ models:
         description: |
           {{ doc("int_invoice_payments_allocation__allocated_amount_usd") }}          
 
+      - name: resource_type
+        description: |
+          {{ doc("int_invoice_payments_allocation__resource_type") }}        
+
       - name: deel_platform_type
         description: |
           {{ doc("int_invoice_payments_allocation__deel_platform_type") }}
 
       - name: direction
         description: |
-          {{ doc("int_invoice_payments_allocation__direction") }}          
+          {{ doc("int_invoice_payments_allocation__direction") }}                  
 
       - name: financial_account_currency
         description: |

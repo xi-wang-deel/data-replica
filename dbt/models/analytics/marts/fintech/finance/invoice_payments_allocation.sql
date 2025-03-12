@@ -24,6 +24,7 @@ with final as (
         financial_account_id,
         netsuite_journal_entry_id,
         -- Strings
+        resource_type,
         ipt_join_type,
         status,
         payment_transaction_type,

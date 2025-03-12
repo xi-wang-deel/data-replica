@@ -19,17 +19,6 @@ with int_client_balance_transactions as ( /* client balance transactions, utiliz
     group by all
 ),
 
-base_ipt_refunded as (/* amount from manual refunds */
-    select
-        payments_transaction_id,
-        sum(amount * -1) as refunded_amount
-
-    from {{ ref('stg_deel_client_payments__payments_transaction_allocations') }}
-    where
-        resource_type = 'MANUAL_REFUND'
-    group by all
-),
-
 automatically_reconciled as ( /* to obtain amounts that are automatically reconciled */
     select distinct
         payment_transaction_id,
@@ -40,23 +29,68 @@ automatically_reconciled as ( /* to obtain amounts that are automatically reconc
         and actor_type is null
 ),
 
+payments_transaction_allocations as (
+    select *
+    from {{ ref('stg_deel_client_payments__payments_transaction_allocations') }}
+),
+
+base_ipt_refunded as (/* amount from manual refunds */
+    select
+        payments_transaction_id,
+        sum(amount * -1) as refunded_amount
+
+    from payments_transaction_allocations
+    where
+        resource_type = 'MANUAL_REFUND'
+    group by all
+),
+
+payments_transaction_allocations__payments_statements as (/*payment statements from allocation tool*/
+    select
+        i.*,
+        i.amount as allocated_amount,
+        i.amount * div0(bi.amount_usd, bi.amount) as allocated_amount_usd,
+        bi.organization_id,
+        sum(i.amount) over (partition by i.payments_transaction_id) as total_allocated_to_invoices_amount
+    from payments_transaction_allocations as i
+        left join {{ ref('int_payment_statements') }} as bi
+            on i.invoice_id = bi.invoice_id
+    where
+        i.resource_type = 'PAYMENT_STATEMENT'
+        and i.amount is not null
+),
+
+payments_transaction_allocations__client_balance as (/*client balances from allocation tool*/
+    select
+        p.*,
+        b.organization_id
+    from {{ ref('stg_deel_client_payments__payments_transaction_allocations') }} as p
+        left join {{ ref('stg_deel_public__client_balance_transactions') }} as b
+            on p.invoice_id = b.client_balance_transaction_id
+    where
+        resource_type = 'CLIENT_BALANCE'
+),
+
 base_ipt as (/* payment_transaction and invoice allocated amount */
     select
         i.payments_transaction_allocations_id,
-        i.invoice_id,
-        bi.organization_id,
         i.payments_transaction_id,
-        i.amount as allocated_amount,
-        i.amount * div0(bi.amount_usd, bi.amount) as allocated_amount_usd,
+        i.invoice_id,
+        i.organization_id,
+
+        i.resource_type,
+        pt.allocation_status,
+
         coalesce(cb.allocated_to_balance, 0) as allocated_to_balance,
         coalesce(ir.refunded_amount, 0) as refunded_amount,
-        sum(i.amount) over (partition by i.payments_transaction_id) as total_allocated_to_invoices_amount,
-        tr.created_at,
-        pt.allocation_status,
-        ar.invoice_id is not null as is_automatically_reconciled
-    from {{ ref('stg_deel_client_payments__payments_transaction_allocations') }} as i
-        left join {{ ref('int_payment_statements') }} as bi
-            on i.invoice_id = bi.invoice_id
+        i.allocated_amount,
+        i.allocated_amount_usd,
+        i.total_allocated_to_invoices_amount,
+
+        ar.invoice_id is not null as is_automatically_reconciled,
+
+        tr.created_at
+    from payments_transaction_allocations__payments_statements as i
         left join {{ ref('base_deel_payments__payment_transactions') }} as tr
             on i.payments_transaction_id = tr.payment_transaction_id
         left join int_client_balance_transactions as cb
@@ -71,19 +105,55 @@ base_ipt as (/* payment_transaction and invoice allocated amount */
                 and i.payments_transaction_id = ar.payment_transaction_id
 
     where
-        i.resource_type = 'PAYMENT_STATEMENT'
-        and i.amount is not null
-        and pt.allocation_status is not null
+        pt.allocation_status is not null
     order by i.payments_transaction_id asc
 ),
 
-base_ipt_flag as (/* classify if the payment_transaction is Invoice (1:1) or InvoicePaymentTransaction (1:many or many:many) */
+payments_transaction_allocations__client_balance_exclude_ps as (/*keep only client balances transactions - exclude payments_transaction_id cliente balances + ps */
+    select
+        pta.payments_transaction_allocations_id,
+        pta.payments_transaction_id,
+        null as invoice_id,
+        pta.organization_id,
+
+        pta.resource_type,
+        'FULLY_ALLOCATED' as allocation_status,
+
+        pta.amount as allocated_to_balance,
+        0 as refunded_amount,
+        0 as allocated_amount,
+        0 as allocated_amount_usd,
+        0 as total_allocated_to_invoices_amount,
+
+        false as is_automatically_reconciled,
+
+        pta.created_at
+    from payments_transaction_allocations__client_balance as pta
+    where
+        not exists (
+            select 1
+            from payments_transaction_allocations__payments_statements as ps
+            where ps.payments_transaction_id = pta.payments_transaction_id
+        )
+),
+
+base_ipt_unioned as (/*union payment statements and client balance transactions*/
+    select *
+    from base_ipt
+
+    union all
+
+    select *
+    from payments_transaction_allocations__client_balance_exclude_ps
+),
+
+base_ipt_unioned_flag as (/* classify if the payment_transaction is Invoice (1:1) or InvoicePaymentTransaction (1:many or many:many) */
     select
         payments_transaction_id,
         count(distinct invoice_id) as count_invoices,
         iff(count_invoices > 1, 'InvoicePaymentTransaction', 'Invoice') as deel_platform_type,
         iff(count_invoices > 1, 'ipt', 'for_one_invoice') as payment_transaction_type
-    from base_ipt
+    from base_ipt_unioned
     group by all
 ),
 
@@ -128,13 +198,14 @@ base_tms_grouped_rec as (
         is_grouped_reconciliation = true
 ),
 
-base_ipt_tms as (/* join IPT (InvoicePaymentTransaction) with TMS */
+base_ipt_unioned_tms as (/* join IPT (InvoicePaymentTransaction) with TMS */
     select
         -- IDs
         bi.payments_transaction_allocations_id,
         bi.payments_transaction_id,
         bi.invoice_id,
         bi.organization_id,
+        bi.resource_type,
         coalesce(bt_2024.financial_transaction_id, bt_p.financial_transaction_id, bt_ip.financial_transaction_id, bt_i.financial_transaction_id)
             as financial_transaction_id,
         coalesce(bt_2024.reconciliation_id, bt_p.reconciliation_id, bt_ip.reconciliation_id, bt_i.reconciliation_id) as reconciliation_id,
@@ -177,8 +248,8 @@ base_ipt_tms as (/* join IPT (InvoicePaymentTransaction) with TMS */
 
     -- Semi-structured data
 
-    from base_ipt as bi
-        left join base_ipt_flag as bif
+    from base_ipt_unioned as bi
+        left join base_ipt_unioned_flag as bif
             on bi.payments_transaction_id = bif.payments_transaction_id
         /* The IPT can be joined using 4 different formats:
         0. Only for 2024, where the reconciliations were grouped, use the financial_transaction.payments_transaction_id to join with the ipa payments transaction
@@ -224,7 +295,7 @@ duplicated_financial_transaction as ( /*find duplicated financial transactions, 
         financial_transaction_id,
         count(distinct payments_transaction_id) as count_payments_transaction_id,
         count_payments_transaction_id > 1 as is_financial_transaction_duplicated
-    from base_ipt_tms
+    from base_ipt_unioned_tms
     group by all
 ),
 
@@ -241,6 +312,7 @@ with_status as ( /* calculated fields */
         bt.financial_account_id,
         bt.netsuite_journal_entry_id,
         -- Strings
+        bt.resource_type,
         bt.ipt_join_type,
         bt.payment_transaction_type,
         bt.deel_platform_type,
@@ -269,6 +341,7 @@ with_status as ( /* calculated fields */
         end as status,
         -- Booleans
         count(*) over (partition by bt.payments_transaction_allocations_id) > 1 as is_duplicated_ipt,
+
         ft.is_financial_transaction_duplicated,
         bt.is_automatically_reconciled,
         -- Dates
@@ -276,14 +349,14 @@ with_status as ( /* calculated fields */
         bt.created_at,
         bt.tms_created_at,
         bt.tms_reconciled_at
-    from base_ipt_tms as bt
+    from base_ipt_unioned_tms as bt
         left join duplicated_financial_transaction as ft
             on bt.financial_transaction_id = ft.financial_transaction_id
 ),
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['payments_transaction_allocations_id' , 'financial_transaction_id', 'reconciliation_id']) }}
+        {{ dbt_utils.generate_surrogate_key(['payments_transaction_allocations_id' , 'payments_transaction_id', 'financial_transaction_id', 'reconciliation_id']) }}
             as unique_key,
         -- IDs
         payments_transaction_allocations_id,
@@ -296,6 +369,7 @@ final as (
         financial_account_id,
         netsuite_journal_entry_id,
         -- Strings
+        resource_type,
         ipt_join_type,
         status,
         payment_transaction_type,

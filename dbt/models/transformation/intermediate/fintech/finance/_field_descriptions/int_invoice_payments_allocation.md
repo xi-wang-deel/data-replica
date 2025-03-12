@@ -49,6 +49,10 @@ Amount in USD that the payments_transaction_id paid for each invoice_id
     One invoice can be paid by many payment_transaction_id
 {% enddocs %}
 
+{% docs int_invoice_payments_allocation__resource_type %}
+from payments_transaction_allocations, describes the source: MANUAL_REFUND, CLIENT_BALANCE,PAYMENT_STATEMENT 
+{% enddocs %}
+
 {% docs int_invoice_payments_allocation__deel_platform_type %}
 Describes the treasury transaction admin event type
 {% enddocs %}

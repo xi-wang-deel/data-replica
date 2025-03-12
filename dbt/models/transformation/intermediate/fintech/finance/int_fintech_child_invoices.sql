@@ -261,7 +261,9 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
         coalesce(is_hr_work and is_hr_employer_cost_pension and bc.is_contract_ic, false) as is_to_contractor_balance,
         coalesce(ihr.type = 'gp_employee_funding' and ihr.status = 'not_payable', false) as is_not_payable_gp_funding,
         coalesce(ihr.type in ('gp_deposit', 'deposit'), false) as is_deposit,
-        coalesce(ihr.type in ('mobility_expense_government_fees', 'mobility_government_statutory_legal_fee'), false) as is_pass_through_expense,
+        coalesce(
+            ihr.type in ('mobility_expense_government_fees', 'mobility_government_statutory_legal_fee', 'mobility_uscis_premium_processing'), false
+        ) as is_pass_through_expense,
         coalesce(ihr.type in ('local_tax_reimbursement_fee'), false) as is_expense,
         coalesce(ihr.type in ('gp_add_on_fee') and ihr.total < 0, false) as is_credit_at_child_level,
         case
