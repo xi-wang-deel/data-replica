@@ -19,7 +19,7 @@ LIST_EXEC_PARAMS = [
         'required_agg': 'financial_account',
         'agg_column': 'agg_column',
         'agg_column_force_run': [],
-        'n_top_records': 40,
+        'n_top_records': 50,
     },
     {
         'required_agg': 'payin_currency',
