@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_deel_public__hris_label_groups
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.deel_public.hris_label_groups source for downstream data modeling.
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__hris_label_groups__organization_id") }}
+      
+      - name: hris_label_group_id
+        description: |
+          {{ doc("stg_deel_public__hris_label_groups__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_public__hris_label_groups__name") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_public__hris_label_groups___fivetran_deleted") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__hris_label_groups___fivetran_synced") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__hris_label_groups__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__hris_label_groups__created_at") }}
+      

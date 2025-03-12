@@ -340,3 +340,18 @@ models:
         description: |
           {{ doc("ddd_int_employment_terms__payroll_division") }}
 
+      - name: slack_user_id
+        description: |                                 
+          {{ doc("ddd_int_workers__slack_user_id") }}  
+
+      - name: employee_number
+        description: |                                 
+          {{ doc("ddd_int_workers__employee_number") }}
+
+      - name: employee_type
+        description: |                                 
+          {{ doc("ddd_int_workers__employee_type") }}  
+
+      - name: work_location
+        description: |                                 
+          {{ doc("ddd_int_workers__work_location") }}

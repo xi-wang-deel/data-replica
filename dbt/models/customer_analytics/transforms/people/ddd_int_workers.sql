@@ -39,6 +39,7 @@ hris_profiles as ( -- Get spine of all HRIS profiles
         hp.worker_id,
         hp.zavvy_company_user_id,
         hp.external_id,
+        hp.slack_user_id,
 
         hp.first_name as legal_first_name,
         hp.middle_name as legal_middle_name,
@@ -133,6 +134,19 @@ nationalities as ( -- CTE to bring information about Deelers' nationalities
     qualify row_number() over (partition by hris_profile_id order by created_at desc) = 1 -- gets the most recent nationality entry
 ),
 
+work_location as (
+    select
+        hpl.hris_profile_id,
+        hl.name as work_location
+    from {{ ref('stg_deel_public__hris_profile_labels') }} as hpl
+        left join {{ ref('stg_deel_public__hris_labels') }} as hl
+            on hpl.hris_label_id = hl.hris_label_id
+        left join {{ ref('stg_deel_public__hris_label_groups') }} as hlg
+            on
+                hlg.hris_label_group_id = hl.hris_label_group_id
+                and hlg.name = 'Work Location'
+),
+
 final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional attributes
     select
         hp.hris_profile_oid as deel_people_id,
@@ -144,11 +158,20 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
         hp.worker_id,
         hp.zavvy_company_user_id,
         hp.external_id,
+        hp.slack_user_id,
         c.hris_employment_id,
         c.contract_oid,
         c.team_id,
         c.client_legal_entity_id,
         c.contract_id,
+        c.employee_number,
+        case
+            when employee_type in ('EMPLOYEE_FT') then 'Full Time'
+            when employee_type in ('EMPLOYEE_PT') then 'Part Time'
+            when employee_type in ('ON_LEAVE') then 'On Leave'
+            when employee_type in ('TERMINATED') then 'Terminated'
+            else employee_type::text
+        end as employee_type,
         hp.manager_hris_profile_oid as manager_deel_people_id,
         hp.manager_worker_id,
         p.profile_id,
@@ -191,6 +214,7 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
         hp.work_email,
         hp.start_date,
         hp.created_at,
+        wl.work_location,
 
         p.phone_number,
         p.timezone,
@@ -253,6 +277,8 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
             on hp.hris_profile_id = n.hris_profile_id
         left join hris_custom_fields as hcp
             on hp.hris_profile_id = hcp.hris_profile_id
+        left join work_location as wl
+            on hp.hris_profile_id = wl.hris_profile_id
     qualify row_number() over (partition by hp.hris_profile_id order by c.is_primary_employment desc nulls last, c.created_at desc) = 1
 )
 

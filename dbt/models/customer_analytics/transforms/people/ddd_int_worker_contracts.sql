@@ -65,6 +65,7 @@ contracts as (
         iff(c.contract_type_main = 'eor', bec.employee_profile_id, c.contractor_profile_id) as contractor_profile_id,
         he.user_id,
         he.worker_id,
+        emp.employee_number,
         shield_contracts.shield_msa_contract_id,
         coalesce(c.name, he.contract_name) as contract_name,
         coalesce(he.job_title, c.job_title_name) as job_title,
@@ -74,6 +75,7 @@ contracts as (
         coalesce(he.contract_state, c.state) as contract_state,
         he.payroll_department,
         he.payroll_division,
+        he.employee_type,
         c.team_id,
         org.organization_id,
         org.organization_uuid,
@@ -165,6 +167,8 @@ contracts as (
             on c.contract_id = pc.contract_id
         left join final_payments as fp
             on c.contract_id = fp.contract_id
+        left join {{ ref('stg_deel_employment__employments') }} as emp
+            on c.contract_oid = emp.contract_oid
     where c.contract_type_main is not null -- Also removes Employee contracts so as not to double EOR contracts
 
 ),
@@ -362,6 +366,7 @@ final as (
         c.shield_msa_contract_id,
         c.user_id,
         c.worker_id,
+        c.employee_number,
         c.contract_name,
         c.job_title,
         c.seniority_level,
@@ -384,6 +389,7 @@ final as (
         c.description,
         c.payroll_department,
         c.payroll_division,
+        c.employee_type,
         c.is_primary_employment,
         c.is_hourly_compensation,
         c.compensation_currency,

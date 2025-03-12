@@ -5,7 +5,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
     schema = 'ddd_people',
-    tags = ['ddd', 'ddd_source'],
+    tags = ['ddd', 'ddd_source']
     )
 }}
 
@@ -40,6 +40,7 @@ final as (
         he.team_id,
         he.external_id,
         he.contract_oid as contract_id,
+        he.slack_user_id,
 
         -- Identity Fields
         he.preferred_first_name,
@@ -63,6 +64,7 @@ final as (
         he.city,
         he.country as residence_country_code,
         he.contract_country as contract_country_code,
+        he.work_location,
 
         -- Demographics
         he.gender,
@@ -90,6 +92,7 @@ final as (
         c.group_name,
         c.payroll_department,
         c.payroll_division,
+        he.employee_type,
 
         -- Compensation
         he.compensation_currency,

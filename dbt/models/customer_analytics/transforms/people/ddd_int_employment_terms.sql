@@ -75,6 +75,7 @@ base_employment_terms as ( --could have multiples rows per contract
         s_et.employment_terms_id,
         s_e.contract_oid,
         lower(s_et.status) as employment_term_status,
+        s_et.type as employee_type,
         s_et.job_title,
         s_et.scope,
         s_et.department,
@@ -272,7 +273,8 @@ all_employment_terms as (
         employment_term_status,
         scope,
         department,
-        division
+        division,
+        null as employee_type
     from hris_employments
 
     union all
@@ -289,7 +291,8 @@ all_employment_terms as (
         employment_term_status,
         scope,
         department,
-        division
+        division,
+        employee_type
     from base_employment_terms
     where employment_term_status != 'active'
 
@@ -307,7 +310,8 @@ all_employment_terms as (
         employment_term_status,
         scope,
         null as department,
-        null as division
+        null as division,
+        null as employee_type
     from base_work_statements
     where
         contract_type_main = 'ic'
@@ -327,7 +331,8 @@ all_employment_terms as (
         employment_term_status,
         scope,
         department,
-        division
+        division,
+        null as employee_type
     from missing_contracts
 
     union all
@@ -344,7 +349,8 @@ all_employment_terms as (
         status as employment_term_status,
         scope,
         department,
-        division
+        division,
+        null as employee_type
     from missing_eor_contracts
 ),
 
@@ -379,6 +385,7 @@ employment_terms as (
         he.hris_employment_id is null as is_missing_contract,
         he.department,
         he.division,
+        aet.employee_type,
 
         -- CONTRACTS DIMENSIONS
         c.contract_id,
@@ -495,6 +502,7 @@ employment_terms_consolidated as (
         employment_terms.compensation_currency,
         employment_terms.department,
         employment_terms.division,
+        employment_terms.employee_type,
 
         -- Numerics
         compensation.compensation_rate,
@@ -538,6 +546,7 @@ employment_term_base as (
         state,
         department,
         division,
+        employee_type,
         is_active_employment_term,
         is_hourly_compensation,
         is_primary,
@@ -594,6 +603,7 @@ final as (
         base.state as contract_state,
         base.department as payroll_department,
         base.division as payroll_division,
+        base.employee_type,
         base.is_active_employment_term,
         iff(base.contract_type_main = 'eor', null, base.is_hourly_compensation) as is_hourly_compensation,
         base.compensation_currency,

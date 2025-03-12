@@ -196,3 +196,15 @@ Worker's declared veteran status
 {% docs ddd_int_workers__sexual_orientation %}
 Worker's declared sexual orientation 
 {% enddocs %}
+
+{% docs ddd_int_workers__employee_number %}
+Unique identifier assigned to the worker within the organization
+{% enddocs %}
+
+{% docs ddd_int_workers__employee_type %}
+Standardized classification of worker's employment status (Full Time, Part Time, On Leave, Terminated)
+{% enddocs %}
+
+{% docs ddd_int_workers__work_location %}
+Primary location where the worker performs their duties
+{% enddocs %}

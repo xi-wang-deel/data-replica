@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: ddd_int_background_checks
+    config:
+      group: data_platform
+    description: |
+      Intermediate model that represents background checks and their statuses, with standardized status values
+      for consistent reporting and analysis in Product.
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: check_individual_item_id
+        description: |
+          {{ doc("ddd_int_background_checks__check_individual_item_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("ddd_int_background_checks__contract_oid") }}
+
+      - name: name
+        description: |
+          {{ doc("ddd_int_background_checks__name") }}
+
+      - name: status
+        description: |
+          {{ doc("ddd_int_background_checks__status") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("ddd_int_background_checks__updated_at") }}
+
+      - name: background_check_status
+        description: |
+          {{ doc("ddd_int_background_checks__background_check_status") }}

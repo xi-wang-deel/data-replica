@@ -383,3 +383,6 @@ sources:
       - name: work_statement_payment_policies
       - name: my_sales_bookings_audited_multipliers
       - name: payroll_adjustments
+      - name: hris_profile_labels
+      - name: hris_labels
+      - name: hris_label_groups
