@@ -51,6 +51,12 @@ view: fact_payment_requests {
     sql: ${TABLE}."DEBTOR_PROVIDER" ;;
   }
 
+  dimension: debtor_details_api {
+    type: string
+    description: "API name from the debtor details"
+    sql: ${TABLE}.debtor_details['api'][0]::string ;;
+  }
+
   dimension: employment_country {
     type: string
     sql: ${TABLE}."EMPLOYMENT_COUNTRY" ;;

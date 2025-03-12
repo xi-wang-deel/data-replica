@@ -456,6 +456,11 @@ explore: fact_payment_requests {
     relationship: many_to_one
     sql_on: ${fact_payment_requests.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
+  join: dim_country_assignments {
+    view_label: "Country Assignments"
+    relationship: many_to_many
+    sql_on: ${fact_payment_requests.employment_country} = ${dim_country_assignments.country_code} ;;
+  }
 }
 
 explore: payment_requests_joined {}
