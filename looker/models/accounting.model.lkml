@@ -63,6 +63,14 @@ explore: reconciliation_contractor_balance {
 }
 
 
+explore: balance_sheet {
+  description: "Consolidates cumulative account balances in USD for each balance date (end of month)
+      Segmented by transaction type: standard je, reversal je and FX revaluations"
+  label: "Accounting | Balance Sheet"
+  view_label: "» Balance Sheet"
+
+}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {
