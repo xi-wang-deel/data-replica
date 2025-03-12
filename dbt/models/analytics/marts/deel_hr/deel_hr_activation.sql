@@ -143,7 +143,7 @@ final as (
         org.organization_id,
         org.company_segment,
         to_date(org.deel_hr_access_status_changed_at) as dhr_last_enabled_date,
-        org.created_date as org_creation_date,
+        org.platform_created_at as org_creation_date,
         habit_moments.setup_date,
         habit_moments.aha_date,
         habit_moments.habit_date,
@@ -180,7 +180,7 @@ final as (
         + has_used_mass_upload as count_features_used
 
     from
-        {{ ref('dim_organization') }} as org
+        {{ ref('base_organization') }} as org
         left join termination_data as td
             on org.organization_id = td.organization_id
         left join time_off_data as tod
