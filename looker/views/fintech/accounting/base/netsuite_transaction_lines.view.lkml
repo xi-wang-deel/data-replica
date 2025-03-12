@@ -150,6 +150,12 @@ view: netsuite_transaction_lines {
     description: "Memo"
   }
 
+  dimension: journal_entry_id {
+    type: string
+    sql: ${TABLE}.journal_entry_id ;;
+    description: "Journal entry id"
+  }
+
   dimension: created_by_email {
     type: string
     sql: ${TABLE}.created_by_email ;;
