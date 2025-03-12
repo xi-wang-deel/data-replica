@@ -65,7 +65,7 @@ agg_table as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['p.payroll_event_id','p.assigned_user_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['p.payroll_event_id','p.assigned_user_id','p.assigned_role']) }} as unique_key,
         p.payroll_event_id,
         p.cycle_start_date,
         p.cycle_end_date,
@@ -88,7 +88,6 @@ final as (
             on p.payroll_event_id = a.payroll_event_id
     where
         p.cycle_end_date < current_date()
-        and p.assigned_role = 'Payroll Team Lead'
 )
 
 select *
