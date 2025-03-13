@@ -8,6 +8,14 @@ Salesforce user ID of the CSM assigned to the organization on the current date.
 Salesforce user ID of the CSM assigned to the organization on the reporting month.
 {% enddocs %}
 
+{% docs fact_success_organization_monthly__account_owner_id_current %}
+Salesforce user ID of the Account Onwer assigned to the organization on the current date.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__account_owner_id %}
+Salesforce user ID of the Account Onwer assigned to the organization on the reporting month.
+{% enddocs %}
+
 {% docs fact_success_organization_monthly__reporting_month %}
 Month to which the data pertains (taken on the last available day).
 {% enddocs %}
@@ -72,20 +80,36 @@ Name of the CSM assigned to the organization at the current date.
 Name of the manager of the CSM assigned to the organization at the current date.
 {% enddocs %}
 
-{% docs fact_success_organization_monthly__saas_generating_primary_product_codes %}
-List of all the primary product codes that are generating revenue for the organization in the month of the reporting month.
-{% enddocs %}
-
-{% docs fact_success_organization_monthly__csm_client_segment %}
-Organization CSM segment at the reporting date.
-{% enddocs %}
-
 {% docs fact_success_organization_monthly__csm_name %}
 Name of the CSM assigned to the organization at the reporting date.
 {% enddocs %}
 
 {% docs fact_success_organization_monthly__csm_manager_name %}
 Name of the manager of the CSM assigned to the organization at the reporting date.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__account_owner_name_current %}
+Name of the Account Owner assigned to the organization at the current date.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__sales_role_account_owner_current %}
+Sales role of the Account Owner assigned to the organization at the current date.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__account_owner_name %}
+Name of the Account Owner assigned to the organization at the reporting date.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__sales_role_account_owner %}
+Sales role of the Account Owner assigned to the organization at the reporting date.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__saas_generating_primary_product_codes %}
+List of all the primary product codes that are generating revenue for the organization in the month of the reporting month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__csm_client_segment %}
+Organization CSM segment at the reporting date.
 {% enddocs %}
 
 {% docs fact_success_organization_monthly__revenue_usd_1m %}

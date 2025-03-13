@@ -101,7 +101,8 @@ salesforce_users as (
     select
         user_id,
         name,
-        manager_name
+        manager_name,
+        sales_role
 
     from
         {{ ref('salesforce_users') }}
@@ -178,12 +179,18 @@ int_salesforce_accounts_daily as (
         isad.partition_date as reporting_date,
         isad.account_id,
         isad.organization_id,
+        first_value(isad.account_csm_id) over (
+            partition by isad.account_id
+            order by reporting_month desc
+            rows between unbounded preceding and unbounded following
+        ) as csm_id_current,
         isad.account_csm_id as csm_id,
         first_value(isad.account_csm_id) over (
             partition by isad.account_id
             order by reporting_month desc
             rows between unbounded preceding and unbounded following
-        ) as csm_id_current
+        ) as account_owner_id_current,
+        isad.account_owner_id as account_owner_id
 
     from
         {{ ref('int_salesforce_accounts_daily') }} as isad
@@ -314,7 +321,9 @@ final as (
         iromel.organization_id,
         isad.account_id,
         isad.csm_id_current,
-        isad.csm_id as csm_id,
+        isad.csm_id,
+        isad.account_owner_id_current,
+        isad.account_owner_id,
 
         -- Dates / Timestamps --
         iromel.reporting_month,
@@ -354,10 +363,14 @@ final as (
         igsm.csm_client_segment_current,
         su1.name as csm_name_current,
         su1.manager_name as csm_manager_name_current,
-        mp.saas_generating_primary_product_codes,
-        igsm.csm_client_segment as csm_client_segment,
         su2.name as csm_name,
         su2.manager_name as csm_manager_name,
+        su3.name as account_owner_name_current,
+        lower(su3.sales_role) as sales_role_account_owner_current,
+        su4.name as account_owner_name,
+        lower(su4.sales_role) as sales_role_account_owner,
+        mp.saas_generating_primary_product_codes,
+        igsm.csm_client_segment as csm_client_segment,
 
         -- Numeric --
         iromel.revenue_usd,
@@ -442,6 +455,10 @@ final as (
             on isad.csm_id_current = su1.user_id
         left join salesforce_users as su2
             on isad.csm_id = su2.user_id
+        left join salesforce_users as su3
+            on isad.account_owner_id_current = su3.user_id
+        left join salesforce_users as su4
+            on isad.account_owner_id = su4.user_id
         -- we might still want to join this on looker in order to have drill-downs
         left join int_cached_overdue_invoices as icoi
             on

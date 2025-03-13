@@ -168,16 +168,34 @@ models:
         description: |
           {{ doc("rpt_cs_onboarding_readiness__is_onboarding_before_order_form") }}
 
+      - name: count_cor_contracts_created_within_first_cycle
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__count_cor_contracts_created_within_first_cycle") }}
+
       - name: count_cor_contracts_created
         description: |
           {{ doc("rpt_cs_onboarding_readiness__count_cor_contracts_created") }}
+
+      - name: count_eor_contracts_created_within_first_cycle
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__count_eor_contracts_created_within_first_cycle") }}
 
       - name: count_eor_contracts_created
         description: |
           {{ doc("rpt_cs_onboarding_readiness__count_eor_contracts_created") }}
 
+      - name: count_ic_contracts_created_within_first_cycle
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__count_ic_contracts_created_within_first_cycle") }}
+
       - name: count_ic_contracts_created
         description: |
           {{ doc("rpt_cs_onboarding_readiness__count_ic_contracts_created") }}
 
-      
+      - name: count_total_contracts_created_within_first_cycle
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__count_total_contracts_created_within_first_cycle") }}
+
+      - name: count_total_contracts_created
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__count_total_contracts_created") }}

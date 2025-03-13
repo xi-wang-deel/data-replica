@@ -118,17 +118,34 @@ Flag that determines whether or not the client's not ready for onboarding on tim
 Flag that determines whether or not the onboarding started before an order form was created (comparison between Onboarding Date and Order Form Signed Date).
 {% enddocs %}
 
-{% docs rpt_cs_onboarding_readiness__count_cor_contracts_created %}
+{% docs rpt_cs_onboarding_readiness__count_cor_contracts_created_within_first_cycle %}
 Count of shielded IC contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after.
 {% enddocs %}
 
-{% docs rpt_cs_onboarding_readiness__count_eor_contracts_created %}
+{% docs rpt_cs_onboarding_readiness__count_cor_contracts_created %}
+Count of shielded IC contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists).
+{% enddocs %}
+
+{% docs rpt_cs_onboarding_readiness__count_eor_contracts_created_within_first_cycle %}
 Count of EOR contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after.
 {% enddocs %}
 
-{% docs rpt_cs_onboarding_readiness__count_ic_contracts_created %}
+{% docs rpt_cs_onboarding_readiness__count_eor_contracts_created %}
+Count of EOR contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists).
+{% enddocs %}
+
+{% docs rpt_cs_onboarding_readiness__count_ic_contracts_created_within_first_cycle %}
 Count of non-shielded IC contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after.
 {% enddocs %}
 
+{% docs rpt_cs_onboarding_readiness__count_ic_contracts_created %}
+Count of non-shielded IC contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists).
+{% enddocs %}
 
+{% docs rpt_cs_onboarding_readiness__count_total_contracts_created_within_first_cycle %}
+Count of total EOR and IC (shielded and not-shielded) contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after.
+{% enddocs %}
 
+{% docs rpt_cs_onboarding_readiness__count_total_contracts_created %}
+Count of EOR and IC (shielded and not-shielded) contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists).
+{% enddocs %}

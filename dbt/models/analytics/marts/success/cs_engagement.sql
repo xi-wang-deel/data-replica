@@ -16,6 +16,14 @@ daily_engagement as (
     from {{ ref('int_organization_engagement_daily') }}
 ),
 
+aux as (
+    select
+        max(reporting_date) as max_reporting_date
+
+    from
+        daily_engagement
+),
+
 cs_onboarding as (
     select
         organization_id,
@@ -189,6 +197,7 @@ final as (
 
         -- Booleans
         -- The model filters for all dates before today so we need the flag yesterday as "now"
+        aux.max_reporting_date is not null as is_last_available_reporting_date,
         (de.is_week_last_day_or_now or de.reporting_date = current_date - interval '1 day') as is_week_last_day_or_now,
         (de.is_month_last_day_or_now or de.reporting_date = current_date - interval '1 day') as is_month_last_day_or_now,
         (de.is_quarter_last_day_or_now or de.reporting_date = current_date - interval '1 day') as is_quarter_last_day_or_now,
@@ -271,6 +280,8 @@ final as (
         -- Semi-structured data
     from
         daily_engagement_with_framework as de
+        left join aux
+            on de.reporting_date = aux.max_reporting_date
         left join quarterly_target_baseline as tb
             on
                 de.organization_id = tb.organization_id

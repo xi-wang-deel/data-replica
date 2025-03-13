@@ -40,6 +40,10 @@ The simplified job title (at the end of the previous quarter) of the CSM assigne
 The level of the target Engagement score, based on the seniority (at the end of the previous quarter) of the CSM assigned to that Account in the reporting date (team members above Senior CSM are assigned the same level as Senior CSMs); If the CSM joined during the quarter, this field retrieves the level of the target based on the CSM's seniority at reporting date.
 {% enddocs %}
 
+{% docs cs_engagement__is_last_available_reporting_date %}
+Boolean that defines if the Reporting Date corresponds to the last available (to be used as a filter in Looker in order to see the latest data).
+{% enddocs %}
+
 {% docs cs_engagement__is_first_date_reporting_quarter %}
 Boolean that flags if the reporting date corresponds to the first date of the reporting quarter.
 {% enddocs %}

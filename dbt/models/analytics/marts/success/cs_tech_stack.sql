@@ -145,6 +145,14 @@ organization_enriched as (
                 and isad.account_id = o.account_id
 ),
 
+aux as (
+    select
+        max(reporting_date) as max_reporting_date
+
+    from
+        organization_enriched
+),
+
 {% set invalid_inputs = [
     '-',
     'dont know',
@@ -669,135 +677,138 @@ calculation as (
 final as (
     select distinct
         -- IDs --
-        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'organization_id']) }} as unique_key,
-        account_id,
-        organization_id,
-        csm_id_current,
-        csm_id,
+        {{ dbt_utils.generate_surrogate_key(['c.reporting_date', 'c.organization_id']) }} as unique_key,
+        c.account_id,
+        c.organization_id,
+        c.csm_id_current,
+        c.csm_id,
 
         -- Dates / Timestamps --
-        reporting_date,
-        onboarding_completion_date,
-        last_hris_provider_update,
-        last_contractor_eor_provider_update,
-        last_global_payroll_provider_update,
-        last_domestic_payroll_provider_update,
-        last_applicant_tracking_provider_update,
+        c.reporting_date,
+        c.onboarding_completion_date,
+        c.last_hris_provider_update,
+        c.last_contractor_eor_provider_update,
+        c.last_global_payroll_provider_update,
+        c.last_domestic_payroll_provider_update,
+        c.last_applicant_tracking_provider_update,
 
         -- Booleans --
-        is_active_in_month,
-        is_onboarding_complete,
-        is_escalations_only,
-        is_month_last_day_or_yesterday,
-        is_included_in_portfolio,
-        is_hris_provider_known,
-        is_hris_provider_high_risk_competitor,
-        is_hris_provider_deel,
-        is_contractor_eor_provider_known,
-        is_contractor_eor_provider_high_risk_competitor,
-        is_contractor_eor_provider_deel,
-        is_global_payroll_provider_known,
-        is_global_payroll_provider_high_risk_competitor,
-        is_global_payroll_provider_deel,
-        is_domestic_payroll_provider_known,
-        is_domestic_payroll_provider_high_risk_competitor,
-        is_domestic_payroll_provider_deel,
-        is_applicant_tracking_provider_known,
-        is_applicant_tracking_provider_high_risk_competitor,
-        is_applicant_tracking_provider_deel,
-        has_high_risk_competitor,
-        has_deel,
-        is_last_hris_provider_update_more_than_6_months_old_or_missing,
-        is_last_contractor_eor_provider_update_more_than_6_months_old_or_missing,
-        is_last_global_payroll_provider_update_more_than_6_months_old_or_missing,
-        is_last_domestic_payroll_provider_update_more_than_6_months_old_or_missing,
-        is_last_applicant_tracking_provider_update_more_than_6_months_old_or_missing,
-        has_any_field_more_than_6_months_old_or_missing,
-        has_all_fields_less_than_6_months_old,
+        aux.max_reporting_date is not null as is_last_available_reporting_date,
+        c.is_active_in_month,
+        c.is_onboarding_complete,
+        c.is_escalations_only,
+        c.is_month_last_day_or_yesterday,
+        c.is_included_in_portfolio,
+        c.is_hris_provider_known,
+        c.is_hris_provider_high_risk_competitor,
+        c.is_hris_provider_deel,
+        c.is_contractor_eor_provider_known,
+        c.is_contractor_eor_provider_high_risk_competitor,
+        c.is_contractor_eor_provider_deel,
+        c.is_global_payroll_provider_known,
+        c.is_global_payroll_provider_high_risk_competitor,
+        c.is_global_payroll_provider_deel,
+        c.is_domestic_payroll_provider_known,
+        c.is_domestic_payroll_provider_high_risk_competitor,
+        c.is_domestic_payroll_provider_deel,
+        c.is_applicant_tracking_provider_known,
+        c.is_applicant_tracking_provider_high_risk_competitor,
+        c.is_applicant_tracking_provider_deel,
+        c.has_high_risk_competitor,
+        c.has_deel,
+        c.is_last_hris_provider_update_more_than_6_months_old_or_missing,
+        c.is_last_contractor_eor_provider_update_more_than_6_months_old_or_missing,
+        c.is_last_global_payroll_provider_update_more_than_6_months_old_or_missing,
+        c.is_last_domestic_payroll_provider_update_more_than_6_months_old_or_missing,
+        c.is_last_applicant_tracking_provider_update_more_than_6_months_old_or_missing,
+        c.has_any_field_more_than_6_months_old_or_missing,
+        c.has_all_fields_less_than_6_months_old,
         (
             (
-                risk_score >= 3
-                and engagement_framework_score >= 1
+                c.risk_score >= 3
+                and c.engagement_framework_score >= 1
             )
             or (
-                risk_score >= 2
-                and risk_score < 3
-                and engagement_framework_score >= 2
+                c.risk_score >= 2
+                and c.risk_score < 3
+                and c.engagement_framework_score >= 2
             )
             or (
-                risk_score >= 1
-                and risk_score < 2
-                and engagement_framework_score >= 3
+                c.risk_score >= 1
+                and c.risk_score < 2
+                and c.engagement_framework_score >= 3
             )
             or (
-                risk_score >= 0
-                and risk_score < 1
-                and engagement_framework_score = 4
+                c.risk_score >= 0
+                and c.risk_score < 1
+                and c.engagement_framework_score = 4
             )
         ) as is_protected_client,
 
         -- Strings --
-        organization_name,
-        organization_region,
-        organization_sub_region,
-        csm_name_current,
-        csm_manager_name_current,
-        csm_segment_current,
-        csm_name,
-        csm_manager_name,
-        csm_segment,
-        engagement_framework_status,
-        hris_provider_main,
-        hris_provider_other,
-        hris_provider_final,
-        hris_provider_final_clean,
-        hris_provider_final_clean_simplified,
-        hris_provider_final_clean_aggregated,
-        hris_provider_risk_level,
-        contractor_eor_provider,
-        contractor_eor_provider_final,
-        contractor_eor_provider_final_clean,
-        contractor_eor_provider_final_clean_simplified,
-        contractor_eor_provider_final_clean_aggregated,
-        contractor_eor_provider_risk_level,
-        global_payroll_provider_main,
-        global_payroll_provider_other,
-        global_payroll_provider_final,
-        global_payroll_provider_final_clean,
-        global_payroll_provider_final_clean_simplified,
-        global_payroll_provider_final_clean_aggregated,
-        global_payroll_provider_risk_level,
-        domestic_payroll_provider_main,
-        domestic_payroll_provider_other,
-        domestic_payroll_provider_final,
-        domestic_payroll_provider_final_clean,
-        domestic_payroll_provider_final_clean_simplified,
-        domestic_payroll_provider_final_clean_aggregated,
-        domestic_payroll_provider_risk_level,
-        applicant_tracking_provider,
-        applicant_tracking_provider_final,
-        applicant_tracking_provider_final_clean,
-        applicant_tracking_provider_final_clean_simplified,
-        applicant_tracking_provider_final_clean_aggregated,
-        applicant_tracking_provider_risk_level,
-        risk_level_final,
+        c.organization_name,
+        c.organization_region,
+        c.organization_sub_region,
+        c.csm_name_current,
+        c.csm_manager_name_current,
+        c.csm_segment_current,
+        c.csm_name,
+        c.csm_manager_name,
+        c.csm_segment,
+        c.engagement_framework_status,
+        c.hris_provider_main,
+        c.hris_provider_other,
+        c.hris_provider_final,
+        c.hris_provider_final_clean,
+        c.hris_provider_final_clean_simplified,
+        c.hris_provider_final_clean_aggregated,
+        c.hris_provider_risk_level,
+        c.contractor_eor_provider,
+        c.contractor_eor_provider_final,
+        c.contractor_eor_provider_final_clean,
+        c.contractor_eor_provider_final_clean_simplified,
+        c.contractor_eor_provider_final_clean_aggregated,
+        c.contractor_eor_provider_risk_level,
+        c.global_payroll_provider_main,
+        c.global_payroll_provider_other,
+        c.global_payroll_provider_final,
+        c.global_payroll_provider_final_clean,
+        c.global_payroll_provider_final_clean_simplified,
+        c.global_payroll_provider_final_clean_aggregated,
+        c.global_payroll_provider_risk_level,
+        c.domestic_payroll_provider_main,
+        c.domestic_payroll_provider_other,
+        c.domestic_payroll_provider_final,
+        c.domestic_payroll_provider_final_clean,
+        c.domestic_payroll_provider_final_clean_simplified,
+        c.domestic_payroll_provider_final_clean_aggregated,
+        c.domestic_payroll_provider_risk_level,
+        c.applicant_tracking_provider,
+        c.applicant_tracking_provider_final,
+        c.applicant_tracking_provider_final_clean,
+        c.applicant_tracking_provider_final_clean_simplified,
+        c.applicant_tracking_provider_final_clean_aggregated,
+        c.applicant_tracking_provider_risk_level,
+        c.risk_level_final,
 
         -- Numeric --
-        engagement_framework_score,
-        open_opportunities,
-        days_since_last_hris_provider_update,
-        days_since_last_contractor_eor_provider_update,
-        days_since_last_global_payroll_provider_update,
-        days_since_last_domestic_payroll_provider_update,
-        days_since_last_applicant_tracking_provider_update,
-        tech_stack_completion,
-        data_score,
-        fields_with_high_risk_competitor,
-        risk_score,
-        tech_stack_score
+        c.engagement_framework_score,
+        c.open_opportunities,
+        c.days_since_last_hris_provider_update,
+        c.days_since_last_contractor_eor_provider_update,
+        c.days_since_last_global_payroll_provider_update,
+        c.days_since_last_domestic_payroll_provider_update,
+        c.days_since_last_applicant_tracking_provider_update,
+        c.tech_stack_completion,
+        c.data_score,
+        c.fields_with_high_risk_competitor,
+        c.risk_score,
+        c.tech_stack_score
 
     from
-        calculation
+        calculation as c
+        left join aux
+            on c.reporting_date = aux.max_reporting_date
 )
 
 select *

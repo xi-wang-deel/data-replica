@@ -109,6 +109,10 @@ models:
         description: |
           {{ doc("int_organization_engagement_daily__csm_engagement_framework_score") }}
 
+      - name: is_last_available_reporting_date
+        description: |
+          {{ doc("cs_engagement__is_last_available_reporting_date") }}
+
       - name: is_week_last_day_or_now
         description: |
           {{ doc("int_date__is_week_last_day_or_now") }}

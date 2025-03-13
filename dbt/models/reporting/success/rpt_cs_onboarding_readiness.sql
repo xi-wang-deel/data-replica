@@ -76,6 +76,7 @@ cso_enriched as (
         bgdsp.onboarding_project_id_gc as onboarding_project_id,
         so.onboarding_date,
         cso.created_date as success_plan_created_date,
+        cso.actual_start_date,
         cso.start_date as success_plan_start_date,
         so.order_form_signed_date,
         soli.order_form_start_date,
@@ -98,6 +99,14 @@ cso_enriched as (
             case 
                 when date_trunc(month, c1.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date) then c1.contract_id
             end
+        ) as count_cor_contracts_created_within_first_cycle,
+        count(distinct 
+            case 
+                when 
+                    date_trunc(month, c1.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date) 
+                    and c1.contract_start_date <= ifnull(cso.closed_date,'9999-12-31')
+                then c1.contract_id
+            end
         ) as count_cor_contracts_created,
         min(c2.contract_creation_date) as min_eor_contract_creation_date,
         min(
@@ -109,6 +118,14 @@ cso_enriched as (
         count(distinct 
             case 
                 when date_trunc(month, c2.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date) then c1.contract_id
+            end
+        ) as count_eor_contracts_created_within_first_cycle,
+        count(distinct 
+            case 
+                when 
+                    date_trunc(month, c2.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date) 
+                    and c2.contract_start_date <= ifnull(cso.closed_date,'9999-12-31')
+                then c2.contract_id
             end
         ) as count_eor_contracts_created,
         min(c3.contract_creation_date) as min_ic_contract_creation_date,
@@ -122,7 +139,15 @@ cso_enriched as (
             case 
                 when date_trunc(month, c3.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date) then c3.contract_id
             end
-        ) as count_ic_contracts_created,
+        ) as count_ic_contracts_created_within_first_cycle,
+        count(distinct 
+            case 
+                when 
+                    date_trunc(month, c3.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date) 
+                    and c3.contract_start_date <= ifnull(cso.closed_date,'9999-12-31')
+                then c3.contract_id
+            end
+        ) as count_ic_contracts_created
 
     from
         {{ ref('cs_onboarding') }} as cso
@@ -140,17 +165,20 @@ cso_enriched as (
         left join contracts as c1
             on
                 cso.organization_id = c1.organization_id
+                and product in ('cor','shield','core')
                 and c1.contract_type = 'ic'
                 and c1.is_shielded
                 and date_trunc(month, c1.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date)
         left join contracts as c2
             on
                 cso.organization_id = c2.organization_id
+                and product in ('eor','core')
                 and c2.contract_type = 'eor'
                 and date_trunc(month, c2.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
         left join contracts as c3
             on
                 cso.organization_id = c3.organization_id
+                and product in ('ic','core')
                 and c3.contract_type = 'ic'
                 and not c3.is_shielded
                 and date_trunc(month, c3.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
@@ -224,6 +252,7 @@ csoe_transformed as (
         min(csoe.onboarding_project_id) as onboarding_project_id,
         min(csoe.onboarding_date) as onboarding_date,
         min(csoe.success_plan_created_date) as success_plan_created_date,
+        min(csoe.actual_start_date) as actual_start_date,
         min(csoe.success_plan_start_date) as success_plan_start_date,
         min(csoe.order_form_signed_date) as order_form_signed_date,
         min(csoe.order_form_start_date) as order_form_start_date,
@@ -237,15 +266,18 @@ csoe_transformed as (
         min(csoe.min_cor_contract_creation_date) as min_cor_contract_creation_date,
         min(csoe.min_cor_contract_creation_date_within_first_cycle) as min_cor_contract_creation_date_within_first_cycle,
         min(csoe.min_cor_contract_start_date) as min_cor_contract_start_date,
-        min(count_cor_contracts_created) as count_cor_contracts_created,
+        min(csoe.count_cor_contracts_created) as count_cor_contracts_created_within_first_cycle,
+        min(csoe.count_cor_contracts_created) as count_cor_contracts_created,
         min(csoe.min_eor_contract_creation_date) as min_eor_contract_creation_date,
         min(csoe.min_eor_contract_creation_date_within_first_cycle) as min_eor_contract_creation_date_within_first_cycle,
         min(csoe.min_eor_contract_start_date) as min_eor_contract_start_date,
-        min(count_eor_contracts_created) as count_eor_contracts_created,
+        min(csoe.count_eor_contracts_created) as count_eor_contracts_created_within_first_cycle,
+        min(csoe.count_eor_contracts_created) as count_eor_contracts_created,
         min(csoe.min_ic_contract_creation_date) as min_ic_contract_creation_date,
         min(csoe.min_ic_contract_creation_date_within_first_cycle) as min_ic_contract_creation_date_within_first_cycle,
         min(csoe.min_ic_contract_start_date) as min_ic_contract_start_date,
-        min(count_ic_contracts_created) as count_ic_contracts_created
+        min(csoe.count_ic_contracts_created) as count_ic_contracts_created_within_first_cycle,
+        min(csoe.count_ic_contracts_created) as count_ic_contracts_created
 
     from 
         cso_enriched as csoe
@@ -310,8 +342,8 @@ csoet_enhanced as (
                 then min_ic_contract_creation_date
             -- The reference field for PEO should be the OBM Assignment Date in Salesforce Onboarding Project - to be replaced whenever possible
             when success_plan_product = 'peo'
-                then success_plan_created_date
-        -- Pending reference field for USP
+                then actual_start_date
+            -- Pending reference field for USP
         end as client_ready_date,
         case
             when success_plan_product in ('cor', 'core', 'eor', 'ic', 'shield')
@@ -479,9 +511,22 @@ csoet_enhanced as (
             and order_form_signed_date is not null,
             false
         ) as is_onboarding_before_order_form,
+        count_cor_contracts_created_within_first_cycle,
         count_cor_contracts_created,
+        count_eor_contracts_created_within_first_cycle,
         count_eor_contracts_created,
-        count_ic_contracts_created
+        count_ic_contracts_created_within_first_cycle,
+        count_ic_contracts_created,
+        (
+            count_cor_contracts_created_within_first_cycle
+            + count_eor_contracts_created_within_first_cycle
+            + count_ic_contracts_created_within_first_cycle
+        ) as count_total_contracts_created_within_first_cycle,
+        (
+            count_cor_contracts_created
+            + count_eor_contracts_created
+            + count_ic_contracts_created
+        ) as count_total_contracts_created,
 
     from
         csoe_transformed
@@ -537,9 +582,14 @@ final as (
         is_onboarding_before_order_form,
 
         -- Numbers --
+        count_cor_contracts_created_within_first_cycle,
         count_cor_contracts_created,
+        count_eor_contracts_created_within_first_cycle,
         count_eor_contracts_created,
-        count_ic_contracts_created
+        count_ic_contracts_created_within_first_cycle,
+        count_ic_contracts_created,
+        count_total_contracts_created_within_first_cycle,
+        count_total_contracts_created
 
     from
         csoet_enhanced

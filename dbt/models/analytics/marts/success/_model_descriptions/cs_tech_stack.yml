@@ -59,6 +59,10 @@ models:
         description: |
           {{ doc("cs_tech_stack__last_applicant_tracking_provider_update") }}
 
+      - name: is_last_available_reporting_date
+        description: |
+          {{ doc("cs_tech_stack__is_last_available_reporting_date") }}
+
       - name: is_active_in_month
         description: |
           {{ doc("cs_tech_stack__is_active_in_month") }}

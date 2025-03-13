@@ -30,6 +30,14 @@ models:
         description: |
           {{ doc("fact_success_organization_monthly__csm_id") }}
 
+      - name: account_owner_id_current
+        description: |
+          {{ doc("fact_success_organization_monthly__account_owner_id_current") }}
+
+      - name: account_owner_id
+        description: |
+          {{ doc("fact_success_organization_monthly__account_owner_id") }}
+
       - name: reporting_month
         description: |
           {{ doc("fact_success_organization_monthly__reporting_month") }}
@@ -162,14 +170,6 @@ models:
         description: |
           {{ doc("fact_success_organization_monthly__csm_manager_name_current") }}
 
-      - name: saas_generating_primary_product_codes
-        description: |
-          {{ doc("fact_success_organization_monthly__saas_generating_primary_product_codes") }}
-
-      - name: csm_client_segment
-        description: |
-          {{ doc("fact_success_organization_monthly__csm_client_segment") }}
-
       - name: csm_name
         description: |
           {{ doc("fact_success_organization_monthly__csm_name") }}
@@ -177,6 +177,30 @@ models:
       - name: csm_manager_name
         description: |
           {{ doc("fact_success_organization_monthly__csm_manager_name") }}
+
+      - name: account_owner_name_current
+        description: |
+          {{ doc("fact_success_organization_monthly__account_owner_name_current") }}
+
+      - name: sales_role_account_owner_current
+        description: |
+          {{ doc("fact_success_organization_monthly__sales_role_account_owner_current") }}
+
+      - name: account_owner_name
+        description: |
+          {{ doc("fact_success_organization_monthly__account_owner_name") }}
+
+      - name: sales_role_account_owner
+        description: |
+          {{ doc("fact_success_organization_monthly__sales_role_account_owner") }}
+
+      - name: saas_generating_primary_product_codes
+        description: |
+          {{ doc("fact_success_organization_monthly__saas_generating_primary_product_codes") }}
+
+      - name: csm_client_segment
+        description: |
+          {{ doc("fact_success_organization_monthly__csm_client_segment") }}
       
       - name: revenue_usd
         description: |

@@ -48,6 +48,10 @@ Date of the last change to the DP tech stack fields.
 Date of the last change to the Applicant Tracking tech stack fields.
 {% enddocs %}
 
+{% docs cs_tech_stack__is_last_available_reporting_date %}
+Defines if the Reporting Date corresponds to the last available (to be used as a filter in Looker in order to see the latest data).
+{% enddocs %}
+
 {% docs cs_tech_stack__is_active_in_month %}
 Defines if organization is classified as Active by CS standpoint. Has already generated SaaS revenue and is not churned or churning in the month of the reporting date.
 {% enddocs %}
