@@ -1,0 +1,29 @@
+from deel_custom_packages.hooks.api_hook import BaseApiHook
+from deel_custom_packages.utils.aws_utils import Secrets
+
+
+class GainsightHook(BaseApiHook):
+    """
+    GainsightHook is a custom hook that interacts with the Gainsight API.
+    Attributes:
+        host (str): The base URL for the Gainsight API.
+        token (str): The API token for authenticating requests.
+        headers (dict): The headers used for the API requests, including the authorization token.
+    Methods:
+        __init__(*args, **kwargs): Initializes the GainsightHook with the specified arguments and keyword arguments.
+    """
+    host = "https://deel.eu.gainsightcloud.com/"
+
+    def __init__(self, *args, **kwargs):
+
+        super().__init__(
+            host=self.host,
+            headers={
+                "accept": "application/json",
+                "content-type": "application/json",
+                "accesskey": Secrets.get_secret("GAINSIGHT_API_KEY"),
+                "x-gs-host": "GAINSIGHT",
+            },
+            *args,
+            **kwargs
+        )

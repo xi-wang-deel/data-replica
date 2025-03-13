@@ -1,15 +1,10 @@
-import requests
 import logging
 
 from typing import Sequence, List, Tuple, Dict, Any, Set
 from airflow.models.baseoperator import BaseOperator
-
-from deel_custom_packages.utils.aws_utils import S3Interface, Secrets, prep_copy_file
+from deel_custom_packages.hooks.gainsight import GainsightHook
+from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file
 from deel_custom_packages.utils.airflow_utils import write_dict_csv
-
-
-BASE_URL = "https://deel.eu.gainsightcloud.com/v2{cockpit}/{endpoint}/deleted/list"
-ACTIVITY_URL = "https://deel.eu.gainsightcloud.com/v1/ant/es/activity/deleted?page={page}&size={size}"
 
 
 class GainsightApiOperator(BaseOperator):
@@ -38,13 +33,6 @@ class GainsightApiOperator(BaseOperator):
         self.page_size = page_size
         self.req_timeout = 60
 
-        self.headers = {
-            "accept": "application/json",
-            "content-type": "application/json",
-            "accesskey": "",
-            "x-gs-host": "GAINSIGHT",
-        }
-
         self.activity_payload = {
             "filter": {
                 "dateFilter": {
@@ -61,7 +49,7 @@ class GainsightApiOperator(BaseOperator):
         :param context: The Airflow context dictionary
         :return: The SQL query to load the data
         """
-
+        self.hook = GainsightHook(**context)
         table_name = f"t_gainsight_{self.endpoint_type}_api_data"
         data = (
             self._fetch_activity_timeline()
@@ -80,18 +68,18 @@ class GainsightApiOperator(BaseOperator):
             return None
 
     def _get_export(self):
-        response = requests.post(
-            BASE_URL.format(
-                endpoint=self.endpoint_type,
-                cockpit="" if self.endpoint_type == "successPlan" else "/cockpit",
-            ),
+        cockpit = "" if self.endpoint_type == "successPlan" else "/cockpit"
+        endpoint = f"/v2{cockpit}/{self.endpoint_type}/deleted/list"
+        response = self.hook.post(
+            endpoint=endpoint,
             json=self.payload,
-            headers=self.headers,
             timeout=self.req_timeout,
+            actual_data_keypath="data",
         )
+
         return response
 
-    def _get_activity_export(self, page: int) -> requests.Response:
+    def _get_activity_export(self, page: int):
         """Get a page of Gainsight activity export data.
 
         Args:
@@ -100,11 +88,14 @@ class GainsightApiOperator(BaseOperator):
         Returns:
             Requests response object
         """
-        response = requests.post(
-            ACTIVITY_URL.format(page=page, size=self.page_size),
+        endpoint = "/v1/ant/es/activity/deleted"
+        params = {"page": page, "size": self.page_size}
+        response = self.hook.post(
+            endpoint=endpoint,
             json=self.activity_payload,
-            headers=self.headers,
+            params=params,
             timeout=self.req_timeout,
+            actual_data_keypath="content",
         )
 
         return response
@@ -171,12 +162,11 @@ class GainsightApiOperator(BaseOperator):
                 "expression": "A",
             },
         }
-        self.headers["accesskey"] = Secrets.get_secret("GAINSIGHT_API_KEY")
         last_page = False
         result_json: List[Dict[str, Any]] = []
         column_list: Set[str] = set()
         while not last_page:
-            r = self._get_export().json()
+            r = self._get_export()
             last_page = False if "nextPageNum" in r else True
             self.payload["pageNumber"] = r.get("nextPageNum")
             if r.get("data"):
@@ -196,7 +186,6 @@ class GainsightApiOperator(BaseOperator):
         Returns:
             Dictionary with headers and rows.
         """
-        self.headers["accesskey"] = Secrets.get_secret("GAINSIGHT_API_KEY")
         self.activity_payload["filter"]["dateFilter"]["values"] = [
             self.date_from + "T00:00:00.000+00:00",
             self.date_to + "T00:00:00.000+00:00",
@@ -205,7 +194,7 @@ class GainsightApiOperator(BaseOperator):
         result_json: List[Dict[str, Any]] = []
         column_list: Set[str] = set()
         while not last_page:
-            r = self._get_activity_export(page=page).json()
+            r = self._get_activity_export(page=page)
             page += 1
             if r.get("data"):
                 data = r.get("data")
