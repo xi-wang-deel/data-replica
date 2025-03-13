@@ -29,6 +29,7 @@ with final as (
         memo,
         created_by_email,
         entity_id,
+        subsidiary_name,
 
         -- Numerics
         lc_amount,

@@ -19,6 +19,7 @@ with final as (
 
         -- Strings
         nsacc.account_number as account_number,
+        sub.subsidiary_name,
 
         -- Numerics
         tal.amount * -1 as usd_amount,
@@ -43,6 +44,8 @@ with final as (
             on
                 t.transaction_id = ptal.next_doc
                 and t.transaction_id = ptal.next_line_id
+        left join {{ ref('stg_netsuite_deel__subsidiary') }} as sub
+            on tl.subsidiary_id = sub.subsidiary_id
     where
         t.type = 'FxReval'
         and tal.transaction_line_id > 0

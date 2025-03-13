@@ -19,6 +19,7 @@ with final as (
         custcol_original_deposit_invoiceid,
         custcol_deal_inv_number,
         entity as entity_id,
+        subsidiary as subsidiary_id,
         -- Strings
         memo,
         -- Numerics

@@ -34,7 +34,6 @@ final as (
             when cu.external_id_type in ('contractor') then cu.external_id
             when et.external_id_type in ('internal_contractor') then split_part(et.external_id, ':', 2)
             when ve.external_id_type in ('vendor') then split_part(ve.external_id, ':', 2)
-            else null
         end as profile_id,
         iff(cu.external_id_type in ('organization'), cu.external_id, null) as organization_id,
         case
@@ -50,13 +49,13 @@ final as (
         c.symbol as currency,
         tl.memo,
         e.email as created_by_email,
+        sub.subsidiary_name,
 
         -- Numerics
         tl.net_amount * -1 as lc_amount,
         round((tl.net_amount * t.exchange_rate), 2) * -1 as usd_amount,
         1 / nullif(t.exchange_rate, 0) as fx_rate,
         t.exchange_rate as lc_fx_rate,
-
         t.external_id,
         t.link_to_inv,
         -- Booleans
@@ -81,6 +80,9 @@ final as (
             on t.created_by_employee_id = e.employee_id
         left join {{ ref('stg_netsuite_deel__accounting_period') }} as ap
             on t.posting_period_id = ap.posting_period_id
+        left join {{ ref('stg_netsuite_deel__subsidiary') }} as sub
+            on tl.subsidiary_id = sub.subsidiary_id
+
         /* join for the internal_org_id*/
         left join {{ ref('stg_netsuite_deel__employee') }} as et
             on tl.entity_id = et.employee_id

@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_netsuite_deel__subsidiary
+    config:
+      group: finance
+    description: |
+      This staging file is for preparing the raw.netsuite2.subsidiary source for downstream data modeling
+    columns:
+
+      - name: subsidiary_id
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: subsidiary_parent_id
+        description: |
+          {{ doc("stg_netsuite_deel__subsidiary__subsidiary_parent_id") }}
+
+      - name: subsidiary_country
+        description: |
+          {{ doc("stg_netsuite_deel__subsidiary__subsidiary_country") }}
+
+      - name: subsidiary_full_name
+        description: |
+          {{ doc("stg_netsuite_deel__subsidiary__subsidiary_full_name") }}
+
+      - name: subsidiary_legal_name
+        description: |
+          {{ doc("stg_netsuite_deel__subsidiary__subsidiary_legal_name") }}
+          
+      - name: subsidiary_name
+        description: |
+         {{ doc("stg_netsuite_deel__subsidiary__subsidiary_name") }}

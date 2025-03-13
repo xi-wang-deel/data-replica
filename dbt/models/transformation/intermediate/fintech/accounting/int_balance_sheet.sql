@@ -10,13 +10,15 @@
 }}
 
 with date_spine as ( /*date spine, all accounts for EOM*/
-    select
+    select distinct
         d.date,
         a.account_id,
         a.account_number,
         a.account_name
+
     from {{ ref('int_date') }} as d
         cross join {{ ref('stg_netsuite_deel__accounts') }} as a
+
     where
         d.date = last_day(d.date)
         and d.date >= '2020-01-01'

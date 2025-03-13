@@ -19,6 +19,7 @@ with data_union as ( /* union JE and FX revaluations */
         sum(usd_amount) as usd_amount,
 
         case when reversal_date is null then 'je_standard' else 'je_reversal' end as transaction_type,
+        subsidiary_name,
 
         transaction_date,
         reversal_date,
@@ -41,6 +42,7 @@ with data_union as ( /* union JE and FX revaluations */
         sum(usd_amount) as usd_amount,
 
         case when reversal_date is null then 'fx_reevaluation_standard' else 'fx_reevaluation_reversal' end as transaction_type,
+        subsidiary_name,
 
         transaction_date,
         reversal_date,
@@ -55,12 +57,14 @@ with data_union as ( /* union JE and FX revaluations */
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['transaction_id', 'journal_entry_id', 'transaction_type','account_number']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['transaction_id', 'journal_entry_id', 'subsidiary_name', 'transaction_type','account_number']) }}
+            as unique_key,
         transaction_id,
         journal_entry_id,
 
         -- Strings
         transaction_type,
+        subsidiary_name,
 
         -- Numerics
         account_number,

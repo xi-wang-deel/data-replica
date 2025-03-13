@@ -43,5 +43,6 @@ sources:
       - name: currency
       - name: employee
       - name: transactionaccountingline
+      - name: subsidiary
       - name: previoustransactionaccountinglinelink
       - name: vendor
