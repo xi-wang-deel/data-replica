@@ -45,3 +45,10 @@ sources:
     tables:
       - name: tables
       - name: columns
+
+  - name: landing_information_schema
+    database: LANDING
+    schema: INFORMATION_SCHEMA
+    tables:
+      - name: tables
+      - name: columns

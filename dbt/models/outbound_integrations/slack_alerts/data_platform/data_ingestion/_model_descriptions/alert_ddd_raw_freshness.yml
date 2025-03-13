@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: alert_ddd_raw_freshness
+    config:
+      group: data_platform
+    description: |
+      This model is responsible for summarizing ingestion metrics from DDD
+      and to use them in the data quality process to validate the dataset
+      freshness.
+    columns:
+      - name: table_name
+        description: |
+          {{ doc("alert_ddd_raw_freshness__table_name") }}
+        data_type: varchar
+        data_tests:
+          - not_null
+      
+      - name: last_recrod_merged_at
+        description: |
+          {{ doc("alert_ddd_raw_freshness__last_recrod_merged_at") }}
+        data_type: timestamp
+
+      - name: last_record_merged_minutes_ago
+        description: |
+          {{ doc("alert_ddd_raw_freshness__last_record_merged_minutes_ago") }}
+        data_type: integer
+
+      - name: avg_record_merge_interval
+        description: |
+          {{ doc("alert_ddd_raw_freshness__avg_record_merge_interval") }}
+        data_type: float
+
+      - name: median_record_merge_interval
+        description: |
+          {{ doc("alert_ddd_raw_freshness__median_record_merge_interval") }}
+        data_type: float
+
+      - name: pending_events
+        description: |
+          {{ doc("alert_ddd_raw_freshness__pending_events") }}
+        data_type: int
+
+      - name: oldest_event_timestamp
+        description: |
+          {{ doc("alert_ddd_raw_freshness__oldest_event_timestamp") }}
+        data_type: timestamp
+
+      - name: oldest_event_timestamp_minutes_age
+        description: |
+          {{ doc("alert_ddd_raw_freshness__oldest_event_timestamp_minutes_age") }}
+        data_type: int

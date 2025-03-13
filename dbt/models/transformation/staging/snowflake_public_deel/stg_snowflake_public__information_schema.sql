@@ -45,6 +45,19 @@ with final as (
         last_altered
     from {{ source('raw_information_schema', 'tables') }}
     where table_schema not in ('INFORMATION_SCHEMA')
+
+    union all
+
+    select
+        table_catalog as db,
+        table_schema,
+        table_name,
+        table_type,
+        is_transient,
+        created,
+        last_altered
+    from {{ source('landing_information_schema', 'tables') }}
+    where table_schema not in ('INFORMATION_SCHEMA')
 )
 
 select

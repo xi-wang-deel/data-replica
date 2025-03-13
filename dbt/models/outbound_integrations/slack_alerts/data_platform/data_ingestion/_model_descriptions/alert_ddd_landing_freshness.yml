@@ -1,0 +1,53 @@
+
+version: 2
+
+models:
+  - name: alert_ddd_landing_freshness
+    config:
+      group: data_platform
+    description: |
+      This model is responsible for summarizing ingestion metrics from DDD
+      and to use them in the data quality process to validate the dataset
+      freshness.
+    columns:
+      - name: table_name
+        description: |
+          {{ doc("alert_ddd_landing_freshness__table_name") }}
+        data_type: varchar
+        data_tests:
+          - not_null
+
+      - name: event_date
+        description: |
+          {{ doc("alert_ddd_landing_freshness__event_date") }}
+        data_type: timestamp
+
+      - name: event_time
+        description: |
+          {{ doc("alert_ddd_landing_freshness__event_time") }}
+        data_type: timestamp
+
+      - name: event_week_day
+        description: |
+          {{ doc("alert_ddd_landing_freshness__event_week_day") }}
+        data_type: varchar
+
+      - name: event_month_week
+        description: |
+          {{ doc("alert_ddd_landing_freshness__event_month_week") }}
+        data_type: integer
+
+      - name: total_hourly_events
+        description: |
+          {{ doc("alert_ddd_landing_freshness__total_hourly_events") }}
+        data_type: integer
+
+      - name: median_hourly_events
+        description: |
+          {{ doc("alert_ddd_landing_freshness__median_hourly_events") }}
+        data_type: float
+
+      - name: percentage_of_missing_records
+        description: |
+          {{ doc("alert_ddd_landing_freshness__percentage_of_missing_records") }}
+        data_type: float
