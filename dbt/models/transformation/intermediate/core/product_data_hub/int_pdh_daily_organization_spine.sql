@@ -49,6 +49,31 @@ active_contract_counts as (
     group by 1, 2
 ),
 
+contracts_additional_aggregates as (
+    select
+        cad.date as reporting_date,
+        coalesce(cad.organization_id::numeric::text, 'no_organization_attributed') as organization_id,
+
+        count(iff(
+            cad.primary_product_code = 'eor' and cad.is_hourly_compensation and cad.is_active_on_date,
+            cad.contract_id, null
+        ) = true) as eor_hourly_contracts_active,
+        count(iff(
+            cad.primary_product_code = 'eor' and cad.has_mobility_revenue and cad.is_active_on_date = true,
+            cad.contract_id, null
+        )) as eor_mobility_contracts_active,
+        count(iff(cad.contract_type_main = 'hris' and cad.is_active_on_date = true, cad.contract_id, null)) as hris_contracts_active,
+        count(iff(cad.contract_type_main = 'cmod' and cad.is_active_on_date = true, cad.contract_id, null)) as cmod_contracts_active,
+        count(iff(cad.primary_product_code = 'ic' and cad.ic_is_eligible_for_advance_on_date = true, cad.worker_profile_id, null))
+            as contractors_eligible_for_deel_advance
+
+    from {{ ref('int_contract_activity_daily') }} as cad
+    where
+        cad.organization_id::string != 'no_organization_attributed'
+        and exists (select 1 from daily_organization_spine as dos where cad.date = dos.reporting_date)
+    group by 1, 2
+),
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['dos.reporting_date', 'dos.organization_id']) }} as unique_key,
@@ -63,10 +88,17 @@ final as (
         acc.hris_profiles_with_contract_active,
         acc.profiles_with_contract_active,
         acc.hris_profiles_with_ic_contracts_active,
-        acc.hris_profiles_with_eor_contracts_active
+        acc.hris_profiles_with_eor_contracts_active,
+        caa.eor_hourly_contracts_active,
+        caa.eor_mobility_contracts_active,
+        caa.hris_contracts_active,
+        caa.cmod_contracts_active,
+        caa.contractors_eligible_for_deel_advance
     from daily_organization_spine as dos
         left join active_contract_counts as acc
             on dos.reporting_date = acc.reporting_date and dos.organization_id = acc.organization_id
+        left join contracts_additional_aggregates as caa
+            on dos.reporting_date = caa.reporting_date and dos.organization_id = caa.organization_id
 
 )
 

@@ -6,7 +6,7 @@
     materialized = 'incremental',
     schema = 'core',
     unique_key = 'unique_key',
-    tags = ['core', 'product_data_hub'],
+    tags = ['core', 'product_data_hub', 'weekly_full_refresh'],
     incremental_strategy='delete+insert',
     on_schema_change = 'sync_all_columns',
     cluster_by = 'reporting_month',

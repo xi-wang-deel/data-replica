@@ -1,0 +1,41 @@
+# PDH features
+
+
+## How to add a new feature in PDH 
+1. Add the feature in the [Product Data Hub - Features List](https://docs.google.com/spreadsheets/d/177LiqbfdC5lH8pqvmA9hsj03Y5OscInTHJSq0WQ91dQ/edit?gid=16448764#gid=16448764) doc for documentation purposes.
+2. Validate feature definition and implementation with Maciej Szturo and Isin Pesch
+3. Upon validation, open a first PR to generate a UUID for this feature: follow [Adding a new feature step](https://github.com/letsdeel/data/tree/master/airflow/dags/sql/adhoc/pdh_features#adding-a-new-feature).
+4. Once this first PR is merged and deployed, open a second PR:
+   * Add a new line [in the seed file](https://github.com/letsdeel/data/blob/master/dbt/data/core/product_data_hub/product_features_attributes.csv) for the new feature 
+   * Use the `generate_pdh_files` CLI command to generate templates for the sql and yml files. See [this readme](https://github.com/letsdeel/data/blob/master/orchestration/generate_pdh_files/README.md) for more information 
+   * Edit the sql file created to implement the logic of the feature 
+   * Add the feature in the pdh_features variable in [int_pdh_daily model](https://github.com/letsdeel/data/blob/6ddd2cf8945c2208662045ee9ab62a61ecdf4f97/dbt/models/transformation/intermediate/core/product_data_hub/int_pdh_daily.sql) (if the feature should be part of PDH)
+5. Once this second PR is merged and deployed, run the airflow adhoc dag to reload 
+   * The feature’s model you just created 
+   * `int_pdh_daily` model <br>  
+   **Make sure to use the `–full-refresh` argument** (otherwise the feature’s past dates won’t be generated in int_pdh_daily)
+
+
+## Feature models guidelines
+* Model must be named: `int_pdh_feature_<feature_name>`.
+* Model must be incremental.
+* `product_data_hub` tag should be present.
+* Model must be clustered by `reporting_date`
+* The first CTE of the moel should be a spine using `int_pdh_daily_organization_spine` + incremental logic
+* Optional additional CTEs should be used to implement the specific logic of the feature.
+* There should be a `joined` CTE selecting from the spine and joining to optional CTEs. 
+This CTE should be at the organization_id | reporting_date grain.
+* After the `joined` CTE, 1 CTE per metric should then be declared. (e.g. `adoption_metric` CTE, `activation_metric` CTE...)
+* These metric CTEs should then be unioned together in the `final` CTE.
+* There should be an inner join to `int_product_features` on the feature_name column.
+* Unique key should be declared and composed of: `reporting_date`, `organization_id`, `feature_name`, `metric_category`
+* The model description yml file should be generated with the [generate_pdh_files.py](../../../../../../orchestration/generate_pdh_files/generate_pdh_files.py) CLI command.
+
+CI checks have been implemented to make sure these guidelines are followed. <br> 
+Please rely on the [generate_pdh_files.py](../../../../../../orchestration/generate_pdh_files/generate_pdh_files.py) CLI command to generate the model as you won't have issues with the CI 
+
+
+## int_pdh_daily model
+This model incrementally unions all selected features in a single model. <br>
+If you want a feature to be included in it, you need to add it in the list variable inside `int_pdh_daily`. <br>
+This model aims to replace the old `int_organization_product_features_usage_daily` model.
