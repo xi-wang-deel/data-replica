@@ -27,6 +27,7 @@ with final as (
         types.name as custom_letter_type_name,
         types.country as custom_letter_type_country,
         types.key as custom_letter_type_key,
+        null as template_document_name,
 
         -- Booleans
         false as is_downloaded,
@@ -64,10 +65,11 @@ with final as (
         null as custom_letter_type_name,
         null as custom_letter_type_country,
         null as custom_letter_type_key,
+        document_name as template_document_name,
 
         -- Booleans
         true as is_downloaded,
-        null as is_custom,
+        false as is_custom,
         null as include_qr_code,
 
         -- Timestamps
@@ -79,7 +81,6 @@ with final as (
 
     from
         {{ ref('stg_deel_eor_experience__downloaded_employee_documents') }}
-    where document_name ilike '%verification letter%'
 
 )
 

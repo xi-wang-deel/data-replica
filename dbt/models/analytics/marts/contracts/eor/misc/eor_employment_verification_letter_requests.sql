@@ -26,6 +26,7 @@ with final as (
         custom_letter_type_name,
         custom_letter_type_country,
         custom_letter_type_key,
+        template_document_name,
 
         -- Booleans
         is_custom,

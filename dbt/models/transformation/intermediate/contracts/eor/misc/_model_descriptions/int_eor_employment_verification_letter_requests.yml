@@ -83,3 +83,7 @@ models:
       - name: is_downloaded
         description: |
           {{ doc("int_eor_employment_verification_letter_requests__is_downloaded") }}
+
+      - name: template_document_name
+        description: |
+          {{ doc("stg_deel_eor_experience__downloaded_employee_documents__document_name") }}
