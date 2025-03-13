@@ -24,9 +24,9 @@ models:
         description: |
           {{ doc("int_contract_time_off_daily__contract_id") }}
 
-      - name: has_time_off_activity_last_90d
+      - name: has_time_off_activity_last_180d
         description: |
-          {{ doc("int_contract_time_off_daily_has_time_off_activity_last_90d") }}
+          {{ doc("int_contract_time_off_daily_has_time_off_activity_last_180d") }}
 
       - name: organization_id
         description: |

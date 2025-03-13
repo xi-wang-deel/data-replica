@@ -251,16 +251,16 @@ view: +fact_contracts_activity {
       group_label: "Time off measures"
       type: count_distinct
       sql: ${contract_id} ;;
-      description: "The number of gp contracts this month that have used time-off in the last 90 days"
-      filters: [contract_type_main: "gp", has_time_off_activity_last_90d: "yes"]
+      description: "The number of gp contracts this month that have used time-off in the last 180 days"
+      filters: [contract_type_main: "gp", has_time_off_activity_last_180d: "yes"]
     }
 
     measure: count_eor_contracts_using_time_off_monthly {
       group_label: "Time off measures"
       type: count_distinct
       sql: ${contract_id} ;;
-      description: "The number of eor contracts this month that have used time-off in the last 90 days"
-      filters: [contract_type_main: "eor", has_time_off_activity_last_90d: "yes"]
+      description: "The number of eor contracts this month that have used time-off in the last 180 days"
+      filters: [contract_type_main: "eor", has_time_off_activity_last_180d: "yes"]
     }
 
     measure: count_gp_contracts_active_monthly {

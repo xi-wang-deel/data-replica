@@ -500,11 +500,11 @@ Always shows the client LE entity that the contract is associated with for all c
     description: "Boolean indicating if the contract was created on a given date."
   }
 
-  dimension: has_time_off_activity_last_90d {
+  dimension: has_time_off_activity_last_180d {
     type: yesno
     group_label: "Contract Main Milestones"
-    sql: ${TABLE}.has_time_off_activity_last_90d ;;
-    description: "Boolean indicating whether there has been any time-off activity in the last 90 days for a given contract, using a rolling 90-day window"
+    sql: ${TABLE}.has_time_off_activity_last_180d ;;
+    description: "Boolean indicating whether there has been any time-off activity in the last 180 days for a given contract, using a rolling 180-day window"
   }
 
   dimension: is_new_contract {

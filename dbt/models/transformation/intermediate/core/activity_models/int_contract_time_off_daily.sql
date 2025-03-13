@@ -111,8 +111,8 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['reporting_date', 'contract_id']) }} as unique_key,
         *,
         sum(count_time_offs_received_on_date)
-            over (partition by contract_id order by reporting_date range between 90 preceding and current row) > 0
-            as has_time_off_activity_last_90d
+            over (partition by contract_id order by reporting_date range between 180 preceding and current row) > 0
+            as has_time_off_activity_last_180d
     from pre_final
 
 )

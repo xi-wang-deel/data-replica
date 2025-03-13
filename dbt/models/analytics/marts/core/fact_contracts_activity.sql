@@ -125,7 +125,7 @@ final as (
         contracts_activity.is_last_day_of_work,
         contracts_activity.is_last_day_of_login,
         contracts_activity.is_contract_ended_on_date,
-        contracts_activity.has_time_off_activity_last_90d,
+        contracts_activity.has_time_off_activity_last_180d,
 
         -- Contract IC specific info
         -- Fields related to the contract itself and specific to IC contracts

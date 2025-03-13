@@ -161,7 +161,7 @@ time_offs as (
     select
         reporting_date,
         contract_id,
-        has_time_off_activity_last_90d
+        has_time_off_activity_last_180d
     from {{ ref('int_contract_time_off_daily') }}
 ),
 
@@ -331,7 +331,7 @@ final as (
         contracts.worker_residential_country,
         contracts.worker_tax_residence_country,
         contracts.is_working_remotely,
-        time_offs.has_time_off_activity_last_90d,
+        time_offs.has_time_off_activity_last_180d,
 
         -- Client fields
         contracts.client_name,
