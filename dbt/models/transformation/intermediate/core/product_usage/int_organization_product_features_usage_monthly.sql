@@ -16,7 +16,7 @@
 
 with incremental_cte as (
     select *
-    from {{ ref('int_organization_product_features_usage_daily') }}
+    from {{ ref('int_pdh_unified') }}
     {% if is_incremental() %} --noqa
         where reporting_date >= (
             select max(dbt_run_completed_at) as last_run_completed_at
@@ -48,7 +48,7 @@ final as (
         date_trunc(month, reporting_date) = date_trunc(month, current_date),
         iff(reporting_date = (
             select max(reporting_date) as most_recent_reporting_date
-            from {{ ref('int_organization_product_features_usage_daily') }}
+            from {{ ref('int_pdh_unified') }}
         ),
         true, false),
         iff(reporting_date = last_day(reporting_date, month), true, false)

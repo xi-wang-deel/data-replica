@@ -1,7 +1,16 @@
 # PDH features
 
 
-## How to add a new feature in PDH 
+## How is `dim_product_features` model built?
+The model is built on top of two tables: 
+* `raw.data_team.manual_product_feature_ssot`: raw table that contains a UUID for every feature. **Every feature needs 
+to have a UUID in order to be in passed on to `dim_product_features`.** 
+* `transformation.seeds.product_features_attributes`: [seed file](https://github.com/letsdeel/data/blob/master/dbt/data/core/product_data_hub/product_features_attributes.csv) 
+that contains all the attributes information of the features. 
+**Every feature needs to be included in this seed file in order to be in passed on to `dim_product_features`.**
+<img width="975" alt="Image" src="https://github.com/user-attachments/assets/6048991a-c408-4f31-b90b-c140e4b2f3ec" />
+  
+## How to add a new feature in PDH?
 1. Add the feature in the [Product Data Hub - Features List](https://docs.google.com/spreadsheets/d/177LiqbfdC5lH8pqvmA9hsj03Y5OscInTHJSq0WQ91dQ/edit?gid=16448764#gid=16448764) doc for documentation purposes.
 2. Validate feature definition and implementation with Maciej Szturo and Isin Pesch
 3. Upon validation, open a first PR to generate a UUID for this feature: follow [Adding a new feature step](https://github.com/letsdeel/data/tree/master/airflow/dags/sql/adhoc/pdh_features#adding-a-new-feature).
@@ -10,12 +19,22 @@
    * Use the `generate_pdh_files` CLI command to generate templates for the sql and yml files. See [this readme](https://github.com/letsdeel/data/blob/master/orchestration/generate_pdh_files/README.md) for more information 
    * Edit the sql file created to implement the logic of the feature 
    * Add the feature in the pdh_features variable in [int_pdh_daily model](https://github.com/letsdeel/data/blob/6ddd2cf8945c2208662045ee9ab62a61ecdf4f97/dbt/models/transformation/intermediate/core/product_data_hub/int_pdh_daily.sql) (if the feature should be part of PDH)
-5. Once this second PR is merged and deployed, run the airflow adhoc dag to reload 
+5. Once this second PR is merged and deployed, run the airflow adhoc dag to reload:
    * The feature’s model you just created 
    * `int_pdh_daily` model <br>  
    **Make sure to use the `–full-refresh` argument** (otherwise the feature’s past dates won’t be generated in int_pdh_daily)
 
 
+## How to rename an existing feature?
+1. Update the feature name in [Product Data Hub - Features List](https://docs.google.com/spreadsheets/d/177LiqbfdC5lH8pqvmA9hsj03Y5OscInTHJSq0WQ91dQ/edit?gid=16448764#gid=16448764) and validate change with Maciej Szturo and Isin Pesch.
+2. Open a PR a first PR to update the feature name in `raw.data_team.manual_product_feature_ssot`: see [Renaming an existing feature](https://github.com/letsdeel/data/tree/master/airflow/dags/sql/adhoc/pdh_features#renaming-an-existing-feature)
+3. Once first PR is merged and deployed, open a second PR to update the feature name [in the seed file](https://github.com/letsdeel/data/blob/master/dbt/data/core/product_data_hub/product_features_attributes.csv) and in every dbt model/lookml file where the feature is used.
+5. Once this second PR is merged and deployed, run the airflow adhoc dag to reload: 
+   * The models you edited
+   * `int_pdh_daily` model  
+   **Make sure to use the `–full-refresh` argument**
+
+     
 ## Feature models guidelines
 * Model must be named: `int_pdh_feature_<feature_name>`.
 * Model must be incremental.

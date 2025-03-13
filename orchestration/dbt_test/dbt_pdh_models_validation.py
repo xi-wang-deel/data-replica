@@ -146,15 +146,16 @@ def check_list_pdh_models(pdh_models):
     message = ""
 
     for file in pdh_models:
-        if file.endswith('.sql') and 'dbt/models/transformation/intermediate/core/product_data_hub/features/' in file:
-            if '/' in file.split('dbt/models/transformation/intermediate/core/product_data_hub/features/')[1]:
+        file_path_check = 'dbt/models/transformation/intermediate/core/product_data_hub/features/'
+        if file.endswith('.sql') and file_path_check in file:
+            if '/' in file.split(file_path_check)[1]:
                 errors = check_pdh_sql_files(file_path=file)
                 if errors:
                     for error in errors:
                         model_issues[error].append(file)
 
-        if (file.endswith('.yml') and 'models/transformation/intermediate/core/product_data_hub/features/' in file):
-            if '/' in file.split('dbt/models/transformation/intermediate/core/product_data_hub/features/')[1]:
+        if (file.endswith('.yml') and file_path_check in file):
+            if not file.split(file_path_check)[1].startswith('_model_descriptions/'):
                 errors = check_pdh_yml_files(file_path=file)
                 if errors:
                     for error in errors:

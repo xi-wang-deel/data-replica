@@ -9,14 +9,15 @@
 with final as (
     select
         product_item_name,
-        data_team_ownership,
+        category,
         type,
+        data_team_ownership,
+        is_migrated,
         is_recommendable,
         is_golden_deel_feature,
         is_revenue_generating,
-        adoption_threshold_definition,
         recommendation_ownership,
-        category
+        adoption_threshold_definition
     from {{ ref('product_features_attributes') }}
 )
 

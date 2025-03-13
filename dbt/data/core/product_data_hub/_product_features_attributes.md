@@ -35,3 +35,9 @@ Owner team of the feature
 {% docs product_features_attributes__category %}
 Category of the feature 
 {% enddocs %}
+
+{% docs product_features_attributes__is_migrated %}
+Is the feature migrated to the new framework? 
+Old framework: feature is defined in int_organization_product_features_usage_daily
+New framework: feature is defined [in the features folder](https://github.com/letsdeel/data/blob/8c1da1fbbd7511180f1e0be4a9220178ebf70579/dbt/models/transformation/intermediate/core/product_data_hub/features)
+{% enddocs %}

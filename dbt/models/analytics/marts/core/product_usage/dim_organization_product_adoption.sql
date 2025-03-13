@@ -13,7 +13,7 @@ with adoption_data_per_feature as (
     select
         feature_name,
         min(reporting_date) as feature_created_date
-    from {{ ref('int_organization_product_features_usage_daily') }}
+    from {{ ref('int_pdh_unified') }}
     where
         output_metric > 0
         or is_adopted = true
@@ -27,7 +27,7 @@ adoption_data_per_org as (
         feature_name,
         is_adopted,
         min(reporting_date) as first_adopted_date
-    from {{ ref('int_organization_product_features_usage_daily') }}
+    from {{ ref('int_pdh_unified') }}
     where is_adopted = true
     group by all
 ),

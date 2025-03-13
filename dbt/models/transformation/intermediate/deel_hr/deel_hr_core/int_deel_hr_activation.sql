@@ -61,7 +61,7 @@ product_data_hub_features as (
         max(case when feature_name = 'temp_deel_hr_custom_fields_usage' then output_metric end) as count_custom_fields_used,
         max(case when feature_name = 'deel_hr_setup' then is_adopted end) as deel_hr_setup
     from
-        {{ ref('int_organization_product_features_usage_daily') }}
+        {{ ref('int_pdh_unified') }}
     where
         feature_name in (
             'deel_hr_time_off',

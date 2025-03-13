@@ -27,7 +27,7 @@ adoption_and_recommendation as (
         min(fud.reporting_date) as adoption_date, -- date when the recommendation cycle matches with the first adoption date.
         iff(adoption_date is not null, true, false) as was_successfull
     from recommendation_cycles as rc
-        left join {{ ref('int_organization_product_features_usage_daily') }} as fud
+        left join {{ ref('int_pdh_unified') }} as fud
             on
                 rc.organization_id = fud.organization_id
                 and rc.product = fud.feature_name

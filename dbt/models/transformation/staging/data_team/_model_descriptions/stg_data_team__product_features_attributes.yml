@@ -57,3 +57,8 @@ models:
         data_type: string
         description: |
           {{ doc("product_features_attributes__category") }}
+
+      - name: is_migrated
+        data_type: boolean
+        description: |
+          {{ doc("product_features_attributes__is_migrated") }}

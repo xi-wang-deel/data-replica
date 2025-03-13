@@ -4,7 +4,7 @@
     materialized = 'incremental',
     schema = 'core',
     unique_key = 'unique_key',
-    tags = ['core', 'product_data_hub_new', 'weekly_full_refresh'],
+    tags = ['core', 'product_data_hub', 'weekly_full_refresh'],
     incremental_strategy='delete+insert',
     on_schema_change = 'fail',
     transient = false,

@@ -28,6 +28,12 @@ seeds:
           - accepted_values:
               values: ["product", "feature", "integration"]
 
+      - name: is_migrated
+        description: |
+          {{ doc("product_features_attributes__is_migrated") }}
+        data_tests:
+          - not_null
+
       - name: is_recommendable
         description: |
           {{ doc("product_features_attributes__is_recommendable") }}

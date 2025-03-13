@@ -4,7 +4,7 @@
     materialized = 'incremental',
     schema = 'core',
     unique_key = 'unique_key',
-    tags = ['core', 'product_data_hub_new'],
+    tags = ['core', 'product_data_hub'],
     incremental_strategy='delete+insert',
     on_schema_change = 'fail',
     transient = false,
@@ -19,10 +19,31 @@ with spine as (
     {% endif %} --noqa
 ),
 
+adjusted_contracts_daily as (
+    select
+        ar.created_at::date as created_date,
+        c.contract_id,
+        ar.organization_id
+    from {{ ref('int_adjustments') }} as ar
+        left join {{ ref('int_contracts') }} as c on ar.contract_oid = c.contract_oid
+    where
+        ar.contract_type = 'global_payroll'
+    group by 1, 2, 3
+),
+
 joined as (
-    select *
+    select
+        spine.reporting_date,
+        spine.organization_id,
+        spine.gp_contracts_active,
+        count(distinct acd.contract_id) as gp_contracts_w_expenses_90r
     from spine
-    where false -- to be removed when implementing the feature
+        left join adjusted_contracts_daily as acd
+            on
+                spine.organization_id = acd.organization_id
+                and acd.created_date between spine.reporting_date - interval '89 days' and spine.reporting_date
+    where spine.gp_contracts_active > 0
+    group by 1, 2, 3
 ),
 
 adoption_metric as (
@@ -32,10 +53,11 @@ adoption_metric as (
         pf.category as feature_category,
         pf.feature_name,
         'adoption' as metric_category,
-        '' as metric_name,
-        null::numeric(38, 6) as metric_value,
+        'pct_active_gp_contracts_w_expenses' as metric_name,
+        round(joined.gp_contracts_w_expenses_90r / nullif(joined.gp_contracts_active, 0), 2)::numeric(38, 6) as metric_value,
         case
-            when metric_value = 1 then 'adopted'
+            when metric_value != 0 and metric_value < .30 then 'early_adoption'
+            when metric_value >= .30 then 'adopted'
             else 'no_adoption'
         end as feature_metric_status,
         coalesce(feature_metric_status = 'adopted', false) as is_observed

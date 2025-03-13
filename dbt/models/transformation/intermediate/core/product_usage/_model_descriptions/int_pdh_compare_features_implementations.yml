@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: int_pdh_compare_features_implementations
+    config:
+      group: data_platform
+    description: |
+      This model is temporary and is to be removed once all features have been migrated to the product_data_hub folder.
+      The model compares the implementation of features with the old and new implementations.
+      It is used to keep track of the progress of migrating features to the new implementation.
+      See https://docs.google.com/document/d/1XmLVgetVckGBgXSKgdFHBQCQyVFa4RS-Bi8m_kk5_FE/edit?tab=t.te3ttjxno6h9
+
+    columns:
+      - name: feature_name
+        data_tests:
+          - unique
+          - not_null
+
+      - name: category
+      - name: data_team_ownership
+
+      - name: is_migrated
+        description: |
+          {{ doc("int_pdh_compare_features_implementations__is_migrated") }}
+
+      - name: is_migratable
+        description: |
+          {{ doc("int_pdh_compare_features_implementations__is_migratable") }}
+
+      - name: avg_pct_cnt_orgs_diff
+        description: |
+          {{ doc("int_pdh_compare_features_implementations__avg_pct_cnt_orgs_diff") }}
+
+      - name: avg_pp_adoption_diff
+        description: |
+          {{ doc("int_pdh_compare_features_implementations__avg_pp_adoption_diff") }}
+      

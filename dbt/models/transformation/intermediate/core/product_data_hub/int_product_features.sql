@@ -10,13 +10,14 @@
 select
     ssot.feature_uuid,
     att.product_item_name as feature_name,
-    att.data_team_ownership,
+    att.category,
     att.type,
+    att.data_team_ownership,
+    att.is_migrated,
     att.is_recommendable,
     att.is_golden_deel_feature,
     att.is_revenue_generating,
-    att.adoption_threshold_definition,
     att.recommendation_ownership,
-    att.category
+    att.adoption_threshold_definition
 from {{ ref('stg_data_team__product_features') }} as ssot
     inner join {{ ref('stg_data_team__product_features_attributes') }} as att on ssot.feature_name = att.product_item_name
