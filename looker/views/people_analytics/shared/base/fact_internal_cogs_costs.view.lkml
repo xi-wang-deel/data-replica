@@ -1,7 +1,8 @@
 view: fact_internal_cogs_costs {
   sql_table_name: 
-   -- if dev -- dev_people_analytics.shared.fact_internal_cogs_costs
-   -- if prod -- people_analytics.shared.fact_internal_cogs_costs
+   -- if dev -- dev_people_analytics.dbt_shared.fact_internal_cogs_costs
+   -- if prod -- people_analytics.dbt_shared.fact_internal_cogs_costs
+
    ;;
 
 ##################
