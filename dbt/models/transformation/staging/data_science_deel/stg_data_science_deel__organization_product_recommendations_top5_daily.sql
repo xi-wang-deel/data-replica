@@ -17,7 +17,7 @@ with final as (
 
         -- Numerics
         rank,
-        row_number() over (partition by date(saved_at) order by saved_at asc) as rn, -- fix for duplicate recomendation records in the same date
+        row_number() over (partition by date(saved_at), organization_id, product order by rank asc) as rn, -- fix for duplicate recomendation records in the same date
 
         -- Dates
         saved_at::date as saved_date
