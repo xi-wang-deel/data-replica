@@ -177,6 +177,12 @@ view: cs_engagement {
     description: "Number of SaaS revenue generating primary products increased when compared with 12 months before OR the first SaaS month if it has happened in less than 12 months."
   }
 
+  dimension: is_last_available_reporting_date {
+    type: yesno
+    sql: ${TABLE}.is_last_available_reporting_date ;;
+    description: "Boolean that defines if the Reporting Date corresponds to the last available (to be used as a filter in Looker in order to see the latest data)."
+  }
+
   dimension: is_week_last_day_or_now {
     type: yesno
     hidden: yes

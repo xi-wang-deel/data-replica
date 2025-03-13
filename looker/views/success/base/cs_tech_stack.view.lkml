@@ -145,6 +145,13 @@ view: cs_tech_stack {
     description: "Date of the last change to the Applicant Tracking tech stack field."
   }
 
+  dimension: is_last_available_reporting_date {
+    group_label: "Report Flags"
+    type: yesno
+    sql: ${TABLE}.is_last_available_reporting_date ;;
+    description: "Defines if the Reporting Date corresponds to the last available (to be used as a filter in Looker in order to see the latest data)."
+  }
+
   dimension: is_active_in_month {
     group_label: "Organization Flags"
     type: yesno

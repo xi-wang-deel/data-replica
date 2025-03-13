@@ -452,25 +452,66 @@ view: rpt_cs_onboarding_readiness {
     ;;
   }
 
+  dimension: count_cor_contracts_created_within_first_cycle {
+    group_label: "Metrics"
+    type: string
+    sql: ${TABLE}.count_cor_contracts_created_within_first_cycle ;;
+    description: "Count of shielded IC contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
+    hidden: yes
+  }
+
   dimension: count_cor_contracts_created {
     group_label: "Metrics"
     type: string
     sql: ${TABLE}.count_cor_contracts_created ;;
-    description: "Count of shielded IC contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
+    description: "Count of shielded IC contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
+    hidden: yes
+  }
+
+  dimension: count_eor_contracts_created_within_first_cycle {
+    group_label: "Metrics"
+    type: string
+    sql: ${TABLE}.count_eor_contracts_created_within_first_cycle ;;
+    description: "Count of EOR contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
+    hidden: yes
   }
 
   dimension: count_eor_contracts_created {
     group_label: "Metrics"
     type: string
     sql: ${TABLE}.count_eor_contracts_created ;;
-    description: "Count of EOR contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
+    description: "Count of EOR contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
+    hidden: yes
+  }
+
+  dimension: count_ic_contracts_created_within_first_cycle {
+    group_label: "Metrics"
+    type: string
+    sql: ${TABLE}.count_ic_contracts_created_within_first_cycle ;;
+    description: "Count of non-shielded IC contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
+    hidden: yes
   }
 
   dimension: count_ic_contracts_created {
     group_label: "Metrics"
     type: string
     sql: ${TABLE}.count_ic_contracts_created ;;
-    description: "Count of non-shielded IC contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
+    description: "Count of non-shielded IC contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
+    hidden: yes
+  }
+
+  dimension: count_total_contracts_created_within_first_cycle {
+    group_label: "Metrics"
+    type: string
+    sql: ${TABLE}.count_total_contracts_created_within_first_cycle ;;
+    description: "Count of total EOR and IC (shielded and not-shielded) contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
+  }
+
+  dimension: count_total_contracts_created {
+    group_label: "Metrics"
+    type: string
+    sql: ${TABLE}.count_total_contracts_created ;;
+    description: "Count of EOR and IC (shielded and not-shielded) contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
   }
 #}
 

@@ -56,6 +56,20 @@ view: fact_success_organization_monthly {
     description: "Salesforce user ID of the CSM assigned to the organization on the reporting month."
   }
 
+  dimension: account_owner_id_current {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.account_owner_id_current ;;
+    description: "Salesforce user ID of the Account Onwer assigned to the organization on the current date."
+  }
+
+  dimension: account_owner_id {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.account_owner_id ;;
+    description: "Salesforce user ID of the Account Onwer assigned to the organization on the reporting month."
+  }
+
   dimension_group: reporting {
     type: time
     timeframes: [
@@ -346,6 +360,34 @@ view: fact_success_organization_monthly {
     type: string
     sql: ${TABLE}.csm_manager_name ;;
     description: "Name of the manager of the CSM assigned to the organization at the reporting date."
+  }
+
+  dimension: account_owner_name_current {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.account_owner_name_current ;;
+    description: "Name of the Account Owner assigned to the organization at the current date."
+  }
+
+  dimension: sales_role_account_owner_current {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.sales_role_account_owner_current ;;
+    description: "Sales role of the Account Owner assigned to the organization at the current date."
+  }
+
+  dimension: account_owner_name {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.account_owner_name ;;
+    description: "Name of the Account Owner assigned to the organization at the reporting date."
+  }
+
+  dimension: sales_role_account_owner {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.sales_role_account_owner ;;
+    description: "Sales role of the Account Owner assigned to the organization at the reporting date."
   }
 
   dimension: revenue_usd {
