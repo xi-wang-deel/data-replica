@@ -8,32 +8,25 @@
 ) }}
 
 with
-arr as (select * from {{ ref('int_sales_crediting_arr') }}),
+arr as (select * from {{ ref('stg_deel_public__my_sales_arrs') }}),
 
-bookings as (select * from {{ ref('rpt_sales_crediting_bookings') }}),
+bookings as (select * from {{ ref('stg_deel_public__my_sales_bookings') }}),
 
-fact_invoices as (
-    {{ dbt_utils.union_relations([
-        ref('int_child_invoices'),
-        ref('int_credit_notes'),
-        ref('int_payment_statements'),
-        ref('int_refund_statements'),
-    ]) }}
-),
+fact_invoices as (select * from {{ ref('int_child_invoices') }}),
 
 fact_organization_monthly as (select * from {{ ref('fact_organization_monthly') }}),
 
 unified_credits as ( -- unified ARR and Bookings credits
     select
         'arr' as source,
-        uid as original_record_uid,
+        credit_id as original_record_uid,
         crediting_month,
-        account_id,
+        null as account_id, -- new tables don't have account id. TODO: Remove when build new infra
         organization_id,
         company_name,
         null as opportunity_id,
         contract_id::string as contract_ids,
-        crediting_date,
+        credit_at::date as crediting_date,
         contract_category,
         case
             when contract_category in ('contractor', 'eor', 'shield', 'gp')
@@ -46,38 +39,36 @@ unified_credits as ( -- unified ARR and Bookings credits
             else false
         end as is_product_sor,
         crediting_owner_id,
-        crediting_owner_name,
-        crediting_owner_email
+        credited_owner_name as crediting_owner_name,
+        credited_owner_email as crediting_owner_email
     from arr
     where
-        is_credited
-        and crediting_value_rule != 'hris' -- HRIS credit recors don't qualify for new logo credits
+        crediting_value_rule != 'hris' -- HRIS credit recors don't qualify for new logo credits
 
     union all
 
     select
         'bookings' as source,
-        uid as original_record_id,
-        to_date(concat(crediting_month, '-01')) as crediting_month,
-        account_id,
+        credit_id as original_record_id,
+        crediting_month,
+        null as account_id, -- new tables don't have account id. TODO: Remove when build new infra
         organization_id,
         company_name,
         opportunity_id,
         prepaid_contract_ids as contract_ids,
-        credit_date as crediting_date,
+        crediting_date::date as crediting_date,
         'prepaid_billing' as contract_category,
         lower(product_category_comp) as product,
         coalesce(
             is_product_sor,
             product_category_comp in ('ENGAGE', 'GP', 'PEO', 'US_PAYROLL')
         ) as is_product_sor,
-        credited_owner_id as crediting_owner_id,
+        crediting_owner_id,
         credited_owner_name as crediting_owner_name,
         credited_owner_email as crediting_owner_email
     from bookings
     where
-        is_credited
-        and crediting_owner_type = 'CORE'
+        crediting_owner_type = 'CORE'
 ),
 
 org_payment as ( -- Checks historical payments per org. Used to deifne if it's a returning org
@@ -123,7 +114,7 @@ credits as ( -- New Logo credits: First credit record for each new or returning 
         pr.*,
         op.last_payment,
         datediff('month', op.last_payment, pr.crediting_date) as months_since_last_payment,
-        lag(pr.crediting_date) over (partition by pr.organization_id order by pr.crediting_date) as last_crediting_date,
+        lag(pr.crediting_date) over (partition by pr.organization_id order by pr.crediting_date)::date as last_crediting_date,
         datediff('month', last_crediting_date, pr.crediting_date) as month_since_last_credit
     from priority_records as pr
         left join monthly_org_payment as op
