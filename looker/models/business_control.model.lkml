@@ -13,7 +13,7 @@ include: "/looker/views/core/*/*dim_profile.view.lkml"
 include: "/looker/views/core/*/*dim_user.view.lkml"
 
 include: "/looker/views/core/*/*dim_organization.view.lkml"
-include: "/looker/views/core/*/*fact_invoices.view.lkml"
+include: "/looker/views/core/invoices/*/*fact_invoices.view.lkml"
 
 include: "/looker/views/revenue/*/*dim_revenue_stream.view.lkml"
 

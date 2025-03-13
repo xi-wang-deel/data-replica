@@ -1,4 +1,4 @@
-include: "../base/dim_child_invoices.view.lkml"
+include: "/looker/views/core/invoices/base/dim_child_invoices.view.lkml"
 
 view: +dim_child_invoices {
 

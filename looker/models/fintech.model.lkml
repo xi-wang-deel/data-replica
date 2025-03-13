@@ -8,15 +8,15 @@ include: "/looker/views/fintech/finance/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
-include: "/looker/views/core/*/*fact_pricing_applied.view.lkml"
+include: "/looker/views/core/invoices/*/*fact_pricing_applied.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_profile.view.lkml"
 include: "/looker/views/core/*/*dim_team.view.lkml"
 include: "/looker/views/core/*/*dim_user.view.lkml"
-include: "/looker/views/core/*/*fact_invoices.view.lkml"
+include: "/looker/views/core/invoices/*/*fact_invoices.view.lkml"
 include: "/looker/views/core/*/*fact_work_statements.view.lkml"
 include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
-include: "/looker/views/core/*/*dim_child_invoices.view.lkml"
+include: "/looker/views/core/invoices/*/*dim_child_invoices.view.lkml"
 include: "/looker/views/core/*/*dim_contracts.view.lkml"
 include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*customer_success_manager.view.lkml"

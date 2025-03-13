@@ -11,7 +11,7 @@ include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
 include: "/looker/views/core/*/*dim_profile.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_team.view.lkml"
-include: "/looker/views/core/*/*fact_invoices.view.lkml"
+include: "/looker/views/core/invoices/*/*fact_invoices.view.lkml"
 include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
 include: "/looker/views/fintech/payments/*/*fact_transactions.view.lkml"

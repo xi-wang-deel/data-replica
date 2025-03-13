@@ -5,7 +5,7 @@ connection: "snowflake_analytics"
 # Specific includes, order alphabetically
 
 include: "/looker/views/core/*/*dim_contracts.view.lkml"
-include: "/looker/views/core/*/*fact_invoices.view.lkml"
+include: "/looker/views/core/invoices/*/*fact_invoices.view.lkml"
 include: "/looker/views/core/*/*dim_profile.view.lkml"
 include: "/looker/views/core/*/*dim_team.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
