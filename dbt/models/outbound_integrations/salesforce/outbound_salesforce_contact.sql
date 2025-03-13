@@ -21,13 +21,15 @@ with contacts as (
 ),
 
 final as (
-    select distinct
+    select
         contact_id,
         to_varchar(account_user_last_marketing_qualified_at, 'yyyy-MM-ddTHH:mm:ss.000000Z') as last_marketing_qualified_at,
         account_user_last_marketing_qualified_reason as last_marketing_qualified_reason,
         right(account_user_event_history, 2000) as last_marketing_qualified_reason_details,
         current_timestamp as updated_at
     from contacts
+    -- If a contact is connected to multiple leads with different MQL reason, only export the last reason
+    qualify row_number() over (partition by contact_id order by account_user_last_marketing_qualified_at desc) = 1
 )
 
 select * from final
