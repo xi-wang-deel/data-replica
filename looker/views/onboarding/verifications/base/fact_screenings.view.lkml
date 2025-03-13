@@ -136,10 +136,16 @@ view: fact_screenings {
     sql: ${TABLE}."CONFIDENCE_SCORE_DIMENSION" ;;
   }
 
-  dimension: days_to_screen {
+  dimension: days_to_create {
     type: number
     value_format: "0"
     sql: datediff('days', ${dim_profile.created_date}, ${created_date}) ;;
+  }
+
+  dimension: days_to_screen {
+    type: number
+    value_format: "0"
+    sql: datediff('days', ${created_date}, ${screening_date}) ;;
   }
 
   measure: confidence_score_count {

@@ -84,21 +84,21 @@ view: +dim_organization_document_status {
 
   measure: percentage_approved_submissions {
     value_format_name:  percent_0
-    sql: ${number_approved_submissions} / ${number_submissions} ;;
+    sql: div0(${number_approved_submissions}, ${number_submissions}) ;;
     drill_fields: [detail*]
     description: "Measure for the Percentage of submissions that were approved"
   }
 
   measure: percentage_rejected_submissions {
     value_format_name:  percent_0
-    sql: ${number_rejected_submissions} / ${number_submissions} ;;
+    sql: div0(${number_rejected_submissions}, ${number_submissions}) ;;
     drill_fields: [detail*]
     description: "Measure for the Percentage of submissions that were rejected"
   }
 
   measure: percentage_submissions_on_time {
     value_format_name:  percent_0
-    sql: ${number_submissions_on_time} / ${number_submissions} ;;
+    sql: div0(${number_submissions_on_time}, ${number_submissions}) ;;
     drill_fields: [detail*]
     description: "Measure for the Percentage of submissions that were submitted on time"
   }
