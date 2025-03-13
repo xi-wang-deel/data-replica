@@ -24,7 +24,7 @@ with final as (
 
         -- Strings
         status,
-        provider,
+        data['debtorDetails']['provider']::string as provider,
         manual_provider,
         currency,
         fees:currency::text as to_currency,
