@@ -30,4 +30,10 @@ final as (
     from leads
 )
 
-select * from final
+select
+    lead_id,
+    last_marketing_qualified_at,
+    last_marketing_qualified_reason,
+    replace(last_marketing_qualified_reason_details, '"', '\'') as last_marketing_qualified_reason_details,
+    updated_at
+from final

@@ -32,4 +32,10 @@ final as (
     qualify row_number() over (partition by contact_id order by account_user_last_marketing_qualified_at desc) = 1
 )
 
-select * from final
+select
+    contact_id,
+    last_marketing_qualified_at,
+    last_marketing_qualified_reason,
+    replace(last_marketing_qualified_reason_details, '"', '\'') as last_marketing_qualified_reason_details,
+    updated_at
+from final
