@@ -49,6 +49,7 @@ with final as (
         is_close_to_breach_sla,
         is_reopened,
         is_jira_form_mirrored,
+        is_task_config_archived,
 
         -- Dates
 
@@ -66,7 +67,7 @@ with final as (
 
         -- Semi-structured data
     from {{ ref('int_ops_workbench_tasks') }}
-    where is_deprecated_task = false  -- to-do: handle in the upstream
+
 )
 
 select *

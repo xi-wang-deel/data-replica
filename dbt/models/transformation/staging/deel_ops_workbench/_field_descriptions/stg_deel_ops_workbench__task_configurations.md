@@ -71,3 +71,7 @@ The external ID of a Jira Service Desk form migrated to Workbench.
 {% docs stg_deel_ops_workbench__task_configurations__is_jira_form_mirrored %}
 Indicates whether the task configuration is mirroring a Jira Service Desk form.
 {% enddocs %}
+
+{% docs stg_deel_ops_workbench__task_configurations__is_task_config_archived %}
+Indicates whether the task configuration is archived.
+{% enddocs %}

@@ -144,7 +144,7 @@ final as (
         coalesce(tasks.completed_at, current_timestamp) between tasks.due_at - interval '2 days' and tasks.due_at as is_close_to_breach_sla,
         tasks.is_task_completed,
         reopened.task_id is not null as is_reopened,
-        task_configs.task_configuration_id is null as is_deprecated_task,
+        task_configs.is_task_config_archived,
         task_configs.is_jira_form_mirrored,
 
         -- Numerics

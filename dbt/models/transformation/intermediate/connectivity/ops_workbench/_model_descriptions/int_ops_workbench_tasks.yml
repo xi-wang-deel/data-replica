@@ -104,9 +104,9 @@ models:
         description: |
           {{ doc("int_ops_workbench_tasks__is_reopened") }}
 
-      - name: is_deprecated_task
+      - name: is_task_config_archived
         description: |
-          {{ doc("int_ops_workbench_tasks__is_deprecated_task") }}
+          {{ doc("stg_deel_ops_workbench__task_configurations__is_task_config_archived") }}
 
       - name: is_jira_form_mirrored
         description: |

@@ -31,6 +31,7 @@ with final as (
         is_manually_created,
         is_sla_excluding_weekends,
         jira_request_type_id is not null as is_jira_form_mirrored,
+        coalesce(is_archived, false) as is_task_config_archived,
 
         -- Dates
         -- Timestamps
@@ -43,9 +44,7 @@ with final as (
         sla_pause_statuses
 
     from {{ source('deel_ops_workbench', 'task_configurations') }}
-    where
-        _fivetran_deleted = false
-        and is_archived is distinct from true -- exclude deprecated tasks
+    where _fivetran_deleted = false
 
 )
 

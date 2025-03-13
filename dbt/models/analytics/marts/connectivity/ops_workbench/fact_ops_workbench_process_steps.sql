@@ -41,6 +41,7 @@ with final as (
         is_process_sla_breached,
         is_task_completed,
         is_task_sla_breached,
+        is_task_config_archived,
 
         process_started_at,
         process_estimated_due_at,

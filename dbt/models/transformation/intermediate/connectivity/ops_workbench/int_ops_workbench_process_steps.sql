@@ -65,6 +65,7 @@ tasks as (
         lower(status) as task_status,
         is_task_completed,
         is_breached_sla as is_task_sla_breached,
+        is_task_config_archived,
         created_at as task_created_at,
         updated_at as task_updated_at,
         due_at as task_due_at,
@@ -119,6 +120,7 @@ final as (
         processes.is_process_sla_breached,
         tasks.is_task_completed,
         tasks.is_task_sla_breached,
+        tasks.is_task_config_archived,
 
         processes.process_started_at,
         processes.process_estimated_due_at,

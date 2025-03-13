@@ -128,6 +128,10 @@ models:
         description: |
           {{ doc("stg_deel_ops_workbench__task_configurations__is_jira_form_mirrored") }}
 
+      - name: is_task_config_archived
+        description: |
+          {{ doc("stg_deel_ops_workbench__task_configurations__is_task_config_archived") }}
+      
       - name: created_at
         description: |
           {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__created_at") }}
