@@ -29,7 +29,7 @@ with platform_stats_aggregated as (
         sum(banners_sent) as banners_sent,
         sum(banners_clicked) as banners_clicked,
         sum(banners_unsubscribed) as banners_unsubscribed,
-        sum(banners_viewed) as banners_viewed,
+        sum(banners_viewed) as banners_viewed
     from {{ ref('int_lifecycle_marketing_platforms') }}
     group by all
 ),
@@ -49,16 +49,12 @@ conversions_aggregated as (
         campaign_join_key,
         sum(opportunities_sales_qualified_for_total) as opportunities_sales_qualified,
         sum(opportunities_sales_qualified_marketing_direct_for_total) as opportunities_sales_qualified_marketing_direct,
-        sum(opportunities_sales_qualified_marketing_influenced_for_total) as opportunities_sales_qualified_marketing_influenced,
         sum(opportunities_closed_won_for_total) as opportunities_closed_won,
         sum(opportunities_closed_won_marketing_direct_for_total) as opportunities_closed_won_marketing_direct,
-        sum(opportunities_closed_won_marketing_influenced_for_total) as opportunities_closed_won_marketing_influenced,
         sum(pipeline_mrr) as pipeline_mrr,
         sum(pipeline_mrr_marketing_direct) as pipeline_mrr_marketing_direct,
-        sum(pipeline_mrr_marketing_influenced) as pipeline_mrr_marketing_influenced,
         sum(estimated_arr_forecast) as estimated_arr_forecast,
-        sum(estimated_arr_forecast_marketing_direct) as estimated_arr_forecast_marketing_direct,
-        sum(estimated_arr_forecast_marketing_influenced) as estimated_arr_forecast_marketing_influenced
+        sum(estimated_arr_forecast_marketing_direct) as estimated_arr_forecast_marketing_direct
     from {{ ref('int_lifecycle_marketing_conversions') }}
     group by all
 ),
@@ -87,16 +83,12 @@ final as (
         pas.banners_viewed,
         ca.opportunities_sales_qualified,
         ca.opportunities_sales_qualified_marketing_direct,
-        ca.opportunities_sales_qualified_marketing_influenced,
         ca.opportunities_closed_won,
         ca.opportunities_closed_won_marketing_direct,
-        ca.opportunities_closed_won_marketing_influenced,
         ca.pipeline_mrr,
         ca.pipeline_mrr_marketing_direct,
-        ca.pipeline_mrr_marketing_influenced,
         ca.estimated_arr_forecast,
-        ca.estimated_arr_forecast_marketing_direct,
-        ca.estimated_arr_forecast_marketing_influenced
+        ca.estimated_arr_forecast_marketing_direct
     from
         platform_stats_aggregated as pas
         full outer join conversions_aggregated as ca

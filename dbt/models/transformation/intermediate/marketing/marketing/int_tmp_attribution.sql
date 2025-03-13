@@ -120,7 +120,7 @@ touchpoints_conversions as (
         coalesce(oli.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
         coalesce(topp.opportunity_owner_sub_region, 'no_sub_region_attributed') as opportunity_owner_sub_region,
         coalesce(topp.opportunity_owner_segment, 'no_segment_attributed') as opportunity_owner_segment,
-        coalesce(topp.opportunity_owner_region, 'no_sub_region_attributed') as opportunity_owner_region,
+        coalesce(topp.opportunity_owner_region, 'no_region_attributed') as opportunity_owner_region,
         coalesce(topp.marketing_program, 'no_marketing_program_attributed') as marketing_program,
         coalesce(topp.marketing_team, 'no_marketing_team_attributed') as marketing_team,
         coalesce(topp.funnel_stage, 'no_funnel_stage_attributed') as funnel_stage,
