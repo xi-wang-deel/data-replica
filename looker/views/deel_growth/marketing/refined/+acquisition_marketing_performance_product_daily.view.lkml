@@ -141,7 +141,7 @@ view: +acquisition_marketing_performance_product_daily {
     label: "% SQO to Closed Won"
     type: number
     sql: ${opportunities_closed_won} / nullif(${opportunities_sales_qualified}, 0)  ;;
-    description: "% of new logo SQOs qualified through marketing influence that where Won."
+    description: "% of new logo SQOs that where Won."
     value_format_name: percent_1
   }
 

@@ -16,6 +16,39 @@ view: +lifecycle_marketing_performance_product_daily {
         {% endif %} ;;
   }
 
+  dimension: default_value {
+    hidden: yes
+    type: string
+    sql: {% if marketing_program._is_selected %}
+      'no_marketing_program_attributed'
+      {% elsif marketing_team._is_selected  %}
+      'no_marketing_team_attributed'
+      {% elsif funnel_stage._is_selected  %}
+      'no_funnel_stage_attributed'
+      {% elsif primary_product_code._is_selected  %}
+      'no_primary_product_attributed'
+      {% elsif region._is_selected  %}
+      'no_region_attributed'
+      {% elsif segment._is_selected  %}
+      'no_segment_attributed'
+      {% else %}
+      'no_dimension_selected'
+      {% endif %} ;;
+    description: "This field stores the default values for each of our main dims, can be used for excluding default values as a dashboard filter"
+  }
+
+  dimension: exclude_unattributed {
+    type: yesno
+    sql: ${marketing_program} != ${default_value}
+      and ${marketing_team} != ${default_value}
+      and ${funnel_stage} != ${default_value}
+      and ${primary_product_code} != ${default_value}
+      and ${region} != ${default_value}
+      and ${segment} != ${default_value};;
+    description: "Set to Yes to exclude default values, e.g. 'no_region_attributed'"
+  }
+
+
 ##################
 #---MEASURES---#
 ##################
@@ -31,21 +64,12 @@ view: +lifecycle_marketing_performance_product_daily {
     value_format_name: decimal_1
   }
 
-  measure: opportunities_sales_qualified_marketing_influenced {
+  measure: opportunities_sales_qualified {
     type: number
     group_label: "Conversions"
-    label: "# SQO - Marketing Influenced"
-    sql: case when ${has_product} then ${lifecycle_marketing_performance_product_daily.opportunities_sales_qualified_marketing_influenced_non_additive}
-      else ${lifecycle_marketing_performance_daily.opportunities_sales_qualified_marketing_influenced} end ;;
-    description: "The number of non-new logo opportunities qualified through marketing influence and stamped with sales qualified date."
-    value_format_name: decimal_1
-  }
-
-  measure: opportunities_sales_qualified_marketing_total {
-    type: number
-    group_label: "Conversions"
-    label: "# SQOs - Marketing Total"
-    sql: coalesce(${opportunities_sales_qualified_marketing_direct}, 0) + coalesce(${opportunities_sales_qualified_marketing_influenced}, 0) ;;
+    label: "# SQOs"
+    sql: case when ${has_product} then ${lifecycle_marketing_performance_product_daily.opportunities_sales_qualified_non_additive}
+      else ${lifecycle_marketing_performance_daily.opportunities_sales_qualified} end ;;
     description: "The number of non-new logo opportunities qualified through both marketing direct and influenced that stamped with sales qualified date."
     value_format_name: decimal_1
   }
@@ -60,42 +84,16 @@ view: +lifecycle_marketing_performance_product_daily {
     value_format_name: decimal_1
   }
 
-  measure: opportunities_closed_won_marketing_influenced {
+  measure: opportunities_closed_won {
     type: number
     group_label: "Conversions"
-    label: "# Opportunities Closed Won - Marketing Influenced"
-    sql: case when ${has_product} then ${lifecycle_marketing_performance_product_daily.opportunities_closed_won_marketing_influenced_non_additive}
-      else ${lifecycle_marketing_performance_daily.opportunities_closed_won_marketing_influenced} end ;;
-    description: "The number of non-new logo opportunities qualified through marketing influence, that have closed as won."
-    value_format_name: decimal_1
-  }
-
-  measure: opportunities_closed_won_marketing_total {
-    type: number
-    group_label: "Conversions"
-    label: "# Opportunities Closed Won - Marketing Total"
-    sql: coalesce(${opportunities_closed_won_marketing_direct}, 0) + coalesce(${opportunities_closed_won_marketing_influenced}, 0) ;;
+    label: "# Opportunities Closed Won"
+    sql: case when ${has_product} then ${lifecycle_marketing_performance_product_daily.opportunities_closed_won_non_additive}
+      else ${lifecycle_marketing_performance_daily.opportunities_closed_won} end ;;
     description: "The number of non-new logo opportunities qualified through both marketing direct and influenced and that have closed as won."
     value_format_name: decimal_1
   }
 
-  measure: pipeline_mrr_marketing_total {
-    type: number
-    group_label: "MRR / ARR"
-    label: "$ MRR - Marketing Total"
-    sql: coalesce(${lifecycle_marketing_performance_product_daily.pipeline_mrr_marketing_influenced}, 0) + coalesce(${lifecycle_marketing_performance_product_daily.pipeline_mrr_marketing_direct}, 0) ;;
-    description: "MRR [$] of both marketing direct and marketing influenced non-new logo SQOs."
-    value_format_name: usd_0
-  }
-
-  measure: estimated_arr_forecast_marketing_total {
-    type: number
-    group_label: "MRR / ARR"
-    label: "$ Est. ARR - Marketing Total"
-    sql: coalesce(${lifecycle_marketing_performance_product_daily.estimated_arr_forecast_marketing_influenced}, 0) + coalesce(${lifecycle_marketing_performance_product_daily.estimated_arr_forecast_marketing_direct}, 0) ;;
-    description: "Estimated ARR [$] forecast of both marketing direct and marketing influenced non-new logo SQOs, based on the win rate from the last 30 days."
-    value_format_name: usd_0
-  }
 
   #--- Ratios ---#
 
@@ -129,6 +127,44 @@ view: +lifecycle_marketing_performance_product_daily {
     sql: nullif(${lifecycle_marketing_performance_product_daily.banners_unsubscribed}, 0) / nullif(${lifecycle_marketing_performance_product_daily.banners_sent}, 0) ;;
     value_format_name: percent_1
     description: "% of marketing banners sent that result in recipients unsubscribing."
+  }
+
+  measure: sqo_to_closed_won {
+    group_label: "Pipeline Ratios"
+    label: "% SQO to Closed Won"
+    type: number
+    sql: ${opportunities_closed_won} / nullif(${opportunities_sales_qualified}, 0)  ;;
+    description: "% of non-new logo SQOs that where Won."
+    value_format_name: percent_1
+  }
+
+  measure: sqo_to_closed_won_marketing_direct {
+    group_label: "Pipeline Ratios"
+    label: "% SQO to Closed Won - Marketing Direct"
+    type: number
+    sql: ${opportunities_closed_won_marketing_direct} / nullif(${opportunities_sales_qualified_marketing_direct}, 0)  ;;
+    description: "% of non-new logo SQOs qualified through direct marketing that where Won."
+    value_format_name: percent_1
+  }
+
+    #--- MRR / ARR ---#
+
+  measure: est_arr_per_sqo_marketing_direct {
+    group_label: "MRR / ARR"
+    label: "$ Est. ARR per SQO [$]: Marketing Direct"
+    type: number
+    sql:  ${lifecycle_marketing_performance_product_daily.estimated_arr_forecast_marketing_direct} / nullif(${opportunities_sales_qualified_marketing_direct}, 0)  ;;
+    description: "% Est. ARR per SQO: Marketing Direct"
+    value_format_name: usd_0
+  }
+
+  measure: est_arr_per_sqo {
+    group_label: "MRR / ARR"
+    label: "$ Est. ARR per SQO [$]"
+    type: number
+    sql:  ${lifecycle_marketing_performance_product_daily.estimated_arr_forecast} / nullif(${opportunities_sales_qualified}, 0)  ;;
+    description: "% Est. ARR per SQO"
+    value_format_name: usd_0
   }
 
 }

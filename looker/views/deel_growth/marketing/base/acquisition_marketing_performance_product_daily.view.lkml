@@ -106,6 +106,7 @@ view: acquisition_marketing_performance_product_daily {
     label: "Flag: Is Month To Date"
     type: yesno
     sql: date_part('day', current_timestamp) >= date_part('day', ${TABLE}.reporting_date)  ;;
+    description: "Indicates whether the reporting date falls within the current month up to today’s date."
   }
 
 #parameters {

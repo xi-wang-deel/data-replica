@@ -51,15 +51,6 @@ view: lifecycle_marketing_performance_daily {
     value_format_name: decimal_1
   }
 
-  measure: opportunities_closed_won_marketing_influenced {
-    type: sum
-    group_label: "Conversions"
-    label: "# Opportunities Closed Won - Marketing Influenced"
-    sql: ${TABLE}.opportunities_closed_won_marketing_influenced ;;
-    description: "The number of non-new logo opportunities qualified through marketing influence, that have closed as won."
-    value_format_name: decimal_1
-  }
-
   measure: opportunities_sales_qualified {
     type: sum
     group_label: "Conversions"
@@ -75,15 +66,6 @@ view: lifecycle_marketing_performance_daily {
     label: "# SQO - Marketing Direct"
     sql: ${TABLE}.opportunities_sales_qualified_marketing_direct ;;
     description: "The number of non-new logo opportunities qualified through direct marketing and stamped with sales qualified date."
-    value_format_name: decimal_1
-  }
-
-  measure: opportunities_sales_qualified_marketing_influenced {
-    type: sum
-    group_label: "Conversions"
-    label: "# SQO - Marketing Influenced"
-    sql: ${TABLE}.opportunities_sales_qualified_marketing_influenced ;;
-    description: "The number of non-new logo opportunities qualified through marketing influence and stamped with sales qualified date."
     value_format_name: decimal_1
   }
 

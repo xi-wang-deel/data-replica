@@ -251,7 +251,7 @@ view: new_business_attribution {
 
   dimension_group: sales_qualified {
     type: time
-    timeframes: [date, day_of_week, week, month, quarter, year]
+    timeframes: [raw, date, day_of_week, week, month, quarter, year]
     sql: ${TABLE}.sales_qualified_date ;;
     description: "Timestamp when the opportunity becomes sales qualified"
   }
@@ -371,6 +371,12 @@ dimension: d_touched_date {
         when {% parameter utm_component %} = 'marketing_program' then ${marketing_program}
         when {% parameter utm_component %} = 'traffic_source' then ${utm_source}
       end ;;
+  }
+
+  measure: month_multiplier_sales_qualified_date {
+    type: min
+    sql: case when date_trunc('month', current_date) = date_trunc('month', ${sales_qualified_raw}) then 1 else (extract(day from current_date) - 1) / 30.5 end ;;
+    description: "Helper to compare the performance of current month with others based on how many days in the current month has passed"
   }
 
 

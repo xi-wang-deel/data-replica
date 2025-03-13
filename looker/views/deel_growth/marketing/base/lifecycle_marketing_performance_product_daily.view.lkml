@@ -23,7 +23,7 @@ view: lifecycle_marketing_performance_product_daily {
 
   dimension_group: reporting {
     type: time
-    timeframes: [date, day_of_month, week, month, quarter, year]
+    timeframes: [date, day_of_month, week, month, quarter, year, raw]
     convert_tz: no
     datatype: date
     sql: ${TABLE}.reporting_date ;;
@@ -108,6 +108,12 @@ view: lifecycle_marketing_performance_product_daily {
     type: string
     sql: ${TABLE}.primary_product_code ;;
     description: " The main product identifier derived from the line items associated with opportunity."
+  }
+
+  measure: month_multiplier {
+    type: min
+    sql: case when date_trunc('month', current_date) = date_trunc('month', ${reporting_raw}) then 1 else (extract(day from current_date) - 1) / 30.5 end ;;
+    description: "Helper to compare the performance of current month with others based on how many days in the current month has passed"
   }
 
 ##################
@@ -195,6 +201,16 @@ view: lifecycle_marketing_performance_product_daily {
     value_format_name: decimal_0
   }
 
+  measure: opportunities_closed_won_non_additive {
+    hidden: yes
+    type: sum
+    group_label: "Conversions"
+    label: "# Opportunities Closed Won "
+    sql: ${TABLE}.opportunities_closed_won ;;
+    description: "The number of non-new logo opportunities that have closed as won."
+    value_format_name: decimal_1
+  }
+
   measure: opportunities_closed_won_marketing_direct_non_additive {
     hidden: yes
     type: sum
@@ -205,13 +221,13 @@ view: lifecycle_marketing_performance_product_daily {
     value_format_name: decimal_1
   }
 
-  measure: opportunities_closed_won_marketing_influenced_non_additive {
+  measure: opportunities_sales_qualified_non_additive {
     hidden: yes
     type: sum
     group_label: "Conversions"
-    label: "# Opportunities Closed Won - Marketing Influenced"
-    sql: ${TABLE}.opportunities_closed_won_marketing_influenced ;;
-    description: "The number of non-new logo opportunities qualified through marketing influence, that have closed as won."
+    label: "# SQO"
+    sql: ${TABLE}.opportunities_sales_qualified ;;
+    description: "The number of non-new logo opportunities stamped with sales qualified date."
     value_format_name: decimal_1
   }
 
@@ -225,14 +241,13 @@ view: lifecycle_marketing_performance_product_daily {
     value_format_name: decimal_1
   }
 
-  measure: opportunities_sales_qualified_marketing_influenced_non_additive {
-    hidden: yes
+  measure: pipeline_mrr {
     type: sum
-    group_label: "Conversions"
-    label: "# SQO - Marketing Influenced"
-    sql: ${TABLE}.opportunities_sales_qualified_marketing_influenced ;;
-    description: "The number of non-new logo opportunities qualified through marketing influence and stamped with sales qualified date."
-    value_format_name: decimal_1
+    group_label: "MRR / ARR"
+    label: "$ MRR"
+    sql: ${TABLE}.pipeline_mrr_marketing_direct ;;
+    description: "MRR [$] of non-new logo SQOs."
+    value_format_name: usd_0
   }
 
   measure: pipeline_mrr_marketing_direct {
@@ -244,12 +259,12 @@ view: lifecycle_marketing_performance_product_daily {
     value_format_name: usd_0
   }
 
-  measure: pipeline_mrr_marketing_influenced {
+  measure: estimated_arr_forecast {
     type: sum
     group_label: "MRR / ARR"
-    label: "$ MRR - Marketing Influenced"
-    sql: ${TABLE}.pipeline_mrr_marketing_influenced ;;
-    description: "MRR [$] of non-new logo SQOs qualified through marketing influence."
+    label: "$ Est. ARR"
+    sql: ${TABLE}.estimated_arr_forecast_marketing_direct ;;
+    description: "Estimated ARR [$] forecast of non-new logo SQOs based on the win rate from the last 30 days."
     value_format_name: usd_0
   }
 
@@ -259,15 +274,6 @@ view: lifecycle_marketing_performance_product_daily {
     label: "$ Est. ARR: Marketing Direct"
     sql: ${TABLE}.estimated_arr_forecast_marketing_direct ;;
     description: "Estimated ARR [$] forecast of non-new logo SQOs qualified through direct marketing, based on the win rate from the last 30 days."
-    value_format_name: usd_0
-  }
-
-  measure: estimated_arr_forecast_marketing_influenced {
-    type: sum
-    group_label: "MRR / ARR"
-    label: "$ Est. ARR: Marketing Influenced"
-    sql: ${TABLE}.estimated_arr_forecast_marketing_influenced ;;
-    description: "Estimated ARR [$] forecast of non-new logo SQOs qualified through marketing influence, based on the win rate from the last 30 days."
     value_format_name: usd_0
   }
 
