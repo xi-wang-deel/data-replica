@@ -1,15 +1,44 @@
 -- int_cached_overdue_invoices
 
 {{ config(
-    materialized = 'table',
+    materialized = 'incremental',
+    transient = false,
+    strategy = 'delete+insert',
+    on_schema_change = 'sync_all_columns',
+    unique_key = 'primary_key',
     schema = 'payments',
     tags = ['hourly'],
 ) }}
 
-with overdue_invoices_history as (
-    select *
+with overdue_invoices_history_incremental as (
+    select
+        invoice_id,
+        shield_agreement_datum_id,
+        currency,
+        invoice_type,
+        contract_type,
+        product_category,
+        invoice_category,
+        amount_lc,
+        amount_usd,
+        days_overdue,
+        net_x_days,
+        created_at,
+        updated_at,
+        issued_at,
+        due_date,
+        _fivetran_synced
+
     from {{ ref('stg_deel_credit_control__cached_overdue_invoices') }}
-    -- Qualify is required to select the last record for the date because in source table we have snapshot for each 10 minutes
+    {% if is_incremental() %}
+        where _fivetran_synced >= (select max(_fivetran_synced)::date from {{ this }})
+    {% endif %}
+),
+
+-- Qualify is required to select the last record for the date because in source table we have snapshot for each 10 minutes
+overdue_invoices_history_qualify as (
+    select *
+    from overdue_invoices_history_incremental
     qualify row_number() over (partition by invoice_id, date_trunc(day, created_at) order by created_at desc) = 1
 ),
 
@@ -63,9 +92,10 @@ final as (
         overdue_invoices.due_date,
         child_invoices.money_received_at,
         child_invoices.payment_processed_at,
-        child_invoices.paid_at
+        child_invoices.paid_at,
+        overdue_invoices._fivetran_synced
         -- Semi-structured data
-    from overdue_invoices_history as overdue_invoices
+    from overdue_invoices_history_qualify as overdue_invoices
         inner join child_invoices as child_invoices
             on overdue_invoices.invoice_id = child_invoices.invoice_id
 )

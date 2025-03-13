@@ -37,7 +37,8 @@ with final as (
         created_at,
         updated_at,
         issued_at,
-        due_date
+        due_date,
+        _fivetran_synced
         -- Semi-structured data
     from
         {{ source('deel_credit_control', 'cached_overdue_invoices') }}
