@@ -68,7 +68,12 @@ explore: balance_sheet {
       Segmented by transaction type: standard je, reversal je and FX revaluations"
   label: "Accounting | Balance Sheet"
   view_label: "» Balance Sheet"
+}
 
+explore: balance_sheet_transactions {
+  description: "List all JE that will impact the balance sheet"
+  label: "Accounting | Balance Sheet Transactions"
+  view_label: "» Balance Sheet Transactions"
 }
 
 # VALUE FORMATS

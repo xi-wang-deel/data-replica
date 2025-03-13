@@ -37,10 +37,22 @@ view: balance_sheet {
     description: "NetSuite account number"
   }
 
+  dimension: account_description {
+    type: string
+    sql: ${TABLE}.account_description ;;
+    description: "Netsuite account description"
+  }
+
   dimension: account_name {
     type: string
     sql: ${TABLE}.account_name ;;
-    description: "NetSuite account name"
+    description: "Netsuite account name"
+  }
+
+  dimension: account_type {
+    type: string
+    sql: ${TABLE}.account_type ;;
+    description: "Netsuite account type"
   }
 
   dimension: je_standard_balance_usd {
