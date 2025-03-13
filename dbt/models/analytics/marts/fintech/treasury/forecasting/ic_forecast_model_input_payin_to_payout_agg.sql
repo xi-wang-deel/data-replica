@@ -74,6 +74,7 @@ load_withdrawals as (
         final_withdrawal_currency as payout_currency,
         case
             when payment_method = 'alviere' and payment_provider_name = 'alviere' then -1 -- We set to financial_account_id -1 to the alviere accounts.
+            when payment_method = 'coinbase' and payment_provider_name = 'coinbase' then 9 -- We set to the exchange account (financial account id 9) all the payouts from coinbase
             else tms_financial_account_id
         end as financial_account_id,
         tms_transaction_date,
