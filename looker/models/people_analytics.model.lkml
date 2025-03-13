@@ -174,3 +174,12 @@ explore: dim_deel_employees_hris_cleaned {
       sql_on: ${int_ashby_openings.hc_planning_group} = ${stg_deel__hc_planning_counts.hc_planning_group} ;;
     }
   }
+
+  ### SHARED SCHEMA EXPLORES ###
+  
+explore: fact_internal_cogs_costs {
+  label: "Internal COGS Costs"
+  view_label: "Internal COGS Costs"
+  description: "This model brings information of costs on COGS split by finance departments"
+  
+}

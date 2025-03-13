@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: fact_internal_cogs_costs
+    config:
+      group: people
+    description: |
+      View that aggregates finance department for Deel internal worker with costs, in COGS department. 
+    
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc('fact_internal_cogs_costs__unique_key') }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: base_month
+        description: |
+          {{ doc('fact_workers_monthly_activity__base_month') }}
+
+      - name: flc_usd
+        description: |
+          {{ doc('fact_workers_monthly_activity__total_worker_cost_usd_estimated') }}
+
+      - name: finance_department
+        description: |
+          {{ doc('dim_deel_employees_hris__finance_department') }}
+
+      - name: job_title
+        description: |
+          {{ doc('stg_deel_public__hris_employments__job_title') }}
+
+      - name: active_workers
+        description: |
+          {{ doc('fact_workers_monthly_activity__total_active_workers') }}
+
+      - name: new_workers
+        description: |
+          {{ doc('fact_workers_monthly_activity__total_hired_workers') }}
+
+      - name: termed_workers
+        description: |
+          {{ doc('fact_workers_monthly_activity__total_terminated_workers') }}
+
+      - name: annualized_attrition_rate
+        description: |
+          {{ doc('fact_internal_cogs_costs__annualized_attrition_rate') }}
