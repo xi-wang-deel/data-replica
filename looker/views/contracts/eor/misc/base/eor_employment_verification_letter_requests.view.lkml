@@ -140,6 +140,12 @@ view: eor_employment_verification_letter_requests {
     description: "ids of the files in S3File"
   }
 
+  dimension: template_document_name {
+    type: string
+    sql: ${TABLE}.template_document_name ;;
+    description: "Name of the template document downloaded by the employee."
+  }
+
 #}
 
 }
