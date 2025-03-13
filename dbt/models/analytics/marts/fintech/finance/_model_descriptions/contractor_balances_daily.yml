@@ -6,7 +6,7 @@ models:
       group: finance
     description: |
 
-      Mart table for tracking contractor balances daily. Each row is the contractors end of day balance
+      Table for tracking contractor balances daily. Each row is the contractors end of day balance
 
     columns:
       - name: contractor_balances_daily_id
@@ -22,7 +22,7 @@ models:
 
       - name: admin_link_to_profile
         description: |
-          {{ doc("int_contractor_balances__admin_link_to_profile") }}
+          {{ doc("int_contractor_balances_cumulative__admin_link_to_profile") }}
 
       - name: count_balance_days_type
         description: |
@@ -38,7 +38,7 @@ models:
 
       - name: balance_eod_lc
         description: |
-          {{ doc("int_contractor_balances_daily__balance_eod_lc") }}          
+          {{ doc("int_contractor_balances_daily__balance_eod_lc") }}
 
       - name: deel_balance_eod_lc
         description: |
@@ -46,7 +46,7 @@ models:
 
       - name: deel_balance_eod_usd
         description: |
-          {{ doc("int_contractor_balances_daily__deel_balance_eod_usd") }}
+          {{ doc("int_contractor_balances_daily__deel_balance_eod_usd") }}          
 
       - name: is_last_day_month
         description: |
@@ -54,7 +54,7 @@ models:
 
       - name: is_deel_internal
         description: |
-          {{ doc("int_contractor_balances__is_deel_internal") }}
+          {{ doc("int_contractor_balances_cumulative__is_deel_internal") }}
 
       - name: count_positives_balance_days
         description: |
@@ -70,4 +70,4 @@ models:
 
       - name: _fivetran_synced
         description: |
-          {{ doc("int_contractor_balances___fivetran_synced") }}   
+          {{ doc("int_contractor_balances_cumulative___fivetran_synced") }}          

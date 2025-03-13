@@ -215,11 +215,11 @@ Total (USD) from invoice hourly report, all types not categorized
 
 
 {% docs int_fintech_child_invoices__to_contractor_balance_lc %}
-Amount LC sent to the contractors balance
+Amount LC sent to the contractors balance, from payments.fact_transactions
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__to_contractor_balance_usd %}
-Amount USD sent to the contractors balance
+Amount USD sent to the contractors balance, from payments.fact_transactions
 {% enddocs %}
 
 

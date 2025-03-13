@@ -23,6 +23,13 @@ fintech_child_invoices_shield as (
     from {{ ref('int_fintech_child_invoices_shield') }}
 ),
 
+int_contractor_balances_cumulative as (
+    select *
+    from {{ ref('int_contractor_balances_cumulative') }}
+    where
+        transaction_type = 'pay_in'
+),
+
 revenues_base as (
     select *
     from {{ ref('fact_revenues_base') }}
@@ -258,7 +265,6 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
             else false
         end as is_employer_cost,
         coalesce(ihr.status = 'not_payable' and is_hr_employer_cost_pension, false) as is_not_payable_cost,
-        coalesce(is_hr_work and is_hr_employer_cost_pension and bc.is_contract_ic, false) as is_to_contractor_balance,
         coalesce(ihr.type = 'gp_employee_funding' and ihr.status = 'not_payable', false) as is_not_payable_gp_funding,
         coalesce(ihr.type in ('gp_deposit', 'deposit'), false) as is_deposit,
         coalesce(
@@ -280,8 +286,8 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
                 then true
             when ci.type = 'PAYMENT' and ihr.type = 'other' and ihr.description = 'Management Fee' then true
             else false
-        end as is_mobility /*these are hourly report items that are already in the revenue model*/
-
+        end as is_mobility, /*these are hourly report items that are already in the revenue model*/
+        coalesce(bc.is_contract_ic and ci.type = 'PAYMENT', false) as is_ic_payment_to_balance
 
     from int_hourly_report as ihr
         left join base_contracts as bc
@@ -303,8 +309,6 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
         sum(iff(is_employer_cost, total_usd, 0)) as employer_cost_usd,
         sum(iff(is_deposit, total, 0)) as deposit_lc,
         sum(iff(is_deposit, total_usd, 0)) as deposit_usd,
-        sum(iff(is_to_contractor_balance, total, 0)) as to_contractor_balance_lc,
-        sum(iff(is_to_contractor_balance, total_usd, 0)) as to_contractor_balance_usd,
         sum(iff(is_pass_through_expense, total, 0)) as pass_through_expense_lc,
         sum(iff(is_pass_through_expense, total_usd, 0)) as pass_through_expense_usd,
         sum(iff(is_credit_at_child_level, total, 0)) as credit_at_child_level_lc,
@@ -327,13 +331,13 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
                 and is_salary = false
                 and is_employer_cost = false
                 and is_deposit = false
-                and is_to_contractor_balance = false
                 and is_mobility_document_management = false /* is a separate revenue, it's only exclude from this diff*/
                 and is_pass_through_expense = false
                 and is_expense = false
                 and is_not_payable_cost = false
                 and is_credit_at_child_level = false
-                and is_mobility = false,
+                and is_mobility = false
+                and is_ic_payment_to_balance = false,
                 total,
                 0
             )
@@ -345,13 +349,13 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
                 and is_salary = false
                 and is_employer_cost = false
                 and is_deposit = false
-                and is_to_contractor_balance = false
                 and is_mobility_document_management = false
                 and is_pass_through_expense = false
                 and is_expense = false
                 and is_not_payable_cost = false
                 and is_credit_at_child_level = false
-                and is_mobility = false,
+                and is_mobility = false
+                and is_ic_payment_to_balance = false,
                 total_usd,
                 0
             )
@@ -384,17 +388,6 @@ base_ic_contractor_profiles as ( /* ideally it would be a join with contractor_b
     group by all
     having
         is_contractor_client = false
-),
-
-contractor_balances as ( /* list the same transactions that are in contractor_balance to create is_contractor_balances_invoice */
-    select ft.transaction_id
-    from {{ ref('int_transactions') }} as ft
-        inner join base_ic_contractor_profiles as cp
-            on ft.profile_id = cp.contractor_profile_id
-    where
-        true
-        and ft.profile_id > 0
-        and ft.amount != 0
 ),
 
 int_child_invoices_filtered as (
@@ -600,13 +593,13 @@ child_invoices as ( /* select child invoices */
         end as deposit_usd,
         case
             when bc.is_contract_ic = false then 0
-            when h.to_contractor_balance_usd is not null then h.to_contractor_balance_usd /*IC contracts will not have salary/employer cost. Everything will go to the contractor balance*/
+            when cb.amount_local_currency is not null then cb.amount_local_currency /* Amount from the contractor balances transaction. This amount in payments.transactio should match with the amount from the invoice */
             when sd.type = 'shield_with_parent_invoice_id' and i.type != 'SHIELD_DEPOSIT' then i.amount /* if old shield and not shield_deposit, the full invoice amount is the amount to contractor balances */
             else sd.total_shield_service_lc
         end as to_contractor_balance_lc,
         case
             when bc.is_contract_ic = false then 0
-            when h.to_contractor_balance_usd is not null then h.to_contractor_balance_usd
+            when cb.amount_usd is not null then cb.amount_usd
             when sd.type = 'shield_with_parent_invoice_id' and i.type != 'SHIELD_DEPOSIT' then i.amount_usd
             else sd.total_shield_service_usd
         end as to_contractor_balance_usd,
@@ -658,12 +651,12 @@ child_invoices as ( /* select child invoices */
                 and i.type not in ('EOR_DEPOSIT')
         left join base_contracts as bc
             on i.contract_id = bc.contract_id
-        left join contractor_balances as cb
-            on i.contractor_tx_id = cb.transaction_id
         left join fact_invoice_line_item as li
             on i.invoice_id = li.invoice_id
         left join manual_revenue_legal_consulting as lc
             on i.invoice_id = lc.invoice_id
+        left join int_contractor_balances_cumulative as cb
+            on i.contractor_tx_id = cb.transaction_id
 ),
 
 final as (
