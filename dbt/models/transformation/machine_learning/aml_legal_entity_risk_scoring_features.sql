@@ -101,19 +101,19 @@ active_products as (
             else 0
         end as gp_active,
         case
-            when array_contains('eor', products::array (varchar)) then 1
+            when array_contains('EOR', products::array (varchar)) then 1
             else 0
         end as eor_active,
         case
-            when array_contains('peo', products::array (varchar)) then 1
+            when array_contains('PEO', products::array (varchar)) then 1
             else 0
         end as peo_active,
         case
-            when array_contains('usp', products::array (varchar)) then 1
+            when array_contains('USP', products::array (varchar)) then 1
             else 0
         end as usp_active,
         case
-            when array_contains('ic', products::array (varchar)) then 3
+            when array_contains('IC', products::array (varchar)) then 3
             else 0
         end as ic_active
     from {{ ref('stg_deel_cdd__legal_entity_onboarding_info') }}
