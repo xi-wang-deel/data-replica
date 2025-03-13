@@ -159,6 +159,12 @@ explore: dim_deelers_agg_comp{
   view_label: "Aggregated Department Costs"
 }
 
+explore: fact_deelers_cogs_costs{
+  label: "COGS Department Costs"
+  description: "This model brings information of costs on COGS split by finance departments"
+  view_label: "COGS Department Costs"
+}
+
 ####### BASE JOIN to add documentation to all Looker Explores #############
 
 explore: fact_looker_model_explores {
