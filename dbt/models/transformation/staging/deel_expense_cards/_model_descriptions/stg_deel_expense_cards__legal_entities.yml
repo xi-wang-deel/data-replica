@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_deel_expense_cards__legal_entities
+    config:
+      group: payments
+    description: |
+
+      Legal entities activated for expense cards
+
+    columns:
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_expense_cards__legal_entities__legal_entity_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_expense_cards__legal_entities__organization_id") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_expense_cards__legal_entities__status") }}
+      
+      - name: tos_version
+        description: |
+          {{ doc("stg_deel_expense_cards__legal_entities__tos_version") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_expense_cards__legal_entities___fivetran_synced") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_expense_cards__legal_entities__updated_at") }}
+      
+      - name: accepted_tos_at
+        description: |
+          {{ doc("stg_deel_expense_cards__legal_entities__accepted_tos_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_expense_cards__legal_entities__created_at") }}

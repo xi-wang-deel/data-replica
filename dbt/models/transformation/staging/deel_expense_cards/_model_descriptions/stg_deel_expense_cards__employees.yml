@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: stg_deel_expense_cards__employees
+    config:
+      group: payments
+    description: |
+
+      Employee activated with expense cards
+
+    columns:
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_expense_cards__employees__legal_entity_id") }}
+      
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_expense_cards__employees__profile_id") }}
+      
+      - name: employee_id
+        description: |
+          {{ doc("stg_deel_expense_cards__employees__employee_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_expense_cards__employees__contract_oid") }}
+      
+      - name: granted_access_by_profile_id
+        description: |
+          {{ doc("stg_deel_expense_cards__employees__granted_access_by_profile_id") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_expense_cards__employees__status") }}
+      
+      - name: max_monthly_budget
+        description: |
+          {{ doc("stg_deel_expense_cards__employees__max_monthly_budget") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_expense_cards__employees___fivetran_synced") }}
+      
+      - name: approved_at
+        description: |
+          {{ doc("stg_deel_expense_cards__employees__approved_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_expense_cards__employees__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_expense_cards__employees__created_at") }}
+      
+      - name: granted_access_at
+        description: |
+          {{ doc("stg_deel_expense_cards__employees__granted_access_at") }}
