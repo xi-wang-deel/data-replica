@@ -10,3 +10,4 @@ sources:
       - name: candidates
       - name: candidate_offers
       - name: organization_vendors
+      - name: partner_settings

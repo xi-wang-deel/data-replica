@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_deel_public__tax_data
+    config:
+      group: contractors
+    description: |
+
+      DEV Owner: Oleksandr Kukla, BE Engineer
+
+      Staging model for to store the tax related info collected by client for AU Taxes
+
+    columns:
+      - name: tax_data_id
+        description: |
+          {{ doc("deel_public_tax_data__tax_data_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_public__tax_data__profile_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public__tax_data__contract_id") }}
+
+      - name: tax_data_type
+        description: |
+          {{ doc("deel_public__tax_data__tax_data_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public__tax_data__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public__tax_data__updated_at") }}
+
+      - name: data
+        description: |
+          {{ doc("deel_public__tax_data__data") }}
+
