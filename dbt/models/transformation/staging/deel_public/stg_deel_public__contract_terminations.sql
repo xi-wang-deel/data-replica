@@ -48,7 +48,7 @@ with final as (
     from {{ source('deel_public', 'contract_terminations') }}
     where
         _fivetran_deleted = false
-        and id != 390515 --TODO: this should be fixed by talking to engineering to see which record is correct
+        and id not in (390515, 511425) --TODO: this should be fixed by talking to engineering to see which record is correct
 )
 
 select *
