@@ -45,6 +45,7 @@ with final as (
 
         -- Timestamps
         transaction_date,
+        posting_date,
         reversal_date
 
         -- Semi-structured data

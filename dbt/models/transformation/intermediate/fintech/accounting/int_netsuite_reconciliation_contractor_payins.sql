@@ -497,9 +497,62 @@ payin_null_subtype as (
     where b.transaction_subtype is null
 ),
 
-unioned_platform as ( /* union of all logic */
+pay_in_refund_to_contractor as (
     select
-        *
+        -- IDs
+        b.transaction_id,
+        b.profile_id,
+        b.invoice_id,
+        null as tms_reconciliation_id,
+        null as ns_journal_entry_id,
+        null as ns_internal_org_id,
+        null as ns_transaction_id,
+        null as ns_transaction_line_id,
+        null as ns_external_id,
+        null as ns_list_transaction_id,
+        null as ns_advance_id,
+        null as ns_invoice_paid_to_contractor_id,
+
+        -- Strings
+
+        'pay_in_refund_to_contractor' as source,
+        b.transaction_currency,
+
+        -- Numerics
+        b.amount_local_currency as amount_lc,
+        b.amount_usd,
+        null as ns_amount_lc,
+        null as ns_amount_usd,
+        b.amount_local_currency as diff_lc,
+        b.amount_usd as diff_usd,
+
+        -- Booleans
+        false as has_same_profile_id,
+        null as is_tms_reconciled,
+        false as is_amount_consistent,
+        false as is_date_match,
+
+        -- Dates
+        null as ns_transaction_date,
+        b.invoice_paid_date,
+        b.paid_date,
+        null as tms_transaction_date,
+
+        -- Timestamps
+        b.invoice_paid_at,
+        b.paid_at
+
+        -- Semi-structured data
+
+    from load_contractor_balances as b
+    where b.transaction_subtype = 'pay_in refund to contractor'
+),
+
+unioned_platform as ( /* union of all logic */
+    select *
+    from pay_in_refund_to_contractor
+    union all
+    select *
     from payin_null_subtype
     union all
     select *

@@ -30,6 +30,7 @@ final as (
         t.transaction_id,
         tl.entity_id,
         tl.transaction_line_invoice_id,
+        tl.subsidiary_id,
         case
             when cu.external_id_type in ('contractor') then cu.external_id
             when et.external_id_type in ('internal_contractor') then split_part(et.external_id, ':', 2)

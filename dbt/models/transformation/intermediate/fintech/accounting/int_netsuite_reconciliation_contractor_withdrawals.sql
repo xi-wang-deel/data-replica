@@ -82,17 +82,20 @@ netsuite_by_advance_repayment as ( /* ns group by early payout fee id and transa
 ),
 
 load_contractor_balances as (  /* contractor balances joined with withdrawals and transaction */
-    select
-        distinct
+    select distinct
         b.*,
         m.tms_reconciliation_id,
         m.tms_transaction_date,
-        ft.item_id
+        ft.item_id,
+        count(iff(b.transaction_subtype = 'pay_out deel advance', b.transaction_id, null))
+            over (partition by b.advance_id)
+            as count_transaction_per_payout_deel_advance
 
     from {{ ref('int_contractor_balances') }} as b
         left join {{ ref('int_contractor_withdrawals_fintech_margin') }} as m
             on b.transaction_id = m.transaction_id
         left join {{ ref('int_transactions') }} as ft on b.transaction_id = ft.transaction_id
+    where b.transaction_type = 'pay_out'
 ),
 
 contractor_balance_deel_advance_fee_grouped as (
@@ -110,8 +113,10 @@ contractor_balance_deel_advance_fee_grouped as (
 contractor_balances_deel_advance as (
     select
         da.*,
-        coalesce(da.amount_usd, 0) + coalesce(dafe.amount_usd, 0) as deel_advance_payout_and_fee_amount_usd,
-        coalesce(da.amount_local_currency, 0) + coalesce(dafe.amount_local_currency, 0) as deel_advance_payout_and_fee_amount
+        coalesce(da.amount_usd, 0)
+        + coalesce(div0(dafe.amount_usd, da.count_transaction_per_payout_deel_advance), 0) as deel_advance_payout_and_fee_amount_usd,
+        coalesce(da.amount_local_currency, 0)
+        + coalesce(div0(dafe.amount_local_currency, da.count_transaction_per_payout_deel_advance), 0) as deel_advance_payout_and_fee_amount
 
     from load_contractor_balances as da
         left join contractor_balance_deel_advance_fee_grouped as dafe
@@ -167,7 +172,7 @@ payout_withdrawals as (  /* source: payout_withdrawals -  contractor withdrawals
         left join netsuite_by_reconciliation as ns
             on b.tms_reconciliation_id = ns.ns_reconciliation_id
     where
-        b.transaction_subtype = 'pay_out withdrawal'
+        b.transaction_subtype in ('pay_out withdrawal', 'pay_out unretrievable withdrawal')
 ),
 
 payout_client_refund as ( /* source: payout_client_refund - refunds joined with netsuite by internal_org_id repayment */
@@ -364,7 +369,8 @@ payout_null_subtype as ( /* source: payout_null_subtype  */
         -- Semi-structured data
 
     from load_contractor_balances as b
-    where b.transaction_subtype is null
+    where
+        b.transaction_subtype is null
         and b.contract_id not in (-204, -218)
 ),
 

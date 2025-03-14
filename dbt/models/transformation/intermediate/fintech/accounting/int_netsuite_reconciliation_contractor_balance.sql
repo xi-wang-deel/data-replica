@@ -102,7 +102,8 @@ joined_balance as (
 
     from platform_profile_balance_daily as b
         full outer join ns_balance_daily as ns
-            on b.profile_id = ns.ns_profile_id
+            on
+                b.profile_id = ns.ns_profile_id
                 and b.date = ns.ns_date
 ),
 
