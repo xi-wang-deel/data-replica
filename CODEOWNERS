@@ -87,6 +87,7 @@
 /dbt/models/transformation/intermediate/fintech/finance/int_fintech_child_invoices.sql @aaron-hockey-deel @carlos-lopez-deel
 /dbt/models/transformation/intermediate/core/invoices @aaron-hockey-deel @carlos-lopez-deel
 /dbt/models/analytics/marts/core/invoices @aaron-hockey-deel @carlos-lopez-deel
+/looker/views/core/invoices @letsdeel/fintech-analytics-data-team
 
 # HR / Engage / Onboarding / Mobility
 /dbt/models/transformation/intermediate/deel_hr @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/analytics-engineer-data-team
