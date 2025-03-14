@@ -931,6 +931,16 @@ view: fact_eor_sow {
     drill_fields: [detail*]
   }
 
+  measure: p95_total_processing_time {
+    type: percentile
+    percentile: 95
+    label: "p95 Total processing time [hours]"
+    group_label: "Processing times"
+    sql: ${total_processing_time};;
+    value_format_name: duration_hours
+    drill_fields: [detail*]
+  }
+
   measure: time_amendment_requested_to_signed_by_all_parties_p10 {
     type: percentile
     percentile: 10

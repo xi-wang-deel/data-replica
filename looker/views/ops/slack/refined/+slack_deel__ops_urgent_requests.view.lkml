@@ -280,6 +280,21 @@ view: +slack_deel__ops_urgent_requests {
     description: "Median time from Created to Resolved"
   }
 
+  measure: p95_minutes_seconds_to_resolution {
+    label: "TRT p95 [hh]:mm:ss"
+    group_label: "Processing Times"
+    type: percentile
+    percentile: 95
+    sql: ${hours_minutes_seconds_between_created_and_resolved} ;;
+    value_format: "[hh]:mm:ss"
+    filters: {
+      field: is_unresolved_request
+      value: "No"
+    }
+    drill_fields: [detail*]
+    description: "percentile 95 for time from Created to Resolved"
+  }
+
   measure: count_requests_breach_trt_threshold {
     type: count_distinct
     label: "TRT Breach Count"

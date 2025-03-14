@@ -1616,5 +1616,85 @@ measure: p95_time_to_close_business_hours {
     value_format_name: decimal_1
   }
 
+  ######################################################
+# Time Open
+######################################################
+
+
+  dimension: time_open {
+    label: "Hs Open"
+    group_label: "Time Open"
+    type: number
+    value_format: "[hh]:mm:ss"
+    sql: datediff(second, ${created_at_raw}, coalesce(${closed_at_raw}, current_timestamp()))/86400.0  ;;
+    description: "Calculates the total time a cases remained opened. If the issue is still open, the duration is calculated from `created_at` to the current timestamp if case is still open; otherwise, it is calculated from `created_at` to `closed_at`."
+
+  }
+
+  dimension: days_open_formatted {
+    label: "Days Open"
+    group_label: "Time Open"
+    type: number
+    value_format: "[>=1]d\"days\" h\"h\" m\"m\" s\"s\";h\"h\" m\"m\" s\"s\"; 0s"
+    sql: datediff(second, ${created_at_raw}, coalesce(${closed_at_raw}, current_timestamp()))/86400.0  ;;
+    description: "Calculates the total days a cases remained opened. If the issue is still open, the duration is calculated from `created_at` to the current timestamp if case is still open; otherwise, it is calculated from `created_at` to `closed_at`."
+  }
+
+  measure: avg_total_time_open {
+    label: "Hs Open Avg"
+    group_label: "Time Open"
+    type: number
+    value_format: "[hh]:mm:ss"
+    sql: ${time_open} ;;
+    description: "Calculates the total time a case remained open. If the case is still open, it calculates from `created_at` to the current timestamp; otherwise, from `created_at` to `closed_at`."
+  }
+
+  measure: avg_total_days_open_formatted {
+    label: "Days Open Avg"
+    group_label: "Time Open"
+    type: number
+    value_format: "[>=1]d\"days\" h\"h\" m\"m\" s\"s\";h\"h\" m\"m\" s\"s\"; 0s"
+    sql: ${days_open_formatted} ;;
+    description: "Displays the total days a case remained open with a formatted output. If the case is still open, the duration is calculated from `created_at` to the current timestamp; otherwise, from `created_at` to `closed_at`."
+  }
+
+  measure: median_total_time_open {
+    label: "Hs Open Median"
+    group_label: "Time Open"
+    type: median
+    value_format: "[hh]:mm:ss"
+    sql: ${time_open} ;;
+    description: "Calculates the median total time a case remained open. If the case is still open, it calculates from `created_at` to the current timestamp; otherwise, from `created_at` to `closed_at`."
+  }
+
+  measure: median_total_days_open_formatted {
+    label: "Days Open Median"
+    group_label: "Time Open"
+    type: median
+    value_format: "[>=1]d\"days\" h\"h\" m\"m\" s\"s\";h\"h\" m\"m\" s\"s\"; 0s"
+    sql: ${days_open_formatted} ;;
+    description: "Displays the median total days a case remained open with a formatted output. If the case is still open, the duration is calculated from `created_at` to the current timestamp; otherwise, from `created_at` to `closed_at`."
+  }
+
+  measure: p95_total_time_open {
+    label: "Hs Open p95"
+    group_label: "Time Open"
+    type: percentile
+    percentile: 95
+    value_format: "[hh]:mm:ss"
+    sql: ${time_open} ;;
+    description: "Calculates the p95 total time a case remained open. If the case is still open, it calculates from `created_at` to the current timestamp; otherwise, from `created_at` to `closed_at`."
+  }
+
+  measure: p95_total_days_open_formatted {
+    label: "Days Open p95"
+    group_label: "Time Open"
+    type: percentile
+    percentile: 95
+    value_format: "[>=1]d\"days\" h\"h\" m\"m\" s\"s\";h\"h\" m\"m\" s\"s\"; 0s"
+    sql: ${days_open_formatted} ;;
+    description: "Displays the p95 of total days a case remained open with a formatted output. If the case is still open, the duration is calculated from `created_at` to the current timestamp; otherwise, from `created_at` to `closed_at`."
+  }
+
 #}
 }

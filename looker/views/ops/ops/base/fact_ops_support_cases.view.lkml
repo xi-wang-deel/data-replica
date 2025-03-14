@@ -356,6 +356,8 @@ view: fact_ops_support_cases {
   }
 
   dimension_group: created_at {
+    label: "Created"
+    group_label: "Created At Timeframes"
     type: time
     timeframes: [
       raw,
@@ -369,6 +371,8 @@ view: fact_ops_support_cases {
   }
 
   dimension_group: closed_at {
+    label: "Closed"
+    group_label: "Closed At Timeframes"
     type: time
     timeframes: [
       raw,

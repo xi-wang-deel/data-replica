@@ -120,7 +120,7 @@
       group_label: "3 - Controls Delta"
       type: count
       filters: [is_zd_solved_tickets_delta_above_threshold: "Yes"]
-      drill_fields: [base_detail*, zd_total_tickets_resolved, tickets_total_solved, zd_solved_tickets_delta ]
+      drill_fields: [base_detail*, zd_total_tickets_resolved, tickets_total_solved, zd_solved_tickets_delta, is_zd_solved_tickets_delta_above_threshold ]
     }
 
     measure: count_cases_with_zd_frt_diff {
@@ -128,7 +128,7 @@
       group_label: "3 - Controls Delta"
       type: count
       filters: [is_zd_frt_delta_above_threshold: "Yes"]
-      drill_fields: [base_detail*, zd_frt_pct, tickets_pct_first_reply_time_sla_tickets_adherence, zd_frt_delta ]
+      drill_fields: [base_detail*, zd_frt_pct, tickets_pct_first_reply_time_sla_tickets_adherence, zd_frt_delta, is_zd_frt_delta_above_threshold ]
     }
 
     measure: count_cases_with_zd_nrt_diff {
@@ -136,7 +136,7 @@
       group_label: "3 - Controls Delta"
       type: count
       filters: [is_zd_nrt_delta_above_threshold: "Yes"]
-      drill_fields: [base_detail*, zd_nrt_pct, tickets_pct_next_reply_time_sla_instances_adherence, zd_nrt_delta ]
+      drill_fields: [base_detail*, zd_nrt_pct, tickets_pct_next_reply_time_sla_instances_adherence, zd_nrt_delta, is_zd_nrt_delta_above_threshold ]
     }
 
     measure: count_cases_with_zd_tpt_diff {
@@ -144,7 +144,7 @@
       group_label: "3 - Controls Delta"
       type: count
       filters: [is_zd_tpt_delta_above_threshold: "Yes"]
-      drill_fields: [base_detail*, zd_tpt_solved_within_24hs_pct, pct_requester_wait_time_sla_tpt_tickets_adherence, zd_tpt_delta ]
+      drill_fields: [base_detail*, zd_tpt_solved_within_24hs_pct, pct_requester_wait_time_sla_tpt_tickets_adherence, zd_tpt_delta, is_zd_tpt_delta_above_threshold ]
     }
 
     measure: count_cases_with_zd_csat_diff {
@@ -152,7 +152,7 @@
       group_label: "3 - Controls Delta"
       type: count
       filters: [is_zd_csat_delta_above_threshold: "Yes"]
-      drill_fields: [base_detail*, zd_tickets_with_csat_higher_than_4_pct, pct_csat_score_positive, zd_csat_delta ]
+      drill_fields: [base_detail*, zd_tickets_with_csat_higher_than_4_pct, pct_csat_score_positive, zd_csat_delta, is_zd_csat_delta_above_threshold ]
     }
 
   ############JIRA############
@@ -162,7 +162,7 @@
       group_label: "3 - Controls Delta"
       type: count
       filters: [is_jira_risks_delta_above_threshold: "Yes"]
-      drill_fields: [base_detail*, total_number_of_risk_events, total_jira_risks, jira_risks_delta ]
+      drill_fields: [base_detail*, total_number_of_risk_events, total_jira_risks, jira_risks_delta, is_jira_risks_delta_above_threshold ]
     }
 
   ############ODP############
@@ -172,7 +172,7 @@
       group_label: "3 - Controls Delta"
       type: count
       filters: [is_odp_eor_cycles_delta_above_threshold: "Yes"]
-      drill_fields: [base_detail*, odp_total_number_of_eor, total_eor_payroll_cycles, odp_eor_cycles_delta ]
+      drill_fields: [base_detail*, odp_total_number_of_eor, total_eor_payroll_cycles, odp_eor_cycles_delta, is_odp_eor_cycles_delta_above_threshold ]
     }
 
     measure: count_cases_with_odp_gp_diff {
@@ -180,7 +180,7 @@
       group_label: "3 - Controls Delta"
       type: count
       filters: [is_odp_gp_cycles_delta_above_threshold: "Yes"]
-      drill_fields: [base_detail*, odp_total_number_of_gp, total_gp_payroll_cycles, odp_gp_cycles_delta ]
+      drill_fields: [base_detail*, odp_total_number_of_gp, total_gp_payroll_cycles, odp_gp_cycles_delta, is_odp_gp_cycles_delta_above_threshold ]
     }
 
     measure: count_cases_with_eor_handled_per_prm_diff {
@@ -188,7 +188,7 @@
       group_label: "3 - Controls Delta"
       type: count
       filters: [is_eor_ees_by_prm_delta_above_threshold: "Yes"]
-      drill_fields: [base_detail*, total_number_of_eor_ees_handled_per_prm, eor_ees_per_prm, eor_ees_by_prm_delta ]
+      drill_fields: [base_detail*, total_number_of_eor_ees_handled_per_prm, eor_ees_per_prm, eor_ees_by_prm_delta, is_eor_ees_by_prm_delta_above_threshold ]
     }
 
     measure: count_cases_with_gp_handled_per_prm_diff {
@@ -196,7 +196,7 @@
       group_label: "3 - Controls Delta"
       type: count
       filters: [ is_gp_ees_by_prm_delta_above_threshold: "Yes"]
-      drill_fields: [base_detail*, total_number_of_gp_ees_handled_per_prm, gp_ees_per_prm, gp_ees_by_prm_delta ]
+      drill_fields: [base_detail*, total_number_of_gp_ees_handled_per_prm, gp_ees_per_prm, gp_ees_by_prm_delta, is_gp_ees_by_prm_delta_above_threshold ]
     }
 
 #}
