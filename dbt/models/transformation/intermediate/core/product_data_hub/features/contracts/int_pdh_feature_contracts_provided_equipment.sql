@@ -1,4 +1,4 @@
--- int_pdh_feature_contracts_provided_equipment.sql
+-- int_pdh_feature_contracts_provided_equipment
 
 {{ config(
     materialized = 'incremental',

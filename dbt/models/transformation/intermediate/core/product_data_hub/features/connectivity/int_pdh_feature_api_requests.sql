@@ -1,4 +1,4 @@
--- int_pdh_feature_api_requests.sql
+-- int_pdh_feature_api_requests
 
 {{ config(
     materialized = 'incremental',

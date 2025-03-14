@@ -1,4 +1,4 @@
--- int_pdh_feature_client_payment_automated_payments.sql
+-- int_pdh_feature_client_payment_automated_payments
 
 {{ config(
     materialized = 'incremental',

@@ -1,4 +1,4 @@
--- int_pdh_feature_deel_hr_mass_editing.sql
+-- int_pdh_feature_deel_hr_mass_editing
 
 {{ config(
     materialized = 'incremental',

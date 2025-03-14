@@ -1,5 +1,5 @@
 product_item_name,category,type,data_team_ownership,is_migrated,is_recommendable,is_golden_deel_feature,is_revenue_generating,recommendation_ownership,adoption_threshold_definition
-api_requests,connectivity,integration,Connectivity Data Team,FALSE,TRUE,TRUE,FALSE,csm,
+api_requests,connectivity,integration,Connectivity Data Team,TRUE,TRUE,TRUE,FALSE,csm,
 client_payment_billing_credits,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,FALSE,,
 client_w_pull_payment_method,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,FALSE,,
 client_w_push_payment_method,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,FALSE,,
@@ -7,17 +7,17 @@ client_balances,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,FALSE,
 client_payment_prefunding,fintech,feature,Data Payments Analytics,FALSE,TRUE,FALSE,FALSE,csm,
 mass_line_item_uploads,contracts,feature,IC Data Analytics,FALSE,TRUE,FALSE,FALSE,csm,
 deel_hr_time_off_usage,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
-deel_hr_mass_editing,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,FALSE,FALSE,csm,
+deel_hr_mass_editing,hr,feature,"Deel HR, Engage & Onboarding",TRUE,TRUE,FALSE,FALSE,csm,
 deel_hr_direct_employee_onboarding,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,FALSE,FALSE,csm,
 deel_hr_dashboards,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,FALSE,FALSE,csm,
 deel_hr_custom_reports,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,FALSE,FALSE,csm,
 eor_onboarding_quote_automation,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,FALSE,,
 eor_onboarding_job_templates,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,FALSE,,
 eor_termination_documents_signed_in_platform_client,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,FALSE,,
-eor_early_invoicing,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,FALSE,,
+eor_early_invoicing,eor,feature,EOR Data Analytics,TRUE,FALSE,FALSE,FALSE,,
 eor_cost_calculator,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,FALSE,,
 eor_termination_documents_signed_in_platform_employee,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,FALSE,,
-gp_expenses,fintech,feature,Data Payments Analytics,FALSE,TRUE,FALSE,FALSE,csm,
+gp_expenses,fintech,feature,Data Payments Analytics,TRUE,TRUE,FALSE,FALSE,csm,
 integrations_internal,connectivity,feature,Connectivity Data Team,FALSE,FALSE,FALSE,FALSE,,
 cmod_contracts,contract_type,product,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
 total_contracts,contract_type,product,IC Data Analytics,FALSE,FALSE,FALSE,FALSE,,
@@ -26,9 +26,9 @@ eor_custom_employee_agreements,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,
 eor_onboarding_ai_passport_validation,eor,feature,EOR Data Analytics,TRUE,FALSE,FALSE,FALSE,csm,
 eor_time_off_request,eor,feature,EOR Data Analytics,FALSE,TRUE,FALSE,FALSE,csm,
 eor_own_entity_calculator,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,FALSE,sales,
-client_payment_automated_payments,fintech,feature,Data Payments Analytics,FALSE,TRUE,TRUE,FALSE,csm,Has the organization enabled autopay configurations? no_adoption: no; adopted: yes
-contracts_provided_equipment,contracts,feature,IC Data Analytics,FALSE,TRUE,TRUE,FALSE,csm,Percentage of active contracts with at least one equipment currently tracked out of all relevant contracts. This DOES NOT includes HOFY or equipment tracked through Deel. no_adoption: 0%; early_adoption: <10% of contracts; adopted: >10% of contracts
-equity_grants,equity,feature,IC Data Analytics,FALSE,TRUE,TRUE,FALSE,sales,% of active contracts with equity tracked (granted or offered); no_adoption 0%; early_adoption <5%; adopted >=5%
+client_payment_automated_payments,fintech,feature,Data Payments Analytics,TRUE,TRUE,TRUE,FALSE,csm,Has the organization enabled autopay configurations? no_adoption: no; adopted: yes
+contracts_provided_equipment,contracts,feature,IC Data Analytics,TRUE,TRUE,TRUE,FALSE,csm,Percentage of active contracts with at least one equipment currently tracked out of all relevant contracts. This DOES NOT includes HOFY or equipment tracked through Deel. no_adoption: 0%; early_adoption: <10% of contracts; adopted: >10% of contracts
+equity_grants,equity,feature,IC Data Analytics,TRUE,TRUE,TRUE,FALSE,sales,% of active contracts with equity tracked (granted or offered); no_adoption 0%; early_adoption <5%; adopted >=5%
 deel_hr_time_off,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,TRUE,FALSE,csm,% of active contracts (all except IC) with time off requests submitted in the last 30 days; no_adoption 0%; early_adoption <20%; adopted >=20%
 eor_expenses,eor,feature,Data Payments Analytics,FALSE,TRUE,TRUE,FALSE,csm,% of active contracts with expense in last 3 months; no_adoption 0%; early_adoption <30%; adopted >=30%
 integrations_accounting,connectivity,integration,Connectivity Data Team,FALSE,TRUE,TRUE,FALSE,csm,adopted: the organization has an accounting integration
@@ -39,9 +39,9 @@ integrations_equity,connectivity,integration,Connectivity Data Team,FALSE,TRUE,T
 integrations_expense_management,connectivity,integration,Connectivity Data Team,FALSE,TRUE,TRUE,FALSE,csm,adopted: the organization has an expense_management integration
 integrations_hris,connectivity,integration,Connectivity Data Team,FALSE,TRUE,TRUE,FALSE,csm,adopted: the organization has an hris integration
 integrations_sso,connectivity,integration,Connectivity Data Team,FALSE,TRUE,TRUE,FALSE,csm,adopted: the organization has an sso integration
-deel_ai,connectivity,feature,Connectivity Data Team,FALSE,TRUE,TRUE,FALSE,csm,>=1 conversation from client or worker in last 30 day; no_adoption: 0 conversations in the last 30 days; adoption: at least 1 conversation in the last 30 days
+deel_ai,connectivity,feature,Connectivity Data Team,TRUE,TRUE,TRUE,FALSE,csm,>=1 conversation from client or worker in last 30 day; no_adoption: 0 conversations in the last 30 days; adoption: at least 1 conversation in the last 30 days
 deel_hr_org_chart_relationships,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,TRUE,FALSE,csm,no_adoption: no usage; adoption:  >=1 uses
-eor_hourly_contracts,contract_type,feature,EOR Data Analytics,FALSE,FALSE,TRUE,FALSE,sales,adopted: at least 1 active eor_hourly contract
+eor_hourly_contracts,contract_type,feature,EOR Data Analytics,TRUE,FALSE,TRUE,FALSE,sales,adopted: at least 1 active eor_hourly contract
 hris_contracts,contract_type,product,"Deel HR, Engage & Onboarding",FALSE,TRUE,TRUE,FALSE,sales,adopted: at least 1 active hris contract
 misclassification_assessment,contracts,feature,IC Data Analytics,FALSE,TRUE,TRUE,FALSE,,% of active profiles (IC) with misclassification assessment in the last 12 months; no_adoption 0%; early_adoption <10%; adopted >=10%
 deel_hr_setup,hr,product,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,FALSE,,"If an org has active contracts and deel HR setup date is in place, we consider it as adopted."
@@ -77,7 +77,7 @@ eor_benefits_life_insurance,eor,product,Benefits,FALSE,FALSE,FALSE,TRUE,csm,
 eor_benefits_pension,eor,product,Benefits,FALSE,FALSE,FALSE,TRUE,csm,
 eor_benefits_meal_voucher,eor,product,Benefits,FALSE,FALSE,FALSE,TRUE,csm,
 eor_benefits_mental_health,eor,product,Benefits,FALSE,FALSE,FALSE,TRUE,csm,
-eor_benefits,eor,product,Benefits,FALSE,TRUE,TRUE,TRUE,csm,"Percentage of active EOR contract enrolled to benefits (of any type); no_adoption: 0 contracts enrolled; early_adoption: Less than 30% EOR active contracts enrolled; adopted: 30% or more EOR active contracts enrolled"""
+eor_benefits,eor,product,Benefits,TRUE,TRUE,TRUE,TRUE,csm,"Percentage of active EOR contract enrolled to benefits (of any type); no_adoption: 0 contracts enrolled; early_adoption: Less than 30% EOR active contracts enrolled; adopted: 30% or more EOR active contracts enrolled"""
 contracts_travel_insurance,contracts,feature,IC Data Analytics,FALSE,FALSE,TRUE,TRUE,,% of active contracts with travel insurance; no_adoption = 0%; early_adoption <5%; adopted >=5%
 background_checks,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,TRUE,TRUE,csm,One BGC requested out of the last three active contracts created of the relevant type
 eor_mobility_contracts,contract_type,product,EOR Data Analytics,FALSE,TRUE,TRUE,TRUE,sales,adopted: at least 1 active eor_mobility contract

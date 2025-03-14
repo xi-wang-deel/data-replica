@@ -1,4 +1,4 @@
--- int_pdh_feature_equity_grants.sql
+-- int_pdh_feature_equity_grants
 
 {{ config(
     materialized = 'incremental',

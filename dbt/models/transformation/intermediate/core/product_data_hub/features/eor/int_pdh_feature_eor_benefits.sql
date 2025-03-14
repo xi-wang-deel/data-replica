@@ -1,4 +1,4 @@
--- int_pdh_feature_eor_benefits.sql
+-- int_pdh_feature_eor_benefits
 
 {{ config(
     materialized = 'incremental',

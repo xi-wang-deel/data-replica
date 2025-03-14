@@ -1,4 +1,4 @@
--- int_pdh_feature_eor_hourly_contracts.sql
+-- int_pdh_feature_eor_hourly_contracts
 
 {{ config(
     materialized = 'incremental',

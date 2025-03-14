@@ -1,4 +1,4 @@
--- int_pdh_feature_deel_ai.sql
+-- int_pdh_feature_deel_ai
 
 {{ config(
     materialized = 'incremental',

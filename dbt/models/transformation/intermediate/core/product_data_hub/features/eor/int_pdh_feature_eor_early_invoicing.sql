@@ -1,4 +1,4 @@
--- int_pdh_feature_eor_early_invoicing.sql
+-- int_pdh_feature_eor_early_invoicing
 
 {{ config(
     materialized = 'incremental',

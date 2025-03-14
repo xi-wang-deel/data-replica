@@ -1,4 +1,4 @@
--- int_pdh_feature_gp_expenses.sql
+-- int_pdh_feature_gp_expenses
 
 {{ config(
     materialized = 'incremental',
