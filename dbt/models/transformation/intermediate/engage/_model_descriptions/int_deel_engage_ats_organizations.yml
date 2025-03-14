@@ -1,0 +1,87 @@
+version: 2
+
+models:
+  - name: int_deel_engage_ats_organizations
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This model contains organization data from the ATS feature
+
+    columns:
+      - name: organization_features_id
+        description: |
+          {{ doc("stg_deel_ats__organization_features__organization_features_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: ats_organization_id
+        description: |
+          {{ doc("stg_deel_ats__organizations__ats_organization_id") }}
+
+      - name: candidate_id_sequence_current_value
+        description: |
+          {{ doc("stg_deel_ats__organizations__candidate_id_sequence_current_value") }}
+      
+      - name: is_candidate_consent_required
+        description: |
+          {{ doc("stg_deel_ats__organizations__is_candidate_consent_required") }}
+      
+      - name: application_id_sequence_current_value
+        description: |
+          {{ doc("stg_deel_ats__organizations__application_id_sequence_current_value") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_ats__organizations__name") }}
+      
+      - name: departments_and_teams_sync_with_deel_hr_enabled_at
+        description: |
+          {{ doc("stg_deel_ats__organizations__departments_and_teams_sync_with_deel_hr_enabled_at") }}
+      
+      - name: departments_and_teams_last_synced_with_deel_hr_at
+        description: |
+          {{ doc("stg_deel_ats__organizations__departments_and_teams_last_synced_with_deel_hr_at") }}
+      
+      - name: locations_last_synced_with_deel_hr_at
+        description: |
+          {{ doc("stg_deel_ats__organizations__locations_last_synced_with_deel_hr_at") }}
+      
+      - name: locations_sync_with_deel_hr_enabled_at
+        description: |
+          {{ doc("stg_deel_ats__organizations__locations_sync_with_deel_hr_enabled_at") }}
+      
+      - name: org_created_at
+        description: |
+          {{ doc("stg_deel_ats__organizations__created_at") }}
+
+      - name: feature_id
+        description: |
+          {{ doc("stg_deel_ats__organization_features__feature_id") }}
+      
+      - name: created_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_ats__organization_features__created_by_hris_organization_user_id") }}
+      
+      - name: organization_feature_deleted_at
+        description: |
+          {{ doc("stg_deel_ats__organization_features__deleted_at") }}
+      
+      - name: organization_feature_created_at
+        description: |
+          {{ doc("stg_deel_ats__organization_features__created_at") }}
+
+      - name: slug
+        description: |
+          {{ doc("stg_deel_ats__features__slug") }}
+      
+      - name: label
+        description: |
+          {{ doc("stg_deel_ats__features__label") }}
+      
+      - name: feature_created_at
+        description: |
+          {{ doc("stg_deel_ats__features__created_at") }}
+
+
+      

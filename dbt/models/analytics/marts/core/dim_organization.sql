@@ -526,6 +526,7 @@ final as (
         base_organization.deel_it_status,
         base_organization.multiple_signatures,
         base_organization.contract_creation_approval_policy_status,
+        base_organization.has_ats_enabled,
 
         -- Booleans - Product Interest
         base_organization.has_product_interest,
@@ -600,6 +601,7 @@ final as (
         base_organization.created_at as created_date,
         base_organization.netx_terms_created_at,
         base_organization.first_credit_score_created_at,
+        base_organization.ats_enabled_at,
 
         -- Timestamps - Product Activation
         base_organization.deel_hr_last_enabled_at,

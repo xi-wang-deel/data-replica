@@ -602,6 +602,15 @@ mandatory_overdue_fees_setting as (
     where key = 'mandatory_overdue_fee'
 ),
 
+ats_enabled_organizations as (
+    select
+        organization_id,
+        organization_feature_created_at
+    from {{ ref('int_deel_engage_ats_organizations') }}
+    where slug = 'ats_base' --- this is the core feature and is used to identify all orgs that have enabled ATS
+    qualify row_number() over (partition by organization_id order by organization_feature_created_at desc) = 1
+),
+
 final as (
     select
         -- IDs
@@ -744,6 +753,7 @@ final as (
         bgc_orgs.organization_id is not null as org_has_bgc_account,
         apcc.has_contract_creation_approval_policy,
         ofs.organization_id is not null as has_mandatory_overdue_fee,
+        iff(aeo.organization_id is not null, true, false) as has_ats_enabled,
 
         -- Booleans - Product Activation Pane on Org
         pa.is_deel_hr_enabled,
@@ -848,6 +858,7 @@ final as (
         ow.crediting_window_end_original,
         aopt.netx_terms_created_at,
         cs.first_credit_score_created_at,
+        aeo.organization_feature_created_at as ats_enabled_at,
 
         -- Timestamps - Product Activation
         org.deel_it_activated_at,
@@ -982,6 +993,8 @@ final as (
             on org.organization_id = apcc.organization_id
         left join mandatory_overdue_fees_setting as ofs
             on org.organization_id = ofs.organization_id
+        left join ats_enabled_organizations as aeo
+            on org.organization_uuid = aeo.organization_id
 )
 
 select *

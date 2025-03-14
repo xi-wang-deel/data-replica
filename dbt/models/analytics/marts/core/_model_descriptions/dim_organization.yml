@@ -1125,3 +1125,11 @@ models:
       - name: first_eor_invoice_due_date
         description: |
           {{ doc("base_organization__first_eor_invoice_due_date") }}
+
+      - name: ats_enabled_at
+        description: |
+          {{ doc("stg_deel_ats__organization_features__created_at") }}
+  
+      - name: has_ats_enabled
+        description: |
+          {{ doc("base_organization__has_ats_enabled") }}

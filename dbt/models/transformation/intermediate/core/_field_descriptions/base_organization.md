@@ -473,3 +473,6 @@ Creation date of the row with key = 'mandatory_overdue_fee' in the organization 
 Due date of the first EOR invoice for organization
 {% enddocs %}
 
+{% docs base_organization__has_ats_enabled %}
+Boolean, whether the organization has ATS enabled or not
+{% enddocs %}
