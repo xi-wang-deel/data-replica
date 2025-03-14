@@ -102,6 +102,7 @@ final as (
         count_contracts_active_payg,
         count_contracts_active_shield,
         count_contracts_active_gp,
+        count_contracts_active_usp,
         count_contracts_active_hris,
         count_contracts_active_peo,
         count_contracts_active_created_last6m,

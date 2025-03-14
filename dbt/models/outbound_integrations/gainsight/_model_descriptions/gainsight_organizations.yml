@@ -132,6 +132,10 @@ models:
         description: |
           {{ doc("dim_organization__count_gp_contracts_active") }}
 
+      - name: count_contracts_active_usp
+        description: |
+          {{ doc("dim_organization__count_usp_contracts_active") }}
+
       - name: count_contracts_active_peo
         description: |
           {{ doc("dim_organization__count_peo_contracts_active") }}
