@@ -310,6 +310,12 @@ view: fact_ops_workbench_tasks {
     description: "Indicates origin by which the task was created: internal_request, admin, nats, request_portal or alicia_redirected"
   }
 
+  dimension: is_task_config_archived {
+    type: yesno
+    sql: ${TABLE}."IS_TASK_CONFIG_ARCHIVED" ;;
+    description: "Indicates if task config is archived or not"
+  }
+
 #}
 
 #################
