@@ -21,7 +21,7 @@ with final as (
         audience,
         owner_team,
         lower(criticality) as criticality,
-        event_action,
+        null as event_name,  -- temporary change against column renaming in the source
         delete_reason,
 
         -- booleans

@@ -18,7 +18,7 @@ with final as (
         templates.audience,
         templates.owner_team,
         templates.criticality,
-        templates.event_action,
+        templates.event_name,
         templates.delete_reason,
 
         templates.is_template_disabled,

@@ -52,7 +52,7 @@ select
     et.audience as email_template_audience,
     et.owner_team as email_template_owner_team,
     et.criticality,
-    et.event_action,
+    et.event_name,
     et.delete_reason as email_template_delete_reason,
 
     et.is_template_disabled,
