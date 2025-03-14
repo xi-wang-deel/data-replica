@@ -15,6 +15,9 @@ with final as (
         journal_entry_id,
 
         -- Strings
+        account_name,
+        account_type,
+        account_description,
         transaction_type,
         subsidiary_name,
 

@@ -32,6 +32,21 @@ models:
         description: |
           {{ doc("stg_netsuite_deel__accounts__account_number") }}
 
+      - name: account_description
+        description: |
+          {{ doc("stg_netsuite_deel__accounts__account_description") }}
+        data_type: varchar
+
+      - name: account_name
+        description: |
+          {{ doc("stg_netsuite_deel__accounts__account_name") }}
+        data_type: varchar
+
+      - name: account_type
+        description: |
+          {{ doc("stg_netsuite_deel__accounts__account_type") }}
+        data_type: varchar
+
       - name: usd_amount
         description: |
           {{ doc("stg_netsuite_deel__transaction_accountingline__amount_linked") }}

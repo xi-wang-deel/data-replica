@@ -29,7 +29,10 @@ cumulative as (
     select
         d.account_number,
         d.account_id,
-        d.account_name,
+        f.account_name,
+        f.account_type,
+        f.account_description,
+
         d.date as balance_date,
         sum(case when f.transaction_type = 'je_standard' then f.usd_amount else 0 end) as je_standard_balance_usd,
         sum(case when f.transaction_type = 'je_reversal' then f.usd_amount else 0 end) as je_reversal_balance_usd,
@@ -58,6 +61,8 @@ final as (
 
         -- Strings
         account_name,
+        account_type,
+        account_description,
 
         -- Numerics
         je_standard_balance_usd,

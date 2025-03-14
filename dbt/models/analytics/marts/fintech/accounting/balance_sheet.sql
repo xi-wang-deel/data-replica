@@ -14,6 +14,8 @@ with final as (
 
         -- Strings
         account_name,
+        account_type,
+        account_description,
 
         -- Numerics
         je_standard_balance_usd,

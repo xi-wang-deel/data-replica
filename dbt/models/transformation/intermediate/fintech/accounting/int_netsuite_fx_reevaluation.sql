@@ -18,6 +18,9 @@ with final as (
         t.journal_entry_id,
 
         -- Strings
+        nsacc.account_description,
+        nsacc.account_name,
+        nsacc.account_type,
         nsacc.account_number as account_number,
         sub.subsidiary_name,
 

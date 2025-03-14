@@ -18,8 +18,11 @@ with data_union as ( /* union JE and FX revaluations */
         year(transaction_date) as transaction_year,
         sum(usd_amount) as usd_amount,
 
-        case when reversal_date is null then 'je_standard' else 'je_reversal' end as transaction_type,
+        account_name,
+        account_type,
+        account_description,
         subsidiary_name,
+        case when reversal_date is null then 'je_standard' else 'je_reversal' end as transaction_type,
 
         transaction_date,
         reversal_date,
@@ -41,8 +44,11 @@ with data_union as ( /* union JE and FX revaluations */
         year(transaction_date) as transaction_year,
         sum(usd_amount) as usd_amount,
 
-        case when reversal_date is null then 'fx_reevaluation_standard' else 'fx_reevaluation_reversal' end as transaction_type,
+        account_name,
+        account_type,
+        account_description,
         subsidiary_name,
+        case when reversal_date is null then 'fx_reevaluation_standard' else 'fx_reevaluation_reversal' end as transaction_type,
 
         transaction_date,
         reversal_date,
@@ -63,8 +69,11 @@ final as (
         journal_entry_id,
 
         -- Strings
-        transaction_type,
+        account_name,
+        account_type,
+        account_description,
         subsidiary_name,
+        transaction_type,
 
         -- Numerics
         account_number,
