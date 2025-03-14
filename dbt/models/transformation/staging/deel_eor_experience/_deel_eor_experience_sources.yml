@@ -26,6 +26,7 @@ sources:
       - name: custom_employment_verification_letter_types
       - name: downloaded_employee_documents
       - name: eor_employee_agreement_template_details
+      - name: employee_documents
       - name: employment_verification_letter_requests
       - name: fixed_adjustments
       - name: incentive_plans
@@ -34,6 +35,7 @@ sources:
       - name: offboarding_costs_calculations_contract
       - name: organization_settings
       - name: payroll_verification_details
+      - name: s3file
       - name: taxreduction
       - name: taxreductionrule
       - name: templates

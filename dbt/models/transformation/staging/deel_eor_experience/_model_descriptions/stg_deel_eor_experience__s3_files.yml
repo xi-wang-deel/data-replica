@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__s3_files
+    config:
+      group: eor
+    description:  |
+
+      Generic S3 file representation (coming from our employee tribe common library)
+
+    columns:
+      - name: s3_file_id
+        description: |
+          {{ doc("stg_deel_eor_experience__s3_files__s3_file_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: file_type
+        description: |
+          {{ doc("stg_deel_eor_experience__s3_files__file_type") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_eor_experience__s3_files__name") }}
+
+      - name: path
+        description: |
+          {{ doc("stg_deel_eor_experience__s3_files__path") }}
+
+      - name: s3_key
+        description: |
+          {{ doc("stg_deel_eor_experience__s3_files__s3_key") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_eor_experience__s3_files__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_eor_experience__s3_files__updated_at") }}
