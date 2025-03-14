@@ -233,7 +233,7 @@ merged_data as (
             where
                 b.organization_id = base_data.organization_id
                 and b.product = base_data.product
-                and b.product = base_data.recommendation_channel
+                and b.recommendation_channel = base_data.recommendation_channel
                 and b.first_recommendation_date < base_data.first_recommendation_date
                 and b.adoption_date is null
         )
