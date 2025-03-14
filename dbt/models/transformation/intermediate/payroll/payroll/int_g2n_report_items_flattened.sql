@@ -52,7 +52,9 @@
         'Incentive Payment Plan', 'Health & Wellness Allowance (Allowance)',
         'Other wage additions', 'STATUTORY BONUS', 'Gross Deduction',
         'Car Allowance (Allowance)', 'Phone Allowance (Allowance)', 'Internet Allowance (Allowance)',
-        '4900 13th Salary'
+        '4900 13th Salary', 'Net Pay (Without Expenses)', 'Vacation Pay (Current month)',
+        'ODP Offset', 'Monthly gross salary- regular work', '7200 EE Social Security',
+        'Other Adjustments'
     ]
 -%}
 
@@ -213,7 +215,7 @@ coalescing_transformed_fields as (
         contract_oid,
         employee_name,
         -- two field for the same number, one for EOR cycles and one for PEO and GP
-        coalesce(eor_ops_current_pay_cycle_base_salary, base_salary) as base_salary,
+        coalesce(monthly_gross_salary__regular_work, eor_ops_current_pay_cycle_base_salary, base_salary) as base_salary,
         -- some cycles have 'total_wage_additions' as gross pay
         coalesce(gross_pay, total_wage_additions) as gross_pay,
         coalesce(net_pay, net_salary, eor_ops_net_salary) as net_pay,
@@ -273,7 +275,11 @@ coalescing_transformed_fields as (
         statutory_bonus,
         gross_deduction,
         phone_allowance_allowance,
-        internet_allowance_allowance
+        internet_allowance_allowance,
+        net_pay_without_expenses,
+        vacation_pay_current_month,
+        odp_offset,
+        other_adjustments
 
     from all_transformed_fields
 ),
@@ -292,6 +298,7 @@ worker_and_contributions as (
         + coalesce(ee___dental_insurance, 0)
         + coalesce(ee___state_province_region_tax, 0)
         + coalesce(ee___supplemental_health_insurance, 0)
+        + coalesce(_7200_ee_social_security, 0)
             as worker_and_contribution
     from all_transformed_fields
 ),
@@ -390,6 +397,10 @@ final as (
         coalesce(ctf.gross_deduction, 0) as gross_deduction,
         coalesce(ctf.phone_allowance_allowance, 0) as phone_allowance_allowance,
         coalesce(ctf.internet_allowance_allowance, 0) as internet_allowance_allowance,
+        coalesce(ctf.net_pay_without_expenses, 0) as net_pay_without_expenses,
+        coalesce(ctf.vacation_pay_current_month, 0) as vacation_pay_current_month,
+        coalesce(ctf.odp_offset, 0) as odp_offset,
+        coalesce(ctf.other_adjustments, 0) as other_adjustments,
 
         -- Booleans
 

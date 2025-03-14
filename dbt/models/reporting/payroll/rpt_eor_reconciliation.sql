@@ -12,23 +12,21 @@
 {% set hourly_report_types = [
     'anytime_payroll_fee', 'deposit', 'local_collection_fee',
     'management_fee', 'eor_funding_statement', 'mobility_immigration_dependant',
-    'mobility_immigration_work_permit', 'mobility_immigration_dependant_renewal'] %}
+    'mobility_immigration_work_permit', 'mobility_immigration_dependant_renewal',
+    'external_legal_advisory_cost'
+    ] %}
 
 /* creating a list of EOR entity ID to be added in report */
 /*
-     EOR SPAIN = 27644 | EOR CHILE = 27670 | EOR Deel South Africa = 27689
-     Deel Korea Ltd = 27673 | EOR Canada = 27672 | EOR BRAZIL = 27639
-     EOR RUSSIA = 27638 and 43769 | EOR INDIA = 27692 | EOR Kazakhstan = 45436
-     EOR Australia = 27661 | EOR New Zealand = 27654 | EOR Egypt = 27669
-     EOR Jordan = 56607 | EOR UAE = 34824 | EOR India = 27692 | EOR Bulgaria = 27700
-     EOR Bangladesh = 30949 | EOR Luxembourg = 31796 | EOR Mexico = 27667
-     EOR Austria = 27677 | EOR Belgium = 28583 | EOR Singapore = 27708 and 60130
+    entity list:
+    https://docs.google.com/spreadsheets/d/1hmPeJqUFjARXsPVykyge_uUUCnfVqnylyUW-0I4oVcc/edit?gid=0#gid=0
 */
 {% set validated_eor_entity_id = [
     '27670', '27644', '27689', '27673', '27672', '27639', '27638',
     '43769', '27692', '45436', '27661', '27654', '27669', '56607',
-    '34824', '27692', '27700', '30949', '31796', '27667', '27677',
-    '28583', '27708', '60130',
+    '34824', '27700', '30949', '31796', '27667', '27677', '27688',
+    '28583', '27708', '60130', '27666', '27940', '30758', '27683',
+    '27687'
     ] %} -- Todo: add a mapping of EOR ID and Country
 
 with date_spine as (
@@ -456,7 +454,7 @@ reconciliation_in_g2n_currency as ( -- TODO: separate offcycle from regular cycl
         ig2n.invoice_component_type,
         ig2n.invoice_component_amount,
 
-        -- case when logic to get the g2n amount in local currency
+        /* Case when logic to get the g2n amount in LOCAL CURRENCY */
         case
             when ig2n.invoice_component_type = 'total'
                 then
@@ -492,13 +490,13 @@ reconciliation_in_g2n_currency as ( -- TODO: separate offcycle from regular cycl
                             )
                     end
             when ig2n.invoice_component_type = 'expense' then ig2n.adjustment_amount
-            when ig2n.invoice_component_type = 'work' then ig2n.base_salary
+            when (ig2n.invoice_component_type = 'work' or ig2n.invoice_component_type = 'g2n_subcategory_pay_rate') then ig2n.base_salary
             when ig2n.invoice_component_type = 'bonus' then ig2n.adjustment_amount
             when ig2n.invoice_component_type = 'health_allowance'
                 then
                     case
                         when ig2n.payroll_legal_entity_id = '27673' then ig2n.allianz_health_ins
-                        else ig2n.private_medical_insurance + ig2n.health__wellness_allowance + ig2n.healthcare_benefit_in_kind
+                        else 0
                     end
             when ig2n.invoice_component_type = 'accrued_holiday' then ig2n.eor_ops_vacation_accrual_payout
             when ig2n.invoice_component_type = 'severance' then ig2n.eor_ops_severance_payout
@@ -527,13 +525,22 @@ reconciliation_in_g2n_currency as ( -- TODO: separate offcycle from regular cycl
                         else ig2n.sign_on_bonus
                     end
             when ig2n.invoice_component_type = 'g2n_net_pay' then ig2n.net_pay
-            when ig2n.invoice_component_type = 'g2n_employer_contributions' then ig2n.eor_ops_employer_contributions
+            when ig2n.invoice_component_type = 'g2n_employer_contributions' then ig2n.employer_contribution
             when ig2n.invoice_component_type = 'g2n_worker_tax_and_contributions' then ig2n.worker_and_contribution
-            when ig2n.invoice_component_type = 'g2n_eor_net_pay_without_expenses' then ig2n.net_pay
-            when ig2n.invoice_component_type = 'g2n_total_expenses' then ig2n.expenses_net
+            when ig2n.invoice_component_type = 'g2n_eor_net_pay_without_expenses' then ig2n.net_pay_without_expenses
+            when ig2n.invoice_component_type = 'g2n_subcategory_severance'
+                then iff(ig2n.notice_pay > 0, ig2n.notice_pay, ig2n.eor_ops_severance_payout)
+            when ig2n.invoice_component_type = 'g2n_total_expenses'
+                then coalesce(ig2n.expenses_net, ig2n.expense_reimbursement_not_taxable)
+            when ig2n.invoice_component_type = 'g2n_other_adjustments' then ig2n.other_adjustments
+            when ig2n.invoice_component_type = 'g2n_subcategory_vacation_payout'
+                then iff(ig2n.vacation_pay_current_month = 0, ig2n.eor_ops_vacation_accrual_payout, ig2n.vacation_pay_current_month)
+            when ig2n.invoice_component_type = 'g2n_odp_offset' then ig2n.odp_offset
             else 0
 
         end as g2n_amount,
+
+        /* END OF LOCAL CURRENCY LOGIC */
 
         -- case when logic for g2n value in a currency other than the local currency when there is an fx conversion
         -- only G2N values should be converted; allowance is calculated in the invoice currency already
@@ -556,7 +563,7 @@ reconciliation_in_g2n_currency as ( -- TODO: separate offcycle from regular cycl
                         For some reason this month is the only one with value 0 in field employer contribution which is wrong
                     */
                     case
-                        when ig2n.eor_ops_employer_contributions_contract_currency = 0
+                        when ig2n.eor_ops_employer_contributions = 0
                             then
                                 (
                                     ig2n.wage_additions___country_specific_contract_currency
@@ -572,13 +579,17 @@ reconciliation_in_g2n_currency as ( -- TODO: separate offcycle from regular cycl
                             )
                     end
             when ig2n.invoice_component_type = 'expense' then ig2n.adjustment_amount
-            when ig2n.invoice_component_type = 'work' then ig2n.base_salary_contract_currency
+            when (ig2n.invoice_component_type = 'work' or ig2n.invoice_component_type = 'g2n_subcategory_pay_rate')
+                then ig2n.base_salary_contract_currency
             when ig2n.invoice_component_type = 'bonus' then ig2n.adjustment_amount
             when ig2n.invoice_component_type = 'health_allowance'
                 then
                     case
                         when ig2n.payroll_legal_entity_id = '27673' then ig2n.allianz_health_ins_contract_currency
-                        else ig2n.private_medical_insurance_contract_currency + ig2n.health__wellness_allowance_contract_currency + ig2n.healthcare_benefit_in_kind_contract_currency
+                        else
+                            ig2n.private_medical_insurance_contract_currency
+                            + ig2n.health__wellness_allowance_contract_currency
+                            + ig2n.healthcare_benefit_in_kind_contract_currency
                     end
             when ig2n.invoice_component_type = 'accrued_holiday' then ig2n.eor_ops_vacation_accrual_payout_contract_currency
             when ig2n.invoice_component_type = 'severance' then ig2n.eor_ops_severance_payout_contract_currency
@@ -601,16 +612,27 @@ reconciliation_in_g2n_currency as ( -- TODO: separate offcycle from regular cycl
                 then
                     case
                         /* few records with invoice signing_bonus and G2N considering bonus country specific as bonus value */
-                        when ig2n.payroll_legal_entity_id = '27670' then ig2n.sign_on_bonus_contract_currency + ig2n.bonus___country_specific_contract_currency
+                        when ig2n.payroll_legal_entity_id = '27670'
+                            then ig2n.sign_on_bonus_contract_currency + ig2n.bonus___country_specific_contract_currency
                         /* few records have signing_bonus in invoice with G2N bonus_payment matching the value */
                         when ig2n.payroll_legal_entity_id in ('27689', '27673') then ig2n.bonus_payment_contract_currency
                         else ig2n.sign_on_bonus_contract_currency
                     end
             when ig2n.invoice_component_type = 'g2n_net_pay' then ig2n.net_pay_contract_currency
-            when ig2n.invoice_component_type = 'g2n_employer_contributions' then ig2n.eor_ops_employer_contributions_contract_currency
+            when ig2n.invoice_component_type = 'g2n_employer_contributions' then ig2n.employer_contribution_contract_currency
             when ig2n.invoice_component_type = 'g2n_worker_tax_and_contributions' then ig2n.worker_and_contribution_contract_currency
-            when ig2n.invoice_component_type = 'g2n_eor_net_pay_without_expenses' then ig2n.net_pay_contract_currency
-            when ig2n.invoice_component_type = 'g2n_total_expenses' then ig2n.expenses_net_contract_currency
+            when ig2n.invoice_component_type = 'g2n_eor_net_pay_without_expenses' then ig2n.net_pay_without_expenses_contract_currency
+            when ig2n.invoice_component_type = 'g2n_subcategory_severance'
+                then iff(ig2n.notice_pay_contract_currency > 0, ig2n.notice_pay_contract_currency, ig2n.eor_ops_severance_payout_contract_currency)
+            when ig2n.invoice_component_type = 'g2n_total_expenses'
+                then coalesce(
+                                ig2n.expenses_net_contract_currency,
+                                ig2n.expense_reimbursement_not_taxable_contract_currency
+                            )
+            when ig2n.invoice_component_type = 'g2n_other_adjustments' then ig2n.other_adjustments_contract_currency
+            when ig2n.invoice_component_type = 'g2n_subcategory_vacation_payout'
+                then iff(ig2n.vacation_pay_current_month_contract_currency = 0, ig2n.eor_ops_vacation_accrual_payout_contract_currency, ig2n.vacation_pay_current_month_contract_currency)
+            when ig2n.invoice_component_type = 'g2n_odp_offset' then ig2n.odp_offset_contract_currency
             else 0
 
         end as g2n_amount_contract_currency,
@@ -627,6 +649,37 @@ reconciliation_in_g2n_currency as ( -- TODO: separate offcycle from regular cycl
             on c.contract_oid = eorc.contract_oid
         inner join {{ ref('dim_legal_entity') }} as le
             on eorc.contract_owning_legal_entity_id = le.legal_entity_id
+),
+
+total_component_calculation as (
+    select
+        contract_oid,
+        first_day_of_month,
+        invoice_id,
+        sum(coalesce(g2n_amount, 0)) as g2n_amount,
+        sum(coalesce(g2n_amount_contract_currency, 0)) as g2n_amount_contract_currency
+    from reconciliation_in_g2n_currency
+    where invoice_component_type != 'total'
+    group by all
+),
+
+total_component as (
+    select
+        r.* exclude (g2n_amount, g2n_amount_contract_currency),
+        iff(
+            r.invoice_component_type = 'total' and r.first_day_of_month >= '2025-02-01',
+            t.g2n_amount,
+            r.g2n_amount)
+        as g2n_amount,
+        iff(
+            r.invoice_component_type = 'total' and r.first_day_of_month >= '2025-02-01',
+            t.g2n_amount_contract_currency,
+            r.g2n_amount_contract_currency)
+        as g2n_amount_contract_currency
+
+    from reconciliation_in_g2n_currency as r
+        inner join total_component_calculation as t
+            on r.invoice_id = t.invoice_id
 ),
 
 reconciliation_in_invoice_currency as (
@@ -650,7 +703,7 @@ reconciliation_in_invoice_currency as (
             when diff_invoice_g2n_funding < 0 then 'under_invoiced'
         end as funding_reconciliation_status
 
-    from reconciliation_in_g2n_currency
+    from total_component
 ),
 
 deel_internal_contracts as (

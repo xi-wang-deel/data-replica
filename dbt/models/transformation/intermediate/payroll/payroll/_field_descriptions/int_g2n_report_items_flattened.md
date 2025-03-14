@@ -254,3 +254,19 @@ Phone allowance
 {% docs int_g2n_report_items_flattened___internet_allowance_allowance %}
 Internet allowance
 {% enddocs %}
+
+{% docs int_g2n_report_items_flattened___net_pay_without_expenses %}
+Net pay G2N component
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___vacation_pay_current_month %}
+Vacation pay G2N component 
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___odp_offset %}
+G2N component for on demand payroll
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___other_adjustments %}
+Adjustment G2N component
+{% enddocs %}

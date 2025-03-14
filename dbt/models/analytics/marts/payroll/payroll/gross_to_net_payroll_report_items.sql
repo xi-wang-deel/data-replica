@@ -80,6 +80,10 @@ with final as (
         gross_deduction,
         phone_allowance_allowance,
         internet_allowance_allowance,
+        net_pay_without_expenses,
+        vacation_pay_current_month,
+        odp_offset,
+        other_adjustments,
 
         -- Booleans
         -- Dates

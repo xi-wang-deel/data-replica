@@ -255,3 +255,19 @@ models:
       - name: internet_allowance_allowance
         description: |
           {{ doc("int_g2n_report_items_flattened___internet_allowance_allowance") }}
+
+      - name: net_pay_without_expenses
+        description: |
+          {{ doc("int_g2n_report_items_flattened___net_pay_without_expenses") }}
+
+      - name: vacation_pay_current_month
+        description: |
+          {{ doc("int_g2n_report_items_flattened___vacation_pay_current_month") }}
+
+      - name: odp_offset
+        description: |
+          {{ doc("int_g2n_report_items_flattened___odp_offset") }}
+
+      - name: other_adjustments
+        description: |
+          {{ doc("int_g2n_report_items_flattened___other_adjustments") }}
