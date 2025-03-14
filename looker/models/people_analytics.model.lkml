@@ -6,7 +6,10 @@ include: "../views/people_analytics/*/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
-
+access_grant: internal_comp {
+  user_attribute: can_access_aggregated_internal_compensation
+  allowed_values: ["yes"]
+}
 
 
 ################
@@ -178,6 +181,7 @@ explore: dim_deel_employees_hris_cleaned {
   ### SHARED SCHEMA EXPLORES ###
   
 explore: fact_internal_cogs_costs {
+  required_access_grants: [internal_comp]
   label: "Internal COGS Costs"
   view_label: "Internal COGS Costs"
   description: "This model brings information of costs on COGS split by finance departments"

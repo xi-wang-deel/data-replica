@@ -36,6 +36,7 @@ view: fact_internal_cogs_costs {
     type: date
     sql: ${TABLE}.base_month ;;
     description: ""
+    allow_fill: no
   }
 
   dimension: finance_department {
@@ -78,6 +79,7 @@ view: fact_internal_cogs_costs {
     type: sum
     sql: ${TABLE}.flc_usd ;;
     description: ""
+    value_format: "0.00"
   }
 
 #}
