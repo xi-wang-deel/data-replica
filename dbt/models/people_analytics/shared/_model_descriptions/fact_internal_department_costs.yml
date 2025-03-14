@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: fact_internal_department_costs
+    config:
+      group: people
+    description: |
+      View that aggregates on department_tier_2 and department_tier_3 levels for Deel internal worker with costs. 
+    
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc('fact_internal_department_costs__unique_key') }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: base_month
+        description: |
+          {{ doc('fact_workers_monthly_activity__base_month') }}
+
+      - name: worker_cost_usd
+        description: |
+          {{ doc('fact_workers_monthly_activity__total_worker_cost_usd_estimated') }}
+
+      - name: department_top_level
+        description: |
+          {{ doc('dim_deel_employees_hris__department_top_level') }}
+
+      - name: department_tier_2
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_2') }}
+
+      - name: department_tier_3
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_3') }}
+
+      - name: contract_country
+        description: |
+          {{ doc('dim_deel_employees_hris__contract_country') }}
+          
+      - name: job_title
+        description: |
+          {{ doc('stg_deel_public__hris_employments__job_title') }}
+
+      - name: headcount
+        description: |
+          {{ doc('fact_workers_monthly_activity__total_active_workers') }}
+
+      - name: starters
+        description: |
+          {{ doc('fact_workers_monthly_activity__total_hired_workers') }}
+
+      - name: terminated_workers
+        description: |
+          {{ doc('fact_workers_monthly_activity__total_terminated_workers') }}

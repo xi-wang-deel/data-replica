@@ -187,3 +187,10 @@ explore: fact_internal_cogs_costs {
   description: "This model brings information of costs on COGS split by finance departments"
   
 }
+
+explore: fact_internal_department_costs {
+  required_access_grants: [internal_comp]
+  label: "Internal Department Costs"
+  view_label: "Internal Department Costs"
+  description: "This model brings information of department costs"
+}
