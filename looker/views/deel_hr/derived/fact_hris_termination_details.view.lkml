@@ -39,6 +39,9 @@ view: fact_hris_termination_details {
             termination_end_date as effective_from,
             hris_termination_client_confirmed_at as client_confirmed_at,
             hris_termination_prm_confirmed_at as prm_confirmed_at
+            hris_confirmed_timeoff_unit as confirmed_timeoff_unit,
+            hris_confirmed_timeoff_value_to_be_paid_out as confirmed_timeoff_value_to_be_paid_out
+
         from
         -- if dev -- dev_analytics.core.fact_contract_terminations
         -- if prod -- analytics.core.fact_contract_terminations
@@ -314,6 +317,17 @@ view: fact_hris_termination_details {
     description: "Date when PRM move the termination to CONFRIMED state"
   }
 
+  dimension: confirmed_timeoff_unit {
+    type: string
+    sql: ${TABLE}.confirmed_timeoff_unit;;
+    description: "Time off unit (Days, Hours, Business Days, Calendar Days, Weeks) to be paid out"
+  }
+
+  dimension: confirmed_timeoff_value_to_be_paid_out {
+    type: number
+    sql: ${TABLE}.confirmed_timeoff_value_to_be_paid_out;;
+    description: "Time off to be paid out in termination"
+  }
 
 ##################
 #--- MEASURES ---#
