@@ -46,11 +46,11 @@ final as (
             when previous_three_day_forecast_usd is null then '�\x8d First Data Point'
             when pct_change > 0.15
                 then 'Variation > 15%'
-            else 'Stable (<5%)'
+            else 'Stable (<15%)'
         end as variation_alert
     from table_2
 )
 
 select *
 from final
-where variation_alert = 'Variation > 5%'
+where variation_alert = 'Variation > 15%'
