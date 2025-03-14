@@ -21,6 +21,7 @@ with final as (
         media_cost_original_ as cost
     from
         {{ source('email', 'peoplemanagingpeople') }}
+    where _file != 'Deel Daily Report-B126637R953947J276704485-20250219-20250219.csv'
 )
 
 select * from final
