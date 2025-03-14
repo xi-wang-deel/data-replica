@@ -94,7 +94,13 @@ view: +reconciliation_contractor_payins {
             and coalesce({% parameter min_date_parameter %} <= ${paid_date}, true)
             and coalesce({% parameter max_date_parameter %} > ${paid_date}, true))
           or
-           (${source} in ('payin_deel_advance', 'pay_in_commission_microverse', 'payin_null_subtype', 'payin_invoice', 'payin_invoice_reconciled_by_transaction', 'pay_in_refund_to_contractor')
+           (${source} in ('payin_deel_advance',
+                            'pay_in_commission_microverse',
+                            'payin_null_subtype',
+                            'payin_invoice',
+                            'payin_invoice_reconciled_by_transaction',
+                            'pay_in_refund_to_contractor',
+                            'payin_transaction_not_implemented')
             and ${paid_date} is not null
             and coalesce({% parameter min_date_parameter %} <= ${paid_date}, true)
             and coalesce({% parameter max_date_parameter %} > ${paid_date}, true))) ;;
@@ -135,7 +141,14 @@ view: +reconciliation_contractor_payins {
                     when ${tms_transaction_raw} is not null then ${tms_transaction_raw}
                     else ${paid_raw}
                end
-          when ${source} in ('payin_deel_advance', 'pay_in_commission_microverse', 'payin_null_subtype', 'payin_invoice', 'payin_invoice_reconciled_by_transaction', 'pay_in_refund_to_contractor') then ${paid_raw}
+          when ${source} in ('payin_deel_advance',
+                                'pay_in_commission_microverse',
+                                'payin_null_subtype',
+                                'payin_invoice',
+                                'payin_invoice_reconciled_by_transaction',
+                                'pay_in_refund_to_contractor',
+                                'payin_transaction_not_implemented')
+            then ${paid_raw}
           else null
          end ;;
     description: "Platform dynamic date"
