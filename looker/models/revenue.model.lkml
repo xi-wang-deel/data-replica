@@ -215,7 +215,18 @@ explore: revenues {
   }
   join: revenue_contracts {
     from: dim_contracts
-    fields: [revenue_contracts.status, revenue_contracts.count, revenue_contracts.contract_type_group, revenue_contracts.client_legal_entity_id, revenue_contracts.is_hourly_compensation]
+    fields: [
+      revenue_contracts.status,
+      revenue_contracts.count,
+      revenue_contracts.contract_type_group,
+      revenue_contracts.client_legal_entity_id,
+      revenue_contracts.is_hourly_compensation,
+      revenue_contracts.compensation_currency,
+      revenue_contracts.worker_tax_residence_country,
+      revenue_contracts.created_at_date,
+      revenue_contracts.created_at_month,
+      revenue_contracts.created_at_time,
+      revenue_contracts.created_at_year]
     type: left_outer
     relationship: many_to_one
     sql_on: ${revenues.contract_id} = ${revenue_contracts.contract_id} ;;

@@ -1782,6 +1782,14 @@ view: dim_organization {
     description: "Indicates if, currently, payment of overdue fee invoices are mandatory for the organization during the payment flow"
   }
 
+  dimension: is_whitelabel_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}.is_whitelabel_enabled ;;
+    description: "Boolean whether the whitelabel feature is enabled.
+      Whitelabel is about offering aspects of the Deel platform whitelabelled, enabling staffing agencies, talent marketplaces, and enterprises to quickly offer global employment capabilities to their clients."
+  }
+
 #}
 
 ##################
