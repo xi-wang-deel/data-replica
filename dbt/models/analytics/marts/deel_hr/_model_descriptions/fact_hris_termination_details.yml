@@ -121,3 +121,11 @@ models:
       - name: client_confirmed_at
         description: |
           {{ doc("deel_public_hris_termination_details__client_confirmed_at") }}
+
+      - name: confirmed_timeoff_unit
+        description: |
+          {{ doc("int_hris_termination_details__confirmed_timeoff_unit") }}
+
+      - name: confirmed_timeoff_value_to_be_paid_out
+        description: |
+          {{ doc("int_hris_termination_details__confirmed_timeoff_value_to_be_paid_out") }}      

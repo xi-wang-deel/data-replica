@@ -91,12 +91,14 @@ final as (
         tsr.severance_amount,
         tsr.severance_currency,
         t.eligible_for_rehire_reason,
+        t.confirmed_timeoff_unit,
 
         -- Numerics
         t.confirmed_vacation_days_used,
         t.confirmed_vacation_days_to_be_paid_out,
         tpt.total_processing_minutes,
         tstr.minutes_to_submit_termination_request,
+        t.confirmed_timeoff_value_to_be_paid_out,
 
         -- Booleans
         t.is_voluntary,

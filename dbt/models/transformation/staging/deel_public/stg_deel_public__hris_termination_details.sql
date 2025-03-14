@@ -32,10 +32,12 @@ with final as (
         payroll_type,
         eligible_for_rehire_reason,
         eligible_for_rehire as eligible_for_rehire_raw,
+        confirmed_timeoff_unit,
 
         -- Numerics
         confirmed_vacation_days_used,
         confirmed_vacation_days_to_be_paid_out,
+        confirmed_timeoff_value_to_be_paid_out,
 
         -- Booleans
         is_voluntary,

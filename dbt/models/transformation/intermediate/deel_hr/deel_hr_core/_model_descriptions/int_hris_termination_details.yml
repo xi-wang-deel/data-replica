@@ -128,4 +128,12 @@ models:
 
       - name: is_auto_approved
         description: |
-          {{ doc("deel_public_hris_termination_details__is_auto_approved") }}      
+          {{ doc("deel_public_hris_termination_details__is_auto_approved") }}  
+
+      - name: confirmed_timeoff_unit
+        description: |
+          {{ doc("int_hris_termination_details__confirmed_timeoff_unit") }}
+
+      - name: confirmed_timeoff_value_to_be_paid_out
+        description: |
+          {{ doc("int_hris_termination_details__confirmed_timeoff_value_to_be_paid_out") }}      
