@@ -23,6 +23,15 @@ with automations as (
     where pa.is_dry_run = false
 ),
 
+execution_dates as (
+    select
+        payment_id,
+        min(execution_date) as first_execution_date,
+        max(execution_date) as last_execution_date
+    from automations
+    group by all
+),
+
 payment_request_parts as (
     select
         p.payment_id,
@@ -38,6 +47,8 @@ payment_request_parts as (
         pa.automation_result,
         pa.is_automation_triggered,
         pa.execution_date,
+        ed.first_execution_date,
+        ed.last_execution_date,
         p.debtor_details as debtor_details,
         p.initiated_at as request_initiated_at,
         p.provider,
@@ -48,6 +59,9 @@ payment_request_parts as (
     from {{ ref('stg_deel_payments__payment') }} as p
         left join automations as pa
             on p.payment_id = pa.payment_id
+        left join execution_dates as ed
+            on p.payment_id = ed.payment_id
+
     -- -- This filter insures that we only have the most up-to-date row / payment_request_id
     qualify row_number() over (partition by p.payment_request_id order by p.updated_at desc) = 1
 ),
@@ -212,6 +226,8 @@ final as (
         prr.request_first_retried_at,
         prr.request_last_retried_at,
         prp.execution_date,
+        prp.first_execution_date,
+        prp.last_execution_date,
         dc.debit_confirmed_at,
 
         -- JSON

@@ -74,6 +74,8 @@ select
     request_first_retried_at,
     request_last_retried_at,
     execution_date,
+    first_execution_date,
+    last_execution_date,
     debit_confirmed_at,
 
     -- JSON
