@@ -155,6 +155,25 @@ earned_wage_access_withdrawals as (
     from {{ ref('stg_deel_earned_wage_access__withdrawals') }}
 ),
 
+-- we bring the payment request id from payout requests, so that we can join on it and bring the invoice id of the payout request
+payout_to_payment_request as (
+    select
+        por.payout_request_id,
+        pmr.payment_request_id,
+        por.invoice_id,
+        por.invoice_due_date
+    from {{ ref('int_payout_requests_enriched') }} as por
+        left join payout_packages as pp
+            on por.payout_package_id = pp.client_ref
+        left join payment_beneficiaries as pb
+            on por.contract_oid = pb.client_ref
+        left join payment_requests as pmr
+            on
+                pb.beneficiary_id = pmr.beneficiary_id
+                and pp.payment_package_id = pmr.payment_package_id
+
+),
+
 final as (
     select
         -- IDs
@@ -167,6 +186,7 @@ final as (
         prp.method_uuid,
         m.payment_method_chain_id as method_chain_id,
         epp.payroll_event_id,
+        ptpr.invoice_id,
         dc.treasury_id,
         apc.assignee_per_country_user_id,
         prs.method_client_ref,
@@ -219,6 +239,7 @@ final as (
         prs.created_at as request_created_at,
         prs.updated_at as request_updated_at,
         prs.deleted_at as request_deleted_at,
+        ptpr.invoice_due_date,
         -- prs.request_canceled_at, --- todo: replace fields which are no longer available
         -- prs.request_failed_at, --- todo: replace fields which are no longer available
         -- prs.request_approved_at, --- todo: replace fields which are no longer available
@@ -259,6 +280,10 @@ final as (
                 and prs.created_at::date = c.conversion_date
         left join confirmed_at as cf
             on prs.payment_request_id = cf.payment_request_id
+        left join payout_to_payment_request as ptpr
+            on prs.payment_request_id = ptpr.payment_request_id
+            -- excluding nulls from this cte, even though they won't join, should make the join lighter
+            and ptpr.payment_request_id is not null
 
 )
 

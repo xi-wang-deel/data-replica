@@ -16,6 +16,7 @@ with final as (
         payroll_event_id,
         third_party_id,
         contract_oid,
+        invoice_id,
         employee_id,
 
         -- Strings

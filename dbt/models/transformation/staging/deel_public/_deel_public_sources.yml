@@ -386,4 +386,5 @@ sources:
       - name: hris_profile_labels
       - name: hris_labels
       - name: hris_label_groups
+      - name: invoice_payroll_mappings
       - name: tax_data

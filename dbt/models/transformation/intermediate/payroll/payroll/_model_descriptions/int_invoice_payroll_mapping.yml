@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: int_invoice_payroll_mapping
+    config:
+      group: payroll
+    description: |
+      This model adds invoice contract oid to the payroll mapping, by joining with invoices and contracts.
+      This will allow us to identify each payment request tied to each payroll event id / contract oid
+    columns:
+
+      - name: invoice_payroll_mapping_id
+        description: |
+          {{ doc("stg_deel_public__invoice_payroll_mappings__invoice_payroll_mapping_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_deel_public__invoice_payroll_mappings__payroll_event_id") }}
+      
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__invoice_payroll_mappings__invoice_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_public__contract__contract_oid") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}
+      
+      - name: fivetran_synced_at
+        description: |
+          {{ doc("common_fields___fivetran_synced") }}
+      
