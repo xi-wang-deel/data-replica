@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: alert_techops_weekly_performance_overview
+    config:
+      group: ops
+    description: |
+      This alert sends a weekly summary of the Techops Main KPI .
+    columns:
+      - name: message
+        description: |
+          {{ doc("alert_techops_weekly_performance_overview") }}

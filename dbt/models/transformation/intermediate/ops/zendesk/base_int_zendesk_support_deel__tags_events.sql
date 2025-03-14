@@ -161,6 +161,13 @@ min_max as (--6:CTE to determine the moment the tag was inserted in the ticket
             min_by(user_id, updated) as {{ row[0] }}_user_id,
         {% endfor %}--noqa
         min(iff(tag like 'organization_id_%', right(tag, charindex('_', reverse(tag)) - 1), null)) as ticket_linked_organization_id, --noqa
+        min(
+            iff(
+                tag like 'deel_conversation_id_%',
+                right(tag, charindex('_', reverse(tag) || '_') - 1),
+                null
+            )
+        ) as tagged_deel_conversation_id  -- noqa
     from
         int_table
     group by 1

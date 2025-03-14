@@ -97,7 +97,7 @@ final as (
         t.escalator_user_id,
         tg.is_tagged_escalation_declined_user_id as escalation_declined_user_id,
         t.side_ticket_id,
-        t.deel_ai_conversation_id,
+        coalesce(t.deel_ai_conversation_id, try_cast(tg.tagged_deel_conversation_id as integer)) as deel_ai_conversation_id,
         t.zowie_conversation_id,
         field_history.feedback_agent_id,
         field_history.agent_assigned_atm_incident_raised_user_id,
@@ -126,7 +126,13 @@ final as (
 
             when
                 t.via_channel in ('email', 'api', 'web', 'system') and tg.is_tagged_escalated_to_phone_support is null
-                and t.all_tags_aggregated ilike '%zowie_email_flow%' then 'created_by_chatbot_email'
+                and t.all_tags_aggregated ilike '%zowie_email_flow%'
+                and t.all_tags_aggregated not ilike '%inhouse_email_flow%'
+                then 'zowie_chatbot_email'
+
+            when
+                t.via_channel in ('email', 'api', 'web', 'system') and tg.is_tagged_escalated_to_phone_support is null
+                and t.all_tags_aggregated ilike '%inhouse_email_flow%' then 'deel_ai_email'
 
             when
                 t.via_channel in ('email', 'api', 'web', 'system') and tg.is_tagged_escalated_to_phone_support is null
@@ -142,16 +148,16 @@ final as (
                 and (requester.email not ilike '%@deel.com%' or requester.agent_department != 'COGS - Customer Success')
                 then 'direct_email'
             else t.via_channel
-        end as via_channel,
+        end as via_channel_updated,
 
         case
-            when via_channel in ('native_messaging', 'sunshine_conversations_api', 'chat') then 'native_messaging'
-            when via_channel ilike '%_email' then 'email'
-            when via_channel in ('instagram_dm', 'sunshine_conversations_facebook_messenger', 'sunshine_conversations_twitter_dm', 'whatsapp')
+            when via_channel_updated in ('native_messaging', 'sunshine_conversations_api', 'chat') then 'native_messaging'
+            when via_channel_updated ilike '%_email' then 'email'
+            when via_channel_updated in ('instagram_dm', 'sunshine_conversations_facebook_messenger', 'sunshine_conversations_twitter_dm', 'whatsapp')
                 then 'social_media'
-            when via_channel = 'voice' then 'voice'
-            when via_channel in ('sms', 'mobile') then 'mobile'
-            when via_channel in ('side_conversation', 'sample_ticket') then 'internal'
+            when via_channel_updated = 'voice' then 'voice'
+            when via_channel_updated in ('sms', 'mobile') then 'mobile'
+            when via_channel_updated in ('side_conversation', 'sample_ticket') then 'internal'
             else t.via_channel_category
         end as via_channel_category,
         t.via_source_from_id,
@@ -400,5 +406,7 @@ final as (
             on t.requester_id = requester.user_id
 )
 
-select *
+select
+    * exclude via_channel_updated,
+    via_channel_updated as via_channel
 from final

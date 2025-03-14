@@ -23,7 +23,8 @@ joined as (
     select
         zd.root_ticket_id,
         zd.deel_ai_conversation_id,
-        iff(zd.was_started_in_ai, 'AI', 'agent') as support_case_initiated_with,
+        -- TODO: fix the below on the connectivity model to capture missing conversation_id in some ZD tickets
+        iff(zd.was_started_in_ai or zd.via_channel = 'deel_ai_email', 'AI', 'agent') as support_case_initiated_with, --hotfix to cover missing email cases from the connectivity model where deel_ai_conversation_id is missing in the ZD ticket
         'agent' as support_case_closed_by,
         zd.created_at,
         zd.solved_at as closed_at,
@@ -41,7 +42,7 @@ joined as (
         zd.ticket_ids,
         zd.issue_keys,
         zd.groups_list as escalated_groups_list,
-        iff(zd.deel_ai_conversation_id is null, 'zendesk_' || zd.via_channel, 'deel_ai_' || replace(deel_ai.channel, ' ', '_')) as channel,
+        coalesce('deel_ai_' || replace(deel_ai.channel, ' ', '_'), 'zendesk_' || zd.via_channel) as channel,
         'zendesk_' || coalesce(zd.via_channel_category, 'other') as channel_category,
         zd.root_cause_support as support_root_cause,
         zd.product_team,
@@ -142,7 +143,7 @@ final as (
 
         -- IDs
         joined.root_ticket_id,
-        joined.deel_ai_conversation_id,
+        cast(joined.deel_ai_conversation_id as integer) as deel_ai_conversation_id,
 
         -- Strings
         joined.support_case_initiated_with,

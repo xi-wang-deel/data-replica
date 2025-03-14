@@ -641,10 +641,18 @@
 - name: alert_centralized_payroll_reporting
   owner: ops
   type: query_output_to_message
-  schedule_interval: '0 8 * * 3'
-  channel: C05A1TYP4P6
+  schedule_interval: '30 9 * * 3'
+  channel: C084VLQDJ4R
   message: None
   model: alert_centralized_payroll_reporting
+
+- name: alert_techops_weekly_performance_overview
+  owner: ops
+  type: query_output_to_message
+  schedule_interval: '0 14 * * 1'
+  channel: C06E8Q1SF1R
+  message: None
+  model: alert_techops_weekly_performance_overview
 
 - name: contracts_missing_payroll_group
   owner: payroll

@@ -5,7 +5,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'ops',
-    tags = ['daily']
+    tags = ['hourly']
   )
 }}
 
@@ -219,35 +219,35 @@ final as (
         s.total_number_of_risk_events,
 
 
-        eor.total_eor_payroll_cycles,
-        gp.total_gp_payroll_cycles,
+        coalesce(eor.total_eor_payroll_cycles, 0) as total_eor_payroll_cycles,
+        coalesce(gp.total_gp_payroll_cycles, 0) as total_gp_payroll_cycles,
 
-        zds.pct_csat_score_positive,
-        zds.tickets_total_solved,
-        zds.pct_requester_wait_time_sla_tpt_tickets_adherence,
-        zdc.tickets_pct_first_reply_time_sla_tickets_adherence,
-        zdc.tickets_pct_next_reply_time_sla_instances_adherence,
+        coalesce(zds.pct_csat_score_positive, 0) as pct_csat_score_positive,
+        coalesce(zds.tickets_total_solved, 0) as tickets_total_solved,
+        coalesce(zds.pct_requester_wait_time_sla_tpt_tickets_adherence, 0) as pct_requester_wait_time_sla_tpt_tickets_adherence,
+        coalesce(zdc.tickets_pct_first_reply_time_sla_tickets_adherence, 0) as tickets_pct_first_reply_time_sla_tickets_adherence,
+        coalesce(zdc.tickets_pct_next_reply_time_sla_instances_adherence, 0) as tickets_pct_next_reply_time_sla_instances_adherence,
 
-        jira.total_jira_risks,
+        coalesce(jira.total_jira_risks, 0) as total_jira_risks,
 
-        ca.total_active_contracts_eor,
-        ca.total_active_contracts_gp,
-        ca.prm_capacity_per_country,
+        coalesce(ca.total_active_contracts_eor, 0) as total_active_contracts_eor,
+        coalesce(ca.total_active_contracts_gp, 0) as total_active_contracts_gp,
+        coalesce(ca.prm_capacity_per_country, 0) as prm_capacity_per_country,
 
-        round(coalesce(ca.total_active_contracts_eor / ca.prm_capacity_per_country, 0), 2) as eor_ees_per_prm,
-        round(coalesce(ca.total_active_contracts_gp / ca.prm_capacity_per_country, 0), 2) as gp_ees_per_prm,
+        round(coalesce(ca.total_active_contracts_eor / nullif(ca.prm_capacity_per_country, 0), 0), 2) as eor_ees_per_prm,
+        round(coalesce(ca.total_active_contracts_gp / nullif(ca.prm_capacity_per_country, 0), 0), 2) as gp_ees_per_prm,
 
-        --Calculates the diff between the submitted number and calculated number SOT
+        -- Calculates the diff between the submitted number and calculated number SOT
         {% for row in kpis_to_compare %}
-            round(({{ row[0] }} - {{ row[1] }}), 2) as {{ row[2] }}_delta,
+            round(({{ row[0] }} - coalesce({{ row[1] }}, 0)), 2) as {{ row[2] }}_delta,
         {% endfor %}
 
         -- Booleans
         --Calculates if the diff between the submitted number and calculated number SOT exceeds 3%
         {% for row in kpis_to_compare %}
             iff(
-                abs({{ row[0] }} - {{ row[1] }})
-                > ({{ row[1] }} * 0.03),
+                abs({{ row[0] }} - coalesce({{ row[1] }}, 0))
+                > (coalesce({{ row[1] }}, 0) * 0.03),
                 true,
                 false
             ) as is_{{ row[2] }}_delta_above_threshold,
