@@ -22,7 +22,8 @@ with final as (
         *
     from {{ source('gainsight_customer_success', 'company') }}
     where
-        _fivetran_deleted = false
+        organization_id_2_gc != '46043'
+        and _fivetran_deleted = false
         and try_to_numeric(organization_id_2_gc) is not null -- remove salesforce accounts that are filtered from gainsight
     qualify row_number() over (partition by organization_id_2_gc order by created_date desc) = 1
 )

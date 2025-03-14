@@ -10,7 +10,6 @@
 
 with retention_organization_spine as ( -- Defines the same spine as the retention model, but daily
     select
-        -- rm.reporting_month,
         dd.date as reporting_date,
         dd.is_week_last_day_or_now,
         dd.is_month_last_day_or_now,
