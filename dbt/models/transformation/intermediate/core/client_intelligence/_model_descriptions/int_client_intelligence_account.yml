@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: int_client_intelligence_account
+    config:
+      group: data_platform
+    description: |
+      Consolidated data for client intelligence on account level. This includes enriched account details from our enrichment engine,
+      Deel team info from Salesforce, and product enrichment, e.g. from Golden Deel
+    columns:
+      - name: account_id
+        data_tests:
+          - unique
+          - not_null
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: account_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}
+
+      - name: bdr_account_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__bdr_account_owner_id") }}
+
+      - name: last_activity_id_gwc_sdr
+        description: |
+          {{ doc("int_client_intelligence_account__last_activity_id_gwc_sdr") }}
+
+      - name: last_activity_id_ae
+        description: |
+          {{ doc("int_client_intelligence_account__last_activity_id_ae") }}          
+
+      - name: last_activity_id_gwc
+        description: |
+          {{ doc("int_client_intelligence_account__last_activity_id_gwc") }}
+
+      - name: last_activity_id_sdr
+        description: |
+          {{ doc("int_client_intelligence_account__last_activity_id_sdr") }}
+
+      - name: account_name
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_name") }}
+
+      - name: account_industry
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_industry") }}
+
+      - name: num_employees_enriched
+        description: |
+          {{ doc("int_account_enriched_num_employees__num_employees_enriched") }}
+
+      - name: segment_enriched
+        description: |
+          {{ doc("int_account_enriched__segment_enriched") }}
+
+      - name: country_iso_2_enriched
+        description: |
+          {{ doc("int_account_enriched_country__country_iso_2_enriched") }}
+
+      - name: sub_region_enriched
+        description: |
+          {{ doc("int_account_enriched_country__sub_region_enriched") }}
+
+      - name: region_enriched
+        description: |
+          {{ doc("int_account_enriched_country__region_enriched") }}

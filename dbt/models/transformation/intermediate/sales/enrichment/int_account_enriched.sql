@@ -13,17 +13,17 @@ with accounts as (
 
 websites as (
     select *
-    from {{ ref('int_account_enrichment_website_clean_up') }}
+    from {{ ref('int_account_enriched_website') }}
 ),
 
 employees as (
     select *
-    from {{ ref('int_account_enrichment_employee_clean_up') }}
+    from {{ ref('int_account_enriched_num_employees') }}
 ),
 
 country as (
     select *
-    from {{ ref('int_account_enrichment_country_clean_up') }}
+    from {{ ref('int_account_enriched_country') }}
 )
 
 select
@@ -31,13 +31,13 @@ select
     w.account_website_clean as website,
     e.num_employees_enriched,
     case
-        when num_employees_enriched between 1 and 50 then 'SMB1'
-        when num_employees_enriched between 51 and 200 then 'SMB2'
-        when num_employees_enriched between 201 and 2000 then 'MM'
-        when num_employees_enriched > 2000 then 'ENT'
-        else 'No data'
+        when e.num_employees_enriched between 1 and 50 then 'SMB1'
+        when e.num_employees_enriched between 51 and 200 then 'SMB2'
+        when e.num_employees_enriched between 201 and 2000 then 'MM'
+        when e.num_employees_enriched > 2000 then 'ENT'
+        else 'no_segment_attributed'
     end as segment_enriched,
-    c.country_iso_2_enriched,
+    c.hq_country_iso_2_enriched,
     c.sub_region_enriched,
     c.region_enriched
 

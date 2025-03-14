@@ -1,0 +1,93 @@
+-- int_client_intelligence_account.sql
+
+{{ config(
+    materialized = 'table',
+    schema = 'core',
+    tags = ['salesforce'],
+) }}
+
+with accounts as (
+    select * from {{ ref('stg_salesforce_deel__accounts') }}
+),
+
+accounts_enriched as (
+    select * from {{ ref('int_account_enriched') }}
+),
+
+activities as (
+    select * from {{ ref('int_salesforce_activities') }}
+),
+
+users as (
+    select * from {{ ref('stg_salesforce_deel__users') }}
+),
+
+countries as (
+    select * from {{ ref('stg_seeds_countries') }}
+),
+
+golden_deel as (
+    select *
+    from {{ ref('int_organization_golden_deel_monthly') }}
+    where reporting_month = (select max(reporting_month) from {{ ref('int_organization_golden_deel_monthly') }})
+),
+
+last_activities as (
+    select
+        a.account_id,
+        max_by(case when u.sales_role = 'GWC SDR' then a.activity_id end, a.activity_date) as last_activity_id_gwc_sdr,
+        max_by(case when u.sales_role = 'AE' then a.activity_id end, a.activity_date) as last_activity_id_ae,
+        max_by(case when u.sales_role = 'GWC' then a.activity_id end, a.activity_date) as last_activity_id_gwc,
+        max_by(case when u.sales_role = 'SDR' then a.activity_id end, a.activity_date) as last_activity_id_sdr
+    from activities as a
+        left join users as u
+            on a.activity_owner_id = u.user_id
+    where
+        a.activity_type is not null
+        and a.activity_type != 'Other'
+    group by 1
+),
+
+final as (
+    select
+        -- IDs
+        a.account_id,
+        a.organization_id,
+        a.account_owner_id,
+        a.csm_id,
+        a.account_main_poc_contact_id,
+        a.bdr_account_owner_id,
+        la.last_activity_id_gwc_sdr,
+        la.last_activity_id_ae,
+        la.last_activity_id_gwc,
+        la.last_activity_id_sdr,
+
+        -- Strings
+        a.account_name,
+        a.account_industry,
+        ae.region_enriched,
+        ae.sub_region_enriched,
+        ae.hq_country_iso_2_enriched,
+        c.name as hq_country_name_enriched,
+        ae.segment_enriched,
+
+        -- Numerics
+        ae.num_employees_enriched,
+        coalesce(gd.golden_deel_points, 0) as golden_deel_points,
+
+        -- Booleans
+        coalesce(gd.is_organization_golden, false) as is_organization_golden
+
+    from
+        accounts as a
+        left join accounts_enriched as ae
+            on a.account_id = ae.account_id
+        left join last_activities as la
+            on a.account_id = la.account_id
+        left join golden_deel as gd
+            on a.organization_id = gd.organization_id
+        left join countries as c
+            on ae.hq_country_iso_2_enriched = c.alpha_2
+)
+
+select * from final

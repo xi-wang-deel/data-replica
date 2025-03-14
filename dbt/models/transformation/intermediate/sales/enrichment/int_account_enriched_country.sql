@@ -1,4 +1,4 @@
-----int_account_enrichment_country_clean_up.sql
+----int_account_enriched_country.sql
 {{ config(
     materialized = 'table',
     schema = 'sales',
@@ -74,7 +74,7 @@ country_clean_up as (
 
 
     from {{ ref('stg_salesforce_deel__accounts') }} as sfdc
-        left join {{ ref('int_account_enrichment_website_clean_up') }} as w
+        left join {{ ref('int_account_enriched_website') }} as w
             on sfdc.account_id = w.account_id
 
         left join dim_country as rc
@@ -107,14 +107,14 @@ region_selector as (
                 {% endfor %}
             {% endfor %}
         end
-            as country_iso_2_enriched,
+            as hq_country_iso_2_enriched,
 
 
         tpc.sub_region as sub_region_enriched,
         tpc.deel_region as region_enriched
     from country_clean_up as cc
         left join dim_country as tpc
-            on country_iso_2_enriched = tpc.alpha_2
+            on hq_country_iso_2_enriched = tpc.alpha_2
 
 )
 

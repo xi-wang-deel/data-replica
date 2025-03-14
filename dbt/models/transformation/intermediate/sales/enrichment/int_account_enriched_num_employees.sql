@@ -1,4 +1,4 @@
---int_account_enrichment_employee_clean_up.sql
+--int_account_enriched_num_employees.sql
 {{ config(
     materialized = 'table',
     schema = 'sales',
@@ -30,7 +30,7 @@ with employee_clean_up as (
         ) as num_employees_enriched
 
     from {{ ref('stg_salesforce_deel__accounts') }} as a
-        left join {{ ref('int_account_enrichment_website_clean_up') }} as w
+        left join {{ ref('int_account_enriched_website') }} as w
             on a.account_id = w.account_id
 ),
 

@@ -1,4 +1,4 @@
---int_account_enrichment_website_clean_up.sql
+--int_account_enriched_website.sql
 {{ config(
     materialized = 'view',
     schema = 'sales',
@@ -33,7 +33,7 @@ with website_clean_up as (
 
         {% for vendor in vendors %}
             coalesce(account_domain = {{ vendor }}_domain, false) as sfdc_{{ vendor }}_domain_match
-        {% if not loop.last %},{% endif %}
+            {% if not loop.last %},{% endif %}
         {% endfor %}
 
     from {{ ref('stg_salesforce_deel__accounts') }}

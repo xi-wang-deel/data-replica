@@ -1,0 +1,56 @@
+version: 2
+models:
+  - name: int_account_enriched_country
+    config:
+      group: sales
+    columns:
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sfdc_country
+        description: |
+          {{ doc("int_account_enriched_country__sfdc_country") }}
+
+      - name: revops_country_iso_2
+        description: |
+          {{ doc("int_account_enriched_country__revops_country_iso_2") }}
+
+      - name: zoominfo_iso_2
+        description: |
+          {{ doc("int_account_enriched_country__zoominfo_iso_2") }}
+
+      - name: sfdc_country_iso_2
+        description: |
+          {{ doc("int_account_enriched_country__sfdc_country_iso_2") }}
+
+      - name: zoominfo_country_iso_2
+        description: |
+          {{ doc("int_account_enriched_country__zoominfo_country_iso_2") }}
+
+      - name: duns_and_bradstreet_country_iso_2
+        description: |
+          {{ doc("int_account_enriched_country__duns_and_bradstreet_country_iso_2") }}
+
+      - name: crunchbase_country_iso_2
+        description: |
+          {{ doc("int_account_enriched_country__crunchbase_country_iso_2") }}
+
+      - name: cognism_country_iso_2
+        description: |
+          {{ doc("int_account_enriched_country__cognism_country_iso_2") }}
+
+      - name: country_iso_2_enriched
+        description: |
+          {{ doc("int_account_enriched_country__country_iso_2_enriched") }}
+
+      - name: sub_region_enriched
+        description: |
+          {{ doc("int_account_enriched_country__sub_region_enriched") }}
+
+      - name: region_enriched
+        description: |
+          {{ doc("int_account_enriched_country__region_enriched") }}

@@ -13,11 +13,11 @@ models:
 
       - name: website
         description: |
-          {{ doc("int_account_enrichment_website_clean_up__account_website_clean") }}
+          {{ doc("int_account_enriched_website__account_website_clean") }}
 
       - name: num_employees_enriched
         description: |
-          {{ doc("int_account_enrichment_employee_clean_up__num_employees_enriched") }}
+          {{ doc("int_account_enriched_num_employees__num_employees_enriched") }}
 
       - name: segment_enriched
         description: |
@@ -25,12 +25,12 @@ models:
 
       - name: country_iso_2_enriched
         description: |
-          {{ doc("int_account_enrichment_country_clean_up__country_iso_2_enriched") }}
+          {{ doc("int_account_enriched_country__country_iso_2_enriched") }}
 
       - name: sub_region_enriched
         description: |
-          {{ doc("int_account_enrichment_country_clean_up__sub_region_enriched") }}
+          {{ doc("int_account_enriched_country__sub_region_enriched") }}
 
       - name: region_enriched
         description: |
-          {{ doc("int_account_enrichment_country_clean_up__region_enriched") }}
+          {{ doc("int_account_enriched_country__region_enriched") }}
