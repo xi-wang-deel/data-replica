@@ -7,11 +7,41 @@
   )
 }}
 
--- Join recommendation cycles with adoption data while matching the adoption closest to the recommendation cycle
 with recommendation_cycles as (
     select * from {{ ref('int_product_recommendation_cycles') }}
 ),
 
+adoptions as (
+    select * from {{ ref('int_pdh_unified') }}
+),
+
+-- This part filters out the recommendation cycles that are "faulty" in the sense that the recommendation is made even though the organization
+-- actually adopted feature. We want to filter them out if this is the case to not skew the results.
+
+faulty_recommendation_cycles as (
+    select rc.*
+    from recommendation_cycles as rc
+        inner join adoptions as fud
+            on
+                rc.organization_id = fud.organization_id
+                and rc.product = fud.feature_name
+                and fud.reporting_date between rc.first_recommendation_date - interval '2 day' and rc.first_recommendation_date
+                and fud.is_adopted
+),
+
+recommendation_cycles_refined as (
+    select rc.*
+    from recommendation_cycles as rc
+        left join faulty_recommendation_cycles as ac
+            on
+                rc.cycle_number = ac.cycle_number
+                and rc.organization_id = ac.organization_id
+                and rc.recommendation_channel = ac.recommendation_channel
+                and rc.product = ac.product
+    where ac.cycle_number is null --filter out the faulty recommendation cycles
+),
+
+-- Join recommendation cycles with adoption data while matching the adoption closest to the recommendation cycle
 adoption_and_recommendation as (
     select
         rc.cycle_number,
@@ -26,8 +56,8 @@ adoption_and_recommendation as (
         rc.last_recommendation_date::date as last_recommendation_date,
         min(fud.reporting_date) as adoption_date, -- date when the recommendation cycle matches with the first adoption date.
         iff(adoption_date is not null, true, false) as was_successfull
-    from recommendation_cycles as rc
-        left join {{ ref('int_pdh_unified') }} as fud
+    from recommendation_cycles_refined as rc
+        left join adoptions as fud
             on
                 rc.organization_id = fud.organization_id
                 and rc.product = fud.feature_name
@@ -37,7 +67,7 @@ adoption_and_recommendation as (
                     fud.reporting_date <= (
                         -- Join on adoption happening until the start of the next recommendation cycle
                         select min(next_rc.first_recommendation_date)
-                        from recommendation_cycles as next_rc
+                        from recommendation_cycles_refined as next_rc
                         where
                             next_rc.organization_id = rc.organization_id
                             and next_rc.product = rc.product
@@ -48,7 +78,7 @@ adoption_and_recommendation as (
                     fud.reporting_date <= coalesce((
                         -- Join on the closest adoption if there is no next recommendation cycle
                         select min(next_rc.first_recommendation_date)
-                        from recommendation_cycles as next_rc
+                        from recommendation_cycles_refined as next_rc
                         where
                             next_rc.organization_id = rc.organization_id
                             and next_rc.product = rc.product
