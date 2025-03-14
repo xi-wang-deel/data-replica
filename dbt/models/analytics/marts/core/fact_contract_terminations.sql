@@ -45,6 +45,7 @@ with final as (
         hris_termination_severance_type,
         hris_termination_severance_time_unit,
         hris_termination_severance_currency,
+        hris_confirmed_timeoff_unit,
 
         -- Numerics
         hris_termination_severance_amount,
@@ -52,6 +53,7 @@ with final as (
         hris_termination_confirmed_vacation_days_to_be_paid_out,
         hris_termination_total_processing_minutes,
         hris_termination_minutes_to_submit_termination_request,
+        hris_confirmed_timeoff_value_to_be_paid_out,
 
         -- Booleans
         is_termination_executed,

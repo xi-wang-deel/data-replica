@@ -225,8 +225,9 @@ all_contracts as (
         hris.prm_confirmed_at as hris_termination_prm_confirmed_at,
         hris.eligible_for_rehire_reason as hris_eligible_for_rehire_reason,
         hris.is_eligible_for_rehire as hris_is_eligible_for_rehire,
-        hris.is_auto_approved as hris_is_auto_approved
-
+        hris.is_auto_approved as hris_is_auto_approved,
+        hris.confirmed_timeoff_value_to_be_paid_out as hris_confirmed_timeoff_value_to_be_paid_out,
+        hris.confirmed_timeoff_unit as hris_confirmed_timeoff_unit
     from ic_eor_and_peo as iep
         full outer join hris_generic as hris
             on iep.contract_id = hris.contract_id
@@ -273,6 +274,7 @@ final as (
         ac.hris_termination_severance_time_unit,
         ac.hris_termination_severance_currency,
         ac.hris_eligible_for_rehire_reason,
+        ac.hris_confirmed_timeoff_unit,
 
         -- Numerics
         ac.hris_termination_severance_amount,
@@ -280,6 +282,7 @@ final as (
         ac.hris_termination_confirmed_vacation_days_to_be_paid_out,
         ac.hris_termination_total_processing_minutes,
         ac.hris_termination_minutes_to_submit_termination_request,
+        ac.hris_confirmed_timeoff_value_to_be_paid_out,
 
         -- Booleans
         ac.is_termination_executed,
