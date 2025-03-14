@@ -1,6 +1,4 @@
-
-
--- AMENDMENT FLOWS
+# stg_deel_eor_experience__amendment_flows
 
 {% docs deel_eor_experience__amendment_flows__amendment_id %}
 Primary key Id of the amendment
@@ -141,4 +139,8 @@ Key to EOR SOW model - row which was active at the moment when amendment is crea
 
 {% docs deel_eor_experience__amendment_flows__is_admin %}
 Flag indicating if amendment was created via Admin (vs. created by the Client)
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__source %}
+Source of amendment flow creation
 {% enddocs %}

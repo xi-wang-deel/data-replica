@@ -34,6 +34,7 @@ with final as (
         document_type,
         void_deadline_type,
         rejection_context['rejectionReason']::string as rejection_reason,
+        source,
 
         --numerics
         holidays,

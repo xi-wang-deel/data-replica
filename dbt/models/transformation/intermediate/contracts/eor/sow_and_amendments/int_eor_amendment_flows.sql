@@ -125,6 +125,7 @@ final as (
         cai.custom_amendment_context,
         cai.custom_amendment_description,
         ccr.note_to_employee,
+        flows.source,
 
         --numerics
         flows.holidays,
