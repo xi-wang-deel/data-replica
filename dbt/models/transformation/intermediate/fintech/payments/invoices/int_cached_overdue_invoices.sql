@@ -50,7 +50,7 @@ child_invoices as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['overdue_invoices.invoice_id', 'overdue_invoices.created_at']) }} as primary_key,
+        {{ dbt_utils.generate_surrogate_key(['overdue_invoices.invoice_id', 'overdue_invoices.created_at::date']) }} as primary_key,
         overdue_invoices.invoice_id,
         child_invoices.organization_id,
         child_invoices.recipient_legal_entity_id,
