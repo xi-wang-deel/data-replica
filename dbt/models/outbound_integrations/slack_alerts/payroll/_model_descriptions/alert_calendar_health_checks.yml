@@ -7,9 +7,9 @@ models:
     description: |
       Slack alert to send payroll cycles with payroll calendar problems to notify CSMs to fix them
     columns:
-      - name: csm
+      - name: csm_slack_user_id
         description: |
-          {{ doc("alert_calendar_health_checks__csm") }}
+          {{ doc("alert_calendar_health_checks__csm_slack_user_id") }}
 
       - name: csm_email
         description: |
@@ -46,3 +46,11 @@ models:
       - name: calendar_health_check
         description: |
           {{ doc("alert_calendar_health_checks__calendar_health_check") }}
+
+      - name: manager_work_email
+        description: |
+          {{ doc("alert_calendar_health_checks__manager_work_email") }}
+
+      - name: manager_slack_user_id
+        description: |
+          {{ doc("alert_calendar_health_checks__manager_slack_user_id") }}

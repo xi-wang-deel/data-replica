@@ -14,6 +14,8 @@ with org_csms as (
 
 csm_slack_user_id as (
     select
+        ddc.manager_work_email,
+        ddc.manager_slack_user_id,
         ddc.work_email as csm_work_email,
         ddc.slack_user_id as csm_slack_user_id
     from {{ ref('dim_deelers_categorization') }} as ddc
@@ -23,6 +25,8 @@ csm_slack_user_id as (
 
 final as (
     select
+        csm_slack.manager_work_email,
+        csm_slack.manager_slack_user_id,
         csm_slack.csm_slack_user_id,
         org.csm_email,
         pc.payroll_legal_entity_id as entity_id,

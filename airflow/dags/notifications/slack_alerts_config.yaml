@@ -723,7 +723,7 @@
     :clipboard: Client - Cycle - Error Types
 
   model: alert_calendar_health_checks
-  slack_users_column: csm_slack_user_id
+  slack_users_column: manager_slack_user_id
 
 - name: fintech_ic_forecast_dod_variation
   owner: finance

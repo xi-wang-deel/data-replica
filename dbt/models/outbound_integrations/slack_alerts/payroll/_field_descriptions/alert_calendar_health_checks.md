@@ -1,7 +1,7 @@
 # alert_calendar_health_checks
 
-{% docs alert_calendar_health_checks__csm %}
-The CSM responsible for the organization
+{% docs alert_calendar_health_checks__csm_slack_user_id %}
+The slack user ID of the CSM responsible for the organization
 {% enddocs %}
 
 {% docs alert_calendar_health_checks__csm_email %}
@@ -38,4 +38,12 @@ Admin link to access the calendar for the entity
 
 {% docs alert_calendar_health_checks__calendar_health_check %}
 The problem of calendar quality for the payroll cycle
+{% enddocs %}
+
+{% docs alert_calendar_health_checks__manager_work_email %}
+The email of CSM manager
+{% enddocs %}
+
+{% docs alert_calendar_health_checks__manager_slack_user_id %}
+The slack user ID of the CSM manager
 {% enddocs %}
