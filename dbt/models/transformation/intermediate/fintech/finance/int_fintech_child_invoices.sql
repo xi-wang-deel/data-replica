@@ -252,8 +252,12 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
 
         ihr.type in ('work') as is_hr_work,
         ihr.type in ('mobility_document_management') as is_mobility_document_management,
-        ihr.type in ('employer_cost', 'signing_bonus_employer_cost')
-        or (ihr.type in ('pension') and ihr.total_usd > 16) as is_hr_employer_cost_pension,
+
+        case
+            when ihr.type in ('employer_cost', 'signing_bonus_employer_cost') then true
+            when ihr.type = 'pension' and ihr.amount > 16 then true
+            when ihr.type = 'pension' and ihr.description = 'Pension contribution' then true
+        end as is_hr_employer_cost_pension,
         case
             when bc.is_contract_ic then false
             when is_hr_work then true
@@ -287,7 +291,8 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
             when ci.type = 'PAYMENT' and ihr.type = 'other' and ihr.description = 'Management Fee' then true
             else false
         end as is_mobility, /*these are hourly report items that are already in the revenue model*/
-        coalesce(bc.is_contract_ic and ci.type = 'PAYMENT', false) as is_ic_payment_to_balance
+        coalesce(bc.is_contract_ic and ci.type = 'PAYMENT', false) as is_ic_payment_to_balance,
+        coalesce(ihr.type in ('gp_deel_liability'), false) as is_gp_liability
 
     from int_hourly_report as ihr
         left join base_contracts as bc
@@ -303,6 +308,8 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
         sum(iff(is_revenue, total_usd, 0)) as revenue_usd,
         sum(iff(is_employee_funding and is_not_payable_gp_funding = false, total, 0)) as employee_funding_lc,
         sum(iff(is_employee_funding and is_not_payable_gp_funding = false, total_usd, 0)) as employee_funding_usd,
+        sum(iff(is_gp_liability, total, 0)) as gp_liability_lc,
+        sum(iff(is_gp_liability, total_usd, 0)) as gp_liability_usd,
         sum(iff(is_salary, total, 0)) as salary_lc,
         sum(iff(is_salary, total_usd, 0)) as salary_usd,
         sum(iff(is_employer_cost, total, 0)) as employer_cost_lc,
@@ -337,7 +344,8 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
                 and is_not_payable_cost = false
                 and is_credit_at_child_level = false
                 and is_mobility = false
-                and is_ic_payment_to_balance = false,
+                and is_ic_payment_to_balance = false
+                and is_gp_liability = false,
                 total,
                 0
             )
@@ -355,7 +363,8 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
                 and is_not_payable_cost = false
                 and is_credit_at_child_level = false
                 and is_mobility = false
-                and is_ic_payment_to_balance = false,
+                and is_ic_payment_to_balance = false
+                and is_gp_liability = false,
                 total_usd,
                 0
             )
@@ -522,6 +531,8 @@ child_invoices as ( /* select child invoices */
         coalesce(h.revenue_usd, 0) as revenue_usd,
         coalesce(h.employee_funding_lc, 0) as employee_funding_lc,
         coalesce(h.employee_funding_usd, 0) as employee_funding_usd,
+        coalesce(h.gp_liability_lc, 0) as gp_liability_lc,
+        coalesce(h.gp_liability_usd, 0) as gp_liability_usd,
         coalesce(h.salary_lc, 0) as salary_lc,
         coalesce(h.salary_usd, 0) as salary_usd,
         coalesce(h.employer_cost_lc, 0) as employer_cost_lc,
@@ -697,6 +708,8 @@ final as (
         -- hourly report
         i.employee_funding_lc,
         i.employee_funding_usd,
+        i.gp_liability_lc,
+        i.gp_liability_usd,
         i.salary_lc,
         i.salary_usd,
         i.employer_cost_lc,
@@ -801,6 +814,7 @@ final as (
         i.amount - (
             -- hourly report
             coalesce(i.employee_funding_lc, 0)
+            + coalesce(i.gp_liability_lc, 0)
             + coalesce(i.salary_lc, 0)
             + coalesce(i.employer_cost_lc, 0)
             + coalesce(i.deposit_lc, 0)
@@ -857,6 +871,7 @@ final as (
         i.amount_usd - (
             -- hourly report
             coalesce(i.employee_funding_usd, 0)
+            + coalesce(i.gp_liability_usd, 0)
             + coalesce(i.salary_usd, 0)
             + coalesce(i.employer_cost_usd, 0)
             + coalesce(i.deposit_usd, 0)

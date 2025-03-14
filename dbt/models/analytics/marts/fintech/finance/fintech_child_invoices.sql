@@ -41,6 +41,8 @@ with final as (
         adjustment_vat_child_lc,
         employee_funding_lc,
         employee_funding_usd,
+        gp_liability_lc,
+        gp_liability_usd,
         salary_lc,
         salary_usd,
         employer_cost_lc,

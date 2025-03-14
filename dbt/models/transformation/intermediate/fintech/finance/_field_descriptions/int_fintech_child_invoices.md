@@ -189,6 +189,14 @@ Total (LC) from invoice hourly report, types in ('gp_employee_funding', 'us_payr
 Total (USD) from invoice hourly report, types in ('gp_employee_funding', 'us_payroll_employee_funding', 'peo_employee_funding', 'eor_funding_statement')
 {% enddocs %}
 
+{% docs int_fintech_child_invoices__gp_liability_lc %}
+Total (LC) from invoice hourly report, types in ('gp_deel_liability')
+{% enddocs %}
+ 
+{% docs int_fintech_child_invoices__gp_liability_usd %}
+Total (USD) from invoice hourly report, types in ('gp_deel_liability')
+{% enddocs %}
+
 {% docs int_fintech_child_invoices__employer_cost_lc %}
 Total (LC) from invoice hourly report, types in ('employer_cost', 'pension', 'signing_bonus_employer_cost')
 {% enddocs %}

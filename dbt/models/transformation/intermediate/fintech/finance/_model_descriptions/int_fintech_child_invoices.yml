@@ -292,6 +292,14 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices__employee_funding_usd") }}
 
+      - name: gp_liability_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__gp_liability_lc") }}
+
+      - name: gp_liability_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__gp_liability_usd") }}          
+
       - name: is_amount_lc_consistent
         description: |
           {{ doc("int_fintech_child_invoices__is_amount_lc_consistent") }}
