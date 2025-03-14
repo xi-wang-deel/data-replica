@@ -16,6 +16,7 @@ with final as (
         ea_signing_data,
         payroll_compliance_data,
         ea_additional_details_data,
+        ea_auto_sendout_details,
         state_machine_instance,
         xstate_template_id,
         created_at,

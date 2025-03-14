@@ -179,17 +179,41 @@ final as (
         case
             when onboarding_ea_signing_status = 'Paused' and current_step = 'Onboarding' then eof.ea_signing_data['estimatedResumeDate']::date
         end as ea_signing_paused_estimated_resume_date,
-        eof.ea_signing_data['eaAutoSend']['countryCode']::text as ea_country_code,
-        to_timestamp(eof.ea_signing_data['eaAutoSend']['createdAt']::text) as ea_created_at,
-        eof.ea_signing_data['eaAutoSend']['name']::text as ea_contract_title,
-        eof.ea_signing_data['eaAutoSend']['templateId']::text as ea_template_id,
-        eof.ea_signing_data['eaAutoSend']['sent']::boolean as is_ea_sent,
-        eof.ea_signing_data['eaAutoSend']['errorType']::text as ea_auto_send_error_type,
-        eof.ea_signing_data['eaAutoSend']['errorTitle']::text as ea_auto_send_error_title,
+        coalesce(
+            eof.ea_signing_data['eaAutoSend']['countryCode']::text,
+            eof.ea_auto_sendout_details['details'][0]['countryCode']::text
+        ) as ea_country_code,
+        coalesce(
+            to_timestamp(eof.ea_signing_data['eaAutoSend']['createdAt']::text),
+            to_timestamp(eof.ea_auto_sendout_details['details'][0]['createdAt']::text)
+        ) as ea_created_at,
+        coalesce(
+            eof.ea_signing_data['eaAutoSend']['name']::text,
+            eof.ea_auto_sendout_details['details'][0]['name']::text
+        ) as ea_contract_title,
+        coalesce(
+            eof.ea_signing_data['eaAutoSend']['templateId']::text,
+            eof.ea_auto_sendout_details['details'][0]['id']::text
+        ) as ea_template_id,
+        coalesce(
+            eof.ea_signing_data['eaAutoSend']['sent']::boolean,
+            eof.ea_auto_sendout_details['details'][0]['sent']::boolean
+        ) as is_ea_sent,
+        coalesce(
+            eof.ea_signing_data['eaAutoSend']['errorType']::text,
+            eof.ea_auto_sendout_details['details'][0]['errorType']::text
+        ) as ea_auto_send_error_type,
+        coalesce(
+            eof.ea_signing_data['eaAutoSend']['errorTitle']::text,
+            eof.ea_auto_sendout_details['details'][0]['errorTitle']::text
+        ) as ea_auto_send_error_title,
         nullif(array_to_string(
             array_cat(
-                coalesce(eof.ea_signing_data['eaAutoSend']['warnings'], []),
-                coalesce(eof.ea_signing_data['eaAutoSend']['errors'], [])
+                array_cat(
+                    coalesce(eof.ea_signing_data['eaAutoSend']['warnings'], []),
+                    coalesce(eof.ea_signing_data['eaAutoSend']['errors'], [])
+                ),
+                coalesce(eof.ea_auto_sendout_details['details'][0]['errors'], [])
             ),
             ','
         ), '') as ea_auto_send_errors,
