@@ -29,7 +29,10 @@ with final as (
             when position('deel--dealhub.' in responses ['salesforceopp']::string) > 0 then
                 regexp_substr(responses['salesforceopp']::string, 'opportunityId=([A-Za-z0-9]+)&isdtp=', 1, 1, 'e', 1)
         end as salesforce_opportunity_id,
-        eventtype['team']['name']::string as booking_team_name,
+        --     Set team name to null to prevent pipeline errors while calcom error fix is ongoing, once that's done the commented
+        --     line below should be activated again
+        null as booking_team_name,
+        --         eventtype['team']['name']::string as booking_team_name,
 
 
         -- Numerics
