@@ -734,6 +734,15 @@
     <!here> The following financial account(s) exceed expected DoD variation. Please investigate.
   model: alert_fintech_ic_forecast_dod
 
+- name: fintech_ic_forecast_mom_variation
+  owner: finance
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C08HAM1GFBJ
+  message: |
+    <!here> The following financial account(s) exceed expected MoM variation. Please investigate.
+  model: alert_fintech_ic_forecast_mom
+
 - name: fintech_ic_forecast_outdated_accounts
   owner: finance
   type: send_query_results
