@@ -33,6 +33,7 @@ final as (
         created_at
     from sent_results
     where ops_platform = 'zendesk'
+    qualify row_number() over (partition by unique_key order by created_at) = 1
 )
 
 select * from final
