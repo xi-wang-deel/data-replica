@@ -172,6 +172,7 @@ payout_to_payment_request as (
                 pb.beneficiary_id = pmr.beneficiary_id
                 and pp.payment_package_id = pmr.payment_package_id
 
+
 ),
 
 final as (
@@ -284,6 +285,8 @@ final as (
             on prs.payment_request_id = ptpr.payment_request_id
             -- excluding nulls from this cte, even though they won't join, should make the join lighter
             and ptpr.payment_request_id is not null
+            -- excluding from the join those rows that they don't have an invoice id
+            and ptpr.invoice_id is not null
 
 )
 
