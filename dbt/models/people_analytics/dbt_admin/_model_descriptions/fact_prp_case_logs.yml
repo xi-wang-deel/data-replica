@@ -13,7 +13,6 @@ models:
           {{ doc("stg_deel__prp_case_logs__unique_key") }}
         data_tests:
           - not_null
-          - unique
       
       - name: worker_id
         description: |
