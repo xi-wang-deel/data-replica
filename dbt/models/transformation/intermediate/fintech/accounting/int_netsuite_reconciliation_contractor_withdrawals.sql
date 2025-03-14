@@ -391,6 +391,57 @@ unioned_platform as ( /* union of all logic */
     from deel_advance_payout_and_fee
 ),
 
+payout_transaction_not_implemented as (
+    select
+        -- IDs
+        b.transaction_id,
+        b.profile_id,
+        b.tms_reconciliation_id,
+        null as ns_journal_entry_id,
+        null as ns_internal_org_id,
+        null as ns_transaction_id,
+        null as ns_transaction_line_id,
+        null as ns_external_id,
+        null as ns_list_transaction_id,
+        null as ns_repayment_id,
+        null as ns_payout_fee_id,
+        null as ns_advance_repayment_id,
+
+        -- Strings
+        'payout_transaction_not_implemented' as source,
+        b.transaction_currency,
+
+        -- Numerics
+        b.amount_local_currency as amount_lc,
+        b.amount_usd,
+        null as ns_amount_lc,
+        null as ns_amount_usd,
+        b.amount_local_currency as diff_lc,
+        b.amount_usd as diff_usd,
+
+        -- Booleans
+        false as has_same_profile_id,
+        null as is_tms_reconciled,
+        false as is_amount_consistent,
+        false as is_date_match,
+        false as is_withdrawal_with_many_reconciliations,
+
+        -- Dates
+        null as ns_transaction_date,
+        b.tms_transaction_date,
+
+        -- Timestamps
+        b.paid_at
+
+        -- Semi-structured data
+
+    from load_contractor_balances as b
+        left join unioned_platform as p on b.transaction_id = p.transaction_id
+    where
+        p.transaction_id is null
+        and b.transaction_subtype != 'deel advanceFee'
+),
+
 netsuite_transaction_in_platform as (
     select f.value::string as ns_transaction_id
 
@@ -482,6 +533,9 @@ transaction_netsuite_only as (
 ),
 
 unioned_platform_and_netsuite as (
+    select *
+    from payout_transaction_not_implemented
+    union all
     select *
     from unioned_platform
     union all

@@ -571,6 +571,58 @@ unioned_platform as ( /* union of all logic */
     from payin_deel_advance
 ),
 
+payin_transaction_not_implemented as (
+    select
+        -- IDs
+        b.transaction_id,
+        b.profile_id,
+        b.invoice_id,
+        null as tms_reconciliation_id,
+        null as ns_journal_entry_id,
+        null as ns_internal_org_id,
+        null as ns_transaction_id,
+        null as ns_transaction_line_id,
+        null as ns_external_id,
+        null as ns_list_transaction_id,
+        null as ns_advance_id,
+        null as ns_invoice_paid_to_contractor_id,
+
+        -- Strings
+
+        'payin_transaction_not_implemented' as source,
+        b.transaction_currency,
+
+        -- Numerics
+        b.amount_local_currency as amount_lc,
+        b.amount_usd,
+        null as ns_amount_lc,
+        null as ns_amount_usd,
+        b.amount_local_currency as diff_lc,
+        b.amount_usd as diff_usd,
+
+        -- Booleans
+        false as has_same_profile_id,
+        null as is_tms_reconciled,
+        false as is_amount_consistent,
+        false as is_date_match,
+
+        -- Dates
+        null as ns_transaction_date,
+        b.invoice_paid_date,
+        b.paid_date,
+        null as tms_transaction_date,
+
+        -- Timestamps
+        b.invoice_paid_at,
+        b.paid_at
+
+        -- Semi-structured data
+
+    from load_contractor_balances as b
+        left join unioned_platform as p on b.transaction_id = p.transaction_id
+    where p.transaction_id is null
+),
+
 netsuite_transaction_in_platform as (
     select f.value::string as ns_transaction_id
 
@@ -663,6 +715,9 @@ transaction_netsuite_only as (
 ),
 
 unioned_platform_and_netsuite as (
+    select *
+    from payin_transaction_not_implemented
+    union all
     select *
     from unioned_platform
     union all
