@@ -62,6 +62,12 @@ view: netsuite_transaction_lines {
     description: "Netsuite account type"
   }
 
+  dimension: subsidiary_name {
+    type: string
+    sql: ${TABLE}.subsidiary_name ;;
+    description: "Subsidiary name"
+  }
+
   dimension: amount_lc {
     type: string
     sql: ${TABLE}.lc_amount ;;
@@ -190,6 +196,18 @@ view: netsuite_transaction_lines {
     ]
     sql: ${TABLE}.transaction_date ;;
     description: "NetSuite transaction date."
+  }
+
+  dimension_group: posting {
+    type: time
+    timeframes: [
+      date,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.posting_date ;;
+    description: "Posting date."
   }
 
   dimension_group: reversal {

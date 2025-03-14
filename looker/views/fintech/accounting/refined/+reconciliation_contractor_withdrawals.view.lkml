@@ -88,7 +88,7 @@ view: +reconciliation_contractor_withdrawals {
             coalesce({% parameter min_date_parameter %} <= ${tms_transaction_at_date}, true) and
             coalesce({% parameter max_date_parameter %} > ${tms_transaction_at_date}, true))
           or
-          (${source} = 'payout_withdrawals' and ${tms_transaction_at_date} is null and ${paid_at_date} < '2021-01-01' and
+          (${source} = 'payout_withdrawals' and ${tms_transaction_at_date} is null and
             coalesce({% parameter min_date_parameter %} <= ${paid_at_date}, true) and
             coalesce({% parameter max_date_parameter %} > ${paid_at_date}, true))
           or
@@ -129,7 +129,7 @@ view: +reconciliation_contractor_withdrawals {
     sql: case
           when ${source} = 'payout_withdrawals' then
             case
-              when ${tms_transaction_at_date} is null and ${paid_at_date} < '2021-01-01' then  ${paid_at_raw}
+              when ${tms_transaction_at_date} is null then ${paid_at_raw}
               else ${tms_transaction_at_raw}
             end
           else ${paid_at_raw}

@@ -50,7 +50,7 @@ view: +netsuite_transaction_lines {
     type: sum
     sql: ${amount_lc} ;;
     label: "LC Amount"
-    value_format_name: usd
+    value_format_name: decimal_2
     description: "Sum of Amount in Local Currency."
     drill_fields: [detail*]
   }
@@ -59,7 +59,7 @@ view: +netsuite_transaction_lines {
     type: sum
     sql: ${amount_usd} ;;
     label: "USD Amount"
-    value_format_name: negative_currency_value_format
+    value_format_name: usd
     description: "Sum of Amount in USD"
     drill_fields: [detail*]
   }
@@ -68,7 +68,7 @@ view: +netsuite_transaction_lines {
     type: sum
     sql: abs(${amount_lc}) ;;
     label: "LC Abs Amount"
-    value_format_name: currency_value_format
+    value_format_name: decimal_2
     description: "Sum of Abs Amount in Local Currency."
     drill_fields: [detail*]
   }
@@ -77,7 +77,7 @@ view: +netsuite_transaction_lines {
     type: sum
     sql: abs(${amount_usd}) ;;
     label: "USD Abs Amount"
-    value_format_name: currency_value_format
+    value_format_name: usd
     description: "Sum of Abs Amount in USD"
     drill_fields: [detail*]
   }
