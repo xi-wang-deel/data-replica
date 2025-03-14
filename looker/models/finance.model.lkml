@@ -18,6 +18,8 @@ include: "/looker/views/fintech/payments/*/*fact_transactions.view.lkml"
 include: "/looker/views/fintech/payments/*/*withdrawals.view.lkml"
 include: "/looker/views/fintech/payments/*/*fact_payment_methods.view.lkml"
 
+include: "/looker/views/fintech/treasury/*/*dim_treasury_account.view.lkml"
+
 include: "/looker/views/reporting/finance/*/*rpt_fintech_revenue_monthly_rev_stream_diff.view.lkml"
 include: "/looker/views/reporting/finance/*/*rpt_fintech_revenue_monthly_org_contract.view.lkml"
 include: "/looker/views/reporting/finance/*/*rpt_fintech_revenue_monthly_rev_shift.view.lkml"
@@ -37,6 +39,13 @@ explore: fintech__margin_payin {
     relationship: many_to_one
     sql_on: ${fintech__margin_payin.invoice_id} = ${fintech__margin_payin_attributes.invoice_id} ;;
   }
+  join: dim_treasury_account {
+    from:  dim_treasury_account
+    view_label: "Treasury Account"
+    relationship: many_to_one
+    type: left_outer
+    sql_on:  ${fintech__margin_payin.financial_account_id} = ${dim_treasury_account.financial_account_id} ;;
+  }
   join: organization {
     from: dim_organization
     type: left_outer
@@ -51,12 +60,17 @@ explore: fintech__margin_payin {
     relationship: many_to_one
   }
   join: fact_invoices {
-    # only the join with fact_payment_methods
     from: fact_invoices
     type: left_outer
     view_label: "Invoices"
     sql_on: ${fintech__margin_payin.invoice_id} = ${fact_invoices.invoice_id} ;;
     relationship: many_to_one
+  }
+  join: team {
+    from: dim_team
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoices.team_id} = ${team.team_id} ;;
     fields: []
   }
   join: fact_payment_methods {
@@ -65,6 +79,18 @@ explore: fintech__margin_payin {
     view_label: "Payment Methods"
     sql_on: ${fact_invoices.payment_method_id} = ${fact_payment_methods.method_id} ;;
     relationship: many_to_one
+  }
+  join: sender_legal_entity_details {
+    from: dim_legal_entity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoices.sender_legal_entity_id} = ${sender_legal_entity_details.legal_entity_id} ;;
+  }
+  join: recipient_legal_entity_details {
+    from: dim_legal_entity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoices.recipient_legal_entity_id} = ${recipient_legal_entity_details.legal_entity_id} ;;
   }
 }
 

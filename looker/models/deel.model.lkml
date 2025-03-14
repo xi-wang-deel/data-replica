@@ -123,7 +123,7 @@ include: "/looker/views/fintech/payments/deel_cards/*/*fact_cards.view.lkml"
 include: "/looker/views/fintech/treasury/*/*fact_treasury_reconciliations.view.lkml"
 include: "/looker/views/fintech/treasury/*/*fact_treasury_transactions.view.lkml"
 include: "/looker/views/fintech/treasury/*/*sardine_transaction_logs.view.lkml"
-
+include: "/looker/views/fintech/treasury/*/*dim_treasury_account.view.lkml"
 
 include: "../views/ops/admin/*/*dim_country_assignments.view.lkml"
 include: "../views/ops/admin/*/*dim_entity_assignments.view.lkml"
@@ -360,20 +360,22 @@ explore: child_invoices {
     sql_on: ${fact_transactions.transaction_id} = ${child_invoices.transaction_id} ;;
   }
 
-  join: reconciliations {
-    from: fact_treasury_reconciliations
-    view_label: "Treasury Reconciliations"
-    type: left_outer
-    relationship: many_to_one
-    sql_on:  ${parent_invoices.invoice_id} = ${reconciliations.deel_platform_id}  ;;
-  }
-
-  join: transactions {
-    from: fact_treasury_transactions
-    view_label: "Treasury Transactions"
+  join: fintech__margin_payin {
+    from: fintech__margin_payin
+    view_label: "Fintech Margin Pay-in"
     relationship: one_to_many
     type: left_outer
-    sql_on: ${transactions.reconciliation_id} = ${reconciliations.reconciliation_id};;
+    sql_on: ${child_invoices.parent_invoice_id} = ${fintech__margin_payin.invoice_id}
+            and ${fintech__margin_payin.unique_invoice_filter} = true
+    ;;
+  }
+
+  join: dim_treasury_account {
+    from:  dim_treasury_account
+    view_label: "Treasury Account"
+    relationship: many_to_one
+    type: left_outer
+    sql_on:  ${fintech__margin_payin.financial_account_id} = ${dim_treasury_account.financial_account_id} ;;
   }
 
   join: saas_fees_details {

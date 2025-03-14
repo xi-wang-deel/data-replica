@@ -222,6 +222,20 @@ view: netsuite_transaction_lines {
     description: ""
   }
 
+  dimension_group: posting {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.posting_date ;;
+    description: "Date when transactions are posted in NetSuite, period in which the journal entry (JE) impacts the balance sheet"
+  }
 #}
 
 ##################
