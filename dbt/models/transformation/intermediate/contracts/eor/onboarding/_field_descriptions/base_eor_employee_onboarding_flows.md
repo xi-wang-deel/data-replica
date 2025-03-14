@@ -31,3 +31,7 @@ EA Auto-send error title, if there is an error. Not all errors have titles
 {% docs base_eor_employee_onboarding_flows__ea_auto_send_errors %}
 Comma-separated list of errors applying to the EA auto-send. Most values will be single values, not a list.
 {% enddocs %}
+
+{% docs base_eor_employee_onboarding_flows__is_not_invited %}
+Indicates if the contract associated with the onboarding flow has the "Not Invited" status in the Employee Manager
+{% enddocs %}

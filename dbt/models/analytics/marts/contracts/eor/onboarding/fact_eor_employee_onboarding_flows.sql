@@ -1,3 +1,5 @@
+-- fact_eor_employee_onboarding_flows.sql
+
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -181,6 +183,8 @@ select
 
     ea_auto_send_error_type,
     ea_auto_send_error_title,
-    ea_auto_send_errors
+    ea_auto_send_errors,
+
+    is_not_invited
 
 from {{ ref('base_eor_employee_onboarding_flows') }}

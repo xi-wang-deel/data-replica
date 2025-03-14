@@ -5136,3 +5136,7 @@ models:
       - name: is_benefit_mandatory
         description: |
           {{ doc("int_ba_benefits__is_benefit_mandatory") }}
+
+      - name: is_not_invited
+        description: |
+          {{ doc("base_eor_employee_onboarding_flows__is_not_invited") }}

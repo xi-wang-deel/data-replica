@@ -54,3 +54,7 @@ models:
       - name: ea_auto_send_errors
         description: |
           {{ doc("base_eor_employee_onboarding_flows__ea_auto_send_errors") }}
+
+      - name: is_not_invited
+        description: |
+          {{ doc("base_eor_employee_onboarding_flows__is_not_invited") }}

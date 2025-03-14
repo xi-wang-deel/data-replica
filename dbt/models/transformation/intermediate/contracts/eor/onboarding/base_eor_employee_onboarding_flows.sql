@@ -103,6 +103,12 @@ current_general_status as (
         row_number() over (partition by fs.eor_employee_onboarding_flow_id order by status_name) = 1
 ),
 
+non_invited_flows as (
+    select distinct eor_employee_onboarding_flow_id
+    from {{ ref('stg_deel_public__eor_employee_flow_statuses') }}
+    where eor_employee_onboarding_status_id = 260
+),
+
 final as (
     select
         eof.onboarding_id,
@@ -571,7 +577,9 @@ final as (
                 or active_payroll_info_update_status = 'AwaitingReview'
                 or active_missing_onboarding_data_status = 'AwaitingReview'
             ), true, false
-        ) as is_active_actionable_by_deel
+        ) as is_active_actionable_by_deel,
+
+        nif.eor_employee_onboarding_flow_id is not null as is_not_invited
 
     from
         {{ ref('stg_deel_public__eor_employee_onboarding_flows') }} as eof
@@ -587,7 +595,8 @@ final as (
             on eor.contract_id = fc.contract_id
         left join {{ ref('stg_deel_public__contract') }} as efc
             on eor.eor_employee_contract_id = efc.contract_id
-
+        left join non_invited_flows as nif
+            on eof.onboarding_id = nif.eor_employee_onboarding_flow_id
     where
         eof.xstate_template_id != 404
 )
