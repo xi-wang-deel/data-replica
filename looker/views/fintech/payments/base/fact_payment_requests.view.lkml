@@ -428,6 +428,36 @@ view: fact_payment_requests {
     description: "The date when the payment_request_part should be executed to reach the beneficiary's bank account on time"
   }
 
+  dimension_group: last_execution {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_execution_date ;;
+    description: "Last date when the payment_request was executed to reach the beneficiary's bank account on time"
+  }
+
+  dimension_group: first_execution {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_execution_date ;;
+    description: "First date when the payment_request was executed to reach the beneficiary's bank account on time"
+  }
+
   dimension: is_third_party_package {
     type: yesno
     sql: ${TABLE}.package_name ilike 'TP%' ;;

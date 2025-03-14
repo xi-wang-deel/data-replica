@@ -459,6 +459,12 @@ explore: overdue_invoices {
         and ${fact_payment_requests.product} = 'EOR'
         and ${fact_payment_requests.payout_type} not like '%PENNY_TEST%';;
     fields: [
+      fact_payment_requests.first_execution_date,
+      fact_payment_requests.first_execution_raw,
+      fact_payment_requests.first_execution_time,
+      fact_payment_requests.last_execution_date,
+      fact_payment_requests.last_execution_raw,
+      fact_payment_requests.last_execution_time,
       fact_payment_requests.execution_date,
       fact_payment_requests.execution_raw,
       fact_payment_requests.execution_time,
