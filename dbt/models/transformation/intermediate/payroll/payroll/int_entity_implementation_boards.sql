@@ -25,6 +25,7 @@ with final as (
         tasks.status as task_status,
         tasks.description as task_description,
         tasks.owner as task_owner,
+        tasks.task_phase,
 
         --Numerics
         boards.items_count as board_items_count,

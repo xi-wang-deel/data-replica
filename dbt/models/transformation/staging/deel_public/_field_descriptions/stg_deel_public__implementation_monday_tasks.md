@@ -55,3 +55,7 @@ Record creation timestamp
 {% docs stg_deel_public__implementation_monday_tasks__updated_at %}
 Record last updated timestamp
 {% enddocs %}
+
+{% docs stg_deel_public__implementation_monday_tasks__task_phase %}
+The stage or phase in a Monday PIT that groups related tasks together
+{% enddocs %}

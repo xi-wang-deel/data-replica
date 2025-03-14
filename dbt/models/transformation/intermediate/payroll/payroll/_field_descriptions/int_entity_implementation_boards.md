@@ -84,3 +84,7 @@ Record completed timestamp of the task
 Record last updated timestamp for the task
 {% enddocs %}
 
+{% docs int_entity_implementation_boards__task_phase %}
+The stage or phase in a Monday PIT that groups related tasks together
+{% enddocs %}
+

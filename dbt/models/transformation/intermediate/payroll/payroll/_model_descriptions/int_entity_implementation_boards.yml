@@ -52,6 +52,10 @@ models:
         description: |
           {{ doc("int_entity_implementation_boards__task_owner") }}
 
+      - name: task_phase
+        description: |
+          {{ doc("int_entity_implementation_boards__task_phase") }}
+
       - name: board_items_count
         description: |
           {{ doc("int_entity_implementation_boards__board_items_count") }}

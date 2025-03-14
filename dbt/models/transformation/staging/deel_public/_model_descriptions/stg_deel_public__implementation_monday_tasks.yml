@@ -68,4 +68,7 @@ models:
         description: |
           {{ doc("stg_deel_public__implementation_monday_tasks__updated_at") }}
       
+      - name: task_phase
+        description: |
+          {{ doc("stg_deel_public__implementation_monday_tasks__task_phase") }}
 

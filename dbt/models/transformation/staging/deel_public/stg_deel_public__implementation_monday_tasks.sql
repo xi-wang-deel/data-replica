@@ -17,10 +17,11 @@ with final as (
         subitems_id,
 
         -- Strings
-        label as subitems_label,
+        initcap(lower(trim(label))) as subitems_label,
         status,
         description,
         owner,
+        "GROUP" as task_phase,
 
         --Booleans
         is_visible,
