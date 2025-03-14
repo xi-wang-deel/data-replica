@@ -220,6 +220,12 @@ view: fact_entity_implementation_boards {
     description: "Record last updated timestamp for the task"
   }
 
+  dimension: task_phase {
+    type: string
+    sql: ${TABLE}.task_phase ;;
+    description: "The stage or phase in a Monday PIT that groups related tasks together"
+  }
+
   measure: count_tasks {
     type: count_distinct
     sql: ${task_id} ;;
