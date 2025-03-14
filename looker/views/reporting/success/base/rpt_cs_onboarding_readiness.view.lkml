@@ -452,7 +452,7 @@ view: rpt_cs_onboarding_readiness {
     ;;
   }
 
-  dimension: count_cor_contracts_created_within_first_cycle {
+  dimension: count_cor_contracts_created_within_first_cycle_ {
     group_label: "Metrics"
     type: string
     sql: ${TABLE}.count_cor_contracts_created_within_first_cycle ;;
@@ -460,7 +460,7 @@ view: rpt_cs_onboarding_readiness {
     hidden: yes
   }
 
-  dimension: count_cor_contracts_created {
+  dimension: count_cor_contracts_created_ {
     group_label: "Metrics"
     type: string
     sql: ${TABLE}.count_cor_contracts_created ;;
@@ -468,7 +468,7 @@ view: rpt_cs_onboarding_readiness {
     hidden: yes
   }
 
-  dimension: count_eor_contracts_created_within_first_cycle {
+  dimension: count_eor_contracts_created_within_first_cycle_ {
     group_label: "Metrics"
     type: string
     sql: ${TABLE}.count_eor_contracts_created_within_first_cycle ;;
@@ -476,7 +476,7 @@ view: rpt_cs_onboarding_readiness {
     hidden: yes
   }
 
-  dimension: count_eor_contracts_created {
+  dimension: count_eor_contracts_created_ {
     group_label: "Metrics"
     type: string
     sql: ${TABLE}.count_eor_contracts_created ;;
@@ -484,7 +484,7 @@ view: rpt_cs_onboarding_readiness {
     hidden: yes
   }
 
-  dimension: count_ic_contracts_created_within_first_cycle {
+  dimension: count_ic_contracts_created_within_first_cycle_ {
     group_label: "Metrics"
     type: string
     sql: ${TABLE}.count_ic_contracts_created_within_first_cycle ;;
@@ -492,7 +492,7 @@ view: rpt_cs_onboarding_readiness {
     hidden: yes
   }
 
-  dimension: count_ic_contracts_created {
+  dimension: count_ic_contracts_created_ {
     group_label: "Metrics"
     type: string
     sql: ${TABLE}.count_ic_contracts_created ;;
@@ -500,14 +500,14 @@ view: rpt_cs_onboarding_readiness {
     hidden: yes
   }
 
-  dimension: count_total_contracts_created_within_first_cycle {
+  dimension: count_total_contracts_created_within_first_cycle_ {
     group_label: "Metrics"
     type: string
     sql: ${TABLE}.count_total_contracts_created_within_first_cycle ;;
     description: "Count of total EOR and IC (shielded and not-shielded) contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
   }
 
-  dimension: count_total_contracts_created {
+  dimension: count_total_contracts_created_ {
     group_label: "Metrics"
     type: string
     sql: ${TABLE}.count_total_contracts_created ;;

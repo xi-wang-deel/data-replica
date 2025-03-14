@@ -103,72 +103,72 @@ view: +rpt_cs_onboarding_readiness {
     value_format_name: decimal_0
   }
 
-  measure: count_cor_contracts_created_within_first_cycle_total {
-    label: "Count COR Contracts Created"
+  measure: count_cor_contracts_created_within_first_cycle {
+    label: "Count COR Contracts Created Within First Cycle"
     description: "Count of shielded IC contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
-    sql: ${count_cor_contracts_created_within_first_cycle} ;;
+    sql: ${count_cor_contracts_created_within_first_cycle_} ;;
     type: sum
     value_format_name: decimal_0
     hidden: yes
   }
 
-  measure: count_cor_contracts_created_total {
+  measure: count_cor_contracts_created {
     label: "Count COR Contracts Created"
     description: "Count of shielded IC contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
-    sql: ${count_cor_contracts_created} ;;
+    sql: ${count_cor_contracts_created_} ;;
     type: sum
     value_format_name: decimal_0
     hidden: yes
   }
 
-  measure: count_eor_contracts_created_within_first_cycle_total {
-    label: "Count EOR Contracts Created"
+  measure: count_eor_contracts_created_within_first_cycle {
+    label: "Count EOR Contracts Created Within First Cycle"
     description: "Count of EOR contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
-    sql: ${count_eor_contracts_created_within_first_cycle} ;;
+    sql: ${count_eor_contracts_created_within_first_cycle_} ;;
     type: sum
     value_format_name: decimal_0
     hidden: yes
   }
 
-  measure: count_eor_contracts_created_total {
+  measure: count_eor_contracts_created {
     label: "Count EOR Contracts Created"
     description: "Count of EOR contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
-    sql: ${count_eor_contracts_created} ;;
+    sql: ${count_eor_contracts_created_} ;;
     type: sum
     value_format_name: decimal_0
     hidden: yes
   }
 
-  measure: count_ic_contracts_created_within_first_cycle_total {
-    label: "Count IC Contracts Created"
+  measure: count_ic_contracts_created_within_first_cycle {
+    label: "Count IC Contracts Created Within First Cycle"
     description: "Count of non-shielded IC contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
-    sql: ${count_ic_contracts_created_within_first_cycle} ;;
+    sql: ${count_ic_contracts_created_within_first_cycle_} ;;
     type: sum
     value_format_name: decimal_0
     hidden: yes
   }
 
-  measure: count_ic_contracts_created_total {
+  measure: count_ic_contracts_created {
     label: "Count IC Contracts Created"
     description: "Count of non-shielded IC contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
-    sql: ${count_ic_contracts_created} ;;
+    sql: ${count_ic_contracts_created_} ;;
     type: sum
     value_format_name: decimal_0
     hidden: yes
   }
 
-  measure: count_contracts_created_within_first_cycle_total {
-    label: "Count IC Contracts Created"
+  measure: count_total_contracts_created_within_first_cycle {
+    label: "Count Total Contracts Created Within First Cycle"
     description: "Count of non-shielded IC contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
-    sql: ${count_total_contracts_created_within_first_cycle} ;;
+    sql: ${count_total_contracts_created_within_first_cycle_} ;;
     type: sum
     value_format_name: decimal_0
   }
 
-  measure: count_contracts_created_total {
-    label: "Count IC Contracts Created"
+  measure: count_total_contracts_created {
+    label: "Count Total Contracts Created"
     description: "Count of non-shielded IC contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
-    sql: ${count_total_contracts_created} ;;
+    sql: ${count_total_contracts_created_} ;;
     type: sum
     value_format_name: decimal_0
   }
