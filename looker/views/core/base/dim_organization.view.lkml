@@ -589,6 +589,13 @@ view: dim_organization {
     description: "True if the organization has created approval policy for contract creation"
   }
 
+  dimension: has_ats_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}.has_ats_enabled ;;
+    description: "True if the organization has ATS enabled"
+  }
+
   dimension: contract_creation_approval_policy_status {
     group_label: "1) Organization Dimensions"
     type: string
@@ -2322,6 +2329,20 @@ view: dim_organization {
   }
 #}
 
+  dimension_group: ats_enabled_at {
+    description: "Timestamp when the ATS was enabled for the organization"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.ats_enabled_at ;;
+  }
+#}
 
 ##################
 #----CUSTOM dimension----#

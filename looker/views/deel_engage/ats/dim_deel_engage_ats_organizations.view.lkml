@@ -217,7 +217,7 @@ view: dim_deel_engage_ats_organizations {
 
   measure: count_organizations {
     type: count_distinct
-    sql: ${TABLE}.organization_features_id ;;
+    sql: ${TABLE}.organization_id ;;
     description: "count of organizations"
   }
 
