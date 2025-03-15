@@ -18,7 +18,7 @@ eor_early_invoicing,eor,feature,EOR Data Analytics,TRUE,FALSE,FALSE,FALSE,,
 eor_cost_calculator,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,FALSE,,
 eor_termination_documents_signed_in_platform_employee,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,FALSE,,
 gp_expenses,fintech,feature,Data Payments Analytics,TRUE,TRUE,FALSE,FALSE,csm,
-integrations_internal,connectivity,feature,Connectivity Data Team,FALSE,FALSE,FALSE,FALSE,,
+integrations_internal,connectivity,feature,Connectivity Data Team,TRUE,FALSE,FALSE,FALSE,,
 cmod_contracts,contract_type,product,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
 total_contracts,contract_type,product,IC Data Analytics,FALSE,FALSE,FALSE,FALSE,,
 eor_offboarding_cost_calculator,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,FALSE,csm,
@@ -30,15 +30,15 @@ client_payment_automated_payments,fintech,feature,Data Payments Analytics,TRUE,T
 contracts_provided_equipment,contracts,feature,IC Data Analytics,TRUE,TRUE,TRUE,FALSE,csm,Percentage of active contracts with at least one equipment currently tracked out of all relevant contracts. This DOES NOT includes HOFY or equipment tracked through Deel. no_adoption: 0%; early_adoption: <10% of contracts; adopted: >10% of contracts
 equity_grants,equity,feature,IC Data Analytics,TRUE,TRUE,TRUE,FALSE,sales,% of active contracts with equity tracked (granted or offered); no_adoption 0%; early_adoption <5%; adopted >=5%
 deel_hr_time_off,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,TRUE,FALSE,csm,% of active contracts (all except IC) with time off requests submitted in the last 30 days; no_adoption 0%; early_adoption <20%; adopted >=20%
-eor_expenses,eor,feature,Data Payments Analytics,FALSE,TRUE,TRUE,FALSE,csm,% of active contracts with expense in last 3 months; no_adoption 0%; early_adoption <30%; adopted >=30%
-integrations_accounting,connectivity,integration,Connectivity Data Team,FALSE,TRUE,TRUE,FALSE,csm,adopted: the organization has an accounting integration
-integrations_ats,connectivity,integration,Connectivity Data Team,FALSE,TRUE,TRUE,FALSE,csm,adopted: the organization has an ats integration
-integrations_calendar,connectivity,integration,Connectivity Data Team,FALSE,TRUE,TRUE,FALSE,csm,adopted: the organization has a calendar integration
-integrations_company_communications,connectivity,integration,Connectivity Data Team,FALSE,TRUE,TRUE,FALSE,csm,adopted: the organization has a company_communications integration
-integrations_equity,connectivity,integration,Connectivity Data Team,FALSE,TRUE,TRUE,FALSE,csm,adopted: the organization has an equity integration
-integrations_expense_management,connectivity,integration,Connectivity Data Team,FALSE,TRUE,TRUE,FALSE,csm,adopted: the organization has an expense_management integration
-integrations_hris,connectivity,integration,Connectivity Data Team,FALSE,TRUE,TRUE,FALSE,csm,adopted: the organization has an hris integration
-integrations_sso,connectivity,integration,Connectivity Data Team,FALSE,TRUE,TRUE,FALSE,csm,adopted: the organization has an sso integration
+eor_expenses,eor,feature,Data Payments Analytics,TRUE,TRUE,TRUE,FALSE,csm,% of active contracts with expense in last 3 months; no_adoption 0%; early_adoption <30%; adopted >=30%
+integrations_accounting,connectivity,integration,Connectivity Data Team,TRUE,TRUE,TRUE,FALSE,csm,adopted: the organization has an accounting integration
+integrations_ats,connectivity,integration,Connectivity Data Team,TRUE,TRUE,TRUE,FALSE,csm,adopted: the organization has an ats integration
+integrations_calendar,connectivity,integration,Connectivity Data Team,TRUE,TRUE,TRUE,FALSE,csm,adopted: the organization has a calendar integration
+integrations_company_communications,connectivity,integration,Connectivity Data Team,TRUE,TRUE,TRUE,FALSE,csm,adopted: the organization has a company_communications integration
+integrations_equity,connectivity,integration,Connectivity Data Team,TRUE,TRUE,TRUE,FALSE,csm,adopted: the organization has an equity integration
+integrations_expense_management,connectivity,integration,Connectivity Data Team,TRUE,TRUE,TRUE,FALSE,csm,adopted: the organization has an expense_management integration
+integrations_hris,connectivity,integration,Connectivity Data Team,TRUE,TRUE,TRUE,FALSE,csm,adopted: the organization has an hris integration
+integrations_sso,connectivity,integration,Connectivity Data Team,TRUE,TRUE,TRUE,FALSE,csm,adopted: the organization has an sso integration
 deel_ai,connectivity,feature,Connectivity Data Team,TRUE,TRUE,TRUE,FALSE,csm,>=1 conversation from client or worker in last 30 day; no_adoption: 0 conversations in the last 30 days; adoption: at least 1 conversation in the last 30 days
 deel_hr_org_chart_relationships,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,TRUE,FALSE,csm,no_adoption: no usage; adoption:  >=1 uses
 eor_hourly_contracts,contract_type,feature,EOR Data Analytics,TRUE,FALSE,TRUE,FALSE,sales,adopted: at least 1 active eor_hourly contract
@@ -48,9 +48,9 @@ deel_hr_setup,hr,product,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,FALSE,,
 deel_hr_custom_fields,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,FALSE,,% of active contracts with at least one custom field value applied; no_adoption =0%; early_adoption <10%; adopted >=10%
 documents_engagement,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,FALSE,,"% of active profiles with document engagement (submission, signature, acknowledgement) in last 180 days; no_adoption = 0%; early_adoption <2%; adopted >=2%"
 peo_autopayroll,peo,feature,PEO Analytics,FALSE,TRUE,TRUE,FALSE,csm,"0 if it's not adopted, 1 if it's adopted"
-roles,platform,feature,Platform,FALSE,FALSE,TRUE,FALSE,,"Number of profiles with non-admin role (any other role than org or group admin); no_adoption: 0; early_adoption: 1, adopted: 2+"
-engagement_stakeholder_seniority_finance,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,FALSE,,Finance sponsor seniority level in Gainsights; adopted = score 4 or 5 (VP+); no_adoption = score below 4 or missing
-engagement_stakeholder_seniority_hr,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,FALSE,,HR sponsor seniority level in Gainsights; adopted = score 4 or 5 (VP+); no_adoption = score below 4 or missing
+roles,platform,feature,Platform,TRUE,FALSE,TRUE,FALSE,,"Number of profiles with non-admin role (any other role than org or group admin); no_adoption: 0; early_adoption: 1, adopted: 2+"
+engagement_stakeholder_seniority_finance,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,TRUE,FALSE,,Finance sponsor seniority level in Gainsights; adopted = score 4 or 5 (VP+); no_adoption = score below 4 or missing
+engagement_stakeholder_seniority_hr,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,TRUE,FALSE,,HR sponsor seniority level in Gainsights; adopted = score 4 or 5 (VP+); no_adoption = score below 4 or missing
 client_late_payment_fee,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,TRUE,,
 client_payment_netx_fee,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,TRUE,,
 eor_equity_service,equity,feature,IC Data Analytics,FALSE,FALSE,TRUE,TRUE,sales,
@@ -59,18 +59,18 @@ contracts_wework,contracts,feature,IC Data Analytics,FALSE,FALSE,FALSE,TRUE,,
 deel_card,fintech,feature,Data Payments Analytics,FALSE,TRUE,FALSE,TRUE,csm,
 deel_advance,fintech,feature,Data Payments Analytics,FALSE,TRUE,FALSE,TRUE,,
 early_withdrawals,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,TRUE,,
-bgc_request_us_criminal_record_check_tier_1,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,TRUE,,
-bgc_request_education_verification,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,TRUE,,
-bgc_deel_international,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,TRUE,,
-bgc_request_us_criminal_record_check_tier_3,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,TRUE,,
-bgc_deel_basic_plus,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,TRUE,,
-bgc_deel_international_plus,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,TRUE,,
-bgc_request_credential_verification,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,TRUE,,
-bgc_deel_basic,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,TRUE,,
-bgc_request_criminal_record_check,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,TRUE,,
-bgc_request_international_criminal_record_check,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,TRUE,,
-bgc_request_softcheck,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,TRUE,,
-bgc_request_employment_verification,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,TRUE,,
+bgc_request_us_criminal_record_check_tier_1,onboarding,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,TRUE,,
+bgc_request_education_verification,onboarding,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,TRUE,,
+bgc_deel_international,onboarding,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,TRUE,,
+bgc_request_us_criminal_record_check_tier_3,onboarding,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,TRUE,,
+bgc_deel_basic_plus,onboarding,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,TRUE,,
+bgc_deel_international_plus,onboarding,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,TRUE,,
+bgc_request_credential_verification,onboarding,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,TRUE,,
+bgc_deel_basic,onboarding,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,TRUE,,
+bgc_request_criminal_record_check,onboarding,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,TRUE,,
+bgc_request_international_criminal_record_check,onboarding,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,TRUE,,
+bgc_request_softcheck,onboarding,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,TRUE,,
+bgc_request_employment_verification,onboarding,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,TRUE,,
 deel_engage_adoption,deel_engage,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,TRUE,N/A,
 eor_benefits_healthcare,eor,product,Benefits,FALSE,FALSE,FALSE,TRUE,csm,
 eor_benefits_life_insurance,eor,product,Benefits,FALSE,FALSE,FALSE,TRUE,csm,
@@ -79,7 +79,7 @@ eor_benefits_meal_voucher,eor,product,Benefits,FALSE,FALSE,FALSE,TRUE,csm,
 eor_benefits_mental_health,eor,product,Benefits,FALSE,FALSE,FALSE,TRUE,csm,
 eor_benefits,eor,product,Benefits,TRUE,TRUE,TRUE,TRUE,csm,"Percentage of active EOR contract enrolled to benefits (of any type); no_adoption: 0 contracts enrolled; early_adoption: Less than 30% EOR active contracts enrolled; adopted: 30% or more EOR active contracts enrolled"""
 contracts_travel_insurance,contracts,feature,IC Data Analytics,FALSE,FALSE,TRUE,TRUE,,% of active contracts with travel insurance; no_adoption = 0%; early_adoption <5%; adopted >=5%
-background_checks,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,TRUE,TRUE,csm,One BGC requested out of the last three active contracts created of the relevant type
+background_checks,onboarding,feature,"Deel HR, Engage & Onboarding",TRUE,TRUE,TRUE,TRUE,csm,One BGC requested out of the last three active contracts created of the relevant type
 eor_mobility_contracts,contract_type,product,EOR Data Analytics,FALSE,TRUE,TRUE,TRUE,sales,adopted: at least 1 active eor_mobility contract
 ic_shielded_contracts,contract_type,product,IC Data Analytics,FALSE,TRUE,TRUE,TRUE,sales,adopted: at least 1 active ic_shielded contract
 eor_contracts,contract_type,product,EOR Data Analytics,FALSE,TRUE,TRUE,TRUE,sales,adopted: at least 1 active eor contract

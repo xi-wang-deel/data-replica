@@ -1,6 +1,6 @@
 version: 2
 models:
-- name: int_pdh_feature_integrations_ats
+- name: int_pdh_feature_integrations
   config:
     group: connectivity
     contract:

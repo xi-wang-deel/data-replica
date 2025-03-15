@@ -19,8 +19,7 @@ with spine as (
     {% endif %} --noqa
 ),
 
-
-profiles_w_roles_cte1 as (
+unioned_roles as (
     select
         profile_id,
         organization_id,
@@ -42,20 +41,28 @@ profiles_w_roles_cte1 as (
     group by all
 ),
 
+roles_filtered as (
+    select
+        profile_id,
+        organization_id
+    from unioned_roles
+    group by 1, 2
+    having
+        listagg(iff(role_type = 'org_role', role, null), ',') not ilike '%ORGANIZATION_ADMIN%'
+        and listagg(iff(role_type = 'team_role', role, null), ',') not ilike '%ADMIN%'
+),
+
 joined as (
     select
         spine.reporting_date,
         spine.organization_id,
         spine.profiles_with_contract_active,
-        pwr1.profile_id
+        rf.profile_id
     from spine
-        inner join profiles_w_roles_cte1 as pwr1
-            on spine.organization_id = pwr1.organization_id
+        left join roles_filtered as rf
+            on spine.organization_id = rf.organization_id
     where spine.total_contracts_active > 0
     group by 1, 2, 3, 4
-    having
-        listagg(iff(pwr1.role_type = 'org_role', pwr1.role, null), ',') not ilike '%ORGANIZATION_ADMIN%'
-        and listagg(iff(pwr1.role_type = 'team_role', pwr1.role, null), ',') not ilike '%ADMIN%'
 ),
 
 agg as (
@@ -67,7 +74,6 @@ agg as (
     from joined
     group by 1, 2, 3
 ),
-
 
 adoption_metric as (
     select

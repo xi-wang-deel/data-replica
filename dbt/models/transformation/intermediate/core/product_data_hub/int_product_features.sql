@@ -1,7 +1,7 @@
 -- int_product_features.sql
 {{
   config(
-    materialized = 'table',
+    materialized = 'view',
     schema = 'core',
     tags = ['core', 'product_data_hub']
   )

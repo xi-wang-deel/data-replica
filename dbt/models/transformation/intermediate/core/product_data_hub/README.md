@@ -1,7 +1,10 @@
 # PDH features
 
+## How to migrate PDH features to this new framework?
+Go to [Migrate a PDH feature playbook](https://docs.google.com/document/d/1XmLVgetVckGBgXSKgdFHBQCQyVFa4RS-Bi8m_kk5_FE/edit?tab=t.te3ttjxno6h9#heading=h.x7nqwxdug8sa)
 
-## How is `dim_product_features` model built?
+
+## How is `dim_product_features` table built?
 The model is built on top of two tables: 
 * `raw.data_team.manual_product_feature_ssot`: raw table that contains a UUID for every feature. **Every feature needs 
 to have a UUID in order to be in passed on to `dim_product_features`.** 
@@ -10,6 +13,7 @@ that contains all the attributes information of the features.
 **Every feature needs to be included in this seed file in order to be in passed on to `dim_product_features`.**
 <img width="975" alt="Image" src="https://github.com/user-attachments/assets/6048991a-c408-4f31-b90b-c140e4b2f3ec" />
   
+
 ## How to add a new feature in PDH?
 1. Add the feature in the [Product Data Hub - Features List](https://docs.google.com/spreadsheets/d/177LiqbfdC5lH8pqvmA9hsj03Y5OscInTHJSq0WQ91dQ/edit?gid=16448764#gid=16448764) doc for documentation purposes.
 2. Validate feature definition and implementation with Maciej Szturo and Isin Pesch
@@ -54,7 +58,7 @@ CI checks have been implemented to make sure these guidelines are followed. <br>
 Please rely on the [generate_pdh_files.py](../../../../../../orchestration/generate_pdh_files/generate_pdh_files.py) CLI command to generate the model as you won't have issues with the CI 
 
 
-## int_pdh_daily model
+## `int_pdh_daily` model
 This model incrementally unions all selected features in a single model. <br>
 If you want a feature to be included in it, you need to add it in the list variable inside `int_pdh_daily`. <br>
 This model aims to replace the old `int_organization_product_features_usage_daily` model.

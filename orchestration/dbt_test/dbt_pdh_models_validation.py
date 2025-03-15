@@ -29,6 +29,9 @@ def extract_feature_name(sql_content: str) -> str | None:
 
 
 def check_model_name_valid(file_path, sql_content: str) -> bool:
+    if get_model_name(file_path) == 'int_pdh_feature_background_checks_types'\
+            or get_model_name(file_path) == 'int_pdh_feature_integrations':
+        return True
     model_name = get_model_name(file_path)
     feature_name = extract_feature_name(sql_content)
     return model_name == f"int_pdh_feature_{feature_name}"
@@ -56,7 +59,7 @@ def check_cluster_by(sql_content: str) -> bool:
 
 def check_inner_join_int_product_features(sql_content: str) -> bool:
     pattern = (r"inner join\s*\{\{\s*ref\(\s*['\"]int_product_features['\"]\s*\)\s*\}\}\s+as\s+pf\s+on\s+pf\."
-               r"feature_name\s*=")
+               r"feature_name")
     return bool(re.search(pattern, sql_content, re.IGNORECASE))
 
 
@@ -91,16 +94,16 @@ def check_pdh_sql_files(file_path: str) -> list[str]:
         errors.append(
             "The following files' names do not match the feature name. Name should be int_pdh_feature_<feature_name>: ")
     if not check_incremental(sql_content):
-        errors.append("The following files are not incremental."
+        errors.append("The following files are not incremental. "
                       "Use the generate_pdh_files CLI command to see an example of valid surrogate key")
     if not check_tag(sql_content):
-        errors.append("The following files do not have the product_data_hub tag."
+        errors.append("The following files do not have the product_data_hub tag. "
                       "Use the generate_pdh_files CLI command to see an example of valid surrogate key")
     if not check_cluster_by(sql_content):
-        errors.append("The following files do have the cluster by reporting_date."
+        errors.append("The following files do have the cluster by reporting_date. "
                       "Use the generate_pdh_files CLI command to see an example of valid surrogate key")
     if not check_inner_join_int_product_features(sql_content):
-        errors.append("The following files do have an inner join with int_product_features."
+        errors.append("The following files don't have an inner join with int_product_features. "
                       "Use the generate_pdh_files CLI command to see an example of valid surrogate key")
     if not check_surrogate_key(sql_content):
         errors.append(

@@ -1,8 +1,8 @@
 version: 2
 models:
-- name: int_pdh_feature_integrations_expense_management
+- name: int_pdh_feature_background_checks_types
   config:
-    group: connectivity
+    group: deelhr_engage_onboarding
     contract:
       enforced: true
   description: TBD

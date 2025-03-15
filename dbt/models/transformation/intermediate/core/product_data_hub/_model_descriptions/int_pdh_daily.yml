@@ -9,7 +9,7 @@ models:
         enforced: true
     description: |
       TBD
-    columns: &int_pdh_feature_columns
+    columns:
       - name: unique_key
         data_type: string
         data_tests:

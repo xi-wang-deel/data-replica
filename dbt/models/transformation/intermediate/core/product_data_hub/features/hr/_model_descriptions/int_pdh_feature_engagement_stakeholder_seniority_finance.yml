@@ -1,11 +1,10 @@
 version: 2
 models:
-- name: int_pdh_feature_integrations_company_communications
+- name: int_pdh_feature_engagement_stakeholder_seniority_finance
   config:
-    group: connectivity
+    group: deelhr_engage_onboarding
     contract:
       enforced: true
-  description: TBD
   columns:
   - name: unique_key
     data_type: string

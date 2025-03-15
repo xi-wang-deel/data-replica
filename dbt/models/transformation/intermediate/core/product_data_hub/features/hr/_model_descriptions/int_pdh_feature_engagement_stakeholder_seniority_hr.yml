@@ -1,11 +1,10 @@
 version: 2
 models:
-- name: int_pdh_feature_bgc_deel_basic_plus
+- name: int_pdh_feature_engagement_stakeholder_seniority_hr
   config:
     group: deelhr_engage_onboarding
     contract:
       enforced: true
-  description: TBD
   columns:
   - name: unique_key
     data_type: string
