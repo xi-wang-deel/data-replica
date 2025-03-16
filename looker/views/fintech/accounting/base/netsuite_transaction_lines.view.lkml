@@ -198,18 +198,6 @@ view: netsuite_transaction_lines {
     description: "NetSuite transaction date."
   }
 
-  dimension_group: posting {
-    type: time
-    timeframes: [
-      date,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.posting_date ;;
-    description: "Posting date."
-  }
-
   dimension_group: reversal {
     type: time
     timeframes: [
