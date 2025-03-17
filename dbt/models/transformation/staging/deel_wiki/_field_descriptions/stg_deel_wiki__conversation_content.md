@@ -167,3 +167,7 @@ Flags if the conversation is pre-canned; a hard-coded reply based on certain cri
 {% docs deel_wiki_conversation_content__is_urgent_escalation %}
 Indicates if the conversation requires urgent escalation.
 {% enddocs %}
+
+{% docs deel_wiki_conversation_content__is_repetitive_escalation %}
+Flags escalations due to repetition or unproductive conversation.
+{% enddocs %}

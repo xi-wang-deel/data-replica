@@ -93,6 +93,7 @@ final as (
         cs.is_support_suggested_by_ai,
         cs.is_support_suggestion_accepted,
         messages.is_urgent_escalation,
+        messages.is_repetitive_escalation,
         messages.is_negative_feedback,
         cs.is_user_requested_agent_directly,
         messages.is_feedback_reviewed,

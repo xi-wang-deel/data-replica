@@ -173,6 +173,14 @@ models:
         description: |
           {{ doc("deel_wiki_conversation_content__is_cached") }}
 
+      - name: is_urgent_escalation
+        description: |
+          {{ doc("deel_wiki_conversation_content__is_urgent_escalation") }}
+
+      - name: is_repetitive_escalation
+        description: |
+          {{ doc("deel_wiki_conversation_content__is_repetitive_escalation") }}
+
       - name: is_product_interest
         description: |
           {{ doc("stg_deel_wiki__conversation_tags__is_product_interest") }}

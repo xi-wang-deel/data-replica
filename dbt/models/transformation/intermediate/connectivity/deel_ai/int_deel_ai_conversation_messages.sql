@@ -160,7 +160,11 @@ final as (
         max(coalesce(messages.ai_type = 'pre_canned', false))
             over (partition by conversations.conversation_id)
             as is_pre_canned,
-        max(coalesce(messages.is_urgent_escalation, false)) over (partition by conversations.conversation_id) as is_urgent_escalation,
+
+        -- If any message is TRUE, returns TRUE; otherwise FALSE
+        max(messages.is_urgent_escalation) over (partition by conversations.conversation_id) as is_urgent_escalation,
+        max(messages.is_repetitive_escalation) over (partition by conversations.conversation_id) as is_repetitive_escalation,
+
         iff(conversations.user_type = 'DEEL_EVERYWHERE', chat_support_tags.is_product_interest, message_tags.is_product_interest)
             as is_product_interest,
         message_tags.is_message_tagged,
