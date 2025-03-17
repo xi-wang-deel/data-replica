@@ -52,9 +52,9 @@ final as (
 
     from
         {{ ref('stg_deel_treasury__ic_forecast_model_output_daily_payout_snapshot') }} as po
-    left join load_treasury_account as ta
-                on
-                    iff(po.agg_type = 'financial_account', po.agg_column, null) = ta.financial_account_id
+        left join load_treasury_account as ta
+            on
+                iff(po.agg_type = 'financial_account', po.agg_column, null) = ta.financial_account_id
 )
 
 select *

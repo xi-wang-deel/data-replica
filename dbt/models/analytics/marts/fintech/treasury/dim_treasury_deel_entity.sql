@@ -37,6 +37,6 @@ select
     tle.created_at
     -- Semi-structured data
 
-from {{ ref('stg_deel_treasury__legal_entities') }} tle
-    left join {{ ref('stg_deel_treasury__users') }} tu
-        on tu.user_id = tle.owner_user_id
+from {{ ref('stg_deel_treasury__legal_entities') }} as tle
+    left join {{ ref('stg_deel_treasury__users') }} as tu
+        on tle.owner_user_id = tu.user_id

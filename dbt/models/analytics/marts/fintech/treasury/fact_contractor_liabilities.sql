@@ -14,15 +14,16 @@ with b as (
         sum(t.amount) as total,
         array_agg(t.transaction_id) as transaction_id,
         max(t.created_at) as created_at
-from
+    from
         {{ ref('stg_deel_public__transactions') }} as t
-        join {{ ref('stg_deel_public__profile') }} as p
-            on p.profile_id = t.profile_id
-            and p.profile_type = 'contractor'
-where
+        inner join {{ ref('stg_deel_public__profile') }} as p
+            on
+                t.profile_id = p.profile_id
+                and p.profile_type = 'contractor'
+    where
         t.deleted_at is null
         and t.created_at <= current_date()
-group by 1,2
+    group by 1, 2
 )
 
 select

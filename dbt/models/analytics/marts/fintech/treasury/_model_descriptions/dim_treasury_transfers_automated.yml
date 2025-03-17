@@ -16,58 +16,35 @@ models:
           - unique
           - not_null
 
-      - name: has_gp_eor_funding_task
+      - name: is_eor_gp_payout_account
         description: |
-          {{ doc("dim_treasury_transfers_automated__has_gp_eor_funding_task") }}
+          {{ doc("dim_treasury_transfers_automated__is_eor_gp_payout_account") }}
 
-      - name: is_eor_gp_transfer_after_mapping
+      - name: is_ic_payout_account
         description: |
-          {{ doc("dim_treasury_transfers_automated__is_eor_gp_transfer_after_mapping") }}
+          {{ doc("dim_treasury_transfers_automated__is_ic_payout_account") }}
 
-      - name: is_eor_gp_transfer_after_first_funding_task
+      - name: is_transfer_after_mapping
         description: |
-          {{ doc("dim_treasury_transfers_automated__is_eor_gp_transfer_after_first_funding_task") }}
+          {{ doc("dim_treasury_transfers_automated__is_transfer_after_mapping") }}
 
       - name: is_transfer_automated
         description: |
           {{ doc("dim_treasury_transfers_automated__is_transfer_automated") }}
 
-      - name: is_eor_gp_automated_transfer
+      - name: has_transfers_executed_in_last_3_months
         description: |
-          {{ doc("dim_treasury_transfers_automated__is_eor_gp_automated_transfer") }}
+          {{ doc("dim_treasury_transfers_automated__has_transfers_executed_in_last_3_months") }}
 
-      - name: is_eor_gp_eligible_transfer
+      - name: is_eligibile_transfer_automated
         description: |
-          {{ doc("dim_treasury_transfers_automated__is_eor_gp_eligible_transfer") }}
+          {{ doc("dim_treasury_transfers_automated__is_eligibile_transfer_automated") }}
 
-      - name: eor_gp_mapping_created_at
+      - name: is_transfer_eligibile
         description: |
-          {{ doc("dim_treasury_transfers_automated__eor_gp_mapping_created_at") }}
+          {{ doc("dim_treasury_transfers_automated__is_transfer_eligibile") }}
 
-      - name: eor_gp_funding_task_created_at
+      - name: mapping_created_at
         description: |
-          {{ doc("dim_treasury_transfers_automated__eor_gp_funding_task_created_at") }}
+          {{ doc("dim_treasury_transfers_automated__mapping_created_at") }}
 
-      - name: has_ic_sweep_rules
-        description: |
-          {{ doc("dim_treasury_transfers_automated__has_ic_sweep_rules") }}
-
-      - name: is_ic_transfer_after_sweep_rule_creation
-        description: |
-          {{ doc("dim_treasury_transfers_automated__is_ic_transfer_after_sweep_rule_creation") }}
-
-      - name: is_ic_automated_transfer
-        description: |
-          {{ doc("dim_treasury_transfers_automated__is_ic_automated_transfer") }}
-
-      - name: is_ic_eligible_transfer
-        description: |
-          {{ doc("dim_treasury_transfers_automated__is_ic_eligible_transfer") }}
-
-      - name: ic_sweep_rule_created_at
-        description: |
-          {{ doc("dim_treasury_transfers_automated__ic_sweep_rule_created_at") }}
-
-      - name: ic_authorization
-        description: |
-          {{ doc("dim_treasury_transfers_automated__ic_authorization") }}

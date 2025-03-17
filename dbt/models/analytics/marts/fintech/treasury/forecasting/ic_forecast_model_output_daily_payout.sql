@@ -55,17 +55,25 @@ final as (
         (po.three_day_forecast_usd * fx_rate_to_lc)::int as three_day_forecast_lc,
         (po.one_day_actual_usd * fx_rate_to_lc)::int as one_day_actual_lc,
         (po.three_day_actual_usd * fx_rate_to_lc)::int as three_day_actual_lc,
-        abs(min(iff(po.forecast_date >= '2024-04-01', po.one_day_forecast_usd - po.one_day_actual_usd, 0))
-            over (partition by po.agg_type, po.agg_column order by po.forecast_date)) * manual_adjustment_buffer
+        abs(
+            min(iff(po.forecast_date >= '2024-04-01', po.one_day_forecast_usd - po.one_day_actual_usd, 0))
+                over (partition by po.agg_type, po.agg_column order by po.forecast_date)
+        ) * manual_adjustment_buffer
             as buffer_one_day_forecast_one_day_actual_usd,
-        abs(min(iff(po.forecast_date >= '2024-04-01', one_day_forecast_lc - one_day_actual_lc, 0))
-            over (partition by po.agg_type, po.agg_column order by po.forecast_date)) * manual_adjustment_buffer
+        abs(
+            min(iff(po.forecast_date >= '2024-04-01', one_day_forecast_lc - one_day_actual_lc, 0))
+                over (partition by po.agg_type, po.agg_column order by po.forecast_date)
+        ) * manual_adjustment_buffer
             as buffer_one_day_forecast_one_day_actual_lc,
-        abs(min(iff(po.forecast_date >= '2024-04-01', po.three_day_forecast_usd - po.one_day_actual_usd, 0))
-            over (partition by po.agg_type, po.agg_column order by po.forecast_date)) * manual_adjustment_buffer
+        abs(
+            min(iff(po.forecast_date >= '2024-04-01', po.three_day_forecast_usd - po.one_day_actual_usd, 0))
+                over (partition by po.agg_type, po.agg_column order by po.forecast_date)
+        ) * manual_adjustment_buffer
             as buffer_three_day_forecast_one_day_actual_usd,
-        abs(min(iff(po.forecast_date >= '2024-04-01', three_day_forecast_lc - one_day_actual_lc, 0))
-            over (partition by po.agg_type, po.agg_column order by po.forecast_date)) * manual_adjustment_buffer
+        abs(
+            min(iff(po.forecast_date >= '2024-04-01', three_day_forecast_lc - one_day_actual_lc, 0))
+                over (partition by po.agg_type, po.agg_column order by po.forecast_date)
+        ) * manual_adjustment_buffer
             as buffer_three_day_forecast_one_day_actual_lc,
 
         -- Booleans

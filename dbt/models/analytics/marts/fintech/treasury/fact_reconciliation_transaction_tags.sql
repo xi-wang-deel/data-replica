@@ -24,6 +24,6 @@ select
 
     -- Semi-structured data
 
-from {{ ref('stg_deel_treasury__reconciliation_transaction_tags') }} tftt
-    join {{ ref('stg_deel_treasury__tags') }} tt
-        on tt.tag_id = tftt.tag_id
+from {{ ref('stg_deel_treasury__reconciliation_transaction_tags') }} as tftt
+    inner join {{ ref('stg_deel_treasury__tags') }} as tt
+        on tftt.tag_id = tt.tag_id

@@ -41,8 +41,9 @@ select
     -- Semi-structured data
 
 from {{ ref('stg_deel_treasury__forecasts') }} as f
-left join {{ ref('dim_treasury_account') }} as ta
-    on ta.financial_account_id = f.financial_account_id
-left join conversion as c
-    on ta.currency_code = c.to_currency
-    and f.created_at::date = c.conversion_date
+    left join {{ ref('dim_treasury_account') }} as ta
+        on f.financial_account_id = ta.financial_account_id
+    left join conversion as c
+        on
+            ta.currency_code = c.to_currency
+            and f.created_at::date = c.conversion_date
