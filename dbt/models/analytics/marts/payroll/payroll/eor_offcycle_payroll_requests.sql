@@ -70,6 +70,7 @@ final as (
         odp.initiated_by as one_off_payment_initiated_by,
         offcycle_payroll_events.cycle_state as payroll_event_state,
         payment_request.status as payment_request_status,
+        offcycle_payroll_events.off_cycle_type,
 
         -- Numerics
         anytime_payroll_fees.anytime_payroll_fee_usd,

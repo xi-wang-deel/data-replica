@@ -155,3 +155,7 @@ models:
       - name: fx_conversion_date
         description: |
           {{ doc("int_payroll_events__fx_conversion_date") }}
+      
+      - name: off_cycle_type
+        description: |
+          {{ doc("int_payroll_events__off_cycle_type") }}

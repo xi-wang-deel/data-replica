@@ -167,3 +167,11 @@ models:
       - name: first_request_created_at
         description: |
           {{ doc("int_payout_requests_enriched__first_request_created_at") }}
+      
+      - name: first_request_created_at
+        description: |
+          {{ doc("int_payout_requests_enriched__first_request_created_at") }}
+
+      - name: off_cycle_type
+        description: |
+          {{ doc("int_payroll_events__off_cycle_type") }}

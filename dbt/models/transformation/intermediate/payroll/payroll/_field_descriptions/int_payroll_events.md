@@ -154,3 +154,7 @@ Cycles with payment in a currency other than the local currency will proceed wit
 The date of the fx conversion.
 Cycles with payment in a currency other than the local currency will proceed with a currency conversion
 {% enddocs %}
+
+{% docs int_payroll_events__off_cycle_type %}
+The type of the cycle when it is Offcycle. E.g, ESTIMATED
+{% enddocs %}

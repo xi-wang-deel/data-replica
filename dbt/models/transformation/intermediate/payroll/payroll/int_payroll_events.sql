@@ -124,6 +124,7 @@ final as (
         cycle_steps_pim_users.payroll_cycle_pim,
         pe.metadata:centralBankFxRate.destinationCurrency::string as fx_destination_currency,
         pe.metadata:centralBankFxRate.sourceCurrency::string as fx_source_currency,
+        pe.metadata['offCycleType']::string as off_cycle_type,
 
         -- Numerics
         pe.payroll_current_version,
