@@ -650,7 +650,7 @@
   owner: ops
   type: query_output_to_message
   schedule_interval: '0 14 * * 1'
-  channel: C06E8Q1SF1R
+  channel: C089D3ABE83
   message: None
   model: alert_techops_weekly_performance_overview
 

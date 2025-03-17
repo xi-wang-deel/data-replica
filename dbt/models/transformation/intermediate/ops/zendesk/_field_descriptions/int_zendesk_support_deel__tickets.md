@@ -287,3 +287,13 @@ True if the ticket either has a spam root cause or was closed in less than 1 sec
 {% docs int_zendesk_support_deel_tickets__is_submitted_by_deel %}
 Boolean to indicate if the ticket was submitted by an agent or admin user
 {% enddocs %}
+
+{% docs int_zendesk_support_deel_tickets__custom_product_team %}
+Indicates the Product Team mapped to a Root Cause in the Master List.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel_tickets__product_vertical %}
+Indicates the Product Vertical mapped to a Root Cause in the Master List.
+{% enddocs %}
+
+

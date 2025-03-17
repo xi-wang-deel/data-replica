@@ -48,6 +48,11 @@ root_causes_custom_mappings as (
     from {{ ref('stg_zendesk_support_deel__root_causes_custom_object_mapping') }}
 ),
 
+ai_root_causes as (
+    select *
+    from {{ ref('stg_data_science_deel__ai_root_cause') }}
+),
+
 field_option as (
     select fo.*
     from {{ ref('stg_zendesk_support_deel__tickets_field_option') }} as fo
@@ -303,6 +308,11 @@ final as (
         tickets.g2n_have_you_been_overpaid_or_underpaid,
         tickets.escalation_decline_reason,
 
+        airc.ai_root_cause,
+        cm2.domain_label as ai_domain,
+        cm2.product_team_label as ai_product_team,
+        cm2.product_vertical_label as ai_product_vertical,
+
         sft.sf_tier,
         sfz.sf_team_size,
 
@@ -369,6 +379,10 @@ final as (
             on tickets.custom_product_team = buzm.custom_product_team
         left join legacy_root_cause_mapping as legacy_rc -- relevant only for ticket before 39th Oct 2024
             on tickets.ticket_id = legacy_rc.ticket_id
+        left join ai_root_causes as airc
+            on tickets.ticket_id = airc.ticket_id
+        left join domain_product_team_matching as cm2
+            on airc.ai_root_cause = cm2.root_cause_raw_name
     -- removes duplicates due to sunshine error --noqa
     where contains(all_tags.all_tags_aggregated, 'sunshine_error1201') = false --noqa
         and tickets.status != 'deleted'

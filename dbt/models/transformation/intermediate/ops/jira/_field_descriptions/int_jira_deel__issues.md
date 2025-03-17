@@ -70,6 +70,13 @@ Source: JIRA  -customfield_14542 -
 Business Owner: jaafar.altell@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_15989_l3_assignee %}
+OSHD Project: L3 Assignee
+label: L3 Assignee - 
+Source: JIRA  -customfield_15989 - 
+Business Owner: efosa.emuze@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__customfield_10089_satisfaction_rating %}
 OSHD Project: Satisfaction (CSAT)
 label: Satisfaction (CSAT) - 
@@ -381,7 +388,7 @@ Business Owner: Ivan Ivanko.
 {% docs int_jira_deel_issues__customfield_10890_documentation_gtm %}
 GTM Project: Documentation GTM -
 label: Documentation GTM
-Source: JIRA customfield_10890 -
+Source: JIRA customfield_10890 &  customfield_11177-
 Business Owner: Ivan Ivanko.
 {% enddocs %} 
 
@@ -488,6 +495,149 @@ GTM Project:  Operation Impact
 label: GTM - Release Operation Impact
 Source: JIRA customfield_14454 -
 Business Owner: abdur.siddiqui@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_18561_mkt_client_change_log %}
+GTM Project:  [Marketing] Client Change Log
+label: GTM - [Marketing] Client Change Log
+Source: JIRA customfield_18561
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_19089_changes_add_remove_feature %}
+GTM Project:  Does this change add or remove a feature/workflow?
+label: GTM - Does this change add or remove a feature/workflow?
+Source: JIRA customfield_19089
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_19157_user_impact_benefits %}
+GTM Project:  User Impact & Benefits
+label: GTM - User Impact & Benefits
+Source: JIRA customfield_19157
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_19158_is_change_related_to_comp_legal_sec %}
+GTM Project:  Is this change related to compliance, legal, or security?
+label: GTM - Is this change related to compliance, legal, or security?
+Source: JIRA customfield_19158
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_19159_change_affects_customer_data %}
+GTM Project:  Does this change affect how customer data is stored, accessed, or secured?
+label: GTM - Does this change affect how customer data is stored, accessed, or secured?
+Source: JIRA customfield_19159
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+
+{% docs int_jira_deel_issues__customfield_19160_is_change_required_by_new_regulations %}
+GTM Project:  Is this change required due to new regulations (e.g., tax law updates, labor law compliance)?
+label: GTM - Is this change required due to new regulations (e.g., tax law updates, labor law compliance)?
+Source: JIRA customfield_19160
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+
+{% docs int_jira_deel_issues__customfield_19161_will_customer_inaction_result_in_risks %}
+GTM Project:  Will inaction by customers result in compliance risks or service disruptions?
+label: GTM - Will inaction by customers result in compliance risks or service disruptions?
+Source: JIRA customfield_19161
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+
+{% docs int_jira_deel_issues__customfield_19162_change_require_customer_action %}
+GTM Project:  Change requires customer action (settings/workflows/data migration) OR disrupts existing process/integration OR creates confusion/friction/downtime?
+label: GTM - Change requires customer action (settings/workflows/data migration) OR disrupts existing process/integration OR creates confusion/friction/downtime?
+Source: JIRA customfield_19162
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+
+{% docs int_jira_deel_issues__customfield_19163_changes_introduce_new_feature %}
+GTM Project:  Does this change introduce a new value-add feature customers should know about?
+label: GTM - Does this change introduce a new value-add feature customers should know about?
+Source: JIRA customfield_19163
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_19164_release_affects_pre_built %}
+GTM Project:  Release affects pre-built client integrations in the Deel Apps & Integration section (App Store)?
+label: GTM - Release affects pre-built client integrations in the Deel Apps & Integration section (App Store)?
+Source: JIRA customfield_19164
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_19165_requires_in_product_informational_content %}
+GTM Project: Requires in-product informational content?
+label: GTM - Requires in-product informational content?
+Source: JIRA customfield_19165
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_19166_release_has_major_ux_changes %}
+GTM Project: Release has major UI/UX changes (rearranging / consolidating features, menus, action buttons)?
+label: GTM - Release has major UI/UX changes (rearranging / consolidating features, menus, action buttons)?
+Source: JIRA customfield_19166
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+
+{% docs int_jira_deel_issues__customfield_19167_release_is_revenue_generating %}
+GTM Project: Release is revenue generating OR pricing change release?
+label: GTM - Release is revenue generating OR pricing change release?
+Source: JIRA customfield_19167
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_19168_adds_new_earnings_information %}
+GTM Project: Adds "New earnings information" (using price component)?
+label: GTM - Adds "New earnings information" (using price component)?
+Source: JIRA customfield_19168
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+
+{% docs int_jira_deel_issues__customfield_19169_add_items_for_you_today %}
+GTM Project: Adds item(s) to "For you today" widget?
+label: GTM - Adds item(s) to "For you today" widget?
+Source: JIRA customfield_19169
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+
+{% docs int_jira_deel_issues__customfield_19170_adopting_a_product_framework %}
+GTM Project: Are you releasing or adopting a Product Framework?
+label: GTM - Are you releasing or adopting a Product Framework?
+Source: JIRA customfield_19170
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+
+{% docs int_jira_deel_issues__customfield_19188_product_mkt_risk_score_tech %}
+GTM Project: Product Marketing Risk Score [tech]
+label: GTM - Product Marketing Risk Score [tech]
+Source: JIRA customfield_19188
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+
+{% docs int_jira_deel_issues__customfield_19189_pmm_poc %}
+GTM Project: PMM POC
+label: GTM - PMM POC
+Source: JIRA customfield_19189
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+
+{% docs int_jira_deel_issues__customfield_19190_additional_pmm_poc %}
+GTM Project: Additional PMM POC
+label: GTM - Additional PMM POC
+Source: JIRA customfield_19190
+Business Owner: Ivan Ivanko.
 {% enddocs %}
 
 {% docs int_jira_deel_issues__gm_contract_id %}
@@ -1937,6 +2087,118 @@ Source: JIRA  -customfield_15035 -
 Business Owner: salome.schwarz@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_10117_root_cause %}
+TaxOps: Root Cause -
+label: TaxOps - Root Cause  - 
+Source: JIRA  -customfield_10117 - 
+Business Owner: mel.lentz@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_17673_sub_root_cause %}
+TaxOps: Sub Root Cause -  
+label: TaxOps - Sub Root Cause -  
+Source: JIRA - customfield_17673 -  
+Business Owner: mel.lentz@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_10905_legal_entity %}
+TaxOps: Legal Entity -  
+label: TaxOps - Legal Entity -  
+Source: JIRA - customfield_10905 -  
+Business Owner: mel.lentz@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_11302_complexity %}
+TaxOps: Complexity -  
+label: TaxOps - Complexity -  
+Source: JIRA - customfield_11302 -  
+Business Owner: mel.lentz@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_14813_legal_entity_admin_url %}
+TaxOps: Legal Entity Admin URL -  
+label: TaxOps - Legal Entity Admin URL -  
+Source: JIRA - customfield_14813 -  
+Business Owner: mel.lentz@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_16667_deel_payroll_contract_oids %}
+TaxOps: Deel Payroll Contract OIDs -  
+label: TaxOps - Deel Payroll Contract OIDs -  
+Source: JIRA - customfield_16667 -  
+Business Owner: mel.lentz@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_16669_entity_id %}
+TaxOps: Entity ID -  
+label: TaxOps - Entity ID -  
+Source: JIRA - customfield_16669 -  
+Business Owner: mel.lentz@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_17013_cycle_type %}
+TaxOps: Cycle Type -  
+label: TaxOps - Cycle Type -  
+Source: JIRA - customfield_17013 -  
+Business Owner: mel.lentz@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_17142_correction_and_amendment_type %}
+TaxOps: Correction and Amendment Type -  
+label: TaxOps - Correction and Amendment Type -  
+Source: JIRA - customfield_17142 -  
+Business Owner: mel.lentz@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_17670_us_tax_jurisdiction %}
+TaxOps: US Tax Jurisdiction -  
+label: TaxOps - US Tax Jurisdiction -  
+Source: JIRA - customfield_17670 -  
+Business Owner: mel.lentz@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_17671_taxops_pending %}
+TaxOps: Pending -  
+label: TaxOps - Pending -  
+Source: JIRA - customfield_17671 -  
+Business Owner: mel.lentz@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_17672_taxops_tax_type %}
+TaxOps: Tax Type -  
+label: TaxOps - Tax Type -  
+Source: JIRA - customfield_17672 -  
+Business Owner: mel.lentz@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_17674_touch_point %}
+TaxOps: Touch Point -  
+label: TaxOps - Touch Point -  
+Source: JIRA - customfield_17674 -  
+Business Owner: mel.lentz@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_17675_what_was_missing %}
+TaxOps: What Was Missing -  
+label: TaxOps - What Was Missing -  
+Source: JIRA - customfield_17675 -  
+Business Owner: mel.lentz@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_17676_access_to_reports %}
+TaxOps: Access to Reports -  
+label: TaxOps - Access to Reports -  
+Source: JIRA - customfield_17676 -  
+Business Owner: mel.lentz@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_17677_access_to_tools %}
+TaxOps: Access to Tools -  
+label: TaxOps - Access to Tools -  
+Source: JIRA - customfield_17677 -  
+Business Owner: mel.lentz@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__payroll_product_area %}
 OSHD Service Desk: Payroll Product Area -
 label: Payroll Product Area - 
@@ -3308,9 +3570,30 @@ Source: JIRA  - 'customfield_18860' -
 Business Owner: vitoria.varea@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_11224_customer_type %}
+KSD Service Desk: Customer Type-
+label: Customer Type
+Source: JIRA  - 'customfield_11224' -
+Business Owner: adam.klass@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_11219_mass_comm_reason %}
+KSD Service Desk: For which reason does this request qualify for a mass communication?-
+label: Mass Comm Reasons
+Source: JIRA  - 'customfield_11224' -
+Business Owner: adam.klass@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_19455_is_compliance_update_related %}
+KSD Service Desk: Is Compliance Update Related? -
+label: Is Compliance Update Related? 
+Source: JIRA  - 'customfield_19455' -
+Business Owner: adam.klass@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__global_mobility_quarter %}
 Service Desk: Global Mobility Quarter -
-Source: JIRA  -customfield_13517- 
+Source: JIRA  -customfield_19455- 
 Business Owner: Mikita Manichau
 {% enddocs %}
 

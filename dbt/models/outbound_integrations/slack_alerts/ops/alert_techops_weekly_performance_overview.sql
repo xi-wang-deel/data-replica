@@ -531,6 +531,6 @@ select
     || ':mag: *Top 3 Issue Domains*' || '\n'
     || 'TechOps:' || '\n'
     || coalesce(replace(techops_top_domains, ',', '\n'), 'No Domains') || '\n'
-    || 'Platform Engineering:' || '\n'
+    || 'Engineering:' || '\n'
     || coalesce(replace(escalated_to_eng_top_domains, ',', '\n'), 'No Domains') as message
 from final

@@ -211,6 +211,10 @@ final as (
         t.business_unit, -- used for core modeling
         t.primary_product_code, -- used for core modeling
         t.product_vertical,
+        t.ai_root_cause,
+        t.ai_domain,
+        t.ai_product_team,
+        t.ai_product_vertical,
         t.internal_help_reason,
         t.why_sla_missed,
         t.how_easy_difficult_was_this_to_handle,

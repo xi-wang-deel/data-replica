@@ -181,6 +181,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_14542_sop_central_qa_poc") }}
 
+      - name: customfield_15989_l3_assignee
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15989_l3_assignee") }}
+
       - name: customfield_10089_satisfaction_rating
         description: |
           {{ doc("int_jira_deel_issues__customfield_10089_satisfaction_rating") }}
@@ -460,6 +464,82 @@ models:
       - name: customfield_14454_operational_impact
         description: |
           {{ doc("int_jira_deel_issues__customfield_14454_operational_impact") }}
+
+      - name: customfield_18561_mkt_client_change_log
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_18561_mkt_client_change_log") }}
+
+      - name: customfield_19089_changes_add_remove_feature
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19089_changes_add_remove_feature") }}
+
+      - name: customfield_19157_user_impact_benefits
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19157_user_impact_benefits") }}
+
+      - name: customfield_19158_is_change_related_to_comp_legal_sec
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19158_is_change_related_to_comp_legal_sec") }}
+
+      - name: customfield_19159_change_affects_customer_data
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19159_change_affects_customer_data") }}
+
+      - name: customfield_19160_is_change_required_by_new_regulations
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19160_is_change_required_by_new_regulations") }}
+
+      - name: customfield_19161_will_customer_inaction_result_in_risks
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19161_will_customer_inaction_result_in_risks") }}
+
+      - name: customfield_19162_change_require_customer_action
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19162_change_require_customer_action") }}
+
+      - name: customfield_19163_changes_introduce_new_feature
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19163_changes_introduce_new_feature") }}
+
+      - name: customfield_19164_release_affects_pre_built
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19164_release_affects_pre_built") }}
+
+      - name: customfield_19165_requires_in_product_informational_content
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19165_requires_in_product_informational_content") }}
+
+      - name: customfield_19166_release_has_major_ux_changes
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19166_release_has_major_ux_changes") }}
+
+      - name: customfield_19167_release_is_revenue_generating
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19167_release_is_revenue_generating") }}
+
+      - name: customfield_19168_adds_new_earnings_information
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19168_adds_new_earnings_information") }}
+
+      - name: customfield_19169_add_items_for_you_today
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19169_add_items_for_you_today") }}
+
+      - name: customfield_19170_adopting_a_product_framework
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19170_adopting_a_product_framework") }}
+
+      - name: customfield_19188_product_mkt_risk_score_tech
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19188_product_mkt_risk_score_tech") }}
+
+      - name: customfield_19189_pmm_poc
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19189_pmm_poc") }}
+
+      - name: customfield_19190_additional_pmm_poc
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19190_additional_pmm_poc") }}
 
       - name: gm_contract_id
         description: |
@@ -1694,6 +1774,71 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__closed_disposition") }}
 
+      - name: customfield_10117_root_cause
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_10117_root_cause") }}
+
+      - name: customfield_17673_sub_root_cause
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_17673_sub_root_cause") }}
+
+      - name: customfield_10905_legal_entity
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_10905_legal_entity") }}
+
+      - name: customfield_11302_complexity
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_11302_complexity") }}
+
+      - name: customfield_14813_legal_entity_admin_url
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_14813_legal_entity_admin_url") }}
+
+      - name: customfield_16667_deel_payroll_contract_oids
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_16667_deel_payroll_contract_oids") }}
+
+      - name: customfield_16669_entity_id
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_16669_entity_id") }}
+
+      - name: customfield_17013_cycle_type
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_17013_cycle_type") }}
+
+      - name: customfield_17142_correction_and_amendment_type
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_17142_correction_and_amendment_type") }}
+
+      - name: customfield_17670_us_tax_jurisdiction
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_17670_us_tax_jurisdiction") }}
+
+      - name: customfield_17671_taxops_pending
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_17671_taxops_pending") }}
+
+      - name: customfield_17672_taxops_tax_type
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_17672_taxops_tax_type") }}
+
+      - name: customfield_17674_touch_point
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_17674_touch_point") }}
+
+      - name: customfield_17675_what_was_missing
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_17675_what_was_missing") }}
+
+      - name: customfield_17676_access_to_reports
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_17676_access_to_reports") }}
+
+      - name: customfield_17677_access_to_tools
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_17677_access_to_tools") }}
+
+
       - name: bug_discovered_on
         description: |
           {{ doc("int_jira_deel_issues__bug_discovered_on") }}
@@ -2440,6 +2585,18 @@ models:
       - name: customfield_18860_is_it_okr_related
         description: |
           {{ doc("int_jira_deel_issues__customfield_18860_is_it_okr_related") }}
+
+      - name: customfield_11224_customer_type
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_11224_customer_type") }}         
+
+      - name: customfield_11219_mass_comm_reason
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_11219_mass_comm_reason") }}       
+
+      - name: customfield_19455_is_compliance_update_related
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19455_is_compliance_update_related") }}
 
       - name: has_linked_dr_issues
         description: |

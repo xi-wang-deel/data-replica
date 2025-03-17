@@ -82,7 +82,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         'gtm_product_team2', 'issue_domain', 'issue_domain2', 'opsf_issue_manager', 'customfield_10355_manager', 'customfield_14965_sentry_code_owner', 'customfield_15044_sentry_code_owner',
         'pf_desired_solution', 'customfield_12775_desired_solution', 'customfield_12841_desired_solution', 'customfield_15091_oshd_subcategory_deel_engage_performance',
         'customfield_15092_oshd_subcategory_deel_engage_learning', 'customfield_15093_oshd_subcategory_deel_engage_career', 'customfield_15094_oshd_subcategory_deel_engage_surveys',
-        'customfield_15095_oshd_subcategory_deel_engage_ats', 'customfield_15090_main_category_deel_engage']) }},
+        'customfield_15095_oshd_subcategory_deel_engage_ats', 'customfield_15090_main_category_deel_engage', 'customfield_10890_documentation_gtm', 'customfield_11177_documentation_gtm']) }},
         --l2_and_l3_main_or_sub_category logic
         coalesce(
             acf.oshd_subcategory_deleted1,
@@ -204,6 +204,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         coalesce(acf.opsf_issue_manager, acf.customfield_10355_manager) as opsf_issue_manager,
         coalesce(acf.customfield_15044_sentry_code_owner, acf.customfield_14965_sentry_code_owner) as customfield_14965_15044__sentry_code_owner,
         coalesce(acf.pf_desired_solution, acf.customfield_12775_desired_solution, acf.customfield_12841_desired_solution) as pf_desired_solution,
+        coalesce(acf.customfield_11177_documentation_gtm, acf.customfield_10890_documentation_gtm) as customfield_10890_documentation_gtm,
         iff(
             acf.all_countries_multiselect_2 is not null,
             concat(
@@ -516,6 +517,7 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_14521_sop_tier,
         aifhf.customfield_14534_sop_team_lead,
         aifhf.customfield_14542_sop_central_qa_poc,
+        aifhf.customfield_15989_l3_assignee,
         try_to_number(aifhf.customfield_10089_satisfaction_rating) as customfield_10089_satisfaction_rating,
         try_to_date(aifhf.customfield_10090_satisfaction_rating_date) as customfield_10090_satisfaction_rating_date,
         aifhf.customfield_17406_offboarding_stage,
@@ -586,6 +588,28 @@ final as ( -- final to combine all CTEs
         try_to_number(aifhf.number_of_questions_in_questionnaire) as number_of_questions_in_questionnaire,
         try_to_number(aifhf.customfield_15142_number_of_questions_escalated) as customfield_15142_number_of_questions_escalated,
         aifhf.customfield_14454_operational_impact,
+        aifhf.customfield_18561_mkt_client_change_log,
+        iff(aifhf.customfield_19089_changes_add_remove_feature = 'Yes', true, null) as customfield_19089_changes_add_remove_feature,
+        iff(aifhf.customfield_19157_user_impact_benefits = 'Yes', true, null) as customfield_19157_user_impact_benefits,
+        iff(aifhf.customfield_19158_is_change_related_to_comp_legal_sec = 'Yes', true, null) as customfield_19158_is_change_related_to_comp_legal_sec,
+        iff(aifhf.customfield_19159_change_affects_customer_data = 'Yes', true, null) as customfield_19159_change_affects_customer_data,
+        iff(aifhf.customfield_19160_is_change_required_by_new_regulations = 'Yes', true, null)
+            as customfield_19160_is_change_required_by_new_regulations,
+        iff(aifhf.customfield_19161_will_customer_inaction_result_in_risks = 'Yes', true, null)
+            as customfield_19161_will_customer_inaction_result_in_risks,
+        iff(aifhf.customfield_19162_change_require_customer_action = 'Yes', true, null) as customfield_19162_change_require_customer_action,
+        iff(aifhf.customfield_19163_changes_introduce_new_feature = 'Yes', true, null) as customfield_19163_changes_introduce_new_feature,
+        iff(aifhf.customfield_19164_release_affects_pre_built = 'Yes', true, null) as customfield_19164_release_affects_pre_built,
+        iff(aifhf.customfield_19165_requires_in_product_informational_content = 'Yes', true, null)
+            as customfield_19165_requires_in_product_informational_content,
+        iff(aifhf.customfield_19166_release_has_major_ux_changes = 'Yes', true, null) as customfield_19166_release_has_major_ux_changes,
+        iff(aifhf.customfield_19167_release_is_revenue_generating = 'Yes', true, null) as customfield_19167_release_is_revenue_generating,
+        iff(aifhf.customfield_19168_adds_new_earnings_information = 'Yes', true, null) as customfield_19168_adds_new_earnings_information,
+        iff(aifhf.customfield_19169_add_items_for_you_today = 'Yes', true, null) as customfield_19169_add_items_for_you_today,
+        iff(aifhf.customfield_19170_adopting_a_product_framework = 'Yes', true, null) as customfield_19170_adopting_a_product_framework,
+        aifhf.customfield_19188_product_mkt_risk_score_tech,
+        aifhf.customfield_19189_pmm_poc,
+        aifhf.customfield_19190_additional_pmm_poc,
 
         --global_mobility_project
         aifhf.gm_contract_id,
@@ -841,6 +865,23 @@ final as ( -- final to combine all CTEs
         aifhf.embedded_payroll_tax_form,
         aifhf.embedded_payroll_area,
         aifhf.closed_disposition,
+        --taxops
+        aifhf.customfield_10117_root_cause,
+        aifhf.customfield_17673_sub_root_cause,
+        aifhf.customfield_10905_legal_entity,
+        aifhf.customfield_11302_complexity,
+        aifhf.customfield_14813_legal_entity_admin_url,
+        aifhf.customfield_16667_deel_payroll_contract_oids,
+        aifhf.customfield_16669_entity_id,
+        aifhf.customfield_17013_cycle_type,
+        aifhf.customfield_17142_correction_and_amendment_type,
+        aifhf.customfield_17670_us_tax_jurisdiction,
+        aifhf.customfield_17671_taxops_pending,
+        aifhf.customfield_17672_taxops_tax_type,
+        aifhf.customfield_17674_touch_point,
+        aifhf.customfield_17675_what_was_missing,
+        iff(aifhf.customfield_17676_access_to_reports = 'Yes', true, null) as customfield_17676_access_to_reports,
+        iff(aifhf.customfield_17677_access_to_tools = 'Yes', true, null) as customfield_17677_access_to_tools,
         --gsc_project
         aifhf.gsc_okr_type,
         trim(aifhf.gsc_weekly_score, '%') as gsc_weekly_score,
@@ -1127,6 +1168,9 @@ final as ( -- final to combine all CTEs
         aifhf.embedded_payroll_root_cause,
         aifhf.customfield_14730_employer_registration_of_a_client_entity,
         aifhf.customfield_18860_is_it_okr_related,
+        aifhf.customfield_11224_customer_type,
+        aifhf.customfield_11219_mass_comm_reason,
+        iff(aifhf.customfield_19455_is_compliance_update_related = 'Yes', true, null) as customfield_19455_is_compliance_update_related,
 
         --PEO fields
         aifhf.customfield_11252_domain,

@@ -334,11 +334,31 @@ models:
 
       - name: custom_product_team
         description: |
-          {{ doc("zendesk_support_deel_tickets__custom_product_team") }}
+          {{ doc("int_zendesk_support_deel_tickets__custom_product_team") }}
+
+      - name: product_vertical
+        description: |
+          {{ doc("int_zendesk_support_deel_tickets__product_vertical") }}
 
       - name: custom_root_cause_support
         description: |
           {{ doc("zendesk_support_deel_tickets__custom_root_cause_support") }}
+
+      - name: ai_root_cause
+        description: |
+          {{ doc("stg_data_science_deel__ai_root_cause__ai_root_cause") }}
+
+      - name: ai_domain
+        description: |
+          {{ doc("zendesk_support_deel_tickets__custom_domain") }}
+
+      - name: ai_product_team
+        description: |
+          {{ doc("int_zendesk_support_deel_tickets__custom_product_team") }}
+
+      - name: ai_product_vertical
+        description: |
+          {{ doc("int_zendesk_support_deel_tickets__product_vertical") }}
 
       - name: deel_advance_decision
         description: |
