@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     schema = 'customer_success',
-    tags = ['daily']
+    tags = ['bi_daily']
   )
 }}
 

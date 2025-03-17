@@ -6,7 +6,7 @@
     transient = false,
     on_schema_change='append_new_columns',
     schema = 'gainsight_deel',
-    tags = ['daily'],
+    tags = ['bi_daily'],
     full_refresh = false
   )
 }}
