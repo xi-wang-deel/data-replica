@@ -163,8 +163,8 @@ CONFIG = [
         ),
     },
     {
-        "table_name": f"{RAW_DB}.hofy_s3.mtr_organization_new_user_equip_rate_by_day",
-        "s3_key": "mtr_organization_new_user_equip_rate_by_day/mtr_organization_new_user_equip_rate_by_day.json.gz",
+        "table_name": f"{RAW_DB}.hofy_s3.mtr_organization_new_users_equipped_per_day",
+        "s3_key": "mtr_organization_new_users_equipped_per_day/mtr_organization_new_users_equipped_per_day.json.gz",
     },
     {
         "table_name": f"{RAW_DB}.hofy_s3.mtr_organization_service_uptake_by_month",
