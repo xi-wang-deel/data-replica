@@ -1,4 +1,3 @@
-
 # stg_slack_deel__knime_channel_messages
 
 {% docs stg_slack_deel__knime_channel_messages__channel_message_id %}
@@ -31,4 +30,20 @@ Json with message data
 
 {% docs stg_slack_deel__knime_channel_messages__message_analytics %}
 Json with message analytics data
+{% enddocs %}
+
+{% docs stg_slack_deel__knime_channel_messages__message %}
+Message included in the message json
+{% enddocs %}
+
+{% docs stg_slack_deel__knime_channel_messages__opportunity_id %}
+Opportunity id included in the message json
+{% enddocs %}
+
+{% docs stg_slack_deel__knime_channel_messages__slack_user %}
+Slack user in the message json
+{% enddocs %}
+
+{% docs stg_slack_deel__knime_channel_messages__error %}
+Error in the message json
 {% enddocs %}

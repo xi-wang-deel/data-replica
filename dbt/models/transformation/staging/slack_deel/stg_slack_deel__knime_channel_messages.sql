@@ -14,8 +14,8 @@ with channel_messages as (
         channel_name,
         created_at,
         updated_at,
-        message_data,
-        message_analytics
+        parse_json(message_data) as message_data,
+        parse_json(message_analytics) as message_analytics
     from
         {{ source('knime_slack', 'channel_messages') }}
     qualify row_number() over (partition by channel_message_id order by created_at desc) = 1
@@ -27,7 +27,7 @@ emoji_reactions as (
         listagg(r.value['name'], ', ') as emoji_reactions
     from
         channel_messages as c,
-        lateral flatten(parse_json(c.message_analytics)['reactions']) as r
+        lateral flatten(c.message_analytics['reactions']) as r
     group by all
 ),
 
@@ -50,6 +50,10 @@ final as (
             when c.channel_name = 'C07S1CH0EE8' then 'support-to-success'
         end as slack_channel_name,
         e.emoji_reactions,
+        c.message_analytics['Message']::text as message,
+        c.message_analytics['Opportunity_ID']::text as opportunity_id,
+        c.message_analytics['User']::text as slack_user,
+        c.message_analytics['Error']::text as error,
 
         -- Numerics
 
@@ -64,8 +68,8 @@ final as (
         c.updated_at,
 
         -- JSON
-        parse_json(c.message_data) as message_data,
-        parse_json(c.message_analytics) as message_analytics
+        c.message_data,
+        c.message_analytics
 
     from channel_messages as c
         left join emoji_reactions as e
