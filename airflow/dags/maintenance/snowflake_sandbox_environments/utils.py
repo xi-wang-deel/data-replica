@@ -227,6 +227,18 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
         GRANT OWNERSHIP ON FUTURE FUNCTIONS IN SCHEMA {database}.{schema} TO ROLE {role} REVOKE CURRENT GRANTS;
     """
 
+    schema_developer_grants_no_ownership = """
+        -- grants to a developer role for a specific schema
+        GRANT USAGE ON DATABASE {database} TO ROLE {role};
+        GRANT USAGE ON SCHEMA {database}.{schema} TO ROLE {role};
+        GRANT ALL ON ALL TABLES IN SCHEMA {database}.{schema} TO ROLE {role};
+        GRANT ALL ON ALL VIEWS IN SCHEMA {database}.{schema} TO ROLE {role};
+        GRANT ALL ON ALL FUNCTIONS IN SCHEMA {database}.{schema} TO ROLE {role};
+        GRANT ALL ON FUTURE TABLES IN SCHEMA {database}.{schema} TO ROLE {role};
+        GRANT ALL ON FUTURE VIEWS IN SCHEMA {database}.{schema} TO ROLE {role};
+        GRANT ALL ON FUTURE FUNCTIONS IN SCHEMA {database}.{schema} TO ROLE {role};
+    """
+
     people_analytics_qry = """
         select distinct lower(coalesce(env.preferred_db_prefix, env.first_name||left(env.last_name,1))) as prefix
         from snowflake.account_usage.grants_to_users as grt
@@ -281,9 +293,19 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
             + schema_developer_grants.format(
                 database=dev_env_name,
                 schema="DBT_SHARED",
+                role="PEOPLE_ANALYTICS_SALES_DEVELOPER",
+            )
+            + schema_developer_grants_no_ownership.format(
+                database=dev_env_name,
+                schema="DBT_OPS",
+                role="PEOPLE_ANALYTICS_SALES_DEVELOPER",
+            )
+            + schema_developer_grants_no_ownership.format(
+                database=dev_env_name,
+                schema="DBT_SHARED",
                 role="PEOPLE_ANALYTICS_SHARED_DATA_TEAM",
             )
-            + schema_developer_grants.format(
+            + schema_developer_grants_no_ownership.format(
                 database=dev_env_name,
                 schema="DBT_OPS",
                 role="PEOPLE_ANALYTICS_SHARED_DATA_TEAM",
