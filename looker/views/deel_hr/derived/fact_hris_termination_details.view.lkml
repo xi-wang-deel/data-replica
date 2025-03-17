@@ -38,7 +38,7 @@ view: fact_hris_termination_details {
             termination_updated_at as updated_at,
             termination_end_date as effective_from,
             hris_termination_client_confirmed_at as client_confirmed_at,
-            hris_termination_prm_confirmed_at as prm_confirmed_at
+            hris_termination_prm_confirmed_at as prm_confirmed_at,
             hris_confirmed_timeoff_unit as confirmed_timeoff_unit,
             hris_confirmed_timeoff_value_to_be_paid_out as confirmed_timeoff_value_to_be_paid_out
 
