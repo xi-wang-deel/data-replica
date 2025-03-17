@@ -270,6 +270,24 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     drill_fields: [sla_details*]
   }
 
+  measure: sum_frt_instances {
+    label: "Total # FRT Instances"
+    group_label: "ZD SLA Instances"
+    type: sum
+    sql: ${first_reply_time_instances_by_agent} ;;
+    description: "Number of FRT instances by the agent. This is the total number of breaches by the agent, plus the number of fulfilments they made that they did not breach. If another agent breached the SLA before, then it still counts as a fulfillment."
+    drill_fields: [sla_details*]
+  }
+
+  measure: sum_nrt_instances {
+    label: "Total # NRT Instances"
+    group_label: "ZD SLA Instances"
+    type: sum
+    sql: ${next_reply_time_instances_by_agent} ;;
+    description: "Number of NRT breaches by the agent. This is the total number of breaches by the agent, plus the number of fulfilments they made that they did not breach. If another agent breached the SLA before, then it still counts as a fulfillment."
+    drill_fields: [sla_details*]
+  }
+
   measure: sum_frt_fulfillments {
     label: "Total # FRT Fulfillments"
     group_label: "ZD SLA Fulfillments"
@@ -406,6 +424,26 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     description: "Percentage of ZD tickets with CSAT that were negative (scored 1 or 2)"
     group_label: "ZD CSAT"
     drill_fields: [csat_details*]
+  }
+
+  measure: pct_frt_breached_instances {
+    label: "% ZD FRT Breached Instances"
+    type: number
+    value_format_name: percent_2
+    sql: ${sum_frt_breaches}/nullif(${sum_frt_instances}, 0) ;;
+    description: "Percentage of FRT instances assigned to this agent that they breached."
+    group_label: "ZD SLA Breaches"
+    drill_fields: [sla_details*]
+  }
+
+  measure: pct_nrt_breached_instances {
+    label: "% ZD NRT Breached Instances"
+    type: number
+    value_format_name: percent_2
+    sql: ${sum_nrt_breaches}/nullif(${sum_nrt_instances}, 0) ;;
+    description: "Percentage of NRT instances assigned to this agent that they breached."
+    group_label: "ZD SLA Breaches"
+    drill_fields: [sla_details*]
   }
 
   measure: pct_frt_breached_responses {
@@ -553,6 +591,16 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     drill_fields: [escalation_details*]
   }
 
+  measure: count_tickets_with_escalations {
+    label: "Distinct # Tickets with Escalations"
+    group_label: "ZD Escalations"
+    type: count_distinct
+    sql: ${ticket_id} ;;
+    filters: [escalations_by_agent: "> 0"]
+    description: "Number of tickets with escalations to Jira or Zendesk"
+    drill_fields: [escalation_details*]
+  }
+
   measure: sum_incorrect_escalations {
     label: "Total # Incorrect Escalations"
     group_label: "ZD Escalations"
@@ -566,7 +614,7 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     label: "Escalation Rate"
     group_label: "ZD Escalations"
     type: number
-    sql: ${sum_escalations} / nullif(${sum_times_assigned_to_agent}, 0);;
+    sql: ${count_tickets_with_escalations} / nullif(${count_tickets_assigned_to_agent}, 0);;
     description: "Proportion of tickets assigned to the agent that were escalated by the agent."
     value_format_name: percent_2
     drill_fields: [escalation_details*]

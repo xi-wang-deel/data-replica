@@ -218,6 +218,20 @@ view: zendesk_support_deel__agent_tickets_daily_activity {
     hidden: yes
   }
 
+  dimension: first_reply_time_instances_by_agent {
+    type: number
+    sql: ${TABLE}.first_reply_time_instances_by_agent ;;
+    description: ""
+    hidden: yes
+  }
+
+  dimension: next_reply_time_instances_by_agent {
+    type: number
+    sql: ${TABLE}.next_reply_time_instances_by_agent ;;
+    description: ""
+    hidden: yes
+  }
+
   dimension: first_reply_time_sla_breached_fulfillment_count_by_agent {
     type: number
     sql: ${TABLE}.first_reply_time_sla_breached_fulfillment_count_by_agent ;;
