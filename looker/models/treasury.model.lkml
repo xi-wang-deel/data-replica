@@ -438,7 +438,7 @@ explore: dim_treasury_transfers {
     view_label: "04. Outgoing Financial Transaction"
     relationship: one_to_many
     type: full_outer
-    sql_on: ${dim_treasury_transfers.outgoing_financial_transaction_id} = ${all_transactions.financial_account_id} ;;
+    sql_on: ${dim_treasury_transfers.outgoing_financial_transaction_id} = ${all_transactions.financial_transaction_id} ;;
   }
   join: reconciliations {
     from: fact_treasury_reconciliations
