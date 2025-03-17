@@ -18,8 +18,7 @@ access_grant: internal_comp {
 
 
 explore: fact_ops_headcount_support_rate {
-required_access_grants: [internal_comp]
-label: "Ops HC Support Rate"
-view_label: "» Ops HC Support Rate"
-
+  required_access_grants: [internal_comp]
+  label: "Ops HC Support Rate"
+  view_label: "» Ops HC Support Rate"
 }

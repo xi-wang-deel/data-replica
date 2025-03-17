@@ -34,7 +34,7 @@ view: +dim_treasury_transfers_automated {
         has_transfers_executed_in_last_3_months,
         is_eligibile_transfer_automated,
         is_transfer_eligibile,
-        mapping_created_at
+        mapping_created_time
     ]
   }
 #}
