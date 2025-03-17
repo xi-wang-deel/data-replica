@@ -43,7 +43,7 @@ models:
         description: |
           {{ doc("stg_deel_public__email_templates__criticality") }}
 
-      - name: event_action
+      - name: event_name
         description: |
           {{ doc("stg_deel_public__email_templates__event_action") }}
 

@@ -21,7 +21,7 @@ with final as (
         audience,
         owner_team,
         lower(criticality) as criticality,
-        null as event_name,  -- temporary change against column renaming in the source
+        nullif(trim(event_name), 'Not Available') as event_name,
         delete_reason,
 
         -- booleans
