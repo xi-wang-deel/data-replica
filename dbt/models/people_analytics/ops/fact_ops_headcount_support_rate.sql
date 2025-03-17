@@ -2,7 +2,7 @@
 
 {{
   config(
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    database = env_var('SNOWFLAKE_PEOPLE_ANALYTICS_DB'),
     materialized = 'table',
     schema = 'ops',
     tags = ['daily']
@@ -15,9 +15,27 @@
     )
 %}
 
-with deelers_agg_comp as (
-    select *
-    from {{ ref('dim_deelers_agg_comp') }}
+with internal_department_costs as (
+    select
+        *,
+        case
+            when base_month <= '2025-02-01' and department_tier_2 = 'Customer Support & Services'
+                then 'Customer Support & Services' -- there was an org restructure in Feb 2025 that moved this department
+            when base_month <= '2025-02-01' and department_tier_3 = 'Customer Support & Services'
+                then null
+            when department_tier_2 in ('Customer Success', 'Customer Onboarding')
+                then department_tier_2 -- these departments include regions in the name, we want to remove this
+            else nullif(department_tier_3, '')
+        end as department, -- refactor department to take the org restructure into account
+        sum(headcount) over (partition by department, simplified_job_title, base_month) as monthly_role_type_count,
+        case
+            -- this should obscure any role titles that have less than 3 people working in them by grouping together as "other".
+            -- the reason for this is to protect the salary data
+            when monthly_role_type_count < 3
+                then 'Other'
+            else simplified_job_title
+        end as role_type
+    from {{ ref('fact_internal_department_costs') }}
 ),
 
 zendesk_support_cases as (
@@ -40,32 +58,32 @@ monthly_support_cases as (
 
 monthly_headcount as (
     select
-        case
-            when base_month <= '2025-02-01' and department_tier_2 = 'Customer Support & Services'
-                then 'Customer Support & Services'
-            when base_month <= '2025-02-01' and department_tier_3 = 'Customer Support & Services'
-                then null
-            else nullif(department_tier_3, '')
-        end as department,
+        department,
+        role_type,
         base_month,
         sum(headcount) as headcount,
+        sum(starters) as new_starters,
+        sum(terminated_workers) as terminated_workers,
         sum(worker_cost_usd) as worker_cost_usd
     from
-        deelers_agg_comp
-    where department_tier_2 in ('Operations', 'Customer Support & Services', 'Customer Operations')
+        internal_department_costs
+    where department_top_level = 'COGS'
     group by all
 ),
 
 final as (
     select
         -- Primary key
-        {{ dbt_utils.generate_surrogate_key(['hc.base_month', 'hc.department']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['hc.base_month', 'hc.role_type', 'hc.department']) }} as unique_key,
 
         -- Strings
         hc.department,
+        hc.role_type,
 
         -- Numerics
         hc.headcount,
+        hc.new_starters,
+        hc.terminated_workers,
         hc.worker_cost_usd,
         coalesce(sc.support_cases, 0) as support_cases,
         coalesce(sc.email_support_cases, 0) as email_support_cases,

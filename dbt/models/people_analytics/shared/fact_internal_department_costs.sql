@@ -61,6 +61,7 @@ final as (
         department_tier_2,
         department_tier_3,
         contract_country,
+        simplified_job_title,
         job_title,
         headcount,
         starters,

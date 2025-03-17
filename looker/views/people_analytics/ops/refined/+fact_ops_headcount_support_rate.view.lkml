@@ -60,6 +60,24 @@ view: +fact_ops_headcount_support_rate {
     drill_fields: [details*]
   }
 
+  measure: total_new_starters {
+    label: "Total New Starters"
+    group_label: "1 - Department"
+    type: sum
+    sql: ${new_starters} ;;
+    description: "Total new starters."
+    drill_fields: [details*]
+  }
+
+  measure: total_terminated_workers {
+    label: "Total Terminated Workers"
+    group_label: "1 - Department"
+    type: sum
+    sql: ${terminated_workers} ;;
+    description: "Total terminated workers."
+    drill_fields: [details*]
+  }
+
   measure: total_worker_cost {
     label: "Total Worker Cost (USD)"
     group_label: "1 - Department"

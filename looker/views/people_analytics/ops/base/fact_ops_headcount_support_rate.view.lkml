@@ -1,7 +1,7 @@
 view: fact_ops_headcount_support_rate {
   sql_table_name:
-   -- if dev -- dev_analytics.ops.fact_ops_headcount_support_rate
-   -- if prod -- analytics.ops.fact_ops_headcount_support_rate
+   -- if dev -- dev_people_analytics.dbt_ops.fact_ops_headcount_support_rate
+   -- if prod -- people_analytics.dbt_ops.fact_ops_headcount_support_rate
    ;;
 
 ##################
@@ -31,6 +31,14 @@ view: fact_ops_headcount_support_rate {
       description: "unique key of the model; month and department"
     }
 
+    dimension: role_type {
+      label: "Role Type"
+      group_label: "1 -  Department"
+      type: string
+      sql: ${TABLE}.role_type ;;
+      description: "Cleaned job title. If there are less than 3 people with this role title in this department, then this is categorised at 'other' to protect the data"
+    }
+
     dimension: department {
       label: "Department"
       group_label: "1 -  Department"
@@ -44,7 +52,23 @@ view: fact_ops_headcount_support_rate {
       group_label: "1 -  Department"
       type: number
       sql: ${TABLE}.headcount ;;
-      description: "Total headcount in this department in this month"
+      description: "Total headcount in this role type in this month"
+    }
+
+    dimension: new_starters {
+      label: "New Starters #"
+      group_label: "1 -  Department"
+      type: number
+      sql: ${TABLE}.new_starters ;;
+      description: "Number of people who started in this role type this month"
+    }
+
+    dimension: terminated_workers {
+      label: "Terminated Workers #"
+      group_label: "1 -  Department"
+      type: number
+      sql: ${TABLE}.terminated_workers ;;
+      description: "Number of people who were terminated in this role type this month"
     }
 
     dimension: worker_cost_usd {
