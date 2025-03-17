@@ -40,26 +40,26 @@ csm_scoring as (
         iff(product_hub.stakeholder_seniority_level_hr_usage_level = 'adopted', 1, 0) as points_engagement_stakeholder_seniority_hr,
 
         --PRODUCT POINTS
-        iff(product_hub.active_gp_contracts > 0, 1, 0) as points_product_gp,
-        iff(product_hub.active_eor_contracts > 0, 1, 0) as points_product_eor,
-        iff(product_hub.active_peo_contracts > 0, 1, 0) as points_product_peo,
-        iff(product_hub.active_ic_contracts > 0, 1, 0) as points_product_ic,
-        iff(product_hub.active_ic_shielded_contracts > 0, 1, 0) as points_product_ic_shielded,
-        iff(product_hub.active_eor_contracts_with_mobility > 0, 1, 0) as points_product_eor_with_mobility,
-        iff(product_hub.active_hourly_eor_contracts > 0, 1, 0) as points_product_hourly_eor,
+        iff(product_hub.gp_contracts_usage_level = 'adopted', 1, 0) as points_product_gp,
+        iff(product_hub.eor_contracts_usage_level = 'adopted', 1, 0) as points_product_eor,
+        iff(product_hub.peo_contracts_usage_level = 'adopted', 1, 0) as points_product_peo,
+        iff(product_hub.ic_contracts_usage_level = 'adopted', 1, 0) as points_product_ic,
+        iff(product_hub.ic_shielded_contracts_usage_level = 'adopted', 1, 0) as points_product_ic_shielded,
+        iff(product_hub.eor_mobility_contracts_usage_level = 'adopted', 1, 0) as points_product_eor_with_mobility,
+        iff(product_hub.hourly_eor_contracts_usage_level = 'adopted', 1, 0) as points_product_hourly_eor,
         iff(product_hub.count_entities >= 2, 1, 0) as points_product_org_entities,
 
         --INTEGRATION POINTS
-        iff(product_hub.count_active_ats_integrations > 0, 1, 0) as points_integration_ats,
-        iff(product_hub.count_active_bookkeeping_integrations > 0, 1, 0) as points_integration_bookkeeping,
-        iff(product_hub.count_active_calendar_integrations > 0, 1, 0) as points_integration_calendar,
-        iff(product_hub.count_active_company_communications_integrations > 0, 1, 0) as points_integration_company_communications,
-        iff(product_hub.count_active_expense_management_integrations > 0, 1, 0) as points_integration_expense_management,
-        iff(product_hub.count_active_hris_integrations > 0, 1, 0) as points_integration_hris,
+        iff(product_hub.integrations_ats_usage_level = 'adopted', 1, 0) as points_integration_ats,
+        iff(product_hub.integrations_accounting_usage_level = 'adopted', 1, 0) as points_integration_bookkeeping,
+        iff(product_hub.integrations_calendar_usage_level = 'adopted', 1, 0) as points_integration_calendar,
+        iff(product_hub.company_communications_integrations_usage_level = 'adopted', 1, 0) as points_integration_company_communications,
+        iff(product_hub.integrations_expense_management_usage_level = 'adopted', 1, 0) as points_integration_expense_management,
+        iff(product_hub.integrations_hris_usage_level = 'adopted', 1, 0) as points_integration_hris,
         iff(product_hub.is_deel_engage_enabled = true, 1, 0) as points_integration_deel_engage,
-        iff(product_hub.count_active_sso_integrations > 0, 1, 0) as points_integration_sso,
-        iff(product_hub.count_active_equity_integrations > 0, 1, 0) as points_integration_equity,
-        iff(product_hub.is_api_integration_adopted = true, 1, 0) as points_integration_api,
+        iff(product_hub.integrations_hris_usage_level = 'adopted', 1, 0) as points_integration_sso,
+        iff(product_hub.integrations_equity_usage_level = 'adopted', 1, 0) as points_integration_equity,
+        iff(product_hub.integrations_equity_usage_level = 'adopted', 1, 0) as points_integration_api,
 
         --TOTAL POINTS
         points_feature_workflows
