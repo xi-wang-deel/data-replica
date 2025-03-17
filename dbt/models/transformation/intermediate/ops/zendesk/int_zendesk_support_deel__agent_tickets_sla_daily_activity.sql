@@ -96,6 +96,14 @@ ticket_sla_fulfillments as (
         count_if(metric = 'next_reply_time') as next_reply_time_sla_fulfilled_count,
         count_if(metric = 'requester_wait_time') as requester_wait_time_sla_fulfilled_count,
         count_if(metric = 'resolution_time') as resolution_time_sla_fulfilled_count,
+        count_if(metric = 'first_reply_time' and not coalesce(sla_breach_assignee_id = metric_fulfilled_assignee_id, false))
+            as first_reply_time_sla_not_breached_by_agent_fulfillment_count,
+        count_if(metric = 'next_reply_time' and not coalesce(sla_breach_assignee_id = metric_fulfilled_assignee_id, false))
+            as next_reply_time_sla_not_breached_by_agent_fulfillment_count,
+        count_if(metric = 'requester_wait_time' and not coalesce(sla_breach_assignee_id = metric_fulfilled_assignee_id, false))
+            as requester_wait_time_sla_not_breached_by_agent_fulfillment_count,
+        count_if(metric = 'resolution_time' and not coalesce(sla_breach_assignee_id = metric_fulfilled_assignee_id, false))
+            as resolution_time_sla_not_breached_by_agent_fulfillment_count,
         count_if(metric = 'first_reply_time' and sla_breach_assignee_id = metric_fulfilled_assignee_id)
             as first_reply_time_sla_breached_fulfillment_count,
         count_if(metric = 'next_reply_time' and sla_breach_assignee_id = metric_fulfilled_assignee_id)
@@ -270,6 +278,12 @@ final as (
         sla_activations.next_reply_time_activations,
         sla_activations.requester_wait_time_activations,
         sla_activations.resolution_time_activations,
+
+        sla_fulfillments.first_reply_time_sla_not_breached_by_agent_fulfillment_count as first_reply_time_sla_not_breached_fulfillment_count_by_agent,
+        sla_fulfillments.next_reply_time_sla_not_breached_by_agent_fulfillment_count as next_reply_time_sla_not_breached_fulfillment_count_by_agent,
+        sla_fulfillments.requester_wait_time_sla_not_breached_by_agent_fulfillment_count
+            as requester_wait_time_sla_not_breached_fulfillment_count_by_agent,
+        sla_fulfillments.resolution_time_sla_not_breached_by_agent_fulfillment_count as resolution_time_sla_not_breached_fulfillment_count_by_agent,
 
         -- Falcon flags
         max(overdues.days_since_frt_first_breached) as days_since_frt_first_breached_and_still_unreplied, -- max has be taken here as NRT and FRT can breach on the same day so this avoids duplicate rows

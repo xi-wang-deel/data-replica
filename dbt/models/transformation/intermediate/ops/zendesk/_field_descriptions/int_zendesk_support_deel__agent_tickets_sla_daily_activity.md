@@ -141,3 +141,23 @@ Total number of business seconds taken by the agent to fulfill TRT across all ti
 {% docs int_zendesk_support_deel__agent_tickets_sla_daily_activity__d_date %}
 Date spine.
 {% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_sla_daily_activity__first_reply_time_sla_not_breached_fulfillment_count_by_agent %}
+Number of FRT SLAs fulfilled by the agent on the ticket on each day, that were also NOT breached by this agent. 
+These are basically the replies sent by the agent on this day that did not breach an SLA, either because the SLA was already breached by someone else, or because they replied within the target time.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_sla_daily_activity__next_reply_time_sla_not_breached_fulfillment_count_by_agent %}
+Number of NRT SLAs fulfilled by the agent on the ticket on each day, that were also NOT breached by this agent. 
+These are basically the replies sent by the agent on this day that did not breach an SLA, either because the SLA was already breached by someone else, or because they replied within the target time.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_sla_daily_activity__requester_wait_time_sla_not_breached_fulfillment_count_by_agent %}
+Number of TPT SLAs fulfilled by the agent on the ticket on each day, that were also NOT breached by this agent. 
+These are the number of tickets that are solved by the agent that were either already breached by someone else, or solved within the target time.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_sla_daily_activity__resolution_time_sla_not_breached_fulfillment_count_by_agent %}
+Number of TRT SLAs fulfilled by the agent on the ticket on each day, that were also NOT breached by this agent. 
+These are the number of tickets that are solved by the agent that were either already breached by someone else, or solved within the target time.
+{% enddocs %}

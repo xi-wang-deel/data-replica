@@ -65,6 +65,10 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__first_reply_time_sla_breached_fulfillment_count_by_agent") }}
 
+      - name: first_reply_time_sla_breached_fulfillment_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__first_reply_time_sla_not_breached_fulfillment_count_by_agent") }}
+
       - name: first_reply_time_sla_fulfilled_count_by_agent
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__first_reply_time_sla_fulfilled_count_by_agent") }}
@@ -84,6 +88,10 @@ models:
       - name: next_reply_time_sla_breached_fulfillment_count_by_agent
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__next_reply_time_sla_breached_fulfillment_count_by_agent") }}
+
+      - name: next_reply_time_sla_breached_fulfillment_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__next_reply_time_sla_not_breached_fulfillment_count_by_agent") }}
 
       - name: next_reply_time_sla_fulfilled_count_by_agent
         description: |
@@ -105,6 +113,10 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__requester_wait_time_sla_breached_fulfillment_count_by_agent") }}
 
+      - name: requester_wait_time_sla_breached_fulfillment_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__requester_wait_time_sla_not_breached_fulfillment_count_by_agent") }}
+
       - name: requester_wait_time_sla_fulfilled_count_by_agent
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__requester_wait_time_sla_fulfilled_count_by_agent") }}
@@ -124,6 +136,10 @@ models:
       - name: resolution_time_sla_breached_fulfillment_count_by_agent
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__resolution_time_sla_breached_fulfillment_count_by_agent") }}
+
+      - name: resolution_time_sla_breached_fulfillment_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__resolution_time_sla_not_breached_fulfillment_count_by_agent") }}
 
       - name: resolution_time_sla_fulfilled_count_by_agent
         description: |

@@ -89,6 +89,10 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__first_reply_time_sla_fulfilled_count_by_agent") }}
 
+      - name: first_reply_time_instances_by_agent
+        description: |
+          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__first_reply_time_instances_by_agent") }}
+
       - name: has_csat
         description: |
           {{ doc("zendesk_support_deel__agent_tickets_daily_activity__has_csat") }}
@@ -153,6 +157,10 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__next_reply_time_sla_fulfilled_count_by_agent") }}
 
+      - name: next_reply_time_instances_by_agent
+        description: |
+          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__next_reply_time_instances_by_agent") }}
+
       - name: primary_product_code
 
       - name: public_comment_count_by_agent
@@ -179,6 +187,10 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__requester_wait_time_sla_fulfilled_count_by_agent") }}
 
+      - name: requester_wait_time_instances_by_agent
+        description: |
+          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__requester_wait_time_instances_by_agent") }}
+
       - name: resolution_time_activations
         description: |
           {{ doc("zendesk_support_deel__agent_tickets_daily_activity__resolution_time_activations") }}
@@ -198,6 +210,10 @@ models:
       - name: resolution_time_sla_fulfilled_count_by_agent
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__resolution_time_sla_fulfilled_count_by_agent") }}
+
+      - name: resolution_time_instances_by_agent
+        description: |
+          {{ doc("zendesk_support_deel__agent_tickets_daily_activity__resolution_time_instances_by_agent") }}
 
       - name: ticket_agent_day_key
         description: |

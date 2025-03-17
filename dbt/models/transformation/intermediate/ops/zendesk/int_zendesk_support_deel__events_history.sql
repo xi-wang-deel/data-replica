@@ -228,7 +228,7 @@ movement_events as (
 
         left join ticket_field_history_base as field_history
             on
-                movement.root_ticket_id = field_history.ticket_id
+                movement.original_ticket_id = field_history.ticket_id -- display the assigned user and group data of the original ticket instead of the root as this is more relevant
                 and movement.moved_at > field_history.field_updated_at
 
     qualify row_number() over (partition by movement.unique_key order by field_history.field_updated_at desc) = 1

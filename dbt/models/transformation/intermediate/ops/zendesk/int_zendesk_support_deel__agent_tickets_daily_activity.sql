@@ -134,7 +134,7 @@ tickets as ( -- gets some basic information about the ticket, including the star
 ticket_escalations as (
     select
         event_starting_value_raw::string as ticket_id,
-        coalesce(nullif(author_user_id::string, '-1'), 'no_user_attributed') as escalation_user_id,
+        coalesce(nullif(author_user_id::string, '-1'), event_assigned_agent_id, 'no_user_attributed') as escalation_user_id,
         date_trunc('day', event_started_at) as escalation_date,
         count_if(movement_event_moved_to_tool = 'zendesk') as zendesk_escalations,
         count_if(movement_event_moved_to_tool = 'jira') as jira_escalations,
@@ -368,6 +368,15 @@ final as (
         coalesce(sla_activity.next_reply_time_activations, 0) as next_reply_time_activations,
         coalesce(sla_activity.requester_wait_time_activations, 0) as requester_wait_time_activations,
         coalesce(sla_activity.resolution_time_activations, 0) as resolution_time_activations,
+
+        coalesce(sla_activity.first_reply_time_sla_not_breached_fulfillment_count_by_agent, 0)
+            as first_reply_time_sla_not_breached_fulfillment_count_by_agent,
+        coalesce(sla_activity.next_reply_time_sla_not_breached_fulfillment_count_by_agent, 0)
+            as next_reply_time_sla_not_breached_fulfillment_count_by_agent,
+        coalesce(sla_activity.requester_wait_time_sla_not_breached_fulfillment_count_by_agent, 0)
+            as requester_wait_time_sla_not_breached_fulfillment_count_by_agent,
+        coalesce(sla_activity.resolution_time_sla_not_breached_fulfillment_count_by_agent, 0)
+            as resolution_time_sla_not_breached_fulfillment_count_by_agent,
 
         -- c.changes on ticket
         coalesce(solved.times_solved_by_agent, 0) as times_solved_by_agent,
