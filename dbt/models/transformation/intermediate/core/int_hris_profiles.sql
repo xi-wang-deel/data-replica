@@ -54,7 +54,7 @@ manually_approved_equity_grants as (
 ic_health_insurance as (
     select
         hris_profile_id,
-        iff(start_date <= current_date, true, false) as has_ic_health_insurance --enrollment can be at a future date
+        iff(start_date <= current_date and status != 'INVITED' and cancelled_at is null, true, false) as has_ic_health_insurance --enrollment can be at a future date
     from {{ ref('stg_deel_public__health_insurance_enrollments') }}
     qualify row_number() over (partition by hris_profile_id order by created_at desc) = 1
 -- TODO: Qualify will be removed once devs implement a db constraint for hris profile id

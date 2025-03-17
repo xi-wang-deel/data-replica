@@ -86,7 +86,7 @@ eor_contracts,contract_type,product,EOR Data Analytics,FALSE,TRUE,TRUE,TRUE,sale
 ic_contracts,contract_type,product,IC Data Analytics,FALSE,TRUE,TRUE,TRUE,sales,adopted: at least 1 active IC contract
 peo_contracts,contract_type,product,PEO Data Analytics,FALSE,TRUE,TRUE,TRUE,sales,adopted: at least 1 active peo contract
 gp_contracts,contract_type,product,Payroll Analytics,FALSE,TRUE,TRUE,TRUE,sales,adopted: at least 1 active GP contract
-contracts_ic_health_insurance,contracts,feature,IC Data Analytics,FALSE,TRUE,TRUE,TRUE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more
+contracts_ic_health_insurance,contracts,feature,IC Data Analytics,TRUE,TRUE,TRUE,TRUE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more
 client_payment_automated_billing,fintech,feature,Data Payments Analytics,FALSE,TRUE,FALSE,FALSE,csm,no_adoption: 0; adopted: 1
 eor_bulk_cost_calculator,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,FALSE,,no adoption: 0%; total adoption: 100%
 deel_engage_enabled,deel_engage,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,TRUE,TRUE,,no adoption: 0%; total adoption: 100%

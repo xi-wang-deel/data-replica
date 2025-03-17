@@ -228,7 +228,9 @@ ic_has_health_insurance as (
             on health_ins.contract_id = contract.contract_id
         left join {{ ref('stg_deel_public__legal_entities') }} as legal_ent
             on contract.client_legal_entity_id = legal_ent.legal_entity_id
-    where health_ins.contract_id is not null
+    where
+        health_ins.contract_id is not null
+        and health_ins.status != 'INVITED'
     group by all
 ),
 

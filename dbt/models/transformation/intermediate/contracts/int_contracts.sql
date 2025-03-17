@@ -684,7 +684,7 @@ final as (
             as has_travel_insurance_active,
         iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'coworking_accesses', true, false))
             as has_coworking_accesses_active,
-        iff(contracts.contract_type_main = 'ic', hie.start_date <= current_date, null) as ic_has_health_insurance, ----enrollment can be at a future date
+        iff(contracts.contract_type_main = 'ic', hie.start_date <= current_date and hie.status != 'INVITED' and hie.cancelled_at is null, null) as ic_has_health_insurance, ----enrollment can be at a future date
 
         -- Employment Terms
         -- Fields related to compensation data of the contract.
