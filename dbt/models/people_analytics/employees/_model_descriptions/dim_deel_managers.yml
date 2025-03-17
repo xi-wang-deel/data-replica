@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: dim_deel_managers
+    config:
+      group: people
+    description: |
+      Table containing all the relationship between managers and direct reports. Each row is a duo of Worker + Manager
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc('dim_deel_managers__unique_key') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: manager_preferred_name
+        description: |
+          {{ doc('ddd_int_workers__manager_preferred_name') }}
+
+      - name: manager_work_email
+        description: |
+          {{ doc('ddd_int_workers__manager_work_email') }}
+
+      - name: manager_worker_id
+        description: |
+          {{ doc('ddd_int_workers__manager_worker_id') }}
+
+      - name: worker_id
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_id') }}
+
+      - name: preferred_name
+        description: |
+          {{ doc('ddd_int_workers__full_name') }}
+
+      - name: manager_level
+        description: |
+          {{ doc('dim_deel_managers__manager_level') }}
