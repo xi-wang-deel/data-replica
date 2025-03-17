@@ -120,7 +120,7 @@ view: derived_acquired_companies_data {
             , 'Deel' as company_name
             , 'GP' as subsidiary_name
             , e.country_code as country
-            , count(distinct ea.organization_id) as count_organizations
+            , count(distinct ea.payroll_organization_id) as count_organizations
             , count(distinct ea.payroll_legal_entity_id) as count_entities
             , count(distinct ea.contract_oid) as count_employees
     from analytics.payroll.fact_gp_employments_activity ea
