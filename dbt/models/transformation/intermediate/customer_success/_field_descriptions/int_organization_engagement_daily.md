@@ -29,7 +29,7 @@ List of all the primary product codes that are generating revenue for the organi
 {% enddocs %}
 
 {% docs int_organization_engagement_daily__last_activity_date %}
-Date of the last engagement qualifying activity recorded in Gainsight, before the reporting date. Engagement qualifying activity type names: 'Meeting', 'Email', 'Call', 'Client Business Review', 'Success Plan & Meeting', 'Client Visit', 'Slack/Whatsapp'.
+Date of the last engagement qualifying activity recorded in Gainsight, before the reporting date. Engagement qualifying activity type names: 'Meeting', 'Email', 'Call', 'Client Business Review', 'Success Plan & Meeting', 'Client Visit', 'Slack/WhatsApp'.
 {% enddocs %}
 
 {% docs int_organization_engagement_daily__last_non_email_activity_date %}

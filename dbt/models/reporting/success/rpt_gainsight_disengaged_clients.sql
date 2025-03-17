@@ -22,7 +22,7 @@ activities as ( -- Get the Gainsight activities related to the disengaged client
         'Meeting', 'Email', 'Call',
         'Client Business Review',
         'Success Plan & Meeting',
-        'Client Visit', 'Slack/Whatsapp'
+        'Client Visit', 'Slack/WhatsApp'
     )
 ),
 
