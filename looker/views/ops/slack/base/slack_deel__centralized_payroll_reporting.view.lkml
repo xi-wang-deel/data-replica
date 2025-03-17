@@ -368,6 +368,12 @@ view: slack_deel__centralized_payroll_reporting {
     group_label: "3 - Controls Delta"
     type: yesno
     sql: ${TABLE}.is_zd_solved_tickets_delta_above_threshold ;;
+    html:
+        {% if value == "Yes" %}
+        <span style="color: red; font-weight: bold;">Yes</span>
+        {% else %}
+        <span style="color: green; font-weight: bold;">No</span>
+        {% endif %};;
     description: "A boolean flag indicating if the difference between Zendesk's solved tickets and the actual tickets solved exceeds a 3% threshold."
   }
 
@@ -376,6 +382,12 @@ view: slack_deel__centralized_payroll_reporting {
     group_label: "3 - Controls Delta"
     type: yesno
     sql: ${TABLE}.is_zd_frt_delta_above_threshold ;;
+    html:
+    {% if value == "Yes" %}
+    <span style="color: red; font-weight: bold;">Yes</span>
+    {% else %}
+    <span style="color: green; font-weight: bold;">No</span>
+    {% endif %};;
     description: "A boolean flag indicating if the difference between Zendesk's first reply time SLA and the actual adherence exceeds a 3% threshold."
   }
 
@@ -384,6 +396,12 @@ view: slack_deel__centralized_payroll_reporting {
     group_label: "3 - Controls Delta"
     type: yesno
     sql: ${TABLE}.is_zd_nrt_delta_above_threshold ;;
+    html:
+    {% if value == "Yes" %}
+    <span style="color: red; font-weight: bold;">Yes</span>
+    {% else %}
+    <span style="color: green; font-weight: bold;">No</span>
+    {% endif %};;
     description: "A boolean flag indicating if the difference between Zendesk's next reply time SLA and the actual adherence exceeds a 3% threshold."
   }
 
@@ -392,6 +410,12 @@ view: slack_deel__centralized_payroll_reporting {
     group_label: "3 - Controls Delta"
     type: yesno
     sql: ${TABLE}.is_zd_tpt_delta_above_threshold ;;
+    html:
+    {% if value == "Yes" %}
+    <span style="color: red; font-weight: bold;">Yes</span>
+    {% else %}
+    <span style="color: green; font-weight: bold;">No</span>
+    {% endif %};;
     description: "A boolean flag indicating if the difference between Zendesk's 24-hour ticket solve percentage and the actual adherence exceeds a 3% threshold."
   }
 
@@ -400,6 +424,12 @@ view: slack_deel__centralized_payroll_reporting {
     group_label: "3 - Controls Delta"
     type: yesno
     sql: ${TABLE}.is_zd_csat_delta_above_threshold ;;
+    html:
+    {% if value == "Yes" %}
+    <span style="color: red; font-weight: bold;">Yes</span>
+    {% else %}
+    <span style="color: green; font-weight: bold;">No</span>
+    {% endif %};;
     description: "A boolean flag indicating if the difference between Zendesk's CSAT score for tickets with a score higher than 4 and the actual adherence exceeds a 3% threshold."
   }
 
@@ -408,6 +438,12 @@ view: slack_deel__centralized_payroll_reporting {
     group_label: "3 - Controls Delta"
     type: yesno
     sql: ${TABLE}.is_odp_eor_cycles_delta_above_threshold ;;
+    html:
+    {% if value == "Yes" %}
+    <span style="color: red; font-weight: bold;">Yes</span>
+    {% else %}
+    <span style="color: green; font-weight: bold;">No</span>
+    {% endif %};;
     description: "A boolean flag indicating if the difference between the total EOR payroll cycles and the actual payroll cycles exceeds a 3% threshold."
   }
 
@@ -416,6 +452,12 @@ view: slack_deel__centralized_payroll_reporting {
     group_label: "3 - Controls Delta"
     type: yesno
     sql: ${TABLE}.is_odp_gp_cycles_delta_above_threshold ;;
+    html:
+    {% if value == "Yes" %}
+    <span style="color: red; font-weight: bold;">Yes</span>
+    {% else %}
+    <span style="color: green; font-weight: bold;">No</span>
+    {% endif %};;
     description: "A boolean flag indicating if the difference between the total GP payroll cycles and the actual payroll cycles exceeds a 3% threshold."
   }
 
@@ -424,6 +466,12 @@ view: slack_deel__centralized_payroll_reporting {
     group_label: "3 - Controls Delta"
     type: yesno
     sql: ${TABLE}.is_eor_ees_by_prm_delta_above_threshold ;;
+    html:
+    {% if value == "Yes" %}
+    <span style="color: red; font-weight: bold;">Yes</span>
+    {% else %}
+    <span style="color: green; font-weight: bold;">No</span>
+    {% endif %};;
     description: "A boolean flag indicating if the difference between the total number of EOR employees handled per PRM and the expected number of EOR employees per PRM exceeds a 3% threshold."
   }
 
@@ -432,6 +480,12 @@ view: slack_deel__centralized_payroll_reporting {
     group_label: "3 - Controls Delta"
     type: yesno
     sql: ${TABLE}.is_gp_ees_by_prm_delta_above_threshold ;;
+    html:
+    {% if value == "Yes" %}
+    <span style="color: red; font-weight: bold;">Yes</span>
+    {% else %}
+    <span style="color: green; font-weight: bold;">No</span>
+    {% endif %};;
     description: "A boolean flag indicating if the difference between the total number of GP employees handled per PRM and the expected number of GP employees per PRM exceeds a 3% threshold."
   }
 
@@ -440,6 +494,12 @@ view: slack_deel__centralized_payroll_reporting {
     group_label: "3 - Controls Delta"
     type: yesno
     sql: ${TABLE}.is_jira_risks_delta_above_threshold ;;
+    html:
+    {% if value == "Yes" %}
+    <span style="color: red; font-weight: bold;">Yes</span>
+    {% else %}
+    <span style="color: green; font-weight: bold;">No</span>
+    {% endif %};;
     description: "A boolean flag indicating if the difference between the total number of risk events in Jira and the actual risk events exceeds a 3% threshold."
   }
 
@@ -448,6 +508,12 @@ view: slack_deel__centralized_payroll_reporting {
     group_label: "3 - Controls Delta"
     type: yesno
     sql: ${TABLE}.is_reporting_submission_late ;;
+    html:
+    {% if value == "Yes" %}
+    <span style="color: red; font-weight: bold;">Yes</span>
+    {% else %}
+    <span style="color: green; font-weight: bold;">No</span>
+    {% endif %};;
     description: "A boolean flag indicating if the submission reporting is late, based on the weekday of the reporting creation date, it is considered late if it was submitted after Tuesday."
   }
 
@@ -456,6 +522,12 @@ view: slack_deel__centralized_payroll_reporting {
     group_label: "3 - Controls Delta"
     type: yesno
     sql: ${TABLE}.is_any_delta_above_threshold ;;
+    html:
+    {% if value == "Yes" %}
+    <span style="color: red; font-weight: bold;">Yes</span>
+    {% else %}
+    <span style="color: green; font-weight: bold;">No</span>
+    {% endif %};;
     description: "This field is a boolean flag that indicates whether any of the KPIs being monitored in the reporting submission have a delta above the defined threshold."
   }
 

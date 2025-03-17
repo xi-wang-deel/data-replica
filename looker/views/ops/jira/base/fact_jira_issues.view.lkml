@@ -530,6 +530,36 @@ view: fact_jira_issues {
     Business Owner: vitoria.varea@deel.com."
   }
 
+  dimension: customfield_11224_customer_type {
+    label: "Customer Type"
+    type: string
+    sql: ${TABLE}.customfield_11224_customer_type ;;
+    description: "KSD Service Desk: Customer Type-
+    label: Customer Type
+    Source: JIRA  - 'customfield_11224' -
+    Business Owner: adam.klass@deel.com."
+  }
+
+  dimension: customfield_11219_mass_comm_reason {
+    label: "Mass Comm Reasons"
+    type: string
+    sql: ${TABLE}.customfield_11219_mass_comm_reason ;;
+    description: "KSD Service Desk: For which reason does this request qualify for a mass communication?-
+    label: Mass Comm Reasons
+    Source: JIRA  - 'customfield_11224' -
+    Business Owner: adam.klass@deel.com."
+  }
+
+  dimension: customfield_19455_is_compliance_update_related {
+    label: "Is Compliance Update Related?"
+    type: yesno
+    sql: ${TABLE}.customfield_19455_is_compliance_update_related ;;
+    description: "KSD Service Desk: Is Compliance Update Related? -
+    label: Is Compliance Update Related?
+    Source: JIRA  - 'customfield_19455' -
+    Business Owner: adam.klass@deel.com."
+  }
+
   dimension: oshd_level {
     label: "OSHD Level"
     type: string
@@ -999,6 +1029,16 @@ view: fact_jira_issues {
     label: SOP Central QA POC -
     Source: JIRA  -customfield_14542 -
     Business Owner: jaafar.altell@deel.com."
+  }
+
+  dimension: customfield_15989_l3_assignee {
+    label: "L3 Assignee"
+    type: string
+    sql: ${TABLE}.customfield_15989_l3_assignee ;;
+    description: "OSHD Project: L3 Assignee
+    label: L3 Assignee -
+    Source: JIRA  -customfield_15989 -
+    Business Owner: efosa.emuze@deel.com."
   }
 
   dimension: customfield_10089_satisfaction_rating {
@@ -3302,7 +3342,7 @@ dimension_group: sla_starting_timer{
     sql: ${TABLE}.customfield_10890_documentation_gtm;;
     description: "GTM Project: Documentation GTM -
                   label: Documentation GTM
-                  Source: JIRA customfield_10890 -
+                  Source: JIRA customfield_10890 &  customfield_11177-
                   Business Owner: Ivan Ivanko."
   }
 
@@ -3426,6 +3466,198 @@ dimension_group: sla_starting_timer{
                 Source: JIRA customfield_10820 -
                 Business Owner: Ivan Ivanko."
   }
+
+  dimension: customfield_18561_mkt_client_change_log {
+    label: "GTM - [Marketing] Client Change Log"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.customfield_18561_mkt_client_change_log;;
+    description: "GTM Project: [Marketing] Client Change Log -
+    label: GTM - [Marketing] Client Change Log
+    Source: JIRA customfield_18561 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: customfield_19089_changes_add_remove_feature {
+    label: "GTM - Does this change add or remove a feature/workflow?"
+    group_label: "GTM"
+    type: yesno
+    sql: ${TABLE}.customfield_19089_changes_add_remove_feature;;
+    description: "GTM Project: Does this change add or remove a feature/workflow? -
+    label: GTM - Does this change add or remove a feature/workflow?
+    Source: JIRA customfield_19089 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: customfield_19157_user_impact_benefits {
+    label: "GTM - User Impact & Benefits"
+    group_label: "GTM"
+    type: yesno
+    sql: ${TABLE}.customfield_19157_user_impact_benefits;;
+    description: "GTM Project: User Impact & Benefits -
+    label: GTM - User Impact & Benefits
+    Source: JIRA customfield_19157 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: customfield_19158_is_change_related_to_comp_legal_sec {
+    label: "GTM - Is this change related to compliance, legal, or security?"
+    group_label: "GTM"
+    type: yesno
+    sql: ${TABLE}.customfield_19158_is_change_related_to_comp_legal_sec;;
+    description: "GTM Project: Is this change related to compliance, legal, or security? -
+    label: GTM - Is this change related to compliance, legal, or security?
+    Source: JIRA customfield_19158 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: customfield_19159_change_affects_customer_data {
+    label: "GTM - Does this change affect how customer data is stored, accessed, or secured?"
+    group_label: "GTM"
+    type: yesno
+    sql: ${TABLE}.customfield_19159_change_affects_customer_data;;
+    description: "GTM Project: Does this change affect how customer data is stored, accessed, or secured? -
+    label: GTM - Does this change affect how customer data is stored, accessed, or secured?
+    Source: JIRA customfield_19159 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: customfield_19160_is_change_required_by_new_regulations {
+    label: "GTM - Is this change required due to new regulations (e.g., tax law updates, labor law compliance)?"
+    group_label: "GTM"
+    type: yesno
+    sql: ${TABLE}.customfield_19160_is_change_required_by_new_regulations;;
+    description: "GTM Project: Is this change required due to new regulations (e.g., tax law updates, labor law compliance)? -
+    label: GTM - Is this change required due to new regulations (e.g., tax law updates, labor law compliance)?
+    Source: JIRA customfield_19160 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: customfield_19161_will_customer_inaction_result_in_risks {
+    label: "GTM - Will inaction by customers result in compliance risks or service disruptions?"
+    group_label: "GTM"
+    type: yesno
+    sql: ${TABLE}.customfield_19161_will_customer_inaction_result_in_risks;;
+    description: "GTM Project: Will inaction by customers result in compliance risks or service disruptions? -
+    label: GTM - Will inaction by customers result in compliance risks or service disruptions?
+    Source: JIRA customfield_19161 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: customfield_19162_change_require_customer_action {
+    label: "GTM - Change requires customer action (settings/workflows/data migration) OR disrupts existing process/integration OR creates confusion/friction/downtime?"
+    group_label: "GTM"
+    type: yesno
+    sql: ${TABLE}.customfield_19162_change_require_customer_action;;
+    description: "GTM Project: Change requires customer action (settings/workflows/data migration) OR disrupts existing process/integration OR creates confusion/friction/downtime? -
+    label: GTM - Change requires customer action (settings/workflows/data migration) OR disrupts existing process/integration OR creates confusion/friction/downtime?
+    Source: JIRA customfield_19162 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: customfield_19163_changes_introduce_new_feature {
+    label: "GTM - Does this change introduce a new value-add feature customers should know about?"
+    group_label: "GTM"
+    type: yesno
+    sql: ${TABLE}.customfield_19163_changes_introduce_new_feature;;
+    description: "GTM Project: Does this change introduce a new value-add feature customers should know about? -
+    label: GTM - Does this change introduce a new value-add feature customers should know about?
+    Source: JIRA customfield_19163 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: customfield_19164_release_affects_pre_built {
+    label: "GTM - Release affects pre-built client integrations in the Deel Apps & Integration section (App Store)?"
+    group_label: "GTM"
+    type: yesno
+    sql: ${TABLE}.customfield_19164_release_affects_pre_built;;
+    description: "GTM Project: Release affects pre-built client integrations in the Deel Apps & Integration section (App Store)? -
+    label: GTM - Release affects pre-built client integrations in the Deel Apps & Integration section (App Store)?
+    Source: JIRA customfield_19164 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: customfield_19165_requires_in_product_informational_content {
+    label: "GTM - Requires in-product informational content?"
+    group_label: "GTM"
+    type: yesno
+    sql: ${TABLE}.customfield_19165_requires_in_product_informational_content;;
+    description: "GTM Project: Requires in-product informational content? -
+    label: GTM - Requires in-product informational content?
+    Source: JIRA customfield_19165 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: customfield_19166_release_has_major_ux_changes {
+    label: "GTM - Release has major UI/UX changes (rearranging / consolidating features, menus, action buttons)?"
+    group_label: "GTM"
+    type: yesno
+    sql: ${TABLE}.customfield_19166_release_has_major_ux_changes;;
+    description: "GTM Project: Release has major UI/UX changes (rearranging / consolidating features, menus, action buttons)? -
+    label: GTM - Release has major UI/UX changes (rearranging / consolidating features, menus, action buttons)?
+    Source: JIRA customfield_19166 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: customfield_19167_release_is_revenue_generating {
+    label: "GTM - Release is revenue generating OR pricing change release?"
+    group_label: "GTM"
+    type: yesno
+    sql: ${TABLE}.customfield_19167_release_is_revenue_generating;;
+    description: "GTM Project: Release is revenue generating OR pricing change release? -
+    label: GTM - Release is revenue generating OR pricing change release?
+    Source: JIRA customfield_19167 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: customfield_19168_adds_new_earnings_information {
+    label: "GTM - Adds 'New earnings information' (using price component)?"
+    group_label: "GTM"
+    type: yesno
+    sql: ${TABLE}.customfield_19168_adds_new_earnings_information ;;
+    description: "GTM Project: Adds 'New earnings information' (using price component)?\nSource: JIRA customfield_19168\nBusiness Owner: Ivan Ivanko."
+  }
+
+  dimension: customfield_19169_add_items_for_you_today {
+    label: "GTM - Adds item(s) to 'For you today' widget?"
+    group_label: "GTM"
+    type: yesno
+    sql: ${TABLE}.customfield_19169_add_items_for_you_today ;;
+    description: "GTM Project: Adds item(s) to 'For you today' widget?\nSource: JIRA customfield_19169\nBusiness Owner: Ivan Ivanko."
+  }
+
+  dimension: customfield_19170_adopting_a_product_framework {
+    label: "GTM - Are you releasing or adopting a Product Framework?"
+    group_label: "GTM"
+    type: yesno
+    sql: ${TABLE}.customfield_19170_adopting_a_product_framework ;;
+    description: "GTM Project: Are you releasing or adopting a Product Framework?\nSource: JIRA customfield_19170\nBusiness Owner: Ivan Ivanko."
+  }
+
+  dimension: customfield_19188_product_mkt_risk_score_tech {
+    label: "GTM - Product Marketing Risk Score [tech]"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.customfield_19188_product_mkt_risk_score_tech ;;
+    description: "GTM Project: Product Marketing Risk Score [tech]\nSource: JIRA customfield_19188\nBusiness Owner: Ivan Ivanko."
+  }
+
+  dimension: customfield_19189_pmm_poc {
+    label: "GTM - PMM POC"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.customfield_19189_pmm_poc ;;
+    description: "GTM Project: PMM POC\nSource: JIRA customfield_19189\nBusiness Owner: Ivan Ivanko."
+  }
+
+  dimension: customfield_19190_additional_pmm_poc {
+    label: "GTM - Additional PMM POC"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.customfield_19190_additional_pmm_poc ;;
+    description: "GTM Project: Additional PMM POC\nSource: JIRA customfield_19190\nBusiness Owner: Ivan Ivanko."
+  }
+
 
   dimension: number_of_questions_processed {
     label: "Number of Questions Processed "
@@ -5916,6 +6148,185 @@ dimension_group: sla_starting_timer{
     Business Owner: salome.schwarz@deel.com."
   }
 
+#####################################
+#  TAXOPS DIMENSIONS  #
+#####################################
+
+  dimension: customfield_10117_root_cause {
+    label: "Root Cause"
+    group_label: "TaxOps"
+    type: string
+    sql: ${TABLE}.customfield_10117_root_cause ;;
+    description: "TaxOps: Root Cause -
+    label: TaxOps - Root Cause  -
+    Source: JIRA  -customfield_10117 -
+    Business Owner: mel.lentz@deel.com."
+  }
+
+  dimension: customfield_17673_sub_root_cause {
+    label: "Sub Root Cause"
+    group_label: "TaxOps"
+    type: string
+    sql: ${TABLE}.customfield_17673_sub_root_cause ;;
+    description: "TaxOps: Sub Root Cause -
+    label: TaxOps - Sub Root Cause  -
+    Source: JIRA  - customfield_17673 -
+    Business Owner: mel.lentz@deel.com."
+  }
+
+  dimension: customfield_10905_legal_entity {
+    label: "Legal Entity"
+    group_label: "TaxOps"
+    type: string
+    sql: ${TABLE}.customfield_10905_legal_entity ;;
+    description: "TaxOps: Legal Entity -
+    label: TaxOps - Legal Entity  -
+    Source: JIRA  - customfield_10905 -
+    Business Owner: mel.lentz@deel.com."
+  }
+
+  dimension: customfield_11302_complexity {
+    label: "Complexity"
+    group_label: "TaxOps"
+    type: string
+    sql: ${TABLE}.customfield_11302_complexity ;;
+    description: "TaxOps: Complexity -
+    label: TaxOps - Complexity  -
+    Source: JIRA  - customfield_11302 -
+    Business Owner: mel.lentz@deel.com."
+  }
+
+  dimension: customfield_14813_legal_entity_admin_url {
+    label: "Legal Entity Admin URL"
+    group_label: "TaxOps"
+    type: string
+    sql: ${TABLE}.customfield_14813_legal_entity_admin_url ;;
+    description: "TaxOps: Legal Entity Admin URL -
+    label: TaxOps - Legal Entity Admin URL  -
+    Source: JIRA  - customfield_14813 -
+    Business Owner: mel.lentz@deel.com."
+  }
+
+  dimension: customfield_16667_deel_payroll_contract_oids {
+    label: "Deel Payroll Contract OIDs"
+    group_label: "TaxOps"
+    type: string
+    sql: ${TABLE}.customfield_16667_deel_payroll_contract_oids ;;
+    description: "TaxOps: Deel Payroll Contract OIDs -
+    label: TaxOps - Deel Payroll Contract OIDs  -
+    Source: JIRA  - customfield_16667 -
+    Business Owner: mel.lentz@deel.com."
+  }
+
+  dimension: customfield_16669_entity_id {
+    label: "Entity ID"
+    group_label: "TaxOps"
+    type: string
+    sql: ${TABLE}.customfield_16669_entity_id ;;
+    description: "TaxOps: Entity ID -
+    label: TaxOps - Entity ID  -
+    Source: JIRA  - customfield_16669 -
+    Business Owner: mel.lentz@deel.com."
+  }
+
+  dimension: customfield_17013_cycle_type {
+    label: "Cycle Type"
+    group_label: "TaxOps"
+    type: string
+    sql: ${TABLE}.customfield_17013_cycle_type ;;
+    description: "TaxOps: Cycle Type -
+    label: TaxOps - Cycle Type  -
+    Source: JIRA  - customfield_17013 -
+    Business Owner: mel.lentz@deel.com."
+  }
+
+  dimension: customfield_17142_correction_and_amendment_type {
+    label: "Correction and Amendment Type"
+    group_label: "TaxOps"
+    type: string
+    sql: ${TABLE}.customfield_17142_correction_and_amendment_type ;;
+    description: "TaxOps: Correction and Amendment Type -
+    label: TaxOps - Correction and Amendment Type  -
+    Source: JIRA  - customfield_17142 -
+    Business Owner: mel.lentz@deel.com."
+  }
+
+  dimension: customfield_17670_us_tax_jurisdiction {
+    label: "US Tax Jurisdiction"
+    group_label: "TaxOps"
+    type: string
+    sql: ${TABLE}.customfield_17670_us_tax_jurisdiction ;;
+    description: "TaxOps: US Tax Jurisdiction -
+    label: TaxOps - US Tax Jurisdiction  -
+    Source: JIRA  - customfield_17670 -
+    Business Owner: mel.lentz@deel.com."
+  }
+
+  dimension: customfield_17671_taxops_pending {
+    label: "TaxOps Pending"
+    group_label: "TaxOps"
+    type: string
+    sql: ${TABLE}.customfield_17671_taxops_pending ;;
+    description: "TaxOps: Pending -
+    label: TaxOps - Pending  -
+    Source: JIRA  - customfield_17671 -
+    Business Owner: mel.lentz@deel.com."
+  }
+
+  dimension: customfield_17672_taxops_tax_type {
+    label: "Tax Type"
+    group_label: "TaxOps"
+    type: string
+    sql: ${TABLE}.customfield_17672_taxops_tax_type ;;
+    description: "TaxOps: Tax Type -
+    label: TaxOps - Tax Type  -
+    Source: JIRA  - customfield_17672 -
+    Business Owner: mel.lentz@deel.com."
+  }
+
+  dimension: customfield_17674_touch_point {
+    label: "Touch Point"
+    group_label: "TaxOps"
+    type: string
+    sql: ${TABLE}.customfield_17674_touch_point ;;
+    description: "TaxOps: Touch Point -
+    label: TaxOps - Touch Point  -
+    Source: JIRA  - customfield_17674 -
+    Business Owner: mel.lentz@deel.com."
+  }
+
+  dimension: customfield_17675_what_was_missing {
+    label: "What Was Missing"
+    group_label: "TaxOps"
+    type: string
+    sql: ${TABLE}.customfield_17675_what_was_missing ;;
+    description: "TaxOps: What Was Missing -
+    label: TaxOps - What Was Missing  -
+    Source: JIRA  - customfield_17675 -
+    Business Owner: mel.lentz@deel.com."
+  }
+
+  dimension: customfield_17676_access_to_reports {
+    label: "Did you have access to the reports..?"
+    group_label: "TaxOps"
+    type: yesno
+    sql: ${TABLE}.customfield_17676_access_to_reports ;;
+    description: "TaxOps: Access to Reports -
+    label: TaxOps - Access to Reports  -
+    Source: JIRA  - customfield_17676 -
+    Business Owner: mel.lentz@deel.com."
+  }
+
+  dimension: customfield_17677_access_to_tools {
+    label: "Did you have access to the tools..?"
+    group_label: "TaxOps"
+    type: yesno
+    sql: ${TABLE}.customfield_17677_access_to_tools ;;
+    description: "TaxOps: Access to Tools -
+    label: TaxOps - Access to Tools  -
+    Source: JIRA  - customfield_17677 -
+    Business Owner: mel.lentz@deel.com."
+  }
 
 #####################################
 #  Long Process DIMENSIONS  #

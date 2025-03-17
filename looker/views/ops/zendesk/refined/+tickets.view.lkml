@@ -69,7 +69,7 @@ view: +tickets {
       last_agent_comment_created_at_raw, last_requester_comment_created_at_raw, hours_since_last_agent_public_comment, last_hrx_public_comment_created_at_raw, last_payroll_public_comment_created_at_raw, last_cx_public_comment_created_at_raw, last_hrx_or_payroll_public_comment_created_at_raw, number_of_public_comments, number_of_hrx_public_comments, times_reopened,
       is_hold, is_pending, is_new, is_open, is_closed , is_deleted, is_isaac, is_layla, is_platform, pod_name, is_fastlane_approved, is_fastlane_declined, is_sent_to_fastlane, product_area, has_tag_client_churn_risk, has_tag_csm_to_call_client_or_request_to_call_client, has_tag_upset_client, has_tag_dsat_remediation, first_escalated_raw, is_jira_active, custom_issue_type, manual_kyc_root_cause, country, escalator_name, escalator_team_lead, escalator_pod, what_is_your_request_or_inquiry_related_to_, why_did_the_user_reach_out, zd_profile_type, admin_tag, tags, agent_who_first_solved, first_ever_assignee_name, first_assignee_support_team_lead, first_assignee_pod_affiliation,
       first_assignee_age, count_incorrectly_escalated_tickets, has_tags_escalated_from_support, has_tags_deescalated_to_support, was_first_reply_time_sla_breached, incorrect_level_raise_reason, is_incorrectly_escalated_ticket,
-      count, count_percent, count_and_percentage_hovering, count_distinct_tickets, is_escalated_l1_to_l2, is_client_pod, is_norah, dynamic_timeframe_ticket_created, timeframe_picker
+      count, count_percent, count_and_percentage_hovering, count_distinct_tickets, is_escalated_l1_to_l2, is_client_pod, is_norah, dynamic_timeframe_ticket_created, timeframe_picker, tags
 
     ] #, weeks_csat_cohort_week_number, agent_csat_score, agent_csat_score_categories, agent_owning_csat, avg_agent_csat_score_positive, csat_agent_pod, csat_agent_team_lead, cx_csat_inserted_at_month
   }
@@ -5877,5 +5877,65 @@ view: +tickets {
     sql: ${intryc_evaluation_score};;
     drill_fields: [intryc_detail*]
   }
+
+    ######## AI Root Causes ########
+
+  dimension: root_cause_mismatch {
+    type: string
+    label: "Agent Vs AI Root Cause Mismatch"
+    group_label: "Root Cause AI"
+    sql: CASE
+         WHEN nullif(${custom_root_cause_support}, '') is not null
+          AND nullif(${ai_root_cause}, '') is not null
+          AND ${custom_root_cause_support} != ${ai_root_cause}
+         THEN 'Yes'
+         ELSE 'No'
+       END ;;
+    description: "Indicates if the Support-assigned and AI-assigned root causes are different."
+  }
+
+  measure: percent_root_cause_mismatch {
+    label: "Agent Vs AI Root Cause Mismatches %"
+    group_label: "Root Cause AI"
+    type: number
+    sql: (COUNT(CASE WHEN ${root_cause_mismatch} = 'Yes' THEN 1 END) * 100.0)
+       / NULLIF(COUNT(CASE WHEN nullif(${custom_root_cause_support}, '') is not null
+                            AND nullif(${ai_root_cause}, '') is not null
+                      THEN 1 END), 0) ;;
+    value_format: "0.0%"
+    description: "Percentage of cases where AI and Support root causes are different."
+  }
+
+  dimension: ai_assigned_but_support_null {
+    label: "AI Assigned but Support Null"
+    group_label: "Root Cause AI"
+    type: string
+    sql: CASE
+         WHEN nullif(${ai_root_cause}, '') is not null
+          AND nullif(${custom_root_cause_support}, '') is not null
+         THEN 'Yes'
+         ELSE 'No'
+       END ;;
+    description: "Indicates when AI assigned a root cause but Support did not."
+  }
+
+  measure: count_ai_assigned_but_support_null {
+    label: "AI Assigned but Support Null #"
+    group_label: "Root Cause AI"
+    type: count
+    filters: [ai_assigned_but_support_null: "Yes"]
+    description: "Number of cases where AI assigned a root cause but Support did not."
+  }
+
+  measure: percent_ai_assigned_but_support_null {
+    label: "AI Assigned but Support Null %"
+    group_label: "Root Cause AI"
+    type: number
+    sql: (COUNT(CASE WHEN ${ai_assigned_but_support_null} = 'Yes' THEN 1 END) * 100.0)
+      / NULLIF(COUNT(*), 0) ;;
+    value_format: "0.0%"
+    description: "Percentage of cases where AI assigned a root cause but Support did not."
+  }
+
 
 }

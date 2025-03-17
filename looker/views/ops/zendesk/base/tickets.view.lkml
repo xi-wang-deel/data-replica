@@ -141,6 +141,38 @@ view: tickets{
       description: "L1 Support assignes a root cause to identify and address the underlying issues related to the ticket"
     }
 
+  dimension: ai_root_cause {
+    label: "Root Cause - AI"
+    group_label: "Root Cause AI"
+    type: string
+    sql: ${TABLE}.ai_root_cause ;;
+    description: "AI prompt assignes a root cause from the Enablement official Master List to identify the underlying issues related to the ticket"
+  }
+
+  dimension: ai_domain {
+    label: "Domain AI"
+    group_label: "Root Cause AI"
+    type: string
+    sql: ${TABLE}.ai_domain ;;
+    description: "Domain mapped to the Root Cause assigned by the AI prompt. The RC is taken from the official enablement Master List"
+  }
+
+  dimension: ai_product_team {
+    label: "Product Team AI"
+    group_label: "Root Cause AI"
+    type: string
+    sql: ${TABLE}.ai_product_team ;;
+    description: "Product Team mapped to the Root Cause assigned by the AI prompt. The RC is taken from the official enablement Master List"
+  }
+
+  dimension: ai_product_vertical {
+    label: "Product Vertical AI"
+    group_label: "Root Cause AI"
+    type: string
+    sql: ${TABLE}.ai_product_vertical ;;
+    description: "Product Vertical mapped to the Root Cause assigned by the AI prompt. The RC is taken from the official enablement Master List"
+  }
+
   dimension: absorbed_by_level {
     label: " Absorbed by level"
     group_label: "Absorption"

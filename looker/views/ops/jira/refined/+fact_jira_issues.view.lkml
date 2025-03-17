@@ -2432,7 +2432,7 @@ measure: count_cs_dev_tickets {
       type: number
       label: "Days since last update"
       group_label: "Time since last update"
-      value_format: "[>=1]d\"days\" h\"h\" m\"m\" s\"s\";h\"h\" m\"m\" s\"s\"; 0s"
+      value_format: "0.0"
       sql: datediff('hour', coalesce(greatest(${last_field_update_date_raw},${last_comment_date_raw}), ${created_at_raw}) , CURRENT_TIMESTAMP::TIMESTAMP)/24 ;;
       drill_fields: [issue_detail*]
       description: "Days since last issue update - last field update or comment. This field mimics the last update timestamp indicated in the ticket."

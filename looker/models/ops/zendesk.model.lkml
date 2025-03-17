@@ -118,7 +118,7 @@ explore: zendesk_support_deel__agent_tickets_daily_activity {
     type: left_outer
     sql_on:${zendesk_support_deel__agent_tickets_daily_activity.ticket_id} = ${tickets.id};;
     relationship: many_to_one
-    fields: [tickets.via_channel, tickets.via_channel_category, tickets.pod_name, tickets.custom_root_cause_support, tickets.domain_product_team, tickets.domain, tickets.deel_organization_id]
+    fields: [tickets.via_channel, tickets.via_channel_category, tickets.pod_name, tickets.custom_root_cause_support, tickets.domain_product_team, tickets.domain, tickets.deel_organization_id, tickets.tags]
   }
 
   join: agent {
