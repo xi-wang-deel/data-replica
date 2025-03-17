@@ -12,6 +12,9 @@
 with payslips_source as (
     select
         payslips.* exclude (global_payroll_contract_id, peo_contract_id, hris_contract_id, from_date, to_date),
+        payslips.ai_invalidation_reason:"grossAmountMatches"::boolean as is_gross_amount_matched,
+        payslips.ai_invalidation_reason:"netPaymentMatches"::boolean as is_net_payment_matched,
+        payslips.ai_invalidation_reason:"payCycleMatches"::boolean as is_pay_cycle_matched,
         contracts.contract_id,
         contracts.contract_oid,
         contracts.contract_type_main
@@ -165,6 +168,7 @@ final as (
         payslip_user_emails.rejector_user_email,
         payslip_approval.list_approver_user_email,
         payslips.rejected_reason,
+        payslips.ai_approval_matched_on,
 
         -- Numerics
         g2n_amount.net_pay,
@@ -175,6 +179,10 @@ final as (
         -- Booleans
         api_integration.is_api_integration,
         payroll_events.has_embedded_payroll_enabled,
+        payslips.is_payslip_ai_validated,
+        payslips.is_gross_amount_matched,
+        payslips.is_net_payment_matched,
+        payslips.is_pay_cycle_matched,
 
         -- Dates
         publishing_date.expected_payslips_published_date,

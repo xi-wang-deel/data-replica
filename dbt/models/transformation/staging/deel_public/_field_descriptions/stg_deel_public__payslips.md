@@ -89,3 +89,15 @@ The type of the event referenced by payroll_event_external_id
 {% docs deel_public__payslips_schedule_publishing_date %}
 Date to schedule the publishing of the payslip
 {% enddocs %}
+
+{% docs deel_public__payslips_ai_approval_matched_on%}
+The ID that AI approval to match the payslip. E.g, oid
+{% enddocs %}
+
+{% docs deel_public__payslips_is_payslip_ai_validated %}
+TRUE if the payslip passed AI approval validation. To be validated = TRUE, the payslip has to have all three passed checks from gross_amount_matches, net_payment_matches, pay_cycle_matches
+{% enddocs %}
+
+{% docs deel_public__payslips_ai_invalidation_reason %}
+metadata on ai invalidation reason
+{% enddocs %}

@@ -166,3 +166,15 @@ Date on which the payslip record in the data source was last updated
 {% docs int_payslip_enriched__payslip_uploaded_at %}
 Payslip uploaded date. It is usually the same value as the created_at field
 {% enddocs %}
+
+{% docs int_payslip_enriched__is_gross_amount_matched %}
+TRUE if the payslip passed gross amount matching in AI approval
+{% enddocs %}
+
+{% docs int_payslip_enriched__is_net_payment_matched %}
+TRUE if the payslip passed net payment matching in AI approval
+{% enddocs %}
+
+{% docs int_payslip_enriched__is_pay_cycle_matched %}
+TRUE if the payslip passed pay cycle matching in AI approval
+{% enddocs %}

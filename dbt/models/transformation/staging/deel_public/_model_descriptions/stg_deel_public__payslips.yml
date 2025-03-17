@@ -103,3 +103,20 @@ models:
       - name: schedule_publishing_date
         description: |
           {{ doc("deel_public__payslips_schedule_publishing_date") }}
+
+      - name: schedule_publishing_date
+        description: |
+          {{ doc("deel_public__payslips_schedule_publishing_date") }}
+      
+      - name: ai_approval_matched_on
+        description: |
+          {{ doc("deel_public__payslips_ai_approval_matched_on") }}
+      
+      - name: is_payslip_ai_validated
+        description: |
+          {{ doc("deel_public__payslips_is_payslip_ai_validated") }}
+
+      - name: ai_invalidation_reason
+        description: |
+          {{ doc("deel_public__payslips_ai_invalidation_reason") }}
+

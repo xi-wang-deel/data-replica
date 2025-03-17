@@ -163,3 +163,23 @@ models:
       - name: payslip_uploaded_at
         description: |
           {{ doc("fact_payslips__payslip_uploaded_at") }}
+      
+      - name: is_payslip_ai_validated
+        description: |
+          {{ doc("deel_public__payslips_is_payslip_ai_validated") }}
+      
+      - name: is_gross_amount_matched
+        description: |
+          {{ doc("int_payslip_enriched__is_gross_amount_matched") }}
+
+      - name: is_net_payment_matched
+        description: |
+          {{ doc("int_payslip_enriched__is_net_payment_matched") }}
+
+      - name: is_pay_cycle_matched
+        description: |
+          {{ doc("int_payslip_enriched__is_pay_cycle_matched") }}
+
+      - name: ai_approval_matched_on
+        description: |
+          {{ doc("deel_public__payslips_ai_approval_matched_on") }}

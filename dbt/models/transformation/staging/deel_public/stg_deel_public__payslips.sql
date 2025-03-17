@@ -31,9 +31,11 @@ with final as (
         lower(status) as payslip_status,
         rejectreason as rejected_reason,
         payroll_event_external_type,
+        ai_approval_logs['matchedOn']::string as ai_approval_matched_on,
 
         -- Numerics
         -- Booleans
+        ai_approval_logs['isValidated']::boolean as is_payslip_ai_validated,
 
         -- Dates
         schedule_publishing_date::date as payslip_schedule_publishing_date,
@@ -44,9 +46,11 @@ with final as (
         coalesce(published_at, iff(lower(status) = 'published', updatedat, null))::timestamp_ntz as payslip_published_at, --published_at itself contains multiples nulls
         createdat::timestamp_ntz as payslip_created_at,
         updatedat::timestamp_ntz as payslip_updated_at,
-        deletedat::timestamp_ntz as payslip_deleted_at
+        deletedat::timestamp_ntz as payslip_deleted_at,
 
         -- Semi structured data
+        ai_approval_logs['aiInvalidationReason'] as ai_invalidation_reason,
+
 
     from {{ source('deel_public', 'payslips') }}
     where _fivetran_deleted = false

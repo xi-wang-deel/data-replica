@@ -34,6 +34,7 @@ with final as (
         rejector_user_email,
         list_approver_user_email,
         rejected_reason,
+        ai_approval_matched_on,
 
         -- Numerics
         net_pay,
@@ -43,6 +44,10 @@ with final as (
 
         -- Booleans
         is_api_integration,
+        is_payslip_ai_validated,
+        is_gross_amount_matched,
+        is_net_payment_matched,
+        is_pay_cycle_matched,
 
         -- Dates
         expected_payslips_published_date,
