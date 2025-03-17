@@ -5,7 +5,7 @@
     materialized = 'view',
     schema = 'netsuite',
     unique_key = 'employee_id',
-    tags = ['daily']
+    tags = ['hourly']
   )
 }}
 

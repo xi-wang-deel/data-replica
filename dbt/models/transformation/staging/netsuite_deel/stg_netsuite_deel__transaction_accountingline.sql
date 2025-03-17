@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'netsuite_deel',
-    tags = ['daily']
+    tags = ['hourly']
   )
 }}
 

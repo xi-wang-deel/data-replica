@@ -5,7 +5,7 @@
     materialized = 'view',
     schema = 'netsuite',
     unique_key = 'accounting_period_id',
-    tags = ['daily']
+    tags = ['hourly']
   )
 }}
 
