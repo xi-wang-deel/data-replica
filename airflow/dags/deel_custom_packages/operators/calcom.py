@@ -1,6 +1,6 @@
 import os
 import logging
-from airflow.exceptions import AirflowException
+from airflow.exceptions import AirflowException, AirflowSkipException
 from airflow.models.baseoperator import BaseOperator
 from datetime import datetime, timedelta
 from deel_custom_packages.hooks.calcom import CalcomHook
@@ -20,8 +20,19 @@ class CalComV2(BaseOperator):
     Operator to get data from CalCom
     """
 
-    def __init__(self, dataset: str, *args, **kwargs):
+    def __init__(
+            self,
+            dataset: str,
+            start_date: str = None,
+            end_date: str = None,
+            backfill: bool = False,
+            *args,
+            **kwargs
+            ):
         self.dataset = dataset
+        self.start_date = start_date
+        self.end_date = end_date
+        self.backfill = backfill
         super().__init__(*args, **kwargs)
 
     def execute(self, context: dict):
@@ -37,6 +48,9 @@ class CalComV2(BaseOperator):
 
         elif self.dataset == "cal_users":
             data = self._get_users()
+
+        elif self.dataset == "cal_bookings_v2":
+            data = self._get_bookings()
 
         else:
             raise AirflowException(f"Dataset {self.dataset} is not supported")
@@ -54,6 +68,9 @@ class CalComV2(BaseOperator):
             sql_copy = prep_copy_file(s3, csv_files, self.dataset, do_truncate=False, wipe_local_files=True)
             context["ti"].xcom_push(key="sql_copy", value=sql_copy)
             context["ti"].xcom_push(key="csv_headers", value=csv_headers)
+
+        else:
+            raise AirflowSkipException(f"No data found for dataset {self.dataset}, skipping downstream tasks")
 
     def _str_to_sf_timestamp_tz(self, timestamp_str: str) -> str:
         try:
@@ -199,5 +216,35 @@ class CalComV2(BaseOperator):
                         "extracted_date": self._str_to_sf_timestamp_tz(execution_ts)
                     }
                     data.append(required_data)
+
+        return data
+
+    def _get_bookings(self):
+        params = {
+            "take": 250,
+            "skip": 0,
+        }
+        if self.backfill:
+            params.update({
+                "afterCreatedAt": self.start_date,
+                "beforeCreatedAt": self.end_date,
+            })
+        else:
+            params.update({
+                "afterUpdatedAt": self.start_date,
+                "beforeUpdatedAt": self.end_date,
+            })
+        has_more = True
+        data = []
+        while has_more:
+            page_data = self._get_endpoint_data(
+                endpoint="v2/bookings",
+                params=params,
+                data_keypath="data",
+                headers={"cal-api-version": "2024-08-13"}
+            )
+            data += page_data
+            has_more = False if len(page_data) < params["take"] else True
+            params["skip"] += 250
 
         return data

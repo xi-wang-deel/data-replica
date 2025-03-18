@@ -646,6 +646,7 @@ def create_table(
     drop_first: bool = False,
     role: str = None,
     warehouse: str = None,
+    special_cols: list = None,
 ):
     """
     Creates a table db.schema.table_name with the following steps
@@ -662,9 +663,17 @@ def create_table(
             "Provide file_type to create table from file. Supported types: CSV, JSON."
         )
     elif cols_dict:
+        cols_sql = []
+        special_cols = [col.upper() for col in special_cols] if special_cols else []
+        for col, data_type in cols_dict.items():
+            if col.upper() in special_cols:
+                cols_sql.append(f'"{col.upper()}" {data_type.upper()}')
+            else:
+                cols_sql.append(f"{col.upper()} {data_type.upper()}")
+
         qry = f"""
             CREATE TABLE IF NOT EXISTS {db}.{schema}.{table_name}
-            ({", ".join(f"{colname} {data_type}" for colname, data_type in cols_dict.items())});
+            ({", ".join(cols_sql)});
         """
     else:
         qry = create_table_from_file(db, schema, table_name, file_location, file_type)
@@ -702,7 +711,7 @@ def load_delta_table(
 
 
 def insert_delta_data(
-    db: str, table_name: str, unique_key: Any, warehouse: str = None, role: str = None
+    db: str, table_name: str, unique_key: Any, warehouse: str = None, role: str = None, special_cols: list = None
 ):
     """
     Inserts data from delta table to the main table.
@@ -715,8 +724,8 @@ def insert_delta_data(
     delta_column_names = get_table_column_names(
         database=db, schema_name="API", table_name=f"{table_name}_delta"
     )
-    delta_col_str = ", ".join(delta_column_names)
-    prefixed_delta_cols_str = ", ".join(f"delta.{col}" for col in delta_column_names)
+    delta_col_str = ", ".join(f'"{col}"' for col in delta_column_names)
+    prefixed_delta_cols_str = ", ".join(f'delta."{col}"' for col in delta_column_names)
     unique_keys = unique_key.split(", ") if isinstance(unique_key, str) else unique_key
 
     query_template = Template(
