@@ -5894,16 +5894,26 @@ view: +tickets {
     description: "Indicates if the Support-assigned and AI-assigned root causes are different."
   }
 
+  measure: count_ai_root_cause_mismatch {
+    label: "Agent Vs AI Root Cause Mismatch #"
+    group_label: "Root Cause AI"
+    type: count
+    filters: [root_cause_mismatch: "Yes"]
+    description: "Number of cases where AI assigned a root cause different to Support."
+    drill_fields: [ticket_link, custom_root_cause_support, ai_root_cause]
+  }
+
   measure: percent_root_cause_mismatch {
     label: "Agent Vs AI Root Cause Mismatches %"
     group_label: "Root Cause AI"
     type: number
-    sql: (COUNT(CASE WHEN ${root_cause_mismatch} = 'Yes' THEN 1 END) * 100.0)
+    sql: (COUNT(CASE WHEN ${root_cause_mismatch} = 'Yes' THEN 1 END))
        / NULLIF(COUNT(CASE WHEN nullif(${custom_root_cause_support}, '') is not null
                             AND nullif(${ai_root_cause}, '') is not null
                       THEN 1 END), 0) ;;
     value_format: "0.0%"
     description: "Percentage of cases where AI and Support root causes are different."
+    drill_fields: [ticket_link, custom_root_cause_support, ai_root_cause]
   }
 
   dimension: ai_assigned_but_support_null {
@@ -5912,7 +5922,7 @@ view: +tickets {
     type: string
     sql: CASE
          WHEN nullif(${ai_root_cause}, '') is not null
-          AND nullif(${custom_root_cause_support}, '') is not null
+          AND nullif(${custom_root_cause_support}, '') is null
          THEN 'Yes'
          ELSE 'No'
        END ;;
@@ -5925,16 +5935,18 @@ view: +tickets {
     type: count
     filters: [ai_assigned_but_support_null: "Yes"]
     description: "Number of cases where AI assigned a root cause but Support did not."
+    drill_fields: [ticket_link, custom_root_cause_support, ai_root_cause]
   }
 
   measure: percent_ai_assigned_but_support_null {
     label: "AI Assigned but Support Null %"
     group_label: "Root Cause AI"
     type: number
-    sql: (COUNT(CASE WHEN ${ai_assigned_but_support_null} = 'Yes' THEN 1 END) * 100.0)
+    sql: (COUNT(CASE WHEN ${ai_assigned_but_support_null} = 'Yes' THEN 1 END))
       / NULLIF(COUNT(*), 0) ;;
     value_format: "0.0%"
     description: "Percentage of cases where AI assigned a root cause but Support did not."
+    drill_fields: [ticket_link, custom_root_cause_support, ai_root_cause]
   }
 
 
