@@ -174,6 +174,18 @@ view: netsuite_transaction_lines {
     description: "External id"
   }
 
+  dimension: external_id_prefix {
+    type: string
+    sql: ${TABLE}.external_id_prefix ;;
+    description: "External id prefix"
+  }
+
+  dimension: external_id_suffix {
+    type: string
+    sql: ${TABLE}.external_id_suffix ;;
+    description: "External id suffix"
+  }
+
   dimension: link_to_inv {
     type: string
     sql: ${TABLE}.link_to_inv ;;

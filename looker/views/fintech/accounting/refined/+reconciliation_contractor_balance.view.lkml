@@ -66,6 +66,13 @@ view: +reconciliation_contractor_balance {
       iff(coalesce(${is_date_within_parameters}, false), true, false) ;;
     description: "If balance date is within Min/Max parameters."
   }
+
+  dimension: is_balance_on_max_date {
+    type: yesno
+    sql: (${balance_date} is not null
+            and coalesce({% parameter max_date_parameter %} = dateadd(day, 1, ${balance_date}), true)) ;;
+    description: "If balance date is on Max date parameters."
+  }
 #}
 
 #################
