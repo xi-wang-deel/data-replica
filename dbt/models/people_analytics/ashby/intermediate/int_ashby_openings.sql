@@ -278,7 +278,8 @@ final as (
         o.opening_created_at,
         o.opening_updated_at,
         o.opened_at,
-        o.closed_at
+        o.closed_at,
+        o.is_archived
 
     from base as b
         left join openings as o
