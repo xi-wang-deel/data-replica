@@ -11,23 +11,33 @@
 
 with teams as ( -- Brings information about the teams a job is registered
     select
-        t.team_id,
-        t.team_name,
-        pt.team_name as parent_team_name,
-        t.is_archived
+        team_id,
+        team_name,
+        team_depth,
+        level_1_team,
+        level_2_team,
+        level_3_team,
+        level_4_team,
+        level_5_team,
+        level_6_team,
+        team_route
 
     from
-        {{ ref('stg_ashby_deel__teams') }} as t
-        left join {{ ref('stg_ashby_deel__teams') }} as pt
-            on t.parent_team_id = pt.team_id
+        {{ ref('int_ashby_teams') }}
 
 ),
 
-locations as ( -- This CTE brings information about locations related to Deel
+geo_location as (
     select
-        org_location_id,
-        org_location_name as job_location
-    from {{ ref('stg_ashby_deel__org_locations') }}
+        l1.org_location_id,
+        l1.parent_location_hierarchy_id,
+        l1.org_location_name,
+        l1.path,
+        l2.org_location_name as parent_location_name
+    from {{ ref('stg_ashby_deel__org_locations') }} as l1
+        left join {{ ref('stg_ashby_deel__org_locations') }} as l2
+            on l1.parent_location_hierarchy_id = l2.org_location_id
+
 ),
 
 authors as (
@@ -58,7 +68,6 @@ applications as ( -- Each application has a job linked to it. People apply for j
 final as (
     select
         -- IDs
-        -- {{ dbt_utils.generate_surrogate_key(['j.job_id', 'au.user_id', 'au.deeler_hiring_role']) }} as unique_key,
         {{ dbt_utils.generate_surrogate_key(['j.job_id']) }} as unique_key,
         j.job_id,
         -- au.user_id as job_user_id,
@@ -67,16 +76,21 @@ final as (
         -- Strings
         j.job_title,
         t.team_name,
-        t.parent_team_name,
+        t.team_depth,
+        t.level_1_team,
+        t.level_2_team,
+        t.level_3_team,
+        t.level_4_team,
+        t.level_5_team,
+        t.level_6_team,
+        t.team_route,
         aut.author_name,
         aut.author_global_role,
-        -- au.deeler_hiring_role,
-        -- au.full_name as deeler_name,
-        -- au.email as deeler_email,
         j.job_status,
         j.employment_type,
-        l.job_location,
         cjr.close_reason_text,
+        gl.org_location_name,
+        gl.parent_location_name,
 
         -- Numerics
         a.total_number_of_candidates,
@@ -113,10 +127,8 @@ final as (
             on j.team_id = t.team_id
         left join authors as aut
             on j.author_id = aut.app_user_id
-        -- left join ashby_users as au
-        --     on j.job_id = au.job_id
-        left join locations as l
-            on j.location_id = l.org_location_id
+        left join geo_location as gl
+            on j.location_id = gl.org_location_id
         left join close_job_reasons as cjr
             on j.close_job_reason_id = cjr.close_job_reason_id
         left join applications as a

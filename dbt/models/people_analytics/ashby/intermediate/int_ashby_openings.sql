@@ -290,3 +290,4 @@ final as (
 )
 
 select * from final
+where identifier != 'TEST-633' -- removes test opening 

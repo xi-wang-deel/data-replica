@@ -36,12 +36,12 @@ expanded_table as ( -- CTE to expand the custom fields json and join it with the
         case
             when
                 cf.field_type = 'Currency'
-                then json_fields[cf.custom_field_id]:value::string || ' ' || json_fields[cf.custom_field_id]:currencyCode::string
-            when cf.field_type in ('String', 'ValueSelect', 'Date', 'LongText') then json_fields[cf.custom_field_id]::string
-            when cf.field_type = 'Boolean' then json_fields[cf.custom_field_id]::boolean::string
-            when cf.field_type = 'Number' then json_fields[cf.custom_field_id]::number::string
-            when cf.field_type = 'MultiValueSelect' then json_fields[cf.custom_field_id]::string
-            else json_fields[cf.custom_field_id]::string
+                then json_fields[cf.custom_field_id]:value::string || ' ' || json_fields[cf.custom_field_id]:currencyCode::string --noqa
+            when cf.field_type in ('String', 'ValueSelect', 'Date', 'LongText') then json_fields[cf.custom_field_id]::string --noqa
+            when cf.field_type = 'Boolean' then json_fields[cf.custom_field_id]::boolean::string --noqa
+            when cf.field_type = 'Number' then json_fields[cf.custom_field_id]::number::string --noqa
+            when cf.field_type = 'MultiValueSelect' then json_fields[cf.custom_field_id]::string --noqa
+            else json_fields[cf.custom_field_id]::string --noqa
         end as field_value
     from {{ ref('stg_ashby_deel__openings_history') }} as oh
         left join {{ ref('stg_ashby_deel__openings_version') }} as ov
@@ -49,7 +49,7 @@ expanded_table as ( -- CTE to expand the custom fields json and join it with the
         cross join cleaned_custom_fields as cf,
         lateral (select parse_json(ov.custom_fields) as json_fields)
 
-    where json_fields[cf.custom_field_id] is not null
+    where json_fields[cf.custom_field_id] is not null --noqa
 ),
 
 base as ( -- Linking each custom field to it's own column
@@ -98,6 +98,22 @@ openings as ( -- Brings information about the openings, the jobs a worker can ap
             on o.close_reason_id = cjr.close_job_reason_id
 ),
 
+openings_applications as (
+    select
+        oa.opening_id,
+        oa.application_id,
+        j.org_location_name,
+        ar.reason_type,
+        ar.archive_reason_text
+    from {{ ref('stg_ashby_deel__opening_applications') }} as oa
+        left join {{ ref('stg_ashby_deel__applications') }} as a
+            on oa.application_id = a.application_id
+        left join {{ ref('stg_ashby_deel__archive_reasons') }} as ar
+            on a.archive_reason_id = ar.archive_reason_id
+        left join {{ ref('int_ashby_jobs') }} as j
+            on a.job_id = j.job_id
+),
+
 ashby_users as ( -- Information about the Ashby Users (Deelers)
     select
         app_user_id,
@@ -119,7 +135,12 @@ select
     o.opening_state as opening_last_state,
     oh.opening_state,
     o.close_reason_text,
+    oa.reason_type,
+    oa.archive_reason_text,
+    oa.org_location_name,
 
+    o.is_archived,
+    o.archived_at,
     row_number() over (partition by oh.opening_id order by oh.opening_history_created_at asc, oh.opening_history_updated_at asc) as sequence_number,
 
     o.opening_created_at,
@@ -128,7 +149,10 @@ select
     o.closed_at,
     oh.opening_history_created_at,
     oh.opening_history_updated_at,
-    oh.state_changed_at
+    oh.state_changed_at as entered_state_at,
+    lead(oh.state_changed_at)
+        over (partition by oh.opening_id order by oh.opening_history_created_at asc, oh.opening_history_updated_at asc)
+        as exited_state_at
 
 from base as oh
     left join openings as o
@@ -137,3 +161,5 @@ from base as oh
         on o.author_id = au.app_user_id
     left join ashby_users as au_state
         on oh.state_changed_by_user_id = au_state.app_user_id
+    left join openings_applications as oa
+        on o.opening_id = oa.opening_id

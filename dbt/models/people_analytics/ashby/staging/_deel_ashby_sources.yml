@@ -38,3 +38,4 @@ sources:
       - name: process_user_roles
       - name: job_user_roles
       - name: opening_version_jobs
+      - name: interview_schedule

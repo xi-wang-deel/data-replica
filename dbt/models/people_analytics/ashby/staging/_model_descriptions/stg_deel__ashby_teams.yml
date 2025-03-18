@@ -1,0 +1,19 @@
+version: 2
+
+seeds:
+  - name: stg_deel__ashby_teams
+
+    description: |
+      This table contains the relationship between the Ashby Teams and the HC planning group
+    columns:
+      - name: ashby_team
+        description: |
+          {{ doc('stg_ashby_deel__teams__team_name') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hc_planning_group
+        description: |
+          {{ doc('stg_deel__ashby_teams__hc_planning_group') }}
+     

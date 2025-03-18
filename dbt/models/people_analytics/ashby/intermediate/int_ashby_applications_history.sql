@@ -48,7 +48,7 @@ candidates as ( -- Brings general information about the candidates
 scores as ( -- This CTE brings information about the overall candidate recommendation for a given application. The notes go from 1 - Strong no, to 4 - Strong yes
     select
         application_history_id,
-        avg(overall_recommendation) as avg_recommendation -- more than 1 user can submit a recommendation, so we will take the average of them
+        round(avg(overall_recommendation), 2) as avg_recommendation -- more than 1 user can submit a recommendation, so we will take the average of them
 
     from {{ ref('stg_ashby_deel__scorecards_submission') }}
     group by all
@@ -60,8 +60,15 @@ jobs as ( -- Each application is tied to a job. This CTE brings the info for eac
         author_id,
         author_name as job_author_name,
         author_global_role as job_author_global_role,
-        team_name as job_team_name,
-        parent_team_name as job_parent_team_name,
+        team_name,
+        team_depth,
+        level_1_team,
+        level_2_team,
+        level_3_team,
+        level_4_team,
+        level_5_team,
+        level_6_team,
+        team_route,
         job_title,
         job_status,
         employment_type,
@@ -104,6 +111,31 @@ sources as ( -- Brings the sources of the candidates
 
 ),
 
+openings as ( -- Brings information about the openings, the jobs a worker can apply to
+    select
+        o.opening_id,
+        ov.identifier,
+        o.opening_state
+
+    from {{ ref('stg_ashby_deel__openings') }} as o
+        left join {{ ref('stg_ashby_deel__openings_version') }} as ov
+            on o.opening_id = ov.opening_id
+    where ov.is_latest_version
+
+),
+
+openings_ids as (
+    select distinct
+        oa.application_id,
+        oa.opening_id,
+        o.identifier,
+        o.opening_state
+    from
+        {{ ref('stg_ashby_deel__opening_applications') }} as oa
+        left join openings as o
+            on oa.opening_id = o.opening_id
+    qualify row_number() over (partition by oa.application_id order by oa.opening_applications_type asc) = 1 -- if an application has both types hire and lock, just select the hire one
+),
 
 final as (
     select
@@ -112,8 +144,10 @@ final as (
 
         -- IDs
         ah.application_id,
+        oi.opening_id,
         a.candidate_id,
         j_new.job_id,
+        oi.identifier,
 
         -- Strings
         c.candidate_name,
@@ -126,7 +160,15 @@ final as (
         s.source_type_title,
         j_new.job_title,
         j_previous.job_title as previous_job_title,
-        j_new.job_team_name,
+        j_new.team_name,
+        j_new.team_depth,
+        j_new.level_1_team,
+        j_new.level_2_team,
+        j_new.level_3_team,
+        j_new.level_4_team,
+        j_new.level_5_team,
+        j_new.level_6_team,
+        j_new.team_route,
         j_new.employment_type,
         a.application_status,
         a.process_status,
@@ -137,6 +179,7 @@ final as (
         i_previous.interview_stage_type as previous_interview_stage_type,
         ar.reason_type as archive_reason_type,
         ar.archive_reason_text,
+        oi.opening_state,
 
         -- Numerics
         ah.sequence_number,
@@ -181,6 +224,8 @@ final as (
             on a.source_id = s.source_id
         left join scores as sc
             on ah.application_history_id = sc.application_history_id
+        left join openings_ids as oi
+            on ah.application_id = oi.application_id
 )
 
 select * from final

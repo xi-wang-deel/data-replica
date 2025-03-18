@@ -1,0 +1,109 @@
+version: 2
+
+models:
+  - name: stg_ashby_deel__interviews_schedule
+    config:
+      group: people
+    description: |
+      This staging file is for preparing the ashby_data_share.shares.interview_schedule source for downstream data modeling.
+    columns:
+      - name: application_id
+        description: |
+          {{ doc("stg_ashby_deel__interviews_schedule__application_id") }}
+      
+      - name: process_instance_id
+        description: |
+          {{ doc("stg_ashby_deel__interviews_schedule__process_instance_id") }}
+      
+      - name: schedule_master_template_id
+        description: |
+          {{ doc("stg_ashby_deel__interviews_schedule__schedule_master_template_id") }}
+      
+      - name: imported_id
+        description: |
+          {{ doc("stg_ashby_deel__interviews_schedule__imported_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_ashby_deel__interviews_schedule__organization_id") }}
+      
+      - name: interview_schedule_id
+        description: |
+          {{ doc("stg_ashby_deel__interviews_schedule__interview_schedule_id") }}
+      
+      - name: candidate_timezone
+        description: |
+          {{ doc("stg_ashby_deel__interviews_schedule__candidate_timezone") }}
+      
+      - name: interview_stage_id
+        description: |
+          {{ doc("stg_ashby_deel__interviews_schedule__interview_stage_id") }}
+      
+      - name: availability_provided
+        description: |
+          {{ doc("stg_ashby_deel__interviews_schedule__availability_provided") }}
+      
+      - name: process_status
+        description: |
+          {{ doc("stg_ashby_deel__interviews_schedule__process_status") }}
+      
+      - name: external_rsvp_status
+        description: |
+          {{ doc("stg_ashby_deel__interviews_schedule__external_rsvp_status") }}
+      
+      - name: primary_timezone
+        description: |
+          {{ doc("stg_ashby_deel__interviews_schedule__primary_timezone") }}
+      
+      - name: needs_reschedule
+        description: |
+          {{ doc("stg_ashby_deel__interviews_schedule__needs_reschedule") }}
+      
+      - name: availability_requested
+        description: |
+          {{ doc("stg_ashby_deel__interviews_schedule__availability_requested") }}
+      
+      - name: interview_schedule_is_completed
+        description: |
+          {{ doc("stg_ashby_deel__interviews_schedule__interview_schedule_is_completed") }}
+      
+      - name: interview_scheduled
+        description: |
+          {{ doc("stg_ashby_deel__interviews_schedule__interview_scheduled") }}
+      
+      - name: has_declined_internal_rsvps
+        description: |
+          {{ doc("stg_ashby_deel__interviews_schedule__has_declined_internal_rsvps") }}
+      
+      - name: is_ad_hoc_schedule
+        description: |
+          {{ doc("stg_ashby_deel__interviews_schedule__is_ad_hoc_schedule") }}
+      
+      - name: has_pending_internal_rsvps
+        description: |
+          {{ doc("stg_ashby_deel__interviews_schedule__has_pending_internal_rsvps") }}
+      
+      - name: interview_schedule_created_at
+        description: |
+          {{ doc("stg_ashby_deel__interviews_schedule__interview_schedule_created_at") }}
+      
+      - name: interview_schedule_updated_at
+        description: |
+          {{ doc("stg_ashby_deel__interviews_schedule__interview_schedule_updated_at") }}
+      
+      - name: process_status_due_at
+        description: |
+          {{ doc("stg_ashby_deel__interviews_schedule__process_status_due_at") }}
+      
+      - name: external_invites
+        description: |
+          {{ doc("stg_ashby_deel__interviews_schedule__external_invites") }}
+      
+      - name: current_auto_schedule_request
+        description: |
+          {{ doc("stg_ashby_deel__interviews_schedule__current_auto_schedule_request") }}
+      
+      - name: schedule_template
+        description: |
+          {{ doc("stg_ashby_deel__interviews_schedule__schedule_template") }}
+      

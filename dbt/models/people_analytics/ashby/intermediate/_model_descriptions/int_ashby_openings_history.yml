@@ -6,7 +6,7 @@ models:
       group: people
     description: |
       Intermediate model of the Openings, enriched with internal roles in the hiring information.
-      Each row is a opening id, i.e., a stage of an opening
+      Each row is a opening history id, i.e., a stage of an opening
     
     columns:
       - name: opening_history_id
