@@ -852,7 +852,7 @@ class SnowflakeLoader:
                 "Wrong table_name format. Use a fully qualified table name: <db>.<schema>.<table>"
             )
         self.filepath = filepath
-        self.full_table_name = full_table_name
+        self.full_table_name = f"{full_table_name}_delta" if is_delta_load else full_table_name
         self.file_format = file_format
         self.stage = stage
         self.is_delta_load = is_delta_load

@@ -6,6 +6,7 @@ import time
 import aiohttp
 from urllib.parse import urljoin
 import aiohttp.client_exceptions
+from airflow.models import Variable
 from deel_custom_packages.utils.aws_utils import Secrets
 from deel_custom_packages.utils.airflow_utils import log
 from typing import List, Dict, Any
@@ -57,6 +58,8 @@ class CalComAPI:
         endpoint: str = "bookings",
         tasks: int = 10,
         local_file_path: str = "/tmp",
+        start_page: int = None,
+        end_page: int = None,
     ) -> None:
         """
         Initializes the CalComAPI with the specified parameters.
@@ -71,6 +74,8 @@ class CalComAPI:
         self.endpoint = endpoint
         self.tasks = tasks
         self.local_file_path = local_file_path
+        self.start_page = start_page
+        self.end_page = end_page
 
     @staticmethod
     def resolve_nested_key(data: Dict[str, Any], key_path: str, delimiter: str = ".") -> Any:
@@ -156,7 +161,12 @@ class CalComAPI:
             List[Dict[str, Any]]: A list containing all booking records fetched.
         """
         async with aiohttp.ClientSession() as session:
-            page = 1
+            if self.start_page:
+                page = int(self.start_page)
+            elif Variable.get("cal_bookings_v1_last_page"):
+                page = int(Variable.get("cal_bookings_v1_last_page"))
+            else:
+                page = 1
             all_data = []
             loop = True
             params = {"take": 250, "expand": "team"}
@@ -174,8 +184,11 @@ class CalComAPI:
                 # Process the responses and check for termination condition
                 batch_data = []
                 for data in responses:
-                    if len(data) < params["take"]:
+                    is_end_page = page >= int(self.end_page) if self.end_page else False
+                    if len(data) < params["take"] or is_end_page:
                         loop = False
+                        log.info(f"End page reached: {page}")
+                        Variable.set("cal_bookings_v1_last_page", page)
                     if data:  # exclude empty pages if any.
                         batch_data.extend(data)
                 all_data.extend(batch_data)
