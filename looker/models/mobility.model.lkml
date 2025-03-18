@@ -277,15 +277,6 @@ explore:  deel_mobility_visa_applicants {
     sql_on: ${cases.case_id} = ${processes.case_id};;
   }
 
-  join: current_process {
-    from: fact_mobility_processes
-    view_label: "MBP Case Current Process"
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${cases.current_process_id} = ${current_process.process_id};;
-    fields: [current_process.process_type_name, current_process.process_status_name, current_process.gm_agent, current_process.last_status_change_at_date]
-  }
-
   join: process_petitions {
     from: fact_mobility_process_petitions
     view_label: "MBP Process Petitions"

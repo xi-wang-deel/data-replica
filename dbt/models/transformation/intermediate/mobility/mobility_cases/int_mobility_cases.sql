@@ -140,16 +140,15 @@ case_tags as (
 ),
 
 vendor_tags as (
-    select distinct
+    select
         ct.case_id,
-        ta.name as vendor_name
+        listagg(ta.name, ', ') as vendor_name
     from
         {{ ref('stg_deel_mobility__case_tags') }} as ct
         left join {{ ref('stg_deel_mobility__tags') }} as ta
             on ct.tag_id = ta.tag_id
     where contains(ta.name, 'vendor')
-    -- hotfix added on 06/03/25 as there is a case id with two different vendor names, 18a46be4-af38-4b8e-9850-cac6ffe738c4
-    qualify row_number() over (partition by ct.case_id order by ta.created_at desc) = 1
+    group by 1
 ),
 
 sla_times as (
@@ -166,6 +165,19 @@ sla_times as (
         1, 2, 3
 ),
 
+last_public_note as (
+-- we get the last note added for the client to see, this will tell us the last time they were updated
+    select
+        pr.case_id,
+        nt.created_at
+    from
+        {{ ref('stg_deel_mobility__notes') }} as nt
+        left join {{ ref('stg_deel_mobility__processes') }} as pr
+            on nt.process_id = pr.process_id
+    where nt.note_type = 'EXTERNAL'
+    qualify row_number() over (partition by pr.case_id order by nt.created_at desc) = 1
+),
+
 final as (
     select
         -- ids
@@ -179,19 +191,21 @@ final as (
         cases.created_by_id,
         cases.paralegal_agent_id,
         cases.group_id,
-        process.gm_agent_id as current_process_assignee_id,
         pr.profile_id as applicant_profile_id,
         hris.hris_profile_id as applicant_hris_profile_id,
         coalesce(pr.email, hris.email) as applicant_email,
-
-        -- new name for object visa/wav/via -> document
+        cases.old_process_id,
         cases.document_type_id,
         cases.draft_contract_oid,
-        cases.old_process_id,
+
+        -- current process data
         cases.current_process_id,
+        process.gm_agent_id as current_process_assignee_id,
+        process.process_type_name as current_process_type_name,
+        process.gm_agent as current_process_assignee,
+        process.last_status_change_at as current_process_last_status_change_at,
 
         -- other case data
-        p_types.process_type_name as current_process_type_name,
         cases.status,
         cases.case_type_name,
         ap_types.case_type_id is not null as is_application_case,
@@ -208,14 +222,13 @@ final as (
         cases.shown_to_applicant_after_closure,
         cases.applicant_type,
         cases.salesforce_url,
-        gm_prof.signature as current_process_assignee,
         completed.case_id is not null as is_completed,
         fpi.converted_at is not null as is_converted,
         cases.applicant_id is not null as has_worker_signup,
         case
             when
                 cases.case_type_name in ('PRE_HIRE_SPONSORSHIP_VISA_APPLICATION', 'PRE_HIRE_EOR_VISA_APPLICATION')
-                and p_types.process_type_name = 'PRE_HIRE_ASSESSMENT'
+                and process.process_type_name = 'PRE_HIRE_ASSESSMENT'
                 then false
             when cases.is_for_client then false
             else true
@@ -263,6 +276,8 @@ final as (
 
         -- dates & times data
         shipped.shipped_at,
+        greatest_ignore_nulls(lpn.created_at, cases.updated_at, process.last_status_change_at, process.updated_at) as last_client_updated_at,
+        lpn.created_at as last_external_note_created_at,
         cases.created_at,
         cases.updated_at,
         cases.closed_at,
@@ -270,7 +285,8 @@ final as (
         cases.deleted_at,
         completed.closed_at as completed_at,
         fpi.converted_at,
-        datediff('days', cases.created_at, cases.closed_at) as days_to_close
+        datediff('days', cases.created_at, cases.closed_at) as days_to_close,
+        datediff('days', last_client_updated_at, current_date()) as days_since_last_client_update
 
     from
         cases
@@ -282,12 +298,8 @@ final as (
             on cases.new_case_id = new_case_types.case_id
         left join last_document
             on cases.case_id = last_document.case_id
-        left join {{ ref('stg_deel_mobility__processes') }} as process
+        left join {{ ref('int_mobility_processes') }} as process
             on cases.current_process_id = process.process_id
-        left join {{ ref('stg_deel_mobility__process_types') }} as p_types
-            on process.process_type_id = p_types.process_type_id
-        left join {{ ref('stg_deel_public__profile') }} as gm_prof
-            on process.gm_agent_id = gm_prof.profile_uuid
         left join {{ ref('stg_deel_public__profile') }} as pr
             on cases.applicant_id = pr.profile_uuid
         left join {{ ref('stg_deel_public__hris_profiles') }} as hris
@@ -315,6 +327,8 @@ final as (
                 cases.country = slas.country
                 and
                 coalesce(cases.document_type_id, 'none') = slas.document_type_id
+        left join last_public_note as lpn
+            on cases.case_id = lpn.case_id
 )
 
 select *

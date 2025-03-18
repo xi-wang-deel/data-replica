@@ -764,7 +764,7 @@ explore: eor_contracts {
   join: salesforce_accounts {
     from: salesforce_accounts
     type: left_outer
-    fields: []
+    fields: [account_mobility_solutions_consultant_id]
     relationship: one_to_one
     sql_on: ${salesforce_accounts.organization_id} = ${eor_contracts_base.organization_id} ;;
   }

@@ -166,6 +166,27 @@ view: fact_mobility_cases {
     description: "Name of gm agent handling the current process"
   }
 
+  dimension: current_process_type_name {
+    type: string
+    sql: ${TABLE}.current_process_type_name;;
+    description: "Name of the type of the current process"
+  }
+
+  dimension_group: current_process_last_status_change_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.current_process_last_status_change_at ;;
+    description: "Timestamp for current process last status change"
+  }
+
   dimension: is_onboarding {
     type: yesno
     sql: ${TABLE}.is_onboarding ;;
@@ -376,6 +397,36 @@ view: fact_mobility_cases {
     description: "Date the case is expected to be completed at"
   }
 
+  dimension_group: last_client_updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_client_updated_at ;;
+    description: "The last time the client received an update from the team"
+  }
+
+  dimension_group: last_external_note_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_external_note_created_at ;;
+    description: "The last time the client received an update from the team by means of an external note"
+  }
+
   dimension_group: created_at {
     type: time
     timeframes: [
@@ -485,6 +536,12 @@ view: fact_mobility_cases {
     type: number
     sql: ${TABLE}.days_to_close ;;
     description: "how many days it took for our agents to close the case"
+  }
+
+  dimension: days_since_last_client_update {
+    type: number
+    sql: ${TABLE}.days_since_last_client_update ;;
+    description: "how many days have passed since the client was last informed of a case change"
   }
 
   dimension: median_hours_to_sla {

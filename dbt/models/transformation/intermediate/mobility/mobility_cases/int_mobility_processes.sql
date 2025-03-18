@@ -40,6 +40,16 @@ first_strategy_status as (
     group by 1
 ),
 
+last_public_note as (
+-- we get the last note added for the client to see, this will tell us the last time they were updated
+    select
+        process_id,
+        created_at
+    from {{ ref('stg_deel_mobility__notes') }}
+    where note_type = 'EXTERNAL'
+    qualify row_number() over (partition by process_id order by created_at desc) = 1
+),
+
 final as (
     select
         -- ids
@@ -85,6 +95,7 @@ final as (
         process.deleted_at,
         process.created_at,
         process.updated_at,
+        lpn.created_at as last_external_note_created_at,
         case when is_closed then process.updated_at end as closed_at,
         status_duration.minutes_in_progress
 
@@ -105,6 +116,8 @@ final as (
             on process.csm_agent_id = csm_prof.profile_uuid
         left join first_strategy_status as fss
             on process.process_id = fss.process_id
+        left join last_public_note as lpn
+            on process.process_id = lpn.process_id
 )
 
 select * from final

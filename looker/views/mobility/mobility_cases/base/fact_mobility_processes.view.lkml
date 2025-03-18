@@ -166,6 +166,21 @@ view: fact_mobility_processes {
     description: "Timestamp for the first time the process entered a case strategy status"
   }
 
+  dimension_group: last_external_note_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_external_note_created_at ;;
+    description: "The last time the client received an update from the team by means of an external note"
+  }
+
   dimension: last_status_changed_by_id {
     type: string
     sql: ${TABLE}.last_status_changed_by_id ;;
