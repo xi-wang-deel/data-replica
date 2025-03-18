@@ -879,6 +879,18 @@ view: dim_deel_employees_hris_cleaned {
     description: ""
   }
 
+  dimension: ssn {
+    type: string
+    sql: ${TABLE}.ssn ;;
+    description: "The Social Security Number of the person linked to the hris profile"
+  }
+
+  dimension: zip_code {
+    type: string
+    sql: ${TABLE}.zip_code ;;
+    description: "The zip part of the worker's address."
+  }
+
 #}
 
 }

@@ -36,6 +36,7 @@ with workers_info as ( --DONE
         wi.street,
         wi.state_province,
         wi.city,
+        wi.zip_code,
         wi.residence_country_code,
         wi.contract_country_code,
         wi.start_date as worker_start_date,
@@ -91,6 +92,13 @@ contracts_info as (
     from
         {{ ref('dim_worker_contracts_source') }}
     where organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
+),
+
+ssn_info as (
+    select
+        c.contract_oid,
+        c.data['additionalInfo']['socialSecurity']::text as ssn
+    from {{ ref('stg_deel_public__contract') }} as c
 ),
 
 termination_reasons_mapping as (
@@ -490,7 +498,7 @@ final as (
         cf.language,
         cf.is_accredited_investor,
         t.* exclude contract_id,
-
+        si.ssn,
         (wi.contract_start_date > current_date) as is_future_contract,
         case when ci.contract_type_main != 'ic' then cr.worker_flc_multiplier else 1 end as flc_multiplier,
         case
@@ -527,6 +535,8 @@ final as (
             on wi.contract_country_code = cr.country_code
         left join recruiting_department_mapping as rdm
             on wi.deel_people_id = rdm.hris_profile_oid
+        left join ssn_info as si
+            on wi.contract_id = si.contract_oid
     where
         wi.contract_status not in ('cancelled', 'rejected')
         and coalesce(t.termination_end_date > wi.contract_start_date, true)

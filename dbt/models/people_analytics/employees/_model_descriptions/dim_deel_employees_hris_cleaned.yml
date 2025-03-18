@@ -532,3 +532,15 @@ models:
       - name: hc_planning_group
         description: |
           {{ doc("stg_deel__hc_planning_counts__hc_planning_group") }}
+
+      - name: generation_bucket
+        description: |
+          {{ doc("dim_deel_employees_hris_cleaned__generation_bucket") }}
+
+      - name: ssn
+        description: |
+          {{ doc('dim_deel_employees_hris__ssn') }}
+
+      - name: zip_code
+        description: |
+          {{ doc("ddd_int_workers__zip") }}
