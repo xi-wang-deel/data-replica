@@ -6,7 +6,7 @@
 ) }}
 
 with arr_comp as (
-    select * from {{ ref('int_sales_crediting_arr') }}
+    select * from {{ ref('int_sales_my_sales_arrs') }}
 ),
 
 products as (
@@ -56,7 +56,7 @@ distinct_pro_working as (
 final as ( -- the order here has been requested by the stakeholder
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['ac.uid', 'dp.partner_relationship_id']) }} as uid,
+        {{ dbt_utils.generate_surrogate_key(['ac.credit_id', 'dp.partner_relationship_id']) }} as uid,
         ac.account_id,
         ac.company_name,
         ac.crediting_month,
@@ -66,7 +66,7 @@ final as ( -- the order here has been requested by the stakeholder
         coalesce(ac.crediting_window_end, a.crediting_window_end_date) as crediting_window_end_,
         datediff(day, crediting_window_start_, crediting_window_end_) as credit_window_length,
         dateadd(day, credit_window_length, crediting_window_end_) as expansion_crediting_window_end,
-        ac.crediting_status,
+        ac.credit_status,
         ac.revenue_stream_id,
         case
             when fcp.first_credit_date is not null then 'cross_sell'
@@ -89,17 +89,19 @@ final as ( -- the order here has been requested by the stakeholder
             when ac.is_credited and dp.partner_type = 'Reseller' then true
             when ac.is_credited and ac.crediting_date <= crediting_window_end_ then true
             when
-                (ac.is_credited
-                and ac.crediting_date > crediting_window_end_
-                and  fcp.first_credit_date is not null
-                and dp.partner_type != 'Partner - Opportunity Support' 
-                and ac.crediting_date <= expansion_crediting_window_end)
+                (
+                    ac.is_credited
+                    and ac.crediting_date > crediting_window_end_
+                    and fcp.first_credit_date is not null
+                    and dp.partner_type != 'Partner - Opportunity Support'
+                    and ac.crediting_date <= expansion_crediting_window_end
+                )
                 then true
             else false
         end as is_partner_credit_due,
-        ac.crediting_arr,
-        ac.crediting_mrr,
-        iff(is_partner_credit_due, ac.crediting_arr * dp.partner_manager_attribution_value, 0) as partner_crediting_arr
+        ac.credited_arr,
+        ac.credited_mrr,
+        iff(is_partner_credit_due, ac.credited_arr * dp.partner_manager_attribution_value, 0) as partner_crediting_arr
 
     from arr_comp as ac
 
