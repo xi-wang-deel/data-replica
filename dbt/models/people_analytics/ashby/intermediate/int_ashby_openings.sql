@@ -205,6 +205,8 @@ team_mapped as ( -- Maps the teams in Ashby to our HC Planning Group
     select
         team_id,
         team_name,
+        team_route,
+        team_top_level,
         hc_planning_group
     from {{ ref('int_ashby_teams') }}
 ),
@@ -225,6 +227,8 @@ final as (
         o.opening_state,
         o.close_reason_text,
         o.team_name,
+        tm.team_route,
+        tm.team_top_level,
         tm.hc_planning_group,
         b.prm_pim_family,
         b.change_history,

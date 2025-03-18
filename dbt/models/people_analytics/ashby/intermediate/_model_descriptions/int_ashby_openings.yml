@@ -15,7 +15,6 @@ models:
         data_tests:
           - unique
           - not_null
-          
 
       - name: author_id
         description: |
@@ -52,3 +51,12 @@ models:
       - name: closed_at
         description: |
           {{ doc('stg_ashby_deel__openings__closed_at') }}
+
+     
+      - name: team_top_level
+        description: |
+          {{ doc('int_ashby_teams__team_top_level') }}
+     
+      - name: team_route
+        description: |
+          {{ doc('int_ashby_teams__team_route') }}

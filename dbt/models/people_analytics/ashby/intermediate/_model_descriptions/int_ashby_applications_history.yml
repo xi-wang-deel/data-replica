@@ -166,3 +166,11 @@ models:
       - name: application_created_at
         description: |
           {{ doc('stg_ashby_deel__applications__application_created_at') }}
+
+      - name: team_top_level
+        description: |
+          {{ doc('int_ashby_teams__team_top_level') }}
+     
+      - name: team_route
+        description: |
+          {{ doc('int_ashby_teams__team_route') }}

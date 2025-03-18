@@ -60,6 +60,7 @@ expanded_teams as (
 deel_ashby_team_mapping as (
     select
         t.*,
+        trim(split_part(t.team_route, '/', 1)) as team_top_level,
         coalesce(a.hc_planning_group, t.team_name) as hc_planning_group
 
     from expanded_teams as t

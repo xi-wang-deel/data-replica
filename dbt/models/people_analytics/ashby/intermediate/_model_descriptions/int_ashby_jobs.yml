@@ -136,3 +136,11 @@ models:
       - name: deeler_name
         description: |
           {{ doc('int_ashby_jobs__deeler_name') }}
+
+      - name: team_top_level
+        description: |
+          {{ doc('int_ashby_teams__team_top_level') }}
+     
+      - name: team_route
+        description: |
+          {{ doc('int_ashby_teams__team_route') }}

@@ -20,7 +20,8 @@ with teams as ( -- Brings information about the teams a job is registered
         level_4_team,
         level_5_team,
         level_6_team,
-        team_route
+        team_route,
+        team_top_level
 
     from
         {{ ref('int_ashby_teams') }}
@@ -84,6 +85,7 @@ final as (
         t.level_5_team,
         t.level_6_team,
         t.team_route,
+        t.team_top_level,
         aut.author_name,
         aut.author_global_role,
         j.job_status,
