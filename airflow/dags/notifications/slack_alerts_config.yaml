@@ -577,7 +577,7 @@
   owner: ops
   type: query_output_to_message
   schedule_interval: '0 * * * *'
-  channel: C0883SSVCNR
+  channel: C087YT9SSEN
   message: None
   model: alert_zendesk_customer_follow_up_message_payroll
   dbt_command: "dbt --use-experimental-parser build -s +base_zendesk_ops_slack_alerts_log.sql"

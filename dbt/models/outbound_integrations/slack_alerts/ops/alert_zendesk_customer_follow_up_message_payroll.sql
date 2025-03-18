@@ -194,8 +194,7 @@ select
     || '>*.\n'
     || '>*Message sent at:* _' || message_sent_at || ' UTC_\n'
     || '>*Message Preview:*\n> _' || shorted_formatted_nessage || '_\n'
-    || 'Please respond ASAP. CC ' || assignee_manager_slack_user || '.\n'
-    || 'Payroll Group (to be removed when merged)' as slack_message,
+    || 'Please respond ASAP. CC ' || assignee_manager_slack_user || '.' as slack_message,
     ticket_id,
     'payroll_customer_follow_up' as ops_alert_type,
     'zendesk' as ops_platform

@@ -156,7 +156,9 @@ aggregated_data as (
                 lct.ticket_linked_organization_id
             ) = organization.organization_id
         left join {{ ref('dim_profile') }} as enduser_profile
-            on requester.email = enduser_profile.email
+            on
+                requester.email = enduser_profile.email
+                and enduser_profile.profile_type = 'client'
         inner join ticket_counts as tc
             on lct.requester_id = tc.requester_id
     where

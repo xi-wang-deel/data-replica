@@ -16,7 +16,7 @@ sent_results as (
     select zendesk_ticket_id
     from {{ ref('base_zendesk_ops_slack_alerts_log') }}
     where
-        ops_alert_type = 'payroll_customer_follow_up'
+        ops_alert_type = 'customer_follow_up'
         and created_at > dateadd('day', -1, current_timestamp())
 ),
 
@@ -194,8 +194,7 @@ select
     || '>*.\n'
     || '>*Message sent at:* _' || message_sent_at || ' UTC_\n'
     || '>*Message Preview:*\n> _' || shorted_formatted_nessage || '_\n'
-    || 'Please respond ASAP. CC ' || assignee_manager_slack_user || '.\n'
-    || 'Non Payroll Group (to be removed when merged)' as slack_message,
+    || 'Please respond ASAP. CC ' || assignee_manager_slack_user || '.' as slack_message,
     ticket_id,
     'customer_follow_up' as ops_alert_type,
     'zendesk' as ops_platform

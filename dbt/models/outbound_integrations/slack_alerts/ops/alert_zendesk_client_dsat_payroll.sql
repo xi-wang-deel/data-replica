@@ -26,7 +26,7 @@ sent_results as (
     select zendesk_ticket_id
     from {{ ref('base_zendesk_ops_slack_alerts_log') }}
     where
-        ops_alert_type = 'client_dsat'
+        ops_alert_type = 'client_dsat_payroll'
 ),
 
 zendesk_users as (
@@ -117,7 +117,9 @@ filtered_data as (
         inner join dim_organization as organization
             on coalesce(requester.profile_organization_id, tickets.ticket_linked_organization_id) = organization.organization_id
         inner join profile_data as enduser_profile
-            on requester.email = enduser_profile.email
+            on
+                requester.email = enduser_profile.email
+                and enduser_profile.profile_type = 'client'
         left join slack_users as slack_org_ae
             on organization.account_owner_email = slack_org_ae.profile_email
         left join slack_users as slack_csm
@@ -140,6 +142,6 @@ select
     || '>*GTM POCs:* CSM: ' || slack_csm_user_id || ', AE: ' || slack_org_ae_user_id || '\n'
     || slack_client_pod_group as slack_message,
     ticket_id,
-    'client_dsat' as ops_alert_type,
+    'client_dsat_payroll' as ops_alert_type,
     'zendesk' as ops_platform
 from filtered_data

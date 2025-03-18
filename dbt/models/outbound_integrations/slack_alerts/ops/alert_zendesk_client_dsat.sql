@@ -117,7 +117,9 @@ filtered_data as (
         inner join dim_organization as organization
             on coalesce(requester.profile_organization_id, tickets.ticket_linked_organization_id) = organization.organization_id
         inner join profile_data as enduser_profile
-            on requester.email = enduser_profile.email
+            on
+                requester.email = enduser_profile.email
+                and enduser_profile.profile_type = 'client'
         left join slack_users as slack_org_ae
             on organization.account_owner_email = slack_org_ae.profile_email
         left join slack_users as slack_csm

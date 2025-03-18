@@ -87,6 +87,8 @@ tags_comments_alerts as (
     from comments_alert as ca
         full outer join tag_alerts as ta
             on ca.ticket_id = ta.ticket_id
+
+    where min_alert_at >= dateadd(day, -1, current_timestamp())
 ),
 
 latest_ticket as (
