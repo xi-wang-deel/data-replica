@@ -1513,7 +1513,8 @@ explore: fact_invoices {
     fields: [
       cor_contracts.contract_oid,
       cor_contracts.contract_type_main,
-      cor_contracts.contract_type_group
+      cor_contracts.contract_type_group,
+      cor_contracts.state
       ]
   }
 

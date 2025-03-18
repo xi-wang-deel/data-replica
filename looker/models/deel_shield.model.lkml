@@ -8,6 +8,7 @@ include: "/looker/views/connectivity/growth/*/*fact_contract_compliance_statuses
 include: "/looker/views/contracts/shield/*/*misclassification_assessments.view.lkml"
 include: "/looker/views/contracts/shield/*/*misclassification_signals.view.lkml"
 include: "/looker/views/contracts/shield/*/*shield_approvals.view.lkml"
+include: "/looker/views/contracts/shield/base/shield_au_tax_data.view.lkml"
 include: "/looker/views/contracts/shield/base/cor_mutual_termination_agreements.view.lkml"
 
 # Specific other schemas includes, order alphabetically
@@ -43,9 +44,12 @@ explore: contract_compliance_statuses {
   }
 }
 
-
 explore: misclassification_signals {
   view_label: "» Misclassification Signals"
+}
+
+explore: shield_au_tax_data {
+  view_label: "» Shield AU Tax Data"
 }
 
 explore: shield_approvals {
