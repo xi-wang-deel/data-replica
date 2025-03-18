@@ -5,7 +5,6 @@
     schema = 'deel_revenue',
     tags = ['hourly']
 ) }}
-
 with final as (
     select
         -- IDs

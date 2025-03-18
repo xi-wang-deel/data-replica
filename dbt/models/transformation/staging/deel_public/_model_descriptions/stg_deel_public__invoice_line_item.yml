@@ -76,6 +76,10 @@ models:
         description: |
           {{ doc("stg_deel_public__invoice_line_item__unit_type") }}
 
+      - name: markup_percentage
+        description: |
+          {{ doc("stg_deel_public__invoice_line_item__markup_percentage") }}
+
       - name: created_at
         description: |
           {{ doc("stg_deel_public__invoice_line_item__created_at") }}

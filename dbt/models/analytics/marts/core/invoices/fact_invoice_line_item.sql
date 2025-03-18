@@ -28,6 +28,7 @@ with final as (
         price_per_unit,
         original_currency_total,
         amount_refunded,
+        markup_percentage,
         -- booleans
         -- dates
         -- timestamps

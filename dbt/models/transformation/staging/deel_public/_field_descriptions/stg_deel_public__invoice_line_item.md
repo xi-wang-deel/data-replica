@@ -64,6 +64,10 @@ Invoice item type
 Invoice item unit type
 {% enddocs %}
 
+{% docs stg_deel_public__invoice_line_item__markup_percentage %}
+Markup percentage of benefits premium
+{% enddocs %}
+
 {% docs stg_deel_public__invoice_line_item__created_at %}
 Timestamp when the record was created
 {% enddocs %}

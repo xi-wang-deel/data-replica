@@ -1,0 +1,94 @@
+version: 2
+
+models:
+  - name: rev_benefits_contributions
+    config:
+      group: revenue
+    description: |
+      Input model where we model the revenues regarding the contributions of Premium Benefits. We can recognize from two ways currently,
+      one multiplying the markup to the total charge that will generate Benefits Premium Markup revenues or when we don't have the 
+      markup, we recognize the entire amount on US or CA.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rev_common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: line_item_id
+        description: |
+          {{ doc("rev_common_fields__line_item_id") }}
+
+      - name: transaction_id
+        description: |
+          {{ doc("rev_fx_deel_card__transaction_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("rev_fx_deel_card__invoice_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("rev_fx_deel_card__contract_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("rev_fx_deel_card__organization_id") }}
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("rev_common_fields__revenue_stream_id") }}
+
+      - name: currency
+        description: |
+          {{ doc("rev_fx_deel_card__currency") }}
+
+      - name: line_item_type
+        description: |
+          {{ doc("rev_common_fields__line_item_type") }}
+
+      - name: invoice_status
+        description: |
+          {{ doc("rev_fx_deel_card__invoice_status") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("rev_fx_deel_card__payment_method") }}
+
+      - name: fx_rate
+        description: |
+          {{ doc("rev_fx_deel_card__fx_rate") }}
+
+      - name: amount_in_local_currency
+        description: |
+          {{ doc("rev_fx_deel_card__amount_in_local_currency") }}
+        data_tests:
+          - not_null
+
+      - name: revenue_in_usd
+        description: |
+          {{ doc("rev_fx_deel_card__revenue_in_usd") }}
+        data_tests:
+          - not_null
+
+      - name: revenue_date
+        description: |
+          {{ doc("rev_fx_deel_card__revenue_date") }}
+
+      - name: sales_revenue_date
+        description: |
+          {{ doc("rev_fx_deel_card__sales_revenue_date") }}
+
+      - name: contract_country
+        description: |
+          {{ doc("rev_benefits_contributions__contract_country") }}
+
+      - name: total_usd
+        description: |
+          {{ doc("rev_benefits_contributions__total_usd") }}
+
+      - name: markup_percentage
+        description: |
+          {{ doc("rev_benefits_contributions__markup_percentage") }}
+

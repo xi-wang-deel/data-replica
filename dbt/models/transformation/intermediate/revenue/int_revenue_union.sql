@@ -990,6 +990,33 @@ with revenue_union as (
     union all
 
     select
+        unique_key,
+        report_id,
+        transaction_id,
+        invoice_id,
+        null as invoice_oid,
+        contract_id,
+        revenue_stream_id,
+        payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        revenue_date,
+        sales_revenue_date,
+        type,
+        currency,
+        revenue_in_usd,
+        amount_in_local_currency,
+        fx_rate,
+        invoice_status as status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_benefits_contributions') }}
+    where revenue_in_usd > 0
+
+    union all
+
+    select
         null as unique_key,
         null as report_id,
         transaction_id,

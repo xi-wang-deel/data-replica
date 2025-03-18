@@ -39,13 +39,12 @@ invoice_data as (
         sum(iff(sr.type = 'life_insurance_fee', sr.amount, 0)) as life_insurance_fee_amount,
         sum(
             case
-                when sr.type in ('pension') and sr.amount in (0, 14, 15) then sr.amount
                 when sr.type in ('pension_fee') then sr.amount
                 else 0
             end
         ) as pension_fee_amount,
         --sum(iff(sr.type in ('pension', 'pension_fee'), iff(sr.amount = 0, 0, 15), 0)) as pension_fee_usd,
-        sum(iff(sr.type not in ('health_benefit', 'pension', 'pension_fee', 'health_allowance', 'life_insurance_fee'), sr.amount, 0))
+        sum(iff(sr.type not in ('pension_fee', 'life_insurance_fee'), sr.amount, 0))
             as health_fee_amount
     from
         {{ ref('stg_deel_public__invoice') }} as inv
@@ -59,7 +58,7 @@ invoice_data as (
     where
         inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
         and (
-            sr.type in ('health_benefit', 'pension', 'pension_fee', 'health_insurance_fee', 'health_allowance', 'life_insurance_fee')
+            sr.type in ('pension_fee', 'health_insurance_fee', 'life_insurance_fee')
             or (sr.type = 'other' and lower(sr.description) in ('insurance fee', 'health insurance fee'))
         )
         and inv.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE')
