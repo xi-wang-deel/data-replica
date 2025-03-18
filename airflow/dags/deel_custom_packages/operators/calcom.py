@@ -63,14 +63,14 @@ class CalComV2(BaseOperator):
 
         return timestamp_dt.isoformat()
 
-    def _get_endpoint_data(self, endpoint: str, params: dict = {}, headers: dict = {}, data_keypath: str = None) -> str:
+    def _get_endpoint_data(self, endpoint: str, params: dict = {}, headers: dict = {}, **kwargs) -> str:
         """
         Gets data from an endpoint with retry logic for 429 Too Many Requests errors.
         """
         if headers:
             self.hook.headers.update(headers)
 
-        return self.hook.get(endpoint, params=params, data_keypath=data_keypath)
+        return self.hook.get(endpoint, params=params, **kwargs)
 
     def _get_group_event_types(self, context: dict):
         results = self._get_endpoint_data(
@@ -132,17 +132,19 @@ class CalComV2(BaseOperator):
             slots = self._get_endpoint_data(
                 endpoint="v2/slots/available",
                 params=params,
-                data_keypath="data.slots"
+                data_keypath="data.slots",
+                skip_if_error=True,
             )
             execution_ts = context["ts_nodash_with_tz"]
-            for date_, times_ in slots.items():
-                for time_entry in times_:
-                    data.append({
-                        "date": date_,
-                        "time": time_entry["time"],
-                        "event_id": event,
-                        "extracted_date": self._str_to_sf_timestamp_tz(execution_ts),
-                    })
+            if slots:
+                for date_, times_ in slots.items():
+                    for time_entry in times_:
+                        data.append({
+                            "date": date_,
+                            "time": time_entry["time"],
+                            "event_id": event,
+                            "extracted_date": self._str_to_sf_timestamp_tz(execution_ts),
+                        })
 
         return data
 
@@ -179,21 +181,23 @@ class CalComV2(BaseOperator):
                 endpoint="v2/event-types",
                 params=params,
                 headers=headers,
-                data_keypath="data"
+                data_keypath="data",
+                skip_if_error=True,
             )
-            for result in response_data:
-                execution_ts = context["ts_nodash_with_tz"]
-                required_data = {
-                    "event_id": result["id"],
-                    "event_title": result["title"],
-                    "event_owner_id": result["ownerId"],
-                    "event_description": result["description"],
-                    "event_slug": result["slug"],
-                    "event_length": result["lengthInMinutes"],
-                    "minimum_booking_notice": result["minimumBookingNotice"],
-                    "is_instant_event": result["isInstantEvent"],
-                    "extracted_date": self._str_to_sf_timestamp_tz(execution_ts)
-                }
-                data.append(required_data)
+            if response_data:
+                for result in response_data:
+                    execution_ts = context["ts_nodash_with_tz"]
+                    required_data = {
+                        "event_id": result["id"],
+                        "event_title": result["title"],
+                        "event_owner_id": result["ownerId"],
+                        "event_description": result["description"],
+                        "event_slug": result["slug"],
+                        "event_length": result["lengthInMinutes"],
+                        "minimum_booking_notice": result["minimumBookingNotice"],
+                        "is_instant_event": result["isInstantEvent"],
+                        "extracted_date": self._str_to_sf_timestamp_tz(execution_ts)
+                    }
+                    data.append(required_data)
 
         return data

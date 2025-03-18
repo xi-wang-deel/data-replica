@@ -5,6 +5,7 @@ from requests.auth import AuthBase
 from requests.exceptions import RequestException
 import inspect
 import itertools
+import json
 import requests
 import time
 import logging
@@ -74,13 +75,18 @@ class BaseApiHook(BaseHook):
                 request_ended_at = datetime.now()
 
                 if output_type == "json":
-                    json_response = response.json()
-                    data = resolve_nested_key(json_response, data_keypath)
-                    if kwargs.get("actual_data_keypath"):
-                        actual_data = resolve_nested_key(json_response, kwargs.get("actual_data_keypath"))
-                        num_rows = len(actual_data) if actual_data else 0
-                    else:
-                        num_rows = len(data) if data else 0
+                    try:
+                        json_response = response.json()
+                        data = resolve_nested_key(json_response, data_keypath)
+                        if kwargs.get("actual_data_keypath"):
+                            actual_data = resolve_nested_key(json_response, kwargs.get("actual_data_keypath"))
+                            num_rows = len(actual_data) if actual_data else 0
+                        else:
+                            num_rows = len(data) if data else 0
+                    except json.decoder.JSONDecodeError:
+                        log.error(f"Failed to parse JSON response: {response.text}")
+                        data = None
+                        num_rows = 0
                 elif output_type == "text":
                     data, data_copy = itertools.tee(response.iter_lines(decode_unicode=True))
                     num_rows = sum(1 for _ in data_copy)
@@ -101,6 +107,10 @@ class BaseApiHook(BaseHook):
                     error_message=response.text if response.status_code != 200 else None,
                     parameters=kwargs.get("params"),
                 )
+
+                if kwargs.get("skip_if_error") and response.status_code != 200:
+                    log.warning(f"Skipping request due to error: {response.text}")
+                    return None
 
                 response.raise_for_status()
 
