@@ -1020,6 +1020,17 @@ view: salesforce_opportunities {
       end ;;
   }
 
+  dimension: d_opportunity_proposal_negotiation_date {
+    group_label: "Dynamic Dimension"
+    sql:
+        case
+          when {% parameter salesforce_opportunities.period_component %} = 'Date' then  to_char(${proposal_negotiation_date})
+          when {% parameter salesforce_opportunities.period_component %} = 'Week' then  to_char(${proposal_negotiation_week})
+          when {% parameter salesforce_opportunities.period_component %} = 'Month' then to_char(${proposal_negotiation_month})
+          when {% parameter salesforce_opportunities.period_component %} = 'Quarter' then to_char(${proposal_negotiation_quarter})
+        end ;;
+  }
+
   dimension: d_opportunity_close_date {
     group_label: "Dynamic Dimension"
     sql:
