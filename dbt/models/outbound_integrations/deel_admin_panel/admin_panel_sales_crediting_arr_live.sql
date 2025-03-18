@@ -37,6 +37,7 @@ with final as (
         updated_at,
         is_deleted_uid
     from {{ ref('int_sales_crediting_arr_live_outbound') }}
+    where is_included_in_outbound
 )
 
 select * from final
