@@ -6,7 +6,8 @@
     database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
     snowflake_warehouse = 'TRANSFORMING_S',
     schema = 'ddd_people',
-    tags = ['ddd', 'ddd_source']
+    tags = ['ddd', 'ddd_source'],
+    cluster_by=['year', 'month', 'organization_id']
     )
 }}
 
