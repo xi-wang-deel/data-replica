@@ -21,16 +21,11 @@ int_salesforce_accounts_monthly as (
 
     from
         {{ ref('int_salesforce_accounts_daily') }} as isad
-        /*
         inner join {{ ref('dim_date') }} as dd
             -- we want the last day of the month
             on
                 isad.partition_date = dd.date
                 and dd.is_month_last_day_or_now
-        --*/
-
-    where
-        isad.partition_date = date_trunc(month, isad.partition_date)
 ),
 
 organization_monthly as (
@@ -127,12 +122,68 @@ aux_csm_product_factor as (
     select
         om.reporting_month,
         om.csm_id,
-        sum(case when pw.product = 'peo' and om.count_peo_contracts_active > 0 then pw.workload_weight else 0 end) as peo_weight,
-        sum(case when pw.product = 'gp' and om.count_gp_contracts_active > 0 then pw.workload_weight else 0 end) as gp_weight,
-        sum(case when pw.product = 'eor' and om.count_eor_contracts_active > 0 then pw.workload_weight else 0 end) as eor_weight,
-        sum(case when pw.product = 'ic' and om.count_ic_contracts_active > 0 then pw.workload_weight else 0 end) as ic_weight,
-        sum(case when pw.product = 'shd' and om.count_shielded_contracts_active > 0 then pw.workload_weight else 0 end) as shield_weight,
-        peo_weight + gp_weight + eor_weight + ic_weight + shield_weight as csm_product_factor
+        -- For each organization, we only apply the strongest weight:
+        sum(
+            case
+                when
+                    pw.product = 'peo'
+                    -- if PEO exists, then PEO;
+                    and ifnull(om.count_peo_contracts_active, 0) > 0
+                then pw.workload_weight
+                else 0
+            end
+        ) as peo_weight,
+        sum(
+            case
+                when
+                    pw.product = 'gp'
+                    -- if PEO doesn't exist, GP exists, then GP;
+                    and ifnull(om.count_peo_contracts_active, 0) = 0
+                    and ifnull(om.count_gp_contracts_active, 0) > 0
+                then pw.workload_weight
+                else 0
+            end
+        ) as gp_weight,
+        sum(
+            case
+                when
+                    pw.product = 'eor'
+                    -- if PEO doesn't exist, GP doesn't exist, EOR exists, then EOR;
+                    and ifnull(om.count_peo_contracts_active, 0) = 0
+                    and ifnull(om.count_gp_contracts_active, 0) = 0
+                    and ifnull(om.count_eor_contracts_active, 0) > 0
+                then pw.workload_weight
+                else 0
+            end
+        ) as eor_weight,
+        sum(
+            case
+                when
+                    pw.product = 'ic'
+                    -- if PEO doesn't exist, GP doesn't exist, EOR doesn't exist, IC exists, then IC;
+                    and ifnull(om.count_peo_contracts_active, 0) = 0
+                    and ifnull(om.count_gp_contracts_active, 0) = 0
+                    and ifnull(om.count_eor_contracts_active, 0) = 0
+                    and ifnull(om.count_ic_contracts_active, 0) > 0
+                then pw.workload_weight
+                else 0
+            end
+        ) as ic_weight,
+        sum(
+            case
+                when
+                    pw.product = 'shd'
+                    -- if PEO doesn't exist, GP doesn't exist, EOR doesn't exist, IC doesn't exist, SHD exists, then SHD;
+                    and ifnull(om.count_peo_contracts_active, 0) = 0
+                    and ifnull(om.count_gp_contracts_active, 0) = 0
+                    and ifnull(om.count_eor_contracts_active, 0) = 0
+                    and ifnull(om.count_ic_contracts_active, 0) = 0
+                    and ifnull(om.count_shielded_contracts_active, 0) > 0
+                then pw.workload_weight
+                else 0
+            end
+        ) as shd_weight,
+        peo_weight + gp_weight + eor_weight + ic_weight + shd_weight as csm_product_factor
 
     from
         organization_monthly as om
@@ -154,6 +205,25 @@ revenue as (
     group by all
 ),
 
+revenue_outliers_iqr_manager_level as (
+    select
+        r.reporting_month,
+        om.csm_manager_name,
+        percentile_cont(0.25) within group (order by r.arr_usd) as q1, 
+        percentile_cont(0.75) within group (order by r.arr_usd) as q3
+
+    from
+        revenue as r
+        left join organization_monthly as om
+            on
+                r.reporting_month = om.reporting_month
+                and r.organization_id = om.organization_id
+
+    group by
+        1,
+        2
+),
+
 csm_daily_enriched as (
     select
         om.reporting_month,
@@ -170,7 +240,19 @@ csm_daily_enriched as (
         end as csm_main_segment_adjusted,
         acpf.csm_product_factor,
         count(distinct om.organization_id) as organization_count,
-        sum(r.arr_usd) as csm_book_size_usd
+        count(distinct 
+            case
+                when r.arr_usd between roi.q1 - 1.5 * (roi.q3 - roi.q1) and roi.q3 + 1.5 * (roi.q3 - roi.q1)
+                then om.organization_id
+            end
+        ) as organization_count_excluding_outliers,
+        sum(r.arr_usd) as csm_book_size_usd,
+        sum(
+            case 
+                when r.arr_usd between roi.q1 - 1.5 * (roi.q3 - roi.q1) and roi.q3 + 1.5 * (roi.q3 - roi.q1) 
+                then r.arr_usd 
+            end
+        ) as csm_book_size_usd_excluding_outliers
 
     from
         organization_monthly as om
@@ -190,6 +272,10 @@ csm_daily_enriched as (
             on
                 om.reporting_month = r.reporting_month
                 and om.organization_id = r.organization_id
+        left join revenue_outliers_iqr_manager_level as roi
+            on
+                om.reporting_month = roi.reporting_month
+                and om.csm_manager_name = roi.csm_manager_name
 
     group by all
 ),
@@ -249,8 +335,10 @@ final as (
 
         -- Numeric --
         organization_count,
+        organization_count_excluding_outliers,
         csm_product_factor,
         csm_book_size_usd,
+        csm_book_size_usd_excluding_outliers,
         segment_weight,
         ideal_book_size_usd,
         pushing_book_size_usd,

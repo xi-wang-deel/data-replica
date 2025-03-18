@@ -40,12 +40,25 @@ CSM main segment adjusted to contain only the level for organizations in North A
 Number of organizations managed by the CSM at the Reporting Month.
 {% enddocs %}
 
+{% docs cs_workforce_management__organization_count_excluding_outliers %}
+Number of organizations managed by the CSM at the Reporting Month, excluding outliers (IQR method).
+{% enddocs %}
+
 {% docs cs_workforce_management__csm_product_factor %}
-Organization count adjusted considering the type of products contracted.
+Organization count adjusted considering the type of products contracted (considering the product with the highest weight per organization):
+* PEO: 1.50
+* GP / USP: 1.25
+* EOR: 1.00
+* IC: 0.75
+* SHD: 0.5
 {% enddocs %}
 
 {% docs cs_workforce_management__csm_book_size_usd %}
 ARR in USD of the organizations managed by the CSM.
+{% enddocs %}
+
+{% docs cs_workforce_management__csm_book_size_usd_excluding_outliers %}
+ARR in USD of the organizations managed by the CSM, excluding outliers (IQR method).
 {% enddocs %}
 
 {% docs cs_workforce_management__segment_weight %}
