@@ -1551,8 +1551,6 @@ explore: fact_role_assignments {
   from: fact_role_assignments
 }
 
-
-
 # VALUE FORMATS
 
 named_value_format: currency_value_format {
