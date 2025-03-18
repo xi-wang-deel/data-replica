@@ -257,6 +257,12 @@ view: eor_offcycle_payroll_requests {
     description: "On-demand payroll SLAs for processing payment in specific country (# days: 1 = 24hrs)"
   }
 
+  dimension: off_cycle_type {
+    type: string
+    sql: ${TABLE}.off_cycle_type ;;
+    description: "The type of the cycle when it is Offcycle. E.g, ESTIMATED"
+  }
+
   measure: count {
     type: count
     drill_fields: []
