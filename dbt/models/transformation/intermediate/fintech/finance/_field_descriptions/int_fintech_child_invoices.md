@@ -205,6 +205,31 @@ Total (LC) from invoice hourly report, types in ('employer_cost', 'pension', 'si
 Total (USD) from invoice hourly report, types in ('employer_cost', 'pension', 'signing_bonus_employer_cost')
 {% enddocs %}
 
+{% docs int_fintech_child_invoices__eor_severance_lc %}
+Total (LC) from invoice hourly report, types in ('severance') and without a deposit_id
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__eor_severance_usd %}
+Total (USD) from invoice hourly report, types in ('severance') and without a deposit_id
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__eor_accrued_holiday_lc %}
+Total (LC) from invoice hourly report, types in ('accrued_holiday') and without a deposit_id
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__eor_accrued_holiday_usd %}
+Total (USD) from invoice hourly report, types in ('accrued_holiday') and without a deposit_id
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__eor_bonus_lc %}
+Total (LC) from invoice hourly report, types in ('bonus', 'signing_bonus') and without a deposit_id
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__eor_bonus_usd %}
+Total (USD) from invoice hourly report, types in ('bonus', 'signing_bonus') and without a deposit_id
+{% enddocs %}
+
+
 {% docs int_fintech_child_invoices__others_lc %}
 Total (LC) from invoice hourly report, all types not categorized
 {% enddocs %}
@@ -229,7 +254,6 @@ Amount LC sent to the contractors balance, from payments.fact_transactions
 {% docs int_fintech_child_invoices__to_contractor_balance_usd %}
 Amount USD sent to the contractors balance, from payments.fact_transactions
 {% enddocs %}
-
 
 {% docs int_fintech_child_invoices__salary_lc %}
 Total (LC) from invoice hourly report, types in ('work')
@@ -297,6 +321,22 @@ Total (LC) from fact_revenues_base, types in ('Deel Engage')
 
 {% docs int_fintech_child_invoices__deel_engage_fee_usd %}
 Total (USD) from fact_revenues_base, types in ('Deel Engage')
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__deel_shield_fee_lc %}
+Total (LC) from fact_revenues_base, from the shield invoice
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__deel_shield_fee_usd %}
+Total (USD) from fact_revenues_base, from the shield invoice
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__deel_shield_fee_pct_mngmt_lc %}
+Total (LC) from fact_revenues_base, from the invoice.type 'SHIELD_PERCENTAGE_MANAGEMENT_FEE'
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__deel_shield_fee_pct_mngmt_usd %}
+Total (USD) from fact_revenues_base, from the invoice.type 'SHIELD_PERCENTAGE_MANAGEMENT_FEE'
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__consulting_services_fee_lc %}

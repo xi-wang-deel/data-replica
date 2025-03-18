@@ -220,6 +220,7 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
         ihr.total,
         ihr.total_usd,
         bc.contract_aggregation,
+        ihr.deposit_id is not null as is_hr_deposit,
         coalesce(
             ihr.type in (
                 'management_fee', 'foreign_currency_contract_fee', 'anytime_payroll_fee', 'off_boarding_fee',
@@ -292,7 +293,13 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
             else false
         end as is_mobility, /*these are hourly report items that are already in the revenue model*/
         coalesce(bc.is_contract_ic and ci.type = 'PAYMENT', false) as is_ic_payment_to_balance,
-        coalesce(ihr.type in ('gp_deel_liability'), false) as is_gp_liability
+        coalesce(ihr.type in ('gp_deel_liability'), false) as is_gp_liability,
+
+        coalesce(ci.type in ('PAYMENT', 'EOR_TERMINATION_OFFCYCLE') and ihr.type = 'severance' and is_hr_deposit = false, false) as is_eor_severance,
+        coalesce(ci.type in ('PAYMENT', 'EOR_TERMINATION_OFFCYCLE') and ihr.type = 'accrued_holiday' and is_hr_deposit = false, false)
+            as is_eor_accrued_holiday,
+        coalesce(ci.type in ('PAYMENT', 'EOR_TERMINATION_OFFCYCLE') and ihr.type in ('bonus', 'signing_bonus') and is_hr_deposit = false, false)
+            as is_eor_bonus
 
     from int_hourly_report as ihr
         left join base_contracts as bc
@@ -320,6 +327,12 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
         sum(iff(is_pass_through_expense, total_usd, 0)) as pass_through_expense_usd,
         sum(iff(is_credit_at_child_level, total, 0)) as credit_at_child_level_lc,
         sum(iff(is_credit_at_child_level, total_usd, 0)) as credit_at_child_level_usd,
+        sum(iff(is_eor_severance, total, 0)) as eor_severance_lc,
+        sum(iff(is_eor_severance, total_usd, 0)) as eor_severance_usd,
+        sum(iff(is_eor_accrued_holiday, total, 0)) as eor_accrued_holiday_lc,
+        sum(iff(is_eor_accrued_holiday, total_usd, 0)) as eor_accrued_holiday_usd,
+        sum(iff(is_eor_bonus, total, 0)) as eor_bonus_lc,
+        sum(iff(is_eor_bonus, total_usd, 0)) as eor_bonus_usd,
 
         /*part of the others_diff and unallocated_diff; not in the final model*/
         sum(iff(is_not_payable_cost, total, 0)) as not_payable_amount_lc,
@@ -345,7 +358,10 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
                 and is_credit_at_child_level = false
                 and is_mobility = false
                 and is_ic_payment_to_balance = false
-                and is_gp_liability = false,
+                and is_gp_liability = false
+                and is_eor_severance = false
+                and is_eor_accrued_holiday = false
+                and is_eor_bonus = false,
                 total,
                 0
             )
@@ -364,7 +380,10 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
                 and is_credit_at_child_level = false
                 and is_mobility = false
                 and is_ic_payment_to_balance = false
-                and is_gp_liability = false,
+                and is_gp_liability = false
+                and is_eor_severance = false
+                and is_eor_accrued_holiday = false
+                and is_eor_bonus = false,
                 total_usd,
                 0
             )
@@ -378,25 +397,6 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
 
     from base_hourly_report
     group by all
-),
-
-base_ic_contractor_profiles as ( /* ideally it would be a join with contractor_balances. but it's only in analytics. This CTE will create the same logic used in the contractor_balances table */
-    select
-        aca.worker_profile_id as contractor_profile_id,
-        /* remove contractor_profile_id that also are clients, the goal is to have only contractors in the model */
-        max(pc.client_profile_id) is not null as is_contractor_client
-    from {{ ref('int_contract_activity_daily') }} as aca
-        left join {{ ref('int_contracts') }} as c
-            on aca.contract_oid = c.contract_oid
-        left join {{ ref('stg_deel_public__contract') }} as pc
-            on aca.worker_profile_id = pc.client_profile_id
-    where
-        aca.contract_id > 0
-        and aca.is_active_on_date = true
-        and c.contract_type_main = 'ic'
-    group by all
-    having
-        is_contractor_client = false
 ),
 
 int_child_invoices_filtered as (
@@ -537,6 +537,13 @@ child_invoices as ( /* select child invoices */
         coalesce(h.salary_usd, 0) as salary_usd,
         coalesce(h.employer_cost_lc, 0) as employer_cost_lc,
         coalesce(h.employer_cost_usd, 0) as employer_cost_usd,
+        coalesce(h.eor_severance_lc, 0) as eor_severance_lc,
+        coalesce(h.eor_severance_usd, 0) as eor_severance_usd,
+        coalesce(h.eor_accrued_holiday_lc, 0) as eor_accrued_holiday_lc,
+        coalesce(h.eor_accrued_holiday_usd, 0) as eor_accrued_holiday_usd,
+        coalesce(h.eor_bonus_lc, 0) as eor_bonus_lc,
+        coalesce(h.eor_bonus_usd, 0) as eor_bonus_usd,
+
         coalesce(h.total_amount_lc, 0) as total_amount_lc,
         coalesce(h.total_amount_usd, 0) as total_amount_usd,
         coalesce(h.others_lc, 0) as others_lc,
@@ -648,6 +655,8 @@ child_invoices as ( /* select child invoices */
         manual_invoices_revenue_lc / i.conversion_rate as manual_invoices_revenue_usd
 
     from int_child_invoices_filtered_union as i
+        left join int_contractor_balances_cumulative as cb
+            on i.contractor_tx_id = cb.transaction_id
         left join fintech_child_invoices_shield as sd
             on i.invoice_id = sd.invoice_id
         left join base_hourly_report_type_breakdown as h
@@ -655,19 +664,19 @@ child_invoices as ( /* select child invoices */
                 i.invoice_id = h.invoice_id
                 and sd.invoice_id is null /* only applicable for deposit amount. Creating another join bellow to reduce iff statements in the query */
                 and i.type not in ('EOR_DEPOSIT')
+                and cb.transaction_id is null  /*if is amount from contractor_balances, force the hourly report fields to be 0*/
         left join base_hourly_report_type_breakdown as h_shield
             on
                 i.invoice_id = h_shield.invoice_id
                 and sd.invoice_id is not null /* only necessary for deposit amount */
                 and i.type not in ('EOR_DEPOSIT')
+                and cb.transaction_id is null
         left join base_contracts as bc
             on i.contract_id = bc.contract_id
         left join fact_invoice_line_item as li
             on i.invoice_id = li.invoice_id
         left join manual_revenue_legal_consulting as lc
             on i.invoice_id = lc.invoice_id
-        left join int_contractor_balances_cumulative as cb
-            on i.contractor_tx_id = cb.transaction_id
 ),
 
 final as (
@@ -714,6 +723,12 @@ final as (
         i.salary_usd,
         i.employer_cost_lc,
         i.employer_cost_usd,
+        i.eor_severance_lc,
+        i.eor_severance_usd,
+        i.eor_accrued_holiday_lc,
+        i.eor_accrued_holiday_usd,
+        i.eor_bonus_lc,
+        i.eor_bonus_usd,
         i.deposit_lc,
         i.deposit_usd,
         i.others_lc,
@@ -742,8 +757,10 @@ final as (
         coalesce(i.outstanding_balance_usd, 0) as outstanding_balance_usd,
         coalesce(i.prepaid_funding_statement_lc, 0) as prepaid_funding_statement_lc,
         coalesce(i.prepaid_funding_statement_usd, 0) as prepaid_funding_statement_usd,
-        coalesce(i.deel_shield_fee_lc, 0) + coalesce(r.deel_shield_fee_lc, 0) as deel_shield_fee_lc,
-        coalesce(i.deel_shield_fee_usd, 0) + coalesce(r.deel_shield_fee_usd, 0) as deel_shield_fee_usd,
+        coalesce(i.deel_shield_fee_lc, 0) as deel_shield_fee_lc,
+        coalesce(i.deel_shield_fee_usd, 0) as deel_shield_fee_usd,
+        coalesce(r.deel_shield_fee_lc, 0) as deel_shield_fee_pct_mngmt_lc,
+        coalesce(r.deel_shield_fee_usd, 0) as deel_shield_fee_pct_mngmt_usd,
         coalesce(i.deel_shield_extra_fee_lc, 0) as deel_shield_extra_fee_lc,
         coalesce(i.deel_shield_extra_fee_usd, 0) as deel_shield_extra_fee_usd,
         coalesce(r.late_payment_fee_lc, 0) as late_payment_fee_lc,
@@ -817,7 +834,12 @@ final as (
             + coalesce(i.gp_liability_lc, 0)
             + coalesce(i.salary_lc, 0)
             + coalesce(i.employer_cost_lc, 0)
+            + coalesce(i.eor_severance_lc, 0)
+
+            + coalesce(i.eor_accrued_holiday_lc, 0)
+            + coalesce(i.eor_bonus_lc, 0)
             + coalesce(i.deposit_lc, 0)
+
             + coalesce(i.to_contractor_balance_lc, 0)
             + coalesce(i.credit_at_child_level_lc, 0)
             + coalesce(i.others_lc, 0)
@@ -874,6 +896,9 @@ final as (
             + coalesce(i.gp_liability_usd, 0)
             + coalesce(i.salary_usd, 0)
             + coalesce(i.employer_cost_usd, 0)
+            + coalesce(i.eor_severance_usd, 0)
+            + coalesce(i.eor_accrued_holiday_usd, 0)
+            + coalesce(i.eor_bonus_usd, 0)
             + coalesce(i.deposit_usd, 0)
             + coalesce(i.to_contractor_balance_usd, 0)
             + coalesce(i.credit_at_child_level_usd, 0)

@@ -172,6 +172,22 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices__prepaid_funding_amount_usd") }}                    
 
+      - name: deel_shield_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__deel_shield_fee_lc") }}
+
+      - name: deel_shield_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__deel_shield_fee_lc") }}
+
+      - name: deel_shield_fee_pct_mngmt_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__deel_shield_fee_pct_mngmt_lc") }}
+
+      - name: deel_shield_fee_pct_mngmt_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__deel_shield_fee_pct_mngmt_usd") }}
+
       - name: pass_through_expense_amount_lc
         description: |
           {{ doc("int_fintech_child_invoices__pass_through_expense_amount_lc") }}
@@ -323,6 +339,30 @@ models:
       - name: employer_cost_usd
         description: |
           {{ doc("int_fintech_child_invoices__employer_cost_usd") }}
+
+      - name: eor_severance_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_severance_lc") }}
+
+      - name: eor_severance_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_severance_usd") }}
+
+      - name: eor_accrued_holiday_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_accrued_holiday_lc") }}
+
+      - name: eor_accrued_holiday_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_accrued_holiday_usd") }}
+
+      - name: eor_bonus_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_bonus_lc") }}
+
+      - name: eor_bonus_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_bonus_usd") }}          
 
       - name: eor_immigration_services_lc
         description: |
