@@ -131,6 +131,7 @@ view: rpt_payroll_processing_time_efficiency {
     sql: min(${TABLE}.actual_time_to_process_payroll) ;;
     description: "Minimum actual time difference in days from the first payroll submission to the first payroll publishing"
     value_format: "0.00"
+    drill_fields: [detail*]
   }
 
   measure: max_actual_time_to_process_payroll {
@@ -138,6 +139,7 @@ view: rpt_payroll_processing_time_efficiency {
     sql: max(${TABLE}.actual_time_to_process_payroll) ;;
     description: "maximum actual time difference in days from the first payroll submission to the first payroll publishing"
     value_format: "0.00"
+    drill_fields: [detail*]
   }
 
   measure: avg_actual_time_to_process_payroll {
@@ -159,6 +161,7 @@ view: rpt_payroll_processing_time_efficiency {
     sql: min(${TABLE}.expected_time_to_process_payroll) ;;
     description: "Minimum time difference in days from the first payroll submission to the expected payroll publishing date in the payroll calendar"
     value_format: "0.00"
+    drill_fields: [detail*]
   }
 
   measure: max_expected_time_to_process_payroll {
@@ -166,6 +169,7 @@ view: rpt_payroll_processing_time_efficiency {
     sql: max(${TABLE}.expected_time_to_process_payroll) ;;
     description: "Maximum time difference in days from the first payroll submission to the expected payroll publishing date in the payroll calendar"
     value_format: "0.00"
+    drill_fields: [detail*]
   }
 
   measure: avg_expected_time_to_process_payroll {
@@ -206,12 +210,10 @@ view: rpt_payroll_processing_time_efficiency {
     value_format: "0.00"
   }
 
-  # dimension: payslips_per_prm {
-  #   type: number
-  #   sql: ${TABLE}.payslips_per_prm ;;
-  #   description: "The number of payslips per prm, calculated by number of published payslips/ count of PRM assigned"
-  # }
+    set: detail {
+    fields: [payroll_event_id, dim_payroll_entities.payroll_legal_entity_id, dim_payroll_entities.legal_entity_name, cycle_start_date, cycle_end_date, expected_time_to_process_payroll, avg_actual_time_to_process_payroll
+    ]
+  }
 
-#}
 
 }

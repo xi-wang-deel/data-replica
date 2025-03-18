@@ -304,6 +304,35 @@ view: fact_payslips {
     sql: ${TABLE}.list_approver_user_email ;;
   }
 
+  dimension: is_payslip_ai_validated {
+    type: yesno
+    description: "TRUE if the payslip passed AI approval validation. To be validated = TRUE, the payslip has to have all three passed checks from gross_amount_matches, net_payment_matches, pay_cycle_matches"
+    sql: ${TABLE}.is_payslip_ai_validated ;;
+  }
+
+  dimension: is_gross_amount_matched {
+    type: yesno
+    description: "TRUE if the payslip passed gross amount matching in AI approval"
+    sql: ${TABLE}.is_gross_amount_matched ;;
+  }
+
+  dimension: is_net_payment_matched {
+    type: yesno
+    description: "TRUE if the payslip passed net payment matching in AI approval"
+    sql: ${TABLE}.is_net_payment_matched ;;
+  }
+
+  dimension: is_pay_cycle_matched {
+    type: yesno
+    description: "TRUE if the payslip passed pay cycle matching in AI approval"
+    sql: ${TABLE}.is_pay_cycle_matched ;;
+  }
+
+  dimension: ai_approval_matched_on {
+    type: string
+    description: "The ID that AI approval to match the payslip. E.g, oid"
+    sql: ${TABLE}.ai_approval_matched_on ;;
+  }
 
   #####################
   #       MEASURES    #
