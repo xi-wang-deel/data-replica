@@ -118,3 +118,7 @@ models:
       - name: response_at
         description: |
           {{ doc("stg_api__raw_datadog_logs__response_at") }}
+
+      - name: record_synced_on
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__record_synced_on") }}

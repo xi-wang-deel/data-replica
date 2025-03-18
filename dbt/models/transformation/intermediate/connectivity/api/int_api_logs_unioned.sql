@@ -2,28 +2,38 @@
 
 {{
   config(
-    materialized = 'table',
-    unique_key = 'request_id',
+    materialized = 'incremental',
+    transient = false,
     schema = 'connectivity',
+    incremental_strategy='delete+insert',
+    unique_key=['request_id'],
     tags = ['bi_daily']
   )
 }}
 
 with api_logs_unioned as (
-
+-- noqa: disable=all
+    {% if not is_incremental() %}
+    -- Include old table only in the first run
     select
-        * exclude (request, response, record_synced_on),
+        * exclude (request, response),
         'external-api' as api_service
     from {{ ref('stg_api__raw_datadog_logs') }}
-    union all
+    union all -- Union only needed on the first run
+    {% endif %}
+
+    -- Always include new table
     select
-        * exclude (request, response, record_synced_on),
+        * exclude (request, response),
         'backend-api' as api_service
     from {{ ref('stg_api__datadog_logs_v2') }}
+    {% if is_incremental() %}
+        where record_synced_on >= (select max(record_synced_on) - interval '1 hour' from {{ this }})
+    {% endif %}
 
 ),
 
-api_logs_enriched as (
+api_logs_enriched as ( -- noqa: enable=all
 
     select
         *,
@@ -103,10 +113,6 @@ api_logs_enriched as (
         and is_success = true, true, false) as is_adjustment
 
     from api_logs_unioned
-    where
-        {{ filter_out_test_org_id('organization_id') }}
-        and {{ filter_out_test_profile_id('profile_id') }}
-    qualify row_number() over (partition by request_id order by requested_at desc) = 1 /* some requests are available in both API sources, hence selecting last one */
 
 ),
 
@@ -159,7 +165,8 @@ final as (
 
         -- Timestamps
         api_logs.requested_at,
-        api_logs.responsed_at as response_at
+        api_logs.responsed_at as response_at,
+        api_logs.record_synced_on
 
     from api_logs_enriched as api_logs
         left join contracts on api_logs.contract_oid_filled = contracts.contract_oid
