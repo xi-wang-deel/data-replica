@@ -153,17 +153,28 @@ active_issue_multiselect_history_fields_mappings as (
     select
         active_imh.issue_id,
         {% for row in results_mapping_customfields_multi_value %}
-            listagg(iff(
-                active_imh.field_id = '{{ row[0] }}',
+            listagg(
+                iff(
+                    active_imh.field_id = '{{ row[0] }}',
+                    {% if row[4] == 'value' %}
+                        active_imh.{{ row[4] }},
+                    {% elif row[4] == 'jira_user_name' %}
+                        jira_user.user_name, --noqa
+                    {% else %}
+                        field_opt.field_option_name,
+                    {% endif %}
+                    null
+                ),
+                ', '
+            ) within group (order by
                 {% if row[4] == 'value' %}
-                    active_imh.{{ row[4] }},
+                    active_imh.{{ row[4] }}
                 {% elif row[4] == 'jira_user_name' %}
-                    jira_user.user_name,--noqa
+                    jira_user.user_name
                 {% else %}
-                    field_opt.field_option_name,
+                    field_opt.field_option_name
                 {% endif %}
-                null
-            ), ', ') as {{ row[3] }}{% if not loop.last %},{% endif %}
+            ) as {{ row[3] }}{% if not loop.last %},{% endif %}
         {% endfor %}
 
     from

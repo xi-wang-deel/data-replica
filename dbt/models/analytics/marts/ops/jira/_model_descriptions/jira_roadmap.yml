@@ -287,3 +287,7 @@ models:
       - name: initiative_link
         description: |
           {{ doc("jira_roadmap__initiative_link") }}
+
+      - name: customfield_10890_documentation_gtm
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_10890_documentation_gtm") }}

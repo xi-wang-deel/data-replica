@@ -71,6 +71,7 @@ select
     issues.hours_to_resolution,
     issues.product_bug_type,
     issues.production_bug,
+    issues.customfield_10890_documentation_gtm,
     concat('https://letsdeel.atlassian.net/browse/', issues.issue_key) as issue_link,
     epics.issue_description as epic_description,
     epics.parent_id as epic_parent_issue_id,

@@ -518,6 +518,17 @@ view: product_roadmap_labels {
 
   }
 
+    dimension: customfield_10890_documentation_gtm {
+    label: "Documentation GTM"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.customfield_10890_documentation_gtm;;
+    description: "GTM Project: Documentation GTM -
+                  label: Documentation GTM
+                  Source: JIRA customfield_10890 &  customfield_11177-
+                  Business Owner: Ivan Ivanko."
+  }
+
 #}
 
 
