@@ -24,6 +24,14 @@ FX rate applied in the transaction
 Entity id
 {% enddocs %}
 
+{% docs int_netsuite_transaction_lines__external_id_prefix %}
+External id prefix - string before the ':'
+{% enddocs %}
+
+{% docs int_netsuite_transaction_lines__external_id_suffix %}
+External id prefix - string after the ':' - null if no ':'
+{% enddocs %}
+
 {% docs int_netsuite_transaction_lines__lc_fx_rate %}
 FX rate applied in the transaction in local currency
 {% enddocs %}

@@ -58,6 +58,8 @@ final as (
         1 / nullif(t.exchange_rate, 0) as fx_rate,
         t.exchange_rate as lc_fx_rate,
         t.external_id,
+        iff(t.external_id like '%:%', split_part(t.external_id, ':', 1), t.external_id) as external_id_prefix,
+        iff(t.external_id like '%:%', split_part(t.external_id, ':', 2), null) as external_id_suffix,
         t.link_to_inv,
         -- Booleans
 

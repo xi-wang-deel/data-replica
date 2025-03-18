@@ -26,7 +26,11 @@ platform_profile_balance_daily as (
 ),
 
 load_netsuite as ( /* ns transactions */
-    select *
+    select
+        coalesce(profile_id, -1)::number(38, 0) as profile_id,
+        transaction_date,
+        usd_amount
+
     from {{ ref('int_netsuite_transaction_lines') }}
     where
         account_number in ('132001', '132000')
@@ -60,7 +64,6 @@ ns_date_profile_spine as (
         left join date_spine as d
             on
                 p.first_transaction_date <= d.date
-                and p.last_transaction_date >= d.date
 ),
 
 ns_balance_by_profile as (

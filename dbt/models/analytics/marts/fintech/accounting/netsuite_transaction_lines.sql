@@ -38,6 +38,8 @@ with final as (
         lc_fx_rate,
 
         external_id,
+        external_id_prefix,
+        external_id_suffix,
         link_to_inv,
         -- Booleans
 
