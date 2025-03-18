@@ -6046,6 +6046,12 @@ view: dim_eor_contracts {
     sql: ${TABLE}."TERMINATION_HAS_SUPPORT_THREAD" ;;
   }
 
+  dimension: onboarding_is_not_invited {
+    type:  yesno
+    group_label: "Onboarding Info"
+    description: "Flag to identify if contract has not been assigned to any agent"
+    sql: ${TABLE}.onboarding_is_not_invited ;;
+  }
 
 #}
 
