@@ -74,7 +74,9 @@ ba_contract_benefits as (
         ba_contract_benefit.first_billing_at,
         ba_contract_benefit.coverage_start_at,
         ba_contract_benefit.billing_ended_at,
-        csm.offered_at
+        csm.offered_at,
+        ba_contract_benefit.effective_from,
+        ba_contract_benefit.effective_to
         -- Semi-structured data
 
     from contract_benefits_deduplicated as ba_contract_benefit
@@ -183,7 +185,10 @@ final as (
         ba_contract_benefits.contract_id,
         iff(contracts.eor_contract_id is not null, 'EOR', ba_contract_benefits.contract_type) as contract_type,
         ba_contract_benefits.rejection_reason,
-        ba_contract_benefits.status,
+        case
+            when ba_contract_benefits.status = 'ENROLLED' and ba_contract_benefits.effective_to is not null then 'NOT_ENROLLED'
+            else ba_contract_benefits.status
+        end as status,
         ba_contract_benefits.client_selected_provider_id,
         ba_contract_benefits.client_selected_plan_id,
         iff(
@@ -280,8 +285,10 @@ final as (
                 else to_timestamp_ntz(contracts.contract_effective_date)
             end
         ) as start_at,
-        coalesce(ba_contract_benefits.offering_ended_at, contracts.contract_end_date) as end_at,
-        coalesce(ba_contract_benefits.offering_ended_at, contracts.contract_end_date, ba_contract_benefits.ended_at) as ended_or_opted_out_at,
+        least_ignore_nulls(ba_contract_benefits.offering_ended_at, ba_contract_benefits.effective_to, contracts.contract_end_date) as end_at,
+        least_ignore_nulls(
+            ba_contract_benefits.offering_ended_at, ba_contract_benefits.effective_to, contracts.contract_end_date, ba_contract_benefits.ended_at
+        ) as ended_or_opted_out_at,
         to_char(contracts.actual_start_date, 'DD-MM-YYYY') as confirmed_end_date_dd_mm_yyyy,
         case
             when end_at is null or end_at > current_date() then 'Active'
