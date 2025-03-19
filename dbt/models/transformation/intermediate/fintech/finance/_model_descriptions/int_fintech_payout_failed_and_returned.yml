@@ -1,0 +1,140 @@
+version: 2
+
+models:
+  - name: int_fintech_payout_failed_and_returned
+    config:
+      group: finance
+    description: |
+      Capture failed and returned pay-out financial transactions and their counterparty 
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: financial_transaction_id_payout
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__financial_transaction_id_payout") }}
+
+      - name: reconciliation_id_payout
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__reconciliation_id_payout") }}
+
+      - name: document_id
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__document_id") }}
+
+      - name: financial_transaction_id_return
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__financial_transaction_id_return") }}
+
+      - name: reconciliation_id_return
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__reconciliation_id_return") }}
+
+      - name: document_type
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__document_type") }}
+
+      - name: document_status
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__document_status") }}
+
+      - name: bank_account_payout
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__bank_account_payout") }}
+
+      - name: direction_payout
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__direction_payout") }}
+
+      - name: tms_type_payout
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__tms_type_payout") }}
+
+      - name: currency_payout
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__currency_payout") }}
+
+      - name: return_document_type
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__return_document_type") }}
+
+      - name: return_direction
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__return_direction") }}
+
+      - name: tms_type_return
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__tms_type_return") }}
+
+      - name: currency_return
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__currency_return") }}
+
+      - name: amount_payout_lc
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__amount_payout_lc") }}
+
+      - name: amount_payout_usd
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__amount_payout_usd") }}
+
+      - name: fixed_fee_payout_lc
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__fixed_fee_payout_lc") }}
+
+      - name: amount_return_lc
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__amount_return_lc") }}
+
+      - name: amount_return_usd
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__amount_return_usd") }}
+
+      - name: fixed_fee_return_lc
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__fixed_fee_return_lc") }}
+
+      - name: cost_estimation_lc
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__cost_estimation_lc") }}
+
+      - name: total_cost_lc
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__total_cost_lc") }}
+
+      - name: total_cost_usd
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__total_cost_usd") }}
+
+      - name: days_payout_return
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__days_payout_return") }}
+
+      - name: is_doc_type_consistent
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__is_doc_type_consistent") }}
+
+      - name: is_doc_id_consistent
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__is_doc_id_consistent") }}
+
+      - name: is_currency_consistent
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__is_currency_consistent") }}
+
+      - name: is_bank_account_consistent
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__is_bank_account_consistent") }}
+
+      - name: created_at_payout
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__created_at_payout") }}
+
+      - name: created_at_return
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__created_at_return") }}
