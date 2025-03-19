@@ -100,7 +100,9 @@ base as ( -- Linking each custom field to it's own column
         max(case when trim(custom_field_title) = 'Sub-team' then custom_field_value end) as sub_team,
         max(case when trim(custom_field_title) = 'Job Seniority Level' then custom_field_value end) as job_seniority_level,
         max(case when trim(custom_field_title) = 'Sales - Sales Team' then custom_field_value end) as sales_team,
-        max(case when trim(custom_field_title) = 'Hiring Manager' then custom_field_value end) as cf_hiring_manager
+        max(case when trim(custom_field_title) = 'Hiring Manager' then custom_field_value end) as cf_hiring_manager,
+        max(case when custom_field_title = 'Backfill team member name' then custom_field_value end) as backfill_name
+
 
     from expanded_table
     group by all
@@ -151,9 +153,25 @@ openings as ( -- Brings information about the openings, the jobs a worker can ap
 ashby_users as ( -- Information about the Ashby Users (Deelers)
     select
         app_user_id,
-        concat(first_name, ' ', last_name) as author_name,
+        concat(first_name, ' ', last_name) as user_name,
         global_role as author_global_role
     from {{ ref('stg_ashby_deel__app_users') }}
+),
+
+job_user_id as ( -- Gets the name of the Deeler responsible for each role in the hiring process
+    select
+        jur.job_id,
+        max(case when p.process_role_type_title = 'Hiring Manager' then au.user_name end) as hiring_manager,
+        max(case when p.process_role_type_title = 'Recruiter' then au.user_name end) as recruiter,
+        max(case when p.process_role_type_title = 'Sourcer' then au.user_name end) as sourcer,
+        max(case when p.process_role_type_title = 'Recruiting Coordinator' then au.user_name end) as recruiting_coordinator
+
+    from {{ ref('stg_ashby_deel__job_user_roles') }} as jur
+        left join {{ ref('stg_ashby_deel__process_role_types') }} as p
+            on jur.process_role_type_id = p.process_role_type_id
+        left join ashby_users as au
+            on jur.user_id = au.app_user_id
+    group by all
 ),
 
 applications_base as ( -- Each application has a job linked to it. People apply for jobs
@@ -219,7 +237,7 @@ final as (
         o.team_id,
         o.job_id,
 
-        au.author_name,
+        au.user_name as author_name,
         au.author_global_role,
         cd.candidate_name,
         cd.candidate_email_address,
@@ -263,6 +281,7 @@ final as (
         b.job_seniority_level,
         b.sales_team,
         b.cf_hiring_manager,
+        b.backfill_name,
         app.number_of_hired_candidates,
         app.number_of_active_candidates,
         app.number_of_archived_candidates,
@@ -279,7 +298,12 @@ final as (
         o.opening_updated_at,
         o.opened_at,
         o.closed_at,
-        o.is_archived
+        o.is_archived,
+
+        jui.hiring_manager,
+        jui.recruiter,
+        jui.sourcer,
+        jui.recruiting_coordinator
 
     from base as b
         left join openings as o
@@ -291,6 +315,8 @@ final as (
         left join team_mapped as tm on o.team_id = tm.team_id
         left join candidates as cd
             on o.application_id = cd.application_id
+        left join job_user_id as jui
+            on o.job_id = jui.job_id
 
 )
 
