@@ -24,7 +24,7 @@ with final as (
 
         -- Strings
         status,
-        data['debtorDetails']['provider']::string as provider,
+        iff(provider = 'bts', data['debtorDetails']['provider']::string, provider) as provider,
         manual_provider,
         currency,
         fees:currency::text as to_currency,
