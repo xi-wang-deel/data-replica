@@ -35,6 +35,14 @@ models:
         description: |
           {{ doc("rpt_treasury_liquidity_daily_unpivot__amount_usd") }}
 
+      - name: amount_eod_fx_usd
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily_unpivot__amount_usd") }}
+
+      - name: amount_eod_fx_with_sign_usd
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily_unpivot__amount_usd") }}
+
       - name: saved_at
         description: |
           {{ doc("rpt_treasury_liquidity_daily_history__saved_at") }}

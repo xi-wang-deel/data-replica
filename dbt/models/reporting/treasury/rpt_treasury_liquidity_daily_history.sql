@@ -27,6 +27,8 @@ with final as (
         -- Numerics
         amount_usd,
         amount_with_sign_usd,
+        amount_eod_fx_usd,
+        amount_eod_fx_with_sign_usd,
 
         -- Booleans
         is_month_last_day_or_now,
