@@ -183,10 +183,10 @@ union_deel_core as (
     from credit_working
     where
         opportunity_owner_id not in ( -- SCs could also be Opp Owners but they can only get SPECIALIST credit
-            global_payroll_account_owner_id,
-            opportunity_hr_solutions_consultant_id,
-            global_payroll_solution_engineer_user_id,
-            peo_solutions_consultant_id
+            coalesce(global_payroll_account_owner_id, ''),
+            coalesce(opportunity_hr_solutions_consultant_id, ''),
+            coalesce(global_payroll_solution_engineer_user_id, ''),
+            coalesce(peo_solutions_consultant_id, '')
         )
 
     union all
