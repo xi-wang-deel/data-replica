@@ -1250,3 +1250,11 @@ models:
       - name: is_submitted_by_deel
         description: |
           {{ doc("int_zendesk_support_deel_tickets__is_submitted_by_deel") }}
+
+      - name: solved_at
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__solved_at") }}
+
+      - name: first_open_at
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__first_open_at") }}

@@ -212,6 +212,8 @@ select
     t.sunshine_user_id,
     t.sunshine_conversation_id,
     t.escalated_from_ticket_id,
+    t.transferred_from_ticket_id,
+    t.follow_up_from_ticket_id,
     t.escalated_side_ticket_id,
     t.escalator_user_id,
     t.side_ticket_id,
@@ -585,6 +587,8 @@ select
     metric.resolution_time_breached_at,
     calcom.first_booking_started_at as first_calcom_booking_started_at,
     calcom.last_booking_started_at as last_calcom_booking_started_at,
+    t.solved_at,
+    t.first_open_at,
 
     -- Semi-structured data
     comments.agent_comments_list,

@@ -58,6 +58,7 @@ daily_agent_zendesk_events as (
         d_date as date,
         count(distinct ticket_id) as tickets_touched,
         count(distinct case when times_assigned_to_agent > 0 then ticket_id end) as tickets_assigned,
+        count(distinct case when times_handled_by_agent > 0 then ticket_id end) as tickets_handled,
         count(distinct case when was_finally_solved_by_agent = true then ticket_id end) as tickets_finally_solved,
         count(distinct case when ticket_csat_score_for_agent is not null then ticket_id end) as tickets_with_csat,
         count(distinct case when ticket_csat_score_for_agent >= 4 then ticket_id end) as tickets_with_positive_csat,
@@ -236,6 +237,7 @@ final as (
         -- Numerics
         coalesce(z.tickets_touched, 0) as zd_tickets_touched,
         coalesce(z.tickets_assigned, 0) as zd_tickets_assigned,
+        coalesce(z.tickets_handled, 0) as zd_tickets_handled,
         coalesce(z.tickets_finally_solved, 0) as zd_tickets_finally_solved,
         coalesce(z.tickets_with_csat, 0) as zd_tickets_with_csat,
         coalesce(z.tickets_with_positive_csat, 0) as zd_tickets_with_positive_csat,

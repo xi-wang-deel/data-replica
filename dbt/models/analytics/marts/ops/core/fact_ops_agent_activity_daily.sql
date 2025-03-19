@@ -25,6 +25,7 @@ with final as (
 
         -- Numerics
         zd_tickets_assigned,
+        zd_tickets_handled,
         zd_tickets_finally_solved,
         zd_tickets_with_csat,
         zd_tickets_with_positive_csat,
@@ -37,6 +38,9 @@ with final as (
         zd_avg_csat_score,
         zd_qa_score_total,
         zd_avg_qa_score,
+        sum(zd_csat_total) over (partition by zendesk_user_id order by reporting_date rows between 27 preceding and current row)
+        / sum(zd_tickets_with_csat) over (partition by zendesk_user_id order by reporting_date rows between 27 preceding and current row)
+            as zd_avg_csat_score_sma28,
         zd_total_business_seconds_used_to_fulfill_frt,
         zd_total_business_seconds_used_to_fulfill_nrt,
         zd_total_business_seconds_used_to_fulfill_tpt,

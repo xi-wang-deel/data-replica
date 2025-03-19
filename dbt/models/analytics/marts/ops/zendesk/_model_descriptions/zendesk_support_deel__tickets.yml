@@ -1720,3 +1720,11 @@ models:
     - name: was_closed_in_under_1_sec
       description: |
         {{ doc("int_zendesk_support_deel_tickets__was_closed_in_under_1_sec") }}
+
+    - name: solved_at
+      description: |
+        {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__solved_at") }}
+
+    - name: first_open_at
+      description: |
+        {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__first_open_at") }}

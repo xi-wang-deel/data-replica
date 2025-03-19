@@ -84,6 +84,10 @@ models:
         description: |
           {{ doc("int_core_ops_agent_daily_activity__zd_tickets_assigned") }}
 
+      - name: zd_tickets_handled
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_handled") }}
+
       - name: zd_tickets_finally_solved
         description: |
           {{ doc("int_core_ops_agent_daily_activity__zd_tickets_finally_solved") }}
@@ -156,7 +160,7 @@ models:
         description: |
           {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_trt_breach") }}
           
-            - name: zd_first_reply_time_fulfillments
+      - name: zd_first_reply_time_fulfillments
         description: |
           {{ doc("int_core_ops_agent_daily_activity__zd_first_reply_time_fulfillments") }}
 
@@ -227,3 +231,7 @@ models:
       - name: zd_incorrect_escalations_to_zd
         description: |
           {{ doc("int_core_ops_agent_daily_activity__zd_incorrect_escalations_to_jira") }}
+
+      - name: zd_avg_csat_score_sma28
+        description: |
+          {{ doc("fact_ops_agent_activity_daily__zd_avg_csat_score_sma28") }}

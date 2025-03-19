@@ -92,6 +92,10 @@ models:
         description: |
           {{ doc("int_core_ops_agent_daily_activity__zd_tickets_assigned") }}
 
+      - name: zd_tickets_handled
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_handled") }}
+
       - name: zd_tickets_finally_solved
         description: |
           {{ doc("int_core_ops_agent_daily_activity__zd_tickets_finally_solved") }}

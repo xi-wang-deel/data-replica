@@ -80,6 +80,10 @@ Total of QA scores for this agent on this day
 Number of Zendesk tickets the agent was assigned to on this day
 {% enddocs %}
 
+{% docs int_core_ops_agent_daily_activity__zd_tickets_handled %}
+Number of Zendesk tickets the agent handled on this day
+{% enddocs %}
+
 {% docs int_core_ops_agent_daily_activity__zd_tickets_finally_solved %}
 Number of Zendesk tickets the agent solved (and were not reopened) on this day
 {% enddocs %}
