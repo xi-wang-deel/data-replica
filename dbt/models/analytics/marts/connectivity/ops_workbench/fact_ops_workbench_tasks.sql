@@ -63,9 +63,10 @@ with final as (
         assigned_at,
         escalated_at,
         first_status_change_at,
-        last_reopened_at
+        last_reopened_at,
 
         -- Semi-structured data
+        custom_fields_details
     from {{ ref('int_ops_workbench_tasks') }}
 
 )

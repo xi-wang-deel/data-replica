@@ -110,6 +110,24 @@ ops_users as (
             on ops_users.user_id = users.user_id
 ),
 
+custom_fields_deduped as (  -- dedup custom fields per task, prioritizing rows with task_configuration_id
+    select *
+    from {{ ref('int_ops_workbench_custom_fields') }}
+    where task_id is not null
+    qualify row_number() over (
+        partition by task_id, custom_field_name
+        order by case when task_configuration_id is not null then 1 else 2 end
+    ) = 1
+),
+
+custom_fields_aggregated as (
+    select
+        task_id,
+        object_agg(custom_field_name::variant, custom_value::variant) as custom_fields_details
+    from custom_fields_deduped
+    group by 1
+),
+
 final as (
     select
         -- IDs
@@ -167,9 +185,10 @@ final as (
         milestones.assigned_at,
         milestones.escalated_at,
         milestones.first_status_change_at,
-        reopened.last_reopened_at
-        -- Semi-structured data
+        reopened.last_reopened_at,
 
+        -- Semi-structured data
+        custom_fields_aggregated.custom_fields_details
     from
         {{ ref('stg_deel_ops_workbench__ops_workbench_tasks') }} as tasks
         left join task_milestones as milestones
@@ -190,6 +209,8 @@ final as (
             on task_configs.team_id = ops_teams.ops_team_id
         left join {{ ref('stg_seeds_countries') }} as countries
             on tasks.country = countries.alpha_2
+        left join custom_fields_aggregated
+            on tasks.task_id = custom_fields_aggregated.task_id
     where
         tasks.created_at > '2023-09-05 12:30' --select tasks that were created after the introduction of ops_workbench_task_logs table --noqa
 )

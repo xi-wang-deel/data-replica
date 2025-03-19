@@ -80,3 +80,7 @@ Indicates if the task was created by the system or user.
 {% docs int_ops_workbench_tasks__conclusion_actor_type %}
 Indicates if the task was concluded by system or user.
 {% enddocs %}
+
+{% docs int_ops_workbench_tasks__custom_fields_details %}
+JSON object mapping each custom field name to its corresponding value for the task.
+{% enddocs %}
