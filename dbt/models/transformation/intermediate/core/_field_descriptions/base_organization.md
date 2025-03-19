@@ -142,7 +142,8 @@ True if organization has API feature enabled on Platform
 {% enddocs %}
 
 {% docs base_organization__is_churn %}
-True/False - if the the last payment for this organization was made more than 2 month ago then it is considered churned
+True/False – An organization is considered churned if its last payment was made more than two months ago, meaning no SaaS revenue has been generated during that period.
+If this value is null, it indicates that the organization has not yet started generating SaaS revenue, resulting in an undefined churn status.
 {% enddocs %}
 
 {% docs base_organization__is_deel_engage_enabled %}
