@@ -24,6 +24,7 @@ view: derived_acquired_companies_data {
             , sum(count_entities) as count_entities
             , sum(count_employees) as count_employees
             , sum(count_employees) as count_payslips
+            , null as count_cycles
     from agg_astute
     group by all)
 
@@ -36,6 +37,7 @@ view: derived_acquired_companies_data {
             , count(distinct legal_entity_name) as count_entities
             , sum(count_employees) as count_employees
             , sum(count_payslips) as count_employees
+            , null as count_cycles
     from analytics.payroll.fact_paygroup_entity_data pg
         left join analytics.utils.dim_country c
             on lower(c.name) = lower(pg.legal_entity_country)
@@ -56,6 +58,7 @@ view: derived_acquired_companies_data {
             , count(distinct case when is_managed_payspace = true then payspace_entity_id else null end) as count_entities
             , sum(case when is_managed_payspace = true and revenue_type = 'Recurring'then employees_active else null end) as count_employees
             , sum(case when is_managed_payspace = true and revenue_type = 'Recurring'then payslips_billed else null end) as count_payslips
+            , null as count_cycles
     from raw_payspace
         left join analytics.utils.dim_country c
             on c.name = raw_payspace.country
@@ -74,6 +77,22 @@ view: derived_acquired_companies_data {
     where 1=1
         and p.payslip_status = 'published'
         and month >= '2024-01-01'
+    group by all
+    order by 1,2
+
+    )
+
+    ,  cycle_data as (
+    select date_trunc('month', cycle_start_date) as month
+            , payroll_legal_entity_country_code as country
+            , count(case when experience_type = 'GP' and has_embedded_payroll_enabled = false then payroll_event_id else null end) as count_gp_cycles
+            , count(case when experience_type = 'GP' and has_embedded_payroll_enabled = true then payroll_event_id else null end) as count_usp_cycles
+            , count(case when experience_type = 'EOR' then payroll_event_id else null end) as count_eor_cycles
+            , count(case when experience_type = 'PEO' then payroll_event_id else null end) as count_peo_cycles
+    from analytics.payroll.fact_payroll_cycles
+    where 1=1
+        and cycle_action_state = 'COMPLETE'
+        and net_salaries > 0
     group by all
     order by 1,2
 
@@ -166,9 +185,12 @@ view: derived_acquired_companies_data {
         , eor_deel_data.count_entities
         , eor_deel_data.count_employees
         , payslips_data.count_eor_payslips as count_payslips
+        , cycle_data.count_eor_cycles as count_cycles
     from eor_deel_data
         left join payslips_data
         on payslips_data.month = eor_deel_data.month and payslips_data.country = eor_deel_data.country
+        left join cycle_data
+        on cycle_data.month = eor_deel_data.month and cycle_data.country = eor_deel_data.country
     )
 
     , gp_deel_final as (
@@ -180,9 +202,12 @@ view: derived_acquired_companies_data {
         , gp_deel_data.count_entities
         , gp_deel_data.count_employees
         , payslips_data.count_gp_payslips as count_payslips
+        , cycle_data.count_gp_cycles as count_cycles
     from gp_deel_data
         left join payslips_data
         on payslips_data.month = gp_deel_data.month and payslips_data.country = gp_deel_data.country
+        left join cycle_data
+        on cycle_data.month = gp_deel_data.month and cycle_data.country = gp_deel_data.country
     )
 
     , usp_deel_final as (
@@ -194,9 +219,12 @@ view: derived_acquired_companies_data {
         , usp_deel_data.count_entities
         , usp_deel_data.count_employees
         , payslips_data.count_usp_payslips as count_payslips
+        , cycle_data.count_usp_cycles as count_cycles
     from usp_deel_data
         left join payslips_data
         on payslips_data.month = usp_deel_data.month and payslips_data.country = usp_deel_data.country
+        left join cycle_data
+        on cycle_data.month = usp_deel_data.month and cycle_data.country = usp_deel_data.country
     )
 
     , peo_deel_final as (
@@ -208,9 +236,12 @@ view: derived_acquired_companies_data {
         , peo_deel_data.count_entities
         , peo_deel_data.count_employees
         , payslips_data.count_peo_payslips as count_payslips
+        , cycle_data.count_peo_cycles as count_cycles
     from peo_deel_data
         left join payslips_data
         on payslips_data.month = peo_deel_data.month and payslips_data.country = peo_deel_data.country
+        left join cycle_data
+        on cycle_data.month = peo_deel_data.month and cycle_data.country = peo_deel_data.country
     )
 
 
@@ -306,6 +337,12 @@ view: derived_acquired_companies_data {
     sql: ${TABLE}."COUNT_PAYSLIPS" ;;
   }
 
+  measure: count_cycles {
+    label: "Count COMPLETED Cycles"
+    type: sum
+    sql: ${TABLE}."COUNT_CYCLES" ;;
+  }
+
     set: detail {
       fields: [
         month,
@@ -314,7 +351,8 @@ view: derived_acquired_companies_data {
         country,
         count_organizations,
         count_entities,
-        count_employees
+        count_employees,
+        count_cycles
       ]
     }
 
