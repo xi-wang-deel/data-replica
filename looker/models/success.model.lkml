@@ -13,6 +13,7 @@ include: "/looker/views/connectivity/ops_workbench/*/*fact_ops_workbench__team_r
 include: "/looker/views/connectivity/ops_workbench/*/*fact_ops_workbench_process_templates.view.lkml"
 include: "/looker/views/connectivity/ops_workbench/*/*fact_ops_workbench_process_steps.view.lkml"
 
+include: "/looker/views/core/*/*dim_contracts.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
 include: "/looker/views/core/*/*churn_and_retention.view.lkml"
@@ -22,10 +23,13 @@ include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_opportunities.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*customer_success_manager.view.lkml"
 
+include: "/looker/views/fintech/payments/*/*payment_issues.view.lkml"
 
 include: "/looker/views/onboarding/documents/*/*fact_legal_entity_document_requests.view.lkml"
-include: "/looker/views/fintech/payments/*/*payment_issues.view.lkml"
 include: "/looker/views/onboarding/*/dim_signup_and_onboarding_entities.view.lkml"
+
+include: "/looker/views/ops/jira/*/*fact_jira_issues.view.lkml"
+include: "/looker/views/ops/jira/*/*fact_jira_slas.view.lkml"
 
 include: "/looker/views/payroll/global_payroll/*/*dim_gp_entities.view.lkml"
 
@@ -117,63 +121,97 @@ explore: cs_engagement {
 }
 
 explore: cs_onboarding {
-  description: "Note: Using fields from views with the warning sign (⚠️) may impact the accuracy of certain metrics. Please avoid using fields from this view."
+  fields: [
+    ALL_FIELDS*,
+    -dim_contracts.name,
+    -dim_contracts.national_register_number,
+    -dim_contracts.worker_name,
+    -dim_contracts.worker_first_name,
+    -dim_contracts.worker_last_name,
+    -dim_contracts.worker_email,
+    -dim_contracts.invited_worker_email,
+    -dim_contracts.worker_signature
+  ]
+  description: "Note: Using fields from views with the warning sign (⚠️) may impact the accuracy of certain metrics - please avoid using fields from these views."
   label: "CS Onboarding"
-  view_label: ">> 1.0. CS Onboarding"
+  view_label: ">> 1.00. CS Onboarding"
   join: dim_organization {
-    view_label: "1.1. Organization"
+    view_label: "1.01. Dim Organization"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${cs_onboarding.organization_id} = ${dim_organization.organization_id} ;;
+    sql_on: ${cs_onboarding.organization_id} = ${dim_organization.organization_id};;
   }
   join: dim_salesforce_user {
     from: salesforce_users
-    view_label: "1.2. Salesforce Owner"
+    view_label: "1.02. Dim Salesforce User (Owner)"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${cs_onboarding.sf_owner_id} = ${dim_salesforce_user.user_id} ;;
+    sql_on: ${cs_onboarding.sf_owner_id} = ${dim_salesforce_user.user_id};;
   }
   join: gainsight_call_to_action {
-    view_label: "1.3. Call to Action"
+    view_label: "1.03. GS Call to Action"
     type: left_outer
     relationship: one_to_many
-    sql_on: ${cs_onboarding.success_plan_id} = ${gainsight_call_to_action.success_plan_id} ;;
+    sql_on: ${cs_onboarding.success_plan_id} = ${gainsight_call_to_action.success_plan_id};;
   }
   join: dim_gp_entities {
-    view_label: "1.4. Global Payroll Entities"
+    view_label: "1.04. Dim GP Entities"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${cs_onboarding.entity_id} ;;
+    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${cs_onboarding.entity_id};;
   }
   join: dim_legal_entity {
-    view_label: "1.5. Entities"
+    view_label: "1.05. Dim Legal Entity"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${cs_onboarding.entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+    sql_on: ${cs_onboarding.entity_id} = ${dim_legal_entity.legal_entity_id};;
   }
   join: dim_signup_and_onboarding_entities {
-    view_label: "1.6. Entity Onboarding Steps"
+    view_label: "1.06. Dim Signup And Onboarding Steps"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${cs_onboarding.entity_id} = ${dim_signup_and_onboarding_entities.legal_entity_id} ;;
+    sql_on: ${cs_onboarding.entity_id} = ${dim_signup_and_onboarding_entities.legal_entity_id};;
   }
   join: fact_legal_entity_document_requests {
-    view_label: "9.9. Entity Documents️ (⚠️ warning: changes granularity - check explore description ⚠️))"
+    view_label: "1.07. Fact Legal Entity Document️ Requests (⚠️ warning: changes granularity - check explore description ⚠️)"
     type: left_outer
     relationship: many_to_many
-    sql_on: ${cs_onboarding.entity_id} = ${fact_legal_entity_document_requests.legal_entity_id} ;;
+    sql_on: ${cs_onboarding.entity_id} = ${fact_legal_entity_document_requests.legal_entity_id};;
   }
   join: gainsight_activity_timeline {
-    view_label: "1.3. Activity Timeline"
+    view_label: "1.08. GS Activity Timeline (⚠️ warning: changes granularity - check explore description ⚠️)"
     type: left_outer
     relationship: one_to_many
     sql_on: ${cs_onboarding.success_plan_id} = ${gainsight_activity_timeline.success_plan_id};;
+  }
+  join: dim_contracts {
+    view_label: "1.09. Dim Contract (⚠️ warning: changes granularity - check explore description ⚠️)"
+    type: left_outer
+    sql_on: ${cs_onboarding.organization_id} = ${dim_contracts.organization_id};;
+    relationship: many_to_many
+  }
+  join: fact_jira_issues {
+    view_label: "1.10. Fact Jira Issues (⚠️ warning: changes granularity - check explore description ⚠️)"
+    type: left_outer
+    relationship: many_to_many
+    sql_on:
+      ${dim_contracts.contract_oid} = ${fact_jira_issues.contract_oid}
+      or ${cs_onboarding.organization_id} = ${fact_jira_issues.ea_redlining_organization_id}
+      or ${cs_onboarding.organization_id} = ${fact_jira_issues.opsf_org_id}
+    ;;
+  }
+  join: jira_slas {
+    from: fact_jira_slas
+    view_label: "1.11. Fact Jira Slas (⚠️ warning: changes granularity - check explore description ⚠️)"
+    type: left_outer
+    sql_on: ${fact_jira_issues.issue_id} = ${jira_slas.issue_id};;
+    relationship: one_to_many
   }
 }
 
 explore: cs_tech_stack {
   label: "CS Tech Stack"
-  description: "Note: Using fields from views with the warning sign (⚠️) may impact the accuracy of certain metrics. Please avoid using fields from this view."
+  description: "Note: Using fields from views with the warning sign (⚠️) may impact the accuracy of certain metrics - please avoid using fields from this view."
   view_label: ">> 1.0. CS Tech Stack"
   join: dim_organization {
     view_label: "1.1. Dim Organization"
@@ -450,7 +488,20 @@ explore: rpt_ic_eor_offboardings {
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
 }
+
 named_value_format: currency_value_format_2dec {
   value_format: "$0"
   # strict_value_format: yes
+}
+
+named_value_format: duration_minutes {
+  value_format: "0.0 \" min\""
+}
+
+named_value_format: duration_hours {
+  value_format: "0.0 \" h\""
+}
+
+named_value_format: duration_days {
+  value_format: "0.0 \" d\""
 }
