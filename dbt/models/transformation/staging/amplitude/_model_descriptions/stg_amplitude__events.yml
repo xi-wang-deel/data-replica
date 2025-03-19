@@ -178,3 +178,7 @@ models:
       - name: profile_id
         description: |
           {{ doc("stg_amplitude_events__profile_id") }}
+
+      - name: entity_id
+        description: |
+          {{ doc("stg_amplitude_events__entity_id") }}

@@ -33,6 +33,7 @@ final as (
         user_id as user_uuid,
         replace(user_properties['deel_user_id'], '@') as user_id,
         user_properties['organization_uuid'] as organization_uuid,
+        event_properties['entity_id']::varchar as entity_id,
 
         -- Strings
         country,

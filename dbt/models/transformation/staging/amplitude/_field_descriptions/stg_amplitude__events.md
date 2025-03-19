@@ -180,3 +180,7 @@ The time the event took place according to the user's device
 {% docs stg_amplitude_events__profile_id %}
 This is the legacy integer profile_id which connects to the BE tables
 {% enddocs %}
+
+{% docs stg_amplitude_events__entity_id %}
+Entity ID related to the event, which connects to the BE tables
+{% enddocs %}

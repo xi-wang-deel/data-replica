@@ -759,6 +759,40 @@ adoption_pit_monday as (
     from cum_pit_monday_adoption
 ),
 
+/* Self-service GP Activation */
+
+gp_activation_events as (
+    select
+        event_at::date as gp_activated_date,
+        -- if is_deel_internal = false it means the Client activated GP
+        count(distinct case when is_deel_internal = false then entity_id end) as count_gp_entities_self_service_activated,
+        count(distinct entity_id) as count_gp_entities_activated
+    from {{ ref('int_amplitude_events') }}
+    where
+        event_type = 'Payroll Activation - Finish Payroll Activation'
+    group by 1
+),
+
+adoption_self_service_gp_activation as (
+    select
+        d.date,
+        round(gpa.count_gp_entities_self_service_activated / nullif(gpa.count_gp_entities_activated, 0), 4) as adoption_rate,
+        gpa.count_gp_entities_self_service_activated as adoption_rate_numerator,
+        gpa.count_gp_entities_activated as adoption_rate_denominator,
+        'Self-service GP Activation' as feature_name,
+        'Self-service GP Activation Adoption Rate' as adoption_metric_name,
+        'client' as feature_users,
+        'GTM-48034' as gtm_epic,
+        'GTM-59910' as gtm_data_task
+    from dim_date as d
+        left join gp_activation_events as gpa
+            on d.date = gpa.gp_activated_date
+    where
+        -- Feature release date
+        d.date >= '2024-10-29'
+),
+
+
 /* UNION ALL FEATURES
     Right now, table only have one feature.
     So the union all will be created with next feature data
@@ -822,6 +856,9 @@ union_all_features as (
     union all
     select *
     from adoption_pit_monday
+    union all
+    select *
+    from adoption_self_service_gp_activation
 ),
 
 final as (
