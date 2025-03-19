@@ -46,16 +46,19 @@ CONFIG = {
     },
 }
 
-OUTBOUND_INTEGRATIONS = os.getenv("OUTBOUND_INTEGRATIONS", "DEV_OUTBOUND_INTEGRATIONS")
-RAW = os.getenv("SNOWFLAKE_RAW_DB", "DEV_RAW")
+OUTBOUND_INTEGRATIONS = os.getenv("SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB", "OUTBOUND_INTEGRATIONS")
+RAW = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
 STAGE = f"{RAW}.API.S3_STAGE_LOOKER_EXPORTS"
 
 
 sql = """
         COPY INTO @{stage}/{s3_path}/{table}
         from {db}.{schema}.{table}
-        FILE_FORMAT = (FORMAT_NAME = '{file_format}'
-                      COMPRESSION = NONE )
+        FILE_FORMAT = (
+            FORMAT_NAME = '{file_format}'
+            FIELD_OPTIONALLY_ENCLOSED_BY = '"'
+            COMPRESSION = NONE
+        )
         OVERWRITE = TRUE
         SINGLE = FALSE
         HEADER = TRUE
