@@ -4,9 +4,9 @@ view: fact_ops_workbench_tasks {
     -- if prod -- analytics.ops_workbench.fact_ops_workbench_tasks
     ;;
 
-## Owner: Bohdan Karasov
+## Owner: LUIZ_BRITO
 ## Created date: 2023-09-20
-## Updated date: 2024-07-12
+## Updated date: 2025-03-19
 ## Description: This view stores information about WorkBench tasks that the Ops team needs to measure workflow performance that has been migrated to Admin.
 
 ############
@@ -314,6 +314,12 @@ view: fact_ops_workbench_tasks {
     type: yesno
     sql: ${TABLE}."IS_TASK_CONFIG_ARCHIVED" ;;
     description: "Indicates if task config is archived or not"
+  }
+
+  dimension: custom_fields_details {
+    type: string
+    sql: ${TABLE}."CUSTOM_FIELDS_DETAILS" ;;
+    description: "JSON object mapping each custom field name to its corresponding value for the task"
   }
 
 #}
