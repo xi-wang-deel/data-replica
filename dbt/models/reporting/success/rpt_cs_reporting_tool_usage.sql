@@ -13,20 +13,34 @@ arr as (
     select
         reporting_month,
         organization_id,
+        is_active_end_of_month as is_active_in_month,
+        csm_client_segment_current,
+        csm_name_current,
+        csm_manager_name_current,
+        csm_client_segment,
+        csm_name,
+        csm_manager_name,
         sum(saas_revenue_usd * 12) as arr_usd
 
     from
         {{ ref('fact_success_organization_monthly') }}
 
     group by
-        1,
-        2
+        all
 ),
 
 cumulative_arr as (
     select
         reporting_month,
         organization_id,
+        is_active_in_month,
+        csm_client_segment_current,
+        csm_name_current,
+        csm_manager_name_current,
+        csm_client_segment,
+        csm_name,
+        csm_manager_name,
+        arr_usd,
         sum(arr_usd) over (partition by reporting_month order by arr_usd desc) as cumulative_arr_usd,
         row_number() over (partition by reporting_month order by arr_usd asc) as rank_asc_arr_usd
 
@@ -38,6 +52,14 @@ hvc as (
     select
         ca.reporting_month,
         ca.organization_id,
+        ca.is_active_in_month,
+        ca.csm_client_segment_current,
+        ca.csm_name_current,
+        ca.csm_manager_name_current,
+        ca.csm_client_segment,
+        ca.csm_name,
+        ca.csm_manager_name,
+        ca.arr_usd,
         ca.cumulative_arr_usd,
         ta.cumulative_arr_usd as total_arr_usd,
         ca.cumulative_arr_usd / nullif(total_arr_usd, 0) as perc_total_arr_usd,
@@ -56,9 +78,17 @@ calculation as (
     select
         date_trunc(month, mdbpod.reporting_date) as reporting_month,
         mdbpod.organization_id,
+        hvc.is_active_in_month,
+        hvc.csm_client_segment_current,
+        hvc.csm_name_current,
+        hvc.csm_manager_name_current,
+        hvc.csm_client_segment,
+        hvc.csm_name,
+        hvc.csm_manager_name,
+        hvc.arr_usd,
         hvc.is_high_value_client,
-        round(sum(mdbpod.count_dashboards)) as dashboard_usage,
-        round(sum(mdbpod.count_custom_data_reports)) as custom_data_report_usage,
+        round(sum(ifnull(mdbpod.count_dashboards, 0))) as dashboard_usage,
+        round(sum(ifnull(mdbpod.count_custom_data_reports, 0))) as custom_data_report_usage,
         dashboard_usage + custom_data_report_usage as reporting_usage,
         case
             when reporting_usage < 10 then 'low usage'
@@ -87,12 +117,20 @@ final as (
         reporting_month,
 
         -- Booleans --
+        is_active_in_month,
         is_high_value_client,
 
         -- Strings --
+        csm_client_segment_current,
+        csm_name_current,
+        csm_manager_name_current,
+        csm_client_segment,
+        csm_name,
+        csm_manager_name,
         reporting_usage_level,
 
         -- Numeric --
+        arr_usd,
         dashboard_usage,
         custom_data_report_usage,
         reporting_usage

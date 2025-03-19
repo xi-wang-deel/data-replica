@@ -19,6 +19,10 @@ Indicates the level of usage of the Reporting Tool:
 * High Usage: more than 49 times per month.
 {% enddocs %}
 
+{% docs rpt_cs_reporting_tool_usage__arr_usd %}
+SaaS revenue of the organization in the Reporting Month, multiplied by 12 (months).
+{% enddocs %}
+
 {% docs rpt_cs_reporting_tool_usage__dashboard_usage %}
 Number of times a dashboard was used.
 {% enddocs %}

@@ -24,13 +24,45 @@ models:
         description: |
           {{ doc("rpt_cs_reporting_tool_usage__reporting_month") }}
 
+      - name: is_active_in_month
+        description: |
+          {{ doc("int_retention_organization_monthly__is_active_end_of_month") }}
+
       - name: is_high_value_client
         description: |
           {{ doc("rpt_cs_reporting_tool_usage__is_high_value_client") }}
 
+      - name: csm_client_segment_current
+        description: |
+          {{ doc("fact_success_organization_monthly__csm_client_segment_current") }}
+
+      - name: csm_name_current
+        description: |
+          {{ doc("fact_success_organization_monthly__csm_name_current") }}
+
+      - name: csm_manager_name_current
+        description: |
+          {{ doc("fact_success_organization_monthly__csm_manager_name_current") }}
+
+      - name: csm_client_segment
+        description: |
+          {{ doc("fact_success_organization_monthly__csm_client_segment") }}
+
+      - name: csm_name
+        description: |
+          {{ doc("fact_success_organization_monthly__csm_name") }}
+
+      - name: csm_manager_name
+        description: |
+          {{ doc("fact_success_organization_monthly__csm_manager_name") }}
+
       - name: reporting_usage_level
         description: |
           {{ doc("rpt_cs_reporting_tool_usage__reporting_usage_level") }}
+
+      - name: arr_usd
+        description: |
+          {{ doc("rpt_cs_reporting_tool_usage__arr_usd") }}
 
       - name: dashboard_usage
         description: |
