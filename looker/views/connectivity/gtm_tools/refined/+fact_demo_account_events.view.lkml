@@ -74,7 +74,7 @@ view: +fact_demo_account_events {
   }
 
   measure: num_errors {
-    type: count
+    type: sum
     sql: CASE WHEN ${is_error} THEN 1 END ;;
     description: "Total number of errors encountered"
     value_format_name: decimal_0
