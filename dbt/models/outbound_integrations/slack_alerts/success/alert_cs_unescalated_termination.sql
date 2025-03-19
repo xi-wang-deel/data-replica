@@ -28,8 +28,8 @@ with contracts as (
         organization_id,
         termination_created_at,
         termination_reason,
-        eor_contract_id,
-        eor_employee_contract_admin_dash_link
+        contract_id,
+        admin_dash_link
     from {{ ref('dim_contracts') }}
     where
         is_shielded = true
@@ -42,9 +42,9 @@ terminations as (
         contracts.*,
         do.csm,
         do.name as organization_name,
-        array_remove(array_construct(csm.slack_user_id, csm_mgr.slack_user_id), null) as slack_user_ids
+        array_construct(csm.slack_user_id, csm_mgr.slack_user_id) as slack_user_ids
     from contracts
-        inner join {{ ref('dim_organization') }} as do
+        left join {{ ref('dim_organization') }} as do
             on contracts.organization_id = do.organization_id
         left join {{ ref('dim_deel_org_chart_relationships') }} as csm
             on csm.deel_work_email = do.csm_email
