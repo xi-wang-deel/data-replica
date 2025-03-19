@@ -116,6 +116,15 @@ view: fact_ops_agent_activity_daily {
     description: "Number of Zendesk tickets the agent was assigned to on this day"
   }
 
+  dimension: zd_tickets_handled {
+    hidden: yes
+    label: "# Tickets Handled"
+    group_label: "ZD Actions"
+    type: number
+    sql: ${TABLE}.zd_tickets_handled ;;
+    description: "Number of Zendesk tickets the agent handled on this day"
+  }
+
   dimension: zd_tickets_solved {
     hidden: yes
     label: "# Tickets Solved"
@@ -203,6 +212,15 @@ view: fact_ops_agent_activity_daily {
     type: number
     sql: ${TABLE}.zd_avg_csat_score ;;
     description: "Average CSAT score of Zendesk tickets for this agent on this day"
+  }
+
+  dimension: zd_avg_csat_score_sma28 {
+    hidden: yes
+    label: "Avg Daily CSAT Score SMA28"
+    group_label: "ZD CSAT"
+    type: number
+    sql: ${TABLE}.zd_avg_csat_score ;;
+    description: "Average CSAT score of Zendesk tickets for this agent over the past 28 days"
   }
 
   dimension: zd_qa_score_total {

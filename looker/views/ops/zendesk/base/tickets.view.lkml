@@ -3358,6 +3358,35 @@ view: tickets{
       description: "Number of distinct assignees who have been assigned to the ticket."
     }
 
+    dimension_group: solved {
+      group_label: "Solved"
+      type: time
+      datatype: timestamp
+      timeframes: [
+        raw,
+        time,
+        date,
+        week,
+        month,
+        quarter,
+        year
+      ]
+      sql:${TABLE}.solved_at ;;
+    }
+
+    dimension_group: first_open_at {
+      group_label: "First Open"
+      type: time
+      datatype: timestamp
+      timeframes: [
+        raw,
+        time,
+        date,
+        week,
+      ]
+      sql:${TABLE}.first_open_at ;;
+    }
+
 #}
 
   }

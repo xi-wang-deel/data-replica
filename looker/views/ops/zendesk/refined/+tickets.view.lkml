@@ -4938,7 +4938,19 @@ view: +tickets {
       quarter,
       year
     ]
-    sql:${tickets_history_fact.solved_raw} ;;
+    sql:${TABLE}.solved_at ;;
+  }
+
+  dimension_group: first_open_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+    ]
+    sql:${TABLE}.first_open_at ;;
   }
 
 ##########################################################

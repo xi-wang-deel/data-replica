@@ -112,6 +112,47 @@ view: +fact_ops_agent_activity_daily {
     sql: ${zd_incorrect_escalations_to_zd} + ${zd_incorrect_escalations_to_jira} ;;
     description: "Number of escalations that are declined (incorrect) made by this agent on this day"
   }
+
+  dimension: zd_tickets_solved_bucket {
+    label: "# Tickets Solved Bucket"
+    group_label: "Buckets"
+    type: tier
+    tiers: [1,5,10,20]
+    style: integer
+    sql: ${zd_tickets_solved} ;;
+    description: "Bucketed number of ZD tickets solved this day"
+  }
+
+  dimension: zd_tickets_handled_bucket {
+    label: "# Tickets Handled Bucket"
+    group_label: "Buckets"
+    type: tier
+    tiers: [1,5,10,20]
+    style: integer
+    sql: ${zd_tickets_handled} ;;
+    description: "Bucketed number of ZD tickets handled this day"
+  }
+
+  dimension: zd_avg_csat_score_bucket {
+    label: "Avg CSAT Score Bucket"
+    group_label: "Buckets"
+    type: tier
+    tiers: [3,4,4.5,5]
+    style: interval
+    sql: ${zd_avg_csat_score} ;;
+    description: "Bucketed avg CSAT score for ZD tickets on this day"
+  }
+
+  dimension: zd_avg_csat_score_sma28_bucket {
+    label: "SMA28 Avg CSAT Score Bucket"
+    group_label: "Buckets"
+    type: tier
+    tiers: [3,4,4.5,5]
+    style: interval
+    sql: ${zd_avg_csat_score} ;;
+    description: "Bucketed avg CSAT score for ZD tickets over the past 28 days"
+  }
+
 #}
 
 #################
@@ -750,6 +791,14 @@ view: +fact_ops_agent_activity_daily {
     sql: ${sum_zd_incorrect_escalations} / nullif(${sum_zd_escalations}, 0);;
     description: "Proportion of escalations by the agent that were incorrect"
     value_format_name: percent_2
+  }
+
+  measure: count_distinct_zd_agents {
+    label: "ZD Agent Count"
+    group_label: "Agent Count"
+    type: count_distinct
+    sql: ${zendesk_user_id} ;;
+    description: "Unique count of Zendesk Agents"
   }
 
 #}
