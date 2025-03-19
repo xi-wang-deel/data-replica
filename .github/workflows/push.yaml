@@ -20,6 +20,7 @@ jobs:
       PYTHONPATH: ${{ github.workspace }}
       GITHUB_WORKFLOW: ${{ github.workflow }}
       WORKFLOW_RUN_ID: ${{ github.run_id }}
+      AIRFLOW_VERSION: "2.8.1"
     defaults:
       run:
         working-directory: ${{ github.workspace }}
@@ -175,13 +176,15 @@ jobs:
       - name: copy airflow files
         env:
           CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
-          AIRFLOW_VERSION: 2.8.1
+          # AIRFLOW_VERSION: 2.8.1
         run: |
           zip_plugins="False"
+          airflow_version_formatted=${AIRFLOW_VERSION//./_}
+
           for file in $CHANGED_FILES; do
               if [[ "$file" == airflow/* ]]; then
                 if [[ "$file" == airflow/startup.sh ]]; then
-                  aws s3 cp "airflow/startup.sh" "s3://deel-data/airflow/startup.sh"
+                  aws s3 cp "airflow/startup.sh" "s3://deel-data/airflow/startup_${airflow_version_formatted}.sh"
                 fi
                 if [[ "$file" == airflow/requirements.txt ]] || [[ "$file" == airflow/plugins/* ]]; then
                   zip_plugins="True"
@@ -193,16 +196,16 @@ jobs:
             sed -i '1d' airflow/requirements.txt
             sed -i '1i--find-links /usr/local/airflow/plugins' airflow/requirements.txt
             sed -i '1i--no-index' airflow/requirements.txt
-            sed -i '1i--constraint "/usr/local/airflow/dags/constraints.txt"' airflow/requirements.txt
+            sed -i "1i--constraint \"/usr/local/airflow/dags/constraints_${airflow_version_formatted}.txt\"" airflow/requirements.txt
             sudo apt update -y
             sudo apt install zip -y
             cd airflow/plugins
             chmod -R 755 .
             zip -r plugins.zip .
             cd -
-            aws s3 cp "airflow/requirements.txt" "s3://deel-data/airflow/requirements.txt"
-            curl -sL "https://raw.githubusercontent.com/apache/airflow/constraints-${{ env.AIRFLOW_VERSION }}/constraints-3.11.txt" | aws s3 cp - "s3://deel-data/airflow/dags/constraints.txt"
-            aws s3 cp "airflow/plugins/plugins.zip" "s3://deel-data/airflow/plugins.zip"
+            aws s3 cp "airflow/requirements.txt" "s3://deel-data/airflow/requirements_${airflow_version_formatted}.txt"
+            curl -sL "https://raw.githubusercontent.com/apache/airflow/constraints-${{ env.AIRFLOW_VERSION }}/constraints-3.11.txt" | aws s3 cp - "s3://deel-data/airflow/dags/constraints_${airflow_version_formatted}.txt"
+            aws s3 cp "airflow/plugins/plugins.zip" "s3://deel-data/airflow/plugins_${airflow_version_formatted}.zip"
           fi
   
       - name: dbt clean

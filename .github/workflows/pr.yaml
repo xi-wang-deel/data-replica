@@ -21,6 +21,7 @@ env:
     CI: 'true'  # Setting CI variable to true for DBT standard CI checks.
     ENVIRONMENT: "ci"
     PYTHON_VERSION: "3.11.7"
+    AIRFLOW_VERSION: "2.8.1"
 jobs:
   get_changed_files:
     runs-on: [global-general]
@@ -87,7 +88,6 @@ jobs:
       DBT_PROFILES_DIR: ${{ github.workspace }}/dbt
       DBT_PROJECT_DIR: ${{ github.workspace }}/dbt
       DBT_TARGET_DIR: ${{ github.workspace }}/dbt/target
-      AIRFLOW_VERSION: 2.8.1
     steps:
       - uses: actions/checkout@v3
       - uses: ./.github/actions/aws-credentials-setup
@@ -121,6 +121,8 @@ jobs:
       - name: airflow CI s3 sync
         id: airflow-ci-s3-sync
         run: |
+          echo "Airflow Version: ${AIRFLOW_VERSION}"
+          airflow_version_formatted=${AIRFLOW_VERSION//./_}
           echo "dbt_user:"
           echo ${{ env.SNOWFLAKE_DBT_USER }}
           echo "Airflow changed files:"          
@@ -134,7 +136,7 @@ jobs:
           for file in $CHANGED_AIRFLOW_FILES; do            
             if [[ "$file" == airflow/startup.sh ]]; then
               restart_airflow="True"
-              aws s3 cp airflow/startup.sh "${S3_PATH}/startup.sh"
+              aws s3 cp airflow/startup.sh "${S3_PATH}/startup_${airflow_version_formatted}.sh"
             fi
             if [[ "$file" == airflow/requirements.txt ]] || [[ "$file" == airflow/plugins/* ]]; then
               restart_airflow="True"
@@ -174,7 +176,7 @@ jobs:
             sed -i '1d' airflow/requirements.txt
             sed -i '1i--find-links /usr/local/airflow/plugins' airflow/requirements.txt
             sed -i '1i--no-index' airflow/requirements.txt
-            sed -i '1i--constraint "/usr/local/airflow/dags/constraints.txt"' airflow/requirements.txt
+            sed -i "1i--constraint \"/usr/local/airflow/dags/constraints_${airflow_version_formatted}.txt\"" airflow/requirements.txt
             echo "Zipping plugins..."
             sudo apt update -y
             sudo apt install zip -y
@@ -182,9 +184,9 @@ jobs:
             chmod -R 755 .
             zip -r plugins.zip .
             cd -
-            aws s3 cp "airflow/plugins/plugins.zip" "${S3_PATH}/plugins.zip"
-            aws s3 cp "airflow/requirements.txt" "${S3_PATH}/requirements.txt"
-            curl -sL "https://raw.githubusercontent.com/apache/airflow/constraints-${{ env.AIRFLOW_VERSION }}/constraints-3.11.txt" | aws s3 cp - "${S3_PATH}/dags/constraints.txt"
+            aws s3 cp "airflow/plugins/plugins.zip" "${S3_PATH}/plugins_${airflow_version_formatted}.zip"
+            aws s3 cp "airflow/requirements.txt" "${S3_PATH}/requirements_${airflow_version_formatted}.txt"
+            curl -sL "https://raw.githubusercontent.com/apache/airflow/constraints-${{ env.AIRFLOW_VERSION }}/constraints-3.11.txt" | aws s3 cp - "${S3_PATH}/dags/constraints_${airflow_version_formatted}.txt"
           fi
           # Always sync the dbt profile
           echo "Syncing dbt profile..."
