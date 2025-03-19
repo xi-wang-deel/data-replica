@@ -39,7 +39,7 @@ models:
           - accepted_values:
               values: ['DEEL_ADMIN', 'DEEL_SLACK', 'DEEL_USER', 'DEEL_WEB',
               'EXTENSION_USER', 'SLACK_COMMUNITY_USER', 'SLACK_EXTERNAL_USER', 
-              'SUPPORT_USER', 'ZAPIER_USER', 'DEEL_EVERYWHERE']
+              'SUPPORT_USER', 'ZAPIER_USER', 'DEEL_EVERYWHERE', 'EMAIL']
               config:
                 severity: warn
                 meta: {'slack_channel_id': 'C089V7M657X'}
