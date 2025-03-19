@@ -4,6 +4,7 @@ models:
   - name: em_fivetran_raw_tables_in_use
     config:
       group: data_platform
+      enabled: false
     description: |      
       This table contains the list of all tables loaded by fivetran that are being used in our dbt project. It is 
       used to perform the migration from estuary to fivetran. Once migration is completed it can be deleted

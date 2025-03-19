@@ -4,6 +4,7 @@ models:
   - name: em_fivetran_tables_to_stop_syncing
     config:
       group: data_platform
+      enabled: false
     description: |      
       This table contains the list of all tables loaded by fivetran that are not being used in our dbt project.
 
