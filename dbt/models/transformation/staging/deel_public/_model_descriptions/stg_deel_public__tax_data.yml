@@ -42,3 +42,48 @@ models:
         description: |
           {{ doc("deel_public__tax_data__data") }}
 
+      - name: fund_name
+        description: |
+          {{ doc("deel_public__tax_data__fund_name") }}
+
+      - name: fund_abn_number
+        description: |
+          {{ doc("deel_public__tax_data__fund_abn_number") }}
+
+      - name: super_fund_membership_number
+        description: |
+          {{ doc("deel_public__tax_data__super_fund_membership_number") }}
+
+      - name: tfn
+        description: |
+          {{ doc("deel_public__tax_data__tfn") }}
+
+      - name: usi
+        description: |
+          {{ doc("deel_public__tax_data__usi") }}
+
+      - name: smsf_name
+        description: |
+          {{ doc("deel_public__tax_data__smsf_name") }}
+
+      - name: smsf_abn_number
+        description: |
+          {{ doc("deel_public__tax_data__smsf_abn_number") }}
+
+      - name: smsf_account_number
+        description: |
+          {{ doc("deel_public__tax_data__smsf_account_number") }}
+
+      - name: smsf_street
+        description: |
+          {{ doc("deel_public__tax_data__smsf_street") }}
+
+      - name: smsf_state
+        description: |
+          {{ doc("deel_public__tax_data__smsf_state") }}
+
+      - name: smsf_zip
+        description: |
+          {{ doc("deel_public__tax_data__smsf_zip") }}
+
+

@@ -17,6 +17,19 @@ with final as (
 
         -- Strings
         type as tax_data_type,
+        data['fundName']::text as fund_name,
+        data['smsfName']::text as smsf_name,
+        data['smsfStreet']::text as smsf_street,
+        data['state']::text as smsf_state,
+        data['zip']::text as smsf_zip,
+
+        -- Integers
+        data['fundAbnNumber']::int as fund_abn_number,
+        data['superFundMembershipNumber']::int as super_fund_membership_number,
+        data['tfn']::int as tfn,
+        data['usi']::int as usi,
+        data['smsfAbnNumber']::int as smsf_abn_number,
+        data['smsfAccountNumber']::int as smsf_account_number,
 
         -- Timestamps
         created_at,
