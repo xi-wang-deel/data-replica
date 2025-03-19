@@ -35,6 +35,30 @@ view: rpt_treasury_liquidity_daily_unpivot {
     description: "Boolean indicating if the date is the last day of month or the last date we have for this month."
   }
 
+  dimension: amount_usd {
+    type: number
+    sql: ${TABLE}.amount_usd ;;
+    description: "Amount for this given entity name. More details about each entity can be found in the documentation of rpt_treasury_liquidity."
+  }
+
+  dimension: amount_with_sign_usd {
+    type: number
+    sql: ${TABLE}.amount_with_sign_usd ;;
+    description: "Amount for this given entity name. More details about each entity can be found in the documentation of rpt_treasury_liquidity."
+  }
+
+  dimension: amount_eod_fx_usd {
+    type: number
+    sql: ${TABLE}.amount_eod_fx_usd ;;
+    description: "Amount for this given entity name using eod fx. More details about each entity can be found in the documentation of rpt_treasury_liquidity."
+  }
+
+  dimension: amount_eod_fx_with_sign_usd {
+    type: number
+    sql: ${TABLE}.amount_eod_fx_with_sign_usd ;;
+    description: "Amount for this given entity with fx sign using eod fx. More details about each entity can be found in the documentation of rpt_treasury_liquidity."
+  }
+
   dimension_group: date {
     type: time
     timeframes: [

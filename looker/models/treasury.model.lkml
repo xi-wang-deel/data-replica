@@ -28,6 +28,7 @@ include: "/looker/views/reporting/treasury/*/*rpt_fx_monthly_activity.view.lkml"
 include: "/looker/views/reporting/treasury/*/*rpt_client_balance_prefunding_daily_balance.view.lkml"
 include: "/looker/views/reporting/treasury/*/*rpt_financial_account_missing_balances_backlog.view.lkml"
 include: "/looker/views/reporting/treasury/*/*rpt_treasury_liquidity_daily_unpivot.view.lkml"
+include: "/looker/views/reporting/treasury/*/*rpt_treasury_liquidity_daily_history.view.lkml"
 include: "/looker/views/reporting/treasury/*/*rpt_fx_forecast_daily.view.lkml"
 include: "/looker/views/reporting/treasury/*/*rpt_fx_forecast_consolidated_history.view.lkml"
 
@@ -363,6 +364,12 @@ explore: rpt_treasury_liquidity_daily_unpivot {
   description: "Pivoted table of the rpt_treasury_liquidity_daily explore"
 }
 
+explore: rpt_treasury_liquidity_daily_history {
+  label: "Treasury Liquidity Daily History"
+  view_label: "» Treasury Liquidity Daily History"
+  description: "History of the rpt_treasury_liquidity_daily_unpivot"
+}
+
 explore: rpt_fx_monthly_activity {
   label: "FX Monthly Activity"
   view_label: "» FX Monthly Activity"
@@ -583,4 +590,8 @@ named_value_format: million_thousand_value_format {
 
 named_value_format: negative_million_thousand_value_format {
   value_format: "[<=1000000]0.00,,\"M\";[<=1000]0,\"K\";0"
+}
+
+named_value_format: million_suffix_value_format {
+  value_format: "\"$\"0.00\" M\""
 }

@@ -343,158 +343,157 @@ view: +rpt_treasury_liquidity_daily_unpivot {
     value_format_name: currency_value_format
     description: "Amount USD for this given entity"
     sql: case
-          when ${entity_name} = 'MEDIUM_LONG_TERM_INVESTMENTS' then ${TABLE}.amount_usd * ${investment_multiplier}
-          when ${entity_name} = 'IC_BALANCE_USD' then ${TABLE}.amount_usd * ${ic_holdings_multiplier}
-          when ${entity_name} = 'DEPOSIT_USD_RUNNING_BAL' then ${TABLE}.amount_usd * ${deposit_multiplier}
-          when ${entity_name} = 'PENDING_INVOICE_PAYMENTS_USD' then ${TABLE}.amount_usd * ${pending_invoices_multiplier}
-          else ${TABLE}.amount_usd
+          when ${entity_name} = 'MEDIUM_LONG_TERM_INVESTMENTS' then ${amount_usd} * ${investment_multiplier}
+          when ${entity_name} = 'IC_BALANCE_USD' then ${amount_usd} * ${ic_holdings_multiplier}
+          when ${entity_name} = 'DEPOSIT_USD_RUNNING_BAL' then ${amount_usd} * ${deposit_multiplier}
+          when ${entity_name} = 'PENDING_INVOICE_PAYMENTS_USD' then ${amount_usd} * ${pending_invoices_multiplier}
+          else ${amount_usd}
         end;;
   }
+
   measure:  sum_amount_with_sign_usd{
     type:  sum
     label: "Sum Amount with sign USD"
     value_format_name: currency_value_format
     description: "Amount for this given entity name. Is positive if representing holdings, negative if money owed."
     sql: case
-          when ${entity_name} = 'MEDIUM_LONG_TERM_INVESTMENTS' then ${TABLE}.amount_with_sign_usd * ${investment_multiplier}
-          when ${entity_name} = 'IC_BALANCE_USD' then ${TABLE}.amount_with_sign_usd * ${ic_holdings_multiplier}
-          when ${entity_name} = 'DEPOSIT_USD_RUNNING_BAL' then ${TABLE}.amount_with_sign_usd * ${deposit_multiplier}
-          when ${entity_name} = 'PENDING_INVOICE_PAYMENTS_USD' then ${TABLE}.amount_with_sign_usd * ${pending_invoices_multiplier}
-          else ${TABLE}.amount_with_sign_usd
+          when ${entity_name} = 'MEDIUM_LONG_TERM_INVESTMENTS' then ${amount_with_sign_usd} * ${investment_multiplier}
+          when ${entity_name} = 'IC_BALANCE_USD' then ${amount_with_sign_usd} * ${ic_holdings_multiplier}
+          when ${entity_name} = 'DEPOSIT_USD_RUNNING_BAL' then ${amount_with_sign_usd} * ${deposit_multiplier}
+          when ${entity_name} = 'PENDING_INVOICE_PAYMENTS_USD' then ${amount_with_sign_usd} * ${pending_invoices_multiplier}
+          else ${amount_with_sign_usd}
         end;;
   }
 
   measure:  sum_amount_in_million_with_sign_usd{
     type:  sum
     label: "Sum Amount in Million with Sign USD"
-    value_format: "\"$\"0.00\" M\""
+    value_format_name: million_suffix_value_format
     description: "Amount for this given entity name. Is positive if representing holdings, negative if money owed."
     sql: case
-          when ${entity_name} = 'MEDIUM_LONG_TERM_INVESTMENTS' then ${TABLE}.amount_with_sign_usd * ${investment_multiplier} / 1000000
-          when ${entity_name} = 'IC_BALANCE_USD' then ${TABLE}.amount_with_sign_usd * ${ic_holdings_multiplier} / 1000000
-          when ${entity_name} = 'DEPOSIT_USD_RUNNING_BAL' then ${TABLE}.amount_with_sign_usd * ${deposit_multiplier} / 1000000
-          when ${entity_name} = 'PENDING_INVOICE_PAYMENTS_USD' then ${TABLE}.amount_with_sign_usd * ${pending_invoices_multiplier} / 1000000
-          else ${TABLE}.amount_with_sign_usd / 1000000
+          when ${entity_name} = 'MEDIUM_LONG_TERM_INVESTMENTS' then ${amount_with_sign_usd} * ${investment_multiplier} / 1000000
+          when ${entity_name} = 'IC_BALANCE_USD' then ${amount_with_sign_usd} * ${ic_holdings_multiplier} / 1000000
+          when ${entity_name} = 'DEPOSIT_USD_RUNNING_BAL' then ${amount_with_sign_usd} * ${deposit_multiplier} / 1000000
+          when ${entity_name} = 'PENDING_INVOICE_PAYMENTS_USD' then ${amount_with_sign_usd} * ${pending_invoices_multiplier} / 1000000
+          else ${amount_with_sign_usd} / 1000000
         end;;
   }
-
   measure: sum_amount_eod_fx_usd {
-    type:  sum
-    label: "Entity Amount EOD FX USD"
-    value_format_name: currency_value_format
-    description: "Amount USD for this given entity using EOD FX"
-    sql: case
-          when ${entity_name} = 'MEDIUM_LONG_TERM_INVESTMENTS' then ${TABLE}.amount_eod_fx_usd * ${investment_multiplier}
-          when ${entity_name} = 'IC_BALANCE_USD' then ${TABLE}.amount_eod_fx_usd * ${ic_holdings_multiplier}
-          when ${entity_name} = 'DEPOSIT_USD_RUNNING_BAL' then ${TABLE}.amount_eod_fx_usd * ${deposit_multiplier}
-          when ${entity_name} = 'PENDING_INVOICE_PAYMENTS_USD' then ${TABLE}.amount_eod_fx_usd * ${pending_invoices_multiplier}
-          else ${TABLE}.amount_eod_fx_usd
-        end;;
-  }
-
-  measure:  sum_amount_eod_fx_with_sign_usd{
-    type:  sum
-    label: "Sum Amount EOD FX with sign USD"
-    value_format_name: currency_value_format
-    description: "Amount for this given entity name using EOD FX. Is positive if representing holdings, negative if money owed."
-    sql: case
-          when ${entity_name} = 'MEDIUM_LONG_TERM_INVESTMENTS' then ${TABLE}.amount_eod_fx_with_sign_usd * ${investment_multiplier}
-          when ${entity_name} = 'IC_BALANCE_USD' then ${TABLE}.amount_eod_fx_with_sign_usd * ${ic_holdings_multiplier}
-          when ${entity_name} = 'DEPOSIT_USD_RUNNING_BAL' then ${TABLE}.amount_eod_fx_with_sign_usd * ${deposit_multiplier}
-          when ${entity_name} = 'PENDING_INVOICE_PAYMENTS_USD' then ${TABLE}.amount_eod_fx_with_sign_usd * ${pending_invoices_multiplier}
-          else ${TABLE}.amount_eod_fx_with_sign_usd
-        end;;
-  }
-
-  measure:  sum_amount_eod_fx_in_million_with_sign_usd{
-    type:  sum
-    label: "Sum Amount EOD FX in Million with Sign USD"
-    value_format: "\"$\"0.00\" M\""
-    description: "Amount for this given entity name using EOD FX. Is positive if representing holdings, negative if money owed."
-    sql: case
-          when ${entity_name} = 'MEDIUM_LONG_TERM_INVESTMENTS' then ${TABLE}.amount_eod_fx_with_sign_usd * ${investment_multiplier} / 1000000
-          when ${entity_name} = 'IC_BALANCE_USD' then ${TABLE}.amount_eod_fx_with_sign_usd * ${ic_holdings_multiplier} / 1000000
-          when ${entity_name} = 'DEPOSIT_USD_RUNNING_BAL' then ${TABLE}.amount_eod_fx_with_sign_usd * ${deposit_multiplier} / 1000000
-          when ${entity_name} = 'PENDING_INVOICE_PAYMENTS_USD' then ${TABLE}.amount_eod_fx_with_sign_usd * ${pending_invoices_multiplier} / 1000000
-          else ${TABLE}.amount_eod_fx_with_sign_usd / 1000000
-        end;;
-  }
-
-  measure: sum_amount_dynamic_fx_usd {
-    type: sum
-    label: "Sum amount Dynamic FX USD"
-    value_format_name: currency_value_format
-    description: "Amount USD for this given entity using dynamic FX"
-    sql: case
-            when ${dim_fx_used} = 'bal_fx' then
-              case
-                when ${entity_name} = 'MEDIUM_LONG_TERM_INVESTMENTS' then ${TABLE}.amount_usd * ${investment_multiplier}
-                when ${entity_name} = 'IC_BALANCE_USD' then ${TABLE}.amount_usd * ${ic_holdings_multiplier}
-                when ${entity_name} = 'DEPOSIT_USD_RUNNING_BAL' then ${TABLE}.amount_usd * ${deposit_multiplier}
-                when ${entity_name} = 'PENDING_INVOICE_PAYMENTS_USD' then ${TABLE}.amount_usd * ${pending_invoices_multiplier}
-                else ${TABLE}.amount_usd
-              end
-            when ${dim_fx_used} = 'eod_fx' then
-              case
-                when ${entity_name} = 'MEDIUM_LONG_TERM_INVESTMENTS' then ${TABLE}.amount_eod_fx_usd * ${investment_multiplier}
-                when ${entity_name} = 'IC_BALANCE_USD' then ${TABLE}.amount_eod_fx_usd * ${ic_holdings_multiplier}
-                when ${entity_name} = 'DEPOSIT_USD_RUNNING_BAL' then ${TABLE}.amount_eod_fx_usd * ${deposit_multiplier}
-                when ${entity_name} = 'PENDING_INVOICE_PAYMENTS_USD' then ${TABLE}.amount_eod_fx_usd * ${pending_invoices_multiplier}
-                else ${TABLE}.amount_eod_fx_usd
-              end
-         end;;
-   }
-
-  measure: sum_amount_dynamic_fx_with_sign_usd {
-    type: sum
-    label: "Sum amount Dynamic FX with Sign USD"
-    value_format_name: currency_value_format
-    description: "Amount USD with sign for this given entity using dynamic FX"
-    sql: case
-            when ${dim_fx_used} = 'bal_fx' then
-            case
-              when ${entity_name} = 'MEDIUM_LONG_TERM_INVESTMENTS' then ${TABLE}.amount_with_sign_usd * ${investment_multiplier}
-              when ${entity_name} = 'IC_BALANCE_USD' then ${TABLE}.amount_with_sign_usd * ${ic_holdings_multiplier}
-              when ${entity_name} = 'DEPOSIT_USD_RUNNING_BAL' then ${TABLE}.amount_with_sign_usd * ${deposit_multiplier}
-              when ${entity_name} = 'PENDING_INVOICE_PAYMENTS_USD' then ${TABLE}.amount_with_sign_usd * ${pending_invoices_multiplier}
-              else ${TABLE}.amount_with_sign_usd
-            end
-            when ${dim_fx_used} = 'eod_fx' then
-              case
-                when ${entity_name} = 'MEDIUM_LONG_TERM_INVESTMENTS' then ${TABLE}.amount_eod_fx_with_sign_usd * ${investment_multiplier}
-                when ${entity_name} = 'IC_BALANCE_USD' then ${TABLE}.amount_eod_fx_with_sign_usd * ${ic_holdings_multiplier}
-                when ${entity_name} = 'DEPOSIT_USD_RUNNING_BAL' then ${TABLE}.amount_eod_fx_with_sign_usd * ${deposit_multiplier}
-                when ${entity_name} = 'PENDING_INVOICE_PAYMENTS_USD' then ${TABLE}.amount_eod_fx_with_sign_usd * ${pending_invoices_multiplier}
-                else ${TABLE}.amount_eod_fx_with_sign_usd
-              end
+      type:  sum
+      label: "Entity Amount EOD FX USD"
+      value_format_name: currency_value_format
+      description: "Amount USD for this given entity using EOD FX"
+      sql: case
+            when ${entity_name} = 'MEDIUM_LONG_TERM_INVESTMENTS' then ${amount_eod_fx_usd} * ${investment_multiplier}
+            when ${entity_name} = 'IC_BALANCE_USD' then ${amount_eod_fx_usd} * ${ic_holdings_multiplier}
+            when ${entity_name} = 'DEPOSIT_USD_RUNNING_BAL' then ${amount_eod_fx_usd} * ${deposit_multiplier}
+            when ${entity_name} = 'PENDING_INVOICE_PAYMENTS_USD' then ${amount_eod_fx_usd} * ${pending_invoices_multiplier}
+            else ${amount_eod_fx_usd}
           end;;
-  }
+    }
 
-  measure: sum_amount_dynamic_fx_in_million_with_sign_usd {
-    type: sum
-    label: "Sum amount Dynamic FX in Million with Sign USD"
-    value_format: "\"$\"0.00\" M\""
-    description: "Amount USD for this given entity using Dynamic FX, in million, with sign."
-    sql: case
-            when ${dim_fx_used} = 'bal_fx' then
-              case
-                when ${entity_name} = 'MEDIUM_LONG_TERM_INVESTMENTS' then ${TABLE}.amount_with_sign_usd * ${investment_multiplier} / 1000000
-                when ${entity_name} = 'IC_BALANCE_USD' then ${TABLE}.amount_with_sign_usd * ${ic_holdings_multiplier} / 1000000
-                when ${entity_name} = 'DEPOSIT_USD_RUNNING_BAL' then ${TABLE}.amount_with_sign_usd * ${deposit_multiplier} / 1000000
-                when ${entity_name} = 'PENDING_INVOICE_PAYMENTS_USD' then ${TABLE}.amount_with_sign_usd * ${pending_invoices_multiplier} / 1000000
-                else ${TABLE}.amount_with_sign_usd / 1000000
-              end
-            when ${dim_fx_used} = 'eod_fx' then
-              case
-                when ${entity_name} = 'MEDIUM_LONG_TERM_INVESTMENTS' then ${TABLE}.amount_eod_fx_with_sign_usd * ${investment_multiplier} / 1000000
-                when ${entity_name} = 'IC_BALANCE_USD' then ${TABLE}.amount_eod_fx_with_sign_usd * ${ic_holdings_multiplier} / 1000000
-                when ${entity_name} = 'DEPOSIT_USD_RUNNING_BAL' then ${TABLE}.amount_eod_fx_with_sign_usd * ${deposit_multiplier} / 1000000
-                when ${entity_name} = 'PENDING_INVOICE_PAYMENTS_USD' then ${TABLE}.amount_eod_fx_with_sign_usd * ${pending_invoices_multiplier} / 1000000
-                else ${TABLE}.amount_eod_fx_with_sign_usd / 1000000
-              end
-         end;;
-  }
+    measure:  sum_amount_eod_fx_with_sign_usd{
+      type:  sum
+      label: "Sum Amount EOD FX with sign USD"
+      value_format_name: currency_value_format
+      description: "Amount for this given entity name using EOD FX. Is positive if representing holdings, negative if money owed."
+      sql: case
+            when ${entity_name} = 'MEDIUM_LONG_TERM_INVESTMENTS' then ${amount_eod_fx_with_sign_usd} * ${investment_multiplier}
+            when ${entity_name} = 'IC_BALANCE_USD' then ${amount_eod_fx_with_sign_usd} * ${ic_holdings_multiplier}
+            when ${entity_name} = 'DEPOSIT_USD_RUNNING_BAL' then ${amount_eod_fx_with_sign_usd} * ${deposit_multiplier}
+            when ${entity_name} = 'PENDING_INVOICE_PAYMENTS_USD' then ${amount_eod_fx_with_sign_usd} * ${pending_invoices_multiplier}
+            else ${amount_eod_fx_with_sign_usd}
+          end;;
+    }
 
+    measure:  sum_amount_eod_fx_in_million_with_sign_usd{
+      type:  sum
+      label: "Sum Amount EOD FX in Million with Sign USD"
+      value_format_name: million_suffix_value_format
+      description: "Amount for this given entity name using EOD FX. Is positive if representing holdings, negative if money owed."
+      sql: case
+            when ${entity_name} = 'MEDIUM_LONG_TERM_INVESTMENTS' then ${amount_eod_fx_with_sign_usd} * ${investment_multiplier} / 1000000
+            when ${entity_name} = 'IC_BALANCE_USD' then ${amount_eod_fx_with_sign_usd} * ${ic_holdings_multiplier} / 1000000
+            when ${entity_name} = 'DEPOSIT_USD_RUNNING_BAL' then ${amount_eod_fx_with_sign_usd} * ${deposit_multiplier} / 1000000
+            when ${entity_name} = 'PENDING_INVOICE_PAYMENTS_USD' then ${amount_eod_fx_with_sign_usd} * ${pending_invoices_multiplier} / 1000000
+            else ${amount_eod_fx_with_sign_usd} / 1000000
+          end;;
+    }
+
+    measure: sum_amount_dynamic_fx_usd {
+      type: sum
+      label: "Sum amount Dynamic FX USD"
+      value_format_name: currency_value_format
+      description: "Amount USD for this given entity using dynamic FX"
+      sql: case
+              when ${dim_fx_used} = 'bal_fx' then
+                case
+                  when ${entity_name} = 'MEDIUM_LONG_TERM_INVESTMENTS' then ${amount_usd} * ${investment_multiplier}
+                  when ${entity_name} = 'IC_BALANCE_USD' then ${amount_usd} * ${ic_holdings_multiplier}
+                  when ${entity_name} = 'DEPOSIT_USD_RUNNING_BAL' then ${amount_usd} * ${deposit_multiplier}
+                  when ${entity_name} = 'PENDING_INVOICE_PAYMENTS_USD' then ${amount_usd} * ${pending_invoices_multiplier}
+                  else ${amount_usd}
+                end
+              when ${dim_fx_used} = 'eod_fx' then
+                case
+                  when ${entity_name} = 'MEDIUM_LONG_TERM_INVESTMENTS' then ${amount_eod_fx_usd} * ${investment_multiplier}
+                  when ${entity_name} = 'IC_BALANCE_USD' then ${amount_eod_fx_usd} * ${ic_holdings_multiplier}
+                  when ${entity_name} = 'DEPOSIT_USD_RUNNING_BAL' then ${amount_eod_fx_usd} * ${deposit_multiplier}
+                  when ${entity_name} = 'PENDING_INVOICE_PAYMENTS_USD' then ${amount_eod_fx_usd} * ${pending_invoices_multiplier}
+                  else ${amount_eod_fx_usd}
+                end
+           end;;
+     }
+
+    measure: sum_amount_dynamic_fx_with_sign_usd {
+      type: sum
+      label: "Sum amount Dynamic FX with Sign USD"
+      value_format_name: currency_value_format
+      description: "Amount USD with sign for this given entity using dynamic FX"
+      sql: case
+              when ${dim_fx_used} = 'bal_fx' then
+              case
+                when ${entity_name} = 'MEDIUM_LONG_TERM_INVESTMENTS' then ${amount_with_sign_usd} * ${investment_multiplier}
+                when ${entity_name} = 'IC_BALANCE_USD' then ${amount_with_sign_usd} * ${ic_holdings_multiplier}
+                when ${entity_name} = 'DEPOSIT_USD_RUNNING_BAL' then ${amount_with_sign_usd} * ${deposit_multiplier}
+                when ${entity_name} = 'PENDING_INVOICE_PAYMENTS_USD' then ${amount_with_sign_usd} * ${pending_invoices_multiplier}
+                else ${amount_with_sign_usd}
+              end
+              when ${dim_fx_used} = 'eod_fx' then
+                case
+                  when ${entity_name} = 'MEDIUM_LONG_TERM_INVESTMENTS' then ${amount_eod_fx_with_sign_usd} * ${investment_multiplier}
+                  when ${entity_name} = 'IC_BALANCE_USD' then ${amount_eod_fx_with_sign_usd} * ${ic_holdings_multiplier}
+                  when ${entity_name} = 'DEPOSIT_USD_RUNNING_BAL' then ${amount_eod_fx_with_sign_usd} * ${deposit_multiplier}
+                  when ${entity_name} = 'PENDING_INVOICE_PAYMENTS_USD' then ${amount_eod_fx_with_sign_usd} * ${pending_invoices_multiplier}
+                  else ${amount_eod_fx_with_sign_usd}
+                end
+            end;;
+    }
+
+    measure: sum_amount_dynamic_fx_in_million_with_sign_usd {
+      type: sum
+      label: "Sum amount Dynamic FX in Million with Sign USD"
+      value_format_name: million_suffix_value_format
+      description: "Amount USD for this given entity using Dynamic FX, in million, with sign."
+      sql: case
+              when ${dim_fx_used} = 'bal_fx' then
+                case
+                  when ${entity_name} = 'MEDIUM_LONG_TERM_INVESTMENTS' then ${amount_with_sign_usd} * ${investment_multiplier} / 1000000
+                  when ${entity_name} = 'IC_BALANCE_USD' then ${amount_with_sign_usd} * ${ic_holdings_multiplier} / 1000000
+                  when ${entity_name} = 'DEPOSIT_USD_RUNNING_BAL' then ${amount_with_sign_usd} * ${deposit_multiplier} / 1000000
+                  when ${entity_name} = 'PENDING_INVOICE_PAYMENTS_USD' then ${amount_with_sign_usd} * ${pending_invoices_multiplier} / 1000000
+                  else ${amount_with_sign_usd} / 1000000
+                end
+              when ${dim_fx_used} = 'eod_fx' then
+                case
+                  when ${entity_name} = 'MEDIUM_LONG_TERM_INVESTMENTS' then ${amount_eod_fx_with_sign_usd} * ${investment_multiplier} / 1000000
+                  when ${entity_name} = 'IC_BALANCE_USD' then ${amount_eod_fx_with_sign_usd} * ${ic_holdings_multiplier} / 1000000
+                  when ${entity_name} = 'DEPOSIT_USD_RUNNING_BAL' then ${amount_eod_fx_with_sign_usd} * ${deposit_multiplier} / 1000000
+                  when ${entity_name} = 'PENDING_INVOICE_PAYMENTS_USD' then ${amount_eod_fx_with_sign_usd} * ${pending_invoices_multiplier} / 1000000
+                  else ${amount_eod_fx_with_sign_usd} / 1000000
+                end
+           end;;
+    }
 #}
 
 #########################################
