@@ -85,7 +85,7 @@ view: +fact_ops_headcount_support_rate {
     sql: ${worker_cost_usd} ;;
     description: "Total worker cost in USD."
     drill_fields: [details*]
-    value_format: "[>=1000] #,##0.0,\"K\";#,##0"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
   }
 
   measure: total_support_cases {

@@ -70,7 +70,8 @@ request_type as (
 multiselect_events as (
     select
         multi2.issue_id,
-        array_agg(iff(multi2.field_id in ('labels', 'customfield_14706', 'customfield_14507') and multi2.is_active = true, multi2.value, null)) as labels_array,
+        array_agg(iff(multi2.field_id in ('labels', 'customfield_14706', 'customfield_14507') and multi2.is_active = true, multi2.value, null))
+            as labels_array,
         min(iff(multi2.field_id = 'customfield_10020' and multi2.value is not null, multi2.time, null)) as first_sprint_added_time
 
     from
@@ -182,4 +183,5 @@ from final
 where not (
     project_key = 'POST'
     and issue_type = 'Experience Audit '
+    and labels_array::string ilike '%sensitive-audit%'
 ) -- removing these specific JIRA tickets for privacy reasons
