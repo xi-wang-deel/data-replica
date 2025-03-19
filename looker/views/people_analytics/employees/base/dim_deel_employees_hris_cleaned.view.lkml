@@ -891,6 +891,17 @@ view: dim_deel_employees_hris_cleaned {
     description: "The zip part of the worker's address."
   }
 
+    dimension: bank_information_tax_id {
+    type: string
+    sql: ${TABLE}.bank_information_tax_id ;;
+    description: ""
+  }
+  dimension: actual_end_date {
+    type: date
+    sql: ${TABLE}.actual_end_date ;;
+    description: "Actual End Date of Contract. This field is only filled if the contracts end date has already transpired. It may be different from the expected end date (e.g. Termination took a while to process, or expected end date is on a weekend/holiday, etc.)"
+  }
+  
 #}
 
 }

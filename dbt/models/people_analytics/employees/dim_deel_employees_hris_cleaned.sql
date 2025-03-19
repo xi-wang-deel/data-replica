@@ -76,6 +76,7 @@ with workers_info as ( --DONE
 contracts_info as (
     select
         contract_id, -- old contract_oid field
+        actual_end_date,
         is_primary_employment,
         contract_category,
         case
@@ -405,13 +406,20 @@ recruiting_department_mapping as ( -- Gets the HC planning group that the recrui
             on final_layer = hc.department_route_final_layer
 ),
 
+tax_ids as (
+    select 
+        employee_oid as contract_oid,
+        bank_information_tax_id
+    from {{ ref('int_contract_personal_information') }}
+),
 
 final as (
     select
         wi.*,
+        ti.bank_information_tax_id,
         case
             when wi.worker_start_date > current_date then 'future start'
-            when wi.worker_start_date <= current_date and coalesce(t.termination_end_date > current_date, true) then 'active'
+            when wi.worker_start_date <= current_date and coalesce(ci.actual_end_date > current_date, true) then 'active'
             else 'terminated'
         end as worker_status,
         sd.slack_user_id,
@@ -506,7 +514,9 @@ final as (
                 then
                     round(coalesce(cr.annual_benefits_plan_cost_usd, 0) / 12, 2)
             else 0
-        end as monthly_benefits_plan_cost_usd
+        end as monthly_benefits_plan_cost_usd,
+        ci.actual_end_date,
+        current_timestamp as loaded_at
 
     from workers_info as wi
         left join contracts_info as ci
@@ -537,9 +547,11 @@ final as (
             on wi.deel_people_id = rdm.hris_profile_oid
         left join ssn_info as si
             on wi.contract_id = si.contract_oid
+        left join tax_ids as ti
+            on wi.contract_id = ti.contract_oid
     where
         wi.contract_status not in ('cancelled', 'rejected')
-        and coalesce(t.termination_end_date > wi.contract_start_date, true)
+        and coalesce(ci.actual_end_date > wi.contract_start_date, true)
 )
 
 

@@ -544,3 +544,11 @@ models:
       - name: zip_code
         description: |
           {{ doc("ddd_int_workers__zip") }}
+
+      - name: bank_information_tax_id
+        description: |
+          {{ doc("int_contract_personal_information__bank_information_tax_id") }}
+
+      - name: actual_end_date
+        description: |
+          {{ doc("ddd_int_employment_terms__actual_end_date") }}
