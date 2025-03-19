@@ -6,7 +6,8 @@
     transient = false,
     unique_key = 'event_uuid',
     tags = ['salesforce'],
-    on_schema_change='sync_all_columns'
+    on_schema_change='sync_all_columns',
+    snowflake_warehouse = 'TRANSFORMING_S'
 ) }}
 
 with events as (
