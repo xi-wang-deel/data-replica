@@ -834,3 +834,7 @@ models:
       - name: first_eor_invoice_due_date
         description: |
           {{ doc("base_organization__first_eor_invoice_due_date") }}
+
+      - name: linkedin_url
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__linkedin_url") }}

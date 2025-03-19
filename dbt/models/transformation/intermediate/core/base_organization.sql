@@ -704,6 +704,7 @@ final as (
         salesforce_accounts.deel_it_solution_consultant,
         salesforce_accounts.deel_it_solution_consultant_email,
         cct.credit_control_tags_list,
+        salesforce_accounts.linkedin_url,
 
         -- Numbers
         lepo.count_entities,

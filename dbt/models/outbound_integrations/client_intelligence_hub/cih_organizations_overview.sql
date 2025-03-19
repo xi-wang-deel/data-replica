@@ -12,11 +12,13 @@ with organizations as (
         organization_id,
         name as organization_name,
         concat('https://logclearbit.com/', replace(website, 'https://', '')) as organization_logo,
+        website,
         account_owner,
         csm,
         concat('https://deel.lightning.force.com/', account_id) as salesforce_link,
-        concat('https://admin.deel.network/organizations/', organization_id, '/overview') as admin_link
-    from {{ ref('dim_organization') }}
+        concat('https://admin.deel.network/organizations/', organization_id, '/overview') as admin_link,
+        coalesce(linkedin_url, concat('https://www.linkedin.com/search/results/all/?keywords=',replace(organization_name,' ','%20'))) as linkedin_url
+    from {{ ref('base_organization') }}
 ),
 
 organizations_last_month_revenue as (
@@ -190,7 +192,9 @@ final as (
         o.account_owner,
         o.csm,
         o.salesforce_link,
+        o.website,
         o.admin_link,
+        o.linkedin_url,
         olmr.net_activated_recurring_revenue,
         olmr.gross_activated_recurring_revenue,
         olmr.committed_recurring_revenue,

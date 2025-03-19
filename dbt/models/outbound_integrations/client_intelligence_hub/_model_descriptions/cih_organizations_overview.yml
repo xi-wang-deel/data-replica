@@ -32,6 +32,12 @@ models:
       - name: admin_link
         data_type: string
 
+      - name: website
+        data_type: string
+
+      - name: linkedin_url
+        data_type: string
+
       - name: net_activated_recurring_revenue
         data_type: double
         description: |

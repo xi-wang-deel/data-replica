@@ -1,4 +1,4 @@
--- rpt_order_form_opportunity_product_country_monthly
+-- rpt_order_form_opportunity_product_country_monthly.sql
 
 {{ config(
     materialized = 'table',

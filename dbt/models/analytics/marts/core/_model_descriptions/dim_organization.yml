@@ -1133,3 +1133,7 @@ models:
       - name: has_ats_enabled
         description: |
           {{ doc("base_organization__has_ats_enabled") }}
+
+      - name: linkedin_url
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__linkedin_url") }}

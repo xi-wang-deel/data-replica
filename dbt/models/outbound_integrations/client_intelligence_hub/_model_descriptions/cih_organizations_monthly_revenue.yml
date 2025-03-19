@@ -28,3 +28,6 @@ models:
 
       - name: actual_recurring_revenue
         data_type: float
+
+      - name: saas_revenue
+        data_type: float

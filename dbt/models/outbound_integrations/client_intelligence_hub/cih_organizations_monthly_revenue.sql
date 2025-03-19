@@ -7,7 +7,21 @@
     tags = ['client_intelligence_hub']
 ) }}
 
-with final as (
+with revenues as (
+
+    select
+        reporting_month,
+        try_to_numeric(organization_id) as organization_id,
+        sum(saas_revenue_usd) as saas_revenue
+    from {{ ref('int_organization_revenue_monthly') }}
+    where
+        reporting_month between date_trunc(month, current_date) - interval '6 months' and date_trunc(month, current_date) + interval '12 months'
+        and organization_id != 'no_organization_attributed'
+    group by all
+
+),
+
+order_form as (
     select
         reporting_month,
         organization_id,
@@ -17,6 +31,19 @@ with final as (
     from {{ ref('rpt_order_form_revenue_comparison_monthly') }}
     where reporting_month between current_date - interval '6 months' and current_date + interval '12 months'
     group by reporting_month, organization_id
+),
+
+final as (
+    select
+        r.*,
+        o.committed_recurring_revenue,
+        o.net_realized_recurring_commitment,
+        o.actual_recurring_revenue
+    from revenues as r
+        left join order_form as o
+            on
+                r.reporting_month = o.reporting_month
+                and r.organization_id = o.organization_id
 )
 
 select

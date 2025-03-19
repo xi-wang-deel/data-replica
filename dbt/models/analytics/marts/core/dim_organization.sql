@@ -363,6 +363,7 @@ final as (
         base_organization.deel_it_solution_consultant_email,
         base_organization.mobility_sdr_account_owner,
         base_organization.mobility_sdr_account_owner_email,
+        base_organization.linkedin_url,
 
         -- Numbers
         base_organization.count_entities,

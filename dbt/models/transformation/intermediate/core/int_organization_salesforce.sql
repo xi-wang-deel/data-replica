@@ -96,7 +96,8 @@ denormalized_accounts as (
         dits_consultant.name as deel_it_solution_consultant,
         dits_consultant.email as deel_it_solution_consultant_email,
         mobility_sdr.name as mobility_sdr_account_owner,
-        mobility_sdr.email as mobility_sdr_account_owner_email
+        mobility_sdr.email as mobility_sdr_account_owner_email,
+        salesforce_accounts.linkedin_url
 
     from
         {{ ref('stg_deel_public__salesforce_accounts') }} as sa_platform
@@ -203,7 +204,8 @@ final as (
         partner_ref_code,
         account_initial_mrr,
         crediting_window_exception_days,
-        is_opted_out_of_reference_participation
+        is_opted_out_of_reference_participation,
+        linkedin_url
     from denormalized_accounts
 
     union all
@@ -261,7 +263,8 @@ final as (
         null as partner_ref_code,
         null as account_initial_mrr,
         null as crediting_window_exception_days,
-        null as is_opted_out_of_reference_participation
+        null as is_opted_out_of_reference_participation,
+        null as linkedin_url
     from hofy_accounts
 
 )
