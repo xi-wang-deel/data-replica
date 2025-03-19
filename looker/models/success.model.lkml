@@ -35,6 +35,7 @@ include: "/looker/views/payroll/global_payroll/*/*dim_gp_entities.view.lkml"
 
 include: "/looker/views/reporting/success/*/*rpt_big_dot_gtm_pipeline.view.lkml"
 include: "/looker/views/reporting/success/*/*rpt_cs_onboarding_readiness.view.lkml"
+include: "/looker/views/reporting/success/*/*rpt_cs_reporting_tool_usage.view.lkml"
 include: "/looker/views/reporting/success/*/*rpt_eor_termination_fact_jira.view.lkml"
 include: "/looker/views/reporting/success/*/*rpt_ic_eor_offboardings.view.lkml"
 include: "/looker/views/reporting/success/*/*rpt_gainsight_disengaged_clients.view.lkml"
@@ -452,6 +453,18 @@ explore: rpt_cs_onboarding_readiness {
     type: left_outer
     relationship: many_to_one
     sql_on: ${rpt_cs_onboarding_readiness.entity_id} = ${dim_signup_and_onboarding_entities.legal_entity_id} ;;
+  }
+}
+
+explore: rpt_cs_reporting_tool_usage {
+  label: "CS Reporting Tool Usage"
+  description: "This report is used to provide data on Reporting Tool usage."
+  view_label: ">> 1.0. CS Reporting Tool Usage"
+  join: dim_organization {
+    view_label: "1.1. Dim Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_cs_reporting_tool_usage.organization_id} = ${dim_organization.organization_id};;
   }
 }
 
