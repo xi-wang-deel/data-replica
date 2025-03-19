@@ -170,6 +170,7 @@ hris_usage as ( -- Supporting CTE to get the % of HRIS adoption per organization
             on
                 hr.organization_id = oa.organization_id
                 and oa.reporting_month::date = date_trunc('month', hr.snapshot_date)
+    where hr.snapshot_date < current_date
     qualify row_number() over (partition by hr.organization_id, crediting_month order by hr.snapshot_date desc) = 1
 ),
 
