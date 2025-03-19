@@ -11,41 +11,9 @@ models:
           - unique
           - not_null
 
-      - name: sfdc_country
+      - name: hq_country_iso_2_enriched
         description: |
-          {{ doc("int_account_enriched_country__sfdc_country") }}
-
-      - name: revops_country_iso_2
-        description: |
-          {{ doc("int_account_enriched_country__revops_country_iso_2") }}
-
-      - name: zoominfo_iso_2
-        description: |
-          {{ doc("int_account_enriched_country__zoominfo_iso_2") }}
-
-      - name: sfdc_country_iso_2
-        description: |
-          {{ doc("int_account_enriched_country__sfdc_country_iso_2") }}
-
-      - name: zoominfo_country_iso_2
-        description: |
-          {{ doc("int_account_enriched_country__zoominfo_country_iso_2") }}
-
-      - name: duns_and_bradstreet_country_iso_2
-        description: |
-          {{ doc("int_account_enriched_country__duns_and_bradstreet_country_iso_2") }}
-
-      - name: crunchbase_country_iso_2
-        description: |
-          {{ doc("int_account_enriched_country__crunchbase_country_iso_2") }}
-
-      - name: cognism_country_iso_2
-        description: |
-          {{ doc("int_account_enriched_country__cognism_country_iso_2") }}
-
-      - name: country_iso_2_enriched
-        description: |
-          {{ doc("int_account_enriched_country__country_iso_2_enriched") }}
+          {{ doc("int_account_enriched_country__hq_country_iso_2_enriched") }}
 
       - name: sub_region_enriched
         description: |
@@ -54,3 +22,11 @@ models:
       - name: region_enriched
         description: |
           {{ doc("int_account_enriched_country__region_enriched") }}
+
+      - name: hq_country_iso_2_enriched_source
+        description: |
+          {{ doc("int_account_enriched_country__hq_country_iso_2_enriched_source") }}
+
+      - name: hq_country_iso_2_enriched_sources_list
+        description: |
+          {{ doc("int_account_enriched_country__hq_country_iso_2_enriched_sources_list") }}

@@ -7,7 +7,7 @@ Salesforce 18 digit ID for the account
 The cleaned-up version of the website from ZoomInfo, which normalizes the URL by removing 'www.' and domain paths.
 {% enddocs %}
 
-{% docs int_account_enriched_website__zoominfo_domain %}
+{% docs int_account_enriched_website__zoominfo_clean_domain %}
 The domain extracted from the ZoomInfo website field. This represents the root domain without subdomains or paths.
 {% enddocs %}
 
@@ -19,7 +19,7 @@ Indicates whether the ZoomInfo domain matches the Salesforce account domain. Thi
 The cleaned-up version of the website associated with the account in Salesforce. This removes extraneous elements like 'www.' and URLs.
 {% enddocs %}
 
-{% docs int_account_enriched_website__account_domain %}
+{% docs int_account_enriched_website__account_clean_domain %}
 The domain extracted from the account website field in Salesforce. It represents the root domain of the account’s website.
 {% enddocs %}
 
@@ -31,7 +31,7 @@ Indicates whether the Salesforce account domain matches the account domain. This
 The cleaned-up version of the website from Dun & Bradstreet, which normalizes the URL by removing 'www.' and domain paths.
 {% enddocs %}
 
-{% docs int_account_enriched_website__duns_and_bradstreet_domain %}
+{% docs int_account_enriched_website__duns_and_bradstreet_clean_domain %}
 The domain extracted from the Dun & Bradstreet website field. This represents the root domain without subdomains or paths.
 {% enddocs %}
 
@@ -43,7 +43,7 @@ Indicates whether the Dun & Bradstreet domain matches the Salesforce account dom
 The cleaned-up version of the website from Crunchbase, which normalizes the URL by removing 'www.' and domain paths.
 {% enddocs %}
 
-{% docs int_account_enriched_website__crunchbase_domain %}
+{% docs int_account_enriched_website__crunchbase_clean_domain %}
 The domain extracted from the Crunchbase website field. This represents the root domain without subdomains or paths.
 {% enddocs %}
 
@@ -55,7 +55,7 @@ Indicates whether the Crunchbase domain matches the Salesforce account domain. T
 The cleaned-up version of the website from Cognism, which normalizes the URL by removing 'www.' and domain paths.
 {% enddocs %}
 
-{% docs int_account_enriched_website__cognism_domain %}
+{% docs int_account_enriched_website__cognism_clean_domain %}
 The domain extracted from the Cognism website field. This represents the root domain without subdomains or paths.
 {% enddocs %}
 
@@ -67,7 +67,7 @@ Indicates whether the Cognism domain matches the Salesforce account domain. This
 The cleaned-up version of the website from RevOps, which normalizes the URL by removing 'www.' and domain paths.
 {% enddocs %}
 
-{% docs int_account_enriched_website__revops_domain %}
+{% docs int_account_enriched_website__revops_clean_domain %}
 The domain extracted from the RevOps website field. This represents the root domain without subdomains or paths.
 {% enddocs %}
 

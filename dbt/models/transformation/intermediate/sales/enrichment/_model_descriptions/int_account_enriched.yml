@@ -21,11 +21,11 @@ models:
 
       - name: segment_enriched
         description: |
-          {{ doc("int_account_enriched__segment_enriched") }}
+          {{ doc("int_account_enriched_num_employees__segment_enriched") }}
 
-      - name: country_iso_2_enriched
+      - name: hq_country_iso_2_enriched
         description: |
-          {{ doc("int_account_enriched_country__country_iso_2_enriched") }}
+          {{ doc("int_account_enriched_country__hq_country_iso_2_enriched") }}
 
       - name: sub_region_enriched
         description: |
@@ -34,3 +34,19 @@ models:
       - name: region_enriched
         description: |
           {{ doc("int_account_enriched_country__region_enriched") }}
+
+      - name: num_employees_enriched_source
+        description: |
+          {{ doc("int_account_enriched_num_employees__num_employees_enriched_source") }}
+
+      - name: num_employees_sources_list
+        description: |
+          {{ doc("int_account_enriched_num_employees__num_employees_sources_list") }}
+
+      - name: hq_country_iso_2_enriched_source
+        description: |
+          {{ doc("int_account_enriched_country__hq_country_iso_2_enriched_source") }}
+
+      - name: hq_country_iso_2_enriched_sources_list
+        description: |
+          {{ doc("int_account_enriched_country__hq_country_iso_2_enriched_sources_list") }}

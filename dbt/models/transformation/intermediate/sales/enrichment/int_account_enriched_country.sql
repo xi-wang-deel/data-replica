@@ -23,7 +23,7 @@ This logic comes from RevOps knowledge in territory carving and can be adjust ev
     'LATAM': ['duns_and_bradstreet','zoominfo','cognism','crunchbase','revops','sfdc'],
     'NAM': ['duns_and_bradstreet','zoominfo','cognism','crunchbase','revops','sfdc']
 } %}
-
+{% set tp_sources = ['zoominfo', 'cognism', 'duns_and_bradstreet','crunchbase','revops','sfdc'] %}
 
 with dim_country as (
 
@@ -109,9 +109,25 @@ region_selector as (
         end
             as hq_country_iso_2_enriched,
 
+        case
+            {% for tp_source in tp_sources %}
+                when {{ tp_source }}_country_iso_2 = hq_country_iso_2_enriched
+                    then '{{ tp_source }}'
+            {% endfor %}
+        end
+            as hq_country_iso_2_enriched_source,
+
+        concat(
+            {% for tp_source in tp_sources %}
+                case when {{ tp_source }}_country_iso_2 is null then '' else concat('{{ tp_source }}: ',{{ tp_source }}_country_iso_2,'; ') end
+                {% if not loop.last %}, {% endif %}
+            {% endfor %}
+        ) as hq_country_iso_2_enriched_sources_list,
 
         tpc.sub_region as sub_region_enriched,
         tpc.deel_region as region_enriched
+
+
     from country_clean_up as cc
         left join dim_country as tpc
             on hq_country_iso_2_enriched = tpc.alpha_2

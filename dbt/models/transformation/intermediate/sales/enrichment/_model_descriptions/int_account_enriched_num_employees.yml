@@ -13,3 +13,15 @@ models:
       - name: num_employees_enriched
         description: |
           {{ doc("int_account_enriched_num_employees__num_employees_enriched") }}
+
+      - name: segment_enriched
+        description: |
+          {{ doc("int_account_enriched_num_employees__segment_enriched") }}
+
+      - name: num_employees_enriched_source
+        description: |
+          {{ doc("int_account_enriched_num_employees__num_employees_enriched_source") }}
+
+      - name: num_employees_sources_list
+        description: |
+          {{ doc("int_account_enriched_num_employees__num_employees_sources_list") }}

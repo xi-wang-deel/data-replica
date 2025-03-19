@@ -19,7 +19,7 @@ models:
 
       - name: zoominfo_domain
         description: |
-          {{ doc("int_account_enriched_website__zoominfo_domain") }}
+          {{ doc("int_account_enriched_website__zoominfo_clean_domain") }}
 
       - name: sfdc_zoominfo_domain_match
         description: |
@@ -31,7 +31,7 @@ models:
 
       - name: account_domain
         description: |
-          {{ doc("int_account_enriched_website__account_domain") }}
+          {{ doc("int_account_enriched_website__account_clean_domain") }}
 
       - name: sfdc_account_domain_match
         description: |
@@ -43,7 +43,7 @@ models:
 
       - name: duns_and_bradstreet_domain
         description: |
-          {{ doc("int_account_enriched_website__duns_and_bradstreet_domain") }}
+          {{ doc("int_account_enriched_website__duns_and_bradstreet_clean_domain") }}
 
       - name: sfdc_duns_and_bradstreet_domain_match
         description: |
@@ -55,7 +55,7 @@ models:
 
       - name: crunchbase_domain
         description: |
-          {{ doc("int_account_enriched_website__crunchbase_domain") }}
+          {{ doc("int_account_enriched_website__crunchbase_clean_domain") }}
 
       - name: sfdc_crunchbase_domain_match
         description: |
@@ -67,7 +67,7 @@ models:
 
       - name: cognism_domain
         description: |
-          {{ doc("int_account_enriched_website__cognism_domain") }}
+          {{ doc("int_account_enriched_website__cognism_clean_domain") }}
 
       - name: sfdc_cognism_domain_match
         description: |
@@ -79,7 +79,7 @@ models:
 
       - name: revops_domain
         description: |
-          {{ doc("int_account_enriched_website__revops_domain") }}
+          {{ doc("int_account_enriched_website__revops_clean_domain") }}
 
       - name: sfdc_revops_domain_match
         description: |

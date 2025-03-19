@@ -6,6 +6,7 @@
   )
 }}
 
+{% set tp_sources = ['zoominfo', 'cognism', 'duns_and_bradstreet','crunchbase','revops','sfdc_admin'] %}
 
 with employee_clean_up as (
     select
@@ -19,15 +20,38 @@ with employee_clean_up as (
         case when w.sfdc_duns_and_bradstreet_domain_match then a.duns_and_bradstreet_employees else 0 end as duns_and_bradstreet_employee_match,
         case when w.sfdc_crunchbase_domain_match then crunchbase_employees_clean else 0 end as crunchbase_employee_match,
         coalesce(crunchbase_employees_clean, 0) as cognism_employee_match, --cognism does not have a domain to match
-        coalesce(a.revops_employees, 0) as revops_employees_match,
+        coalesce(a.revops_employees, 0) as revops_employee_match,
         greatest(
             zoominfo_employee_match,
             duns_and_bradstreet_employee_match,
             cognism_employee_match,
             crunchbase_employee_match,
-            revops_employees_match,
+            revops_employee_match,
             sfdc_admin_employee_match
-        ) as num_employees_enriched
+        ) as num_employees_enriched,
+        case
+            when num_employees_enriched between 1 and 50 then 'SMB1'
+            when num_employees_enriched between 51 and 200 then 'SMB2'
+            when num_employees_enriched between 201 and 2000 then 'MM'
+            when num_employees_enriched > 2000 then 'ENT'
+            else 'no_segment_attributed'
+        end as segment_enriched,
+
+        case
+            {% for tp_source in tp_sources %}
+                when {{ tp_source }}_employee_match = num_employees_enriched
+                    then '{{ tp_source }}'
+            {% endfor %}
+        end
+            as num_employees_enriched_source,
+
+        concat(
+            {% for tp_source in tp_sources %}
+               case when round({{ tp_source }}_employee_match, 0) = 0 then '' else concat('{{ tp_source }}: ', round({{ tp_source }}_employee_match, 0), '; ') end
+                {% if not loop.last %}, {% endif %}
+            {% endfor %}
+        ) as num_employees_sources_list
+
 
     from {{ ref('stg_salesforce_deel__accounts') }} as a
         left join {{ ref('int_account_enriched_website') }} as w
@@ -37,7 +61,10 @@ with employee_clean_up as (
 final as (
     select
         account_id,
-        num_employees_enriched
+        num_employees_enriched,
+        segment_enriched,
+        num_employees_enriched_source,
+        num_employees_sources_list
     from employee_clean_up
 )
 

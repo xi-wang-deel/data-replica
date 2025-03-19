@@ -28,12 +28,12 @@ with website_clean_up as (
         {% endfor %}
 
         {% for vendor in vendors %} -- cleans the website to get the domain only deel.com to deel
-            split_part({{ vendor }}_website_clean, '.', 1) as {{ vendor }}_domain,
+            split_part({{ vendor }}_website_clean, '.', 1) as {{ vendor }}_clean_domain,
         {% endfor %}
 
         {% for vendor in vendors %}
-            coalesce(account_domain = {{ vendor }}_domain, false) as sfdc_{{ vendor }}_domain_match
-            {% if not loop.last %},{% endif %}
+            coalesce(account_clean_domain = {{ vendor }}_clean_domain, false) as sfdc_{{ vendor }}_domain_match
+        {% if not loop.last %},{% endif %}
         {% endfor %}
 
     from {{ ref('stg_salesforce_deel__accounts') }}

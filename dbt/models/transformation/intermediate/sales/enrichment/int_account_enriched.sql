@@ -29,17 +29,19 @@ country as (
 select
     a.account_id,
     w.account_website_clean as website,
+
+    --employees
     e.num_employees_enriched,
-    case
-        when e.num_employees_enriched between 1 and 50 then 'SMB1'
-        when e.num_employees_enriched between 51 and 200 then 'SMB2'
-        when e.num_employees_enriched between 201 and 2000 then 'MM'
-        when e.num_employees_enriched > 2000 then 'ENT'
-        else 'no_segment_attributed'
-    end as segment_enriched,
+    e.segment_enriched,
+    e.num_employees_enriched_source,
+    e.num_employees_sources_list,
+
+    --hq country
     c.hq_country_iso_2_enriched,
     c.sub_region_enriched,
-    c.region_enriched
+    c.region_enriched,
+    c.hq_country_iso_2_enriched_source,
+    c.hq_country_iso_2_enriched_sources_list
 
 from accounts as a
     left join websites as w
