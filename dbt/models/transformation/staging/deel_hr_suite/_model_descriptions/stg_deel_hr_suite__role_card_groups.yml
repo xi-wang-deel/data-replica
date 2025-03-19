@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__role_card_groups
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.role_card_groups source for downstream data modeling.
+      This model contains Career Framework data used in the Deel Engage Career module
+    columns:
+      - name: role_card_group_id
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_groups__role_card_group_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: updated_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_groups__updated_by_hris_organization_user_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_groups__organization_id") }}
+      
+      - name: created_from_role_card_group_template_id
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_groups__created_from_role_card_group_template_id") }}
+      
+      - name: created_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_groups__created_by_hris_organization_user_id") }}
+      
+      - name: richtext_description
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_groups__richtext_description") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_groups__name") }}
+      
+      - name: visibility_type_slug
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_groups__visibility_type_slug") }}
+      
+      - name: position
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_groups__position") }}
+      
+      - name: is_template
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_groups__is_template") }}
+      
+      - name: is_active
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_groups__is_active") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_groups__updated_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_groups___fivetran_synced") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_groups__created_at") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_groups__deleted_at") }}
+      

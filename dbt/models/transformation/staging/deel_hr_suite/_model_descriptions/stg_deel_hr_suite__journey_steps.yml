@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__journey_steps
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.journey_steps source for downstream data modeling.
+      The model contains data on the Deel Engage Learning module - the steps or sections created in a learning journey
+    columns:
+      - name: journey_step_id
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_steps__journey_step_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: draft_for_id
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_steps__draft_for_id") }}
+      
+      - name: lineage_uuid
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_steps__lineage_uuid") }}
+      
+      - name: duplicated_from_id
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_steps__duplicated_from_id") }}
+      
+      - name: journey_id
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_steps__journey_id") }}
+      
+      - name: title
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_steps__title") }}
+      
+      - name: due_date_interval_unit
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_steps__due_date_interval_unit") }}
+      
+      - name: repeat_due_date_reminder_in_unit
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_steps__repeat_due_date_reminder_in_unit") }}
+      
+      - name: repeat_due_date_reminder_in_value
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_steps__repeat_due_date_reminder_in_value") }}
+      
+      - name: position
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_steps__position") }}
+      
+      - name: unlocks_days_after_previous_step
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_steps__unlocks_days_after_previous_step") }}
+      
+      - name: due_date_interval_value
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_steps__due_date_interval_value") }}
+      
+      - name: should_send_notification
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_steps__should_send_notification") }}
+      
+      - name: should_send_due_date_reminder
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_steps__should_send_due_date_reminder") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_steps___fivetran_synced") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_steps__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_steps__created_at") }}
+      

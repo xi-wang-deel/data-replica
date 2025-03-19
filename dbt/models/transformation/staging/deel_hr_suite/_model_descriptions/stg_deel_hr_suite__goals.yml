@@ -1,0 +1,105 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__goals
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.goals source for downstream data modeling.
+      The model contains company goal data e.g. OKRS. This is for the Deel Engage Performance module
+    columns:
+      - name: goal_id
+        description: |
+          {{ doc("stg_deel_hr_suite__goals__goal_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: created_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__goals__created_by_hris_organization_user_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_hr_suite__goals__organization_id") }}
+      
+      - name: rejected_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__goals__rejected_by_hris_organization_user_id") }}
+      
+      - name: marked_as_pending_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__goals__marked_as_pending_by_hris_organization_user_id") }}
+      
+      - name: approved_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__goals__approved_by_hris_organization_user_id") }}
+      
+      - name: goal_status_id
+        description: |
+          {{ doc("stg_deel_hr_suite__goals__goal_status_id") }}
+      
+      - name: title
+        description: |
+          {{ doc("stg_deel_hr_suite__goals__title") }}
+      
+      - name: path
+        description: |
+          {{ doc("stg_deel_hr_suite__goals__path") }}
+      
+      - name: visibility_slug
+        description: |
+          {{ doc("stg_deel_hr_suite__goals__visibility_slug") }}
+      
+      - name: goal_type_slug
+        description: |
+          {{ doc("stg_deel_hr_suite__goals__goal_type_slug") }}
+      
+      - name: richtext_description
+        description: |
+          {{ doc("stg_deel_hr_suite__goals__richtext_description") }}
+      
+      - name: should_sub_goals_inherit_visibility
+        description: |
+          {{ doc("stg_deel_hr_suite__goals__should_sub_goals_inherit_visibility") }}
+      
+      - name: is_progress_tracking_disabled
+        description: |
+          {{ doc("stg_deel_hr_suite__goals__is_progress_tracking_disabled") }}
+      
+      - name: marked_as_pending_at
+        description: |
+          {{ doc("stg_deel_hr_suite__goals__marked_as_pending_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_hr_suite__goals___fivetran_synced") }}
+      
+      - name: rejected_at
+        description: |
+          {{ doc("stg_deel_hr_suite__goals__rejected_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__goals__created_at") }}
+      
+      - name: due_at
+        description: |
+          {{ doc("stg_deel_hr_suite__goals__due_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__goals__updated_at") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_hr_suite__goals__deleted_at") }}
+      
+      - name: approved_at
+        description: |
+          {{ doc("stg_deel_hr_suite__goals__approved_at") }}
+      
+      - name: starts_at
+        description: |
+          {{ doc("stg_deel_hr_suite__goals__starts_at") }}
+      

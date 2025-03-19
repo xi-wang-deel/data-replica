@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__review_cycle_task_feedbacks
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.review_cycle_task_feedbacks source for downstream data modeling.
+      Each task can have review cycle task can have feedback. This table contains the feedback data and is used in te Performance module, Deel Engage
+    columns:
+      - name: review_cycle_task_feedback_id
+        description: |
+          {{ doc("stg_deel_hr_suite__review_cycle_task_feedbacks__review_cycle_task_feedback_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: feedback_id
+        description: |
+          {{ doc("stg_deel_hr_suite__review_cycle_task_feedbacks__feedback_id") }}
+      
+      - name: review_cycle_task_id
+        description: |
+          {{ doc("stg_deel_hr_suite__review_cycle_task_feedbacks__review_cycle_task_id") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__review_cycle_task_feedbacks__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__review_cycle_task_feedbacks__updated_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_hr_suite__review_cycle_task_feedbacks___fivetran_synced") }}
+      

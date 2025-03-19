@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__journey_step_items
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.journey_step_items source for downstream data modeling.
+      The model contains data on the sub sections of journey steps or journeys - ysed in the Deel Engage Learning module
+    columns:
+      - name: journey_step_items_id
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_step_items__journey_step_items_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: duplicated_from_id
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_step_items__duplicated_from_id") }}
+      
+      - name: draft_for_id
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_step_items__draft_for_id") }}
+      
+      - name: journey_step_id
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_step_items__journey_step_id") }}
+      
+      - name: item_id
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_step_items__item_id") }}
+      
+      - name: attachable_sgid
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_step_items__attachable_sgid") }}
+      
+      - name: lineage_uuid
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_step_items__lineage_uuid") }}
+      
+      - name: type_slug
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_step_items__type_slug") }}
+      
+      - name: position
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_step_items__position") }}
+      
+      - name: is_completion_required
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_step_items__is_completion_required") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_step_items___fivetran_synced") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_step_items__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_step_items__created_at") }}
+      

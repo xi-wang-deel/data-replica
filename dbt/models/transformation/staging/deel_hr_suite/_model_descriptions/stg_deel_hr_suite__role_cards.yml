@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__role_cards
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.role_cards source for downstream data modeling.
+      Used for Deel Engage and contains Career Path data for the Careers module
+    columns:
+      - name: role_card_id
+        description: |
+          {{ doc("stg_deel_hr_suite__role_cards__role_card_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: duplicated_from_id
+        description: |
+          {{ doc("stg_deel_hr_suite__role_cards__duplicated_from_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_hr_suite__role_cards__organization_id") }}
+      
+      - name: role_card_group_id
+        description: |
+          {{ doc("stg_deel_hr_suite__role_cards__role_card_group_id") }}
+      
+      - name: career_leveling_framework_id
+        description: |
+          {{ doc("stg_deel_hr_suite__role_cards__career_leveling_framework_id") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_hr_suite__role_cards__name") }}
+      
+      - name: visibility_slug
+        description: |
+          {{ doc("stg_deel_hr_suite__role_cards__visibility_slug") }}
+      
+      - name: richtext_description
+        description: |
+          {{ doc("stg_deel_hr_suite__role_cards__richtext_description") }}
+      
+      - name: position
+        description: |
+          {{ doc("stg_deel_hr_suite__role_cards__position") }}
+      
+      - name: is_template
+        description: |
+          {{ doc("stg_deel_hr_suite__role_cards__is_template") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_hr_suite__role_cards__deleted_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__role_cards__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__role_cards__updated_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_hr_suite__role_cards___fivetran_synced") }}
+      

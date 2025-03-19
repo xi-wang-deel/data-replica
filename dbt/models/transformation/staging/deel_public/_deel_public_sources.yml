@@ -388,3 +388,4 @@ sources:
       - name: hris_label_groups
       - name: invoice_payroll_mappings
       - name: tax_data
+      - name: hris_organization_users

@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: deel_hr_suite
-    database: RAW
+    database: raw
     tables:
       - name: ai_creations
       - name: ai_creation_requests
@@ -12,3 +12,28 @@ sources:
       - name: attachments
       - name: survey_settings
       - name: survey_submissions
+      - name: questions
+      - name: answers
+      - name: answer_options
+      - name: answer_option_answers
+      - name: goals
+      - name: goal_statuses
+      - name: goal_status_goals
+      - name: review_cycles
+      - name: feedbacks
+      - name: review_cycle_tasks
+      - name: review_cycle_task_feedbacks
+      - name: journeys
+      - name: journey_steps
+      - name: journey_step_items
+      - name: role_cards
+      - name: role_card_groups
+      - name: role_card_levels
+      - name: role_card_competencies
+      - name: career_leveling_frameworks
+      - name: career_leveling_framework_levels
+      - name: review_cycle_reports
+      - name: competencies
+      - name: hris_organization_user_role_card_levels
+      - name: ai_generation_request_generation
+      - name: ai_creation

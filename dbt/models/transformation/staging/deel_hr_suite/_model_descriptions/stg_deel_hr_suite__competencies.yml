@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__competencies
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.competencies source for downstream data modeling.
+      The model contains competency data used in career paths - for the Careers module in Deel Engage
+    columns:
+      - name: competency_id
+        description: |
+          {{ doc("stg_deel_hr_suite__competencies__competency_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_hr_suite__competencies__organization_id") }}
+      
+      - name: updated_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__competencies__updated_by_hris_organization_user_id") }}
+      
+      - name: created_from_competency_template_id
+        description: |
+          {{ doc("stg_deel_hr_suite__competencies__created_from_competency_template_id") }}
+      
+      - name: created_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__competencies__created_by_hris_organization_user_id") }}
+      
+      - name: title
+        description: |
+          {{ doc("stg_deel_hr_suite__competencies__title") }}
+      
+      - name: richtext_description
+        description: |
+          {{ doc("stg_deel_hr_suite__competencies__richtext_description") }}
+      
+      - name: visibility_type_slug
+        description: |
+          {{ doc("stg_deel_hr_suite__competencies__visibility_type_slug") }}
+      
+      - name: is_active
+        description: |
+          {{ doc("stg_deel_hr_suite__competencies__is_active") }}
+      
+      - name: is_template
+        description: |
+          {{ doc("stg_deel_hr_suite__competencies__is_template") }}
+      
+      - name: archived_at
+        description: |
+          {{ doc("stg_deel_hr_suite__competencies__archived_at") }}
+      
+      - name: last_activity_at
+        description: |
+          {{ doc("stg_deel_hr_suite__competencies__last_activity_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_hr_suite__competencies___fivetran_synced") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__competencies__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__competencies__updated_at") }}
+      
