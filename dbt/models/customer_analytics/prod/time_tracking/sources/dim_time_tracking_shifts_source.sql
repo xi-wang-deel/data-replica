@@ -16,6 +16,15 @@ with worker_contracts as (
 
 ),
 
+latest_approval as (
+
+    select *
+    from {{ ref('stg_deel_time_tracking__shift_state_transitions') }}
+    where to_state = 'APPROVED'
+    qualify row_number() over (partition by shift_id order by created_at desc) = 1
+
+),
+
 final as (
 
     select
@@ -54,10 +63,8 @@ final as (
         inner join {{ ref('ddd_int_workers') }} as w on c.hris_profile_id = w.hris_profile_id
         left join {{ ref('stg_deel_public__legal_entities') }} as le
             on c.client_legal_entity_id = le.legal_entity_id
-        left join {{ ref('stg_deel_time_tracking__shift_state_transitions') }} as sst
-            on
-                s.shift_id = sst.shift_id
-                and sst.to_state = 'APPROVED' -- Should enforce uniqueness. If this fails, use a qualify.
+        left join latest_approval as sst
+            on s.shift_id = sst.shift_id
         left join {{ ref('stg_deel_public__profile') }} as sst_profile
             on
                 sst.created_by_profile_id = sst_profile.profile_id
