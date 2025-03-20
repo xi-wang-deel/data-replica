@@ -31,6 +31,7 @@ org_poc as (
         listagg(distinct poc_type, '; ') as poc_type_list, -- semicolon-delimited format is relevant for Gainsight to ingest properly from external sources 
         listagg(distinct concat(poc_type, '_', poc_region), '; ') as poc_region_list, --  add the type for differentiation between regions 
         listagg(distinct concat(poc_type, '_', poc_notes), '; ') as poc_notes_list,  --  add the type for differentiation between notes 
+        listagg(distinct concat(poc_type, '_', products), '; ') as poc_products_list,  --  add the type for differentiation between products 
         max(poc_level) as poc_level -- keep the max seniority level in case there are multiple entries per profile
     from {{ ref('stg_deel_public__organization_main_pocs') }}
     group by all
@@ -47,6 +48,7 @@ final as (
         org_poc.poc_type_list,
         org_poc.poc_region_list,
         org_poc.poc_notes_list,
+        org_poc.poc_products_list,
         org_poc.poc_level
     from
         profile_org_mapping as pom

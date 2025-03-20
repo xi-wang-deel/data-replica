@@ -31,6 +31,7 @@ with users as ( -- Todo: keeping legacy code from vitally - need to revisit our 
         m.poc_region_list,
         m.poc_notes_list,
         m.poc_level,
+        m.poc_products_list,
         p.last_paid_invoice as max_invoice_paid_at,
         p.last_login as max_login_at
     from
@@ -78,6 +79,7 @@ final as (
         u.poc_region_list,
         u.poc_notes_list,
         u.poc_level,
+        u.poc_products_list,
 
     -- Timestamps
         u.created_at,

@@ -113,3 +113,7 @@ models:
       - name: poc_level
         description: |
           {{ doc("stg_deel_public__organization_main_pocs__poc_level") }}
+
+      - name: poc_products_list
+        description: |
+          {{ doc("stg_deel_public__organization_main_pocs__products") }}

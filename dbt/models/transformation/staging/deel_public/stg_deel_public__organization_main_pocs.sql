@@ -23,6 +23,7 @@ with final as (
         country_code as poc_country_code,
         notes as poc_notes,
         level as poc_level,
+        products,
         -- Timestamps
         created_at,
         updated_at

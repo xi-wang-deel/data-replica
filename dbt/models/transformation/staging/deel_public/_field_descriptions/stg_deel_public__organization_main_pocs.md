@@ -40,6 +40,10 @@ Optional notes for the POC
 POC seniority level
 {% enddocs %}
 
+{% docs stg_deel_public__organization_main_pocs__products %}
+Products linked to a POC. Values can be: "EOR", "COR", "IC", "GP", "DEEL_ENGAGE" or "DEEL_IT".
+{% enddocs %}
+
 {% docs stg_deel_public__organization_main_pocs__created_at %}
 Timestamp when the POC record was created.
 {% enddocs %}

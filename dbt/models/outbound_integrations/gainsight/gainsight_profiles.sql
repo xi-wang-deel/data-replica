@@ -67,6 +67,7 @@ final as (
         poc_region_list,
         poc_notes_list,
         poc_level,
+        poc_products_list,
 
         -- Booleans
         is_organization_admin,
