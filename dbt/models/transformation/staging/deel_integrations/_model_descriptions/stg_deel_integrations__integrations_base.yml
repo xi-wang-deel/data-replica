@@ -38,6 +38,7 @@ models:
               config:
                 where: "integration_built_by = 'deel'"
                 severity: warn
+                meta: {'slack_channel_id': 'C089V7M657X'}
 
       - name: integration_category
         description: '{{ doc("stg_deel_integrations__integrations__integration_category") }}'

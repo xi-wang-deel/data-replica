@@ -31,7 +31,9 @@ sso,jumpcloud
 sso,microsoft entra
 sso,open_id
 sso,saml2
+sso,okta api service
 sftp,sftp
+benefits administration,employee navigator
 accounting,fizard - datev sync
 accounting,puzzle
 aggregator,affix api
