@@ -793,6 +793,13 @@ explore: dim_gp_employments {
       dim_contracts.deactivated_at_date]
   }
 
+join: dim_payroll_settings {
+  view_label: "Payroll Settings"
+  type: left_outer
+  relationship: many_to_one
+  sql_on: ${dim_gp_employments.payroll_settings_id} = ${dim_payroll_settings.payroll_settings_id};;
+}
+
 }
 
 explore: dim_gp_entities {
