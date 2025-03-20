@@ -68,5 +68,4 @@ select 'Last week, we had the following performance on our two primary DAGs:
 
 For the week of `' || assignment_start_date || ' - ' || assignment_end_date || '` the AEs assigned are ' || assignees || '.' as message
 
-
 from final

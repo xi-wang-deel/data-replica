@@ -9,10 +9,10 @@ packages:
     version: 2.1.1
   - package: dbt-labs/dbt_project_evaluator
     version: 0.8.0
-  - package: calogica/dbt_expectations
-    version: 0.10.4
+  - package: metaplane/dbt_expectations
+    version: 0.10.8
   - package: get-select/dbt_snowflake_query_tags
     version: 2.5.0
-  - package: calogica/dbt_date
-    version: 0.10.1
-sha1_hash: bf00c299c6b246738e739965c2f97dfb9c83d522
+  - package: godatadriven/dbt_date
+    version: 0.11.0
+sha1_hash: 34d4c9fe9ec21a79ed68e404b6485493836fa1eb

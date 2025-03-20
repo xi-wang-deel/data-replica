@@ -9,6 +9,7 @@
     full_refresh = false
 ) }}
 
+
 select
     {{ dbt_utils.generate_surrogate_key(['message_api_id', 'inbox_api_id']) }} as unique_record_id,
     message_id,
