@@ -18,6 +18,11 @@ account_attribution as (
     from {{ ref('int_salesforce_accounts_daily') }}
 ),
 
+latest_attribution_date as (
+    select max(partition_date) as max_attribution_date
+    from account_attribution
+),
+
 final as (
     select
         -- ids
@@ -43,7 +48,7 @@ final as (
         (bo.account_id is not null) as is_admin_synced,
         coalesce(bo.account_name, bo.name) as company_name,
         case
-            when c.t_crediting_date = current_date then dateadd(day, -1, c.t_crediting_date)
+            when c.t_crediting_date > la.max_attribution_date then la.max_attribution_date -- Sometimes current and previous day might be missing form the Accts daily model
             else c.t_crediting_date
         end as current_date_crediting_date, -- this is needed to make sure we have data for the current day. We need the data at the end of each day but for the current day we take the latest snapshot in daily
         c.contract_id_str
@@ -52,6 +57,9 @@ final as (
 
         left join {{ ref('base_organization') }} as bo
             on c.organization_id = bo.organization_id
+
+        left join latest_attribution_date as la
+            on true
 
         left join account_attribution as a
             on
