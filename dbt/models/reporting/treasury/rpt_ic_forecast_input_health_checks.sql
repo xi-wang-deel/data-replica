@@ -50,5 +50,5 @@ select *
 from final
 
 {% if is_incremental() %}
-    where date > (select max(snapshot_date) from {{ this }})
+    where snapshot_date > (select max(snapshot_date) from {{ this }})
 {% endif %}
