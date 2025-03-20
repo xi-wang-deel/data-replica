@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: int_cs_tech_stack_daily
+    config:
+      group: customer_success
+    description: |
+      This table represents a daily view on our clients' Tech Stack. It is built as an intermediate table to ensure consistency across multiple downstream analyses (i.e. tech stack or cs engagement).
+      It integrates data from salesforce, onboarding, engagement, opportunities & company history from Gainsight.
+    columns:
+      - name: account_date_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__account_date_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: account_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__account_id") }}
+      
+      - name: csm_id
+        description: |
+          {{ doc("int_cs_tech_stack_daily__csm_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("base_organization__organization_id") }}
+
+      - name: csm_id_current
+        description: |
+          {{ doc("int_cs_tech_stack_daily__csm_id_current") }}
+      
+      - name: organization_name
+        description: |
+          {{ doc("base_organization__name") }}
+      
+      - name: organization_region
+        description: |
+          {{ doc("int_organization_salesforce__account_owner_region") }}
+      
+      - name: organization_sub_region
+        description: |
+          {{ doc("int_organization_salesforce__account_owner_sub_region") }}
+      
+      - name: csm_segment_current
+        description: |
+          {{ doc("int_cs_tech_stack_daily__csm_segment_current") }}
+      
+      - name: csm_manager_name_current
+        description: |
+          {{ doc("int_cs_tech_stack_daily__csm_manager_name_current") }}
+
+      - name: csm_name_current
+        description: |
+          {{ doc("int_cs_tech_stack_daily__csm_name_current") }}
+
+      - name: csm_name
+        description: |
+          {{ doc("int_cs_tech_stack_daily__csm_name") }}
+      
+      - name: engagement_framework_status
+        description: |
+          {{ doc("int_organization_engagement_daily__csm_engagement_framework_status") }}
+      
+      - name: engagement_framework_score
+        description: |
+          {{ doc("int_organization_engagement_daily__csm_engagement_framework_score") }}
+      
+      - name: is_active_in_month
+        description: |
+          {{ doc("int_organization_engagement_daily__is_active_in_month") }}
+
+      - name: is_onboarding_complete
+        description: |
+          {{ doc("int_cs_tech_stack_daily__is_onboarding_complete") }}
+      
+      - name: is_month_last_day_or_yesterday
+        description: |
+          {{ doc("int_cs_tech_stack_daily__is_month_last_day_or_yesterday") }} 
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_partition_date") }}
+
+      - name: onboarding_completion_date
+        description: |
+          {{ doc("int_cs_tech_stack_daily__onboarding_completion_date") }}
+      
+      - name: open_opportunities
+        description: |
+          {{ doc("int_cs_tech_stack_daily__open_opportunities") }}

@@ -9,150 +9,6 @@
   )
 }}
 
-with salesforce_users as (
-    select *
-
-    from
-        {{ ref('salesforce_users') }}
-),
-
-int_retention_organization_monthly as (
-    select
-        dd.date as reporting_date,
-        irom.organization_id,
-        irom.saas_revenue_activity_type not in ('pre_saas', 'churned', 'churn') as is_active_in_month
-
-    from
-        {{ ref('int_retention_organization_monthly') }} as irom
-        left join {{ ref('int_date') }} as dd
-            on irom.reporting_month = date_trunc('month', dd.date)
-
-    where
-        dd.date < current_date
-),
-
-cs_onboarding as (
-    select
-        organization_id,
-        min(actual_go_live_date_corrected) as actual_go_live_date_corrected
-
-    from {{ ref('cs_onboarding') }}
-
-    group by all
-),
-
-onboarding_dates as ( -- First onboarding_completion_date record per org
-    select
-        organization_id_2_gc as organization_id,
-        min(onboarding_completed_at_gc) as onboarding_completed_at_gc
-
-    from {{ ref('stg_gainsight_deel__company_history') }}
-
-    where
-        onboarding_completed_at_gc is not null
-
-    group by all
-),
-
-engagement_daily as (
-    select *
-    from {{ ref('int_organization_engagement_daily') }}
-),
-
-opportunities as (
-    select
-        isod.partition_date as reporting_date,
-        iso.account_id,
-        count(distinct isod.opportunity_id) as open_opportunities
-
-    from
-        {{ ref('int_salesforce_opportunities_daily') }} as isod
-        inner join {{ ref('int_salesforce_opportunities') }} as iso
-            on
-                isod.opportunity_id = iso.opportunity_id
-                and iso.opportunity_created_at::date <= isod.partition_date
-
-    where
-        coalesce(lower(isod.stage_name), 'other') not in ('closed lost', 'closed won', 'unqualified', 'won')
-
-    group by all
-),
-
-organization_enriched as (
-    select distinct
-        isad.partition_date as reporting_date,
-        isad.account_id,
-        bo.organization_id,
-        lower(bo.name) as organization_name,
-        lower(bo.account_owner_region) as organization_region,
-        lower(bo.account_owner_sub_region) as organization_sub_region,
-        bo.csm_id as csm_id_current,
-        su1.name as csm_name_current,
-        su1.manager_name as csm_manager_name_current,
-        lower(bo.account_csm_segment) as csm_segment_current,
-        isad.account_csm_id as csm_id,
-        su2.name as csm_name,
-        su2.manager_name as csm_manager_name,
-        irom.is_active_in_month,
-        coalesce(cso.actual_go_live_date_corrected, od.onboarding_completed_at_gc) as onboarding_completion_date,
-        onboarding_completion_date is not null as is_onboarding_complete,
-        ed.csm_engagement_framework_status as engagement_framework_status,
-        ed.csm_engagement_framework_score as engagement_framework_score,
-        (
-            datediff(day, isad.partition_date, current_date) = 1
-            or (
-                id.is_month_last_day_or_now = 1
-                and id.date < current_date
-            )
-        ) as is_month_last_day_or_yesterday,
-        o.open_opportunities
-
-    from
-        {{ ref('int_salesforce_accounts_daily') }} as isad
-        inner join {{ ref('base_organization') }} as bo
-            on isad.account_id = bo.account_id
-        -- Joining frb to ensure we only look at the right orgs
-        inner join {{ ref('fact_revenues_base') }} as frb
-            on bo.organization_id = frb.organization_id
-        left join salesforce_users as su1
-            on bo.csm_id = su1.user_id
-        left join salesforce_users as su2
-            on isad.account_csm_id = su2.user_id
-        left join int_retention_organization_monthly as irom
-            on
-                bo.organization_id = irom.organization_id
-                and isad.partition_date = irom.reporting_date
-        left join cs_onboarding as cso
-            on
-                bo.organization_id = cso.organization_id
-                -- need to ensure that cso.organization_id is not null (if the organization actually exists in cso) even if cso.actual_go_live_date_corrected is null
-                and isad.partition_date >= coalesce(cso.actual_go_live_date_corrected, '1900-01-01')
-        left join onboarding_dates as od
-            on
-                bo.organization_id = od.organization_id
-                -- this join should only happen for self-onboarding companies (that don't exist in cs_onboarding)
-                and cso.organization_id is null
-                and isad.partition_date >= od.onboarding_completed_at_gc
-        left join engagement_daily as ed
-            on
-                isad.partition_date = ed.reporting_date
-                and bo.organization_id = ed.organization_id
-        left join {{ ref('int_date') }} as id
-            on isad.partition_date = id.date
-        left join opportunities as o
-            on
-                isad.partition_date = o.reporting_date
-                and isad.account_id = o.account_id
-),
-
-aux as (
-    select
-        max(reporting_date) as max_reporting_date
-
-    from
-        organization_enriched
-),
-
 {% set invalid_inputs = [
     '-',
     'dont know',
@@ -226,262 +82,233 @@ aux as (
     ]
 %}
 
-{% set escaped_inputs = invalid_inputs | map('replace', "'", "''") | list %}
+{% set quoted_inputs = "'" ~ (invalid_inputs | map('replace', "'", "''") | map('string') | join("', '")) ~ "'" %}
 
-{% set quoted_inputs = escaped_inputs | map('string') | join("', '") %}
+{% set provider_columns = [
+    'hris_provider',
+    'contractor_eor_provider',
+    'global_payroll_provider',
+    'domestic_payroll_provider',
+    'applicant_tracking_provider'
+] %}
 
-{% set quoted_inputs = "'" ~ quoted_inputs ~ "'" %}
+with organization_enriched as (
+    select *
+    from {{ ref('int_cs_tech_stack_daily') }}
+),
+
+aux as (
+    select
+        max(reporting_date) as max_reporting_date
+    from organization_enriched
+),
+
+company_history as (
+    select
+        organization_id_2_gc,
+        partition_date,
+        lower(csm_client_segment_gc) as csm_segment,
+        left(csm_segment, 3) as temp_csm_segment_aux,
+        coalesce(lower(csm_journey_gc) = 'escalations only', false) as is_escalations_only,
+        lower(hris_gc) as hris_provider_main,
+        lower(hris_other_gc) as hris_provider_other,
+        lower(contractor_eor_provider_gc) as contractor_eor_provider,
+        lower(global_payroll_gc) as global_payroll_provider_main,
+        lower(global_payroll_other_gc) as global_payroll_provider_other,
+        lower(domestic_payroll_gc) as domestic_payroll_provider_main,
+        lower(domestic_payroll_other_gc) as domestic_payroll_provider_other,
+        lower(applicant_tracking_software_gc) as applicant_tracking_provider
+    from {{ ref('stg_gainsight_deel__company_history') }}
+),
 
 tech_stack_base as (
-    select distinct
+    select
         oe.*,
-        lower(ch.csm_client_segment_gc) as csm_segment,
-        left(csm_segment, 3) as temp_csm_segment_aux,
-        coalesce(lower(ch.csm_journey_gc) = 'escalations only', false) as is_escalations_only,
+        -- company history
+        ch.csm_segment,
+        ch.temp_csm_segment_aux,
+        ch.is_escalations_only,
+        ch.hris_provider_main,
+        ch.hris_provider_other,
+        ch.contractor_eor_provider,
+        ch.global_payroll_provider_main,
+        ch.global_payroll_provider_other,
+        ch.domestic_payroll_provider_main,
+        ch.domestic_payroll_provider_other,
+        ch.applicant_tracking_provider,
         (
             oe.is_active_in_month
             and (
                 -- Prior to this date, clients assigned to the Scaled Pooled had to be excluded from the portfolio
                 oe.reporting_date >= '2025-01-01'
-                or csm_segment not like '%scale%'
+                or ch.csm_segment not like '%scale%'
             )
             and oe.is_onboarding_complete
             and (
                 lower(oe.csm_name) = 'csm urgent assist'
-                or not is_escalations_only
+                or not ch.is_escalations_only
             )
         ) as is_included_in_portfolio,
-        lower(ch.hris_gc) as hris_provider_main,
-        lower(ch.hris_other_gc) as hris_provider_other,
-        -- Need to apply an initial case when statement in this cte to prevent irrelevant info from prevailing over valuable info (e.g. hris_gc = 'other' and hris_other_gc = 'rippling' - if hris_gc isn't defaulted to null, the coalesce statement will pick 'other' instead of 'rippling')
-        coalesce(
-            iff(hris_provider_main in ({{ quoted_inputs }}) or hris_provider_main in ('other'), null, hris_provider_main),
-            iff(hris_provider_other in ({{ quoted_inputs }}) or hris_provider_other in ('other'), null, hris_provider_other)
-        ) as hris_provider_final,
-
-        lower(ch.contractor_eor_provider_gc) as contractor_eor_provider,
-        iff(
-            contractor_eor_provider in ({{ quoted_inputs }}), null, iff(contractor_eor_provider in ('other'), '(other)', contractor_eor_provider)
-        ) as contractor_eor_provider_final,
-
-        lower(ch.global_payroll_gc) as global_payroll_provider_main,
-        lower(ch.global_payroll_other_gc) as global_payroll_provider_other,
-        coalesce(
-            iff(
-                global_payroll_provider_main in ({{ quoted_inputs }}) or global_payroll_provider_main in ('other'), null, global_payroll_provider_main
-            ),
-            iff(
-                global_payroll_provider_other in ({{ quoted_inputs }}) or global_payroll_provider_other in ('other'),
-                null,
-                global_payroll_provider_other
-            )
-        ) as global_payroll_provider_final,
-
-        lower(ch.domestic_payroll_gc) as domestic_payroll_provider_main,
-        lower(ch.domestic_payroll_other_gc) as domestic_payroll_provider_other,
-        coalesce(
-            iff(
-                domestic_payroll_provider_main in ({{ quoted_inputs }}) or domestic_payroll_provider_main in ('other'),
-                null,
-                domestic_payroll_provider_main
-            ),
-            iff(
-                domestic_payroll_provider_other in ({{ quoted_inputs }}) or domestic_payroll_provider_other in ('other'),
-                null,
-                domestic_payroll_provider_other
-            )
-        ) as domestic_payroll_provider_final,
-
-        lower(ch.applicant_tracking_software_gc) as applicant_tracking_provider,
-        iff(
-            applicant_tracking_provider in ({{ quoted_inputs }}),
-            null,
-            iff(applicant_tracking_provider in ('other'), '(other)', applicant_tracking_provider)
-        ) as applicant_tracking_provider_final
-
-    from
-        organization_enriched as oe
-        left join {{ ref('stg_gainsight_deel__company_history') }} as ch
+        {% for column in provider_columns %}
+            {% if column in ['hris_provider', 'global_payroll_provider', 'domestic_payroll_provider'] %}
+                -- Prioritize "main" provider unless it's excluded ({{ quoted_inputs }}) or 'other'; otherwise, use "other".
+                coalesce(
+                    iff(
+                        ch.{{ column }}_main in ({{ quoted_inputs }}) or ch.{{ column }}_main = 'other',
+                        null,
+                        ch.{{ column }}_main -- Use the "main" provider if valid
+                    ),
+                    iff(
+                        ch.{{ column }}_other in ({{ quoted_inputs }}) or ch.{{ column }}_other = 'other',
+                        null,
+                        ch.{{ column }}_other -- Use the "other" provider if "main" is NULL or invalid
+                    )
+                ) as {{ column }}_final
+            {% else %}
+                -- Set to NULL if excluded ({{ quoted_inputs }}), '(other)' if marked as 'other', otherwise keep the original name.
+                iff(
+                    ch.{{ column }} in ({{ quoted_inputs }}),
+                    null, -- Mark as NULL if provider is in the excluded list
+                    iff(ch.{{ column }} = 'other', '(other)', ch.{{ column }}) -- Convert 'other' to '(other)'
+                ) as {{ column }}_final
+            {% endif %}
+            {% if not loop.last %},{% endif %}
+        {% endfor %}
+    from organization_enriched as oe
+        left join company_history as ch
             on
                 oe.organization_id = ch.organization_id_2_gc
                 and oe.reporting_date = ch.partition_date
 ),
 
-tech_stack_updates as (
-    select distinct
+tech_stack_base_with_key as (
+    {%- set final_columns = [] -%}
+    {%- for column in provider_columns -%}
+        {%- do final_columns.append(column ~ '_final') -%}
+    {%- endfor -%}
+    select
         *,
-        lag(hris_provider_final)
-            over (partition by organization_id order by reporting_date asc)
-            as hris_provider_final_day_before,
-        lag(contractor_eor_provider_final)
-            over (partition by organization_id order by reporting_date asc)
-            as contractor_eor_provider_final_day_before,
-        lag(global_payroll_provider_final)
-            over (partition by organization_id order by reporting_date asc)
-            as global_payroll_provider_final_day_before,
-        lag(domestic_payroll_provider_final)
-            over (partition by organization_id order by reporting_date asc)
-            as domestic_payroll_provider_final_day_before,
-        lag(applicant_tracking_provider_final)
-            over (partition by organization_id order by reporting_date asc)
-            as applicant_tracking_provider_final_day_before,
-        iff(
-            coalesce(hris_provider_final_day_before, 'null') <> coalesce(hris_provider_final, 'null') and hris_provider_final is not null, true, false
-        ) as is_hris_provider_update,
-        iff(
-            coalesce(contractor_eor_provider_final_day_before, 'null') <> coalesce(contractor_eor_provider_final, 'null')
-            and contractor_eor_provider_final is not null,
-            true,
-            false
-        ) as is_contractor_eor_provider_update,
-        iff(
-            coalesce(global_payroll_provider_final_day_before, 'null') <> coalesce(global_payroll_provider_final, 'null')
-            and global_payroll_provider_final is not null,
-            true,
-            false
-        ) as is_global_payroll_provider_update,
-        iff(
-            coalesce(domestic_payroll_provider_final_day_before, 'null') <> coalesce(domestic_payroll_provider_final, 'null')
-            and domestic_payroll_provider_final is not null,
-            true,
-            false
-        ) as is_domestic_payroll_provider_update,
-        iff(
-            coalesce(applicant_tracking_provider_final_day_before, 'null') <> coalesce(applicant_tracking_provider_final, 'null')
-            and applicant_tracking_provider_final is not null,
-            true,
-            false
-        ) as is_applicant_tracking_provider_update
+        {{ dbt_utils.generate_surrogate_key(final_columns) }} as provider_surrogate_key
+    from tech_stack_base
+),
 
-    from
-        tech_stack_base
+tech_stack_lagged as (
+    select 
+        current_day.*,
+        -- Retrieve the surrogate key from the previous day's record
+        prev_day.provider_surrogate_key as provider_surrogate_key_day_before,
+        {% for column in provider_columns %}
+            -- Fetch the previous day's value for each provider column
+            prev_day.{{ column }}_final as {{ column }}_final_day_before
+        {% if not loop.last %},{% endif %}
+        {% endfor %}
+    from tech_stack_base_with_key current_day
+    -- Perform a left join to get the previous day's data for comparison
+    left join tech_stack_base_with_key prev_day
+        on current_day.organization_id = prev_day.organization_id
+        and current_day.reporting_date = prev_day.reporting_date + interval '1 day'
+),
 
-    qualify
-        (is_hris_provider_update or is_contractor_eor_provider_update or is_global_payroll_provider_update or is_domestic_payroll_provider_update)
-        = true
+filtered_tech_stack as (
+    select *
+    from tech_stack_lagged
+    where
+        -- Keep only rows where at least one provider column has changed compared to the previous day
+        {% for column in provider_columns %}
+            {{ column }}_final is distinct from {{ column }}_final_day_before
+        {% if not loop.last %}or{% endif %}
+        {% endfor %}
+),
 
+tech_stack_updates as (
+    select
+        organization_id,
+        {% for column in provider_columns %}
+        -- Determine the most recent reporting_date when a provider column changed
+        max(case when {{ column }}_final is distinct from {{ column }}_final_day_before 
+            then reporting_date 
+        end) as last_{{ column }}_update
+        {% if not loop.last %},{% endif %}
+        {% endfor %}
+    from filtered_tech_stack -- Use filtered dataset to track actual changes
+    group by 1
 ),
 
 input_mapping as (
     select *
-
-    from
-        {{ ref('cs_tech_stack__input_mapping_v4') }}
+    from {{ ref('cs_tech_stack__input_mapping_v4') }}
 ),
 
 competitor_mapping as (
     select *
-
-    from
-        {{ ref('cs_tech_stack__competitor_mapping_v2') }}
+    from {{ ref('cs_tech_stack__competitor_mapping_v2') }}
 ),
 
 tech_stack_enriched as (
     select
         tsb.*,
-        -- the same aggregations needs to happen in looker as well (as a duplicate) so that if any adjustments are necessary, we can immediately apply them (e.g. new values are created by the csms)
-        iff(
-            tsb.hris_provider_final is null
-            or tsb.hris_provider_final in ('other')
-            or (
-                tsb.temp_csm_segment_aux in ('ent', 'mm ')
-                and tsb.hris_provider_final in (
-                    'does not use an hris',
-                    'na - open to deelhr',
-                    'none',
-                    'we don’t use a hris'
-                )
-            ),
-            '(missing)',
-            coalesce(im1.mapping, tsb.hris_provider_final)
-        ) as hris_provider_final_clean,
-        iff(hris_provider_final_clean in ('(missing)'), '(missing)', coalesce(im1.mapping_simplified, '(unassigned)'))
-            as hris_provider_final_clean_simplified,
-        iff(hris_provider_final_clean in ('(missing)'), '0. (missing)', coalesce(im1.mapping_aggregated, '5. (unassigned)')
-        ) as hris_provider_final_clean_aggregated,
-        coalesce(cm1.mapping, 'low risk') as hris_provider_risk_level,
-        coalesce(cm1.risk_points, 1) as hris_provider_risk_points,
-        iff(hris_provider_final_clean_aggregated in ('0. (missing)', '1. (missing - client won''t disclose)'), false, true) as is_hris_provider_known,
-        iff(hris_provider_risk_level = 'high risk', true, false) as is_hris_provider_high_risk_competitor,
-        iff(tsb.hris_provider_final like '%deel%', true, false) as is_hris_provider_deel,
-        max(case when tsu.is_hris_provider_update then tsu.reporting_date end) as last_hris_provider_update,
+        -- latest updates
+        tsu.last_hris_provider_update,
+        tsu.last_contractor_eor_provider_update,
+        tsu.last_global_payroll_provider_update,
+        tsu.last_domestic_payroll_provider_update,
+        tsu.last_applicant_tracking_provider_update,
+        {% for column in provider_columns %}
+            -- Standardize provider name by handling missing/null cases and applying mappings
+            iff(
+                tsb.{{ column }}_final is null  -- If provider data is missing
+                or tsb.{{ column }}_final in ('other'),  -- If explicitly marked as 'other'
+                
+                {% if column == 'hris' %}
+                    -- Special handling for HRIS providers when segment is 'ent' or 'mm'
+                    iff(
+                        tsb.temp_csm_segment_aux in ('ent', 'mm ')
+                        and tsb.{{ column }}_final in (
+                            'does not use an hris',
+                            'na - open to deelhr',
+                            'none',
+                            'we don’t use a hris'
+                        ),
+                        '(missing)',  -- Treat as missing if conditions are met
+                        coalesce(im{{ loop.index }}.mapping, tsb.{{ column }}_final)  -- Apply mapping if available
+                    )
+                {% else %}
+                    '(missing)'  -- Default missing value for other providers
+                {% endif %},
 
-        iff(tsb.contractor_eor_provider_final is null, '(missing)', coalesce(im2.mapping, tsb.contractor_eor_provider_final))
-            as contractor_eor_provider_final_clean,
-        iff(
-            contractor_eor_provider_final_clean in ('(missing)'),
-            '(missing)',
-            iff(contractor_eor_provider_final_clean = '(other)', '(other)', coalesce(im2.mapping_simplified, '(unassigned)'))
-        )
-            as contractor_eor_provider_final_clean_simplified,
-        iff(
-            contractor_eor_provider_final_clean in ('(missing)'),
-            '0. (missing)',
-            iff(contractor_eor_provider_final_clean = '(other)', '3. competitor', coalesce(im2.mapping_aggregated, '5. (unassigned)'))
-        )
-            as contractor_eor_provider_final_clean_aggregated,
-        coalesce(cm2.mapping, 'low risk') as contractor_eor_provider_risk_level,
-        coalesce(cm2.risk_points, 1) as contractor_eor_provider_risk_points,
-        iff(contractor_eor_provider_final_clean_aggregated = '0. (missing)', false, true) as is_contractor_eor_provider_known,
-        iff(contractor_eor_provider_risk_level = 'high risk', true, false) as is_contractor_eor_provider_high_risk_competitor,
-        iff(tsb.contractor_eor_provider_final like '%deel%', true, false) as is_contractor_eor_provider_deel,
-        max(case when tsu.is_contractor_eor_provider_update then tsu.reporting_date end) as last_contractor_eor_provider_update,
+                coalesce(im{{ loop.index }}.mapping, tsb.{{ column }}_final)  -- Apply mapping if provider is valid
+            ) as {{ column }}_final_clean,
 
-        iff(
-            tsb.global_payroll_provider_final is null or tsb.global_payroll_provider_final in ('other'),
-            '(missing)',
-            coalesce(im3.mapping, tsb.global_payroll_provider_final)
-        )
-            as global_payroll_provider_final_clean,
-        iff(global_payroll_provider_final_clean in ('(missing)'), '(missing)', coalesce(im3.mapping_simplified, '(unassigned)'))
-            as global_payroll_provider_final_clean_simplified,
-        iff(global_payroll_provider_final_clean in ('(missing)'), '0. (missing)', coalesce(im3.mapping_aggregated, '5. (unassigned)'))
-            as global_payroll_provider_final_clean_aggregated,
-        coalesce(cm3.mapping, 'low risk') as global_payroll_provider_risk_level,
-        coalesce(cm3.risk_points, 1) as global_payroll_provider_risk_points,
-        iff(global_payroll_provider_final_clean_aggregated = '0. (missing)', false, true) as is_global_payroll_provider_known,
-        iff(global_payroll_provider_risk_level = 'high risk', true, false) as is_global_payroll_provider_high_risk_competitor,
-        iff(tsb.global_payroll_provider_final like '%deel%', true, false) as is_global_payroll_provider_deel,
-        max(case when tsu.is_global_payroll_provider_update then tsu.reporting_date end) as last_global_payroll_provider_update,
+            -- Standardized and simplified provider name
+            iff(
+                {{ column }}_final_clean in ('(missing)'),
+                '(missing)', -- If provider data is missing, label it explicitly
+                iff({{ column }}_final_clean = '(other)', '(other)', -- If provider is unknown, categorize as "(other)"
+                coalesce(im{{ loop.index }}.mapping_simplified, '(unassigned)')) -- Map provider name, default to "(unassigned)"
+            ) as {{ column }}_final_clean_simplified,
 
-        iff(
-            tsb.domestic_payroll_provider_final is null or tsb.domestic_payroll_provider_final in ('other'),
-            '(missing)',
-            coalesce(im4.mapping, tsb.domestic_payroll_provider_final)
-        )
-            as domestic_payroll_provider_final_clean,
-        iff(domestic_payroll_provider_final_clean in ('(missing)'), '(missing)', coalesce(im4.mapping_simplified, '(unassigned)'))
-            as domestic_payroll_provider_final_clean_simplified,
-        iff(domestic_payroll_provider_final_clean in ('(missing)'), '0. (missing)', coalesce(im4.mapping_aggregated, '5. (unassigned)'))
-            as domestic_payroll_provider_final_clean_aggregated,
-        coalesce(cm4.mapping, 'low risk') as domestic_payroll_provider_risk_level,
-        coalesce(cm4.risk_points, 1) as domestic_payroll_provider_risk_points,
-        iff(domestic_payroll_provider_final_clean_aggregated = '0. (missing)', false, true) as is_domestic_payroll_provider_known,
-        iff(domestic_payroll_provider_risk_level = 'high risk', true, false) as is_domestic_payroll_provider_high_risk_competitor,
-        iff(tsb.domestic_payroll_provider_final like '%deel%', true, false) as is_domestic_payroll_provider_deel,
-        max(case when tsu.is_domestic_payroll_provider_update then tsu.reporting_date end) as last_domestic_payroll_provider_update,
+            -- Categorized provider type with a ranking-based label
+            iff(
+                {{ column }}_final_clean in ('(missing)'), -- Highest priority for missing data
+                '0. (missing)',
+                iff({{ column }}_final_clean = '(other)', '3. competitor', coalesce(im{{ loop.index }}.mapping_aggregated, '5. (unassigned)'))
+            ) as {{ column }}_final_clean_aggregated, -- Use mapping, default to lowest priority "(unassigned)"
 
-        iff(tsb.applicant_tracking_provider_final is null, '(missing)', coalesce(im5.mapping, tsb.applicant_tracking_provider_final))
-            as applicant_tracking_provider_final_clean,
-        iff(
-            applicant_tracking_provider_final_clean in ('(missing)'),
-            '(missing)',
-            iff(applicant_tracking_provider_final_clean = '(other)', '(other)', coalesce(im5.mapping_simplified, '(unassigned)'))
-        )
-            as applicant_tracking_provider_final_clean_simplified,
-        iff(
-            applicant_tracking_provider_final_clean in ('(missing)'),
-            '0. (missing)',
-            iff(applicant_tracking_provider_final_clean = '(other)', '3. competitor', coalesce(im5.mapping_aggregated, '5. (unassigned)'))
-        )
-            as applicant_tracking_provider_final_clean_aggregated,
-        coalesce(cm5.mapping, 'low risk') as applicant_tracking_provider_risk_level,
-        coalesce(cm5.risk_points, 1) as applicant_tracking_provider_risk_points,
-        iff(applicant_tracking_provider_final_clean_aggregated = '0. (missing)', false, true) as is_applicant_tracking_provider_known,
-        iff(applicant_tracking_provider_risk_level = 'high risk', true, false) as is_applicant_tracking_provider_high_risk_competitor,
-        iff(tsb.applicant_tracking_provider_final like '%deel%', true, false) as is_applicant_tracking_provider_deel,
-        max(case when tsu.is_applicant_tracking_provider_update then tsu.reporting_date end) as last_applicant_tracking_provider_update,
+             -- Provider risk level (default to 'low risk' if no mapping is found)
+            coalesce(cm{{ loop.index }}.mapping, 'low risk') as {{ column }}_risk_level,
 
+            -- Assigned risk points for provider (default to 1 if not mapped)
+            coalesce(cm{{ loop.index }}.risk_points, 1) as {{ column }}_risk_points,
+
+            -- Flag: Is the provider known?
+            iff({{ column }}_final_clean_aggregated in ('0. (missing)', '1. (missing - client won''t disclose)'), false, true) as is_{{ column }}_known,
+
+            -- Flag: Is the provider a high-risk competitor?
+            iff({{ column }}_risk_level = 'high risk', true, false) as is_{{ column }}_high_risk_competitor,
+
+            -- Flag: Is the provider Deel?
+            iff(tsb.{{ column }}_final like '%deel%', true, false) as is_{{ column }}_deel,
+        {% endfor %}
         iff(
             is_hris_provider_high_risk_competitor
             or is_contractor_eor_provider_high_risk_competitor
@@ -500,14 +327,10 @@ tech_stack_enriched as (
             true,
             false
         ) as has_deel
-
-    from
-        tech_stack_base as tsb
+    from tech_stack_base as tsb
         left join tech_stack_updates as tsu
             -- checks all dates on/before the current reporting date
-            on
-                tsb.reporting_date >= tsu.reporting_date
-                and tsb.organization_id = tsu.organization_id
+            on tsb.organization_id = tsu.organization_id
         left join input_mapping as im1
             on
                 tsb.hris_provider_final = im1.input
@@ -528,75 +351,29 @@ tech_stack_enriched as (
             on
                 tsb.applicant_tracking_provider_final = im5.input
                 and im5.field in ('ats')
-        left join competitor_mapping as cm1
-            on
-                tsb.organization_region = cm1.region
-                and hris_provider_final_clean = cm1.competitor
-        left join competitor_mapping as cm2
-            on
-                tsb.organization_region = cm2.region
-                and contractor_eor_provider_final_clean = cm2.competitor
-        left join competitor_mapping as cm3
-            on
-                tsb.organization_region = cm3.region
-                and global_payroll_provider_final_clean = cm3.competitor
-        left join competitor_mapping as cm4
-            on
-                tsb.organization_region = cm4.region
-                and domestic_payroll_provider_final_clean = cm4.competitor
-        left join competitor_mapping as cm5
-            on
-                tsb.organization_region = cm5.region
-                and applicant_tracking_provider_final_clean = cm5.competitor
-
-    group by all
+        {% for column in provider_columns %}
+            -- Left join competitor_mapping to get risk level and risk points for each provider
+            left join competitor_mapping cm{{ loop.index }} 
+                on tsb.organization_region = cm{{ loop.index }}.region
+                and {{ column }}_final_clean = cm{{ loop.index }}.competitor
+        {% endfor %}
 ),
 
 calculation as (
     select
         *,
-        datediff(day, last_hris_provider_update, reporting_date) as days_since_last_hris_provider_update,
-        datediff(day, last_contractor_eor_provider_update, reporting_date) as days_since_last_contractor_eor_provider_update,
-        datediff(day, last_global_payroll_provider_update, reporting_date) as days_since_last_global_payroll_provider_update,
-        datediff(day, last_domestic_payroll_provider_update, reporting_date) as days_since_last_domestic_payroll_provider_update,
-        datediff(day, last_applicant_tracking_provider_update, reporting_date) as days_since_last_applicant_tracking_provider_update,
-
-        iff(
-            days_since_last_hris_provider_update >= 180
-            or last_hris_provider_update is null
-            or hris_provider_final_clean = '(missing)',
-            true,
-            false
-        ) as is_last_hris_provider_update_more_than_6_months_old_or_missing,
-        iff(
-            days_since_last_contractor_eor_provider_update >= 180
-            or last_contractor_eor_provider_update is null
-            or contractor_eor_provider_final_clean = '(missing)',
-            true,
-            false
-        ) as is_last_contractor_eor_provider_update_more_than_6_months_old_or_missing,
-        iff(
-            days_since_last_global_payroll_provider_update >= 180
-            or last_global_payroll_provider_update is null
-            or global_payroll_provider_final_clean = '(missing)',
-            true,
-            false
-        ) as is_last_global_payroll_provider_update_more_than_6_months_old_or_missing,
-        iff(
-            days_since_last_domestic_payroll_provider_update >= 180
-            or last_domestic_payroll_provider_update is null
-            or domestic_payroll_provider_final_clean = '(missing)',
-            true,
-            false
-        ) as is_last_domestic_payroll_provider_update_more_than_6_months_old_or_missing,
-        iff(
-            days_since_last_applicant_tracking_provider_update >= 180
-            or last_applicant_tracking_provider_update is null
-            or applicant_tracking_provider_final_clean = '(missing)',
-            true,
-            false
-        ) as is_last_applicant_tracking_provider_update_more_than_6_months_old_or_missing,
-
+        {% for provider in provider_columns %}
+            -- Calculate the number of days since the last recorded provider update
+            datediff(day, last_{{ provider }}_update, reporting_date) as days_since_last_{{ provider }}_update,
+            -- Flag accounts where the provider update is outdated (more than 6 months) or missing
+            iff(
+                days_since_last_{{ provider }}_update >= 180 -- More than 180 days since the last update
+                or last_{{ provider }}_update is null -- No recorded update for this provider
+                or {{ provider }}_final_clean = '(missing)', -- Provider is explicitly marked as missing
+                true, -- Mark as outdated or missing
+                false -- Otherwise, it's considered recent
+            ) as is_last_{{ provider }}_update_more_than_6_months_old_or_missing,
+        {% endfor %}
         (
             is_last_hris_provider_update_more_than_6_months_old_or_missing
             or is_last_contractor_eor_provider_update_more_than_6_months_old_or_missing
@@ -668,14 +445,34 @@ calculation as (
             + global_payroll_provider_risk_points
             + domestic_payroll_provider_risk_points
         ) as risk_score,
-        data_score + risk_score as tech_stack_score
-
+        data_score + risk_score as tech_stack_score,
+        (
+            (
+                risk_score >= 3
+                and engagement_framework_score >= 1
+            )
+            or (
+                risk_score >= 2
+                and risk_score < 3
+                and engagement_framework_score >= 2
+            )
+            or (
+                risk_score >= 1
+                and risk_score < 2
+                and engagement_framework_score >= 3
+            )
+            or (
+                risk_score >= 0
+                and risk_score < 1
+                and engagement_framework_score = 4
+            )
+        ) as is_protected_client
     from
         tech_stack_enriched
 ),
 
 final as (
-    select distinct
+    select
         -- IDs --
         {{ dbt_utils.generate_surrogate_key(['c.reporting_date', 'c.organization_id']) }} as unique_key,
         c.account_id,
@@ -693,7 +490,6 @@ final as (
         c.last_applicant_tracking_provider_update,
 
         -- Booleans --
-        aux.max_reporting_date is not null as is_last_available_reporting_date,
         c.is_active_in_month,
         c.is_onboarding_complete,
         c.is_escalations_only,
@@ -723,27 +519,8 @@ final as (
         c.is_last_applicant_tracking_provider_update_more_than_6_months_old_or_missing,
         c.has_any_field_more_than_6_months_old_or_missing,
         c.has_all_fields_less_than_6_months_old,
-        (
-            (
-                c.risk_score >= 3
-                and c.engagement_framework_score >= 1
-            )
-            or (
-                c.risk_score >= 2
-                and c.risk_score < 3
-                and c.engagement_framework_score >= 2
-            )
-            or (
-                c.risk_score >= 1
-                and c.risk_score < 2
-                and c.engagement_framework_score >= 3
-            )
-            or (
-                c.risk_score >= 0
-                and c.risk_score < 1
-                and c.engagement_framework_score = 4
-            )
-        ) as is_protected_client,
+        c.is_protected_client,
+        aux.max_reporting_date is not null as is_last_available_reporting_date,
 
         -- Strings --
         c.organization_name,
@@ -804,14 +581,10 @@ final as (
         c.fields_with_high_risk_competitor,
         c.risk_score,
         c.tech_stack_score
-
-    from
-        calculation as c
-        left join aux
-            on c.reporting_date = aux.max_reporting_date
+    from calculation as c
+      left join aux
+         on c.reporting_date = aux.max_reporting_date
 )
 
 select *
-
-from
-    final
+from final

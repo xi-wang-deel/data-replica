@@ -17,27 +17,27 @@ models:
 
       - name: account_id
         description: |
-          {{ doc("cs_tech_stack__account_id") }}
+          {{ doc("int_salesforce_accounts_daily__account_id") }}
 
       - name: organization_id
         description: |
-          {{ doc("cs_tech_stack__organization_id") }}
+          {{ doc("base_organization__organization_id") }}
 
       - name: csm_id_current
         description: |
-          {{ doc("cs_tech_stack__csm_id_current") }}
+          {{ doc("int_cs_tech_stack_daily__csm_id_current") }}
 
       - name: csm_id
         description: |
-          {{ doc("cs_tech_stack__csm_id") }}
+          {{ doc("int_cs_tech_stack_daily__csm_id") }}
 
       - name: reporting_date
         description: |
-          {{ doc("cs_tech_stack__reporting_date") }}
+          {{ doc("int_partition_date") }}
 
       - name: onboarding_completion_date
         description: |
-          {{ doc("cs_tech_stack__onboarding_completion_date") }}
+          {{ doc("int_cs_tech_stack_daily__onboarding_completion_date") }}
 
       - name: last_hris_provider_update
         description: |
@@ -65,11 +65,11 @@ models:
 
       - name: is_active_in_month
         description: |
-          {{ doc("cs_tech_stack__is_active_in_month") }}
+          {{ doc("int_organization_engagement_daily__is_active_in_month") }}
 
       - name: is_onboarding_complete
         description: |
-          {{ doc("cs_tech_stack__is_onboarding_complete") }}
+          {{ doc("int_cs_tech_stack_daily__is_onboarding_complete") }}
 
       - name: is_escalations_only
         description: |
@@ -77,7 +77,7 @@ models:
 
       - name: is_month_last_day_or_yesterday
         description: |
-          {{ doc("cs_tech_stack__is_month_last_day_or_yesterday") }} 
+          {{ doc("int_cs_tech_stack_daily__is_month_last_day_or_yesterday") }} 
 
       - name: is_included_in_portfolio
         description: |
@@ -185,31 +185,31 @@ models:
 
       - name: organization_name
         description: |
-          {{ doc("cs_tech_stack__organization_name") }}
+          {{ doc("base_organization__name") }}
 
       - name: organization_region
         description: |
-          {{ doc("cs_tech_stack__organization_region") }}
+          {{ doc("int_organization_salesforce__account_owner_region") }}
 
       - name: organization_sub_region
         description: |
-          {{ doc("cs_tech_stack__organization_sub_region") }}
+          {{ doc("int_organization_salesforce__account_owner_sub_region") }}
 
       - name: csm_name_current
         description: |
-          {{ doc("cs_tech_stack__csm_name_current") }}
+          {{ doc("int_cs_tech_stack_daily__csm_name_current") }}
 
       - name: csm_manager_name_current
         description: |
-          {{ doc("cs_tech_stack__csm_manager_name_current") }}
+          {{ doc("int_cs_tech_stack_daily__csm_manager_name_current") }}
 
       - name: csm_segment_current
         description: |
-          {{ doc("cs_tech_stack__csm_segment_current") }}
+          {{ doc("int_cs_tech_stack_daily__csm_segment_current") }}
 
       - name: csm_name
         description: |
-          {{ doc("cs_tech_stack__csm_name") }}
+          {{ doc("int_cs_tech_stack_daily__csm_name") }}
 
       - name: csm_manager_name
         description: |
@@ -221,7 +221,7 @@ models:
 
       - name: engagement_framework_status
         description: |
-          {{ doc("cs_tech_stack__engagement_framework_status") }}
+          {{ doc("int_organization_engagement_daily__csm_engagement_framework_status") }}
 
       - name: hris_provider_main
         description: |
@@ -361,11 +361,11 @@ models:
 
       - name: engagement_framework_score
         description: |
-          {{ doc("cs_tech_stack__engagement_framework_score") }}
+          {{ doc("int_organization_engagement_daily__csm_engagement_framework_score") }}
 
       - name: open_opportunities
         description: |
-          {{ doc("cs_tech_stack__open_opportunities") }}
+          {{ doc("int_cs_tech_stack_daily__open_opportunities") }}
 
       - name: days_since_last_hris_provider_update
         description: |
@@ -407,10 +407,7 @@ models:
         description: |
           {{ doc("cs_tech_stack__tech_stack_score") }}
       
-      - name: csm_engagement_framework_status
+      - name: is_last_available_reporting_date
         description: |
-          {{ doc("int_organization_engagement_daily__csm_engagement_framework_status") }}
-
-      - name: csm_engagement_framework_score
-        description: |
-          {{ doc("int_organization_engagement_daily__csm_engagement_framework_score") }}
+          {{ doc("cs_tech_stack__is_last_available_reporting_date") }}
+      

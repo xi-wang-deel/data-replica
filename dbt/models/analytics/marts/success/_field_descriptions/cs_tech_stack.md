@@ -4,30 +4,6 @@
 Unique key of the model, granular to reporting date & organization ID.
 {% enddocs %}
 
-{% docs cs_tech_stack__account_id %}
-Organization identifier in Salesforce.
-{% enddocs %}
-
-{% docs cs_tech_stack__organization_id %}
-Organization identifier (internal).
-{% enddocs %}
-
-{% docs cs_tech_stack__csm_id_current %}
-Identifier for the organization's current CSM.
-{% enddocs %}
-
-{% docs cs_tech_stack__csm_id %}
-Identifier for the organization's current CSM.
-{% enddocs %}
-
-{% docs cs_tech_stack__reporting_date %}
-Date to which the information on the table refers.
-{% enddocs %}
-
-{% docs cs_tech_stack__onboarding_completion_date %}
-Date when the organization completed the onboarding process.
-{% enddocs %}
-
 {% docs cs_tech_stack__last_hris_provider_update %}
 Date of the last change to the HRIS tech stack fields.
 {% enddocs %}
@@ -40,6 +16,10 @@ Date of the last change to the Contractor / EOR tech stack field.
 Date of the last change to the GP tech stack fields.
 {% enddocs %}
 
+{% docs cs_tech_stack__is_last_available_reporting_date %}
+Defines if the Reporting Date corresponds to the last available (to be used as a filter in Looker in order to see the latest data).
+{% enddocs %}
+
 {% docs cs_tech_stack__last_domestic_payroll_provider_update %}
 Date of the last change to the DP tech stack fields.
 {% enddocs %}
@@ -48,24 +28,8 @@ Date of the last change to the DP tech stack fields.
 Date of the last change to the Applicant Tracking tech stack fields.
 {% enddocs %}
 
-{% docs cs_tech_stack__is_last_available_reporting_date %}
-Defines if the Reporting Date corresponds to the last available (to be used as a filter in Looker in order to see the latest data).
-{% enddocs %}
-
-{% docs cs_tech_stack__is_active_in_month %}
-Defines if organization is classified as Active by CS standpoint. Has already generated SaaS revenue and is not churned or churning in the month of the reporting date.
-{% enddocs %}
-
-{% docs cs_tech_stack__is_onboarding_complete %}
-Defines if organization has completed the onboarding process by the reporting date.
-{% enddocs %}
-
 {% docs cs_tech_stack__is_escalations_only %}
 Defines if organization's CSM Journey is 'Escalations Only'.
-{% enddocs %}
-
-{% docs cs_tech_stack__is_month_last_day_or_yesterday %}
-Boolean that flags whether or not the Reporting Date corresponds to the last day of the month or to the previous day (compared to the current date).
 {% enddocs %}
 
 {% docs cs_tech_stack__is_included_in_portfolio %}
@@ -172,44 +136,12 @@ Flag to determine whether or not the organization has had all tech stack fields 
 Flag to determine whether or not the organization is protected (no / low risk of churning), based on the Risk score (existence of high / medium risk competitors in the tech stack) and Engagement score.
 {% enddocs %}
 
-{% docs cs_tech_stack__organization_name %}
-Name of the organization.
-{% enddocs %}
-
-{% docs cs_tech_stack__organization_region %}
-Region attributed to the organization's account owner.
-{% enddocs %}
-
-{% docs cs_tech_stack__organization_sub_region %}
-Sub-region attributed to the organization's account owner.
-{% enddocs %}
-
-{% docs cs_tech_stack__csm_name_current %}
-Name of the organization's current CSM.
-{% enddocs %}
-
-{% docs cs_tech_stack__csm_manager_name_current %}
-Name of the manager of the organization's current CSM.
-{% enddocs %}
-
-{% docs cs_tech_stack__csm_segment_current %}
-Organization's current segment.
-{% enddocs %}
-
-{% docs cs_tech_stack__csm_name %}
-Name of the organization's CSM at the reporting date.
-{% enddocs %}
-
 {% docs cs_tech_stack__csm_manager_name %}
 Name of the manager of the organization's CSM at the reporting date.
 {% enddocs %}
 
 {% docs cs_tech_stack__csm_segment %}
 Organization's segment at the reporting date.
-{% enddocs %}
-
-{% docs cs_tech_stack__engagement_framework_status %}
-Classifies the organization's engagement level into the CSM Engagement Framework categories to be used as an evaluation of CSM's portfolio concentration.
 {% enddocs %}
 
 {% docs cs_tech_stack__hris_provider_main %}
@@ -346,14 +278,6 @@ Level of risk associated with the organization's Applicant Tracking provider.
 
 {% docs cs_tech_stack__risk_level_final %}
 Level of risk associated with the organization as a whole, corresponding to the highest risk level across the organization's tech stack.
-{% enddocs %}
-
-{% docs cs_tech_stack__engagement_framework_score %}
-Classifies the organization's engagement level into the CSM Engagement Framework scores to be used as an evaluation of CSM's portfolio concentration.
-{% enddocs %}
-
-{% docs cs_tech_stack__open_opportunities %}
-Number of open opportunities for the organization as of the Reporting Date.
 {% enddocs %}
 
 {% docs cs_tech_stack__days_since_last_hris_provider_update %}
