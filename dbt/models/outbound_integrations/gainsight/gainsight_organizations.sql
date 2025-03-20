@@ -150,6 +150,7 @@ final as (
         total_arr_saas_without_deel_it,
         max_arr_in_usd_in_1m_over_lifetime,
         max_saas_arr_in_usd_in_1m_over_lifetime,
+        contractor_arr_saas,
         -- Invoices
         count_days_eor_outstanding,
         count_invoices_eor_outstanding,

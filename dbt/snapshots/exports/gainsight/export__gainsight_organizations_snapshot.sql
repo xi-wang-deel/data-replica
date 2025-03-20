@@ -139,20 +139,33 @@
         where month_date = date_trunc(month, current_date) - interval '6 Month'
     ),
 
-    deel_it_revenue as (
+    bussiness_unit_revenue as (
         select
             base.organization_id,
-            sum(base.arr_in_usd) as deel_it_arr_saas
+            -- total arr for the IT business unit, considering the most recent reporting month available in rev_deel_it.
+            sum(case 
+                when lower(rev_stream.business_unit) = 'deel_it'
+                    and date_trunc('month', base.revenue_date) = 
+                        (select max(date_trunc('month', revenue_date)) 
+                        from {{ ref('rev_deel_it') }} 
+                        where revenue_date <= current_date())
+                then base.arr_in_usd 
+                else 0 
+            end) as deel_it_arr_saas,
+            -- total arr for the contractor business unit, considering revenue from the current reporting month.
+            sum(case 
+                when lower(rev_stream.business_unit) = 'contractor'
+                    and date_trunc('month', base.revenue_date) = date_trunc('month', current_date())
+                then base.arr_in_usd 
+                else 0 
+            end) as contractor_arr_saas
         from
             {{ ref('fact_revenues_base') }} as base
-            inner join {{ ref('stg_deel_revenue__revenue_streams') }} as rev_stream
-                on base.revenue_stream_id = rev_stream.revenue_stream_id
-        where
-            lower(rev_stream.business_unit) = 'deel_it'
-            and rev_stream.is_saas = true
-            and date_trunc(month, base.revenue_date)
-            = (select max(date_trunc(month, revenue_date)) from {{ ref('rev_deel_it') }} where revenue_date <= current_date())
-        group by all
+        inner join 
+            {{ ref('stg_deel_revenue__revenue_streams') }} as rev_stream
+            on base.revenue_stream_id = rev_stream.revenue_stream_id
+        where rev_stream.is_saas = true 
+        group by base.organization_id
     ),
 
     deel_it_organizations as (
@@ -701,8 +714,9 @@
             round(o.total_arr, 2) as total_arr,
             round(o.total_arr_saas, 2) as total_arr_saas,
             round(o.total_arr_non_saas, 2) as total_arr_non_saas,
-            round(deel_it.deel_it_arr_saas, 2) as deel_it_arr_saas,
+            round(bu_rev.deel_it_arr_saas, 2) as deel_it_arr_saas,
             total_arr_saas - coalesce(deel_it_arr_saas, 0) as total_arr_saas_without_deel_it,
+            round(bu_rev.contractor_arr_saas, 2) as contractor_arr_saas,
             /*
              * These are temporary fields required by Customer Success as they assign CSMs based on an ARR SaaS revenue threshold,
              * which has changed significantly since the Deel IT integration. They are still determining the best approach for handling
@@ -819,8 +833,8 @@
                 on o.organization_id = ic_pending.organization_id
             left join gp_soft_hard_churn as gp_churn
                 on o.organization_id = gp_churn.organization_id
-            left join deel_it_revenue as deel_it
-                on o.organization_id = deel_it.organization_id
+            left join bussiness_unit_revenue as bu_rev
+                on o.organization_id = bu_rev.organization_id
             left join deel_it_organizations
                 on o.organization_id = deel_it_organizations.organization_id
             left join usp_overdue
