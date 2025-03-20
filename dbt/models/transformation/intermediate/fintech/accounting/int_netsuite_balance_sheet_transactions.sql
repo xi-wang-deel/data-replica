@@ -11,6 +11,7 @@
 
 with data_union as ( /* union JE and FX revaluations */
     select
+        cast(unique_key as string) as unique_key,
         transaction_id,
         journal_entry_id,
 
@@ -37,6 +38,7 @@ with data_union as ( /* union JE and FX revaluations */
     union all
 
     select
+        cast(unique_key as string) as unique_key,
         transaction_id,
         journal_entry_id,
 
@@ -63,8 +65,7 @@ with data_union as ( /* union JE and FX revaluations */
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['transaction_id', 'journal_entry_id', 'subsidiary_name', 'transaction_type','account_number']) }}
-            as unique_key,
+        unique_key,
         transaction_id,
         journal_entry_id,
 
