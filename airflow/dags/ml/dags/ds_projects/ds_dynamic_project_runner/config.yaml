@@ -1,23 +1,74 @@
+# Hourly at 30 minutes past the hour
+# - name: transaction_monitoring # Runs on global-general-prod
+#   schedule_interval: "30 * * * *"
+#   description: "Runs the transaction monitoring project"
+
+- name: salary_insights
+  schedule_interval: "30 * * * *"
+  description: "Runs the salary insights project"
+
+# Every 2 hours projects
 - name: deel_ai_tagging
   schedule_interval: "0 */2 * * *"
   description: "Runs the Deel AI tagging project"
 
-- name: bgc_recommender
-  schedule_interval: "@daily"
-  description: "Runs the BGC recommender project"
+# Daily projects at 3:00 UTC
+- name: ai_sat
+  schedule_interval: "0 3 * * *"
+  description: "Runs the AI satisfaction project"
 
+- name: deel_ai_sop_gaps
+  schedule_interval: "30 * * * *"
+  description: "Runs the Deel AI SOP gaps project"
+
+# Daily projects (at 3:00 and 15:00 UTC)
 - name: fincrime_graph
   schedule_interval: "0 3,15 * * *"
   description: "Runs the financial crime graph project"
 
-- name: fincrime_multiple_profiles
-  schedule_interval: "0 3,15 * * *"
-  description: "Runs the financial crime multiple profiles project"
+# - name: fincrime_multiple_profiles # Requires --no-build-isolation
+#   schedule_interval: "0 3,15 * * *"
+#   dcripon: uns the financial crime multiple profiles project"
 
-- name: product_recommender
-  schedule_interval: "0 15 * * *"
-  description: "Runs the product recommender project"
+# Daily projects (at 15:00 UTC)
+# - name: product_recommender
+#   schedule_interval: "0 15 * * *"
+#   description: "Runs the product recommender project"
 
-- name: test_runner
-  schedule_interval: "0 */12 * * *"
-  description: "Runs the test project"
+# Weekly projects (Mondays at 00:00 UTC)
+- name: knowledge_gaps_sop
+  schedule_interval: "0 0 * * 1"
+  description: "Runs the knowledge gaps SOP project"
+
+# Weekly projects (Wednesdays at 00:00 UTC)
+- name: product_intelligence
+  schedule_interval: "0 0 * * 3"
+  description: "Runs the product intelligence project"
+
+- name: nps_gtm_release_match
+  schedule_interval: "0 0 * * 3"
+  description: "Runs the NPS GTM release match project"
+
+# Biweekly projects (every 14 days at 00:00 UTC)
+- name: zendesk_keywords
+  schedule_interval: "0 0 */14 * *"
+  description: "Runs the Zendesk keywords project"
+
+# Twice a month projects (1st and 16th of month at 00:00 UTC)
+- name: zendesk_summary
+  schedule_interval: "0 0 1,16 * *"
+  description: "Runs the Zendesk summary project"
+
+# Monthly projects (1st day of month at 00:00 UTC)
+- name: org_churn_prediction
+  schedule_interval: "0 0 1 * *"
+  description: "Runs the org churn prediction project"
+
+- name: risks_escalations_rca
+  schedule_interval: "0 0 1 * *"
+  description: "Runs the risks escalations RCA project"
+
+# Monthly projects (2nd day of month at 01:00 UTC)
+- name: popular_questions_calculation
+  schedule_interval: "0 1 2 * *"
+  description: "Runs the popular questions calculation project"
