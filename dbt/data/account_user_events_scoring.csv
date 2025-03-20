@@ -11,6 +11,12 @@ form_submitted,partner,,100,Partner Demo
 form_submitted,sdr_demo,,100,SDR Outbound Demo
 form_submitted,linkedin_demo,,100,LinkedIn Direct Demo
 event_attended,partner_sponsored_event,,50,Partner Sponsored Event
+event_attended,partner_sponsored_event,attended_event,50,Partner Sponsored Event
+event_attended,partner_sponsored_event,breakout_session,80,Partner Sponsored Event
+event_attended,partner_sponsored_event,high_engagement,100,Partner Sponsored Event
+event_attended,partner_sponsored_event,booth_conversation,100,Partner Sponsored Event
+event_attended,partner_sponsored_event,event_demo,100,Partner Sponsored Event
+event_attended,partner_sponsored_event,hot_lead,100,Partner Sponsored Event
 event_attended,partner_tradeshow,,50,Partner Tradeshow
 event_attended,partner_tradeshow,attended_event,50,Partner Tradeshow
 event_attended,partner_tradeshow,breakout_session,80,Partner Tradeshow
@@ -18,7 +24,13 @@ event_attended,partner_tradeshow,high_engagement,100,Partner Tradeshow
 event_attended,partner_tradeshow,booth_conversation,100,Partner Tradeshow
 event_attended,partner_tradeshow,event_demo,100,Partner Tradeshow
 event_attended,partner_tradeshow,hot_lead,100,Partner Tradeshow
-event_attended,partner_hosted_event,,100,Partner Hosted Event
+event_attended,partner_hosted_event,,50,Partner Hosted Event
+event_attended,partner_hosted_event,attended_event,50,Partner Hosted Event
+event_attended,partner_hosted_event,breakout_session,80,Partner Hosted Event
+event_attended,partner_hosted_event,high_engagement,100,Partner Hosted Event
+event_attended,partner_hosted_event,booth_conversation,100,Partner Hosted Event
+event_attended,partner_hosted_event,event_demo,100,Partner Hosted Event
+event_attended,partner_hosted_event,hot_lead,100,Partner Hosted Event
 event_registered,partner_webinar,,10,Partner Hosted Webinar
 event_attended,partner_webinar,,100,Partner Hosted Webinar
 event_attended,tradeshow,,50,Tradeshow
@@ -28,7 +40,13 @@ event_attended,tradeshow,high_engagement,100,Tradeshow
 event_attended,tradeshow,booth_conversation,100,Tradeshow
 event_attended,tradeshow,event_demo,100,Tradeshow
 event_attended,tradeshow,hot_lead,100,Tradeshow
-event_attended,deel_hosted_event,,100,Deel Hosted Event
+event_attended,deel_hosted_event,,50,Deel Hosted Event
+event_attended,deel_hosted_event,attended_event,50,Deel Hosted Event
+event_attended,deel_hosted_event,breakout_session,80,Deel Hosted Event
+event_attended,deel_hosted_event,high_engagement,100,Deel Hosted Event
+event_attended,deel_hosted_event,booth_conversation,100,Deel Hosted Event
+event_attended,deel_hosted_event,event_demo,100,Deel Hosted Event
+event_attended,deel_hosted_event,hot_lead,100,Deel Hosted Event
 event_watched,webinar,,100,Deel Hosted Webinar
 content_downloaded,bofu,,100,Content Download
 content_downloaded,mofu,,100,Content Download

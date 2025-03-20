@@ -42,6 +42,7 @@ cleaned as (
         fs.utm_source,
         fs.page_url,
         fs.page_path,
+        regexp_substr(fs.page_path, '.([^/]+)/?$') as content_name,
         fs.page_host,
 
         -- Boolean
@@ -90,7 +91,7 @@ final as (
         inner join forms as f
             on c.form_id = f.form_id
         left join funnel_type_mapping_fallback as mf
-            on c.page_path = mf.page_path
+            on c.content_name = mf.content_name
     where c.is_genuine_form_submission = 1
 )
 
