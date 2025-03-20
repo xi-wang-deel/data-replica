@@ -19,42 +19,45 @@ with spine as (
     {% endif %} --noqa
 ),
 
-equity_profiles_daily as (
+feature_specific_logic_cte as (
     select
-        organization_id,
-        created_at::date as created_date,
+        created_at::date as start_date,
+        created_at::date as end_date,
         hris_profile_id
     from {{ ref('stg_deel_public__equities') }}
-    group by 1, 2, 3
+    group by all
 ),
 
 joined as (
     select
         spine.reporting_date,
         spine.organization_id,
-        spine.hris_profiles_with_contract_active,
-        coalesce(count(epd.hris_profile_id), 0) as count_hris_profiles_w_equity_grant
+        count(distinct feature_specific_logic_cte.hris_profile_id) as count_hris_profiles_w_equity_grant,
+        spine.hris_profiles_with_contract_active
     from spine
-        left join equity_profiles_daily as epd
-            on spine.organization_id = epd.organization_id and spine.reporting_date >= epd.created_date
-    where spine.hris_profiles_with_contract_active > 0
-    group by 1, 2, 3
+        left join {{ ref('int_contract_activity_daily') }} as ca
+            on
+                spine.reporting_date = ca.date
+                and spine.organization_id = ca.organization_id
+        left join feature_specific_logic_cte
+            on
+                ca.hris_profile_id = feature_specific_logic_cte.hris_profile_id
+                and spine.reporting_date between feature_specific_logic_cte.start_date and feature_specific_logic_cte.end_date
+    where
+        spine.hris_profiles_with_contract_active > 0
+    group by all
 ),
 
-
 adoption_metric as (
+    -- define adoption metric here
     select
         joined.reporting_date,
         joined.organization_id,
         pf.category as feature_category,
         pf.feature_name,
-        'adoption' as metric_category,
-        'pct_active_hris_profiles_w_equity' as metric_name,
-        round(
-            joined.count_hris_profiles_w_equity_grant
-            / nullif(joined.hris_profiles_with_contract_active, 0), 2
-        )::numeric(38, 6
-        ) as metric_value,
+        'adoption' as metric_category, -- replace here metric category
+        'pct_active_hris_profiles_w_equity' as metric_name, -- replace here metric name
+        round(joined.count_hris_profiles_w_equity_grant / nullif(joined.hris_profiles_with_contract_active, 0), 2) as metric_value, -- implement here metric value (coming from feature_specific_logic_cte)
         case
             when metric_value != 0 and metric_value < .05 then 'early_adoption'
             when metric_value >= .05 then 'adopted'
@@ -68,8 +71,8 @@ adoption_metric as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'organization_id',
-        'feature_name', 'metric_category']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'organization_id', 'feature_name',
+        'metric_category']) }} as unique_key,
         *
     from adoption_metric
 )

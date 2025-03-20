@@ -4,7 +4,7 @@
     materialized = 'incremental',
     schema = 'core',
     unique_key = 'unique_key',
-    tags = ['core', 'product_data_hub_new'],
+    tags = ['core', 'product_data_hub'],
     incremental_strategy='delete+insert',
     on_schema_change = 'fail',
     transient = false,
@@ -20,9 +20,19 @@ with spine as (
 ),
 
 joined as (
-    select *
+    select
+        spine.reporting_date,
+        spine.organization_id,
+        -- contracts
+        sum(iff(ac.primary_product_code = 'shd', ac.contracts_active_daily, 0)) as ic_shielded_contracts_active,
+        sum(iff(ac.primary_product_code in ('ic', 'shd'), ac.contracts_active_daily, 0)) as ic_contracts_active
     from spine
-    where false -- to be removed when implementing the feature
+        left join {{ ref('int_organization_contracts_daily') }} as ac
+            on
+                spine.reporting_date = ac.reporting_date
+                and spine.organization_id = ac.organization_id::string
+    where ac.organization_id::string != 'no_organization_attributed'
+    group by all
 ),
 
 adoption_metric as (
@@ -32,16 +42,17 @@ adoption_metric as (
         pf.category as feature_category,
         pf.feature_name,
         'adoption' as metric_category,
-        '' as metric_name,
-        null::numeric(38, 6) as metric_value,
+        'pct_active_ic_shielded_contracts' as metric_name,
+        round(joined.ic_shielded_contracts_active / nullif(joined.ic_contracts_active, 0), 4) as metric_value,
         case
-            when metric_value = 1 then 'adopted'
+            when metric_value > 0 then 'adopted'
             else 'no_adoption'
         end as feature_metric_status,
         coalesce(feature_metric_status = 'adopted', false) as is_observed
     from joined
         inner join {{ ref('int_product_features') }} as pf
             on pf.feature_name = 'ic_shielded_contracts'
+    where joined.ic_contracts_active > 0
 ),
 
 final as (

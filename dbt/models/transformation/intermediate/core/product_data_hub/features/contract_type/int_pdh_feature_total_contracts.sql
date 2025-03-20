@@ -19,21 +19,27 @@ with spine as (
     {% endif %} --noqa
 ),
 
+joined as (
+    select *
+    from spine
+    where had_ever_had_active_contracts
+),
+
 adoption_metric as (
     select
-        spine.reporting_date,
-        spine.organization_id,
+        joined.reporting_date,
+        joined.organization_id,
         pf.category as feature_category,
         pf.feature_name,
         'adoption' as metric_category,
         'total_contracts_active' as metric_name,
-        spine.total_contracts_active::numeric(38, 6) as metric_value,
+        joined.total_contracts_active as metric_value,
         case
             when metric_value > 0 then 'adopted'
             else 'no_adoption'
         end as feature_metric_status,
         coalesce(feature_metric_status = 'adopted', false) as is_observed
-    from spine
+    from joined
         inner join {{ ref('int_product_features') }} as pf
             on pf.feature_name = 'total_contracts'
 ),

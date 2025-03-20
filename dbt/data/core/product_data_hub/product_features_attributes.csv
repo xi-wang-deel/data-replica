@@ -5,7 +5,7 @@ client_w_pull_payment_method,fintech,feature,Data Payments Analytics,FALSE,FALSE
 client_w_push_payment_method,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,FALSE,,
 client_balances,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,FALSE,,
 client_payment_prefunding,fintech,feature,Data Payments Analytics,FALSE,TRUE,FALSE,FALSE,csm,
-mass_line_item_uploads,contracts,feature,IC Data Analytics,FALSE,TRUE,FALSE,FALSE,csm,
+mass_line_item_uploads,contracts,feature,IC Data Analytics,TRUE,TRUE,FALSE,FALSE,csm,
 deel_hr_time_off_usage,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
 deel_hr_mass_editing,hr,feature,"Deel HR, Engage & Onboarding",TRUE,TRUE,FALSE,FALSE,csm,
 deel_hr_direct_employee_onboarding,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,FALSE,FALSE,csm,
@@ -20,7 +20,7 @@ eor_termination_documents_signed_in_platform_employee,eor,feature,EOR Data Analy
 gp_expenses,fintech,feature,Data Payments Analytics,TRUE,TRUE,FALSE,FALSE,csm,
 integrations_internal,connectivity,feature,Connectivity Data Team,TRUE,FALSE,FALSE,FALSE,,
 cmod_contracts,contract_type,product,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
-total_contracts,contract_type,product,IC Data Analytics,FALSE,FALSE,FALSE,FALSE,,
+total_contracts,contract_type,product,IC Data Analytics,TRUE,FALSE,FALSE,FALSE,,
 eor_offboarding_cost_calculator,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,FALSE,csm,
 eor_custom_employee_agreements,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,FALSE,csm,
 eor_onboarding_ai_passport_validation,eor,feature,EOR Data Analytics,TRUE,FALSE,FALSE,FALSE,csm,
@@ -53,9 +53,9 @@ engagement_stakeholder_seniority_finance,hr,feature,"Deel HR, Engage & Onboardin
 engagement_stakeholder_seniority_hr,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,TRUE,FALSE,,HR sponsor seniority level in Gainsights; adopted = score 4 or 5 (VP+); no_adoption = score below 4 or missing
 client_late_payment_fee,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,TRUE,,
 client_payment_netx_fee,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,TRUE,,
-eor_equity_service,equity,feature,IC Data Analytics,FALSE,FALSE,TRUE,TRUE,sales,
-contracts_hofy_equipment,contracts,feature,IC Data Analytics,FALSE,TRUE,FALSE,TRUE,sales,
-contracts_wework,contracts,feature,IC Data Analytics,FALSE,FALSE,FALSE,TRUE,,
+eor_equity_service,equity,feature,IC Data Analytics,TRUE,FALSE,TRUE,TRUE,sales,
+contracts_hofy_equipment,contracts,feature,IC Data Analytics,TRUE,TRUE,FALSE,TRUE,sales,
+contracts_wework,contracts,feature,IC Data Analytics,TRUE,FALSE,FALSE,TRUE,,
 deel_card,fintech,feature,Data Payments Analytics,FALSE,TRUE,FALSE,TRUE,csm,
 deel_advance,fintech,feature,Data Payments Analytics,FALSE,TRUE,FALSE,TRUE,,
 early_withdrawals,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,TRUE,,
@@ -78,12 +78,12 @@ eor_benefits_pension,eor,product,Benefits,FALSE,FALSE,FALSE,TRUE,csm,
 eor_benefits_meal_voucher,eor,product,Benefits,FALSE,FALSE,FALSE,TRUE,csm,
 eor_benefits_mental_health,eor,product,Benefits,FALSE,FALSE,FALSE,TRUE,csm,
 eor_benefits,eor,product,Benefits,TRUE,TRUE,TRUE,TRUE,csm,"Percentage of active EOR contract enrolled to benefits (of any type); no_adoption: 0 contracts enrolled; early_adoption: Less than 30% EOR active contracts enrolled; adopted: 30% or more EOR active contracts enrolled"""
-contracts_travel_insurance,contracts,feature,IC Data Analytics,FALSE,FALSE,TRUE,TRUE,,% of active contracts with travel insurance; no_adoption = 0%; early_adoption <5%; adopted >=5%
+contracts_travel_insurance,contracts,feature,IC Data Analytics,TRUE,FALSE,TRUE,TRUE,,% of active contracts with travel insurance; no_adoption = 0%; early_adoption <5%; adopted >=5%
 background_checks,onboarding,feature,"Deel HR, Engage & Onboarding",TRUE,TRUE,TRUE,TRUE,csm,One BGC requested out of the last three active contracts created of the relevant type
 eor_mobility_contracts,contract_type,product,EOR Data Analytics,FALSE,TRUE,TRUE,TRUE,sales,adopted: at least 1 active eor_mobility contract
-ic_shielded_contracts,contract_type,product,IC Data Analytics,FALSE,TRUE,TRUE,TRUE,sales,adopted: at least 1 active ic_shielded contract
+ic_shielded_contracts,contract_type,product,IC Data Analytics,TRUE,TRUE,TRUE,TRUE,sales,adopted: at least 1 active ic_shielded contract
 eor_contracts,contract_type,product,EOR Data Analytics,FALSE,TRUE,TRUE,TRUE,sales,adopted: at least 1 active eor contract
-ic_contracts,contract_type,product,IC Data Analytics,FALSE,TRUE,TRUE,TRUE,sales,adopted: at least 1 active IC contract
+ic_contracts,contract_type,product,IC Data Analytics,TRUE,TRUE,TRUE,TRUE,sales,adopted: at least 1 active IC contract
 peo_contracts,contract_type,product,PEO Data Analytics,FALSE,TRUE,TRUE,TRUE,sales,adopted: at least 1 active peo contract
 gp_contracts,contract_type,product,Payroll Analytics,FALSE,TRUE,TRUE,TRUE,sales,adopted: at least 1 active GP contract
 contracts_ic_health_insurance,contracts,feature,IC Data Analytics,TRUE,TRUE,TRUE,TRUE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more
@@ -94,7 +94,7 @@ deel_hr_workflows_adoption,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,
 deel_hr_direct_employee_offboarding,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,no_adoption: 0 workers offboarded; adoption: >= 1 workers offboarded
 deel_hr_direct_employee_logins,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,no_adoption: 0 workers logged in; adoption: >= 1 workers logged in
 deel_hr_workflows_engagement,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,active workflows per org; no_adoption =0; adopted >=1
-contracts_ai_sow,contracts,feature,IC Data Analytics,FALSE,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more
+contracts_ai_sow,contracts,feature,IC Data Analytics,TRUE,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more
 temp_deel_hr_time_off_usage,temp_hr_habit_calculation,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
 temp_deel_hr_mass_editing,temp_hr_habit_calculation,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
 temp_deel_hr_direct_employee_onboarding,temp_hr_habit_calculation,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
@@ -108,10 +108,10 @@ temp_deel_hr_custom_fields_usage,temp_hr_habit_calculation,feature,"Deel HR, Eng
 deel_hr_org_chart_usage,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,no_adoption: no usage; adoption:  >=1 uses
 deel_hr_org_structure_usage,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,no_adoption: no usage; adoption:  >=1 uses
 deel_hr_org_structure_adoption,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: 10-50%; adopted:  >=50%
-contracts_approval_policies,contracts,feature,IC Data Analytics,FALSE,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more
-contracts_multiple_signatories_adoption,contracts,feature,IC Data Analytics,FALSE,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more
-contracts_multiple_signatories_enablement,contracts,feature,IC Data Analytics,FALSE,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more
+contracts_approval_policies,contracts,feature,IC Data Analytics,TRUE,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more
+contracts_multiple_signatories_adoption,contracts,feature,IC Data Analytics,TRUE,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more
+contracts_multiple_signatories_enablement,contracts,feature,IC Data Analytics,TRUE,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more
 deel_hr_features_discovery,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,no_adoption: 0 adopted Deel HR features; adoption: >= 1 adopted Deel HR features
 deel_hr_org_chart_adoption,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: 0-10%; adopted:  >=10%
 deel_hr_time_tracking,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,FALSE,FALSE,,no_adoption: no usage; adopted:  >=1 uses
-contracts_invoicing_policies,contracts,feature,IC Data Analytics,FALSE,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more
+contracts_invoicing_policies,contracts,feature,IC Data Analytics,TRUE,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more

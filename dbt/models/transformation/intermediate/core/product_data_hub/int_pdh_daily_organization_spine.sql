@@ -79,6 +79,7 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['dos.reporting_date', 'dos.organization_id']) }} as unique_key,
         dos.reporting_date,
         dos.organization_id,
+        acc.organization_id is not null as had_ever_had_active_contracts,
         acc.total_contracts_active,
         acc.gp_contracts_active,
         acc.eor_contracts_active,
