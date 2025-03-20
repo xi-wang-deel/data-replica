@@ -8,7 +8,7 @@
 }}
 
 
--- There are 2 sources of recommendations. 1: Marketing Banners, 2: Recommendation engine
+-- There are 3 sources of recommendations. 1: Marketing Banners,  2: Widget Solutions (Golden Deel), 3: Recommendation engine.
 
 -- Source 1: Get marketing banners shown to the customers in the client dashboard from Braze
 with marketing_banners_base as (
@@ -69,7 +69,35 @@ marketing_banners as (
     group by all
 ),
 
--- Union the 2 sources of recommendations together
+-- Source 2: Getting Tailored Widget Solutions shown to the clients.
+widget_solutions_base as (
+    select
+        event_at,
+        event_uuid,
+        event_category,
+        event_action,
+        organization_id,
+        product_key as product
+    from {{ ref('stg_amplitude__events') }}
+    where
+        event_product = 'Golden Deel'
+        and not is_deel_internal
+        and not is_product_adopted
+        and product_key is not null -- this key was added on 2025-03-18
+),
+
+widget_solutions as (
+    select
+        date_trunc('day', event_at) as saved_date,
+        organization_id,
+        product,
+        count(case when event_action = 'Recommended Product Visible' then event_uuid end) as impression_count,
+        count(case when event_category = 'click' then event_uuid end) as click_count
+    from widget_solutions_base
+    group by all
+),
+
+-- Union the 3 sources of recommendations together
 union_recommendation_sources as (
     -- Source 1: Marketing Banners
     select
@@ -82,7 +110,18 @@ union_recommendation_sources as (
         click_count
     from marketing_banners
     union all
-    -- Source 2: Recommendation engine 
+    -- Source 2: Widget Solutions Tailored 
+    select
+        saved_date,
+        organization_id as organization_id,
+        product,
+        null as rank,
+        'widget_solutions_tailored' as recommendation_channel,
+        impression_count,
+        click_count
+    from widget_solutions
+    union all
+    -- Source 3: Recommendation engine 
     select
         saved_date::date as saved_date,
         organization_id::text as organization_id,

@@ -68,6 +68,7 @@ final as (
         event_properties['article_name']::varchar as article_name,
         event_properties['organization_id']::varchar as organization_id,
         event_properties['feature']::varchar as feature,
+        event_properties['product_key']::varchar as product_key,
         -- the cta name property is used to describe different instances (call to actions_ of the same event
         event_properties['cta_name']::varchar as cta_name,
         to_timestamp_ntz(event_properties['csm_call_time']::text) as csm_call_time,
@@ -92,6 +93,8 @@ final as (
 
         -- Booleans
         try_cast(event_properties['deel_internal']::varchar as boolean) as is_deel_internal,
+        try_cast(event_properties['product_adopted']::varchar as boolean) as is_product_adopted,
+
 
         -- Timestamps
         event_time as event_at,
