@@ -187,7 +187,15 @@ adjustments as (
     where ua.adjustment_status = 'REIMBURSED'
 ),
 
-agg_adjustments_type_level as (
+off_cycle_adjustments as (
+    select * from adjustments where invoice_id is not null
+),
+
+regular_cycle_adjustments as (
+    select * from adjustments where invoice_id is null
+),
+
+agg_adjustments_type_level_regular_cycles as (
     -- aggregated data because the same cycle, one contract could have 2+ adjustments
     -- data to be compare G2N numbers at invoice component level
     select
@@ -197,11 +205,11 @@ agg_adjustments_type_level as (
         cycle_end_date,
         invoice_id,
         sum(adjustment_amount) as adjustment_amount
-    from adjustments
+    from regular_cycle_adjustments
     group by all
 ),
 
-agg_adjustments_cycle_level as (
+agg_adjustments_cycle_level_regular_cycles as (
     -- aggregated data because the same cycle, one contract could have 2+ adjustments
     -- data to be compare total G2N with total invoice amount
     select
@@ -210,7 +218,34 @@ agg_adjustments_cycle_level as (
         cycle_end_date,
         invoice_id,
         sum(adjustment_amount) as total_adjustment_amount
-    from adjustments
+    from regular_cycle_adjustments
+    group by all
+),
+
+agg_adjustments_type_level_off_cycles as (
+    -- aggregated data because the same cycle, one contract could have 2+ adjustments
+    -- data to be compare G2N numbers at invoice component level
+    select
+        contract_oid,
+        contract_id,
+        adjustment_type,
+        invoice_id,
+        listagg(payroll_event_id, ' | ') within group (order by cycle_start_date asc) as payroll_event_external_id,
+        sum(adjustment_amount) as adjustment_amount
+    from off_cycle_adjustments
+    group by all
+),
+
+agg_adjustments_cycle_level_off_cycles as (
+    -- aggregated data because the same cycle, one contract could have 2+ adjustments
+    -- data to be compare total G2N with total invoice amount
+    select
+        contract_oid,
+        contract_id,
+        invoice_id,
+        listagg(payroll_event_id, ' | ') within group (order by cycle_start_date asc) as payroll_event_external_id,
+        sum(adjustment_amount) as total_adjustment_amount
+    from off_cycle_adjustments
     group by all
 ),
 
@@ -270,10 +305,11 @@ g2n_with_converted_amounts as (
         iff(g2n.has_contract_fx_conversion = false, null, g2n.cycle_fx_conversion_date) as contract_fx_conversion_date,
         iff(g2n.has_contract_fx_conversion = false, null, g2n.cycle_fx_destination_currency) as contract_fx_destination_currency,
         iff(g2n.has_contract_fx_conversion = false, null, g2n.cycle_fx_source_currency) as contract_fx_source_currency,
-        {% for column_name in column_names %}
-            to_number(round({{ column_name }} / coalesce(contract_fx_rate, 1), 2), 18, 2) as {{ column_name|lower }}_contract_currency
-        {% if not loop.last %},{% endif %}
-        {% endfor %}
+        {% for column_name in column_names %} --noqa
+        to_number(round({{ column_name|lower }} / coalesce(iff(g2n.has_contract_fx_conversion = false, null, g2n.cycle_fx_rate), 1), 2), 18, 2) as {{ column_name|lower }}_contract_currency --noqa
+        {% if not loop.last %},{% endif %} --noqa
+        {% endfor %} --noqa
+
     from g2n
 ),
 
@@ -304,18 +340,18 @@ g2n_regular_cycles as (
         cycle_end_date,
         contract_id,
         contract_oid,
-        listagg(g2n_report_id, ' | ') within group (order by g2n_report_id asc) as g2n_report_id,
+        listagg(g2n_report_id, ' | ') within group (order by g2n_report_id asc)::string as g2n_report_id,
         listagg(payroll_event_external_id, ' | ') within group (order by g2n_report_id asc) as payroll_event_external_id,
         array_agg(contract_fx_conversion_date::string) within group (order by created_at asc, g2n_report_item_id asc) as contract_fx_conversion_date, --need to by array to show empty values as []
         array_agg(contract_fx_rate::string) within group (order by created_at asc, g2n_report_item_id asc) as contract_fx_rate, --need to by array to show empty values as []
         array_agg(contract_fx_destination_currency) within group (order by created_at asc, g2n_report_item_id asc) as contract_fx_destination_currency, --need to by array to show empty values as []
         array_agg(contract_fx_source_currency) within group (order by created_at asc, g2n_report_item_id asc) as contract_fx_source_currency, --need to by array to show empty values as []
         array_agg(g2n_report_item_id) within group (order by created_at asc, g2n_report_item_id asc) as g2n_report_item_id, --need to by array to show empty values as []
-        {% for column_name in column_names %}
-            round(sum({{ column_name|lower }}), 2) as {{ column_name|lower }},
-            round(sum({{ column_name|lower }}_contract_currency), 2) as {{ column_name|lower }}_contract_currency
-        {% if not loop.last %},{% endif %}
-        {% endfor %}
+        {% for column_name in column_names %} --noqa
+        round(sum({{ column_name|lower }}), 2) as {{ column_name|lower }}, --noqa
+        round(sum({{ column_name|lower }}_contract_currency), 2) as {{ column_name|lower }}_contract_currency --noqa
+        {% if not loop.last %},{% endif %} --noqa
+        {% endfor %} --noqa
 
     from prep_g2n_regular_cycles
     group by all
@@ -334,18 +370,18 @@ g2n_off_cycles as (
         cycle_end_date,
         contract_id,
         contract_oid,
-        g2n_report_id,
+        g2n_report_id::string as g2n_report_id,
         payroll_event_external_id,
         array_agg(contract_fx_conversion_date::string) within group (order by created_at asc, g2n_report_item_id asc) as contract_fx_conversion_date, --need to by array union all with REGULAR cte above
         array_agg(contract_fx_rate::string) within group (order by created_at asc, g2n_report_item_id asc) as contract_fx_rate, --need to by array union all with REGULAR cte above
         array_agg(contract_fx_destination_currency) within group (order by created_at asc, g2n_report_item_id asc) as contract_fx_destination_currency, --need to by array union all with REGULAR cte above
         array_agg(contract_fx_source_currency) within group (order by created_at asc, g2n_report_item_id asc) as contract_fx_source_currency, --need to by array union all with REGULAR cte above
         array_agg(g2n_report_item_id) within group (order by created_at asc) as g2n_report_item_id, --need to by array union all with REGULAR cte above
-        {% for column_name in column_names %}
-            round(sum({{ column_name|lower }}), 2) as {{ column_name|lower }},
-            round(sum({{ column_name|lower }}_contract_currency), 2) as {{ column_name|lower }}_contract_currency
-        {% if not loop.last %},{% endif %}
-        {% endfor %}
+        {% for column_name in column_names %} --noqa
+        round(sum({{ column_name|lower }}), 2) as {{ column_name|lower }}, --noqa
+        round(sum({{ column_name|lower }}_contract_currency), 2) as {{ column_name|lower }}_contract_currency --noqa
+        {% if not loop.last %},{% endif %} --noqa
+        {% endfor %} --noqa
 
     from g2n_with_converted_amounts
     where payroll_event_type = 'OFFCYCLE'
@@ -364,18 +400,16 @@ invoice_joined_regular_g2n as (
             on
                 i.contract_id = g2nrc.contract_id
                 and i.payment_cycle_end_date = g2nrc.cycle_end_date
-        left join agg_adjustments_type_level as adj_type
+        left join agg_adjustments_type_level_regular_cycles as adj_type
             on
                 i.contract_id = adj_type.contract_id
                 and i.payment_cycle_end_date = adj_type.cycle_end_date
                 and i.invoice_component_type = adj_type.adjustment_type
-                and adj_type.invoice_id is null
-        left join agg_adjustments_cycle_level as adj_cycle
+        left join agg_adjustments_cycle_level_regular_cycles as adj_cycle
             on
                 i.contract_id = adj_cycle.contract_id
                 and i.payment_cycle_end_date = adj_cycle.cycle_end_date
                 and i.invoice_component_type = 'total'
-                and adj_cycle.invoice_id is null
 ),
 
 /* joining G2N and invoice for OFF CYCLES */
@@ -390,12 +424,12 @@ invoice_g2n_off_cycles as (
             on
                 i.contract_id = g2noc.contract_id
                 and i.off_cycle_payroll_event_external_id = g2noc.payroll_event_external_id
-        left join agg_adjustments_type_level as adj_type
+        left join agg_adjustments_type_level_off_cycles as adj_type
             on
                 i.contract_id = adj_type.contract_id
                 and i.invoice_id = adj_type.invoice_id
                 and i.invoice_component_type = adj_type.adjustment_type
-        left join agg_adjustments_cycle_level as adj_cycle
+        left join agg_adjustments_cycle_level_off_cycles as adj_cycle
             on
                 i.contract_id = adj_cycle.contract_id
                 and i.invoice_id = adj_cycle.invoice_id
@@ -625,13 +659,14 @@ reconciliation_in_g2n_currency as ( -- TODO: separate offcycle from regular cycl
             when ig2n.invoice_component_type = 'g2n_subcategory_severance'
                 then iff(ig2n.notice_pay_contract_currency > 0, ig2n.notice_pay_contract_currency, ig2n.eor_ops_severance_payout_contract_currency)
             when ig2n.invoice_component_type = 'g2n_total_expenses'
-                then coalesce(
-                                ig2n.expenses_net_contract_currency,
-                                ig2n.expense_reimbursement_not_taxable_contract_currency
-                            )
+                then coalesce(ig2n.expenses_net_contract_currency, ig2n.expense_reimbursement_not_taxable_contract_currency)
             when ig2n.invoice_component_type = 'g2n_other_adjustments' then ig2n.other_adjustments_contract_currency
             when ig2n.invoice_component_type = 'g2n_subcategory_vacation_payout'
-                then iff(ig2n.vacation_pay_current_month_contract_currency = 0, ig2n.eor_ops_vacation_accrual_payout_contract_currency, ig2n.vacation_pay_current_month_contract_currency)
+                then iff(
+                    ig2n.vacation_pay_current_month_contract_currency = 0,
+                    ig2n.eor_ops_vacation_accrual_payout_contract_currency,
+                    ig2n.vacation_pay_current_month_contract_currency
+                )
             when ig2n.invoice_component_type = 'g2n_odp_offset' then ig2n.odp_offset_contract_currency
             else 0
 
@@ -669,13 +704,13 @@ total_component as (
         iff(
             r.invoice_component_type = 'total' and r.first_day_of_month >= '2025-02-01',
             t.g2n_amount,
-            r.g2n_amount)
-        as g2n_amount,
+            r.g2n_amount
+        ) as g2n_amount,
         iff(
             r.invoice_component_type = 'total' and r.first_day_of_month >= '2025-02-01',
             t.g2n_amount_contract_currency,
-            r.g2n_amount_contract_currency)
-        as g2n_amount_contract_currency
+            r.g2n_amount_contract_currency
+        ) as g2n_amount_contract_currency
 
     from reconciliation_in_g2n_currency as r
         inner join total_component_calculation as t
@@ -707,8 +742,7 @@ reconciliation_in_invoice_currency as (
 ),
 
 deel_internal_contracts as (
-    select
-        he.contract_oid
+    select he.contract_oid
     from {{ ref('dim_deelers_categorization') }} as deeler
         inner join {{ ref('stg_deel_public__hris_employments') }} as he
             on deeler.hris_employment_id = he.hris_employment_id
