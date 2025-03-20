@@ -13,8 +13,7 @@ contracts as (
     select distinct
         organization_id,
         contract_id,
-        lower(contract_type_main) as contract_type,
-        is_shielded,
+        lower(primary_product_code) as primary_product_code,
         created_at::date as contract_creation_date,
         start_date::date as contract_start_date
 
@@ -22,7 +21,7 @@ contracts as (
         {{ ref('dim_contracts') }}
 
     where
-        lower(contract_type_main) in ('eor', 'ic')
+        lower(primary_product_code) in ('shd','eor','ic','gp','peo','usp')
 ),
 
 cso_enriched as (
@@ -147,7 +146,46 @@ cso_enriched as (
                     and c3.contract_start_date <= ifnull(cso.closed_date,'9999-12-31')
                 then c3.contract_id
             end
-        ) as count_ic_contracts_created
+        ) as count_ic_contracts_created,
+        count(distinct 
+            case 
+                when date_trunc(month, c4.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date) then c4.contract_id
+            end
+        ) as count_gp_contracts_created_within_first_cycle,
+        count(distinct 
+            case 
+                when 
+                    date_trunc(month, c4.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date) 
+                    and c4.contract_start_date <= ifnull(cso.closed_date,'9999-12-31')
+                then c4.contract_id
+            end
+        ) as count_gp_contracts_created,
+        count(distinct 
+            case 
+                when date_trunc(month, c5.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date) then c5.contract_id
+            end
+        ) as count_peo_contracts_created_within_first_cycle,
+        count(distinct 
+            case 
+                when 
+                    date_trunc(month, c5.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date) 
+                    and c5.contract_start_date <= ifnull(cso.closed_date,'9999-12-31')
+                then c5.contract_id
+            end
+        ) as count_peo_contracts_created,
+        count(distinct 
+            case 
+                when date_trunc(month, c6.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date) then c6.contract_id
+            end
+        ) as count_usp_contracts_created_within_first_cycle,
+        count(distinct 
+            case 
+                when 
+                    date_trunc(month, c6.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date) 
+                    and c6.contract_start_date <= ifnull(cso.closed_date,'9999-12-31')
+                then c6.contract_id
+            end
+        ) as count_usp_contracts_created,
 
     from
         {{ ref('cs_onboarding') }} as cso
@@ -165,23 +203,39 @@ cso_enriched as (
         left join contracts as c1
             on
                 cso.organization_id = c1.organization_id
-                and product in ('cor','shield','core')
-                and c1.contract_type = 'ic'
-                and c1.is_shielded
+                and product in ('cor','shield','core','shd')
+                and c1.primary_product_code in ('shd')
                 and date_trunc(month, c1.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date)
         left join contracts as c2
             on
                 cso.organization_id = c2.organization_id
                 and product in ('eor','core')
-                and c2.contract_type = 'eor'
+                and c2.primary_product_code = 'eor'
                 and date_trunc(month, c2.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
         left join contracts as c3
             on
                 cso.organization_id = c3.organization_id
                 and product in ('ic','core')
-                and c3.contract_type = 'ic'
-                and not c3.is_shielded
+                and c3.primary_product_code = ('ic')
                 and date_trunc(month, c3.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
+        left join contracts as c4
+            on
+                cso.organization_id = c4.organization_id
+                and product in ('gp')
+                and c4.primary_product_code = 'gp'
+                and date_trunc(month, c4.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
+        left join contracts as c5
+            on
+                cso.organization_id = c5.organization_id
+                and product in ('peo')
+                and c5.primary_product_code = 'peo'
+                and date_trunc(month, c5.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
+        left join contracts as c6
+            on
+                cso.organization_id = c6.organization_id
+                and product in ('usp')
+                and c6.primary_product_code = 'usp'
+                and date_trunc(month, c6.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
 
     where
         -- List of products to be included in the report
@@ -277,7 +331,13 @@ csoe_transformed as (
         min(csoe.min_ic_contract_creation_date_within_first_cycle) as min_ic_contract_creation_date_within_first_cycle,
         min(csoe.min_ic_contract_start_date) as min_ic_contract_start_date,
         min(csoe.count_ic_contracts_created) as count_ic_contracts_created_within_first_cycle,
-        min(csoe.count_ic_contracts_created) as count_ic_contracts_created
+        min(csoe.count_ic_contracts_created) as count_ic_contracts_created,
+        min(count_gp_contracts_created_within_first_cycle) as count_gp_contracts_created_within_first_cycle,
+        min(count_gp_contracts_created) as count_gp_contracts_created,
+        min(count_peo_contracts_created_within_first_cycle) as count_peo_contracts_created_within_first_cycle,
+        min(count_peo_contracts_created) as count_peo_contracts_created,
+        min(count_usp_contracts_created_within_first_cycle) as count_usp_contracts_created_within_first_cycle,
+        min(count_usp_contracts_created) as count_usp_contracts_created
 
     from 
         cso_enriched as csoe
@@ -385,10 +445,6 @@ csoet_enhanced as (
                 success_plan_product != 'gp'
                 or entity_id is not null
             )
-            and (
-                actual_go_live_date_corrected is null
-                or client_ready_date is not null
-            )
             and sales_expected_go_live_date is not null,
             false
         ) as is_data_complete,
@@ -401,53 +457,12 @@ csoet_enhanced as (
                             success_plan_product = 'gp'
                             and entity_id is not null
                         )
-                        and (
-                            actual_go_live_date_corrected is not null
-                            and client_ready_date is null
-                        )
-                        and sales_expected_go_live_date is null
-                        then 'missing gp entity | missing client ready date | missing sales expected go live date'
-                    when
-                        (
-                            success_plan_product = 'gp'
-                            and entity_id is not null
-                        )
-                        and (
-                            actual_go_live_date_corrected is not null
-                            and client_ready_date is null
-                        )
-                        and sales_expected_go_live_date is not null
-                        then 'missing gp entity | missing client ready date'
-                    when
-                        (
-                            success_plan_product = 'gp'
-                            and entity_id is null
-                        )
-                        and (
-                            actual_go_live_date_corrected is null
-                            or client_ready_date is not null
-                        )
                         and sales_expected_go_live_date is null
                         then 'missing gp entity | missing sales expected go live date'
                     when
                         (
-                            success_plan_product != 'gp'
-                            or entity_id is not null
-                        )
-                        and (
-                            actual_go_live_date_corrected is not null
-                            and client_ready_date is null
-                        )
-                        and sales_expected_go_live_date is null
-                        then 'missing client ready date | missing sales expected go live date'
-                    when
-                        (
                             success_plan_product = 'gp'
-                            and entity_id is null
-                        )
-                        and (
-                            actual_go_live_date_corrected is null
-                            or client_ready_date is not null
+                            and entity_id is not null
                         )
                         and sales_expected_go_live_date is not null
                         then 'missing gp entity'
@@ -455,21 +470,6 @@ csoet_enhanced as (
                         (
                             success_plan_product != 'gp'
                             or entity_id is not null
-                        )
-                        and (
-                            actual_go_live_date_corrected is not null
-                            and client_ready_date is null
-                        )
-                        and sales_expected_go_live_date is not null
-                        then 'missing client ready date'
-                    when
-                        (
-                            success_plan_product != 'gp'
-                            or entity_id is not null
-                        )
-                        and (
-                            actual_go_live_date_corrected is null
-                            or client_ready_date is not null
                         )
                         and sales_expected_go_live_date is null
                         then 'missing sales expected go live date'
@@ -517,15 +517,27 @@ csoet_enhanced as (
         count_eor_contracts_created,
         count_ic_contracts_created_within_first_cycle,
         count_ic_contracts_created,
+        count_gp_contracts_created_within_first_cycle,
+        count_gp_contracts_created,
+        count_peo_contracts_created_within_first_cycle,
+        count_peo_contracts_created,
+        count_usp_contracts_created_within_first_cycle,
+        count_usp_contracts_created,
         (
             count_cor_contracts_created_within_first_cycle
             + count_eor_contracts_created_within_first_cycle
             + count_ic_contracts_created_within_first_cycle
+            + count_gp_contracts_created_within_first_cycle
+            + count_peo_contracts_created_within_first_cycle
+            + count_usp_contracts_created_within_first_cycle
         ) as count_total_contracts_created_within_first_cycle,
         (
             count_cor_contracts_created
             + count_eor_contracts_created
             + count_ic_contracts_created
+            + count_gp_contracts_created
+            + count_peo_contracts_created
+            + count_usp_contracts_created
         ) as count_total_contracts_created,
 
     from
@@ -588,6 +600,12 @@ final as (
         count_eor_contracts_created,
         count_ic_contracts_created_within_first_cycle,
         count_ic_contracts_created,
+        count_gp_contracts_created_within_first_cycle,
+        count_gp_contracts_created,
+        count_peo_contracts_created_within_first_cycle,
+        count_peo_contracts_created,
+        count_usp_contracts_created_within_first_cycle,
+        count_usp_contracts_created,
         count_total_contracts_created_within_first_cycle,
         count_total_contracts_created
 

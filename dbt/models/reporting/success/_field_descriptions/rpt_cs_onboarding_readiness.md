@@ -94,7 +94,6 @@ or
 {% docs rpt_cs_onboarding_readiness__is_data_complete %}
 Flag that determines whether or not the record can be considered complete from a data availability standpoint - in order to be considered complete, the record must:
 * Have an Entity ID, if the product is GP
-* Have a Client Ready Date, if the product has already gone live (it's not possible for the product to have gone live if the client wasn't ready for onboarding)
 * Have a Sales Expected Go Live Date
 {% enddocs %}
 
@@ -142,10 +141,34 @@ Count of non-shielded IC contracts created, with a Start Date set on the same mo
 Count of non-shielded IC contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists).
 {% enddocs %}
 
+{% docs rpt_cs_onboarding_readiness__count_gp_contracts_created_within_first_cycle %}
+Count of GP contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after.
+{% enddocs %}
+
+{% docs rpt_cs_onboarding_readiness__count_gp_contracts_created %}
+Count of GP contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists).
+{% enddocs %}
+
+{% docs rpt_cs_onboarding_readiness__count_peo_contracts_created_within_first_cycle %}
+Count of PEO contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after.
+{% enddocs %}
+
+{% docs rpt_cs_onboarding_readiness__count_peo_contracts_created %}
+Count of PEO contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists).
+{% enddocs %}
+
+{% docs rpt_cs_onboarding_readiness__count_usp_contracts_created_within_first_cycle %}
+Count of USP contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after.
+{% enddocs %}
+
+{% docs rpt_cs_onboarding_readiness__count_usp_contracts_created %}
+Count of USP contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists).
+{% enddocs %}
+
 {% docs rpt_cs_onboarding_readiness__count_total_contracts_created_within_first_cycle %}
-Count of total EOR and IC (shielded and not-shielded) contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after.
+Count of total COR (SHD), EOR, IC, GP, PEO and USP contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after.
 {% enddocs %}
 
 {% docs rpt_cs_onboarding_readiness__count_total_contracts_created %}
-Count of EOR and IC (shielded and not-shielded) contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists).
+Count of COR (SHD), EOR, IC, GP, PEO and USP contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists).
 {% enddocs %}

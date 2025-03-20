@@ -192,6 +192,30 @@ models:
         description: |
           {{ doc("rpt_cs_onboarding_readiness__count_ic_contracts_created") }}
 
+      - name: count_gp_contracts_created_within_first_cycle
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__count_gp_contracts_created_within_first_cycle") }}
+
+      - name: count_gp_contracts_created
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__count_gp_contracts_created") }}
+
+      - name: count_peo_contracts_created_within_first_cycle
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__count_peo_contracts_created_within_first_cycle") }}
+
+      - name: count_peo_contracts_created
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__count_peo_contracts_created") }}
+
+      - name: count_usp_contracts_created_within_first_cycle
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__count_usp_contracts_created_within_first_cycle") }}
+
+      - name: count_usp_contracts_created
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__count_usp_contracts_created") }}
+
       - name: count_total_contracts_created_within_first_cycle
         description: |
           {{ doc("rpt_cs_onboarding_readiness__count_total_contracts_created_within_first_cycle") }}
