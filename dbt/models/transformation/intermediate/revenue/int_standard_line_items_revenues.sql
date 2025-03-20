@@ -1,0 +1,106 @@
+--int_standard_line_items_revenues.sql
+{{ config(
+    materialized = 'table',
+    schema = 'revenue',
+    tags = ['daily']
+) }}
+
+{% set standard_recognition_without_open_invoices = ('payroll_year_end_closing', 'payroll_parallel_run_fee', 'payroll_onboarding_offboarding',
+    'payroll_new_report_and_modifications', 'payroll_funding', 'payroll_entity_setup_fee', 'payroll_add-ons', 'gp_software_fee', 'gp_employee_service_fee',
+    'global_payroll_monthly_fee', 'benefits_premium_markup', 'benefits_premium_employer_contribution')
+    %}
+--all global payroll + benefits contribution revenue streams
+
+{% set payment_recognition = ('contractor_monthly_fee', 'contractor_monthly_variable_fee', 'premium_monthly_fee', 'background_checks')
+    %}
+--ic + background revenue streams
+
+with reports as (
+    select * from {{ ref('int_revenue_reports') }}
+),
+
+line_item_revenue_mapping as (
+    select * from {{ ref('line_item_revenue_mapping') }}
+),
+
+line_item as (
+    select * from {{ ref('stg_deel_public__invoice_line_item') }}
+),
+
+child_invoices as (
+    select * from {{ ref('int_child_invoices') }}
+),
+
+gp_invoice_inputs as (
+    select
+        invoice_id as invoice_oid,
+        min(cycle_start_date) as inv_cycle_start_date,
+        max(cycle_end_date) as inv_cycle_end_date
+    from {{ ref('stg_deel_public__gp_invoice_inputs') }}
+    group by 1
+),
+
+final as (
+    select
+    -- IDs
+        li.line_item_id,
+        li.invoice_id,
+        rp.contract_id,
+        ci.organization_id,
+        mp.revenue_stream_id,
+
+        -- Strings
+        li.type as line_item_type,
+        li.description,
+        ci.currency,
+        ci.status as invoice_status,
+
+        -- Dates
+        --Determining the different recognition dates
+        case
+            when mp.revenue_stream_code in ('background_checks') then ci.paid_at::date
+            else coalesce(gpi.inv_cycle_end_date, ci.issued_at)::date
+        end as revenue_date,
+        ci.paid_at::date as sales_revenue_date,
+
+        --Booleans
+        --Determining the different recognition types separating them by blocks
+        case
+            when
+                mp.revenue_stream_code in {{ payment_recognition }}
+                and ci.status in ('processing', 'paid') and ci.paid_at is not null then true
+            when
+                mp.revenue_stream_code in {{ standard_recognition_without_open_invoices }}
+                and ci.status in ('pending', 'processing', 'paid') then true
+            when
+                mp.revenue_stream_code not in {{ payment_recognition }}
+                and mp.revenue_stream_code not in {{ standard_recognition_without_open_invoices }}
+                and ci.status in ('open', 'pending', 'processing', 'paid') then true
+            else false
+        end as is_revenue_recognizible,
+
+        --Numbers
+        ci.conversion_rate,
+        li.total - li.amount_refunded as amount_in_local_currency,
+        div0null(li.total - li.amount_refunded, ci.conversion_rate) as revenue_in_usd
+
+    from line_item as li
+        left join child_invoices as ci
+            on li.invoice_id = ci.invoice_id
+        left join line_item_revenue_mapping as mp
+            on li.type = mp.line_item_type
+        left join gp_invoice_inputs as gpi
+            on ci.invoice_oid = gpi.invoice_oid
+        left join reports as rp
+            on li.report_id = rp.public_id
+    where
+        is_revenue_recognizible = true
+        and ci.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE')
+        and revenue_date < current_date()
+    group by all
+)
+
+select
+    {{ dbt_utils.generate_surrogate_key(['line_item_id', 'invoice_id', 'revenue_stream_id']) }} as unique_key,
+    *
+from final

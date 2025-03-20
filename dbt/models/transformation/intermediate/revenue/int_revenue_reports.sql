@@ -11,6 +11,7 @@ with final as (
         hourly_report_id as report_id,
         contract_id,
         invoice_id,
+        hourly_report_uuid as public_id,
         lower(description) as description,
         type,
         status,
@@ -19,6 +20,7 @@ with final as (
         'hourly_reports' as source,
         total as report_total,
         total_usd as report_total_usd,
+        service_period,
         --We don't have a way to connect directly the mobility subscription fee in hourly report. We'll do in a more advanced step in this model
         null as mobility_fee,
         null as mobility_fee_usd
@@ -33,6 +35,7 @@ with final as (
         coalesce(pf.platform_fee_id, sr.servicereports_id) as report_id,
         sr.contract_id,
         sr.invoice_id,
+        sr.public_id,
         lower(sr.description) as description,
         --isolating the eor management fee as source of mobility monthly fees once they are merged together avoiding conflicts
         case
@@ -48,6 +51,7 @@ with final as (
         'service_reports' as source,
         sr.amount as report_total,
         sr.amount as report_total_usd,
+        to_date(sr.period_id || '-01') as service_period,
         --The source of mobility subscription fee changed over time, so we need to use platform fees and billing invoices. This is because mobility fee
         --is merged with EOR Management Fee, so this structure help us to separate both
         iff(sr.type = 'eor_management_fee', coalesce(pf.amount, ib.mobility_monthly_fee), 0) as mobility_fee,
