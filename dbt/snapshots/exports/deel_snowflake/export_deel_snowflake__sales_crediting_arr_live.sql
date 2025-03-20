@@ -2,7 +2,7 @@
 
 {{
   config(
-    tags = ['daily'],
+    tags = ['hourly'],
     target_schema = 'export_deel_snowflake',
     unique_key = 'uid',
     strategy = 'check',
@@ -46,6 +46,6 @@
         crediting_window_end
     from {{ ref('int_sales_crediting_arr_pre_audit') }}
     where crediting_date >= '2024-12-01' -- making sure we're not capturing all historical data that's not needed
-    -- and crediting_date >= current_date() - interval '30 day' -- THIS FILTER NEEDS TO BE REWORKED - As it is it's soft-deleting all prior records
+    and crediting_date >= date_trunc('month', current_date) - interval '1 month'
 
 {% endsnapshot %}

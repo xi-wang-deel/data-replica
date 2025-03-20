@@ -2,7 +2,7 @@
 {{ config(
     materialized = 'table',
     schema = 'sales',
-    tags = ['daily']
+    tags = ['hourly']
 ) }}
 
 {% set relation_exists = load_relation(this) is not none %}
