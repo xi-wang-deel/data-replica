@@ -118,12 +118,12 @@ previous_case as (
 first_paid_invoice as (
     select
         processes.case_id,
+        min(quotes.approved_at) as quote_approved_at,
         min(quotes.paid_at) as converted_at
     from
         {{ ref('int_mobility_process_quotes') }} as quotes
         left join {{ ref('stg_deel_mobility__processes') }} as processes
             on quotes.process_id = processes.process_id
-    where quotes.is_invoice_paid
     group by 1
 ),
 
@@ -224,6 +224,7 @@ final as (
         cases.salesforce_url,
         completed.case_id is not null as is_completed,
         fpi.converted_at is not null as is_converted,
+        fpi.quote_approved_at is not null as is_quote_approved,
         cases.applicant_id is not null as has_worker_signup,
         case
             when
@@ -237,6 +238,7 @@ final as (
         coalesce(ctag.is_vendor, false) as is_vendor,
         vtag.vendor_name,
         coalesce(ctag.is_fast_track, false) as is_fast_track,
+        lpn.created_at is not null as has_external_note,
 
         -- slas data
         cases.expected_completion_date,
@@ -285,6 +287,7 @@ final as (
         cases.deleted_at,
         completed.closed_at as completed_at,
         fpi.converted_at,
+        fpi.quote_approved_at,
         datediff('days', cases.created_at, cases.closed_at) as days_to_close,
         datediff('days', last_client_updated_at, current_date()) as days_since_last_client_update
 

@@ -32,7 +32,7 @@ view: +fact_mobility_cases {
 
   dimension: is_standalone {
     type: yesno
-    sql: ${case_type_name} in ('SPONSORED_VISA_APPLICATION', 'PRE_HIRE_SPONSORHIPS_VISA_APPLICATION');;
+    sql: ${case_type_name} in ('SPONSORED_VISA_APPLICATION', 'PRE_HIRE_SPONSORHIPS_VISA_APPLICATION', 'SELF_SPONSORED_VISA_APPLICATION');;
     description: "Boolean for if the case is standalone or not"
   }
 
@@ -86,6 +86,12 @@ view: +fact_mobility_cases {
     type: number
     sql: datediff('day', ${created_at_raw}, ${completed_at_raw}) ;;
     description: "How many days it took Deel to Complete the Case"
+  }
+
+  dimension: days_to_quote_approval {
+    type: number
+    sql: datediff('day', ${created_at_raw}, ${quote_approved_at_raw}) ;;
+    description: "How many days it took the Sales team to close the deal"
   }
 
 #}

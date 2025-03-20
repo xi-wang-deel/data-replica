@@ -73,7 +73,7 @@ final as (
         status.process_status_order,
         contains(lower(status.process_status_kind), 'final') as is_closed,
         lower(status.process_status_name) = 'approved' as is_approved,
-        lower(status.process_status_name) = 'rejected' as is_rejected,
+        lower(status.process_status_name) in ('rejected', 'declined') as is_rejected,
 
         -- other data
         types.process_type_name,

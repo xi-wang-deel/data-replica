@@ -253,10 +253,22 @@ view: fact_mobility_cases {
     description: "Boolean for the case linked to other cases"
   }
 
+  dimension: has_external_note {
+    type: yesno
+    sql: ${TABLE}.has_external_note ;;
+    description: "Boolean for the case having an update note for the client"
+  }
+
   dimension: is_converted {
     type: yesno
     sql: ${TABLE}.is_converted ;;
     description: "Boolean for the case having a paid invoice"
+  }
+
+  dimension: is_quote_approved {
+    type: yesno
+    sql: ${TABLE}.is_quote_approved ;;
+    description: "Boolean for the case having an approved invoice"
   }
 
   dimension: is_completed_before_eta {
@@ -530,6 +542,21 @@ view: fact_mobility_cases {
     ]
     sql: ${TABLE}.converted_at ;;
     description: "Timestamp for record conversion, first invoice paid at"
+  }
+
+  dimension_group: quote_approved_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.quote_approved_at ;;
+    description: "Timestamp for record first invoice approved at"
   }
 
   dimension: days_to_close {
