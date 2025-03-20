@@ -18,9 +18,9 @@ with amplitude_events as (
     from {{ ref('int_amplitude_events') }}
     where
         event_at::date <= current_date
-        {% if is_incremental() %}
-            and event_at::date > (select max(updated_at::date) from {{ this }})
-        {% endif %}
+        {% if is_incremental() %} --noqa
+            and event_at::date > (select max(updated_at::date) from {{ this }}) --noqa
+        {% endif %} --noqa
 ),
 
 organizations as (
@@ -38,14 +38,14 @@ eor_signals as (
         (
             contains(signal_names, 'Temporary EOR quote requested while client opens entity') -- signal 1, we want to keep all of these
             or sf_owner_user_id in (
-            '005Vw000003JsvpIAC',
-            '00008S9FYQA00056Q0',
-            '0056Q000008SChaQAG',
-            '005Vw000001PioTIAS'
+                '005Vw000003JsvpIAC', -- orla.white@deel.com
+                '0056Q000008S9FYQA0', -- adam.shi@deel.com
+                '0056Q000008SChaQAG', -- manuela.riquelme@deel.com
+                '005Vw000001PioTIAS' -- anthony.vogel@deel.com
             ) -- volunteer reps for the new signals
         )
     {% if is_incremental() %} --noqa
-        and created_at::date >= (select max(updated_at::date) from {{ this }})
+            and created_at::date >= (select max(updated_at::date) from {{ this }})
     {% endif %}
 ),
 
