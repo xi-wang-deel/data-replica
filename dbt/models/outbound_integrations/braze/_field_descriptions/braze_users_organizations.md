@@ -1,5 +1,9 @@
 # braze_users_organizations
 
+{% docs braze_users_organizations__user_profile_organization_key %}
+Surrogate key of user ID, profile ID, organization, unique for each row being sent to Braze
+{% enddocs %}
+
 {% docs braze_users_organizations__account_owner_name %}
 Account owner of organization in salesforce
 {% enddocs %}

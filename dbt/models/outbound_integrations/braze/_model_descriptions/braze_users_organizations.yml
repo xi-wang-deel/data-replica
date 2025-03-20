@@ -15,6 +15,15 @@ models:
       only set for rows where at least one attribute has changed.
 
     columns:
+
+
+      - name: user_profile_organization_key
+        data_tests:
+          - unique
+          - not_null
+        description: |
+          {{ doc("braze_users_organizations__user_profile_organization_key") }}
+            -
       - name: user_id
         description: |
           {{ doc("stg_deel_public__profile__profile_id") }}

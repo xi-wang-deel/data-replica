@@ -19,7 +19,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_id") }}
 
+
       - name: organization_id
+        data_tests:
+          - unique
         description: |
           {{ doc("stg_salesforce_deel_accounts__organization_id") }}
 

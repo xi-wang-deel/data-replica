@@ -1,4 +1,4 @@
--- stg_salesforce_deel__accounts.sql
+-- stg_salesforce_deel__accounts
 
 {{ config(
     materialized = 'view',
@@ -11,7 +11,12 @@ with final as (
     select
         -- IDs
         id as account_id,
-        try_to_numeric(deel_company_id_c) as organization_id,
+        case
+            when
+                try_to_numeric(deel_company_id_c) is not null
+                and try_to_numeric(deel_company_id_c)::varchar = deel_company_id_c
+                then deel_company_id_c
+        end as organization_id,
         owner_id as account_owner_id,
         sdr_owner_user_c as sdr_owner_id,
         onboarding_manager_account_owner_c as account_onboarding_manager_id,
