@@ -1,0 +1,85 @@
+version: 2
+
+models:
+ - name: report_invoice_ledger__us_west
+   config:
+     group: data_platform
+   description: |
+       Each line in this table represents an invoice statement line item from Deel's platform
+
+   columns:
+     - name: statement_id
+       description: |
+         {{ doc("report_invoice_ledger_source__statement_id") }}
+
+     - name: organization_id
+       description: |
+         {{ doc("report_invoice_ledger_source__organization_id") }}
+       data_tests:
+         - not_null
+
+     - name: statement_document_identifier
+       description: |
+         {{ doc("report_invoice_ledger_source__statement_document_identifier") }}
+
+     - name: invoice_id
+       description: |
+         {{ doc("report_invoice_ledger_source__invoice_id") }}
+       data_tests:
+         - not_null
+
+     - name: refund_for_invoice_id
+       description: |
+         {{ doc("report_invoice_ledger_source__refund_for_invoice_id") }}
+
+     - name: client_legal_entity_id
+       description: |
+         {{ doc("report_invoice_ledger_source__client_legal_entity_id") }}
+
+     - name: deel_people_id
+       description: |
+         {{ doc("report_invoice_ledger_source__deel_people_id") }}
+
+     - name: contract_id
+       description: |
+         {{ doc("report_invoice_ledger_source__contract_id") }}
+
+     - name: issued_date
+       description: |
+         {{ doc("report_invoice_ledger_source__issued_date") }}
+
+     - name: invoice_currency
+       description: |
+         {{ doc("report_invoice_ledger_source__invoice_currency") }}
+
+     - name: payment_currency
+       description: |
+         {{ doc("report_invoice_ledger_source__payment_currency") }}
+
+     - name: invoice_type
+       description: |
+         {{ doc("report_invoice_ledger_source__invoice_type") }}
+
+     - name: invoice_status
+       description: |
+         {{ doc("report_invoice_ledger_source__invoice_status") }}
+
+     - name: invoice_amount_usd
+       description: |
+         {{ doc("report_invoice_ledger_source__invoice_amount_usd") }}
+
+     - name: line_item_type
+       description: |
+         {{ doc("report_invoice_ledger_source__line_item_type") }}
+
+     - name: line_item_description
+       description: |
+         {{ doc("report_invoice_ledger_source__line_item_description") }}
+
+     - name: line_item_total
+       description: |
+         {{ doc("report_invoice_ledger_source__line_item_total") }}
+
+     - name: line_item_total_usd
+       description: |
+         {{ doc("report_invoice_ledger_source__line_item_total_usd") }}
