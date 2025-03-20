@@ -454,6 +454,7 @@ view: dim_deel_employees_hris_cleaned {
     sql: ${TABLE}.base_annual_compensation ;;
     description: "Estimated Annual Compensation.
     Null for EOR Employees."
+    value_format: "0.00"   
   }
 
   dimension_group: bonus_effective_date {
@@ -493,6 +494,7 @@ view: dim_deel_employees_hris_cleaned {
     type: number
     sql: ${TABLE}.target_bonus_amount ;;
     description: "The paid amount for the bonus"
+    value_format: "0.00"
   }
 
   dimension: target_annual_bonus {
@@ -538,6 +540,7 @@ view: dim_deel_employees_hris_cleaned {
     type: number
     sql: ${TABLE}.on_target_commission ;;
     description: "The amount paid for the commission"
+    value_format: "0.00"   
   }
 
   dimension: original_start_date {
@@ -896,12 +899,80 @@ view: dim_deel_employees_hris_cleaned {
     sql: ${TABLE}.bank_information_tax_id ;;
     description: ""
   }
+  
   dimension: actual_end_date {
     type: date
     sql: ${TABLE}.actual_end_date ;;
     description: "Actual End Date of Contract. This field is only filled if the contracts end date has already transpired. It may be different from the expected end date (e.g. Termination took a while to process, or expected end date is on a weekend/holiday, etc.)"
   }
+
+  dimension_group: loaded_at {
+    type: time
+    timeframes: [
+      time,
+    ]
+    sql: ${TABLE}.loaded_at ;;
+    description: "Timestamp of the time the table was built"
+  }
+
+    dimension: estimated_usd_base_annual_compensation {
+    type: number
+    sql: ${TABLE}.estimated_usd_base_annual_compensation ;;
+    description: "An estimated conversion of the workers annual base pay in their local currency to USD. The conversion is done getting the latest available conversion rate"
+    value_format: "0.00"   
+  }
+
+  dimension: target_commission_amount_estimated_usd {
+    type: number
+    sql: ${TABLE}.target_commission_amount_estimated_usd ;;
+    description: "An estimated conversion of the workers commission in their local currency to USD. The conversion is done getting the latest available conversion rate"
+    value_format: "0.00"   
+  }
+
+  dimension: target_bonus_annual_amount_estimated_usd {
+    type: number
+    sql: ${TABLE}.target_bonus_annual_amount_estimated_usd ;;
+    description: "An estimated conversion of the workers bonus in their local currency to USD. The conversion is done getting the latest available conversion rate"
+    value_format: "0.00"   
+  }
   
+    dimension: sfdc_user_id {
+    type: string
+    sql: ${TABLE}.sfdc_user_id ;;
+    description: "The Salesforce user ID of that worker"
+  }
+
+  dimension: is_salesforce_user {
+    type: yesno
+    sql: ${TABLE}.is_salesforce_user ;;
+    description: "Boolean indicating if the worker is a Salesforce user"
+  }
+
+  dimension: sfdc_team {
+    type: string
+    sql: ${TABLE}.sfdc_team ;;
+    description: "The Salesforce Team of the worker"
+  }
+
+  dimension: sfdc_products {
+    type: string
+    sql: ${TABLE}.sfdc_products ;;
+    description: "The Salesforce Products of the worker"
+  }
+
+  dimension: sfdc_sales_lead {
+    type: string
+    sql: ${TABLE}.sfdc_sales_lead ;;
+    description: "The Salesforce Sales Lead of the worker"
+  }
+
+  dimension: ote_usd {
+    type: number
+    sql: ${TABLE}.ote_usd ;;
+    description: ""
+    value_format: "0.00"
+  }
+
 #}
 
 }

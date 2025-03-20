@@ -40,8 +40,8 @@ with workers_info as ( --DONE
         wi.residence_country_code,
         wi.contract_country_code,
         wi.start_date as worker_start_date,
-        wi.contract_start_date,
-        wi.contract_created_at,
+        wi.contract_start_date::date as contract_start_date,
+        wi.contract_created_at::date as contract_created_at,
         wi.tenure_days,
         wi.tenure_months,
         wi.tenure_years,
@@ -73,26 +73,50 @@ with workers_info as ( --DONE
     where wi.organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
 ),
 
+last_currency_exchange_rates as ( -- Getting the most recent exchange rate of every currency
+    select * from {{ ref('int_forex') }} as fx_t
+    qualify row_number() over (partition by to_currency order by conversion_date desc) = 1 
+),
+
 contracts_info as (
     select
-        contract_id, -- old contract_oid field
-        actual_end_date,
-        is_primary_employment,
-        contract_category,
+        cs.contract_id, -- old contract_oid field
+        cs.is_primary_employment,
+        cs.contract_category,
+        cs.actual_end_date::date as actual_end_date,
         case
-            when contract_category = 'independent_contractor' then 'ic'
-            when contract_category = 'hris_direct_employee' then 'hris'
-            when contract_category = 'global_payroll' then 'gp'
-            when contract_category = 'hris_independent_contractor' then 'cmod'
-            else contract_category
+            when cs.contract_category = 'independent_contractor' then 'ic'
+            when cs.contract_category = 'hris_direct_employee' then 'hris'
+            when cs.contract_category = 'global_payroll' then 'gp'
+            when cs.contract_category = 'hris_independent_contractor' then 'cmod'
+            else cs.contract_category
         end as contract_type_main,
-        compensation_currency,
-        compensation_scale,
-        compensation_rate,
-        annualized_compensation_estimated
+        cs.compensation_currency,
+        cs.compensation_scale,
+        cs.compensation_rate,
+        case
+            when cs.compensation_scale = 'annual' then cs.compensation_rate
+            when cs.compensation_scale = 'monthly' then cs.compensation_rate * 12
+            when (cs.compensation_scale = 'biweekly') then round(52.143 / 2 * cs.compensation_rate, 2) --1y= 52.143 weeks x 2 (copied from int_employment_terms)
+            when cs.compensation_scale = 'semimonthly' then cs.compensation_rate * 24
+            when cs.compensation_scale = 'daily' then round(260 * cs.compensation_rate, 2) --1y= 260 working days excluding public holidays (copied from int_employment_terms)
+            when cs.compensation_scale = 'weekly' then round(52.143 * cs.compensation_rate, 2) --1y= 52.143 weeks (copied from int_employment_terms)
+        end as base_annual_compensation,
+        round(cs.compensation_rate / fx_t.fx_rate, 2) as estimated_usd_rate,
+
+        case
+            when cs.compensation_scale = 'annual' then estimated_usd_rate
+            when cs.compensation_scale = 'monthly' then estimated_usd_rate * 12
+            when (cs.compensation_scale = 'biweekly') then round(52.143 / 2 * estimated_usd_rate, 2) --1y= 52.143 weeks x 2 (copied from int_employment_terms)
+            when cs.compensation_scale = 'semimonthly' then estimated_usd_rate * 24
+            when cs.compensation_scale = 'daily' then round(260 * estimated_usd_rate, 2) --1y= 260 working days excluding public holidays (copied from int_employment_terms)
+            when cs.compensation_scale = 'weekly' then round(52.143 * estimated_usd_rate, 2) --1y= 52.143 weeks (copied from int_employment_terms)
+        end as estimated_usd_base_annual_compensation
     from
-        {{ ref('dim_worker_contracts_source') }}
-    where organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
+        {{ ref('dim_worker_contracts_source') }} as cs
+        left join last_currency_exchange_rates as fx_t
+            on cs.compensation_currency = fx_t.to_currency 
+    where cs.organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
 ),
 
 ssn_info as (
@@ -138,7 +162,6 @@ terminations as (
 
 -- ),
 
--- NEEDS TO STAY
 org_structure_base as ( -- The base of org structure, regarding deparments and teams
     select
         hp.hris_profile_oid,
@@ -169,7 +192,6 @@ org_structure_base as ( -- The base of org structure, regarding deparments and t
     group by all
 ),
 
--- NEEDS TO STAY
 org_structure as ( -- Get Org Chart fields from HRIS for Deelers
     select
         hris_profile_oid,
@@ -216,7 +238,6 @@ custom_fields as ( -- CTE to get custom field data
     from {{ ref('dim_workers_source') }}
 ),
 
--- NEEDS TO STAY
 variable_compensation_base as ( -- CTE to build variable compensation base for Deelers, includes all var comp types
     select
         coalesce(hp1.hris_profile_id, hp2.hris_profile_id) as hris_profile_id,
@@ -271,7 +292,15 @@ variable_compensation_base as ( -- CTE to build variable compensation base for D
     where hp.organization_id = 3536 and lower(e_sow.status) = 'active'
 ),
 
--- NEEDS TO STAY
+last_variable_compensation as ( -- As we don't have an 'inactive' status for bonus and commissions and a worker can just have one of them at time, we need to get the last entry
+    select * from variable_compensation_base
+    where lower(title) in ('bonus', 'commission','commissions')
+    qualify row_number() over (partition by contract_oid order by effective_date desc, updated_at desc) = 1
+
+),
+
+
+
 bonuses as ( -- CTE to extract out just Bonuses from variable compensation base and apply transformations
     select
         vcb.hris_profile_id,
@@ -286,17 +315,15 @@ bonuses as ( -- CTE to extract out just Bonuses from variable compensation base 
             else vcb.compensation_amount
         end as target_bonus_annual_amount,
         vcb.currency,
-        -- round(target_bonus_annual_amount / fx_t.fx_rate, 2) as target_bonus_annual_amount_estimated_usd,
+        round(target_bonus_annual_amount / fx_t.fx_rate, 2) as target_bonus_annual_amount_estimated_usd,
         vcb.effective_date,
         vcb.updated_at
-    from variable_compensation_base as vcb
-        left join {{ ref('int_forex') }} as fx_t
-            on vcb.currency = fx_t.to_currency and current_date() = fx_t.conversion_date
+    from last_variable_compensation as vcb
+        left join last_currency_exchange_rates as fx_t
+            on vcb.currency = fx_t.to_currency
     where lower(vcb.title) = 'bonus' and lower(fx_t.from_currency) = 'usd'
-    qualify row_number() over (partition by vcb.contract_oid order by vcb.effective_date desc, vcb.updated_at desc) = 1
 ),
 
--- NEEDS TO STAY
 commission as ( -- CTE to extract out just Commissions from variable compensation base and apply transformations
     select
         vcb.hris_profile_id,
@@ -310,14 +337,12 @@ commission as ( -- CTE to extract out just Commissions from variable compensatio
         round(target_commission_amount / fx_t.fx_rate, 2) as target_commission_amount_estimated_usd,
         vcb.effective_date,
         vcb.updated_at
-    from variable_compensation_base as vcb
-        left join {{ ref('int_forex') }} as fx_t
-            on vcb.currency = fx_t.to_currency and current_date() = fx_t.conversion_date
+    from last_variable_compensation as vcb
+        left join last_currency_exchange_rates as fx_t
+            on vcb.currency = fx_t.to_currency
     where (lower(vcb.title) = 'commission' or lower(vcb.title) = 'commissions') and lower(fx_t.from_currency) = 'usd'
-    qualify row_number() over (partition by vcb.contract_oid order by vcb.effective_date desc, vcb.updated_at desc) = 1
 ),
 
--- NEEDS TO STAY
 countries as ( -- Get informations about country codes and their region and tier
     select
         alpha_2 as country_code,
@@ -326,19 +351,17 @@ countries as ( -- Get informations about country codes and their region and tier
     from {{ ref('dim_country') }}
 ),
 
--- NEEDS TO STAY (will be added later)
--- salesforce as ( -- Get information regarding Salesforce users
---     select
---         user_id as sfdc_user_id,
---         email,
---         sales_lead as sfdc_sales_lead,
---         team as sfdc_team,
---         products as sfdc_products
---     from {{ ref('salesforce_users') }}
---     qualify row_number() over (partition by email order by user_last_modified_at desc) = 1
--- ),
+salesforce as ( -- Get information regarding Salesforce users
+    select
+        user_id as sfdc_user_id,
+        email,
+        sales_lead as sfdc_sales_lead,
+        team as sfdc_team,
+        products as sfdc_products
+    from {{ ref('salesforce_users') }}
+    qualify row_number() over (partition by email order by user_last_modified_at desc) = 1
+),
 
--- NEEDS TO STAY
 managers_base as ( -- CTE to get information related to managers to be used as a base to other CTEs
     select
         worker_id,
@@ -352,7 +375,6 @@ managers_base as ( -- CTE to get information related to managers to be used as a
     from workers_info
 ),
 
--- NEEDS TO STAY
 managers_multilayers as ( -- CTE to get information about the 1st manager all the way up to the CEO
     select
         m1.worker_id,
@@ -377,7 +399,6 @@ managers_multilayers as ( -- CTE to get information about the 1st manager all th
             {%- endfor %}
 ),
 
--- NEEDS TO STAY
 costs_rates as (
     select
         country_code,
@@ -387,7 +408,6 @@ costs_rates as (
     from {{ ref('dim_country_cost_grid') }}
 ),
 
--- NEEDS TO STAY
 slack_data as ( -- Get Slack data regarding workers
     select distinct
         slack_user_id,
@@ -417,6 +437,11 @@ final as (
     select
         wi.*,
         ti.bank_information_tax_id,
+        sf.sfdc_user_id,
+        (sf.sfdc_user_id is not null) as is_salesforce_user,
+        sf.sfdc_team,
+        sf.sfdc_products,
+        sf.sfdc_sales_lead,
         case
             when wi.worker_start_date > current_date then 'future start'
             when wi.worker_start_date <= current_date and coalesce(ci.actual_end_date > current_date, true) then 'active'
@@ -446,24 +471,23 @@ final as (
         ci.compensation_currency as base_pay_currency,
         ci.compensation_scale as base_pay_scale,
         ci.compensation_rate as base_pay_rate,
-        case
-            when ci.compensation_scale = 'annual' then ci.compensation_rate
-            when ci.compensation_scale = 'monthly' then ci.compensation_rate * 12
-            when (ci.compensation_scale = 'biweekly') then round(52.143 / 2 * ci.compensation_rate, 2) --1y= 52.143 weeks x 2 (copied from int_employment_terms)
-            when ci.compensation_scale = 'semimonthly' then ci.compensation_rate * 24
-            when ci.compensation_scale = 'daily' then round(260 * ci.compensation_rate, 2) --1y= 260 working days excluding public holidays (copied from int_employment_terms)
-            when ci.compensation_scale = 'weekly' then round(52.143 * ci.compensation_rate, 2) --1y= 52.143 weeks (copied from int_employment_terms)
-        end as base_annual_compensation,
-        bonus.effective_date as bonus_effective_date,
+        ci.estimated_usd_base_annual_compensation,
+        ci.base_annual_compensation,
+        bonus.effective_date::date as bonus_effective_date,
         bonus.currency as bonus_currency,
         bonus.type as bonus_type,
         bonus.frequency as bonus_frequency,
         bonus.target_bonus_amount,
         bonus.target_bonus_annual_amount as target_annual_bonus,
-        round(div0(bonus.target_bonus_annual_amount, base_annual_compensation), 2) as target_annual_bonus_pct_base_pay,
-        round(div0(bonus.target_bonus_annual_amount, (base_annual_compensation + bonus.target_bonus_annual_amount)), 2)
+        commission.target_commission_amount_estimated_usd,
+        bonus.target_bonus_annual_amount_estimated_usd,
+        round(div0(bonus.target_bonus_annual_amount_estimated_usd, ci.estimated_usd_base_annual_compensation), 2) as target_annual_bonus_pct_base_pay,
+        round(div0(bonus.target_bonus_annual_amount_estimated_usd, (ci.estimated_usd_base_annual_compensation + bonus.target_bonus_annual_amount_estimated_usd)), 2)
             as target_annual_bonus_pct_total_compensation,
-        commission.effective_date as commission_effective_date,
+        coalesce(bonus.target_bonus_annual_amount_estimated_usd, 0)
+        + coalesce(commission.target_commission_amount_estimated_usd, 0)
+        + coalesce(ci.estimated_usd_base_annual_compensation, 0) as ote_usd,
+        commission.effective_date::date as commission_effective_date,
         commission.currency as commission_currency,
         commission.type as commission_type,
         commission.frequency as commission_frequency,
@@ -473,7 +497,7 @@ final as (
         ddl.parent_department,
         org.org_department as department,
         org.finance_department,
-        org.department_top_level,
+        split_part(org.department_top_level, '-', 1) as department_top_level, -- workaround for faulty entries, like R&D - Engineering or S&M - Sales
         org.department_route,
         {%- for i in range (2,10) %}
             org.department_tier_{{ i }},
@@ -545,6 +569,8 @@ final as (
             on wi.contract_country_code = cr.country_code
         left join recruiting_department_mapping as rdm
             on wi.deel_people_id = rdm.hris_profile_oid
+        left join salesforce as sf
+            on wi.work_email = sf.email
         left join ssn_info as si
             on wi.contract_id = si.contract_oid
         left join tax_ids as ti

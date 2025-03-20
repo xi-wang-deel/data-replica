@@ -552,3 +552,40 @@ models:
       - name: actual_end_date
         description: |
           {{ doc("ddd_int_employment_terms__actual_end_date") }}
+
+      - name: is_salesforce_user
+        description: |
+          {{ doc('dim_deel_employees_hris__is_salesforce_user') }}
+
+      - name: sfdc_user_id
+        description: |
+          {{ doc('dim_deel_employees_hris__sfdc_user_id') }}
+
+
+      - name: sfdc_team
+        description: |
+          {{ doc('dim_deel_employees_hris__sfdc_team') }}
+
+      - name: sfdc_products
+        description: |
+          {{ doc('dim_deel_employees_hris__sfdc_products') }}
+
+      - name: sfdc_sales_lead
+        description: |
+          {{ doc('dim_deel_employees_hris__sfdc_sales_lead') }}
+
+      - name: loaded_at
+        description: |
+          {{ doc('dim_deel_employees_hris_cleaned__loaded_at') }}
+
+      - name: estimated_usd_base_annual_compensation
+        description: |
+          {{ doc('dim_deel_employees_hris_cleaned__estimated_usd_base_annual_compensation') }}
+
+      - name: target_commission_amount_estimated_usd
+        description: |
+          {{ doc('dim_deel_employees_hris_cleaned__target_commission_amount_estimated_usd') }}
+
+      - name: target_bonus_annual_amount_estimated_usd
+        description: |
+          {{ doc('dim_deel_employees_hris_cleaned__target_bonus_annual_amount_estimated_usd') }}
