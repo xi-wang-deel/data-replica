@@ -143,6 +143,30 @@ view: +fact_ops_workbench_tasks {
     value_format_name: decimal_0
   }
 
+  measure: sum_handling_time_hours {
+    type: sum
+    sql: datediff(hours, ${assigned_raw}, ${completed_raw});;
+    drill_fields: [drill_details_2*]
+    description: "Sum of time case was first assigned till DONE status in hours"
+    value_format_name: decimal_1
+  }
+
+  measure: sum_handling_time_excluding_on_hold_hours {
+    type: sum
+    sql: datediff(hours, ${assigned_raw}, ${completed_raw}) - coalesce(${time_on_hold_minutes}, 0);;
+    drill_fields: [drill_details_2*]
+    description: "Sum of time case was first assigned till COMPLETED status excluding time task was in ON_HOLD status in hours"
+    value_format_name: decimal_1
+  }
+
+  measure: sum_handling_time_from_in_progress_hours {
+    type: sum
+    sql: datediff(hours, ${moved_in_progress_raw}, ${completed_raw});;
+    drill_fields: [drill_details_2*]
+    description: "Sum of time case was first moved to IN PROGRESS till DONE status in hours"
+    value_format_name: decimal_1
+  }
+
   measure: avg_resolution_time {
     type: average
     sql: datediff(minutes, ${created_raw}, ${completed_raw});;
