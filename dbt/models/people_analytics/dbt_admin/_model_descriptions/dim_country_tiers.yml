@@ -1,0 +1,19 @@
+version: 2
+
+seeds:
+  - name: dim_country_tiers
+
+    description: |
+      This table contains a list of countries and their tiers
+    columns:
+      - name: country
+        description: |
+          {{ doc('country_tiers__country') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: tier
+        description: |
+          {{ doc('country_tiers__tier') }}
+     
