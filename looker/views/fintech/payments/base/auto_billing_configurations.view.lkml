@@ -1,177 +1,275 @@
 view: auto_billing_configurations {
-    sql_table_name:
-        -- if dev -- dev_analytics.payments.auto_billing_configurations
-        -- if prod -- analytics.payments.auto_billing_configurations
-    ;;
+  sql_table_name:
+   -- if dev -- dev_analytics.payments.auto_billing_configurations
+   -- if prod -- analytics.payments.auto_billing_configurations
+   ;;
 
-  drill_fields: [auto_billing_configuration_id]
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner: Bohdan Karasov
+## Created date: 03/20/25
+## Updated date: 03/20/25
+## Description: This view is for surfacing the auto billing configuration data in the Analytics database. This dataset is used to power the Looker Auto Billing Configurations explore.
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
 
   dimension: auto_billing_configuration_id {
+    type: number
     primary_key: yes
-    type: number
-    sql: ${TABLE}."AUTO_BILLING_CONFIGURATION_ID" ;;
-    description: "Primary key."
+    sql: ${TABLE}.auto_billing_configuration_id ;;
+    description: "Primary key for the auto billing configuration"
   }
 
-  dimension: billing_schedule_day_of_month {
-    type: number
-    sql: ${TABLE}."BILLING_SCHEDULE_DAY_OF_MONTH" ;;
-    description: "Day of the month of the billing schedule"
-  }
-
-  dimension: billing_schedule_day_of_week {
-    type: number
-    sql: ${TABLE}."BILLING_SCHEDULE_DAY_OF_WEEK" ;;
-    description: "Day of the week of the billing schedule"
-  }
-
-  dimension: billing_schedule_frequency {
+  dimension: public_id {
     type: string
-    sql: ${TABLE}."BILLING_SCHEDULE_FREQUENCY" ;;
-    description: "Schedule frequency of billing"
+    sql: ${TABLE}.public_id ;;
+    description: "System public id"
   }
 
-  dimension: billing_schedule_type {
+  dimension: organization_id {
+    type: number
+    sql: ${TABLE}.organization_id ;;
+    description: "Reference to Organizations table"
+  }
+
+  dimension: recipient_legal_entity_id {
+    type: number
+    sql: ${TABLE}.recipient_legal_entity_id ;;
+    description: "Custom recipient legal entity, filled only if include_legal_entities field has one value"
+  }
+
+  dimension: payment_method_id {
+    type: number
+    sql: ${TABLE}.payment_method_id ;;
+    description: "Reference to payment method table"
+  }
+
+  dimension: include_group_id {
+    type: number
+    sql: ${TABLE}.include_group_id ;;
+    description: "Id of the group to filter by"
+  }
+
+  dimension: sender_legal_entity_id {
     type: string
-    sql: ${TABLE}."BILLING_SCHEDULE_TYPE" ;;
-    description: "Type of the auto billing schedule"
+    sql: ${TABLE}.sender_legal_entity_id ;;
+    description: "Custom sender legal entity, used if bill needs to send the statements from a different legal entity, by default NULL sender legal entity will pick the Deel US entity"
   }
 
-  dimension_group: created {
-    type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
-    sql: ${TABLE}."CREATED_AT" ;;
-    description: "When the auto billing configuration was created"
+  dimension: profile_id {
+    type: number
+    sql: ${TABLE}.profile_id ;;
+    description: "ProfileId to use to generate the statements"
   }
 
-  dimension_group: deleted {
-    type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
-    sql: ${TABLE}."DELETED_AT" ;;
-    description: "When the auto billing configuration was (soft) deleted"
+  dimension: attach_payment_statement_to_email_consented_by_profile_id {
+    type: number
+    sql: ${TABLE}.attach_payment_statement_to_email_consented_by_profile_id ;;
+    description: "ProfileId of user who consented to attach payment statement to email"
+  }
+
+  dimension: notification_type {
+    type: string
+    sql: ${TABLE}.notification_type ;;
+    description: "Used to define which way to notify the client or csm with"
+  }
+
+  dimension: local_collection_country {
+    type: string
+    sql: ${TABLE}.local_collection_country ;;
+    description: "Indicates the country related to the local collection meaning a custom sender legal entity is used and the payment statement needs VAT added"
+  }
+
+  dimension: include_group_type {
+    type: string
+    sql: ${TABLE}.include_group_type ;;
+    description: "Allows to select how to filter the invoices to bill"
   }
 
   dimension: emails {
     type: string
-    sql: ${TABLE}."EMAILS" ;;
+    sql: ${TABLE}.emails ;;
     description: "List of email addresses to send an email if the notification type is EMAIL"
   }
 
   dimension: include_contract_types {
     type: string
-    sql: ${TABLE}."INCLUDE_CONTRACT_TYPES" ;;
+    sql: ${TABLE}.include_contract_types ;;
     description: "Allows to filter invoices by contract type"
   }
 
   dimension: include_currencies {
     type: string
-    sql: ${TABLE}."INCLUDE_CURRENCIES" ;;
+    sql: ${TABLE}.include_currencies ;;
     description: "Currencies of the invoices to be filtered"
   }
 
-  dimension: include_group_id {
-    type: number
-    sql: ${TABLE}."INCLUDE_GROUP_ID" ;;
-    description: "ID of the group to filter by"
+  dimension: include_invoice_types {
+    type: string
+    sql: ${TABLE}.include_invoice_types ;;
+    description: "Allows to filter invoices by invoice type"
   }
 
-  dimension: include_group_type {
+  dimension: billing_schedule_frequency {
     type: string
-    sql: ${TABLE}."INCLUDE_GROUP_TYPE" ;;
-    description: "Allows to select how to filter the invoices to bill"
+    sql: ${TABLE}.billing_schedule_frequency ;;
+    description: "Billing schedule frequency"
+  }
+
+  dimension: billing_schedule_type {
+    type: string
+    sql: ${TABLE}.billing_schedule_type ;;
+    description: "Billing schedule specific type"
+  }
+
+  dimension: attachment_payment_statement_type {
+    type: string
+    sql: ${TABLE}.attachment_payment_statement_type ;;
+    description: "Type of payment statement to be attached to email"
+  }
+
+  dimension: product_types {
+    type: string
+    sql: ${TABLE}.product_types ;;
+    description: "Product types to include in the auto billing"
+  }
+
+  dimension: payment_method {
+    type: string
+    sql: ${TABLE}.payment_method ;;
+    description: "Type of payment method"
+  }
+
+  dimension: payment_method_type {
+    type: string
+    sql: ${TABLE}.payment_method_type ;;
+    description: "Type of payment method, encapsulated between push and pull"
+  }
+
+  dimension: billing_schedule_day_of_month {
+    type: number
+    sql: ${TABLE}.billing_schedule_day_of_month ;;
+    description: "Day of month the autobilling configuration is set up"
+  }
+
+  dimension: billing_schedule_day_of_week {
+    type: number
+    sql: ${TABLE}.billing_schedule_day_of_week ;;
+    description: "Day of week the autobilling configuration is set up"
   }
 
   dimension: include_legal_entities {
     type: string
-    sql: ${TABLE}."INCLUDE_LEGAL_ENTITIES" ;;
+    sql: ${TABLE}.include_legal_entities ;;
     description: "List of legal entities to select invoices from"
-  }
-
-  dimension: local_collection_country {
-    type: string
-    sql: ${TABLE}."LOCAL_COLLECTION_COUNTRY" ;;
-    description: "Indicates the country related to the local collection meaning a custom sender legal entity is used and the payment statement needs VAT added"
-  }
-
-  dimension: notification_type {
-    type: string
-    sql: ${TABLE}."NOTIFICATION_TYPE" ;;
-    description: "Used to define which way to notify the client or csm with"
-  }
-
-  dimension: organization_id {
-    type: number
-    sql: ${TABLE}."ORGANIZATION_ID" ;;
-    description: "Organization ID for the auto billing configuration"
-  }
-
-  dimension: payment_method_id {
-    type: number
-    sql: ${TABLE}."PAYMENT_METHOD_ID" ;;
-    description: "ID of the payment method attached to the auto billing configuration"
-  }
-
-  dimension: public_id {
-    type: string
-    sql: ${TABLE}."PUBLIC_ID" ;;
-    description: "System public ID"
-  }
-
-  dimension: sender_legal_entity_id {
-    type: number
-    sql: ${TABLE}."SENDER_LEGAL_ENTITY_ID" ;;
-    description: "Custom sender legal entity, used if bill needs to send the statements from a different legal entity, by default NULL sender legal entity will pick the Deel US entity"
-  }
-
-  dimension: recipient_legal_entity_id {
-    type: number
-    sql: ${TABLE}."RECIPIENT_LEGAL_ENTITY_ID" ;;
-    description: "Custom recipient legal entity, filled only if include_legal_entities field has one value"
   }
 
   dimension: is_paygroup {
     type: yesno
-    sql: ${TABLE}."IS_PAY_GROUP" ;;
-    description: "True if entity is Paygroup entity"
+    sql: ${TABLE}.is_pay_group ;;
+    description: "If this configuration is for PayGroup"
+  }
+
+  dimension: attach_invoice_to_email {
+    type: yesno
+    sql: ${TABLE}.attach_invoice_to_email ;;
+    description: "If invoice should be attached to email"
+  }
+
+  dimension: should_initiate_payment {
+    type: yesno
+    sql: ${TABLE}.should_initiate_payment ;;
+    description: "Flag to indicate if the payment statement should initiate the payment (status=processing) otherwise the status will be (awaiting_payment)"
+  }
+
+  dimension: include_fees {
+    type: yesno
+    sql: ${TABLE}.include_fees ;;
+    description: "If the deel fees should be included in the payment statement, however this can be set only in one configuration per organization."
+  }
+
+  dimension: use_client_balance {
+    type: yesno
+    sql: ${TABLE}.use_client_balance ;;
+    description: "Flag to indicate if the client balance should be used to pay the statement."
+  }
+
+  dimension_group: created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.created_at ;;
+    description: "Timestamp when the config was created"
   }
 
   dimension_group: updated {
     type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
-    sql: ${TABLE}."UPDATED_AT" ;;
-    description: "When the auto billing configuration was last updated"
-  }
-
-  ############
-  #---SETS---#
-  ############
-
-  set: detail {
-    fields: [
-      created_time,
-      organization_id,
-      notification_type,
-      include_contract_types,
-      include_group_type,
-      auto_billing_configuration_id,
-      billing_schedule_frequency
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
     ]
+    sql: ${TABLE}.updated_at ;;
+    description: "Timestamp when the config was updated"
   }
 
-  ################
-  #---MEASURES---#
-  ################
-
-  measure: count {
-    type: count
-    drill_fields: [auto_billing_configuration_id]
-    description: "Count of auto billing configurations"
+  dimension_group: deleted {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.deleted_at ;;
+    description: "Timestamp when the config was deleted"
   }
 
-  measure: count_unique_organizations {
-    type: count_distinct
-    sql:  ${organization_id} ;;
-    drill_fields: [organization_id]
-    description: "Count of unique organizations"
+  dimension_group: attach_payment_statement_to_email_consented {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.attach_payment_statement_to_email_consented_at ;;
+    description: "Timestamp when the user consented to attach payment statement to email"
   }
+
+  dimension: custom_payment_instructions {
+    type: string
+    sql: ${TABLE}.custom_payment_instructions ;;
+    description: "Custom payment instructions to use for the statements"
+  }
+
+#}
+
 }
