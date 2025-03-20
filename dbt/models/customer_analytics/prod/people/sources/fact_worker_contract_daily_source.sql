@@ -155,7 +155,7 @@ final as (
         c.deel_people_id,
         c.organization_uuid as organization_id,
         c.client_legal_entity_id,
-        c.team_id as group_id,
+        c.group_id,
 
         -- SCDs
         --         worker_status

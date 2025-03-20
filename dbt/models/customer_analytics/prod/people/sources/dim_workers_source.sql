@@ -37,10 +37,12 @@ final as (
         he.hris_employment_id,
         he.client_legal_entity_id,
         he.organization_uuid as organization_id,
-        he.team_id,
+        he.group_id,
+        he.manager_user_id,
         he.external_id,
         he.contract_oid as contract_id,
         he.slack_user_id,
+        he.user_id,
 
         -- Identity Fields
         he.preferred_first_name,

@@ -373,7 +373,7 @@ final as (
         c.contract_scope,
         c.contract_country,
         c.contract_state,
-        c.team_id,
+        c.team_id as group_id,
         teams.name as group_name,
         teams.approvers_required,
         c.organization_id,

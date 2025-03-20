@@ -15,6 +15,7 @@ with final as (
         hris_employment_id,
         deel_people_id,
         organization_uuid as organization_id,
+        group_id,
         user_id,
         worker_id,
         contract_name,

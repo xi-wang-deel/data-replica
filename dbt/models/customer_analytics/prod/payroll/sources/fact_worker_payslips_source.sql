@@ -35,16 +35,8 @@ payslips_source as (
                 coalesce(eorc.contract_id, payslips.global_payroll_contract_id, payslips.peo_contract_id, payslips.hris_contract_id)
                 = contracts.contract_id
         left join {{ ref('stg_deel_public__teams') }} as teams
-            on contracts.team_id = teams.team_id
+            on contracts.group_id = teams.team_id
     where payslips.payslip_deleted_at is null
-),
-
-g2n as (
-    select
-        g2n_report_id,
-        payroll_event_external_id
-    from {{ ref('stg_deel_public__g2n_report') }}
-    qualify row_number() over (partition by g2n_report_id order by g2n_created_at desc) = 1
 ),
 
 g2n_amount as (

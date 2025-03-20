@@ -13,7 +13,7 @@ with workers_info as ( --DONE
     select
         wi.hris_employment_id,
         wi.client_legal_entity_id,
-        wi.team_id,
+        wi.group_id,
         wi.contract_id, -- old contract_oid
         wi.contract_status,
         wi.contract_type,

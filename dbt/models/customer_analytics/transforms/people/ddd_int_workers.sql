@@ -55,6 +55,7 @@ hris_profiles as ( -- Get spine of all HRIS profiles
         manager_information.preferred_name as manager_preferred_name,
         manager_information.work_email as manager_work_email,
         manager_information.worker_id as manager_worker_id,
+        manager_information.user_id as manager_user_id,
 
         hp.date_of_birth,
         hp.country as hp_country,
@@ -161,7 +162,8 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
         hp.slack_user_id,
         c.hris_employment_id,
         c.contract_oid,
-        c.team_id,
+        c.group_id,
+        hp.manager_user_id,
         c.client_legal_entity_id,
         c.contract_id,
         c.employee_number,
