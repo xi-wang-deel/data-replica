@@ -89,6 +89,7 @@ tms_base as (
 base_client_balance_transactions as (
     select
         item_id as invoice_id,
+        currency as refund_client_balance_currency,
         sum(iff(type = 'DEPOSIT_REFUND', amount_usd, 0)) as invoice_deposit_refund_from_client_balance_usd,
         sum(iff(type = 'DEPOSIT_REFUND', amount, 0)) as invoice_deposit_refund_from_client_balance,
         sum(iff(type = 'REFUND', amount_usd, 0)) as invoice_refund_from_client_balance_usd,
@@ -136,18 +137,16 @@ base_invoices_refunds as (
         + (deposit_refund_from_client_balance + refund_from_client_balance + ajustment_from_client_balance) as net_payment_amount,
         i.payment_amount_usd
         + (deposit_refund_from_client_balance_usd + refund_from_client_balance_usd + ajustment_from_client_balance_usd) as net_payment_amount_usd,
-        bc.invoice_id is not null as is_client_balance_transaction
-
+        bc.invoice_id is not null as is_client_balance_transaction,
+        bc.refund_client_balance_currency
     from base_invoices as i
         left join base_client_balance_transactions as bc
             on i.invoice_id::text = bc.invoice_id::text
 ),
 
-final as (
+base_invoices_refunds_joined as (
     select
     -- IDs
-        {{ dbt_utils.generate_surrogate_key(['i.invoice_id','i.organization_id','tms_withdrawal.financial_account_id',
-                                    'tms_withdrawal.reconciliation_id', 'tms_withdrawal.deel_platform_type']) }} as payin_refund_id,
         i.invoice_id,
         i.invoice_oid,
         i.client_profile_id,
@@ -167,7 +166,10 @@ final as (
         i.payment_currency,
         coalesce(tms_withdrawal.name, tms_client_refund.name) as name,
         coalesce(tms_withdrawal.provider, tms_client_refund.provider) as provider,
-        coalesce(tms_withdrawal.currency_code, tms_client_refund.currency_code) as account_currency,
+        case
+            when i.payment_method = 'client_balance' then i.refund_client_balance_currency
+            else coalesce(tms_withdrawal.currency_code, tms_client_refund.currency_code)
+        end as account_currency,
         rf.transaction_type,
         case
             when i.is_client_balance_transaction then 'client_balance'
@@ -214,16 +216,13 @@ final as (
         coalesce(r.fintech_revenue, 0) - coalesce(total_fees, 0) as fintech_margin,
         coalesce(r.fintech_revenue_usd, 0)
         - coalesce(total_fees, 0) * tms_fx_rate as fintech_margin_usd,
-        round(i.net_payment_amount - coalesce(net_tms_cashout, 0) - coalesce(total_fees, 0), 2) as fintech_cost_reconciliation,
-        round(i.net_payment_amount_usd - coalesce(net_tms_cashout_usd, 0) - coalesce(total_fees_usd, 0), 2) as fintech_cost_reconciliation_usd,
 
         -- Booleans
         iff(tms_withdrawal.financial_account_id is not null or tms_client_refund.financial_account_id is not null, true, false)
             as is_paired_tms_transaction,
         coalesce(i.is_client_balance_transaction, false) as is_paired_client_balance,
         is_paired_tms_transaction or is_paired_client_balance as is_paired,
-        iff(account_currency = i.payment_currency, true, false) as is_currency_consistent,
-        coalesce(abs(i.payment_amount_usd + coalesce(rf.settlement_amount_usd, 0) - total_fees_usd) < 1, false) as is_amount_consistent,
+        coalesce(account_currency = i.payment_currency, false) as is_currency_consistent,
         coalesce(tms_withdrawal.has_incoming_transaction or tms_client_refund.has_incoming_transaction, false) as has_incoming_transaction,
 
         -- Dates
@@ -233,8 +232,7 @@ final as (
         -- Timestamps
         i._fivetran_synced
         -- Semi-structured data
-    from
-        base_invoices_refunds as i
+    from base_invoices_refunds as i
         left join base_refund as rf
             on
                 rf.invoice_id::text = i.invoice_id::text
@@ -249,6 +247,91 @@ final as (
                 and tms_client_refund.deel_platform_type = 'ClientRefund'
         left join payin_revenues as r
             on i.invoice_id = r.parent_invoice_id
+),
+
+final as (
+    select
+    -- IDs
+        {{ dbt_utils.generate_surrogate_key(['invoice_id','organization_id','financial_account_id',
+                                    'reconciliation_id', 'deel_platform_type', 'account_currency']) }} as payin_refund_id,
+        invoice_id,
+        invoice_oid,
+        client_profile_id,
+        organization_id,
+        financial_account_id,
+        financial_transaction_id,
+        netsuite_journal_entry_id,
+        reconciliation_id,
+        withdrawal_id,
+        transaction_id,
+        -- Strings
+        deel_platform_type,
+        payment_method,
+        status,
+        type,
+        currency,
+        payment_currency,
+        name,
+        provider,
+        account_currency,
+        transaction_type,
+        refund_source,
+        -- Numerics
+        tms_fx_rate,
+        settlement_amount,
+        settlement_amount_usd,
+        amount,
+        amount_usd,
+        payment_amount,
+        payment_amount_usd,
+        fee,
+        fee_usd,
+        fx_payin_spread,
+        fx_payin_spread_usd,
+        fintech_revenue,
+        fintech_revenue_usd,
+        fintech_revenue_reconciliation,
+        fintech_revenue_reconciliation_usd,
+        deposit_refund_from_client_balance_usd,
+        deposit_refund_from_client_balance,
+        refund_from_client_balance_usd,
+        refund_from_client_balance,
+        ajustment_from_client_balance_usd,
+        ajustment_from_client_balance,
+        net_payment_amount,
+        net_payment_amount_usd,
+        total_fees,
+        total_fees_usd,
+        tms_cashin,
+        tms_cashin_usd,
+        tms_cashout,
+        tms_cashout_usd,
+        net_tms_cashout,
+        net_tms_cashout_usd,
+        fintech_margin,
+        fintech_margin_usd,
+        round(net_payment_amount - coalesce(net_tms_cashout, 0) - coalesce(total_fees, 0), 2) as fintech_cost_reconciliation,
+        case
+            when is_currency_consistent = true then fintech_cost_reconciliation * tms_fx_rate
+            else round(net_payment_amount_usd - coalesce(net_tms_cashout_usd, 0) - coalesce(total_fees_usd, 0), 2)
+        end as fintech_cost_reconciliation_usd,
+
+        -- Booleans
+        is_paired_tms_transaction,
+        is_paired_client_balance,
+        is_paired,
+        is_currency_consistent,
+        abs(fintech_cost_reconciliation_usd) < 1 as is_amount_consistent,
+        has_incoming_transaction,
+
+        -- Dates
+        issued_at,
+        paid_at,
+
+        -- Timestamps
+        _fivetran_synced
+        -- Semi-structured data
+    from base_invoices_refunds_joined
 )
 
 select *

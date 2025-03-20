@@ -229,6 +229,13 @@ Total (LC) from invoice hourly report, types in ('bonus', 'signing_bonus') and w
 Total (USD) from invoice hourly report, types in ('bonus', 'signing_bonus') and without a deposit_id
 {% enddocs %}
 
+{% docs int_fintech_child_invoices__eor_allowance_lc %}
+Total (LC) from invoice hourly report, types in ('allowance') and without a deposit_id
+{% enddocs %}
+ 
+{% docs int_fintech_child_invoices__eor_allowance_usd %}
+Total (USD) from invoice hourly report, types in ('allowance') and without a deposit_id
+{% enddocs %}
 
 {% docs int_fintech_child_invoices__others_lc %}
 Total (LC) from invoice hourly report, all types not categorized

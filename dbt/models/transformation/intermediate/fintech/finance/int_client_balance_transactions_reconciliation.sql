@@ -20,11 +20,21 @@ int_invoice_payments_allocation as (
     from {{ ref('int_invoice_payments_allocation') }}
 ),
 
+fact_withdrawals as (
+    select *
+    from {{ ref('fact_withdrawals') }}
+),
+
 int_fintech_parent_invoices as (
     select *
     from {{ ref('int_fintech_parent_invoices') }}
     where
         unique_invoice_filter = true
+),
+
+int_fintech_child_invoices as (
+    select *
+    from {{ ref('int_fintech_child_invoices') }}
 ),
 
 int_treasury_transactions as (
@@ -40,7 +50,7 @@ int_treasury_reconciliations as (
 ),
 
 int_fintech_refund_payin as (
-    select *
+    select distinct invoice_id
     from {{ ref('int_fintech_refund_payin') }}
 ),
 
@@ -82,24 +92,28 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         cb.available_at,
         cb.created_at,
         ftt.financial_transaction_id,
-
+        fw.settlement_currency as withdrawal_settlement_currency,
+        fw.settlement_amount as withdrawal_settlement_amount,
         case
             when cb.adjusted_type = 'BALANCE_TRANSFER' then 'payments_transaction_allocations'
             when cb.adjusted_type in ('OVERPAYMENT', 'PAYMENT', 'EOR_FUNDING_PAY_OUT') then 'fintech__margin_payin'
             when cb.adjusted_type in ('WITHDRAWAL') then 'tms_withdrawls'
             when cb.adjusted_type in ('REFUND', 'DEPOSIT_REFUND', 'MANUAL_ADJUSTMENT') then 'fintech_margin_refund_payin'
+            when cb.adjusted_type in ('EOR_FUNDING_PAY_IN') then 'fintech_child_invoices'
         end as join_type,
         pa.payments_transaction_id is not null as is_payments_transaction_allocations,
         fi.invoice_id is not null as is_payin,
+        ci.type = 'EOR_FUNDING_STATEMENT' as is_child_invoice,
         ftr.deel_platform_id is not null as is_tms_withdrawal,
         fmr.invoice_id is not null as is_refund_invoice,
-        is_payments_transaction_allocations or is_payin or is_tms_withdrawal or is_refund_invoice as is_paired,
+        is_payments_transaction_allocations or is_payin or is_tms_withdrawal or is_refund_invoice or is_child_invoice as is_paired,
         case
         /* only calculate the amount_diff for TMS. the other models already have a formula to calculate the amount diff */
             when is_paired and join_type in ('payments_transaction_allocations', 'fintech__margin_payin', 'fintech_margin_refund_payin') then 0
-            when join_type = 'tms_withdrawls' then abs(cb.amount) - ftt.amount
+            when join_type = 'fintech_child_invoices' then abs(cb.amount) - abs(ci.amount)
+            when join_type = 'tms_withdrawls' then abs(ftt.amount) - abs(fw.settlement_amount)
         end as amount_diff_lc,
-        coalesce(abs(amount_diff_lc) < 1 or amount_diff_lc is null, false) as is_amount_consistent_lc
+        coalesce(abs(amount_diff_lc) < 1, false) as is_amount_consistent_lc
 
     from int_client_balance_transactions_cumulative as cb
         left join int_invoice_payments_allocation as pa
@@ -112,10 +126,18 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
                 cb.adjusted_item_id = fi.invoice_id
                 and cb.adjusted_type in ('OVERPAYMENT', 'PAYMENT', 'EOR_FUNDING_PAY_OUT')
 
+        left join int_fintech_child_invoices as ci
+            on
+                cb.adjusted_item_id = ci.invoice_id
+                and cb.adjusted_type in ('EOR_FUNDING_PAY_IN')
+
         left join int_treasury_reconciliations as ftr
             on
                 cb.adjusted_item_id = ftr.deel_platform_id
                 and cb.adjusted_type in ('WITHDRAWAL')
+
+        left join fact_withdrawals as fw
+            on ftr.deel_platform_id = fw.withdrawal_id
 
         left join int_treasury_transactions as ftt
             on ftr.reconciliation_id = ftt.reconciliation_id
@@ -144,10 +166,11 @@ final as (
         type,
         adjusted_type,
         join_type,
-
+        withdrawal_settlement_currency,
         -- Numerics
         amount,
         amount_usd,
+        withdrawal_settlement_amount,
         amount_diff_lc,
         cumulative_sum_amount_local_currency,
         cumulative_sum_amount_usd,

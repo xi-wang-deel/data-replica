@@ -53,6 +53,8 @@ with final as (
         eor_accrued_holiday_usd,
         eor_bonus_lc,
         eor_bonus_usd,
+        eor_allowance_lc,
+        eor_allowance_usd,
         deposit_lc,
         deposit_usd,
         to_contractor_balance_lc,

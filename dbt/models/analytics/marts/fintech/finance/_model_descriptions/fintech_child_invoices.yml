@@ -364,6 +364,14 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices__eor_bonus_usd") }}          
 
+      - name: eor_allowance_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_allowance_lc") }}          
+
+      - name: eor_allowance_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_allowance_usd") }}
+
       - name: eor_immigration_services_lc
         description: |
           {{ doc("int_fintech_child_invoices__eor_immigration_services_lc") }}

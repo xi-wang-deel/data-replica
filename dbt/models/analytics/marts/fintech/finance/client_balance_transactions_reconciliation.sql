@@ -23,6 +23,7 @@ with final as (
         financial_transaction_id,
         -- Strings
         currency,
+        withdrawal_settlement_currency,
         type,
         adjusted_type,
         join_type,
@@ -30,6 +31,7 @@ with final as (
         -- Numerics
         amount,
         amount_usd,
+        withdrawal_settlement_amount,
         amount_diff_lc,
         cumulative_sum_amount_local_currency,
         cumulative_sum_amount_usd,

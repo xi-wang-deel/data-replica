@@ -45,6 +45,14 @@ models:
         description: |
           {{ doc("int_client_balance_transactions_reconciliation__organization_id") }}
 
+      - name: withdrawal_settlement_currency
+        description: |
+          {{ doc("stg_deel_public__withdrawal__settlement_currency") }}
+
+      - name: withdrawal_settlement_amount
+        description: |
+          {{ doc("stg_deel_public__withdrawal__settlement_amount") }}
+
       - name: amount
         description: |
           {{ doc("int_client_balance_transactions_reconciliation__amount") }}
