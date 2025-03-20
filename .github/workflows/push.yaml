@@ -102,8 +102,8 @@ jobs:
 
       - name: build dbt          
         run: |
-          uv pip install --no-build-isolation pyopenssl --upgrade
-          uv pip install --no-build-isolation -r orchestration/build_dbt/requirements.txt
+          pip install --no-build-isolation pyopenssl --upgrade
+          pip install --no-build-isolation -r orchestration/build_dbt/requirements.txt
           cd airflow/dags/dbt          
           echo "Testing dbt snowflake connection..."
           dbt debug --connection

@@ -233,7 +233,7 @@ jobs:
       - name: dbt prep
         run: |            
             mkdir $DBT_PROFILES_DIR/prod_manifest
-            uv pip install --no-build-isolation -r orchestration/dbt_test/requirements.txt
+            pip install --no-build-isolation -r orchestration/dbt_test/requirements.txt
             cd dbt                       
             dbt debug --connection
             dbt clean
