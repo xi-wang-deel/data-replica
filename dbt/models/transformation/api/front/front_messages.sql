@@ -1,3 +1,4 @@
+-- front_messages.sql
 {{ config(
     materialized = 'incremental',
     transient = false,

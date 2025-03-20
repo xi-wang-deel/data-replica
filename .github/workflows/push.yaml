@@ -21,6 +21,8 @@ jobs:
       GITHUB_WORKFLOW: ${{ github.workflow }}
       WORKFLOW_RUN_ID: ${{ github.run_id }}
       AIRFLOW_VERSION: "2.8.1"
+      MAX_RETRIES: 5
+      RETRY_DELAY: 5
     defaults:
       run:
         working-directory: ${{ github.workspace }}
@@ -103,7 +105,18 @@ jobs:
       - name: build dbt          
         run: |
           pip install --no-build-isolation pyopenssl --upgrade
-          pip install --no-build-isolation -r orchestration/build_dbt/requirements.txt
+          MAX_RETRIES=${{ env.MAX_RETRIES }}
+          RETRY_DELAY=${{ env.RETRY_DELAY }}
+          for ((i=1; i<=MAX_RETRIES; i++)); do
+            echo "Attempt to install dbt_test packages, try #$i..."
+            pip install --no-build-isolation -r orchestration/build_dbt/requirements.txt && break
+            echo "Retrying in $DELAY seconds..."
+            sleep $DELAY
+          done
+          if [[ $i -gt $MAX_RETRIES ]]; then
+            echo "Failed after $MAX_RETRIES attempts."
+            exit 1
+          fi
           cd airflow/dags/dbt          
           echo "Testing dbt snowflake connection..."
           dbt debug --connection
