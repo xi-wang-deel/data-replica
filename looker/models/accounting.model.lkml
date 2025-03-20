@@ -50,6 +50,12 @@ explore: reconciliation_revenue_contractor_withdrawals {
   view_label: "» Revenue Contractor Withdrawals Reconciliation"
 }
 
+explore: reconciliation_revenue_parent_invoices {
+  description: "This table reconciles Client Pay-ins revenue data with NetSuite transaction lines, providing transaction details, currency, and amount comparisons to identify discrepancies and ensure data consistency."
+  label: "Netsuite | Revenue Parent Invoices"
+  view_label: "» Revenue Parent Invoices"
+}
+
 explore: reconciliation_contractor_payins {
   description: "This table reconciles contractor payins data with NetSuite transaction lines, providing transaction details, currency, and amount comparisons to identify discrepancies and ensure data consistency."
   label: "NetSuite | Contractor Payins Reconciliation"
