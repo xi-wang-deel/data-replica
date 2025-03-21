@@ -4,7 +4,7 @@ client_payment_billing_credits,fintech,feature,Data Payments Analytics,FALSE,FAL
 client_w_pull_payment_method,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,FALSE,,
 client_w_push_payment_method,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,FALSE,,
 client_balances,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,FALSE,,
-client_payment_prefunding,fintech,feature,Data Payments Analytics,FALSE,TRUE,FALSE,FALSE,csm,
+client_payment_prefunding,fintech,feature,Data Payments Analytics,TRUE,TRUE,FALSE,FALSE,csm,
 mass_line_item_uploads,contracts,feature,IC Data Analytics,TRUE,TRUE,FALSE,FALSE,csm,
 deel_hr_time_off_usage,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
 deel_hr_mass_editing,hr,feature,"Deel HR, Engage & Onboarding",TRUE,TRUE,FALSE,FALSE,csm,

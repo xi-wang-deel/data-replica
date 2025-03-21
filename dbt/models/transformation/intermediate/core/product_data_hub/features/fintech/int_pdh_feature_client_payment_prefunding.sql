@@ -4,7 +4,7 @@
     materialized = 'incremental',
     schema = 'core',
     unique_key = 'unique_key',
-    tags = ['core', 'product_data_hub_new'],
+    tags = ['core', 'product_data_hub'],
     incremental_strategy='delete+insert',
     on_schema_change = 'fail',
     transient = false,
@@ -20,22 +20,33 @@ with spine as (
 ),
 
 joined as (
-    select *
-    from spine
-    where false -- to be removed when implementing the feature
+    select
+        s.reporting_date,
+        s.organization_id,
+        count(ci.organization_id) as org_w_paid_prepaid_funding_statement_90d
+    from spine as s
+        left join {{ ref('int_child_invoices') }} as ci
+            on
+                s.organization_id = ci.organization_id
+                and ci.issued_at::date between s.reporting_date::date - 90 and s.reporting_date::date
+                and ci.status = 'paid'
+                and ci.type = 'PREPAID_FUNDING_STATEMENT'
+    where s.total_contracts_active > 0
+    group by 1, 2
 ),
 
 adoption_metric as (
+    -- define adoption metric here
     select
         joined.reporting_date,
         joined.organization_id,
         pf.category as feature_category,
         pf.feature_name,
-        'adoption' as metric_category,
-        '' as metric_name,
-        null::numeric(38, 6) as metric_value,
+        'adoption' as metric_category, -- replace here metric category
+        'pct_orgs_w_paid_prepaid_funding_statement_90d' as metric_name, -- replace here metric name
+        coalesce(joined.org_w_paid_prepaid_funding_statement_90d, 0)::numeric(38, 6) as metric_value, -- implement here metric value (coming from feature_specific_logic_cte)
         case
-            when metric_value = 1 then 'adopted'
+            when metric_value > 0 then 'adopted'
             else 'no_adoption'
         end as feature_metric_status,
         coalesce(feature_metric_status = 'adopted', false) as is_observed
@@ -46,8 +57,8 @@ adoption_metric as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'organization_id',
-        'feature_name', 'metric_category']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'organization_id', 'feature_name',
+        'metric_category']) }} as unique_key,
         *
     from adoption_metric
 )
