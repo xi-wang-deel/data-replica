@@ -537,6 +537,22 @@ view: +fact_jira_issues {
     description: "Total Time since ticket was created until now"
   }
 
+  dimension: time_saved_by_automation {
+    type: number
+    label: "Time Saved by Automation"
+    group_label: "Automations Project"
+    sql: ${customfield_18152_time_required_before_automation} - ${customfield_18153_time_required_after_automation} ;;
+    description: "Represents the time saved due to automation by subtracting the time required after automation from the time required before automation."
+  }
+
+  measure: total_time_saved_by_automation {
+    type: sum
+    label: "Total Time Saved by Automation"
+    group_label: "Automations Project"
+    sql: ${time_saved_by_automation} ;;
+    description: "Sum of all time saved due to automation."
+  }
+
   dimension_group: time_from_prospect_confirmed_to_resolved {
     type: duration
     label: "Propect Confirmed to Ticket Resolved"
