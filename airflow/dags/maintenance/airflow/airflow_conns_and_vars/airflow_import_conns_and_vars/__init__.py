@@ -22,8 +22,8 @@ def decrypt_file(file_name, airflow_env):
         file_name (str): The name of the file to decrypt.
         airflow_env (str): The airflow environment (dev/prod). This is taken from the dag params.
     """
-
-    s3_key = f"airflow{'_' + airflow_env}/airflow_configs"
+    airflow_folder = "airflow" if airflow_env == "prod" else f"airflow_{airflow_env}"
+    s3_key = f"{airflow_folder}/airflow_configs"
     worker_file_path = f"/tmp/{file_name}"
 
     fernet_key = Secrets.get_secret(f"{airflow_env}_fernet_key".upper()).encode()
@@ -74,8 +74,9 @@ def main():
         try:
             subprocess.run(["airflow", "connections", "import", file_path])
         except Exception as e:
-            OSUtils.remove_file(file_path)
             raise e
+        finally:
+            OSUtils.remove_file(file_path)
 
     @task
     def import_variables(params):
@@ -89,8 +90,9 @@ def main():
         try:
             subprocess.run(["airflow", "variables", "import", file_path])
         except Exception as e:
-            OSUtils.remove_file(file_path)
             raise e
+        finally:
+            OSUtils.remove_file(file_path)
 
     start() >> [import_variables(), import_connections()] >> end()
 
