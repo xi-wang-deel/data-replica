@@ -383,7 +383,7 @@ final as (
 
 dim_organization AS (select *
         from
-         dev_analytics.core.dim_organization
+         analytics.core.dim_organization
         -- if prod -- analytics.core.dim_organization
 
         where
@@ -435,26 +435,26 @@ contract_personal_information.bank_information_account_number_type  AS "Account 
     eor_contracts_base.eor_legal_entity_name  AS "Eor Legal Entity Name"
 
 
-FROM  dev_analytics.eor.dim_eor_contracts
+FROM  analytics.eor.dim_eor_contracts
     -- if prod -- analytics.eor.dim_eor_contracts
      AS eor_contracts_base
-LEFT JOIN  dev_analytics.core.dim_contracts
+LEFT JOIN  analytics.core.dim_contracts
    -- if prod -- analytics.core.dim_contracts
     AS contract ON eor_contracts_base.contract_id = contract.contract_id
-LEFT JOIN  dev_analytics.core.dim_profile
+LEFT JOIN  analytics.core.dim_profile
     -- if prod -- analytics.core.dim_profile
      AS contract_creator ON contract.creator_profile_id = (contract_creator."PROFILE_ID")
-LEFT JOIN  dev_analytics.core.dim_profile
+LEFT JOIN  analytics.core.dim_profile
     -- if prod -- analytics.core.dim_profile
      AS contractor ON eor_contracts_base.worker_profile_id = (contractor."PROFILE_ID")
 LEFT JOIN dim_organization AS organization ON (organization."ORGANIZATION_ID") = contract.organization_id
-LEFT JOIN  dev_analytics.benefits.fact_ba_benefits
+LEFT JOIN  final
     -- if prod -- analytics.benefits.fact_ba_benefits
      AS fact_ba_benefits ON (fact_ba_benefits."CONTRACT_ID") = eor_contracts_base.contract_id
-LEFT JOIN  dev_analytics.core.contract_personal_information
+LEFT JOIN  analytics.core.contract_personal_information
     -- if prod -- analytics.core.contract_personal_information
      AS contract_personal_information ON contract_personal_information.contract_id = eor_contracts_base.contract_id
-LEFT JOIN  dev_analytics.eor.dim_employee_contract_additional_info
+LEFT JOIN  analytics.eor.dim_employee_contract_additional_info
     -- if prod -- analytics.eor.dim_employee_contract_additional_info
      AS employee_contract_additional_info ON eor_contracts_base.eor_employee_contract_id = (employee_contract_additional_info."EMPLOYEE_CONTRACT_ID")
 WHERE (eor_contracts_base.eor_type ) IN ('affiliate', 'deel') AND ((((CASE WHEN eor_contracts_base.is_internal  THEN 1 ELSE 0 END
