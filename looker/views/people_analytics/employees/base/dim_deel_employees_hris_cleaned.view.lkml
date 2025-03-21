@@ -915,7 +915,7 @@ view: dim_deel_employees_hris_cleaned {
     description: "Timestamp of the time the table was built"
   }
 
-    dimension: estimated_usd_base_annual_compensation {
+  dimension: estimated_usd_base_annual_compensation {
     type: number
     sql: ${TABLE}.estimated_usd_base_annual_compensation ;;
     description: "An estimated conversion of the workers annual base pay in their local currency to USD. The conversion is done getting the latest available conversion rate"
@@ -970,6 +970,27 @@ view: dim_deel_employees_hris_cleaned {
     type: number
     sql: ${TABLE}.ote_usd ;;
     description: ""
+    value_format: "0.00"
+  }
+
+  dimension: annual_worker_cost_usd_estimated {
+    type: number
+    sql: ${TABLE}.annual_worker_cost_usd_estimated ;;
+    description: "The worker cost is calculated through the OTE (in USD) * flc multiplier (depending on the contract type and country) + annual_benefits_plan_cost_usd (depending on the contract type and country)"
+    value_format: "0.00"
+  }
+
+  dimension: monthly_worker_cost_usd_estimated {
+    type: number
+    sql: ${TABLE}.monthly_worker_cost_usd_estimated ;;
+    description: "The annual worker cost usd estimated divided by 12 months"
+    value_format: "0.00"
+  }
+
+  dimension: annual_benefits_plan_cost {
+    type: number
+    sql: ${TABLE}.annual_benefits_plan_cost ;;
+    description: "The annual benefits plan, in USD, that each worker on a given country costs to Deel. This value is a fixed value, not related to the workers salary or OTE."
     value_format: "0.00"
   }
 

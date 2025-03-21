@@ -589,3 +589,15 @@ models:
       - name: target_bonus_annual_amount_estimated_usd
         description: |
           {{ doc('dim_deel_employees_hris_cleaned__target_bonus_annual_amount_estimated_usd') }}
+
+      - name: annual_benefits_plan_cost
+        description: |
+          {{ doc('dim_country_cost_grid__annual_benefits_plan_cost_usd')}}
+
+      - name: annual_worker_cost_usd_estimated
+        description: |
+          {{ doc('dim_deel_employees_hris_cleaned__annual_worker_cost_usd_estimated')}}
+
+      - name: monthly_worker_cost_usd_estimated
+        description: |
+          {{ doc('dim_deel_employees_hris_cleaned__monthly_worker_cost_usd_estimated')}}

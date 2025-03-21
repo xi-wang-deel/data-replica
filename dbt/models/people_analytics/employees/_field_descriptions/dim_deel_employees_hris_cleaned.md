@@ -19,3 +19,11 @@ An estimated conversion of the workers commission in their local currency to USD
 {% docs dim_deel_employees_hris_cleaned__target_bonus_annual_amount_estimated_usd %}
 An estimated conversion of the workers bonus in their local currency to USD. The conversion is done getting the latest available conversion rate
 {% enddocs %}
+
+{% docs dim_deel_employees_hris_cleaned__annual_worker_cost_usd_estimated %}
+The worker cost is calculated through the OTE (in USD) * flc multiplier (depending on the contract type and country) + annual_benefits_plan_cost_usd (depending on the contract type and country)
+{% enddocs %}
+
+{% docs dim_deel_employees_hris_cleaned__monthly_worker_cost_usd_estimated %}
+The annual worker cost usd estimated divided by 12 months
+{% enddocs %}
