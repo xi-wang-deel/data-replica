@@ -33,6 +33,17 @@ fact_payments as (
     from {{ ref('fact_payments') }}
 ),
 
+tms_base as ( --base CTE with all TMS data
+    select
+        *,
+        provider = 'dlocal' as is_provider_dlocal,
+        row_number() over (partition by reconciliation_id order by abs(counter_party_amount) desc) as rn_reconciliation_counter_party_amount
+    from {{ ref('int_reconciliation_withdrawals') }}
+    where
+        direction = 'OUTGOING'
+        and receiver_id is null /*exclude refunds*/
+),
+
 fact_withdrawals as (
     select
         withdrawal_id,
@@ -59,47 +70,6 @@ fact_withdrawals as (
         status = 'paid'
         and purpose not in ('client_refund')
         and withdrawal_id not in (24503, 116, 136, 2212, 6996, 6078, 6995) -- issue from 2019 & 2020. 7 withdrawal with $0 amounts. Not possible to withdraw 0 dollars
-),
-
-tms_base as ( --base CTE with all TMS data
-    select
-        t.reconciliation_id,
-        t.provider,
-        t.provider = 'dlocal' as is_provider_dlocal,
-        acc.financial_account_id,
-        reconc.attachment_currency,
-        reconc.attachment_amount,
-        reconc.type,
-        reconc.is_reconciled,
-        reconc.attachment_counter_party_currency,
-        reconc.attachment_counter_party_amount,
-        reconc.reconciled_at,
-        reconc.deel_platform_id,
-        t.financial_transaction_id,
-        t.created_at,
-        t.provider_rate,
-        t.provider_fx_rate,
-        t.currency,
-        t.provider_official_fx_rate,
-        t.market_fx_rate,
-        t.provider_tax_fee_currency,
-        t.amount,
-        t.usd_amount,
-        t.fee,
-        t.counter_party_amount,
-        t.provider_tax_fee,
-        row_number() over (partition by t.reconciliation_id order by abs(t.counter_party_amount) desc) as rn_reconciliation_counter_party_amount
-
-    from
-        {{ ref('int_treasury_transactions') }} as t
-        left join {{ ref('int_treasury_account') }} as acc
-            on t.financial_account_id = acc.financial_account_id
-        left join {{ ref('int_treasury_reconciliations') }} as reconc
-            on t.reconciliation_id = reconc.reconciliation_id
-    where
-        t.direction = 'OUTGOING'
-        and reconc.deel_platform_type = 'Withdrawal'
-        and reconc.receiver_id is null /*exclude refunds*/
 ),
 
 base_new_cards_ids as (
@@ -186,7 +156,7 @@ tms_base_table as (-- union reconciliations per different providers.
         attachment_counter_party_currency,
         attachment_counter_party_amount,
         reconciled_at,
-        deel_platform_id,
+        withdrawal_id,
         financial_transaction_id,
         created_at,
         provider_rate,
@@ -225,7 +195,7 @@ tms_base_table as (-- union reconciliations per different providers.
         b.attachment_counter_party_currency,
         b.attachment_counter_party_amount,
         b.reconciled_at,
-        b.deel_platform_id,
+        b.withdrawal_id,
         b.financial_transaction_id,
         b.created_at,
         b.provider_rate,
@@ -506,7 +476,7 @@ final as (
     from
         fact_withdrawals as w
         left join tms_base_table as t
-            on w.withdrawal_id = t.deel_platform_id
+            on w.withdrawal_id = t.withdrawal_id
         left join fact_payments as p
             on w.transaction_id = p.transaction_id
         left join withdrawals_revenues as r
