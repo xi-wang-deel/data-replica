@@ -15,6 +15,7 @@ with base as (
         department_top_level,
         department_tier_2,
         department_tier_3,
+        department_tier_4,
         contract_country,
         job_title,
         trim(
@@ -55,7 +56,7 @@ with base as (
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['base_month','department_top_level', 'department_tier_2', 
-            'department_tier_3', 'contract_country', 'job_title']) }} as unique_key,
+            'department_tier_3', 'department_tier_4', 'contract_country', 'job_title']) }} as unique_key,
         base_month,
         department_top_level,
         department_tier_2,
