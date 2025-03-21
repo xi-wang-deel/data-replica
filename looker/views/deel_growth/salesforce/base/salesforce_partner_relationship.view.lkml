@@ -28,6 +28,7 @@ view: salesforce_partner_relationship {
 
   dimension: partner_relationship_id {
     type: string
+    group_label: "IDs"
     primary_key: yes
     sql: ${TABLE}.partner_relationship_id ;;
     description: "ID of the partner relationship"
@@ -35,108 +36,126 @@ view: salesforce_partner_relationship {
 
   dimension: opportunity_id {
     type: string
+    group_label: "IDs"
     sql: ${TABLE}.opportunity_id ;;
     description: "ID of the opportunity"
   }
 
   dimension: account_id {
     type: string
+    group_label: "IDs"
     sql: ${TABLE}.partner_account_id ;;
     description: "ID of the account"
   }
 
   dimension: partner_account_owner_manager_id {
     type: string
+    group_label: "IDs"
     sql: ${TABLE}.partner_account_owner_manager_id ;;
     description: "ID of the user who is the partner manager that owns the partner account"
   }
 
   dimension: opportunity_partner_owner_id {
     type: string
+    group_label: "IDs"
     sql: ${TABLE}.opportunity_partner_owner_id ;;
     description: "ID of the owner of the opportunity listed on the partnership relationship account"
   }
 
   dimension: partner_account_owner_id {
     type: string
+    group_label: "IDs"
     sql: ${TABLE}.partner_account_owner_id ;;
     description: "ID of the user who is the partner manager of a given account/opportunity"
   }
 
   dimension: partner_account_id {
     type: string
+    group_label: "IDs"
     sql: ${TABLE}.partner_account_id ;;
     description: "Account ID of the partner account"
   }
 
   dimension: partner_channel {
     type: string
+    group_label: "Partner Dimension"
     sql: ${TABLE}.partner_channel ;;
     description: "Channel associated with the partner account, based on Account object in Salesforce"
   }
 
   dimension: account_domain {
     type: string
+    group_label: "Partner Dimension"
     sql: ${TABLE}.partner_channel ;;
     description: "Domain associated with the account, e.g. Product, Services"
   }
 
   dimension: partner_sub_channel {
     type: string
+    group_label: "Partner Dimension"
     sql: ${TABLE}.partner_sub_channel ;;
     description: "Sub Channel associated with the partner account, based on Account object in Salesforce"
   }
 
   dimension: partner_account_name {
     type: string
+    group_label: "Partner Dimension"
     sql: ${TABLE}.partner_account_name ;;
     description: "Name of the partner account, based on the Account object in Salesforce"
   }
 
   dimension: partner_lead_source {
     type: string
+    group_label: "Partner Dimension"
     sql: ${TABLE}.partner_lead_source ;;
     description: "Lead source of the partner generating the opportunity"
   }
 
   dimension: partner_priority {
     type: string
+    group_label: "Partner Dimension"
     sql: ${TABLE}.partner_priority ;;
     description: "Priority of partner associated with the account, 1-3 or null, based on Account object in Salesforce"
   }
 
   dimension: partner_type {
     type: string
+    group_label: "Partner Dimension"
     sql: ${TABLE}.partner_type ;;
     description: "The type of partner associated with the account"
   }
 
   dimension: type {
     type: string
+    group_label: "Opportunity Dimension"
     sql: ${TABLE}.type ;;
     description: "Definition between new business or expansion"
   }
 
   dimension: is_partner_qualifying_source {
     type: string
+    group_label: "Opportunity Dimension"
     sql: ${TABLE}.is_partner_qualifying_source ;;
     description: "Boolean field, will be true when it's a qualifying source"
   }
 
   dimension: partner_attribution_value {
     type: number
+    group_label: "Partner Attribution"
     sql: ${TABLE}.partner_attribution_value ;;
     description: "Field used to measure the attribution revenue for a partner manager. It's used for managing partner crediting"
   }
 
   dimension: partner_manager_attribution_value {
     type: number
+    group_label: "Partner Attribution"
     sql: ${TABLE}.partner_manager_attribution_value ;;
     description: "Field used to measure the attribution revenue for a partner manager. It's used for managing partner crediting"
   }
 
   dimension: partner_tier {
     type: string
+    group_label: "Partner Dimension"
     sql: ${TABLE}.partner_tier ;;
     description: "Tier of the Partner Account. Can be Platinum, Gold, Silver or Bronze"
   }

@@ -268,7 +268,7 @@ view: salesforce_opportunity_line_items {
 
   measure: expected_mrr_cross_sell {
     type: sum
-    label: "$ Expected MRR"
+    label: "$ Expected MRR - Cross Sell"
     sql: ${TABLE}."EXPECTED_MRR" ;;
     filters: [
       opportunity_type_gtm: "cross_sell"

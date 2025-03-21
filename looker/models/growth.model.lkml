@@ -468,6 +468,30 @@ explore: salesforce_opportunity_line_items {
     relationship: many_to_one
     sql_on: ${salesforce_accounts.account_billing_country_name} = ${dim_country.country} ;;
   }
+
+  join: account_partner_relationship {
+    # fields: [partner_priority, partner_lead_source, qualifying_source_category, partner_type, type, partner_sub_channel, is_partner_qualifying_source, partner_attribution_value, partner_manager_attribution_value]
+    view_label: "Partner Relationship"
+    from: salesforce_partner_relationship
+    relationship: many_to_one
+    sql_on: ${account_partner_relationship.opportunity_id} = ${salesforce_opportunities.opportunity_id};;
+  }
+
+  join: account_partner_owner_manager{
+    fields: [name]
+    view_label: "Users"
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${account_partner_relationship.partner_account_owner_manager_id} = ${account_partner_owner_manager.user_id};;
+  }
+
+  join: account_partner_owner{
+    fields: [name]
+    view_label: "Users"
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${account_partner_relationship.partner_account_owner_id} = ${account_partner_owner.user_id};;
+  }
   join: account_owner_current {
     view_label: "Users"
     from: salesforce_users
