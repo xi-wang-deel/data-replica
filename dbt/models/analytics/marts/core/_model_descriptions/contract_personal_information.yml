@@ -20,103 +20,103 @@ models:
 
       - name: bank_information_tax_id
         description: |
-          {{ doc("int_contract_personal_information__bank_information_tax_id") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__bank_information_tax_id") }}
 
       - name: employee_contract_id
         description: |
-          {{ doc("int_contract_personal_information__employee_contract_id") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__employee_contract_id") }}
 
       - name: employee_id
         description: |
-          {{ doc("int_contract_personal_information__employee_id") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__employee_id") }}
 
       - name: employee_oid
         description: |
-          {{ doc("int_contract_personal_information__employee_oid") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__employee_oid") }}
 
       - name: employee_personal_id
         description: |
-          {{ doc("int_contract_personal_information__employee_personal_id") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__employee_personal_id") }}
 
       - name: bank_information_account_number
         description: |
-          {{ doc("int_contract_personal_information__bank_information_account_number") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__bank_information_account_number") }}
 
       - name: bank_information_account_number_type
         description: |
-          {{ doc("int_contract_personal_information__bank_information_account_number_type") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__bank_information_account_number_type") }}
 
       - name: bank_information_bank_code_1
         description: |
-          {{ doc("int_contract_personal_information__bank_information_bank_code_1") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__bank_information_bank_code_1") }}
 
       - name: bank_information_bank_code_1_type
         description: |
-          {{ doc("int_contract_personal_information__bank_information_bank_code_1_type") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__bank_information_bank_code_1_type") }}
 
       - name: bank_information_bank_code_2
         description: |
-          {{ doc("int_contract_personal_information__bank_information_bank_code_2") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__bank_information_bank_code_2") }}
 
       - name: bank_information_bank_code_2_type
         description: |
-          {{ doc("int_contract_personal_information__bank_information_bank_code_2_type") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__bank_information_bank_code_2_type") }}
 
       - name: bank_information_bank_name
         description: |
-          {{ doc("int_contract_personal_information__bank_information_bank_name") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__bank_information_bank_name") }}
 
       - name: bank_information_full_name
         description: |
-          {{ doc("int_contract_personal_information__bank_information_full_name") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__bank_information_full_name") }}
 
       - name: bank_information_status
         description: |
-          {{ doc("int_contract_personal_information__bank_information_status") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__bank_information_status") }}
 
       - name: bank_information_tax_id_type
         description: |
-          {{ doc("int_contract_personal_information__bank_information_tax_id_type") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__bank_information_tax_id_type") }}
 
       - name: city
         description: |
-          {{ doc("int_contract_personal_information__city") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__city") }}
 
       - name: contract_type
         description: |
-          {{ doc("int_contract_personal_information__contract_type") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__contract_type") }}
 
       - name: country
         description: |
-          {{ doc("int_contract_personal_information__country") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__country") }}
 
       - name: dob
         description: |
-          {{ doc("int_contract_personal_information__dob") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__dob") }}
 
       - name: email
         description: |
-          {{ doc("int_contract_personal_information__email") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__email") }}
 
       - name: employee_address
         description: |
-          {{ doc("int_contract_personal_information__employee_address") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__employee_address") }}
 
       - name: employee_email
         description: |
-          {{ doc("int_contract_personal_information__employee_email") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__employee_email") }}
 
       - name: first_name
         description: |
-          {{ doc("int_contract_personal_information__first_name") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__first_name") }}
 
       - name: full_employee_legal_name
         description: |
-          {{ doc("int_contract_personal_information__full_employee_legal_name") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__full_employee_legal_name") }}
 
       - name: gender
         description: |
-          {{ doc("int_contract_personal_information__gender") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__gender") }}
 
       - name: i9_sections_1_apartment
         description: |
@@ -192,141 +192,140 @@ models:
 
       - name: i9_sections_2_employee_first_name
         description: |
-          {{ doc("int_contract_personal_information__i9_sections_2_employee_first_name") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__i9_sections_2_employee_first_name") }}
 
       - name: i9_sections_2_employee_last_name
         description: |
-          {{ doc("int_contract_personal_information__i9_sections_2_employee_last_name") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__i9_sections_2_employee_last_name") }}
 
       - name: i9_sections_2_employee_middle_name
         description: |
-          {{ doc("int_contract_personal_information__i9_sections_2_employee_middle_name") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__i9_sections_2_employee_middle_name") }}
 
       - name: i9_sections_2_representative_first_name
         description: |
-          {{ doc("int_contract_personal_information__i9_sections_2_representative_first_name") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__i9_sections_2_representative_first_name") }}
 
       - name: i9_sections_2_representative_last_name
         description: |
-          {{ doc("int_contract_personal_information__i9_sections_2_representative_last_name") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__i9_sections_2_representative_last_name") }}
 
       - name: i9_sections_2_representative_zip
         description: |
-          {{ doc("int_contract_personal_information__i9_sections_2_representative_zip") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__i9_sections_2_representative_zip") }}
 
       - name: id_number
         description: |
-          {{ doc("int_contract_personal_information__id_number") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__id_number") }}
 
       - name: job_title
         description: |
-          {{ doc("int_contract_personal_information__job_title") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__job_title") }}
 
       - name: last_name
         description: |
-          {{ doc("int_contract_personal_information__last_name") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__last_name") }}
 
       - name: marital_status
         description: |
-          {{ doc("int_contract_personal_information__marital_status") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__marital_status") }}
 
       - name: name_chinese
         description: |
-          {{ doc("int_contract_personal_information__name_chinese") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__name_chinese") }}
 
       - name: nationality
         description: |
-          {{ doc("int_contract_personal_information__nationality") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__nationality") }}
 
       - name: onboarding_cancellation_actioner_email
         description: |
-          {{ doc("int_contract_personal_information__onboarding_cancellation_actioner_email") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__onboarding_cancellation_actioner_email") }}
 
       - name: onboarding_invited_employee_email
         description: |
-          {{ doc("int_contract_personal_information__onboarding_invited_employee_email") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__onboarding_invited_employee_email") }}
 
       - name: passport_number
         description: |
-          {{ doc("int_contract_personal_information__passport_number") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__passport_number") }}
 
       - name: phone_number
         description: |
-          {{ doc("int_contract_personal_information__phone_number") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__phone_number") }}
 
       - name: salary
         description: |
-          {{ doc("int_contract_personal_information__salary") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__salary") }}
 
       - name: salary_currency
         description: |
-          {{ doc("int_contract_personal_information__salary_currency") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__salary_currency") }}
 
       - name: sow_actioner_email
         description: |
-          {{ doc("int_contract_personal_information__sow_actioner_email") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__sow_actioner_email") }}
 
       - name: sow_client_signature
         description: |
-          {{ doc("int_contract_personal_information__sow_client_signature") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__sow_client_signature") }}
 
       - name: sow_eor_client_signature
         description: |
-          {{ doc("int_contract_personal_information__sow_eor_client_signature") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__sow_eor_client_signature") }}
 
       - name: sow_eor_employee_signature
         description: |
-          {{ doc("int_contract_personal_information__sow_eor_employee_signature") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__sow_eor_employee_signature") }}
 
       - name: sow_requester_email
         description: |
-          {{ doc("int_contract_personal_information__sow_requester_email") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__sow_requester_email") }}
 
       - name: sow_requester_name
         description: |
-          {{ doc("int_contract_personal_information__sow_requester_name") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__sow_requester_name") }}
 
       - name: ssn
         description: |
-          {{ doc("int_contract_personal_information__ssn") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__ssn") }}
 
       - name: state
         description: |
-          {{ doc("int_contract_personal_information__state") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__state") }}
 
       - name: street
         description: |
-          {{ doc("int_contract_personal_information__street") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__street") }}
 
       - name: zip
         description: |
-          {{ doc("int_contract_personal_information__zip") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__zip") }}
 
       - name: bank_info_updated_at
         description: |
-          {{ doc("int_contract_personal_information__bank_info_updated_at") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__bank_info_updated_at") }}
 
       - name: employment_end_date
         description: |
-          {{ doc("int_contract_personal_information__employment_end_date") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__employment_end_date") }}
 
       - name: employment_start_date
         description: |
-          {{ doc("int_contract_personal_information__employment_start_date") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__employment_start_date") }}
 
       - name: id_validity_date
         description: |
-          {{ doc("int_contract_personal_information__id_validity_date") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__id_validity_date") }}
 
       - name: passport_validity_date
         description: |
-          {{ doc("int_contract_personal_information__passport_validity_date") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__passport_validity_date") }}
 
       - name: gender_clean
         description: |
-          {{ doc("int_contract_personal_information__gender_clean") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__gender_clean") }}
 
       - name: finnish_personal_id_number
         description: |
-          {{ doc("int_contract_personal_information__finnish_personal_id_number") }}
-
+          {{ doc("stg_sensitive_internal__contract_personal_information__finnish_personal_id_number") }}

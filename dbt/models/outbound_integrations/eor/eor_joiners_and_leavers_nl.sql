@@ -41,7 +41,7 @@ eor_sow as (
 personal_information as (
 
     select *
-    from {{ ref('int_contract_personal_information') }}
+    from {{ ref('stg_sensitive_internal__contract_personal_information') }}
 
 ),
 

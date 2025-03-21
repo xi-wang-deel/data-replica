@@ -55,7 +55,7 @@ employment_terms as (
         contract_id,
         job_title,
         job_title_clean,
-        job_title_clean_grouped,
+        to_varchar(job_title_clean_grouped) as job_title_clean_grouped,
         seniority_level_clean,
         is_seniority_level_reliable,
         is_seniority_level_extracted,
@@ -417,7 +417,7 @@ final as (
             on
                 d.date = fx_t.conversion_date
                 and emp_terms.compensation_currency = fx_t.to_currency
-        left join {{ ref('int_contract_personal_information') }} as cpi
+        left join {{ ref('stg_sensitive_internal__contract_personal_information') }} as cpi
             on contracts.contract_id = cpi.contract_id
         left join {{ ref('int_ic_contracts') }} as ic_contracts
             on contracts.contract_id = ic_contracts.contract_id

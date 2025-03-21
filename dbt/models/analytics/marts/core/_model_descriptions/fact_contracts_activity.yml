@@ -541,7 +541,7 @@ models:
 
       - name: worker_gender
         description: |
-          {{ doc("int_contract_personal_information__gender_clean") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__gender_clean") }}
 
       - name: contract_owning_legal_entity_deel_region
         description: |

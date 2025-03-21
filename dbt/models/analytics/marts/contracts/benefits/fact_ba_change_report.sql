@@ -89,7 +89,7 @@ with final as (
         ben.billing_ended_at
 
     from {{ ref('int_ba_benefits_change_report') }} as ben
-        left join {{ ref('int_contract_personal_information') }} as pii
+        left join {{ ref('stg_sensitive_internal__contract_personal_information') }} as pii
             on
                 ben.contract_id = pii.contract_id
                 and ben.relation_type = 'EMPLOYEE'

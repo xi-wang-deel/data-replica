@@ -431,7 +431,7 @@ tax_ids as (
     select
         employee_oid as contract_oid,
         bank_information_tax_id
-    from {{ ref('int_contract_personal_information') }}
+    from {{ ref('stg_sensitive_internal__contract_personal_information') }}
 ),
 
 final as (

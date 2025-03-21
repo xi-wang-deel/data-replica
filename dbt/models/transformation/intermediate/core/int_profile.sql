@@ -348,7 +348,7 @@ personal_info as (
     select
         employee_id,
         max(dob) as birth_date
-    from {{ ref('int_contract_personal_information') }}
+    from {{ ref('stg_sensitive_internal__contract_personal_information') }}
     group by 1
 
 ),

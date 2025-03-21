@@ -547,7 +547,7 @@ models:
 
       - name: bank_information_tax_id
         description: |
-          {{ doc("int_contract_personal_information__bank_information_tax_id") }}
+          {{ doc("stg_sensitive_internal__contract_personal_information__bank_information_tax_id") }}
 
       - name: actual_end_date
         description: |
