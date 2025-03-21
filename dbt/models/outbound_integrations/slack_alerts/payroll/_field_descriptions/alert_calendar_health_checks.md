@@ -1,11 +1,7 @@
 # alert_calendar_health_checks
 
-{% docs alert_calendar_health_checks__csm_slack_user_id %}
-The slack user ID of the CSM responsible for the organization
-{% enddocs %}
-
-{% docs alert_calendar_health_checks__csm_email %}
-The email of CSM responsible for the organization
+{% docs alert_calendar_health_checks__action_owner_email %}
+The email of responsible for the organization. It could be the CSM or OBM
 {% enddocs %}
 
 {% docs alert_calendar_health_checks__entity_id %}
@@ -18,6 +14,10 @@ Country code, in alpha-2 format, of the legal entity ID
 
 {% docs alert_calendar_health_checks__entity_name %}
 Name of the legal entity ID
+{% enddocs %}
+
+{% docs alert_calendar_health_checks__organization_id %}
+ID of the organization with an entity with a payroll calendar problem
 {% enddocs %}
 
 {% docs alert_calendar_health_checks__organization_name %}
@@ -45,5 +45,5 @@ The email of CSM manager
 {% enddocs %}
 
 {% docs alert_calendar_health_checks__manager_slack_user_id %}
-The slack user ID of the CSM manager
+The slack user ID of the CSM or OBM manager
 {% enddocs %}
