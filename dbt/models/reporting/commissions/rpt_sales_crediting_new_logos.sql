@@ -121,9 +121,10 @@ credits as ( -- New Logo credits: First credit record for each new or returning 
             on
                 pr.organization_id = op.organization_id
                 and date_trunc('month', pr.crediting_date) = op.reporting_month
-    where
+    qualify
         months_since_last_payment > 6 -- if org spends >6 months w/o payment it counts as new
         or op.last_payment is null -- Accounts if there has never been a payment (brand new org)
+        or last_crediting_date is null -- First credits should always be included
 ),
 
 final as (
