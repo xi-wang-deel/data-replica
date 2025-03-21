@@ -7,7 +7,7 @@
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'outbound_salesforce',
     on_schema_change = 'sync_all_columns',
-    tags = ['daily'],
+    tags = ['salesforce'],
     unique_key = 'unique_key'
 ) }}
 
@@ -68,7 +68,7 @@ upsell_signals as (
         listagg(distinct pr.email, ', ') as profile_email_list,
         null as additional_details,
         min(a.upsell_product) as recommended_product,
-        to_varchar(min(a.event_at), 'yyyy-MM-ddTHH:mm:ss.000000Z') as created_at,
+        to_varchar(min(a.event_at), 'yyyy-MM-ddTHH:mi:ss.000000Z') as created_at,
         current_timestamp as updated_at
     from amplitude_events as a
         left join organizations as org

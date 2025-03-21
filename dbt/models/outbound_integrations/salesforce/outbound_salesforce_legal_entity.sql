@@ -7,7 +7,7 @@
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'outbound_salesforce',
     on_schema_change = "append_new_columns",
-    tags = ['daily'],
+    tags = ['salesforce'],
 ) }}
 
 with organizations as (
@@ -39,7 +39,7 @@ final as (
         l.entity_type,
         coalesce(c.alpha_2, l.country_code) as country_code,
         l.street,
-        to_varchar(l.created_at, 'yyyy-MM-ddTHH:mm:ss.000000Z') as entity_created_at_str,
+        to_varchar(l.created_at, 'yyyy-MM-ddTHH:mi:ss.000000Z') as entity_created_at_str,
 
         -- Timestamps
         l.created_at as entity_created_at,

@@ -7,7 +7,7 @@
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'outbound_salesforce',
     on_schema_change = 'sync_all_columns',
-    tags = ['daily'],
+    tags = ['salesforce'],
 ) }}
 
 -- Grab orgs with prepaid payment dates since the last DAG run. If full refresh, include all orgs with those values set
@@ -57,8 +57,8 @@ final as (
         ci.due_date,
 
         -- Timestamps
-        to_varchar(ci.paid_at, 'yyyy-MM-ddTHH:mm:ss.000000Z') as paid_at_str,
-        to_varchar(ci.money_received_at, 'yyyy-MM-ddTHH:mm:ss.000000Z') as money_received_at_str,
+        to_varchar(ci.paid_at, 'yyyy-MM-ddTHH:mi:ss.000000Z') as paid_at_str,
+        to_varchar(ci.money_received_at, 'yyyy-MM-ddTHH:mi:ss.000000Z') as money_received_at_str,
         ci.updated_at
     from
         child_invoices as ci

@@ -7,7 +7,7 @@
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'outbound_salesforce',
     on_schema_change = 'sync_all_columns',
-    tags = ['daily'],
+    tags = ['salesforce'],
 ) }}
 
 -- Grab orgs with prepaid payment dates since the last DAG run. If full refresh, include all orgs with those values set

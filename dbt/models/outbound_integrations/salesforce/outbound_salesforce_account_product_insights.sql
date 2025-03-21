@@ -6,7 +6,7 @@
     unique_key = 'unique_key',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'outbound_salesforce',
-    tags = ['daily']
+    tags = ['first_prepaid_invoice_payment_date']
 ) }}
 
 with account_product_insights as (

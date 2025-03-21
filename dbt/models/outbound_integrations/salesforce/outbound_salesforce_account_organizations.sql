@@ -7,7 +7,7 @@
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'outbound_salesforce',
     on_schema_change = 'sync_all_columns',
-    tags = ['daily']
+    tags = ['salesforce']
 ) }}
 
 with admin_org_accounts as (

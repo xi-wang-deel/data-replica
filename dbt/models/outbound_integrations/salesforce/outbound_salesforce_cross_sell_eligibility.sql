@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'outbound_salesforce',
-    tags = ['daily'],
+    tags = ['salesforce'],
 ) }}
 
 with revenue as (
