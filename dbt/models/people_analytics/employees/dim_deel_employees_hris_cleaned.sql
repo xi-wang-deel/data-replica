@@ -74,8 +74,8 @@ with workers_info as ( --DONE
 ),
 
 last_currency_exchange_rates as ( -- Getting the most recent exchange rate of every currency
-    select * from {{ ref('int_forex') }} as fx_t
-    qualify row_number() over (partition by to_currency order by conversion_date desc) = 1 
+    select * from {{ ref('int_forex') }}
+    qualify row_number() over (partition by to_currency order by conversion_date desc) = 1
 ),
 
 contracts_info as (
@@ -115,7 +115,7 @@ contracts_info as (
     from
         {{ ref('dim_worker_contracts_source') }} as cs
         left join last_currency_exchange_rates as fx_t
-            on cs.compensation_currency = fx_t.to_currency 
+            on cs.compensation_currency = fx_t.to_currency
     where cs.organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
 ),
 
@@ -189,6 +189,7 @@ org_structure_base as ( -- The base of org structure, regarding deparments and t
         org.organization_id = 3536
         and p.hris_position_id is not null
         and (org.org_structure_name = 'Org Department' or org.org_structure_name = 'Finance Department')
+        and p.is_supportive = false
     group by all
 ),
 
@@ -294,7 +295,7 @@ variable_compensation_base as ( -- CTE to build variable compensation base for D
 
 last_variable_compensation as ( -- As we don't have an 'inactive' status for bonus and commissions and a worker can just have one of them at time, we need to get the last entry
     select * from variable_compensation_base
-    where lower(title) in ('bonus', 'commission','commissions')
+    where lower(title) in ('bonus', 'commission', 'commissions')
     qualify row_number() over (partition by contract_oid order by effective_date desc, updated_at desc) = 1
 
 ),
@@ -404,7 +405,7 @@ costs_rates as (
         country_code,
         flc_multiplier as worker_flc_multiplier,
         estimated_employer_payroll_cost,
-        annual_benefits_plan_cost_usd
+        coalesce(annual_benefits_plan_cost_usd, 0) as annual_benefits_plan_cost_usd
     from {{ ref('dim_country_cost_grid') }}
 ),
 
@@ -427,7 +428,7 @@ recruiting_department_mapping as ( -- Gets the HC planning group that the recrui
 ),
 
 tax_ids as (
-    select 
+    select
         employee_oid as contract_oid,
         bank_information_tax_id
     from {{ ref('int_contract_personal_information') }}
@@ -482,7 +483,13 @@ final as (
         commission.target_commission_amount_estimated_usd,
         bonus.target_bonus_annual_amount_estimated_usd,
         round(div0(bonus.target_bonus_annual_amount_estimated_usd, ci.estimated_usd_base_annual_compensation), 2) as target_annual_bonus_pct_base_pay,
-        round(div0(bonus.target_bonus_annual_amount_estimated_usd, (ci.estimated_usd_base_annual_compensation + bonus.target_bonus_annual_amount_estimated_usd)), 2)
+        round(
+            div0(
+                bonus.target_bonus_annual_amount_estimated_usd,
+                (ci.estimated_usd_base_annual_compensation + bonus.target_bonus_annual_amount_estimated_usd)
+            ),
+            2
+        )
             as target_annual_bonus_pct_total_compensation,
         coalesce(bonus.target_bonus_annual_amount_estimated_usd, 0)
         + coalesce(commission.target_commission_amount_estimated_usd, 0)
@@ -533,12 +540,9 @@ final as (
         si.ssn,
         (wi.contract_start_date > current_date) as is_future_contract,
         case when ci.contract_type_main != 'ic' then cr.worker_flc_multiplier else 1 end as flc_multiplier,
-        case
-            when ci.contract_type_main != 'ic'
-                then
-                    round(coalesce(cr.annual_benefits_plan_cost_usd, 0) / 12, 2)
-            else 0
-        end as monthly_benefits_plan_cost_usd,
+        case when ci.contract_type_main != 'ic' then cr.annual_benefits_plan_cost_usd else 0 end as annual_benefits_plan_cost,
+        round((ote_usd * flc_multiplier + annual_benefits_plan_cost), 2) as annual_worker_cost_usd_estimated,
+        round(annual_worker_cost_usd_estimated / 12, 2) as monthly_worker_cost_usd_estimated,
         ci.actual_end_date,
         current_timestamp as loaded_at
 
