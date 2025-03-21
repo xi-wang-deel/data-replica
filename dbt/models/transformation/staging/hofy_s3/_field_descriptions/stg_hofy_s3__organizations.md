@@ -5,7 +5,15 @@ Hofy's internal platform identifier for a customer organization. These are incre
 {% enddocs %}
 
 {% docs stg_hofy_s3__deel_organization_uuid %}
-Deel Organization UUID pulled from the Deel IT platform. Syncing between Deel IT and Deel core platforms is managed by the Deel IT backend.
+Deel Organization UUID pulled from the Deel IT platform. The field will populate if the customer already is a Deel IT customer and is synced. Syncing is managed by Deel IT Backend. Please use this with is_deel_it_ready flag when retrieving Deel IT customers as it can be the case that the customer has a Deel IT UUID but not ready.
+{% enddocs %}
+
+{% docs stg_hofy_s3__is_deel_it_ready %}
+Deel IT ready flag status for organization migration to Deel IT.
+{% enddocs %}
+
+{% docs stg_hofy_s3__deel_last_updated_at %}
+Deel IT last updated at timestamp. 
 {% enddocs %}
 
 {% docs stg_hofy_s3__hofy_salesforce_account_id %}

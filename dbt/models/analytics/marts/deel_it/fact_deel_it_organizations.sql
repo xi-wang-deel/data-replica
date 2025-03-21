@@ -150,6 +150,7 @@ with final as (
         org_has_duplicate_salesforce_accounts,
         service_desk_enabled,
         welcome_packs_enabled,
+        is_deel_it_ready,
 
         -- dates
         cohort_start_date,
@@ -164,6 +165,7 @@ with final as (
         opportunity_close_date,
         pursuit_started_date,
         pursuit_started_quarter,
+        deel_last_updated_at,
 
         -- timestamps
         created_at

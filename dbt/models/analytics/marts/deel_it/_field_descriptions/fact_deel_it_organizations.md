@@ -5,7 +5,15 @@ Hofy use a third party SaaS plugin for salesforce called Cognism that enriches o
 {% enddocs %}
 
 {% docs fact_deel_it_organizations__deel_organization_uuid %}
-Deel Organization UUID pulled from the Deel IT platform. Syncing between Deel IT and Deel core platforms is managed by the Deel IT backend.
+Deel Organization UUID pulled from the Deel IT platform. The field will populate if the customer already is a Deel IT customer and is synced. Syncing is managed by Deel IT Backend. Please use this with is_deel_it_ready flag when retrieving Deel IT customers as it can be the case that the customer has a Deel IT UUID but not ready.
+{% enddocs %}
+
+{% docs fact_deel_it_organizations_is_deel_it_ready %}
+Deel IT ready flag status for organization migration to Deel IT.
+{% enddocs %}
+
+{% docs fact_deel_it_organizations__deel_last_updated_at %}
+Deel IT last updated at timestamp. 
 {% enddocs %}
 
 {% docs fact_deel_it_organizations__default_subsidiary_id %}

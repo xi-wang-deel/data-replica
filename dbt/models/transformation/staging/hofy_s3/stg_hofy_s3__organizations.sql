@@ -175,6 +175,7 @@ final as (
         "org_has_duplicate_salesforce_accounts" as org_has_duplicate_salesforce_accounts,
         "service_desk_enabled" as service_desk_enabled,
         "welcome_packs_enabled" as welcome_packs_enabled,
+        "is_deel_it_ready" as is_deel_it_ready,
 
         -- dates
         "cohort_start_date" as cohort_start_date,
@@ -189,6 +190,7 @@ final as (
         "opportunity_close_date" as opportunity_close_date,
         "pursuit_started_date" as pursuit_started_date,
         "pursuit_started_quarter" as pursuit_started_quarter,
+        "deel_last_updated_at" as deel_last_updated_at,
 
         -- timestamps
         "created_at" as created_at
