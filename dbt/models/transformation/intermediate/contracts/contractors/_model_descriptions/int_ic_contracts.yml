@@ -1228,6 +1228,10 @@ models:
         description: |
           {{ doc("int_ic_contracts__fee_revenue_last_complete_month") }}
 
+      - name: contract_creator_profile_type
+        description: |
+          {{ doc("int_ic_contracts__contract_creator_profile_type") }}
+
 
 
 

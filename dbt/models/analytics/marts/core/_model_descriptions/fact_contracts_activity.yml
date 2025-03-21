@@ -583,3 +583,7 @@ models:
         description: |
           {{ doc("int_contracts__rank_of_contract") }}
 
+      - name: is_cor_lite
+        description: |
+          {{ doc("deel_public_shield_agreements__is_deel_assign") }}
+

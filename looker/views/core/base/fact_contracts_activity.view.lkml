@@ -640,6 +640,13 @@ Always shows the client LE entity that the contract is associated with for all c
     description: "Number of automatic COR approvals made per the given contract and given date"
   }
 
+  dimension: is_cor_lite {
+    type: yesno
+    group_label: "Contract COR specific info"
+    sql: ${TABLE}.is_cor_lite ;;
+    description: "Flag to indicate if the agreement is assigned by Deel. Indicates if this is COR lite."
+  }
+
   dimension: cor_count_manual_approvals_on_date {
     type: number
     group_label: "Contract COR specific info"

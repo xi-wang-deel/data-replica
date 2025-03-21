@@ -129,6 +129,12 @@ base_contracts as (
         saasfee.amount as contract_price,
         saasfee.type as contract_price_type,
         saasfee.trial_end_at as trial_end_at,
+        case
+            when c.creator_profile_id = c.worker_profile_id then 'worker'
+            when c.creator_profile_id = c.client_profile_id then 'client'
+            when c.creator_profile_id is null then null
+            else 'other'
+        end as contract_creator_profile_type,
 
         -- Client fields
         le.name as client_entity_name,

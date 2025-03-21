@@ -277,6 +277,7 @@ final as (
 
         -- Contract Addons/Features
         contracts.is_shielded,
+        ic_contracts.is_cor_lite,
         iff(premium.contract_id is not null, true, false) as ic_is_premium_active_on_date,
         contracts.has_mobility_management_fee_subscription,
         eor_contracts.has_mobility_revenue,

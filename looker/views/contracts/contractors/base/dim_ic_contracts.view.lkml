@@ -571,6 +571,13 @@ view: dim_ic_contracts {
     description: "Rank of contracts per worker_name_birthdate_id based on the activation date of the contracts."
   }
 
+  dimension: contract_creator_profile_type {
+    type: string
+    group_label: "Contract Core Info"
+    sql: ${TABLE}.contract_creator_profile_type ;;
+    description: "The type of the user profile that the given contract was created by. (Worker, Client or Other)"
+  }
+
   dimension: is_likely_fake_contract {
     type: yesno
     group_label: "Contract Core Info"

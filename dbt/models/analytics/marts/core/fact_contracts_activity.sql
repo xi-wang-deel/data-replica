@@ -151,6 +151,7 @@ final as (
 
         -- Addon/Feature
         contracts_activity.is_shielded,
+        contracts_activity.is_cor_lite,
         contracts_activity.ic_is_premium_active_on_date,
         contracts_activity.has_mobility_management_fee_subscription,
         contracts_activity.has_background_check,
@@ -162,7 +163,6 @@ final as (
         contracts_activity.has_coworking_accesses_active_on_date,
         contracts_activity.has_provided_equipment_active_on_date,
         contracts_activity.has_ic_health_insurance_on_date,
-
 
         -- Employment Terms
         -- Fields related to compensation data of the contract.
