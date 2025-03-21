@@ -84,14 +84,25 @@ final as ( -- the order here has been requested by the stakeholder
         dp.partner_type,
         dp.partner_manager_attribution_value,
         ac.is_credited as is_sales_rep_credited,
+        coalesce(
+            p.primary_product_code in ('gp', 'peo', 'usp', 'eng')
+            and (
+                (
+                    a.segment_rev_ops = 'MM'
+                    and ac.crediting_date <= crediting_window_start_ + interval '12 months'
+                )
+                or a.segment_rev_ops = 'ENT'
+            ),
+            false
+        ) as is_sor_extension, -- SOR Window extension condition: MM for 12 months and ENT unbounded for SOR products
 
         case
-            when ac.is_credited and dp.partner_type = 'Reseller' then true
-            when ac.is_credited and ac.crediting_date <= crediting_window_end_ then true
+            when dp.partner_type = 'Reseller' then true
+            when ac.crediting_date <= crediting_window_end_ then true
+            when is_sor_extension then true
             when
                 (
-                    ac.is_credited
-                    and ac.crediting_date > crediting_window_end_
+                    ac.crediting_date > crediting_window_end_
                     and fcp.first_credit_date is not null
                     and dp.partner_type != 'Partner - Opportunity Support'
                     and ac.crediting_date <= expansion_crediting_window_end
