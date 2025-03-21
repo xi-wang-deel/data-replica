@@ -2,9 +2,10 @@ version: 2
 
 sources:
   - name: deel_payments_admin
-    database: RAW
+    database: raw
     tables:
       - name: paymentrequests
       - name: payout_packages
       - name: payment_request_parts
       - name: assignment_rules
+      - name: template_mappings

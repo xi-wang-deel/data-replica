@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_deel_payments_admin__template_mappings
+    config:
+      group: payments
+    description: |
+      This staging file is for preparing the raw.deel_payments_admin.template_mappings source for downstream data modeling.
+    columns:
+      - name: template_mapping_id
+        description: |
+          {{ doc("stg_deel_payments_admin__template_mappings__template_mapping_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_payments_admin__template_mappings__legal_entity_id") }}
+      
+      - name: template_id
+        description: |
+          {{ doc("stg_deel_payments_admin__template_mappings__template_id") }}
+      
+      - name: requester_profile_id
+        description: |
+          {{ doc("stg_deel_payments_admin__template_mappings__requester_profile_id") }}
+      
+      - name: provider
+        description: |
+          {{ doc("stg_deel_payments_admin__template_mappings__provider") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_payments_admin__template_mappings__organization_id") }}
+      
+      - name: currency
+        description: |
+          {{ doc("stg_deel_payments_admin__template_mappings__currency") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_payments_admin__template_mappings__status") }}
+      
+      - name: country
+        description: |
+          {{ doc("stg_deel_payments_admin__template_mappings__country") }}
+      
+      - name: rail
+        description: |
+          {{ doc("stg_deel_payments_admin__template_mappings__rail") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payments_admin__template_mappings__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payments_admin__template_mappings__updated_at") }}
+      
