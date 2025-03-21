@@ -261,20 +261,20 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     value_format_name: usd_0
   }
 
-  measure: expected_mrr_new_business_closed_won {
+  measure: expected_mrr_new_logo_closed_won {
     group_label: "Opportunities - MRR"
-    label: "$ NewBiz eMRR Closed Won"
+    label: "$ New Logo eMRR Closed Won"
     type: sum
-    sql: ${TABLE}."EXPECTED_MRR_NEW_BUSINESS_CLOSED_WON" ;;
+    sql: ${TABLE}."EXPECTED_MRR_NEW_LOGO_CLOSED_WON" ;;
     description: "Expected MRR for New Business opportunities that have been Closed Won by our sales team. New Business is based on the opportunity type in Salesforce. Note: there are some cases where new accounts can have multipe New Business Opportunities (e.g. when a AE sells multiple products in the crediting window of a new customers)."
     value_format_name: usd_0
   }
 
-  measure: expected_mrr_new_business_sales_qualified {
+  measure: expected_mrr_new_logo_sales_qualified {
     group_label: "Opportunities - MRR"
-    label: "$ NewBiz eMRR Sales Qualified"
+    label: "$ NewLogo eMRR Sales Qualified"
     type: sum
-    sql: ${TABLE}."EXPECTED_MRR_NEW_BUSINESS_SALES_QUALIFIED" ;;
+    sql: ${TABLE}."EXPECTED_MRR_NEW_LOGO_SALES_QUALIFIED" ;;
     description: "Expected MRR for New Business opportunities that have been Sales Qualified by our sales team. New Business is based on the opportunity
     type in Salesforce   "
     value_format_name: usd_0
@@ -289,38 +289,38 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     value_format_name: usd_0
   }
 
-  measure: expected_mrr_new_business_marketing_sales_qualified {
+  measure: expected_mrr_new_logo_marketing_sales_qualified {
     group_label: "Opportunities - Horsemen"
     label: "$ eMRR Sales Qualfied - Marketing"
     type: sum
-    sql: ${TABLE}.expected_mrr_new_business_marketing_sales_qualified ;;
+    sql: ${TABLE}.expected_mrr_new_logo_marketing_sales_qualified ;;
     description: "Expected MRR of Opportunities that were Sales Qualified by Marketing Lead Sources in the observed timeframe"
     value_format_name: usd_0
   }
 
-  measure: expected_mrr_new_business_ae_sales_qualified {
+  measure: expected_mrr_new_logo_ae_sales_qualified {
     group_label: "Opportunities - Horsemen"
     label: "$ eMRR Sales Qualfied - AE"
     type: sum
-    sql: ${TABLE}.expected_mrr_new_business_ae_sales_qualified ;;
+    sql: ${TABLE}.expected_mrr_new_logo_ae_sales_qualified ;;
     description: "Expected MRR of Opportunities that were Sales Qualified by Outbound-AEs in the observed timeframe"
     value_format_name: usd_0
   }
 
-  measure: expected_mrr_new_business_sdr_sales_qualified {
+  measure: expected_mrr_new_logo_sdr_sales_qualified {
     group_label: "Opportunities - Horsemen"
     label: "$ eMRR Sales Qualfied - SDR"
     type: sum
-    sql: ${TABLE}.expected_mrr_new_business_sdr_sales_qualified ;;
+    sql: ${TABLE}.expected_mrr_new_logo_sdr_sales_qualified ;;
     description: ""
     value_format_name: usd_0
   }
 
-  measure: expected_mrr_new_business_partner_sales_qualified {
+  measure: expected_mrr_new_logo_partner_sales_qualified {
     group_label: "Opportunities - Horsemen"
     label: "$ eMRR Sales Qualfied - Partner"
     type: sum
-    sql: ${TABLE}.expected_mrr_new_business_partner_sales_qualified ;;
+    sql: ${TABLE}.expected_mrr_new_logo_partner_sales_qualified ;;
     description: "Expected MRR of Opportunities that were Sales Qualified by Partner Lead Sources in the observed timeframe"
     value_format_name: usd_0
   }
@@ -343,17 +343,17 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     value_format_name: usd_0
   }
 
-  measure: opportunities_new_business_ae_closed_won_non_additive {
+  measure: opportunities_new_logo_ae_closed_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_AE_CLOSED_WON" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_AE_CLOSED_WON" ;;
     description: "Number of New Business opportunities that have been Closed Won. New Business is based on the opportunity type in Salesforce   "
   }
 
-  measure: opportunities_new_business_ae_sales_qualified_non_additive {
+  measure: opportunities_new_logo_ae_sales_qualified_non_additive {
     hidden: yes
     type: sum
-    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_AE_SALES_QUALIFIED" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_AE_SALES_QUALIFIED" ;;
   }
 
   measure: opportunities_closed_won_non_additive {
@@ -368,10 +368,10 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     sql: ${TABLE}.opportunities_closed ;;
   }
 
-  measure: opportunities_new_business_closed_non_additive {
+  measure: opportunities_new_logo_closed_non_additive {
     hidden: yes
     type: sum
-    sql: ${TABLE}.opportunities_new_business_closed ;;
+    sql: ${TABLE}.opportunities_new_logo_closed ;;
   }
 
   measure: opportunities_expansion_closed_non_additive {
@@ -400,46 +400,46 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     a new opportunity for an existing account that has not had a previous Closed Won opportunity for the same primary product   "
   }
 
-  measure: opportunities_new_business_marketing_closed_won_non_additive {
+  measure: opportunities_new_logo_marketing_closed_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_MARKETING_CLOSED_WON" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_MARKETING_CLOSED_WON" ;;
     description: "Number of Closed Won New Business opportunities qualified by our Marketing horseman lead sources "
   }
 
-  measure: opportunities_new_business_marketing_sales_qualified_non_additive {
+  measure: opportunities_new_logo_marketing_sales_qualified_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_MARKETING_SALES_QUALIFIED" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_MARKETING_SALES_QUALIFIED" ;;
     description: "Number of New Business opportunities sales qualified by our Marketing horseman lead sources "
   }
 
-  measure: opportunities_new_business_closed_won_non_additive {
+  measure: opportunities_new_logo_closed_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_CLOSED_WON" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_CLOSED_WON" ;;
     description: "Number of New Business opportunities that have been Closed Won. New Business is based on the opportunity type in Salesforce   "
   }
 
-  measure: opportunities_new_business_sales_qualified_non_additive {
+  measure: opportunities_new_logo_sales_qualified_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_SALES_QUALIFIED" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_SALES_QUALIFIED" ;;
     description: "Number of New Business opportunities that have been Sales Qualified by our sales team. New Business is based on the opportunity
     type in Salesforce   "
   }
 
-  measure: opportunities_new_business_partner_closed_won_non_additive {
+  measure: opportunities_new_logo_partner_closed_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_PARTNER_CLOSED_WON" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_PARTNER_CLOSED_WON" ;;
     description: "Number of Closed Won New Business opportunities qualified by our Partner horseman lead sources "
   }
 
-  measure: opportunities_new_business_partner_sales_qualified_non_additive {
+  measure: opportunities_new_logo_partner_sales_qualified_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_PARTNER_SALES_QUALIFIED" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_PARTNER_SALES_QUALIFIED" ;;
   }
 
   measure: opportunities_sales_qualified_non_additive {
@@ -450,17 +450,17 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     type in Salesforce   "
   }
 
-  measure: opportunities_new_business_sdr_closed_won_non_additive {
+  measure: opportunities_new_logo_sdr_closed_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_SDR_CLOSED_WON" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_SDR_CLOSED_WON" ;;
     description: "Number of Closed Won New Business opportunities qualified by our SDR horseman lead sources "
   }
 
-  measure: opportunities_new_business_sdr_sales_qualified_non_additive {
+  measure: opportunities_new_logo_sdr_sales_qualified_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_SDR_SALES_QUALIFIED" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_SDR_SALES_QUALIFIED" ;;
     description: "Number of New Business opportunities sales qualified by our SDR horseman lead sources "
   }
 
