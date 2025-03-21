@@ -711,15 +711,25 @@ def load_delta_table(
 
 
 def insert_delta_data(
-    db: str, table_name: str, unique_key: Any, warehouse: str = None, role: str = None, special_cols: list = None
+    db: str,
+    table_name: str,
+    unique_key: Any,
+    update_ts_col: str = None,
+    special_cols: list = None,
+    warehouse: str = None,
+    role: str = None,
+    strategy: str = "insert",
 ):
     """
     Inserts data from delta table to the main table.
     Assumes that;
-        - unique_key is unique and only records missing in main table will be inserted and is either a list or a string
+        - unique_key is unique in the main and delta tables. This can be a str (one column) or a list (several columns)
         - the delta table has the same name as the main table but has the prefix _delta
         - the two tables have the same structure, but main table has two extra columns _audit_created_date
             and _audit_created_by
+        - if update_ts_col in not provided, only records missing in main table will be inserted
+        - if update_ts_col is provided, in addition to adding missing columns, records with a newer update_ts_col
+            in the delta table will be updated in the main table
     """
     delta_column_names = get_table_column_names(
         database=db, schema_name="API", table_name=f"{table_name}_delta"
@@ -727,8 +737,12 @@ def insert_delta_data(
     delta_col_str = ", ".join(f'"{col}"' for col in delta_column_names)
     prefixed_delta_cols_str = ", ".join(f'delta."{col}"' for col in delta_column_names)
     unique_keys = unique_key.split(", ") if isinstance(unique_key, str) else unique_key
+    special_cols = [c.upper() for c in special_cols] if special_cols else []  # col names that are sql reserved words
+    delta_col_names_with_special = [
+        f'"{col}"' if col.upper() in special_cols else col for col in delta_column_names
+    ]
 
-    query_template = Template(
+    insert_template = Template(
         """
         insert into {{ db }}.API.{{table_name}} ({{ delta_col_str }}, _audit_created_date, _audit_created_by)
         select
@@ -747,15 +761,47 @@ def insert_delta_data(
             {% endfor %}
         """
     )
+
+    merge_template = Template(
+        """
+        merge into {{ db }}.API.{{ table_name }} as main
+        using {{ db }}.API.{{ table_name }}_delta as delta
+        on {% for key in unique_keys %}
+            delta.{{ key }} = main.{{ key }} {% if not loop.last %} and {% endif %}
+        {% endfor %}
+
+        when not matched then
+            insert ({{ delta_col_str }}, _audit_created_date, _audit_created_by)
+            values ({{ prefixed_delta_cols_str }}, current_timestamp(), 'AIRFLOW')
+
+        {% if update_ts_col %}
+        when matched and delta.{{ update_ts_col }} > main.{{ update_ts_col }} then
+            update set
+            {% for col in delta_column_names %}
+                main.{{ col }} = delta.{{ col }},
+            {% endfor %}
+            main._audit_created_date = current_timestamp(),
+            main._audit_created_by = 'AIRFLOW'
+        {% endif %}
+        """
+    )
     template_vars = {
         "db": db,
         "table_name": table_name,
         "delta_col_str": delta_col_str,
         "prefixed_delta_cols_str": prefixed_delta_cols_str,
         "unique_keys": unique_keys,
+        "delta_column_names": delta_col_names_with_special,
+        "update_ts_col": update_ts_col,
     }
 
-    query = query_template.render(template_vars)
+    if strategy == "insert":
+        query = insert_template.render(**template_vars)
+    elif strategy == "merge":
+        query = merge_template.render(**template_vars)
+    else:
+        raise ValueError("Invalid strategy. Available strategies: insert, merge")
+
     logging.info(f"Preparing merge, runing query: {query}")
     execute_query(
         query=query,
