@@ -236,7 +236,7 @@ view: peo_contracts {
   dimension: state_code {
     type: string
     group_label: "Employee details"
-    sql: ${TABLE}.state ;;
+    sql: ${TABLE}.contract_state ;;
     description: "The employee state code on PrismHR"
   }
 
@@ -306,7 +306,7 @@ view: peo_contracts {
   dimension: state {
     type: string
     group_label: "Employee details"
-    sql: ${TABLE}.state ;;
+    sql: ${TABLE}.contract_state ;;
     description: "State/province of an employee"
   }
 
