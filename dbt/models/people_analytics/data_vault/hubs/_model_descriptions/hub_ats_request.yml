@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: hub_ats_request
+    config:
+      group: people
+    description: |
+      HUB for the ATS Request number
+
+    columns:
+      - name: hub_ats_request_hk
+        description: |
+          {{ doc('hub_ats_request__hub_ats_request_hk') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: loaded_at
+        description: |
+          {{ doc('hub_ats_request__loaded_at') }}
+
+      - name: record_source
+        description: |
+          {{ doc('hub_ats_request__record_source') }}
+
+      - name: ats_request_number
+        description: |
+          {{ doc('dim_deel_employees_hris__ats_request_number') }}

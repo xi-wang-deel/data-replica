@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: hub_deel_people
+    config:
+      group: people
+    description: |
+      HUB for the Worker ID
+
+    columns:
+      - name: hub_worker_hk
+        description: |
+          {{ doc('hub_deel_people__hub_worker_hk') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: loaded_at
+        description: |
+          {{ doc('hub_deel_people__loaded_at') }}
+
+      - name: record_source
+        description: |
+          {{ doc('hub_deel_people__record_source') }}
+
+      - name: worker_id
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_id') }}
