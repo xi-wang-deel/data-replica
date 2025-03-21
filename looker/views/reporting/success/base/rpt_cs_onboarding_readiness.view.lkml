@@ -355,13 +355,20 @@ view: rpt_cs_onboarding_readiness {
     description: "Step completion Timestamp"
   }
 
+  dimension: is_fake_entity_id {
+    group_label: "Flags"
+    type: yesno
+    sql: ${TABLE}.is_fake_entity_id ;;
+    description: "Flag that determines whether or not the entity ID associated with the Success Plan is fake."
+  }
+
   dimension: is_specialized_gp {
     group_label: "Flags"
     type: yesno
     sql: ${TABLE}.is_specialized_gp ;;
     description: "Flag that determines whether or not the GP Success Plan is specialized:
     * Account Owner Segment is 'ENT'
-  or
+    or
     * Account Owner Segment in ('MM', 'SMB') and Sales Expected First Pay Cycle Quantity > 30"
   }
 
@@ -370,7 +377,7 @@ view: rpt_cs_onboarding_readiness {
     type: yesno
     sql: ${TABLE}.is_data_complete ;;
     description: "Flag that determines whether or not the record can be considered complete from a data availability standpoint - in order to be considered complete, the record must:
-    * Have an Entity ID, if the product is GP
+    * Have an Entity ID, if the product is GP, PEO or USP
     * Have a Sales Expected Go Live Date"
     html:
     {% if value == 'No' %}
