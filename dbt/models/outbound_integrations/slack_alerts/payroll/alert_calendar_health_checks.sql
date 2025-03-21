@@ -121,10 +121,22 @@ org_obm_slack_user_id as (
 
 final as (
     select
-        iff(co.is_obm_cycle_owner = false, csm.csm_manager_work_email, coalesce(eobm.obm_manager_work_email, oobm.obm_manager_work_email)) as manager_work_email, -- Org OBM for entities without Entity OBM
-        iff(co.is_obm_cycle_owner = false, csm.csm_manager_slack_user_id, coalesce(eobm.obm_manager_slack_user_id, oobm.obm_manager_slack_user_id))
+        -- Org OBM for entities without Entity OBM. In case OBM or CSM are missing, Charles will be the default value
+        coalesce(
+            iff(co.is_obm_cycle_owner = false, csm.csm_manager_work_email, coalesce(eobm.obm_manager_work_email, oobm.obm_manager_work_email)),
+            'charles.phillips@deel.com'
+        ) as manager_work_email,
+        -- Org OBM for entities without Entity OBM. In case OBM or CSM are missing, Charles will be the default value
+        coalesce(
+            iff(
+                co.is_obm_cycle_owner = false, csm.csm_manager_slack_user_id, coalesce(eobm.obm_manager_slack_user_id, oobm.obm_manager_slack_user_id)
+            ),
+            'U05LDLHSC05'
+        )
             as manager_slack_user_id,
-        iff(co.is_obm_cycle_owner = false, pc.csm_email, coalesce(eobm.obm_email, oobm.obm_email)) as action_owner_email, -- Org OBM for entities without Entity OBM
+        -- Org OBM for entities without Entity OBM. In case OBM or CSM are missing, Charles will be the default value
+        coalesce(iff(co.is_obm_cycle_owner = false, pc.csm_email, coalesce(eobm.obm_email, oobm.obm_email)), 'charles.phillips@deel.com')
+            as action_owner_email,
         pc.entity_id,
         pc.entity_country_code,
         pc.entity_name,
