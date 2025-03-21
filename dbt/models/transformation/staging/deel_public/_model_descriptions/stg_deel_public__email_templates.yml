@@ -66,9 +66,17 @@ models:
         description: |
           {{ doc("stg_deel_public__email_templates__is_mandatory") }}
 
+      - name: is_data_validation_enabled
+        description: |
+          {{ doc("stg_deel_public__email_templates__is_data_validation_enabled") }}
+
       - name: has_sensitive_information
         description: |
           {{ doc("stg_deel_public__email_templates__has_sensitive_information") }}
+
+      - name: has_high_priority
+        description: |
+          {{ doc("stg_deel_public__email_templates__has_high_priority") }}
 
       - name: created_at
         description: |

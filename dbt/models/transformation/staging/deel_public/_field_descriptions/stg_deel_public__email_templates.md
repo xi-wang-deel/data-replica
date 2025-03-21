@@ -54,3 +54,12 @@ Flags if the email template is mandatory. These are system notifications that us
 {% docs stg_deel_public__email_templates__has_sensitive_information %}
 Flags if the email tamplate has sensitive information e.g. PII, financial, legal or health information.
 {% enddocs %}
+
+{% docs stg_deel_public__email_templates__has_high_priority %}
+Flags if the email should be sent with priority.
+{% enddocs %}
+
+{% docs stg_deel_public__email_templates__is_data_validation_enabled %}
+Flags if the JSON schema validation is enabled.
+{% enddocs %}
+

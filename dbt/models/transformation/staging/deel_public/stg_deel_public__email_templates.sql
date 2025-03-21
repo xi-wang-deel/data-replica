@@ -21,14 +21,16 @@ with final as (
         audience,
         owner_team,
         lower(criticality) as criticality,
-        nullif(trim(event_name), 'Not Available') as event_name,
+        nullif(trim(event_name), 'Not Available') as event_name_cleaned,
         delete_reason,
 
         -- booleans
         is_disabled as is_template_disabled,
-        is_actionable,
+        event_name is not null as is_actionable,
         is_mandatory,
+        is_data_validation_enabled,
         has_sensitive_information,
+        coalesce(is_high_priority, false) as has_high_priority,
 
         -- timestamps
         createdat as created_at,
@@ -39,5 +41,5 @@ with final as (
 
 )
 
-select *
+select * rename (event_name_cleaned as event_name)
 from final
