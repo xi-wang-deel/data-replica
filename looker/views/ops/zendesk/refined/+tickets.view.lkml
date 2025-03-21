@@ -665,15 +665,6 @@ view: +tickets {
     Business Owner: Albert Luque."
   }
 
-  # dimension: is_l1_absorbed{
-  #   label: "Is Ticket L1 Absorbed?"
-  #   group_label: "Absorption"
-  #   type: yesno
-  #   sql: ${TABLE}.ticket_absorbed_by = 'L1';;
-  #   description: "True if ticket is 'inbound',RC is not 'other__random/spam__random/spam' , doesnt have any of these tags 'alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'escalated_to_fintech' and solved by groups categories ('L1 Support', 'L2 Support')
-  #   Business Owner: Hamdy Mohamed."
-  # }
-
   dimension: is_l1_absorbed {
     label: "Is Ticket L1 Absorbed?"
     group_label: "Absorption"
@@ -682,15 +673,6 @@ view: +tickets {
     description: "True if ticket started in L1 and then was not escalated. Tickets started in L1 are indicated by; not closed in under 1 sec, doesn't have a spam root cause, form name is not 'Support Internal requests' and requester is not in department 'COGS - Customer Support'.
     Business Owner: Albert Luque."
   }
-
-  # dimension: is_l2_absorbed{
-  #   label: "Is Ticket L2 Absorbed?"
-  #   group_label: "Absorption"
-  #   type: yesno
-  #   sql: ${TABLE}.ticket_absorbed_by = 'L2';;
-  #   description: "True if ticket is 'inbound',RC is not 'other__random/spam__random/spam' , has 'escalated_from_support' tag but doesnt have any of these tags 'alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed' and not solved by groups categories ('L1 Support', 'L2 Support')
-  #   Business Owner: Hamdy Mohamed."
-  # }
 
   dimension: is_l2_absorbed {
     label: "Is Ticket L2 Absorbed?"
@@ -864,6 +846,19 @@ view: +tickets {
         end;;
     hidden: yes
     description: "TRT start timestamp. Normally this is the ticket created timestamp, but for scheduled calls this is timestamp that the last (non cancelled) Calcom booking linked to the ticket started"
+  }
+
+  dimension_group: time_first_open_to_solved {
+    label: "First Open to Solved"
+    group_label: "SLAs - First Open to Solved"
+    type: duration
+    intervals: [
+      minute,
+      hour
+    ]
+    sql_start: ${first_open_at_raw};;
+    sql_end: ${solved_raw} ;;
+    description: "Time from when the ticket is first moved to open, until its solved."
   }
 
   ######## SLAs - Timer Dimensions ########
@@ -2695,6 +2690,30 @@ view: +tickets {
     value_format_name: decimal_2
     drill_fields: [response_detail3*]
     description: "99 percentile of avg minutes to complete 'next reply time' sla."
+  }
+
+  #### First Open to Solved ####
+
+  measure: median_calendar_minutes_first_open_to_solved {
+    label: "First Open to Solved Median Calendar Minutes"
+    group_label: "SLAs - First Open to Solved"
+    group_item_label: "Median Calendar Minutes"
+    type: number
+    value_format_name: duration_minutes
+    sql: median(${minutes_time_first_open_to_solved}) ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median Calendar Minutes from first open to solved."
+  }
+
+  measure: median_calendar_hours_first_open_to_solved {
+    label: "First Open to Solved Median Calendar Hours"
+    group_label: "SLAs - First Open to Solved"
+    group_item_label: "Median Calendar Hours"
+    type: number
+    value_format_name: duration_hours
+    sql: median(${hours_time_first_open_to_solved}) ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median Calendar Hours from first open to solved."
   }
 
   ## DEPRECATED
@@ -4700,27 +4719,6 @@ view: +tickets {
     description: "EX ticket is solved within SLA (5d)."
   }
 
-# dimension: ex_is_solved_inside_poa_sla {
-#   group_label: "HRX dimensions"
-#   type: yesno
-#   sql: ${ex_hours_to_solve} <= 3 and ${is_solved} = true;;
-#   description: "EX ticket is solved within POA SLA (3h)."
-# }
-
-# dimension: ex_is_solved_inside_gp_deposit_sla {
-#   group_label: "HRX dimensions"
-#   type: yesno
-#   sql: ${ex_hours_to_solve} <= 24 and ${is_solved} = true;;
-#   description: "EX ticket is solved within GP Deposit SLA (24h)."
-# }
-
-# dimension: ex_is_solved_inside_quotes_sla {
-#   group_label: "HRX dimensions"
-#   type: yesno
-#   sql: ${ex_hours_to_solve} <= 0.5 and ${is_solved} = true;;
-#   description: "EX ticket is solved within GP Deposit SLA (30min)."
-# }
-
   dimension: ex_is_first_solved_inside_sla {
     group_label: "First Solve"
     label: "Is First Solved below 48hs?"
@@ -5045,20 +5043,6 @@ view: +tickets {
     description: "Percentage TPT SLAs with Comment after breach within 24hs"
   }
 
-  # measure: count_absorbed{
-  #   label: "Count Absorbed"
-  #   group_label: "Absorption"
-  #   type: count_distinct
-  #   filters: {
-  #     field: is_absorbed
-  #     value: "Yes"
-  #   }
-  #   sql: ${id};;
-  #   drill_fields: [ticket_detail*]
-  #   description: "Count tickets that are considered L1 or L2 absorbed
-  #   Business Owner: Hamdy Mohamed."
-  # }
-
   measure: count_absorbed {
     label: "Count Absorbed"
     group_label: "Absorption"
@@ -5072,20 +5056,6 @@ view: +tickets {
     description: "Count tickets that are considered L1 or L2 absorbed
     Business Owner: Hamdy Mohamed."
   }
-
-  # measure: count_l1_absorbed{
-  #   label: "Count L1 Absorbed"
-  #   group_label: "Absorption"
-  #   type: count_distinct
-  #   filters: {
-  #     field: is_l1_absorbed
-  #     value: "Yes"
-  #   }
-  #   sql: ${id};;
-  #   drill_fields: [ticket_detail*]
-  #   description: "Count tickets that are considered L1 absorbed
-  #   Business Owner: Hamdy Mohamed."
-  # }
 
   measure: count_l1_absorbed {
     label: "Count L1 Absorbed"
@@ -5101,20 +5071,6 @@ view: +tickets {
     Business Owner: Hamdy Mohamed."
   }
 
-  # measure: count_l2_absorbed{
-  #   label: "Count L2 Absorbed"
-  #   group_label: "Absorption"
-  #   type: count_distinct
-  #   filters: {
-  #     field: is_l2_absorbed
-  #     value: "Yes"
-  #   }
-  #   sql: ${id};;
-  #   drill_fields: [ticket_detail*]
-  #   description: "Count tickets that are considered L2 absorbed
-  #   Business Owner: Hamdy Mohamed."
-  # }
-
   measure: count_l2_absorbed {
     label: "Count L2 Absorbed"
     group_label: "Absorption"
@@ -5129,17 +5085,6 @@ view: +tickets {
     Business Owner: Hamdy Mohamed."
   }
 
-  # measure: pct_l1_absorbed {
-  #   label: "% L1 Absorbed"
-  #   group_label: "Absorption"
-  #   type: number
-  #   sql: ${count_l1_absorbed} / nullif(${count_absorbed}, 0) ;;
-  #   value_format_name: percent_1
-  #   drill_fields: [ticket_detail*]
-  #   description: "Percentage of tickets L1 absorbed
-  #   Business Owner: Hamdy Mohamed."
-  # }
-
   measure: pct_l1_absorbed {
     label: "% L1 Absorbed"
     group_label: "Absorption"
@@ -5150,17 +5095,6 @@ view: +tickets {
     description: "Percentage of tickets L1 absorbed
     Business Owner: Hamdy Mohamed."
   }
-
-  # measure: pct_l2_absorbed {
-  #   label: "% L2 Absorbed"
-  #   group_label: "Absorption"
-  #   type: number
-  #   sql: ${count_l2_absorbed} / nullif(${count_absorbed}, 0) ;;
-  #   value_format_name: percent_1
-  #   drill_fields: [ticket_detail*]
-  #   description: "Percentage of tickets L2 absorbed
-  #   Business Owner: Hamdy Mohamed."
-  # }
 
   measure: pct_l2_absorbed {
     label: "% L2 Absorbed"
@@ -5420,41 +5354,6 @@ view: +tickets {
     description: "Average times a Ticket was reopened."
   }
 
-  # measure: count_cx_escalated_tickets {
-  #   label: "Count Cx Escalated to L2"
-  #   group_label: "Escalations"
-  #   type: count_distinct
-  #   filters: {
-  #     field: is_cx_escalated_l1_to_l2
-  #     value: "Yes"
-  #   }
-  #   sql: ${id};;
-  #   drill_fields: [ticket_detail*]
-  #   description: "Count Tickets Escalated by CX to any external team . Are considered tickets with any of these tags: ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult', 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx')"
-  # }
-
-  #measure: count_l1_escalated_to_l2_support{
-  #  group_label: "Escalations"
-  #  type: count_distinct
-  #  filters: {
-  #    field: has_tag_l1_escalated_to_l2_support
-  #    value: "Yes"
-  #  }
-  #  sql: ${id};;
-  #  drill_fields: [ticket_detail*]
-  #  description: "Count  tickets with any of these tags: ('escalated_to_l2_support')"
-  #}
-
-  # measure: count_cx_escalated_to_any_team {
-  #   label: "Count L1 Escalated to any Team (CX Country Specs Or L2 External Teams)"
-  #   group_label: "Escalations"
-  #   type: count_distinct
-  #   filters: [is_escalated_by_cx: "Yes"]
-  #   sql: ${id};;
-  #   drill_fields: [ticket_detail*]
-  #   description: "Count Tickets Escalated by CX to external teams or other CX Groups. Are considered tickets with any of these tags: ('escalated_to_l2_support', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult', 'escalate_to_emp_exp', 'sent_to_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', pop_request_dlocal')"
-  # }
-
   measure: count_escalated_from_support_tag {
     group_label: "[LEGACY] Escalation Counts"
     type: count_distinct
@@ -5466,18 +5365,6 @@ view: +tickets {
     drill_fields: [ticket_detail*]
     description: "Count tickets with 'escalated_from_support' tag"
   }
-
-  # measure: count_cx_l2_misescalated {
-  #   group_label: "Escalations"
-  #   type: count_distinct
-  #   filters: {
-  #     field: has_tags_l2_misescalated
-  #     value: "Yes"
-  #   }
-  #   sql: ${id};;
-  #   drill_fields: [ticket_detail*]
-  #   description: "Count tickets with tag 'l2_misescalated'"
-  # }
 
 
   ######## Escalations #################
@@ -5626,28 +5513,6 @@ view: +tickets {
     description: "Count  tickets with 'upset_client' tag "
   }
 
-  # measure: cx_first_resolution_rate {
-  #   group_label: "CX measures"
-  #   label: "% First Resolution Rate (not Escalated)"
-  #   type: number
-  #   value_format: "0.00\%"
-  #   sql: 100 - (1.00 * ${count_cx_escalated_tickets} /nullif(${count},0) * 100) ;;
-  #   drill_fields: [ticket_escalated_detail*]
-  #   description: "Percentage of tickets with CX escalated tag ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult', 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx')"
-  # }
-
-  # measure: cx_to_any_team_escalation_rate {
-  #   label: "% Tickets Escalated to any Team (CX Country Specs Or L2 External Teams)"
-  #   group_label: "Escalations"
-  #   type: number
-  #   value_format: "0.00\%"
-  #   sql: 1.00 * ${count_cx_escalated_to_any_team} /nullif(${count},0) * 100 ;;
-  #   drill_fields: [ticket_escalated_detail*]
-  #   description: "Percentage of tickets with tags ('escalated_to_l2_support','escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult',  'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx')"
-  # }
-
-
-
   measure: avg_minutes_to_first_status_update {
     label: "First Status Update Avg Minutes"
     group_label: "Processing Times"
@@ -5667,68 +5532,6 @@ view: +tickets {
     drill_fields: [response_detail*]
     description: "Median minutes from ticket being assigned for CX to first  status change."
   }
-
-  # measure: count_incorrectly_escalated {
-  #   group_label: "Escalations"
-  #   type: count_distinct
-  #   sql: case when ${was_incorrectly_escalated} = 'Yes' then ${id} end ;;
-  #   filters: [was_incorrectly_escalated: "Yes"]
-  #   drill_fields: [ticket_escalated_detail*]
-  #   description: "Counts when ZD ticket has the following tags: ('deescalate_to_support', 'l1_incorrect_level_raise', 'l2_unknown_decrease_to_l1_comment_added') or if the JIRA Issue linked to the Zendesk ticket has the following field: corresponding_type_of_this_request = 'Incorrectly Requested'."
-  # }
-
-  # measure: incorrectly_escalated_percentage {
-  #   group_label: "Escalations"
-  #   type: number
-  #   value_format: "0.00%"
-  #   sql: ${count_incorrectly_escalated}* 1.0 /NULLIF(${count_cx_escalated_tickets},0) ;;
-  #   drill_fields: [ticket_escalated_detail*]
-  #   description: "Percentage of ZD tickets that have the following tags: ('deescalate_to_support', 'l1_incorrect_level_raise', 'l2_unknown_decrease_to_l1_comment_added') or if the JIRA Issue linked to the Zendesk ticket has the following field: corresponding_type_of_this_request = 'Incorrectly Requested'."
-  # }
-
-  # measure: count_incorrect_level_raise_reason {
-  #   group_label: "Escalations"
-  #   type: count_distinct
-  #   sql: case when ${has_incorrect_level_raise_reason} = 'Yes' then ${id} end ;;
-  #   filters: [has_incorrect_level_raise_reason: "Yes"]
-  #   drill_fields: [ticket_escalated_detail*]
-  #   description: "Counts when Ticket has any of the following Internal Help tags: 'Escalation  - Spekit - missing/unclear info', 'Escalation - L2 process not documented', 'Escalation - CKB - unclear/missing info', 'Assistance - Spekit - missing/unnecessary info', 'Assistance - CKB - unclear/missing info', 'Assistance - no defined process '."
-  # }
-
-  # measure: incorrect_level_raise_reason_percentage {
-  #   group_label: "Escalations"
-  #   type: number
-  #   value_format: "0.00%"
-  #   sql: ${count_incorrect_level_raise_reason}* 1.0 /NULLIF(${count_cx_escalated_to_payroll} + ${count_cx_escalated_to_payroll},0) ;;
-  #   drill_fields: [ticket_escalated_detail*]
-  #   description: "Percentage of Tickets that have tag tag_l1_incorrect_level_raise_at / L1 tickets Escalated to Payroll or HRX"
-  # }
-
-  # measure: count_jira_escalated {
-  #   group_label: "Escalations"
-  #   type: count_distinct
-  #   sql: case when ${is_jira_escalated} = 'Yes' then ${id} end ;;
-  #   filters: [is_jira_escalated: "Yes"]
-  #   drill_fields: [ticket_escalated_detail*]
-  # }
-
-  # measure: count_jira_escalated_to_engineering_l3 {
-  #   label: " Count JIRA Escalated to Eng (L3)"
-  #   group_label: "Escalations"
-  #   type: count_distinct
-  #   sql: case when ${is_escalated_to_jira_eng_l3} = 'Yes' then ${id} end ;;
-  #   filters: [is_escalated_to_jira_eng_l3: "Yes"]
-  #   drill_fields: [ticket_escalated_detail*]
-  # }
-
-  # measure: pct_jira_escalated_to_engineering_l3 {
-  #   label: " % JIRA Escalated to Eng (L3)"
-  #   group_label: "Escalations"
-  #   type: number
-  #   value_format: "0.0%"
-  #   sql: ${count_jira_escalated_to_engineering_l3}* 1.0 /NULLIF(${count},0) ;;
-  #   drill_fields: [ticket_escalated_detail*]
-  # }
 
   measure: count_cx_slack_escalated {
     label: "[LEGACY] Count CX Escalated to Slack Consult"
@@ -5752,28 +5555,6 @@ view: +tickets {
     Business Owner: Eyal Zur."
   }
 
-  # measure: count_tickets_with_pod_reassigments_l1 {
-  #   type: count_distinct
-  #   label: "Count Tickets with POD reassignments (L1)"
-  #   group_label: "CX measures"
-  #   sql: case when ${has_cx_transfer_to_another_pod_tag} = 'Yes' then ${id} end ;;
-  #   filters: [has_cx_transfer_to_another_pod_tag: "Yes"]
-  #   drill_fields: [ticket_detail*]
-  #   description: "Count tickets that has any tag starting like this:('cx_transfer_to_')
-  #   Business Owner: Eyal Zur."
-  # }
-
-  # measure: pct_tickets_with_pod_reassigments_l1 {
-  #   group_label: "CX measures"
-  #   label: "% Tickets with POD reassignments (L1) "
-  #   type: number
-  #   value_format_name: percent_0
-  #   sql: 1.00 * ${count_tickets_with_pod_reassigments_l1}/nullif(${count},0) ;;
-  #   drill_fields: [ticket_detail*]
-  #   description: "Percentage of tickets that has any tag starting like this:('cx_transfer_to_')
-  #   Business Owner: Eyal Zur."
-  # }
-
 
   ###################
   #                 #
@@ -5794,19 +5575,6 @@ view: +tickets {
     description: "Count chats enduser never replied back (and first response time was higher than 5m)"
   }
 
-  # measure: count_chats_with_tag_non_responsive {
-  #   group_label: "CX measures"
-  #   label: "Count chats tagged as Non-Responsive"
-  #   type: count_distinct
-  #   filters: {
-  #     field: has_tags_user_non_responsive
-  #     value: "Yes"
-  #   }
-  #   sql: ${id};;
-  #   drill_fields: [ticket_detail*]
-  #   description: "Count chats tagged as 'other__user_is_non-responsive_from_the_initial_message'"
-  # }
-
   measure: pct_abandoned_chats {
     group_label: "CX measures"
     label: "% abandoned chats "
@@ -5816,16 +5584,6 @@ view: +tickets {
     drill_fields: [ticket_detail*]
     description: "Percentage of chats enduser never replied back (and first response time was higher than 5m)"
   }
-
-  # measure: pct_nonresponsive {
-  #   group_label: "CX measures"
-  #   label: "% Non-Responsive "
-  #   type: number
-  #   value_format: "0.00\%"
-  #   sql: 1.00 * ${count_chats_with_tag_non_responsive}/nullif(${count},0) ;;
-  #   drill_fields: [ticket_detail*]
-  #   description: "Percentage of chats tagged as 'other__user_is_non-responsive_from_the_initial_message'"
-  # }
 
   measure: count_absorption_opportunity {
     group_label: "Absorption"

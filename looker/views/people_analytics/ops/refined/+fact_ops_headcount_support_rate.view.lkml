@@ -91,41 +91,41 @@ view: +fact_ops_headcount_support_rate {
   measure: total_support_cases {
     label: "0 - Support Cases Total"
     group_label: "2 - Support"
-    type: sum
+    type: average
     sql: ${support_cases} ;;
-    description: "Total number of support cases solved by this department."
+    description: "Total number of support cases solved by this department in this month. This is not reliable for any granularity higher than department x month."
   }
 
   measure: total_email_support_cases {
     label: "1 - Support Cases Email Total"
     group_label: "2 - Support"
-    type: sum
+    type: average
     sql: ${email_support_cases} ;;
-    description: "Total number of support cases started in email."
+    description: "Total number of support cases started in email in this month. This is not reliable for any granularity higher than department x month."
   }
 
   measure: total_chat_support_cases {
     label: "1 - Support Cases Chat Total"
     group_label: "2 - Support"
-    type: sum
+    type: average
     sql: ${native_messaging_support_cases} ;;
-    description: "Total number of support cases started in chat."
+    description: "Total number of support cases started in chat in this month. This is not reliable for any granularity higher than department x month."
   }
 
   measure: total_voice_support_cases {
     label: "1 - Support Cases Voice Total"
     group_label: "2 - Support"
-    type: sum
+    type: average
     sql: ${voice_support_cases} ;;
-    description: "Total number of support cases started in voice."
+    description: "Total number of support cases started in voice in this month. This is not reliable for any granularity higher than department x month."
   }
 
   measure: total_slack_support_cases {
     label: "1 - Support Cases Slack Total"
     group_label: "2 - Support"
-    type: sum
+    type: average
     sql: ${slack_support_cases} ;;
-    description: "Total number of support cases started in Slack."
+    description: "Total number of support cases started in Slack in this month. This is not reliable for any granularity higher than department x month."
   }
 
 measure: cost_per_ticket {

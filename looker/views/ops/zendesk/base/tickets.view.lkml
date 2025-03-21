@@ -298,72 +298,12 @@ view: tickets{
       description: "This field represents the unique identifier (ID) linking to the associated conversation in Zowie provider for Zendesk tickets. It is used to track and reference specific conversations that have been taken place within the support process, ensuring that any related Zowie interactions are correctly linked to the corresponding support ticket in Zendesk."
     }
 
-    # dimension: escalated_side_ticket_id {
-    #   group_label: "Escalated Side Ticket"
-    #   type: string
-    #   sql: ${TABLE}.escalated_side_ticket_id ;;
-    #   html: <img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }} ;;
-    #   link: {
-    #     label: "Zendesk Ticket"
-    #     url: "https://letsdeel.zendesk.com/agent/tickets/{{ value }}"
-    #     icon_url: "https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico"
-    #   }
-    #   description: "Indicates the Ticket ID for the side ticket escalation"
-    # }
-
-    # dimension: escalated_side_ticket_status {
-    #   group_label: "Escalated Side Ticket"
-    #   type: string
-    #   sql: ${TABLE}.escalated_side_ticket_status ;;
-    #   description: "Indicates the status for the side ticket escalation"
-    # }
-
-    # dimension: escalated_side_ticket_priority {
-    #   group_label: "Escalated Side Ticket"
-    #   type: string
-    #   sql: ${TABLE}.escalated_side_ticket_priority ;;
-    #   description: "Indicates the piority for the side ticket escalation"
-    # }
-
     dimension: escalated_ticket_assignee {
       group_label: "[Legacy] Escalations from this ticket"
       type: string
       sql: ${TABLE}.escalated_ticket_assignee ;;
       description: "Indicates the assignee for the side ticket escalation"
     }
-
-
-### this dimension is to know the group the escalated ticket was assigned to and calculate measures
-    # dimension: escalated_ticket_handoffed_to {
-    #   group_label: "Escalated Side Ticket"
-    #   type: string
-    #   sql: ${TABLE}.escalated_ticket_handoffed_to ;;
-    #   description: "Indicates the destination for the ticket escalation"
-    # }
-
-    # dimension_group: escalated_at {
-    #   type: time
-    #   datatype: timestamp
-    #   timeframes: [
-    #     raw,
-    #     date,
-    #     week,
-    #     month,
-    #     quarter,
-    #     year
-    #   ]
-    #   sql: ${TABLE}.max_escalated_at ;;
-    #   description: "Indicates the escalation timestamp for the ticket escalated"
-    # }
-
-
-    # dimension: is_jira_escalated {
-    #   label: "Is JIRA Escalated?"
-    #   group_label: "Escalations"
-    #   type: yesno
-    #   sql: ${TABLE}.jira_escalated_at is not null ;;
-    #   description: "Is true if a ticket has been escalated to JIRA in ZD. Ticket has any of these tags: 'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress'"
-    # }
 
     dimension: is_variance_used {
       label: "Is Tagged variance_used"
