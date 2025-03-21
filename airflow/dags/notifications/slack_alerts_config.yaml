@@ -657,7 +657,7 @@
 - name: contracts_missing_payroll_group
   owner: payroll
   type: send_query_results_loop
-  schedule_interval: '@monthly'
+  schedule_interval: '0 13 1 * *'
   channel: C08E0LP42PJ
   message: '*:loudspeaker: Contracts Missing Payroll Group:*'
   model: alert_contracts_missing_payroll_group
