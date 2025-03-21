@@ -92,11 +92,11 @@ models:
 
       - name: opportunities_sales_qualified
         description: |
-          {{ doc("int_opportunity_sales_qualified_region_monthly__opportunities_new_business_sales_qualified") }}   
+          {{ doc("int_opportunity_sales_qualified_region_monthly__opportunities_new_logo_sales_qualified") }}   
 
-      - name: opportunities_new_business_sales_qualified
+      - name: opportunities_new_logo_sales_qualified
         description: |
-          {{ doc("int_opportunity_sales_qualified_region_monthly__opportunities_new_business_sales_qualified") }}   
+          {{ doc("int_opportunity_sales_qualified_region_monthly__opportunities_new_logo_sales_qualified") }}   
 
       - name: opportunities_upsell_sales_qualified
         description: |
@@ -126,9 +126,9 @@ models:
         description: |
           {{ doc("int_opportunity_sales_qualified_region_monthly__mrr_sales_qualified") }}   
 
-      - name: mrr_new_business_sales_qualified
+      - name: mrr_new_logo_sales_qualified
         description: |
-          {{ doc("int_opportunity_sales_qualified_region_monthly__mrr_new_business_sales_qualified") }}   
+          {{ doc("int_opportunity_sales_qualified_region_monthly__mrr_new_logo_sales_qualified") }}   
 
       - name: mrr_upsell_sales_qualified
         description: |
@@ -141,11 +141,11 @@ models:
 
       - name: opportunities_closed_won
         description: |
-          {{ doc("int_opportunity_closed_region_monthly__opportunities_new_business_closed_won") }}   
+          {{ doc("int_opportunity_closed_region_monthly__opportunities_new_logo_closed_won") }}   
 
-      - name: opportunities_new_business_closed_won
+      - name: opportunities_new_logo_closed_won
         description: |
-          {{ doc("int_opportunity_closed_region_monthly__opportunities_new_business_closed_won") }}   
+          {{ doc("int_opportunity_closed_region_monthly__opportunities_new_logo_closed_won") }}   
 
       - name: opportunities_upsell_closed_won
         description: |
@@ -175,9 +175,9 @@ models:
         description: |
           {{ doc("int_opportunity_closed_region_monthly__mrr_closed_won") }}   
 
-      - name: mrr_new_business_closed_won
+      - name: mrr_new_logo_closed_won
         description: |
-          {{ doc("int_opportunity_closed_region_monthly__mrr_new_business_closed_won") }}   
+          {{ doc("int_opportunity_closed_region_monthly__mrr_new_logo_closed_won") }}   
 
       - name: mrr_upsell_closed_won
         description: |
@@ -187,7 +187,7 @@ models:
         description: |
           {{ doc("int_opportunity_closed_region_monthly__mrr_cross_sell_closed_won") }}   
 
-      - name: opportunities_new_business_sales_qualified_target
+      - name: opportunities_new_logo_sales_qualified_target
         description: |
           {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__sqo_target") }}
 

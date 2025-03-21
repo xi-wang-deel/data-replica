@@ -40,11 +40,11 @@ models:
 
       - name: opportunities_closed_won
         description: |
-          {{ doc("int_opportunity_closed_region_monthly__opportunities_new_business_closed_won") }}   
+          {{ doc("int_opportunity_closed_region_monthly__opportunities_new_logo_closed_won") }}   
 
-      - name: opportunities_new_business_closed_won
+      - name: opportunities_new_logo_closed_won
         description: |
-          {{ doc("int_opportunity_closed_region_monthly__opportunities_new_business_closed_won") }}   
+          {{ doc("int_opportunity_closed_region_monthly__opportunities_new_logo_closed_won") }}   
 
       - name: opportunities_upsell_closed_won
         description: |
@@ -74,9 +74,9 @@ models:
         description: |
           {{ doc("int_opportunity_closed_region_monthly__mrr_closed_won") }}   
 
-      - name: mrr_new_business_closed_won
+      - name: mrr_new_logo_closed_won
         description: |
-          {{ doc("int_opportunity_closed_region_monthly__mrr_new_business_closed_won") }}   
+          {{ doc("int_opportunity_closed_region_monthly__mrr_new_logo_closed_won") }}   
 
       - name: mrr_upsell_closed_won
         description: |

@@ -6,20 +6,12 @@
     tags = ['daily']
 ) }}
 
-{% set opportunity_types = [('New Business', 'new_business'), ('Upsell', 'upsell'),
-    ('Cross-Sell', 'cross_sell')] %}
-
-{% set horsemen = ['Marketing', 'AE', 'SDR', 'Partner'] %}
-
 with users_daily as ( -- Pick out snapshots to use for each month:
-    select
-        *,
-        -- if yesterday's date is before or on the 15th we use yesterday's snapshot
-        (dayofmonth(current_date - 1) <= 15 and partition_date = max_partition_date)
-        -- otherwise the 15th of the month
-        or (partition_date < current_date and partition_date = date_trunc('month', partition_date) + 14) as is_reporting_snapshot
+    select *
     from {{ ref('int_salesforce_users_daily') }}
-    where is_active and (sales_role != 'AE' or products = 'EOR/IC')
+    where
+        is_active and (sales_role != 'AE' or products = 'Deel Core')
+        and partition_date = date_trunc('month', partition_date)
 ),
 
 ramp_schedule as (
@@ -27,7 +19,7 @@ ramp_schedule as (
 ),
 
 salesforce_activities as (
-    select * from {{ ref('salesforce_activities') }}
+    select * from {{ ref('int_salesforce_activities') }}
 ),
 
 users_daily_enhanced as ( -- Add manual role mapping and ramp timing to each user x headcount month
@@ -38,12 +30,8 @@ users_daily_enhanced as ( -- Add manual role mapping and ramp timing to each use
         coalesce(sub_region, 'no_sub_region_attributed') as sub_region,
         segment,
         sales_role,
-        -- the 15 days added ensure that if a rep starts after the 15th their ramp will start on month later
-        date_trunc(month, user_created_at + interval '15 days') as ramp_start_month,
-        datediff(months, ramp_start_month, reporting_month) as months_since_ramp_start
+        datediff(months, user_created_at, reporting_month) as months_since_ramp_start
     from users_daily
-    -- If current date is the 15th of the month or before, use yesterday's snapshot. If not use the 15th, to get the head count mid-month
-    where is_reporting_snapshot
 ),
 
 user_activities as ( -- Identify in which months each user has had at least one activity

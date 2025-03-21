@@ -6,8 +6,7 @@
     tags = ['daily']
 ) }}
 
-{% set opportunity_types = [('New Business', 'new_business'), ('Expansion', 'expansion'),
-    ('Cross-Sell', 'cross_sell')] %}
+{% set opportunity_types = ['new_logo', 'expansion', 'cross_sell'] %}
 
 {% set horsemen = ['Marketing', 'AE', 'SDR', 'Partner'] %}
 
@@ -34,7 +33,7 @@ accounts_enhanced as ( -- Pick out country + segment for accounts so dim country
         a.organization_id,
         coalesce(su.region, 'no_region_attributed') as region,
         coalesce(su.sub_region, 'no_sub_region_attributed') as sub_region,
-        coalesce(a.account_company_size_segment, 'no_segment_attributed') as segment
+        coalesce(su.segment, 'no_segment_attributed') as segment
     from accounts as a
         left join salesforce_users as su
             on a.account_owner_id = su.user_id
@@ -54,10 +53,10 @@ final as ( -- Extract opportunity metrics by Sales Qualified date
             count(
                 distinct
                 case
-                    when o.lifecycle_opportunity_type = '{{ opportunity_type.0 }}'
+                    when o.opportunity_type_gtm = '{{ opportunity_type }}'
                         then li.opportunity_id
                 end
-            ) as opportunities_{{ opportunity_type.1 }}_sales_qualified,
+            ) as opportunities_{{ opportunity_type }}_sales_qualified,
         {% endfor %}
 
         -- Sales Qualified by Horseman
@@ -78,11 +77,11 @@ final as ( -- Extract opportunity metrics by Sales Qualified date
                     distinct
                     case
                         when
-                            o.lifecycle_opportunity_type = '{{ opportunity_type.0 }}'
+                            o.opportunity_type_gtm = '{{ opportunity_type }}'
                             and o.qualifying_horseman = '{{ horseman }}'
                             then li.opportunity_id
                     end
-                ) as opportunities_{{ opportunity_type.1 }}_{{ horseman|lower }}_sales_qualified
+                ) as opportunities_{{ opportunity_type }}_{{ horseman|lower }}_sales_qualified
                 {% if not loop.last %}
                     ,
                 {% endif %}

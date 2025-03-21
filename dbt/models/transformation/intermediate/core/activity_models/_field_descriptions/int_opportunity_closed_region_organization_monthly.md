@@ -1,3 +1,5 @@
+# int_opportunity_closed_region_organization_monthly
+
 {% docs int_opportunity_closed_region_monthly__reporting_month %}
 Month when the opportunity was closed won
 {% enddocs %}
@@ -6,7 +8,7 @@ Month when the opportunity was closed won
 Number of opportunities that have been Closed Won by our sales team
 {% enddocs %}
 
-{% docs int_opportunity_closed_region_monthly__opportunities_new_business_closed_won %}
+{% docs int_opportunity_closed_region_monthly__opportunities_new_logo_closed_won %}
 Number of New Business opportunities that have been Closed Won. New Business is based on the opportunity type in Salesforce
 {% enddocs %}
 
@@ -40,7 +42,7 @@ Number of Closed Won New Business opportunities qualified by our Partner horsema
 ARR for opportunities that have been Closed Won
 {% enddocs %}
 
-{% docs int_opportunity_closed_region_monthly__mrr_new_business_closed_won %}
+{% docs int_opportunity_closed_region_monthly__mrr_new_logo_closed_won %}
 ARR for New Business opportunities that have been Closed Won by our sales team. New Business is based on the opportunity 
 type in Salesforce
 {% enddocs %}

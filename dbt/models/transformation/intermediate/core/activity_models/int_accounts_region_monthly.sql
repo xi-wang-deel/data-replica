@@ -31,7 +31,7 @@ accounts_enhanced as ( -- Pick out country + segment for accounts so dim country
         a.organization_id,
         coalesce(su.region, 'no_region_attributed') as region,
         coalesce(su.sub_region, 'no_sub_region_attributed') as sub_region,
-        coalesce(a.account_company_size_segment, 'no_segment_attributed') as segment
+        coalesce(su.segment, 'no_segment_attributed') as segment
     from accounts as a
         left join salesforce_users as su
             on a.account_owner_id = su.user_id

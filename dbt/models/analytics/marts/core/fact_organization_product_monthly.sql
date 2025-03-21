@@ -34,7 +34,7 @@
 {% endif %} -- noqa
 
 
-{% set opportunity_types = ['new_business', 'expansion', 'cross_sell'] %}
+{% set opportunity_types = ['new_logo', 'expansion', 'cross_sell'] %}
 
 -- Importing CTEs --
 with active_org_date_spine as ( -- import date values (month only) for date spine

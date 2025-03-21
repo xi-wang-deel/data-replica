@@ -1,3 +1,5 @@
+# int_opportunity_sales_qualified_region_monthly
+
 {% docs int_opportunity_sales_qualified_region_monthly__reporting_month %}
 Month when the opportunity was sales qualified
 {% enddocs %}
@@ -6,7 +8,7 @@ Month when the opportunity was sales qualified
 Number of opportunities that have been Sales Qualified by our sales team
 {% enddocs %}
 
-{% docs int_opportunity_sales_qualified_region_monthly__opportunities_new_business_sales_qualified %}
+{% docs int_opportunity_sales_qualified_region_monthly__opportunities_new_logo_sales_qualified %}
 Number of New Business opportunities that have been Sales Qualified by our sales team. New Business is based on the opportunity 
 type in Salesforce
 {% enddocs %}
@@ -41,7 +43,7 @@ Number of New Business opportunities sales qualified by our Partner horseman lea
 ARR for opportunities that have been Sales Qualified by our sales team
 {% enddocs %}
 
-{% docs int_opportunity_sales_qualified_region_monthly__mrr_new_business_sales_qualified %}
+{% docs int_opportunity_sales_qualified_region_monthly__mrr_new_logo_sales_qualified %}
 ARR for New Business opportunities that have been Sales Qualified by our sales team. New Business is based on the opportunity 
 type in Salesforce
 {% enddocs %}
