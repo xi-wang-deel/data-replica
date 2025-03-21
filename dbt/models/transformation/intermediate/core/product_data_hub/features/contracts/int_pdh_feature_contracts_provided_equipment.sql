@@ -37,7 +37,7 @@ joined as ( -- initial aggregation for EOR Benefits Feature metrics
         spine.total_contracts_active,
         count(distinct pe.contract_id) as count_contracts_w_provided_equipment
     from spine
-        left join {{ ref('int_contract_features_daily') }} as cfd
+        left join {{ ref('int_contract_activity_daily') }} as cfd
             on cfd.organization_id = spine.organization_id and cfd.date = spine.reporting_date
         left join provided_equipment as pe
             on

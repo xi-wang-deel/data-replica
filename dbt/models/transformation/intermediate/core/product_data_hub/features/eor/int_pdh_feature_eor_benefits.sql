@@ -45,7 +45,7 @@ aggregated_on_orga as ( -- initial aggregation for EOR Benefits Feature metrics
         cfd.date as reporting_date,
         cfd.organization_id,
         count(distinct icfd.contract_id) as count_eor_contracts_w_benefits
-    from {{ ref('int_contract_features_daily') }} as cfd
+    from {{ ref('int_contract_activity_daily') }} as cfd
         left join contracts_benefits as icfd
             on
                 cfd.contract_id = icfd.contract_id
