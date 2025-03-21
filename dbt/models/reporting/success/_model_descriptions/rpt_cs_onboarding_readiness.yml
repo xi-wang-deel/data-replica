@@ -140,6 +140,10 @@ models:
         description: |
           {{ doc("int_entity_onboarding_pivoted__gp_upload_documents_step_at") }}
 
+      - name: is_fake_entity_id
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__is_fake_entity_id") }}
+
       - name: is_specialized_gp
         description: |
           {{ doc("rpt_cs_onboarding_readiness__is_specialized_gp") }}

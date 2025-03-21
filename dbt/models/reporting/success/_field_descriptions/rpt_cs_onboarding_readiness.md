@@ -84,6 +84,10 @@ Deadline date for the client to be ready to be onboarded, based on the Current E
 * USP: 15 days prior to the Current Expected Go Live Date.
 {% enddocs %}
 
+{% docs rpt_cs_onboarding_readiness__is_fake_entity_id %}
+Flag that determines whether or not the entity ID associated with the Success Plan is fake.
+{% enddocs %}
+
 {% docs rpt_cs_onboarding_readiness__is_specialized_gp %}
 Flag that determines whether or not the GP Success Plan is specialized:
 * Account Owner Segment is 'ENT' 
@@ -93,7 +97,7 @@ or
 
 {% docs rpt_cs_onboarding_readiness__is_data_complete %}
 Flag that determines whether or not the record can be considered complete from a data availability standpoint - in order to be considered complete, the record must:
-* Have an Entity ID, if the product is GP
+* Have an Entity ID that is not fake, if the product is GP, PEO or USP
 * Have a Sales Expected Go Live Date
 {% enddocs %}
 

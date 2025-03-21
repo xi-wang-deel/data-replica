@@ -31,6 +31,7 @@ cso_enriched as (
         lower(bo.account_owner_segment) as ao_segment,
         cso.success_plan_id,
         cso.entity_id,
+        coalesce(cso.entity_id is not null and dsaoe.legal_entity_id is null, false) as is_fake_entity_id,
         lower(cso.product) as success_plan_product,
         lower(cso.success_plan_type) as success_plan_type,
         coalesce(
@@ -291,6 +292,7 @@ csoe_transformed as (
         min(csoe.ao_segment) as ao_segment,
         csoe.success_plan_id,
         min(csoe.entity_id) as entity_id,
+        min(csoe.is_fake_entity_id) as is_fake_entity_id,
         'core' as success_plan_product,
         min(csoe.success_plan_type) as success_plan_type,
         min(csoe.is_specialized_gp) as is_specialized_gp,
@@ -357,6 +359,7 @@ csoet_enhanced as (
         ao_segment,
         success_plan_id,
         entity_id,
+        is_fake_entity_id,
         success_plan_product,
         success_plan_type,
         is_specialized_gp,
@@ -440,38 +443,62 @@ csoet_enhanced as (
         success_plan_due_date,
         actual_go_live_date_corrected,
         gp_upload_documents_step_date,
-        coalesce(
-            (
-                success_plan_product != 'gp'
-                or entity_id is not null
-            )
-            and sales_expected_go_live_date is not null,
-            false
+        iff (
+            sales_expected_go_live_date is null
+            or (
+                success_plan_product in ('gp','peo','usp')
+                and (
+                    entity_id is null
+                    or entity_id is not null and is_fake_entity_id
+                )
+            ),
+            false,
+            true
         ) as is_data_complete,
         case
             when is_data_complete then 'data is complete'
             when not is_data_complete then
                 case
                     when
-                        (
-                            success_plan_product = 'gp'
-                            and entity_id is not null
+                        sales_expected_go_live_date is null
+                        and (
+                            success_plan_product in ('gp','peo','usp')
+                            and entity_id is null
                         )
-                        and sales_expected_go_live_date is null
-                        then 'missing gp entity | missing sales expected go live date'
+                        then 'missing sales expected go live date | missing entity'
                     when
-                        (
-                            success_plan_product = 'gp'
+                        sales_expected_go_live_date is null
+                        and (
+                            success_plan_product in ('gp','peo','usp')
                             and entity_id is not null
+                            and is_fake_entity_id
                         )
-                        and sales_expected_go_live_date is not null
-                        then 'missing gp entity'
+                        then 'missing sales expected go live date | fake entity'
                     when
-                        (
-                            success_plan_product != 'gp'
-                            or entity_id is not null
+                        sales_expected_go_live_date is not null
+                        and (
+                            success_plan_product in ('gp','peo','usp')
+                            and entity_id is null
                         )
-                        and sales_expected_go_live_date is null
+                        then 'missing entity'
+                    when
+                        sales_expected_go_live_date is not null
+                        and (
+                            success_plan_product in ('gp','peo','usp')
+                            and entity_id is not null
+                            and is_fake_entity_id
+                        )
+                        then 'fake entity'
+                    when
+                        sales_expected_go_live_date is null
+                        and (
+                            success_plan_product not in ('gp','peo','usp')
+                            or (
+                                success_plan_product in ('gp','peo','usp')
+                                and entity_id is not null
+                                and not is_fake_entity_id
+                            )
+                        )
                         then 'missing sales expected go live date'
                 end
         end as missing_data_details,
@@ -585,6 +612,7 @@ final as (
         gp_upload_documents_step_date,
 
         -- Booleans --
+        is_fake_entity_id,
         is_specialized_gp,
         is_data_complete,
         is_onboarding_delayed,
