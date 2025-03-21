@@ -157,9 +157,63 @@ view: +rpt_cs_onboarding_readiness {
     hidden: yes
   }
 
+  measure: count_gp_contracts_created_within_first_cycle {
+    label: "Count GP Contracts Created Within First Cycle"
+    description: "Count of GP contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
+    sql: ${count_gp_contracts_created_within_first_cycle_} ;;
+    type: sum
+    value_format_name: decimal_0
+    hidden: yes
+  }
+
+  measure: count_gp_contracts_created {
+    label: "Count GP Contracts Created"
+    description: "Count of GP contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
+    sql: ${count_gp_contracts_created_} ;;
+    type: sum
+    value_format_name: decimal_0
+    hidden: yes
+  }
+
+  measure: count_peo_contracts_created_within_first_cycle {
+    label: "Count PEO Contracts Created Within First Cycle"
+    description: "Count of PEO contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
+    sql: ${count_peo_contracts_created_within_first_cycle_} ;;
+    type: sum
+    value_format_name: decimal_0
+    hidden: yes
+  }
+
+  measure: count_peo_contracts_created {
+    label: "Count PEO Contracts Created"
+    description: "Count of PEO contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
+    sql: ${count_peo_contracts_created_} ;;
+    type: sum
+    value_format_name: decimal_0
+    hidden: yes
+  }
+
+  measure: count_usp_contracts_created_within_first_cycle {
+    label: "Count USP Contracts Created Within First Cycle"
+    description: "Count of USP contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
+    sql: ${count_usp_contracts_created_within_first_cycle_} ;;
+    type: sum
+    value_format_name: decimal_0
+    hidden: yes
+  }
+
+  measure: count_usp_contracts_created {
+    label: "Count USP Contracts Created"
+    description: "Count of USP contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
+    sql: ${count_usp_contracts_created_} ;;
+    type: sum
+    value_format_name: decimal_0
+    hidden: yes
+  }
+
   measure: count_total_contracts_created_within_first_cycle {
     label: "Count Total Contracts Created Within First Cycle"
-    description: "Count of non-shielded IC contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
+    description: "Count of total COR (SHD), EOR, IC, GP, PEO and USP contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
     sql: ${count_total_contracts_created_within_first_cycle_} ;;
     type: sum
     value_format_name: decimal_0
@@ -167,7 +221,7 @@ view: +rpt_cs_onboarding_readiness {
 
   measure: count_total_contracts_created {
     label: "Count Total Contracts Created"
-    description: "Count of non-shielded IC contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
+    description: "Count of COR (SHD), EOR, IC, GP, PEO and USP contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
     sql: ${count_total_contracts_created_} ;;
     type: sum
     value_format_name: decimal_0

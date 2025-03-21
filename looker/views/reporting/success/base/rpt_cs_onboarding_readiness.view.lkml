@@ -371,7 +371,6 @@ view: rpt_cs_onboarding_readiness {
     sql: ${TABLE}.is_data_complete ;;
     description: "Flag that determines whether or not the record can be considered complete from a data availability standpoint - in order to be considered complete, the record must:
     * Have an Entity ID, if the product is GP
-    * Have a Client Ready Date, if the product has already gone live (it's not possible for the product to have gone live if the client wasn't ready for onboarding)
     * Have a Sales Expected Go Live Date"
     html:
     {% if value == 'No' %}
@@ -500,18 +499,66 @@ view: rpt_cs_onboarding_readiness {
     hidden: yes
   }
 
+  dimension: count_gp_contracts_created_within_first_cycle_ {
+    group_label: "Metrics"
+    type: string
+    sql: ${TABLE}.count_gp_contracts_created_within_first_cycle ;;
+    description: "Count of GP contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
+    hidden: yes
+  }
+
+  dimension: count_gp_contracts_created_ {
+    group_label: "Metrics"
+    type: string
+    sql: ${TABLE}.count_gp_contracts_created ;;
+    description: "Count of GP contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
+    hidden: yes
+  }
+
+  dimension: count_peo_contracts_created_within_first_cycle_ {
+    group_label: "Metrics"
+    type: string
+    sql: ${TABLE}.count_peo_contracts_created_within_first_cycle ;;
+    description: "Count of PEO contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
+    hidden: yes
+  }
+
+  dimension: count_peo_contracts_created_ {
+    group_label: "Metrics"
+    type: string
+    sql: ${TABLE}.count_peo_contracts_created ;;
+    description: "Count of PEO contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
+    hidden: yes
+  }
+
+  dimension: count_usp_contracts_created_within_first_cycle_ {
+    group_label: "Metrics"
+    type: string
+    sql: ${TABLE}.count_usp_contracts_created_within_first_cycle ;;
+    description: "Count of USP contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
+    hidden: yes
+  }
+
+  dimension: count_usp_contracts_created_ {
+    group_label: "Metrics"
+    type: string
+    sql: ${TABLE}.count_usp_contracts_created ;;
+    description: "Count of USP contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
+    hidden: yes
+  }
+
   dimension: count_total_contracts_created_within_first_cycle_ {
     group_label: "Metrics"
     type: string
     sql: ${TABLE}.count_total_contracts_created_within_first_cycle ;;
-    description: "Count of total EOR and IC (shielded and not-shielded) contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
+    description: "Count of total COR (SHD), EOR, IC, GP, PEO and USP contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
   }
 
   dimension: count_total_contracts_created_ {
     group_label: "Metrics"
     type: string
     sql: ${TABLE}.count_total_contracts_created ;;
-    description: "Count of EOR and IC (shielded and not-shielded) contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
+    description: "Count of COR (SHD), EOR, IC, GP, PEO and USP contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
   }
 #}
 
