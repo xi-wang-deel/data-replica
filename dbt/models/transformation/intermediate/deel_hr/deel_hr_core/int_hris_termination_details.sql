@@ -44,6 +44,15 @@ prm_confirmation_datetime as (
     group by all
 ),
 
+termination_mass_edited as (
+    select
+        termination_details_id,
+        created_at
+    from {{ ref('int_hris_termination_step_duration') }}
+    where action = 'ADMIN_MASS_EDIT'
+    qualify row_number() over (partition by termination_details_id order by created_at) = 1
+),
+
 prm as (
     select
         termination_details_id,
@@ -109,6 +118,7 @@ final as (
         htc.is_end_date_confirmed_with_client,
         t.is_eligible_for_rehire,
         t.is_auto_approved,
+        iff(tme.termination_details_id is not null, true, false) as is_admin_mass_edited,
 
         -- Dates
 
@@ -120,7 +130,8 @@ final as (
         t.end_date,
         t.desired_end_date,
         ccd.client_confirmed_at,
-        pcd.prm_confirmed_at
+        pcd.prm_confirmed_at,
+        tme.created_at as admin_mass_edited_at
 
         -- Semi-structured data
 
@@ -142,6 +153,8 @@ final as (
             on t.termination_id = ccd.termination_details_id
         left join prm_confirmation_datetime as pcd
             on t.termination_id = pcd.termination_details_id
+        left join termination_mass_edited as tme
+            on t.termination_id = tme.termination_details_id
 )
 
 select *

@@ -591,6 +591,7 @@ adoption_role_permission as (
 ),
 
 /* Multi PGs */
+
 payroll_settings_activity as (
     select
         psa.calendar_date as date,
@@ -622,6 +623,7 @@ adoption_multi_pgs as (
 ),
 
 /* Auto-approval Termination */
+
 auto_approval_termination as (
     select
         termination_created_at::date as date,
@@ -792,6 +794,63 @@ adoption_self_service_gp_activation as (
         d.date >= '2024-10-29'
 ),
 
+/* Mass-Edit Termination */
+
+confirmed_terminations as (
+    select
+        prm_confirmed_at::date as termination_prm_confirmed_date,
+        count(termination_id) as count_confirmed_terminations
+    from {{ ref('int_hris_termination_details') }}
+    where
+        type = 'GLOBAL_PAYROLL'
+        and state = 'CONFIRMED'
+    group by 1
+),
+
+mass_edited_terminations as (
+    select
+        admin_mass_edited_at::date as termination_admin_mass_edition_date,
+        count(termination_id) as count_admin_mass_edited_terminations
+    from {{ ref('int_hris_termination_details') }}
+    where
+        type = 'GLOBAL_PAYROLL'
+        and state = 'CONFIRMED'
+        and is_admin_mass_edited = true
+    group by 1
+),
+
+cum_mass_edit_terminations as (
+    select
+        d.date,
+        sum(coalesce(ct.count_confirmed_terminations, 0))
+            over (order by d.date rows between unbounded preceding and current row)
+            as cumulative_count_confirmed_terminations,
+        sum(coalesce(met.count_admin_mass_edited_terminations, 0))
+            over (order by d.date rows between unbounded preceding and current row)
+            as cumulative_count_admin_mass_edited_terminations
+    from dim_date as d
+        left join confirmed_terminations as ct
+            on d.date = ct.termination_prm_confirmed_date
+        left join mass_edited_terminations as met
+            on d.date = met.termination_admin_mass_edition_date
+    where
+        -- Feature release date
+        d.date >= '2025-03-17'
+),
+
+adoption_mass_edit_termination as (
+    select
+        date,
+        round(cumulative_count_admin_mass_edited_terminations / nullif(cumulative_count_confirmed_terminations, 0), 4) as adoption_rate,
+        cumulative_count_admin_mass_edited_terminations as adoption_rate_numerator,
+        cumulative_count_confirmed_terminations as adoption_rate_denominator,
+        'Mass-Edit Termination' as feature_name,
+        'Mass-Edit Termination Adoption Rate' as adoption_metric_name,
+        'prm' as feature_users,
+        'GTM-73774' as gtm_epic,
+        'GTM-75964' as gtm_data_task
+    from cum_mass_edit_terminations
+),
 
 /* UNION ALL FEATURES
     Right now, table only have one feature.
@@ -859,6 +918,9 @@ union_all_features as (
     union all
     select *
     from adoption_self_service_gp_activation
+    union all
+    select *
+    from adoption_mass_edit_termination
 ),
 
 final as (
