@@ -4,7 +4,6 @@ This DAG loads data to
 - raw.api.cal_user_event_types
 - raw.api.cal_group_event_types
 - raw.api.cal_slots
-- raw.api.cal_bookings_v2
 """
 from applications.read_cal_com.read_cal_com_slots_api.utils import configs
 from datetime import datetime, timedelta
@@ -36,11 +35,6 @@ default_args = {
     "owner": get_owner("data_platform"),
     "retries": 2,
     "retry_delay": timedelta(minutes=5),
-    "params": {
-        "start_date": None,
-        "end_date": None,
-        "backfill": False,
-    },
 }
 special_cols = ["start"]
 
@@ -52,7 +46,7 @@ airflow_audit_cols = {
 
 @dag(
     dag_id=get_current_folder_name(),  # read_cal_com_slots_api
-    schedule="55 0,12 * * *" if is_prod() else None,
+    schedule="55 0 * * *" if is_prod() else None,
     start_date=datetime(2024, 9, 2),
     on_failure_callback=slack.send_dag_failure_alert,
     max_active_runs=1,
@@ -85,9 +79,6 @@ def main():
             get_calcom_data = CalComV2(
                 task_id="get_data",
                 dataset=table_name,
-                start_date=kwargs["params"]["start_date"] or kwargs["data_interval_start"],
-                end_date=kwargs["params"]["end_date"] or kwargs["data_interval_end"],
-                backfill=kwargs["params"]["backfill"],
             )
             return get_calcom_data.execute(kwargs)
 
@@ -174,7 +165,6 @@ def main():
     users_and_group_events_tasks = []
     user_events_tasks = []
     slots_tasks = []
-    bookings_tasks = []
     for config in configs():
         table_name = config["table_name"]
         if table_name == "cal_users" or table_name == "cal_group_event_types":
@@ -186,21 +176,12 @@ def main():
         elif table_name == "cal_slots":
             slots = extract_load.override(group_id=f"load_{table_name}")(**config)
             slots_tasks.append(slots)
-        elif table_name == "cal_bookings_v2":
-            bookings = extract_load.override(group_id=f"load_{table_name}")(**config)
-            bookings_tasks.append(bookings)
 
     chain(
         start_task(),
         *users_and_group_events_tasks,
         *user_events_tasks,
         *slots_tasks,
-        end_task()
-    )
-
-    chain(
-        start_task(),
-        *bookings_tasks,
         end_task()
     )
 
