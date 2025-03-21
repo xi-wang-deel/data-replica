@@ -20,10 +20,51 @@ models:
       - name: integration_id
         description: |
           {{ doc("stg_deel_integrations__integrations__integration_uuid") }}
+        data_tests:
+          - dbt_expectations.expect_column_unique_value_count_to_be_between:
+              min_value: 6880
+              max_value: 11510
+              row_condition: "is_active = true
+              and integration_built_by = 'deel'
+              and activity_month = date_trunc('month', current_date - interval '1 month')"
+              severity: warn
+              meta: {'slack_channel_id': 'C089V7M657X'}
+          - dbt_expectations.expect_column_unique_value_count_to_be_between:
+              min_value: 930
+              max_value: 2020
+              row_condition: "is_active = true
+              and integration_built_by = 'partner'
+              and activity_month = date_trunc('month', current_date - interval '1 month')"
+              severity: warn
+              meta: {'slack_channel_id': 'C089V7M657X'}
 
       - name: organization_id
         description: |
           {{ doc("deel_public_organization__id") }}
+        data_tests:
+          - dbt_expectations.expect_column_unique_value_count_to_be_between:
+              min_value: 5470
+              max_value: 9050
+              row_condition: "is_active = true
+              and activity_month = date_trunc('month', current_date - interval '1 month')"
+              severity: warn
+              meta: {'slack_channel_id': 'C089V7M657X'}
+          - dbt_expectations.expect_column_unique_value_count_to_be_between:
+              min_value: 5155
+              max_value: 8390
+              row_condition: "is_active = true
+              and integration_built_by = 'deel'
+              and activity_month = date_trunc('month', current_date - interval '1 month')"
+              severity: warn
+              meta: {'slack_channel_id': 'C089V7M657X'}
+          - dbt_expectations.expect_column_unique_value_count_to_be_between:
+              min_value: 740
+              max_value: 1500
+              row_condition: "is_active = true
+              and integration_built_by = 'partner'
+              and activity_month = date_trunc('month', current_date - interval '1 month')"
+              severity: warn
+              meta: {'slack_channel_id': 'C089V7M657X'}
 
       - name: integration_name
         description: |
