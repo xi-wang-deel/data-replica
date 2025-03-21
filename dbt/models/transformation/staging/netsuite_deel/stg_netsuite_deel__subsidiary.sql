@@ -15,6 +15,7 @@ with final as (
         -- IDs
         id as subsidiary_id,
         parent as subsidiary_parent_id,
+        currency as subsidiary_currency_id,
         -- Strings
         country as subsidiary_country,
         fullname as subsidiary_full_name,
