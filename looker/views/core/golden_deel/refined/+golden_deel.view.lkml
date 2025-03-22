@@ -139,6 +139,13 @@ view: +golden_deel {
     description: "Count Deel HR organizations."
   }
 
+  measure: count_deel_it_organizations {
+    type: count_distinct
+    sql: iff(${organizations.is_deel_it_enabled} = 'Yes', ${organization_id}, null) ;;
+    drill_fields: [detail*]
+    description: "Count Deel IT organizations."
+  }
+
   measure: count_organizations_l1 {
     type: count_distinct
     sql:
@@ -191,6 +198,15 @@ view: +golden_deel {
     value_format_name: percent_1
     drill_fields: [detail*]
     description: "Percentage of organizations with Deel HR."
+  }
+
+  measure: pct_deel_it_organizations {
+    type: number
+    label: "% Deel IT Organizations"
+    sql: ${count_deel_it_organizations} / nullif(${count_organizations}, 0) ;;
+    value_format_name: percent_1
+    drill_fields: [detail*]
+    description: "Percentage of organizations with Deel IT."
   }
 
   measure: org_drill_down_details {
