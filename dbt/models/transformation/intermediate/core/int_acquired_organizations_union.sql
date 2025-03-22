@@ -94,7 +94,7 @@ deel_orgs as (
         deel_org.created_at,
         deel_org.insights_enabled_at,
         deel_org.deel_it_activated_at,
-        coalesce(deel_org.deel_it_status = 'enabled', false) or deel_hofy_orgs.organization_id is not null as is_deel_it_enabled
+        coalesce(lower(deel_org.deel_it_status) = 'enabled', false) or deel_hofy_orgs.organization_id is not null as is_deel_it_enabled
     from
         {{ ref('stg_deel_public__organizations') }} as deel_org
         left join
