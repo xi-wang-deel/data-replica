@@ -42,6 +42,14 @@ models:
         description: |
           {{ doc("dim_ba_benefit_providers_per_country__global_providers_pension") }}
 
+      - name: global_providers_fertility
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__global_providers_fertility") }}
+
+      - name: global_providers_mental_health
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__global_providers_mental_health") }}
+
       - name: legal_entity_name
         description: |
           {{ doc("dim_ba_benefit_providers_per_country__legal_entity_name") }}
@@ -61,3 +69,11 @@ models:
       - name: local_providers_pension
         description: |
           {{ doc("dim_ba_benefit_providers_per_country__local_providers_pension") }}
+
+      - name: local_providers_fertility
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__local_providers_fertility") }}
+
+      - name: local_providers_mental_health
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__local_providers_mental_health") }}

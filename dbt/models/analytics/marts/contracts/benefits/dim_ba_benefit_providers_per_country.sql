@@ -22,10 +22,14 @@ with final as (
         global_providers_life,
         global_providers_pension,
         global_providers_meal_voucher,
+        global_providers_fertility,
+        global_providers_mental_health,
         local_providers_health,
         local_providers_life,
         local_providers_pension,
         local_providers_meal_voucher,
+        local_providers_fertility,
+        local_providers_mental_health,
 
         -- Booleans
         is_internal

@@ -67,6 +67,12 @@ final as (
         {{ sorted_list( "case when cc.country_count > 1
                          and (ep.benefit_type = 'PENSION' or ep.benefit_name = 'PENSION')
                          then ep.benefit_provider_name end" ) }} as global_providers_pension,
+        {{ sorted_list( "case when cc.country_count > 1
+                         and (ep.benefit_type = 'FERTILITY' or ep.benefit_name = 'FERTILITY')
+                         then ep.benefit_provider_name end" ) }} as global_providers_fertility,
+        {{ sorted_list( "case when cc.country_count > 1
+                         and (ep.benefit_type = 'MENTAL_HEALTH' or ep.benefit_name = 'MENTAL_HEALTH')
+                         then ep.benefit_provider_name end" ) }} as global_providers_mental_health,
         {{ sorted_list( "case when cc.country_count = 1
                          and (ep.benefit_type = 'HEALTHCARE' or ep.benefit_name = 'HEALTHCARE')
                          then ep.benefit_provider_name end" ) }} as local_providers_health,
@@ -78,7 +84,13 @@ final as (
                          then ep.benefit_provider_name end" ) }} as local_providers_meal_voucher,
         {{ sorted_list( "case when cc.country_count = 1
                          and (ep.benefit_type = 'PENSION' or ep.benefit_name = 'PENSION')
-                         then ep.benefit_provider_name end" ) }} as local_providers_pension
+                         then ep.benefit_provider_name end" ) }} as local_providers_pension,
+        {{ sorted_list( "case when cc.country_count = 1
+                         and (ep.benefit_type = 'FERTILITY' or ep.benefit_name = 'FERTILITY')
+                         then ep.benefit_provider_name end" ) }} as local_providers_fertility,
+        {{ sorted_list( "case when cc.country_count = 1
+                         and (ep.benefit_type = 'MENTAL_HEALTH' or ep.benefit_name = 'MENTAL_HEALTH')
+                         then ep.benefit_provider_name end" ) }} as local_providers_mental_health
     from entities_and_providers as ep
         left join country_counts as cc
             on ep.benefit_provider_name = cc.benefit_provider_name

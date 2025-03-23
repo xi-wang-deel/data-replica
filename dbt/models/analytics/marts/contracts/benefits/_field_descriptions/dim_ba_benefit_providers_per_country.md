@@ -1,4 +1,3 @@
-
 # dim_ba_benefit_providers_per_country
 
 {% docs dim_ba_benefit_providers_per_country__legal_entity_id %}
@@ -29,6 +28,14 @@ List of Global providers providing meal voucher benefits in the country
 List of Global providers providing pension benefits in the country
 {% enddocs %}
 
+{% docs dim_ba_benefit_providers_per_country__global_providers_fertility %}
+List of Global providers providing fertility benefits in the country
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__global_providers_mental_health %}
+List of Global providers providing mental health benefits in the country
+{% enddocs %}
+
 {% docs dim_ba_benefit_providers_per_country__legal_entity_name %}
 Name of Deel Legal Entity corresponding to the country 
 {% enddocs %}
@@ -47,4 +54,12 @@ List of local providers providing meal voucher benefits in the country
 
 {% docs dim_ba_benefit_providers_per_country__local_providers_pension %}
 List of local providers providing pension benefits in the country
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__local_providers_fertility %}
+List of local providers providing fertility benefits in the country
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__local_providers_mental_health %}
+List of local providers providing mental health benefits in the country
 {% enddocs %}
