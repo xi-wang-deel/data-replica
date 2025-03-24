@@ -34,6 +34,7 @@ for config in configs:
         "start_date": datetime(2021, 9, 9),
         "retries": 1,
         "retry_delay": timedelta(minutes=10),
+        "execution_timeout": timedelta(minutes=5),
     }
 
     @dag(
