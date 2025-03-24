@@ -5857,7 +5857,7 @@ view: dim_eor_contracts {
 
   dimension_group: first_used_offboarding_assistant_to_end_contract_at {
     type: time
-    description: "Timestamp when the client first used the Offboarding Assistant "Request Contract End" action for this contract"
+    description: "Timestamp when the client first used the Offboarding Assistant Request Contract End action for this contract"
     timeframes: [
       date,
       week,
@@ -5876,7 +5876,7 @@ view: dim_eor_contracts {
 
   dimension: is_offboarding_assistant_used_to_request_termination {
     type: yesno
-    description: "Flag indicating if client used the offboarding assistant "request contract end" action for the contract before creating a termination. This is null if the contract does not have a corresponding termination."
+    description: "Flag indicating if client used the offboarding assistant request contract end action for the contract before creating a termination. This is null if the contract does not have a corresponding termination."
     group_label: "Termination Info"
     sql: ${TABLE}.is_offboarding_assistant_used_to_request_termination ;;
   }
