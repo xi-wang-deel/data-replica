@@ -44,7 +44,6 @@ with final as (
             )
                 then 'Both' -- this needed as there are roles that should not be credited at all e.g. Sales Engineer
         end as crediting_role, -- used for sales comp
-        team_c as team,
         sales_lead_c as sales_lead,
         manager_c as manager,
         role_c as role,

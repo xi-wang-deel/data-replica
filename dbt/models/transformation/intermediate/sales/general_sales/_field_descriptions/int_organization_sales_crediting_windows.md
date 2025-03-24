@@ -12,10 +12,6 @@ Salesforce Account ID
 The segment of the user who owns the SF account e.g. ENT, MM, SMB etc
 {% enddocs %}
 
-{% docs int_organization_sales_crediting_windows__account_owner_team %}
-The team of the user who owns the SF account e.g. SALES NAM etc
-{% enddocs %}
-
 {% docs int_organization_sales_crediting_windows__st_window_length_days %}
 The standard crediting window length as determined by the account owner team and segment plus the salesforce_crediting_exception_days 
 {% enddocs %}

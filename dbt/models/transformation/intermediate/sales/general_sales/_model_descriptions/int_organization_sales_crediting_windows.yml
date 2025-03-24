@@ -19,10 +19,6 @@ models:
         description: |
           {{ doc("int_organization_sales_crediting_windows__account_owner_segment") }}
 
-      - name: account_owner_team
-        description: |
-          {{ doc("int_organization_sales_crediting_windows__account_owner_team") }}
-
       - name: st_window_length_days
         description: |
           {{ doc("int_organization_sales_crediting_windows__st_window_length_days") }}

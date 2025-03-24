@@ -1,4 +1,4 @@
---int_organization_sales_crediting_windows
+-- int_organization_sales_crediting_windows
 {{ config(
     materialized = 'table',
     schema = 'sales',
@@ -25,7 +25,7 @@ with payments as (
     from
         {{ ref('int_child_invoices') }} as i
 
-        left join transformation.fintech.int_hourly_report as hr
+        left join {{ ref('int_hourly_report') }} as hr
             on
                 i.invoice_id = hr.invoice_id
                 and hr.type = 'gp_payroll_connect_fee'
@@ -92,7 +92,6 @@ salesforce_enrichment as (
         account_name,
         account_id,
         organization_id,
-        account_owner_team,
         account_owner_segment,
         case
             when account_owner_segment in ('ENT', 'STRATEGIC', 'ENT;MM;SMB', 'ALL')
@@ -101,25 +100,25 @@ salesforce_enrichment as (
                 then 120
             when
                 account_owner_segment = 'SMB'
-                and upper(account_owner_team) in (
-                    'SALES NAM',
-                    'SALES UKI',
-                    'SALES DACH',
-                    'SALES NORDICS',
-                    'SALES FRANCE',
-                    'SALES ISRAEL',
-                    'SALES UAE',
-                    'SALES KOREA',
-                    'SALES ANZ'
+                and upper(account_owner_sub_region) in (
+                    'NAM',
+                    'UKI',
+                    'DACH',
+                    'NORDICS',
+                    'FRANCE',
+                    'ISRAEL',
+                    'UAE',
+                    'KOREA',
+                    'ANZ'
                 )
                 then 60
             when account_owner_segment in ('SMB', 'Scale')
                 then 90
         end as standard_crediting_window_length_days,
         case
-            when account_owner_segment in ('MM', 'MM;SMB') and account_owner_team not like 'LATAM'
+            when account_owner_segment in ('MM', 'MM;SMB') and account_owner_region != 'LATAM'
                 then 180
-            when account_owner_segment in ('SMB', 'Scale') and account_owner_team not like 'LATAM'
+            when account_owner_segment in ('SMB', 'Scale') and account_owner_region != 'LATAM'
                 then 90 -- only extending the IC crediting window for smb & mm
             else 0
         end as ic_crediting_window_length_days,
@@ -134,7 +133,6 @@ window_working as (
         fpp.organization_id,
         se.account_id,
         se.account_owner_segment,
-        se.account_owner_team,
         sud.sales_role = 'GWC' as is_gwc,
         se.sf_crediting_window_exception_days,
         se.standard_crediting_window_length_days,
@@ -201,7 +199,6 @@ final as (
         organization_id,
         account_id,
         account_owner_segment,
-        account_owner_team,
         sf_crediting_window_exception_days,
         st_window_length_days,
         ic_window_length_days,

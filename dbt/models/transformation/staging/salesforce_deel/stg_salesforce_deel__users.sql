@@ -72,7 +72,6 @@ with final as (
             when role_c = 'Partner Manager' then 'Partner Manager'
             else 'Other'
         end as role_group,
-        team_c as team,
         sales_lead_c as sales_lead,
         manager_c as manager,
         role_c as role,
