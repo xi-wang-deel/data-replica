@@ -37,8 +37,7 @@ contract_activation_details as ( -- import contract details for activation and d
         scs.contract_id is not null as is_shielded,
         eor.is_internal,
         ad.activated_at,
-        ad.deactivated_at,
-        count(bt.organization_id) over (partition by c.contractor_profile_id) as org_count_per_profile
+        ad.deactivated_at
     from {{ ref('int_contract_milestone_dates') }} as ad
         left join {{ ref('stg_deel_public__contract') }} as c
             on ad.contract_oid = c.contract_oid
@@ -69,8 +68,7 @@ final as ( -- use date spine to build out table that contains a record per day a
         c.contract_type_main as product_type,
         bucm.business_unit,
         c.activated_at,
-        c.deactivated_at,
-        c.org_count_per_profile
+        c.deactivated_at
     from date_base as d
         left join contract_activation_details as c
             on d.date between date(c.activated_at) and coalesce(date(c.deactivated_at), current_date())

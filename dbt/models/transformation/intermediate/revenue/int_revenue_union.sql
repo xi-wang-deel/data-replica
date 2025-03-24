@@ -1976,8 +1976,9 @@ org_map as (
         date,
         contractor_profile_id,
         organization_id,
-        org_count_per_profile
+        count(organization_id) over (partition by contractor_profile_id, date) as org_count_per_profile
     from {{ ref('temp_contract_profile_org_mapping') }}
+    group by 1, 2, 3
 ),
 
 teams as (

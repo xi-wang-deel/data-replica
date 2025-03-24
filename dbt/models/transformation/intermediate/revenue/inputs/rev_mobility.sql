@@ -73,7 +73,7 @@ reports_as_streams as (
         mobility_fee,
         mobility_fee_usd
     from reports
-    where mobility_type is not null
+    where mobility_type is not null and type != 'task'
 ),
 
 --Joining the hourly/service reports structure with invoices

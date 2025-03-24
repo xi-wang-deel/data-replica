@@ -71,7 +71,7 @@ final as (
             (inv.status = 'processing' and inv.paid_at is not null) -- client already did click 'pay' in the platform
             or inv.is_paid = true
         ) -- or 3: invoices is paid
-        and inv.root_invoice_id is null
+        and inv.is_parent_invoice = true
         and inv.deel_fee != 0
         and inv.invoice_id != 3705248 --bug invoice that happened in Jun2022 generating a 62k of fake revenue
 )
