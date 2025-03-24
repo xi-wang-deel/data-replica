@@ -109,6 +109,7 @@ bookings_attainment as (
     from {{ ref('int_bookings_multipliers') }} as bm
         left join users_current as uc --adding this join as the credit_owner_id is not populated in the bookings table
             on bm.credited_owner_email = uc.email
+    where bm.is_credited
     group by all
 ),
 
