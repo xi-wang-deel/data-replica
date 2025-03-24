@@ -121,6 +121,13 @@ view: rpt_payroll_processing_time_efficiency {
     description: "Time difference in days from the first payroll submission to the expected payroll publishing date in the payroll calendar"
   }
 
+
+  dimension: actual_time_to_process_payroll {
+    type: number
+    sql: ${TABLE}.actual_time_to_process_payroll ;;
+    description: "Time difference in days from the first payroll submission to the expected payroll publishing date in the payroll calendar"
+  }
+
 ##################
 #---MEASURE---#
 ##################
@@ -211,7 +218,7 @@ view: rpt_payroll_processing_time_efficiency {
   }
 
     set: detail {
-    fields: [payroll_event_id, dim_payroll_entities.payroll_legal_entity_id, dim_payroll_entities.legal_entity_name, cycle_start_date, cycle_end_date, expected_time_to_process_payroll, avg_actual_time_to_process_payroll
+    fields: [payroll_event_id, dim_payroll_entities.payroll_legal_entity_id, dim_payroll_entities.legal_entity_name, cycle_start_date, cycle_end_date, expected_time_to_process_payroll, actual_time_to_process_payroll
     ]
   }
 

@@ -76,6 +76,41 @@ view: +fact_payslips {
     drill_fields: [contract.admin_payslip_link, payslip_id, payslip_created_date, cycle_start_date, cycle_end_date, payslip_status]
   }
 
+  measure: count_payslips_failed_ai_validation {
+    type: count_distinct
+    sql: ${payslip_id};;
+    filters: [ is_payslip_ai_validated : "No"]
+    group_label: "AI Validation Metrics"
+    description: "Number of payslips that failed AI validation"
+    drill_fields: [contract.admin_payslip_link, payslip_id, payslip_created_date, cycle_start_date, cycle_end_date, payslip_status, is_gross_amount_matched, is_net_payment_matched, is_pay_cycle_matched, is_payslip_ai_validated, ai_approval_matched_on]
+  }
+
+  measure: count_failed_payslips_net_payment_matching {
+    type: count_distinct
+    sql: ${payslip_id};;
+    filters: [ is_net_payment_matched : "No"]
+    group_label: "AI Validation Metrics"
+    description: "Number of payslips that failed net payment matching"
+    drill_fields: [contract.admin_payslip_link, payslip_id, payslip_created_date, cycle_start_date, cycle_end_date, payslip_status, is_gross_amount_matched, is_net_payment_matched, is_pay_cycle_matched, is_payslip_ai_validated, ai_approval_matched_on]
+  }
+
+  measure: count_failed_payslips_pay_cycle_matching {
+    type: count_distinct
+    sql: ${payslip_id};;
+    filters: [ is_net_payment_matched : "No"]
+    group_label: "AI Validation Metrics"
+    description: "Number of payslips that failed pay cycle matching"
+    drill_fields: [contract.admin_payslip_link, payslip_id, payslip_created_date, cycle_start_date, cycle_end_date, payslip_status, is_gross_amount_matched, is_net_payment_matched, is_pay_cycle_matched, is_payslip_ai_validated, ai_approval_matched_on]
+  }
+
+  measure: count_payslips_missing_oid {
+    type: count_distinct
+    sql: ${payslip_id};;
+    filters: [ ai_approval_matched_on : "-oid"]
+    group_label: "AI Validation Metrics"
+    description: "Number of payslips that failed pay cycle matching"
+    drill_fields: [contract.admin_payslip_link, payslip_id, payslip_created_date, cycle_start_date, cycle_end_date, payslip_status, is_gross_amount_matched, is_net_payment_matched, is_pay_cycle_matched, is_payslip_ai_validated, ai_approval_matched_on]
+  }
 
 
 }

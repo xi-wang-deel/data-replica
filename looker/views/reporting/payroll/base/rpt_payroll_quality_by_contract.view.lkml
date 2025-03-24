@@ -707,6 +707,14 @@ view: rpt_payroll_quality_by_contract {
     description: "Count rejections by client"
   }
 
+  dimension: count_rejection_ {
+    type: number
+    group_label: "Accuracy Metrics"
+    value_format_name: decimal_0
+    sql: ${TABLE}.count_rejected_by_client ;;
+    description: "Count total rejections"
+  }
+
   measure: count_items_adjusted_on_payroll_report {
     type: sum
     value_format_name: decimal_0
@@ -1091,6 +1099,23 @@ view: rpt_payroll_quality_by_contract {
     description: "Count distinct payroll cycles that were published ontime"
     filters: [ was_payroll_published_ontime: "yes"]
     drill_fields: [cycle_details*]
+  }
+
+  measure: count_payslips {
+    type: count_distinct
+    group_label: "PIM Scorecard"
+    sql: ${TABLE}.payslip_id ;;
+    description: "Count distinct payslips"
+    drill_fields: [payslip_id, payroll_event_id, cycle_start_date, cycle_end_date, payroll_legal_entity_name, payroll_legal_entity_id, payslip_publishing_status]
+  }
+
+  measure: count_cycles_less_than_2rejects {
+    type: count_distinct
+    group_label: "PIM Scorecard"
+    sql: ${TABLE}.payroll_event_id ;;
+    filters: [count_rejection_: "<2"]
+    description: "Count distinct cycles with less than 2 rejections"
+    drill_fields: [ payroll_event_id, cycle_start_date, cycle_end_date, payroll_legal_entity_name, payroll_legal_entity_id, derived_payroll_quality_by_cycle_v2.payroll_cycle_quality, count_rejection_]
   }
 
   set: detail {

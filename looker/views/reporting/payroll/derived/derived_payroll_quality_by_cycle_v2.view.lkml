@@ -24,16 +24,48 @@ view: derived_payroll_quality_by_cycle_v2 {
             select payroll_event_id,
                    payroll_legal_entity_id,
                    cycle_start_date,
+                   cycle_end_date,
                    row_number() over (partition by payroll_legal_entity_id order by cycle_start_date asc) as cycle_order
                    from ANALYTICS.payroll.fact_payroll_cycles
                    where payroll_event_type != 'PARALLEL'
+            ),
+
+            first_regular_cycle as (
+            select payroll_event_id,
+                   payroll_legal_entity_id,
+                   cycle_start_date,
+                   row_number() over (partition by payroll_legal_entity_id order by cycle_start_date asc) as regular_cycle_order
+                   from ANALYTICS.payroll.fact_payroll_cycles
+                   where payroll_event_type = 'REGULAR'
+            ),
+
+            pim as (
+            select
+                   calendar_activity_date,
+                   legal_entity_id,
+                   assigned_user_id,
+                   assigned_email,
+                   assigned_full_name,
+                   assigned_role
+                  from ANALYTICS.ops.fact_entity_assignments_activity
+                  where assigned_role = 'PIM'
             )
 
             select qc.*,
-                   co.cycle_order
+                   co.cycle_order,
+                   case when rc.regular_cycle_order = 1 then true else false end as is_first_regular_cycle,
+                   pim.assigned_user_id as pim_assigned_user_id,
+                   assigned_email as pim_assigned_email,
+                   assigned_full_name as pim_assigned_full_name
+
             from quality_cycle qc
             left join cycle_order co
             on qc.payroll_event_id = co.payroll_event_id
+            left join first_regular_cycle rc
+            on qc.payroll_event_id = rc.payroll_event_id
+            left join pim
+            on co.payroll_legal_entity_id = pim.legal_entity_id
+            and co.cycle_end_date = pim.calendar_activity_date
               ;;
     }
 
@@ -78,6 +110,30 @@ view: derived_payroll_quality_by_cycle_v2 {
     type: number
     sql: ${TABLE}."CYCLE_ORDER" ;;
     description: "the order number of the payroll cycle, excluding PARALLEL cycle. E.g, 1 = first non parallel cycle"
+  }
+
+  dimension: is_first_regular_cycle {
+    type: yesno
+    sql: ${TABLE}.is_first_regular_cycle ;;
+    description: "Boolean indicates whether the cycle is the first regular cycle"
+  }
+
+  dimension: pim_assigned_user_id {
+    type: string
+    sql: ${TABLE}.pim_assigned_user_id ;;
+    description: "User Id of the PIM assigned to the first regular cycle"
+  }
+
+  dimension: pim_assigned_email {
+    type: string
+    sql: ${TABLE}.pim_assigned_email ;;
+    description: "Email of the PIM assigned to the first regular cycle"
+  }
+
+  dimension: pim_assigned_full_name {
+    type: string
+    sql: ${TABLE}.pim_assigned_full_name ;;
+    description: "Full name of the PIM assigned to the first regular cycle"
   }
 
   measure: count_cycles {
@@ -134,5 +190,13 @@ view: derived_payroll_quality_by_cycle_v2 {
     description: "Percentage of satisfactory cycles out of all cycles"
   }
 
+  measure: count_first_regular_cycles {
+    type: count_distinct
+    filters: [is_first_regular_cycle: "yes"]
+    sql: ${payroll_event_id} ;;
+    description: "Distinct count of first regular cycles"
+    group_label: "PIM Scorecard"
+    drill_fields: [payroll_event_id, rpt_payroll_quality_by_contract.cycle_start_date, rpt_payroll_quality_by_contract.cycle_end_date, rpt_payroll_quality_by_contract.payroll_legal_entity_id, rpt_payroll_quality_by_contract.payroll_legal_entity_name, payroll_cycle_quality,rpt_payroll_quality_by_contract.payroll_legal_entity_country_code ,pim_assigned_full_name, pim_assigned_email]
+  }
 
   }
