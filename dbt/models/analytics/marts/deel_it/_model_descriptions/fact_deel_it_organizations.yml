@@ -27,7 +27,7 @@ models:
 
       - name: is_deel_it_ready
         description: |
-          {{ doc("fact_deel_it_organizations_is_deel_it_ready") }}
+          {{ doc("fact_deel_it_organizations__is_deel_it_ready") }}
 
       - name: deel_last_updated_at
         description: |
