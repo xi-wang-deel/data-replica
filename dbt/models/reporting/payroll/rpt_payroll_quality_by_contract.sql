@@ -337,6 +337,19 @@ agg_assignment as (
     group by calendar_activity_date, legal_entity_id
 ),
 
+payment_requests as (
+    select
+        legal_entity_id,
+        payroll_event_id,
+        beneficiary_id as contract_oid,
+        request_created_at,
+        request_updated_at,
+        request_deleted_at,
+        request_completed_at
+    from {{ ref('fact_payment_requests') }}
+    qualify row_number() over (partition by payroll_event_id, beneficiary_id order by request_created_at desc) = 1
+),
+
 quality_join as (
     select
         pp.* exclude (unique_key),
@@ -373,9 +386,9 @@ quality_join as (
         end as payslip_publishing_status,
         case
             when pc.expected_pay_date is null then 'missing_calendar'
-            when date_trunc(day, pp.last_request_created_at) <= pc.expected_pay_date then 'on_time'
-            when date_trunc(day, pp.last_request_created_at) > pc.expected_pay_date then 'late'
-            when pp.last_request_created_at is null then 'missing_payment'
+            when coalesce(pr.request_created_at, pp.last_request_created_at) is null then 'missing_payment'
+            when date_trunc(day, coalesce(pr.request_created_at, pp.last_request_created_at)) <= pc.expected_pay_date then 'on_time'
+            when date_trunc(day, coalesce(pr.request_created_at, pp.last_request_created_at)) > pc.expected_pay_date then 'late'
         end as payment_request_status,
         coalesce(date_trunc(day, pp.last_payslip_published_at) <= pp.expected_payslips_published_date, false) as has_payslip_published_ontime,
         coalesce(gc.count_g2n_after_payroll_published > 0, false) as has_g2n_generated_after_payroll_published,
@@ -392,7 +405,7 @@ quality_join as (
         coalesce(r.count_rejected_by_client > 0, false) as was_rejected_by_client,
         coalesce(r.count_rejected_by_client >= 2, false) as was_rejected_by_client_2plus,
         coalesce(pc.first_payroll_reverted_at is not null, false) as was_payroll_reverted,
-        coalesce(date_trunc(day, pp.last_request_created_at) <= pc.expected_pay_date, false) as was_payment_ontime,
+        coalesce(date_trunc(day, coalesce(pr.request_created_at, pp.last_request_created_at)) <= pc.expected_pay_date, false) as was_payment_ontime,
         coalesce(cc.error_pcc_messages_per_contract > 0, false) as has_customer_contact,
         coalesce(gcc.count_g2n_content_changed, false) as has_single_g2n_uploaded,
         coalesce(gc.count_g2n > 2, false) as g2n_regen_over_2,
@@ -484,6 +497,11 @@ quality_join as (
             on
                 pp.payroll_legal_entity_id = ea.legal_entity_id
                 and pp.cycle_end_date = ea.calendar_activity_date
+        left join payment_requests as pr
+            on
+                pp.payroll_event_id = pr.payroll_event_id
+                and pp.contract_oid = pr.contract_oid
+
 ),
 
 quality_cat as (
