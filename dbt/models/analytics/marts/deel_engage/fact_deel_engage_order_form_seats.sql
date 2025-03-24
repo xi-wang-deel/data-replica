@@ -28,7 +28,7 @@ with dates as (
 
 seats as (
     select distinct
-        organization_id,
+        organization_id::number(38, 0) as organization_id,
         committed_revenue_start_month,
         committed_revenue_end_month,
         committed_quantity
