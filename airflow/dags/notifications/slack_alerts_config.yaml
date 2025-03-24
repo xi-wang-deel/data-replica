@@ -752,6 +752,24 @@
     <!here> The following financial account(s) do not have recent snapshot_saved_date values. Please investigate.
   model: alert_fintech_ic_forecast_outdated_accounts
 
+- name: fintech_ic_forecast_distinct_input_financial_accounts
+  owner: finance
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C08HAM1GFBJ
+  message: |
+    <!here> The following date has >5% variation in financial account(s). Please investigate input model: ic_forecast_model_input_payin_enriched
+  model: alert_fintech_ic_forecast_input_account_cnt
+
+- name: fintech_ic_forecast_input_future_data
+  owner: finance
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C08HAM1GFBJ
+  message: |
+    <!here> The following date has >30% variation in financial account(s). Please investigate input model: ic_forecast_model_input_payment_cycle_enriched
+  model: alert_fintech_ic_forecast_input_future_data
+
 - name: ddd_data_ingestion_landing_freshness
   owner: data_platform
   type: send_query_results
