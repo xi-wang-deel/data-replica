@@ -5855,11 +5855,37 @@ view: dim_eor_contracts {
     group_label: "Termination Info"
   }
 
+  dimension_group: first_used_offboarding_assistant_to_end_contract_at {
+    type: time
+    description: "Timestamp when the client first used the Offboarding Assistant "Request Contract End" action for this contract"
+    timeframes: [
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}.first_used_offboarding_assistant_to_end_contract_at ;;
+    group_label: "Termination Info"
+  }
+
   dimension: is_offboarding_calculator_used_before_termination {
     type: yesno
     description: "Flag indicating if client used the offboarding calculator for the contract before creating a termination. This is null if the contract does not have a corresponding termination."
     group_label: "Termination Info"
     sql: ${TABLE}."IS_OFFBOARDING_CALCULATOR_USED_BEFORE_TERMINATION" ;;
+  }
+
+  dimension: is_offboarding_assistant_used_to_request_termination {
+    type: yesno
+    description: "Flag indicating if client used the offboarding assistant "request contract end" action for the contract before creating a termination. This is null if the contract does not have a corresponding termination."
+    group_label: "Termination Info"
+    sql: ${TABLE}.is_offboarding_assistant_used_to_request_termination ;;
+  }
+
+  dimension: is_offboarding_tool_used_before_termination {
+    type: yesno
+    description: "Flag indicating if client used an offboarding tool before terminating this contract. This can be the cost calculator or the offboarding assistant. This is null if the contract does not have a corresponding termination."
+    group_label: "Termination Info"
+    sql: ${TABLE}.is_offboarding_tool_used_before_termination ;;
   }
 
   dimension: work_arrangement {
