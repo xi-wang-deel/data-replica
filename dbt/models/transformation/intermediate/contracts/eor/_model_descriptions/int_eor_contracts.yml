@@ -2011,6 +2011,18 @@ models:
         description: |
           {{ doc("int_eor_contracts__is_offboarding_calculator_used_before_termination") }} 
 
+      - name: first_used_offboarding_assistant_to_end_contract_at
+        description: |
+          {{ doc("int_eor_contracts__first_used_offboarding_assistant_to_end_contract_at") }} 
+
+      - name: is_offboarding_assistant_used_to_request_termination
+        description: |
+          {{ doc("int_eor_contracts__is_offboarding_assistant_used_to_request_termination") }} 
+
+      - name: is_offboarding_tool_used_before_termination
+        description: |
+          {{ doc("int_eor_contracts__is_offboarding_tool_used_before_termination") }} 
+
       - name: has_mobility_revenue
         description: |
             {{ doc("dim_eor_contracts__has_mobility_revenue") }}

@@ -652,3 +652,17 @@ Timestamp when the client first used the offboarding calculator for the contract
 Flag indicating if client used the offboarding calculator for the contract before creating a termination. 
 This is null if the contract does not have a corresponding termination.
 {% enddocs %}
+
+{% docs int_eor_contracts__first_used_offboarding_assistant_to_end_contract_at %}
+Timestamp when the client first used the Offboarding Assistant "Request Contract End" action for this contract
+{% enddocs %}
+
+{% docs int_eor_contracts__is_offboarding_assistant_used_to_request_termination %}
+Flag indicating if client used the offboarding assistant "request contract end" action for the contract before creating a termination. 
+This is null if the contract does not have a corresponding termination.
+{% enddocs %}
+
+{% docs int_eor_contracts__is_offboarding_tool_used_before_termination %}
+Flag indicating if client used an offboarding tool before terminating this contract. This can be the cost calculator or the offboarding assistant.
+This is null if the contract does not have a corresponding termination.
+{% enddocs %}

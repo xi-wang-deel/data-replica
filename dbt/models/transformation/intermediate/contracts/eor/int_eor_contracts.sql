@@ -345,9 +345,12 @@ cost_calculator_usage as (
 
     select
         contract_oid,
-        min(event_at) as first_offboarding_calculator_usage_at
+        min(case when event_type = 'Offboarding Calculator - Calculate Cost' then event_at end) as first_offboarding_calculator_usage_at,
+        min(case when event_type = 'Offboarding Assistant - Request End Contract' then event_at end) as first_used_offboarding_assistant_to_end_contract_at,
     from {{ ref('int_amplitude_events') }}
-    where event_type = 'Offboarding Calculator - Calculate Cost'
+    where event_type in
+    ('Offboarding Calculator - Calculate Cost',
+     'Offboarding Assistant - Request End Contract')
     group by 1
 
 ),
@@ -764,9 +767,14 @@ final as (
 
         -- Cost Calculator Usage
         ccu.first_offboarding_calculator_usage_at,
+        ccu.first_used_offboarding_assistant_to_end_contract_at,
         -- Null if contract has no termination
         coalesce(ccu.first_offboarding_calculator_usage_at, '2100-01-01')
         < c.termination_created_at as is_offboarding_calculator_used_before_termination,
+        coalesce(ccu.first_used_offboarding_assistant_to_end_contract_at, '2100-01-01')
+        < c.termination_created_at as is_offboarding_assistant_used_to_request_termination,
+        is_offboarding_calculator_used_before_termination or
+        is_offboarding_assistant_used_to_request_termination as is_offboarding_tool_used_before_termination,
 
         -- Mobility Flags
         mob.has_mobility_revenue,

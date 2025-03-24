@@ -5140,3 +5140,15 @@ models:
       - name: is_not_invited
         description: |
           {{ doc("base_eor_employee_onboarding_flows__is_not_invited") }}
+
+      - name: first_used_offboarding_assistant_to_end_contract_at
+        description: |
+          {{ doc("int_eor_contracts__first_used_offboarding_assistant_to_end_contract_at") }} 
+
+      - name: is_offboarding_assistant_used_to_request_termination
+        description: |
+          {{ doc("int_eor_contracts__is_offboarding_assistant_used_to_request_termination") }} 
+
+      - name: is_offboarding_tool_used_before_termination
+        description: |
+          {{ doc("int_eor_contracts__is_offboarding_tool_used_before_termination") }}
