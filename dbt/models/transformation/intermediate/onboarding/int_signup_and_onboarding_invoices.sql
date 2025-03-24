@@ -1,4 +1,4 @@
--- int_signup_and_onboarding_steps_invoices
+-- int_signup_and_onboarding_invoices.sql
 
 {{ config(
     materialized = 'table',
@@ -123,4 +123,7 @@ final as (
     from gp_invoices
 )
 
-select * from final
+select *
+from final
+-- temp fix: one profile_id returns two types, taking the first one
+qualify row_number() over (partition by profile_id order by first_invoice_paid_at) = 1
