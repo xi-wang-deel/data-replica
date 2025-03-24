@@ -15,7 +15,7 @@ with final as (
             when
                 try_to_numeric(deel_company_id_c) is not null
                 and try_to_numeric(deel_company_id_c)::varchar = deel_company_id_c
-                then deel_company_id_c::int
+                then deel_company_id_c
         end as organization_id,
         owner_id as account_owner_id,
         sdr_owner_user_c as sdr_owner_id,

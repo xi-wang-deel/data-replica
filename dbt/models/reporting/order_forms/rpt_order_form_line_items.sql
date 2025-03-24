@@ -302,7 +302,7 @@ sfdc_of_line_items as (
         end as sync_status,
         case
             when cc.opportunity_id is not null then do.organization_id
-            else a.organization_id
+            else a.organization_id::int
         end as organization_id,
         case
             when cc.opportunity_id is not null then do.name
