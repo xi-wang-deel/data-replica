@@ -145,7 +145,8 @@ Date of the record last update
 {% enddocs %}
 
 {% docs deel_peo_contracts__peo_start_date %}
-The employee peoStartDate on PrismHR
+The employee peoStartDate on PrismHR. 
+This is when the employee started on Deel PEO, which may differ from their actual start date with the client.
 {% enddocs %}
 
 {% docs deel_peo_contracts__orig_hire_date %}

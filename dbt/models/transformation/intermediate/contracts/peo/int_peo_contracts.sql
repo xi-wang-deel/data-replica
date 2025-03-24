@@ -94,6 +94,7 @@ base_contracts as (
         peo_contracts.last_hire_date,
         peo_contracts.i9_alien_registration_expiration_date,
         peo_contracts.prism_active_date,
+        peo_contracts.peo_start_date,
 
         -- For PEO, invited_client_email actually refers to the invited worker email
         emp_profile.created_at as employee_profile_created_at,
