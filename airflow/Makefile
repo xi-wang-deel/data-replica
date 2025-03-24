@@ -3,6 +3,7 @@ DEEL_DEV_FILES := $(HOME)/.deel_developer_files
 AIRFLOW_SCRIPT := $(DEEL_DEV_FILES)/airflow.sh
 BASHRC := $(HOME)/.bashrc
 ZSHRC := $(HOME)/.zshrc
+AIRFLOW_VERSION := 2_10_3
 
 .PHONY: all check_aws_cli create_config create_script create_aliases
 
@@ -57,10 +58,10 @@ create_script:
 	echo "  exit 1" >> $(AIRFLOW_SCRIPT); \
 	echo "fi" >> $(AIRFLOW_SCRIPT); \
 	echo "if [ \"\$$ENVIRONMENT\" = \"prod\" ]; then" >> $(AIRFLOW_SCRIPT); \
-	echo "  ENV_NAME=airflow-upgrade" >> $(AIRFLOW_SCRIPT); \
+	echo "  ENV_NAME=airflow-prod_$(AIRFLOW_VERSION)" >> $(AIRFLOW_SCRIPT); \
 	echo "  PROFILE_NAME=prod-airflow" >> $(AIRFLOW_SCRIPT); \
 	echo "else" >> $(AIRFLOW_SCRIPT); \
-	echo "  ENV_NAME=airflow-upgrade-dev" >> $(AIRFLOW_SCRIPT); \
+	echo "  ENV_NAME=airflow-dev_$(AIRFLOW_VERSION)" >> $(AIRFLOW_SCRIPT); \
 	echo "  PROFILE_NAME=dev-airflow" >> $(AIRFLOW_SCRIPT); \
 	echo "fi" >> $(AIRFLOW_SCRIPT); \
 	echo "if ! aws sts get-caller-identity --profile \$$PROFILE_NAME &> /dev/null; then" >> $(AIRFLOW_SCRIPT); \

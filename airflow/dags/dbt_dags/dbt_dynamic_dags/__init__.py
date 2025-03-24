@@ -31,7 +31,7 @@ for dbt_run in dbt_configs:
 
     # create optional args
     sla_time_minutes = dbt_run.get("sla_time_minutes")
-    connector_id = dbt_run.get("connector_id")
+    connector_id = dbt_run.get("connector_id", "__dummy__")
     custom_dbt_command = dbt_run.get("custom_dbt_command")
     start_date = dbt_run.get("start_date", "2024-01-01")
     fivetran_timeout = dbt_run.get("fivetran_timeout", 60)
@@ -81,7 +81,7 @@ for dbt_run in dbt_configs:
         @task.branch(task_id="check_fivetran_connector")
         def check_fivetran_connector(connector_id: str = None):
             logging.info(f"the connector ID is: {connector_id}")
-            if connector_id:
+            if connector_id != "__dummy__":
                 return "fivetran_refresh"
             else:
                 connector_id = "standstill_excepting"  # fivetran connector. This will not be refreshed.
@@ -92,7 +92,7 @@ for dbt_run in dbt_configs:
             """
             Dummy task to  skip fivetran refresh
             """
-            logging.info("skipping fivetran refresh, no connecot given")
+            logging.info("skipping fivetran refresh, no connector given")
 
         t_fivetran_refresh = CustomFivetranOperator(
             task_id="fivetran_refresh",
