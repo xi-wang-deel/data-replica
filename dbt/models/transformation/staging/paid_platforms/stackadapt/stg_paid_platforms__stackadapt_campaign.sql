@@ -10,7 +10,7 @@
 with final as (
     select
         id as campaign_id,
-        name as campaign_name
+        lower(name) as campaign_name
     from {{ source('stackadapt','campaign') }}
     where
         _fivetran_deleted = false

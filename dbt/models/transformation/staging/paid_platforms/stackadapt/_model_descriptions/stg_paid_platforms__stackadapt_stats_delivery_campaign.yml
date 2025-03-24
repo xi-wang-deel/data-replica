@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_paid_platforms__stackadapt_stats_delivery_campaign
+    config:
+      group: marketing
+    description: |
+
+      Platform data from Stackadapt starting from Feb 2025.
+
+    columns:
+      - name: fivetran_id
+        description: |
+          {{ doc("stg_paid_platforms__fivetran_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: traffic_date
+        description: |
+          {{ doc("stg_paid_platforms__traffic_date") }}
+      
+      - name: campaign_id
+        description: |
+          {{ doc("stg_paid_platforms_stackadapt_stats_delivery__campaign_id") }}
+        data_tests:
+          - not_null
+      
+      - name: num_clicks
+        description: |
+          {{ doc("stg_paid_platforms__num_clicks") }}
+      
+      - name: num_impressions
+        description: |
+          {{ doc("stg_paid_platforms__num_impressions") }}
+      
+      - name: cost
+        description: |
+          {{ doc("stg_paid_platforms__stackadapt_stats_delivery_campaign__traffic_date__cost") }}
