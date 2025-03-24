@@ -105,11 +105,7 @@ def branch_execution(**context):
 
 @dag(
     dag_id=get_current_folder_name(),  # dbt_core_deel_databases
-    schedule_interval=(
-        "0 */2 * * 1-5"
-        if datetime.datetime.utcnow().isoweekday() not in (6, 7)
-        else "0 */4 * * 6-7"
-    ),
+    schedule_interval="0 */2 * * *",
     tags=["raw", "fivetran", "deel_platform"],
     default_args=default_args,
     description="Extract and load from deel databases",
