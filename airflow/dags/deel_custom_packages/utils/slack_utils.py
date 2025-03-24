@@ -392,6 +392,9 @@ class SlackFormatter:
         """
         formats a slack user ID for rendering
         """
+        if not slack_id:
+            return None
+
         if slack_id.startswith("U"):
             # users
             return f"<@{slack_id}>"
