@@ -53,7 +53,7 @@ def main():
 
     t_pod_runner = EksPodOperator(
         task_id="ds-adhoc-project-runner",
-        pod_name="eks-pod-operator-simple-pod",
+        pod_name="ds-adhoc-pod",
         cluster_name="deel-prod",
         namespace="airflow-mwaa",
         labels={"dag": "ds_adhoc_project_runner"},

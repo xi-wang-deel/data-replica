@@ -57,7 +57,7 @@ for config in configs:
 
         t_pod_runner = EksPodOperator(
             task_id=f"ds-{project_name}-project-runner",
-            pod_name="eks-pod-operator-simple-pod",
+            pod_name=f"ds-{project_name}-pod",
             cluster_name="deel-prod",
             namespace="airflow-mwaa",
             labels={"dag": dag_id},
