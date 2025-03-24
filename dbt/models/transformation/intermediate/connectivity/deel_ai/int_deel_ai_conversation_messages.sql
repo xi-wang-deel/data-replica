@@ -8,6 +8,12 @@
   )
 }}
 
+{% set answer_types_to_difm_workflows = {
+    'change_email': 'change email',
+    'action_timeoff': 'request time off'
+} %}
+
+
 with conversations as (
 
     select
@@ -106,9 +112,12 @@ final as (
         messages.answer,
         messages.message_type,
         messages.answer_type,
-        max(case when conversations.user_type = 'DEEL_EVERYWHERE' and messages.answer_type = 'change_email' then 'change email' end)
-            over (partition by conversations.conversation_id)
-            as difm_workflow,
+        max(case
+            {%- for answer_type, difm_workflow in answer_types_to_difm_workflows.items() %}
+                when conversations.user_type = 'DEEL_EVERYWHERE' and messages.answer_type = '{{ answer_type }}' then '{{ difm_workflow }}'
+            {% endfor -%}
+        end) over (partition by conversations.conversation_id) as difm_workflow,
+
         messages.feedback_status,
         messages.feedback,
         messages.feedback_group,
@@ -154,9 +163,6 @@ final as (
         messages.is_question_answered,
         messages.is_gpt_type_advanced,
         messages.is_answer_cached,
-        max(coalesce(conversations.user_type = 'DEEL_EVERYWHERE' and messages.answer_type = 'change_email', false))
-            over (partition by conversations.conversation_id)
-            as is_difm,
         max(coalesce(messages.ai_type = 'pre_canned', false))
             over (partition by conversations.conversation_id)
             as is_pre_canned,
@@ -206,5 +212,7 @@ final as (
 
 )
 
-select *
+select
+    *,
+    difm_workflow is not null as is_difm
 from final
