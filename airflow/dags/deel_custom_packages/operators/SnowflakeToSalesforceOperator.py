@@ -105,6 +105,7 @@ class SnowflakeToSalesforceOperator(BaseOperator):
         self.salesforce_object = salesforce_object
         self.operation = operation
         self.max_csv_size = 140 * 1024 * 1024  # 140 MB max
+        self.field_size_limit = 100000000
         self.AUTH_URL = (
             f"https://{SALESFORCE_SANDBOX}.my.salesforce.com/services/oauth2/token"
         )
@@ -212,6 +213,7 @@ class SnowflakeToSalesforceOperator(BaseOperator):
             newline="",
             encoding="utf-8",
         )
+        csv.field_size_limit(self.field_size_limit)
         writer = csv.writer(current_file)
         writer.writerow(columns)
         for row in rows:

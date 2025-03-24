@@ -313,19 +313,14 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
                 schema="DBT_SHARED",
                 role="PEOPLE_ANALYTICS_SALES_DEVELOPER",
             )
-            + schema_developer_grants_no_ownership.format(
+            + schema_developer_grants.format(
                 database=dev_env_name,
                 schema="DBT_OPS",
-                role="PEOPLE_ANALYTICS_SALES_DEVELOPER",
-            )
-            + schema_developer_grants_no_ownership.format(
-                database=dev_env_name,
-                schema="DBT_SHARED",
                 role="PEOPLE_ANALYTICS_SHARED_DATA_TEAM",
             )
             + schema_developer_grants_no_ownership.format(
                 database=dev_env_name,
-                schema="DBT_OPS",
+                schema="DBT_SHARED",
                 role="PEOPLE_ANALYTICS_SHARED_DATA_TEAM",
             )
             + reporter_grants.format(role="PEOPLE_ANALYTICS_READER")
