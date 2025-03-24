@@ -61,6 +61,7 @@ final as (
         department_top_level,
         department_tier_2,
         department_tier_3,
+        department_tier_4,
         contract_country,
         simplified_job_title,
         job_title,
