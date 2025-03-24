@@ -34,7 +34,21 @@ view: fact_deel_it_organizations {
     type: string
     group_label: "IDs"
     sql: ${TABLE}.deel_organization_uuid ;;
-    description: "Deel Organization UUID pulled from the Deel IT platform. Syncing between Deel IT and Deel core platforms is managed by the Deel IT backend."
+    description: "Deel Organization UUID pulled from the Deel IT platform. The field will populate if the customer already is a Deel IT customer and is synced. Syncing is managed by Deel IT Backend. Please use this with is_deel_it_ready flag when retrieving Deel IT customers as it can be the case that the customer has a Deel IT UUID but is not ready to be synced."
+  }
+
+  dimension: is_deel_it_ready {
+    type: yesno
+    group_label: "Organization"
+    sql: ${TABLE}.is_deel_it_ready;;
+    description: "Deel IT ready flag status for organization migration to Deel IT."
+  }
+
+  dimension: deel_last_updated_at{
+    type: date_time
+    group_label: "Organization"
+    sql: ${TABLE}.deel_last_updated_at;;
+    description: "Deel IT last updated at timestamp."
   }
 
   dimension: default_subsidiary_id {
