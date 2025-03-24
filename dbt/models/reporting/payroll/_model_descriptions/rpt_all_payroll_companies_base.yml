@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: rpt_all_payroll_companies_base
+    config:
+      group: payroll
+    description: |
+        
+        This table stores the main metrics for the all payroll companies: Deel + acquired companies (Payspace, Paygroup etc.)
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_all_payroll_companies_base__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: month
+        description: |
+          {{ doc("rpt_all_payroll_companies_base__month") }}
+
+      - name: company_name
+        description: |
+          {{ doc("rpt_all_payroll_companies_base__company_name") }}
+
+      - name: subsidiary_name
+        description: |
+          {{ doc("rpt_all_payroll_companies_base__subsidiary_name") }}
+
+      - name: country
+        description: |
+          {{ doc("rpt_all_payroll_companies_base__country") }}
+
+      - name: count_organizations
+        description: |
+          {{ doc("rpt_all_payroll_companies_base__count_organizations") }}
+
+      - name: count_entities
+        description: |
+          {{ doc("rpt_all_payroll_companies_base__count_entities") }}
+
+      - name: count_employees
+        description: |
+          {{ doc("rpt_all_payroll_companies_base__count_employees") }}
+
+      - name: count_payslips
+        description: |
+          {{ doc("rpt_all_payroll_companies_base__count_payslips") }}
+
+      - name: count_cycles
+        description: |
+          {{ doc("rpt_all_payroll_companies_base__count_cycles") }}
+
