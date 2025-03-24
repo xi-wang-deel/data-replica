@@ -265,3 +265,7 @@ models:
       - name: nps_ccd2
         description: |
           {{ doc("dim_employee_contract_additional_info__nps_ccd2") }}
+
+      - name: is_bav_transfer_requested
+        description: |
+          {{ doc("dim_employee_contract_additional_info__is_bav_transfer_requested") }}

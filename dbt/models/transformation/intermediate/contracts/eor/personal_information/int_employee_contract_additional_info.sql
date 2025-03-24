@@ -134,7 +134,8 @@ final as (
         c.data['additionalInfo']['f_EligibleForImpatsTaxApplication']::varchar as is_eligible_for_impats_tax_application,
         c.data['additionalInfo']['ifEligibleForImpatsTaxApplicationStartYear']::varchar as impats_tax_application_start_year,
         c.data['additionalInfo']['ifEligibleForImpatsTaxApplicationEndYear']::varchar as impats_tax_application_end_year,
-        nullif(c.data['additionalInfo']['npsCorporateContributionTier2Ccd2']::varchar, '') as nps_ccd2
+        nullif(c.data['additionalInfo']['npsCorporateContributionTier2Ccd2']::varchar, '') as nps_ccd2,
+        c.data['additionalInfo']['doYouWishToTransferYourCurrentBavToDeel']::boolean as is_bav_transfer_requested
 
     from
         {{ ref('stg_deel_public__contract') }} as c

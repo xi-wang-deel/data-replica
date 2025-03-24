@@ -59,3 +59,7 @@ Italy-specific - End year of Impats tax
 {% docs dim_employee_contract_additional_info__nps_ccd2 %}
 India-specific voluntary benefit offered to employees as part of the National Pension Scheme
 {% enddocs %}
+
+{% docs dim_employee_contract_additional_info__is_bav_transfer_requested %}
+Whether or not employee answer "Yes" to "Do you wish to transfer your current BAV to Deel?"
+{% enddocs %}
