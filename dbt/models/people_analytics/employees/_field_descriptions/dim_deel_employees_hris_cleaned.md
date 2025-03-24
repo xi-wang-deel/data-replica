@@ -27,3 +27,7 @@ The worker cost is calculated through the OTE (in USD) * flc multiplier (dependi
 {% docs dim_deel_employees_hris_cleaned__monthly_worker_cost_usd_estimated %}
 The annual worker cost usd estimated divided by 12 months
 {% enddocs %}
+
+{% docs dim_deel_employees_hris_cleaned__job_profile %}
+A standardized classification that defines the responsibilities, required skills, and role expectations for a job, distinct from the job title.
+{% enddocs %}

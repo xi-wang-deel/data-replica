@@ -234,7 +234,8 @@ custom_fields as ( -- CTE to get custom field data
         custom_fields['Traveler Information: Passport Number']::text as passport_number,
         custom_fields['Visa Expiration']::text as visa_expiration_date,
         custom_fields['Visa Type']::text as visa_type,
-        coalesce(custom_fields['Accredited Investor?']::text = 'Yes', false) as is_accredited_investor
+        coalesce(custom_fields['Accredited Investor?']::text = 'Yes', false) as is_accredited_investor,
+        custom_fields['Job Profile']::text as job_profile
 
     from {{ ref('dim_workers_source') }}
 ),
@@ -536,6 +537,7 @@ final as (
         cf.dietary_restrictions,
         cf.language,
         cf.is_accredited_investor,
+        cf.job_profile,
         t.* exclude contract_id,
         si.ssn,
         (wi.contract_start_date > current_date) as is_future_contract,

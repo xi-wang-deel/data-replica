@@ -601,3 +601,7 @@ models:
       - name: monthly_worker_cost_usd_estimated
         description: |
           {{ doc('dim_deel_employees_hris_cleaned__monthly_worker_cost_usd_estimated')}}
+
+      - name: job_profile
+        description: |
+          {{ doc('dim_deel_employees_hris_cleaned__job_profile')}}

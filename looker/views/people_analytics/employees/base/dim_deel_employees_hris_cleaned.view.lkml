@@ -994,6 +994,12 @@ view: dim_deel_employees_hris_cleaned {
     value_format: "0.00"
   }
 
+  dimension: job_profile {
+    type: string
+    sql: ${TABLE}.job_profile ;;
+    description: "A standardized classification that defines the responsibilities, required skills, and role expectations for a job, distinct from the job title."
+  }
+
 #}
 
 }
