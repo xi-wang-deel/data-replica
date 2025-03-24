@@ -9,8 +9,8 @@ eor_benefits,10,eor,TRUE
 eor_deel,9,organization,TRUE
 eor_exclusivity,9,eor,TRUE
 eor_mobility,38,eor,TRUE
-gp_payroll_employee_fee,36,gp,FALSE
-gp_payroll_funding_fee,46,gp,FALSE
+gp_payroll_employee_fee,36,gp,TRUE
+gp_payroll_funding_fee,46,gp,TRUE
 hris,-1,organization,TRUE
 legal_consulting,114,organization,FALSE
 legal_consulting,85,organization,FALSE
