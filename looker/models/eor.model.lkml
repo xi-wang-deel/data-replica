@@ -811,6 +811,11 @@ explore: eor_contracts {
     relationship: many_to_many
     sql_on: ${eor_contracts_base.organization_id} = ${fact_background_check_settings.organization_id} and ${eor_contracts_base.created_at_date} > ${fact_background_check_settings.created_at_date};;
   }
+  join: dim_ba_benefit_providers_per_country {
+    view_label: "Benfits providers per country"
+    relationship: one_to_many
+    sql_on: ${dim_ba_benefit_providers_per_country.legal_entity_id} = ${eor_contracts_base.eor_legal_entity_id} ;;
+  }
 }
 
 explore: eor_payslip_approvals {

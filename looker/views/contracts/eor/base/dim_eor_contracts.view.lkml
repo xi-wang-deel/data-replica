@@ -5021,7 +5021,21 @@ view: dim_eor_contracts {
     type: yesno
     group_label: "Benefit Info"
     sql: ${TABLE}.is_meal_voucher_offered ;;
-    description: "Flag (T/F) indicating if meal voucher benefit was ever offered to an employee"
+    description: "Flag (T/F) indicating if benefit was ever offered to an employee"
+  }
+
+  dimension: is_fertility_benefit_offered {
+    type: yesno
+    group_label: "Benefit Info"
+    sql: ${TABLE}.is_fertility_benefit_offered ;;
+    description: "Flag (T/F) indicating if fertility benefit was ever offered to an employee"
+  }
+
+  dimension: is_mental_health_benefit_offered {
+    type: yesno
+    group_label: "Benefit Info"
+    sql: ${TABLE}.is_mental_health_benefit_offered ;;
+    description: "Flag (T/F) indicating if mental health benefit was ever offered to an employee"
   }
 
   dimension: is_enrolled_to_healthcare_benefit {
@@ -5050,6 +5064,20 @@ view: dim_eor_contracts {
     group_label: "Benefit Info"
     description: "Flag (T/F) indicating if employee is currently enrolled to a meal voucher benefit"
     sql: ${TABLE}.is_enrolled_to_meal_voucher_benefit ;;
+  }
+
+  dimension: is_enrolled_to_fertility_benefit {
+    type: yesno
+    group_label: "Benefit Info"
+    description: "Flag (T/F) indicating if employee is currently enrolled to a fertility benefit"
+    sql: ${TABLE}.is_enrolled_to_fertility_benefit ;;
+  }
+
+  dimension: is_enrolled_to_mental_health_benefit {
+    type: yesno
+    group_label: "Benefit Info"
+    description: "Flag (T/F) indicating if employee is currently enrolled to a mental health benefit"
+    sql: ${TABLE}.is_enrolled_to_mental_health_benefit ;;
   }
 
   dimension: is_healthcare_benefit_mandatory {

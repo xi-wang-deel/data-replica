@@ -72,6 +72,18 @@ view: dim_ba_benefit_providers_per_country {
     description: "List of Global providers providing meal voucher benefits in the country"
   }
 
+  dimension: global_providers_fertility {
+    type: string
+    sql: ${TABLE}.global_providers_fertility ;;
+    description: "List of Global providers providing fertility benefits in the country"
+  }
+
+  dimension: global_providers_mental_health {
+    type: string
+    sql: ${TABLE}.global_providers_mental_health ;;
+    description: "List of Global providers providing mental health benefits in the country"
+  }
+
   dimension: local_providers_health {
     type: string
     sql: ${TABLE}.local_providers_health ;;
@@ -94,6 +106,18 @@ view: dim_ba_benefit_providers_per_country {
     type: string
     sql: ${TABLE}.local_providers_meal_voucher ;;
     description: "List of local providers providing meal voucher benefits in the country"
+  }
+
+  dimension: local_providers_fertility {
+    type: string
+    sql: ${TABLE}.local_providers_fertility ;;
+    description: "List of local providers providing fertility benefits in the country"
+  }
+
+  dimension: local_providers_mental_health {
+    type: string
+    sql: ${TABLE}.local_providers_mental_health ;;
+    description: "List of local providers providing mental health benefits in the country"
   }
 
   dimension: is_internal {

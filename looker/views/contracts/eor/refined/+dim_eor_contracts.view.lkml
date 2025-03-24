@@ -166,6 +166,104 @@ view: +dim_eor_contracts {
     ]
   }
 
+  set: details_benefits_healthcare {
+    fields: [
+      contract.contract_oid,
+      contract.admin_dash_link,
+      employment_country,
+      employee_legal_name,
+      is_active_now,
+      status,
+      actual_start_date,
+      end_date,
+      organization.csm,
+      is_healthcare_benefit_offered,
+      is_enrolled_to_healthcare_benefit
+    ]
+  }
+
+  set: details_benefits_life {
+    fields: [
+      contract.contract_oid,
+      contract.admin_dash_link,
+      employment_country,
+      employee_legal_name,
+      is_active_now,
+      status,
+      actual_start_date,
+      end_date,
+      organization.csm,
+      is_life_benefit_offered,
+      is_enrolled_to_life_benefit,
+    ]
+  }
+
+  set: details_benefits_pension {
+    fields: [
+      contract.contract_oid,
+      contract.admin_dash_link,
+      employment_country,
+      employee_legal_name,
+      is_active_now,
+      status,
+      actual_start_date,
+      end_date,
+      organization.csm,
+      is_pension_benefit_offered,
+      is_enrolled_to_pension_benefit
+    ]
+  }
+
+  set: details_benefits_meal_voucher {
+    fields: [
+      contract.contract_oid,
+      contract.admin_dash_link,
+      employment_country,
+      employee_legal_name,
+      is_active_now,
+      status,
+      actual_start_date,
+      end_date,
+      organization.csm,
+      is_meal_voucher_benefit_offered,
+      is_enrolled_to_meal_voucher_benefit
+    ]
+  }
+
+  set: details_benefits_fertility {
+    fields: [
+      contract.contract_oid,
+      contract.admin_dash_link,
+      employment_country,
+      employee_legal_name,
+      is_active_now,
+      status,
+      actual_start_date,
+      end_date,
+      organization.csm,
+      is_fertility_benefit_offered,
+      is_enrolled_to_fertility_benefit
+    ]
+  }
+
+  set: details_benefits_mental_health {
+    fields: [
+      contract.contract_oid,
+      contract.admin_dash_link,
+      employment_country,
+      employee_legal_name,
+      is_active_now,
+      status,
+      actual_start_date,
+      end_date,
+      organization.csm,
+      is_mental_health_benefit_offered,
+      is_enrolled_to_mental_health_benefit
+    ]
+  }
+
+
+
 #}
 
 #########################
@@ -690,6 +788,8 @@ view: +dim_eor_contracts {
     group_label: "Contract Counts"
   }
 
+  # BENEFITS MEASURES
+
   measure: count_healthcare_benefit_offered {
     type: count
     group_label: "Benefit"
@@ -697,7 +797,7 @@ view: +dim_eor_contracts {
       field: is_healthcare_benefit_offered
       value: "yes"
     }
-    drill_fields: [detail*]
+    drill_fields: [details_benefits_healthcare*]
     description: "Count EOR contracts with healthcare benefit offered"
   }
 
@@ -708,7 +808,7 @@ view: +dim_eor_contracts {
       field: is_pension_benefit_offered
       value: "yes"
     }
-    drill_fields: [detail*]
+    drill_fields: [details_benefits_pension*]
     description: "Count EOR contracts with pension benefit offered"
   }
 
@@ -719,7 +819,7 @@ view: +dim_eor_contracts {
       field: is_life_benefit_offered
       value: "yes"
     }
-    drill_fields: [detail*]
+    drill_fields: [details_benefits_life*]
     description: "Count EOR contracts with life insurance benefit offered"
   }
 
@@ -730,8 +830,30 @@ view: +dim_eor_contracts {
       field: is_meal_voucher_benefit_offered
       value: "yes"
     }
-    drill_fields: [detail*]
+    drill_fields: [details_benefits_meal_voucher*]
     description: "Count EOR contracts with meal voucher benefit offered"
+  }
+
+  measure: count_fertility_benefit_offered {
+    type: count
+    group_label: "Benefit"
+    filters: {
+      field: is_fertility_benefit_offered
+      value: "yes"
+    }
+    drill_fields: [details_benefits_fertility*]
+    description: "Count EOR contracts with fertility benefit offered"
+  }
+
+  measure: count_mental_health_benefit_offered {
+    type: count
+    group_label: "Benefit"
+    filters: {
+      field: is_mental_health_benefit_offered
+      value: "yes"
+    }
+    drill_fields: [details_benefits_mental_health*]
+    description: "Count EOR contracts with mental health benefit offered"
   }
 
   measure: count_healthcare_benefit_enrolled {
@@ -741,7 +863,7 @@ view: +dim_eor_contracts {
       field: is_enrolled_to_healthcare_benefit
       value: "yes"
     }
-    drill_fields: [detail*]
+    drill_fields: [details_benefits_healthcare*]
     description: "Count EOR contracts enrolled to healthcare benefit"
   }
 
@@ -752,7 +874,7 @@ view: +dim_eor_contracts {
       field: is_enrolled_to_pension_benefit
       value: "yes"
     }
-    drill_fields: [detail*]
+    drill_fields: [details_benefits_pension*]
     description: "Count EOR contracts enrolled to pension benefit"
   }
 
@@ -763,7 +885,7 @@ view: +dim_eor_contracts {
       field: is_enrolled_to_life_benefit
       value: "yes"
     }
-    drill_fields: [detail*]
+    drill_fields: [details_benefits_life*]
     description: "Count EOR contracts enrolled to life insurance benefit"
   }
 
@@ -774,8 +896,96 @@ view: +dim_eor_contracts {
       field: is_enrolled_to_meal_voucher_benefit
       value: "yes"
     }
-    drill_fields: [detail*]
+    drill_fields: [details_benefits_meal_voucher*]
     description: "Count EOR contracts enrolled to meal voucher benefit"
+  }
+
+  measure: count_fertility_benefit_enrolled {
+    type: count
+    group_label: "Benefit"
+    filters: {
+      field: is_enrolled_to_fertility_benefit
+      value: "yes"
+    }
+    drill_fields: [details_benefits_fertility*]
+    description: "Count EOR contracts enrolled to fertility benefit"
+  }
+
+  measure: count_mental_health_benefit_enrolled {
+    type: count
+    group_label: "Benefit"
+    filters: {
+      field: is_enrolled_to_mental_health_benefit
+      value: "yes"
+    }
+    drill_fields: [details_benefits_mental_health*]
+    description: "Count EOR contracts enrolled to mental health benefit"
+  }
+
+  measure: count_healthcare_benefit_not_enrolled {
+    type: count
+    group_label: "Benefit"
+    filters: {
+      field: is_enrolled_to_healthcare_benefit
+      value: "no"
+    }
+    drill_fields: [details_benefits_healthcare*]
+    description: "Count EOR contracts not enrolled to healthcare benefit"
+  }
+
+  measure: count_pension_benefit_not_enrolled {
+    type: count
+    group_label: "Benefit"
+    filters: {
+      field: is_enrolled_to_pension_benefit
+      value: "no"
+    }
+    drill_fields: [details_benefits_pension*]
+    description: "Count EOR contracts not enrolled to pension benefit"
+  }
+
+  measure: count_life_benefit_not_enrolled {
+    type: count
+    group_label: "Benefit"
+    filters: {
+      field: is_enrolled_to_life_benefit
+      value: "no"
+    }
+    drill_fields: [details_benefits_life*]
+    description: "Count EOR contracts not enrolled to life insurance benefit"
+  }
+
+  measure: count_meal_voucher_benefit_not_enrolled {
+    type: count
+    group_label: "Benefit"
+    filters: {
+      field: is_enrolled_to_meal_voucher_benefit
+      value: "no"
+    }
+    drill_fields: [details_benefits_meal_voucher*]
+    description: "Count EOR contracts not enrolled to meal voucher benefit"
+  }
+
+  measure: count_fertility_benefit_not_enrolled {
+    type: count
+    group_label: "Benefit"
+    filters: {
+      field: is_enrolled_to_fertility_benefit
+      value: "no"
+    }
+    drill_fields: [details_benefits_fertility*]
+    description: "Count EOR contracts not enrolled to fertility benefit"
+  }
+
+  measure: count_mental_health_benefit_not_enrolled {
+    type: count
+    group_label: "Benefit"
+    filters: {
+      field: is_enrolled_to_mental_health_benefit
+      value: "no"
+    }
+    drill_fields: [details_benefits_mental_health*]
+    description: "Count EOR contracts not enrolled to mental health benefit"
   }
 
   measure: pct_healthcare_benefit_offered {
@@ -783,7 +993,7 @@ view: +dim_eor_contracts {
     label: "% Contracts with healthcare offered"
     group_label: "Benefit"
     sql: ${count_healthcare_benefit_offered} / ${count};;
-    drill_fields: [detail*]
+    drill_fields: [details_benefits_healthcare*]
     value_format_name: percent_2
     description: "% of EOR contracts with healthcare benefit offered out of all EOR contracts"
   }
@@ -793,7 +1003,7 @@ view: +dim_eor_contracts {
     label: "% Contracts with pension offered"
     group_label: "Benefit"
     sql: ${count_pension_benefit_offered} / ${count};;
-    drill_fields: [detail*]
+    drill_fields: [details_benefits_pension*]
     value_format_name: percent_2
     description: "% of EOR contracts with pension benefit offered out of all EOR contracts"
   }
@@ -803,7 +1013,7 @@ view: +dim_eor_contracts {
     label: "% Contracts with life insurance offered"
     group_label: "Benefit"
     sql: ${count_life_benefit_offered} / ${count};;
-    drill_fields: [detail*]
+    drill_fields: [details_benefits_life*]
     value_format_name: percent_2
     description: "% of EOR contracts with life insurance benefit offered out of all EOR contracts"
   }
@@ -813,9 +1023,29 @@ view: +dim_eor_contracts {
     label: "% Contracts with meal voucher offered"
     group_label: "Benefit"
     sql: ${count_meal_voucher_benefit_offered} / ${count};;
-    drill_fields: [detail*]
+    drill_fields: [details_benefits_meal_voucher*]
     value_format_name: percent_2
     description: "% of EOR contracts with meal voucher benefit offered out of all EOR contracts"
+  }
+
+  measure: pct_fertility_benefit_offered {
+    type: number
+    label: "% Contracts with fertility offered"
+    group_label: "Benefit"
+    sql: ${count_fertility_benefit_offered} / ${count};;
+    drill_fields: [details_benefits_fertility*]
+    value_format_name: percent_2
+    description: "% of EOR contracts with fertility benefit offered out of all EOR contracts"
+  }
+
+  measure: pct_mental_health_benefit_offered {
+    type: number
+    label: "% Contracts with mental health offered"
+    group_label: "Benefit"
+    sql: ${count_mental_health_benefit_offered} / ${count};;
+    drill_fields: [details_benefits_mental_health*]
+    value_format_name: percent_2
+    description: "% of EOR contracts with mental health benefit offered out of all EOR contracts"
   }
 
   measure: pct_healthcare_benefit_enrolled {
@@ -823,7 +1053,7 @@ view: +dim_eor_contracts {
     label: "% Contracts enrolled to healthcare"
     group_label: "Benefit"
     sql: ${count_healthcare_benefit_enrolled} / ${count};;
-    drill_fields: [detail*]
+    drill_fields: [details_benefits_healthcare*]
     value_format_name: percent_2
     description: "% of EOR contracts enrolled to healthcare benefit out of all EOR contracts"
   }
@@ -833,7 +1063,7 @@ view: +dim_eor_contracts {
     label: "% Contracts enrolled to pension"
     group_label: "Benefit"
     sql: ${count_pension_benefit_enrolled} / ${count};;
-    drill_fields: [detail*]
+    drill_fields: [details_benefits_pension*]
     value_format_name: percent_2
     description: "% of EOR contracts enrolled to pension benefit out of all EOR contracts"
   }
@@ -843,7 +1073,7 @@ view: +dim_eor_contracts {
     label: "% Contracts enrolled to life insurance"
     group_label: "Benefit"
     sql: ${count_life_benefit_enrolled} / ${count};;
-    drill_fields: [detail*]
+    drill_fields: [details_benefits_life*]
     value_format_name: percent_2
     description: "% of EOR contracts enrolled to life insurance benefit out of all EOR contracts"
   }
@@ -853,9 +1083,29 @@ view: +dim_eor_contracts {
     label: "% Contracts enrolled to meal voucher"
     group_label: "Benefit"
     sql: ${count_meal_voucher_benefit_enrolled} / ${count};;
-    drill_fields: [detail*]
+    drill_fields: [details_benefits_meal_voucher*]
     value_format_name: percent_2
     description: "% of EOR contracts enrolled to meal voucher benefit out of all EOR contracts"
+  }
+
+  measure: pct_fertility_benefit_enrolled {
+    type: number
+    label: "% Contracts enrolled to fertility"
+    group_label: "Benefit"
+    sql: ${count_fertility_benefit_enrolled} / ${count};;
+    drill_fields: [details_benefits_fertility*]
+    value_format_name: percent_2
+    description: "% of EOR contracts enrolled to fertility benefit out of all EOR contracts"
+  }
+
+  measure: pct_mental_health_benefit_enrolled {
+    type: number
+    label: "% Contracts enrolled to mental health"
+    group_label: "Benefit"
+    sql: ${count_mental_health_benefit_enrolled} / ${count};;
+    drill_fields: [details_benefits_mental_health*]
+    value_format_name: percent_2
+    description: "% of EOR contracts enrolled to mental health benefit out of all EOR contracts"
   }
 
   measure: sum_nonoptional_missing_contract_requirements {
