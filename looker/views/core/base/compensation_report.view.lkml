@@ -172,6 +172,14 @@ view: compensation_report {
     description: "Includes grouped job title from the steps in salary insights pipeline. Null in many cases          "
   }
 
+  dimension: job_title_name {
+    label: "Job Title Name"
+    group_label: "Job title fields"
+    type: string
+    sql: ${TABLE}.job_title_name ;;
+    description: "Includes job title name for each contract. Can be null as job title is not mandatory for all contract types"
+  }
+
   dimension: seniority_level_clean {
     type: number
     group_label: "Seniority fields"
