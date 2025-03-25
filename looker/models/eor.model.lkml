@@ -31,7 +31,6 @@ include: "/looker/views/deel_hr/time_off/*/*time_off_policies.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_accounts.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_opportunities.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
-include: "/looker/views/deel_growth/salesforce/*/*customer_success_manager.view.lkml"
 
 include: "/looker/views/fintech/finance/*/*contract_deposits.view.lkml"
 include: "/looker/views/fintech/payments/invoices/*/*fact_invoices_payment_cycles.view.lkml"
@@ -57,6 +56,7 @@ include: "/looker/views/onboarding/verifications/*/*fact_background_check_settin
 
 include: "/looker/views/revenue/*/*fact_eor_benefit_revenues.view.lkml"
 
+include: "/looker/views/deel_growth/salesforce/*/salesforce_users.view.lkml"
 
 
 ################
@@ -488,7 +488,6 @@ explore: eor_contracts {
     , -eor_off_cycle_invoices.transaction_id
     , -invoices.transaction_id
     , -parent_invoices.transaction_id
-    , -customer_success_manager.user_id
     , -client.users_id
     , -contract_creator.users_id
     , -contract.worker_country_id
@@ -680,11 +679,6 @@ explore: eor_contracts {
     relationship: one_to_many
     sql_on: ${organization.organization_id} = ${organization_tags.organization_id} ;;
   }
-  join: customer_success_manager {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
-  }
   join: eor_benefit_revenues {
     from: fact_eor_benefit_revenues
     type: left_outer
@@ -815,6 +809,12 @@ explore: eor_contracts {
     view_label: "Benfits providers per country"
     relationship: one_to_many
     sql_on: ${dim_ba_benefit_providers_per_country.legal_entity_id} = ${eor_contracts_base.eor_legal_entity_id} ;;
+  }
+  join: customer_success_manager {
+    from: salesforce_users
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id} ;;
   }
 }
 

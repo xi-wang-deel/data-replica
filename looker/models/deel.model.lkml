@@ -76,7 +76,7 @@ include: "/looker/views/data/*/*fact_dbt_model_executions.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_accounts.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_opportunities.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
-include: "/looker/views/deel_growth/salesforce/*/*customer_success_manager.view.lkml"
+
 
 
 include: "/looker/views/deel_hr/deel_hr_core/*/*dim_hris_profile_demographics.view.lkml"
@@ -318,13 +318,6 @@ explore: child_invoices {
     sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
   }
 
-  join: customer_success_manager {
-    from: customer_success_manager
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
-  }
-
   join: client {
     from: dim_profile
     type: left_outer
@@ -531,13 +524,6 @@ explore: parent_invoices {
     sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
   }
 
-  join: customer_success_manager {
-    from: customer_success_manager
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
-  }
-
   join: parent_organization {
     from: dim_organization
     type: left_outer
@@ -650,12 +636,6 @@ explore: teams {
     sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
   }
 
-  join: customer_success_manager {
-    from: customer_success_manager
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
-  }
 }
 
 explore: withdrawals {
@@ -1436,13 +1416,6 @@ explore: fact_invoices {
     type: full_outer
     relationship: many_to_one
     sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
-  }
-
-  join: customer_success_manager {
-    from: customer_success_manager
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
   }
 
   join: client {

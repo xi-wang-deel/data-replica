@@ -28,7 +28,6 @@ include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_accounts.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
-include: "/looker/views/deel_growth/salesforce/*/*customer_success_manager.view.lkml"
 
 include: "/looker/views/fintech/payments/*/*fact_payment_statement_fx_fees_comparisons.view.lkml"
 
@@ -339,7 +338,7 @@ explore: saas_driver_tree {
   }
 
   join: customer_success_manager {
-    from: customer_success_manager
+    from: salesforce_users
     type: left_outer
     relationship: many_to_one
     sql_on: ${customer_success_manager.user_id} = ${organization.csm_id};;
@@ -370,7 +369,7 @@ explore: shield_driver_tree {
   }
 
   join: customer_success_manager {
-    from: customer_success_manager
+    from: salesforce_users
     type: left_outer
     relationship: many_to_one
     sql_on: ${customer_success_manager.user_id} = ${organization.csm_id};;
@@ -400,7 +399,7 @@ explore: fintech_driver_tree {
   }
 
   join: customer_success_manager {
-    from: customer_success_manager
+    from: salesforce_users
     type: left_outer
     relationship: many_to_one
     sql_on: ${customer_success_manager.user_id} = ${organization.csm_id};;
@@ -437,7 +436,7 @@ explore: eor_driver_tree {
   }
 
   join: customer_success_manager {
-    from: customer_success_manager
+    from: salesforce_users
     type: left_outer
     relationship: many_to_one
     sql_on: ${customer_success_manager.user_id} = ${organization.csm_id};;

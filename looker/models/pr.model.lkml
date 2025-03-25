@@ -12,7 +12,6 @@ include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
-include: "/looker/views/deel_growth/salesforce/*/*customer_success_manager.view.lkml"
 
 include: "/looker/views/fintech/payments/*/*payments.view.lkml"
 include: "/looker/views/fintech/payments/*/*withdrawal_notifications.view.lkml"
@@ -59,13 +58,6 @@ explore: child_invoices {
     type: full_outer
     relationship: many_to_one
     sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
-  }
-
-  join: customer_success_manager {
-    from: customer_success_manager
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
   }
 
   join: client {

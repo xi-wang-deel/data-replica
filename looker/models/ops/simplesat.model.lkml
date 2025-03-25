@@ -14,9 +14,8 @@ include: "/looker/views/ops/jira/*/*fact_jira_issues.view.lkml"
 include: "/looker/views/core/*/*dim_profile.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 
-include: "/looker/views/deel_growth/salesforce/*/*customer_success_manager.view.lkml"
-
 include: "/looker/views/ops/zendesk/*/*tickets.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/salesforce_users.view.lkml"
 
 
 
@@ -51,15 +50,6 @@ explore: simplesat_hrx_nps_surveys {
     relationship: many_to_one
   }
 
-  join: customer_success_manager   {
-    view_label: "Organization"
-    from: customer_success_manager
-    type: left_outer
-    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id} ;;
-    relationship: many_to_one
-    fields: [customer_success_manager.csm_region]
-  }
-
  join: fact_contracts {
    from:  dim_contracts
    type: left_outer
@@ -83,6 +73,13 @@ explore: simplesat_hrx_nps_surveys {
     relationship: one_to_one
     fields: [fact_jira_issues.issues_view_pure_set*]
   }
+
+  join: customer_success_manager {
+    from: salesforce_users
+    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id} ;;
+    relationship: many_to_one
+  }
+
 
 }
 

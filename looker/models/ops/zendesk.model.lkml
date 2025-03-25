@@ -19,7 +19,8 @@ include: "/looker/views/ops/jira/*/*fact_jira_slas.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_profile.view.lkml"
 
-include: "/looker/views/deel_growth/salesforce/*/*customer_success_manager.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/salesforce_users.view.lkml"
+
 
 ################
 #---EXPLORES---#
@@ -231,19 +232,19 @@ explore: tickets {
     relationship: one_to_one
   }
 
-  join: customer_success_manager {
-    from: customer_success_manager
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id} ;;
-  }
-
   join: enduser_profile {
     from: dim_profile
     view_label: "Requester Profile Admin Details"
     type: left_outer
     sql_on: ${requester.email} = ${enduser_profile.email} ;;
     relationship: one_to_one
+  }
+
+  join: customer_success_manager {
+    from: salesforce_users
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id} ;;
   }
 
   join: zendesk_support_deel__tickets_support_rate {

@@ -20,8 +20,6 @@ include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_profile.view.lkml"
 
-include: "/looker/views/deel_growth/salesforce/*/*customer_success_manager.view.lkml"
-
 include: "/looker/views/deel_hr/time_off/*/*time_off_requests.view.lkml"
 
 
@@ -48,13 +46,6 @@ explore: dim_deel_employment_employments {
     type: left_outer
     relationship: many_to_one
     sql_on: ${dim_deel_employment_entities.organization_id} = ${dim_organization.organization_id} ;;
-  }
-
-  join: customer_success_manager {
-    from: customer_success_manager
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${dim_organization.csm_id} = ${customer_success_manager.user_id} ;;
   }
 
   join: fact_payroll_cycles {

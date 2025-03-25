@@ -25,7 +25,7 @@ include: "/looker/views/core/base/dim_user.view.lkml"
 include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
 
-include: "/looker/views/deel_growth/salesforce/*/*customer_success_manager.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/salesforce_users.view.lkml"
 
 include: "/looker/views/deel_hr/time_off/*/*.view.lkml"
 include: "/looker/views/deel_hr/*/*fact_hris_termination_details.view.lkml"
@@ -70,7 +70,7 @@ include: "/looker/views/reporting/payroll/*/*rpt_payroll_settings_aggregation_da
 include: "/looker/views/success/*/*gainsight_success_plan.view.lkml"
 
 
-
+include: "/looker/views/deel_growth/salesforce/*/salesforce_users.view.lkml"
 
 
 
@@ -667,7 +667,7 @@ explore: dim_gp_employments {
   }
 
   join: customer_success_manager {
-    from: customer_success_manager
+    from: salesforce_users
     view_label: "Customer Success Manager"
     type: left_outer
     relationship: many_to_one

@@ -23,14 +23,14 @@ include: "/looker/views/machine_learning/*/*fact_jira_risks_escalations_rca_grou
 
 include: "/looker/views/platform/*/*fact_admin_tags.view.lkml"
 
-include: "/looker/views/deel_growth/salesforce/*/*customer_success_manager.view.lkml"
-
 include: "/looker/views/ops/zendesk/*/groups.view.lkml"
 include: "/looker/views/ops/zendesk/*/*satisfaction_rating.view.lkml"
 include: "/looker/views/ops/zendesk/*/*tickets.view.lkml"
 include: "/looker/views/ops/zendesk/*/zd_jira_links.view.lkml"
 include: "/looker/views/ops/zendesk/*/*users.view.lkml"
 include: "/looker/views/ops/zendesk/*/*zendesk_support_deel__tickets_support_rate.view.lkml"
+
+include: "/looker/views/deel_growth/salesforce/*/salesforce_users.view.lkml"
 
 
 
@@ -143,13 +143,6 @@ explore: fact_jira_issues {
     sql_on: ${contract.organization_id} = ${contract_organization.organization_id} or ${fact_jira_issues.ea_redlining_organization_id} = ${contract_organization.organization_id}
             or ${fact_jira_issues.opsf_org_id} = ${contract_organization.organization_id};;
     relationship: many_to_one
-  }
-
-  join: customer_success_manager {
-    from: customer_success_manager
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${contract_organization.csm_id} = ${customer_success_manager.user_id} ;;
   }
 
   join: account_owner_direct_manager {
@@ -298,6 +291,13 @@ explore: fact_jira_issues {
     type: left_outer
     relationship: many_to_many
     sql_on: ${contract_organization.organization_id} = ${fact_admin_tags.organization_id}  ;;
+  }
+
+  join: customer_success_manager {
+    from: salesforce_users
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id} ;;
   }
 }
 
