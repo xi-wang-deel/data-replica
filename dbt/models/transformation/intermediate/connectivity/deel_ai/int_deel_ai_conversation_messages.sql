@@ -86,6 +86,9 @@ conversation_sat_scores as (
 
     select
         deel_ai_conversation_id as conversation_id,
+        customer_sentiment_reasoning,
+        agent_communication_reasoning,
+        resolution_reasoning,
         customer_sentiment_score,
         agent_communication_score,
         resolution_score,
@@ -148,6 +151,9 @@ final as (
         root_causes.zd_root_cause,
         root_causes.zd_root_cause_domain_title,
         root_causes.zd_root_cause_issue,
+        sat_scores.customer_sentiment_reasoning,
+        sat_scores.agent_communication_reasoning,
+        sat_scores.resolution_reasoning,
 
         -- Numerics
         messages.feedback_score,

@@ -312,3 +312,15 @@ models:
       - name: zd_root_cause_issue
         description: |
           {{ doc("stg_data_science_deel__deel_ai_root_cause__zd_root_cause_issue") }}
+
+      - name: customer_sentiment_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__customer_sentiment_reasoning") }}
+      
+      - name: agent_communication_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_communication_reasoning") }}
+      
+      - name: resolution_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__resolution_reasoning") }}

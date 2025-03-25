@@ -67,9 +67,16 @@ final as (
         messages.country_codes,
         messages.reason_for_chat,
         messages.sop_required,
+
+        -- Zendesk root cause
         messages.zd_root_cause,
         messages.zd_root_cause_domain_title,
         messages.zd_root_cause_issue,
+
+        -- SAT score reasoning
+        messages.customer_sentiment_reasoning,
+        messages.agent_communication_reasoning,
+        messages.resolution_reasoning,
 
         messages.feedback_score,
         messages.routing_cost,
