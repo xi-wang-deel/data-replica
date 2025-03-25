@@ -84,3 +84,7 @@ Total number of active contracts, only for USP embedded contracts
 {% docs int_legal_entity__count_hris_not_lw_contracts_active %}
 Total number of active contracts, only for HRIS contracts with not light weight app experience
 {% enddocs %}
+
+{% docs int_legal_entity__is_expense_card_enabled %}
+Taking the organization + status from expense cards data, this boolean indicates if an expense card is enabled for that org
+{% enddocs %}

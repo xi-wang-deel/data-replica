@@ -16,6 +16,8 @@ models:
       - name: profile_id
         description: |
           {{ doc("stg_deel_expense_cards__employees__profile_id") }}
+        data_tests:
+          - unique
       
       - name: employee_id
         description: |

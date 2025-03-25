@@ -317,3 +317,7 @@ models:
       - name: last_name_english_characters
         description: |
           {{ doc("int_profile__last_name_english_characters") }}
+
+      - name: is_expense_card_enabled
+        description: |
+          {{ doc("int_profile__is_expense_card_enabled") }}

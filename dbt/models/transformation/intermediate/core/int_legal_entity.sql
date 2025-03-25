@@ -187,6 +187,15 @@ eor_legal_active_contracts as (
     group by 1
 ),
 
+deel_expense_cards as (
+    select
+        organization_id,
+        iff(status = 'ACTIVE', true, false) as is_expense_card_enabled
+    from {{ ref('stg_deel_expense_cards__legal_entities') }}
+    qualify row_number() over (partition by organization_id order by updated_at desc) = 1
+
+),
+
 final as (
     select
         -- IDs
@@ -263,7 +272,7 @@ final as (
         le.vat_id is null or le.registration_number is null or base_org.industry is null as is_missing_information,
         pp.has_org_opted_in_ghq as has_org_opted_in_ghq_for_peo,
         le.is_registration_action_required,
-
+        dec.is_expense_card_enabled,
         -- Timestamps
         gi.gp_plugin_enabled_at,
         le.created_at,
@@ -326,6 +335,8 @@ final as (
             on le.legal_entity_id = cac.client_legal_entity_id
         left join eor_legal_active_contracts as eac
             on le.legal_entity_id = eac.legal_entity_id
+        left join deel_expense_cards as dec
+            on le.organization_id = dec.organization_id
 )
 
 select *

@@ -296,3 +296,7 @@ models:
       - name: profile_category
         description: |
           {{ doc("stg_deel_public__profile__profile_category") }}
+
+      - name: is_expense_card_enabled
+        description: |
+          {{ doc("int_profile__is_expense_card_enabled") }}

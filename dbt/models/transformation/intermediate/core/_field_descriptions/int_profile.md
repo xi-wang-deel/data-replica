@@ -127,3 +127,8 @@ First name with non-English characters translated to English characters
 {% docs int_profile__last_name_english_characters %}
 Last name with non-English characters translated to English characters
 {% enddocs %}
+
+{% docs int_profile__is_expense_card_enabled %}
+Taking the profile + status from expense cards data, this boolean indicates if an expense card is enabled for that profile
+{% enddocs %}
+

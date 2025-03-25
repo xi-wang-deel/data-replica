@@ -67,6 +67,7 @@ final as (
         i.company_personal_id_type,
         i.company_personal_id,
         i.is_auto_withdraw_enabled,
+        i.is_expense_card_enabled,
         i.is_deel_employee, -- DO NOT bring this field to Looker (Elijah)
         i.earned_wage_access_status,
 

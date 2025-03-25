@@ -79,7 +79,7 @@ with final as (
         is_missing_information,
         has_org_opted_in_ghq_for_peo,
         is_registration_action_required,
-
+        is_expense_card_enabled,
         -- Timestamps
         gp_plugin_enabled_at,
         created_at,

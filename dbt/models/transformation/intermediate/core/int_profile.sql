@@ -392,6 +392,13 @@ earned_wage_access_workers as (
     qualify row_number() over (partition by profile_id order by iff(status = 'ACTIVE', 1, 0) desc) = 1
 ),
 
+deel_expense_cards as (
+    select
+        profile_id,
+        iff(status = 'ACTIVE', true, false) as is_expense_card_enabled
+    from {{ ref('stg_deel_expense_cards__employees') }}
+),
+
 final as (
     select distinct
         bp.profile_id,
@@ -452,6 +459,7 @@ final as (
         bp.company_personal_id_type,
         bp.company_personal_id,
         bp.is_auto_withdraw_enabled,
+        dec.is_expense_card_enabled,
         coalesce(int_emp.profile_id is not null, false) as is_deel_employee,
         ewa.status as earned_wage_access_status,
 
@@ -590,6 +598,8 @@ final as (
             on bp.profile_id = mass_uploads.profile_id
         left join earned_wage_access_workers as ewa
             on bp.profile_id = ewa.profile_id
+        left join deel_expense_cards as dec
+            on bp.profile_id = dec.profile_id
 )
 
 select *
