@@ -21,13 +21,13 @@ models:
           description: |
             {{ doc("stg_google_search_console_deel__keyword_page_report__traffic_date") }}
 
-        - name: country_code
+        - name: segment
           description: |
-            {{ doc("int_search_console_google__country_code") }}
+            {{ doc("int_search_console_google__segment") }}
 
-        - name: keyword
+        - name: funnel_stage
           description: |
-            {{ doc("stg_google_search_console_deel__keyword_page_report__keyword") }}
+            {{ doc("int_search_console_google__funnel_stage") }}
 
         - name: traffic_source
           description: |

@@ -1,7 +1,11 @@
 # int_search_console_google
 
-{% docs int_search_console_google__country_code %}
-The code of the country associated with the search data
+{% docs int_search_console_google__funnel_stage %}
+Lifecycle stage the campaign is targeting, e.g. "awareness", "conversion"
+{% enddocs %}
+
+{% docs int_search_console_google__segment %}
+The audience segment targeted by the marketing email
 {% enddocs %}
 
 {% docs int_search_console_google__traffic_source %}

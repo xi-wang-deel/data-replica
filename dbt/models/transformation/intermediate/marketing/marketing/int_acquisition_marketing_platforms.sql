@@ -13,10 +13,6 @@ with date_base as (
     where date <= current_date()
 ),
 
-regions as (
-    select distinct deel_region from {{ ref('stg_seeds_countries') }}
-),
-
 paid_platforms as (
     select * from {{ ref('int_paid_platforms') }}
     -- LinkedIn provides free spend quotas (where costs are reported by the API but not actually billed). These are excluded to ensure accurate cost-to-budget comparisons.
@@ -120,50 +116,42 @@ website_sessions_metrics as (
 -- Aggregate search console stats from Google on the model's grain
 search_console_metrics as (
     select
+        unique_key,
         traffic_date as reporting_date,
-        'no_funnel_stage_attributed' as funnel_stage,
+        funnel_stage,
         marketing_program,
         marketing_team,
         traffic_source,
         business_unit,
         primary_product_code,
-        'no_segment_attributed' as segment,
+        segment,
         region,
         sub_region,
-        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'funnel_stage', 'marketing_program', 'marketing_team', 'traffic_source',
-            'business_unit', 'primary_product_code', 'segment', 'region', 'sub_region']) }} as unique_key,
-        sum(num_organic_clicks) as organic_clicks,
-        sum(num_organic_impressions) as organic_impressions
+        num_organic_clicks as organic_clicks,
+        num_organic_impressions as organic_impressions
     from search_console
-    group by all
 ),
 
 -- Get marketing emails stats from Hubspot on the model's grain
 marketing_email_metrics as (
     select
-        hme.traffic_date as reporting_date,
-        hme.funnel_stage,
-        hme.marketing_program,
-        hme.marketing_team,
-        hme.traffic_source,
-        hme.business_unit,
-        hme.primary_product_code,
-        hme.segment,
-        coalesce(r.deel_region, 'no_region_attributed') as region_adjusted,
-        'no_subregion_attributed' as sub_region,
-        {{ dbt_utils.generate_surrogate_key(['hme.traffic_date', 'hme.funnel_stage', 'hme.marketing_program', 'hme.marketing_team',
-            'hme.traffic_source', 'hme.business_unit', 'hme.primary_product_code', 'hme.segment', 'region_adjusted', 'sub_region'
-            ]) }} as unique_key,
-        sum(hme.emails_sent) as emails_sent,
-        sum(hme.emails_opened) as emails_opened,
-        sum(hme.emails_clicked) as emails_clicked,
-        sum(hme.emails_delivered) as emails_delivered,
-        sum(hme.emails_unsubscribed) as emails_unsubscribed
-    from
-        hubspot_marketing_emails as hme
-        left join regions as r
-            on hme.region = r.deel_region
-    group by all
+        unique_key,
+        traffic_date as reporting_date,
+        funnel_stage,
+        marketing_program,
+        marketing_team,
+        traffic_source,
+        business_unit,
+        primary_product_code,
+        segment,
+        region,
+        sub_region,
+        emails_sent,
+        emails_opened,
+        emails_clicked,
+        emails_delivered,
+        emails_unsubscribed
+    from hubspot_marketing_emails
 ),
 
 -- Unify date ranges for each source
@@ -227,7 +215,7 @@ ranges_unioned as (
         business_unit,
         primary_product_code,
         segment,
-        region_adjusted,
+        region,
         sub_region,
         min(reporting_date) as start_date,
         max(reporting_date) as end_date

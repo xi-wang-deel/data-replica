@@ -21,10 +21,6 @@ models:
           description: |
             {{ doc("int_marketing_emails__traffic_date") }}
 
-        - name: country_code
-          description: |
-            {{ doc("int_marketing_emails__country_code") }}
-
         - name: traffic_source
           description: |
             {{ doc("int_marketing_emails__traffic_source") }}

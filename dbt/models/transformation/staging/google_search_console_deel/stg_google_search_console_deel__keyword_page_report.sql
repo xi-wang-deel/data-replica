@@ -21,7 +21,8 @@ select
     -- deel vs "deel" keywords
     replace(keyword, '"', '') as keyword,
     site,
-    page,
+    page as page_url,
+    parse_url(page, 1):path::string as page_path,
     search_type,
     device,
     clicks as num_organic_clicks,

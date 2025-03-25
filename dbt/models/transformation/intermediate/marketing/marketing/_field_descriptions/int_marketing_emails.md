@@ -17,10 +17,6 @@ The marketing program with the email campaign
 The marketing team responsible for the email campaign
 {% enddocs %}
 
-{% docs int_marketing_emails__country_code %}
-The code of the country targeted by the marketing email
-{% enddocs %}
-
 {% docs int_marketing_emails__traffic_source %}
 The source through which the email marketing is managed e.g., hubspot, sendgrid
 {% enddocs %}
