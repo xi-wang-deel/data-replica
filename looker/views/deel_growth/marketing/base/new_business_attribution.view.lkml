@@ -44,6 +44,10 @@ view: new_business_attribution {
     group_label: "IDs"
     sql: ${TABLE}.account_id ;;
     description: "Account ID from Salesforce"
+    link: {
+      label: "View Account in Salesforce"
+      url: "https://deel.lightning.force.com/lightning/r/Account/{{ value }}/view"
+    }
   }
 
   dimension: opportunity_id {
@@ -51,6 +55,10 @@ view: new_business_attribution {
     group_label: "IDs"
     sql: ${TABLE}.opportunity_id ;;
     description: "Opportunity ID from Salesforce"
+    link: {
+      label: "View Opportunity in Salesforce"
+      url: "https://deel.lightning.force.com/lightning/r/Opportunity/{{ value }}/view"
+    }
   }
 
   dimension: salesforce_campaign_id {
@@ -379,6 +387,13 @@ dimension: d_touched_date {
     description: "Helper to compare the performance of current month with others based on how many days in the current month has passed"
   }
 
+  ##########
+  #--SETS--#
+  ##########
+
+  set: drill_set {
+    fields: [opportunity_id, opportunity_type_gtm, marketing_team, marketing_program, utm_medium, utm_source, marketing_campaigns.campaign_name, funnel_stage, business_unit, primary_product_code, qualifying_source_category, opportunity_owner_region, opportunity_owner_sub_region, opportunity_owner_segment, touched_date, sales_qualified_date, opportunities_sales_qualified, opportunities_sales_qualified_marketing_direct, opportunities_sales_qualified_marketing_influenced]
+  }
 
 ##################
 #----MEASURES----#
@@ -391,6 +406,7 @@ dimension: d_touched_date {
     sql: ${TABLE}.sales_qualified * ${opportunity_multiplier} * ${product_multiplier} ;;
     description: "The number of opportunities stamped with sales qualified date."
     value_format_name: decimal_0
+    drill_fields: [drill_set*]
   }
 
   measure: opportunities_sales_qualified_marketing_direct {
@@ -400,6 +416,7 @@ dimension: d_touched_date {
     sql: ${TABLE}.sales_qualified * ${TABLE}.marketing_direct * ${opportunity_multiplier} * ${product_multiplier} ;;
     description: "The number of opportunities qualified through direct marketing and stamped with sales qualified date."
     value_format_name: decimal_0
+    drill_fields: [drill_set*]
   }
 
   measure: opportunities_sales_qualified_marketing_influenced {
@@ -409,6 +426,7 @@ dimension: d_touched_date {
     sql: ${TABLE}.sales_qualified * ${TABLE}.marketing_influenced * ${opportunity_multiplier} * ${product_multiplier} ;;
     description: "The number of opportunities qualified through marketing influence and stamped with sales qualified date."
     value_format_name: decimal_0
+    drill_fields: [drill_set*]
   }
 
   measure: opportunities_sales_qualified_nonmarketing_horsemen {
@@ -418,6 +436,7 @@ dimension: d_touched_date {
     sql: ${opportunities_sales_qualified} - ${opportunities_sales_qualified_marketing_direct} - ${opportunities_sales_qualified_marketing_influenced} ;;
     description: "The number of opportunities qualified through nonmarketing horsemen and stamped with sales qualified date."
     value_format_name: decimal_0
+    drill_fields: [drill_set*]
   }
 
   measure: opportunities_closed_won {
@@ -427,6 +446,7 @@ dimension: d_touched_date {
     sql: ${TABLE}.closed_won * ${opportunity_multiplier} * ${product_multiplier} ;;
     description: "The number of opportunities that have closed as won."
     value_format_name: decimal_0
+    drill_fields: [drill_set*]
   }
 
   measure: opportunities_closed_won_marketing_direct {
@@ -436,6 +456,7 @@ dimension: d_touched_date {
     sql: ${TABLE}.closed_won * ${TABLE}.marketing_direct * ${opportunity_multiplier} * ${product_multiplier} ;;
     description: "The number of opportunities qualified through direct marketing and stamped with sales qualified date."
     value_format_name: decimal_0
+    drill_fields: [drill_set*]
   }
 
   measure:  opportunities_closed_won_marketing_influenced {
@@ -445,6 +466,7 @@ dimension: d_touched_date {
     sql: ${TABLE}.closed_won * ${TABLE}.marketing_influenced * ${opportunity_multiplier} * ${product_multiplier} ;;
     description: "The number of opportunities qualified through marketing influence and stamped with sales qualified date."
     value_format_name: decimal_0
+    drill_fields: [drill_set*]
   }
 
   measure: pipeline_mrr_generated {
