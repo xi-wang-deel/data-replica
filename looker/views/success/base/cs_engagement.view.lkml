@@ -42,6 +42,12 @@ view: cs_engagement {
     description: "The Salesforce ID of the assigned CSM owner at the date of reporting."
   }
 
+  dimension: csm_journey {
+    type: string
+    sql: ${TABLE}.csm_journey ;;
+    description: "CSM Journey for the organization at the reporting date."
+  }
+
   dimension: csm_client_segment_at_date {
     type: string
     sql: ${TABLE}.csm_client_segment_at_date ;;

@@ -417,8 +417,8 @@ view: +cs_engagement {
 
   measure: csm_engagement_framework_score_final {
     label: "CSM Engagement Portfolio Score"
-    description: "Final score for the CSM Engagement Framework on the client portfolio. Calculated by the weigthed average of client scores. 4 points if client has an Order Form, 3 points if its Golden and expanding, 2 if Goldenn but not expanding, 1 if it's engaged and 0 for disengaged clients."
-    sql:${csm_engagement_framework_score_sum} / nullif(${total_active_clients_in_portfolio}, 0) ;;
+    description: "Final score for the CSM Engagement Framework on the client portfolio. Calculated by the weighted average of client scores. 4 points if client has an Order Form, 3 points if Golden and expanding, 2 if Golden but not expanding, 1 if engaged but not Golden and 0 if disengaged."
+    sql:${csm_engagement_framework_score_sum} / nullif(${total_active_clients}, 0) ;;
     type: number
     value_format_name: decimal_3
     drill_fields: [detail*]

@@ -508,6 +508,12 @@ view: cs_tech_stack {
     description: "Organization's segment at the reporting date."
   }
 
+  dimension: csm_journey {
+    type: string
+    sql: ${TABLE}.csm_journey ;;
+    description: "CSM Journey for the organization at the reporting date."
+  }
+
   dimension: engagement_framework_status {
     group_label: "Organization Dimensions"
     type: string
