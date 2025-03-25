@@ -1,4 +1,4 @@
--- fact_deel_daily_worker_status
+-- daily_worker_status
 {{
   config(
     materialized = 'table',
@@ -9,14 +9,26 @@
 }}
 
 with worker_dates as (
-    select
+    SELECT
         d.calendar_date,
         core.worker_id,
         core.preferred_name,
         core.department,
+        core.department_top_level,
         core.start_date,
         core.end_date,
-        core.worker_status,
+        -- Calculate historical status based on the calendar_date instead of CURRENT_DATE()
+        case
+            when core.start_date > d.calendar_date then 'FUTURE START'
+            when core.start_date <= d.calendar_date 
+                and (
+                    (core.end_date is null) 
+                    or core.end_date > d.calendar_date
+                ) then 'ACTIVE'
+            when core.start_date = core.end_date and core.end_date = d.calendar_date then 'NEVER_STARTED'
+            else 'TERMINATED'
+        end as historical_worker_status,
+        core.worker_status as current_worker_status,
         core.termination_category,
         core.termination_type,
         core.termination_impact,
@@ -25,7 +37,7 @@ with worker_dates as (
             else 0
         end as is_termination_date
     from {{ ref('dim_deel_dates') }} as d
-        inner join {{ ref('dim_deel_core') }} as core
+        inner join {{ ref('im_worker_profile') }} as core
             on
                 d.calendar_date >= dateadd(month, -1, core.start_date)
                 and (core.end_date is null or d.calendar_date <= dateadd(month, 1, core.end_date))
@@ -46,7 +58,7 @@ daily_active_workers as (
     from
         worker_dates
     where
-        worker_status = 'Active'
+        historical_worker_status = 'ACTIVE'
     group by
         calendar_date
 ),
@@ -71,16 +83,18 @@ revenue_per_worker as (
 final as (
     select
         wd.calendar_date,
-        wd.worker_id,
+        wd.worker_id, 
         wd.department,
+        wd.department_top_level,
         wd.preferred_name,
-        wd.worker_status,
+        wd.current_worker_status,
+        wd.historical_worker_status,
         wd.is_termination_date,
         wd.termination_type,
         wd.termination_impact,
         wd.termination_category,
-        case when wd.worker_status = 'Active' then 1 else 0 end as is_active,
-        case when wd.worker_status = 'Future Start' then 1 else 0 end as is_future_start,
+        case when wd.historical_worker_status = 'ACTIVE' then 1 else 0 end as is_active,
+        case when wd.historical_worker_status = 'FUTURE START' then 1 else 0 end as is_future_start,
         case when wd.is_termination_date = 1 then 1 else 0 end as is_terminated,
         coalesce(rpw.revenue_per_worker, 0) as daily_revenue_per_worker
     from

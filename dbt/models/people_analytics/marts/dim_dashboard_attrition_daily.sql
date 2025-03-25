@@ -21,7 +21,7 @@ with final as (
         d.is_first_day_of_month,
         d.relative_period,
         ws.worker_id,
-        ws.worker_status,
+        ws.historical_worker_status,
         ws.is_active,
         ws.is_future_start,
         ws.is_terminated,
@@ -52,8 +52,8 @@ with final as (
         case when ws.is_terminated = 1 and core.termination_impact = 'Regrettable' then 1 else 0 end as is_regrettable,
         case when ws.is_terminated = 1 and core.termination_impact = 'Non-regrettable' then 1 else 0 end as is_non_regrettable
     from {{ ref('dim_deel_dates') }} as d
-        inner join {{ ref('fact_deel_daily_worker_status') }} as ws on d.calendar_date = ws.calendar_date
-        inner join {{ ref('dim_deel_core') }} as core on ws.worker_id = core.worker_id
+        inner join {{ ref('daily_worker_status') }} as ws on d.calendar_date = ws.calendar_date
+        inner join {{ ref('im_worker_profile') }} as core on ws.worker_id = core.worker_id
 )
 
 select

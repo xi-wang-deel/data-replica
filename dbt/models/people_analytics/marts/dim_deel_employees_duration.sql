@@ -21,7 +21,7 @@ with final as (
             else 0
         end as is_terminated,
         greatest(datediff(day, start_date, coalesce(end_date, current_date())), 0) as duration_days
-    from {{ ref('dim_deel_core') }}
+    from {{ ref('im_worker_profile') }}
     where
         start_date is not null
         and start_date >= dateadd(year, -3, current_date())
