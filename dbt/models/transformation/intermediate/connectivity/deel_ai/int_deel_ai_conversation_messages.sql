@@ -95,6 +95,17 @@ conversation_sat_scores as (
 
 ),
 
+conversation_root_causes as (
+
+    select
+        deel_ai_conversation_id as conversation_id,
+        root_cause as zd_root_cause,
+        zd_root_cause_domain_title,
+        zd_root_cause_issue
+    from {{ ref('stg_data_science_deel__deel_ai_root_cause') }}
+
+),
+
 final as (
 
     select
@@ -134,6 +145,9 @@ final as (
         iff(conversations.user_type = 'DEEL_EVERYWHERE', chat_support_tags.items_in_interest, message_tags.items_in_interest) as items_in_interest,
         iff(conversations.user_type = 'DEEL_EVERYWHERE', chat_support_tags.country_codes, message_tags.country_codes) as country_codes,
         internal_tags.sop_required,
+        root_causes.zd_root_cause,
+        root_causes.zd_root_cause_domain_title,
+        root_causes.zd_root_cause_issue,
 
         -- Numerics
         messages.feedback_score,
@@ -209,6 +223,8 @@ final as (
             on conversations.conversation_id = internal_tags.conversation_id
         left join conversation_sat_scores as sat_scores
             on conversations.conversation_id = sat_scores.conversation_id
+        left join conversation_root_causes as root_causes
+            on conversations.conversation_id = root_causes.conversation_id
 
 )
 

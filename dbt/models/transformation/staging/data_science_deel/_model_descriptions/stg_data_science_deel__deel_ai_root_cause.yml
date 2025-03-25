@@ -17,6 +17,14 @@ models:
       - name: root_cause
         description: |
           {{ doc("stg_data_science_deel__deel_ai_root_cause__root_cause") }}
+
+      - name: zd_root_cause_domain_title
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_root_cause__zd_root_cause_domain_title") }}
+
+      - name: zd_root_cause_issue
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_root_cause__zd_root_cause_issue") }}
       
       - name: saved_at
         description: |

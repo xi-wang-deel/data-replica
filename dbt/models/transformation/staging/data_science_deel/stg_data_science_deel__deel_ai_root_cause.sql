@@ -17,6 +17,9 @@ with final as (
 
         -- Strings
         root_cause,
+        split_part(root_cause, '__', 1) as zd_root_cause_domain_title,
+        split_part(root_cause, '__', 2) as zd_root_cause_issue,
+
 
         -- Numerics
 

@@ -67,6 +67,9 @@ final as (
         messages.country_codes,
         messages.reason_for_chat,
         messages.sop_required,
+        messages.zd_root_cause,
+        messages.zd_root_cause_domain_title,
+        messages.zd_root_cause_issue,
 
         messages.feedback_score,
         messages.routing_cost,
