@@ -264,7 +264,7 @@ variable_compensation_base as ( -- CTE to build variable compensation base for D
         cvc.status,
         cvc.updated_at
     from {{ ref('stg_deel_public__contract_variable_compensations') }} as cvc
-        left join raw.deel_public.variable_compensations_contracts as vcc
+        left join {{ ref('stg_deel_public__variable_compensations_contracts') }} as vcc
             on cvc.variable_compensation_id = vcc.variable_compensation_id
         left join {{ ref('stg_deel_public__contract') }} as c1
             on vcc.contract_id = c1.contract_id
@@ -393,7 +393,7 @@ salesforce as ( -- Get information regarding Salesforce users
         user_id as sfdc_user_id,
         email,
         sales_lead as sfdc_sales_lead,
-        team as sfdc_team,
+        'Sales ' || sub_region as sfdc_team,
         products as sfdc_products
     from {{ ref('salesforce_users') }}
     qualify row_number() over (partition by email order by user_last_modified_at desc) = 1

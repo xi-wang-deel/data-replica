@@ -358,7 +358,7 @@ salesforce as ( -- Get information regarding Salesforce users
         user_id as sfdc_user_id,
         email,
         sales_lead as sfdc_sales_lead,
-        team as sfdc_team,
+        'Sales ' || sub_region as sfdc_team,
         products as sfdc_products
     from {{ ref('salesforce_users') }}
     qualify row_number() over (partition by email order by user_last_modified_at desc) = 1
