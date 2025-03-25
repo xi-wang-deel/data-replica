@@ -172,6 +172,9 @@ with final as (
         tic.custom_manager_involved as was_manager_involved,
         tic.custom_manager_reviewed as has_manager_reviewed,
         tic.custom_is_this_a_long_process_ as is_this_a_long_process,
+        tic.custom_ai_urgency_check as ai_urgency_check,
+        tic.custom_ai_urgency_comment_posted as ai_urgency_comment_posted,
+        tic.custom_ticket_in_ai_urgency_detector_flow as ai_urgency_detector_flow,
         case
             when tic.custom_is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment_ = 'potential_payroll_qa_error' then true
             when tic.custom_is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment_ = 'no_potential_payroll_qa_error' then false

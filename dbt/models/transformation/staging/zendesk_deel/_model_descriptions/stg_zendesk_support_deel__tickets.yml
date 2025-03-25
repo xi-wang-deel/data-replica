@@ -317,6 +317,18 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__is_this_a_long_process") }}
 
+      - name: ai_urgency_check
+        description: |
+          {{ doc("zendesk_support_deel_tickets__ai_urgency_check") }}
+
+      - name: ai_urgency_comment_posted
+        description: |
+          {{ doc("zendesk_support_deel_tickets__ai_urgency_comment_posted") }}
+
+      - name: ai_urgency_detector_flow
+        description: |
+          {{ doc("zendesk_support_deel_tickets__ai_urgency_detector_flow") }}
+
       - name: is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment
         description: |
           {{ doc("zendesk_support_deel_tickets__is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment") }}

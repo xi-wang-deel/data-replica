@@ -5719,5 +5719,30 @@ view: +tickets {
     drill_fields: [ticket_link, custom_root_cause_support, ai_root_cause]
   }
 
+  measure: count_ai_urgency_check {
+  label: "AI Urgent #"
+  group_label: "Urgency AI"
+  type: count
+  filters: [ai_urgency_check: "yes"]
+  description: "Count of tickets flagged as urgent by AI"
+}
+
+measure: count_ai_urgency_detector_flow {
+  label: "AI Urgency Detector Flow #"
+  group_label: "Urgency AI"
+  type: count
+  filters: [ai_urgency_detector_flow: "yes"]
+  description: "Count of tickets checked by AI for urgency detection"
+}
+
+measure: pct_ai_urgency_check {
+  label: "AI Urgent %"
+  group_label: "Urgency AI"
+  type: number
+  sql: 1.00 * ${count_ai_urgency_check} / nullif(${count_ai_urgency_detector_flow}, 0) ;;
+  value_format: "0.00\%"
+  description: "Percentage of AI urgency true over AI urgency detector flow"
+}
+
 
 }

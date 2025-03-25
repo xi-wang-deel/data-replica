@@ -488,6 +488,18 @@ Custom field to indicate whether there is an error related to payslip or payment
 Custom field to indicate whether the ticket is a long process
 {% enddocs %}
 
+{% docs zendesk_support_deel_tickets__ai_urgency_check %} 
+Custom field to indicate whether the Support AI flagged a ticket as urgent
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__ai_urgency_comment_posted %} 
+Custom field to indicate whether the Support AI posted the urgency message in the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__ai_urgency_detector_flow %} 
+Custom field to indicate whether the tickets are being checked by the AI to detect the urgency
+{% enddocs %}
+
 {% docs zendesk_support_deel_tickets__manual_long_process_category %} 
 Custom field to indicate the type of manual long process of the ticket
 {% enddocs %}

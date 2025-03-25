@@ -3094,6 +3094,30 @@ view: tickets{
       description: "Long Process Category indicated by Agent"
     }
 
+    dimension: ai_urgency_check {
+      label: "AI Urgency Check"
+      group_label: "Urgency AI"
+      type: yesno
+      sql: ${TABLE}.ai_urgency_check;;
+      description: "Field to indicate whether the Support AI flagged a ticket as urgent"
+    }
+
+    dimension: ai_urgency_comment_posted {
+      label: "Urgency Comment Posted"
+      group_label: "Urgency AI"
+      type: yesno
+      sql: ${TABLE}.ai_urgency_comment_posted;;
+      description: "Field to indicate whether the Support AI posted the urgency message in the ticket"
+    }
+
+    dimension: ai_urgency_detector_flow {
+      label: "Urgency Detector Flow"
+      group_label: "Urgency AI"
+      type: yesno
+      sql: ${TABLE}.ai_urgency_detector_flow;;
+      description: "Field to indicate whether the tickets are being checked by the AI to detect the urgency"
+    }
+
     dimension: is_on_hold_with_jira_escalated_closed {
       group_label: "CX Dimensions"
       type: yesno
