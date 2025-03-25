@@ -2004,7 +2004,7 @@ explore: fact_payroll_calendar_change_log {
   }
 }
 
-explore: derived_acquired_companies_data {
+explore: rpt_all_payroll_companies_base {
   label: "Payroll Acquired Companies Measures"
   view_label: "» Payroll Acquired Companies Measures"
   description: "Explore with high-level metrics for payroll aquired companies like PayGroup or PaySpace"
