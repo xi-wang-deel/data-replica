@@ -501,6 +501,13 @@ view: dim_employee_contract_additional_info {
     sql: ${TABLE}.nps_ccd2 ;;
     description: "India-specific - Benefit offered as part of the National Pension Scheme"
   }
+
+  dimension: is_bav_transfer_requested {
+    type: yesno
+    group_label: "Germany Specific fields"
+    sql: ${TABLE}.is_bav_transfer_requested ;;
+    description: "Germany-specific - Flags if employee requested to transfer their current BAV (pension option) to Deel"
+  }
   ####### MEASURES ##########
 
   measure: count {
