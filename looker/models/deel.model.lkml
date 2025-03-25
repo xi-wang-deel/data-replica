@@ -462,6 +462,12 @@ explore: fact_payment_requests {
     relationship: many_to_many
     sql_on: ${fact_payment_requests.employment_country} = ${dim_country_assignments.country_code} ;;
   }
+  join: employment_country {
+    from: dim_country
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payment_requests.employment_country} = ${employment_country.alpha_2} ;;
+  }
 }
 
 explore: payment_requests_joined {}
