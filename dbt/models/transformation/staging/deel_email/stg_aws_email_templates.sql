@@ -1,18 +1,18 @@
 -- stg_aws_email_templates.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     schema = 'dbt_emails',
-    tags = ['daily', 'emails']
 ) }}
 
+-- this data doesn't get updates since 2023-10-30, keeping for downstream use
 select
     id as template_id,
-    timestamp as template_created_at,
+    sendgrid as sendgrid_template_id,
     name as template_name,
     subject,
-    sendgrid as sendgrid_template_id,
     test as template_data,
+    timestamp as template_created_at,
     _fivetran_deleted,
     _fivetran_synced
 from {{ source('mail_db_public', 'template') }}

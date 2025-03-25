@@ -6,89 +6,141 @@
     tags = ['daily', 'emails']
 ) }}
 
-with profiles_input as (
+with emails as (
     select
-        email,
-        max(profile_id) as last_profile_id,
-        max(last_organization_id) as last_organization_id,
-        case
-            when count(*) = 2 then 'client&contractor'
-            when count(*) = 1 and max(profile_type) = 'client' then 'client'
-            when count(*) = 1 and max(profile_type) = 'contractor' then 'contractor'
-        end as profile_type,
-        max(is_employee) as is_employee
-    from {{ ref('int_profile') }}
-    where
-        email is not null
-        and is_deel_employee = false
-    group by 1
-),
-
-emails as (
-    select *
+        email_id,
+        email_contract_oid,
+        email_organization_name,
+        email_source,
+        email_address,
+        split_part(email_address, '@', 2) as email_domain,
+        email_template_name,
+        email_subject,
+        is_transactional,
+        lower(email_address) like '%@deel.wtf%' as is_test_email,
+        email_created_at
     from {{ ref('int_email_general_info') }}
 ),
 
-email_event_stats as (
-    select *
+email_events as (
+    select
+        email_id,
+        has_sent,
+        has_delivered,
+        has_opened,
+        has_clicked,
+        has_bounced,
+        has_rendered_failure,
+        has_complaint,
+        email_sent_at,
+        email_delivered_at,
+        email_opened_at,
+        email_clicked_at,
+        email_bounced_at,
+        email_rendering_failure_at,
+        email_complaint_at
     from {{ ref('int_email_event_stats') }}
 ),
 
 email_templates as (
-    select *
+    select
+        template_name,
+        sendgrid_template_id,
+        subject,
+        description as email_template_description,
+        audience as email_template_audience,
+        owner_team as email_template_owner_team,
+        criticality,
+        event_name,
+        delete_reason as email_template_delete_reason,
+        is_template_disabled,
+        is_actionable,
+        is_mandatory,
+        has_sensitive_information
     from {{ ref('int_email_templates') }}
+),
+
+profiles as ( -- latest profile per email with combined profile types (e.g. client&contractor)
+    select *
+    from (
+        select
+            email,
+            user_id,
+            profile_id as last_profile_id,
+            last_organization_id,
+            is_employee,
+            listagg(distinct profile_type, '&') within group (order by profile_type)
+                over (partition by email) as profile_type,
+            listagg(distinct profile_category, '&') within group (order by profile_category)
+                over (partition by email) as profile_category,
+            row_number() over (partition by email order by created_at desc) as rn
+        from {{ ref('int_profile') }}
+        where
+            email is not null
+            and is_deel_employee = false
+    )
+    where rn = 1
+),
+
+final as (
+    select
+        -- IDs
+        emails.email_id,
+        emails.email_contract_oid,
+        profiles.user_id,
+        profiles.last_profile_id,
+        profiles.last_organization_id,
+
+        -- Strings
+        emails.email_source,
+        emails.email_address,
+        emails.email_domain,
+        emails.email_template_name,
+        email_templates.subject as email_template_subject,
+        emails.email_subject,
+        profiles.profile_category,
+        profiles.profile_type,
+        emails.email_organization_name,
+        email_templates.email_template_description,
+        email_templates.email_template_audience,
+        email_templates.email_template_owner_team,
+        email_templates.criticality,
+        email_templates.event_name,
+        email_templates.email_template_delete_reason,
+
+        -- Booleans
+        emails.is_test_email,
+        emails.is_transactional,
+        email_templates.is_actionable,
+        email_templates.is_template_disabled,
+        email_templates.is_mandatory,
+        email_templates.has_sensitive_information,
+        profiles.is_employee,
+        coalesce(email_events.has_sent, true) as has_sent,
+        email_events.has_delivered,
+        email_events.has_opened,
+        email_events.has_clicked,
+        email_events.has_bounced,
+        email_events.has_rendered_failure,
+        email_events.has_complaint,
+
+        coalesce(email_events.email_sent_at, emails.email_created_at) as email_sent_at,
+        email_events.email_delivered_at,
+        email_events.email_opened_at,
+        email_events.email_clicked_at,
+        email_events.email_bounced_at,
+        email_events.email_rendering_failure_at,
+        email_events.email_complaint_at
+
+    from emails
+        left join email_events
+            on emails.email_id = email_events.email_id
+        left join email_templates
+            on emails.email_template_name = email_templates.template_name
+        left join profiles
+            on emails.email_address = profiles.email
+
 )
 
-select
-    pi.last_profile_id,
-    e.email_id,
-    e.email_source,
-    e.email_address,
-    split_part(e.email_address, '@', 2) as email_domain,
-    e.email_template_name,
-    coalesce(et.subject, et_sendgrid.subject) as email_template_subject,
-    e.email_subject,
-    et.description as email_template_description,
-    et.audience as email_template_audience,
-    et.owner_team as email_template_owner_team,
-    et.criticality,
-    et.event_name,
-    et.delete_reason as email_template_delete_reason,
-
-    et.is_template_disabled,
-    et.is_actionable,
-    et.is_mandatory,
-    et.has_sensitive_information,
-    e.is_transactional,
-    e.email_contract_oid,
-    e.email_organization_name,
-
-    lower(e.email_address) like '%@deel.wtf%' as is_test_email,
-    coalesce(eed.has_sent, true) as has_sent,
-    eed.has_delivered,
-    eed.has_opened,
-    eed.has_clicked,
-    eed.has_bounced,
-    eed.has_rendered_failure,
-    eed.has_complaint,
-
-    coalesce(eed.email_sent_at, e.email_created_at) as email_sent_at,
-    eed.email_delivered_at,
-    eed.email_opened_at,
-    eed.email_clicked_at,
-    eed.email_bounced_at,
-    eed.email_rendering_failure_at,
-    eed.email_complaint_at,
-
-    pi.last_organization_id,
-    pi.profile_type,
-    pi.is_employee
-from emails as e
-    left join email_event_stats as eed
-        on e.email_id = eed.email_id
-    left join email_templates as et
-        on e.email_template_name = et.template_name
-    left join email_templates as et_sendgrid
-        on e.email_template_name = et_sendgrid.sendgrid_template_id
-    left join profiles_input as pi
-        on e.email_address = pi.email
+select *
+from final
