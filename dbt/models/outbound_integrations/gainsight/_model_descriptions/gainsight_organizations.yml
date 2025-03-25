@@ -303,6 +303,10 @@ models:
       - name: is_deel_shield_enabled
         description: |
           {{ doc("int_product_activations__is_deel_shield_enabled") }}
+      
+      - name: is_deel_it_enabled
+        description: |
+          {{ doc("base_organization__is_deel_it_enabled") }}  
 
       - name: is_deel_hr_adopted
         description: |

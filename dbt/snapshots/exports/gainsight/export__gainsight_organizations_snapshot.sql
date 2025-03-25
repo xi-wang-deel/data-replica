@@ -37,6 +37,7 @@
             is_global_payroll_enabled,
             is_deel_peo_enabled,
             is_deel_shield_enabled,
+            is_deel_it_enabled,
             latest_revenue_saas_change,
             latest_revenue_saas_diff,
             latest_revenue_change,
@@ -758,6 +759,7 @@
             o.is_deel_peo_enabled,
             o.is_deel_shield_enabled,
             gd.is_deel_hr_adopted,
+            o.is_deel_it_enabled,
             coalesce(deel_engage.learning_enabled_at, deel_engage.performance_enabled_at, deel_engage.career_enabled_at) is not null
                 as is_deel_engage_activated,
             o.is_support_enabled,

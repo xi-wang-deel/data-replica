@@ -183,6 +183,7 @@ final as (
         is_deel_shield_enabled,
         is_deel_hr_adopted,
         is_deel_engage_activated,
+        is_deel_it_enabled,
         is_support_enabled,
         is_high_growth_client_3m_based_on_initial_segment,
         is_high_growth_client_6m_based_on_initial_segment,
