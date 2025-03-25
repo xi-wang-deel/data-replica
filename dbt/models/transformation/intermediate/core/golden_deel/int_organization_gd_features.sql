@@ -58,36 +58,41 @@ organizations_base as (
         left join organizations_with_api_integration as owai on o.organization_id = owai.organization_id
 ),
 
-organizations_with_seniorities as (
+
+-- engagement_stakeholder_seniority_finance
+organizations_engagement_stakeholder_seniority_finance as (
     select
-        organization_id,
-        max(stakeholder_seniority_level_finance) as stakeholder_seniority_level_finance,
-        max(stakeholder_seniority_level_hr) as stakeholder_seniority_level_hr
-    from {{ ref('stg_gainsight_deel__company') }}
-    group by 1
+        ob.organization_id,
+        opud.output_metric as stakeholder_seniority_level_finance,
+        pf.adoption_threshold_definition as stakeholder_seniority_level_finance_definition,
+        opud.adoption_status as stakeholder_seniority_level_finance_usage_level,
+        opud.is_adopted as has_engagement_seniority_level_finance_adopted
+    from organizations_base as ob
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
+            on
+                ob.organization_id = opud.organization_id
+                and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.feature_name = 'engagement_stakeholder_seniority_finance'
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
--- stakeholder_seniority
-stakeholder_seniority as (
+-- engagement_stakeholder_seniority_hr
+organizations_engagement_stakeholder_seniority_hr as (
     select
-        ows.organization_id,
-        ows.stakeholder_seniority_level_finance,
-        pf_finance.adoption_threshold_definition as stakeholder_seniority_level_finance_definition,
-        iff(ows.stakeholder_seniority_level_finance in (4, 5), 'adopted', 'no_adoption')
-            as stakeholder_seniority_level_finance_usage_level,
-        iff(stakeholder_seniority_level_finance_usage_level = 'adopted', true, false)
-            as has_engagement_seniority_level_finance_adopted,
-
-        ows.stakeholder_seniority_level_hr,
-        pf_hr.adoption_threshold_definition as stakeholder_seniority_level_hr_definition,
-        iff(ows.stakeholder_seniority_level_hr in (4, 5), 'adopted', 'no_adoption')
-            as stakeholder_seniority_level_hr_usage_level,
-        iff(stakeholder_seniority_level_hr_usage_level = 'adopted', true, false)
-            as has_engagement_seniority_level_hr_adopted
-    from organizations_with_seniorities as ows
-        left join {{ ref('int_product_features') }} as pf_finance on pf_finance.feature_name = 'engagement_stakeholder_seniority_finance'
-        left join {{ ref('int_product_features') }} as pf_hr on pf_hr.feature_name = 'engagement_stakeholder_seniority_hr'
-
+        ob.organization_id,
+        opud.output_metric as stakeholder_seniority_level_hr,
+        pf.adoption_threshold_definition as stakeholder_seniority_level_hr_definition,
+        opud.adoption_status as stakeholder_seniority_level_hr_usage_level,
+        opud.is_adopted as has_engagement_seniority_level_hr_adopted
+    from organizations_base as ob
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
+            on
+                ob.organization_id = opud.organization_id
+                and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.feature_name = 'engagement_stakeholder_seniority_hr'
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),
 
 -- documents_engagement
@@ -732,7 +737,8 @@ organizations_eor_equity_service as (
 select
     ob.*,
     de.* exclude (organization_id),
-    sen.* exclude (organization_id),
+    sen_finance.* exclude (organization_id),
+    sen_hr.* exclude (organization_id),
     bc.* exclude (organization_id),
     ti.* exclude (organization_id),
     eor_exp.* exclude (organization_id),
@@ -768,8 +774,10 @@ select
     eor_equity_service.* exclude (organization_id)
 
 from organizations_base as ob
-    left join stakeholder_seniority as sen
-        on ob.organization_id = sen.organization_id
+    left join organizations_engagement_stakeholder_seniority_finance as sen_finance
+        on ob.organization_id = sen_finance.organization_id
+    left join organizations_engagement_stakeholder_seniority_hr as sen_hr
+        on ob.organization_id = sen_hr.organization_id
     left join organizations_background_check as bc
         on ob.organization_id = bc.organization_id
     left join organizations_documents_engagement as de

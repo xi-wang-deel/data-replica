@@ -97,6 +97,8 @@
 'peo_contracts',
 'roles',
 'total_contracts',
+'engagement_stakeholder_seniority_finance',
+'engagement_stakeholder_seniority_hr',
 ] %}
 
 with unioned as (
