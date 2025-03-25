@@ -20,7 +20,7 @@ jobs:
       PYTHONPATH: ${{ github.workspace }}
       GITHUB_WORKFLOW: ${{ github.workflow }}
       WORKFLOW_RUN_ID: ${{ github.run_id }}
-      AIRFLOW_VERSION: "2.8.1"
+      AIRFLOW_VERSION: "2.10.3"
       MAX_RETRIES: 5
       RETRY_DELAY: 5
     defaults:

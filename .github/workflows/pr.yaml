@@ -21,7 +21,7 @@ env:
     CI: 'true'  # Setting CI variable to true for DBT standard CI checks.
     ENVIRONMENT: "ci"
     PYTHON_VERSION: "3.11.7"
-    AIRFLOW_VERSION: "2.8.1"
+    AIRFLOW_VERSION: "2.10.3"
     MAX_RETRIES: 5
     RETRY_DELAY: 5
 jobs:
