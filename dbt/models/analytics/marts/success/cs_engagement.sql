@@ -134,6 +134,7 @@ final as (
         tb.account_csm_id_end_last_quarter,
 
         -- Strings
+        de.csm_journey,
         de.csm_client_segment_at_date,
         de.client_engagement_status,
         de.account_csm_email,

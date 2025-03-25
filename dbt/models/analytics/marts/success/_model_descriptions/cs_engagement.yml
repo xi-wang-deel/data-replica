@@ -29,6 +29,10 @@ models:
         description: |
           {{ doc("cs_engagement__account_csm_id_end_last_quarter") }}
 
+      - name: csm_journey
+        description: |
+          {{ doc("int_organization_engagement_daily__csm_journey") }}
+
       - name: csm_client_segment_at_date
         description: |
           {{ doc("int_organization_engagement_daily__csm_client_segment_at_date") }}

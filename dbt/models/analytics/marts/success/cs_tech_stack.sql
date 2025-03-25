@@ -109,6 +109,7 @@ company_history as (
         partition_date,
         lower(csm_client_segment_gc) as csm_segment,
         left(csm_segment, 3) as temp_csm_segment_aux,
+        lower(csm_journey_gc) as csm_journey,
         coalesce(lower(csm_journey_gc) = 'escalations only', false) as is_escalations_only,
         lower(hris_gc) as hris_provider_main,
         lower(hris_other_gc) as hris_provider_other,
@@ -127,6 +128,7 @@ tech_stack_base as (
         -- company history
         ch.csm_segment,
         ch.temp_csm_segment_aux,
+        ch.csm_journey,
         ch.is_escalations_only,
         ch.hris_provider_main,
         ch.hris_provider_other,
@@ -532,6 +534,7 @@ final as (
         c.csm_name,
         c.csm_manager_name,
         c.csm_segment,
+        c.csm_journey,
         c.engagement_framework_status,
         c.hris_provider_main,
         c.hris_provider_other,

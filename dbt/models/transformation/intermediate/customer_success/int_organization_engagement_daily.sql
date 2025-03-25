@@ -139,17 +139,17 @@ revenue_monthly as ( -- Monthly revenue and number of rev generating primary pro
 
 gainsight_snapshot as ( -- Used to get CS segment before Gainsight daily snapshots started
     select
-        organization_id_2_gc,
+        organization_id_2_gc as organization_id,
         partition_date,
-        csm_client_segment_gc,
-        slack_channel_id_gc,
-        csm_journey_gc
+        csm_client_segment_gc as csm_client_segment,
+        slack_channel_id_gc as slack_channel_id,
+        csm_journey_gc as csm_journey,
     from {{ ref('stg_gainsight_deel__company_history') }}
 ),
 
 first_gainsight_snapshot as (
     select
-        organization_id_2_gc,
+        organization_id,
         min(partition_date) as first_partition_date
     from gainsight_snapshot
     group by 1
@@ -157,46 +157,46 @@ first_gainsight_snapshot as (
 
 first_gainsight_snapshot_enriched as (
     select
-        gainsight_snapshot.organization_id_2_gc,
-        gainsight_snapshot.csm_client_segment_gc,
-        gainsight_snapshot.slack_channel_id_gc,
+        gainsight_snapshot.organization_id,
+        gainsight_snapshot.csm_client_segment,
+        gainsight_snapshot.slack_channel_id,
         first_gainsight_snapshot.first_partition_date
     from gainsight_snapshot
         inner join first_gainsight_snapshot
             on
-                gainsight_snapshot.organization_id_2_gc = first_gainsight_snapshot.organization_id_2_gc
+                gainsight_snapshot.organization_id = first_gainsight_snapshot.organization_id
                 and gainsight_snapshot.partition_date = first_gainsight_snapshot.first_partition_date
 ),
 
 daily_clients as ( -- Joins org daily spine to GS clients history
     select
         ros.*,
-        gch.organization_id_2_gc,
         case
-            when ros.reporting_date < fgs.first_partition_date then fgs.csm_client_segment_gc
-            else gch.csm_client_segment_gc
-        end as csm_client_segment_gc,
+            when ros.reporting_date < fgs.first_partition_date then fgs.csm_client_segment
+            else gch.csm_client_segment
+        end as csm_client_segment,
         case
-            when ros.reporting_date < fgs.first_partition_date then fgs.slack_channel_id_gc
-            else gch.slack_channel_id_gc
+            when ros.reporting_date < fgs.first_partition_date then fgs.slack_channel_id
+            else gch.slack_channel_id
         end is not null as has_slack_channel,
-        coalesce(gch.csm_journey_gc = 'Escalations Only', false) as is_escalations_only
+        gch.csm_journey as csm_journey,
+        coalesce(gch.csm_journey = 'Escalations Only', false) as is_escalations_only
     from retention_organization_spine as ros
         left join gainsight_snapshot as gch
             on
-                ros.organization_id = gch.organization_id_2_gc
+                ros.organization_id = gch.organization_id
                 and ros.reporting_date = gch.partition_date
         left join first_gainsight_snapshot_enriched as fgs
             on
-                ros.organization_id = fgs.organization_id_2_gc
+                ros.organization_id = fgs.organization_id
 ),
 
 daily_clients_segment_lagged as ( -- Takes the last available segment if a GS snapshot is unavailable for the reporting date
     select
         *,
         coalesce(
-            csm_client_segment_gc,
-            lag(csm_client_segment_gc) ignore nulls over (partition by organization_id order by reporting_date)
+            csm_client_segment,
+            lag(csm_client_segment) ignore nulls over (partition by organization_id order by reporting_date)
         ) as csm_client_segment_at_date
     from daily_clients
 ),
@@ -226,11 +226,11 @@ daily_clients_with_activities_and_owners as ( -- Joins daily clients with GS act
                 dc.organization_id = ac.organization_id
         left join daily_csm_owner as co
             on
-                dc.organization_id_2_gc = co.organization_id
+                dc.organization_id = co.organization_id
                 and dc.reporting_date = co.partition_date
         left join daily_csm_owner as co_fallback -- Take previous day as fallback in case daily snapshot fails
             on
-                dc.organization_id_2_gc = co_fallback.organization_id
+                dc.organization_id = co_fallback.organization_id
                 and dc.reporting_date - interval '1 day' = co_fallback.partition_date
 ),
 
@@ -369,6 +369,7 @@ final as ( -- Classify the engagement status on daily level
         account_csm_id,
 
         -- Strings
+        csm_journey,
         csm_client_segment_at_date,
         account_csm_name,
         account_csm_email,

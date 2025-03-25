@@ -219,6 +219,10 @@ models:
         description: |
           {{ doc("cs_tech_stack__csm_segment") }}
 
+      - name: csm_journey
+        description: |
+          {{ doc("int_organization_engagement_daily__csm_journey") }}
+
       - name: engagement_framework_status
         description: |
           {{ doc("int_organization_engagement_daily__csm_engagement_framework_status") }}
