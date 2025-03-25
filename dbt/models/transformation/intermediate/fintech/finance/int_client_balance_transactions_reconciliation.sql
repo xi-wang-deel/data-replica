@@ -103,7 +103,7 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         end as join_type,
         pa.payments_transaction_id is not null as is_payments_transaction_allocations,
         fi.invoice_id is not null as is_payin,
-        ci.type = 'EOR_FUNDING_STATEMENT' as is_child_invoice,
+        coalesce(ci.type = 'EOR_FUNDING_STATEMENT', false) as is_child_invoice,
         ftr.deel_platform_id is not null as is_tms_withdrawal,
         fmr.invoice_id is not null as is_refund_invoice,
         is_payments_transaction_allocations or is_payin or is_tms_withdrawal or is_refund_invoice or is_child_invoice as is_paired,

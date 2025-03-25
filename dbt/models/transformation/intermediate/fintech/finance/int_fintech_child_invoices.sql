@@ -265,6 +265,7 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
         end as is_salary,
         case
             when bc.is_contract_ic then false
+            when ihr.status = 'not_payable' then false
             when is_hr_employer_cost_pension then true
             when ci.type in ('PAYMENT', 'EOR_TERMINATION_OFFCYCLE') and ihr.type in ('g2n_employer_contributions') and is_hr_deposit = false then true
             else false
