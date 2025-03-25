@@ -406,6 +406,12 @@ explore: child_invoices {
     sql_on: ${child_invoices.invoice_id} = ${fact_invoice_line_item.invoice_id} ;;
   }
 
+  join: customer_success_manager {
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id} ;;
+  }
+
 }
 
 explore: fact_payment_requests {
@@ -1550,6 +1556,12 @@ explore: fact_invoices {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_eor_off_cycles.payroll_event_external_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
+  join: customer_success_manager {
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id} ;;
   }
 
 }
