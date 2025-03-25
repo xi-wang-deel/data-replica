@@ -11,7 +11,8 @@ from ml.config import dag_default_args, tags, requirements, venv_cache_path
     dag_id=get_current_folder_name(),  # contractors_withdrawal_forecast_training
     schedule="0 6 7 * *",  # Once a month 6AM-UTC at 7th of month
     default_args=dag_default_args,
-    tags=tags
+    tags=tags,
+    catchup=False,
 )
 def main():
 

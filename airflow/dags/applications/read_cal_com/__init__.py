@@ -34,6 +34,7 @@ default_args = {
     default_args=default_args,
     description="Loads bookings data from CalCom API to Snowflake",
     tags=["ingestion", "api", "cal"],
+    catchup=False,
 )
 def main():
 
