@@ -545,6 +545,18 @@ explore: payment_issues {
   }
 }
 
+explore: template_mappings {
+  view_label: "Template Mappings"
+
+  join: dim_legal_entity {
+    from: dim_legal_entity
+    view_label: "Template Mapping Legal Entity"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${template_mappings.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {
