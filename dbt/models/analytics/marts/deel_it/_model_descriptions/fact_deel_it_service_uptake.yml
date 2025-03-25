@@ -6,16 +6,33 @@ models:
       group: deel_it
     description:  |
 
-      Metric table to compute 2024Q4 OKR. To be deprecated once Deel IT platform source tables migrated.
+      Metric table to compute 2025 OKRs. To be persisted properly once deel it migration completed. 
 
     columns:
-      - name: avg_service_uptake
+      - name: unique_key
         description: |
-          {{ doc("fact_deel_it_service_uptake__avg_service_uptake") }}
+          {{ doc("common_fields__unique_key") }}
 
-      - name: date_month
+      - name: date_day
         description: |
-          {{ doc("fact_deel_it_service_uptake__date_month") }}
-        data_tests:
-          - not_null
-          - unique
+          {{ doc("fact_deel_it_service_uptake__date_day") }}
+      
+      - name: hofy_organization_id
+        description: |
+          {{ doc("fact_deel_it_service_uptake__hofy_organization_id") }}
+
+      - name: invoice_entry_id
+        description: |
+          {{ doc("fact_deel_it_service_uptake__invoice_entry_id") }}
+      
+      - name: organization_billing_country_code
+        description: |
+          {{ doc("fact_deel_it_service_uptake__organization_billing_country_code") }}
+
+      - name: organization_billing_country_name
+        description: |
+          {{ doc("fact_deel_it_service_uptake__organization_billing_country_name") }}
+
+      - name: service_category 
+        description: |
+          {{ doc("fact_deel_it_service_uptake__service_category") }}

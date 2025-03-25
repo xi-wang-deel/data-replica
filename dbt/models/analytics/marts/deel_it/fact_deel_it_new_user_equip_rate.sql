@@ -11,22 +11,23 @@ with final as (
 
     select
         -- ids
-        unique_key,
+        unique_key, 
         hofy_organization_id,
+        employee_id,
+        laptop_user_id,
 
         -- strings
-
+        organization_country_name,
+        
         -- numerics
-        count_employees_added,
-        count_first_laptops_issued,
-        frac_new_employees_issued_with_laptops,
-
+        
         -- booleans
+        organization_country_is_core,
 
         -- dates
-        date_month
+        date_day
 
-    from {{ ref('stg_hofy_s3__organization_new_user_equip_rate_monthly') }}
+    from {{ ref('stg_hofy_s3__organization_new_user_equip_rate_daily') }}
 
 )
 

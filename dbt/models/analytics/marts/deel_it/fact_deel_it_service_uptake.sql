@@ -11,18 +11,23 @@ with final as (
 
     select
         -- ids
+        unique_key, 
+        hofy_organization_id,
+        invoice_entry_id,
 
         -- strings
+        organization_billing_country_code,
+        organization_billing_country_name,
+        service_category,
 
         -- numerics
-        avg_service_uptake,
 
         -- booleans
 
         -- dates
-        date_month
+        date_day
 
-    from {{ ref('stg_hofy_s3__organization_service_uptake_monthly') }}
+    from {{ ref('stg_hofy_s3__organization_service_uptake_daily') }}
 
 )
 
