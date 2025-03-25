@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: deel_scraper_account
+    config:
+      group: marketing
+    description:  |
+      This outbound model provides inputs for Deel's in-house scraper, to determine which accounts to scrape and their
+      linkedin URL
+
+    columns:
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: account_name
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_name") }}
+
+      - name: linkedin_url
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__linkedin_url") }}
