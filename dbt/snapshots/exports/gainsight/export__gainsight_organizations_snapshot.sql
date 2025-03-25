@@ -140,33 +140,38 @@
         where month_date = date_trunc(month, current_date) - interval '6 Month'
     ),
 
-    bussiness_unit_revenue as (
+    business_unit_revenue as (
         select
             base.organization_id,
-            -- total arr for the IT business unit, considering the most recent reporting month available in rev_deel_it.
-            sum(case 
-                when lower(rev_stream.business_unit) = 'deel_it'
-                    and date_trunc('month', base.revenue_date) = 
-                        (select max(date_trunc('month', revenue_date)) 
-                        from {{ ref('rev_deel_it') }} 
-                        where revenue_date <= current_date())
-                then base.arr_in_usd 
-                else 0 
-            end) as deel_it_arr_saas,
-            -- total arr for the contractor business unit, considering revenue from the current reporting month.
-            sum(case 
-                when lower(rev_stream.business_unit) = 'contractor'
-                    and date_trunc('month', base.revenue_date) = date_trunc('month', current_date())
-                then base.arr_in_usd 
-                else 0 
-            end) as contractor_arr_saas
-        from
-            {{ ref('fact_revenues_base') }} as base
-        inner join 
-            {{ ref('stg_deel_revenue__revenue_streams') }} as rev_stream
-            on base.revenue_stream_id = rev_stream.revenue_stream_id
-        where rev_stream.is_saas = true 
-        group by base.organization_id
+            -- Total ARR for the IT business unit, using the most recent reporting month from rev_deel_it.
+            sum(
+                case
+                    when
+                        lower(rev_stream.business_unit) = 'deel_it'
+                        and date_trunc('month', base.revenue_date) = (
+                            select max(date_trunc('month', revenue_date))
+                            from {{ ref('rev_deel_it') }}
+                            where revenue_date <= current_date()
+                        )
+                        then base.arr_in_usd
+                    else 0
+                end
+            ) as deel_it_arr_saas,
+            -- Total ARR for the contractor business unit, using revenue from the prior reporting month.
+            sum(
+                case
+                    when
+                        lower(rev_stream.business_unit) = 'contractor'
+                        and date_trunc('month', base.revenue_date) = date_trunc('month', dateadd(month, -1, current_date()))
+                        then base.arr_in_usd
+                    else 0
+                end
+            ) as contractor_arr_saas
+        from {{ ref('fact_revenues_base') }} as base
+            inner join {{ ref('stg_deel_revenue__revenue_streams') }} as rev_stream
+                on base.revenue_stream_id = rev_stream.revenue_stream_id
+        where rev_stream.is_saas = true
+        group by 1
     ),
 
     deel_it_organizations as (
@@ -835,7 +840,7 @@
                 on o.organization_id = ic_pending.organization_id
             left join gp_soft_hard_churn as gp_churn
                 on o.organization_id = gp_churn.organization_id
-            left join bussiness_unit_revenue as bu_rev
+            left join business_unit_revenue as bu_rev
                 on o.organization_id = bu_rev.organization_id
             left join deel_it_organizations
                 on o.organization_id = deel_it_organizations.organization_id
