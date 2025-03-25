@@ -559,6 +559,27 @@ sql_table_name:
     description: "The overall final AI-SAT score (1-5)."
   }
 
+  dimension: customer_sentiment_reasoning {
+    type: string
+    sql: ${TABLE}.customer_sentiment_reasoning ;;
+    group_label: "AI SAT"
+    description: "A detailed explanation of the customer sentiment score."
+  }
+
+  dimension: agent_communication_reasoning {
+    type: string
+    sql: ${TABLE}.agent_communication_reasoning ;;
+    group_label: "AI SAT"
+    description: "A brief explanation or rationale behind the agent communication score, providing insights into why the score was assigned."
+
+  }
+
+  dimension: resolution_reasoning {
+    type: string
+    sql: ${TABLE}.resolution_reasoning ;;
+    group_label: "AI SAT"
+    description: "A detailed explanation of the resolution score."
+  }
 
 ################# chat support metrics #################
 
@@ -597,8 +618,17 @@ sql_table_name:
   dimension: is_urgent_escalation {
     type: yesno
     sql: ${TABLE}.is_urgent_escalation ;;
+    group_label: "Chat Support Dimensions"
     description: "Indicates if the conversation requires urgent escalation."
   }
+
+  dimension: is_repetitive_escalation {
+    type: yesno
+    sql: ${TABLE}.is_repetitive_escalation ;;
+    group_label: "Chat Support Dimensions"
+    description: "Flags escalations due to repetition or unproductive conversation."
+  }
+
 
   dimension: is_user_requested_agent_directly {
     type: yesno
@@ -731,6 +761,28 @@ sql_table_name:
     description: "Name of the 'do it for me' workflow."
   }
 
+  ################# zd root cause #################
+
+  dimension: zd_root_cause {
+    type: string
+    sql: ${TABLE}.zd_root_cause ;;
+    group_label: "AI determined ZD root cause"
+    description: "ZD root cause of the conversation as determined by AI, whether convo is escalated or not."
+  }
+
+  dimension: zd_root_cause_domain_title {
+    type: string
+    sql: ${TABLE}.zd_root_cause_domain_title ;;
+    group_label: "AI determined ZD root cause"
+    description: "Domain of the Zendesk root cause for the conversation, determined by AI, whether convo is escalated or not."
+  }
+
+  dimension: zd_root_cause_issue {
+    type: string
+    sql: ${TABLE}.zd_root_cause_issue ;;
+    group_label: "AI determined ZD root cause"
+    description: "Specific issue of the Zendesk root cause for the conversation, determined by AI, whether convo is escalated or not."
+  }
 
 
 #################
