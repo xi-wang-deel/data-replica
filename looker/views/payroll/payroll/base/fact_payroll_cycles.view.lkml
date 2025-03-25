@@ -1125,7 +1125,7 @@ view: fact_payroll_cycles {
       quarter,
       year
     ]
-    sql: ${TABLE}.first_payroll_reverted_at ;;
+    sql: ${TABLE}.first_payroll_rejected_at ;;
     description: "First date the payroll cycle gets rejected"
     group_label: "Payroll Timestamps"
   }
@@ -1142,7 +1142,7 @@ view: fact_payroll_cycles {
       quarter,
       year
     ]
-    sql: ${TABLE}.last_payroll_reverted_at ;;
+    sql: ${TABLE}.last_payroll_rejected_at ;;
     description: "Last date the payroll cycle gets rejected"
     group_label: "Payroll Timestamps"
   }

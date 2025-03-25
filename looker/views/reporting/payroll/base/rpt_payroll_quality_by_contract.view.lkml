@@ -857,6 +857,12 @@ view: rpt_payroll_quality_by_contract {
     description: "List of PRM assigned names, seperated by ','"
   }
 
+  dimension: count_rejection_events {
+    type: number
+    sql: ${TABLE}.count_rejection_events ;;
+    description: "Count the nunber of rejection events from payroll event steps"
+  }
+
   measure: count_payroll_cycles_drilldown {
     type: count_distinct
     sql: ${TABLE}.payroll_event_id ;;
