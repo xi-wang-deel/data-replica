@@ -46,7 +46,7 @@ current_user_assignment as (
         sub_region,
         region_tier,
         role,
-        team,
+        'Sales ' || sub_region as team,
         manager_name as manager,
         segment,
         partition_date
@@ -65,7 +65,7 @@ current_user_assignment as (
         sub_region,
         region_tier,
         role,
-        team,
+        'Sales ' || sub_region as team,
         manager_name as manager,
         segment,
         current_date() as partition_date
