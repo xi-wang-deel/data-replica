@@ -83,9 +83,11 @@ create_aliases:
 		grep -qxF "alias airflow-login-prod='$(AIRFLOW_SCRIPT) prod'" $(BASHRC) || echo "alias airflow-login-prod='$(AIRFLOW_SCRIPT) prod'" >> $(BASHRC); \
 		grep -qxF "alias airflow-login-dev='$(AIRFLOW_SCRIPT) dev'" $(BASHRC) || echo "alias airflow-login-dev='$(AIRFLOW_SCRIPT) dev'" >> $(BASHRC); \
 		echo "Aliases added to $(BASHRC)."; \
+		source ~/.bashrc; \
 	fi
 	@if [ -f $(ZSHRC) ]; then \
 		grep -qxF "alias airflow-login-prod='$(AIRFLOW_SCRIPT) prod'" $(ZSHRC) || echo "alias airflow-login-prod='$(AIRFLOW_SCRIPT) prod'" >> $(ZSHRC); \
 		grep -qxF "alias airflow-login-dev='$(AIRFLOW_SCRIPT) dev'" $(ZSHRC) || echo "alias airflow-login-dev='$(AIRFLOW_SCRIPT) dev'" >> $(ZSHRC); \
 		echo "Aliases added to $(ZSHRC)."; \
+		source ~/.zshrc; \
 	fi
