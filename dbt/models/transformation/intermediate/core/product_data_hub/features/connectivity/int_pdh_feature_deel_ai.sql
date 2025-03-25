@@ -26,7 +26,7 @@ daily_ai_conversations as (
         organization_id
     from {{ ref('int_deel_ai_conversation_messages') }}
     where
-        user_category in ('client', 'worker')
+        user_category in ('client', 'worker', 'deel_everywhere')
         and organization_id is not null
         and organization_id != '0'
     group by 1, 2
