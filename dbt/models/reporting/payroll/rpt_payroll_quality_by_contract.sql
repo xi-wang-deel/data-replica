@@ -350,6 +350,15 @@ payment_requests as (
     qualify row_number() over (partition by payroll_event_id, beneficiary_id order by request_created_at desc) = 1
 ),
 
+count_rejection_events as (
+    select
+        payroll_event_id,
+        count(distinct payroll_event_step_id) as count_rejection_events
+    from {{ ref('stg_deel_employment__payroll_event_steps') }}
+    where action = 'REJECT'
+    group by payroll_event_id
+),
+
 quality_join as (
     select
         pp.* exclude (unique_key),
@@ -439,7 +448,8 @@ quality_join as (
         va.count_variances_post_approval,
         coalesce(va.count_variances_post_approval > 0, false) as has_net_pay_variance_post_approval,
         ea.prm_assigned_email,
-        ea.prm_assigned_name
+        ea.prm_assigned_name,
+        cre.count_rejection_events
     from
         {{ ref('fact_payroll_processing') }} as pp
         left join
@@ -501,6 +511,8 @@ quality_join as (
             on
                 pp.payroll_event_id = pr.payroll_event_id
                 and pp.contract_oid = pr.contract_oid
+        left join count_rejection_events as cre
+            on pp.payroll_event_id = cre.payroll_event_id
 
 ),
 
@@ -676,6 +688,7 @@ final as (
         count_flags_before_published,
         count_reruns,
         count_variances_post_approval,
+        count_rejection_events,
 
 
         -- BOOLEANS

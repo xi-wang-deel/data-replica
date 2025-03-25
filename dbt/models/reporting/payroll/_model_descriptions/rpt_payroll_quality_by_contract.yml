@@ -467,3 +467,7 @@ models:
       - name: prm_assigned_name
         description: |
           {{ doc("rpt_payroll_quality_by_contract__prm_assigned_name") }}
+
+      - name: count_rejection_events
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__count_rejection_events") }}
