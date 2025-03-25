@@ -323,7 +323,7 @@ explore:  deel_mobility_visa_applicants {
     type: left_outer
     relationship: one_to_one
     sql_on: ${process_quotes.invoice_id} = ${process_invoices.invoice_id} ;;
-    fields: [process_invoices.amount_usd, process_invoices.sum_amount_usd, process_invoices.description, process_invoices.actual_amount_paid, process_invoices.admin_dash_link, process_invoices.receivable_status]
+    fields: [process_invoices.amount_usd, process_invoices.sum_amount_usd, process_invoices.description, process_invoices.actual_amount_paid, process_invoices.admin_dash_link, process_invoices.status, process_invoices.is_paid]
   }
 
   join: process_document_submissions {
