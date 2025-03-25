@@ -73,8 +73,7 @@ final as ( -- CTE that defines which records should be sent out to the outbound 
             left join {{ this }} as old -- used to check the existing crediting month before update
                 on arr.uid = old.uid
         {% endif %}
-        left join third_business_day as tbd
-            on true
+        cross join third_business_day as tbd
 )
 
 select * from final
