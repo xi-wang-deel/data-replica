@@ -71,6 +71,11 @@ def get_slack_users(branches: list[Dict], is_warning: bool, **context):
     """
     Get the slack user for github user
     """
+
+    if len(branches) == 0:
+        log.warning("There are no branches to get Slack users. Skipping slack alert sending.")
+        return {}
+
     query = """
         with deel_domain as (
             select
