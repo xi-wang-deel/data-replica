@@ -80,10 +80,6 @@ CONFIG = [
         "s3_key": "fct_contributions_from_services/fct_contributions_from_services.json.gz",
     },
     {
-        "table_name": f"{RAW_DB}.hofy_s3.fct_daily_fixed_assets",
-        "s3_key": "fct_daily_fixed_assets/fct_daily_fixed_assets.json.gz",
-    },
-    {
         "table_name": f"{RAW_DB}.hofy_s3.fct_daily_inventory",
         "s3_key": "fct_daily_inventory/fct_daily_inventory.json.gz",
     },
