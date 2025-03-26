@@ -35,6 +35,7 @@ organizations_most_frequent_email_domain as (
 join_organizations_with_duplicates as (
     select
         o.organization_id,
+        o.organization_uuid,
         datediff(month, o.created_date, current_date) as months_since_org_creation,
         coalesce(o.total_contracts_ever > 0, false) as has_contracts,
         coalesce(o.total_revenue > 0, false) as has_revenue,
@@ -70,6 +71,7 @@ join_organizations_with_duplicates as (
 final as (
     select
         organization_id,
+        organization_uuid,
         nb_admins_on_organization,
         most_frequent_email_domain,
         nb_duplicates,
@@ -79,7 +81,13 @@ final as (
             array_agg(iff(is_dead_organization, null, organization_id))
                 over (partition by most_frequent_email_domain),
             null
-        ) as non_dead_duplicates_organizations
+        ) as non_dead_duplicates_organizations,
+        iff(
+            is_dead_organization,
+            null,
+            array_remove(array_agg(organization_id) over (partition by most_frequent_email_domain), organization_id)
+        ) as list_duplicates_organizations
+
     from join_organizations_with_duplicates
     where has_duplicates = true
 )
