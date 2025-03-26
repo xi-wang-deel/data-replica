@@ -64,10 +64,6 @@ explore: fact_deel_it_deliveries {
   view_label: "» Deel IT Deliveries"
 }
 
-explore: fact_deel_it_fixed_assets_daily {
-  view_label: "» Deel IT Fixed Assets Daily"
-}
-
 explore: fact_deel_it_inspections {
   view_label: "» Deel IT Inspections"
 }
