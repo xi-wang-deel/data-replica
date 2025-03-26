@@ -321,6 +321,8 @@ final as (
             on c.team_id = t.team_id
         left join {{ ref('stg_deel_public__termination_impacts') }} as term_impact
             on ac.termination_impact_id = term_impact.termination_impact_id
+    qualify row_number() over (partition by ac.contract_id order by ac.termination_created_at desc) = 1  --temp fix: keep the last created row
+
 )
 
 select *
