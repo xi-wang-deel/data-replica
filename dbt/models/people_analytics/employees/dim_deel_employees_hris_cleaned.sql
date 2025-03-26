@@ -137,13 +137,7 @@ terminations as (
         t.termination_end_date,
         t.termination_impact,
         coalesce(tm.new_reason, t.custom_termination_reason, t.termination_reason) as termination_reason, -- replacing the old termination reasons to the new ones
-        case
-            when t.is_termination_executed = false then null
-            when lower(t.termination_initiated_by) = 'client' then 'Involuntary'
-            when lower(t.termination_initiated_by) = 'worker' then 'Voluntary'
-        end
-            as
-            termination_type
+        t.termination_type
     from {{ ref('dim_worker_terminations_source') }} as t
         left join termination_reasons_mapping as tm
             on lower(tm.old_reason) = lower(coalesce(t.custom_termination_reason, t.termination_reason))
