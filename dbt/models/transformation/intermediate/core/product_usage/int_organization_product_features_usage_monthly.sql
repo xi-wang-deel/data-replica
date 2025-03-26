@@ -19,7 +19,7 @@ with incremental_cte as (
     from {{ ref('int_pdh_unified') }}
     {% if is_incremental() %} --noqa
         where reporting_date >= (
-            select max(dbt_run_completed_at) as last_run_completed_at
+            select max(dbt_run_completed_at)::date as last_run_completed_date
             from {{ ref('stg_dbt_artifacts__model_executions') }}
             where
                 node_id = 'model.snowflake.int_organization_product_features_usage_monthly'
