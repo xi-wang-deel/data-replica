@@ -110,7 +110,18 @@ fact_invoice_line_item as (/* child invoice line item amount explanation */
         sum(iff(li.type in ('SHIELD_MANAGEMENT_FEE', 'EOR_ANYTIME_PAYROLL_FEE', 'EOR_MANAGEMENT_FEE', 'EOR_LOCAL_COLLECTION_FEE'), li.total, 0))
             as line_refunded_revenue_lc,
         sum(iff(li.type = 'LOCAL_TAX_REIMBURSEMENT_FEE', li.total, 0)) as local_tax_reimbursement_fee_lc,
-        sum(iff(li.type = 'PEO_PAYROLL_COST', li.total, 0)) as peo_payroll_cost_lc,
+        sum(
+            case
+                when
+                    li.description like '%Fee%'
+                    or li.description like '%FEES%'
+                    or li.description like '%SETUP FEE%'
+                    or li.description like '%ADMINISTRATIVE FEE%'
+                    then 0
+                when li.type = 'PEO_PAYROLL_COST' then li.total
+                else 0
+            end
+        ) as peo_payroll_cost_lc,
         sum(iff(li.type != 'ENTITY_SETUP_FEE', li.total, 0)) as not_entity_setup_fee_lc
 
     from {{ ref('stg_deel_public__invoice_line_item') }} as li
