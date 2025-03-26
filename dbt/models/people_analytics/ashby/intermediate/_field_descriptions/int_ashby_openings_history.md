@@ -31,3 +31,11 @@ The state of the opening related to the opening history id
 {% docs int_ashby_openings_history__sequence_number %}
 The sequence number of the related opening id, where the number 1 means the first registered record of the opening id, 2 means the second and so forth
 {% enddocs %}
+
+{% docs int_ashby_openings_history__hc_type %}
+The type of the headcount, e.g. Backfill, Exceptional, Net New
+{% enddocs %}
+
+{% docs int_ashby_openings_history__identifier %}
+The identifier of the opening in Ashby
+{% enddocs %}
