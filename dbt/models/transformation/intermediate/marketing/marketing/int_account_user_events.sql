@@ -15,20 +15,42 @@ with account_users as (
     select * from {{ ref('int_account_users') }}
 ),
 
-marketing_programs as (
-    select * from {{ ref('int_marketing_programs') }}
+revenue as (
+    select * from {{ ref('fact_revenues_base') }}
 ),
 
-amplitude_sessions as (
+revenue_streams as (
+    select * from {{ ref('stg_deel_revenue__revenue_streams') }}
+),
+
+ -- Extract dates where each account had revenue
+revenue_by_date as (
     select
-        session_started_at,
-        session_id::varchar || ' | ' || device_id as session_join_key,
-        pricing_page_url,
-        utm_campaign,
-        {{ dbt_utils.generate_surrogate_key(['utm_medium', 'false', 'false']) }} as marketing_program_unique_key
-    from {{ ref('int_amplitude_sessions') }}
+        r.account_id,
+        r.revenue_date
+    from revenue as r
+        inner join revenue_streams as rs
+            on r.revenue_stream_id = rs.revenue_stream_id
+    where rs.is_saas
+    group by 1, 2
+
+),
+
+amplitude_events as (
+    select * from {{ ref('int_amplitude_account_user_events') }}
+    where
+        event_action is not null
     {% if is_incremental() %}
-        where session_started_at > dateadd('day', -1, (select max(event_at)::date from {{ this }})) -- noqa
+        and event_at > dateadd('day', -1, (select max(event_at)::date from {{ this }})) -- noqa
+    {% endif %}
+),
+
+braze_events as (
+    select * from {{ ref('int_braze_account_user_events') }}
+    where
+        event_action is not null
+    {% if is_incremental() %}
+        and event_at > dateadd('day', -1, (select max(event_at)::date from {{ this }})) -- noqa
     {% endif %}
 ),
 
@@ -77,42 +99,16 @@ hubspot_marketing_events as (
     {% endif %}
 ),
 
--- Mapping of events
-amplitude_sessions_programs as (
-    select
-        ams.*,
-        coalesce(mp.marketing_team, 'no_marketing_team_attributed') as marketing_team
-    from amplitude_sessions as ams
-        left join marketing_programs as mp
-            on ams.marketing_program_unique_key = mp.unique_key
-),
-
-page_view_events as (
-    select
-        session_join_key,
-        'pricing' as event_category,
-        'page_viewed' as event_action,
-        session_started_at as event_at,
-        pricing_page_url as event_label,
-        null as event_engagement_level
-    from amplitude_sessions_programs
-    where pricing_page_url is not null
-),
-
-paid_ad_click_events as (
-    select
-        session_join_key,
-        'conversion' as event_category,
-        'ad_clicked' as event_action,
-        session_started_at as event_at,
-        utm_campaign as event_label,
-        null as event_engagement_level
-    from amplitude_sessions_programs
+product_tour_events as (
+    select * from {{ ref('stg_hubspot_deel__event_flow_started') }}
     where
-        marketing_team = 'paid'
-        and utm_campaign is not null
+        event_flow_name is not null
+    {% if is_incremental() %}
+        and event_at > dateadd('day', -1, (select max(event_at)::date from {{ this }})) -- noqa
+    {% endif %}
 ),
 
+-- Mapping of events
 form_submission_events as (
     select
         hubspot_id,
@@ -176,6 +172,7 @@ hubspot_events as (
 hubspot_events_with_account_users as (
     select
         au.account_user_id,
+        au.account_id,
         he.event_category,
         he.event_action,
         he.event_at,
@@ -186,25 +183,44 @@ hubspot_events_with_account_users as (
             on he.hubspot_id = au.hubspot_id
 ),
 
-amplitude_events as (
-    select * from page_view_events
-
-    union all
-
-    select * from paid_ad_click_events
-),
-
 amplitude_events_with_account_users as (
     select
+        account_user_id,
+        account_id,
+        event_category,
+        event_action,
+        event_at,
+        event_label,
+        null as event_engagement_level
+    from amplitude_events
+),
+
+braze_events_with_account_users as (
+    select
         au.account_user_id,
-        ae.event_category,
-        ae.event_action,
-        ae.event_at,
-        ae.event_label,
-        ae.event_engagement_level
-    from amplitude_events as ae
+        au.account_id,
+        be.event_category,
+        be.event_action,
+        be.event_at,
+        be.event_label,
+        null as event_engagement_level
+    from braze_events as be
         inner join account_users as au
-            on ae.session_join_key = au.account_user_session_join_key
+            on be.external_user_id = au.deel_user_id
+),
+
+product_tour_events_with_account_users as (
+    select
+        au.account_user_id,
+        au.account_id,
+        'navattic_demo' as event_category,
+        'page_clicked' as event_action,
+        pte.event_at,
+        pte.event_project_name as event_label,
+        null as event_engagement_level,
+    from product_tour_events as pte
+        inner join account_users as au
+            on pte.hubspot_id = au.hubspot_id
 ),
 
 all_events_unioned as (
@@ -213,15 +229,46 @@ all_events_unioned as (
     union all
 
     select * from amplitude_events_with_account_users
+
+    union all
+
+    select * from braze_events_with_account_users
+
+    union all
+
+    select * from product_tour_events_with_account_users
+),
+
+with_revenue_date as (
+    select
+        u.account_user_id,
+        u.event_category,
+        u.event_action,
+        u.event_at,
+        u.event_label,
+        u.event_engagement_level,
+        -- last revenue date before each event
+        max(rbd.revenue_date) as max_account_revenue_date
+    from all_events_unioned as u
+        left join revenue_by_date as rbd
+            on u.account_id = rbd.account_id
+            and rbd.revenue_date < event_at::date
+    group by all
 ),
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['account_user_id', 'event_action', 'event_category', 'event_engagement_level', 'event_at']) }}
-            as unique_key,
-        {{ dbt_utils.generate_surrogate_key(['event_action', 'event_category', 'event_engagement_level']) }} as event_unique_key,
-        *
-    from all_events_unioned
+        {{ dbt_utils.generate_surrogate_key(
+            ['account_user_id', 'event_action', 'event_category', 'event_engagement_level', 'event_label', 'event_at']
+        ) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(
+            ['event_action', 'event_category', 'event_engagement_level']
+        ) }} as event_unique_key,
+        *,
+        iff(
+            datediff('days', max_account_revenue_date, event_at::date) <= 180, 'existing', 'new'
+        ) as event_lifecycle_status
+    from with_revenue_date
 )
 
 select * from final

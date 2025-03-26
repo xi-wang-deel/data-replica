@@ -23,5 +23,6 @@ sources:
       - name: events_reported_spam_email_v2
       - name: events_mta_bounced_email_v2
       - name: events_updated_email_subscription_status_v2
+      - name: events_flow_started_1757948
     freshness:
       warn_after: { count: 24, period: hour }

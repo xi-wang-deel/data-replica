@@ -8,10 +8,11 @@ The most recent marketing_qualified reason assigned to account user.
 The most recent marketing_qualified time stamped to account user.
 {% enddocs %}
 
-{% docs int_account_users_enriched__account_user_total_score %}
-The cumulative score earned by the account user based on their interactions.
-{% enddocs %}
-
 {% docs int_account_users_enriched__account_user_event_history %}
 A record of the account user's interactions over time.
+{% enddocs %}
+
+{% docs int_account_users_enriched__account_user_type %}
+Indicates whether the account user was classified as `new` or `existing` at the time of the creation.
+A user is considered `existing` if their account generated revenue within the 6 months preceding the user's creation; otherwise, they are classified as `new`.
 {% enddocs %}

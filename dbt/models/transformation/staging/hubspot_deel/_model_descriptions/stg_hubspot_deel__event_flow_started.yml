@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_hubspot_deel__event_flow_started
+    config:
+      group: marketing
+    description: |
+      This staging model captures the events where emails sent through Hubspot have unsubscribed.
+
+    columns:
+      - name: event_id
+        description: |
+          {{ doc("stg_hubspot_deel__event_flow_started__event_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hubspot_id
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_hubspot_id") }}
+        data_tests:
+         - not_null
+
+      - name: event_flow_name
+        description: |
+          {{ doc("stg_hubspot_deel__event_flow_started__event_flow_name") }}
+
+      - name: event_project_name
+        description: |
+          {{ doc("stg_hubspot_deel__event_flow_started__event_project_name") }}
+
+      - name: event_step_name
+        description: |
+          {{ doc("stg_hubspot_deel__event_flow_started__event_step_name") }}
+
+      - name: event_at
+        description: |
+          {{ doc("stg_hubspot_deel__event_flow_started__event_at") }}

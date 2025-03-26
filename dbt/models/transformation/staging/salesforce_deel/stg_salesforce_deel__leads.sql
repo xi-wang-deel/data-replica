@@ -68,21 +68,25 @@ with final as (
         utm_campaign_c as utm_campaign,
         coalesce(utm_medium_c, utm_source_c, utm_campaign_c, utm_content_c, utm_term_c, utm_place_c) is null as has_null_utm_params,
         case
-            when
-                lead_source_category_v_2_c = 'Inbound-Product' and lead_source_v_2_c = 'Self-Sign-Up' and has_null_utm_params = true
+            when lead_source_category_v_2_c = 'Inbound-Product' and lead_source_v_2_c = 'Self-Sign-Up' and has_null_utm_params = true
                 then 'self-signup'
-            when lead_source_category_v_2_c = 'Inbound-Product' and lead_source_v_2_c = 'In-App' and has_null_utm_params = true then 'in-app'
-            when lead_source_category_v_2_c = 'Inbound-Marketing' and lead_source_v_2_c = 'Organic' and has_null_utm_params = true then 'organic'
-            when lead_source_category_v_2_c = 'Inbound-Marketing' and lead_source_v_2_c is null then 'direct'
+            when lead_source_category_v_2_c = 'Inbound-Product' and lead_source_v_2_c = 'In-App' and has_null_utm_params = true
+                then 'in-app'
+            when lead_source_category_v_2_c = 'Inbound-Marketing' and lead_source_v_2_c = 'Organic' and has_null_utm_params = true
+                then 'organic'
+            when lead_source_category_v_2_c = 'Inbound-Marketing' and lead_source_v_2_c is null
+                then 'direct'
             else utm_medium_c
         end as utm_medium,
         case
-            when
-                lead_source_category_v_2_c = 'Inbound-Product' and lead_source_v_2_c = 'Self-Sign-Up' and has_null_utm_params = true
+            when lead_source_category_v_2_c = 'Inbound-Product' and lead_source_v_2_c = 'Self-Sign-Up' and has_null_utm_params = true
                 then 'self-signup'
-            when lead_source_category_v_2_c = 'Inbound-Product' and lead_source_v_2_c = 'In-App' and has_null_utm_params = true then 'in-app'
-            when lead_source_category_v_2_c = 'Inbound-Marketing' and lead_source_v_2_c = 'Organic' and has_null_utm_params = true then 'organic'
-            when lead_source_category_v_2_c = 'Inbound-Marketing' and has_null_utm_params = true then 'direct'
+            when lead_source_category_v_2_c = 'Inbound-Product' and lead_source_v_2_c = 'In-App' and has_null_utm_params = true
+                then 'in-app'
+            when lead_source_category_v_2_c = 'Inbound-Marketing' and lead_source_v_2_c = 'Organic' and has_null_utm_params = true
+                then 'organic'
+            when lead_source_category_v_2_c = 'Inbound-Marketing' and has_null_utm_params = true
+                then 'direct'
             else utm_source_c
         end as utm_source,
         utm_content_c as utm_content,

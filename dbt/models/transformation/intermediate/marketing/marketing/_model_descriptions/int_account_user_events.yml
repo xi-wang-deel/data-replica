@@ -49,3 +49,7 @@ models:
       - name: event_unique_key
         description: |
           {{ doc("int_account_user_events__event_unique_key") }}
+
+      - name: event_lifecycle_status
+        description: |
+          {{ doc("int_account_users__event_lifecycle_status") }}

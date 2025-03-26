@@ -28,3 +28,8 @@ The timestamp of when the event occurred. This is critical for tracking the temp
 {% docs int_account_user_events__event_unique_key %}
 Surrogate key to identify whole event based on event_action | event_category | event_engagement_level
 {% enddocs %}
+
+{% docs int_account_users__event_lifecycle_status %}
+Indicates whether the account user was classified as `new` or `existing` at the time of the event.
+A user is considered `existing` if their account generated revenue within the 6 months preceding the event; otherwise, they are classified as `new`.
+{% enddocs %}

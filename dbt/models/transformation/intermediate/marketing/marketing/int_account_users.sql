@@ -114,7 +114,7 @@ final as (
             amplitude_session_id || ' | ' || amplitude_device_id,
             null
         ) as account_user_session_join_key,
-        least_ignore_nulls(contact_created_at, lead_created_at) as account_user_created_at
+        least_ignore_nulls(contact_created_at, lead_created_at) as account_user_created_at,
     from unioned
 )
 

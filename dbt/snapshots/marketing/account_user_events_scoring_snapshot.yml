@@ -12,7 +12,7 @@ snapshots:
     columns:
       - name: unique_key
         description: |
-          {{ doc("deel_public_admin_profile_entities__id") }}
+          {{ doc("account_user_events_scoring__unique_key") }}
         data_tests:
           - unique:
               where: "dbt_valid_to is null"
@@ -34,6 +34,6 @@ snapshots:
         description: |
           {{ doc("account_user_events_scoring__event_score") }}
 
-      - name: srl_reason
+      - name: marketing_qualified_reason
         description: |
-          {{ doc("account_user_events_scoring__srl_reason") }}
+          {{ doc("account_user_events_scoring__marketing_qualified_reason") }}

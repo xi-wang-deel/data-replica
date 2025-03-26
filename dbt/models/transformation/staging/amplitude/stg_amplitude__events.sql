@@ -75,6 +75,7 @@ final as (
         event_properties['upsell_product']::varchar as upsell_product,
         event_properties['campaign_name']::varchar as campaign_name,
         event_properties['details']::varchar as details,
+        event_properties['type_of_worker']::varchar as type_of_worker,
 
         replace(parse_url(page_url, 1):parameters:utm_source::string, '%20', ' ') as utm_source,
         replace(parse_url(page_url, 1):parameters:utm_medium::string, '%20', ' ') as utm_medium,

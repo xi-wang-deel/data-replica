@@ -21,6 +21,10 @@ with events as (
     {% endif %}  --noqa
 ),
 
+account_user_events_mapping as (
+    select * from {{ ref('amplitude_account_user_events_mapping') }}
+),
+
 final as (
     select
         -- IDs
@@ -28,6 +32,7 @@ final as (
         amplitude_id,
         session_id,
         _session_id,
+        device_id,
         organization_id,
         organization_uuid,
         user_uuid,
@@ -71,11 +76,20 @@ final as (
         slide_name,
         article_name,
         contract_oid,
+        contract_type,
+        type_of_worker,
         feature,
         upsell_product,
         campaign_name,
         cta_name,
         details,
+        case
+            when e.event_type = 'Page View' and e.page_path like '%/pricing%' then 'pricing'
+            when e.event_type = 'Page View' and e.page_path like '%/blog%' then 'blog'
+            when e.event_type = 'Page View' and e.page_path like '%/case-studies%' then 'case_study'
+            else em.lead_scoring_event_category
+        end as account_user_event_category,
+        em.lead_scoring_event_action as account_user_event_action,
 
         -- Booleans
         is_deel_internal,
@@ -83,7 +97,9 @@ final as (
         -- Timestamps
         event_at,
         client_event_at
-    from events
+    from events as e
+        left join account_user_events_mapping as em
+            on e.event_type = em.amplitude_event_type
 )
 
 select * from final

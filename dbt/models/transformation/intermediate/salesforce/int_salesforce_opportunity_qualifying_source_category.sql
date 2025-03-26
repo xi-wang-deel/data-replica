@@ -35,17 +35,17 @@ opportunity_type as (
     group by 1
 ),
 
--- SRL Date & Reason of the contact gets overwritten, we need history to get the last one before sales qualification
-srl_record as (
+-- Marketing Qualified Date & Reason of the contact gets overwritten, we need history to get the last one before sales qualification
+mql_record as (
     select
         au.contact_id,
-        pa.property_assigned_at as srl_at,
-        pa.property_assigned_at::date as srl_date,
-        pa.property_value as srl_reason
+        pa.property_assigned_at as marketing_qualified_at,
+        pa.property_assigned_at::date as marketing_qualified_date,
+        pa.property_value as marketing_qualified_reason
     from property_assignments as pa
         inner join account_users as au
             on pa.account_user_id = au.account_user_id
-    where pa.property = 'srl_reason'
+    where pa.property = 'marketing_qualified_reason'
         and au.contact_id is not null
 ),
 
@@ -71,9 +71,9 @@ base as (
         oh.main_poc_c as opportunity_main_poc_contact_id,
         oh.method_of_booking_c as method_of_booking,
         u.role_group as opportunity_created_by_role_group,
-        max(fsr.srl_date) as last_srl_date, -- before qualification
-        max_by(fsr.srl_reason, fsr.srl_at) as last_srl_reason, -- before qualification
-        coalesce(datediff(day, last_srl_date, nlo.sales_qualified_date) between 0 and 90, false) as is_srl_to_sqo_within_90d,
+        max(mqr.marketing_qualified_date) as last_marketing_qualified_date, -- before qualification
+        max_by(mqr.marketing_qualified_reason, mqr.marketing_qualified_at) as last_marketing_qualified_reason, -- before qualification
+        coalesce(datediff(day, last_marketing_qualified_date, nlo.sales_qualified_date) between 0 and 90, false) as is_marketing_qualified_to_sqo_within_90d,
     from
         new_logo_opportunities as nlo
             -- main POC and the method of booking of the opportunity gets overwritten, take them at the time of sales qualification
@@ -82,10 +82,10 @@ base as (
                 and nlo.sales_qualified_date = oh.partition_date
             left join users as u
                 on nlo.opportunity_created_by_id = u.user_id
-            -- get the last SRL date& reason before qualification
-            left join srl_record as fsr
-                on opportunity_main_poc_contact_id = fsr.contact_id
-                and nlo.sales_qualified_date > fsr.srl_date
+            -- get the last Marketing Qualified date& reason before qualification
+            left join mql_record as mqr
+                on opportunity_main_poc_contact_id = mqr.contact_id
+                and nlo.sales_qualified_date > mqr.marketing_qualified_date
     group by all
 ),
 
@@ -94,22 +94,22 @@ final as (
         opportunity_id,
         opportunity_main_poc_contact_id,
         sales_qualified_date,
-        last_srl_date,
+        last_marketing_qualified_date,
         -- Determine qualifying source category
         case
             -- Partner Influenced
             when
                 opportunity_sdr_owner_id is not null
                 and (opportunity_created_by_role_group = 'Partner Manager'
-                    or (is_srl_to_sqo_within_90d = true
-                        and last_srl_reason in ('Partner Tradeshow', 'Partner Hosted Webinar', 'Partner Hosted Event', 'Partner Sponsored Event')
+                    or (is_marketing_qualified_to_sqo_within_90d = true
+                        and last_marketing_qualified_reason in ('Partner Tradeshow', 'Partner Hosted Webinar', 'Partner Hosted Event', 'Partner Sponsored Event')
                         )
                     )
                     then 'Partner Influenced'
 
             -- Partner Demo
             when
-                is_srl_to_sqo_within_90d = true and last_srl_reason = 'Partner Demo'
+                is_marketing_qualified_to_sqo_within_90d = true and last_marketing_qualified_reason = 'Partner Demo'
                     then 'Partner Demo'
 
             -- Partner Referral
@@ -119,24 +119,24 @@ final as (
 
             -- In-App Demo
             when
-                is_srl_to_sqo_within_90d = true and last_srl_reason = 'In App Demo'
+                is_marketing_qualified_to_sqo_within_90d = true and last_marketing_qualified_reason = 'In App Demo'
                     then 'In-App Demo'
 
             -- Self Signup
             when
-                is_srl_to_sqo_within_90d = true and last_srl_reason = 'Free Account Sign Up'
+                is_marketing_qualified_to_sqo_within_90d = true and last_marketing_qualified_reason = 'Free Account Sign Up'
                     then 'Self Sign Up'
 
             -- Direct Website Demo
             when
-                (is_srl_to_sqo_within_90d = true and last_srl_reason = 'Website Direct Demo')
+                (is_marketing_qualified_to_sqo_within_90d = true and last_marketing_qualified_reason = 'Website Direct Demo')
                 or method_of_booking = 'Inbound'
                     then 'Direct Website Demo'
 
             -- Marketing Influence
             when
-                is_srl_to_sqo_within_90d = true
-                and last_srl_reason is not null
+                is_marketing_qualified_to_sqo_within_90d = true
+                and last_marketing_qualified_reason is not null
                 and (opportunity_created_by_role_group = 'SDR' or opportunity_sdr_owner_id is not null)
                     then 'Marketing Influenced'
 
@@ -144,7 +144,7 @@ final as (
             when
                 opportunity_created_by_role_group = 'SDR'
                 or opportunity_sdr_owner_id is not null
-                or (is_srl_to_sqo_within_90d = true and last_srl_reason = 'SDR Outbound Demo')
+                or (is_marketing_qualified_to_sqo_within_90d = true and last_marketing_qualified_reason = 'SDR Outbound Demo')
                     then 'SDR Outbound'
 
             -- AE Outbound

@@ -12,56 +12,36 @@ with account_users as (
     select * from {{ ref('int_account_users') }}
 ),
 
-scores as (
-    select * from {{ ref('account_user_events_scoring_snapshot') }}
-),
-
-events as (
-    select * from {{ ref('int_account_user_events') }}
-),
-
 property_assignments as (
     select * from {{ ref('int_account_user_property_assignment') }}
 ),
 
-events_scored as (
-    select
-        e.*,
-        s.event_score,
-        -- create event objects as stringified JSON
-        to_json(
-            object_construct(
-                'event_at', e.event_at,
-                'event_action', e.event_action,
-                'event_category', e.event_category,
-                'event_engagement_level', e.event_engagement_level,
-                'event_label', e.event_label,
-                'event_score', s.event_score
-            )
-        ) as event_object
-    from events as e
-        inner join scores as s
-            on e.event_unique_key = s.unique_key
-            -- get the right scores for each event given when it happened
-            and e.event_at >= s.dbt_valid_from
-            and e.event_at <= coalesce(s.dbt_valid_to, current_timestamp())
+revenue as (
+    select * from {{ ref('fact_revenues_base') }}
 ),
 
-event_history as (
+revenue_streams as (
+    select * from {{ ref('stg_deel_revenue__revenue_streams') }}
+),
+
+ -- Extract dates where each account had revenue
+revenue_by_date as (
     select
-        account_user_id,
-        sum(event_score) as account_user_total_score,
-        /* accumulate the user events to pass useful context to sales
-           currently we can't pass JSON like object, so created as string
-        */
-        listagg(event_object, ', ') as account_user_event_history
-    from events_scored
-    group by 1
+        r.account_id,
+        r.revenue_date
+    from revenue as r
+        inner join revenue_streams as rs
+            on r.revenue_stream_id = rs.revenue_stream_id
+    where rs.is_saas
+    group by 1, 2
+
 ),
 
 last_marketing_qualified_record as (
     select
         account_user_id,
+        -- create history of events at user level
+        listagg(property_event_history, ', ')  as account_user_event_history,
         -- get last marketing_qualified Date & Reason for each user
         max(property_assigned_at) as account_user_last_marketing_qualified_at,
         max_by(property_value, property_assigned_at) as account_user_last_marketing_qualified_reason
@@ -70,21 +50,41 @@ last_marketing_qualified_record as (
     group by 1
 ),
 
+last_revenue_date as (
+    select
+        au.*,
+        -- last revenue date before account user creation
+        max(rbd.revenue_date) as max_account_revenue_date
+    from account_users as au
+        left join revenue_by_date as rbd
+            on au.account_id = rbd.account_id
+            and rbd.revenue_date < au.account_user_created_at::date
+    group by all
+),
+
 final as (
     select
-        au.account_user_id,
-        au.contact_id,
-        au.lead_id,
-        au.account_id,
-        lsr.account_user_last_marketing_qualified_at,
-        lsr.account_user_last_marketing_qualified_reason,
-        eh.account_user_total_score,
-        eh.account_user_event_history
-    from account_users as au
-        left join event_history as eh
-            on au.account_user_id = eh.account_user_id
-        left join last_marketing_qualified_record as lsr
-            on au.account_user_id = lsr.account_user_id
+        -- IDs
+        lrd.account_user_id,
+        {{ dbt_utils.generate_surrogate_key(['lrd.contact_id', 'lrd.lead_id']) }} as prospect_id, -- to simplify the join with the prospects
+        lrd.contact_id,
+        lrd.lead_id,
+        lrd.account_id,
+
+        -- Strings
+        -- if the account of the user had revenue within 6 months before user's creation, then considered 'existing', otherwise 'new'
+        iff(
+            datediff('days', lrd.max_account_revenue_date, lrd.account_user_created_at::date) <= 180, 'existing', 'new'
+        ) as account_user_type,
+        lmq.account_user_last_marketing_qualified_reason,
+        lmq.account_user_event_history,
+
+        -- Timestamps
+        lmq.account_user_last_marketing_qualified_at
+        
+    from last_revenue_date as lrd
+        left join last_marketing_qualified_record as lmq
+            on lrd.account_user_id = lmq.account_user_id
 )
 
 select * from final

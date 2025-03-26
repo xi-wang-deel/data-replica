@@ -7,27 +7,27 @@
 ) }}
 
 with leads as (
-    select *
-    from {{ ref('stg_salesforce_deel__leads') }}
+    select * from {{ ref('stg_salesforce_deel__leads') }}
 ),
 
 contacts as (
-    select *
-    from {{ ref('base_salesforce_deel__contacts') }}
+    select * from {{ ref('base_salesforce_deel__contacts') }}
 ),
 
 contact_roles as (
-    select *
-    from {{ ref('stg_salesforce_deel__opportunity_contact_roles') }}
+    select * from {{ ref('stg_salesforce_deel__opportunity_contact_roles') }}
 ),
 
 opportunities as (
-    select *
-    from {{ ref('stg_salesforce_deel__opportunities') }}
+    select * from {{ ref('stg_salesforce_deel__opportunities') }}
 ),
 
 users as (
     select * from {{ ref('stg_salesforce_deel__users') }}
+),
+
+account_users as (
+    select * from {{ ref('int_account_users_enriched') }}
 ),
 
 demandbase_abm_account as (
@@ -72,6 +72,7 @@ marketing_campaigns as (
 lead_contact as (
     select
         -- IDs
+        {{ dbt_utils.generate_surrogate_key(['contacts.contact_id', 'leads.lead_id']) }} as prospect_id,
         contacts.contact_id,
         leads.lead_id,
         contacts.account_id,
@@ -213,16 +214,18 @@ marketing_programs_fixed as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['contact_id', 'lead_id']) }} as prospect_id,
-        {{ dbt_utils.generate_surrogate_key(['prospect_email']) }} as prospect_email_id,
-        *,
-        coalesce(count(iff(account_id is not null, prospect_id, null)) over (partition by account_id), 0) as account_num_prospects,
+        {{ dbt_utils.generate_surrogate_key(['mpf.prospect_email']) }} as prospect_email_id,
+        mpf.*,
+        coalesce(count(iff(mpf.account_id is not null, mpf.prospect_id, null)) over (partition by mpf.account_id), 0) as account_num_prospects,
         iff(account_num_prospects = 0, 1, account_num_prospects) as account_multiplier,
         least(
-            coalesce(cast(lead_created_at as timestamp), current_timestamp),
-            coalesce(cast(contact_created_at as timestamp), current_timestamp)
-        ) as prospect_created_at
-    from marketing_programs_fixed
+            coalesce(cast(mpf.lead_created_at as timestamp), current_timestamp),
+            coalesce(cast(mpf.contact_created_at as timestamp), current_timestamp)
+        ) as prospect_created_at,
+        au.account_user_type as prospect_type
+    from marketing_programs_fixed as mpf
+    left join account_users as au
+        on mpf.prospect_id = au.prospect_id
 )
 
 select * from final

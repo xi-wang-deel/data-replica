@@ -1,0 +1,109 @@
+-- int_braze_account_user_events
+
+{{ config(
+   materialized = 'table',
+   schema = 'marketing',
+   tags = ['salesforce']
+ )
+}}
+
+-- Importing and clean CTEs: apply 30min to clean
+with emails_opened as (
+    select
+        *,
+        lag(open_time) over (partition by external_user_id order by open_time) as previous_open_time
+    from {{ ref('stg_braze__email_open') }}
+    -- Filter out events that are less than 30 minutes apart
+    qualify datediff('minutes',  previous_open_time, open_time) >= 30
+        or previous_open_time is null
+),
+
+emails_clicked as (
+    select
+        *,
+        lag(click_time) over (partition by external_user_id order by click_time) as previous_click_time
+    from {{ ref('stg_braze__email_click') }}
+    -- Filter out events that are less than 30 minutes apart
+    qualify datediff('minutes',  previous_click_time, click_time) >= 30
+        or previous_click_time is null
+),
+
+banners_clicked as (
+    select
+        *,
+        lag(click_time) over (partition by external_user_id order by click_time) as previous_click_time
+    from {{ ref('stg_braze__contentcard_click') }}
+    -- Filter out events that are less than 30 minutes apart
+    qualify datediff('minutes',  previous_click_time, click_time) >= 30
+        or previous_click_time is null
+),
+
+campaign_names as (
+    select * from {{ ref('stg_braze__campaign_names') }}
+),
+
+email_events as (
+    select
+        external_user_id,
+        open_time::timestamp_ntz as event_at,
+        'email_opened' as event_action,
+        campaign_id,
+    from emails_opened
+
+    union all
+
+    select
+        external_user_id,
+        click_time::timestamp_ntz as event_at,
+        'email_clicked' as event_action,
+        campaign_id,
+    from emails_clicked
+),
+
+-- Currently only Newsletter opens and clicks
+email_events_mapped as (
+    select
+        eu.external_user_id,
+        eu.event_at,
+        eu.event_action,
+        'newsletter' as event_category,
+        cn.campaign_name as event_label
+    from email_events as eu
+    inner join campaign_names as cn
+        on eu.campaign_id = cn.campaign_id
+    where cn.campaign_name like '%newsletter%'
+
+),
+
+-- Any banner clicks
+banner_events_mapped as (
+    select distinct
+        bc.external_user_id,
+        bc.click_time::timestamp_ntz as event_at,
+        'banner_clicked' as event_action,
+        null event_category,
+        cn.campaign_name as event_label
+    from banners_clicked as bc
+    inner join campaign_names as cn
+        on bc.campaign_id = cn.campaign_id
+),
+
+events_unioned as (
+    select * from email_events_mapped
+
+    union all
+
+    select * from banner_events_mapped
+),
+
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(
+            ['external_user_id', 'event_action', 'event_category', 'event_label', 'event_at']
+        ) }} as unique_key,
+        *
+    from events_unioned
+)
+
+select * from final

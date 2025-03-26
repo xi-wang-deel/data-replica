@@ -280,4 +280,7 @@ models:
       - name: demo_booking_status
         description: |
           {{ doc("stg_salesforce_deel_contacts__demo_booking_status") }}
-          
+
+      - name: prospect_type
+        description: |
+          {{ doc("int_account_users_enriched__account_user_type") }}

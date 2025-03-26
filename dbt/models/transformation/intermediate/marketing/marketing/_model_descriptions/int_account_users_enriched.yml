@@ -17,6 +17,10 @@ models:
           - unique
           - not_null
 
+      - name: account_user_type
+        description: |
+          {{ doc("int_account_users_enriched__account_user_type") }}
+
       - name: contact_id
         description: |
           {{ doc("stg_salesforce_deel_contacts__contact_id") }}
@@ -36,10 +40,6 @@ models:
       - name: account_user_last_marketing_qualified_at
         description: |
           {{ doc("int_account_users_enriched__account_user_last_marketing_qualified_at") }}
-
-      - name: account_user_total_score
-        description: |
-          {{ doc("int_account_users_enriched__account_user_total_score") }}
 
       - name: account_user_event_history
         description: |

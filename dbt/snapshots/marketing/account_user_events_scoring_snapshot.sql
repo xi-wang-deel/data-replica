@@ -12,7 +12,9 @@
 }}
 
     select
-        {{ dbt_utils.generate_surrogate_key(['event_action', 'event_category', 'event_engagement_level']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(
+            ['event_action', 'event_category', 'event_engagement_level']
+        ) }} as unique_key,
         *
     from {{ ref('account_user_events_scoring') }}
 

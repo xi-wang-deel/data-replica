@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: int_amplitude_account_user_events
+    config:
+      group: marketing
+    description: |
+      
+      This model stores Amplitude events that are used to score leads.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_amplitude_account_user_events__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: session_join_key
+        description: |
+          {{ doc("int_amplitude_account_user_events__session_join_key") }}
+
+      - name: event_category
+        description: |
+          {{ doc("int_amplitude_account_user_events__event_category") }}
+
+      - name: event_action
+        description: |
+          {{ doc("int_amplitude_account_user_events__event_action") }}
+
+      - name: event_at
+        description: |
+          {{ doc("int_amplitude_account_user_events__event_at") }}
+
+      - name: event_label
+        description: |
+          {{ doc("int_amplitude_account_user_events__event_label") }}

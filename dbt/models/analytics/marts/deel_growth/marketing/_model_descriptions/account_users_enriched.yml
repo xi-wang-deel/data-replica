@@ -33,9 +33,9 @@ models:
         description: |
           {{ doc("int_account_users_enriched__account_user_last_marketing_qualified_reason") }}
 
-      - name: account_user_total_score
+      - name: account_user_last_marketing_qualified_at
         description: |
-          {{ doc("int_account_users_enriched__account_user_total_score") }}
+          {{ doc("int_account_users_enriched__account_user_last_marketing_qualified_at") }}
 
       - name: account_user_event_history
         description: |
