@@ -649,8 +649,8 @@
 - name: alert_techops_weekly_performance_overview
   owner: ops
   type: query_output_to_message
-  schedule_interval: '0 14 * * 1'
-  channel: C089D3ABE83
+  schedule_interval: '0 13 * * 1'
+  channel: C05AXTSU3GE
   message: None
   model: alert_techops_weekly_performance_overview
 
