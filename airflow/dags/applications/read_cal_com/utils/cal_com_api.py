@@ -65,7 +65,7 @@ class CalComAPI:
         Initializes the CalComAPI with the specified parameters.
 
         Args:
-            take (int): Number of records to fetch per API call. Default is 250.
+            take (int): Number of records to fetch per API call. Default is 150.
             endpoint (str): API endpoint to interact with. Default is "bookings".
             tasks (int): Number of parallel tasks for fetching data. Default is 10.
             local_file_path (str): Directory path to save fetched data. Default is "/tmp".
@@ -169,7 +169,7 @@ class CalComAPI:
                 page = 1
             all_data = []
             loop = True
-            params = {"take": 250, "expand": "team"}
+            params = {"take": 150, "expand": "team"}
             while loop:
                 # Creating a batch of tasks to fetch pages in parallel
                 tasks = [

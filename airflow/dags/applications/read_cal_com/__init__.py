@@ -42,7 +42,7 @@ def main():
     def extract_bookings_data(**kwargs):
         """Extracts booking data and stages in snowflake"""
         cal_api = CalComAPI(
-            tasks=10,
+            tasks=5,
             endpoint="bookings",
             start_page=kwargs["params"]["start_page"],
             end_page=kwargs["params"]["end_page"],
