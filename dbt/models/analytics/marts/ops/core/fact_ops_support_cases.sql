@@ -65,7 +65,9 @@ joined as (
         zd.next_reply_time_instances as nrt_instances,
         zd.distinct_agents,
         zd.support_case_status,
-        zd.escalated_to_zd_at
+        zd.case_type,
+        zd.escalated_to_zd_at,
+        zd.conversation_ai_cost_usd
 
     from
         int_zendesk_support_cases as zd
@@ -124,7 +126,9 @@ joined as (
             when chat_support_conversation_status = 'abandoned' then 'abandoned_ai_chat'
             else chat_support_conversation_status
         end as support_case_status,
-        null as escalated_to_zd_at
+        null as case_type,
+        null as escalated_to_zd_at,
+        conversation_ai_cost_usd
 
     from
         int_deel_ai_conversations
@@ -163,6 +167,7 @@ final as (
         nullif(joined.profile_type, 'unknown') as profile_type,
         nullif(joined.worker_type, 'unknown') as worker_type,
         joined.support_case_status,
+        joined.case_type,
 
         -- Numerics
         joined.movements,
@@ -187,6 +192,7 @@ final as (
         datediff(second, joined.created_at, joined.closed_at) as time_to_close_calendar_seconds,
         {{ datediff_seconds_excluding_weekends('joined.created_at', 'joined.closed_at') }} as time_to_close_business_seconds,
         joined.distinct_agents,
+        joined.conversation_ai_cost_usd,
 
         -- Timestamps
         joined.created_at,

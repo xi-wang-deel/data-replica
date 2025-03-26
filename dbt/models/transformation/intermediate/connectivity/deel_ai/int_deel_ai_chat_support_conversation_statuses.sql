@@ -28,6 +28,7 @@ with chat_support_conversations as (
         feedback_group,
         is_negative_feedback,
         conversation_content_rank,
+        cost_per_query,
         message_created_at,
         conversation_initiated_at
     from {{ ref('int_deel_ai_conversation_messages') }}

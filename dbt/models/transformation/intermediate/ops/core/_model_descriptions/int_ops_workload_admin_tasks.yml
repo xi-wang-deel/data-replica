@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: int_ops_workload_admin_tasks
+    config:
+      group: ops
+    description:  |
+
+      Intermediate model that tracks ops workload tasks that exist in Deel Admin. 
+      These are things such as onboardings, offboardings, mobility cases etc.
+
+    columns:
+      - name: admin_task_id
+        description: |
+          {{ doc("int_ops_workload_admin_tasks__admin_task_id") }}
+
+      - name: admin_task_subtype
+        description: |
+          {{ doc("int_ops_workload_admin_tasks__admin_task_subtype") }}
+
+      - name: admin_task_team
+        description: |
+          {{ doc("int_ops_workload_admin_tasks__admin_task_team") }}
+
+      - name: admin_task_type
+        description: |
+          {{ doc("int_ops_workload_admin_tasks__admin_task_type") }}
+
+      - name: duration_hours
+        description: |
+          {{ doc("int_ops_workload_admin_tasks__duration_hours") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("int_ops_workload_admin_tasks__completed_at") }}
+
+      - name: started_at
+        description: |
+          {{ doc("int_ops_workload_admin_tasks__started_at") }}

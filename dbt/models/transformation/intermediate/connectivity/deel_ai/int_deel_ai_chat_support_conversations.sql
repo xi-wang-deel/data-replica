@@ -66,6 +66,8 @@ aggregates as (
         first_ticket_created_at,
         conversation_initiated_at,
         max(message_created_at) as last_message_at,
+        sum(cost_per_query) as conversation_ai_cost_usd,
+        count(distinct conversation_pk_id) as messages,
         ticket_ids,
         datediff('second', conversation_initiated_at, last_message_at) as chat_length_calendar_seconds
 
@@ -99,6 +101,8 @@ final as (
         a.feedbacks_submitted,
         a.negative_feedbacks_submitted,
         a.chat_length_calendar_seconds,
+        a.conversation_ai_cost_usd,
+        a.messages,
 
         -- Booleans
         a.is_escalated_without_ticket,

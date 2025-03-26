@@ -11,7 +11,9 @@
     'Mobility': 'Immigration & Mobility',
     'L1 Support': 'Customer Support & Services',
     'GSC': 'Global Service Center',
-    'Payroll': 'Payroll Operations'
+    'Payroll': 'Payroll Operations',
+    'FinTech': 'FinTech Operations',
+    'PEO': 'US Payroll & PEO'
 } %}
 
 with int_events_history as (
@@ -37,6 +39,11 @@ int_users as (
 int_support_case_metrics as (
     select *
     from {{ ref('int_zendesk_support_deel__support_case_metrics') }}
+),
+
+int_deel_ai_conversations as (
+    select *
+    from {{ ref('int_deel_ai_chat_support_conversations') }}
 ),
 
 jira_assignees as (
@@ -167,6 +174,7 @@ final as (
         om.distinct_jira_agents,
         -- TODO: update the below to take a distinct count of all agents. Not worried about this at the moment as agents rarely work across both Jira and ZD
         coalesce(om.distinct_zd_agents, 0) + coalesce(om.distinct_jira_agents, 0) as distinct_agents,
+        deel_ai.conversation_ai_cost_usd,
 
         -- Booleans
         om.was_started_in_ai,
@@ -204,6 +212,9 @@ final as (
 
         left join int_support_case_metrics as metrics
             on tm.root_ticket_id = metrics.root_ticket_id
+
+        left join int_deel_ai_conversations as deel_ai
+            on root_ticket.deel_ai_conversation_id = deel_ai.conversation_id
 
     where
         root_ticket.exclude_from_analytics = false
