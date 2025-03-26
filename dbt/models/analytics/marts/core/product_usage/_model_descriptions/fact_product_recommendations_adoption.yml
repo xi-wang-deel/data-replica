@@ -62,3 +62,8 @@ models:
       - name: click_count
         description: |
           {{ doc("int_product_recommendations_adoption__click_count") }}
+  
+      - name: total_revenue_in_usd
+        description: |
+          {{ doc("int_product_recommendations_adoption__total_revenue_in_usd") }}
+

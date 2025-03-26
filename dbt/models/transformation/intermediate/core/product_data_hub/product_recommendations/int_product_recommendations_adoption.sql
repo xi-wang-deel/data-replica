@@ -270,16 +270,34 @@ merged_data as (
 ),
 
 -- Reassign cycle numbers, now that some rows are merged into one.
-final as (
+final_cycles as (
     select
         dense_rank()
             over (partition by organization_id, product, recommendation_channel order by first_recommendation_date, last_recommendation_date)
             as cycle_number,
         *
     from merged_data
+),
+
+-- Add current total revenue per feature per org after the adoption date until today
+total_revenue as (
+    select
+        final_cycles.*,
+        sum(revenue.revenue_in_usd) as total_revenue_in_usd
+    from final_cycles
+        left join {{ ref('int_product_features_revenue_streams') }} as pdfrs
+            on final_cycles.product = pdfrs.feature_name
+        left join {{ ref('fact_revenues_base') }} as revenue
+            on
+                pdfrs.revenue_stream_id = revenue.revenue_stream_id
+                and final_cycles.organization_id = revenue.organization_id
+                and revenue.revenue_date between final_cycles.adoption_date and current_date
+                and final_cycles.cycle_number = 1 -- we only take the 1st cycle with the adoption to compute revenue
+    group by all
 )
+
 
 select
     {{ dbt_utils.generate_surrogate_key(['cycle_number', 'organization_id', 'product', 'recommendation_channel']) }} as unique_key,
     *
-from final
+from total_revenue

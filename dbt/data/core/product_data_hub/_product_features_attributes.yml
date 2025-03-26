@@ -12,7 +12,13 @@ seeds:
           {{ doc("product_features_attributes__product_item_name") }}
         data_tests:
           - unique
-          - not_null
+          - not_null          
+          - relationships:
+              to: ref('product_features_revenue_streams')
+              field: feature_name
+              config:
+                where: "is_revenue_generating = true"
+
 
       - name: data_team_ownership
         description: |

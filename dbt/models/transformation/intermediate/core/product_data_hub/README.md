@@ -19,7 +19,8 @@ that contains all the attributes information of the features.
 2. Validate feature definition and implementation with Maciej Szturo and Isin Pesch
 3. Upon validation, open a first PR to generate a UUID for this feature: follow [Adding a new feature step](https://github.com/letsdeel/data/tree/master/airflow/dags/sql/adhoc/pdh_features#adding-a-new-feature).
 4. Once this first PR is merged and deployed, open a second PR:
-   * Add a new line [in the seed file](https://github.com/letsdeel/data/blob/master/dbt/data/core/product_data_hub/product_features_attributes.csv) for the new feature 
+   * Add a new line [in the seed file](https://github.com/letsdeel/data/blob/master/dbt/data/core/product_data_hub/product_features_attributes.csv) for the new feature. 
+   * If the feature you added in the previous step is revenue generating (`is_revenue_generating = true`) then add a new line [in the seed file](https://github.com/letsdeel/data/blob/master/dbt/data/core/product_data_hub/product_features_revenue_streams.csv) for the new feature. If there are multiple revenue stream codes that belong to the same feature, each of them should be added as a new line. If you are unsure about which revenue stream belongs to the feature you have added, consult Keyvn Borges. This step is required for all features that generates revenue.
    * Use the `generate_pdh_files` CLI command to generate templates for the sql and yml files. See [this readme](https://github.com/letsdeel/data/blob/master/orchestration/generate_pdh_files/README.md) for more information 
    * Edit the sql file created to implement the logic of the feature 
    * Add the feature in the pdh_features variable in [int_pdh_daily model](https://github.com/letsdeel/data/blob/6ddd2cf8945c2208662045ee9ab62a61ecdf4f97/dbt/models/transformation/intermediate/core/product_data_hub/int_pdh_daily.sql) (if the feature should be part of PDH)

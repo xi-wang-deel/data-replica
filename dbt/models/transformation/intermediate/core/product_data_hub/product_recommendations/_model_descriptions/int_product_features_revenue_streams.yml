@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: int_product_features_revenue_streams
+    config:
+      group: data_platform
+    description: |  
+      This model shows the associated revenue stream code and id for a given product feature.  
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_data_team__product_features_revenue_streams__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: feature_name
+        description: |
+          {{ doc("stg_data_team__product_features__feature_name") }}
+
+      - name: revenue_stream_code
+        description: |
+          {{ doc("product_features_revenue_streams__revenue_stream_code") }}
+
+      - name: revenue_stream_id
+        description: |
+           {{ doc("stg_deel_revenue__revenue_stream_id") }}
+        data_tests:
+          - not_null

@@ -47,3 +47,7 @@ Total count of impressions the given marketing banner got for the given recommen
 {% docs int_product_recommendations_adoption__click_count %}
 Total count of clicks the given marketing banner got for the given recommendation cycle.
 {% enddocs %}
+
+{% docs int_product_recommendations_adoption__total_revenue_in_usd %}
+Total revenue in USD that is collected for this feature per each organization. The sum is calculated for the period between the date of adoption to current date for the 1st successfull adoption cycle.
+{% enddocs %}

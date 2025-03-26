@@ -71,7 +71,7 @@ bgc_request_criminal_record_check,onboarding,feature,"Deel HR, Engage & Onboardi
 bgc_request_international_criminal_record_check,onboarding,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,TRUE,,
 bgc_request_softcheck,onboarding,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,TRUE,,
 bgc_request_employment_verification,onboarding,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,TRUE,,
-deel_engage_adoption,deel_engage,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,TRUE,N/A,
+deel_engage_adoption,deel_engage,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,N/A,
 eor_benefits_healthcare,eor,product,Benefits,FALSE,FALSE,FALSE,TRUE,csm,
 eor_benefits_life_insurance,eor,product,Benefits,FALSE,FALSE,FALSE,TRUE,csm,
 eor_benefits_pension,eor,product,Benefits,FALSE,FALSE,FALSE,TRUE,csm,
