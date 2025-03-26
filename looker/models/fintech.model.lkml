@@ -559,6 +559,38 @@ explore: template_mappings {
   }
 }
 
+explore: fact_expense_cards_transactions {
+  label: "Expense Cards Transactions"
+  view_label: "» Expense Cards Transactions"
+
+  join: dim_profile {
+    view_label: "Employee Details"
+    relationship: many_to_one
+    sql_on: ${fact_expense_cards_transactions.profile_id} = ${dim_profile.profile_id} ;;
+    fields: [
+      dim_profile.name,
+      dim_profile.email,
+      dim_profile.created_date,
+      dim_profile.country,
+      dim_profile.tax_residence_country,
+      dim_profile.profile_type
+    ]
+  }
+
+  join: dim_legal_entity {
+    view_label: "Legal Entity Details"
+    relationship: many_to_one
+    sql_on: ${fact_expense_cards_transactions.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+    fields: [
+      dim_legal_entity.legal_entity_name,
+      dim_legal_entity.country_code,
+      dim_legal_entity.created_at_date,
+      dim_legal_entity.entity_type,
+      dim_legal_entity.organization_id
+    ]
+  }
+}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {

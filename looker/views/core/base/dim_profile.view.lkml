@@ -585,6 +585,12 @@ view: dim_profile {
     sql: ${TABLE}."IS_ELIGIBLE_FOR_ADVANCE" ;;
   }
 
+  dimension: is_expense_card_enabled {
+    type: yesno
+    description: "This boolean indicates if an expense card is enabled for that profile"
+    sql: ${TABLE}.is_expense_card_enabled ;;
+  }
+
   dimension: profile_current_admin_tags {
     type: string
     sql: ${TABLE}."PROFILE_CURRENT_ADMIN_TAGS"::text ;;

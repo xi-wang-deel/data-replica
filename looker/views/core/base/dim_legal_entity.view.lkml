@@ -90,6 +90,12 @@ view: dim_legal_entity {
     we simply just check if the registration number is null or not."
   }
 
+  dimension: is_expense_card_enabled {
+    type: yesno
+    description: "this boolean indicates if an expense card is enabled for that legal entity"
+    sql: ${TABLE}.is_expense_card_enabled ;;
+  }
+
   dimension: has_org_opted_in_ghq_for_peo {
     type: yesno
     description: "Whether or not the org requires a General Health Questionnaire. This happens when they select Benefits Admin under Services"
