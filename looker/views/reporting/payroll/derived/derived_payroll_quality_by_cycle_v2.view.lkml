@@ -25,18 +25,10 @@ view: derived_payroll_quality_by_cycle_v2 {
                    payroll_legal_entity_id,
                    cycle_start_date,
                    cycle_end_date,
+                   is_first_regular_cycle_approved,
                    row_number() over (partition by payroll_legal_entity_id order by cycle_start_date asc) as cycle_order
                    from ANALYTICS.payroll.fact_payroll_cycles
                    where payroll_event_type != 'PARALLEL'
-            ),
-
-            first_regular_cycle as (
-            select payroll_event_id,
-                   payroll_legal_entity_id,
-                   cycle_start_date,
-                   row_number() over (partition by payroll_legal_entity_id order by cycle_start_date asc) as regular_cycle_order
-                   from ANALYTICS.payroll.fact_payroll_cycles
-                   where payroll_event_type = 'REGULAR'
             ),
 
             pim as (
@@ -52,8 +44,8 @@ view: derived_payroll_quality_by_cycle_v2 {
             )
 
             select qc.*,
+                   co.is_first_regular_cycle_approved,
                    co.cycle_order,
-                   case when rc.regular_cycle_order = 1 then true else false end as is_first_regular_cycle,
                    pim.assigned_user_id as pim_assigned_user_id,
                    assigned_email as pim_assigned_email,
                    assigned_full_name as pim_assigned_full_name
@@ -61,8 +53,6 @@ view: derived_payroll_quality_by_cycle_v2 {
             from quality_cycle qc
             left join cycle_order co
             on qc.payroll_event_id = co.payroll_event_id
-            left join first_regular_cycle rc
-            on qc.payroll_event_id = rc.payroll_event_id
             left join pim
             on co.payroll_legal_entity_id = pim.legal_entity_id
             and co.cycle_end_date = pim.calendar_activity_date
@@ -114,8 +104,8 @@ view: derived_payroll_quality_by_cycle_v2 {
 
   dimension: is_first_regular_cycle {
     type: yesno
-    sql: ${TABLE}.is_first_regular_cycle ;;
-    description: "Boolean indicates whether the cycle is the first regular cycle"
+    sql: ${TABLE}.is_first_regular_cycle_approved ;;
+    description: "Boolean indicates whether the cycle is the first regular cycle that was approved"
   }
 
   dimension: pim_assigned_user_id {
