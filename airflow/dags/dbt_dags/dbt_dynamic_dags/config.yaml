@@ -44,6 +44,7 @@
   dbt_models_tags: jira
   description: "Extract, load & Transform for jira databases"
   connector_id: catch_magazine
+  fivetran_timeout: 150
 
 - name: mail_db
   owner: Marketing Analytics
