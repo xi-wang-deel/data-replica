@@ -62,10 +62,32 @@ view: netsuite_transaction_lines {
     description: "Netsuite account type"
   }
 
-  dimension: subsidiary_name {
+  dimension: transaction_subsidiary_name {
     type: string
-    sql: ${TABLE}.subsidiary_name ;;
-    description: "Subsidiary name"
+    group_label: " Subsidiary"
+    sql: ${TABLE}.transaction_subsidiary_name ;;
+    description: "Name of the subsidiary where the transaction was recorded"
+  }
+
+  dimension: transaction_subsidiary_full_name {
+    type: string
+    group_label: " Subsidiary"
+    sql: ${TABLE}.transaction_subsidiary_full_name ;;
+    description: "Full name of the subsidiary where the transaction was recorded"
+  }
+
+  dimension: account_subsidiary_name {
+    type: string
+    group_label: " Subsidiary"
+    sql: ${TABLE}.account_subsidiary_name ;;
+    description: "Name of the subsidiary the account is linked to"
+  }
+
+  dimension: account_subsidiary_full_name {
+    type: string
+    group_label: " Subsidiary"
+    sql: ${TABLE}.account_subsidiary_full_name ;;
+    description: "Full name of the subsidiary the account is linked to"
   }
 
   dimension: amount_lc {

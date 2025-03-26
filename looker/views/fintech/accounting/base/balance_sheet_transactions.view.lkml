@@ -55,15 +55,51 @@ view: balance_sheet_transactions {
     fx_reevaluation_reversal"
   }
 
+  dimension: parent_account_number {
+    type: string
+    group_label: " IDs"
+    sql: ${TABLE}.parent_account_number ;;
+    description: ""
+  }
+
   dimension: subsidiary_name {
     type: string
-    sql: ${TABLE}.subsidiary_name ;;
+    group_label: " Subsidiary"
+    sql: ${TABLE}.transaction_subsidiary_name ;;
     description: "Name of the subsidiary "
+  }
+
+  dimension: transaction_subsidiary_name {
+    type: string
+    group_label: " Subsidiary"
+    sql: ${TABLE}.transaction_subsidiary_name ;;
+    description: "Name of the subsidiary where the transaction was recorded"
+  }
+
+  dimension: transaction_subsidiary_full_name {
+    type: string
+    group_label: " Subsidiary"
+    sql: ${TABLE}.transaction_subsidiary_full_name ;;
+    description: "Full name of the subsidiary where the transaction was recorded"
+  }
+
+  dimension: account_subsidiary_name {
+    type: string
+    group_label: " Subsidiary"
+    sql: ${TABLE}.account_subsidiary_name ;;
+    description: "Name of the subsidiary the account is linked to"
+  }
+
+  dimension: account_subsidiary_full_name {
+    type: string
+    group_label: " Subsidiary"
+    sql: ${TABLE}.account_subsidiary_full_name ;;
+    description: "Full name of the subsidiary the account is linked to"
   }
 
   dimension: account_number {
     type: string
-    sql: ${TABLE}.account_number ;;
+    sql: coalesce(${TABLE}.account_number, '-1') ;;
     description: "NetSuite account number"
   }
 
