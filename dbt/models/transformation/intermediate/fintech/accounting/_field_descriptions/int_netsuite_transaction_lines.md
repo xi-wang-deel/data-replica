@@ -39,3 +39,23 @@ FX rate applied in the transaction in local currency
 {% docs int_netsuite_transaction_lines__internal_org_id %}
 Profile_id from netsuite
 {% enddocs %}
+
+{% docs int_netsuite_transaction_lines__parent_account_number %}
+Account number of the parent account in the hierarchy
+{% enddocs %}
+
+{% docs int_netsuite_transaction_lines__account_subsidiary_name %}
+Name of the subsidiary directly assigned to the account
+{% enddocs %}
+
+{% docs int_netsuite_transaction_lines__account_subsidiary_full_name %}
+Full legal name of the subsidiary directly assigned to the account
+{% enddocs %}
+
+{% docs int_netsuite_transaction_lines__transaction_subsidiary_name %}
+Name of the subsidiary where the transaction was recorded
+{% enddocs %}
+
+{% docs int_netsuite_transaction_lines__transaction_subsidiary_full_name %}
+Full legal name of the subsidiary where the transaction was recorded
+{% enddocs %}

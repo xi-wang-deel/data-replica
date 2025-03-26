@@ -32,6 +32,7 @@ final as (
         -- IDs
         tl.unique_key,
         nsacc.account_number as account_number,
+        nsacc.parent_account_number,
         t.reconciliation_id,
         t.invoice_id,
         t.journal_entry_id,
@@ -55,10 +56,13 @@ final as (
         nsacc.account_description,
         nsacc.account_name,
         nsacc.account_type,
+        nsacc.subsidiary_name as account_subsidiary_name,
+        nsacc.subsidiary_full_name as account_subsidiary_full_name,
         c.symbol as currency,
         tl.memo,
         e.email as created_by_email,
-        sub.subsidiary_name,
+        sub.subsidiary_name as transaction_subsidiary_name,
+        sub.subsidiary_full_name as transaction_subsidiary_full_name,
 
         -- Numerics
         tl.net_amount * -1 as lc_amount,
@@ -84,7 +88,7 @@ final as (
         stg_netsuite_deel__transaction_lines as tl
         left join {{ ref('stg_netsuite_deel__transactions') }} as t
             on tl.transaction_id = t.transaction_id
-        left join {{ ref('stg_netsuite_deel__accounts') }} as nsacc
+        left join {{ ref('int_netsuite_accounts') }} as nsacc
             on tl.account_id = nsacc.account_id
         left join {{ ref('stg_netsuite_deel__currencies') }} as c
             on t.currency_id = c.currency_id

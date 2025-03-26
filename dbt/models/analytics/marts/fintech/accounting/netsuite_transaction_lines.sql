@@ -29,8 +29,10 @@ with final as (
         memo,
         created_by_email,
         entity_id,
-        subsidiary_name,
-
+        account_subsidiary_name,
+        account_subsidiary_full_name,
+        transaction_subsidiary_name,
+        transaction_subsidiary_full_name,
         -- Numerics
         lc_amount,
         usd_amount,

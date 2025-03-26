@@ -13,13 +13,16 @@ with final as (
         unique_key,
         transaction_id,
         journal_entry_id,
-
+        parent_account_number,
         -- Strings
         account_name,
         account_type,
         account_description,
+        account_subsidiary_full_name,
+        account_subsidiary_name,
         transaction_type,
-        subsidiary_name,
+        transaction_subsidiary_name,
+        transaction_subsidiary_full_name,
 
         -- Numerics
         account_number,

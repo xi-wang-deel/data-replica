@@ -24,6 +24,26 @@ models:
         description: |
           {{ doc("stg_netsuite_deel__transactions__transaction_id") }}
 
+      - name: parent_account_number
+        description: |
+          {{ doc("int_netsuite_transaction_lines__parent_account_number") }}
+
+      - name: account_subsidiary_name
+        description: |
+          {{ doc("int_netsuite_transaction_lines__account_subsidiary_name") }}
+
+      - name: account_subsidiary_full_name
+        description: |
+          {{ doc("int_netsuite_transaction_lines__account_subsidiary_full_name") }}
+
+      - name: transaction_subsidiary_name
+        description: |
+          {{ doc("int_netsuite_transaction_lines__transaction_subsidiary_name") }}
+
+      - name: transaction_subsidiary_full_name
+        description: |
+          {{ doc("int_netsuite_transaction_lines__transaction_subsidiary_full_name") }}
+
       - name: account_description
         description: |
           {{ doc("stg_netsuite_deel__accounts__account_description") }}

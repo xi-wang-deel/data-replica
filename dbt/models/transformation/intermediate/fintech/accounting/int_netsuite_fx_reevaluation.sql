@@ -48,13 +48,16 @@ final as (
         t.transaction_id,
         tal.transaction_line_id,
         t.journal_entry_id,
-
+        nsacc.parent_account_number,
         -- Strings
         nsacc.account_description,
         nsacc.account_name,
         nsacc.account_type,
         nsacc.account_number as account_number,
-        sub.subsidiary_name,
+        nsacc.subsidiary_name as account_subsidiary_name,
+        nsacc.subsidiary_full_name as account_subsidiary_full_name,
+        sub.subsidiary_name as transaction_subsidiary_name,
+        sub.subsidiary_full_name as transaction_subsidiary_full_name,
         crr.symbol as transaction_currency,
         -- Numerics
         crt.exchange_rate,
@@ -74,7 +77,7 @@ final as (
             on t.transaction_id = tl.transaction_id
         left join {{ ref('stg_netsuite_deel__accounting_period') }} as ap
             on t.posting_period_id = ap.posting_period_id
-        left join {{ ref('stg_netsuite_deel__accounts') }} as nsacc
+        left join {{ ref('int_netsuite_accounts') }} as nsacc
             on tl.account_id = nsacc.account_id
         left join {{ ref('stg_netsuite_deel__previous_transaction_accountingline_link') }} as ptal
             on

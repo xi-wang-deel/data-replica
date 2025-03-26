@@ -21,8 +21,13 @@ with data_union as ( /* union JE and FX revaluations */
 
         account_name,
         account_type,
+        parent_account_number,
         account_description,
-        subsidiary_name,
+        account_subsidiary_name,
+        account_subsidiary_full_name,
+        transaction_subsidiary_name,
+        transaction_subsidiary_full_name,
+
         case when reversal_date is null then 'je_standard' else 'je_reversal' end as transaction_type,
 
         transaction_date,
@@ -48,8 +53,13 @@ with data_union as ( /* union JE and FX revaluations */
 
         account_name,
         account_type,
+        parent_account_number,
         account_description,
-        subsidiary_name,
+        account_subsidiary_name,
+        account_subsidiary_full_name,
+        transaction_subsidiary_name,
+        transaction_subsidiary_full_name,
+
         case when reversal_date is null then 'fx_reevaluation_standard' else 'fx_reevaluation_reversal' end as transaction_type,
 
         transaction_date,
@@ -68,12 +78,15 @@ final as (
         unique_key,
         transaction_id,
         journal_entry_id,
-
+        parent_account_number,
         -- Strings
         account_name,
         account_type,
         account_description,
-        subsidiary_name,
+        account_subsidiary_name,
+        account_subsidiary_full_name,
+        transaction_subsidiary_name,
+        transaction_subsidiary_full_name,
         transaction_type,
 
         -- Numerics

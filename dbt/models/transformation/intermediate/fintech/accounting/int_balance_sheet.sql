@@ -17,7 +17,7 @@ with date_spine as ( /*date spine, all accounts for EOM*/
         a.account_name
 
     from {{ ref('int_date') }} as d
-        cross join {{ ref('stg_netsuite_deel__accounts') }} as a
+        cross join {{ ref('int_netsuite_accounts') }} as a
 
     where
         d.date = last_day(d.date)
