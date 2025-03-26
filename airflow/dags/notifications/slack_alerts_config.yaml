@@ -173,7 +173,16 @@
     3. Reply to this message with the plan set to address this off-boarding
   model: alert_cs_unescalated_termination
   slack_users_column: slack_user_ids
-  slack_users_column_type: array
+
+- name: cs_model_skipped
+  owner: customer_success
+  type: send_query_results_loop
+  schedule_interval: '0 8 * * *'
+  channel: C06S9SETVN0
+  message: |
+    :red-siren: The following CS models are not up to date. Please take necessary action. :blush:
+  model: alert_cs_model_skipped
+  slack_users_column: slack_user_id
 
 - name: eor_contracts_sweden_in_old_entity
   owner: payroll

@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: alert_cs_model_skipped
+    description: |
+      This alert runs every day at 8:00 AM UTC and generates a message in the #data-cs-team channel
+      if there is a CS model that was skipped or had an error during execution.
+
+    columns:
+      - name: last_reporting_date
+        description: |
+          {{ doc("alert_cs_model_skipped__last_reporting_date") }}
+
+      - name: skipped_model
+        description: |
+          {{ doc("alert_cs_model_skipped__skipped_model") }}
+      
+      - name: slack_user_id
+        description: |
+          {{ doc("alert_cs_model_skipped__slack_user_id") }}
