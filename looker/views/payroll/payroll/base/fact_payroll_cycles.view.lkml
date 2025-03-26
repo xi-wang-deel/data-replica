@@ -529,6 +529,13 @@ view: fact_payroll_cycles {
     description: "YES if the cycle has at least one payroll or payment milestone overdue"
   }
 
+  dimension: is_first_regular_cycle_approved {
+    type: yesno
+    group_label: "Payroll Flags"
+    sql: ${TABLE}.is_first_regular_cycle_approved ;;
+    description: "YES if the payroll cycle is the first REGULAR cycle with an approval date for the payroll entity"
+  }
+
   dimension: employer_cost {
     type: number
     group_label: "Payroll Information"
