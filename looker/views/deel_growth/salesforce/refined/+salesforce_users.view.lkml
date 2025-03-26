@@ -9,9 +9,10 @@ view: +salesforce_users {
     allowed_value: {value: "Region"}
     allowed_value: {value: "Sub-Region"}
     allowed_value: {value: "Segment"}
-    allowed_value: {value: "Team"}
+    allowed_value: {value: "Product"}
     allowed_value: {value: "Role"}
-    allowed_value: {value: "Sales Lead"}
+    allowed_value: {value: "Manager"}
+    allowed_value: {value: "Name"}
     allowed_value: {value: "All Dimensions"}
   }
 
@@ -26,9 +27,10 @@ view: +salesforce_users {
         when {% parameter dimension_selection %} = 'Region' then  ${region}
         when {% parameter dimension_selection %} = 'Sub-Region' then ${sub_region}
         when {% parameter dimension_selection %} = 'Segment' then ${segment}
-        when {% parameter dimension_selection %} = 'Team' then ${team}
+        when {% parameter dimension_selection %} = 'Product' then ${products}
         when {% parameter dimension_selection %} = 'Role' then ${role}
-        when {% parameter dimension_selection %} = 'Sales Lead' then ${sales_lead}
+        when {% parameter dimension_selection %} = 'Manager' then ${manager_name}
+        when {% parameter dimension_selection %} = 'Name' then ${name}
         else null
       end ;;
   }
