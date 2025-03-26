@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: fact_payroll_cycle_documents
+    config:
+      group: payroll
+    description: |
+        
+        Table storing all the documents (except adjustments and contract change report) attached to a payroll cycle regardless of being GP, PEO or EOR 
+
+    columns:
+      - name: unique_key
+        description: |
+            Table Unique Key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: data_source_document_id
+        description: |
+          {{ doc("int_payroll_cycle_documents__data_source_document_id") }}
+
+      - name: payroll_event_external_id
+        description: |
+          {{ doc("int_payroll_cycle_documents__payroll_event_external_id") }}
+
+      - name: uploader_id
+        description: |
+          {{ doc("int_payroll_cycle_documents__uploader_id") }}
+
+      - name: data_source
+        description: |
+          {{ doc("int_payroll_cycle_documents__data_source") }}
+
+      - name: document_type
+        description: |
+          {{ doc("int_payroll_cycle_documents__document_type") }}
+
+      - name: file_name
+        description: |
+          {{ doc("int_payroll_cycle_documents__file_name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_payroll_cycle_documents__created_at") }}

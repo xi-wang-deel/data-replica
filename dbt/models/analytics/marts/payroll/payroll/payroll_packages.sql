@@ -42,6 +42,7 @@ final as (
         packages.country,
         packages.package_type,
         packages.payroll_event_external_type,
+        packages.payroll_event_external_version,
         packages.upload_status,
         packages.payroll_event_external_reference,
         packages.description,

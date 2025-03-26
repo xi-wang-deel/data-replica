@@ -119,3 +119,7 @@ Work cycle end date
 {% docs stg_deel_public__payroll_packages__customer_deliverable_id %}
 FK for customer deliverable table
 {% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__payroll_event_external_version %}
+Reference to the payroll event version in employment service
+{% enddocs %}

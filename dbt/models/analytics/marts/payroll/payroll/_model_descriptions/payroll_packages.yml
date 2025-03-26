@@ -167,4 +167,8 @@ models:
 
       - name: uploader_job_title
         description: |
-          {{ doc("payroll_packages__uploader_job_title") }}          
+          {{ doc("payroll_packages__uploader_job_title") }}       
+
+      - name: payroll_event_external_version
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__payroll_event_external_version") }}          

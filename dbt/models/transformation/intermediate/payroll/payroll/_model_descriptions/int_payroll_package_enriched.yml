@@ -146,4 +146,8 @@ models:
 
       - name: vendor_entity_created_at
         description: |
-          {{ doc("int_vendor_entities_history__vendor_entity_created_at") }}          
+          {{ doc("int_vendor_entities_history__vendor_entity_created_at") }}
+
+      - name: payroll_event_external_version
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__payroll_event_external_version") }}          

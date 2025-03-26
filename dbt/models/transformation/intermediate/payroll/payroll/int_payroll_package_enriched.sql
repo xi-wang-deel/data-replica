@@ -15,10 +15,10 @@ with packages as (
 number_employees as (
     select
         packages.payroll_package_id,
-        count(distinct employment_payroll_event.employment_id) as number_of_employees
+        count(distinct epe.employment_id) as number_of_employees
     from packages
-        left join {{ ref('stg_deel_employment__employment_payroll_events') }} as employment_payroll_event
-            on packages.payroll_event_external_id = employment_payroll_event.payroll_event_id
+        left join {{ ref('stg_deel_employment__employment_payroll_events') }} as epe
+            on packages.payroll_event_external_id = epe.payroll_event_id
     group by packages.payroll_package_id
 ),
 
@@ -64,6 +64,7 @@ final as (
         gp_gl_report.gp_gl_template_id,
 
         -- Strings
+        packages.payroll_event_external_version,
         packages.description,
         packages.country,
         packages.package_type,
