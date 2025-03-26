@@ -24,12 +24,18 @@ tickets_base as (
 ),
 
 events_history as (
+    select *
+    from {{ ref('int_zendesk_support_deel__events_history') }}
+),
+
+non_movement_events as (
     select
         *,
         row_number()
             over (partition by ticket_id, date_trunc('day', event_started_at) order by event_started_at desc, tickets_field_history_unique_id asc)
             as daily_activity_order_desc
-    from {{ ref('int_zendesk_support_deel__events_history') }}
+    from events_history
+    where is_movement_event_category = false
 ),
 
 ticket_comments as (
@@ -235,7 +241,7 @@ last_daily_updates as ( -- gets the state of the ticket at the end of the day in
         event_assigned_agent_id as assigned_user_id
 
     from
-        events_history
+        non_movement_events
     where daily_activity_order_desc = 1 -- filters for the last activity to happen on the ticket on a day (one row per ticket per day)
 
 ),
