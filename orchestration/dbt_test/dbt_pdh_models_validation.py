@@ -131,7 +131,8 @@ def check_pdh_yml_files(file_path: str) -> list[str]:
                      {'name': 'feature_name', 'data_type': 'string', 'tests': [
                          {'relationships': {'to': "ref('int_product_features')", 'field': 'feature_name'}}]},
                      {'name': 'metric_category', 'data_type': 'string', 'tests': [
-                         {'relationships': {'to': "ref('feature_metric_types')", 'field': 'metric_category'}}]},
+                         {'relationships': {'to': "ref('stg_data_team__feature_metric_types')",
+                                            'field': 'metric_category'}}]},
                      {'name': 'metric_name', 'data_type': 'string'},
                      {'name': 'metric_value', 'data_type': 'numeric(38, 6)'},
                      {'name': 'feature_metric_status', 'data_type': 'string'},
@@ -139,7 +140,7 @@ def check_pdh_yml_files(file_path: str) -> list[str]:
     yml_columns = yml_content.get('models')[0].get('columns')
 
     if yml_columns != columns_check:
-        errors.append("The following files do not have the correct declared in the yml file."
+        errors.append("The following files do not have the correct declared columns in the yml file. \n"
                       "Use the generate_pdh_files CLI command generate a valid yml file for the model.")
     return errors
 

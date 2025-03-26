@@ -46,6 +46,15 @@ def main():
     )
 
     if seed_files:
+
+        # temporary solution to make sure that all pdh seeds are run in CI whenever any pdh seed is edited.
+        # This is needed because we have the relationship tests between seeds.
+        # Relationship tests require seeds to be created in the PR database.
+        pdh_seeds = ['product_features_attributes', 'product_features_revenue_streams', 'revenue_streams',
+                     'feature_metric_types']
+        if any(seed in seed_files for seed in pdh_seeds):
+            seed_files.extend(seed for seed in pdh_seeds if seed not in seed_files)
+
         seed_str = " ".join(seed_files)
         dbt_cmd += f"dbt seed --full-refresh -s {seed_str}; "
         dbt_cmd += f"dbt test -s {seed_str}; "

@@ -13,3 +13,5 @@ seeds:
               values: ["product", "feature", "integration"]
 
       - name: metric_category
+        data_tests:
+          - not_null

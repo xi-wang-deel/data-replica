@@ -132,7 +132,7 @@ def generate_pdh_yml_model_file(folder_path, feature_name, group):
                         'tests': [
                             {
                                 'relationships': {
-                                    'to': 'ref(\'feature_metric_types\')',
+                                    'to': 'ref(\'stg_data_team__feature_metric_types\')',
                                     'field': 'metric_category'
                                 }
                             }

@@ -36,7 +36,7 @@ models:
         data_type: string
         tests:
           - relationships:
-              to: ref('feature_metric_types')
+              to: ref('stg_data_team__feature_metric_types')
               field: metric_category
 
       - name: metric_name
