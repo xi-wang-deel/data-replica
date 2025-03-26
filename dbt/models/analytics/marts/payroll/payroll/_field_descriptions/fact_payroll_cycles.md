@@ -518,3 +518,7 @@ TRUE if at least one of the payroll calendar dates is before the cycle start dat
 {% docs fact_payroll_cycles__has_payroll_calendar_issue %}
 TRUE if at least one of the payroll calendar checks fails meaning the payroll calendar should fix their dates
 {% enddocs %}
+
+{% docs fact_payroll_cycles__is_first_regular_cycle_approved %}
+TRUE if the payroll cycle is the first REGULAR cycle with an approval date for the payroll entity
+{% enddocs %}

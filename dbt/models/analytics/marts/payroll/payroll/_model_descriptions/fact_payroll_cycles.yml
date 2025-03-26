@@ -589,3 +589,7 @@ models:
       - name: fx_conversion_date
         description: |
           {{ doc("int_payroll_events__fx_conversion_date") }}
+
+      - name: is_first_regular_cycle_approved
+        description: |
+          {{ doc("fact_payroll_cycles__is_first_regular_cycle_approved") }}

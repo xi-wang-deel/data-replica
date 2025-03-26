@@ -499,6 +499,17 @@ unioned_calendar_checks as (
 
 /* end of CTEs with logic to check the data quality of calendar dates */
 
+first_regular_approval_cycles as (
+    select pe.payroll_event_id
+    from int_payroll_events as pe
+        inner join calendar as c
+            on pe.payroll_event_id = c.payroll_event_id
+    where
+        c.first_payroll_approved_at is not null
+        and pe.payroll_event_type = 'REGULAR'
+    qualify row_number() over (partition by pe.payroll_legal_entity_id order by pe.cycle_start_date asc) = 1
+),
+
 final as (
     select
         -- IDs
@@ -634,6 +645,7 @@ final as (
         cc.has_calendar_date_above_threshold,
         cc.has_calendar_date_before_start_date,
         cc.has_payroll_calendar_issue,
+        frac.payroll_event_id is not null as is_first_regular_cycle_approved,
 
         -- Dates
         pe.cycle_start_date,
@@ -733,6 +745,8 @@ final as (
             on pe.payroll_event_id = payroll_packages.payroll_event_external_id
         left join unioned_calendar_checks as cc
             on pe.payroll_event_id = cc.payroll_event_id
+        left join first_regular_approval_cycles as frac
+            on pe.payroll_event_id = frac.payroll_event_id
 )
 
 select *
