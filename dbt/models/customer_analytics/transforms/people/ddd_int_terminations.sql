@@ -39,6 +39,13 @@ offboarding_reminders as (
 
 ),
 
+contract_terminations as (
+    select *
+    from {{ ref('stg_deel_public__contract_terminations') }}
+    -- keeping last contract id created
+    qualify (row_number() over (partition by contract_id order by created_at desc)) = 1
+),
+
 terminations as (
 
     select
@@ -86,7 +93,7 @@ terminations as (
         contracts.completed_at::date as termination_end_date,
         null as eor_desired_end_date
 
-    from {{ ref('stg_deel_public__contract_terminations') }} as contract_terminations
+    from contract_terminations
         left join {{ ref('stg_deel_public__termination_reasons') }} as termination_reasons
             on contract_terminations.termination_reason_id = termination_reasons.termination_reason_id
         left join contracts
