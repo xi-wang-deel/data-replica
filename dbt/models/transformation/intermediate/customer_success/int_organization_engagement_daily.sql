@@ -62,9 +62,9 @@ monthly_in_arrears_order_forms as ( -- Get Montlhy-in-Arrears Order Forms rage f
         left join {{ ref('base_organization') }} as og
             on op.account_id = og.account_id
     where
-        op.deal_type = 'Committed' -- Committed Opps = Order Forms
-        and op.deal_room_status = 'Won' -- Take only won OFs
-        and op.billing_term = 'Monthly in Arrears' -- Filter for Montlhy in Arrears, since Prepaid Billing is being handled in the CTE above
+        lower(op.deal_type) = 'committed' -- Committed Opps = Order Forms
+        and lower(op.deal_room_status) = 'won' -- Take only won OFs
+        and lower(op.billing_term) = 'monthly in arrears' -- Filter for Montlhy in Arrears, since Prepaid Billing is being handled in the CTE above
     group by 1
 ),
 
@@ -143,7 +143,7 @@ gainsight_snapshot as ( -- Used to get CS segment before Gainsight daily snapsho
         partition_date,
         csm_client_segment_gc as csm_client_segment,
         slack_channel_id_gc as slack_channel_id,
-        csm_journey_gc as csm_journey,
+        csm_journey_gc as csm_journey
     from {{ ref('stg_gainsight_deel__company_history') }}
 ),
 
