@@ -51,8 +51,8 @@ peo_autopayroll,peo,feature,PEO Analytics,FALSE,TRUE,TRUE,FALSE,csm,"0 if it's n
 roles,platform,feature,Platform,TRUE,FALSE,TRUE,FALSE,,"Number of profiles with non-admin role (any other role than org or group admin); no_adoption: 0; early_adoption: 1, adopted: 2+"
 engagement_stakeholder_seniority_finance,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,TRUE,FALSE,,Finance sponsor seniority level in Gainsights; adopted = score 4 or 5 (VP+); no_adoption = score below 4 or missing
 engagement_stakeholder_seniority_hr,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,TRUE,FALSE,,HR sponsor seniority level in Gainsights; adopted = score 4 or 5 (VP+); no_adoption = score below 4 or missing
-client_late_payment_fee,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,TRUE,,
-client_payment_netx_fee,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,TRUE,,
+client_late_payment_fee,fintech,feature,Data Payments Analytics,TRUE,FALSE,FALSE,TRUE,,
+client_payment_netx_fee,fintech,feature,Data Payments Analytics,TRUE,FALSE,FALSE,TRUE,,
 eor_equity_service,equity,feature,IC Data Analytics,TRUE,FALSE,TRUE,TRUE,sales,
 contracts_hofy_equipment,contracts,feature,IC Data Analytics,TRUE,TRUE,FALSE,TRUE,sales,
 contracts_wework,contracts,feature,IC Data Analytics,TRUE,FALSE,FALSE,TRUE,,
