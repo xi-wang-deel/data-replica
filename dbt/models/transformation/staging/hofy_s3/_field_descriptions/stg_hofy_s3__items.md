@@ -359,3 +359,28 @@ When the system record for this item was last updated. Not to be trusted, can be
 {% docs stg_hofy_s3__items__is_device_locked %}
 Boolean indicating if the device is locked.
 {% enddocs %}
+
+{% docs stg_hofy_s3__items__is_dlm_enrolled %}
+Boolean indicating whether the device is currently enrolled in DLM.
+{% enddocs %}
+
+{% docs stg_hofy_s3__items__dlm_enrollment_subcontract_type %}
+Whether this device went straight to DLM, or was on a rental / purchase contract first.
+{% enddocs %}
+
+{% docs stg_hofy_s3__items__dlm_enrollment_date %}
+ First date the item was enrolled in DLM.
+{% enddocs %}
+
+{% docs stg_hofy_s3__items__dlm_enrollment_initial_duration %}
+How many months it was initially enrolled for.
+{% enddocs %}
+
+{% docs stg_hofy_s3__items__dlm_remaining_months %}
+How many months left on the DLM enrollment, zero if gone over. 
+{% enddocs %}
+
+{% docs stg_hofy_s3__items__device_age_months %}
+Age of the device, including if it was enrolled straight to DLM.
+{% enddocs %}
+

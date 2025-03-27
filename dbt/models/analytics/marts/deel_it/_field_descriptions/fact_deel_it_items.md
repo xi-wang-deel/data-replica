@@ -1,3 +1,5 @@
+# fact_deel_it_items
+
 {% docs fact_deel_it_items__assigned_organization_id %}
 The ID of the organization of the user to whom this item is currently assigned.
 {% enddocs %}
@@ -352,4 +354,32 @@ The date the customer purchased the item. For items procured from hofy its the d
 
 {% docs fact_deel_it_items__updated_at %}
 When the system record for this item was last updated. Not to be trusted, can be touched by non-data-changing system processes.
+{% enddocs %}
+
+{% docs fact_deel_it_items__is_device_locked %}
+Boolean indicating if the device is locked.
+{% enddocs %}
+
+{% docs fact_deel_it_items__is_dlm_enrolled %}
+Boolean indicating whether the device is currently enrolled in DLM.
+{% enddocs %}
+
+{% docs fact_deel_it_items__dlm_enrollment_subcontract_type %}
+Whether this device went straight to DLM, or was on a rental / purchase contract first.
+{% enddocs %}
+
+{% docs fact_deel_it_items__dlm_enrollment_date %}
+ First date the item was enrolled in DLM.
+{% enddocs %}
+
+{% docs fact_deel_it_items__dlm_enrollment_initial_duration %}
+How many months it was initially enrolled for.
+{% enddocs %}
+
+{% docs fact_deel_it_items__dlm_remaining_months %}
+How many months left on the DLM enrollment, zero if gone over. 
+{% enddocs %}
+
+{% docs fact_deel_it_items__device_age_months %}
+Age of the device, including if it was enrolled straight to DLM.
 {% enddocs %}

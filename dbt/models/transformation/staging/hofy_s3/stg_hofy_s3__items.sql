@@ -106,8 +106,13 @@ final as (
         "valuation_initial_cost_currency" as valuation_initial_cost_currency,
         "valuation_initial_cost_source" as valuation_initial_cost_source,
         "variant_id" as variant_id,
-        "is_device_locked" as is_device_locked
-
+        "is_device_locked" as is_device_locked,
+        "is_dlm_enrolled" as is_dlm_enrolled,
+        "dlm_enrollment_subcontract_type" as dlm_enrollment_subcontract_type,
+        "dlm_enrollment_date" as dlm_enrollment_date,
+        "dlm_enrollment_initial_duration" as dlm_enrollment_initial_duration,
+        "dlm_remaining_months" as dlm_remaining_months,
+        "device_age_months" as device_age_months
     from source
 
 )

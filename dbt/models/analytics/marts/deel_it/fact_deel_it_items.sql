@@ -78,6 +78,7 @@ with final as (
         valuation_current_value_currency,
         valuation_initial_cost_currency,
         valuation_initial_cost_source,
+        dlm_enrollment_subcontract_type,
 
         -- numerics
         clearance_quote_amount,
@@ -86,6 +87,9 @@ with final as (
         valuation_current_value_amount_gbp,
         valuation_initial_cost_amount,
         valuation_initial_cost_amount_gbp,
+        dlm_enrollment_initial_duration,
+        dlm_remaining_months,
+        device_age_months,
 
         -- booleans
         assigned_user_country_is_core,
@@ -99,6 +103,7 @@ with final as (
         is_device_locked,
         latest_inspection_is_missing_original_packaging,
         usable_in_store_and_reuse,
+        is_dlm_enrolled,
 
         -- dates
         created_at,
@@ -109,7 +114,8 @@ with final as (
         latest_inspection_user_account_removal_status_updated_at,
         purchased_at,
         received_on,
-        updated_at
+        updated_at,
+        dlm_enrollment_date
 
     from {{ ref('stg_hofy_s3__items') }}
 
