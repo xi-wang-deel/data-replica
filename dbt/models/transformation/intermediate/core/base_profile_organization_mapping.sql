@@ -26,15 +26,19 @@ org_roles as (
 
 org_poc as (
     select
-        profile_id,
-        organization_id,
-        listagg(distinct poc_type, '; ') as poc_type_list, -- semicolon-delimited format is relevant for Gainsight to ingest properly from external sources 
-        listagg(distinct concat(poc_type, '_', poc_region), '; ') as poc_region_list, --  add the type for differentiation between regions 
-        listagg(distinct concat(poc_type, '_', poc_notes), '; ') as poc_notes_list,  --  add the type for differentiation between notes 
-        listagg(distinct concat(poc_type, '_', products), '; ') as poc_products_list,  --  add the type for differentiation between products 
-        max(poc_level) as poc_level -- keep the max seniority level in case there are multiple entries per profile
-    from {{ ref('stg_deel_public__organization_main_pocs') }}
-    group by all
+        pocs.profile_id,
+        pocs.organization_id,
+        listagg(distinct pocs.poc_type, '; ') as poc_type_list, -- semicolon-delimited format is relevant for Gainsight to ingest properly from external sources 
+        listagg(distinct concat(pocs.poc_type, '_', pocs.poc_region), '; ') as poc_region_list, --  add the type for differentiation between regions 
+        listagg(distinct concat(pocs.poc_type, '_', pocs.poc_notes), '; ') as poc_notes_list,  --  add the type for differentiation between notes 
+        array_to_string(array_agg(flat_elem.product), '; ') as poc_products_list, --  add the type for differentiation between products
+        max(pocs.poc_level) as poc_level -- keep the max seniority level in case there are multiple entries per profile
+    from {{ ref('stg_deel_public__organization_main_pocs') }} as pocs,
+        lateral flatten(input => pocs.products) as f,
+        lateral (
+            select f.value::string as product
+        ) as flat_elem
+    group by 1, 2
 ),
 
 final as (
