@@ -380,6 +380,7 @@ view: fact_mobility_cases {
     type: string
     sql: ${TABLE}.country ;;
     description: "Alpha 2 code for the country for which the case is requested"
+    map_layer_name: countries
   }
 
   dimension: deel_region {

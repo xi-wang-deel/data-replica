@@ -78,6 +78,12 @@ view: fact_legal_entity_document_requests {
     description: "the displayable name of document"
   }
 
+  dimension: legal_entity_document_requirements_product_type {
+    type: string
+    sql: ${TABLE}.legal_entity_document_requirements_product_type ;;
+    description: "the product of document"
+  }
+
   dimension: is_approval_required {
     type: yesno
     sql: ${TABLE}.is_approval_required ;;

@@ -1733,16 +1733,17 @@ explore: organization {
     relationship: one_to_one
   }
 
-  join: dim_organization_document_status {
+  join: fact_legal_entity_document_requests {
     type: left_outer
-    sql_on: ${organization.organization_id} = ${dim_organization_document_status.organization_id};;
+    sql_on: ${dim_legal_entity.legal_entity_id} = ${fact_legal_entity_document_requests.legal_entity_id};;
     relationship: one_to_many
   }
 
-  join: fact_legal_entity_document_requests {
+  join: dim_organization_document_status {
     type: left_outer
-    sql_on: ${organization.organization_id} = ${fact_legal_entity_document_requests.organization_id};;
-    relationship: one_to_many
+    sql_on: ${dim_organization_document_status.legal_entity_id} = ${fact_legal_entity_document_requests.legal_entity_id}
+    and ${dim_organization_document_status.legal_entity_document_requirements_id} = ${fact_legal_entity_document_requests.legal_entity_document_requirement_id};;
+    relationship: many_to_many
   }
 
   join: dim_deel_org_chart_relationships {

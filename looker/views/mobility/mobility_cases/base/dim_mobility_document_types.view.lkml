@@ -52,6 +52,7 @@ view: dim_mobility_document_types {
     type: string
     sql: ${TABLE}.country ;;
     description: "Country for which the document type is valid"
+    map_layer_name: countries
   }
 
   dimension: support_type {
