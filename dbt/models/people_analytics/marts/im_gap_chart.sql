@@ -136,6 +136,7 @@ select
     case
         when
             (c.hc_type = 'Exceptional' or c.hc_type = 'Net New')
+            and c.opening_created_at > '2024-11-01'
             and c.target_hire_month = m.month_name
             then 1
         else 0
