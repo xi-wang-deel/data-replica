@@ -485,3 +485,7 @@ The aggregated list of all assigned PRM's names
 {% docs rpt_payroll_quality_by_contract__count_rejection_events %}
 Count the nunber of rejection events from payroll event steps
 {% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__was_payroll_cycle_approved %}
+TRUE if there is a payroll cycle approval timestamp, FALSE if cycle was never approved
+{% enddocs %}

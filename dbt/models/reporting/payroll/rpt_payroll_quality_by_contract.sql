@@ -359,6 +359,15 @@ count_rejection_events as (
     group by payroll_event_id
 ),
 
+deelers as (
+    select d.*,
+       c.contract_oid,
+       contract_id
+    from {{ ref('dim_deelers_categorization') }} as d 
+    left join  {{ ref('int_contracts') }} as c
+    on d.hris_profile_id = c.hris_profile_id
+),
+
 quality_join as (
     select
         pp.* exclude (unique_key),
@@ -449,7 +458,8 @@ quality_join as (
         coalesce(va.count_variances_post_approval > 0, false) as has_net_pay_variance_post_approval,
         ea.prm_assigned_email,
         ea.prm_assigned_name,
-        cre.count_rejection_events
+        cre.count_rejection_events,
+        coalesce(pc.first_payroll_approved_at is not null, false) as was_payroll_cycle_approved
     from
         {{ ref('fact_payroll_processing') }} as pp
         left join
@@ -513,7 +523,10 @@ quality_join as (
                 and pp.contract_oid = pr.contract_oid
         left join count_rejection_events as cre
             on pp.payroll_event_id = cre.payroll_event_id
-
+        left join deelers as dl
+            on pp.contract_oid = dl.contract_oid
+-- filtering out internal Deel contracts
+        where dl.contract_oid is null
 ),
 
 quality_cat as (
@@ -730,6 +743,7 @@ final as (
         was_payroll_not_published,
         was_payroll_published_late_1day_plus,
         has_net_pay_variance_post_approval,
+        was_payroll_cycle_approved,
 
         -- DATES
         /* employee / employment fields */

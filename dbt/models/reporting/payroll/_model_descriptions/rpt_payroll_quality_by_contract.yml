@@ -471,3 +471,8 @@ models:
       - name: count_rejection_events
         description: |
           {{ doc("rpt_payroll_quality_by_contract__count_rejection_events") }}
+
+      - name: was_payroll_cycle_approved
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__was_payroll_cycle_approved") }}
+
