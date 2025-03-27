@@ -10,9 +10,9 @@ view: fact_deel_it_items {
 
 #{
 
-## Owner:'PETE_OWLETT' ;;
+## Owner:'Alcan S' ;;
 ## Created date:10/23/24;;
-## Updated date:10/23/24;;
+## Updated date:03/27/25;;
 ## Description:'Mart of every physical item that Deel IT platform knows about, whether it was procured by us or procured by someone else, whether we own it or someone else does. Tells us about where the item is, where it cam from, what contract it's currently on and meta data about the item itself.';;
 
 #}
@@ -590,11 +590,66 @@ view: fact_deel_it_items {
     description: "Whether the item was missing its original packaging at the most recent inspection."
   }
 
+  dimension: is_dlm_enrolled {
+    type: yesno
+    label : "Is DLM enrolled"
+    group_label: "DLM"
+    sql: ${TABLE}.is_dlm_enrolled;;
+    description: "Boolean indicating whether the device is currently enrolled in DLM."
+  }
+
+  dimension: dlm_enrollment_subcontract_type {
+    type: string
+    label : "DLM Subcontract Type"
+    group_label: "DLM"
+    sql: ${TABLE}.dlm_enrollment_subcontract_type ;;
+    description: "Whether this device went straight to DLM, or was on a rental / purchase contract first."
+  }
+
+  dimension: dlm_enrollment_initial_duration {
+    type: number
+    label: "DLM Initial Contract Duration"
+    group_label: "DLM"
+    sql: ${TABLE}.dlm_enrollment_initial_duration;;
+    description: "How many months it was initially enrolled for."
+  }
+
+  dimension: dlm_remaining_months {
+    type: number
+    label: "DLM Contracted Months Remaining"
+    group_label: "DLM"
+    sql: ${TABLE}.dlm_remaining_months;;
+    description: "How many months left on the DLM enrollment, zero if gone over. "
+  }
+
+  dimension: device_age_months {
+    type: number
+    label: "Device age in months"
+    group_label: "DLM"
+    sql: ${TABLE}.dlm_remaining_months;;
+    description: "Age of the device, including if it was enrolled straight to DLM."
+  }
+
   dimension: usable_in_store_and_reuse {
     type: yesno
     group_label: "Contract"
     sql: ${TABLE}.usable_in_store_and_reuse ;;
     description: "Whether this item is eligible for store and reuse scheme."
+  }
+
+  dimension_group: dlm_enrollment_date {
+    type: time
+    group_label: "DLM"
+    label: "DLM Enrollment Date "
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.dlm_enrollment_date ;;
+    description: "First date the item was enrolled in DLM.."
   }
 
   dimension_group: created_at {
