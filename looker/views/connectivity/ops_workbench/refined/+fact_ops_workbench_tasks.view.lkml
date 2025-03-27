@@ -68,6 +68,18 @@ view: +fact_ops_workbench_tasks {
     description: "Days between when the task was last reopened and when the task was last closed or completed before that"
   }
 
+  dimension: days_since_task_update {
+    type: number
+    sql: DATEDIFF('DAY', CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ), CURRENT_TIMESTAMP()) ;;
+    label: "Days since the task was updated for the last time"
+  }
+
+  dimension: days_since_task_creation {
+    type: number
+    sql: DATEDIFF('DAY', CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ), CURRENT_TIMESTAMP()) ;;
+    label: "Days since the task was created"
+  }
+
 #}
 
 #################
@@ -75,6 +87,46 @@ view: +fact_ops_workbench_tasks {
 #################
 
 #{
+
+  measure: count_tasks_updated_more_7_days {
+    type: count_distinct
+    sql: CASE
+         WHEN ${days_since_task_update} > 7
+          AND ${TABLE}."STATUS" IN ('TO_DO', 'IN_PROGRESS')
+         THEN ${task_id}
+       END ;;
+    drill_fields: [drill_details_2*]
+    description: "The number of active tasks that were updated more than 7 days ago"
+    value_format_name: decimal_0
+  }
+
+  measure: pct_tasks_updated_more_7_days {
+    type: number
+    sql:
+    COUNT(DISTINCT CASE
+      WHEN ${days_since_task_update} > 7
+       AND ${TABLE}."STATUS" IN ('TO_DO', 'IN_PROGRESS')
+      THEN ${task_id}
+    END)
+    /
+    COUNT(DISTINCT CASE
+      WHEN ${TABLE}."STATUS" IN ('TO_DO', 'IN_PROGRESS')
+      THEN ${task_id}
+    END) ;;
+    drill_fields: [drill_details_2*]
+    description: "The share of active tasks that were updated more than 7 days ago"
+    value_format_name: percent_1
+  }
+
+  measure: avg_days_since_task_creation {
+    type: average
+    sql: ${task_id};;
+    filters: [status: "TO_DO,IN_PROGRESS"]
+    drill_fields: [drill_details_2*]
+    description: "Average days since task creation for active tasks"
+    value_format_name: decimal_0
+  }
+
   measure: count_breached_sla_tasks {
     type: count_distinct
     sql: ${task_id};;
