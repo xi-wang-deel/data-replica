@@ -49,9 +49,11 @@ base_ns as (
         end as invoice_id,
         tl.currency as ns_currency,
         tl.transaction_date as ns_transaction_date,
+        tl.reversal_date as ns_reversal_date,
         tl.transaction_id as ns_transaction_id,
         tl.journal_entry_id::string as journal_entry_id,
         tl.account_number as ns_account_number,
+        tl.reversal_date,
         am.type,
         tl.created_by_email as ns_created_by_email,
         coalesce(rs.invoice_id is not null, false) as is_refund_statement_invoice,
@@ -145,6 +147,7 @@ base_deposits_joined_ns as ( /* join ns and deposit liabilities*/
         coalesce(ns.ns_transaction_id, ns_shield_gp.ns_transaction_id) as ns_transaction_id,
         coalesce(ns.invoice_id, ns_shield_gp.invoice_id) as ns_invoice_id,
         coalesce(ns.ns_transaction_date, ns_shield_gp.ns_transaction_date) as ns_transaction_date,
+        coalesce(ns.ns_reversal_date, ns_shield_gp.ns_reversal_date) as ns_reversal_date,
         coalesce(ns.ns_account_number, ns_shield_gp.ns_account_number, l.account_number) as ns_account_number,
         coalesce(ns.ns_currency, ns_shield_gp.ns_currency) as ns_currency,
         coalesce(ns.journal_entry_id, ns_shield_gp.journal_entry_id) as ns_journal_entry_id,
@@ -184,7 +187,8 @@ base_refunds_joined_ns as (
         ns.ns_created_by_email,
         ns.ns_transaction_id as ns_transaction_id,
         ns.invoice_id as ns_invoice_id,
-        ns.ns_transaction_date as ns_transaction_date,
+        ns.ns_transaction_date,
+        ns.ns_reversal_date,
         ns.ns_account_number as ns_account_number,
         ns.ns_currency as ns_currency,
         ns.journal_entry_id as ns_journal_entry_id,
@@ -228,6 +232,7 @@ only_ns as ( /* union NS JE that were not able to join in the CTE above, many ca
         ns_transaction_id,
         invoice_id as ns_invoice_id,
         ns_transaction_date,
+        ns_reversal_date,
         ns_account_number,
         ns_currency as ns_currency,
         journal_entry_id as ns_journal_entry_id,
@@ -307,9 +312,10 @@ final as ( /* add categorical fields and booleans descriptions */
         -- match cases
         case
             when source = 'deposit' then 'Case 07: deposit only'
-            when source = 'netsuite' and ns_invoice_id is null then 'Case 09: netsuite only - without invoice_id'
-            when source = 'netsuite' and is_parent_invoice = true then 'Case 10: netsuite only - ns input is parent invoice'
-            when source = 'netsuite' and status not in ('paid', 'processing') then 'Case 11: netsuite only - not paid invoice'
+            when source = 'netsuite' and ns_invoice_id is null and transaction_type = 'refund' then 'Case 09: netsuite only - refund without invoice_id'
+            when source = 'netsuite' and ns_invoice_id is null then 'Case 10: netsuite only - without invoice_id'
+            when source = 'netsuite' and is_parent_invoice = true then 'Case 11: netsuite only - ns input is parent invoice'
+            when source = 'netsuite' and status not in ('paid', 'processing') then 'Case 12: netsuite only - not paid invoice'
             when source = 'netsuite' then 'Case 08: netsuite only'
             when is_deposit_date_match = true and is_usd_amount_approximate_match = true then 'Case 01: date match, USD amount match'
             when is_deposit_date_match = true and is_lc_amount_approximate_match = true then 'Case 02: date match, LC amount match'
@@ -326,7 +332,8 @@ final as ( /* add categorical fields and booleans descriptions */
 
         -- Dates
         issued_at as transacted_date,
-        ns_transaction_date
+        ns_transaction_date,
+        ns_reversal_date
 
         -- Timestamps
 

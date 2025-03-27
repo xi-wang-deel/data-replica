@@ -71,6 +71,7 @@ final as ( /*join the payout financial transaction with receiver_id with the ret
         fixed_fee_payout_lc + fixed_fee_return_lc as cost_estimation_lc,
         tt.amount - tt2.amount as total_cost_lc,
         div0(tt2.usd_amount, tt2.amount) * total_cost_lc as total_cost_usd,
+        round(div0(total_cost_usd, amount_payout_usd), 3) as perc_total_cost_usd,
         datediff(day, tt.created_at, tt2.created_at) as days_payout_return,
 
         -- Booleans

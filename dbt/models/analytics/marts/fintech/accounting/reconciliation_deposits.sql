@@ -50,7 +50,8 @@ with final as (
 
         -- Dates
         transacted_date,
-        ns_transaction_date
+        ns_transaction_date,
+        ns_reversal_date
 
         -- Timestamps
 

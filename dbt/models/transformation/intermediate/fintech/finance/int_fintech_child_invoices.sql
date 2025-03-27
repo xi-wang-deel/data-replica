@@ -255,7 +255,8 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
             )
             or ihr.description in ('Extra management fee for local payment')
             /*  pension fee is ~15 USD, it can change slightly. If above 16 USD it will be employer cost, but they have the same type */
-            or ihr.type in ('pension') and ihr.total_usd <= 16,
+            or ihr.type in ('pension') and ihr.total_usd <= 16
+            or ihr.type = 'other' and upper(ihr.description) = 'MANAGEMENT FEE',
             false
         ) as is_revenue,
         coalesce(ihr.type in ('management_fee'), false) as is_revenue_management_fee,    /* extra, already in is_revenue. To calculate eor_exclusivity_fee */
@@ -301,7 +302,6 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
                     'gp_payroll_software_fee'
                 )
                 then true
-            when ci.type = 'PAYMENT' and ihr.type = 'other' and ihr.description = 'Management Fee' then true
             else false
         end as is_mobility, /*these are hourly report items that are already in the revenue model*/
         coalesce(bc.is_contract_ic and ci.type = 'PAYMENT', false) as is_ic_payment_to_balance,
@@ -518,7 +518,8 @@ child_invoices as ( /* select child invoices */
         i.exchange_fees,
         i.conversion_rate as fx_rate,
         i.payment_conversion_rate as fx_rate_payment,
-        i.adjustment as adjustment_vat_parent_lc,
+        i.adjustment * -1 as adjustment_vat_parent_lc,
+        adjustment_vat_parent_lc / i.conversion_rate as adjustment_vat_parent_usd,
         i.issued_at,
         i.paid_at,
         i.type,
@@ -867,6 +868,7 @@ final as (
             + coalesce(i.others_lc, 0)
 
             -- invoice
+            + coalesce(i.adjustment_vat_parent_lc, 0)
             + coalesce(i.peo_payroll_cost_lc, 0)
             + coalesce(i.prepaid_funding_amount_lc, 0)
             + coalesce(i.adjustment_vat_child_lc, 0)
@@ -928,6 +930,7 @@ final as (
             + coalesce(i.others_usd, 0)
 
             -- invoice
+            + coalesce(i.adjustment_vat_parent_usd, 0)
             + coalesce(i.peo_payroll_cost_usd, 0)
             + coalesce(i.prepaid_funding_amount_usd, 0)
             + coalesce(i.adjustment_vat_child_usd, 0)

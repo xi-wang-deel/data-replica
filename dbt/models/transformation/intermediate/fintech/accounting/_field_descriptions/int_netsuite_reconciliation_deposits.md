@@ -115,6 +115,10 @@ USD amount of the deposit, calculated using NetSuite amounts when available
 Transaction date from NetSuite
 {% enddocs %}
 
+{% docs int_netsuite_reconciliation_deposits__ns_reversal_date %}
+Reversal date from NetSuite
+{% enddocs %}
+
 {% docs int_netsuite_reconciliation_deposits__transacted_date %}
 Date which is derived from money_received_at
 {% enddocs %}

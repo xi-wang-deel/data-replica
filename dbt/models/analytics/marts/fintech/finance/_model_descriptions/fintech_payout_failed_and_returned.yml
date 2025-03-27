@@ -107,6 +107,10 @@ models:
         description: |
           {{ doc("int_fintech_payout_failed_and_returned__total_cost_lc") }}
 
+      - name: perc_total_cost_usd
+        description: |
+          {{ doc("int_fintech_payout_failed_and_returned__perc_total_cost_usd") }}
+
       - name: total_cost_usd
         description: |
           {{ doc("int_fintech_payout_failed_and_returned__total_cost_usd") }}

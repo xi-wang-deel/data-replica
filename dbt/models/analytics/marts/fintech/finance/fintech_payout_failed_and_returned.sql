@@ -39,6 +39,7 @@ with final as (
         cost_estimation_lc,
         total_cost_lc,
         total_cost_usd,
+        perc_total_cost_usd,
         days_payout_return,
 
         -- Booleans

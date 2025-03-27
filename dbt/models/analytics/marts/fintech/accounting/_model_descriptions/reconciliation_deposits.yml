@@ -127,6 +127,10 @@ models:
         description: |
           {{ doc("rpt_deposit_reconciliations__ns_transaction_date") }}
 
+      - name: ns_reversal_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__ns_reversal_date") }}
+
       - name: transacted_date
         description: |
           {{ doc("rpt_deposit_reconciliations__transacted_date") }}

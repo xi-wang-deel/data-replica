@@ -100,6 +100,10 @@ Net cost in local currency calculated as the difference between payout and retur
 Net cost converted to USD using the return transaction’s conversion rate
 {% enddocs %}
 
+{% docs int_fintech_payout_failed_and_returned__perc_total_cost_usd %}
+Ratio between the total_cost_usd and amount_payout_usd
+{% enddocs %}
+
 {% docs int_fintech_payout_failed_and_returned__days_payout_return %}
 Number of days between the creation of the payout and return transactions
 {% enddocs %}
