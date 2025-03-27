@@ -11,19 +11,29 @@
 
 with final as (
     select
+        unique_key,
         question_id,
-        created_by_company_user_id,
-        draft_for_id,
+        created_by_hris_organization_user_id,
         versioned_question_id,
-        company_id,
-        recent_editor_company_user_id,
+        recent_editor_hris_organization_user_id,
+        organization_id,
+        published_by_hris_organization_user_id,
         duplicated_from_id,
-        question_text,
-        question_description,
-        created_at,
-        updated_at,
-        published_at
-    from {{ ref('stg_deel_engage__questions') }}
+        text,
+        description,
+        published_at,
+        question_updated_at,
+        question_created_at,
+        answer_option_id,
+        label,
+        value,
+        position,
+        is_text_answer_allowed,
+        is_text_answer_required,
+        is_ignored_in_analytics,
+        answer_option_created_at,
+        answer_option_updated_at
+    from {{ ref('int_deel_engage_questions') }}
 
 )
 

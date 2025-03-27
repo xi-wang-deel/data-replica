@@ -16,46 +16,63 @@ models:
           - unique
           - not_null
 
-      - name: company_id
+      - name: organization_id
         description: |
-          {{ doc("int_deel_engage_journey_structure__company_id") }}
+          {{ doc("stg_deel_hr_suite__journeys__organization_id") }}
 
       - name: journey_id
         description: |
-          {{ doc("int_deel_engage_journey_structure__journey_id") }}
-
-      - name: step_id
-        description: |
-          {{ doc("int_deel_engage_journey_structure__step_id") }}
-
-      - name: task_id
-        description: |
-          {{ doc("int_deel_engage_journey_structure__task_id") }}
-
-      - name: visibility_id
-        description: |
-          {{ doc("int_deel_engage_journey_structure__visibility_id") }}
+          {{ doc("stg_deel_hr_suite__journeys__journey_id") }}
 
       - name: journey_title
         description: |
-          {{ doc("int_deel_engage_journey_structure__journey_title") }}
+          {{ doc("stg_deel_hr_suite__journeys__title") }}
 
-      - name: step_title
+      - name: description
         description: |
-          {{ doc("int_deel_engage_journey_structure__step_title") }}
+          {{ doc("stg_deel_hr_suite__journeys__description") }}
 
-      - name: task_type
+      - name: journey_created_at
         description: |
-          {{ doc("int_deel_engage_journey_structure__task_type") }}
+          {{ doc("stg_deel_hr_suite__journeys__created_at") }}
+
+      - name: created_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__journeys__created_by_hris_organization_user_id") }}
 
       - name: journey_published_at
         description: |
-          {{ doc("int_deel_engage_journey_structure__journey_published_at") }}
+          {{ doc("stg_deel_hr_suite__journeys__published_at") }}
+
+      - name: journey_type
+        description: |
+          {{ doc("stg_deel_hr_suite__journeys__type_slug") }}
+
+      - name: visibility_type
+        description: |
+          {{ doc("stg_deel_hr_suite__journeys__visibility_slug") }}
+
+      - name: step_id
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_steps__journey_step_id") }}
+  
+      - name: step_title
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_steps__title") }}
 
       - name: step_created_at
         description: |
-          {{ doc("int_deel_engage_journey_structure__step_created_at") }}
+          {{ doc("stg_deel_hr_suite__journey_steps__created_at") }}
+
+      - name: task_id
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_step_items__journey_step_items_id") }}
+
+      - name: task_type
+        description: |
+          {{ doc("stg_deel_hr_suite__journey_step_items__type_slug") }}
 
       - name: task_created_at
         description: |
-          {{ doc("int_deel_engage_journey_structure__task_created_at") }}
+          {{ doc("stg_deel_hr_suite__journey_step_items__created_at") }}
+

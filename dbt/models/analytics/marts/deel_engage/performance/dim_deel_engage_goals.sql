@@ -11,20 +11,17 @@
 
 with final as (
     select
-        goal_id::varchar as goal_id,
-        legacy_parent_goal_id,
-        company_id,
-        created_by_company_user_id,
-        visibility_id,
-        goal_type_id,
-        approved_by_company_user_id,
-        rejected_by_company_user_id,
-        marked_as_pending_by_company_user_id,
-        goal_title,
-        goal_path,
+        goal_id,
+        organization_id,
+        created_by_hris_organization_user_id,
+        visibility_slug,
+        goal_type_slug,
+        approved_by_hris_organization_user_id,
+        rejected_by_hris_organization_user_id,
+        marked_as_pending_by_hris_organization_user_id,
+        title as goal_title,
+        path as goal_path,
         should_sub_goals_inherit_visibility,
-        linked_goals,
-        count_linked_goals,
         starts_at,
         due_at,
         deleted_at,
@@ -33,7 +30,7 @@ with final as (
         approved_at,
         rejected_at,
         marked_as_pending_at
-    from {{ ref('stg_deel_engage__goals') }}
+    from {{ ref('stg_deel_hr_suite__goals') }}
 )
 
 select * from final

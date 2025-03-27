@@ -3,7 +3,7 @@ version: 2
 models:
   - name: int_organization_engage_daily
     config:
-      group: data_platform
+      group: deelhr_engage_onboarding
     description: |
       This model is intended to aggegate Engage activity at the day, organization, business unit, and product code granularity.
 

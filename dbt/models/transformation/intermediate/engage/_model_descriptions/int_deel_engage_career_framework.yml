@@ -20,30 +20,30 @@ models:
           - unique
           - not_null
 
-      - name: company_id
+      - name: organization_id
         description: |
-          {{ doc("stg_deel_engage__role_cards__company_id") }}
+          {{ doc("stg_deel_hr_suite__role_cards__organization_id") }}
 
       - name: career_path_name
         description: |
-          {{ doc("stg_deel_engage__role_cards__title") }}
+          {{ doc("stg_deel_hr_suite__role_cards__name") }}
 
       - name: career_path_created_at
         description: |
-          {{ doc("stg_deel_engage__role_cards__created_at") }}
+          {{ doc("stg_deel_hr_suite__role_cards__created_at") }}
 
       - name: role_card_group_id
         description: |
-          {{ doc("stg_deel_engage__role_card_groups__role_card_group_id") }}
+          {{ doc("stg_deel_hr_suite__role_card_groups__role_card_group_id") }}
 
       - name: career_framework_name
         description: |
-          {{ doc("stg_deel_engage__role_card_groups__role_card_group_name") }}
+          {{ doc("stg_deel_hr_suite__role_card_groups__name") }}
 
       - name: career_leveling_structure_name
         description: |
-          {{ doc("stg_deel_engage__career_leveling_frameworks__career_leveling_framework_name") }}
+          {{ doc("stg_deel_hr_suite__career_leveling_frameworks__name") }}
 
       - name: career_leveling_structure_created_at
         description: |
-          {{ doc("stg_deel_engage__career_leveling_frameworks__created_at") }}
+          {{ doc("stg_deel_hr_suite__career_leveling_frameworks__created_at") }}

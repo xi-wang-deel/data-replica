@@ -1,0 +1,93 @@
+version: 2
+
+models:
+  - name: int_deel_engage_answers
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.answers source for downstream data modeling.
+      This model stores answers to survey questions - used in the Deel Engage Learning and Surveys models
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_deel_engage_answers__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: answer_id
+        description: |
+          {{ doc("stg_deel_hr_suite__answers__answer_id") }}
+
+      - name: hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__answers__hris_organization_user_id") }}
+      
+      - name: question_id
+        description: |
+          {{ doc("stg_deel_hr_suite__answers__question_id") }}
+      
+      - name: assignment_id
+        description: |
+          {{ doc("stg_deel_hr_suite__answers__assignment_id") }}
+      
+      - name: form_submission_id
+        description: |
+          {{ doc("stg_deel_hr_suite__answers__form_submission_id") }}
+      
+      - name: calibrated_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__answers__calibrated_by_hris_organization_user_id") }}
+      
+      - name: rich_text_answer
+        description: |
+          {{ doc("stg_deel_hr_suite__answers__rich_text_answer") }}
+      
+      - name: answer_created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__answers__created_at") }}
+      
+      - name: answer_updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__answers__updated_at") }}
+      
+      - name: calibrated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__answers__calibrated_at") }}
+
+      - name: answer_option_id
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_option_answers__answer_option_id") }}
+      
+      - name: created_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_option_answers__created_by_hris_organization_user_id") }}
+      
+      - name: answer_id
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_option_answers__answer_id") }}
+      
+      - name: calibration_for_id
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_option_answers__calibration_for_id") }}
+      
+      - name: answer_option_answer_created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_option_answers__created_at") }}
+
+      - name: answer_option_id
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_option_answers__answer_option_id") }}
+      
+      - name: created_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_option_answers__created_by_hris_organization_user_id") }}
+      
+      - name: calibration_for_id
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_option_answers__calibration_for_id") }}
+      
+
+      
+
+      

@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: int_deel_engage_health_and_safety_completions
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      This table contains global certificate completions data. When a user completes a mandatory course, they are asked in a survey whether they want a certificate
+      This table shows the users that have requested a certificate - it will need to be sent on time to avoid violating SLAs
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_deel_engage_health_and_safety_completions__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_public__hris_organization_users__hris_organization_user_id") }}
+
+      - name: text
+        description: |
+          {{ doc("stg_deel_hr_suite__questions__text") }}
+
+      - name: assignable_type
+        description: |
+          {{ doc("stg_deel_hr_suite__assignments__assignable_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__assignments__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__assignments__updated_at") }}

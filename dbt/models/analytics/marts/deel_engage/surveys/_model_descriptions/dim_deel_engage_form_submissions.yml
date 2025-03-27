@@ -9,33 +9,29 @@ models:
       The actual form submission details that a user submits are contained in this model incuding who submitted the form and when
 
     columns:
-      - name: form_submissions_id
+      - name: form_submission_id
         description: |
-          {{ doc("stg_deel_engage__form_submissions__form_submissions_id") }}
+          {{ doc("stg_deel_hr_suite__form_submissions__form_submission_id") }}
         data_tests:
           - unique
           - not_null
 
-      - name: company_user_id
+      - name: hris_organization_user_id
         description: |
-          {{ doc("stg_deel_engage__form_submissions__company_user_id") }}
-
+          {{ doc("stg_deel_hr_suite__form_submissions__hris_organization_user_id") }}
+      
       - name: form_id
         description: |
-          {{ doc("stg_deel_engage__form_submissions__form_id") }}
-
-      - name: created_at
-        description: |
-          {{ doc("stg_deel_engage__form_submissions__created_at") }}
-
+          {{ doc("stg_deel_hr_suite__form_submissions__form_id") }}
+      
       - name: updated_at
         description: |
-          {{ doc("stg_deel_engage__form_submissions__updated_at") }}
-
+          {{ doc("stg_deel_hr_suite__form_submissions__updated_at") }}
+      
       - name: submitted_at
         description: |
-          {{ doc("stg_deel_engage__form_submissions__submitted_at") }}
-
-      - name: _fivetran_synced
+          {{ doc("stg_deel_hr_suite__form_submissions__submitted_at") }}
+      
+      - name: created_at
         description: |
-          {{ doc("stg_deel_engage__form_submissions___fivetran_synced") }}
+          {{ doc("stg_deel_hr_suite__form_submissions__created_at") }}

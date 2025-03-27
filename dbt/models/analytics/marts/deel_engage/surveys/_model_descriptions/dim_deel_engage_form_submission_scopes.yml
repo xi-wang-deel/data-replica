@@ -26,7 +26,7 @@ models:
 
       - name: scopeable_type
         description: |
-          {{ doc("stg_deel_engage__form_submission_scopes__scopeable_type") }}
+          {{ doc("stg_deel_hr_suite__form_submission_scopes__scopeable_type_slug") }}
 
       - name: created_at
         description: |

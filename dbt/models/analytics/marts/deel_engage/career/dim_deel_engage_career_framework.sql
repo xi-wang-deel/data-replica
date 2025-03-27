@@ -12,7 +12,7 @@
 with final as (
     select
         role_card_id,
-        company_id,
+        organization_id,
         career_path_name,
         career_path_created_at,
         career_framework_name,

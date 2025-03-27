@@ -5,56 +5,37 @@ models:
     config:
       group: deelhr_engage_onboarding
     description:  |
-      This model describes the completions of the entities in the engage platform, ex journeys, goals, feedback cycles
+      This model describes the completions of the entities in the engage platform, ex journeys, goals, review cycles
 
     columns:
       - name: completion_id
         description: |
-          {{ doc("stg_deel_engage__completions__completion_id") }}
+          {{ doc("stg_deel_hr_suite__completions__completion_id") }}
         data_tests:
           - unique
           - not_null
 
-      - name: assignment_id
-        description: |
-          {{ doc("stg_deel_engage__completions__assignment_id") }}
-
       - name: completable_id
         description: |
-          {{ doc("stg_deel_engage__completions__completable_id") }}
+          {{ doc("stg_deel_hr_suite__completions__completable_id") }}
 
-      - name: force_completed_by_company_user_id
+      - name: completion_by_hris_organization_user_id
         description: |
-          {{ doc("stg_deel_engage__completions__force_completed_by_company_user_id") }}
+          {{ doc("stg_deel_hr_suite__completions__completion_by_hris_organization_user_id") }}
 
-      - name: journey_repetition_id
+      - name: forced_completion_by_hris_organization_user_id
         description: |
-          {{ doc("stg_deel_engage__completions__journey_repetition_id") }}
-
-      - name: user_id
-        description: |
-          {{ doc("stg_deel_engage__completions__user_id") }}
+          {{ doc("stg_deel_hr_suite__completions__forced_completion_by_hris_organization_user_id") }}
 
       - name: completable_type
         description: |
-          {{ doc("stg_deel_engage__completions__completable_type") }}
-
-      - name: percentage
-        description: |
-          {{ doc("stg_deel_engage__completions__percentage") }}
+          {{ doc("stg_deel_hr_suite__completions__completable_type_slug") }}
 
       - name: created_at
         description: |
-          {{ doc("stg_deel_engage__completions__created_at") }}
+          {{ doc("stg_deel_hr_suite__completions__created_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("stg_deel_engage__completions__updated_at") }}
+          {{ doc("stg_deel_hr_suite__completions__updated_at") }}
 
-      - name: _fivetran_deleted
-        description: |
-          {{ doc("stg_deel_engage__completions___fivetran_deleted") }}
-
-      - name: _fivetran_synced
-        description: |
-          {{ doc("stg_deel_engage__completions___fivetran_synced") }}

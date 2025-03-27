@@ -11,7 +11,7 @@
 
 with first_assignment as (
     select
-        company_id,
+        organization_id,
         min(created_at) as first_assignment_created_at,
         min(case when assignment_type = 'career' then created_at end) as first_career_assignment_at,
         min(case when assignment_type = 'goal' then created_at end) as first_goal_assignment_at,
@@ -24,15 +24,15 @@ with first_assignment as (
 
 rank_assignments as (
     select
-        company_id,
+        organization_id,
         created_at,
-        row_number() over (partition by company_id order by created_at asc) as order_rank_asc
+        row_number() over (partition by organization_id order by created_at asc) as order_rank_asc
     from {{ ref('int_deel_engage_assignments') }}
 ),
 
 assignments_fifty as (
     select distinct
-        company_id,
+        organization_id,
         case when order_rank_asc = 50 then created_at end as fiftieth_assignment_at
     from rank_assignments
 
@@ -40,7 +40,7 @@ assignments_fifty as (
 
 assignments_tenth as (
     select distinct
-        company_id,
+        organization_id,
         case when order_rank_asc = 10 then created_at end as tenth_assignment_at
     from rank_assignments
 ),
@@ -88,17 +88,7 @@ first_workers as ( --- get the first instance of a worker that is assigned
 
 final as (
     select
-        companies.company_id,
-        companies.deel_organization_id,
-        companies.company_name,
-        companies.preferred_locale,
-        companies.deel_environment_slug,
-        companies.auto_generated_default_tz_name,
-        companies.default_timezone_name,
-        companies.created_at,
-        companies.updated_at,
-        companies.switch_to_company_users_by_company_index_at,
-        companies._fivetran_synced,
+        orgs.organization_id,
         engage_enabled.onboarding_step_completed_date as engage_enabled_date,
         order_form.signed_date,
         order_form.product_start_date,
@@ -121,30 +111,27 @@ final as (
         datediff(days, engage_enabled.onboarding_step_completed_date, first_assignment.first_journey_assignment_at)
             as days_to_first_journ_assignment,
         datediff(days, engage_enabled.onboarding_step_completed_date, first_assignment.first_survey_assignment_at) as days_to_first_survey_assignment,
-        datediff(days, engage_enabled.onboarding_step_completed_date, first_assignment.first_review_assignment_at) as days_to_first_review_assignment,
-        coalesce(company_admin_infos.is_paying, false) as is_paying
-    from {{ ref('stg_deel_engage__companies') }} as companies
-        left join {{ ref('stg_deel_engage__misc_company_administrative_infos') }} as company_admin_infos
-            on companies.company_id = company_admin_infos.company_id
+        datediff(days, engage_enabled.onboarding_step_completed_date, first_assignment.first_review_assignment_at) as days_to_first_review_assignment
+    from {{ ref('base_organization') }} as orgs
         left join first_assignment
-            on companies.company_id = first_assignment.company_id
+            on orgs.organization_id = first_assignment.organization_id
         left join assignments_fifty
             on
-                companies.company_id = assignments_fifty.company_id
+                orgs.organization_id = assignments_fifty.organization_id
                 and assignments_fifty.fiftieth_assignment_at is not null --this is to avoid duplicate orgs
         left join assignments_tenth
             on
-                companies.company_id = assignments_tenth.company_id
+                orgs.organization_id = assignments_tenth.organization_id
                 and assignments_tenth.tenth_assignment_at is not null -- this is to avoid duplicate orgs
         left join engage_enabled
             on
-                companies.deel_organization_id = engage_enabled.organization_id
+                orgs.organization_id = engage_enabled.organization_id
         left join order_form
             on
-                companies.deel_organization_id = order_form.organization_id
+                orgs.organization_id = order_form.organization_id
         left join first_workers
             on
-                companies.deel_organization_id = first_workers.organization_id
+                orgs.organization_id = first_workers.organization_id
 )
 
 select * from final

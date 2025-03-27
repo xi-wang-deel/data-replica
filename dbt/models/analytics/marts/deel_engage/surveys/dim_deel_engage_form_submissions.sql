@@ -11,13 +11,13 @@
 
 with final as (
     select
-        form_submissions_id,
-        company_user_id,
+        form_submission_id,
+        hris_organization_user_id,
         form_id,
         created_at,
         updated_at,
         submitted_at
-    from {{ ref('stg_deel_engage__form_submissions') }}
+    from {{ ref('stg_deel_hr_suite__form_submissions') }}
 
 )
 

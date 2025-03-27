@@ -11,14 +11,14 @@
 
 with final as (
     select
-        answer_option_answers_id,
+        answer_option_answer_id,
         answer_option_id,
         answer_id,
         calibration_for_id,
-        created_by_company_user_id,
+        created_by_hris_organization_user_id,
         created_at,
         updated_at
-    from {{ ref('stg_deel_engage__answer_option_answers') }}
+    from {{ ref('stg_deel_hr_suite__answer_option_answers') }}
 )
 
 select * from final

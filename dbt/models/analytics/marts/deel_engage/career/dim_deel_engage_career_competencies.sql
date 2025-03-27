@@ -14,7 +14,7 @@ with final as (
         unique_key,
         competency_id,
         role_card_id,
-        company_id,
+        organization_id,
         competency_title,
         created_at,
         updated_at

@@ -17,23 +17,15 @@ models:
 
       - name: assignment_id
         description: |
-          {{ doc("stg_deel_engage__assignments__assignment_id") }}
+          {{ doc("stg_deel_hr_suite__assignments__assignable_id") }}
 
       - name: supplmentary_assignment_id
         description: |
           {{ doc("int_deel_engage_assignments__supplementary_assignment_id") }}
 
-      - name: company_id
+      - name: hris_organization_user_id
         description: |
-          {{ doc("stg_deel_engage__company_users__company_id") }}
-
-      - name: company_user_id
-        description: |
-          {{ doc("stg_deel_engage__company_users__company_user_id") }}
-
-      - name: user_id
-        description: |
-          {{ doc("stg_deel_engage__company_users__user_id") }}
+          {{ doc("stg_deel_public__hris_organization_users__hris_organization_user_id") }}
 
       - name: assignment_type
         description: |
@@ -41,17 +33,13 @@ models:
 
       - name: created_at
         description: |
-          {{ doc("stg_deel_engage__assignments__created_at") }}
+          {{ doc("stg_deel_hr_suite__assignments__created_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("stg_deel_engage__assignments__updated_at") }}
+          {{ doc("stg_deel_hr_suite__assignments__updated_at") }}
 
       - name: organization_id
         description: |
           {{ doc("deel_public_organization__id") }}
-
-      - name: first_assignment_created_at
-        description: |
-          {{ doc("int_deel_engage_assignments__first_assignment_created_at") }}
 

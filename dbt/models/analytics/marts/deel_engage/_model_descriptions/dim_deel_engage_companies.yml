@@ -8,52 +8,12 @@ models:
       This table contains data about companies within deel engage
 
     columns:
-      - name: company_id
+      - name: organization_id
         description: |
-          {{ doc("stg_deel_engage__companies__company_id") }}
+          {{ doc("deel_public_organization__id") }}
         data_tests:
           - unique
           - not_null
-
-      - name: deel_organization_id
-        description: |
-          {{ doc("stg_deel_engage__companies__deel_organization_id") }}
-
-      - name: auto_generated_default_tz_name
-        description: |
-          {{ doc("stg_deel_engage__companies__auto_generated_default_tz_name") }}
-
-      - name: company_name
-        description: |
-          {{ doc("stg_deel_engage__companies__company_name") }}
-
-      - name: deel_environment_slug
-        description: |
-          {{ doc("stg_deel_engage__companies__deel_environment_slug") }}
-
-      - name: default_timezone_name
-        description: |
-          {{ doc("stg_deel_engage__companies__default_timezone_name") }}
-
-      - name: is_paying
-        description: |
-          {{ doc("stg_deel_engage__misc_company_administrative_infos__is_paying") }}
-
-      - name: preferred_locale
-        description: |
-          {{ doc("stg_deel_engage__companies__preferred_locale") }}
-
-      - name: created_at
-        description: |
-          {{ doc("stg_deel_engage__companies__created_at") }}
-
-      - name: switch_to_company_users_by_company_index_at
-        description: |
-          {{ doc("stg_deel_engage__companies__switch_to_company_users_by_company_index_at") }}
-
-      - name: updated_at
-        description: |
-          {{ doc("stg_deel_engage__companies__updated_at") }}
 
       - name: first_assignment_created_at
         description: |

@@ -12,16 +12,14 @@
 with final as (
     select
         completion_id,
-        completable_id::varchar as completable_id,
-        user_id,
-        journey_repetition_id,
-        assignment_id,
-        force_completed_by_company_user_id,
-        completable_type,
+        completable_id,
+        completion_by_hris_organization_user_id,
+        forced_completion_by_hris_organization_user_id,
+        completable_type_slug as completable_type,
         percentage,
         created_at,
         updated_at
-    from {{ ref('stg_deel_engage__completions') }}
+    from {{ ref('stg_deel_hr_suite__completions') }}
 )
 
 select * from final

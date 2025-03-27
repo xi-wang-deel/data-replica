@@ -12,7 +12,3 @@ unique key
 Supplementary id for assignments which require two ids
 {% enddocs %}
 
-{% docs int_deel_engage_assignments__first_assignment_created_at%}
-Date of the first assignment created by the organization
-{% enddocs %}
-

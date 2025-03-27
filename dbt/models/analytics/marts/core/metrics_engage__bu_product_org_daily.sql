@@ -37,10 +37,8 @@ with final as (
         count_learning_journeys_ai_generated,
 
         -- performance
-        count_performance_feedback_cycle_reports,
         count_performance_feedback_cycles,
         count_performance_goals,
-        count_performance_goal_reports,
 
         -- surveys
         count_surveys,

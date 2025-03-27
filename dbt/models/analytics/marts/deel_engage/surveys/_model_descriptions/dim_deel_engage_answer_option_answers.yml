@@ -9,9 +9,9 @@ models:
       The model contains teh answer options that are provided to the question in a survey or at the completion of a task
 
     columns:
-      - name: answer_option_answers_id
+      - name: answer_option_answer_id
         description: |
-          {{ doc("stg_deel_engage__answer_option_answers__answer_option_answers_id") }}
+          {{ doc("stg_deel_hr_suite__answer_option_answers__answer_option_answer_id") }}
         data_tests:
           - unique
           - not_null

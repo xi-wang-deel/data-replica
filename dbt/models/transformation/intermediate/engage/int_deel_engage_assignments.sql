@@ -6,60 +6,52 @@
     tags = ['daily', 'engage']
 ) }}
 
-with company_users as (
+with organization_users as (
     select
-        company_user_id,
+        hris_organization_user_id,
         user_id,
-        company_id
-    from {{ ref('stg_deel_engage__company_users') }}
-),
-
-assignments as (
-    select
-        assignable_id,
-        created_at,
-        updated_at,
-        company_user_id,
-        assignable_type
-    from {{ ref('stg_deel_engage__assignments') }}
+        hris_profile_id,
+        organization_id
+    from {{ ref('stg_deel_public__hris_organization_users') }}
 ),
 
 goals as (
     select
-        assignments.assignable_id::varchar as assignment_id, -- goal_id
+        a.assignable_id::varchar as assignment_id, -- goal_id
         null as supplementary_assignment_id,
-        assignments.created_at,
-        assignments.updated_at,
-        company_users.company_user_id::varchar as company_user_id,
-        company_users.user_id::varchar as user_id,
-        company_users.company_id,
-        null as organization_id,
+        a.created_at,
+        a.updated_at,
+        o.hris_organization_user_id,
+        a.organization_id,
         'goal' as assignment_type
-    from assignments
-        inner join company_users
-            on assignments.company_user_id = company_users.company_user_id
-    where assignments.assignable_type = 'Goal'
+    from {{ ref('stg_deel_hr_suite__assignments') }} as a
+        inner join organization_users as o
+            on a.assignee_hris_organization_user_id = o.hris_organization_user_id
+    where a.assignable_type = 'goal'
+    -- filtering out duplicates
+    qualify
+        row_number()
+            over (partition by a.assignable_id, o.hris_organization_user_id, a.created_at order by a.created_at desc)
+        = 1
 ),
 
 journeys as (
     select
-        assignments.assignable_id::varchar as assignment_id, -- journey_id
+        a.assignable_id::varchar as assignment_id, -- journey_id
         null as supplementary_assignment_id,
-        assignments.created_at,
-        assignments.updated_at,
-        company_users.company_user_id::varchar as company_user_id,
-        company_users.user_id::varchar as user_id,
-        company_users.company_id,
-        null as organization_id,
+        a.created_at,
+        a.updated_at,
+        o.hris_organization_user_id,
+        a.organization_id,
         'journey' as assignment_type
-    from assignments
-        inner join company_users
-            on assignments.company_user_id = company_users.company_user_id
-    where assignments.assignable_type = 'Journey'
+    from {{ ref('stg_deel_hr_suite__assignments') }} as a
+        inner join organization_users as o
+            on a.assignee_hris_organization_user_id = o.hris_organization_user_id
+    where a.assignable_type = 'journey'
     -- filtering out duplicates
     qualify
         row_number()
-            over (partition by assignments.assignable_id, company_users.company_user_id, assignments.created_at order by assignments.created_at desc)
+            over (partition by a.assignable_id, o.hris_organization_user_id, a.created_at order by a.created_at desc)
         = 1
 ),
 
@@ -69,45 +61,50 @@ careers as (
         role_card_levels.role_card_level_id as supplementary_assignment_id,
         role_card_levels.created_at,
         role_card_levels.updated_at,
-        company_users.company_user_id::varchar as company_user_id,
-        company_users.user_id::varchar as user_id,
-        company_users.company_id,
-        null as organization_id,
+        organization_users.hris_organization_user_id,
+        organization_users.organization_id,
         'career' as assignment_type
-    from {{ ref('stg_deel_engage__company_user_role_card_levels') }} as role_card_levels
-        inner join company_users
-            on role_card_levels.company_user_id = company_users.company_user_id
+    from {{ ref('stg_deel_hr_suite__hris_organization_user_role_card_levels') }} as role_card_levels
+        inner join organization_users
+            on role_card_levels.hris_organization_user_id = organization_users.hris_organization_user_id
 ),
 
 reviews as (
     select
-        fccu.feedback_cycle_id::varchar as assignment_id,
-        fccu.feedback_cycle_company_user_id as supplementary_assignment_id,
-        fccu.created_at,
-        fccu.updated_at,
-        company_users.company_user_id::varchar as company_user_id,
-        company_users.user_id::varchar as user_id,
-        company_users.company_id,
-        null as organization_id,
+        a.assignable_id as assignment_id, -- reviews
+        null as supplementary_assignment_id,
+        a.created_at,
+        a.updated_at,
+        o.hris_organization_user_id,
+        a.organization_id,
         'review' as assignment_type
-    from {{ ref('stg_deel_engage__feedback_cycle_company_users') }} as fccu
-        inner join company_users
-            on fccu.company_user_id = company_users.company_user_id
+    from {{ ref('stg_deel_hr_suite__assignments') }} as a
+        inner join organization_users as o
+            on a.assignee_hris_organization_user_id = o.hris_organization_user_id
+    where a.assignable_type = 'reviewcycle'
+    qualify
+        row_number()
+            over (partition by a.assignable_id, o.hris_organization_user_id, a.created_at order by a.created_at desc)
+        = 1
 ),
 
 surveys as (
     select
-        assignable_id as assignment_id,
+        a.assignable_id as assignment_id, -- reviews
         null as supplementary_assignment_id,
-        created_at::timestamp_ntz as created_at,
-        updated_at::timestamp_ntz as updated_at,
-        assignee_hris_organization_user_id::varchar as company_user_id,
-        null as user_id,
-        null as company_id,
-        organization_id,
+        a.created_at,
+        a.updated_at,
+        o.hris_organization_user_id,
+        a.organization_id,
         'survey' as assignment_type
-    from {{ ref('stg_deel_hr_suite__assignments') }}
-    where assignable_type = 'survey'
+    from {{ ref('stg_deel_hr_suite__assignments') }} as a
+        inner join organization_users as o
+            on a.assignee_hris_organization_user_id = o.hris_organization_user_id
+    where a.assignable_type = 'survey'
+    qualify
+        row_number()
+            over (partition by a.assignable_id, o.hris_organization_user_id, a.created_at order by a.created_at desc)
+        = 1
 ),
 
 union_cte as (
@@ -125,16 +122,14 @@ union_cte as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['assignment_id', 'company_user_id', 'created_at']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['assignment_id', 'hris_organization_user_id', 'created_at']) }} as unique_key,
         assignment_id,
         supplementary_assignment_id,
         created_at,
         updated_at,
-        company_user_id,
-        user_id,
-        company_id,
+        hris_organization_user_id,
         organization_id,
-        assignment_type,
+        assignment_type
     from union_cte
 )
 

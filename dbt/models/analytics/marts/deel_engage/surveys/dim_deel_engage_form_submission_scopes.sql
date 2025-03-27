@@ -14,10 +14,10 @@ with final as (
         form_submission_scope_id,
         form_submission_id,
         scopeable_id,
-        scopeable_type,
+        scopeable_type_slug,
         created_at,
         updated_at
-    from {{ ref('stg_deel_engage__form_submission_scopes') }}
+    from {{ ref('stg_deel_hr_suite__form_submission_scopes') }}
 
 )
 

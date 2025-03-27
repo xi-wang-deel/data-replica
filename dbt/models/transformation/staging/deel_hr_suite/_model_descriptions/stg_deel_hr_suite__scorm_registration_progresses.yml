@@ -1,0 +1,93 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__scorm_registration_progresses
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.scorm_registration_progresses source for downstream data modeling
+      The model contains the Learning Assessment details e.g. scores, completions, assignments etc - used in the Learning module for Deel Engage
+    columns:
+      - name: scorm_registration_progress_id
+        description: |
+          {{ doc("stg_deel_hr_suite__scorm_registration_progresses__scorm_registration_progress_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: journey_step_item_id
+        description: |
+          {{ doc("stg_deel_hr_suite__scorm_registration_progresses__journey_step_item_id") }}
+      
+      - name: assignment_id
+        description: |
+          {{ doc("stg_deel_hr_suite__scorm_registration_progresses__assignment_id") }}
+      
+      - name: external_registration_id
+        description: |
+          {{ doc("stg_deel_hr_suite__scorm_registration_progresses__external_registration_id") }}
+      
+      - name: hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__scorm_registration_progresses__hris_organization_user_id") }}
+      
+      - name: external_learner_id
+        description: |
+          {{ doc("stg_deel_hr_suite__scorm_registration_progresses__external_learner_id") }}
+      
+      - name: external_course_id
+        description: |
+          {{ doc("stg_deel_hr_suite__scorm_registration_progresses__external_course_id") }}
+      
+      - name: course_title
+        description: |
+          {{ doc("stg_deel_hr_suite__scorm_registration_progresses__course_title") }}
+      
+      - name: course_version_on_remote
+        description: |
+          {{ doc("stg_deel_hr_suite__scorm_registration_progresses__course_version_on_remote") }}
+      
+      - name: completion_amount
+        description: |
+          {{ doc("stg_deel_hr_suite__scorm_registration_progresses__completion_amount") }}
+      
+      - name: scaled_score
+        description: |
+          {{ doc("stg_deel_hr_suite__scorm_registration_progresses__scaled_score") }}
+      
+      - name: total_seconds_tracked
+        description: |
+          {{ doc("stg_deel_hr_suite__scorm_registration_progresses__total_seconds_tracked") }}
+      
+      - name: is_completed
+        description: |
+          {{ doc("stg_deel_hr_suite__scorm_registration_progresses__is_completed") }}
+      
+      - name: is_success
+        description: |
+          {{ doc("stg_deel_hr_suite__scorm_registration_progresses__is_success") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_hr_suite__scorm_registration_progresses___fivetran_synced") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__scorm_registration_progresses__updated_at") }}
+      
+      - name: last_access_at
+        description: |
+          {{ doc("stg_deel_hr_suite__scorm_registration_progresses__last_access_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__scorm_registration_progresses__created_at") }}
+      
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_hr_suite__scorm_registration_progresses__completed_at") }}
+      
+      - name: first_access_at
+        description: |
+          {{ doc("stg_deel_hr_suite__scorm_registration_progresses__first_access_at") }}
+      

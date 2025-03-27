@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__completions
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.completions source for downstream data modeling
+      This table contains assignment completion data used in all Deel Engage modules
+    columns:
+      - name: completion_id
+        description: |
+          {{ doc("stg_deel_hr_suite__completions__completion_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: completable_id
+        description: |
+          {{ doc("stg_deel_hr_suite__completions__completable_id") }}
+      
+      - name: completion_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__completions__completion_by_hris_organization_user_id") }}
+      
+      - name: forced_completion_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__completions__forced_completion_by_hris_organization_user_id") }}
+      
+      - name: completable_type_slug
+        description: |
+          {{ doc("stg_deel_hr_suite__completions__completable_type_slug") }}
+      
+      - name: percentage
+        description: |
+          {{ doc("stg_deel_hr_suite__completions__percentage") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__completions__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__completions__created_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_hr_suite__completions___fivetran_synced") }}
+      

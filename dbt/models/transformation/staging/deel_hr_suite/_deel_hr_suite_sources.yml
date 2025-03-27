@@ -37,3 +37,9 @@ sources:
       - name: hris_organization_user_role_card_levels
       - name: ai_generation_request_generation
       - name: ai_creation
+      - name: form_submissions
+      - name: form_submission_scopes
+      - name: completions
+      - name: scorm_registration_progresses
+      - name: goal_sub_goals
+      - name: url_linkable_linked_urls

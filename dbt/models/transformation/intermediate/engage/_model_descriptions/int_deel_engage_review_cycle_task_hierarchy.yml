@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: int_deel_engage_review_cycle_task_hierarchy
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      This model combines all review cycles with their tasks and completion data
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_deel_engage_review_cycle_task_hierarchy__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_hr_suite__review_cycles__organization_id") }}
+
+      - name: owner_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__review_cycle_tasks__owner_hris_organization_user_id") }}
+
+      - name: review_cycle_id
+        description: |
+          {{ doc("stg_deel_hr_suite__review_cycles__review_cycle_id") }}
+
+      - name: review_cycle_task_id
+        description: |
+          {{ doc("stg_deel_hr_suite__review_cycle_tasks__review_cycle_task_id") }}
+
+      - name: review_cycle_task_type
+        description: |
+          {{ doc("stg_deel_hr_suite__review_cycle_tasks__type_slug") }}
+
+      - name: review_cycle_title
+        description: |
+          {{ doc("stg_deel_hr_suite__review_cycles__title") }}
+
+      - name: is_completed
+        description: |
+          {{ doc("int_deel_engage_review_cycle_task_hierarchy__is_completed") }}
+
+      - name: is_review_cycle_completed
+        description: |
+          {{ doc("int_deel_engage_review_cycle_task_hierarchy__is_review_cycle_completed") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("int_deel_engage_review_cycle_task_hierarchy__completed_at") }}
+
+      - name: review_cycle_completed_at
+        description: |
+          {{ doc("int_deel_engage_review_cycle_task_hierarchy__review_cycle_completed_at") }}
+
+      - name: review_cycle_created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__review_cycles__created_at") }}  
+
+      - name: review_cycle_task_created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__review_cycle_tasks__created_at") }}
+
+      - name: review_cycle_task_updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__review_cycle_tasks__updated_at") }}
+
+      - name: review_cycle_updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__review_cycles__updated_at") }}
