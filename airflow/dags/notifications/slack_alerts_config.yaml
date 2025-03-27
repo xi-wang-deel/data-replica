@@ -159,7 +159,7 @@
 
 - name: cs_unescalated_termination
   owner: customer_success
-  type: send_query_results_loop
+  type: send_query_results
   schedule_interval: '0 13 * * *'
   channel: C06GFRKDJ2H
   message: |
@@ -171,18 +171,18 @@
     1. Review the table below to see the relevant client and termination reason 
     2. Populate plan as activity into Gainsight
     3. Reply to this message with the plan set to address this off-boarding
+  slack_users_column: slack_user_id
   model: alert_cs_unescalated_termination
-  slack_users_column: slack_user_ids
 
 - name: cs_model_skipped
   owner: customer_success
-  type: send_query_results_loop
+  type: send_query_results
   schedule_interval: '0 8 * * *'
   channel: C06S9SETVN0
   message: |
     :red-siren: The following CS models are not up to date. Please take necessary action. :blush:
-  model: alert_cs_model_skipped
   slack_users_column: slack_user_id
+  model: alert_cs_model_skipped
 
 - name: eor_contracts_sweden_in_old_entity
   owner: payroll

@@ -42,14 +42,14 @@ terminations as (
         contracts.*,
         do.csm,
         do.name as organization_name,
-        array_construct(csm.slack_user_id, csm_mgr.slack_user_id) as slack_user_ids
+        coalesce(csm.slack_user_id, csm_mgr.slack_user_id) as slack_user_id
     from contracts
         left join {{ ref('dim_organization') }} as do
             on contracts.organization_id = do.organization_id
         left join {{ ref('dim_deel_org_chart_relationships') }} as csm
-            on csm.deel_work_email = do.csm_email
+            on do.csm_email = csm.deel_work_email
         left join {{ ref('dim_deel_org_chart_relationships') }} as csm_mgr
-            on csm_mgr.deel_work_email = csm.manager_deel_work_email
+            on csm.manager_deel_work_email = csm_mgr.deel_work_email
     where do.csm_email is not null
 ),
 
