@@ -109,8 +109,8 @@ view: dim_profile {
   dimension: email {
     required_access_grants: [can_access_pii_data]
     type: string
-    sql: ${TABLE}."EMAIL"
-    group_label: "Personal information";;
+    sql: ${TABLE}."EMAIL";;
+    group_label: "Personal information"
   }
 
   dimension: first_name {
