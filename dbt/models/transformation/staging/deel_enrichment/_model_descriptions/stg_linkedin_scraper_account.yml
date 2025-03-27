@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: stg_linkedin_scraper_account
+    config:
+      group: sales
+    description: |
+      Data Owner: Miguel Chambel
+      
+      List of accounts that have Linkedin data from our internal scraping tool
+    columns:
+      - name: profile_id
+        description: |
+          {{ doc("stg_linkedin_scraper_account__profile_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: salesforce_object_type
+        description: |
+          {{ doc("stg_linkedin_scraper_account__salesforce_object_type") }}
+
+      - name: account_name
+        description: |
+          {{ doc("stg_linkedin_scraper_account__account_name") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_linkedin_scraper_account__organization_id") }}
+
+      - name: salesforce_object_id
+        description: |
+          {{ doc("stg_linkedin_scraper_account__salesforce_object_id") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_linkedin_scraper_account__status") }}
+
+      - name: linkedin_url
+        description: |
+          {{ doc("stg_linkedin_scraper_account__linkedin_url") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_linkedin_scraper_account__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_linkedin_scraper_account__updated_at") }}
+

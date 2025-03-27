@@ -1,0 +1,45 @@
+version: 2
+models:
+  - name: int_linkedin_account
+    config:
+      group: sales
+    columns:
+      - name: account_id
+        description: |
+            {{ doc("stg_linkedin_scraper_account__salesforce_object_id") }}
+        data_tests:
+          - unique
+          - not_null
+      - name: linkedin_url
+        description: |
+          {{ doc("int_linkedin_account__linkedin_url") }}
+      - name: website
+        description: |
+          {{ doc("stg_linkedin_scraper_accounts_properties__website") }}
+      - name: full_text
+        description: |
+          {{ doc("stg_linkedin_scraper_accounts_properties__full_text") }}
+      - name: last_enrichment_date
+        description: |
+          {{ doc("int_linkedin_account__last_enrichment_date") }}
+      - name: job_openings_count
+        description: |
+          {{ doc("stg_linkedin_scraper_accounts_properties__job_openings_count") }}
+      - name: total_headcount
+        description: |
+          {{ doc("stg_linkedin_scraper_accounts_properties__total_headcount") }}
+      - name: associated_members
+        description: |
+          {{ doc("stg_linkedin_scraper_accounts_properties__associated_members") }}
+      - name: employee_count
+        description: |
+          {{ doc("stg_linkedin_scraper_accounts_properties__employee_count") }}
+      - name: headquarters
+        description: |
+          {{ doc("stg_linkedin_scraper_accounts_properties__headquarters") }}
+      - name: industry
+        description: |
+          {{ doc("stg_linkedin_scraper_accounts_properties__industry") }}
+      - name: year_founded
+        description: |
+          {{ doc("stg_linkedin_scraper_accounts_properties__year_founded") }}

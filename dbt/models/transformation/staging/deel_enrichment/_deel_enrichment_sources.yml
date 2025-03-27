@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: deel_enrichment
+    database: RAW
+    tables:
+      - name: enrichment_profiles
+      - name: enrichment_profile_properties

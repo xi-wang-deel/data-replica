@@ -1,0 +1,25 @@
+version: 2
+models:
+  - name: int_linkedin_account_country
+    config:
+      group: sales
+    columns:
+      - name: unique_key
+        description: |
+         {{ doc("int_linkedin_account_country__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: account_id
+        description: |
+          {{ doc("int_linkedin_account_country__account_id") }}
+      - name: last_enrichment_date
+        description: |
+          {{ doc("int_linkedin_account_country__last_enrichment_date") }}
+      - name: employee_count
+        description: |
+          {{ doc("int_linkedin_account_country__employee_count") }}
+      - name: employee_location
+        description: |
+          {{ doc("int_linkedin_account_country__employee_location") }}

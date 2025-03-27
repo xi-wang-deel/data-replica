@@ -6,14 +6,14 @@
   )
 }}
 
-{% set tp_sources = ['zoominfo', 'cognism', 'duns_and_bradstreet','crunchbase','revops','sfdc_admin'] %}
+{% set tp_sources = ['linkedin','zoominfo', 'cognism', 'duns_and_bradstreet','crunchbase','revops','sfdc_admin'] %}
 
 with employee_clean_up as (
     select
         a.account_id,
         regexp_replace(split_part(a.sfdc_employees, '-', 1), '[^0-9]') as sfdc_employees_clean,
         replace(split_part(replace(a.crunchbase_employees, '+', ''), '-', 1), 'Nov', 11) as crunchbase_employees_clean,
-
+        coalesce(l.associated_members, 0) as linkedin_employee_match,
         greatest(coalesce(sfdc_employees_clean, 0), coalesce(a.sfdc_2_employees, 0)) as sfdc_admin_employee_match,
         case when w.sfdc_zoominfo_domain_match then greatest(coalesce(a.zoominfo_employees, 0), coalesce(a.vendor_employees, 0)) else 0 end
             as zoominfo_employee_match,
@@ -21,13 +21,14 @@ with employee_clean_up as (
         case when w.sfdc_crunchbase_domain_match then crunchbase_employees_clean else 0 end as crunchbase_employee_match,
         coalesce(crunchbase_employees_clean, 0) as cognism_employee_match, --cognism does not have a domain to match
         coalesce(a.revops_employees, 0) as revops_employee_match,
-        greatest(
+        greatest_ignore_nulls(
             zoominfo_employee_match,
             duns_and_bradstreet_employee_match,
             cognism_employee_match,
             crunchbase_employee_match,
             revops_employee_match,
-            sfdc_admin_employee_match
+            sfdc_admin_employee_match,
+            linkedin_employee_match
         ) as num_employees_enriched,
         case
             when num_employees_enriched between 1 and 50 then 'SMB1'
@@ -47,7 +48,10 @@ with employee_clean_up as (
 
         concat(
             {% for tp_source in tp_sources %}
-               case when round({{ tp_source }}_employee_match, 0) = 0 then '' else concat('{{ tp_source }}: ', round({{ tp_source }}_employee_match, 0), '; ') end
+                case
+                    when round({{ tp_source }}_employee_match, 0) = 0 then '' else
+                        concat('{{ tp_source }}: ', round({{ tp_source }}_employee_match, 0), '; ')
+                end
                 {% if not loop.last %}, {% endif %}
             {% endfor %}
         ) as num_employees_sources_list
@@ -56,6 +60,8 @@ with employee_clean_up as (
     from {{ ref('stg_salesforce_deel__accounts') }} as a
         left join {{ ref('int_account_enriched_website') }} as w
             on a.account_id = w.account_id
+        left join {{ ref('int_linkedin_account') }} as l
+            on a.account_id = l.account_id
 ),
 
 final as (
