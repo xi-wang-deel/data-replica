@@ -37,6 +37,7 @@ payments_transaction_from_client_balance as (/* payments allocation from client 
     from {{ ref('stg_deel_client_payments__payments_transaction_allocations') }} as pta
     where
         pta.resource_type = 'CLIENT_BALANCE'
+    qualify (row_number() over (partition by client_balance_transaction_id order by pta.payments_transaction_id)) = 1
 ),
 
 notional_interest_daily_rates as (
