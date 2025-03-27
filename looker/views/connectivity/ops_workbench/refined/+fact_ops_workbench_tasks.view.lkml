@@ -120,7 +120,7 @@ view: +fact_ops_workbench_tasks {
 
   measure: avg_days_since_task_creation {
     type: average
-    sql: ${task_id};;
+    sql: ${days_since_task_creation};;
     filters: [status: "TO_DO,IN_PROGRESS"]
     drill_fields: [drill_details_2*]
     description: "Average days since task creation for active tasks"
