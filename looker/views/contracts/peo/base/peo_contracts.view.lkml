@@ -1542,4 +1542,10 @@ view: peo_contracts {
     description: "Document category (e.g. List A, List B, List C) of 3rd document submitted for I9 Section 2"
   }
 
+  dimension: termination_termination_reason {
+    type: string
+    sql: ${TABLE}.termination_termination_reason ;;
+    description: "Voluntary / Involuntary reason"
+  }
+
 }
