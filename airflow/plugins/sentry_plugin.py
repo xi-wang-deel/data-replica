@@ -23,6 +23,7 @@ def setup_sentry():
         traces_sample_rate=1.0,
         sample_rate=1.0,
         before_send=SentryAirflowEventFormatter(),
+        ignore_errors=["DbtExecutionError"],
         max_request_body_size="always",
         max_breadcrumbs=2
     )
@@ -33,17 +34,33 @@ class SentryAirflowEventFormatter:
     def __init__(self):
         self.logger = logging.getLogger("airflow.task")
 
+    def __has_empty_exception(self, sentry_event: dict) -> bool:
+        """
+        A Python funciton that returns true when a Python event doesn't have
+        an exception value.
+
+        Args:
+            sentry_event (dict): A dictionary containing Sentry's event.
+
+        Returns:
+            bool: Returns true when there is no exception message in the Sentry Event.
+        """
+
+        sentry_event.setdefault("exception", {"values": [{"type": "", "value": ""}]})
+
+        return sentry_event["exception"]["values"][0]["value"] == ""
+
     def __get_airflow_task_instance(self, sentry_event: dict) -> TaskInstance:
         """
-            A private function responsible for extracting the dag_id, task_id
-            and execution_date from a Sentry event to retrived the corresponding
-            Airflow task.
+        A private function responsible for extracting the dag_id, task_id
+        and execution_date from a Sentry event to retrived the corresponding
+        Airflow task.
 
-            Args:
-                sentry_event (dict): A dictionary containing Sentry's event.
+        Args:
+            sentry_event (dict): A dictionary containing Sentry's event.
 
-            Return:
-                TaskInstance: An Airflow TaskInstance object
+        Return:
+            TaskInstance: An Airflow TaskInstance object
         """
 
         dag_id = sentry_event.get("tags", {}).get("dag_id", None)
@@ -88,15 +105,17 @@ class SentryAirflowEventFormatter:
 
     def __set_event_title(self, sentry_event: dict) -> dict:
         """
-            A private method responsible for setting the Sentry
-            event title.
+        A private method responsible for setting the Sentry
+        event title.
 
-            Args:
-                sentry_event (dict): A dictionary containing Sentry's event.
+        Args:
+            sentry_event (dict): A dictionary containing Sentry's event.
 
-            Returns:
-                dict: A dictionary containing the Sentry's formatted event.
+        Returns:
+            dict: A dictionary containing the Sentry's formatted event.
         """
+
+        sentry_event.setdefault("exception", {"values": [{"type": "", "value": ""}]})
 
         dag_id = sentry_event.get("tags", {}).get("dag_id", None)
         task_id = sentry_event.get("tags", {}).get("task_id", None)
@@ -107,24 +126,20 @@ class SentryAirflowEventFormatter:
             )
             return sentry_event
 
-        if not sentry_event.get("exception", {}).get("values", None):
-            self.logger.warning("It was ot possible to format Sentry Event title. Skipping.")
-            return sentry_event
-
         sentry_event["exception"]["values"][0]["type"] = f":airflow: Failure on Airflow DAG {dag_id}"
 
         return sentry_event
 
     def __set_event_extras_and_tags(self, sentry_event: dict) -> dict:
         """
-            A private method responsible for setting the Sentry
-            event tags and additional data.
+        A private method responsible for setting the Sentry
+        event tags and additional data.
 
-            Args:
-                sentry_event (dict): A dictionary containing Sentry's event.
+        Args:
+            sentry_event (dict): A dictionary containing Sentry's event.
 
-            Returns:
-                dict: A dictionary containing the Sentry's formatted event.
+        Returns:
+            dict: A dictionary containing the Sentry's formatted event.
         """
 
         try:
@@ -154,13 +169,19 @@ class SentryAirflowEventFormatter:
         self.logger.debug("Formatting Sentry Event before sending it.")
 
         try:
-            event = self.__set_event_title(sentry_event=event)
+
+            if self.__has_empty_exception(sentry_event=event):
+                self.logger.warning("There is no error message discarding Sentry event.")
+                return None
+
             event = self.__set_event_extras_and_tags(sentry_event=event)
+            event = self.__set_event_title(sentry_event=event)
+
+            return event
         except Exception as ex:
             self.logger.warning(
                 f"It was not possible to customize the Sentry event, releasing the RAW event. Details: {ex}"
             )
-        finally:
             return event
 
 

@@ -1,0 +1,2 @@
+class DbtExecutionError(RuntimeError):
+    pass

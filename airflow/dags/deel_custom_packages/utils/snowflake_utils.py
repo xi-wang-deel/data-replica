@@ -494,6 +494,7 @@ def write_dbt_build_log_parser_snowflake(data, context):
     data.columns = [col.upper() for col in data.columns]
     raw_db = "RAW" if Variable.get("is_prod") == "true" else "DEV_RAW"
     warehouse = "LOADING" if Variable.get("is_prod") == "true" else "DEV"
+    role = "LOADER" if Variable.get("is_prod") == "true" else "DEVELOPER"
     schema = "AIRFLOW"
     table_name = "DBT_LOG_PARSER"
     logging.info(f"Preparing to insert on: {raw_db}.{schema}.{table_name}...")
@@ -509,7 +510,7 @@ def write_dbt_build_log_parser_snowflake(data, context):
     with snowflake_connection() as conn:
         conn.cursor().execute(f"use warehouse {warehouse};")
         conn.cursor().execute(f"use schema {raw_db}.{schema};")
-        conn.cursor().execute("use ROLE LOADER;")
+        conn.cursor().execute(f"use ROLE {role};")
         res = conn.cursor().execute("select current_role();")
         res2 = conn.cursor().execute("select current_database();")
         logging.info(f"CURRENT ROLE: {res.fetchone()}")

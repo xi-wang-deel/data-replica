@@ -1,5 +1,6 @@
 from airflow.models.baseoperator import BaseOperator
 from deel_custom_packages.hooks.dbt import DbtCoreHook
+from deel_custom_packages.exceptions.dbt_execution_error import DbtExecutionError
 
 
 class DbtCoreOperator(BaseOperator):
@@ -57,7 +58,7 @@ class DbtCoreOperator(BaseOperator):
         self.__set_xcoms(context=context)
 
         if dbt_run_result.get('return_code', None):
-            raise RuntimeError(
+            raise DbtExecutionError(
                 "Error on executing dbt command. Check above logs for more details."
             )
 
