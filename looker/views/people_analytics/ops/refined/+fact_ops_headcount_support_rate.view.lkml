@@ -156,7 +156,7 @@ view: +fact_ops_headcount_support_rate {
   measure: total_slack_support_cases {
     label: "1 - Support Cases Slack Total"
     group_label: "2 - Support"
-    type: number
+    type: sum
     sql: ${slack_support_cases} ;;
     description: "Total number of support cases started in Slack in this month. This is not reliable for any granularity higher than department x month."
     value_format_name: decimal_0
