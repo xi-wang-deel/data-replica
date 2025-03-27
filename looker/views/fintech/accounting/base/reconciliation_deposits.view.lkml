@@ -256,6 +256,21 @@ view: deposit_reconciliations {
     sql: ${TABLE}.ns_transaction_date ;;
     description: "Transaction date from NetSuite"
   }
+
+  dimension_group: ns_reversal {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.ns_reversal_date ;;
+    description: "Reversal date from NetSuite"
+  }
 #}
 
 }
