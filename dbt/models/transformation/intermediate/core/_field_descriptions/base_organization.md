@@ -477,3 +477,7 @@ Due date of the first EOR invoice for organization
 {% docs base_organization__has_ats_enabled %}
 Boolean, whether the organization has ATS enabled or not
 {% enddocs %}
+
+{% docs base_organization__has_reseller_tag %}
+Boolean, whether the organization has reseller tag in the admin platform.
+{% enddocs %}

@@ -838,3 +838,7 @@ models:
       - name: linkedin_url
         description: |
           {{ doc("stg_salesforce_deel_accounts__linkedin_url") }}
+
+      - name: has_reseller_tag
+        description: |
+          {{ doc("base_organization__has_reseller_tag") }}

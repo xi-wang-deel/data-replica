@@ -85,7 +85,7 @@ first_date_for_organization as (
                 coalesce(fdoi.first_invoice_date, '2999-12-31')
             )
         ) as first_org_date,
-        min(first_eor_invoice_due_date) as first_eor_invoice_due_date
+        min(fdoi.first_eor_invoice_due_date) as first_eor_invoice_due_date
     from
         {{ ref('base_team') }} as base_team
         left join first_date_for_organization_profiles_input as fdop
@@ -611,6 +611,14 @@ ats_enabled_organizations as (
     qualify row_number() over (partition by organization_id order by organization_feature_created_at desc) = 1
 ),
 
+reseller_orgs as (
+    select
+        organization_id,
+        boolor_agg(tag_id = 499) as has_reseller_tag
+    from {{ ref('product_admin_tags') }}
+    group by all
+),
+
 final as (
     select
         -- IDs
@@ -755,6 +763,7 @@ final as (
         apcc.has_contract_creation_approval_policy,
         ofs.organization_id is not null as has_mandatory_overdue_fee,
         iff(aeo.organization_id is not null, true, false) as has_ats_enabled,
+        coalesce(reseller_orgs.has_reseller_tag, false) as has_reseller_tag,
 
         -- Booleans - Product Activation Pane on Org
         pa.is_deel_hr_enabled,
@@ -906,7 +915,7 @@ final as (
                 org.insights_enabled_at
 
         end as default_insights_enabled_at,
-        first_eor_invoice_due_date
+        first_date_for_organization.first_eor_invoice_due_date
 
     from
         {{ ref('int_acquired_organizations_union') }} as org
@@ -996,6 +1005,8 @@ final as (
             on org.organization_id = ofs.organization_id
         left join ats_enabled_organizations as aeo
             on org.organization_uuid = aeo.organization_id
+        left join reseller_orgs
+            on org.organization_id = reseller_orgs.organization_id
 )
 
 select *
