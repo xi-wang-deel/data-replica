@@ -27,27 +27,23 @@
     column='package_type')
 -%}
 
-{%- set payout_packages = [
-    'PEO_LIABILITIES',
-    'GP_LIABILITIES',
-    'EOR_LIABILITIES',
-    'GP_SALARY',
-    'EOR_SALARY',
-    'GP_BENEFITS',
-    'EOR_BENEFITS',
-    'GP_OFFCYCLE',
-    'EOR_OFFCYCLE',
-    'CORPORATE_LIABILITIES'
-    ]
+{%- set payout_package_docs = dbt_utils.get_column_values(
+    table=ref('stg_deel_employment__payout_packages'),
+    column='payout_type')
 -%}
 
+
 with last_payroll_package_docs as (
-    select package.*
+    select
+        package.*,
+        u.email as uploader_email
     from {{ ref('int_payroll_package_enriched') }} as package
         inner join {{ ref('int_payroll_events') }} as pe
             on
                 package.payroll_event_external_id = pe.payroll_event_id
                 and package.payroll_event_external_version = pe.payroll_current_version
+        left join {{ ref('stg_deel_public__users') }} as u
+            on package.uploader_id = u.user_id
     where package.deleted_at is null
 ),
 
@@ -59,6 +55,7 @@ payroll_package_docs as (
         'Payroll Package' || ' - ' || package_type as document_type,
         file as file_name,
         uploader_id::string as uploader_id,
+        uploader_email,
         created_at
     from last_payroll_package_docs
     where
@@ -77,6 +74,7 @@ customer_deliverable_docs as (
         'Customer Deliverables' || ' - ' || cdd.label as document_type,
         pp.file as file_name,
         pp.uploader_id::string as uploader_id,
+        pp.uploader_email,
         pp.created_at
     from last_payroll_package_docs as pp
         inner join {{ ref('stg_deel_public__customer_deliverables') }} as cd
@@ -88,15 +86,18 @@ customer_deliverable_docs as (
 
 client_payroll_docs as (
     select
-        payroll_event_external_id,
-        client_payroll_input_file_id::string as data_source_document_id,
+        cp.payroll_event_external_id,
+        cp.client_payroll_input_file_id::string as data_source_document_id,
         'public.client_payroll_input_file' as data_source,
         'Client Payroll Report' as document_type,
-        file_name,
-        uploader_id::string as uploader_id,
-        created_at
-    from {{ ref('stg_deel_public__client_payroll_input_file') }}
-    where deleted_at is null
+        cp.file_name,
+        cp.uploader_id::string as uploader_id,
+        u.email as uploader_email,
+        cp.created_at
+    from {{ ref('stg_deel_public__client_payroll_input_file') }} as cp
+        left join {{ ref('stg_deel_public__users') }} as u
+            on cp.uploader_id = u.user_id
+    where cp.deleted_at is null
 ),
 
 deel_g2n_docs as (
@@ -107,6 +108,7 @@ deel_g2n_docs as (
         'Deel G2N' as document_type,
         null as file_name,
         null as uploader_id,
+        null as uploader_email,
         g2n_created_at as created_at
     from {{ ref('int_g2n_reports') }}
     where g2n_deleted_at is null
@@ -118,14 +120,15 @@ payout_package_docs as (
         payout_package_id::string as data_source_document_id,
         'employment.payout_packages' as data_source,
         'Payout Package' || ' - ' || payout_type as document_type,
-        null as file_name,
+        name as file_name,
         null as uploader_id,
+        null as uploader_email,
         created_at
     from {{ ref('stg_deel_employment__payout_packages') }}
     where
         deleted_at is null
         and payout_type in (
-            {% for docs in payout_packages %}
+            {% for docs in payout_package_docs %}
                 '{{ docs }}' {% if not loop.last %},{% endif %}
             {% endfor %}
         )
@@ -163,6 +166,7 @@ final as (
         data_source,
         document_type,
         file_name,
+        uploader_email,
 
         -- Numerics
         -- Booleans

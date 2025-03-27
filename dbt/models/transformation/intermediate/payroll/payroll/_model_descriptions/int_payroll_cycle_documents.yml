@@ -6,7 +6,7 @@ models:
       group: payroll
     description:  |
 
-      Table storing all the documents (except adjustments and contract change report) attached to a payroll cycle regardless of being GP, PEO or EOR
+      Table storing all the documents (except adjustments and contract change report) attached to the last payroll cycle version regardless of being GP, PEO or EOR cycle
 
     columns:
       - name: unique_key
@@ -43,3 +43,7 @@ models:
       - name: created_at
         description: |
           {{ doc("int_payroll_cycle_documents__created_at") }}
+
+      - name: uploader_email
+        description: |
+          {{ doc("int_payroll_cycle_documents__uploader_email") }}

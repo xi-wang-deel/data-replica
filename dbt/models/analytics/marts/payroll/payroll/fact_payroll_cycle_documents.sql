@@ -20,6 +20,7 @@ with final as (
         data_source,
         document_type,
         file_name,
+        uploader_email,
 
         -- Numerics
         -- Booleans
