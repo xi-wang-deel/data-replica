@@ -392,6 +392,19 @@ earned_wage_access_workers as (
     qualify row_number() over (partition by profile_id order by iff(status = 'ACTIVE', 1, 0) desc) = 1
 ),
 
+organization_main_pocs as (
+    select
+        -- IDs
+        profile_id,
+        -- Strings
+        poc_type,
+        poc_notes,
+        poc_level
+    from
+        {{ ref('stg_deel_public__organization_main_pocs') }}
+    qualify(row_number() over (partition by profile_id order by created_at desc)) = 1
+),
+
 deel_expense_cards as (
     select
         profile_id,
@@ -462,6 +475,9 @@ final as (
         dec.is_expense_card_enabled,
         coalesce(int_emp.profile_id is not null, false) as is_deel_employee,
         ewa.status as earned_wage_access_status,
+        pocs.poc_type,
+        pocs.poc_notes,
+        pocs.poc_level,
 
         -- Clients
         ci.last_saas_revenue_date,
@@ -598,6 +614,8 @@ final as (
             on bp.profile_id = mass_uploads.profile_id
         left join earned_wage_access_workers as ewa
             on bp.profile_id = ewa.profile_id
+        left join organization_main_pocs as pocs
+            on bp.profile_id = pocs.profile_id
         left join deel_expense_cards as dec
             on bp.profile_id = dec.profile_id
 )

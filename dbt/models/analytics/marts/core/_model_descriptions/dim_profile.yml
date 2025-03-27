@@ -296,6 +296,18 @@ models:
       - name: profile_category
         description: |
           {{ doc("stg_deel_public__profile__profile_category") }}
+      
+      - name: poc_type
+        description: |
+          {{ doc("stg_deel_public__organization_main_pocs__poc_type") }}
+
+      - name: poc_notes
+        description: |
+          {{ doc("stg_deel_public__organization_main_pocs__poc_notes") }}
+
+      - name: poc_level
+        description: |
+          {{ doc("stg_deel_public__organization_main_pocs__poc_level") }}
 
       - name: is_expense_card_enabled
         description: |

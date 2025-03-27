@@ -70,6 +70,9 @@ final as (
         i.is_expense_card_enabled,
         i.is_deel_employee, -- DO NOT bring this field to Looker (Elijah)
         i.earned_wage_access_status,
+        i.poc_type,
+        i.poc_notes,
+        i.poc_level,
 
         -- Clients
         i.last_saas_revenue_date,
