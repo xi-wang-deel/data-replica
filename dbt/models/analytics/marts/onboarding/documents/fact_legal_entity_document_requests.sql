@@ -21,6 +21,7 @@ with final as (
         document_requests.time_to_be_submitted,
         document_requests.status, --noqa
         document_requirements.name as legal_entity_document_requirements_name, --noqa
+        document_requirements.product_type as legal_entity_document_requirements_product_type,
 
         -- Booleans
         document_requirements.is_approval_required,
