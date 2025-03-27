@@ -137,24 +137,15 @@ terminations as (
         t.termination_end_date,
         t.termination_impact,
         coalesce(tm.new_reason, t.custom_termination_reason, t.termination_reason) as termination_reason, -- replacing the old termination reasons to the new ones
-        t.termination_type
+        case
+            when t.termination_type = 'TERMINATION' then 'Involuntary'
+            when t.termination_type = 'RESIGNATION' then 'Voluntary'
+        end as termination_type
     from {{ ref('dim_worker_terminations_source') }} as t
         left join termination_reasons_mapping as tm
             on lower(tm.old_reason) = lower(coalesce(t.custom_termination_reason, t.termination_reason))
     where t.organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
 ),
-
--- employment_terms_base as ( -- Get information in amendment/work statement/employment terms level (will be added later)
---     select
---         *,
---         row_number() over (partition by contract_id order by coalesce(effective_from, current_date) desc) = 1 as is_last_amendment
---     from {{ ref('dim_worker_employment_terms_source') }}
---     where
---         organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
---         and effective_from <= current_date
---     qualify row_number() over (partition by contract_id, effective_from order by is_active_employment_term desc) = 1
-
--- ),
 
 org_structure_base as ( -- The base of org structure, regarding deparments and teams
     select
@@ -295,8 +286,6 @@ last_variable_compensation as ( -- As we don't have an 'inactive' status for bon
 
 ),
 
-
-
 bonuses as ( -- CTE to extract out just Bonuses from variable compensation base and apply transformations
     select
         vcb.hris_profile_id,
@@ -342,7 +331,11 @@ commission as ( -- CTE to extract out just Commissions from variable compensatio
 countries as ( -- Get informations about country codes and their region and tier
     select
         alpha_2 as country_code,
-        webflow_name as country_name,
+        case
+            when webflow_name = 'The United States of America' then 'United States'
+            else webflow_name
+        end
+            as country_name,
         region_tier
     from {{ ref('dim_country') }}
 ),
@@ -429,6 +422,11 @@ tax_ids as (
     from {{ ref('stg_sensitive_internal__contract_personal_information') }}
 ),
 
+country_tiers as (
+    select * from
+        {{ ref('dim_country_tiers') }}
+),
+
 final as (
     select
         wi.*,
@@ -452,16 +450,9 @@ final as (
             when year(wi.date_of_birth) between 1946 and 1964 then 'Boomers'
             when year(wi.date_of_birth) between 1928 and 1945 then 'Silent'
         end as generation_bucket,
-        case
-            when co.country_name = 'The United States of America' then 'United States'
-            else co.country_name
-        end
-            as residence_country,
-        case
-            when coc.country_name = 'The United States of America' then 'United States'
-            else coc.country_name
-        end
-            as contract_country,
+        co.country_name as residence_country,
+        coc.country_name as contract_country,
+        ct.tier::int as country_tier,
         coc.region_tier as region_tier,
         ci.contract_type_main,
         ci.compensation_currency as base_pay_currency,
@@ -575,6 +566,8 @@ final as (
             on wi.contract_id = si.contract_oid
         left join tax_ids as ti
             on wi.contract_id = ti.contract_oid
+        left join country_tiers as ct
+            on coc.country_name = ct.country
     where
         wi.contract_status not in ('cancelled', 'rejected')
         and coalesce(ci.actual_end_date > wi.contract_start_date, true)

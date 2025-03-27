@@ -31,3 +31,7 @@ The annual worker cost usd estimated divided by 12 months
 {% docs dim_deel_employees_hris_cleaned__job_profile %}
 A standardized classification that defines the responsibilities, required skills, and role expectations for a job, distinct from the job title.
 {% enddocs %}
+
+{% docs dim_deel_employees_hris_cleaned__country_tier %}
+The tier of a country. It goes from 1 to 4, where 1 is the highest tier and 4 is the lowest.
+{% enddocs %}

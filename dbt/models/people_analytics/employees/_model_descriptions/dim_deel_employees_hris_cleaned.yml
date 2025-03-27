@@ -605,3 +605,7 @@ models:
       - name: job_profile
         description: |
           {{ doc('dim_deel_employees_hris_cleaned__job_profile')}}
+
+      - name: country_tier
+        description: |
+          {{ doc('dim_deel_employees_hris_cleaned__country_tier')}}

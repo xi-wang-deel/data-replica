@@ -5,7 +5,7 @@
     materialized = 'view',
     database = env_var('SNOWFLAKE_PEOPLE_ANALYTICS_DB'),
     schema = 'dbt_admin',
-    tags = ['people'],
+    tags = ['people']
     )
 }}
 

@@ -1000,6 +1000,12 @@ view: dim_deel_employees_hris_cleaned {
     description: "A standardized classification that defines the responsibilities, required skills, and role expectations for a job, distinct from the job title."
   }
 
+  dimension: country_tier {
+    type: number
+    sql: ${TABLE}.country_tier ;;
+    description: "The tier of a country. It goes from 1 to 4, where 1 is the highest tier and 4 is the lowest"
+  }
+
 #}
 
 }
