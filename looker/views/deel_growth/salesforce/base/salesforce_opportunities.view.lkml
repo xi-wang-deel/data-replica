@@ -374,6 +374,21 @@ view: salesforce_opportunities {
     sql: ${TABLE}."QUOTE_LAST_MODIFIED_AT" ;;
   }
 
+  dimension_group: opportunity_go_live {
+    type: time
+    label: "Go Live"
+    description: "Time when the client is expected to be live on the opportunity's products"
+    timeframes: [
+      date,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."OPPORTUNITY_GO_LIVE_DATE" ;;
+  }
+
   dimension: forecasting_category {
     group_label: "Source / Category"
     type: string

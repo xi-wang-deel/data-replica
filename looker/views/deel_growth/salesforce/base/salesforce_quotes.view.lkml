@@ -307,6 +307,24 @@ view: salesforce_quotes {
     description: ""
   }
 
+  dimension_group: quote_approval_started {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      hour_of_day,
+      date,
+      week,
+      day_of_week_index,
+      day_of_week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.quote_approval_started_at ;;
+    description: "When the approval workflow for the quote started"
+  }
+
   dimension: has_approval_workflow {
     type: yesno
     sql: ${TABLE}.has_approval_workflow ;;
@@ -347,6 +365,17 @@ view: salesforce_quotes {
         when ${quote_created_date} between current_date - 7 and current_date - 1 then 'Last 7 Days'
         when ${quote_created_date} between current_date - 14 and current_date - 8 then 'Previous 7 Days'
       else 'Outside Last 14 Days' end ;;
+  }
+
+  dimension: mins_approval_started_to_last_status_changed  {
+    type: number
+    hidden: yes
+    sql: datediff('minutes', ${quote_approval_started_raw}, ${dealhub_workflow_status_changed_raw}) ;;
+  }
+
+  measure: avg_mins_approval_started_to_last_status_changed {
+    type: average
+    sql: ${mins_approval_started_to_last_status_changed} ;;
   }
 
   measure: num_quotes {
