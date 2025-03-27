@@ -31,6 +31,14 @@ view: fact_ops_headcount_support_rate {
       description: "unique key of the model; month and department"
     }
 
+    dimension: is_ai_role {
+      label: "Is AI Role?"
+      group_label: "1 -  Department"
+      type: yesno
+      sql: ${TABLE}.is_ai_role ;;
+      description: "Indicates if the role is an AI roles"
+    }
+
     dimension: role_type {
       label: "Role Type"
       group_label: "1 -  Department"
@@ -74,44 +82,73 @@ view: fact_ops_headcount_support_rate {
     dimension: worker_cost_usd {
       label: "Workers Cost (USD) Total"
       group_label: "1 -  Department"
-      type: string
+      type: number
       sql: ${TABLE}.worker_cost_usd ;;
-      description: "Total cost of workers in this department in this month, in USD"
+      description: "Total cost of workers in this department and role type in this month, in USD"
+    }
+
+    dimension: ai_cost_usd {
+      label: "AI Cost (USD) Total"
+      group_label: "1 -  Department"
+      type: number
+      sql: ${TABLE}.ai_cost_usd ;;
+      description: "Total cost of AI for support cases in this department in this month, in USD"
+    }
+
+    dimension: total_cost_usd {
+      label: "Total Cost (USD)"
+      group_label: "1 -  Department"
+      type: number
+      sql: ${TABLE}.total_cost_usd ;;
+      description: "Total cost of AI and workers for support cases in this department in this month, in USD"
+    }
+
+    dimension: admin_tasks {
+      label: " 0 - Admin Tasks Total"
+      group_label: "3 -  Workload"
+      type: number
+      sql: ${TABLE}.admin_tasks ;;
+      description: "Number of admin workload tasks that are completed by this department in this month"
     }
 
     dimension: support_cases {
+      hidden: yes
       label: " 0 - Support Cases Total"
       group_label: "2 -  Support"
       type: number
       sql: ${TABLE}.support_cases ;;
-      description: "Number of support cases solved by this department"
+      description: "Number of support cases solved by this department and role type. This is the total number of support cases in the month, spread evenly across the roles."
     }
 
     dimension: email_support_cases {
+      hidden: yes
       label: "1 - Support Cases Email Total"
       group_label: "2 -  Support"
       type: number
       sql: ${TABLE}.email_support_cases ;;
-      description: "Number of support cases started in email, solved by this department"
+      description: "Number of support cases started in email, solved by this department and role_type. This is the total number of support cases in the month, spread evenly across the roles."
     }
 
     dimension: native_messaging_support_cases {
+      hidden: yes
       label: "1 -Support Cases Chat Total"
       group_label: "2 -  Support"
       type: number
       sql: ${TABLE}.native_messaging_support_cases ;;
-      description: "Number of support cases started in native messaging, solved by this department"
+      description: "Number of support cases started in native messaging, solved by this department and role type. This is the total number of support cases in the month, spread evenly across the roles."
     }
 
     dimension: voice_support_cases {
+      hidden: yes
       label: "1 -Support Cases Voice Total"
       group_label: "2 -  Support"
       type: number
       sql: ${TABLE}.voice_support_cases ;;
-      description: "Number of support cases started in voice, solved by this department"
+      description: "Number of support cases started in voice, solved by this department and role type. This is the total number of support cases in the month, spread evenly across the roles."
     }
 
     dimension: slack_support_cases {
+      hidden: yes
       label: "1 -Support Cases Slack Total"
       group_label: "2 -  Support"
       type: number
@@ -125,7 +162,7 @@ view: fact_ops_headcount_support_rate {
       group_label: "2 -  Support"
       type: number
       sql: ${TABLE}.social_media_support_cases ;;
-      description: "Number of support cases started in social media, solved by this department"
+      description: "Number of support cases started in social media, solved by this department and role type. This is the total number of support cases in the month, spread evenly across the roles."
     }
 
     dimension: mobile_support_cases {
@@ -134,7 +171,7 @@ view: fact_ops_headcount_support_rate {
       group_label: "2 -  Support"
       type: number
       sql: ${TABLE}.mobile_support_cases ;;
-      description: "Number of support cases started in mobile, solved by this department"
+      description: "Number of support cases started in mobile, solved by this department and role type. This is the total number of support cases in the month, spread evenly across the roles."
     }
 
     dimension: wechat_support_cases {
@@ -143,7 +180,7 @@ view: fact_ops_headcount_support_rate {
       group_label: "2 -  Support"
       type: number
       sql: ${TABLE}.wechat_support_cases ;;
-      description: "Number of support cases started in wechat, solved by this department"
+      description: "Number of support cases started in wechat, solved by this department and role type. This is the total number of support cases in the month, spread evenly across the roles."
     }
 
     dimension: google_rcs_support_cases {
@@ -152,7 +189,7 @@ view: fact_ops_headcount_support_rate {
       group_label: "2 -  Support"
       type: number
       sql: ${TABLE}.google_rcs_support_cases ;;
-      description: "Number of support cases started in Google RCS, solved by this department"
+      description: "Number of support cases started in Google RCS, solved by this department and role type. This is the total number of support cases in the month, spread evenly across the roles."
     }
 
     dimension_group: month {
