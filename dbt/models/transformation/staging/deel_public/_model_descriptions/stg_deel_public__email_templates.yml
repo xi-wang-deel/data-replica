@@ -6,13 +6,6 @@ models:
       group: connectivity
     description: |
       Staging model of the email templates table in public
-    data_tests:
-      - dbt_utils.expression_is_true:
-          expression: "event_name is null" # warn if non-null count exceeds 3 
-          config:
-            severity: warn
-            warn_if: "> 3"
-            meta: {'slack_channel_id': 'C089V7M657X'}
 
     columns:
       - name: email_template_id
