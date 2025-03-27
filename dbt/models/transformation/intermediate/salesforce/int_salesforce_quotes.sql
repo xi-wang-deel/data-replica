@@ -58,6 +58,7 @@ quotes_approvals as (
 
         -- Timestamps
         quotes.quote_created_at,
+        quotes.quote_approval_started_at,
         quotes.quote_last_modified_at,
         approval_workflows.dealhub_workflow_created_at,
         approval_workflows.dealhub_workflow_status_changed_at,

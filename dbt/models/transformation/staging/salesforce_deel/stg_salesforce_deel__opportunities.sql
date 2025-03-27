@@ -1,4 +1,5 @@
 -- stg_salesforce_deel__opportunities.sql
+-- stg_salesforce_deel__opportunitites
 
 {{ config(
     materialized = 'view',
@@ -136,19 +137,22 @@ with final as (
         eligible_ee_for_benefits_number_c as benefit_referrals_eligible_ee_for_benefits_number,
         eligible_employees_c as benefit_referrals_eligible_employees,
 
-        -- Timestamps
-        created_date as opportunity_created_at,
+        -- Dates
         first_demo_date_c as first_demo_date,
         sales_qualified_date_c as sales_qualified_date,
         close_date as opportunity_close_date,
         signed_contract_date_c as order_form_signed_date,
-        medicc_last_updated_c as medicc_last_updated,
         next_step_date_c as next_step_date,
         pre_qualification_date_c as pre_qualification_date,
         evaluation_date_c as evaluation_date,
         proposal_negotiation_date_c as proposal_negotiation_date,
         mutual_agreement_date_c as mutual_agreement_date,
-        onboarding_date_c as onboarding_date
+        onboarding_date_c as onboarding_date,
+        go_live_date_c as opportunity_go_live_date,
+
+        -- Timestamps
+        created_date as opportunity_created_at,
+        medicc_last_updated_c as medicc_last_updated
 
     from {{ source('salesforce', 'opportunity') }}
 

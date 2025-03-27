@@ -87,7 +87,11 @@ Total Contract Value for the quote - grand_total on the Quote object in Salesfor
 The quote agreement's start date. In case of a committed deal, it defines the start of the Order Form commitment.
 {% enddocs %}
 
-
 {% docs stg_salesforce_deel_quotes__quote_end_date %}
 The quote agreement's end date. In case of a committed deal, it defines the end of the Order Form commitment.
 {% enddocs %}
+
+{% docs stg_salesforce_deel_quotes__quote_approval_started_at %}
+The time when the approval process for a quote started
+{% enddocs %}
+

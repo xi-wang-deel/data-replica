@@ -210,7 +210,8 @@ final as (
         opportunities.main_challenge,
         opportunities.qualifying_source_type,
         opportunities.qualifying_source_category,
-        coalesce(opportunity_qualifying_source_category.qualifying_source_category_gtm, 'no_qualifying_source_category_attributed') as qualifying_source_category_gtm,
+        coalesce(opportunity_qualifying_source_category.qualifying_source_category_gtm, 'no_qualifying_source_category_attributed')
+            as qualifying_source_category_gtm,
         opportunities.qualifying_horseman,
         opportunities.deal_room_status,
         opportunities.loss_stage,
@@ -326,6 +327,7 @@ final as (
         opportunities.proposal_negotiation_date,
         opportunities.mutual_agreement_date,
         opportunities.onboarding_date,
+        opportunities.opportunity_go_live_date,
         quotes.quote_start_date,
         quotes.quote_end_date,
 

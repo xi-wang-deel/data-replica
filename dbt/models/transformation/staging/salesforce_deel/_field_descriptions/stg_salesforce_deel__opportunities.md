@@ -386,3 +386,7 @@ User ID of the opportunity's Mobility Solutions Consultant on Salesforce (might 
 {% docs stg_salesforce_deel_opportunities__opportunity_created_by_id %}
 The creator of the opportunity.
 {% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_go_live_date %}
+Estimated time the client will go live with the opportunity's products
+{% enddocs %}

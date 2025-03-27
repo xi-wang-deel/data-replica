@@ -362,3 +362,7 @@ models:
       - name: opportunity_created_by_id
         description: |
           {{ doc("stg_salesforce_deel_opportunities__opportunity_created_by_id") }}
+
+      - name: opportunity_go_live_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_go_live_date") }}

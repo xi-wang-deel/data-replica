@@ -39,6 +39,7 @@ with final as (
 
         -- Timestamps
         created_date as quote_created_at,
+        approval_start_date_c as quote_approval_started_at,
         last_modified_date as quote_last_modified_at
 
     from {{ source('salesforce', 'quote') }}

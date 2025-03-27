@@ -88,3 +88,7 @@ models:
       - name: quote_end_date
         description: |
           {{ doc("stg_salesforce_deel_quotes__quote_end_date") }}    
+
+      - name: quote_approval_started_at
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_approval_started_at") }}

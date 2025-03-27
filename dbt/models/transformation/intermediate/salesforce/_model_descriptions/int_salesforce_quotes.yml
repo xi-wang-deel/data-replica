@@ -78,6 +78,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_quotes__quote_created_at") }} 
 
+      - name: quote_approval_started_at
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_approval_started_at") }} 
+
       - name: quote_last_modified_at
         description: |
           {{ doc("stg_salesforce_deel_quotes__quote_last_modified_at") }}
