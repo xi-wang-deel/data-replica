@@ -5,7 +5,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'customer_success',
-    tags = ['daily']
+    tags = ['bi_daily']
   )
 }}
 
@@ -98,8 +98,7 @@ with organization_enriched as (
 ),
 
 aux as (
-    select
-        max(reporting_date) as max_reporting_date
+    select max(reporting_date) as max_reporting_date
     from organization_enriched
 ),
 
@@ -174,7 +173,7 @@ tech_stack_base as (
                     iff(ch.{{ column }} = 'other', '(other)', ch.{{ column }}) -- Convert 'other' to '(other)'
                 ) as {{ column }}_final
             {% endif %}
-            {% if not loop.last %},{% endif %}
+        {% if not loop.last %},{% endif %}
         {% endfor %}
     from organization_enriched as oe
         left join company_history as ch
@@ -195,20 +194,21 @@ tech_stack_base_with_key as (
 ),
 
 tech_stack_lagged as (
-    select 
+    select
         current_day.*,
         -- Retrieve the surrogate key from the previous day's record
         prev_day.provider_surrogate_key as provider_surrogate_key_day_before,
         {% for column in provider_columns %}
             -- Fetch the previous day's value for each provider column
             prev_day.{{ column }}_final as {{ column }}_final_day_before
-        {% if not loop.last %},{% endif %}
+            {% if not loop.last %},{% endif %}
         {% endfor %}
-    from tech_stack_base_with_key current_day
+    from tech_stack_base_with_key as current_day
     -- Perform a left join to get the previous day's data for comparison
-    left join tech_stack_base_with_key prev_day
-        on current_day.organization_id = prev_day.organization_id
-        and current_day.reporting_date = prev_day.reporting_date + interval '1 day'
+        left join tech_stack_base_with_key as prev_day
+            on
+                current_day.organization_id = prev_day.organization_id
+                and current_day.reporting_date = prev_day.reporting_date + interval '1 day'
 ),
 
 filtered_tech_stack as (
@@ -218,7 +218,7 @@ filtered_tech_stack as (
         -- Keep only rows where at least one provider column has changed compared to the previous day
         {% for column in provider_columns %}
             {{ column }}_final is distinct from {{ column }}_final_day_before
-        {% if not loop.last %}or{% endif %}
+            {% if not loop.last %}or{% endif %}
         {% endfor %}
 ),
 
@@ -227,10 +227,11 @@ tech_stack_updates as (
         organization_id,
         {% for column in provider_columns %}
         -- Determine the most recent reporting_date when a provider column changed
-        max(case when {{ column }}_final is distinct from {{ column }}_final_day_before 
-            then reporting_date 
-        end) as last_{{ column }}_update
-        {% if not loop.last %},{% endif %}
+            max(case
+                when {{ column }}_final is distinct from {{ column }}_final_day_before
+                    then reporting_date
+            end) as last_{{ column }}_update
+            {% if not loop.last %},{% endif %}
         {% endfor %}
     from filtered_tech_stack -- Use filtered dataset to track actual changes
     group by 1
@@ -260,7 +261,7 @@ tech_stack_enriched as (
             iff(
                 tsb.{{ column }}_final is null  -- If provider data is missing
                 or tsb.{{ column }}_final in ('other'),  -- If explicitly marked as 'other'
-                
+
                 {% if column == 'hris' %}
                     -- Special handling for HRIS providers when segment is 'ent' or 'mm'
                     iff(
@@ -285,8 +286,10 @@ tech_stack_enriched as (
             iff(
                 {{ column }}_final_clean in ('(missing)'),
                 '(missing)', -- If provider data is missing, label it explicitly
-                iff({{ column }}_final_clean = '(other)', '(other)', -- If provider is unknown, categorize as "(other)"
-                coalesce(im{{ loop.index }}.mapping_simplified, '(unassigned)')) -- Map provider name, default to "(unassigned)"
+                iff(
+                    {{ column }}_final_clean = '(other)', '(other)', -- If provider is unknown, categorize as "(other)"
+                    coalesce(im{{ loop.index }}.mapping_simplified, '(unassigned)')
+                ) -- Map provider name, default to "(unassigned)"
             ) as {{ column }}_final_clean_simplified,
 
             -- Categorized provider type with a ranking-based label
@@ -296,14 +299,15 @@ tech_stack_enriched as (
                 iff({{ column }}_final_clean = '(other)', '3. competitor', coalesce(im{{ loop.index }}.mapping_aggregated, '5. (unassigned)'))
             ) as {{ column }}_final_clean_aggregated, -- Use mapping, default to lowest priority "(unassigned)"
 
-             -- Provider risk level (default to 'low risk' if no mapping is found)
+            -- Provider risk level (default to 'low risk' if no mapping is found)
             coalesce(cm{{ loop.index }}.mapping, 'low risk') as {{ column }}_risk_level,
 
             -- Assigned risk points for provider (default to 1 if not mapped)
             coalesce(cm{{ loop.index }}.risk_points, 1) as {{ column }}_risk_points,
 
             -- Flag: Is the provider known?
-            iff({{ column }}_final_clean_aggregated in ('0. (missing)', '1. (missing - client won''t disclose)'), false, true) as is_{{ column }}_known,
+            iff({{ column }}_final_clean_aggregated in ('0. (missing)', '1. (missing - client won''t disclose)'), false, true)
+                as is_{{ column }}_known,
 
             -- Flag: Is the provider a high-risk competitor?
             iff({{ column }}_risk_level = 'high risk', true, false) as is_{{ column }}_high_risk_competitor,
@@ -353,12 +357,13 @@ tech_stack_enriched as (
             on
                 tsb.applicant_tracking_provider_final = im5.input
                 and im5.field in ('ats')
-        {% for column in provider_columns %}
+                {% for column in provider_columns %}
             -- Left join competitor_mapping to get risk level and risk points for each provider
-            left join competitor_mapping cm{{ loop.index }} 
-                on tsb.organization_region = cm{{ loop.index }}.region
-                and {{ column }}_final_clean = cm{{ loop.index }}.competitor
-        {% endfor %}
+            left join competitor_mapping as cm{{ loop.index }}
+                on
+                    tsb.organization_region = cm{{ loop.index }}.region
+                    and {{ column }}_final_clean = cm{{ loop.index }}.competitor
+                {% endfor %}
 ),
 
 calculation as (
@@ -585,8 +590,8 @@ final as (
         c.risk_score,
         c.tech_stack_score
     from calculation as c
-      left join aux
-         on c.reporting_date = aux.max_reporting_date
+        left join aux
+            on c.reporting_date = aux.max_reporting_date
 )
 
 select *

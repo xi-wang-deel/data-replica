@@ -5,7 +5,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'customer_success',
-    tags = ['daily']
+    tags = ['bi_daily']
   )
 }}
 
@@ -17,11 +17,8 @@ daily_engagement as (
 ),
 
 aux as (
-    select
-        max(reporting_date) as max_reporting_date
-
-    from
-        daily_engagement
+    select max(reporting_date) as max_reporting_date
+    from daily_engagement
 ),
 
 cs_onboarding as (
