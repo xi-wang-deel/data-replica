@@ -60,7 +60,7 @@ email_templates as (
     from {{ ref('int_email_templates') }}
 ),
 
-profiles as ( -- latest profile per email with combined profile types (e.g. client&contractor)
+profiles as ( -- latest profile per email with combined profile types (e.g. client, contractor)
     select *
     from (
         select
@@ -69,9 +69,9 @@ profiles as ( -- latest profile per email with combined profile types (e.g. clie
             profile_id as last_profile_id,
             last_organization_id,
             is_employee,
-            listagg(distinct profile_type, '&') within group (order by profile_type)
+            listagg(distinct profile_type, ', ') within group (order by profile_type)
                 over (partition by email) as profile_type,
-            listagg(distinct profile_category, '&') within group (order by profile_category)
+            listagg(distinct profile_category, ', ') within group (order by profile_category)
                 over (partition by email) as profile_category,
             row_number() over (partition by email order by created_at desc) as rn
         from {{ ref('int_profile') }}

@@ -3,7 +3,7 @@ version: 2
 models:
   - name: int_emails
     config:
-      group: data_platform
+      group: connectivity
     description: |
       This model unifies emails from AWS, HubSpot, and Outreach with related profile, template, and event data.
     columns:
@@ -13,10 +13,58 @@ models:
         data_tests:
           - not_null
           - unique
+
+      - name: user_id
+        description: |
+          {{ doc("int_emails__user_id") }}
+
+      - name: last_profile_id
+        description: |
+          {{ doc("int_emails__last_profile_id") }}
+
+      - name: last_organization_id
+        description: |
+          {{ doc("int_emails__last_organization_id") }}
+
+      - name: email_contract_oid
+        description: |
+          {{ doc("int_emails__email_contract_oid") }}
+
+      - name: email_source
+        description: |
+          {{ doc("int_emails__email_source") }}
+
+      - name: email_address
+        description: |
+          {{ doc("int_emails__email_address") }}
+
+      - name: email_domain
+        description: |
+          {{ doc("int_emails__email_domain") }}
       
       - name: is_test_email
         description: |
           {{ doc("fact_emails__is_test_email") }}
+      
+      - name: email_subject
+        description: |
+          {{ doc("int_emails__email_subject") }}
+
+      - name: profile_category
+        description: |
+          {{ doc("int_emails__profile_category") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("int_emails__profile_type") }}
+
+      - name: email_organization_name
+        description: |
+          {{ doc("int_emails__email_organization_name") }}
+      
+      - name: email_template_subject
+        description: |
+          {{ doc("int_emails__email_template_subject") }}
 
       - name: email_template_name
         description: |
@@ -61,3 +109,67 @@ models:
       - name: has_sensitive_information
         description: |
           {{ doc("stg_deel_public__email_templates__has_sensitive_information") }}
+
+      - name: is_transactional
+        description: |
+          {{ doc("int_emails__is_transactional") }}
+
+      - name: is_employee
+        description: |
+          {{ doc("int_emails__is_employee") }}
+
+      - name: has_sent
+        description: |
+          {{ doc("int_emails__has_sent") }}
+
+      - name: has_delivered
+        description: |
+          {{ doc("int_emails__has_delivered") }}
+
+      - name: has_opened
+        description: |
+          {{ doc("int_emails__has_opened") }}
+
+      - name: has_clicked
+        description: |
+          {{ doc("int_emails__has_clicked") }}
+
+      - name: has_bounced
+        description: |
+          {{ doc("int_emails__has_bounced") }}
+
+      - name: has_rendered_failure
+        description: |
+          {{ doc("int_emails__has_rendered_failure") }}
+
+      - name: has_complaint
+        description: |
+          {{ doc("int_emails__has_complaint") }}
+
+      - name: email_sent_at
+        description: |
+          {{ doc("int_emails__email_sent_at") }}
+
+      - name: email_delivered_at
+        description: |
+          {{ doc("int_emails__email_delivered_at") }}
+
+      - name: email_opened_at
+        description: |
+          {{ doc("int_emails__email_opened_at") }}
+
+      - name: email_clicked_at
+        description: |
+          {{ doc("int_emails__email_clicked_at") }}
+
+      - name: email_bounced_at
+        description: |
+          {{ doc("int_emails__email_bounced_at") }}
+
+      - name: email_rendering_failure_at
+        description: |
+          {{ doc("int_emails__email_rendering_failure_at") }}
+
+      - name: email_complaint_at
+        description: |
+          {{ doc("int_emails__email_complaint_at") }}

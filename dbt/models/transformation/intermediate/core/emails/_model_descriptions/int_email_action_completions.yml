@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: int_email_action_completions
+    config:
+      group: connectivity
+    description: |
+      This model captures whether a user completed the expected action within 60 minutes of receiving an actionable email.
+    columns:
+      - name: email_id
+        description: |
+          {{ doc("int_emails__email_id") }}
+        data_tests:
+          - not_null
+          - unique
+    
+      - name: event_name
+        description: |
+          {{ doc("stg_deel_public__email_templates__event_action") }}
+
+      - name: has_action_completed
+        description: |
+          {{ doc("int_email_action_completions__has_action_completed") }}
+    
+      - name: action_completed_at
+        description: |
+          {{ doc("int_email_action_completions__action_completed_at") }}
