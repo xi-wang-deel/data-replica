@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: int_salesforce_opportunities_daily
+    config:
+      group: marketing
+    description:  |
+      Data Owner: Petter Premberg
+
+    columns:
+      - name: opportunity_date_id
+        description: |
+          {{ doc("int_salesforce_opportunities_daily__opportunity_date_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: opportunity_id
+        description: |
+          {{ doc("int_salesforce_opportunities_daily__opportunity_id") }}
+
+      - name: opportunity_main_contact_id
+        description: |
+          {{ doc("int_salesforce_opportunities_daily__opportunity_main_contact_id") }}
+
+      - name: opportunity_owner_id
+        description: |
+          {{ doc("int_salesforce_opportunities_daily__opportunity_owner_id") }}
+
+      - name: opportunity_sdr_owner_id
+        description: |
+          {{ doc("int_salesforce_opportunities_daily__opportunity_sdr_owner_id") }}
+
+      - name: deal_room_status
+        description: |
+          {{ doc("int_salesforce_opportunities_daily__deal_room_status") }}
+
+      - name: stage_name
+        description: |
+          {{ doc("int_salesforce_opportunities_daily__stage_name") }}
+
+      - name: partition_date
+        description: |
+          {{ doc("int_salesforce_opportunities_daily__partition_date") }}

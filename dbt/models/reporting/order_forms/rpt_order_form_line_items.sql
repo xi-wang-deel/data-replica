@@ -59,22 +59,6 @@ admin_order_form_mapping as (
     select * from {{ ref('admin_order_form_mapping') }}
 ),
 
-stg_salesforce_deel__opportunities_daily as (
-    select *
-    from {{ ref('stg_salesforce_deel__opportunities_daily') }}
-),
-
-sfdc_sign_date as ( -- Gets the signature date - Uses daily snapshots for fallback
-    select
-        od.id as opportunity_id,
-        coalesce(min(so.order_form_signed_date), min(od.partition_date)) as signed_at
-    from stg_salesforce_deel__opportunities_daily as od
-        left join salesforce_opportunity as so
-            on od.id = so.opportunity_id
-    where od.deal_room_status_c = 'WON'
-    group by 1
-),
-
 superseded_opp_ids as (
     select distinct
         trim(s.value) as superseded_opportunity_id,
@@ -288,8 +272,7 @@ sfdc_recurring_products as (
         left join salesforce_opportunity as o
             on oli.opportunity_id = o.opportunity_id
     where
-        -- o.deal_type = 'Committed' -- excluded due to synced OFs to non-Committed deal_type
-        o.deal_room_status = 'WON'
+        (o.deal_type = 'Committed' or o.deal_room_status = 'WON')
         and oli.order_form_year rlike 'Year \\d'
 ),
 
@@ -321,7 +304,7 @@ sfdc_of_line_items as (
         oli.product_code,
         p2.product_name,
         oli.line_item_country_name as country_name,
-        coalesce(sd.signed_at, ccg.first_signed_at) as signed_at,
+        coalesce(o.order_form_signed_date, ccg.first_signed_at) as signed_at,
         oli.order_form_start_date as product_start_date,
         oli.order_form_end_date as product_end_date,
         coalesce(regexp_replace(oli.order_form_year, '[^0-9]'), 1)::int as product_year, -- Assumes year 1 when year not assigned as product_year,
@@ -410,8 +393,6 @@ sfdc_of_line_items as (
             on cc.organization_id = do.organization_id
         left join salesforce_user as account_owner
             on a.account_owner_id = account_owner.user_id
-        left join sfdc_sign_date as sd
-            on oli.opportunity_id = sd.opportunity_id
 
     where
         -- either the opp is already getting synced,

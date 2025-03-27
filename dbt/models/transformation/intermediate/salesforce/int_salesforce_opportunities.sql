@@ -17,6 +17,15 @@ with opportunities as (
     from {{ ref('stg_salesforce_deel__opportunities') }}
 ),
 
+signed_date_fallback as ( -- Gets the signature date - uses daily snapshots for fallback
+    select
+        opportunity_id,
+        min(partition_date) as signed_date
+    from {{ ref('int_salesforce_opportunities_daily') }}
+    where deal_room_status = 'WON'
+    group by 1
+),
+
 dim_date as (
     select * from {{ ref('int_date') }}
 ),
@@ -319,7 +328,7 @@ final as (
         end as closed_won_date,
 
         opportunity_line_items.first_invoice_date,
-        opportunities.order_form_signed_date,
+        coalesce(opportunities.order_form_signed_date, signed_date_fallback.signed_date) as order_form_signed_date,
         opportunities.medicc_last_updated,
         opportunities.next_step_date,
         opportunities.pre_qualification_date,
@@ -328,6 +337,8 @@ final as (
         opportunities.mutual_agreement_date,
         opportunities.onboarding_date,
         opportunities.opportunity_go_live_date,
+        opportunities.order_form_start_date,
+        opportunities.order_form_end_date,
         quotes.quote_start_date,
         quotes.quote_end_date,
 
@@ -414,6 +425,8 @@ final as (
                 and quotes.is_syncing
         left join quote_approvals
             on quotes.quote_id = quote_approvals.quote_id
+        left join signed_date_fallback
+            on opportunities.opportunity_id = signed_date_fallback.opportunity_id
 )
 
 select * from final

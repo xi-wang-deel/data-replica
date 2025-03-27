@@ -25,7 +25,8 @@ final as (
         owner_id as opportunity_owner_id,
         contact_id as opportunity_main_contact_id,
         sdr_owner_user_c as opportunity_sdr_owner_id,
-        stage_name
+        stage_name,
+        upper(deal_room_status_c) as deal_room_status
     from opportunities
 )
 

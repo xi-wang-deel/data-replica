@@ -89,7 +89,7 @@ with final as (
         stage_of_opportunity_loss_c as loss_stage,
         missing_product_features_c as missing_product_features,
         missing_product_features_detail_c as missing_product_features_detail,
-        deal_room_status_c as deal_room_status,
+        upper(deal_room_status_c) as deal_room_status,
         sale_type_c as payspace_sale_type,
         superseding_quote_c as superseding_quote,
         discovery_sheet_c as discovery_sheet,
@@ -149,6 +149,8 @@ with final as (
         mutual_agreement_date_c as mutual_agreement_date,
         onboarding_date_c as onboarding_date,
         go_live_date_c as opportunity_go_live_date,
+        start_date_c as order_form_start_date,
+        end_date_c as order_form_end_date,        
 
         -- Timestamps
         created_date as opportunity_created_at,

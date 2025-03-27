@@ -19,8 +19,8 @@ line_items as (
         a.account_owner_id,
         bo.organization_id,
         coalesce(bo.account_name, a.account_name, bo.name) as company_name,
-        coalesce(li.order_form_start_date, b.quote_start_date) as product_start_date,
-        coalesce(li.order_form_end_date, b.quote_end_date) as product_end_date,
+        coalesce(li.order_form_start_date, b.order_form_start_date) as product_start_date,
+        coalesce(li.order_form_end_date, b.order_form_start_date) as product_end_date,
         li.cross_sell_eligibility as product_cross_sell_eligibility,
         case
             when lower(li.cross_sell_eligibility) = 'existing'
@@ -62,7 +62,7 @@ line_items as (
         left join {{ ref('base_organization') }} as bo
             on b.account_id = bo.account_id
 
-    where b.quote_status = 'Won'
+    where b.deal_room_status = 'WON'
 ),
 
 credits as (
@@ -87,6 +87,7 @@ credits as (
         quote_id,
         quote_number,
         quote_status,
+        deal_room_status,
         quote_payment_frequency,
         quote_agreement_term,
         closed_won_date,
@@ -121,6 +122,7 @@ final as (
         company_name,
         opportunity_stage,
         quote_status,
+        deal_room_status,
         product_name_sfdc,
         product_category_comp,
         product_credit_type,

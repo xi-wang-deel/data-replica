@@ -5,16 +5,7 @@
     tags = 'salesforce'
 ) }}
 
-with sign_fall_back as ( -- Gets the signature date - Uses daily snapshots for fallback -- could we add this to the upstream SF table? 
-    select
-        id as opportunity_id,
-        min(partition_date) as fallback_signed_date
-    from {{ ref('stg_salesforce_deel__opportunities_daily') }}
-    where deal_room_status_c = 'WON'
-    group by 1
-),
-
-salesforce_opps as (
+with salesforce_opps as (
     select * from {{ ref('int_salesforce_opportunities') }}
 ),
 
@@ -76,6 +67,7 @@ salesforce_order_forms as (
         q.quote_id,
         q.quote_name,
         q.quote_status,
+        o.deal_room_status,
         o.quote_agreement_term,
         coalesce(o.is_sales_led_renewal_quote, false) as is_renewal,
         ro_.renewed_opportunity_id,
@@ -83,18 +75,17 @@ salesforce_order_forms as (
         ss.is_superseded,
         regexp_replace(o.quote_agreement_term, '[^0-9]') as quote_agreement_term_years,
         o.quote_payment_frequency,
+        o.order_form_start_date,
+        o.order_form_end_date,
         q.quote_start_date,
         q.quote_end_date,
         o.closed_won_date,
-        coalesce(o.order_form_signed_date, sfb.fallback_signed_date) as signed_date
+        o.order_form_signed_date as signed_date
 
     from salesforce_opps as o
 
         left join {{ ref('stg_salesforce_deel__quotes') }} as q
             on o.quote_number = q.quote_number
-
-        left join sign_fall_back as sfb
-            on o.opportunity_id = sfb.opportunity_id
 
         left join superseded_order_forms as ss
             on o.opportunity_id = ss.superseded_opportunity_id
@@ -134,7 +125,7 @@ final as (
         left join aggregated_admin_inv as a
             on s.opportunity_id = a.opportunity_id
 
-    where (s.quote_status = 'Won' or a.first_contract_created_date_local is not null or s.is_renewed)
+    where (s.deal_room_status = 'WON' or a.first_contract_created_date_local is not null or s.is_renewed)
 
 )
 
