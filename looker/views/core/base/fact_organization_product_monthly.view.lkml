@@ -1264,7 +1264,6 @@ view: fact_organization_product_monthly {
   measure: existing_business_saas_revenue_usd {
     group_label: "Revenue"
     label: "$ Existing Business SaaS Revenue"
-    hidden: yes
     type: sum
     sql: ${TABLE}.existing_business_saas_revenue_usd ;;
     description: "SaaS Revenue when Organization Lifecycle Status is Existing Business. Existing Business is all revenue not considered New Logo or Cross-Sell, meaning the primary product had SaaS Revenue within the last 6 months."
