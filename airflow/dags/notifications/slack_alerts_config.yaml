@@ -800,3 +800,18 @@
 
     Hey @data-platform-oncall-engineers, We've identified outdated datasets in the `raw.ddd_l2` schema, please check the list below:
   model: alert_ddd_raw_freshness
+
+- name: mercury_account_migration
+  owner: payments
+  type: send_query_results_loop
+  schedule_interval: '0 * * * *'
+  channel: C08J9ED2T4K
+  message: |
+    Here’s a list of transactions from your client that went to the old Mercury account. Please check with the client to make sure they use the correct bank details for their next payment. 
+
+    Our old Mercury account will be deprecated on April 1, so it's important they update their records. Once confirmed, just mark this message with :white_check_mark:.
+
+    Thanks for handling this quickly!
+
+  model: alert_treasury_mercury_account_migration
+  slack_users_column: csm_slack_id
