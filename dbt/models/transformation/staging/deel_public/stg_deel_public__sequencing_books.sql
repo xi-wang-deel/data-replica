@@ -34,7 +34,8 @@ with final as (
 
     from {{ source('deel_public', 'sequencingbooks') }}
     where
-        deletedat is null
+        prefix != 'PINV' -- excluding pro formas
+        and deletedat is null
         and _fivetran_deleted = false
 )
 

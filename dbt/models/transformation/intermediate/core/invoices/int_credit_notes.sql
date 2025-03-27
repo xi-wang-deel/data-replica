@@ -52,7 +52,7 @@ most_recent_sequencing_books as (
         max_by(output_prefix, sequencing_book_index) as max_output_prefix,
         max_output_prefix || '-' || max_year || '-' || max_sequencing_book_index as invoice_pdf_document_label
     from {{ ref('stg_deel_public__sequencing_books') }}
-    where prefix in ('INV', 'CN')
+    where output_prefix = 'CN'
     group by 1
 ),
 

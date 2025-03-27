@@ -127,13 +127,15 @@ child_netx as (
 most_recent_sequencing_books as (
     select
         invoice_id,
-        max(sequencing_book_index) as max_sequencing_book_index,
-        max_by(year, sequencing_book_index) as max_year,
-        max_by(output_prefix, sequencing_book_index) as max_output_prefix,
-        max_output_prefix || '-' || max_year || '-' || max_sequencing_book_index as invoice_pdf_document_label
+        sequencing_book_index as max_sequencing_book_index,
+        year as max_year,
+        output_prefix as max_output_prefix,
+        output_prefix || '-' || max_year || '-' || max_sequencing_book_index as invoice_pdf_document_label
     from {{ ref('stg_deel_public__sequencing_books') }}
-    where prefix in ('INV', 'CN')
-    group by 1
+    where output_prefix in ('REC', 'PQ')
+    -- payment statements have prefix REC or PQ (output REC or S), if REC exists we display that one, if not if falls back to S
+    -- as explained here https://letsdeel.slack.com/archives/C06MC3R17MW/p1741105184847119?thread_ts=1739966513.653979&cid=C06MC3R17MW
+    qualify row_number() over (partition by invoice_id order by output_prefix) = 1
 ),
 
 auto_billing_payment_attempts as (
