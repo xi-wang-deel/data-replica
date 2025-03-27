@@ -1,7 +1,7 @@
 view: dim_deel_engage_form_submissions {
   sql_table_name:
-   -- if dev -- dev_analytics.engage.dim_deel_engage_form_submissions
-   -- if prod -- analytics.engage.dim_deel_engage_form_submissions
+     -- if dev -- dev_analytics.engage.dim_deel_engage_form_submissions
+     -- if prod -- analytics.engage.dim_deel_engage_form_submissions
    ;;
 
 ##################
@@ -11,8 +11,8 @@ view: dim_deel_engage_form_submissions {
 #{
 
 ## Owner:'NANA_ABRAMPAH' ;;
-## Created date:12/13/24;;
-## Updated date:12/13/24;;
+## Created date:03/24/25;;
+## Updated date:03/24/25;;
 ## Description:'';;
 
 #}
@@ -23,22 +23,23 @@ view: dim_deel_engage_form_submissions {
 
 #{
 
-  dimension: form_submissions_id {
-    type: number
-    sql: ${TABLE}.form_submissions_id ;;
-    description: "The unique indentifier for form submissions, primary key"
+  dimension: form_submission_id {
+    primary_key: yes
+    type: string
+    sql: ${TABLE}.form_submission_id ;;
+    description: "Primary Key"
   }
 
-  dimension: company_user_id {
-    type: number
-    sql: ${TABLE}.company_user_id ;;
-    description: "The ID of the company user"
+  dimension: hris_organization_user_id {
+    type: string
+    sql: ${TABLE}.hris_organization_user_id ;;
+    description: "ID of Hris Organization User who submitted the form"
   }
 
   dimension: form_id {
-    type: number
+    type: string
     sql: ${TABLE}.form_id ;;
-    description: "The ID of the form"
+    description: "ID of the Form this submission belongs to"
   }
 
   dimension_group: created_at {
@@ -53,7 +54,7 @@ view: dim_deel_engage_form_submissions {
       year
     ]
     sql: ${TABLE}.created_at ;;
-    description: "The timestamp when the form was created"
+    description: "Record creation timestamp"
   }
 
   dimension_group: updated_at {
@@ -68,7 +69,7 @@ view: dim_deel_engage_form_submissions {
       year
     ]
     sql: ${TABLE}.updated_at ;;
-    description: "The timestamp when the form was updated"
+    description: "Record updated timestamp"
   }
 
   dimension_group: submitted_at {
@@ -83,7 +84,24 @@ view: dim_deel_engage_form_submissions {
       year
     ]
     sql: ${TABLE}.submitted_at ;;
-    description: "The timestamp when the form was submitted"
+    description: "Timestamp when the form was submitted by the Hris Organization User"
+  }
+
+##################
+#---MEASURES---#
+##################
+
+  measure: count_form_submission_id {
+    type: count_distinct
+    sql: ${TABLE}.form_submission_id ;;
+    description: "Count of form submissions"
+  }
+
+
+  measure: count_form_id {
+    type: count_distinct
+    sql: ${TABLE}.form_id ;;
+    description: "Count of the Form this submission belongs to"
   }
 
 #}

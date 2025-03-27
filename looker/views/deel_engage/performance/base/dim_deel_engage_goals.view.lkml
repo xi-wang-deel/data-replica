@@ -11,8 +11,8 @@ view: dim_deel_engage_goals {
 #{
 
 ## Owner:'NANA_ABRAMPAH' ;;
-## Created date:12/22/24;;
-## Updated date:12/22/24;;
+## Created date:03/24/25;;
+## Updated date:03/24/25;;
 ## Description:'';;
 
 #}
@@ -25,87 +25,69 @@ view: dim_deel_engage_goals {
 
   dimension: goal_id {
     primary_key: yes
-    type: number
+    type: string
     sql: ${TABLE}.goal_id ;;
-    description: "Unique identifier for the goal"
+    description: "The goal ID"
   }
 
-  dimension: legacy_parent_goal_id {
+  dimension: organization_id {
     type: number
-    sql: ${TABLE}.legacy_parent_goal_id ;;
-    description: "Identifier for the legacy parent goal, if applicable"
+    sql: ${TABLE}.organization_id ;;
+    description: "ID of the Organization that created the goal"
   }
 
-  dimension: company_id {
-    type: number
-    sql: ${TABLE}.company_id ;;
-    description: "Identifier for the company associated with the goal"
+  dimension: created_by_hris_organization_user_id {
+    type: string
+    sql: ${TABLE}.created_by_hris_organization_user_id ;;
+    description: "hris user ID that created the goal"
   }
 
-  dimension: created_by_company_user_id {
-    type: number
-    sql: ${TABLE}.created_by_company_user_id ;;
-    description: "Identifier for the company user who created the goal"
+  dimension: visibility_slug {
+    type: string
+    sql: ${TABLE}.visibility_slug ;;
+    description: "TBD"
   }
 
-  dimension: visibility_id {
-    type: number
-    sql: ${TABLE}.visibility_id ;;
-    description: "Identifier representing the visibility settings for the goal"
+  dimension: goal_type {
+    type: string
+    sql: ${TABLE}.goal_type_slug ;;
+    description: "Type of goal"
   }
 
-  dimension: goal_type_id {
-    type: number
-    sql: ${TABLE}.goal_type_id ;;
-    description: "Identifier for the type of goal"
+  dimension: approved_by_hris_organization_user_id {
+    type: string
+    sql: ${TABLE}.approved_by_hris_organization_user_id ;;
+    description: "The user ID that approved the goal"
   }
 
-  dimension: approved_by_company_user_id {
-    type: number
-    sql: ${TABLE}.approved_by_company_user_id ;;
-    description: "Identifier for the company user who approved the goal"
+  dimension: rejected_by_hris_organization_user_id {
+    type: string
+    sql: ${TABLE}.rejected_by_hris_organization_user_id ;;
+    description: "The user ID that rejected the goal"
   }
 
-  dimension: rejected_by_company_user_id {
-    type: number
-    sql: ${TABLE}.rejected_by_company_user_id ;;
-    description: "Identifier for the company user who rejected the goal"
-  }
-
-  dimension: marked_as_pending_by_company_user_id {
-    type: number
-    sql: ${TABLE}.marked_as_pending_by_company_user_id ;;
-    description: "Identifier for the company user who marked the goal as pending"
+  dimension: marked_as_pending_by_hris_organization_user_id {
+    type: string
+    sql: ${TABLE}.marked_as_pending_by_hris_organization_user_id ;;
+    description: "The user ID that marked the goal as pending"
   }
 
   dimension: goal_title {
     type: string
     sql: ${TABLE}.goal_title ;;
-    description: "Title or name of the goal"
+    description: "Title of the goal"
   }
 
   dimension: goal_path {
     type: string
     sql: ${TABLE}.goal_path ;;
-    description: "Path representing the goal hierarchy"
+    description: "The goal path"
   }
 
   dimension: should_sub_goals_inherit_visibility {
     type: yesno
     sql: ${TABLE}.should_sub_goals_inherit_visibility ;;
-    description: "Indicates if sub-goals should inherit the parent goal's visibility"
-  }
-
-  dimension: linked_goals {
-    type: string
-    sql: ${TABLE}.linked_goals ;;
-    description: ""
-  }
-
-  dimension: count_linked_goals {
-    type: number
-    sql: ${TABLE}.count_linked_goals ;;
-    description: ""
+    description: "Boolean, if sub goals should inherit visibility flag"
   }
 
   dimension_group: starts_at {
@@ -120,7 +102,7 @@ view: dim_deel_engage_goals {
       year
     ]
     sql: ${TABLE}.starts_at ;;
-    description: "Timestamp when the goal starts"
+    description: "The timestamp when the goal started"
   }
 
   dimension_group: due_at {
@@ -135,7 +117,7 @@ view: dim_deel_engage_goals {
       year
     ]
     sql: ${TABLE}.due_at ;;
-    description: "Timestamp when the goal is due"
+    description: "Goals due at timestamp"
   }
 
   dimension_group: deleted_at {
@@ -150,7 +132,7 @@ view: dim_deel_engage_goals {
       year
     ]
     sql: ${TABLE}.deleted_at ;;
-    description: "Timestamp when the goal was deleted"
+    description: "The goal Deleted at timestamp"
   }
 
   dimension_group: created_at {
@@ -165,7 +147,7 @@ view: dim_deel_engage_goals {
       year
     ]
     sql: ${TABLE}.created_at ;;
-    description: "Timestamp when the goal was created"
+    description: "Goals created at timestamp"
   }
 
   dimension_group: updated_at {
@@ -180,7 +162,7 @@ view: dim_deel_engage_goals {
       year
     ]
     sql: ${TABLE}.updated_at ;;
-    description: "Timestamp when the goal was last updated"
+    description: "The goal updated at timestamp"
   }
 
   dimension_group: approved_at {
@@ -195,7 +177,7 @@ view: dim_deel_engage_goals {
       year
     ]
     sql: ${TABLE}.approved_at ;;
-    description: "Timestamp when the goal was approved"
+    description: "The timestamp when the goal was approved"
   }
 
   dimension_group: rejected_at {
@@ -210,7 +192,7 @@ view: dim_deel_engage_goals {
       year
     ]
     sql: ${TABLE}.rejected_at ;;
-    description: "Timestamp when the goal was rejected"
+    description: "Fivetran rejected at timestamp"
   }
 
   dimension_group: marked_as_pending_at {
@@ -225,10 +207,11 @@ view: dim_deel_engage_goals {
       year
     ]
     sql: ${TABLE}.marked_as_pending_at ;;
-    description: "Timestamp when the goal was marked as pending"
+    description: "Timestamp when goal was marked as pending"
   }
 
 #}
+
 
 ##################
 #---MEASURES---#

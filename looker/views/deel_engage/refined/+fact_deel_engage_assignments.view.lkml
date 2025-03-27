@@ -62,23 +62,15 @@ view: +fact_deel_engage_assignments {
   measure: count_distinct_organization_id {
     type: count_distinct
     label: "Count distinct - Organizations"
-    sql: ${company_id} ;;
+    sql: ${organization_id} ;;
     drill_fields: [detail*]
     description: "Count the unique Companies with users with assignments"
-  }
-
-  measure: count_distinct_company_user_id_with_assignment{
-    type: count_distinct
-    label: "Count distinct - Workers with Assignments"
-    sql: ${company_user_id} ;;
-    drill_fields: [detail*]
-    description: "Distinct count the company users with assignments"
   }
 
   measure: count_distinct_user_id_with_assignment {
     type: count_distinct
     label: "Count distinct - Users with Assignments"
-    sql: ${user_id} ;;
+    sql: ${hris_organization_user_id} ;;
     drill_fields: [detail*]
     description: "One user can have multiple worker ids attached to them. Every company id corresponds to a separate company the user might have an account to."
   }
@@ -87,7 +79,7 @@ view: +fact_deel_engage_assignments {
     type: number
     value_format: "0.0"
     label: "Ratio - Assignments per Worker"
-    sql: ${count_distinct_assignment_id} / ${count_distinct_company_user_id_with_assignment} ;;
+    sql: ${count_distinct_assignment_id} / ${count_distinct_user_id_with_assignment} ;;
     drill_fields: [detail*]
     description: "Average assignments per Worker"
   }

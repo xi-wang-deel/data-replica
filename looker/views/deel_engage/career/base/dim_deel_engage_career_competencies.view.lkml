@@ -11,8 +11,8 @@ view: dim_deel_engage_career_competencies {
 #{
 
 ## Owner:'NANA_ABRAMPAH' ;;
-## Created date:11/26/24;;
-## Updated date:11/26/24;;
+## Created date:03/24/25;;
+## Updated date:03/24/25;;
 ## Description:'';;
 
 #}
@@ -25,34 +25,34 @@ view: dim_deel_engage_career_competencies {
 
   dimension: unique_key {
     primary_key: yes
+    hidden: yes
     type: string
     sql: ${TABLE}.unique_key ;;
     description: "Unique key"
   }
 
   dimension: competency_id {
-    hidden: yes
-    type: number
+    type: string
     sql: ${TABLE}.competency_id ;;
-    description: "A unique identifier for the competency"
+    description: "Competency ID"
   }
 
   dimension: role_card_id {
-    type: number
+    type: string
     sql: ${TABLE}.role_card_id ;;
-    description: "Unique identifier for the associated role card"
+    description: "The Career path competency career path ID"
   }
 
-  dimension: company_id {
+  dimension: organization_id {
     type: number
-    sql: ${TABLE}.company_id ;;
-    description: "A unique identifier for the company associated with this competency"
+    sql: ${TABLE}.organization_id ;;
+    description: "Competency organization ID"
   }
 
   dimension: competency_title {
     type: string
     sql: ${TABLE}.competency_title ;;
-    description: "The title of the competency"
+    description: "Title of the competency"
   }
 
   dimension_group: created_at {
@@ -67,7 +67,7 @@ view: dim_deel_engage_career_competencies {
       year
     ]
     sql: ${TABLE}.created_at ;;
-    description: "Timestamp when the competency was created"
+    description: "The competency created at timestamp"
   }
 
   dimension_group: updated_at {
@@ -82,11 +82,11 @@ view: dim_deel_engage_career_competencies {
       year
     ]
     sql: ${TABLE}.updated_at ;;
-    description: "Timestamp when the competency was last updated"
+    description: "The competency updated at timestamp"
   }
 
-
 #}
+
 
 ##################
 #---MEASURES---#

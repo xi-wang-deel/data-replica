@@ -1,7 +1,7 @@
-view: dim_deel_engage_feedback_cycle_task_feedbacks {
+view: dim_deel_engage_review_cycle_task_feedbacks {
   sql_table_name:
-   -- if dev -- dev_analytics.engage.dim_deel_engage_feedback_cycle_task_feedbacks
-   -- if prod -- analytics.engage.dim_deel_engage_feedback_cycle_task_feedbacks
+   -- if dev -- dev_analytics.engage.dim_deel_engage_review_cycle_task_feedbacks
+   -- if prod -- analytics.engage.dim_deel_engage_review_cycle_task_feedbacks
    ;;
 
 ##################
@@ -11,8 +11,8 @@ view: dim_deel_engage_feedback_cycle_task_feedbacks {
 #{
 
 ## Owner:'NANA_ABRAMPAH' ;;
-## Created date:12/23/24;;
-## Updated date:12/23/24;;
+## Created date:03/24/25;;
+## Updated date:03/24/25;;
 ## Description:'';;
 
 #}
@@ -25,27 +25,28 @@ view: dim_deel_engage_feedback_cycle_task_feedbacks {
 
   dimension: unique_key {
     primary_key: yes
+    hidden: yes
     type: string
     sql: ${TABLE}.unique_key ;;
-    description: "Unique identifier"
+    description: "The unique key"
   }
 
-  dimension: feedback_cycle_task_id {
-    type: number
-    sql: ${TABLE}.feedback_cycle_task_id ;;
-    description: "ID of feedback cycle"
+  dimension: review_cycle_task_id {
+    type: string
+    sql: ${TABLE}.review_cycle_task_id ;;
+    description: "The review cycle task ID"
   }
 
   dimension: feedback_id {
-    type: number
+    type: string
     sql: ${TABLE}.feedback_id ;;
-    description: "Primary identifier for the feedback record"
+    description: "The review cycle task review feedback ID"
   }
 
   dimension: feedback_type {
     type: string
     sql: ${TABLE}.feedback_type ;;
-    description: "Type of feedback being provided (e.g. peer, self-review)"
+    description: ""
   }
 
   dimension_group: created_at {
@@ -60,7 +61,7 @@ view: dim_deel_engage_feedback_cycle_task_feedbacks {
       year
     ]
     sql: ${TABLE}.created_at ;;
-    description: "Timestamp when the feedback was created"
+    description: "The review cycle task review created at timestamp"
   }
 
   dimension_group: updated_at {
@@ -75,17 +76,24 @@ view: dim_deel_engage_feedback_cycle_task_feedbacks {
       year
     ]
     sql: ${TABLE}.updated_at ;;
-    description: "Timestamp when the feedback was last updated"
+    description: "The review cycle task review updated at timestamp"
   }
+
 #}
 
 ##################
 #---MEASURES---#
 ##################
 
-  measure: count_feedback_cycle_task_id {
+  measure: count_review_cycle_task {
     type: count_distinct
-    sql: ${TABLE}.feedback_cycle_task_id ;;
+    sql: ${TABLE}.review_cycle_task_id ;;
+    description: "Count of ID of feedback cycle"
+  }
+
+  measure: count_feedbacks {
+    type: count_distinct
+    sql: ${TABLE}.feedback_id ;;
     description: "Count of ID of feedback cycle"
   }
 }

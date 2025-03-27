@@ -54,18 +54,9 @@ view: +dim_deel_engage_companies {
   measure: count_distinct_company_id {
     label: "Count distinct - Organizations"
     type: count_distinct
-    sql: ${company_id} ;;
+    sql: ${organization_id} ;;
     drill_fields: [detail*]
     description: "Count distinct Zavvy companies"
-  }
-
-
-  measure: count_distinct_deel_organizations {
-    label: "Count distinct - Deel Organization IDs"
-    type: count_distinct
-    sql: ${deel_organization_id} ;;
-    drill_fields: [detail*]
-    description: "Count distinct Zavvy companies with corresponding Deel organization ids"
   }
 
   measure: avg_days_to_first_assignment {

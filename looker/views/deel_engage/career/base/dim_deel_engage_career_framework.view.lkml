@@ -11,8 +11,8 @@ view: dim_deel_engage_career_framework {
 #{
 
 ## Owner:'NANA_ABRAMPAH' ;;
-## Created date:12/26/24;;
-## Updated date:12/26/24;;
+## Created date:03/24/25;;
+## Updated date:03/24/25;;
 ## Description:'';;
 
 #}
@@ -24,21 +24,22 @@ view: dim_deel_engage_career_framework {
 #{
 
   dimension: role_card_id {
-    type: number
+    primary_key: yes
+    type: string
     sql: ${TABLE}.role_card_id ;;
-    description: "A unique identifier for each role card"
+    description: "The career path ID"
   }
 
-  dimension: company_id {
+  dimension: organization_id {
     type: number
-    sql: ${TABLE}.company_id ;;
-    description: "A unique identifier for the company associated with the role card"
+    sql: ${TABLE}.organization_id ;;
+    description: "The organization ID of the career path"
   }
 
   dimension: career_path_name {
     type: string
     sql: ${TABLE}.career_path_name ;;
-    description: "The title of the role card"
+    description: "The career path name"
   }
 
   dimension_group: career_path_created_at {
@@ -53,19 +54,19 @@ view: dim_deel_engage_career_framework {
       year
     ]
     sql: ${TABLE}.career_path_created_at ;;
-    description: "Timestamp when the role card was created"
+    description: "career path created at timestamp"
   }
 
   dimension: career_framework_name {
     type: string
     sql: ${TABLE}.career_framework_name ;;
-    description: "The name of the role card group"
+    description: "Career Framework name"
   }
 
   dimension: role_card_group_id {
-    type: number
+    type: string
     sql: ${TABLE}.role_card_group_id ;;
-    description: "A unique identifier for the role card group"
+    description: "Career Framework ID"
   }
 
   dimension_group: career_framework_created_at {
@@ -86,7 +87,7 @@ view: dim_deel_engage_career_framework {
   dimension: career_leveling_structure_name {
     type: string
     sql: ${TABLE}.career_leveling_structure_name ;;
-    description: "Name of the career leveling framework"
+    description: "The name of the career leveling framework"
   }
 
   dimension_group: career_leveling_structure_created_at {
@@ -101,8 +102,11 @@ view: dim_deel_engage_career_framework {
       year
     ]
     sql: ${TABLE}.career_leveling_structure_created_at ;;
-    description: "Timestamp when the framework was created"
+    description: "Career leveling created at timestamp"
   }
+
+#}
+
 
 ##################
 #---MEASURES---#

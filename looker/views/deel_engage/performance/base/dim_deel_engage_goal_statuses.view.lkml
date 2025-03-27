@@ -11,8 +11,8 @@ view: dim_deel_engage_goal_statuses {
 #{
 
 ## Owner:'NANA_ABRAMPAH' ;;
-## Created date:12/22/24;;
-## Updated date:12/22/24;;
+## Created date:03/24/25;;
+## Updated date:03/24/25;;
 ## Description:'';;
 
 #}
@@ -24,15 +24,15 @@ view: dim_deel_engage_goal_statuses {
 #{
 
   dimension: unique_key {
-    hidden: yes
     primary_key: yes
+    hidden: yes
     type: string
     sql: ${TABLE}.unique_key ;;
     description: "unique key"
   }
 
   dimension: goal_id {
-    type: number
+    type: string
     sql: ${TABLE}.goal_id ;;
     description: "ID of the goal associated with the status"
   }
@@ -61,7 +61,7 @@ view: dim_deel_engage_goal_statuses {
 #}
 
 ##################
-#---DIMENSIONS---#
+#---MEASURES---#
 ##################
 
   measure: count_goal_id {
@@ -69,6 +69,5 @@ view: dim_deel_engage_goal_statuses {
     sql: ${TABLE}.goal_id ;;
     description: "Count ID of the goal associated with the status"
   }
-
 
 }

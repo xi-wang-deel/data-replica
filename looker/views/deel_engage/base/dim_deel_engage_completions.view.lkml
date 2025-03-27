@@ -11,8 +11,8 @@ view: dim_deel_engage_completions {
 #{
 
 ## Owner:'NANA_ABRAMPAH' ;;
-## Created date:12/04/24;;
-## Updated date:12/04/24;;
+## Created date:03/24/25;;
+## Updated date:03/24/25;;
 ## Description:'';;
 
 #}
@@ -25,50 +25,37 @@ view: dim_deel_engage_completions {
 
   dimension: completion_id {
     primary_key: yes
-    type: number
+    type: string
     sql: ${TABLE}.completion_id ;;
-    description: "Unique ID representing the completion record for a journey task"
+    description: "Primary Key"
   }
 
   dimension: completable_id {
     type: string
     sql: ${TABLE}.completable_id ;;
-    description: "ID of the item or task that can be completed within the journey"
+    description: "Polymorphic Deel model ID"
   }
 
-  dimension: user_id {
-    type: number
-    sql: ${TABLE}.user_id ;;
-    description: "ID of the user who completed the task or journey item"
-  }
-
-  dimension: journey_repetition_id {
-    type: number
-    sql: ${TABLE}.journey_repetition_id ;;
-    description: "ID of the journey repetition associated with this completion"
-  }
-
-  dimension: assignment_id {
+  dimension: completion_by_hris_organization_user_id {
     type: string
-    sql: ${TABLE}.assignment_id ;;
-    description: "ID of the specific assignment linked to this completion"
+    sql: ${TABLE}.completion_by_hris_organization_user_id ;;
+    description: "ID of the Hris Organization user for the completion"
   }
 
-  dimension: force_completed_by_company_user_id {
-    type: number
-    sql: ${TABLE}.force_completed_by_company_user_id ;;
-    description: "ID of the user who marked the completion as forced"
+  dimension: forced_completion_by_hris_organization_user_id {
+    type: string
+    sql: ${TABLE}.forced_completion_by_hris_organization_user_id ;;
+    description: "ID of the Hris Organization user that force marked completion"
   }
 
   dimension: completable_type {
     type: string
     sql: ${TABLE}.completable_type ;;
-    description: "Type of completable item, indicating the task or journey item"
+    description: "Polymorphic Deel model name (e.g. “Task”, “Journey”, etc.)"
   }
 
   dimension: percentage {
     type: number
-    value_format: "0\%"
     sql: ${TABLE}.percentage ;;
     description: "Completion percentage of the journey task or item"
   }
@@ -85,7 +72,7 @@ view: dim_deel_engage_completions {
       year
     ]
     sql: ${TABLE}.created_at ;;
-    description: "Timestamp when the completion record was created"
+    description: "Auto generated creation timestamp"
   }
 
   dimension_group: updated_at {
@@ -100,8 +87,11 @@ view: dim_deel_engage_completions {
       year
     ]
     sql: ${TABLE}.updated_at ;;
-    description: "Timestamp when the completion record was last updated"
+    description: "Auto generated updated at timestamp"
   }
+
+#}
+
 
 ##################
 #---MEASURES---#
@@ -113,16 +103,10 @@ view: dim_deel_engage_completions {
     description: "Count of completions"
   }
 
-  measure: count_of_completion_assignments{
+  measure: count_of_completable_id {
     type: count_distinct
-    sql: ${TABLE}.assignment_id ;;
-    description: "count of completion assignments "
-  }
-
-  measure: count_of_journey_repetitions {
-    type: count_distinct
-    sql: ${TABLE}.journey_repetition_id ;;
-    description: "count of journey repetitions"
+    sql: ${TABLE}.completable_id ;;
+    description: "count of completable IDs"
   }
 #}
 

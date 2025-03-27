@@ -11,8 +11,8 @@ view: dim_deel_engage_career_leveling_framework {
 #{
 
 ## Owner:'NANA_ABRAMPAH' ;;
-## Created date:11/26/24;;
-## Updated date:11/26/24;;
+## Created date:03/24/25;;
+## Updated date:03/24/25;;
 ## Description:'';;
 
 #}
@@ -25,21 +25,21 @@ view: dim_deel_engage_career_leveling_framework {
 
   dimension: role_card_level_id {
     primary_key: yes
-    type: number
+    type: string
     sql: ${TABLE}.role_card_level_id ;;
     description: "A unique identifier for each role card level"
   }
 
-  dimension: company_id {
+  dimension: organization_id {
     type: number
-    sql: ${TABLE}.company_id ;;
-    description: "A unique identifier for each company"
+    sql: ${TABLE}.organization_id ;;
+    description: "The organization ID of the career path"
   }
 
   dimension: career_level_name {
     type: string
     sql: ${TABLE}.career_level_name ;;
-    description: "The title of the role card level"
+    description: "the name of the career path level"
   }
 
   dimension_group: career_level_created_at {
@@ -54,13 +54,13 @@ view: dim_deel_engage_career_leveling_framework {
       year
     ]
     sql: ${TABLE}.career_level_created_at ;;
-    description: "Timestamp when the role card level was created"
+    description: "Fivetran created at timestamp"
   }
 
   dimension: career_leveling_structure_name {
     type: string
     sql: ${TABLE}.career_leveling_structure_name ;;
-    description: "Name of the career leveling structure"
+    description: "The name of the career level"
   }
 
   dimension_group: career_leveling_structure_created_at {
@@ -75,20 +75,19 @@ view: dim_deel_engage_career_leveling_framework {
       year
     ]
     sql: ${TABLE}.career_leveling_structure_created_at ;;
-    description: "Timestamp when the framework level was created"
+    description: "Career level framework created at timestamp"
   }
 
   dimension: career_leveling_structure_type {
     type: string
     sql: ${TABLE}.career_leveling_structure_type ;;
-    description: "Type of the career leveling structure"
+    description: "The career level label"
   }
-
 
 #}
 
 ##################
-#---DIMENSIONS---#
+#---MEASURES---#
 ##################
 
 #{

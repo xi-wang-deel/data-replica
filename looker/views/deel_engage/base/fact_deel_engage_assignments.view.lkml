@@ -10,9 +10,9 @@ view: fact_deel_engage_assignments {
 
 #{
 
-## Owner:'PENKO_ATANASCHEV' ;;
-## Created date:06/04/24;;
-## Updated date:06/04/24;;
+## Owner:'NANA_ABRAMPAH' ;;
+## Created date:03/24/25;;
+## Updated date:03/24/25;;
 ## Description:'';;
 
 #}
@@ -25,6 +25,9 @@ view: fact_deel_engage_assignments {
 
   set: detail {
     fields: [
+      assignment_id,
+      organization_id,
+      hris_organization_user_id
     ]
   }
 
@@ -38,29 +41,41 @@ view: fact_deel_engage_assignments {
 
   dimension: unique_key {
     primary_key: yes
+    hidden: yes
     type: string
     sql: ${TABLE}.unique_key ;;
     description: "unique key"
   }
 
   dimension: assignment_id {
-    type: number
+    type: string
     sql: ${TABLE}.assignment_id ;;
-    description: "The unique key"
+    description: "Unique identifier for the assignment"
+  }
+
+  dimension: supplementary_assignment_id {
+    type: string
+    sql: ${TABLE}.supplementary_assignment_id ;;
+    description: "ID is linked to career role card level id and review feedback cycle company user id. Filter on assignment type"
+  }
+
+  dimension: hris_organization_user_id {
+    type: string
+    sql: ${TABLE}.hris_organization_user_id ;;
+    description: "HRIS organization ID of the user"
   }
 
   dimension: organization_id {
     type: number
     sql: ${TABLE}.organization_id ;;
-    description: "The Deel organization id"
+    description: "The id of each organization in the Deel platform"
   }
 
-  dimension: supplementary_assignment_id {
-    type: number
-    sql: ${TABLE}.assignment_id ;;
-    description: "ID is linked to career role card level id and review feedback cycle company user id. Filter on assignment type"
+  dimension: assignment_type {
+    type: string
+    sql: ${TABLE}.assignment_type ;;
+    description: "The type of the product used"
   }
-
 
   dimension_group: created_at {
     type: time
@@ -74,7 +89,7 @@ view: fact_deel_engage_assignments {
       year
     ]
     sql: ${TABLE}.created_at ;;
-    description: "The timestamp when the assignment was created"
+    description: "Timestamp when the assignment record was created"
   }
 
   dimension_group: updated_at {
@@ -89,34 +104,11 @@ view: fact_deel_engage_assignments {
       year
     ]
     sql: ${TABLE}.updated_at ;;
-    description: "The timestamp when the assignment was last updated"
-  }
-
-  dimension: company_user_id {
-    type: string
-    sql: ${TABLE}.company_user_id ;;
-    description: "The unique key"
-  }
-
-  dimension: user_id {
-    type: number
-    sql: ${TABLE}.user_id ;;
-    description: "A unique identifier for the user within the Zavvy system"
-  }
-
-  dimension: company_id {
-    type: number
-    sql: ${TABLE}.company_id ;;
-    description: "A unique identifier for the company within the Zavvy system"
-  }
-
-  dimension: assignment_type {
-    type: string
-    sql: ${TABLE}.assignment_type ;;
-    description: "the type of the product used"
+    description: "Timestamp when the assignment record was last updated"
   }
 
 #}
+
 
 ##################
 #----MEASURES----#

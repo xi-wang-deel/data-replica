@@ -11,8 +11,8 @@ view: dim_deel_engage_journey_structure {
 #{
 
 ## Owner:'NANA_ABRAMPAH' ;;
-## Created date:12/04/24;;
-## Updated date:12/04/24;;
+## Created date:03/24/25;;
+## Updated date:03/24/25;;
 ## Description:'';;
 
 #}
@@ -24,63 +24,126 @@ view: dim_deel_engage_journey_structure {
 #{
 
   dimension: unique_key {
-    hidden: yes
     type: string
     sql: ${TABLE}.unique_key ;;
-    description: "Identifier for the company associated with the journey"
+    description: "Unique key"
   }
 
   dimension: journey_id {
-    primary_key: yes
     type: string
     sql: ${TABLE}.journey_id ;;
-    description: "Unique identifier for the journey"
+    description: "The journey ID"
   }
 
-  dimension: company_id {
+  dimension: organization_id {
     type: number
-    sql: ${TABLE}.company_id ;;
-    description: "Identifier for the company associated with the journey"
+    sql: ${TABLE}.organization_id ;;
+    description: "The organization ID with the journey"
+  }
+
+  dimension: visibility_type {
+    type: string
+    sql: ${TABLE}.visibility_type ;;
+    description: "TBD"
   }
 
   dimension: journey_title {
     type: string
     sql: ${TABLE}.journey_title ;;
-    description: "Title of the journey"
+    description: "The journey title"
+  }
+
+  dimension: journey_type {
+    type: string
+    sql: ${TABLE}.journey_type ;;
+    description: "TBD"
+  }
+
+  dimension_group: journey_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.journey_created_at ;;
+    description: "Journeys created at timestamp"
+  }
+
+  dimension_group: journey_published_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.journey_published_at ;;
+    description: "Journeys published at timestamp"
+  }
+
+  dimension: created_by_hris_organization_user_id {
+    type: string
+    sql: ${TABLE}.created_by_hris_organization_user_id ;;
+    description: "The HRIS user ID that created the journey"
+  }
+
+  dimension: description {
+    type: string
+    sql: ${TABLE}.description ;;
+    description: "The journey description"
   }
 
   dimension: step_id {
-    type: number
+    type: string
     sql: ${TABLE}.step_id ;;
-    description: "Unique identifier for the journey step (referred to as section in the backend)"
+    description: "Journey steps ID"
   }
 
   dimension: step_title {
     type: string
     sql: ${TABLE}.step_title ;;
-    description: "Title of the journey step (referred to as section in the backend)"
+    description: "JOurney step Title"
   }
 
   dimension: task_id {
-    type: number
-    sql: ${TABLE}.task_id ;;
-    description: "Unique identifier for the journey task (referred to as section_item in the backend)"
-  }
-
-  dimension: visibility_id {
-    type: number
-    sql: ${TABLE}.visibility_id ;;
-    description: "Visibility id for journeys"
+    type: string
+    sql: ${TABLE}.step_title ;;
+    description: "Journey step task"
   }
 
   dimension: task_type {
     type: string
     sql: ${TABLE}.task_type ;;
-    description: "Type of task in the journey (referred to as section_item in the backend)"
+    description: "TBD"
   }
 
+  dimension_group: task_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.task_created_at ;;
+    description: "Journey step items created at timestamp"
+  }
+
+#}
+
 ##################
-#---DIMENSIONS---#
+#---MEASURES---#
 ##################
 
   measure: count_journey_id {
