@@ -1,5 +1,5 @@
 view: fact_deel_it_new_user_equip_rate {
-  sql_table_name: 
+  sql_table_name:
    -- if dev -- dev_analytics.deel_it.fact_deel_it_new_user_equip_rate
    -- if prod -- analytics.deel_it.fact_deel_it_new_user_equip_rate
    ;;
@@ -7,27 +7,27 @@ view: fact_deel_it_new_user_equip_rate {
 ##################
 #---VIEW ADMIN---#
 ##################
-    
+
 #{
 
-## Owner:'PETE_OWLETT' ;;
+## Owner:'Alcan S' ;;
 ## Created date:10/23/24;;
-## Updated date:10/23/24;;
-## Description:'Metric table to compute 2024Q4 OKR. To be deprecated once Deel IT platform source tables migrated.';;
+## Updated date:03/25/25;;
+## Description:'Metric table to compute 2025Q1/2 OKR.';;
 
 #}
 
 ##################
 #---DIMENSIONS---#
 ##################
-    
+
 #{
 
   dimension: unique_key {
     primary_key: yes
     type: string
     sql: ${TABLE}.unique_key ;;
-    description: "Unique key for Hofy revenue data load on organization, revenue stream and date."
+    description: "Unique key loaded on org, and the employees and laptop id they have on a given day."
   }
 
   dimension: hofy_organization_id {
@@ -37,41 +37,44 @@ view: fact_deel_it_new_user_equip_rate {
     description: "Organization ID"
   }
 
-  dimension: count_employees_added {
-    type: number
-    sql: ${TABLE}.count_employees_added ;;
-    description: "Count of employees added to the customer organization according to HRIS integration data"
+  dimension: organization_country_name {
+    type: string
+    sql: ${TABLE}.organization_country_name ;;
+    description: "Organization billing country name."
   }
 
-  dimension: count_first_laptops_issued {
-    type: number
-    sql: ${TABLE}.count_first_laptops_issued ;;
-    description: "Count of first laptops per user issued to this customer. We dont count laptops that are issued to employees that have already had one laptop from hofy."
+  dimension: organization_country_is_core {
+    type: yesno
+    sql: ${TABLE}.organization_country_is_core ;;
+    description: "If the Organization billing country is a core country."
   }
 
-  dimension: frac_new_employees_issued_with_laptops {
+  dimension: employee_id {
     type: number
-    sql: ${TABLE}.frac_new_employees_issued_with_laptops ;;
-    description: "Metric of count_first_laptops_issued / count_employees added. This gives a measure of how much the customer is using Hofy to equip it's new hires."
+    sql: ${TABLE}.employee_id ;;
+    description: "The employee ID when it is added to the HRIS system. This is synced by Deel IT BE with Deel Platform. Used to count the number of employees added. "
   }
 
-  dimension_group: date_month {
+  dimension: laptop_user_id {
+    type: number
+    sql: ${TABLE}.laptop_user_id ;;
+    description: "The user ID for the laptop when it is assigned to an employee. Used to count number of laptops assigned."
+  }
+
+  dimension_group: date_day {
     type: time
-    label: "Calendar "
+    label: "Calendar"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
       quarter,
       year
     ]
-    sql: ${TABLE}.date_month ;;
-    description: "Month in which the employees were added / laptops issued"
+    sql: ${TABLE}.date_day ;;
+    description: "Date (or any less granular time) in which the employees were added / laptops issued"
   }
 
 #}
 
 }
-
