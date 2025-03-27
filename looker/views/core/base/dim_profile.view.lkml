@@ -109,7 +109,8 @@ view: dim_profile {
   dimension: email {
     required_access_grants: [can_access_pii_data]
     type: string
-    sql: ${TABLE}."EMAIL" ;;
+    sql: ${TABLE}."EMAIL"
+    group_label: "Personal information";;
   }
 
   dimension: first_name {
@@ -615,6 +616,27 @@ view: dim_profile {
     sql: ${TABLE}.count_ic_mass_work_uploads_with_errors ;;
     description: "Number of csv uploads that returned errors after upload that is made by the client for mass work statement upload feature."
     group_label: "Client dimensions"
+  }
+
+  dimension: poc_type {
+    type: string
+    description: "The type of POC, e.g. HR, main, financial. There can be multiple POCs per each type for an organization (depending on the size of the organization)."
+    group_label: "Personal information"
+    sql: ${TABLE}."POC_TYPE" ;;
+  }
+
+  dimension: poc_notes {
+    type: string
+    description: "Optional notes for the POC."
+    group_label: "Personal information"
+    sql: ${TABLE}."POC_NOTES" ;;
+  }
+
+  dimension: poc_level {
+    type: string
+    description: "Seniority level."
+    group_label: "Personal information"
+    sql: ${TABLE}."POC_LEVEL" ;;
   }
 
   dimension_group: cdd1_approval_date {
