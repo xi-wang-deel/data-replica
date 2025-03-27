@@ -1,4 +1,4 @@
--- int_pdh_feature_client_payment_automated_payments
+-- int_pdh_feature_client_payment_automated_payments.sql
 
 {{ config(
     materialized = 'incremental',
@@ -20,18 +20,19 @@ with spine as (
 ),
 
 joined as (
+    -- join the two previous CTEs together with the correct join condition
+    -- This CTE should be at the organization_id | reporting_date grain
     select
-        org.reporting_date,
-        org.organization_id,
-        -- we only want to count those orgs with non pull methods
+        spine.reporting_date,
+        spine.organization_id,
         iff(boolor_agg(abc.payment_method_type = 'pull') = true, 1, 0) as metric_result
-    from spine as org
+    from spine
         left join {{ ref('int_auto_billing_configurations') }} as abc
             on
-                org.reporting_date >= abc.created_at and org.reporting_date <= coalesce(abc.deleted_at, current_date)
-                and org.organization_id = abc.organization_id
-    where org.total_contracts_active > 0
-    group by 1, 2
+                spine.reporting_date >= abc.created_at and spine.reporting_date <= coalesce(abc.deleted_at, current_date)
+                and spine.organization_id = abc.organization_id
+    where spine.total_contracts_active > 0
+    group by all
 ),
 
 adoption_metric as (
@@ -40,9 +41,9 @@ adoption_metric as (
         joined.organization_id,
         pf.category as feature_category,
         pf.feature_name,
-        'adoption' as metric_category,
-        'count_orgs_w_automated_payments' as metric_name,
-        coalesce(joined.metric_result, 0)::numeric(38, 6) as metric_value,
+        'adoption' as metric_category, 
+        'count_orgs_w_automated_payments' as metric_name, 
+        metric_result::numeric(38, 6) as metric_value, 
         case
             when metric_value > 0 then 'adopted'
             else 'no_adoption'
@@ -55,8 +56,8 @@ adoption_metric as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'organization_id',
-        'feature_name', 'metric_category']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'organization_id', 'feature_name',
+        'metric_category']) }} as unique_key,
         *
     from adoption_metric
 )
