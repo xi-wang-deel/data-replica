@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: dim_compensation_data
+    config:
+      group: people
+    description: |
+        Table containing information about job titles, their job profiles, departments and salaries ranges
+
+    columns:
+      - name: mid_point_comp
+        description: |
+          {{ doc("stg_deel__compensation_ranges__mid_point_comp") }}
+      
+      - name: new_hire_grant
+        description: |
+          {{ doc("stg_deel__compensation_ranges__new_hire_grant") }}
+      
+      - name: job_level
+        description: |
+          {{ doc("stg_deel__compensation_ranges__job_level") }}
+      
+      - name: job_title
+        description: |
+          {{ doc("stg_deel__compensation_ranges__job_title") }}
+      
+      - name: seniority_level
+        description: |
+          {{ doc("stg_deel__compensation_ranges__seniority_level") }}
+      
+      - name: comp_currency
+        description: |
+          {{ doc("stg_deel__compensation_ranges__comp_currency") }}
+      
+      - name: job_profile
+        description: |
+          {{ doc("stg_deel__compensation_ranges__job_profile") }}
+      
+      - name: ote_split
+        description: |
+          {{ doc("stg_deel__compensation_ranges__ote_split") }}
+      
+      - name: us_eeo_cat
+        description: |
+          {{ doc("stg_deel__compensation_ranges__us_eeo_cat") }}
+      
+      - name: has_ote
+        description: |
+          {{ doc("stg_deel__compensation_ranges__has_ote") }}
+      
+      - name: country_tier
+        description: |
+          {{ doc("stg_deel__compensation_ranges__country_tier") }}
+      
+      - name: new_hire_grant_amount
+        description: |
+          {{ doc("stg_deel__compensation_ranges__new_hire_grant_amount") }}
+      
+      - name: max_point_comp
+        description: |
+          {{ doc("stg_deel__compensation_ranges__max_point_comp") }}
+      
+      - name: min_point_comp
+        description: |
+          {{ doc("stg_deel__compensation_ranges__min_point_comp") }}
+  

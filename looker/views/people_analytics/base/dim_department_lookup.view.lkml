@@ -1,8 +1,8 @@
 
 view: dim_department_lookup {
   sql_table_name: 
-   -- if dev -- dev_people_analytics.dbt_dbt_admin.dim_department_lookup
-   -- if prod -- people_analytics.dbt_dbt_admin.dim_department_lookup
+   -- if dev -- dev_people_analytics.dbt_admin.dim_department_lookup
+   -- if prod -- people_analytics.dbt_admin.dim_department_lookup
    ;;
 
 ##################

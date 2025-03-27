@@ -60,7 +60,7 @@ with workers_info as ( --DONE
         wi.manager_worker_id,
         wi.group_name,
         wi.seniority_level,
-        wi.job_title,
+        trim(wi.job_title) as job_title,
         wi.nationality,
         wi.timezone,
         wi.is_worker_active,
@@ -427,6 +427,29 @@ country_tiers as (
         {{ ref('dim_country_tiers') }}
 ),
 
+job_profiles as (
+    select 
+        wi.worker_id,
+        max(coalesce(cf.job_profile, cr.job_profile, ljp.job_profile )) as job_profile,
+        max(cr.job_level) as job_level
+    from workers_info as wi
+        left join countries as coc
+            on wi.contract_country_code = coc.country_code
+        left join country_tiers as ct
+            on coc.country_name = ct.country
+        left join custom_fields as cf
+            on wi.deel_people_id = cf.deel_people_id
+        left join org_structure as org
+            on wi.deel_people_id = org.hris_profile_oid
+        left join {{ ref('dim_compensation_ranges') }} as cr
+            on cr.country_tier = ct.tier
+            and wi.job_title = cr.job_title
+            and cr.department = org.department_top_level
+        left join {{ ref('dim_legacy_job_profiles') }} as ljp
+            on ljp.legacy_job_title = wi.job_title
+    group by all
+),
+
 final as (
     select
         wi.*,
@@ -522,7 +545,8 @@ final as (
         cf.dietary_restrictions,
         cf.language,
         cf.is_accredited_investor,
-        cf.job_profile,
+        jp.job_profile,
+        jp.job_level,
         t.* exclude contract_id,
         si.ssn,
         (wi.contract_start_date > current_date) as is_future_contract,
@@ -568,6 +592,8 @@ final as (
             on wi.contract_id = ti.contract_oid
         left join country_tiers as ct
             on coc.country_name = ct.country
+        left join job_profiles as jp
+            on wi.worker_id = jp.worker_id
     where
         wi.contract_status not in ('cancelled', 'rejected')
         and coalesce(ci.actual_end_date > wi.contract_start_date, true)

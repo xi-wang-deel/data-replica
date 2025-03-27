@@ -8,3 +8,5 @@ sources:
       - name: department_lookup
       - name: compensation_data
       - name: prp_case_logs
+      - name: deel_jobs_list
+      - name: compensation_ranges

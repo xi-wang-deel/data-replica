@@ -4,7 +4,7 @@
     config(
         materialized = 'view',
         database = env_var('SNOWFLAKE_PEOPLE_ANALYTICS_DB'),
-        schema = 'dbt_admin',
+        schema = 'admin',
         tags = ['people']
     )
 }}
@@ -21,7 +21,7 @@ with final as (
         finance_department_mapping
 
 
-    from people_analytics_raw.google_sheets.department_lookup
+    from {{ source('google_sheets','department_lookup') }}
 )
 
 select * from final
