@@ -74,6 +74,7 @@ final as (
         cd.candidate_id,
         cd.candidate_name,
         ce.candidate_email_address,
+        cd.linkedin_url,
         cd.last_company_name as candidate_last_company,
         cd.last_position_name as candidate_last_position,
         g.city_name as candidate_city_name,
@@ -96,6 +97,7 @@ final as (
             on cd.source_id = s.source_id
         left join candidates_email as ce
             on cd.candidate_id = ce.candidate_id
+    where cd.lifecycle_stage = 'published' -- a lot of candidates are being created multiple times and set as draft. This will remove them
 )
 
 select * from final
