@@ -58,6 +58,7 @@ with final as (
         ab.updated_at,
         ab.deleted_at,
         ab.attach_payment_statement_to_email_consented_at,
+        ab.disabled_at,
 
         -- Semi-structured data
         ab.custom_payment_instructions

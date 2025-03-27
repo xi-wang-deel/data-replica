@@ -56,6 +56,7 @@ with final as (
         updated_at::timestamp_ntz as updated_at,
         deleted_at::timestamp_ntz as deleted_at,
         attach_payment_statement_to_email_consented_at::timestamp_ntz as attach_payment_statement_to_email_consented_at,
+        disabled_at::timestamp_ntz as disabled_at,
 
         _fivetran_synced::timestamp_ntz as _fivetran_synced,
         _fivetran_deleted::boolean as _fivetran_deleted,

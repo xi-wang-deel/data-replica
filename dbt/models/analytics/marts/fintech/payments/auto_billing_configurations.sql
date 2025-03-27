@@ -59,6 +59,7 @@ with final as (
         updated_at,
         deleted_at,
         attach_payment_statement_to_email_consented_at,
+        disabled_at,
 
         -- Semi-structured data
         custom_payment_instructions

@@ -11,6 +11,7 @@ with final as (
     select
         client_method_id,
         profile_id,
+        organization_id,
         is_default,
         payment_method,
         bank_details_name,
