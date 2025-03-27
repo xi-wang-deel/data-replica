@@ -11,7 +11,10 @@
 ) }}
 
 with events as (
-    select *
+    select
+        * exclude (utm_medium, utm_source),
+        coalesce(utm_medium, organic_medium) as utm_medium,
+        coalesce(utm_source, organic_source) as utm_source
     from {{ ref('stg_amplitude__events') }}
     where
         -- Filter out dirty events from the future, so that they don't throw off max(session_date) in the next step
@@ -32,8 +35,7 @@ utm_events as (
         utm_campaign,
         utm_content,
         utm_term,
-        utm_place,
-        referrer
+        utm_place
     from events
     where
         utm_medium is not null
@@ -111,10 +113,9 @@ sessions as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['session_date',
-                                    'device_id',
-                                    'session_id']
-                                  ) }} as session_date_id,
+        {{ dbt_utils.generate_surrogate_key(
+            ['session_date', 'device_id', 'session_id']
+        ) }} as session_date_id,
         *
     from sessions
 )

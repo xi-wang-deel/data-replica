@@ -38,17 +38,18 @@ first_sessions as (
         e.session_id,
         lower(e.utm_campaign) as utm_campaign,
         lower(coalesce(e.utm_source, e.organic_source)) as traffic_source,
+        lower(coalesce(e.utm_medium, e.organic_medium)) as traffic_medium,
         -- campaign name part 6 is 'campaign details' of which part 2 is 'target'
         mc.is_abm_campaign,
         -- The logic to determine if a campaign is a searchbrand campaign is unreliable due to ID-like utm_campaign from Google
         mc.is_searchbrand_type,
-        {{ dbt_utils.generate_surrogate_key(['e.utm_medium', 'mc.is_searchbrand_type', 'mc.is_abm_campaign']) }} as marketing_program_unique_key
+        {{ dbt_utils.generate_surrogate_key(['traffic_medium', 'mc.is_searchbrand_type', 'mc.is_abm_campaign']) }} as marketing_program_unique_key
     from
         events as e
         left join marketing_campaigns as mc
             on
                 lower(e.utm_campaign) = mc.campaign_join_key
-                and e.utm_source = mc.utm_source
+                and traffic_source = mc.utm_source
     where e.event_type = 'Page View'
     qualify row_number() over (partition by e.session_id order by e.event_at asc) = 1
 ),

@@ -7,6 +7,8 @@
   )
 }}
 
+{% set organic_referrer_channels = ('%chatgpt%', '%perplexity%', '%mistral%', '%gemini%', '%google%', '%bing%', '%yahoo%', '%duckduckgo%') %}
+
 with source as (
     select *
     from {{ source('amplitude', 'events_100002313') }}
@@ -85,11 +87,12 @@ final as (
         replace(parse_url(page_url, 1):parameters:utm_place::string, '%20', ' ') as utm_place,
         user_properties['referrer']::varchar as referrer,
         user_properties['account']::varchar as account_type,
+        iff(page_domain = 'www.deel.com' and referrer ilike any {{ organic_referrer_channels }}, 'organic', null) as organic_medium,
         case
-            when page_domain = 'www.deel.com' and referrer like 'https://www.google.%' then 'google'
-            when page_domain = 'www.deel.com' and referrer like 'https://www.bing.%' then 'bing'
-            when page_domain = 'www.deel.com' and referrer like 'https://duckduckgo.%' then 'duckduckgo'
-            when page_domain = 'www.deel.com' and referrer like '%search.yahoo.com/' then 'yahoo'
+            {% for organic_referrer_channel in organic_referrer_channels %}
+            when page_domain = 'www.deel.com' and referrer ilike '{{ organic_referrer_channel }}' then replace('{{ organic_referrer_channel }}', '%', '')
+            {% endfor %}
+            when referrer is null then 'direct'
         end as organic_source,
 
         -- Booleans
