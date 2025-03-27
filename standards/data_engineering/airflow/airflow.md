@@ -15,6 +15,7 @@ This the Deel's Airflow usage guide, here, you can find information about our Ai
 
 ## Table of Contents
 
-1. [Airflow Operators](operators/airflow_operators.md)
-2. [Airflow Development Lifecycle](development_lifecycle/development_lifecycle.md)
-3. [Airflow Development Environemnt](environments/development/development_environment.md)
+1. [Airflow UI Access](../../../airflow/README.md)
+2. [Airflow Operators](operators/airflow_operators.md)
+3. [Airflow Development Lifecycle](development_lifecycle/development_lifecycle.md)
+4. [Airflow Development Environemnt](environments/development/development_environment.md)

@@ -1,13 +1,17 @@
 AWS_CONFIG_FILE := $(HOME)/.aws/config
-DEEL_DEV_FILES := $(HOME)/.deel_developer_files
-AIRFLOW_SCRIPT := $(DEEL_DEV_FILES)/airflow.sh
+AIRFLOW_SCRIPT := $(PWD)/airflow_login.sh
+AIRFLOW_VERSION := $(shell cat VERSION | tr . _)
+ALIAS := "alias airflow-login='$(AIRFLOW_SCRIPT)'"
 BASHRC := $(HOME)/.bashrc
 ZSHRC := $(HOME)/.zshrc
-AIRFLOW_VERSION := 2_10_3
 
-.PHONY: all check_aws_cli create_config create_script create_aliases
+.PHONY: all check_aws_cli create_config create_aliases usage
 
-all: check_aws_cli create_config create_script create_aliases
+all: check_aws_cli create_config create_aliases
+	@$(MAKE) usage
+
+usage:
+	@echo "To login to Airflow, run 'airflow-login <prod|dev>' in a new terminal window."
 
 check_aws_cli:
 	@which aws > /dev/null 2>&1 || { echo "AWS CLI not installed. Please install it."; exit 1; }
@@ -47,47 +51,18 @@ create_config:
 		$(MAKE) generate_profiles && echo "AWS config file $(AWS_CONFIG_FILE) created successfully."; \
 	fi
 
-create_script:
-	@if [ ! -d $(DEEL_DEV_FILES) ]; then \
-		mkdir -p $(DEEL_DEV_FILES); \
-	fi
-	@echo "#!/bin/bash" > $(AIRFLOW_SCRIPT); \
-	echo "ENVIRONMENT=\$$1" >> $(AIRFLOW_SCRIPT); \
-	echo "if [ \"\$$ENVIRONMENT\" != \"prod\" ] && [ \"\$$ENVIRONMENT\" != \"dev\" ]; then" >> $(AIRFLOW_SCRIPT); \
-	echo "  echo \"Invalid environment: \$$ENVIRONMENT. Please use 'prod' or 'dev'.\"" >> $(AIRFLOW_SCRIPT); \
-	echo "  exit 1" >> $(AIRFLOW_SCRIPT); \
-	echo "fi" >> $(AIRFLOW_SCRIPT); \
-	echo "if [ \"\$$ENVIRONMENT\" = \"prod\" ]; then" >> $(AIRFLOW_SCRIPT); \
-	echo "  ENV_NAME=airflow-prod_$(AIRFLOW_VERSION)" >> $(AIRFLOW_SCRIPT); \
-	echo "  PROFILE_NAME=prod-airflow" >> $(AIRFLOW_SCRIPT); \
-	echo "else" >> $(AIRFLOW_SCRIPT); \
-	echo "  ENV_NAME=airflow-dev_$(AIRFLOW_VERSION)" >> $(AIRFLOW_SCRIPT); \
-	echo "  PROFILE_NAME=dev-airflow" >> $(AIRFLOW_SCRIPT); \
-	echo "fi" >> $(AIRFLOW_SCRIPT); \
-	echo "if ! aws sts get-caller-identity --profile \$$PROFILE_NAME &> /dev/null; then" >> $(AIRFLOW_SCRIPT); \
-	echo "  echo \"No active AWS session found for profile \$$PROFILE_NAME. Attempting to login...\"" >> $(AIRFLOW_SCRIPT); \
-	echo "  aws sso login --profile \$$PROFILE_NAME" >> $(AIRFLOW_SCRIPT); \
-	echo "  if ! aws sts get-caller-identity --profile \$$PROFILE_NAME &> /dev/null; then" >> $(AIRFLOW_SCRIPT); \
-	echo "    echo \"Failed to login to AWS SSO for profile \$$PROFILE_NAME. Please try again.\"" >> $(AIRFLOW_SCRIPT); \
-	echo "    exit 1" >> $(AIRFLOW_SCRIPT); \
-	echo "  fi" >> $(AIRFLOW_SCRIPT); \
-	echo "fi" >> $(AIRFLOW_SCRIPT); \
-	echo "HOST=airflow-webserver.\$$ENVIRONMENT.deel" >> $(AIRFLOW_SCRIPT); \
-	echo "YOUR_URL=\"https://\$$HOST/aws_mwaa/aws-console-sso?login=true#\"" >> $(AIRFLOW_SCRIPT); \
-	echo "WEB_TOKEN=\$$(aws mwaa create-web-login-token --profile \$$PROFILE_NAME --name \$$ENV_NAME --query WebToken --output text)" >> $(AIRFLOW_SCRIPT); \
-	echo "echo \"\$$YOUR_URL\$$WEB_TOKEN\"" >> $(AIRFLOW_SCRIPT); \
-	chmod +x $(AIRFLOW_SCRIPT) && echo "Script created successfully at $(AIRFLOW_SCRIPT)."
-
 create_aliases:
 	@if [ -f $(BASHRC) ]; then \
-		grep -qxF "alias airflow-login-prod='$(AIRFLOW_SCRIPT) prod'" $(BASHRC) || echo "alias airflow-login-prod='$(AIRFLOW_SCRIPT) prod'" >> $(BASHRC); \
-		grep -qxF "alias airflow-login-dev='$(AIRFLOW_SCRIPT) dev'" $(BASHRC) || echo "alias airflow-login-dev='$(AIRFLOW_SCRIPT) dev'" >> $(BASHRC); \
+		sed -i '' '/^alias airflow-login/d' $(BASHRC); \
+		echo $(ALIAS) >> $(BASHRC); \
 		echo "Aliases added to $(BASHRC)."; \
-		source ~/.bashrc; \
+	else \
+		echo "Warning: $(BASHRC) not found. Skipping Bash configuration."; \
 	fi
 	@if [ -f $(ZSHRC) ]; then \
-		grep -qxF "alias airflow-login-prod='$(AIRFLOW_SCRIPT) prod'" $(ZSHRC) || echo "alias airflow-login-prod='$(AIRFLOW_SCRIPT) prod'" >> $(ZSHRC); \
-		grep -qxF "alias airflow-login-dev='$(AIRFLOW_SCRIPT) dev'" $(ZSHRC) || echo "alias airflow-login-dev='$(AIRFLOW_SCRIPT) dev'" >> $(ZSHRC); \
+		sed -i '' '/^alias airflow-login/d' $(ZSHRC); \
+		echo $(ALIAS) >> $(ZSHRC); \
 		echo "Aliases added to $(ZSHRC)."; \
-		source ~/.zshrc; \
+	else \
+		echo "Warning: $(ZSHRC) not found. Skipping Zsh configuration."; \
 	fi
