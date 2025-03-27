@@ -31,31 +31,45 @@ view: derived_payroll_quality_by_cycle_v2 {
                    where payroll_event_type != 'PARALLEL'
             ),
 
+            pim_v2 as (
+            select entity_id,
+                   pim_1_email as assigned_email
+                  from ANALYTICS.customer_success.gainsight_success_plan
+            ),
+
             pim as (
             select
                    calendar_activity_date,
                    legal_entity_id,
-                   assigned_user_id,
                    assigned_email,
                    assigned_full_name,
                    assigned_role
                   from ANALYTICS.ops.fact_entity_assignments_activity
                   where assigned_role = 'PIM'
-            )
+            ),
 
+            quality_join as (
             select qc.*,
                    co.is_first_regular_cycle_approved,
                    co.cycle_order,
-                   pim.assigned_user_id as pim_assigned_user_id,
-                   assigned_email as pim_assigned_email,
-                   assigned_full_name as pim_assigned_full_name
-
+                   coalesce(p2.assigned_email ,pim.assigned_email) as pim_assigned_email
             from quality_cycle qc
             left join cycle_order co
             on qc.payroll_event_id = co.payroll_event_id
+            left join pim_v2 p2
+            on co.payroll_legal_entity_id = p2.entity_id
             left join pim
             on co.payroll_legal_entity_id = pim.legal_entity_id
             and co.cycle_end_date = pim.calendar_activity_date
+            )
+
+            select qj.*,
+                   d.preferred_name as pim_assigned_full_name
+
+            from quality_join qj
+            left join ANALYTICS.data_internal.dim_deelers_categorization d
+            on qj.pim_assigned_email = d.work_email
+
               ;;
     }
 
@@ -108,11 +122,11 @@ view: derived_payroll_quality_by_cycle_v2 {
     description: "Boolean indicates whether the cycle is the first regular cycle that was approved"
   }
 
-  dimension: pim_assigned_user_id {
-    type: string
-    sql: ${TABLE}.pim_assigned_user_id ;;
-    description: "User Id of the PIM assigned to the first regular cycle"
-  }
+  # dimension: pim_assigned_user_id {
+  #   type: string
+  #   sql: ${TABLE}.pim_assigned_user_id ;;
+  #   description: "User Id of the PIM assigned to the first regular cycle"
+  # }
 
   dimension: pim_assigned_email {
     type: string
