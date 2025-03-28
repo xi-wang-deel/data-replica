@@ -289,9 +289,13 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
                     dev_deel_analytics_application_reader;
                 grant select on all tables in database dev_customer_analytics_reporting to role
                     dev_deel_analytics_application_reader;
+                grant select on all dynamic tables in database dev_customer_analytics_reporting to role
+                    dev_deel_analytics_application_reader;
                 grant select on all views in database dev_customer_analytics_reporting to role
                     dev_deel_analytics_application_reader;
                 grant select on future tables in database dev_customer_analytics_reporting to role
+                    dev_deel_analytics_application_reader;
+                grant select on all future dynamic tables in database dev_customer_analytics_reporting to role
                     dev_deel_analytics_application_reader;
                 grant select on future views in database dev_customer_analytics_reporting to role
                     dev_deel_analytics_application_reader;
