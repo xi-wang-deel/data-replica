@@ -297,6 +297,17 @@ view: +fact_jira_slas {
     drill_fields: [sla_detail*]
   }
 
+  measure: p95_hs_sla_open {
+    label: "P95 Hs SLA Open"
+    group_label: "SLA Elapsed Time in Business Hs"
+    type: percentile
+    percentile: 95
+    value_format: "0.0"
+    sql: ${elapsed_time_business_hs_open} ;;
+    description: "95 percentile of tickets in SLA hs Open."
+    drill_fields: [sla_detail*]
+  }
+
   measure: avg_minutes_sla_open {
     type: average
     value_format: "0.0"

@@ -1,7 +1,7 @@
 view: dim_jira_issue_labels {
   sql_table_name:
-    -- if dev -- dev_analytics.jira.dim_jira_issues_labels
-    -- if prod -- analytics.jira.dim_jira_issues_labels
+    -- if dev -- dev_analytics.jira.dim_jira_issue_labels
+    -- if prod -- analytics.jira.dim_jira_issue_labels
     ;;
 
 ##################

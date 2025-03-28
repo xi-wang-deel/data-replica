@@ -1397,15 +1397,6 @@ measure: count_cs_dev_tickets {
     description: "Average Number of Comments for the aggregated JIRA Issues"
   }
 
-   measure: avg_satisfaction_rating{
-    label: "Satisfaction (CSAT) Average"
-    group_label: "Satisfaction (CSAT)"
-    type: average
-    value_format: "0.0"
-    sql: ${customfield_10089_satisfaction_rating};;
-    drill_fields: [issue_detail*, customfield_10089_satisfaction_rating]
-    description: "Average CSAT score"
-  }
 
   measure: avg_number_of_escalated_issues_oshd {
     type: average
@@ -3455,6 +3446,119 @@ measure: count_cs_dev_tickets {
     description: "Measure for Sentry Issue Events Total Count
     Source: SENTRY
     Business Owner: nick@deel.com."
+  }
+
+############
+#  CSAT.
+############
+
+  dimension: customfield_10089_satisfaction_category {
+    label: "Satisfaction (CSAT) Category"
+    group_label: "Satisfaction (CSAT)"
+    type: string
+    sql:
+      CASE
+        WHEN ${customfield_10089_satisfaction_rating} IN (1,2) THEN 'Negative'
+        WHEN ${customfield_10089_satisfaction_rating} = 3 THEN 'Neutral'
+        WHEN ${customfield_10089_satisfaction_rating} IN (4,5) THEN 'Positive'
+        ELSE 'Unknown'
+      END ;;
+    description: "Categorizes the CSAT score into Negative (1,2), Neutral (3), and Positive (4,5)."
+  }
+
+  measure: avg_satisfaction_rating{
+    label: "CSAT Score Average"
+    group_label: "Satisfaction (CSAT)"
+    type: average
+    value_format: "0.0"
+    sql: ${customfield_10089_satisfaction_rating};;
+    drill_fields: [issue_detail*, customfield_10089_satisfaction_rating]
+    description: "Average CSAT score"
+  }
+
+  measure: negative_count_csat {
+    label: "Negative CSAT #"
+    group_label: "Satisfaction (CSAT)"
+    type: count_distinct
+    sql: CASE WHEN ${customfield_10089_satisfaction_category} = 'Negative' THEN ${issue_id} ELSE NULL END ;;
+    drill_fields: [issue_detail*, customfield_10089_satisfaction_rating]
+    description: "Counts the number of negative (1,2) CSAT responses."
+  }
+
+  measure: neutral_count_csat {
+    label: "Neutral CSAT #"
+    group_label: "Satisfaction (CSAT)"
+    type: count_distinct
+    sql: CASE WHEN ${customfield_10089_satisfaction_category} = 'Neutral' THEN ${issue_id} ELSE NULL END ;;
+    drill_fields: [issue_detail*, customfield_10089_satisfaction_rating]
+    description: "Counts the number of neutral (3) CSAT responses."
+  }
+
+  measure: positive_count_csat {
+    label: "Positive CSAT #"
+    group_label: "Satisfaction (CSAT)"
+    type: count_distinct
+    sql: CASE WHEN ${customfield_10089_satisfaction_category} = 'Positive' THEN ${issue_id} ELSE NULL END ;;
+    drill_fields: [issue_detail*, customfield_10089_satisfaction_rating]
+    description: "Counts the number of positive (4,5) CSAT responses."
+  }
+
+  measure: non_positive_count_csat {
+    label: "Non-Positive CSAT #"
+    group_label: "Satisfaction (CSAT)"
+    type: count_distinct
+    sql: CASE WHEN ${customfield_10089_satisfaction_category} IN ('Negative', 'Neutral') THEN ${issue_id} ELSE NULL END ;;
+    drill_fields: [issue_detail*, customfield_10089_satisfaction_rating]
+    description: "Counts the number of non-positive (1,2,3) CSAT responses."
+  }
+
+  measure: total_responses_csat {
+    label: "CSAT Responses #"
+    group_label: "Satisfaction (CSAT)"
+    type: count_distinct
+    sql: case when ${customfield_10089_satisfaction_category} IN ('Negative', 'Neutral', 'Positive') then ${issue_id} end ;;
+    drill_fields: [issue_detail*, customfield_10089_satisfaction_rating]
+    description: "Counts the total number of CSAT responses."
+  }
+
+  measure: pct_negative_csat {
+    label: "Negative CSAT %"
+    group_label: "Satisfaction (CSAT)"
+    type: number
+    value_format: "0.0%"
+    sql: ${negative_count_csat}/ nullif(${total_responses_csat},0) ;;
+    drill_fields: [issue_detail*, customfield_10089_satisfaction_rating]
+    description: "Calculates the percentage of negative (1,2) CSAT responses."
+  }
+
+  measure: pct_neutral_csat {
+    label: "Neutral CSAT %"
+    group_label: "Satisfaction (CSAT)"
+    type: number
+    value_format: "0.0%"
+    sql: ${neutral_count_csat}/ nullif(${total_responses_csat},0) ;;
+    drill_fields: [issue_detail*, customfield_10089_satisfaction_rating]
+    description: "Calculates the percentage of neutral (3) CSAT responses."
+  }
+
+  measure: pct_positive_csat {
+    label: "Positive CSAT %"
+    group_label: "Satisfaction (CSAT)"
+    type: number
+    value_format: "0.0%"
+    sql: ${positive_count_csat}/ nullif(${total_responses_csat},0) ;;
+    drill_fields: [issue_detail*, customfield_10089_satisfaction_rating]
+    description: "Calculates the percentage of positive (4,5) CSAT responses."
+  }
+
+  measure: pct_non_positive_csat {
+    label: "Non-Positive CSAT %"
+    group_label: "Satisfaction (CSAT)"
+    type: number
+    value_format: "0.0%"
+    sql: ${non_positive_count_csat}/ nullif(${total_responses_csat},0) ;;
+    drill_fields: [issue_detail*, customfield_10089_satisfaction_rating]
+    description: "Calculates the percentage of non-positive (1,2,3) CSAT responses."
   }
 
 #}
