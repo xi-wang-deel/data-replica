@@ -173,6 +173,7 @@
     3. Reply to this message with the plan set to address this off-boarding
   slack_users_column: slack_user_id
   model: alert_cs_unescalated_termination
+  slack_users_column_type: array
 
 - name: cs_model_skipped
   owner: customer_success
