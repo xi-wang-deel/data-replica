@@ -40,6 +40,7 @@ with final as (
         parse_json(query_pivots_used)::array as query_pivots
 
     from {{ source('data_observability', 'looker_history') }}
+    qualify row_number() over (partition by looker_history_id order by inserted_at desc) = 1
 )
 
 select *
