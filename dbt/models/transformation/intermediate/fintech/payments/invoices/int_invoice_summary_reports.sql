@@ -158,7 +158,7 @@ child_invoices as (
         left join invoices as i
             on
                 sr.organization_id = i.organization_id
-                and (array_contains(i.team_id::variant, sr.team_ids) or (i.team_id is null and i.type = 'PAYMENT_PROCESSING_FEE'))
+                and (array_contains(i.team_id::variant, sr.team_ids) or (i.team_id is null and i.contract_id < 0))
         left join {{ ref('stg_deel_public__invoices_payment_cycles') }} as ipc
             on i.invoice_id = ipc.invoice_id
         left join {{ ref('stg_deel_public__payment_cycle') }} as pc
