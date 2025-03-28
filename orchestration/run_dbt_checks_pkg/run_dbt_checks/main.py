@@ -132,6 +132,7 @@ test_categories = {
     "dbt_test/dbt_materialization_check.py": {"status": "active", "type": "warning"},
     "dbt_test/dbt_model_reference_test.py": {"status": "active", "type": "warning"},
     "dbt_test/dbt_pdh_models_validation.py": {"status": "active", "type": "error"},
+    "dbt_test/dbt_yml_column_definition.py": {"status": "active", "type": "warning"},
 }
 
 

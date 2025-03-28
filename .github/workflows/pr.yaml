@@ -468,7 +468,7 @@ jobs:
 
   dbt-checks-warnings:
     runs-on: [global-general]
-    needs: get_changed_files
+    needs: [get_changed_files, dbt_tests]
     if: ${{ needs.get_changed_files.outputs.run_dbt_checks == 'true' }}
     defaults:
       run:

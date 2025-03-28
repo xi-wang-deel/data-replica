@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_data_team__hr_integrations_map
+    config:
+      group: connectivity
     description: |
       Data Owner: Elia Ficapal, Connectivity & Fintech
 

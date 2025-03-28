@@ -9,7 +9,7 @@
 with final as (
     select
         feature_uuid,
-        product_item_name as feature_name,
+        product_item_name as feature_name
     from {{ source('data_team', 'manual_product_feature_ssot') }}
 )
 

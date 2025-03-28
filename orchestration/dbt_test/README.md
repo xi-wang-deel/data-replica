@@ -238,9 +238,19 @@ The check is for alerting developers of file changes that combine different file
 We execute lkml Validation directly in the Looker tool. Without properly validating our code, we can miss syntax errors that have widespread impacts across the Looker platform.
 - Core and non-core dbt models changes: looks for changes that combine both core and non-core dbt model files, as the PR review process is not the same for these two file types.
 
+See code [here.](dbt_yml_column_definition.py)
+
+</details>
+
+
+<details>
+<summary> dbt_yml_column_definition.py </summary><p></p>
+
+The check is for alerting developers that a column is declared in the yml description file but not implemented in the actual sql model.
 See code [here.](files_types_combined_changes_check.py)
 
 </details>
+
 
 ## dbt Check Feedback
 
