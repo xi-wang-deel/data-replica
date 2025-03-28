@@ -180,6 +180,30 @@ explore: dim_deel_engage_companies {
     sql_on: ${goals.goal_id} = ${goal_status.goal_id} ;;
   }
 
+  join: health_and_safety_completions {
+    view_label: "Health and Safety Completions"
+    from: dim_deel_engage_health_and_safety_completions
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${company_users.hris_organization_user_id} = ${health_and_safety_completions.hris_organization_user_id} ;;
+  }
+
+  join: deel_hq_goals {
+    view_label: "Deel HQ Goals"
+    from: fact_deel_engage_deel_hq_goals
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${goals.goal_id} = ${deel_hq_goals.goal_id} ;;
+  }
+
+  join: goal_links{
+    view_label: "Performance Goal Links"
+    from:  fact_deel_engage_linked_urls
+    type:  left_outer
+    relationship: one_to_one
+    sql_on: ${goals.goal_id} = ${goal_links.linked_url_id} ;;
+  }
+
 }
 
 explore: dim_deel_engage_cs_onboarding_organizations {

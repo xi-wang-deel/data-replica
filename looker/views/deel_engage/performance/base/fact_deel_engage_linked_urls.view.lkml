@@ -1,0 +1,135 @@
+view: fact_deel_engage_linked_urls {
+  sql_table_name:
+   -- if dev -- dev_analytics.engage.fact_deel_engage_linked_urls
+   -- if prod -- analytics.engage.fact_deel_engage_linked_urls
+   ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'NANA_ABRAMPAH' ;;
+## Created date:03/27/25;;
+## Updated date:03/27/25;;
+## Description:'';;
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: linked_url_id {
+    type: string
+    sql: ${TABLE}.linked_url_id ;;
+    description: "The ID of the linked url, primary key"
+  }
+
+  dimension: url_linkable_linked_url_id {
+    type: string
+    sql: ${TABLE}.url_linkable_linked_url_id ;;
+    description: "The Linkable linked url"
+  }
+
+  dimension_group: linked_url_updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.linked_url_updated_at ;;
+    description: "The last update timestamp"
+  }
+
+  dimension_group: linked_url_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.linked_url_created_at ;;
+    description: "The creation timestamp"
+  }
+
+  dimension: name {
+    type: string
+    sql: ${TABLE}.name ;;
+    description: "The name of the linked url"
+  }
+
+  dimension: url {
+    type: string
+    sql: ${TABLE}.url ;;
+    description: "The linked url"
+  }
+
+  dimension: url_linkable_id {
+    type: string
+    sql: ${TABLE}.url_linkable_id ;;
+    description: "Url Linkable ID"
+  }
+
+  dimension: url_linkable_type {
+    type: string
+    sql: ${TABLE}.url_linkable_type ;;
+    description: "Linked Url type"
+  }
+
+  dimension_group: url_linked_url_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.url_linked_url_created_at ;;
+    description: "Creation timestamp"
+  }
+
+  dimension_group: url_linked_url_updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.url_linked_url_updated_at ;;
+    description: "Last update timestamp"
+  }
+
+##################
+#---DIMENSIONS---#
+##################
+
+  measure: count_linked_urls {
+    type: count
+    description: "Count of Linked URLs"
+  }
+
+
+
+#}
+
+}
