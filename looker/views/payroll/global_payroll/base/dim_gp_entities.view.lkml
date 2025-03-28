@@ -668,6 +668,20 @@ For payroll cycles paid by SELF (client), it is the timestamp when the client ma
     sql: ${TABLE}.first_regular_payroll_payment_method;;
   }
 
+  dimension: first_calendar_cycle_start_date {
+    group_label: "Entity Information"
+    description: "The first expected cycle start date uploaded in payroll calendar"
+    type: date
+    sql: ${TABLE}.first_calendar_cycle_start_date;;
+  }
+
+  dimension: first_regular_approved_cycle_start_date {
+    group_label: "Entity Information"
+    description: "The cycle start date of the first REGULAR payroll approved for each entity "
+    type: date
+    sql: ${TABLE}.first_regular_approved_cycle_start_date;;
+  }
+
 
 #########################
 #---CUSTOM DIMENSIONS---#
