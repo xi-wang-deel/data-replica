@@ -57,3 +57,258 @@ models:
         description: |
           {{ doc("dim_gp_entities_historical__first_regular_payroll_payment_method") }}          
 
+      - name: first_calendar_cycle_start_date
+        description: |
+          {{ doc("dim_gp_entities_historical__first_calendar_cycle_start_date") }}
+
+      - name: first_regular_approved_cycle_start_date
+        description: |
+          {{ doc("dim_gp_entities_historical__first_regular_approved_cycle_start_date") }}          
+
+      - name: is_deactivated_entity
+        description: |
+          {{ doc("dim_gp_entities_historical__is_deactivated_entity") }}
+
+      - name: time_to_onboard_entity_hours_raw
+        description: |
+          {{ doc("dim_gp_entities_historical__time_to_onboard_entity_hours_raw") }}
+
+      - name: is_payroll_entity_setting_active
+        description: |
+          {{ doc("dim_gp_entities_historical__is_payroll_entity_setting_active") }}
+
+      - name: gp_enabled_at
+        description: |
+          {{ doc("dim_gp_entities_historical__gp_enabled_at") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("dim_gp_entities_historical__legal_entity_name") }}
+
+      - name: deactivation_reason
+        description: |
+          {{ doc("dim_gp_entities_historical__deactivation_reason") }}
+
+      - name: deactivated_at
+        description: |
+          {{ doc("dim_gp_entities_historical__deactivated_at") }}
+
+      - name: funding_request_g2n_feature_enabled_at
+        description: |
+          {{ doc("dim_gp_entities_historical__funding_request_g2n_feature_enabled_at") }}
+
+      - name: is_gp_soft_churn
+        description: |
+          {{ doc("dim_gp_entities_historical__is_gp_soft_churn") }}
+
+      - name: first_gainsight_project_created_at
+        description: |
+          {{ doc("dim_gp_entities_historical__first_gainsight_project_created_at") }}
+
+      - name: is_first_onboarded_entity
+        description: |
+          {{ doc("dim_gp_entities_historical__is_first_onboarded_entity") }}
+
+      - name: first_payroll_submitted_at
+        description: |
+          {{ doc("dim_gp_entities_historical__first_payroll_submitted_at") }}
+
+      - name: is_gp_hard_churn
+        description: |
+          {{ doc("dim_gp_entities_historical__is_gp_hard_churn") }}
+
+      - name: entity_created_at_adj
+        description: |
+          {{ doc("dim_gp_entities_historical__entity_created_at_adj") }}
+
+      - name: most_recent_approved_cycle_start_date
+        description: |
+          {{ doc("dim_gp_entities_historical__most_recent_approved_cycle_start_date") }}
+
+      - name: entity_setting_created_at
+        description: |
+          {{ doc("dim_gp_entities_historical__entity_setting_created_at") }}
+
+      - name: is_payroll_entity_active
+        description: |
+          {{ doc("dim_gp_entities_historical__is_payroll_entity_active") }}
+
+      - name: has_pricing_set
+        description: |
+          {{ doc("dim_gp_entities_historical__has_pricing_set") }}
+
+      - name: is_soft_gp_enabled
+        description: |
+          {{ doc("dim_gp_entities_historical__is_soft_gp_enabled") }}
+
+      - name: has_customer_deliverable_document
+        description: |
+          {{ doc("dim_gp_entities_historical__has_customer_deliverable_document") }}
+
+      - name: deactivation_reason_additional_details
+        description: |
+          {{ doc("dim_gp_entities_historical__deactivation_reason_additional_details") }}
+
+      - name: open_payroll_events
+        description: |
+          {{ doc("dim_gp_entities_historical__open_payroll_events") }}
+
+      - name: has_active_payroll_events
+        description: |
+          {{ doc("dim_gp_entities_historical__has_active_payroll_events") }}
+
+      - name: first_payroll_setting_created_at
+        description: |
+          {{ doc("dim_gp_entities_historical__first_payroll_setting_created_at") }}
+
+      - name: time_to_onboard_entity_days
+        description: |
+          {{ doc("dim_gp_entities_historical__time_to_onboard_entity_days") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("dim_gp_entities_historical__payment_method") }}
+
+      - name: first_payroll_cycle_completed_at
+        description: |
+          {{ doc("dim_gp_entities_historical__first_payroll_cycle_completed_at") }}
+
+      - name: first_parallel_payroll_cycle_completed_at
+        description: |
+          {{ doc("dim_gp_entities_historical__first_parallel_payroll_cycle_completed_at") }}
+
+      - name: deactivation_subreason
+        description: |
+          {{ doc("dim_gp_entities_historical__deactivation_subreason") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("dim_gp_entities_historical__payroll_legal_entity_id") }}
+
+      - name: last_payroll_setting_created_at
+        description: |
+          {{ doc("dim_gp_entities_historical__last_payroll_setting_created_at") }}
+
+      - name: gp_hard_churn_date
+        description: |
+          {{ doc("dim_gp_entities_historical__gp_hard_churn_date") }}          
+
+      - name: first_parallel_payroll_approved_at
+        description: |
+          {{ doc("dim_gp_entities_historical__first_parallel_payroll_approved_at") }}
+
+      - name: cycle_type
+        description: |
+          {{ doc("dim_gp_entities_historical__cycle_type") }}
+
+      - name: first_regular_payroll_approved_at
+        description: |
+          {{ doc("dim_gp_entities_historical__first_regular_payroll_approved_at") }}
+
+      - name: has_embedded_payroll_enabled
+        description: |
+          {{ doc("dim_gp_entities_historical__has_embedded_payroll_enabled") }}
+
+      - name: count_active_gp_contracts
+        description: |
+          {{ doc("dim_gp_entities_historical__count_active_gp_contracts") }}
+
+      - name: was_onboarded_with_existing_payroll_provider
+        description: |
+          {{ doc("dim_gp_entities_historical__was_onboarded_with_existing_payroll_provider") }}
+
+      - name: first_parallel_payroll_submitted_at
+        description: |
+          {{ doc("dim_gp_entities_historical__first_parallel_payroll_submitted_at") }}
+
+      - name: gp_soft_churn_date
+        description: |
+          {{ doc("dim_gp_entities_historical__gp_soft_churn_date") }}                    
+
+      - name: is_p90
+        description: |
+          {{ doc("dim_gp_entities_historical__is_p90") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("dim_gp_entities_historical__updated_at") }}
+
+      - name: switched_to_deel_payment_at
+        description: |
+          {{ doc("dim_gp_entities_historical__switched_to_deel_payment_at") }}
+
+      - name: gp_employee_app_access_allowed_at
+        description: |
+          {{ doc("dim_gp_entities_historical__gp_employee_app_access_allowed_at") }}
+
+      - name: number_chart_account
+        description: |
+          {{ doc("dim_gp_entities_historical__number_chart_account") }}
+
+      - name: is_gp_customer_deliverables_enabled
+        description: |
+          {{ doc("dim_gp_entities_historical__is_gp_customer_deliverables_enabled") }}
+
+      - name: has_allowed_gp_employee_app_access
+        description: |
+          {{ doc("dim_gp_entities_historical__has_allowed_gp_employee_app_access") }}
+
+      - name: country_code
+        description: |
+          {{ doc("dim_gp_entities_historical__country_code") }}          
+
+      - name: count_cost_centers
+        description: |
+          {{ doc("dim_gp_entities_historical__count_cost_centers") }}
+
+      - name: icp_id
+        description: |
+          {{ doc("dim_gp_entities_historical__icp_id") }}
+
+      - name: icp_name
+        description: |
+          {{ doc("dim_gp_entities_historical__icp_name") }}
+
+      - name: first_payroll_cycle_generated_at
+        description: |
+          {{ doc("dim_gp_entities_historical__first_payroll_cycle_generated_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("dim_gp_entities_historical__created_at") }}                    
+
+      - name: has_funding_request_g2n_enabled
+        description: |
+          {{ doc("dim_gp_entities_historical__has_funding_request_g2n_enabled") }}
+
+      - name: count_gp_employees_in_last_approved_cycle
+        description: |
+          {{ doc("dim_gp_entities_historical__count_gp_employees_in_last_approved_cycle") }}
+
+      - name: gp_customer_deliverables_enabled_at
+        description: |
+          {{ doc("dim_gp_entities_historical__gp_customer_deliverables_enabled_at") }}
+
+      - name: first_parallel_payroll_cycle_generated_at
+        description: |
+          {{ doc("dim_gp_entities_historical__first_parallel_payroll_cycle_generated_at") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("dim_gp_entities_historical__organization_id") }}
+
+      - name: first_regular_payroll_cycle_completed_at
+        description: |
+          {{ doc("dim_gp_entities_historical__first_regular_payroll_cycle_completed_at") }}
+
+      - name: first_regular_payroll_cycle_generated_at
+        description: |
+          {{ doc("dim_gp_entities_historical__first_regular_payroll_cycle_generated_at") }}
+
+      - name: count_customer_deliverables
+        description: |
+          {{ doc("dim_gp_entities_historical__count_customer_deliverables") }}
+
+      - name: first_regular_payroll_submitted_at
+        description: |
+          {{ doc("dim_gp_entities_historical__first_regular_payroll_submitted_at") }}
