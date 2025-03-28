@@ -72,6 +72,8 @@ include: "/looker/views/success/*/*gainsight_success_plan.view.lkml"
 
 include: "/looker/views/deel_growth/salesforce/*/salesforce_users.view.lkml"
 
+include: "/looker/views/reporting/payroll/*/*"
+
 
 
 
@@ -2256,7 +2258,7 @@ explore: rpt_payroll_forecast {
 }
 
 explore: rpt_payroll_processing_time_efficiency {
-  label: "Payroll Processing TIme Efficiency"
+  label: "Payroll Processing Time Efficiency"
   view_label: "» GP&Payroll Processing TIme Efficiency"
   description: "This is a reporting table aggregated at the payroll cycle level to measure efficiency in payroll processing, specifically in terms of time and PRM assignments"
 
@@ -2274,3 +2276,9 @@ explore: rpt_payroll_processing_time_efficiency {
     sql_on: ${fact_payroll_cycles.payroll_event_id}  = ${rpt_payroll_processing_time_efficiency.payroll_event_id};;
   }
 }
+
+explore: rpt_prm_country_assignment_by_month {
+  label: "PRM Country Assignment by Month"
+  view_label: "» PRM Country Assignment by Month"
+  description: "This is a reporting table aggregated at the monthly PRM level, showing country assignments for each PRM"
+  }

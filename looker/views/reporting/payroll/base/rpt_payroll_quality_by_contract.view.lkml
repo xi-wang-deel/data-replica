@@ -863,6 +863,13 @@ view: rpt_payroll_quality_by_contract {
     description: "Count the nunber of rejection events from payroll event steps"
   }
 
+  dimension: was_payroll_cycle_approved {
+    type: yesno
+    sql: ${TABLE}.was_payroll_cycle_approved ;;
+    description: "TRUE if there is a payroll cycle approval timestamp, FALSE if cycle was never approved"
+  }
+
+
   measure: count_payroll_cycles_drilldown {
     type: count_distinct
     sql: ${TABLE}.payroll_event_id ;;
