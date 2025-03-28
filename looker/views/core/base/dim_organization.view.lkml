@@ -1797,6 +1797,13 @@ view: dim_organization {
       Whitelabel is about offering aspects of the Deel platform whitelabelled, enabling staffing agencies, talent marketplaces, and enterprises to quickly offer global employment capabilities to their clients."
   }
 
+  dimension: has_reseller_tag {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}.has_reseller_tag ;;
+    description: "Boolean, whether the organization has reseller tag in the admin platform."
+  }
+
 #}
 
 ##################
