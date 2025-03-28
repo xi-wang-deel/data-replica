@@ -24,10 +24,28 @@ models:
       - name: conversation_id
         description: |
           {{ doc("deel_wiki_conversation_content__conversation_id") }}
+        data_tests:
+          - dbt_expectations.expect_column_unique_value_count_to_be_between:
+              min_value: 19000
+              max_value: 94000
+              row_condition: "message_type = 'ai'
+              and user_category in ('deel_everywhere', 'client', 'worker')
+              and date_trunc('month', conversation_initiated_at) = date_trunc('month', current_date - interval '1 month')"
+              severity: warn
+              meta: {'slack_channel_id': 'C089V7M657X'}
 
       - name: organization_id
         description: |
-            {{ doc("deel_wiki_conversations__organization_id") }}
+          {{ doc("deel_wiki_conversations__organization_id") }}
+        data_tests:
+          - dbt_expectations.expect_column_unique_value_count_to_be_between:
+              min_value: 5600
+              max_value: 20000
+              row_condition: "message_type = 'ai'
+              and user_category in ('deel_everywhere', 'client', 'worker')
+              and date_trunc('month', conversation_initiated_at) = date_trunc('month', current_date - interval '1 month')"
+              severity: warn
+              meta: {'slack_channel_id': 'C089V7M657X'}
 
       - name: user_id
         description:  |

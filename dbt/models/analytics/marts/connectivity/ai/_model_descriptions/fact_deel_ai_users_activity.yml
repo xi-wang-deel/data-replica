@@ -20,6 +20,15 @@ models:
 
       - name: user_id
         description: '{{ doc("deel_wiki_conversations__user_ref") }}'
+        data_tests:
+          - dbt_expectations.expect_column_unique_value_count_to_be_between:
+              min_value: 20000
+              max_value: 100000
+              row_condition: "is_active_l30_days = true
+              and user_category in ('deel_everywhere', 'client', 'worker')
+              and date_trunc('month', date_day) = date_trunc('month', current_date - interval '1 month')"
+              severity: warn
+              meta: {'slack_channel_id': 'C089V7M657X'}
 
       - name: organization_id
         description: '{{ doc("deel_wiki_conversations__organization_id") }}'
