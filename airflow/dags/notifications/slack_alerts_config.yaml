@@ -159,7 +159,7 @@
 
 - name: cs_unescalated_termination
   owner: customer_success
-  type: send_query_results
+  type: send_query_results_loop
   schedule_interval: '0 13 * * *'
   channel: C06GFRKDJ2H
   message: |

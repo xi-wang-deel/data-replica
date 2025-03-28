@@ -39,6 +39,6 @@ models:
         description: |
           {{ doc("deel_public_organization__name") }}
 
-      - name: slack_user_ids
+      - name: slack_user_id
         description: |
-          {{ doc("alert_cs_unescalated_termination__slack_user_ids") }}
+          {{ doc("alert_cs_unescalated_termination__slack_user_id") }}

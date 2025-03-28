@@ -50,7 +50,7 @@ terminations as (
             on do.csm_email = csm.deel_work_email
         left join {{ ref('dim_deel_org_chart_relationships') }} as csm_mgr
             on csm.manager_deel_work_email = csm_mgr.deel_work_email
-    where do.csm_email is not null
+    where do.csm_email is not null and csm.slack_user_id is not null and csm_mgr.slack_user_id is not null
 ),
 
 gainsight_activity as (
