@@ -127,7 +127,7 @@ if __name__ == '__main__':
     if changed_files_str:
         changed_files = changed_files_str.split()
         sql_changed_files = [changed_file.replace('dbt/', '') for changed_file in changed_files if
-                             changed_file.endswith('.sql')]
+                             changed_file.endswith('.sql') and changed_file.startswith('dbt/models/')]
         check_dbt_yml_column_definition(changed_files=sql_changed_files)
     else:
         log.error(
