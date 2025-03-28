@@ -201,7 +201,7 @@ explore: dim_deel_engage_companies {
     from:  fact_deel_engage_linked_urls
     type:  left_outer
     relationship: one_to_one
-    sql_on: ${goals.goal_id} = ${goal_links.linked_url_id} ;;
+    sql_on: ${goals.goal_id} = ${goal_links.url_linkable_id} ;;
   }
 
 }

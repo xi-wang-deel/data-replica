@@ -25,6 +25,7 @@ view: fact_deel_engage_linked_urls {
 
   dimension: linked_url_id {
     type: string
+    primary_key: yes
     sql: ${TABLE}.linked_url_id ;;
     description: "The ID of the linked url, primary key"
   }
