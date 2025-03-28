@@ -280,6 +280,27 @@ view: fact_emails {
               when ${TABLE}."HAS_SENT" = 'false' then 'No' else 'Null' end;;
   }
 
+  dimension: has_action_completed {
+    type: yesno
+    sql: ${TABLE}."HAS_ACTION_COMPLETED" ;;
+    description: "True if the user completed the expected action within 60 minutes of receiving the actionable email"
+  }
+
+  dimension_group: action_completed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."ACTION_COMPLETED_AT" ;;
+    description: "Timestamp on which the action was completed"
+  }
+
   dimension: other_recipients {
     type: string
     sql: ${TABLE}."OTHER_RECIPIENTS" ;;
@@ -409,6 +430,13 @@ view: fact_emails {
     sql: case when ${has_rendered_failure} = 'Yes' then ${email_id} end;;
   }
 
+  measure: emails_with_action_completed {
+    type: count_distinct
+    sql: ${email_id} ;;
+    filters: [has_action_completed: "Yes"]
+    description: "An email is considered action completed if a matching Amplitude event_type was fired by the same profile within 60 minutes after the email was sent"
+  }
+
   measure: open_rate {
     type: number
     value_format: "0.0%"
@@ -439,6 +467,13 @@ view: fact_emails {
     type: number
     value_format: "0.0%"
     sql: ${emails_clicked}/NULLIF(${emails_opened},0);;
+  }
+
+  measure: task_completion_rate {
+    type: number
+    value_format: "0.0%"
+    sql: ${emails_with_action_completed}/NULLIF(${emails_delivered},0);;
+    description: "Number of actionable emails that led to an Amplitude event within 60 minutes / Total number of actionable emails delivered"
   }
 
   measure: avg_emails_received{
