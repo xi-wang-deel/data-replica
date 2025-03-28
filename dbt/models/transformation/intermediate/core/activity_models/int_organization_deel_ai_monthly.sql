@@ -94,7 +94,7 @@ monthly_conversations as (
     where
         organization_id is not null
         and organization_id != '0'  -- internal users excluded
-        and user_category in ('client', 'worker')
+        and user_category in ('client', 'worker', 'deel_everywhere')
     group by 1, 2
 
 ),
