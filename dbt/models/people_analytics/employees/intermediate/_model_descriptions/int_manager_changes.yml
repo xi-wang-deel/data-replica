@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: int_manager_changes
+    config:
+      group: people
+    description: |
+      Intermediate table of the manager changes log
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc('int_manager_changes__unique_key') }}
+        data_tests:
+          - unique
+          - not_null
+

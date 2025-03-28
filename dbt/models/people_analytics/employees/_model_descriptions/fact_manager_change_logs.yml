@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: fact_manager_change_logs
+    config:
+      group: people
+    description: |
+      Table containing the records of the manager change logs
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc('fact_manager_change_logs__unique_key') }}
+        data_tests:
+          - unique
+          - not_null

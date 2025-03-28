@@ -1,0 +1,34 @@
+-- int_department_changes.sql
+
+{{
+  config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_PEOPLE_ANALYTICS_DB'),
+    schema = 'employees',
+    tags = ['people'],
+    )
+}}
+
+with base as (
+    select
+        hris_profile_id,
+        department,
+        dbt_valid_from,
+        dbt_valid_to
+
+    from {{ ref('departments_snapshot') }}
+    qualify row_number() over (partition by hris_profile_id, department order by dbt_valid_from) = 1
+    order by dbt_valid_from desc
+),
+
+departments_order as (
+    select
+        *,
+        row_number() over (partition by hris_profile_id order by dbt_valid_from) as department_order
+    from base
+)
+
+select
+    {{ dbt_utils.generate_surrogate_key(['hris_profile_id', 'dbt_valid_from' ])}} as unique_key,
+    *
+from departments_order
