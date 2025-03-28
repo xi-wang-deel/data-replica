@@ -1,4 +1,4 @@
--- shield_au_tax_data.sql
+-- tax_data.sql
 {{
   config(
     materialized = 'view',

@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: shield_au_taxes_hourly_reports
+    config:
+      group: contractors
+    description: |
+
+      DEV Owner: Oleksandr Kukla, BE Engineer
+
+      Final model for to store hourly report brakedown of shield au taxes.
+
+    columns:
+      - name: shield_au_tax_id
+        description: |
+          {{ doc("stg_deel_public__shield_au_taxes__shield_au_tax_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hourly_report_id
+        description: |
+          {{ doc("stg_deel_public__shield_au_taxes__hourly_report_id") }}
+        data_tests:
+          - unique
+
+      - name: prt_amount
+        description: |
+          {{ doc("stg_deel_public__shield_au_taxes__prt_amount") }}
+
+      - name: super_amount
+        description: |
+          {{ doc("stg_deel_public__shield_au_taxes__super_amount") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__shield_au_taxes__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__shield_au_taxes__updated_at") }}
+
+      - name: total_contractor_payment
+        description: |
+          {{ doc("shield_au_taxes_hourly_reports__total_contractor_payment") }}
+
+      - name: other
+        description: |
+          {{ doc("shield_au_taxes_hourly_reports__other") }}
+
+      - name: work
+        description: |
+          {{ doc("shield_au_taxes_hourly_reports__work") }}
+
+      - name: bonuses
+        description: |
+          {{ doc("shield_au_taxes_hourly_reports__bonuses") }}
+
+      - name: commissions
+        description: |
+          {{ doc("shield_au_taxes_hourly_reports__commissions") }}
+
+      - name: deduction
+        description: |
+          {{ doc("shield_au_taxes_hourly_reports__deduction") }}
+
+      - name: overtime
+        description: |
+          {{ doc("shield_au_taxes_hourly_reports__overtime") }}
+
+      - name: vat
+        description: |
+          {{ doc("shield_au_taxes_hourly_reports__vat") }}

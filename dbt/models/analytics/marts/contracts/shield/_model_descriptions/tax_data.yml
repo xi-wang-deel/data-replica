@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: shield_au_tax_data
+  - name: tax_data
     config:
       group: contractors
     description: |

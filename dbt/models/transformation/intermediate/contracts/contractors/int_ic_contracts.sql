@@ -103,6 +103,18 @@ last_month_revenue as (
     group by all
 ),
 
+first_contract_of_org as (
+    select
+        contract_id,
+        coalesce(
+            activated_at::date = first_value(activated_at::date) over (partition by organization_id order by activated_at::date asc),
+            false
+        ) as is_first_activated_contract_of_organization
+    from {{ ref('int_contracts') }}
+    where
+        activated_at is not null
+),
+
 base_contracts as (
     select
         -- Fields taken directly from int_contracts
@@ -133,8 +145,9 @@ base_contracts as (
             when c.creator_profile_id = c.worker_profile_id then 'worker'
             when c.creator_profile_id = c.client_profile_id then 'client'
             when c.creator_profile_id is null then null
-            else 'other'
+            else 'service_account'
         end as contract_creator_profile_type,
+        coalesce(fco.is_first_activated_contract_of_organization, false) as is_first_activated_contract_of_organization,
 
         -- Client fields
         le.name as client_entity_name,
@@ -242,6 +255,8 @@ base_contracts as (
             on c.contract_id = ip.contract_id
         left join last_month_revenue as lmr
             on c.contract_id = lmr.contract_id
+        left join first_contract_of_org as fco
+            on c.contract_id = fco.contract_id
     where c.contract_type_main = 'ic'
 ),
 

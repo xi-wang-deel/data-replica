@@ -107,3 +107,7 @@ Fee Revenue generated for the last complete month for COR and IC contracts. Reve
 {% docs int_ic_contracts__contract_creator_profile_type %}
 The type of the user profile that the given contract was created by. (Worker, Client or Other)
 {% enddocs %}
+
+{% docs int_ic_contracts__is_first_activated_contract_of_organization %}
+Boolean showing true if the given contract is the first ever activated contract of the organization.
+{% enddocs %}

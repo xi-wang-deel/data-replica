@@ -1232,6 +1232,10 @@ models:
         description: |
           {{ doc("int_ic_contracts__contract_creator_profile_type") }}
 
+      - name: is_first_activated_contract_of_organization
+        description: |
+          {{ doc("int_ic_contracts__is_first_activated_contract_of_organization") }}
+
 
 
 
