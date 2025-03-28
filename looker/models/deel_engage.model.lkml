@@ -10,6 +10,7 @@ include: "/looker/views/deel_engage/*/*/*.view.lkml"
 
 include: "../views/core/*/*dim_organization.view.lkml"
 include: "../views/core/*/*dim_hris_organization_users.view.lkml"
+include: "/looker/views/core/*/*dim_hris_profiles.view.lkml"
 include: "../views/core/*/*metrics_engage__bu_product_org_daily.view.lkml"
 
 
@@ -202,6 +203,14 @@ explore: dim_deel_engage_companies {
     type:  left_outer
     relationship: one_to_one
     sql_on: ${goals.goal_id} = ${goal_links.url_linkable_id} ;;
+  }
+
+  join: hris_profiles {
+    view_label: "Deel HR HRIS Profiles"
+    from:  dim_hris_profiles
+    type:  left_outer
+    relationship: one_to_one
+    sql_on: ${company_users.hris_profile_id} = ${hris_profiles.hris_profile_id} ;;
   }
 
 }

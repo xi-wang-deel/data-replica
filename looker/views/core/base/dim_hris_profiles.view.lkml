@@ -1,3 +1,8 @@
+access_grant: can_access_pii_data {
+  user_attribute: can_access_pii_data
+  allowed_values: [ "yes" ]
+}
+
 view: dim_hris_profiles {
   sql_table_name:
    -- if dev -- dev_analytics.core.dim_hris_profiles
