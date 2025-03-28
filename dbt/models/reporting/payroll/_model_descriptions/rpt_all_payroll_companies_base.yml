@@ -52,3 +52,15 @@ models:
         description: |
           {{ doc("rpt_all_payroll_companies_base__count_cycles") }}
 
+      - name: payroll_region
+        description: |
+          {{ doc("int_country__payroll_region") }}
+
+      - name: payroll_subregion
+        description: |
+          {{ doc("int_country__payroll_subregion") }}
+
+      - name: payroll_region_tier
+        description: |
+          {{ doc("int_country__payroll_region_tier") }}
+

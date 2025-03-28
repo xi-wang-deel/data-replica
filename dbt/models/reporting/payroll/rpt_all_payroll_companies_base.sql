@@ -43,14 +43,14 @@ final_astute as (
 
 final_paygroup as (
     select
-        month,
+        pg.month,
         'PayGroup' as company_name,
-        pyg_subsidiary as subsidiary_name,
-        alpha_2 as country,
-        count(distinct company_group_name) as count_organizations,
-        count(distinct legal_entity_name) as count_entities,
-        sum(count_employees) as count_employees,
-        sum(count_payslips) as count_employees,
+        pg.pyg_subsidiary as subsidiary_name,
+        c.alpha_2 as country,
+        count(distinct pg.company_group_name) as count_organizations,
+        count(distinct pg.legal_entity_name) as count_entities,
+        sum(pg.count_employees) as count_employees,
+        sum(pg.count_payslips) as count_payslips,
         null as count_cycles
     from {{ ref('fact_paygroup_entity_data') }} as pg
         left join {{ ref('dim_country') }} as c
@@ -68,14 +68,24 @@ raw_payspace as (
 
 final_payspace as (
     select
-        date_trunc('month', transaction_month) as transaction_month,
+        date_trunc('month', raw_payspace.transaction_month) as transaction_month,
         'PaySpace' as company_name,
         null as subsidiary_name,
-        alpha_2 as country,
-        count(distinct case when is_managed_payspace = true then payspace_organization_id end) as count_organizations,
-        count(distinct case when is_managed_payspace = true then payspace_entity_id end) as count_entities,
-        sum(case when is_managed_payspace = true and revenue_type = 'Recurring' then employees_active end) as count_employees,
-        sum(case when is_managed_payspace = true and revenue_type = 'Recurring' then payslips_billed end) as count_payslips,
+        c.alpha_2 as country,
+        count(distinct case when raw_payspace.is_managed_payspace = true then raw_payspace.payspace_organization_id end) as count_organizations,
+        count(distinct case when raw_payspace.is_managed_payspace = true then raw_payspace.payspace_entity_id end) as count_entities,
+        sum(case
+            when
+                raw_payspace.is_managed_payspace = true
+                and raw_payspace.revenue_type = 'Recurring'
+                then raw_payspace.employees_active
+        end) as count_employees,
+        sum(case
+            when
+                raw_payspace.is_managed_payspace = true
+                and raw_payspace.revenue_type = 'Recurring'
+                then raw_payspace.payslips_billed
+        end) as count_payslips,
         null as count_cycles
     from raw_payspace
         left join {{ ref('dim_country') }} as c
@@ -100,6 +110,8 @@ payslips_data as (
         1 = 1
         and p.payslip_status = 'published'
         and month >= '2024-01-01'
+        -- filter out Deel HQ org for reporting
+        and pc.organization_id != '3536'
     group by all
     order by 1, 2
 
@@ -118,6 +130,8 @@ cycle_data as (
         1 = 1
         and cycle_action_state = 'COMPLETE'
         and net_salaries > 0
+        -- filter out Deel HQ org for reporting
+        and organization_id != '3536'
     group by all
     order by 1, 2
 
@@ -140,7 +154,11 @@ eor_deel_data as (
         1 = 1
         and ca.date >= '2024-01-01'
         and ca.contract_type_main = 'eor'
-        and is_active_on_date = true
+        and ca.is_active_on_date = true
+        -- filter out legacy entities (Capital GES SA, GoGlobal GEO Limited) for EOR entities reporting
+        and c.eor_legal_entity_id not in ('27744', '27788', '27723')
+        -- filter out Deel HQ org for reporting
+        and c.organization_id != '3536'
     group by all
 ),
 
@@ -160,7 +178,9 @@ peo_deel_data as (
         1 = 1
         and ca.date >= '2024-01-01'
         and ca.contract_type_main = 'peo'
-        and is_active_on_date = true
+        and ca.is_active_on_date = true
+        -- filter out Deel HQ org for reporting
+        and c.organization_id != '3536'
     group by all
 ),
 
@@ -188,6 +208,8 @@ gp_deel_data as (
         and month >= '2024-01-01'
         and (t.is_pay_group = false or t.is_pay_group is null)
         and pc.experience_type = 'GP'
+        -- filter out Deel HQ org for reporting
+        and pc.organization_id != '3536'
     group by all
 ),
 
@@ -209,6 +231,8 @@ usp_deel_data as (
         and ca.contract_type_main = 'gp'
         and ca.is_usp_embedded_contract = true
         and ca.is_active_on_date = true
+        -- filter out Deel HQ org for reporting
+        and c.organization_id != '3536'
     group by all
 ),
 
@@ -311,7 +335,18 @@ union_final as (
 
 select
     {{ dbt_utils.generate_surrogate_key(['month', 'company_name', 'subsidiary_name', 'country']) }} as unique_key,
-    *
+    union_final.month,
+    union_final.company_name,
+    union_final.subsidiary_name,
+    union_final.country,
+    union_final.count_organizations,
+    union_final.count_entities,
+    union_final.count_employees,
+    union_final.count_payslips,
+    union_final.count_cycles,
+    c.payroll_region,
+    c.payroll_subregion,
+    c.payroll_region_tier
 from union_final
     left join {{ ref('dim_country') }} as c
         on union_final.country = c.alpha_2
