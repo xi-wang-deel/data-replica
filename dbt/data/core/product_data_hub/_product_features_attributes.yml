@@ -18,7 +18,9 @@ seeds:
               field: feature_name
               config:
                 where: "is_revenue_generating = true"
-
+          - relationships:
+              to: source('data_team', 'manual_product_feature_ssot')
+              field: product_item_name
 
       - name: data_team_ownership
         description: |

@@ -114,4 +114,4 @@ contracts_multiple_signatories_enablement,contracts,feature,IC Data Analytics,TR
 deel_hr_features_discovery,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,no_adoption: 0 adopted Deel HR features; adoption: >= 1 adopted Deel HR features
 deel_hr_org_chart_adoption,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: 0-10%; adopted:  >=10%
 deel_hr_time_tracking,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,FALSE,FALSE,,no_adoption: no usage; adopted:  >=1 uses
-contracts_invoicing_policies,contracts,feature,IC Data Analytics,TRUE,FALSE,FALSE,FALSE,,test
+contracts_invoicing_policies,contracts,feature,IC Data Analytics,TRUE,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more
