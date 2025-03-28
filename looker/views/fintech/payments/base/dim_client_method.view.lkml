@@ -64,6 +64,11 @@ view: dim_client_method {
     sql: ${TABLE}."PROFILE_ID" ;;
   }
 
+  dimension: organization_id {
+    type: number
+    sql: ${TABLE}."ORGANIZATION_ID" ;;
+  }
+
   dimension_group: updated {
     type: time
     timeframes: [
@@ -76,10 +81,5 @@ view: dim_client_method {
       year
     ]
     sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
-  }
-
-  measure: count {
-    type: count
-    drill_fields: [bank_details_name]
   }
 }

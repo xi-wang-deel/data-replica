@@ -1837,6 +1837,13 @@ explore: organization {
     sql_on: ${contracts.client_legal_entity_id} = ${client_wallets.legal_entity_id} ;;
   }
 
+  join: dim_client_method {
+    view_label: "Client Methods"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${organization.organization_id} = ${dim_client_method.organization_id} ;;
+  }
+
 }
 
 explore: share_authorizations {}
