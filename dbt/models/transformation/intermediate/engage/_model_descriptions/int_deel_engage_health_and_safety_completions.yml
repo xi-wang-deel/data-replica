@@ -29,6 +29,10 @@ models:
         description: |
           {{ doc("stg_deel_hr_suite__questions__text") }}
 
+      - name: label
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_options__label") }}
+
       - name: assignable_type
         description: |
           {{ doc("stg_deel_hr_suite__assignments__assignable_type") }}

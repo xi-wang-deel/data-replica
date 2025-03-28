@@ -6,9 +6,8 @@
     tags = ['daily', 'engage']
 ) }}
 
-with final as (
-    select
-        {{ dbt_utils.generate_surrogate_key(['u.hris_organization_user_id','f.created_at', 'f.updated_at']) }} as unique_key,
+with base as (
+    select distinct
         u.hris_organization_user_id,
         u.organization_id,
         q.text,
@@ -35,9 +34,24 @@ with final as (
             on u.hris_organization_user_id = ffs.hris_organization_user_id
     where
         ao.label = 'Yes'
-        and f.assignable_type = 'Journey'
+        and f.assignable_type = 'journey'
         and fss.scopeable_type_slug = 'assignment'
         and q.text = 'Do you need a certificate of completion?'
+
+),
+
+final as (
+
+    select
+        {{ dbt_utils.generate_surrogate_key(['hris_organization_user_id','created_at', 'updated_at']) }} as unique_key,
+        hris_organization_user_id,
+        organization_id,
+        text,
+        label,
+        assignable_type,
+        created_at,
+        updated_at
+    from base
 
 )
 
