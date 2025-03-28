@@ -54,5 +54,28 @@ view: +fact_deel_it_contracts {
       drill_fields: [detail*]
       value_format_name: gbp
     }
+
+  measure: sum_total_early_cancellation_fee {
+    label: "Total Early Cancellation Fee"
+    group_label: "Early Cancellations"
+    type: sum
+    sql: ${expected_early_cancellation_fee} ;;
+    drill_fields: [detail*]
+    value_format: "#.00"
+    description: "Sum total of how much in expected early cancellation fees do we expect to receive if the contract is cancelled today. For rentals. "
+
+    }
+
+  measure: sum_expected_end_of_contract_purchase_price {
+    label: "Total Expected End of Contract Purchase Price"
+    group_label: "Early Cancellations"
+    type: sum
+    sql: ${expected_end_of_contract_purchase_price} ;;
+    drill_fields: [detail*]
+    value_format: "#.00"
+    description: "Sum total of end of contract purchase price of items we expect to receive if the contract is cancelled today. For rentals."
+    }
+
+
   #}
 }
