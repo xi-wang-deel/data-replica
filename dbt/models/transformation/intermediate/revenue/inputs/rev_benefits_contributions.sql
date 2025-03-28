@@ -132,3 +132,9 @@ select
     {{ dbt_utils.generate_surrogate_key(['invoice_id', 'report_id', 'contract_id', 'revenue_stream_id']) }} as unique_key,
     *
 from final
+--temporarily fix to solve the duplicates issues on pipeline
+where invoice_id not in (
+    '28017450',
+    '28017485',
+    '28019883'
+)

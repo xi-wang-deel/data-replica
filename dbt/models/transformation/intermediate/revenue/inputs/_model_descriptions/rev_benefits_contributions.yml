@@ -48,6 +48,10 @@ models:
         description: |
           {{ doc("rev_common_fields__line_item_type") }}
 
+      - name: type
+        description: |
+          {{ doc("rev_benefits_contributions__type") }}
+
       - name: invoice_status
         description: |
           {{ doc("rev_fx_deel_card__invoice_status") }}
@@ -84,11 +88,19 @@ models:
         description: |
           {{ doc("rev_benefits_contributions__contract_country") }}
 
-      - name: total_usd
-        description: |
-          {{ doc("rev_benefits_contributions__total_usd") }}
-
       - name: markup_percentage
         description: |
           {{ doc("rev_benefits_contributions__markup_percentage") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("rev_benefits_contributions__profile_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("rev_benefits_contributions__team_id") }}
+
+      - name: report_id
+        description: |
+          {{ doc("rev_benefits_contributions__report_id") }}
 
