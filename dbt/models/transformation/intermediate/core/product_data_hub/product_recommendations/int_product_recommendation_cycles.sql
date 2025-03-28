@@ -16,9 +16,10 @@ with marketing_banners_base as (
     select
         date_trunc('day', date(imp.impression_time)) as saved_date,
         r.organization_id,
-        regexp_replace(cn.campaign_name, '^.*recommendation engine: ', '') as campaign_name_trimmed,
+        regexp_replace(regexp_replace(cn.campaign_name, '^.*recommendation engine: ', ''), '_asset.*', '') as campaign_name_trimmed,
         case
             when campaign_name_trimmed = 'deel ai' then 'deel_ai'
+            when campaign_name_trimmed = 'deel it' then 'deel_it'
             else campaign_name_trimmed
         end as product,
         imp.impression_id,
@@ -39,7 +40,7 @@ with marketing_banners_base as (
     select
         date_trunc('day', date(click.click_time)) as saved_date,
         r.organization_id,
-        regexp_replace(cn.campaign_name, '^.*recommendation engine: ', '') as campaign_name_trimmed,
+        regexp_replace(regexp_replace(cn.campaign_name, '^.*recommendation engine: ', ''), '_asset.*', '') as campaign_name_trimmed,
         case
             when campaign_name_trimmed = 'deel ai' then 'deel_ai'
             else campaign_name_trimmed
