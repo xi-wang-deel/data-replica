@@ -189,10 +189,9 @@ eor_legal_active_contracts as (
 
 deel_expense_cards as (
     select
-        organization_id,
+        legal_entity_id,
         iff(status = 'ACTIVE', true, false) as is_expense_card_enabled
     from {{ ref('stg_deel_expense_cards__legal_entities') }}
-    qualify row_number() over (partition by organization_id order by updated_at desc) = 1
 
 ),
 
@@ -336,7 +335,7 @@ final as (
         left join eor_legal_active_contracts as eac
             on le.legal_entity_id = eac.legal_entity_id
         left join deel_expense_cards as dec
-            on le.organization_id = dec.organization_id
+            on le.legal_entity_id = dec.legal_entity_id
 )
 
 select *
