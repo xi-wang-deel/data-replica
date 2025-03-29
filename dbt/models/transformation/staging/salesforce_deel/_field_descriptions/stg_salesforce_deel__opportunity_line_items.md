@@ -1,5 +1,4 @@
-
-# stg_salesforce_deel_opportunity_line_items
+# stg_salesforce_deel__opportunity_line_items
 
 {% docs stg_salesforce_deel_opportunity_line_items__opportunity_id %}
 Identifier for an opportunity in Salesforce
@@ -70,6 +69,10 @@ Minimum payment for the line item
 
 {% docs stg_salesforce_deel_opportunity_line_items__order_form_duration %}
 The duration of the deal, in months
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__count_parallel_runs %}
+Count of parallel runs associated with the opportunity line item.
 {% enddocs %}
 
 {% docs stg_salesforce_deel_opportunity_line_items__order_form_start_date %}

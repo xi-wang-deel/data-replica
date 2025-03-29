@@ -118,6 +118,7 @@ final as (
         line_items.discount,
         line_items.order_form_minimum_payment,
         line_items.order_form_duration,
+        line_items.count_parallel_runs,
         quote_line_items.dcr_fee_percent,
         quote_line_items.dcr_fee_type,
         quote_line_items.ic_contract_type,

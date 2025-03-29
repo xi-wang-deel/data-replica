@@ -176,3 +176,11 @@ Count of total COR (SHD), EOR, IC, GP, PEO and USP contracts created, with a Sta
 {% docs rpt_cs_onboarding_readiness__count_total_contracts_created %}
 Count of COR (SHD), EOR, IC, GP, PEO and USP contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists).
 {% enddocs %}
+
+{% docs rpt_cs_onboarding_readiness__onboarding_days_sales_gld %}
+Number of days between Onboarding Date and Sales Expected Go Live Date.
+{% enddocs %}
+
+{% docs rpt_cs_onboarding_readiness__onboarding_days_current_gld %}
+Number of days between Onboarding Date and Current Expected Go Live Date.
+{% enddocs %}

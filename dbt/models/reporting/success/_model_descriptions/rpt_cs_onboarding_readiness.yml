@@ -172,6 +172,10 @@ models:
         description: |
           {{ doc("rpt_cs_onboarding_readiness__is_onboarding_before_order_form") }}
 
+      - name: count_parallel_runs
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__count_parallel_runs") }}
+
       - name: count_cor_contracts_created_within_first_cycle
         description: |
           {{ doc("rpt_cs_onboarding_readiness__count_cor_contracts_created_within_first_cycle") }}
@@ -227,3 +231,11 @@ models:
       - name: count_total_contracts_created
         description: |
           {{ doc("rpt_cs_onboarding_readiness__count_total_contracts_created") }}
+
+      - name: onboarding_days_sales_gld
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__onboarding_days_sales_gld") }}
+
+      - name: onboarding_days_current_gld
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__onboarding_days_current_gld") }}

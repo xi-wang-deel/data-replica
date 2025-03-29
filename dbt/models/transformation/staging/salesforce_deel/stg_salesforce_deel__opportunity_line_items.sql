@@ -33,6 +33,7 @@ with final as (
         expected_mrr_currency_c as expected_mrr,
         minimum_payment_c as order_form_minimum_payment,
         dealhub_duration_c as order_form_duration,
+        count_parallel_runs_c as count_parallel_runs,
 
         -- Dates
         first_invoice_date_c as first_invoice_date,

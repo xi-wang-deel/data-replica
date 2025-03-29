@@ -31,7 +31,8 @@ cso_enriched as (
         lower(bo.account_owner_segment) as ao_segment,
         cso.success_plan_id,
         cso.entity_id,
-        coalesce(cso.entity_id is not null and dsaoe.legal_entity_id is null, false) as is_fake_entity_id,
+        -- Considering that the entity is not fake if it has a match in dim_legal_entity
+        coalesce(cso.entity_id is not null and dle.legal_entity_id is null, false) as is_fake_entity_id,
         lower(cso.product) as success_plan_product,
         lower(cso.success_plan_type) as success_plan_type,
         coalesce(
@@ -80,6 +81,7 @@ cso_enriched as (
         cso.start_date as success_plan_start_date,
         so.order_form_signed_date,
         soli.order_form_start_date,
+        soli.count_parallel_runs,
         cso.sales_expected_go_live_date,
         cso.current_expected_go_live_date,
         cso.due_date as success_plan_due_date,
@@ -200,6 +202,8 @@ cso_enriched as (
             on coalesce(soli.opportunity_id, cso.sf_opportunity_id) = so.opportunity_id
         left join {{ ref('dim_signup_and_onboarding_entities') }} as dsaoe
             on cso.entity_id = dsaoe.legal_entity_id
+        left join {{ ref('dim_legal_entity') }} as dle
+            on cso.entity_id = dle.legal_entity_id
         -- In order to assess whether a certain contract is within the SP scope, we ensure that it starts in the same month as the sales expected go live date
         left join contracts as c1
             on
@@ -312,6 +316,7 @@ csoe_transformed as (
         min(csoe.success_plan_start_date) as success_plan_start_date,
         min(csoe.order_form_signed_date) as order_form_signed_date,
         min(csoe.order_form_start_date) as order_form_start_date,
+        min(csoe.count_parallel_runs) as count_parallel_runs,
         min(csoe.sales_expected_go_live_date) as sales_expected_go_live_date,
         min(csoe.current_expected_go_live_date) as current_expected_go_live_date,
         min(csoe.success_plan_due_date) as success_plan_due_date,
@@ -438,6 +443,7 @@ csoet_enhanced as (
         end as client_ready_deadline_date_current_gld,
         order_form_signed_date,
         order_form_start_date,
+        count_parallel_runs,
         sales_expected_go_live_date,
         current_expected_go_live_date,
         success_plan_due_date,
@@ -566,6 +572,8 @@ csoet_enhanced as (
             + count_peo_contracts_created
             + count_usp_contracts_created
         ) as count_total_contracts_created,
+        datediff(day, onboarding_date, sales_expected_go_live_date) as onboarding_days_sales_gld,
+        datediff(day, onboarding_date, current_expected_go_live_date) as onboarding_days_current_gld,
 
     from
         csoe_transformed
@@ -622,6 +630,7 @@ final as (
         is_onboarding_before_order_form,
 
         -- Numbers --
+        count_parallel_runs,
         count_cor_contracts_created_within_first_cycle,
         count_cor_contracts_created,
         count_eor_contracts_created_within_first_cycle,
@@ -635,7 +644,9 @@ final as (
         count_usp_contracts_created_within_first_cycle,
         count_usp_contracts_created,
         count_total_contracts_created_within_first_cycle,
-        count_total_contracts_created
+        count_total_contracts_created,
+        onboarding_days_sales_gld,
+        onboarding_days_current_gld
 
     from
         csoet_enhanced

@@ -89,6 +89,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_duration") }}
 
+      - name: count_parallel_runs
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__count_parallel_runs") }}
+
       - name: order_form_start_date
         description: |
           {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_start_date") }}
