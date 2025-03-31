@@ -468,6 +468,14 @@ view: +fact_jira_issues {
     description: "Custom Risk Reporting Project Risk ordered Event Score (customfield_12408)"
   }
 
+  dimension: rr_days_open{
+    type: number
+    label: "Days Open"
+    group_label: "Risk Reporting"
+    sql: datediff('day', ${created_at_date}, coalesce(${resolved_at_date}, current_date())) ;;
+    description: "Custom Risk Reporting Project Risk days open, from created date to resolved date or current date if still open."
+  }
+
   dimension: status_sop_category {
     type: string
     sql:
