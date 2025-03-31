@@ -66,7 +66,7 @@ final as (
         he.city,
         he.zip_code,
         he.country as residence_country_code,
-        he.contract_country as contract_country_code,
+        he.contract_country_code,
         he.work_location,
 
         -- Demographics

@@ -25,7 +25,7 @@ contracts as (
         workers.full_name,
         workers.worker_status,
         contracts.group_name,
-        contracts.contract_country
+        contracts.contract_country_code
     from {{ ref('dim_worker_contracts_source') }} as contracts
         left join {{ ref('dim_workers_source') }} as workers
             on contracts.deel_people_id = workers.deel_people_id
@@ -40,7 +40,7 @@ final as (
         c.full_name,
         c.group_name,
         c.worker_status,
-        c.contract_country,
+        c.contract_country_code,
         sum(iff(li.type in ('SHIELD_MANAGEMENT_FEE'), li.total_usd, 0)) as deel_mgmt_fees,
         sum(iff(li.type in ('BACKGROUND_CHECK_FEE'), li.total_usd, 0)) as background_check_fees,
         sum(iff(li.type in ('IC_MILESTONE', 'IC_WORK', 'IC_EXPENSE', 'IC_TAX_VAT'), li.total_usd, 0)) as total_work_usd,

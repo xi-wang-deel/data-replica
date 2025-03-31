@@ -183,7 +183,7 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
         c.seniority_level,
         c.worker_status,
         c.contract_state,
-        c.contract_country,
+        c.contract_country_code,
         c.first_work_date as contract_start_date,
         c.termination_end_date,
         c.end_date,

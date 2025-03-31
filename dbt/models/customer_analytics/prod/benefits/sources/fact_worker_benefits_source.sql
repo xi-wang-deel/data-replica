@@ -33,7 +33,7 @@ with final as (
         standard_monthly_contribution_by_client,
         standard_monthly_contribution_by_employee,
         standard_total_monthly_cost_of_plan,
-        country_code,
+        contract_country_code,
         number_of_dependents_on_plan,
         change_type,
         qle_type,

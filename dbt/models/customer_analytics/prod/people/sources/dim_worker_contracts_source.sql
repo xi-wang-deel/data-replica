@@ -22,7 +22,7 @@ with final as (
         job_title,
         seniority_level,
         contract_scope,
-        contract_country,
+        contract_country_code,
         contract_state,
         group_name,
         client_legal_entity_id,

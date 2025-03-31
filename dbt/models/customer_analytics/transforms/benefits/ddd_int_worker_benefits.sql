@@ -103,7 +103,7 @@ final as (
             when ecb.contract_type = 'EOR' then ecb.employee_period_contribution
             when c.contract_type = 'peo' then peo_benefits.total_contribution
         end as standard_total_monthly_cost_of_plan,
-        c.contract_country as country_code,
+        c.contract_country_code,
         ecb.number_of_dependents as number_of_dependents_on_plan,
         case
             when ecb.contract_type = 'EOR' then '-'

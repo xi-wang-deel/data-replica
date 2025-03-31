@@ -71,7 +71,7 @@ models:
         description: |
           {{ doc("ddd_int_employment_terms__compensation_scale") }}
 
-      - name: contract_country
+      - name: contract_country_code
         description: |
           {{ doc("ddd_int_employment_terms__contract_country") }}
 

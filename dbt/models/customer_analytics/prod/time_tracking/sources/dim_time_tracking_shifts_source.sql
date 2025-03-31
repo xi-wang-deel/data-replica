@@ -38,7 +38,7 @@ final as (
         w.email,
         c.contract_type,
         (case when (c.is_hourly_compensation) then 'hourly' else 'salaried' end) as employee_type,
-        c.contract_country,
+        c.contract_country_code,
         c.group_name,
         le.name as legal_entity_name,
         s.shift_date_utc_start_at as shift_start_date,

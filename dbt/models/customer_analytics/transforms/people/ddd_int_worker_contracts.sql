@@ -371,7 +371,7 @@ final as (
         c.job_title,
         c.seniority_level,
         c.contract_scope,
-        c.contract_country,
+        c.contract_country as contract_country_code,
         c.contract_state,
         c.team_id as group_id,
         teams.name as group_name,

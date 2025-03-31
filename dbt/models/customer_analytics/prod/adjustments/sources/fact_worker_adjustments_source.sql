@@ -84,7 +84,7 @@ result_eor as (
         rp.name as reviewed_by,
         c.approvers_required,
         c.group_name as team,
-        c.contract_country as country,
+        c.contract_country_code,
         ar.vendor_name as vendor
     from {{ ref('stg_deel_adjustments__adjustments') }} as ar
         inner join {{ ref('ddd_int_worker_contracts') }} as c on ar.contract_oid = c.contract_oid
@@ -167,7 +167,7 @@ result_ic as (
         reviewerprofile.name as reviewed_by,
         c.approvers_required,
         c.group_name as team,
-        c.contract_country as country,
+        c.contract_country_code,
         '' as vendor
     from {{ ref('stg_deel_public__hourly_report') }} as hr
         left join {{ ref('ddd_int_worker_contracts') }} as c on coalesce(hr.shield_source_contract_id, hr.contract_id) = c.contract_id
