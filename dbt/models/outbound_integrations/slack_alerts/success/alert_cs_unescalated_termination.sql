@@ -34,7 +34,7 @@ with contracts as (
     where
         is_shielded = true
         and is_termination_addressable = true
-        and termination_created_at::date = current_date - interval '1 day'
+        and termination_created_at::date >= current_date - interval '2 days'
 ),
 
 terminations as (

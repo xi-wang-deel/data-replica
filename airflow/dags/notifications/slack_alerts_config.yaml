@@ -160,7 +160,7 @@
 - name: cs_unescalated_termination
   owner: customer_success
   type: send_query_results_loop
-  schedule_interval: '0 13 * * *'
+  schedule_interval: '0 13 * * 1-5'
   channel: C06GFRKDJ2H
   message: |
     Your client, listed below, triggered an addressable off-boarding.
