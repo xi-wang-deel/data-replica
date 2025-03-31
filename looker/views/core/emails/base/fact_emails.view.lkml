@@ -94,9 +94,9 @@ view: fact_emails {
     description: "Indicates the importance of the email template, can be 'high', 'medium' or 'low'."
   }
 
-  dimension: event_action {
+  dimension: event_name {
     type: string
-    sql: ${TABLE}."EVENT_ACTION" ;;
+    sql: ${TABLE}."EVENT_NAME" ;;
     description: "The Amplitude event name to be saved when users are expected to complete an action by clicking on a button."
   }
 
