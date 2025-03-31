@@ -293,6 +293,7 @@ final as (
         base_organization.peo_hrx_manager_id,
         base_organization.deel_it_sdr_account_owner_id,
         base_organization.deel_it_solutions_consultant_id,
+        base_organization.gs_company_id,
 
         -- Strings
         base_organization.name,

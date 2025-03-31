@@ -842,3 +842,7 @@ models:
       - name: has_reseller_tag
         description: |
           {{ doc("base_organization__has_reseller_tag") }}
+      
+      - name: gs_company_id
+        description: |
+          {{ doc("stg_gainsight_deel__company__gs_company_id") }}

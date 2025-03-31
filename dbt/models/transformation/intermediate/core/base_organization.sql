@@ -544,6 +544,7 @@ usp_enablement as (
 csm_journey_gainsight as (
     select distinct
         organization_id,
+        gs_company_id,
         csm_journey,
         collections_handover_reason
     from {{ ref('stg_gainsight_deel__company') }}
@@ -640,6 +641,7 @@ final as (
         salesforce_accounts.deel_it_solutions_consultant_id,
         salesforce_accounts.mobility_sdr_account_owner,
         salesforce_accounts.mobility_sdr_account_owner_email,
+        gs.gs_company_id,
 
         -- Strings
         org.name,
