@@ -21,18 +21,25 @@ contracts as (
         {{ ref('dim_contracts') }}
 
     where
-        lower(primary_product_code) in ('shd','eor','ic','gp','peo','usp')
+        lower(primary_product_code) in ('shd', 'eor', 'ic', 'gp', 'peo', 'usp')
 ),
 
 cso_enriched as (
-    select distinct
+    select
         cso.unique_key,
         cso.organization_id,
         lower(bo.account_owner_segment) as ao_segment,
         cso.success_plan_id,
         cso.entity_id,
         -- Considering that the entity is not fake if it has a match in dim_legal_entity
-        coalesce(cso.entity_id is not null and dle.legal_entity_id is null, false) as is_fake_entity_id,
+        coalesce(
+            cso.entity_id = cso.organization_id
+            or (
+                cso.entity_id is not null
+                and dle.legal_entity_id is null
+            ),
+            false
+        ) as is_fake_entity_id,
         lower(cso.product) as success_plan_product,
         lower(cso.success_plan_type) as success_plan_type,
         coalesce(
@@ -97,17 +104,19 @@ cso_enriched as (
             end
         ) as min_cor_contract_creation_date_within_first_cycle,
         min(c1.contract_start_date) as min_cor_contract_start_date,
-        count(distinct 
-            case 
+        count(
+            distinct
+            case
                 when date_trunc(month, c1.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date) then c1.contract_id
             end
         ) as count_cor_contracts_created_within_first_cycle,
-        count(distinct 
-            case 
-                when 
-                    date_trunc(month, c1.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date) 
-                    and c1.contract_start_date <= ifnull(cso.closed_date,'9999-12-31')
-                then c1.contract_id
+        count(
+            distinct
+            case
+                when
+                    date_trunc(month, c1.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
+                    and c1.contract_start_date <= coalesce(cso.closed_date, '9999-12-31')
+                    then c1.contract_id
             end
         ) as count_cor_contracts_created,
         min(c2.contract_creation_date) as min_eor_contract_creation_date,
@@ -117,17 +126,19 @@ cso_enriched as (
             end
         ) as min_eor_contract_creation_date_within_first_cycle,
         min(c2.contract_start_date) as min_eor_contract_start_date,
-        count(distinct 
-            case 
+        count(
+            distinct
+            case
                 when date_trunc(month, c2.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date) then c1.contract_id
             end
         ) as count_eor_contracts_created_within_first_cycle,
-        count(distinct 
-            case 
-                when 
-                    date_trunc(month, c2.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date) 
-                    and c2.contract_start_date <= ifnull(cso.closed_date,'9999-12-31')
-                then c2.contract_id
+        count(
+            distinct
+            case
+                when
+                    date_trunc(month, c2.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
+                    and c2.contract_start_date <= coalesce(cso.closed_date, '9999-12-31')
+                    then c2.contract_id
             end
         ) as count_eor_contracts_created,
         min(c3.contract_creation_date) as min_ic_contract_creation_date,
@@ -137,58 +148,66 @@ cso_enriched as (
             end
         ) as min_ic_contract_creation_date_within_first_cycle,
         min(c3.contract_start_date) as min_ic_contract_start_date,
-        count(distinct 
-            case 
+        count(
+            distinct
+            case
                 when date_trunc(month, c3.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date) then c3.contract_id
             end
         ) as count_ic_contracts_created_within_first_cycle,
-        count(distinct 
-            case 
-                when 
-                    date_trunc(month, c3.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date) 
-                    and c3.contract_start_date <= ifnull(cso.closed_date,'9999-12-31')
-                then c3.contract_id
+        count(
+            distinct
+            case
+                when
+                    date_trunc(month, c3.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
+                    and c3.contract_start_date <= coalesce(cso.closed_date, '9999-12-31')
+                    then c3.contract_id
             end
         ) as count_ic_contracts_created,
-        count(distinct 
-            case 
+        count(
+            distinct
+            case
                 when date_trunc(month, c4.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date) then c4.contract_id
             end
         ) as count_gp_contracts_created_within_first_cycle,
-        count(distinct 
-            case 
-                when 
-                    date_trunc(month, c4.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date) 
-                    and c4.contract_start_date <= ifnull(cso.closed_date,'9999-12-31')
-                then c4.contract_id
+        count(
+            distinct
+            case
+                when
+                    date_trunc(month, c4.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
+                    and c4.contract_start_date <= coalesce(cso.closed_date, '9999-12-31')
+                    then c4.contract_id
             end
         ) as count_gp_contracts_created,
-        count(distinct 
-            case 
+        count(
+            distinct
+            case
                 when date_trunc(month, c5.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date) then c5.contract_id
             end
         ) as count_peo_contracts_created_within_first_cycle,
-        count(distinct 
-            case 
-                when 
-                    date_trunc(month, c5.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date) 
-                    and c5.contract_start_date <= ifnull(cso.closed_date,'9999-12-31')
-                then c5.contract_id
+        count(
+            distinct
+            case
+                when
+                    date_trunc(month, c5.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
+                    and c5.contract_start_date <= coalesce(cso.closed_date, '9999-12-31')
+                    then c5.contract_id
             end
         ) as count_peo_contracts_created,
-        count(distinct 
-            case 
+        count(
+            distinct
+            case
                 when date_trunc(month, c6.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date) then c6.contract_id
             end
         ) as count_usp_contracts_created_within_first_cycle,
-        count(distinct 
-            case 
-                when 
-                    date_trunc(month, c6.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date) 
-                    and c6.contract_start_date <= ifnull(cso.closed_date,'9999-12-31')
-                then c6.contract_id
+        count(
+            distinct
+            case
+                when
+                    date_trunc(month, c6.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
+                    and c6.contract_start_date <= coalesce(cso.closed_date, '9999-12-31')
+                    then c6.contract_id
             end
-        ) as count_usp_contracts_created,
+        ) as count_usp_contracts_created
 
     from
         {{ ref('cs_onboarding') }} as cso
@@ -208,37 +227,37 @@ cso_enriched as (
         left join contracts as c1
             on
                 cso.organization_id = c1.organization_id
-                and product in ('cor','shield','core','shd')
+                and cso.product in ('cor', 'shield', 'core', 'shd')
                 and c1.primary_product_code in ('shd')
                 and date_trunc(month, c1.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date)
         left join contracts as c2
             on
                 cso.organization_id = c2.organization_id
-                and product in ('eor','core')
+                and cso.product in ('eor', 'core')
                 and c2.primary_product_code = 'eor'
                 and date_trunc(month, c2.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
         left join contracts as c3
             on
                 cso.organization_id = c3.organization_id
-                and product in ('ic','core')
+                and cso.product in ('ic', 'core')
                 and c3.primary_product_code = ('ic')
                 and date_trunc(month, c3.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
         left join contracts as c4
             on
                 cso.organization_id = c4.organization_id
-                and product in ('gp')
+                and cso.product in ('gp')
                 and c4.primary_product_code = 'gp'
                 and date_trunc(month, c4.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
         left join contracts as c5
             on
                 cso.organization_id = c5.organization_id
-                and product in ('peo')
+                and cso.product in ('peo')
                 and c5.primary_product_code = 'peo'
                 and date_trunc(month, c5.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
         left join contracts as c6
             on
                 cso.organization_id = c6.organization_id
-                and product in ('usp')
+                and cso.product in ('usp')
                 and c6.primary_product_code = 'usp'
                 and date_trunc(month, c6.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
 
@@ -255,11 +274,11 @@ cso_enriched as (
 ),
 
 aux as (
-    select 
+    select
         success_plan_id,
         count(distinct opportunity_line_item_id) as count_opportunity_line_items_sp_level
 
-    from 
+    from
         cso_enriched
 
     group by
@@ -279,10 +298,10 @@ csoe_transformed as (
 
     -- If there is a match for an opportunity line item, we take that product
     select csoe.*
-    from 
+    from
         cso_enriched as csoe
         inner join aux on csoe.success_plan_id = aux.success_plan_id
-    where 
+    where
         csoe.success_plan_type = 'core'
         and aux.count_opportunity_line_items_sp_level = 1
         and csoe.opportunity_line_item_id is not null
@@ -290,7 +309,7 @@ csoe_transformed as (
     union all
 
     -- If there is no match for an opportunity line item, we manually add a 'core' product
-    select distinct
+    select
         min(csoe.unique_key) as unique_key,
         min(csoe.organization_id) as organization_id,
         min(csoe.ao_segment) as ao_segment,
@@ -339,17 +358,17 @@ csoe_transformed as (
         min(csoe.min_ic_contract_start_date) as min_ic_contract_start_date,
         min(csoe.count_ic_contracts_created) as count_ic_contracts_created_within_first_cycle,
         min(csoe.count_ic_contracts_created) as count_ic_contracts_created,
-        min(count_gp_contracts_created_within_first_cycle) as count_gp_contracts_created_within_first_cycle,
-        min(count_gp_contracts_created) as count_gp_contracts_created,
-        min(count_peo_contracts_created_within_first_cycle) as count_peo_contracts_created_within_first_cycle,
-        min(count_peo_contracts_created) as count_peo_contracts_created,
-        min(count_usp_contracts_created_within_first_cycle) as count_usp_contracts_created_within_first_cycle,
-        min(count_usp_contracts_created) as count_usp_contracts_created
+        min(csoe.count_gp_contracts_created_within_first_cycle) as count_gp_contracts_created_within_first_cycle,
+        min(csoe.count_gp_contracts_created) as count_gp_contracts_created,
+        min(csoe.count_peo_contracts_created_within_first_cycle) as count_peo_contracts_created_within_first_cycle,
+        min(csoe.count_peo_contracts_created) as count_peo_contracts_created,
+        min(csoe.count_usp_contracts_created_within_first_cycle) as count_usp_contracts_created_within_first_cycle,
+        min(csoe.count_usp_contracts_created) as count_usp_contracts_created
 
-    from 
+    from
         cso_enriched as csoe
         inner join aux on csoe.success_plan_id = aux.success_plan_id
-    where 
+    where
         csoe.success_plan_type = 'core'
         and aux.count_opportunity_line_items_sp_level = 0
 
@@ -394,8 +413,7 @@ csoet_enhanced as (
                 then min_ic_contract_start_date
             when success_plan_product = 'peo'
                 then peo_add_people_step_date
-            -- Pending reference field for USP
-            else null
+        -- Pending reference field for USP
         end as employee_onboarding_step_completion_date,
         case
             when success_plan_product in ('cor', 'shield')
@@ -411,7 +429,7 @@ csoet_enhanced as (
             -- The reference field for PEO should be the OBM Assignment Date in Salesforce Onboarding Project - to be replaced whenever possible
             when success_plan_product = 'peo'
                 then actual_start_date
-            -- Pending reference field for USP
+        -- Pending reference field for USP
         end as client_ready_date,
         case
             when success_plan_product in ('cor', 'core', 'eor', 'ic', 'shield')
@@ -449,10 +467,10 @@ csoet_enhanced as (
         success_plan_due_date,
         actual_go_live_date_corrected,
         gp_upload_documents_step_date,
-        iff (
+        iff(
             sales_expected_go_live_date is null
             or (
-                success_plan_product in ('gp','peo','usp')
+                success_plan_product in ('gp', 'peo', 'usp')
                 and (
                     entity_id is null
                     or entity_id is not null and is_fake_entity_id
@@ -468,14 +486,14 @@ csoet_enhanced as (
                     when
                         sales_expected_go_live_date is null
                         and (
-                            success_plan_product in ('gp','peo','usp')
+                            success_plan_product in ('gp', 'peo', 'usp')
                             and entity_id is null
                         )
                         then 'missing sales expected go live date | missing entity'
                     when
                         sales_expected_go_live_date is null
                         and (
-                            success_plan_product in ('gp','peo','usp')
+                            success_plan_product in ('gp', 'peo', 'usp')
                             and entity_id is not null
                             and is_fake_entity_id
                         )
@@ -483,14 +501,14 @@ csoet_enhanced as (
                     when
                         sales_expected_go_live_date is not null
                         and (
-                            success_plan_product in ('gp','peo','usp')
+                            success_plan_product in ('gp', 'peo', 'usp')
                             and entity_id is null
                         )
                         then 'missing entity'
                     when
                         sales_expected_go_live_date is not null
                         and (
-                            success_plan_product in ('gp','peo','usp')
+                            success_plan_product in ('gp', 'peo', 'usp')
                             and entity_id is not null
                             and is_fake_entity_id
                         )
@@ -498,9 +516,9 @@ csoet_enhanced as (
                     when
                         sales_expected_go_live_date is null
                         and (
-                            success_plan_product not in ('gp','peo','usp')
+                            success_plan_product not in ('gp', 'peo', 'usp')
                             or (
-                                success_plan_product in ('gp','peo','usp')
+                                success_plan_product in ('gp', 'peo', 'usp')
                                 and entity_id is not null
                                 and not is_fake_entity_id
                             )
@@ -573,7 +591,7 @@ csoet_enhanced as (
             + count_usp_contracts_created
         ) as count_total_contracts_created,
         datediff(day, onboarding_date, sales_expected_go_live_date) as onboarding_days_sales_gld,
-        datediff(day, onboarding_date, current_expected_go_live_date) as onboarding_days_current_gld,
+        datediff(day, onboarding_date, current_expected_go_live_date) as onboarding_days_current_gld
 
     from
         csoe_transformed
