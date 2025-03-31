@@ -1978,6 +1978,13 @@ explore: fact_payroll_processing {
     fields: [dim_contracts.contract_oid, dim_contracts.is_active_now, dim_contracts.activated_at_date, dim_contracts.deactivated_at_date, dim_contracts.compensation_currency]
   }
 
+  join:  fact_payroll_adjustments {
+    view_label: "Payroll Adjustments Integrations"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payroll_processing.contract_id} = ${fact_payroll_adjustments.contract_id} and  ${fact_payroll_processing.payroll_event_id} = ${fact_payroll_adjustments.payroll_event_id} ;;
+  }
+
 }
 
 explore: fact_payspace_entity_metrics {
