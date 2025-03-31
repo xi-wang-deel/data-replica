@@ -458,6 +458,14 @@ view: rpt_cs_onboarding_readiness {
     ;;
   }
 
+  dimension: count_parallel_runs_ {
+    group_label: "Metrics"
+    type: string
+    sql: ${TABLE}.count_parallel_runs ;;
+    description: "Count of parallel runs associated with the opportunity line item."
+    hidden: yes
+  }
+
   dimension: count_cor_contracts_created_within_first_cycle_ {
     group_label: "Metrics"
     type: string
@@ -559,6 +567,7 @@ view: rpt_cs_onboarding_readiness {
     type: string
     sql: ${TABLE}.count_total_contracts_created_within_first_cycle ;;
     description: "Count of total COR (SHD), EOR, IC, GP, PEO and USP contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
+    hidden: yes
   }
 
   dimension: count_total_contracts_created_ {
@@ -566,6 +575,23 @@ view: rpt_cs_onboarding_readiness {
     type: string
     sql: ${TABLE}.count_total_contracts_created ;;
     description: "Count of COR (SHD), EOR, IC, GP, PEO and USP contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
+    hidden: yes
+  }
+
+  dimension: onboarding_days_sales_gld_ {
+    group_label: "Metrics"
+    type: string
+    sql: ${TABLE}.onboarding_days_sales_gld ;;
+    description: "Number of days between Onboarding Date and Sales Expected Go Live Date."
+    hidden: yes
+  }
+
+  dimension: onboarding_days_current_gld_ {
+    group_label: "Metrics"
+    type: string
+    sql: ${TABLE}.onboarding_days_current_gld ;;
+    description: "Number of days between Onboarding Date and Current Expected Go Live Date."
+    hidden: yes
   }
 #}
 

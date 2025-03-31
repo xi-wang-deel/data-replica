@@ -50,8 +50,8 @@ view: +rpt_cs_onboarding_readiness {
 
 #{
   dimension_group: expected_go_live_date {
-    label: "Expected Go Live Date"
-    description: "Expected go-live date of the success plan."
+    label: "{% if expected_go_live_date_parameter == 'sales_gld' %} Sales {% else %} Current {% endif %} Expected Go Live Date"
+    description: "{% if expected_go_live_date_parameter == 'sales_gld' %} Go-live date Sales committed to within the Order Form (same as expected_first_payroll_start_date). {% else %} Current expected go-live date of the success plan. {% endif %}."
     sql:
     case
       when '{% parameter expected_go_live_date_parameter %}' = 'sales_gld' then to_date(${sales_expected_go_live_date})
@@ -87,6 +87,20 @@ view: +rpt_cs_onboarding_readiness {
     {% endif %}
     ;;
   }
+
+  dimension: onboarding_days_ {
+    group_label: "Metrics"
+    label: "Onboarding Days ({% if expected_go_live_date_parameter == 'sales_gld' %} Sales {% else %} Current {% endif %})"
+    description: "Number of days between Onboarding Date and {% if expected_go_live_date_parameter == 'sales_gld' %} Sales {% else %} Current {% endif %} Expected Go Live Date."
+    sql:
+    case
+      when '{% parameter expected_go_live_date_parameter %}' = 'sales_gld' then ${onboarding_days_sales_gld_}
+      when '{% parameter expected_go_live_date_parameter %}' = 'current_gld' then ${onboarding_days_current_gld_}
+    end
+    ;;
+    type: number
+    value_format_name: decimal_0
+  }
 #}
 
 ##################
@@ -100,6 +114,14 @@ view: +rpt_cs_onboarding_readiness {
     description: "Count of unique combinations of Success Plan ID & Product"
     sql: ${unique_key} ;;
     type: count_distinct
+    value_format_name: decimal_0
+  }
+
+  measure: count_parallel_runs {
+    label: "Count Parallel Runs"
+    description: "Count of parallel runs associated with the opportunity line item."
+    sql: ${count_parallel_runs_} ;;
+    type: sum
     value_format_name: decimal_0
   }
 
@@ -227,6 +249,29 @@ view: +rpt_cs_onboarding_readiness {
     value_format_name: decimal_0
   }
 
+  measure: onboarding_days_sales_gld {
+    label: "AVG Onboarding Days (Sales GLD)"
+    description: "Average number of days between Onboarding Date and Sales Expected Go Live Date."
+    sql: ${onboarding_days_sales_gld_} ;;
+    type: average
+    value_format_name: decimal_0
+  }
+
+  measure: onboarding_days_current_gld {
+    label: "AVG Onboarding Days (Current GLD)"
+    description: "Average number of days between Onboarding Date and Current Expected Go Live Date."
+    sql: ${onboarding_days_current_gld_} ;;
+    type: average
+    value_format_name: decimal_0
+  }
+
+  measure: onboarding_days {
+    label: "AVG Onboarding Days ({% if expected_go_live_date_parameter == 'sales_gld' %} Sales {% else %} Current {% endif %})"
+    description: "Average number of days between Onboarding Date and {% if expected_go_live_date_parameter == 'sales_gld' %} Sales {% else %} Current {% endif %} Expected Go Live Date."
+    sql: ${onboarding_days_} ;;
+    type: average
+    value_format_name: decimal_0
+  }
 #}
 
 }
