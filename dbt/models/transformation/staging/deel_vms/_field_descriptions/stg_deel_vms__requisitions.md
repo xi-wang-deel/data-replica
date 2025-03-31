@@ -111,4 +111,11 @@ Date when status was updated
 Timestamp of update of the record
 {% enddocs %}
 
+{% docs stg_deel_vms__requisitions__activated_at %}
+Timestamp when requisition is live, as in shared with at least 1 vendor.
+{% enddocs %}
+
+{% docs stg_deel_vms__requisitions__deactivated_at %}
+Timestamp when no vendor can submit the given requistion (reaches status closed).
+{% enddocs %}
 

@@ -48,6 +48,8 @@ with final as (
         r.end_date,
         r.status_updated_at,
         iff(r.requisition_status = 'CLOSED', r.status_updated_at, null) as closed_at,
+        r.activated_at,
+        r.deactivated_at,
         r.created_at,
         r.updated_at
     from {{ ref('stg_deel_vms__requisitions') }} as r

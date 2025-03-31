@@ -48,6 +48,8 @@ with final as (
         end_date,
         status_updated_at,
         closed_at,
+        activated_at,
+        deactivated_at,
         created_at,
         updated_at
     from {{ ref('int_requisitions') }}

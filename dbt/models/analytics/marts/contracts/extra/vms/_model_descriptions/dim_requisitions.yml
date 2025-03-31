@@ -141,3 +141,11 @@ models:
       - name: count_of_candidates_with_contract
         description: |
           {{ doc("int_requisitions__count_of_candidates_with_contract") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("stg_deel_vms__requisitions__activated_at") }}
+
+      - name: deactivated_at
+        description: |
+          {{ doc("stg_deel_vms__requisitions__deactivated_at") }}

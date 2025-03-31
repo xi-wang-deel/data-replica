@@ -40,10 +40,12 @@ with final as (
         rate_min,
 
         -- Timestamps
+        created_at,
         start_date,
         end_date,
         status_updated_at,
-        created_at,
+        activated_at,
+        deactivated_at,
         updated_at
 
     from
