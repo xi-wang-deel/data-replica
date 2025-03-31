@@ -33,6 +33,7 @@ select
     --employees
     e.num_employees_enriched,
     e.segment_enriched,
+    e.sub_segment_enriched,
     e.num_employees_enriched_source,
     e.num_employees_sources_list,
 

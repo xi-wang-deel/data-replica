@@ -36,6 +36,10 @@ with employee_clean_up as (
             when num_employees_enriched between 201 and 2000 then 'MM'
             when num_employees_enriched > 2000 then 'ENT'
             else 'no_segment_attributed'
+        end as sub_segment_enriched,
+        case
+            when sub_segment_enriched in ('SMB1', 'SMB2') then 'SMB'
+            else sub_segment_enriched
         end as segment_enriched,
 
         case
@@ -69,6 +73,7 @@ final as (
         account_id,
         num_employees_enriched,
         segment_enriched,
+        sub_segment_enriched,
         num_employees_enriched_source,
         num_employees_sources_list
     from employee_clean_up

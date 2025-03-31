@@ -72,3 +72,18 @@ models:
         description: |
           {{ doc("outbound_salesforce_account__total_overdue_eor_work_invoices_usd") }}
 
+      - name: num_employees_enriched
+        description: |
+          {{ doc("int_account_enriched_num_employees__num_employees_enriched") }}
+
+      - name: segment_enriched
+        description: |
+          {{ doc("int_account_enriched_num_employees__segment_enriched") }}
+
+      - name: hq_country_iso_2_enriched
+        description: |
+          {{ doc("int_account_enriched_country__hq_country_iso_2_enriched") }}
+
+      - name: sub_region_enriched
+        description: |
+          {{ doc("int_account_enriched_country__sub_region_enriched") }}

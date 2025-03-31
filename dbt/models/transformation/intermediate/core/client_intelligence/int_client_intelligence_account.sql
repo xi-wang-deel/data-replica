@@ -70,6 +70,7 @@ final as (
         ae.hq_country_iso_2_enriched,
         c.name as hq_country_name_enriched,
         ae.segment_enriched,
+        ae.sub_segment_enriched,
 
         -- Numerics
         ae.num_employees_enriched,

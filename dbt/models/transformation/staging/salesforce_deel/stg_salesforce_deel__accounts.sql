@@ -140,6 +140,7 @@ with final as (
         d_b_primary_address_c as duns_and_bradstreet_country,
         enr_company_hq_country_c as cognism_country,
         country_rev_ops_picklist_c as revops_country,
+        country_data_vendor_c as vendor_country,
 
         --employees
         employee_count_c as sfdc_employees,
