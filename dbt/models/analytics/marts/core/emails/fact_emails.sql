@@ -63,7 +63,7 @@ final as (
         emails.has_bounced,
         emails.has_rendered_failure,
         emails.has_complaint,
-        coalesce(action_completions.has_action_completed, false) as has_action_completed,
+        coalesce(action_completions.has_action_completed_60_mins, false) as has_action_completed_60_mins,
 
         emails.email_sent_at,
         emails.email_delivered_at,

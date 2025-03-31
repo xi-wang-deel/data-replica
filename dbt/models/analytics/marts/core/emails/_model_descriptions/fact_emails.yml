@@ -146,9 +146,9 @@ models:
         description: |
           {{ doc("int_emails__has_complaint") }}
 
-      - name: has_action_completed
+      - name: has_action_completed_60_mins
         description: |
-          {{ doc("int_email_action_completions__has_action_completed") }}
+          {{ doc("int_email_action_completions__has_action_completed_60_mins") }}
 
       - name: email_sent_at
         description: |

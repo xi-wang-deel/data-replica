@@ -51,14 +51,15 @@ final as (
     select
         emails.email_id,
         emails.event_name_lowered as event_name,
-        true as has_action_completed,
+        count_if(amplitude_events.event_at between emails.email_sent_at and dateadd(minute, 60, emails.email_sent_at)
+        ) > 0 as has_action_completed_60_mins,
         min(amplitude_events.event_at) as action_completed_at  -- first event per matching email
     from emails
         inner join amplitude_events
             on
                 emails.last_profile_id = amplitude_events.profile_id
                 and emails.event_name_lowered = amplitude_events.event_name_lowered
-                and amplitude_events.event_at between emails.email_sent_at and dateadd(minute, 60, emails.email_sent_at) -- 60 min window after email sent
+                and emails.email_sent_at <= amplitude_events.event_at -- ensure event occurred after email was sent
     group by 1, 2
 
 )
