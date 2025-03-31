@@ -374,13 +374,23 @@ managers_multilayers as ( -- CTE to get information about the 1st manager all th
         {%- for i in range(2,11) %}
             m{{ i }}.manager_preferred_name as manager_level_{{ i }},
         {%- endfor %}
+        {%- for i in range(2,11) %}
+            m{{ i }}.manager_work_email as manager_level_{{ i }}_email,
+        {%- endfor %}
 
         concat(
             m1.manager_preferred_name
             {%- for i in range(2,11) %}
                 , case when manager_level_{{ i }} is not null then concat(' / ', manager_level_{{ i }}) else '' end --noqa
             {%- endfor %}
-        ) as manager_route
+        ) as manager_route,
+
+        concat(
+            m1.manager_work_email
+            {%- for i in range(2,11) %}
+                , case when manager_level_{{ i }}_email is not null then concat(' / ', manager_level_{{ i }}_email) else '' end --noqa
+            {%- endfor %}
+        ) as manager_email_route
 
     from
         managers_base as m1
@@ -532,6 +542,7 @@ final as (
             mm.manager_level_{{ i }},
         {% endfor %}
         mm.manager_route,
+        mm.manager_email_route,
         cf.sales_region,
         cf.sales_subregion,
         cf.sales_segment,

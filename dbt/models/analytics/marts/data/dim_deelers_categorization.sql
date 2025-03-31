@@ -37,6 +37,8 @@ with final as (
         manager_preferred_name,
         manager_work_email,
         manager_slack_user_id,
+        manager_route,
+        manager_email_route,
         job_title,
         timezone,
         acquired_org,

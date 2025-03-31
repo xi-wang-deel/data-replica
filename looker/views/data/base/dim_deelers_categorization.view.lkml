@@ -257,6 +257,18 @@ view: dim_deelers_categorization {
     description: "Boolean showing if the worker is a manager"
   }
 
+  dimension: manager_route {
+    type: string
+    sql: ${TABLE}.manager_route ;;
+    description: ""
+  }
+
+  dimension: manager_email_route {
+    type: string
+    sql: ${TABLE}.manager_email_route ;;
+    description: ""
+  }
+
 #}
 
 }
