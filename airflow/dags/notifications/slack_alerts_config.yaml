@@ -805,7 +805,7 @@
 - name: mercury_account_migration
   owner: payments
   type: send_query_results_loop
-  schedule_interval: '0 * * * *'
+  schedule_interval: '0 9 * * *'
   channel: C08J9ED2T4K
   message: |
     Here’s a list of transactions from your client that went to the old Mercury account. Please check with the client to make sure they use the correct bank details for their next payment. 
