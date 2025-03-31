@@ -38,11 +38,11 @@ models:
         description: |
           {{ doc("stg_deel_hr_suite__goals__goal_status_id") }}
       
-      - name: title
+      - name: goal_title
         description: |
           {{ doc("stg_deel_hr_suite__goals__title") }}
       
-      - name: path
+      - name: goal_path
         description: |
           {{ doc("stg_deel_hr_suite__goals__path") }}
       
@@ -70,10 +70,6 @@ models:
         description: |
           {{ doc("stg_deel_hr_suite__goals__marked_as_pending_at") }}
       
-      - name: _fivetran_synced
-        description: |
-          {{ doc("stg_deel_hr_suite__goals___fivetran_synced") }}
-      
       - name: rejected_at
         description: |
           {{ doc("stg_deel_hr_suite__goals__rejected_at") }}
@@ -86,13 +82,9 @@ models:
         description: |
           {{ doc("stg_deel_hr_suite__goals__due_at") }}
       
-      - name: updated_at
+      - name: latest_updated_at
         description: |
           {{ doc("stg_deel_hr_suite__goals__updated_at") }}
-      
-      - name: deleted_at
-        description: |
-          {{ doc("stg_deel_hr_suite__goals__deleted_at") }}
       
       - name: approved_at
         description: |
@@ -101,4 +93,12 @@ models:
       - name: starts_at
         description: |
           {{ doc("stg_deel_hr_suite__goals__starts_at") }}
+
+      - name: goal_approval_status
+        description: |
+          {{ doc("int_deel_engage_goals__goal_approval_status") }}
+
+      - name: latest_goal_status
+        description: |
+          {{ doc("stg_deel_engage__goal_statuses__goal_status_slug") }}
       

@@ -19,18 +19,23 @@ with final as (
         approved_by_hris_organization_user_id,
         rejected_by_hris_organization_user_id,
         marked_as_pending_by_hris_organization_user_id,
-        title as goal_title,
-        path as goal_path,
+        goal_title,
+        goal_path,
         should_sub_goals_inherit_visibility,
+        richtext_description,
+        is_progress_tracking_disabled,
+        goal_status_id,
         starts_at,
         due_at,
-        deleted_at,
         created_at,
-        updated_at,
         approved_at,
         rejected_at,
-        marked_as_pending_at
-    from {{ ref('stg_deel_hr_suite__goals') }}
+        marked_as_pending_at,
+        latest_updated_at,
+        latest_goal_status,
+        goal_approval_status
+
+    from {{ ref('int_deel_engage_goals') }}
 )
 
 select * from final

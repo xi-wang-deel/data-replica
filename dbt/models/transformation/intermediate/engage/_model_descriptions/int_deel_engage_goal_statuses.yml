@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: int_deel_engage_goal_statuses
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      This model tracks the statuses of goals in the Deel Engage
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_deel_engage_goal_statuses__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: goal_id
+        description: |
+          {{ doc("stg_deel_engage__goal_status_goals__goal_id") }}
+
+      - name: goal_status
+        description: |
+          {{ doc("stg_deel_engage__goal_statuses__goal_status_slug") }}
+
+      - name: status_created_at
+        description: |
+          {{ doc("stg_deel_engage__goal_statuses__created_at") }}
+
+      - name: status_updated_at
+        description: |
+          {{ doc("stg_deel_engage__goal_statuses__updated_at") }}

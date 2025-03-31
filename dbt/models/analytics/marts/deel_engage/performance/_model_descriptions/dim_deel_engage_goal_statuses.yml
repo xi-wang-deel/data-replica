@@ -27,3 +27,7 @@ models:
       - name: status_created_at
         description: |
           {{ doc("stg_deel_engage__goal_statuses__created_at") }}
+
+      - name: status_updated_at
+        description: |
+          {{ doc("stg_deel_engage__goal_statuses__updated_at") }}
