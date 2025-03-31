@@ -1,0 +1,101 @@
+version: 2
+
+models:
+  - name: fact_payroll_parsing_engine_batches
+    config:
+      group: payroll
+    description: |
+        
+        Table to register usage of the feature with payroll parsing engine. 
+        Feature description: https://docs.google.com/document/d/1JgEBsqexpcb9KfY4ryIxR2jpylpPEQBCht_b1MaBB_8/edit?tab=t.0#heading=h.nmtts8ti32wk
+
+    columns:
+      - name: batch_id
+        description: |
+          {{ doc("fact_payroll_parsing_engine_batches__batch_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("fact_payroll_parsing_engine_batches__organization_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("fact_payroll_parsing_engine_batches__legal_entity_id") }}
+
+      - name: template_id
+        description: |
+          {{ doc("fact_payroll_parsing_engine_batches__template_id") }}
+
+      - name: batch_name
+        description: |
+          {{ doc("fact_payroll_parsing_engine_batches__batch_name") }}
+
+      - name: description
+        description: |
+          {{ doc("fact_payroll_parsing_engine_batches__description") }}
+
+      - name: country
+        description: |
+          {{ doc("fact_payroll_parsing_engine_batches__country") }}
+
+      - name: status
+        description: |
+          {{ doc("fact_payroll_parsing_engine_batches__status") }}
+
+      - name: template_name
+        description: |
+          {{ doc("fact_payroll_parsing_engine_batches__template_name") }}
+
+      - name: template_description
+        description: |
+          {{ doc("fact_payroll_parsing_engine_batches__template_description") }}
+
+      - name: creator_email
+        description: |
+          {{ doc("fact_payroll_parsing_engine_batches__creator_email") }}
+
+      - name: template_creator_email
+        description: |
+          {{ doc("fact_payroll_parsing_engine_batches__template_creator_email") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("fact_payroll_parsing_engine_batches__organization_name") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("fact_payroll_parsing_engine_batches__legal_entity_name") }}
+
+      - name: created_by_user_id
+        description: |
+          {{ doc("fact_payroll_parsing_engine_batches__created_by_user_id") }}
+
+      - name: template_created_by_user_id
+        description: |
+          {{ doc("fact_payroll_parsing_engine_batches__template_created_by_user_id") }}
+
+      - name: count_parsed_ids
+        description: |
+          {{ doc("fact_payroll_parsing_engine_batches__count_parsed_ids") }}
+
+      - name: created_at
+        description: |
+          {{ doc("fact_payroll_parsing_engine_batches__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("fact_payroll_parsing_engine_batches__updated_at") }}
+
+      - name: template_created_at
+        description: |
+          {{ doc("fact_payroll_parsing_engine_batches__template_created_at") }}
+
+      - name: template_updated_at
+        description: |
+          {{ doc("fact_payroll_parsing_engine_batches__template_updated_at") }}
+          
+          
+
