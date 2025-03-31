@@ -88,6 +88,12 @@ view: fact_emails {
     description: "Delete reason of the email template."
   }
 
+  dimension: category {
+    type: string
+    sql: ${TABLE}."CATEGORY" ;;
+    description: "Category of the notification, e.g. general, contract updates or payment status."
+  }
+
   dimension: criticality {
     type: string
     sql: ${TABLE}."CRITICALITY" ;;
@@ -280,9 +286,9 @@ view: fact_emails {
               when ${TABLE}."HAS_SENT" = 'false' then 'No' else 'Null' end;;
   }
 
-  dimension: has_action_completed {
+  dimension: has_action_completed_60_mins {
     type: yesno
-    sql: ${TABLE}."HAS_ACTION_COMPLETED" ;;
+    sql: ${TABLE}."HAS_ACTION_COMPLETED_60_MINS" ;;
     description: "True if the user completed the expected action within 60 minutes of receiving the actionable email"
   }
 
@@ -433,7 +439,7 @@ view: fact_emails {
   measure: emails_with_action_completed {
     type: count_distinct
     sql: ${email_id} ;;
-    filters: [has_action_completed: "Yes"]
+    filters: [has_action_completed_60_mins: "Yes"]
     description: "An email is considered action completed if a matching Amplitude event_type was fired by the same profile within 60 minutes after the email was sent"
   }
 
