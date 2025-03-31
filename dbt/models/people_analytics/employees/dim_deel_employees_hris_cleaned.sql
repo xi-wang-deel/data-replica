@@ -136,8 +136,10 @@ terminations as (
         t.contract_id,
         t.termination_end_date,
         t.termination_impact,
+        t.custom_termination_reason,
         coalesce(tm.new_reason, t.custom_termination_reason, t.termination_reason) as termination_reason, -- replacing the old termination reasons to the new ones
         case
+            when not t.is_termination_executed then null
             when t.termination_type = 'TERMINATION' then 'Involuntary'
             when t.termination_type = 'RESIGNATION' then 'Voluntary'
         end as termination_type
@@ -428,9 +430,9 @@ country_tiers as (
 ),
 
 job_profiles as (
-    select 
+    select
         wi.worker_id,
-        max(coalesce(cf.job_profile, cr.job_profile, ljp.job_profile )) as job_profile,
+        max(coalesce(cf.job_profile, cr.job_profile, ljp.job_profile)) as job_profile,
         max(cr.job_level) as job_level
     from workers_info as wi
         left join countries as coc
@@ -442,11 +444,12 @@ job_profiles as (
         left join org_structure as org
             on wi.deel_people_id = org.hris_profile_oid
         left join {{ ref('dim_compensation_ranges') }} as cr
-            on cr.country_tier = ct.tier
-            and wi.job_title = cr.job_title
-            and cr.department = org.department_top_level
+            on
+                ct.tier = cr.country_tier
+                and wi.job_title = cr.job_title
+                and org.department_top_level = cr.department
         left join {{ ref('dim_legacy_job_profiles') }} as ljp
-            on ljp.legacy_job_title = wi.job_title
+            on wi.job_title = ljp.legacy_job_title
     group by all
 ),
 
@@ -597,6 +600,7 @@ final as (
     where
         wi.contract_status not in ('cancelled', 'rejected')
         and coalesce(ci.actual_end_date > wi.contract_start_date, true)
+        and t.custom_termination_reason != 'accepted not started (ans)'
 )
 
 
