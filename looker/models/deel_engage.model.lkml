@@ -213,6 +213,14 @@ explore: dim_deel_engage_companies {
     sql_on: ${company_users.hris_profile_id} = ${hris_profiles.hris_profile_id} ;;
   }
 
+  join: deel_hq_profiles {
+    view_label: "Deel HQ Goal Profiles"
+    from: fact_deel_engage_deel_hq_goals
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${company_users.hris_organization_user_id} = ${deel_hq_goals.created_by_hris_organization_user_id} ;;
+  }
+
 }
 
 explore: dim_deel_engage_cs_onboarding_organizations {

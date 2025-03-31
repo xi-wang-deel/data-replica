@@ -129,8 +129,6 @@ view: fact_deel_engage_linked_urls {
     description: "Count of Linked URLs"
   }
 
-
-
 #}
 
 }
