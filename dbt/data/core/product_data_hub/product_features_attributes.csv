@@ -17,6 +17,7 @@ eor_termination_documents_signed_in_platform_client,eor,feature,EOR Data Analyti
 eor_early_invoicing,eor,feature,EOR Data Analytics,TRUE,FALSE,FALSE,FALSE,,
 eor_cost_calculator,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,FALSE,,
 eor_termination_documents_signed_in_platform_employee,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,FALSE,,
+eor_offboarding_tools_adoption,eor,feature,EOR Data Analytics,TRUE,FALSE,FALSE,FALSE,,
 gp_expenses,fintech,feature,Data Payments Analytics,TRUE,TRUE,FALSE,FALSE,csm,
 integrations_internal,connectivity,feature,Connectivity Data Team,TRUE,FALSE,FALSE,FALSE,,
 cmod_contracts,contract_type,product,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
