@@ -44,6 +44,7 @@ final as (
         emails.email_template_description,
         emails.email_template_audience,
         emails.email_template_owner_team,
+        emails.category,
         emails.criticality,
         emails.event_name,
         emails.email_template_delete_reason,

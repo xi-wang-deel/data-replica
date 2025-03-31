@@ -21,7 +21,7 @@ with final as (
         permission,
 
         -- Booleans
-        hidden as is_hidden,
+        coalesce(hidden, false) as is_hidden,
         is_daily_digest_disabled,
 
         -- Timestamps

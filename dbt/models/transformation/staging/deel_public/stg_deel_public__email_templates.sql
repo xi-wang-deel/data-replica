@@ -13,7 +13,8 @@ with final as (
     select
         --IDs
         id as email_template_id,
-        emailtemplategroupid as email_template_group_id,
+        notification_group_id,
+        emailtemplategroupid as email_template_group_id, -- DEPRECATED
 
         -- strings
         key as template_name,

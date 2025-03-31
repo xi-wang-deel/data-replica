@@ -82,6 +82,10 @@ models:
         description: |
           {{ doc("stg_deel_public__email_templates__owner_team") }}
 
+      - name: category
+        description: |
+          {{ doc("stg_deel_public__notification_groups__notification_group_title") }}
+
       - name: criticality
         description: |
           {{ doc("stg_deel_public__email_templates__criticality") }}

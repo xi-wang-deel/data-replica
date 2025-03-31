@@ -19,6 +19,10 @@ models:
         description: |
           {{ doc("stg_deel_public__email_templates__email_template_group_id") }}
 
+      - name: notification_group_id
+        description: |
+          {{ doc("stg_deel_public__notification_preferences__notification_group_id") }}
+
       - name: template_name
         description: |
           {{ doc("stg_deel_public__email_templates__template_name") }}

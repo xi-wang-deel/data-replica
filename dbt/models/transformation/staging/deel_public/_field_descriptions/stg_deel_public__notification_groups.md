@@ -1,7 +1,7 @@
 # stg_deel_public__notification_groups
 
 {% docs stg_deel_public__notification_groups__notification_group_title %}
-Title of the notification group.
+Category of the notification, e.g. general, contract updates or payment status.
 {% enddocs %}
 
 {% docs stg_deel_public__notification_groups__notification_group_description %}

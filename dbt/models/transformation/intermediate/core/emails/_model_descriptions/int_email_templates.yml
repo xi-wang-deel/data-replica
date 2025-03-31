@@ -15,9 +15,9 @@ models:
           - not_null
           - unique
 
-      - name: email_template_group_id
+      - name: notification_group_id
         description: |
-          {{ doc("stg_deel_public__email_templates__email_template_group_id") }}
+          {{ doc("stg_deel_public__notification_preferences__notification_group_id") }}
 
       - name: template_name
         description: |
@@ -30,6 +30,10 @@ models:
       - name: description
         description: |
           {{ doc("stg_deel_public__email_templates__description") }}
+
+      - name: category
+        description: |
+          {{ doc("stg_deel_public__notification_groups__notification_group_title") }}
 
       - name: audience
         description: |
