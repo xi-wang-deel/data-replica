@@ -61,7 +61,8 @@ transactions as (
         currency,
         amount,
         created_at
-    from {{ ref('int_transactions') }}
+    from {{ ref('stg_deel_public__transactions') }}
+    where deleted_at is null
 ),
 
 payments as (
