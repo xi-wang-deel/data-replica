@@ -32,7 +32,6 @@ final as (
         rules.country_code,
         rules.currency,
         rules.status,
-        lup.email as last_rule_updated_by_email,
         -- Numerics
         rules.version,
         -- Booleans
@@ -52,8 +51,6 @@ final as (
     from rules
         left join rule_types
             on rules.type_id = rule_types.rule_type_id
-        left join {{ ref('int_profile') }} as lup
-            on rules.last_updated_by_id = lup.profile_id
 )
 
 select *

@@ -60,3 +60,19 @@ models:
       - name: non_mandatory_countries
         description: |
           {{ doc("stg_deel_public__admin_team_assignment_definitions__non_mandatory_countries") }}
+
+      - name: is_mandatory_in_eor_countries
+        description: |
+          {{ doc("int_assignment_definitions__is_mandatory_in_eor_countries") }}
+
+      - name: is_mandatory_in_gp_countries
+        description: |
+          {{ doc("int_assignment_definitions__is_mandatory_in_gp_countries") }}
+
+      - name: is_non_mandatory_in_eor_countries
+        description: |
+          {{ doc("int_assignment_definitions__is_non_mandatory_in_eor_countries") }}
+
+      - name: is_non_mandatory_in_gp_countries
+        description: |
+          {{ doc("int_assignment_definitions__is_non_mandatory_in_gp_countries") }}
