@@ -766,9 +766,11 @@ adoption_pit_monday as (
 gp_activation_events as (
     select
         event_at::date as gp_activated_date,
-        -- if is_deel_internal = false it means the Client activated GP
-        count(distinct case when is_deel_internal = false then entity_id end) as count_gp_entities_self_service_activated,
-        count(distinct entity_id) as count_gp_entities_activated
+        -- If is_deel_internal = false it means the Client activated GP
+        -- Entity ID was added after release date so we fallback to counting event_uuid instead
+        count(distinct case when is_deel_internal = false then coalesce(entity_id::varchar, event_uuid) end)
+            as count_gp_entities_self_service_activated,
+        count(distinct coalesce(entity_id::varchar, event_uuid)) as count_gp_entities_activated
     from {{ ref('int_amplitude_events') }}
     where
         event_type = 'Payroll Activation - Finish Payroll Activation'
