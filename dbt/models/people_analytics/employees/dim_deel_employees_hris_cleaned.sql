@@ -611,7 +611,7 @@ final as (
     where
         wi.contract_status not in ('cancelled', 'rejected')
         and coalesce(ci.actual_end_date > wi.contract_start_date, true)
-        and t.custom_termination_reason != 'accepted not started (ans)'
+        and coalesce(t.custom_termination_reason, '') != 'accepted not started (ans)'
 )
 
 
