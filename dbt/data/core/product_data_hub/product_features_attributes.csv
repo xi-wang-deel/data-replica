@@ -1,9 +1,9 @@
 product_item_name,category,type,data_team_ownership,is_migrated,is_recommendable,is_golden_deel_feature,is_revenue_generating,recommendation_ownership,adoption_threshold_definition
 api_requests,connectivity,integration,Connectivity Data Team,TRUE,TRUE,TRUE,FALSE,csm,
-client_payment_billing_credits,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,FALSE,,
-client_w_pull_payment_method,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,FALSE,,
+client_payment_billing_credits,fintech,feature,Data Payments Analytics,TRUE,FALSE,FALSE,FALSE,,
+client_w_pull_payment_method,fintech,feature,Data Payments Analytics,TRUE,FALSE,FALSE,FALSE,,
 client_w_push_payment_method,fintech,feature,Data Payments Analytics,TRUE,FALSE,FALSE,FALSE,,
-client_balances,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,FALSE,,
+client_balances,fintech,feature,Data Payments Analytics,TRUE,FALSE,FALSE,FALSE,,
 client_payment_prefunding,fintech,feature,Data Payments Analytics,TRUE,TRUE,FALSE,FALSE,csm,
 mass_line_item_uploads,contracts,feature,IC Data Analytics,TRUE,TRUE,FALSE,FALSE,csm,
 deel_hr_time_off_usage,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,

@@ -4,7 +4,7 @@
     materialized = 'incremental',
     schema = 'core',
     unique_key = 'unique_key',
-    tags = ['core', 'product_data_hub_new'],
+    tags = ['core', 'product_data_hub'],
     incremental_strategy='delete+insert',
     on_schema_change = 'fail',
     transient = false,
@@ -20,9 +20,20 @@ with spine as (
 ),
 
 joined as (
-    select *
+    select
+        spine.reporting_date,
+        spine.organization_id,
+        count(ps.invoice_id) as metric_result
     from spine
-    where false -- to be removed when implementing the feature
+        left join {{ ref('int_payment_statements') }} as ps
+            on
+                spine.organization_id = ps.organization_id
+                -- we want to be able to count occurences in the last 30 days to be able to report on monthly
+                and ps.created_at::date between spine.reporting_date::date - 30 and spine.reporting_date::date
+                and ps.status = 'paid'
+                and ps.fee_credit_applied > 0
+    where spine.total_contracts_active > 0
+    group by all
 ),
 
 adoption_metric as (
@@ -32,10 +43,10 @@ adoption_metric as (
         pf.category as feature_category,
         pf.feature_name,
         'adoption' as metric_category,
-        '' as metric_name,
-        null::numeric(38, 6) as metric_value,
+        'client_payment_billing_credits' as metric_name,
+        joined.metric_result::numeric(38, 6) as metric_value,
         case
-            when metric_value = 1 then 'adopted'
+            when metric_value > 0 then 'adopted'
             else 'no_adoption'
         end as feature_metric_status,
         coalesce(feature_metric_status = 'adopted', false) as is_observed
@@ -46,8 +57,8 @@ adoption_metric as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'organization_id',
-        'feature_name', 'metric_category']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'organization_id', 'feature_name',
+        'metric_category']) }} as unique_key,
         *
     from adoption_metric
 )

@@ -5,7 +5,6 @@ models:
     group: payments
     contract:
       enforced: true
-  description: TBD
   columns:
   - name: unique_key
     data_type: string
