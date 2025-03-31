@@ -11,6 +11,7 @@ with recursive manager_hierarchy as (
     -- Base case: Select all records from the first attributed manager
     select
         hris_profile_id,
+        worker_id,
         null as from_manager,
         manager_preferred_name as to_manager,
         dbt_valid_from as change_date,
@@ -22,6 +23,7 @@ with recursive manager_hierarchy as (
     -- Recursive case: Join with the next manager_order + 1
     select
         m.hris_profile_id,
+        m.worker_id,
         h.to_manager as from_manager,
         m.manager_preferred_name as to_manager,
         m.dbt_valid_from as change_date,
@@ -36,6 +38,7 @@ with recursive manager_hierarchy as (
 select
     {{ dbt_utils.generate_surrogate_key(['hris_profile_id', 'manager_order' ])}} as unique_key,
     hris_profile_id,
+    worker_id,
     from_manager,
     to_manager,
     change_date,

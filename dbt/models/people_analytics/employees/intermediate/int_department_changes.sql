@@ -29,6 +29,11 @@ departments_order as (
 )
 
 select
-    {{ dbt_utils.generate_surrogate_key(['hris_profile_id', 'dbt_valid_from' ])}} as unique_key,
-    *
-from departments_order
+    {{ dbt_utils.generate_surrogate_key(['d.hris_profile_id', 'd.dbt_valid_from' ])}} as unique_key,
+    c.worker_id,
+    d.*
+from departments_order as d
+left join {{ ref('ddd_int_worker_contracts') }} as c
+    on c.hris_profile_id =  d.hris_profile_id
+where c.organization_uuid = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
+and c.is_primary_employment

@@ -11,6 +11,7 @@ with recursive department_hierarchy as (
     -- Base case: Select all records from the first attributed department
     select
         hris_profile_id,
+        worker_id,
         null as from_department,
         department as to_department,
         dbt_valid_from as change_date,
@@ -22,6 +23,7 @@ with recursive department_hierarchy as (
     -- Recursive case: Join with the next department_order + 1
     select
         d.hris_profile_id,
+        d.worker_id,
         h.to_department as from_department,
         d.department as to_department,
         d.dbt_valid_from as change_date,
@@ -34,8 +36,9 @@ with recursive department_hierarchy as (
 )
 
 select
-    {{ dbt_utils.generate_surrogate_key(['hris_profile_id', 'department_order' ])}} as unique_key,
+    {{ dbt_utils.generate_surrogate_key(['hris_profile_id', 'department_order' ]) }} as unique_key,
     hris_profile_id,
+    worker_id,
     from_department,
     to_department,
     change_date,
