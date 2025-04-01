@@ -29,8 +29,159 @@ models:
                 severity: warn
                 warn_if: ">1"
 
-      - name: organization_id
+      - name: transaction_id
+        description: |
+          {{ doc("rev_saas_fees_and_premium__transaction_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("rev_saas_fees_and_premium__invoice_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("rev_saas_fees_and_premium__invoice_id") }}
+
+      - name: invoice_oid
+        description: |
+          {{ doc("dim_child_invoices__invoice_oid") }}
+
       - name: contract_id
-      - name: business_unit
+        description: |
+          {{ doc("rev_saas_fees_and_premium__contract_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("rev_saas_fees_and_premium__organization_id") }}
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("rev_common_fields__revenue_stream_id") }}
+
+      - name: currency
+        description: |
+          {{ doc("rev_saas_fees_and_premium__currency") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("rev_saas_fees_and_premium__payment_method") }}
+
+      - name: fx_rate
+        description: |
+          {{ doc("rev_saas_fees_and_premium__fx_rate") }}
+
       - name: revenue_in_usd
+        description: |
+          {{ doc("rev_saas_fees_and_premium__revenue_in_usd") }}
+
       - name: revenue_date
+        description: |
+          {{ doc("rev_saas_fees_and_premium__revenue_date") }}
+
+      - name: sales_revenue_date
+        description: |
+          {{ doc("rev_saas_fees_and_premium__sales_revenue_date") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("stg_deel_revenue__business_unit") }}
+          
+      - name: mrr_in_usd
+        description: |
+          {{ doc("fact_revenues_base__mrr_in_usd") }}
+
+      - name: arr_in_usd
+        description: |
+          {{ doc("fact_revenues_base__arr_in_usd") }}
+          
+      - name: new_revenue_type
+        description: |
+          {{ doc("stg_deel_revenue__new_revenue_type") }}
+
+      - name: new_revenue_stream
+        description: |
+          {{ doc("stg_deel_revenue__new_revenue_stream") }}
+
+      - name: revenue_category
+        description: |
+          {{ doc("stg_deel_revenue__revenue_category") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
+      - name: account_owner_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__account_owner_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("rev_benefits_contributions__team_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("rev_benefits_contributions__profile_id") }}
+
+      - name: org_product_lifecycle_status
+        description: |
+          {{ doc("int_organization_lifecycle_status_monthly__org_lifecycle_status") }}
+
+      - name: is_pro_rata
+        description: |
+          {{ doc("int_invoice_attributes__pro_rata") }}
+          
+      - name: is_revenue_switched
+        description: |
+          {{ doc("fact_revenues_base__is_revenue_switched") }}
+
+      - name: status
+        description: |
+          {{ doc("fact_revenues_base__status") }}
+
+      - name: modification_category
+        description: |
+          {{ doc("fact_revenues_base__modification_category") }}
+
+      - name: invoice_amount_usd
+        description: |
+          {{ doc("fact_revenues_base__invoice_amount_usd") }}
+
+      - name: revenue_in_local_currency
+        description: |
+          {{ doc("fact_revenues_base__revenue_in_local_currency") }}
+
+      - name: is_new_contract
+        description: |
+          {{ doc("fact_revenues_base__is_new_contract") }}
+          
+          -
+      - name: is_org_active_in_revenue_month
+        description: |
+          {{ doc("fact_revenues_base__is_org_active_in_revenue_month") }}
+
+      - name: previous_account_owner_id
+        description: |
+          {{ doc("fact_revenues_base__previous_account_owner_id") }}
+
+      - name: card_transaction_id
+        description: |
+          {{ doc("fact_revenues_base__card_transaction_id") }}
+
+      - name: is_fake_account
+        description: |
+          {{ doc("fact_revenues_base__is_fake_account") }}
+
+      - name: pro_rata_percentage
+        description: |
+          {{ doc("fact_revenues_base__pro_rata_percentage") }}
+
+      - name: governing_company
+        description: |
+          {{ doc("fact_revenues_base__governing_company") }}    
+
+      - name: primary_product_code
+        description: |
+          {{ doc("fact_revenues_base__primary_product_code") }}    

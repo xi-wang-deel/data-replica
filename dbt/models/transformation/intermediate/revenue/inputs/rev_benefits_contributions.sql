@@ -30,16 +30,23 @@ with benefits_amounts as (
         i.organization_id,
         i.status as invoice_status,
         i.payment_method,
+        coalesce(li.amount_refunded, 0) as line_item_amount_refunded,
+        div0null(coalesce(li.amount_refunded, 0), r.fx_rate) as line_item_amount_refunded_usd,
         --total charged divided by markup_benefits_percentage (charged / 1 + markup percentage) = contribution
-        r.total / markup_benefits_percentage as contribution_total,
-        r.total_usd / markup_benefits_percentage as contribution_total_usd,
+        (r.total - line_item_amount_refunded) / markup_benefits_percentage as contribution_total,
+        (r.total_usd - line_item_amount_refunded_usd) / markup_benefits_percentage as contribution_total_usd,
         --total charged - contribution total (charged / 1 + markup percentage). If there is no markup, the amount will be zero
-        r.total_usd - (r.total / markup_benefits_percentage) as markup_total,
-        r.total_usd - (r.total_usd / markup_benefits_percentage) as markup_total_usd
+        (r.total - line_item_amount_refunded) - ((r.total - line_item_amount_refunded) / markup_benefits_percentage) as markup_total,
+        (r.total_usd - line_item_amount_refunded_usd)
+        - ((r.total_usd - line_item_amount_refunded_usd) / markup_benefits_percentage) as markup_total_usd
 
     from {{ ref('int_hourly_report') }} as r
         left join {{ ref('stg_deel_public__invoice_line_item') }} as li
-            on r.hourly_report_uuid = li.report_id
+            on
+                r.hourly_report_uuid = li.report_id
+                and li.total > 0
+        --line items needs to be above zero because the refunds already counts on the positive charges, otherwise
+        --we can bring duplicates and the refunds is deducted above
         left join {{ ref('int_child_invoices') }} as i
             on r.invoice_id = i.invoice_id
         left join {{ ref('stg_deel_public__contract') }} as c
@@ -48,6 +55,7 @@ with benefits_amounts as (
         r.type in {{ contribution_benefits_types }}
         and c.contract_type = 'eor' --this avoid the automatic recognition in case we start to charge for other products
         and i.status in ('pending', 'processing', 'paid') --standard revenue invoice recognition
+
     group by all
 ),
 
@@ -132,9 +140,3 @@ select
     {{ dbt_utils.generate_surrogate_key(['invoice_id', 'report_id', 'contract_id', 'revenue_stream_id']) }} as unique_key,
     *
 from final
---temporarily fix to solve the duplicates issues on pipeline
-where invoice_id not in (
-    '28017450',
-    '28017485',
-    '28019883'
-)
