@@ -455,7 +455,8 @@ class SnowflakeToSalesforceOperator(BaseOperator):
             log.info(status_response)
             log.info(status)
             while status not in ["JobComplete", "Failed", "Aborted"]:
-                time.sleep(15)
+                time.sleep(150)
+                access_token, instance_url = self.authenticate_salesforce()
                 log.info("Job status: %s, waiting for completion...", status)
                 status, status_response = self.check_job_status(
                     access_token, instance_url, job_id
@@ -489,8 +490,9 @@ class SnowflakeToSalesforceOperator(BaseOperator):
                 access_token, instance_url, job_id
             )
             while status not in ["JobComplete", "Failed", "Aborted"]:
-                time.sleep(15)
+                time.sleep(150)
                 log.info("Job status: %s, waiting for completion...", status)
+                access_token, instance_url = self.authenticate_salesforce()
                 status, status_response = self.check_job_status(
                     access_token, instance_url, job_id
                 )

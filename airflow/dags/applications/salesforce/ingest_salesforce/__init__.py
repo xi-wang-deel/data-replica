@@ -19,7 +19,7 @@ default_args = {
     "depends_on_past": False,
     "start_date": datetime(2024, 10, 25),
     "on_failure_callback": slack.send_dag_failure_alert,
-    "retries": 2,
+    "retries": 0,
     "params": {
         "full_refresh": False,
     },
