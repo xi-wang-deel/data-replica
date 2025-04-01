@@ -14,7 +14,8 @@ with eor_contracts as (
         payroll_legal_entity_id as eor_legal_entity_id,
         contract_oid,
         employment_country,
-        has_termination_details
+        has_termination_details,
+        is_internal
     from {{ ref('int_eor_contracts') }}
     qualify row_number() over (partition by worker_profile_id order by is_active_now desc, created_at desc) = 1
 
@@ -24,11 +25,17 @@ final as (
     select
         eor.eor_legal_entity_id as "Werkgever_code",
         eor.contract_oid as "Werknemer_code",
-        tor.time_off_type as "Verzuimsoort",
+        case
+            when tor.time_off_type = 'Sick leave - NL' then 'Z'
+            when tor.time_off_type = 'Maternity leave - NL' then 'ZWA'
+        end as "Verzuimsoort",
         tor.start_date as "Eerste_verzuimdag",
         tor.end_date as "Laatste_verzuimdag",
         ' ' as "Startdatum_trajectverloop",
-        tor.time_off_description as "Verzuimoorzaak_code",
+        case
+            when tor.time_off_type = 'Sick leave - NL' then 'Sick'
+            else tor.time_off_description
+        end as "Verzuimoorzaak_code",
         '' as "Verzuimpercentage",
         '' as "Vangnet_indicatie",
         '' as "Vermoedelijke_bevallingsdatum",
@@ -52,6 +59,7 @@ final as (
         and eor.employment_country = 'NL'
         and eor.has_termination_details = false
         and tor.status in ('USED', 'REQUESTED')
+        and eor.is_internal = false
 
 )
 
