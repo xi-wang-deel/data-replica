@@ -2289,3 +2289,10 @@ explore: rpt_prm_country_assignment_by_month {
   view_label: "» PRM Country Assignment by Month"
   description: "This is a reporting table aggregated at the monthly PRM level, showing country assignments for each PRM"
   }
+
+explore: fact_payroll_parsing_engine_batches {
+  label: "Payroll Parsing Engine Batches"
+  view_label: "» Payroll Parsing Engine Batches"
+  description: "Table to register usage of the feature with payroll parsing engine.
+Feature description: https://docs.google.com/document/d/1JgEBsqexpcb9KfY4ryIxR2jpylpPEQBCht_b1MaBB_8/edit?tab=t.0#heading=h.nmtts8ti32wk"
+}
