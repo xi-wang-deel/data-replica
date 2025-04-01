@@ -54,6 +54,12 @@ view: fact_payment_methods {
     sql: ${TABLE}.issuer_country_code ;;
   }
 
+  dimension: issuer_currency {
+    type: string
+    description: "Payment method issuer currency"
+    sql: ${TABLE}.issuer_currency ;;
+  }
+
   dimension: card_brand {
     type: string
     description: "Card brand (e.g. visa, mastercard)"

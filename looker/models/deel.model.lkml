@@ -412,6 +412,14 @@ explore: child_invoices {
     sql_on: ${organization.csm_id} = ${customer_success_manager.user_id} ;;
   }
 
+  join: fact_payment_methods {
+    from: fact_payment_methods
+    type: left_outer
+    view_label: "Payment Methods"
+    sql_on: ${child_invoices.payment_method_id} = ${fact_payment_methods.method_id} ;;
+    relationship: many_to_one
+  }
+
 }
 
 explore: fact_payment_requests {
