@@ -65,7 +65,7 @@ final as (
         engage_apps_active_list,
         active_gp_country_codes_list,
         slack_channel_name,
-
+        enabled_integrations,
         -- Numbers
         -- Misc
         org_age_in_months,

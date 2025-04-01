@@ -32,6 +32,7 @@ with final as (
         multiple_signatures,
         approval_status as contract_creation_approval_policy_status,
         headquarters_country,
+        integration_settings,
 
         -- Numbers
         eor_deposit_months,

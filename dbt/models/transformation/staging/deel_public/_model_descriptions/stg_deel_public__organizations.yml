@@ -244,3 +244,7 @@ models:
       - name: headquarters_country
         description: |
           {{ doc("deel_public_organization__headquarters_country") }}
+
+      - name: integration_settings
+        description: |
+          {{ doc("deel_public_organization__integration_settings") }}

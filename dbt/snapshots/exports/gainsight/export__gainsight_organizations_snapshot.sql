@@ -99,7 +99,8 @@
             slack_channel_id,
             slack_channel_name,
             slack_node,
-            is_support_enabled
+            is_support_enabled,
+            enabled_integrations
         from {{ ref('dim_organization') }}
     ),
 
@@ -630,6 +631,7 @@
             o.engage_apps_active_list,
             o.active_gp_country_codes_list,
             o.slack_channel_name,
+            o.enabled_integrations,
 
             -- Numbers
             -- Misc

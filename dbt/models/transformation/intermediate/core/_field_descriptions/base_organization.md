@@ -481,3 +481,7 @@ Boolean, whether the organization has ATS enabled or not
 {% docs base_organization__has_reseller_tag %}
 Boolean, whether the organization has reseller tag in the admin platform.
 {% enddocs %}
+
+{% docs base_organization__enabled_integrations %}
+List of enabled integrations linked to an organization.
+{% enddocs %}

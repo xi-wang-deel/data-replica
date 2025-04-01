@@ -365,6 +365,7 @@ final as (
         base_organization.mobility_sdr_account_owner,
         base_organization.mobility_sdr_account_owner_email,
         base_organization.linkedin_url,
+        base_organization.enabled_integrations,
 
         -- Numbers
         base_organization.count_entities,

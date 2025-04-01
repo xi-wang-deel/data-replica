@@ -563,3 +563,7 @@ models:
       - name: deel_it_organization_id
         description: |
           {{ doc("deel_public_organization__organization_uuid") }}
+      
+      - name: enabled_integrations
+        description: |
+          {{ doc("base_organization__enabled_integrations") }}

@@ -1142,6 +1142,10 @@ models:
         description: |
           {{ doc("base_organization__has_reseller_tag") }}
       
+      - name: enabled_integrations
+        description: |
+          {{ doc("base_organization__enabled_integrations") }}
+
       - name: gs_company_id
         description: |
           {{ doc("stg_gainsight_deel__company__gs_company_id") }}

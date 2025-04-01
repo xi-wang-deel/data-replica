@@ -459,6 +459,23 @@ insights_org_min_timestamp as (
     group by 1
 ),
 
+active_integrations as (
+    select
+        orgs.organization_id,
+        array_to_string(
+            array_agg(integration_enabled.key)
+            within group (order by integration_enabled.key),
+            '; '
+        ) as enabled_integrations
+    from
+        {{ ref('stg_deel_public__organizations') }} as orgs,
+        lateral flatten(input => orgs.integration_settings) as integration_enabled
+    where
+        integration_enabled.value:isEnabled::boolean = true
+    group by 1
+
+),
+
 daily_digest_active as (
     select
         organiz.organization_id,
@@ -715,6 +732,7 @@ final as (
         salesforce_accounts.deel_it_solution_consultant_email,
         cct.credit_control_tags_list,
         salesforce_accounts.linkedin_url,
+        active_integrations.enabled_integrations,
 
         -- Numbers
         lepo.count_entities,
@@ -1009,6 +1027,8 @@ final as (
             on org.organization_uuid = aeo.organization_id
         left join reseller_orgs
             on org.organization_id = reseller_orgs.organization_id
+        left join active_integrations
+            on org.organization_id = active_integrations.organization_id
 )
 
 select *

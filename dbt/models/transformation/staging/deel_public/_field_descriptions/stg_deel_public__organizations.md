@@ -230,3 +230,7 @@ Required: if all new created contract will require to be approved with the appro
 {% docs deel_public_organization__headquarters_country %}
 headquarters country code given by the client during signup
 {% enddocs %}
+
+{% docs deel_public_organization__integration_settings %}
+JSON object containing all the integrations linked to an organization. These can be enabled, disabled or requested.
+{% enddocs %}
