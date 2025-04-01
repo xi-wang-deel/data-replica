@@ -158,7 +158,7 @@ MODELS_CONFIG = {
             "lead_id": "ID",
             "last_marketing_qualified_at": "Sales_Ready_Lead_Date__c",
             "last_marketing_qualified_reason": "MQL_Reason__c",
-            "last_marketing_qualified_reason_details": "MQL_Reason_Details__c",
+            """concat('"',last_marketing_qualified_reason_details, '"')""": "MQL_Reason_Details__c",
         },
     },
 }
