@@ -12,7 +12,7 @@ with revenue_per_org_country_month as (
     select
         fr.organization_id,
         coalesce(lower(fr.primary_product_code), 'no_primary_product_attributed') as primary_product_code,
-        dc.contract_country as country_code,
+        coalesce(dc.contract_country, 'OTHER') as country_code,
         date_trunc(month, fr.revenue_date) as revenue_month,
         sum(fr.revenue_in_usd) as revenue_in_usd,
         count(distinct dc.contract_id) as contract_count
