@@ -312,7 +312,8 @@ final as ( /* add categorical fields and booleans descriptions */
         -- match cases
         case
             when source = 'deposit' then 'Case 07: deposit only'
-            when source = 'netsuite' and ns_invoice_id is null and transaction_type = 'refund' then 'Case 09: netsuite only - refund without invoice_id'
+            when source = 'netsuite' and ns_invoice_id is null and transaction_type = 'refund'
+                then 'Case 09: netsuite only - refund without invoice_id'
             when source = 'netsuite' and ns_invoice_id is null then 'Case 10: netsuite only - without invoice_id'
             when source = 'netsuite' and is_parent_invoice = true then 'Case 11: netsuite only - ns input is parent invoice'
             when source = 'netsuite' and status not in ('paid', 'processing') then 'Case 12: netsuite only - not paid invoice'
@@ -343,3 +344,4 @@ final as ( /* add categorical fields and booleans descriptions */
 
 select *
 from final
+qualify row_number() over (partition by unique_key order by ns_reversal_date desc) = 1
