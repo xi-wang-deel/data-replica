@@ -40,7 +40,7 @@ view: fact_deel_it_service_uptake {
 
   dimension: invoice_entry_id {
     type: string
-    sql: CASE WHEN ${TABLE}.invoice_entry_id IS NULL THEN "no invoice entry" ELSE ${TABLE}.invoice_entry_id END  ;; # to be fixed since invoices are being modified atm
+    sql: ${TABLE}.invoice_entry_id ;; # to be fixed since invoices are being modified atm
     description: "Invoice entry which references what kind of service was purchased by the organization."
   }
 
@@ -58,7 +58,7 @@ view: fact_deel_it_service_uptake {
 
   dimension: service_category {
     type: string
-    sql: CASE WHEN ${TABLE}.service_category IS NULL THEN "unknown service category" ELSE ${TABLE}.service_category END;; # to be fixed once I can confirm what certain invoice types are supposed to be mapped to.
+    sql: ${TABLE}.service_category ;;
     description: "The service category which the invoice belongs to. Can be 'equipment_ordering', 'support_services', 'saas', 'lifecycle_management', 'mdm', or 'service_desk'."
   }
 
@@ -74,6 +74,7 @@ view: fact_deel_it_service_uptake {
     ]
     sql: ${TABLE}.date_day ;;
     description: "Date (or any less granular time) in which the employees were added / laptops issued"
+    allow_fill: no
   }
 
 

@@ -46,9 +46,9 @@ view: +fact_deel_it_service_uptake {
   measure: count_service_categories {
     label: "Count service categories used"
     type: count_distinct
-    sql: ${service_category}) ;;
+    sql: ${service_category} ;;
     description:"Count number of service categories used"
-    filters: [invoice_entry_id: "-no invoice entry", service_category: "-unknown service category"]
+    # filters: [invoice_entry_id: "-no invoice entry", service_category: "-unknown service category"]
   }
 
   #}
