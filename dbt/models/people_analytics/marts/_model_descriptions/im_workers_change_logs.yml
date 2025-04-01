@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: im_workers_change_logs
+    config:
+      group: people
+    description: |
+      Table that contain the change logs for the worker
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc('im_workers_change_logs__unique_key') }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: worker_id
+        description: |
+          {{ doc('deel_hr__hris_profiles__worker_id') }}
+          
+      - name: old_value
+        description: |
+          {{ doc('im_workers_change_logs__old_value') }}
+          
+      - name: new_value
+        description: |
+          {{ doc('im_workers_change_logs__new_value') }}
+          
+      - name: changed_field
+        description: |
+          {{ doc('im_workers_change_logs__changed_field') }}
+          
+      - name: change_date
+        description: |
+          {{ doc('im_workers_change_logs__change_date') }}
+          
+      - name: change_order
+        description: |
+          {{ doc('im_workers_change_logs__change_order') }}
