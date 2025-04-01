@@ -10,8 +10,7 @@ with date_base as ( -- Bring in info of number of days in each month + % of curr
     select
         date_trunc(month, date) as date_month,
         count(*) as days_in_month,
-        dayofmonth(current_date) - 1 as yesterday_day_of_month,
-        iff(date_month = date_trunc(month, current_date - 1), yesterday_day_of_month / days_in_month, 1) as current_month_multiplier
+        iff(date_month = date_trunc(month, current_date), dayofmonth(current_date) / days_in_month, 1) as current_month_multiplier
     from {{ ref('int_date') }}
     group by 1
 ),
