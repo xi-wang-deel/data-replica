@@ -236,6 +236,14 @@ Total (LC) from invoice hourly report, types in ('allowance') and without a depo
 {% docs int_fintech_child_invoices__eor_allowance_usd %}
 Total (USD) from invoice hourly report, types in ('allowance') and without a deposit_id
 {% enddocs %}
+ 
+{% docs int_fintech_child_invoices__eor_extra_month_lc %}
+Total (LC) from invoice hourly report, types in ('13th_14th_month_salary') and without a deposit_id
+{% enddocs %}
+ 
+{% docs int_fintech_child_invoices__eor_extra_month_usd %}
+Total (USD) from invoice hourly report, types in ('13th_14th_month_salary') and without a deposit_id
+{% enddocs %}
 
 {% docs int_fintech_child_invoices__others_lc %}
 Total (LC) from invoice hourly report, all types not categorized

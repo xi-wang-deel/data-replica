@@ -236,7 +236,7 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
             ihr.type in (
                 'management_fee', 'foreign_currency_contract_fee', 'anytime_payroll_fee', 'off_boarding_fee',
                 'wework_access', 'health_insurance_fee', 'local_collection_fee', 'life_insurance_fee',
-                'travel_insurance_monthly_subscription_fee', 'pension_fee',
+                'travel_insurance_monthly_subscription_fee', 'pension_fee', 'gp_legal_control_assistance_hours',
                 /* gp */
                 'gp_payroll_employee_fee', 'gp_payroll_funding_fee', 'gp_payroll_onboarding_fee',
                 'gp_offcycle_modifications_or_rerun_fee', 'gp_payroll_offboarding_fee', 'gp_add_on_fee',
@@ -255,7 +255,6 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
             )
             or ihr.description in ('Extra management fee for local payment')
             /*  pension fee is ~15 USD, it can change slightly. If above 16 USD it will be employer cost, but they have the same type */
-            or ihr.type in ('pension') and ihr.total_usd <= 16
             or ihr.type = 'other' and upper(ihr.description) = 'MANAGEMENT FEE',
             false
         ) as is_revenue,
@@ -263,12 +262,6 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
         coalesce(ihr.type in ('gp_employee_funding', 'us_payroll_employee_funding', 'peo_employee_funding', 'eor_funding_statement'), false)
             as is_employee_funding,
         ihr.type in ('mobility_document_management') as is_mobility_document_management,
-
-        case
-            when ihr.type in ('employer_cost', 'signing_bonus_employer_cost') then true
-            when ihr.type = 'pension' and ihr.amount > 16 then true
-            when ihr.type = 'pension' and ihr.description = 'Pension contribution' then true
-        end as is_hr_employer_cost_pension,
         case
             when bc.is_contract_ic then false
             when ci.type in ('PAYMENT', 'EOR_TERMINATION_OFFCYCLE') and ihr.type in ('g2n_net_pay') and is_hr_deposit = false then true
@@ -276,8 +269,14 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
             else false
         end as is_salary,
         case
+            when ihr.type in ('employer_cost', 'signing_bonus_employer_cost') then true
+            when ihr.type = 'pension' and ihr.amount > 16 then true
+            when ihr.type = 'pension' and ihr.description = 'Pension contribution' then true
+        end as is_hr_employer_cost_pension,
+        case
             when bc.is_contract_ic then false
             when ihr.status = 'not_payable' then false
+            when ihr.type in ('pension') then true
             when is_hr_employer_cost_pension then true
             when ci.type in ('PAYMENT', 'EOR_TERMINATION_OFFCYCLE') and ihr.type in ('g2n_employer_contributions') and is_hr_deposit = false then true
             else false
@@ -310,10 +309,17 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
         coalesce(ci.type in ('PAYMENT', 'EOR_TERMINATION_OFFCYCLE') and ihr.type = 'severance' and is_hr_deposit = false, false) as is_eor_severance,
         coalesce(ci.type in ('PAYMENT', 'EOR_TERMINATION_OFFCYCLE') and ihr.type = 'accrued_holiday' and is_hr_deposit = false, false)
             as is_eor_accrued_holiday,
-        coalesce(ci.type in ('PAYMENT', 'EOR_TERMINATION_OFFCYCLE') and ihr.type in ('bonus', 'signing_bonus') and is_hr_deposit = false, false)
+        coalesce(
+            ci.type in ('PAYMENT', 'EOR_TERMINATION_OFFCYCLE', 'EOR_FIRST_PAYMENT', 'SIGNING_BONUS')
+            and ihr.type in ('bonus', 'signing_bonus')
+            and is_hr_deposit = false,
+            false
+        )
             as is_eor_bonus,
         coalesce(ci.type in ('PAYMENT', 'EOR_TERMINATION_OFFCYCLE') and ihr.type in ('allowance') and is_hr_deposit = false, false)
-            as is_eor_allowance
+            as is_eor_allowance,
+        coalesce(ci.type in ('PAYMENT', 'EOR_TERMINATION_OFFCYCLE') and ihr.type in ('13th_14th_month_salary') and is_hr_deposit = false, false)
+            as is_eor_extra_month
 
     from int_hourly_report as ihr
         left join base_contracts as bc
@@ -349,6 +355,8 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
         sum(iff(is_eor_bonus, total_usd, 0)) as eor_bonus_usd,
         sum(iff(is_eor_allowance, total, 0)) as eor_allowance_lc,
         sum(iff(is_eor_allowance, total_usd, 0)) as eor_allowance_usd,
+        sum(iff(is_eor_extra_month, total, 0)) as eor_extra_month_lc,
+        sum(iff(is_eor_extra_month, total_usd, 0)) as eor_extra_month_usd,
 
         /*part of the others_diff and unallocated_diff; not in the final model*/
         sum(iff(is_not_payable_cost, total, 0)) as not_payable_amount_lc,
@@ -377,7 +385,8 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
                 and is_eor_severance = false
                 and is_eor_accrued_holiday = false
                 and is_eor_bonus = false
-                and is_eor_allowance = false,
+                and is_eor_allowance = false
+                and is_eor_extra_month = false,
                 total,
                 0
             )
@@ -400,7 +409,8 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
                 and is_eor_severance = false
                 and is_eor_accrued_holiday = false
                 and is_eor_bonus = false
-                and is_eor_allowance = false,
+                and is_eor_allowance = false
+                and is_eor_extra_month = false,
                 total_usd,
                 0
             )
@@ -563,7 +573,8 @@ child_invoices as ( /* select child invoices */
         coalesce(h.eor_bonus_usd, 0) as eor_bonus_usd,
         coalesce(h.eor_allowance_lc, 0) as eor_allowance_lc,
         coalesce(h.eor_allowance_usd, 0) as eor_allowance_usd,
-
+        coalesce(h.eor_extra_month_lc, 0) as eor_extra_month_lc,
+        coalesce(h.eor_extra_month_usd, 0) as eor_extra_month_usd,
         coalesce(h.total_amount_lc, 0) as total_amount_lc,
         coalesce(h.total_amount_usd, 0) as total_amount_usd,
         coalesce(h.others_lc, 0) as others_lc,
@@ -751,6 +762,8 @@ final as (
         i.eor_bonus_usd,
         i.eor_allowance_lc,
         i.eor_allowance_usd,
+        i.eor_extra_month_lc,
+        i.eor_extra_month_usd,
         i.deposit_lc,
         i.deposit_usd,
         i.others_lc,
@@ -862,7 +875,7 @@ final as (
             + coalesce(i.eor_bonus_lc, 0)
             + coalesce(i.deposit_lc, 0)
             + coalesce(i.eor_allowance_lc, 0)
-
+            + coalesce(i.eor_extra_month_lc, 0)
             + coalesce(i.to_contractor_balance_lc, 0)
             + coalesce(i.credit_at_child_level_lc, 0)
             + coalesce(i.others_lc, 0)
@@ -924,6 +937,7 @@ final as (
             + coalesce(i.eor_accrued_holiday_usd, 0)
             + coalesce(i.eor_bonus_usd, 0)
             + coalesce(i.eor_allowance_usd, 0)
+            + coalesce(i.eor_extra_month_usd, 0)
             + coalesce(i.deposit_usd, 0)
             + coalesce(i.to_contractor_balance_usd, 0)
             + coalesce(i.credit_at_child_level_usd, 0)

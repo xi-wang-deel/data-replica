@@ -55,6 +55,8 @@ with final as (
         eor_bonus_usd,
         eor_allowance_lc,
         eor_allowance_usd,
+        eor_extra_month_lc,
+        eor_extra_month_usd,
         deposit_lc,
         deposit_usd,
         to_contractor_balance_lc,
