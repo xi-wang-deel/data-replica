@@ -3,7 +3,6 @@ from airflow.providers.amazon.aws.operators.eks import EksPodOperator
 from ml.dags.ds_projects.secrets import secrets_and_env_vars
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.os_utils import get_current_folder_name
-from deel_custom_packages.utils.slack_utils import slack
 from datetime import timedelta, datetime
 import logging
 
@@ -31,7 +30,6 @@ default_args = {
     description="A simple DAG demonstrating EksPodOperator usage",
     start_date=datetime.now(),
     catchup=False,
-    on_failure_callback=slack.send_ds_dag_failure_alert,
 )
 def main():
 

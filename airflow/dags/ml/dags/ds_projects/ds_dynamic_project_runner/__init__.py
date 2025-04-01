@@ -4,7 +4,7 @@ from airflow.utils.dag_parsing_context import get_parsing_context
 from ml.dags.ds_projects.secrets import secrets_and_env_vars
 from dag_owners.owners import get_owner
 from datetime import timedelta, datetime
-from deel_custom_packages.utils.slack_utils import slack
+from deel_custom_packages.utils.slack_utils import dag_failure_callback
 import logging
 import os
 import yaml
@@ -44,7 +44,7 @@ for config in configs:
         tags=["ds", "eks", "dynamic_eks_dag"],
         default_args=default_args,
         description=description,
-        on_failure_callback=slack.send_ds_dag_failure_alert,
+        on_failure_callback=dag_failure_callback,
     )
     def main():
         @task
