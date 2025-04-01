@@ -59,6 +59,7 @@ final as (
         --Determining the different recognition dates
         case
             when mp.revenue_stream_code in ('background_checks') then ci.paid_at::date
+            when mp.revenue_stream_code in ('deel_shield_monthly_fee') then coalesce(rp.service_period, ci.issued_at)::date
             else coalesce(gpi.inv_cycle_end_date, ci.issued_at)::date
         end as revenue_date,
         ci.paid_at::date as sales_revenue_date,
