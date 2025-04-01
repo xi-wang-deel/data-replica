@@ -360,12 +360,13 @@ count_rejection_events as (
 ),
 
 deelers as (
-    select d.*,
-       c.contract_oid,
-       contract_id
-    from {{ ref('dim_deelers_categorization') }} as d 
-    left join  {{ ref('int_contracts') }} as c
-    on d.hris_profile_id = c.hris_profile_id
+    select
+        d.*,
+        c.contract_oid,
+        c.contract_id
+    from {{ ref('dim_deelers_categorization') }} as d
+        left join {{ ref('int_contracts') }} as c
+            on d.hris_profile_id = c.hris_profile_id
 ),
 
 quality_join as (
@@ -459,7 +460,7 @@ quality_join as (
         ea.prm_assigned_email,
         ea.prm_assigned_name,
         cre.count_rejection_events,
-        coalesce(pc.first_payroll_approved_at is not null, false) as was_payroll_cycle_approved
+        coalesce(pc.first_payroll_approved_at is not null or pc.experience_type = 'EOR', false) as was_payroll_cycle_approved
     from
         {{ ref('fact_payroll_processing') }} as pp
         left join
@@ -525,8 +526,8 @@ quality_join as (
             on pp.payroll_event_id = cre.payroll_event_id
         left join deelers as dl
             on pp.contract_oid = dl.contract_oid
--- filtering out internal Deel contracts
-        where dl.contract_oid is null
+    -- filtering out internal Deel contracts
+    where dl.contract_oid is null
 ),
 
 quality_cat as (
