@@ -13,6 +13,7 @@ with final as (
         -- IDs
         id as task_id,
         task_configuration_id,
+        custom_task_status_id,
         assignee_id,
         source_id,
         created_by as created_by_user_id,

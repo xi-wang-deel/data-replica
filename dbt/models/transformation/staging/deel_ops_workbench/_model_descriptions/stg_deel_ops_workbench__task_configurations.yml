@@ -23,6 +23,10 @@ models:
         description: |
           {{ doc("stg_deel_ops_workbench__task_configurations__jira_request_type_id") }}
 
+      - name: status_pack_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__status_packs__status_pack_id") }}
+      
       - name: task_type_name
         description: |
           {{ doc("stg_deel_ops_workbench__task_configurations__task_type_name") }}

@@ -147,6 +147,7 @@ final as (
         task_configs.source_type,
         task_configs.task_type_name,
         tasks.status,
+        custom_task_statuses.custom_status,
         tasks.task_origin,
         assignee_ops.email as assignee_email,
         creator_ops.email as created_by_user_email,
@@ -211,6 +212,8 @@ final as (
             on tasks.country = countries.alpha_2
         left join custom_fields_aggregated
             on tasks.task_id = custom_fields_aggregated.task_id
+        left join {{ ref('stg_deel_ops_workbench__custom_task_statuses') }} as custom_task_statuses
+            on tasks.custom_task_status_id = custom_task_statuses.custom_task_status_id
     where
         tasks.created_at > '2023-09-05 12:30' --select tasks that were created after the introduction of ops_workbench_task_logs table --noqa
 )

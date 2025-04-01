@@ -15,6 +15,7 @@ with final as (
         id as task_configuration_id,
         team_id,
         jira_request_type_id,
+        status_pack_id,
 
         -- Strings
         trim(name) as task_type_name,

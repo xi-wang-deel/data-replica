@@ -18,3 +18,5 @@ sources:
       - name: process_steps
       - name: process_external_steps
       - name: process_templates
+      - name: custom_task_statuses
+      - name: status_packs

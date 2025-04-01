@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_deel_ops_workbench__status_packs
+    config:
+      group: connectivity
+    description: |
+      This model stores group of custom task statuses.
+
+    columns:
+      - name: status_pack_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__status_packs__status_pack_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: status_pack_name
+        description: |
+          {{ doc("stg_deel_ops_workbench__status_packs__status_pack_name") }}
+
+      - name: status_pack_description
+        description: |
+          {{ doc("stg_deel_ops_workbench__status_packs__status_pack_description") }}
+
+      - name: is_default
+        description: |
+          {{ doc("stg_deel_ops_workbench__status_packs__is_default") }}
+
+      - name: status_pack_created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+    
+      - name: status_pack_updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}
+
+      - name: fivetran_synced_at
+        description: |
+          {{ doc("common_fields__fivetran_synced_at") }}

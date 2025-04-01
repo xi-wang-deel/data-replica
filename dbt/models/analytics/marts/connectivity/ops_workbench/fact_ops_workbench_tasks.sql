@@ -26,6 +26,7 @@ with final as (
         source_type,
         task_type_name,
         status,
+        custom_status,
         task_origin,
         assignee_email,
         created_by_user_email,
