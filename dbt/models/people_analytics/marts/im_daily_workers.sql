@@ -1,7 +1,7 @@
 -- im_daily_workers
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     database = env_var('SNOWFLAKE_PEOPLE_ANALYTICS_DB'),
     schema = 'information_mart',
     tags = ['people'],
@@ -28,15 +28,23 @@ final as (
     select
         d.calendar_date,
         c.worker_id,
-        coalesce(
-            d.calendar_date >= c.start_date
-            and (c.end_date is null or d.calendar_date <= c.end_date), false
-        ) as is_active,
-
-        coalesce(c.end_date is not null and d.calendar_date > c.end_date, false) as is_terminated,
-        coalesce(d.calendar_date < c.start_date, false) as not_started_yet
+        -- Active flag
+        (d.calendar_date >= c.start_date and (c.end_date is null or d.calendar_date <= c.end_date)) as is_active,
+        -- Terminated flag (employee has been terminated but we're not showing dates after termination)
+        (c.end_date is not null and d.calendar_date = c.end_date) as is_terminated,
+        -- Not started yet flag
+        (d.calendar_date < c.start_date) as not_started_yet,
+        -- Termination day flag for aggregation purposes
+        (c.end_date is not null and d.calendar_date = c.end_date) as is_termination_day,
+        -- First day flag
+        (d.calendar_date = c.start_date) as is_first_day
     from date_spine as d
-        cross join core_data as c
+        inner join core_data as c
+        -- Only include relevant dates: either within employment period or the specific start/end dates
+            on
+                (d.calendar_date >= c.start_date and (c.end_date is null or d.calendar_date <= c.end_date))
+                or d.calendar_date = c.start_date  -- Include start date
+                or (c.end_date is not null and d.calendar_date = c.end_date)  -- Include termination date
     order by c.worker_id, d.calendar_date
 )
 
