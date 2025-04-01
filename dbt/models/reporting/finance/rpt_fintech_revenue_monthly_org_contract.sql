@@ -22,6 +22,7 @@ with base_parent_invoices as (-- All unique parent invoices revenue
     from {{ ref('fintech__margin_payin') }}
     where
         unique_invoice_filter = true
+        and payin_id != '8b76899e1b1d7f8ac106120281f419a2' --hotfix for dag error, slack link: https://letsdeel.slack.com/archives/C06BXR86VJ7/p1743540550171349
 ),
 
 child_and_credit_notes_invoices as (
