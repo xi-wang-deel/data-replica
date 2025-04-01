@@ -47,7 +47,7 @@ view: fact_deel_ai_wiki_sop_gaps_alerts {
     group_label: "2 - User Details"
     type: string
     sql: ${TABLE}.user_slack_id ;;
-    html: <a href="https://letsdeel.slack.com/team/{{_value }}" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Slack_icon_2019.svg" height=16 width=16> {{ value }}</a> ;;
+    html: <a href="https://letsdeel.slack.com/team/{{ value }}" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Slack_icon_2019.svg" height=16 width=16> {{ value }}</a> ;;
     description: "Slack ID of the user who initiated the conversation where the SOP gap was detected."
   }
 
@@ -56,7 +56,7 @@ view: fact_deel_ai_wiki_sop_gaps_alerts {
     group_label: "2 - User Details"
     type: string
     sql: ${TABLE}.manager_slack_id ;;
-    html: <a href="https://letsdeel.slack.com/team/{{_value }}" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Slack_icon_2019.svg" height=16 width=16> {{ value }}</a> ;;
+    html: <a href="https://letsdeel.slack.com/team/{{ value }}" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Slack_icon_2019.svg" height=16 width=16> {{ value }}</a> ;;
     description: "Slack ID of the manager responsible for the user, if applicable."
   }
 

@@ -1,4 +1,5 @@
 include: "/looker/views/contracts/eor/base/dim_eor_contracts.view.lkml"
+
 view: +dim_eor_contracts {
 
 
@@ -204,7 +205,7 @@ view: +dim_eor_contracts {
     type: count
     group_label: "Onboarding Counts and %"
     label: "Count onboardings with delayed start date"
-    filters: [eor_sow.is_start_date_delayed_without_amendment: "Yes", onboarding_is_ea_countersigned: "Yes"]
+    filters: [onboarding_is_ea_countersigned: "Yes"]
     drill_fields: [detail*]
   }
 

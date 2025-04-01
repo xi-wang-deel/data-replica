@@ -1961,7 +1961,7 @@ measure: count_cs_dev_tickets {
     type: count_distinct
     filters: [project_key: "POST", issue_type: "Onboarding Escalations"]
     html:
-    <a target="new" href="/looks/10776?f[dim_organization.organization_id]={{ organization_id._value }}" title="View List of Onboarding Escalations">{{ count_onboarding_escalations._value }}</a>
+    <a target="new" href="/looks/10776?f[dim_organization.organization_id]={{ opsf_org_id._value }}" title="View List of Onboarding Escalations">{{ count_onboarding_escalations._value }}</a>
     ;;
   }
 

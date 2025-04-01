@@ -72,7 +72,7 @@ dimension: is_submission_completed {
 
   measure: average_days_to_submission {
     type: average
-    sql: ${average_days_to_submission};;
+    sql: ${days_to_submission};;
     drill_fields: [detail*]
     description: "Average number of days it takes to submit a requiremed form"
   }
