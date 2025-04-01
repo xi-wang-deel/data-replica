@@ -63,6 +63,7 @@
 # Data Platform
 /dbt/models/groups.yml @letsdeel/data-engineering-team
 /airflow @letsdeel/data-engineering-team
+/airflow/dags/notifications/slack_alerts_config.yaml # data platform review is not needed for this specific file
 /.github @leonardo-henriques-deel @letsdeel/data-engineering-team
 /orchestration @letsdeel/data-engineering-team
 /aws-mwaa-local-runner @letsdeel/data-engineering-team

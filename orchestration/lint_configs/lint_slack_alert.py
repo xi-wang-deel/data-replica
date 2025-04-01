@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 from typing import Any, Collection, Dict, List
 from typing_extensions import TypeAlias
-
+import subprocess
 import yaml
 from jsonschema import Draft7Validator
 
@@ -108,8 +108,7 @@ def check_dag_owner(alert_configs: List[Dict[str, str]]):
 
 
 def validate_alert_configs(
-    alert_configs: List[Dict[str, str]], schema: JsonType
-) -> bool:
+        alert_configs: List[Dict[str, str]], schema: JsonType) -> bool:
     """
     Validating the alert configuration data against the JSON schema
     """
@@ -128,6 +127,32 @@ def validate_alert_configs(
         return True
 
 
+def validate_yml_model_attributes(alert_configs: List[Dict[str, str]]) -> bool:
+    """
+    Validates that the `model` attribute in each alert configuration exists as a valid dbt model.
+
+    This function checks if the `model` attribute specified in each alert configuration is present
+    in the `dbt/models/outbound_integrations/slack_alerts` directory. It uses a shell command to list
+    all SQL files in the directory, extracts their base names (without the `.sql` extension), and
+    compares them against the `model` attributes in the alert configurations.
+
+    Args:
+        alert_configs (List[Dict[str, str]]): A list of alert configuration dictionaries.
+
+    Returns:
+        bool: True if all `model` attributes are valid dbt models, False otherwise.
+    """
+    slack_alerts_models_path = "dbt/models/outbound_integrations/slack_alerts"
+    cmd = f"find {slack_alerts_models_path} -type f -name '*.sql' | sed 's|.*/||;s|\\.sql$||'"
+    result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+    slack_alert_models = result.stdout.strip().split("\n") if result.stdout else []
+    for alert in alert_configs:
+        if alert["model"] not in slack_alert_models:
+            logging.info(f"`{alert['model']}` is not a valid dbt model in `outbound_integrations/slack_alerts` folder")
+            return False
+    return True
+
+
 def main() -> None:
     yaml_path = get_script_directory()
     alert_configs = get_config_yaml(yaml_path)
@@ -135,7 +160,8 @@ def main() -> None:
     valid = validate_alert_configs(alert_configs, schema)
     valid_alert_name = check_unique_name(alert_configs)
     valid_owner = check_dag_owner(alert_configs)
-    if not valid or not valid_alert_name or not valid_owner:
+    valid_model_attributes = validate_yml_model_attributes(alert_configs)
+    if not valid or not valid_alert_name or not valid_owner or not valid_model_attributes:
         sys.exit(1)
 
 
