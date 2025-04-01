@@ -22,6 +22,7 @@ with final as (
         iff(payload:country::text rlike '^[A-Z]{2,3}$', payload:country::text, null) as issuer_country_code, /*distinct 2- or 3-letter uppercase country codes filtering out invalid values*/
         payload:brand::text as card_brand,
         payload:funding::text as card_funding_type,
+        payload['currency']::varchar as issuer_currency,
         -- Numerics
         verify_attempts,
 

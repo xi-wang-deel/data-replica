@@ -71,3 +71,7 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_public__payment_methods__updated_at") }}
+
+      - name: issuer_currency
+        description: |
+          {{ doc("stg_deel_public__payment_methods__issuer_currency") }}

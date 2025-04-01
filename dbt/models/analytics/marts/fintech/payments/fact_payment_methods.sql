@@ -21,6 +21,7 @@ with final as (
         issuer_country_code,
         card_brand,
         card_funding_type,
+        issuer_currency,
         -- Numerics
         verify_attempts,
 

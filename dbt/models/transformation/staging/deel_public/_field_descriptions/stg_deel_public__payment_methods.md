@@ -79,3 +79,10 @@ Whether or not the method record is deleted via Fivetran
 {% docs stg_deel_public__payment_methods___fivetran_synced %}
 Timestamp when the method record was synced via Fivetran
 {% enddocs %}
+
+{% docs stg_deel_public__payment_methods__issuer_currency %}
+Issuer currency extraxcted from payload metadata 
+{% enddocs %}
+
+
+
