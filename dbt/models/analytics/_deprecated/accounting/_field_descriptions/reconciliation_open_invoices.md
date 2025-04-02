@@ -117,11 +117,11 @@ Platform - Invoice issued timestamp
 {% enddocs %}
 
 {% docs reconciliation_open_invoices__platform_invoice_paid_at %}
-Platform - Invoice paid timestamp 
+Platform - Invoice paid timestamp
 {% enddocs %}
 
 {% docs reconciliation_open_invoices__platform_invoice_updated_at %}
-Platform - Invoice updated timestamp 
+Platform - Invoice updated timestamp
 {% enddocs %}
 
 {% docs reconciliation_open_invoices__platform_parent_invoice_paid_at %}

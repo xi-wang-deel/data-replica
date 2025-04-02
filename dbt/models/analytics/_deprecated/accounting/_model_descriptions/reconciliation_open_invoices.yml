@@ -50,7 +50,7 @@ models:
 
       - name: source
         description: |
-          {{ doc("reconciliation_open_invoices__source") }}          
+          {{ doc("reconciliation_open_invoices__source") }}
 
       - name: netsuite_list_journal_entry_id
         description: |

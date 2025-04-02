@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: int_netsuite_by_fx_reevaluation_account_receivable
+    config:
+      group: finance
+    description:  |
+
+       Used for account receivable reconciliation. Represents all netsuite fx reevaluation.
+
+    columns:
+      - name: netsuite_fx_reevaluation_unique_id
+        description: |
+            {{ doc("int_netsuite_by_fx_reevaluation_account_receivable__netsuite_fx_reevaluation_unique_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: netsuite_fx_reevaluation_usd_amount
+        description: |
+            {{ doc("int_netsuite_by_fx_reevaluation_account_receivable__netsuite_fx_reevaluation_usd_amount") }}
+
+      - name: netsuite_fx_reevaluation_transaction_date
+        description: |
+            {{ doc("int_netsuite_by_fx_reevaluation_account_receivable__netsuite_fx_reevaluation_transaction_date") }}
+
+      - name: netsuite_fx_reevaluation_posting_date
+        description: |
+            {{ doc("int_netsuite_by_fx_reevaluation_account_receivable__netsuite_fx_reevaluation_posting_date") }}
+
+      - name: netsuite_fx_reevaluation_reversal_date
+        description: |
+            {{ doc("int_netsuite_by_fx_reevaluation_account_receivable__netsuite_fx_reevaluation_reversal_date") }}

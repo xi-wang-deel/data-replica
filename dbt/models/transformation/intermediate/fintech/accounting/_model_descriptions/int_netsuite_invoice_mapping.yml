@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: int_netsuite_invoice_mapping
+    config:
+      group: finance
+    description:  |
+
+       Map each netsuite transaction line to a given child invoice ID.
+
+    columns:
+      - name: transaction_line_id
+        description: |
+            {{ doc("int_netsuite_invoice_mapping__transaction_line_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        description: |
+            {{ doc("int_netsuite_invoice_mapping__invoice_id") }}
+
+      - name: adjusted_invoice_id
+        description: |
+            {{ doc("int_netsuite_invoice_mapping__adjusted_invoice_id") }}
+
+      - name: transaction_line_categories
+        description: |
+            {{ doc("int_netsuite_invoice_mapping__transaction_line_categories") }}
+
+      - name: category
+        description: |
+            {{ doc("int_netsuite_invoice_mapping__category") }}
+
+      - name: sub_category
+        description: |
+            {{ doc("int_netsuite_invoice_mapping__sub_category") }}
+
+      - name: adjusted_invoice_id_pick
+        description: |
+            {{ doc("int_netsuite_invoice_mapping__adjusted_invoice_id_pick") }}
+
+      - name: invoice_type
+        description: |
+            {{ doc("int_netsuite_invoice_mapping__invoice_type") }}
+
+      - name: usd_amount
+        description: |
+            {{ doc("int_netsuite_invoice_mapping__usd_amount") }}
+
+      - name: lc_amount
+        description: |
+            {{ doc("int_netsuite_invoice_mapping__lc_amount") }}
+
+      - name: posting_date
+        description: |
+            {{ doc("int_netsuite_invoice_mapping__posting_date") }}
+
+      - name: reversal_date
+        description: |
+            {{ doc("int_netsuite_invoice_mapping__reversal_date") }}

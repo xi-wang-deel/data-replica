@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: int_netsuite_by_invoice_account_receivable
+    config:
+      group: finance
+    description:  |
+
+       Used for account receivable reconciliation. Represents all platform invoices enriched of all columns used in the AR definition.
+
+    columns:
+      - name: netsuite_invoice_id
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_invoice_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: netsuite_invoice_type
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_invoice_type") }}
+
+      - name: has_netsuite_transaction_before_2024_01_01
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before_2024_01_01") }}
+
+      - name: netsuite_amount_2024_01_01_usd
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_2024_01_01_usd") }}
+
+      - name: netsuite_amount_2024_01_01_lc
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_2024_01_01_lc") }}

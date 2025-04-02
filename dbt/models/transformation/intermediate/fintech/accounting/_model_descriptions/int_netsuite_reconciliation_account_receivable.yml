@@ -1,0 +1,210 @@
+version: 2
+
+models:
+  - name: int_netsuite_reconciliation_account_receivable
+    config:
+      group: finance
+    description:  |
+
+       Used for account receivable reconciliation. Represents all platform invoices enriched of all columns used in the AR definition
+        joined with Netsuite transaction lines grouped by invoice_id.
+
+    columns:
+      - name: unique_key
+        description: |
+            {{ doc("int_netsuite_reconciliation_account_receivable__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: netsuite_invoice_id
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_invoice_id") }}
+
+      - name: netsuite_invoice_type
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_invoice_type") }}
+
+      - name: has_netsuite_transaction_before_2024_01_01
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before_2024_01_01") }}
+
+      - name: netsuite_amount_2024_01_01_usd
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_2024_01_01_usd") }}
+
+      - name: netsuite_amount_2024_01_01_lc
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_2024_01_01_lc") }}
+
+      - name: netsuite_fx_reevaluation_unique_id
+        description: |
+            {{ doc("int_netsuite_by_fx_reevaluation_account_receivable__netsuite_fx_reevaluation_unique_id") }}
+
+      - name: netsuite_fx_reevaluation_usd_amount
+        description: |
+            {{ doc("int_netsuite_by_fx_reevaluation_account_receivable__netsuite_fx_reevaluation_usd_amount") }}
+
+      - name: netsuite_fx_reevaluation_usd_amount
+        description: |
+            {{ doc("int_netsuite_by_fx_reevaluation_account_receivable__netsuite_fx_reevaluation_usd_amount") }}
+
+      - name: netsuite_fx_reevaluation_transaction_date
+        description: |
+            {{ doc("int_netsuite_by_fx_reevaluation_account_receivable__netsuite_fx_reevaluation_transaction_date") }}
+
+      - name: netsuite_fx_reevaluation_posting_date
+        description: |
+            {{ doc("int_netsuite_by_fx_reevaluation_account_receivable__netsuite_fx_reevaluation_posting_date") }}
+
+      - name: netsuite_fx_reevaluation_reversal_date
+        description: |
+            {{ doc("int_netsuite_by_fx_reevaluation_account_receivable__netsuite_fx_reevaluation_reversal_date") }}
+
+      - name: invoice_id
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__invoice_id") }}
+
+      - name: contract_id
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__contract_id") }}
+
+      - name: organization_id
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__organization_id") }}
+
+      - name: sender_legal_entity_id
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__sender_legal_entity_id") }}
+
+      - name: sender_organization_id
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__sender_organization_id") }}
+
+      - name: recipient_legal_entity_id
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__recipient_legal_entity_id") }}
+
+      - name: shield_child_invoice_id
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__shield_child_invoice_id") }}
+
+      - name: invoice_id_source
+        description: |
+            {{ doc("int_netsuite_reconciliation_account_receivable__invoice_id_source") }}
+
+      - name: status
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__status") }}
+
+      - name: currency
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__currency") }}
+
+      - name: invoice_type
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__invoice_type") }}
+
+      - name: payment_method
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__payment_method") }}
+
+      - name: contract_type
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__contract_type") }}
+
+      - name: contract_type_main
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__contract_type_main") }}
+
+      - name: contract_owning_legal_entity_country
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__contract_owning_legal_entity_country") }}
+
+      - name: organization_name
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__organization_name") }}
+
+      - name: legal_company_name_clean
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__legal_company_name_clean") }}
+
+      - name: sender_legal_entity_name
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__sender_legal_entity_name") }}
+
+      - name: recipient_legal_entity_name
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__recipient_legal_entity_name") }}
+
+      - name: parent_deel_organization_type
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__parent_deel_organization_type") }}
+
+      - name: parent_status
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__parent_status") }}
+
+      - name: parent_fintech_invoice_payment_status
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__parent_fintech_invoice_payment_status") }}
+
+      - name: adjusted_parent_deel_organization_type
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__adjusted_parent_deel_organization_type") }}
+
+      - name: adjusted_parent_status
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__adjusted_parent_status") }}
+
+      - name: adjusted_parent_fintech_invoice_payment_status
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__adjusted_parent_fintech_invoice_payment_status") }}
+
+      - name: platform_amount_usd
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__platform_amount_usd") }}
+
+      - name: platform_amount_lc
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__platform_amount_lc") }}
+
+      - name: is_written_off
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__is_written_off") }}
+
+      - name: is_shield_invoice
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__is_shield_invoice") }}
+
+      - name: issued_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__issued_at") }}
+
+      - name: paid_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__paid_at") }}
+
+      - name: updated_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__updated_at") }}
+
+      - name: parent_transaction_created_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__parent_transaction_created_at") }}
+
+      - name: parent_paid_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__parent_paid_at") }}
+
+      - name: adjusted_parent_transaction_created_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__adjusted_parent_transaction_created_at") }}
+
+      - name: adjusted_parent_paid_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__adjusted_parent_paid_at") }}
+
+      - name: credit_note_after_2024_01_01_issued_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_2024_01_01_issued_at") }}
