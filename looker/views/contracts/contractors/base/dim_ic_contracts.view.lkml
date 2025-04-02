@@ -578,6 +578,13 @@ view: dim_ic_contracts {
     description: "The type of the user profile that the given contract was created by. (Worker, Client or Other)"
   }
 
+  dimension: is_first_activated_contract_of_organization {
+    type: yesno
+    group_label: "Contract Core Info"
+    sql: ${TABLE}.is_first_activated_contract_of_organization ;;
+    description: "Boolean showing true if the given contract is the first ever activated contract of the organization."
+  }
+
   dimension: is_likely_fake_contract {
     type: yesno
     group_label: "Contract Core Info"
