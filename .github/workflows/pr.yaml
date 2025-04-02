@@ -110,15 +110,15 @@ jobs:
 
       - name: Generate dbt manifest and target folder
         if: ${{ needs.get_changed_files.outputs.run_dbt_checks == 'true' }}
-        run: |            
-            echo "Running dbt clean, deps and parse..."
-            mkdir $DBT_PROFILES_DIR/prod_manifest
-            uv pip install --no-build-isolation -r orchestration/dbt_test/requirements.txt
-            # cd dbt                       
-            dbt debug --connection
-            dbt clean
-            dbt deps
-            dbt parse                       
+        run: |
+          echo "Running dbt clean, deps and parse..."
+          mkdir $DBT_PROFILES_DIR/prod_manifest
+          uv pip install --no-build-isolation -r orchestration/dbt_test/requirements.txt
+          # cd dbt
+          dbt debug --connection
+          dbt clean
+          dbt deps
+          dbt parse
 
       - name: airflow CI s3 sync
         id: airflow-ci-s3-sync
@@ -127,15 +127,15 @@ jobs:
           airflow_version_formatted=${AIRFLOW_VERSION//./_}
           echo "dbt_user:"
           echo ${{ env.SNOWFLAKE_DBT_USER }}
-          echo "Airflow changed files:"          
+          echo "Airflow changed files:"
           echo ${{ env.CHANGED_AIRFLOW_FILES }}
-          echo "Airflow deleted files:"          
+          echo "Airflow deleted files:"
           echo ${{ env.DELETED_FILES }}
           restart_airflow="False"
           zip_plugins="False"
 
-          echo "Number of airflow files to sync: ${#CHANGED_AIRFLOW_FILES[@]}"  
-          for file in $CHANGED_AIRFLOW_FILES; do            
+          echo "Number of airflow files to sync: ${#CHANGED_AIRFLOW_FILES[@]}"
+          for file in $CHANGED_AIRFLOW_FILES; do
             if [[ "$file" == airflow/startup.sh ]]; then
               restart_airflow="True"
               aws s3 cp airflow/startup.sh "${S3_PATH}/startup_${airflow_version_formatted}.sh"
@@ -152,12 +152,12 @@ jobs:
           if [[ "$run_dbt_checks" == "true" ]]; then
             echo "syncing dbt files"
             echo "Number of dbt files to sync: ${#CHANGED_DBT_FILES[@]}"
-            for file in $CHANGED_DBT_FILES; do            
+            for file in $CHANGED_DBT_FILES; do
               aws s3 cp "$file" "${S3_PATH}/dags/${file}"
             done
             echo "syncing dbt target folder"
             aws s3 sync "dbt/target" "${S3_PATH}/dags/dbt/target" --delete
-          fi  
+          fi
 
           if [ "${DELETED_FILES[*]}" != "${EMPTY_ARRAY[*]}" ]; then
             echo "Number of files to delete: ${#DELETED_FILES[@]}"
@@ -170,8 +170,8 @@ jobs:
             done
           else
             echo "Found no deleted or renamed files."
-          fi                
-          
+          fi
+
           if [[ "$zip_plugins" == "True" ]]; then
             echo "Creating Python Wheel..."
             pip3 download -r "airflow/requirements.txt" -d "airflow/plugins"
@@ -192,7 +192,7 @@ jobs:
           fi
           # Always sync the dbt profile
           echo "Syncing dbt profile..."
-          aws s3 cp "dbt/profiles.yml" "${S3_PATH}/dags/dbt/profiles.yml"      
+          aws s3 cp "dbt/profiles.yml" "${S3_PATH}/dags/dbt/profiles.yml"
           echo "Sync Airflow Files Complete!"
           echo "Airflow restart needed? ${restart_airflow}"
           echo "restart_airflow=${restart_airflow}" >> $GITHUB_OUTPUT
@@ -234,25 +234,25 @@ jobs:
 
       - name: dbt prep
         run: |
-            mkdir $DBT_PROFILES_DIR/prod_manifest
-            MAX_RETRIES=${{ env.MAX_RETRIES }}
-            RETRY_DELAY=${{ env.RETRY_DELAY }}
-            for ((i=1; i<=MAX_RETRIES; i++)); do
-              echo "Attempt to install dbt_test packages, try #$i..."
-              pip install --no-build-isolation -r orchestration/dbt_test/requirements.txt && break
-              echo "Retrying in $DELAY seconds..."
-              sleep $DELAY
-            done
-            if [[ $i -gt $MAX_RETRIES ]]; then
-              echo "Failed after $MAX_RETRIES attempts."
-              exit 1
-            fi
-            cd dbt                       
-            dbt debug --connection
-            dbt clean
-            dbt deps
-            cd ..
-            python3 orchestration/dbt_test/model_test.py
+          mkdir $DBT_PROFILES_DIR/prod_manifest
+          MAX_RETRIES=${{ env.MAX_RETRIES }}
+          RETRY_DELAY=${{ env.RETRY_DELAY }}
+          for ((i=1; i<=MAX_RETRIES; i++)); do
+            echo "Attempt to install dbt_test packages, try #$i..."
+            pip install --no-build-isolation -r orchestration/dbt_test/requirements.txt && break
+            echo "Retrying in $DELAY seconds..."
+            sleep $DELAY
+          done
+          if [[ $i -gt $MAX_RETRIES ]]; then
+            echo "Failed after $MAX_RETRIES attempts."
+            exit 1
+          fi
+          cd dbt                       
+          dbt debug --connection
+          dbt clean
+          dbt deps
+          cd ..
+          python3 orchestration/dbt_test/model_test.py
 
       - name: dbt test
         run: |
@@ -263,7 +263,13 @@ jobs:
           eval "$DBT_CLONE_CMD"
           echo "$DBT_RUN_CMD"
           eval "$DBT_RUN_CMD"
-      
+
+      - name: Upload manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: dbt-manifest
+          path: dbt/target/manifest.json
+
       - name: Grant Privileges on PRDBs
         run: |
           # The Deel Admin Panel Integration role needs to access the DBT_CLIENT_INTELLIGENCE_HUB schema to run QA tests
@@ -452,12 +458,12 @@ jobs:
           environment: ${{ env.ENVIRONMENT }}
       - name: install requirements
         run: |
-            uv pip install --no-build-isolation -r orchestration/dbt_test/requirements.txt
+          uv pip install --no-build-isolation -r orchestration/dbt_test/requirements.txt
 
       - name: generate manifest
         run: |
           uv pip install -r orchestration/dbt_test/requirements.txt
-          cd dbt 
+          cd dbt
           dbt deps
           dbt parse
 
@@ -489,14 +495,13 @@ jobs:
           environment: ${{ env.ENVIRONMENT }}
       - name: install requirements
         run: |
-            uv pip install --no-build-isolation -r orchestration/dbt_test/requirements.txt
+          uv pip install --no-build-isolation -r orchestration/dbt_test/requirements.txt
 
-      - name: generate manifest
-        run: |
-          uv pip install -r orchestration/dbt_test/requirements.txt
-          cd dbt
-          dbt deps
-          dbt parse
+      - name: download manifest
+        uses: actions/download-artifact@v4
+        with:
+          name: dbt-manifest
+          path: dbt/target
 
       - name: run dbt check warnings
         run: |
