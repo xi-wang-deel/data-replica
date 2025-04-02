@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: stg_deel_public__contract_copies
+    config:
+      group: contractors
+    description: |
+
+      DEV Owner: Aliaksei Shytkin, Contractors Core
+
+      This model is for staging the records of contracts that were copied to create a new contract.
+
+    columns:
+      - name: contract_copy_id
+        description: |
+          {{ doc("stg_deel_public__contract_copies__contract_copy_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__contract_copies__public_id") }}
+        data_tests:
+          - unique
+
+      - name: initiated_by_profile_id
+        description: |
+          {{ doc("stg_deel_public__contract_copies__initiated_by_profile_id") }}
+
+      - name: source_contract_id
+        description: |
+          {{ doc("stg_deel_public__contract_copies__source_contract_id") }}
+
+      - name: target_contract_id
+        description: |
+          {{ doc("stg_deel_public__contract_copies__target_contract_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__contract_copies__organization_id") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__contract_copies__type") }}
+
+      - name: source_contract_status
+        description: |
+          {{ doc("stg_deel_public__contract_copies__source_contract_status") }}
+
+      - name: source_contract_shielded_status
+        description: |
+          {{ doc("stg_deel_public__contract_copies__source_contract_shielded_status") }}
+
+      - name: target_contract_shielded_status
+        description: |
+          {{ doc("stg_deel_public__contract_copies__target_contract_shielded_status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__contract_copies__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__contract_copies__updated_at") }}
+

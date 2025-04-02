@@ -1236,6 +1236,10 @@ models:
         description: |
           {{ doc("int_ic_contracts__is_first_activated_contract_of_organization") }}
 
+      - name: is_contract_created_via_copy
+        description: |
+          {{ doc("int_ic_contracts__is_contract_created_via_copy") }}
+
 
 
 

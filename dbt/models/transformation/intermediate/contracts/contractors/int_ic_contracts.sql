@@ -148,6 +148,7 @@ base_contracts as (
             else 'service_account'
         end as contract_creator_profile_type,
         coalesce(fco.is_first_activated_contract_of_organization, false) as is_first_activated_contract_of_organization,
+        coalesce(contract_copies.target_contract_id is not null, true, false) as is_contract_created_via_copy,
 
         -- Client fields
         le.name as client_entity_name,
@@ -232,6 +233,8 @@ base_contracts as (
             on c.contract_id = shield_contracts.contract_id
         left join {{ ref('stg_deel_public__shield_agreements') }} as shield_aggreements
             on shield_contracts.shield_agreement_datum_id = shield_aggreements.shield_agreement_id
+        left join {{ ref('stg_deel_public__contract_copies') }} as contract_copies
+            on c.contract_id = contract_copies.target_contract_id
 
 
         -- Join to CTEs

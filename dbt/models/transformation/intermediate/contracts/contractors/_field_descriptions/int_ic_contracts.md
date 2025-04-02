@@ -111,3 +111,7 @@ The type of the user profile that the given contract was created by. (Worker, Cl
 {% docs int_ic_contracts__is_first_activated_contract_of_organization %}
 Boolean showing true if the given contract is the first ever activated contract of the organization.
 {% enddocs %}
+
+{% docs int_ic_contracts__is_contract_created_via_copy %}
+Boolean showing true if the given contract was created using the contract duplication feature based on a previously existing contract.
+{% enddocs %}
