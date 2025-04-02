@@ -1,0 +1,163 @@
+version: 2
+
+models:
+  - name: im_time_off
+    config:
+      group: people
+    description: |
+      This table brings information about the time off a worker requested. Each row is a request
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+
+
+      - name: time_off_type
+        description: |
+          {{ doc("dim_time_off_requests_source__time_off_type") }}
+
+      - name: pto_start_date
+        description: |
+          {{ doc("dim_time_off_requests_source__start_date") }}
+
+      - name: pto_end_date
+        description: |
+          {{ doc("dim_time_off_requests_source__end_date") }}
+
+      - name: pto_status
+        description: |
+          {{ doc("dim_time_off_requests_source__status") }}
+
+      - name: amount
+        description: |
+          {{ doc("dim_time_off_requests_source__amount") }}
+
+      - name: requested_at
+        description: |
+          {{ doc("dim_time_off_requests_source__requested_at") }}
+
+      - name: last_approved_at
+        description: |
+          {{ doc("dim_time_off_requests_source__last_approved_at") }}
+          
+      - name: entitlement_unit
+        description: |
+            {{ doc("dim_time_off_requests_source__entitlement_unit") }}
+          
+      - name: balance_tracking_type
+        description: |
+            {{ doc("dim_time_off_requests_source__balance_tracking_type") }}
+          
+      - name: tracking_cadence
+        description: |
+            {{ doc("dim_time_off_requests_source__tracking_cadence") }}
+
+      - name: requestor_worker_id
+        description: |
+            {{ doc("deel_time_off_requests__requestor_worker_id") }}
+          
+      - name: recipient_worker_id
+        description: |
+            {{ doc("deel_time_off_requests__recipient_worker_id") }}
+          
+      - name: has_future_pto
+        description: |
+            {{ doc("deel_time_off_requests__has_future_pto") }}
+          
+      - name: days_since_last_pto
+        description: |
+            {{ doc("deel_time_off_requests__days_since_last_pto") }}
+          
+      - name: is_on_pto
+        description: |
+            {{ doc("deel_time_off_requests__is_on_pto") }}
+          
+      - name: is_pto_request_this_week
+        description: |
+            {{ doc("deel_time_off_requests__is_pto_request_this_week") }}
+          
+      - name: is_pto_request_this_month
+        description: |
+            {{ doc("deel_time_off_requests__is_pto_request_this_month") }}
+          
+      - name: is_pto_request_this_year
+        description: |
+            {{ doc("deel_time_off_requests__is_pto_request_this_year") }}
+          
+      - name: is_pto_request_this_quarter
+        description: |
+            {{ doc("deel_time_off_requests__is_pto_request_this_quarter") }}
+          
+      - name: is_self_requested
+        description: |
+            {{ doc("deel_time_off_requests__is_self_requested") }}
+
+      - name: preferred_name
+        description: |
+          {{ doc('ddd_int_workers__full_name') }}
+
+      - name: manager_preferred_name
+        description: |
+          {{ doc('ddd_int_workers__manager_preferred_name') }}
+
+      - name: department_top_level
+        description: |
+          {{ doc('dim_deel_employees_hris__department_top_level')}}
+
+      - name: department
+        description: |
+          {{ doc('dim_deel_employees_hris__department') }}
+
+      - name: finance_department
+        description: |
+          {{ doc('dim_deel_employees_hris__finance_department') }}
+
+      - name: worker_status
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_status') }}
+
+      - name: worker_start_date
+        description: |
+          {{ doc('ddd_int_workers__start_date') }}
+
+      - name: termination_end_date
+        description: |
+          {{ doc("ddd_int_terminations__termination_end_date") }}
+
+      - name: time_off_approval_id
+        description: |
+          {{ doc("deel_time_off_approvals__time_off_approval_id") }}
+
+      - name: time_off_id
+        description: |
+          {{ doc("deel_time_off_approvals__time_off_id") }}
+
+      - name: approval_status
+        description: |
+          {{ doc("deel_time_off_approvals__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_time_off_approvals__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_time_off_approvals__updated_at") }}
+
+      - name: reviewer_worker_id
+        description: |
+            {{ doc("deel_time_off_requests__requestor_worker_id") }}
+
+      - name: reviewer_preferred_name
+        description: |
+          {{ doc('ddd_int_workers__full_name') }}
+
+      - name: is_reviewer_manager
+        description: |
+          {{ doc('deel_fact_time_off_approvals__is_reviewer_manager') }}
+
+      - name: is_recipient_reviewer
+        description: |
+          {{ doc('im_time_off__is_recipient_reviewer') }}
