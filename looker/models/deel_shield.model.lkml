@@ -8,13 +8,14 @@ include: "/looker/views/connectivity/growth/*/*fact_contract_compliance_statuses
 include: "/looker/views/contracts/shield/*/*misclassification_assessments.view.lkml"
 include: "/looker/views/contracts/shield/*/*misclassification_signals.view.lkml"
 include: "/looker/views/contracts/shield/*/*shield_approvals.view.lkml"
-include: "/looker/views/contracts/shield/base/shield_au_tax_data.view.lkml"
 include: "/looker/views/contracts/shield/base/cor_mutual_termination_agreements.view.lkml"
+include: "/looker/views/contracts/shield/base/shield_au_taxes_hourly_reports.view.lkml"
+include: "/looker/views/contracts/shield/base/tax_data.view.lkml"
+
 
 # Specific other schemas includes, order alphabetically
 
 include: "/looker/views/connectivity/growth/*/*fact_contract_compliance_statuses.view.lkml"
-
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 
 ################
@@ -48,12 +49,18 @@ explore: misclassification_signals {
   view_label: "» Misclassification Signals"
 }
 
-explore: shield_au_tax_data {
+explore: tax_data {
+  label:  "Shield AU Tax Data"
   view_label: "» Shield AU Tax Data"
 }
 
 explore: shield_approvals {
   view_label: "» Shield Approvals"
+}
+
+explore: shield_au_taxes_hourly_reports {
+  label:  "Shield AU Taxes Hourly Reports"
+  view_label: "» Shield AU Taxes Hourly Reports"
 }
 
 explore: cor_mutual_termination_agreements {

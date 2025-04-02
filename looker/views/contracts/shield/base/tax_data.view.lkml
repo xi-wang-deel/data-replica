@@ -1,7 +1,7 @@
-view: shield_au_tax_data {
+view: tax_data {
   sql_table_name:
-   -- if dev -- dev_analytics.shield.shield_au_tax_data
-   -- if prod -- analytics.shield.shield_au_tax_data
+   -- if dev -- dev_analytics.shield.tax_data
+   -- if prod -- analytics.shield.tax_data
    ;;
 
 ##################
