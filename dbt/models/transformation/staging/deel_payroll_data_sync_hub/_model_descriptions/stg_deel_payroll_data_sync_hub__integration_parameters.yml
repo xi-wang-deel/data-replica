@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: stg_deel_payroll_data_sync_hub__integration_parameters
+    config:
+      group: payroll
+    description:  |
+
+      Defines the parameters required for a given country integration
+
+    columns:
+      - name: integration_parameter_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__integration_parameters__integration_parameter_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payroll_integration_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__integration_parameters__payroll_integration_id") }}
+
+      - name: default_value
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__integration_parameters__default_value") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__integration_parameters__description") }}
+
+      - name: field_type
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__integration_parameters__field_type") }}
+
+      - name: integration_type
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__integration_parameters__integration_type") }}
+
+      - name: is_required
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__integration_parameters__is_required") }}
+
+      - name: key
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__integration_parameters__key") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__integration_parameters__name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__integration_parameters__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__integration_parameters__updated_at") }}

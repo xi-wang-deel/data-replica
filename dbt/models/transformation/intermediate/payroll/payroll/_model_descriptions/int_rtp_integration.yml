@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: int_rtp_integration
+    config:
+      group: payroll
+    description:  |
+
+      Table with entities with Real Time Payroll (RTP) integration 
+
+    columns:
+      - name: integration_parameter_value_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__integration_parameter_values__integration_parameter_value_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: integration_parameter_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__integration_parameter_values__integration_parameter_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__integration_parameter_values__legal_entity_id") }}
+
+      - name: payroll_integration_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__integration_parameter_values__payroll_integration_id") }}
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__payroll_integrations__country_code") }}
+
+      - name: has_self_serve_mapping
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__payroll_integrations__has_self_serve_mapping") }}
+
+      - name: vendor
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__payroll_integrations__vendor") }}
+
+      - name: rtp_integration_created_at
+        description: |
+          {{ doc("int_rtp_integration__rtp_integration_created_at") }}

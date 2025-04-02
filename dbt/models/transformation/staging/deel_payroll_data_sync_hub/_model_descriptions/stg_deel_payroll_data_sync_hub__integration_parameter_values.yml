@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_deel_payroll_data_sync_hub__integration_parameter_values
+    config:
+      group: payroll
+    description:  |
+
+      Values for the parameters needed for a specific integration and legal entity
+
+    columns:
+      - name: integration_parameter_value_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__integration_parameter_values__integration_parameter_value_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: integration_parameter_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__integration_parameter_values__integration_parameter_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__integration_parameter_values__legal_entity_id") }}
+
+      - name: payroll_integration_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__integration_parameter_values__payroll_integration_id") }}
+
+      - name: updater_user_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__integration_parameter_values__updater_user_id") }}
+
+      - name: value
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__integration_parameter_values__value") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__integration_parameter_values__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__integration_parameter_values__updated_at") }}

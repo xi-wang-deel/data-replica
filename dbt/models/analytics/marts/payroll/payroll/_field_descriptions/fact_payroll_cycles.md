@@ -522,3 +522,7 @@ TRUE if at least one of the payroll calendar checks fails meaning the payroll ca
 {% docs fact_payroll_cycles__is_first_regular_cycle_approved %}
 TRUE if the payroll cycle is the first REGULAR cycle with an approval date for the payroll entity
 {% enddocs %}
+
+{% docs fact_payroll_cycles__has_rtp_enabled %}
+TRUE if the entity has Real Time Payroll (RTP) enabled
+{% enddocs %}

@@ -5,3 +5,6 @@ sources:
     database: RAW
     tables:
       - name: synced_entities
+      - name: integration_parameters
+      - name: integration_parameter_values
+      - name: payroll_integrations

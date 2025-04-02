@@ -510,6 +510,15 @@ first_regular_approval_cycles as (
     qualify row_number() over (partition by pe.payroll_legal_entity_id order by pe.cycle_start_date asc) = 1
 ),
 
+-- temporary adding rtp integration data to fact_payroll_cycles model because need to add the metric to merge looker table using fact_payroll_cycle
+-- the merge table will be deprecated on looker side together with this CTE and logic moved to proper models
+real_time_payroll_integrations as (
+    select
+        legal_entity_id,
+        rtp_integration_created_at
+    from {{ ref('int_rtp_integration') }}
+),
+
 final as (
     select
         -- IDs
@@ -646,6 +655,7 @@ final as (
         cc.has_calendar_date_before_start_date,
         cc.has_payroll_calendar_issue,
         frac.payroll_event_id is not null as is_first_regular_cycle_approved,
+        rtp.legal_entity_id is not null as has_rtp_enabled, -- temporary entity level field added due to looker merge table. To be removed in the next 2 weeks
 
         -- Dates
         pe.cycle_start_date,
@@ -696,7 +706,8 @@ final as (
         g.first_icp_g2n_uploaded_at,
         g.last_icp_g2n_uploaded_at,
         vm.vendor_entity_created_at,
-        ca.last_status_changed_at
+        ca.last_status_changed_at,
+        rtp.rtp_integration_created_at
 
     from int_payroll_events as pe
         left join calendar
@@ -747,6 +758,8 @@ final as (
             on pe.payroll_event_id = cc.payroll_event_id
         left join first_regular_approval_cycles as frac
             on pe.payroll_event_id = frac.payroll_event_id
+        left join real_time_payroll_integrations as rtp
+            on pe.payroll_legal_entity_id = rtp.legal_entity_id
 )
 
 select *

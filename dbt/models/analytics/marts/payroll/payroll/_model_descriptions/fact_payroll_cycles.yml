@@ -593,3 +593,11 @@ models:
       - name: is_first_regular_cycle_approved
         description: |
           {{ doc("fact_payroll_cycles__is_first_regular_cycle_approved") }}
+
+      - name: has_rtp_enabled
+        description: |
+          {{ doc("fact_payroll_cycles__has_rtp_enabled") }}
+
+      - name: rtp_integration_created_at
+        description: |
+          {{ doc("int_rtp_integration__rtp_integration_created_at") }}
