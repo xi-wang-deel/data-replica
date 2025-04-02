@@ -56,7 +56,7 @@ final as ( -- Extract opportunity metrics by closed won date
         li.primary_product_code,
         count(distinct case when o.stage_name = 'Closed Won' then li.opportunity_id end) as opportunities_closed_won,
         count(distinct li.opportunity_id) as opportunities_closed,
-        sum(li.line_item_quantity) as line_item_quantity_closed_won,
+        sum(case when o.stage_name = 'Closed Won' then li.line_item_quantity end) as line_item_quantity_closed_won,
         sum(case when o.stage_name = 'Closed Won' then li.expected_mrr end) as expected_mrr_closed_won,
 
         -- Closed Won by Opportunity Type
@@ -64,7 +64,7 @@ final as ( -- Extract opportunity metrics by closed won date
             count(
                 distinct
                 case
-                    when li.opportunity_type_gtm = '{{ opportunity_type }}'
+                    when li.opportunity_type_gtm = '{{ opportunity_type }}' and o.stage_name = 'Closed Won'
                         then li.opportunity_id
                 end
             ) as opportunities_{{ opportunity_type }}_closed_won,
@@ -77,7 +77,7 @@ final as ( -- Extract opportunity metrics by closed won date
             ) as opportunities_{{ opportunity_type }}_closed,
             sum(
                 case
-                    when li.opportunity_type_gtm = '{{ opportunity_type }}'
+                    when li.opportunity_type_gtm = '{{ opportunity_type }}' and o.stage_name = 'Closed Won'
                         then li.expected_mrr
                 end
             ) as expected_mrr_{{ opportunity_type }}_closed_won,
