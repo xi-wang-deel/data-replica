@@ -152,6 +152,10 @@ CONFIG = [
         "s3_key": "fct_storage_assignments/fct_storage_assignments.json.gz",
     },
     {
+        "table_name": f"{RAW_DB}.hofy_s3.fct_byod_order_items",
+        "s3_key": "fct_byod_order_items/fct_byod_order_items.json.gz",
+    },
+    {
         "table_name": f"{RAW_DB}.hofy_s3.mtr_organization_new_user_equip_rate_per_month",
         "s3_key": (
             "mtr_organization_new_user_equip_rate_per_month/"
