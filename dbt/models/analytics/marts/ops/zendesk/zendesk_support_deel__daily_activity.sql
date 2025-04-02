@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'zendesk',
-    tags = ['hourly']
+    tags = ['zendesk_support']
 ) }}
 
 with agent_ticket_activity as (--to be removed with new tickets int daily table

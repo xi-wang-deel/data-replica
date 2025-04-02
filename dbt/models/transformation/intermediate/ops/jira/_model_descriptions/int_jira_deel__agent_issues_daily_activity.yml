@@ -118,3 +118,7 @@ models:
       - name: d_date
         description: |
           {{ doc("int_jira_deel__agent_issues_daily_activity__d_date") }}
+
+      - name: issue_csat_score_for_agent
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__issue_csat_score_for_agent") }}

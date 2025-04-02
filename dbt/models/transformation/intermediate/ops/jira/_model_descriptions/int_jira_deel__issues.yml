@@ -2673,3 +2673,7 @@ models:
       - name: customfield_18153_time_required_after_automation
         description: |
           {{ doc("int_jira_deel_issues__customfield_18153_time_required_after_automation") }}
+
+      - name: satisfaction_rating_agent_user_id
+        description: |
+          {{ doc("int_jira_deel_issues__satisfaction_rating_agent_user_id") }}

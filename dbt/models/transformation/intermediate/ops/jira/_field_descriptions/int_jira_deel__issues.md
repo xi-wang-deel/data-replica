@@ -4194,3 +4194,7 @@ Service Desk: Domain - Automations Project
 Source: JIRA - customfield_18153  
 Business Owner: hussein.mrad@deel.com  
 {% enddocs %}
+
+{% docs int_jira_deel_issues__satisfaction_rating_agent_user_id %}
+User ID of the agent assigned to the issue at the time of the CSAT rating.
+{% enddocs %}

@@ -76,6 +76,17 @@ with final as (
         jira_issues_assigned,
         jira_issues_finally_resolved,
         jira_handlings,
+        jira_issues_handled,
+        jira_issues_with_csat,
+        jira_issues_with_positive_csat,
+        jira_issues_with_neutral_csat,
+        jira_issues_with_negative_csat,
+        jira_csat_total,
+        jira_avg_csat_score,
+        sum(jira_csat_total) over (partition by jira_user_id order by reporting_date rows between 27 preceding and current row)
+        / sum(jira_issues_with_csat) over (partition by jira_user_id order by reporting_date rows between 27 preceding and current row)
+            as jira_avg_csat_score_sma28,
+
 
         -- Dates
         reporting_date,

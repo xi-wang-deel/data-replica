@@ -235,3 +235,31 @@ models:
       - name: zd_avg_csat_score_sma28
         description: |
           {{ doc("fact_ops_agent_activity_daily__zd_avg_csat_score_sma28") }}
+
+      - name: jira_issues_with_csat
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__jira_issues_with_csat") }}
+
+      - name: jira_issues_with_positive_csat
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__jira_issues_with_positive_csat") }}
+
+      - name: jira_issues_with_negative_csat
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__jira_issues_with_negative_csat") }}
+
+      - name: jira_issues_with_neutral_csat
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__jira_issues_with_neutral_csat") }}
+
+      - name: jira_csat_total
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__jira_csat_total") }}
+
+      - name: jira_avg_csat_score
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__jira_avg_csat_score") }}
+
+      - name: jira_avg_csat_score_sma28
+        description: |
+          {{ doc("fact_ops_agent_activity_daily__jira_avg_csat_score_sma28") }}

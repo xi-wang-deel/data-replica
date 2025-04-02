@@ -130,7 +130,14 @@ daily_agent_jira_events as (
         count(distinct issue_id) as issues_touched,
         count(distinct case when times_assigned_to_agent > 0 then issue_id end) as issues_assigned,
         count(distinct case when was_finally_resolved_by_agent = true then issue_id end) as issues_finally_resolved,
-        sum(times_handled_by_agent) as handlings
+        count(distinct case when times_handled_by_agent > 0 then issue_id end) as issues_handled,
+        sum(times_handled_by_agent) as handlings,
+        sum(issue_csat_score_for_agent) as csat_total_score,
+        count(distinct case when issue_csat_score_for_agent is not null then issue_id end) as issues_with_csat,
+        count(distinct case when issue_csat_score_for_agent >= 4 then issue_id end) as issues_with_positive_csat,
+        count(distinct case when issue_csat_score_for_agent = 3 then issue_id end) as issues_with_neutral_csat,
+        count(distinct case when issue_csat_score_for_agent <= 2 then issue_id end) as issues_with_negative_csat,
+        csat_total_score / nullif(issues_with_csat, 0) as avg_csat_score
 
     from jira_agent_issues_daily
     where agent_user_id != 'no_user_attributed'
@@ -293,6 +300,13 @@ final as (
         coalesce(j.issues_assigned, 0) as jira_issues_assigned,
         coalesce(j.issues_finally_resolved, 0) as jira_issues_finally_resolved,
         coalesce(j.handlings, 0) as jira_handlings,
+        coalesce(j.issues_handled, 0) as jira_issues_handled,
+        coalesce(j.issues_with_csat, 0) as jira_issues_with_csat,
+        coalesce(j.issues_with_positive_csat, 0) as jira_issues_with_positive_csat,
+        coalesce(j.issues_with_neutral_csat, 0) as jira_issues_with_neutral_csat,
+        coalesce(j.issues_with_negative_csat, 0) as jira_issues_with_negative_csat,
+        j.csat_total_score as jira_csat_total,
+        j.avg_csat_score as jira_avg_csat_score,
 
         -- Dates
         date_spine.date as reporting_date,

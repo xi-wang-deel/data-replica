@@ -150,7 +150,10 @@ issues as ( -- gets some basic information about the issue, including the start 
         date_trunc('day', issues_base.created_at) as created_date,
         date_trunc('day', issues_base.resolved_at) as resolved_date,
         created_date as custom_start_date,
-        coalesce(resolved_date, current_date) as custom_end_date
+        coalesce(resolved_date, current_date) as custom_end_date,
+        customfield_10089_satisfaction_rating as csat_score,
+        satisfaction_rating_agent_user_id as csat_user_id,
+        customfield_10090_satisfaction_rating_date as csat_date
     from
         issues_base
 ),
@@ -209,6 +212,14 @@ issue_activity_joined as ( -- creates an issue x user x date spine for the days 
         assigned_date as date
     from
         assigned_users
+    union
+    select
+        issue_id,
+        csat_user_id as user_id,
+        csat_date as date
+    from
+        issues
+    where csat_score is not null
 ),
 
 final as (
@@ -246,6 +257,10 @@ final as (
         coalesce(comments.count_internal_comments, 0) as internal_comment_count_by_agent,
         coalesce(assigned.times_assigned_to_agent, 0) as times_assigned_to_agent,
         coalesce(assigned.times_handled_by_agent, 0) as times_handled_by_agent,
+        iff(
+            i.csat_date = date_spine.date and i.csat_user_id = ia.user_id,
+            i.csat_score, null
+        ) as issue_csat_score_for_agent,
 
         -- Booleans
         (i.created_date = date_spine.date) as is_issue_created,

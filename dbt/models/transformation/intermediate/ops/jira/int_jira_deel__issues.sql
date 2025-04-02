@@ -470,6 +470,20 @@ resolved_date as ( -- calculated the resolved date of the issue by taking the ti
     group by 1
 ),
 
+csat_agent as (
+    select
+        i.issue_id,
+        max_by(ch.assigned_user_id, ch.field_updated_at) as assigned_user_id
+    from
+        active_issue_field_history_fields as i
+        left join int_jira_changelogs as ch
+            on
+                i.issue_id = ch.issue_id
+                and ch.field_name = 'Assignee'
+                and i.customfield_10090_satisfaction_rating_date::timestamp >= ch.field_updated_at
+    group by 1
+),
+
 final as ( -- final to combine all CTEs
     select
         ilspr.issue_id,
@@ -520,6 +534,7 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_15989_l3_assignee,
         try_to_number(aifhf.customfield_10089_satisfaction_rating) as customfield_10089_satisfaction_rating,
         try_to_date(aifhf.customfield_10090_satisfaction_rating_date) as customfield_10090_satisfaction_rating_date,
+        csat.assigned_user_id as satisfaction_rating_agent_user_id,
         aifhf.customfield_17406_offboarding_stage,
         aifhf.customfield_17407_reason_for_offboarding,
         try_to_number(aifhf.customfield_14642_new_entity_id) as customfield_14642_new_entity_id,
@@ -1387,6 +1402,8 @@ final as ( -- final to combine all CTEs
             on ilspr.issue_id = resolved.issue_id
         left join sentry_issues as si
             on aifhf.customfield_14925_sentry_issue_link = si.project_issue_sentry_link
+        left join csat_agent as csat
+            on ilspr.issue_id = csat.issue_id
 )
 
 select *

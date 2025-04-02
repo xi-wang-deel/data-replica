@@ -103,3 +103,7 @@ Boolean to indicate the date that the issue was marked as "resolved" according t
 {% docs int_jira_deel__agent_issues_daily_activity__d_date %}
 Date spine.
 {% enddocs %}
+
+{% docs int_jira_deel__agent_issues_daily_activity__issue_csat_score_for_agent %}
+CSAT score rated for this issue, linked to the agent assigned at the time of the rating.
+{% enddocs %}

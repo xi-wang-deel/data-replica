@@ -256,3 +256,27 @@ Number of escalations to ZD tickets that are declined (incorrect) made by this a
 {% docs int_core_ops_agent_daily_activity__zd_incorrect_escalations_to_jira %}
 Number of escalations to Jira issues that are declined (incorrect) made by this agent on this day
 {% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__jira_issues_with_csat %}
+Number of Jira issues with CSAT scores on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__jira_issues_with_positive_csat %}
+Number of Jira issues with CSAT scores of 4 or 5 on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__jira_issues_with_negative_csat %}
+Number of Jira issues with CSAT scores of 1 or 2 on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__jira_issues_with_neutral_csat %}
+Number of Jira issues with CSAT scores of 3 on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__jira_csat_total %}
+Total of all CSAT scores this agent received on Jira on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__jira_avg_csat_score %}
+Average of all CSAT scores this agent received on Jira on this day
+{% enddocs %}
