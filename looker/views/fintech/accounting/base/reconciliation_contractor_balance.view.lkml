@@ -66,6 +66,18 @@ view: reconciliation_contractor_balance {
     description: "Abs. USD diff"
   }
 
+  dimension: platform_daily_transaction_amount_usd {
+    type: number
+    sql: ${TABLE}.platform_daily_transaction_amount_usd ;;
+    description: "Platform daily transaction amount in USD."
+  }
+
+  dimension: ns_daily_transaction_amount_usd {
+    type: number
+    sql: ${TABLE}.ns_daily_transaction_amount_usd ;;
+    description: "Netsuite daily transaction amount in USD."
+  }
+
   dimension: is_amount_consistent {
     type: yesno
     sql: ${TABLE}.is_amount_consistent ;;

@@ -17,6 +17,18 @@ view: +netsuite_transaction_lines {
 
 #{
 
+  parameter: max_date_parameter {
+    type: date
+    group_label: "Date Filter Parameters"
+    description: "Use this field to select the maximum date to include."
+  }
+
+  parameter: min_date_parameter {
+    type: date
+    group_label: "Date Filter Parameters"
+    description: "Use this field to select the minimum date to include."
+  }
+
 #}
 
 ############
@@ -38,6 +50,38 @@ view: +netsuite_transaction_lines {
 
 #{
 
+  dimension: is_transaction_lines_in_date_filters {
+    type: yesno
+    group_label: "Boolean"
+    description: "Indicates if the transaction line should be considered depending on the date filters."
+    sql: case
+          when
+            (
+              (${posting_date} < coalesce({% parameter max_date_parameter %}, current_date))
+                and (${reversal_date} >= coalesce({% parameter max_date_parameter %}, current_date) or ${reversal_date} is null)
+                and ${posting_date} >= coalesce({% parameter min_date_parameter %}, '2000-01-01')
+            )
+          then true
+          else false
+      end;;
+    drill_fields: [detail*]
+  }
+
+  dimension: amount_in_date_filters_usd {
+    type: number
+    group_label: "Amounts"
+    description: "Amount in Local Currency in date filter"
+    sql: iff(${is_transaction_lines_in_date_filters} = true, ${amount_usd}, null) ;;
+    drill_fields: [detail*]
+  }
+
+  dimension: amount_in_date_filters_lc {
+    type: number
+    group_label: "Amounts"
+    description: "Amount in USD in date filter"
+    sql: iff(${is_transaction_lines_in_date_filters} = true, ${amount_lc}, null) ;;
+    drill_fields: [detail*]
+  }
 #}
 
 #################
@@ -79,6 +123,24 @@ view: +netsuite_transaction_lines {
     label: "USD Abs Amount"
     value_format_name: usd
     description: "Sum of Abs Amount in USD"
+    drill_fields: [detail*]
+  }
+
+  measure: sum_amount_in_date_filters_lc {
+    type: sum
+    sql: ${amount_in_date_filters_lc} ;;
+    label: "LC Amount in date filter"
+    value_format_name: decimal_2
+    description: "Sum of Amount in Local Currency in date filter"
+    drill_fields: [detail*]
+  }
+
+  measure: sum_amount_in_date_filters_usd {
+    type: sum
+    sql: ${amount_in_date_filters_usd} ;;
+    label: "USD Amount in date filter"
+    value_format_name: usd
+    description: "Sum of Amount in USD in date filter"
     drill_fields: [detail*]
   }
 

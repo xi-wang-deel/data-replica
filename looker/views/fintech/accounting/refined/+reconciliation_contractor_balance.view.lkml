@@ -73,6 +73,19 @@ view: +reconciliation_contractor_balance {
             and coalesce({% parameter max_date_parameter %} = dateadd(day, 1, ${balance_date}), true)) ;;
     description: "If balance date is on Max date parameters."
   }
+
+  dimension: ns_dynamic_daily_transaction_amount_usd {
+    type: number
+    sql: iff(${is_date_within_parameters}, ${ns_daily_transaction_amount_usd}, null) ;;
+    description: "Running balance from netsuite between min and max date."
+  }
+
+  dimension: platform_dynamic_daily_transaction_amount_usd {
+    type: number
+    sql: iff(${is_date_within_parameters}, ${platform_daily_transaction_amount_usd}, null) ;;
+    description: "Running balance from platform between min and max date."
+  }
+
 #}
 
 #################
@@ -80,6 +93,7 @@ view: +reconciliation_contractor_balance {
 #################
 
 #{
+
 
   measure: count {
     type: count_distinct
@@ -139,6 +153,22 @@ view: +reconciliation_contractor_balance {
     sql: ${abs_diff_usd} ;;
     value_format_name: decimal_0
     description: "Total absolute diff in USD."
+    drill_fields: [detail*]
+  }
+
+  measure: total_ns_dynamic_daily_transaction_amount_usd {
+    type: sum
+    sql: ${ns_dynamic_daily_transaction_amount_usd} ;;
+    value_format_name: decimal_0
+    description: "Total NS daily transaction amount in USD"
+    drill_fields: [detail*]
+  }
+
+  measure: total_platform_dynamic_daily_transaction_amount_usd {
+    type: sum
+    sql: ${platform_dynamic_daily_transaction_amount_usd} ;;
+    value_format_name: decimal_0
+    description: "Total Platform dynamic transaction amount in USD"
     drill_fields: [detail*]
   }
 #}
