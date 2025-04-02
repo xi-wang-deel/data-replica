@@ -257,13 +257,12 @@ explore: payment_transactions {
     relationship: many_to_one
     sql_on: ${invoices.recipient_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
-  join: invoice_payments_allocation {
-    from: invoice_payments_allocation
-    view_label: "Invoice Payment Allocation"
+  join: fact_payments_transaction_allocations {
+    from: fact_payments_transaction_allocations
+    view_label: "Payments Transaction Allocations"
     type: left_outer
-    relationship: many_to_many
-    sql_on: ${payment_transactions.payment_transaction_id} = ${invoice_payments_allocation.payments_transaction_id}
-    and ${invoice_payments_transactions.invoice_id} = ${invoice_payments_allocation.invoice_id};;
+    relationship: one_to_many
+    sql_on: ${payment_transactions.payment_transaction_id} = ${fact_payments_transaction_allocations.payments_transaction_id};;
   }
 }
 

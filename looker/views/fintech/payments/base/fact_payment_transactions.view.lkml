@@ -229,6 +229,13 @@ view: fact_payment_transactions {
     description: "True if transaction was reconciled with invoice partially manually. This happens with one invoice transaction was reconciled by auto rules with some invoices, but remaining amount was reconciled manually by agent."
   }
 
+  dimension: is_org_to_be_allocated_since_2024 {
+    type: yesno
+    sql: ${TABLE}.is_org_to_be_allocated_since_2024 ;;
+    description: "True if the org hast at least 1 payment transaction such that: payment_type = client_payment, allocation_status in
+('UNALLOCATED', 'PARTIALLY_ALLOCATED') and payment transaction created after 2024."
+  }
+
 
   #######################
   #  CUSTOM DIMENSIONS  #
