@@ -39,3 +39,7 @@ models:
         description: |
           {{ doc("stg_deel_hr_suite__completions__updated_at") }}
 
+      - name: percentage
+        description: |
+          {{ doc("stg_deel_hr_suite__completions__percentage") }}
+

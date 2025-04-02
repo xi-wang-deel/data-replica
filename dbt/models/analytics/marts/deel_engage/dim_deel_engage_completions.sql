@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'engage',
     tags = ['daily', 'engage']
@@ -20,6 +20,7 @@ with final as (
         created_at,
         updated_at
     from {{ ref('stg_deel_hr_suite__completions') }}
+    qualify row_number() over (partition by completion_id order by updated_at desc) = 1 ---taking the latest updated at timestamp to get the current completion percentage
 )
 
 select * from final
