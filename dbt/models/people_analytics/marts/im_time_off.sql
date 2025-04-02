@@ -23,6 +23,25 @@ with approvals as (
     from {{ ref('deel_fact_time_off_approvals') }}
 ),
 
+time_off_categories as (
+    select distinct
+        time_off_type,
+        trim(lower(split_part(time_off_type, '-', 1))) as cleaned_type,
+        case
+            when cleaned_type = 'vacation / personal (deel)' then 'Vacation/Personal'
+            when cleaned_type = 'public holidays (deel)' then 'Holiday'
+            when cleaned_type = 'vacation' then 'Vacation/Personal'
+            when cleaned_type = 'public holidays' then 'Holiday'
+            when cleaned_type = 'sick leave' then 'Sick Leave'
+            when cleaned_type = 'unpaid leave' then 'Unpaid Leave'
+            when cleaned_type = 'bereavement leave (deel)' then 'Bereavement Leave'
+            when cleaned_type = 'bereavement leave' then 'Bereavement Leave'
+            when cleaned_type = 'other leave' then 'Other'
+            else time_off_type
+        end as category
+    from {{ ref('deel_time_off_requests') }}
+),
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key (['r.time_off_id', 'a.time_off_approval_id']) }} as unique_key,
@@ -43,6 +62,7 @@ final as (
         r.termination_end_date,
         a.reviewer_preferred_name,
         r.time_off_type,
+        c.category as time_off_category,
 
         r.entitlement_unit,
         r.balance_tracking_type,
@@ -72,6 +92,8 @@ final as (
     from {{ ref('deel_time_off_requests') }} as r
         left join approvals as a
             on r.time_off_id = a.time_off_id
+        left join time_off_categories as c
+            on r.time_off_type = c.time_off_type
 )
 
 select *

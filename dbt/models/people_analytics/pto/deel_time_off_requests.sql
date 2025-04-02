@@ -1,4 +1,4 @@
--- deel_time_off_requests.sql
+-- deel_time_off_requests.sql 
 
 {{
   config(
