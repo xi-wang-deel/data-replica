@@ -392,7 +392,10 @@ salesforce as ( -- Get information regarding Salesforce users
     select
         user_id as sfdc_user_id,
         email,
+        segment as user_sales_segment,
         sales_lead as sfdc_sales_lead,
+        region,
+        sub_region,
         'Sales ' || sub_region as sfdc_team,
         products as sfdc_products
     from {{ ref('salesforce_users') }}
@@ -659,6 +662,9 @@ final as (
         he.is_primary,
         he.worker_id,
         sf.sfdc_user_id,
+        sf.region as salesforce_region,
+        sf.sub_region as salesforce_sub_region,
+        sf.user_sales_segment,
         (sf.sfdc_user_id is not null) as is_salesforce_user,
         he.preferred_first_name,
         he.preferred_last_name,

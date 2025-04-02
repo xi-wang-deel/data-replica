@@ -1350,6 +1350,24 @@ for the last three months from the last paid invoice. The field is pulled from i
       It brings the name of every manager beginning from the direct manager all the way up to the CEO."
   }
 
+  dimension: salesforce_region {
+    type: string
+    sql: ${TABLE}.salesforce_region ;;
+    description: ""
+  }
+
+  dimension: salesforce_sub_region {
+    type: string
+    sql: ${TABLE}.salesforce_sub_region ;;
+    description: ""
+  }
+
+  dimension: user_sales_segment {
+    type: string
+    sql: ${TABLE}.user_sales_segment ;;
+    description: ""
+  }
+
 #}
 
 }
