@@ -41,6 +41,14 @@ payroll_event_adjustments as (
 
 ),
 
+category_contract_types as (
+
+    select *
+    from {{ ref('stg_deel_adjustments__category_contract_types') }}
+    qualify row_number() over (partition by adjustment_category_id, contract_type order by payroll_report_column_system_name nulls last) = 1
+
+),
+
 profile_id_mapping as (
 
     -- A simple select distinct should already be de-duplicated, but the qualify is here for safety
@@ -113,7 +121,7 @@ result_eor as (
                 and ope.state = 'OPEN'
                 and ope.payroll_event_type = 'REGULAR'
         left join {{ ref('stg_deel_adjustments__categories') }} as ac on ar.adjustment_category_id = ac.category_id
-        left join {{ ref('stg_deel_adjustments__category_contract_types') }} as acct
+        left join category_contract_types as acct
             on
                 ac.category_id = acct.adjustment_category_id
                 and c.contract_type::text = acct.contract_type::text
