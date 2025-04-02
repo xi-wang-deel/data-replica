@@ -13,7 +13,6 @@ models:
           - unique
           - not_null
 
-
       - name: time_off_type
         description: |
           {{ doc("dim_time_off_requests_source__time_off_type") }}
@@ -161,3 +160,7 @@ models:
       - name: is_recipient_reviewer
         description: |
           {{ doc('im_time_off__is_recipient_reviewer') }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc('stg_deel_public__contract__contract_type_main') }}

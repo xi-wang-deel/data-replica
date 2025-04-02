@@ -136,3 +136,7 @@ models:
       - name: termination_end_date
         description: |
           {{ doc("ddd_int_terminations__termination_end_date") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc('stg_deel_public__contract__contract_type_main') }}
