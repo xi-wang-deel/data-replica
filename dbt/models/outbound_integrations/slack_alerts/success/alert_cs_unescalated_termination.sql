@@ -19,7 +19,19 @@ with contracts as (
     where
         is_termination_in_progress = 1
         and termination_is_addressable = true
-        and termination_created_at::date = current_date - interval '1 day'
+        and (
+        -- If today is Monday (1), include Friday (3d), Saturday (2d), and Thursday (4d)
+            dayofweek(current_date) = 1 and termination_created_at::date in (
+                current_date - interval '2 day',
+                current_date - interval '3 day',
+                current_date - interval '4 day'
+            )
+            -- Otherwise (Tue–Fri), just include 2 days ago
+            or (
+                dayofweek(current_date) between 2 and 5
+                and termination_created_at::date = current_date - interval '2 day'
+            )
+        )
 
     union all
 
@@ -34,7 +46,19 @@ with contracts as (
     where
         is_shielded = true
         and is_termination_addressable = true
-        and termination_created_at::date >= current_date - interval '2 days'
+        and (
+        -- If today is Monday (1), include Friday (3d), Saturday (2d), and Thursday (4d)
+            dayofweek(current_date) = 1 and termination_created_at::date in (
+                current_date - interval '2 day',
+                current_date - interval '3 day',
+                current_date - interval '4 day'
+            )
+            -- Otherwise (Tue–Fri), just include 2 days ago
+            or (
+                dayofweek(current_date) between 2 and 5
+                and termination_created_at::date = current_date - interval '2 day'
+            )
+        )
 ),
 
 terminations as (
