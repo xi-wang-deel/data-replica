@@ -298,7 +298,7 @@ view: +fact_ops_agent_activity_daily {
   }
 
   measure: avg_zd_csat_score {
-    label: "Avg CSAT Score"
+    label: "Avg ZD CSAT Score"
     group_label: "ZD CSAT"
     type: number
     sql: ${sum_zd_csat_total}/nullif(${sum_zd_tickets_with_csat}, 0) ;;
@@ -864,6 +864,31 @@ view: +fact_ops_agent_activity_daily {
     sql: ${sum_jira_issues_finally_resolved} / nullif(${sum_jira_issues_assigned}, 0) ;;
     description: "Percentage of issues assigned to this agent that were solved by this agent"
     value_format_name: percent_2
+  }
+
+  measure: sum_jira_issues_with_csat {
+    label: "Total # Issues with CSAT"
+    group_label: "Jira CSAT"
+    type: sum
+    sql: ${jira_issues_with_csat} ;;
+    description: "Number of issues with CSAT evaluations"
+  }
+
+  measure: sum_jira_csat_total {
+    type: sum
+    hidden: yes
+    sql: ${jira_csat_total} ;;
+    description: "Total of Jira CSAT score for this agent"
+    group_label: "Jira CSAT"
+  }
+
+  measure: avg_jira_csat_score {
+    label: "Avg Jira CSAT Score"
+    group_label: "Jira CSAT"
+    type: number
+    sql: ${sum_jira_csat_total}/nullif(${sum_jira_issues_with_csat}, 0) ;;
+    description: "Average Zendesk CSAT score"
+    value_format_name: decimal_2
   }
 #}
 
