@@ -1,4 +1,4 @@
--- int_contract_payable_monthly.sql
+-- int_contract_payable_monthly
 
 {{
   config(
@@ -14,11 +14,18 @@ with dim_date as (
     where date_trunc('month', date) <= date_trunc(month, current_date())
 ),
 
+embedded_contracts as (
+    select payroll_legal_entity_id
+    from {{ ref('stg_deel_employment__payroll_settings') }}
+    where
+        is_latest_payroll_setting = true
+        and experience_type = 'GP'
+        and has_embedded_payroll_enabled = true
+    group by 1
+),
+
 base_invoices as (
-    {{ dbt_utils.union_relations([
-        ref('int_child_invoices'),
-        ref('int_credit_notes')
-    ]) }}
+    {{ dbt_utils.union_relations([ref('int_child_invoices'),ref('int_credit_notes')]) }} --noqa
 ),
 
 invoice_atts as (
@@ -88,10 +95,18 @@ payable_invoice_base as (
         i.invoice_id,
         c.contract_id,
         c.organization_id,
-        coalesce(bucm.business_unit, 'no_business_unit_attributed') as business_unit,
+        case
+            when
+                c.contract_type_main = 'gp'
+                and embedded.payroll_legal_entity_id is not null then 'us_services'
+            else coalesce(bucm.business_unit, 'no_business_unit_attributed')
+        end as business_unit,
         case
             when bucm.primary_product_code is null then 'no_primary_product_attributed'
             when c.contract_type_main = 'ic' and c.is_shielded = true then 'shd'
+            when
+                c.contract_type_main = 'gp'
+                and embedded.payroll_legal_entity_id is not null then 'usp'
             else bucm.primary_product_code
         end as primary_product_code,
         case
@@ -129,6 +144,7 @@ payable_invoice_base as (
             on
                 i.parent_invoice_id = sf.parent_invoice_id
                 and c.contract_oid = sf.transformed_contract_oid
+        left join embedded_contracts as embedded on c.client_legal_entity_id = embedded.payroll_legal_entity_id
     where
         true
         and i.type not in ('EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'REFUND_STATEMENT', 'CREDIT_NOTE', 'CREDIT_STATEMENT')

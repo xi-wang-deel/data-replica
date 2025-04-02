@@ -1,7 +1,7 @@
 domain_product_name,primary_product_code,business_unit,product_category_comp,is_product_sor,is_product_credit_eligible
 DHR,dhr,hris,OTHER,FALSE,TRUE
 EOR,eor,eor,EOR,FALSE,TRUE
-ESU-L,,incubation,ENTITY_SETUP,FALSE,TRUE
+ESU-L,,expert_services,ENTITY_SETUP,FALSE,TRUE
 NZL-O-C-Employee enrollment in KiwiSaver,gp,payroll,,FALSE,FALSE
 PAY-CIDM,gp,payroll,,FALSE,FALSE
 BEL-O-C-Monthly tax declaration submission,gp,payroll,,FALSE,FALSE
@@ -20,7 +20,7 @@ GBR-O-C-Employee enrollment and registration,gp,payroll,,FALSE,FALSE
 MYS-O-C-Payment of monthly pension,gp,payroll,,FALSE,FALSE
 GBR-M-C-Pay all Tax,gp,payroll,,FALSE,FALSE
 NLD-O-C-Taxes calculation for equity,gp,payroll,,FALSE,FALSE
-ESU,,incubation,ENTITY_SETUP,FALSE,TRUE
+ESU,,expert_services,ENTITY_SETUP,FALSE,TRUE
 SHD-A,shd,contractor,SHIELD,FALSE,TRUE
 PAY-EC,gp,payroll,,FALSE,FALSE
 Payroll Offboarding Fee,gp,payroll,,FALSE,FALSE
@@ -55,18 +55,18 @@ HKG-O-C-Monthly MPF Submission,gp,payroll,,FALSE,FALSE
 GBR-M-C-Reporting the Payroll Submissions,gp,payroll,,FALSE,FALSE
 PAY-ADVPAY,gp,payroll,,FALSE,FALSE
 PRC,gp,payroll,GP,FALSE,TRUE
-PEO Implementation Fee,peo,peo,OTHER,FALSE,FALSE
+PEO Implementation Fee,peo,us_services,OTHER,FALSE,FALSE
 SHD,shd,contractor,SHIELD,FALSE,TRUE
 ENG,eng,hris,ENGAGE,TRUE,TRUE
 HKG-O-C-Provide IR56F or IR56G,gp,payroll,,FALSE,FALSE
 SGP-O-C-Government Reporting,gp,payroll,,FALSE,FALSE
 HHS,eng,hris,,FALSE,FALSE
 PRT-M-C-Social Security Unemployment documents,gp,payroll,,FALSE,FALSE
-Franchise Registration State Filing Fee,usp,payroll,,FALSE,FALSE
+Franchise Registration State Filing Fee,usp,us_services,,FALSE,FALSE
 PER-M-C-AFP NET Report,gp,payroll,,FALSE,FALSE
 DNK-O-C-Additional pension reporting,gp,payroll,,FALSE,FALSE
 NGA-M-C-Tax certificates for the employees,gp,payroll,,FALSE,FALSE
-USP,usp,payroll,US_PAYROLL,TRUE,TRUE
+USP,usp,us_services,US_PAYROLL,TRUE,TRUE
 SGP-O-C-IR21,gp,payroll,,FALSE,FALSE
 GBR-M-C-Informing to gov of termination,gp,payroll,,FALSE,FALSE
 NZL-O-C-Inform Inland Revenue of termination,gp,payroll,,FALSE,FALSE
@@ -82,8 +82,8 @@ SWE-O-C-Employee certificates to Arbetgivarintyg,gp,payroll,,FALSE,FALSE
 PAY-CLA,gp,payroll,,FALSE,FALSE
 PAY-SU,gp,payroll,GP,FALSE,TRUE
 GP End of the Year Report,gp,payroll,OTHER,FALSE,FALSE
-PEO-T2,peo,peo,PEO,TRUE,TRUE
-Franchise Registration Setup & Service Fee,usp,payroll,OTHER,FALSE,FALSE
+PEO-T2,peo,us_services,PEO,TRUE,TRUE
+Franchise Registration Setup & Service Fee,usp,us_services,OTHER,FALSE,FALSE
 SGP-O-C-Monthly CPF Submission,gp,payroll,,FALSE,FALSE
 AUS-O-C-Payment-of-superannuation,gp,payroll,,FALSE,FALSE
 CHE-M-C-Registrations,gp,payroll,,FALSE,FALSE
@@ -115,8 +115,8 @@ DHR-P,dhr,hris,,FALSE,FALSE
 SWE-O-C-Reports to pension providers,gp,payroll,,FALSE,FALSE
 NLD-O-C-Employee enrollment and registration,gp,payroll,,FALSE,FALSE
 AUS-O-C-ATO PAYG Lodgement via STP,gp,payroll,,FALSE,FALSE
-Payroll Registration Setup & Service Fee,usp,payroll,OTHER,FALSE,FALSE
-PEO-T1,peo,peo,PEO,TRUE,TRUE
+Payroll Registration Setup & Service Fee,usp,us_services,OTHER,FALSE,FALSE
+PEO-T1,peo,us_services,PEO,TRUE,TRUE
 Parallel Payroll Fee,gp,payroll,GP,FALSE,TRUE
 MOB-EOR,mob,mobility,EOR,FALSE,TRUE
 PRT-M-C-Monthly IRS submission,gp,payroll,,FALSE,FALSE

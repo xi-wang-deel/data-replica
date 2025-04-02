@@ -96,6 +96,7 @@ flags_prod as (--adding revenue and date spine together and also creating flags 
                 dr.primary_product_code = rcm.primary_product_code
                 and dr.date = rcm.rev_month
                 and dr.organization_id = rcm.organization_id
+                and dr.business_unit = rcm.business_unit
 ),
 
 flags_org as (

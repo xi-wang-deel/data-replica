@@ -3,10 +3,10 @@ contractor,ic
 contractor,shd
 eor,eor
 hris,eng
-peo,peo
+us_services,peo
 mobility,mob
 payroll,gp
-payroll,usp
+us_services,usp
 financial_services
 infrastructure_platform
 payroll,pysp
@@ -14,3 +14,5 @@ payroll,pyg
 deel_it,it
 hris,dhr
 incubation,
+benefits,benefits
+expert_services,

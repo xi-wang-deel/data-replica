@@ -545,7 +545,13 @@ final as (
         contracts.job_title_name,
         seniority.seniority_name,
         seniority.seniority_level,
-        coalesce(bucm.business_unit, 'no_business_unit_attributed') as business_unit,
+        case
+            when
+                contracts.contract_type_main = 'gp'
+                and embedded.payroll_legal_entity_id is not null
+                and embedded.has_embedded_payroll_enabled = true then 'us_services'
+            else coalesce(bucm.business_unit, 'no_business_unit_attributed')
+        end as business_unit,
         case
             when bucm.primary_product_code is null then 'no_primary_product_attributed'
             when contracts.contract_type_main = 'ic' and shield_contracts.contract_id is not null then 'shd'
