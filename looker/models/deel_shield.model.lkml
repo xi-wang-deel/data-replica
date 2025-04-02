@@ -17,6 +17,9 @@ include: "/looker/views/contracts/shield/base/tax_data.view.lkml"
 
 include: "/looker/views/connectivity/growth/*/*fact_contract_compliance_statuses.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
+include: "/looker/views/core/invoices/base/fact_invoices.view.lkml"
+include: "/looker/views/core/invoices/base/fact_hourly_report.view.lkml"
+include: "/looker/views/core/base/dim_contracts.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -61,6 +64,27 @@ explore: shield_approvals {
 explore: shield_au_taxes_hourly_reports {
   label:  "Shield AU Taxes Hourly Reports"
   view_label: "» Shield AU Taxes Hourly Reports"
+  join: fact_hourly_report {
+    view_label: "Hourly Report"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${shield_au_taxes_hourly_reports.hourly_report_id} = ${fact_hourly_report.hourly_report_id} ;;
+    fields: []
+  }
+  join: fact_invoices {
+    view_label: "Invoices"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_hourly_report.invoice_id} = ${fact_invoices.invoice_id} ;;
+    fields: [due_date,paid_date,currency,issued_date,issued_month]
+  }
+  join: dim_contracts {
+    view_label: "COR Contracts"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_hourly_report.shield_source_contract_id} = ${dim_contracts.contract_id} ;;
+    fields: [contract_oid,contract_type_group,state,organization_id,company_name]
+  }
 }
 
 explore: cor_mutual_termination_agreements {
