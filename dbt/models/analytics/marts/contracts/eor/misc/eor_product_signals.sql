@@ -104,7 +104,7 @@ signal_3 as (
 
 signal_4 as (
     select
-        eor.organization_id,
+        a.organization_id,
         'Client used the cost calculator but didn’t create a contract within 2 days' as signal_name,
         {{ dbt_utils.generate_surrogate_key(['signal_name']) }} as signal_id,
         count(distinct a.event_uuid) as unit_ct,
