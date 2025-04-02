@@ -43,3 +43,5 @@ sources:
       - name: scorm_registration_progresses
       - name: goal_sub_goals
       - name: url_linkable_linked_urls
+      - name: goal_cycle_goals
+      - name: goal_cycles

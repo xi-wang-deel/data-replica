@@ -44,6 +44,20 @@ approved_or_rejected as (
 
 ),
 
+goal_cycles as (
+
+    select
+        gcg.goal_id,
+        gc.title,
+        gc.created_at,
+        gc.updated_at
+    from {{ ref('stg_deel_hr_suite__goal_cycles') }} as gc
+        inner join {{ ref('stg_deel_hr_suite__goal_cycle_goals') }} as gcg
+            on gc.goal_cycle_id = gcg.goal_cycle_id
+    qualify row_number() over (partition by gcg.goal_id order by gc.updated_at desc) = 1 -- getting the latest goal cycle title for each goal
+
+),
+
 goal_status as (
 
     select
@@ -79,6 +93,9 @@ final as (
         b.approved_at,
         b.rejected_at,
         b.marked_as_pending_at,
+        gc.title as goal_cycle_title,
+        gc.created_at as goal_cycle_created_at,
+        gc.updated_at as goal_cycle_updated_at,
         g.status_updated_at as latest_updated_at,
         g.goal_status as latest_goal_status,
         case
@@ -93,6 +110,8 @@ final as (
             on b.goal_id = g.goal_id
         left join approved_or_rejected as a
             on b.goal_id = a.goal_id
+        left join goal_cycles as gc
+            on b.goal_id = gc.goal_id
 
 )
 

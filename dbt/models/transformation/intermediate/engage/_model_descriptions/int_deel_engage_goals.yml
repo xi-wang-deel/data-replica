@@ -102,4 +102,16 @@ models:
         description: |
           {{ doc("stg_deel_engage__goal_statuses__goal_status_slug") }}
 
+      - name: goal_cycle_title
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_cycles__title") }}
+
+      - name: goal_cycle_updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_cycles__updated_at") }}
+
+      - name: goal_cycle_updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_cycles__updated_at") }}
+
       
