@@ -1389,6 +1389,22 @@ view: fact_payroll_cycles {
     group_label: "Payroll Timestamps"
   }
 
+  dimension_group: rtp_integration_created {
+    type: time
+    datatype: datetime
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.rtp_integration_created_at ;;
+    description: "Date and time when the rtp integration was set as TRUE"
+    group_label: "RTP Timestamps"
+  }
+
+
   dimension: funding_amount {
     type: number
     sql: ${TABLE}.funding_amount ;;
@@ -1461,6 +1477,13 @@ For SELF payment cycles the right order is: cycle start date > publishing/proces
     sql: ${TABLE}.has_payroll_calendar_issue ;;
     description: "TRUE if at least one of the payroll calendar checks fails meaning the payroll calendar should fix their dates"
   }
+
+  dimension: has_rtp_enabled {
+    type: yesno
+    sql: ${TABLE}.has_rtp_enabled ;;
+    description: "TRUE if the entity has Real Time Payroll (RTP) enabled"
+  }
+
 
 
 #}
