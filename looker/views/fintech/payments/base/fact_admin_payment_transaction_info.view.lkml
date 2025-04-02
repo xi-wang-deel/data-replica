@@ -75,12 +75,4 @@ view: fact_admin_payment_transaction_info {
     ]
   }
 
-  ################
-  #---MEASURES---#
-  ################
-
-  measure: count {
-    type: count
-    drill_fields: [detail*]
-  }
 }

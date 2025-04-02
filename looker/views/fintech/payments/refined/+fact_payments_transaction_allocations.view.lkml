@@ -7,8 +7,8 @@ view: +fact_payments_transaction_allocations {
 ##################
 
 ## Owner: Elia Ficapal
-## Created date: 2025-02-10
-## Updated date: 2025-02-10
+## Created date: 04/02/25
+## Updated date: 04/02/25
 
 
 ##################
@@ -23,10 +23,6 @@ view: +fact_payments_transaction_allocations {
 ############
 
 #{
-  set: detail {
-    fields: [
-    ]
-  }
 #}
 
 #########################

@@ -236,6 +236,12 @@ view: fact_payment_transactions {
 ('UNALLOCATED', 'PARTIALLY_ALLOCATED') and payment transaction created after 2024."
   }
 
+  dimension: amount_usd {
+    type: number
+    sql: DIV0(${amount},${fx_rate}) ;;
+    description: "Payment transaction amount in USD, using the converion rate from int_forex."
+  }
+
 
   #######################
   #  CUSTOM DIMENSIONS  #
@@ -256,6 +262,15 @@ view: fact_payment_transactions {
     sql: ${amount};;
     drill_fields: [detail*]
   }
+
+  measure: sum_transactions_amount_usd {
+    type: sum
+    sql: ${amount_usd};;
+    value_format_name: usd
+    drill_fields: [detail*]
+    description: "Sum payment transaction amount in USD, using the converion rate from int_forex."
+  }
+
 
   measure: count_distinct_accounts {
     type: count_distinct
@@ -340,6 +355,7 @@ view: fact_payment_transactions {
       type,
       payment_type,
       amount,
+      amount_usd,
       currency,
       fx_rate,
       review_status,
