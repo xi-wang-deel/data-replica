@@ -48,6 +48,23 @@ reconciliation_profile_events as (
         pe.payload['paymentsTransactionId'] is not null
         and pe.type = 'payments.transaction.linked'
     group by 1
+),
+
+payments_transaction_info as (
+    select
+        pti.payments_transaction_id,
+        pti.organization_id,
+        pti.payment_type,
+        pti.review_status,
+        max(iff(
+            pti.payment_type = 'client_payment'
+            and pti.allocation_status in ('UNALLOCATED', 'PARTIALLY_ALLOCATED')
+            and t.created_at::date > '2024-01-01', true, false
+        ))
+            over (partition by pti.organization_id) as is_org_to_be_allocated_since_2024 --True if the org has at least 1 payment transaction id to be allocated since 2024
+    from {{ ref('stg_deel_admin__payments_transaction_info') }} as pti
+        left join {{ ref('stg_deel_payments__transaction') }} as t
+            on pti.payments_transaction_id = t.payment_transaction_id
 )
 
 select
@@ -62,8 +79,8 @@ select
     t.currency,
     t.description,
     to_varchar(t.data) as data,
-    apti.payment_type,
-    apti.review_status,
+    pti.payment_type,
+    pti.review_status,
 
     -- Numerics
     (t.amount * -1) as amount,
@@ -83,6 +100,7 @@ select
         -- Custom logic that helps identify transactions that were partially reconciled manually with invoices
     ape.count_reviewed_by_admin_profile_events != rpe.count_total_profile_events
     and ape.count_reviewed_by_admin_profile_events > 0 as is_partially_manually_reviewed,
+    pti.is_org_to_be_allocated_since_2024,
     -- Dates
 
     -- Timestamps
@@ -100,8 +118,8 @@ from
         on
             t.created_at::date = cs.conversion_date
             and t.currency = cs.to_currency
-    left join {{ ref('stg_deel_admin__payments_transaction_info') }} as apti
-        on t.payment_transaction_id = apti.payments_transaction_id
+    left join payments_transaction_info as pti
+        on t.payment_transaction_id = pti.payments_transaction_id
     left join agent_profile_events as ape
         on t.payment_transaction_id = ape.payments_transaction_id
     left join reconciliation_profile_events as rpe

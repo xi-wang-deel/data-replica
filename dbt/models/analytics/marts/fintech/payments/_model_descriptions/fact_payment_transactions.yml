@@ -108,3 +108,7 @@ models:
       - name: is_partially_manually_reviewed
         description: |
           {{ doc("base_deel_payments__payment_transactions__is_partially_manually_reviewed") }}
+
+      - name: is_org_to_be_allocated_since_2024
+        description: |
+          {{ doc("base_deel_payments__payment_transactions__is_org_to_be_allocated_since_2024") }}

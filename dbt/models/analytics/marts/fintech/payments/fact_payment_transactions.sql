@@ -33,6 +33,7 @@ select
     is_completed_duration_sla_breached,
     is_manually_reviewed,
     is_partially_manually_reviewed,
+    is_org_to_be_allocated_since_2024,
 
     -- Dates
 

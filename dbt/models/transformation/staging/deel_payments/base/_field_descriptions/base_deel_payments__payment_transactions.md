@@ -1,4 +1,3 @@
-
 # base_deel_payments__payment_transactions
 
 {% docs base_deel_payments__payment_transactions__amount %}
@@ -53,4 +52,9 @@ True if transaction was reconciled with invoice manually. Logic provided by paym
 
 {% docs base_deel_payments__payment_transactions__is_partially_manually_reviewed %}
 True if transaction was reconciled with invoice partially manually. This happens with one invoice transaction was reconciled by auto rules with some invoices, but remaining amount was reconciled manually by agent.
+{% enddocs %}
+
+{% docs base_deel_payments__payment_transactions__is_org_to_be_allocated_since_2024 %}
+True if the org hast at least 1 payment transaction such that: payment_type = client_payment, allocation_status in
+('UNALLOCATED', 'PARTIALLY_ALLOCATED') and payment transaction created after 2024 
 {% enddocs %}

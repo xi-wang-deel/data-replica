@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: int_payments_transaction_allocations
+    config:
+      group: payments
+    description: |
+      
+      This model stores data on allocation of payments made for different resources.
+
+    columns:
+      - name: payments_transaction_allocations_id
+        description: |
+          {{ doc("common_fields__pk") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_client_payments__payments_transaction_allocations__invoice_id") }}
+
+      - name: payments_transaction_id
+        description: |
+          {{ doc("stg_deel_client_payments__payments_transaction_allocations__payments_transaction_id") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_client_payments__payments_transaction_allocations__amount") }}
+
+      - name: amount_allocated_to_ps
+        description: |
+          {{ doc("int_invoice_payments_allocation__allocated_amount") }}
+
+      - name: amount_allocated_to_ps_usd
+        description: |
+          {{ doc("int_payments_transaction_allocations__amount_allocated_to_ps_usd") }}
+
+      - name: amount_allocated_to_balance
+        description: |
+          {{ doc("int_payments_transaction_allocations__amount_allocated_to_balance") }}
+
+      - name: amount_allocated_to_balance_usd
+        description: |
+          {{ doc("int_payments_transaction_allocations__amount_allocated_to_balance_usd") }}
+
+      - name: amount_refunded
+        description: |
+          {{ doc("int_payments_transaction_allocations__amount_refunded") }}
+
+      - name: amount_refunded_usd
+        description: |
+          {{ doc("int_payments_transaction_allocations__amount_refunded_usd") }}
+
+      - name: is_automatically_reconciled
+        description: |
+          {{ doc("int_invoice_payments_allocation__is_automatically_reconciled") }}
+
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
