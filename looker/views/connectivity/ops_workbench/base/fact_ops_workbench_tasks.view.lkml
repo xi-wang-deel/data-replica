@@ -249,6 +249,12 @@ view: fact_ops_workbench_tasks {
     description: "Task status"
   }
 
+  dimension: custom_status {
+    type: string
+    sql: ${TABLE}."CUSTOM_STATUS" ;;
+    description: "Current custom status of a task"
+  }
+
   dimension: time_in_escalated_minutes {
     type: number
     sql: ${TABLE}."TIME_IN_ESCALATED_MINUTES" ;;
