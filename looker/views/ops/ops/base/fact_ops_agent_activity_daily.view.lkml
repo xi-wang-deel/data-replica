@@ -548,7 +548,7 @@ view: fact_ops_agent_activity_daily {
     label: "# Issues with CSAT"
     group_label: "Jira CSAT"
     type: number
-    sql: ${TABLE}.jira_csat_total ;;
+    sql: ${TABLE}.jira_issues_with_csat ;;
     description: "Number of Jira issues with a CSAT rating on this day"
   }
 
