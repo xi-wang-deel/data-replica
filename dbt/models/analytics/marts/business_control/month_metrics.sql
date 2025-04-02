@@ -62,7 +62,7 @@ active_contracts as (
 
 revenue_streams as (
     select
-        concat(month, '-01') as month,
+        reporting_month as month,
         sum(case when revenue_stream = 'advanceFee' then actual_revenue else 0 end) as rev_advance_fee,
         sum(case when revenue_stream = 'deelCardsDeliveryFee' then actual_revenue else 0 end) as rev_deel_cards_delivery_fee,
         sum(case when revenue_stream = 'deelCardsInterchange' then actual_revenue else 0 end) as rev_deel_cards_interchange,

@@ -4,8 +4,63 @@ models:
   - name: revenue_summary
     config:
       group: revenue
+    description: |
+
+      Model to compare actual revenues and revenue targets, by month and revenue stream.
+
     columns:
       - name: unique_key
         data_tests:
           - unique
           - not_null
+        description: |
+          {{ doc("revenue_summary__unique_key") }}
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("revenue_summary__revenue_stream_id") }}
+
+      - name: actual_revenue
+        description: |
+          {{ doc("revenue_summary__actual_revenue") }}
+
+      - name: bod_target_revenue
+        description: |
+          {{ doc("revenue_summary__bod_target_revenue") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("revenue_summary__business_unit") }}
+
+      - name: eom_projected_revenue
+        description: |
+          {{ doc("revenue_summary__eom_projected_revenue") }}
+
+      - name: internal_target_revenue
+        description: |
+          {{ doc("revenue_summary__internal_target_revenue") }}
+
+      - name: is_current_month
+        description: |
+          {{ doc("revenue_summary__is_current_month") }}
+
+      - name: is_recurring
+        description: |
+          {{ doc("revenue_summary__is_recurring") }}
+
+      - name: is_saas
+        description: |
+          {{ doc("revenue_summary__is_saas") }}
+
+      - name: new_revenue_stream
+        description: |
+          {{ doc("revenue_summary__new_revenue_stream") }}
+
+      - name: reporting_month
+        description: |
+          {{ doc("revenue_summary__reporting_month") }}
+
+      - name: revenue_stream
+        description: |
+          {{ doc("revenue_summary__revenue_stream") }}
+

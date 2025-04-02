@@ -29,7 +29,7 @@ with rev_development as (
 
 rev_stats as (
     select
-        to_char(fr.revenue_date, 'YYYY-MM') as month,
+        date_trunc('month', fr.revenue_date) as reporting_month,
         rs.revenue_stream,
         rs.revenue_category,
         sum(fr.revenue_in_usd) as actual_revenue,
@@ -40,7 +40,7 @@ rev_stats as (
         inner join {{ ref('dim_revenue_stream') }} as rs
             on fr.revenue_stream_id = rs.revenue_stream_id
     where
-        to_char(fr.revenue_date, 'YYYY-MM') >= '2021-01'
+        date_trunc('month', fr.revenue_date) >= '2021-01-01'
     group by 1, 2, 3
     order by 1
 ),
@@ -81,16 +81,21 @@ eor_revenue_input as (
 final as (
     select
         coalesce(rf.revenue_stream, rs.revenue_stream) as revenue_stream,
-        coalesce(rf.month, rs.month) as month,
+        coalesce(rf.reporting_month, rs.reporting_month) as reporting_month,
         case
-            when rf.month = (to_char(current_timestamp, 'YYYY-MM')) then 1
+            when rf.reporting_month = (date_trunc('month', current_timestamp)) then 1
             else 0
         end as is_current_month,
+        drs.business_unit,
+        drs.revenue_stream_id,
+        drs.new_revenue_stream,
+        drs.is_recurring,
+        drs.is_saas,
         sum(rf.bod_target) as bod_target_revenue,
         sum(rf.internal_target) as internal_target_revenue,
         sum(rs.actual_revenue) as actual_revenue,
         sum(case
-            when rf.month = (to_char(current_timestamp, 'YYYY-MM')) and rf.revenue_stream in ('eorRevenues')
+            when rf.reporting_month = (date_trunc('month', current_timestamp)) and rf.revenue_stream in ('eorRevenues')
                 then
                     greatest(
                         round(
@@ -99,7 +104,7 @@ final as (
                         ),
                         rs.actual_revenue
                     )
-            when rf.month = (to_char(current_timestamp, 'YYYY-MM'))
+            when rf.reporting_month = (date_trunc('month', current_timestamp))
                 then round(rs.actual_revenue_mtd / nullif((rh.revenue_mtd_last_3_months / nullif(rh.revenue_total_last_3_months, 0)), 0))
             else 0
         end) as eom_projected_revenue
@@ -108,18 +113,20 @@ final as (
         full join rev_stats as rs
             on
                 rf.revenue_stream = rs.revenue_stream
-                and rf.month = rs.month
+                and rf.reporting_month = rs.reporting_month
+        left join {{ ref('dim_revenue_stream') }} as drs
+            on coalesce(rf.revenue_stream, rs.revenue_stream) = drs.revenue_stream
         left join rev_development as rh
             on rf.revenue_stream = rh.revenue_stream
         left join eor_contracts_input as eci
             on 1 = 1
         left join eor_revenue_input as eri
             on 1 = 1
-    group by 1, 2, 3
+    group by all
     order by 1, 2
 )
 
 select
     *,
-    {{ dbt_utils.generate_surrogate_key(['revenue_stream', 'month']) }} as unique_key
+    {{ dbt_utils.generate_surrogate_key(['revenue_stream', 'reporting_month']) }} as unique_key
 from final

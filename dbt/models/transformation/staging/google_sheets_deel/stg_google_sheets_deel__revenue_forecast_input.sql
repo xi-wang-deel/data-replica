@@ -10,6 +10,7 @@ with final as (
     select
         _row as row_id,
         month,
+        to_date(month || '-01', 'YYYY-MM-DD') as reporting_month,
         revenue_stream,
         internal_target,
         bod_target,

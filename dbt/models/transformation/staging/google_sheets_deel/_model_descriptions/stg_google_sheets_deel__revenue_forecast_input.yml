@@ -19,6 +19,10 @@ models:
         description: |
           {{ doc("stg_google_sheets_deel__revenue_forecast_input__month") }}
 
+      - name: reporting_month
+        description: |
+          {{ doc("stg_google_sheets_deel__revenue_forecast_input__reporting_month") }}
+
       - name: revenue_stream
         description: |
           {{ doc("stg_google_sheets_deel__revenue_forecast_input__revenue_stream") }}

@@ -1,8 +1,14 @@
+# stg_google_sheets_deel__revenue_forecast_input
+
 {% docs stg_google_sheets_deel__revenue_forecast_input__row_id %}
 Unique key
 {% enddocs %}
 
 {% docs stg_google_sheets_deel__revenue_forecast_input__month %}
+Calendar month of forecast
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__revenue_forecast_input__reporting_month %}
 Calendar month of forecast
 {% enddocs %}
 
