@@ -114,7 +114,7 @@ view: +fact_ops_agent_activity_daily {
   }
 
   dimension: zd_tickets_solved_bucket {
-    label: "# Tickets Solved Bucket"
+    label: "ZD - # Tickets Solved Bucket"
     group_label: "Buckets"
     type: tier
     tiers: [1,5,10,20]
@@ -124,7 +124,7 @@ view: +fact_ops_agent_activity_daily {
   }
 
   dimension: zd_tickets_handled_bucket {
-    label: "# Tickets Handled Bucket"
+    label: "ZD - # Tickets Handled Bucket"
     group_label: "Buckets"
     type: tier
     tiers: [1,5,10,20]
@@ -134,7 +134,7 @@ view: +fact_ops_agent_activity_daily {
   }
 
   dimension: zd_avg_csat_score_bucket {
-    label: "Avg CSAT Score Bucket"
+    label: "ZD - Avg CSAT Score Bucket"
     group_label: "Buckets"
     type: tier
     tiers: [3,4,4.5,5]
@@ -144,17 +144,27 @@ view: +fact_ops_agent_activity_daily {
   }
 
   dimension: zd_avg_csat_score_sma28_bucket {
-    label: "SMA28 Avg CSAT Score Bucket"
+    label: "ZD - SMA28 Avg CSAT Score Bucket"
     group_label: "Buckets"
     type: tier
     tiers: [3,4,4.5,5]
     style: interval
-    sql: ${zd_avg_csat_score} ;;
+    sql: ${zd_avg_csat_score_sma28} ;;
     description: "Bucketed avg CSAT score for ZD tickets over the past 28 days"
   }
 
+  dimension: jira_avg_csat_score_sma28_bucket {
+    label: "Jira - SMA28 Avg CSAT Score Bucket"
+    group_label: "Buckets"
+    type: tier
+    tiers: [3,4,4.5,5]
+    style: interval
+    sql: ${jira_avg_csat_score_sma28} ;;
+    description: "Bucketed avg CSAT score for Jira issues over the past 28 days"
+  }
+
   dimension: jira_issues_solved_bucket {
-    label: "# Jira Issues Solved Bucket"
+    label: "Jira - # Issues Solved Bucket"
     group_label: "Buckets"
     type: tier
     tiers: [1,5,10,20]
@@ -164,7 +174,17 @@ view: +fact_ops_agent_activity_daily {
   }
 
   dimension: jira_tickets_handled_bucket {
-    label: "# Jira Issues Handled Bucket"
+    label: "Jira - # Issues Handled Bucket"
+    group_label: "Buckets"
+    type: tier
+    tiers: [1,5,10,20]
+    style: integer
+    sql: ${jira_issues_handled} ;;
+    description: "Bucketed number of Jira issues handled this day"
+  }
+
+  dimension: jira_tickets_handled_bucket {
+    label: "Jira - # Issues Handled Bucket"
     group_label: "Buckets"
     type: tier
     tiers: [1,5,10,20]
@@ -829,12 +849,21 @@ view: +fact_ops_agent_activity_daily {
     description: "Unique count of Zendesk Agents"
   }
 
-  measure: count_distinct_jira_dagents {
+  measure: count_distinct_jira_agents {
     label: "Jira Agent Count"
     group_label: "Agent Count"
     type: count_distinct
     sql: ${jira_user_id} ;;
     description: "Unique count of Jira Agents"
+  }
+
+  measure: pct_zd_assigned_tickets_solved {
+    label: "% Resolved"
+    group_label: "Jira Actions"
+    type: number
+    sql: ${sum_jira_issues_finally_resolved} / nullif(${sum_jira_issues_assigned}, 0) ;;
+    description: "Percentage of issues assigned to this agent that were solved by this agent"
+    value_format_name: percent_2
   }
 #}
 

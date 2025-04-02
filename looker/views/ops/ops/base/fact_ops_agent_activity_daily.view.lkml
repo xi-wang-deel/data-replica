@@ -219,7 +219,7 @@ view: fact_ops_agent_activity_daily {
     label: "Avg Daily CSAT Score SMA28"
     group_label: "ZD CSAT"
     type: number
-    sql: ${TABLE}.zd_avg_csat_score ;;
+    sql: ${TABLE}.zd_avg_csat_score_sma28 ;;
     description: "Average CSAT score of Zendesk tickets for this agent over the past 28 days"
   }
 
@@ -523,6 +523,42 @@ view: fact_ops_agent_activity_daily {
     type: number
     sql: ${TABLE}.jira_issues_assigned ;;
     description: "Number of Jira issues the agent was assigned to on this day"
+  }
+
+  dimension: jira_issues_handled {
+    hidden: yes
+    label: "# Issues Handled"
+    group_label: "Jira Actions"
+    type: number
+    sql: ${TABLE}.jira_issues_handled ;;
+    description: "Number of Jira issues the agent handled on this day"
+  }
+
+  dimension: jira_csat_total {
+    hidden: yes
+    label: "Jira CSAT Total Score"
+    group_label: "Jira CSAT"
+    type: number
+    sql: ${TABLE}.jira_csat_total ;;
+    description: "Total score for Jira CSATs on this day"
+  }
+
+  dimension: jira_issues_with_csat {
+    hidden: yes
+    label: "# Issues with CSAT"
+    group_label: "Jira CSAT"
+    type: number
+    sql: ${TABLE}.jira_csat_total ;;
+    description: "Number of Jira issues with a CSAT rating on this day"
+  }
+
+  dimension: jira_avg_csat_score_sma28 {
+    hidden: yes
+    label: "Avg Jira Daily CSAT Score SMA28"
+    group_label: "Jira CSAT"
+    type: number
+    sql: ${TABLE}.jira_avg_csat_score_sma28 ;;
+    description: "Average CSAT score of Jira issues for this agent over the past 28 days"
   }
 
   dimension: jira_issues_finally_resolved {
