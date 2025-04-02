@@ -12,6 +12,7 @@ with base as (
         inner join {{ ref('int_account_users') }} as u
             on u.hubspot_id = e.hubspot_id
     where event_action is not null
+        and event_action != 'event_registered'
         and event_at::date = current_date()
 
     union all
@@ -23,6 +24,7 @@ with base as (
         inner join {{ ref('int_account_users') }} as u
             on u.hubspot_id = e.hubspot_id
     where event_action is not null
+        and event_action != 'event_registered'
         and event_at::date = current_date()
 
     union all
@@ -46,13 +48,25 @@ with base as (
             on u.hubspot_id = e.hubspot_id
     where event_action is not null
         and event_at::date = current_date()
+
+    union all
+
+    select
+        'stg_hubspot_deel__event_flow_started' as source,
+        count(*) as num_rows
+    from {{ ref('stg_hubspot_deel__event_flow_started') }} as e
+        inner join {{ ref('int_account_users') }} as u
+            on u.hubspot_id = e.hubspot_id
+    where event_flow_name is not null
+        and event_at::date = current_date() - 1
 ),
 
 modeled as (
     select
         case
-            when event_category = 'webinar' then 'int_hubspot_webinar_events'
-            when event_action in ('signup_completed', 'event_attended', 'event_registered') then 'int_hubspot_marketing_events'
+            when event_category = 'webinar' and event_action != 'event_registered' then 'int_hubspot_webinar_events'
+            when event_category = 'navattic_demo' then 'stg_hubspot_deel__event_flow_started'
+            when event_action in ('signup_completed', 'event_attended') then 'int_hubspot_marketing_events'
             when event_action in ('list_uploaded', 'content_syndication_engaged') then 'int_hubspot_list_memberships_events'
             when event_action in ('content_downloaded', 'form_submitted') then 'int_hubspot_form_submission_events'
         end as source,

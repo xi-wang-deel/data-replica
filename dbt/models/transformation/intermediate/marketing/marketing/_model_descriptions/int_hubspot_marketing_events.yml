@@ -39,3 +39,7 @@ models:
       - name: event_label
         description: |
           {{ doc("stg_hubspot_deel__marketing_event_list_uploads_event_name") }}
+  
+      - name: event_engagement_level
+        description: |
+          {{ doc("stg_hubspot_deel__marketing_event_list_uploads_event_engagement_level") }}

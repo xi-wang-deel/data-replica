@@ -36,3 +36,7 @@ models:
           {{ doc("int_account_user_property_assignment__property_assigned_at") }}
         data_tests:
           - not_null
+
+      - name: property_event_history
+        description: |
+          {{ doc("int_account_user_property_assignment__property_event_history") }}

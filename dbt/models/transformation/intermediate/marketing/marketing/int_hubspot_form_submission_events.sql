@@ -70,6 +70,8 @@ final as (
         c.page_url,
         c.page_path,
         c.page_host,
+        c.lead_source_detail,
+        c.content_name,
         -- for gated content pieces, the funnel type is not available in the form submission data as not set in CMS
         coalesce(c.funnel_type, mf.funnel_type) as content_funnel_type,
         case
@@ -83,7 +85,7 @@ final as (
             when event_category in ('bofu', 'mofu', 'tofu') then 'content_downloaded'
             when event_category in ('demo', 'sdr_demo', 'linkedin_demo', 'partner') then 'form_submitted'
         end as event_action,
-        iff(event_category in ('bofu', 'mofu', 'tofu'), c.page_path, f.form_name) as event_label,
+        iff(event_category in ('bofu', 'mofu', 'tofu'), c.content_name, f.form_name) as event_label,
 
         -- Timestamps
         c.form_submitted_at as event_at

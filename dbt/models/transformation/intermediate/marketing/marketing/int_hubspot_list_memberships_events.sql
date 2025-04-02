@@ -27,14 +27,13 @@ final as (
 
         -- Strings
         l.list_name as event_label,
-         -- These lists are newly created and have not been backfilled yet; currently, contains no data.
         case
-          when l.list_name = 'lead buy list uploaded'
+          when l.list_name = 'lead buy list uploaded for lead scoring'
             then 'list_uploaded'
           when l.list_name = 'content syndication engaged'
             then 'content_syndication_engaged'
         end as event_action,
-        iff(l.list_name = 'lead buy list uploaded', 'leadbuy', null) as event_category,
+        iff(l.list_name = 'lead buy list uploaded for lead scoring', 'leadbuy', null) as event_category,
 
         -- Timestamps
         lm.added_at as event_at

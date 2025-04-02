@@ -51,3 +51,11 @@ models:
       - name: content_funnel_type
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_funnel_type") }}
+
+      - name: lead_source_detail
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_lead_source_detail") }}
+
+      - name: content_name
+        description: |
+          {{ doc("int_account_user_property_assignment__content_name") }}

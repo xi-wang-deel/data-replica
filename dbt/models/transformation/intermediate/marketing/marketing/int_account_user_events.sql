@@ -33,7 +33,6 @@ revenue_by_date as (
             on r.revenue_stream_id = rs.revenue_stream_id
     where rs.is_saas
     group by 1, 2
-
 ),
 
 amplitude_events as (
@@ -264,7 +263,7 @@ final as (
         {{ dbt_utils.generate_surrogate_key(
             ['event_action', 'event_category', 'event_engagement_level']
         ) }} as event_unique_key,
-        *,
+        * exclude (max_account_revenue_date),
         iff(
             datediff('days', max_account_revenue_date, event_at::date) <= 180, 'existing', 'new'
         ) as event_lifecycle_status

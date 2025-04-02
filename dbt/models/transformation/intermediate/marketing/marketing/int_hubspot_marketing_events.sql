@@ -62,7 +62,7 @@ attendances as (
             else 'event_attended'
         end as event_action,
         event_type as event_category,
-        event_engagement_level,
+        iff(event_type != 'partner_webinar', event_engagement_level, null) as event_engagement_level,
         event_name as event_label,
 
         -- Timestamps
@@ -75,7 +75,7 @@ attendances as (
         ('deel_hosted_event', 'partner_hosted_event', 'tradeshow', 'partner_tradeshow', 'partner_sponsored_event', 'partner_webinar')
     -- dedup same events happening on the same day
     qualify row_number() over (
-        partition by hubspot_id, event_at::date, event_action, event_category, event_engagement_level order by event_at
+        partition by hubspot_id, event_at, event_action, event_category order by created_at desc
     ) = 1
 ),
 
