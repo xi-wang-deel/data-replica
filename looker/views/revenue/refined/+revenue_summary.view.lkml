@@ -31,8 +31,11 @@ view: +revenue_summary {
   #{
   set: drill_details {
     fields: [
-      period_month,
+      reporting_month,
       revenue_stream,
+      new_revenue_stream,
+      business_unit,
+      revenue_stream_id,
       sum_actual_revenue,
       sum_internal_target_revenue,
       sum_bod_target_revenue
@@ -45,13 +48,6 @@ view: +revenue_summary {
   #########################
 
   #{
-  dimension_group: period {
-    type: time
-    timeframes: [month, quarter, year]
-    sql: concat(${month}, '-01')::date;;
-    description: "Period of the revenue or target. Minimum period is month."
-  }
-
   dimension: date_granularity_dynamic {
     description: "Date field that can be set to a specified aggregate level via parameter selection."
     label: "{%
@@ -62,16 +58,15 @@ view: +revenue_summary {
     endif %}"
     sql:
     {% if date_granularity_param._parameter_value == 'Monthly' %}
-      ${period_month}
+      ${reporting_month}
     {% elsif date_granularity_param._parameter_value == 'Quarterly' %}
-      ${period_quarter}
+      ${reporting_quarter}
     {% elsif date_granularity_param._parameter_value == 'Yearly' %}
-      ${period_year}
+      ${reporting_year}
     {% else %}
-      ${period_month}
+      ${reporting_month}
     {% endif %} ;;
   }
-
 
   dimension: has_internal_target {
     type: yesno

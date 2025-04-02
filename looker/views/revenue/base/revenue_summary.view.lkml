@@ -28,7 +28,7 @@ view: revenue_summary {
   dimension: primary_key {
     primary_key: yes
     hidden:  yes
-    sql: CONCAT(${TABLE}."MONTH", ${TABLE}."REVENUE_STREAM") ;;
+    sql: ${TABLE}.unique_key ;;
   }
 
   dimension: actual_revenue {
@@ -65,11 +65,41 @@ view: revenue_summary {
     description: "Flag for current month."
   }
 
-  dimension: month {
+  dimension: business_unit {
     type: string
-    sql: ${TABLE}."MONTH" ;;
-    description: "Month key."
-    hidden: yes
+    sql: ${TABLE}.business_unit ;;
+    description: "Business Unit of the revenue stream."
+  }
+
+  dimension: revenue_stream_id {
+    type: number
+    sql: ${TABLE}.revenue_stream_id ;;
+    description: "Revenue Stream ID."
+  }
+
+  dimension: new_revenue_stream {
+    type: string
+    sql: ${TABLE}.new_revenue_stream ;;
+    description: "New naming of revenue stream."
+  }
+
+  dimension: is_recurring {
+    type: yesno
+    sql: ${TABLE}.is_recurring ;;
+    description: "True if the revenue stream is recurring."
+  }
+
+  dimension: is_saas {
+    type: yesno
+    sql: ${TABLE}.is_saas ;;
+    description: "True if the revenue stream is SaaS Subscription."
+  }
+
+  dimension_group: reporting {
+    type: time
+    timeframes: [month, quarter, year]
+    sql: ${TABLE}.reporting_month;;
+    description: "Reporting period of the revenue or target. Minimum period is month."
   }
 
   dimension: revenue_stream {
@@ -77,6 +107,9 @@ view: revenue_summary {
     sql: ${TABLE}."REVENUE_STREAM" ;;
     description: "Name of revenue stream."
   }
+
+
+
   #}
 
 
