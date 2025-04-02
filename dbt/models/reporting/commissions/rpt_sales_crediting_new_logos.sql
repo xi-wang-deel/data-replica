@@ -44,6 +44,7 @@ unified_credits as ( -- unified ARR and Bookings credits
     from arr
     where
         crediting_value_rule != 'hris' -- HRIS credit recors don't qualify for new logo credits
+        and is_credited
 
     union all
 
@@ -69,6 +70,7 @@ unified_credits as ( -- unified ARR and Bookings credits
     from bookings
     where
         crediting_owner_type = 'CORE'
+        and is_credited
 ),
 
 org_payment as ( -- Checks historical payments per org. Used to deifne if it's a returning org
