@@ -20,10 +20,10 @@ explore: deposit_reconciliations {
   view_label: "» Deposit Reconciliations"
 }
 
-explore: open_invoice_reconciliation {
+explore: reconciliation_account_receivable {
   description: "This table reconciles open invoices data with NetSuite transaction lines, providing transaction details, currency, and amount comparisons to identify discrepancies and ensure data consistency."
-  label: "NetSuite | Open Invoice Reconciliation"
-  view_label: "» Open Invoice Reconciliation"
+  label: "NetSuite | Account Receivable Reconciliation"
+  view_label: "» Account Receivable Reconciliation"
 }
 
 explore: netsuite_transaction_lines {
@@ -67,7 +67,6 @@ explore: reconciliation_contractor_balance {
   label: "NetSuite | Contractor Balance Reconciliation"
   view_label: "» Contractor Balance Reconciliation"
 }
-
 
 explore: balance_sheet {
   description: "Consolidates cumulative account balances in USD for each balance date (end of month)
