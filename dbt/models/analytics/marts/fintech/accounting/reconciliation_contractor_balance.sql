@@ -21,6 +21,8 @@ with final as (
         ns_balance_usd,
         diff_usd,
         abs_diff_usd,
+        platform_daily_transaction_amount_usd,
+        ns_daily_transaction_amount_usd,
 
         -- Booleans
         is_amount_consistent,

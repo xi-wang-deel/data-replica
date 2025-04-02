@@ -44,6 +44,14 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_balance__abs_diff_usd") }}
 
+      - name: ns_daily_transaction_amount_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_balance__ns_daily_transaction_amount_usd") }}
+
+      - name: platform_daily_transaction_amount_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_balance__platform_daily_transaction_amount_usd") }}
+
       - name: balance_date
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_balance__balance_date") }}

@@ -28,6 +28,14 @@ USD diff
 Abs. USD diff
 {% enddocs %}
 
+{% docs int_netsuite_reconciliation_contractor_balance__ns_daily_transaction_amount_usd %}
+Netsuite daily transaction in USD
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_balance__platform_daily_transaction_amount_usd %}
+Platform daily transaction in USD
+{% enddocs %}
+
 {% docs int_netsuite_reconciliation_contractor_balance__is_amount_consistent %}
 Boolean indicating if the amount is consistent (abs_diff <= 15)
 {% enddocs %}

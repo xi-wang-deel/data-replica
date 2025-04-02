@@ -25,6 +25,26 @@ platform_profile_balance_daily as (
     group by all
 ),
 
+platform_contractor_balance as (
+    select
+        profile_id,
+        paid_at::date as paid_date,
+        sum(amount_usd) as platform_daily_transaction_amount_usd
+
+    from {{  ref('int_contractor_balances') }}
+    group by all
+),
+
+platform_profile_balance_daily_enriched as (
+    select
+        bd.*,
+        cb.platform_daily_transaction_amount_usd
+
+    from platform_profile_balance_daily as bd
+        left join platform_contractor_balance as cb
+            on bd.profile_id = cb.profile_id and bd.date = cb.paid_date
+),
+
 load_netsuite as ( /* ns transactions */
     select
         coalesce(profile_id, -1)::number(38, 0) as profile_id,
@@ -75,15 +95,28 @@ ns_balance_by_profile as (
     from load_netsuite
 ),
 
+ns_daily_transaction as (
+    select
+        profile_id as profile_id,
+        transaction_date as date,
+        sum(usd_amount) as ns_daily_transaction_amount_usd
+
+    from load_netsuite
+    group by all
+),
+
 ns_balance_daily as (
     select
         p.profile_id as ns_profile_id,
         p.date as ns_date,
-        coalesce(b.balance_to_date, lag(b.balance_to_date) ignore nulls over (partition by p.profile_id order by p.date)) as ns_balance_usd
+        coalesce(b.balance_to_date, lag(b.balance_to_date) ignore nulls over (partition by p.profile_id order by p.date)) as ns_balance_usd,
+        dt.ns_daily_transaction_amount_usd
 
     from ns_date_profile_spine as p
-        left join ns_balance_by_profile as b on p.profile_id = b.profile_id and p.date = b.date
-    qualify ns_balance_usd != 0 -- We filter out empty balances
+        left join ns_balance_by_profile as b
+            on p.profile_id = b.profile_id and p.date = b.date
+        left join ns_daily_transaction as dt
+            on p.profile_id = dt.profile_id and p.date = dt.date
 ),
 
 joined_balance as (
@@ -100,10 +133,12 @@ joined_balance as (
         ns.ns_balance_usd,
         round(b.platform_balance_usd - coalesce(ns.ns_balance_usd, 0), 2) as diff_usd,
         abs(diff_usd) as abs_diff_usd,
+        b.platform_daily_transaction_amount_usd,
+        ns.ns_daily_transaction_amount_usd,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent
 
 
-    from platform_profile_balance_daily as b
+    from platform_profile_balance_daily_enriched as b
         full outer join ns_balance_daily as ns
             on
                 b.profile_id = ns.ns_profile_id
@@ -124,6 +159,8 @@ final as (
         b.ns_balance_usd,
         b.diff_usd,
         b.abs_diff_usd,
+        b.platform_daily_transaction_amount_usd,
+        b.ns_daily_transaction_amount_usd,
 
         -- Booleans
         b.is_amount_consistent,
@@ -138,6 +175,15 @@ final as (
 
     from joined_balance as b
         left join date_spine as d on b.balance_date = d.date
+    where
+        b.balance_date is not null
+        and (
+            abs(coalesce(b.platform_balance_usd, 0))
+            + abs(coalesce(b.ns_balance_usd, 0))
+            + abs(coalesce(b.platform_daily_transaction_amount_usd, 0))
+            + abs(coalesce(b.ns_daily_transaction_amount_usd, 0))
+        )
+        != 0
 )
 
 select *
