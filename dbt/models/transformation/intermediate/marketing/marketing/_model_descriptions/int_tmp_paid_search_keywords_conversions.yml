@@ -10,9 +10,58 @@ models:
 
     columns:
       - name: unique_key
+        description: |
+          {{ doc("int_tmp_paid_search_keywords_conversions__unique_key") }}
         data_tests:
           - unique
           - not_null
 
+      - name: reporting_date
+        description: |
+          {{ doc("int_tmp_paid_search_keywords_conversions__reporting_date") }}
+        data_tests:
+          - not_null
 
+      - name: opportunities_sales_qualified
+        description: |
+          {{ doc("int_tmp_paid_search_keywords_conversions__opportunities_sales_qualified") }}
 
+      - name: opportunities_closed_won
+        description: |
+          {{ doc("int_tmp_paid_search_keywords_conversions__opportunities_closed_won") }}
+
+      - name: estimated_arr_forecast
+        description: |
+          {{ doc("int_tmp_paid_search_keywords_conversions__estimated_arr_forecast") }}
+
+      - name: prospects
+        description: |
+          {{ doc("int_tmp_paid_search_keywords_conversions__prospects") }}
+
+      - name: prospects_sales_working
+        description: |
+          {{ doc("int_tmp_paid_search_keywords_conversions__prospects_sales_working") }}
+
+      - name: prospects_demo_occurred
+        description: |
+          {{ doc("int_tmp_paid_search_keywords_conversions__prospects_demo_occurred") }}
+
+      - name: prospects_sales_ready
+        description: |
+          {{ doc("int_tmp_paid_search_keywords_conversions__prospects_sales_ready") }}
+
+      - name: utm_term
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_term") }}
+
+      - name: utm_campaign
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_campaign") }}
+
+      - name: marketing_program
+        description: |
+          {{ doc("int_tmp_attribution__marketing_program") }}
+
+      - name: traffic_source
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_source") }}

@@ -30,7 +30,7 @@ models:
 
       - name: campaign_id
         description: |
-          {{ doc("marketing_deel_paid_search_keywords__campaign_id") }}
+          {{ doc("deel_marketing_int_paid_platforms__campaign_id") }}
 
       - name: keyword
         description: |

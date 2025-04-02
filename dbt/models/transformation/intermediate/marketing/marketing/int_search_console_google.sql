@@ -13,7 +13,7 @@ with keywords_stats as (
 ),
 
 keyword_product_category_mapping as (
-    select * from {{ ref('search_keywords_business_units_product_code_mapping') }}
+    select * from {{ ref('stg_google_sheets_deel__search_keywords_product_code_mapping') }}
 ),
 
 countries as (

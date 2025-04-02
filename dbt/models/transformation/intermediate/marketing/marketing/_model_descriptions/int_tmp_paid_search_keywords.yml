@@ -10,6 +10,46 @@ models:
 
     columns:
       - name: unique_key
+        description: |
+          {{ doc("int_tmp_paid_search_keywords__unique_key") }}
         data_tests:
           - unique
           - not_null
+
+      - name: traffic_date
+        description: |
+          {{ doc("int_tmp_paid_search_keywords__traffic_date") }}
+        data_tests:
+          - not_null
+
+      - name: campaign_join_key
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_campaign") }}
+
+      - name: keyword
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_term") }}
+
+      - name: marketing_program
+        description: |
+          {{ doc("int_tmp_attribution__marketing_program") }}
+
+      - name: traffic_source
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_source") }}
+
+      - name: campaign_id
+        description: |
+          {{ doc("deel_marketing_int_paid_platforms__campaign_id") }}
+
+      - name: cost
+        description: |
+          {{ doc("int_tmp_paid_search_keywords__cost") }}
+      
+      - name: num_impressions
+        description: |
+          {{ doc("int_tmp_paid_search_keywords__num_impressions") }}
+      
+      - name: num_clicks
+        description: |
+          {{ doc("int_tmp_paid_search_keywords__num_clicks") }}

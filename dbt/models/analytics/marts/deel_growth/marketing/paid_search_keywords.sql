@@ -16,7 +16,7 @@ paid_search_conversions as (
 ),
 
 keyword_product_category_mapping as (
-    select * from {{ ref('search_keywords_business_units_product_code_mapping') }}
+    select * from {{ ref('stg_google_sheets_deel__search_keywords_product_code_mapping') }}
 ),
 
 paid_search_platform_stats_and_conversions as (
@@ -58,8 +58,8 @@ final as (
         psac.utm_source,
         psac.utm_campaign,
         psac.keyword,
-        iff(kpcm.business_unit = 'other', 'no_business_unit_attributed', kpcm.business_unit) as business_unit,
-        iff(kpcm.primary_product_code = 'other', 'no_primary_product_attributed', kpcm.primary_product_code) as primary_product_code,
+        coalesce(nullif(kpcm.business_unit, 'other'), 'no_business_unit_attributed') as business_unit,
+        coalesce(nullif(kpcm.primary_product_code, 'other'), 'no_primary_product_attributed') as primary_product_code,
         psac.num_clicks,
         psac.num_impressions,
         psac.cost,

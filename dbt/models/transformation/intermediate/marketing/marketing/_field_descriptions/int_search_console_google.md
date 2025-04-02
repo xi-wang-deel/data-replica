@@ -27,3 +27,11 @@ Mapping of searched keyword to deel business units
 {% docs int_search_console_google__primary_product_code %}
 Mapping of searched keyword to deel primary product codes
 {% enddocs %}
+
+{% docs int_search_console_google__marketing_program %}
+Mapping of searched keyword to marketing program as `content` or `website` based on content.
+{% enddocs %}
+
+{% docs int_search_console_google__marketing_team %}
+The team responsible for the marketing program
+{% enddocs %}

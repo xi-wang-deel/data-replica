@@ -49,6 +49,14 @@ models:
           description: |
             {{ doc("int_search_console_google__primary_product_code") }}
 
+        - name: marketing_program
+          description: |
+            {{ doc("int_search_console_google__marketing_program") }}
+
+        - name: marketing_team
+          description: |
+            {{ doc("int_search_console_google__marketing_team") }}
+
         - name: num_organic_clicks
           description: |
             {{ doc("stg_google_search_console_deel__keyword_page_report__num_organic_clicks") }}

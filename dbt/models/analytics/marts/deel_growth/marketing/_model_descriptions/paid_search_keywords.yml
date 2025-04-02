@@ -27,17 +27,13 @@ models:
         description: |
           {{ doc("marketing_deel_paid_search_keywords__utm_source") }}
 
-      - name: campaign_id
+      - name: utm_campaign
         description: |
-          {{ doc("marketing_deel_paid_search_keywords__campaign_id") }}
+          {{ doc("marketing_deel_paid_search_keywords__utm_campaign") }}
 
       - name: keyword
         description: |
           {{ doc("marketing_deel_paid_search_keywords__keyword") }}
-
-      - name: primary_product_code
-        description: |
-          {{ doc("marketing_deel_paid_search_keywords__primary_product_code") }}
 
       - name: primary_product_code
         description: |
@@ -59,14 +55,6 @@ models:
         description: |
           {{ doc("marketing_deel_paid_search_keywords__num_clicks") }}
 
-      - name: num_platform_engagements
-        description: |
-          {{ doc("stg_paid_platforms__num_platform_engagements") }}
-
-      - name: num_platform_form_submissions
-        description: |
-          {{ doc("stg_paid_platforms__num_platform_form_submissions") }}
-
       - name: num_prospects
         description: |
           {{ doc("marketing_deel_paid_marketing_performance__num_prospects") }}
@@ -79,10 +67,34 @@ models:
         description: |
           {{ doc("deel_marketing_int_attribution_prospects__sales_working") }}
 
-      - name: num_sales_qualified
-        description: |
-          {{ doc("deel_marketing_int_attribution_opportunities__sales_qualified") }}
-
       - name: num_closed_won
         description: |
           {{ doc("deel_marketing_int_attribution_opportunities__closed_won") }}
+
+      - name: num_demo_occurred
+        description: |
+          {{ doc("marketing_deel_paid_search_keywords__num_demo_occurred") }}
+
+      - name: num_sales_qualified
+        description: |
+          {{ doc("marketing_deel_paid_search_keywords__num_sales_qualified") }}
+
+      - name: estimated_sqo_arr_forecast
+        description: |
+          {{ doc("marketing_deel_paid_search_keywords__estimated_sqo_arr_forecast") }}
+
+      - name: num_closed_won_d90
+        description: |
+          {{ doc("marketing_deel_paid_search_keywords__num_closed_won_d90") }}
+
+      - name: num_touchpoints
+        description: |
+          {{ doc("marketing_deel_paid_search_keywords__num_touchpoints") }}
+
+      - name: num_downloads
+        description: |
+          {{ doc("marketing_deel_paid_search_keywords__num_downloads") }}
+
+      - name: num_sales_ready
+        description: |
+          {{ doc("marketing_deel_paid_search_keywords__num_sales_ready") }}
