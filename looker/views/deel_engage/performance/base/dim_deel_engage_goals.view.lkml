@@ -241,6 +241,42 @@ view: dim_deel_engage_goals {
     description: "The latest approval status of the goal i.e. has it been approved or rejected"
   }
 
+  dimension: goal_cycle_title {
+    type: string
+    sql: ${TABLE}.goal_cycle_title ;;
+    description: "Title of the goal cycle"
+  }
+
+  dimension_group: goal_cycle_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.goal_cycle_created_at ;;
+    description: "The date the goal cycle was created"
+  }
+
+  dimension_group: goal_cycle_updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.goal_cycle_updated_at ;;
+    description: "Date when the goal cycle was last updated"
+  }
+
 #}
 
 ##################
