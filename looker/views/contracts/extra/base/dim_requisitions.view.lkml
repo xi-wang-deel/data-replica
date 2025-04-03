@@ -288,6 +288,36 @@ view: dim_requisitions {
     description: "Timestamp of update of the record"
   }
 
+  dimension_group: activated_at {
+    group_label: "Requisition dates"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.activated_at ;;
+    description: "Timestamp when requisition is live, as in shared with at least 1 vendor."
+  }
+
+  dimension_group: deactivated_at {
+    group_label: "Requisition dates"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.deactivated_at ;;
+    description: "Timestamp when no vendor can submit the given requistion (reaches status closed)."
+  }
+
 #}
 
 }

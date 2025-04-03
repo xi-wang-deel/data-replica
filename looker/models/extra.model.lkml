@@ -3,6 +3,7 @@ connection: "snowflake_analytics"
 # Source schema includes
 
 include: "/looker/views/contracts/extra/base/dim_candidates.view.lkml"
+include: "/looker/views/contracts/extra/base/dim_partner_settings.view.lkml"
 include: "/looker/views/contracts/extra/base/dim_requisitions.view.lkml"
 include: "/looker/views/contracts/extra/base/fact_talent_partners.view.lkml"
 include: "/looker/views/contracts/extra/base/dim_vendor_requisitions.view.lkml"
@@ -51,6 +52,13 @@ explore: dim_requisitions {
     type: left_outer
     relationship: one_to_many
     sql_on: ${dim_vendor_requisitions.vendor_requisition_id} = ${dim_candidates.vendor_requisition_id} ;;
+    view_label: "Candidates"
+  }
+
+  join: dim_partner_settings {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_requisitions.organization_id} = ${dim_partner_settings.organization_id} ;;
     view_label: "Candidates"
   }
 

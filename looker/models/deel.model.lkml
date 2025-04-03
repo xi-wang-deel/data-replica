@@ -26,6 +26,7 @@ include: "/looker/views/contracts/extra/*/*hofy_equipments.view.lkml"
 include: "/looker/views/contracts/extra/*/*wework_accesses.view.lkml"
 include: "/looker/views/contracts/extra/*/*wework_activity.view.lkml"
 include: "/looker/views/contracts/extra/*/*contract_requirements.view.lkml"
+include: "/looker/views/contracts/extra/base/dim_partner_settings.view.lkml"
 include: "/looker/views/contracts/eor/documents/*/*i9_sections_2.view.lkml"
 include: "/looker/views/contracts/eor/*/*dim_eor_contracts.view.lkml"
 include: "/looker/views/contracts/eor/countries/*/*dim_core_ops_country_owner.view.lkml"
@@ -1850,6 +1851,13 @@ explore: organization {
     type: left_outer
     relationship: one_to_many
     sql_on: ${organization.organization_id} = ${dim_client_method.organization_id} ;;
+  }
+
+  join: dim_partner_settings {
+    view_label: "Deel Talent Settings"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${organization.organization_id} = ${dim_partner_settings.organization_id} ;;
   }
 
 }
