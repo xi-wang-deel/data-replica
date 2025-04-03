@@ -2,7 +2,7 @@
   owner: eor
   schedule_interval: '@daily'
   secret: VERZUIMMAKELAAR_SFTP_AUTH
-  query_path: queries/verzuimmakelaar_report.sql
+  table_name: outbound_integrations.dbt_time_offs.eor_time_off_requests_nl
   sftp_folder_name: "volledige verzuim historie/"
   file_prefix: deel_eor_timeoff_requests
   description: send Verzuimmakelaar report via sftp
@@ -11,7 +11,7 @@
   owner: eor
   schedule_interval: '@daily'
   secret: VERZUIMMAKELAAR_SFTP_AUTH
-  query_path: queries/employee_file.sql
+  table_name: outbound_integrations.dbt_eor.eor_joiners_and_leavers_nl
   sftp_folder_name: "Werknemers/"
   file_prefix: employee_file
   description: send Verzuimmakelaar employees report via sftp

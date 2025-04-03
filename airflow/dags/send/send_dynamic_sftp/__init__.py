@@ -36,7 +36,7 @@ for config in configs:
     owner = config["owner"]
     schedule_interval = config["schedule_interval"] if is_prod() else None
     description = config["description"]
-    query_path = config["query_path"]
+    table_name = config["table_name"]
     secret = config["secret"]
     sftp_folder_name = config["sftp_folder_name"]
     file_prefix = config["file_prefix"]
@@ -73,21 +73,19 @@ for config in configs:
             logging.info("starting DAG run...")
 
         @task
-        def extract_and_upload(query_path: str, secret: str, execution_date: datetime):
+        def extract_and_upload(table_name: str, secret: str, execution_date: datetime):
             """
             Extracts data from Snowfake and sends it to SFTP
             """
-            abs_query_path = os.path.join(current_dir, query_path)
-            with open(abs_query_path, 'r') as query:
-                query = query.read()
-                result = execute_query(query, returns_results=True, role=ROLE, warehouse=WAREHOUSE)
+            query = f"select * from {table_name}"
+            result = execute_query(query, returns_results=True, role=ROLE, warehouse=WAREHOUSE)
 
             headers = list(result[0].keys())
             csv_data = {"headers": headers, "rows": result}
             file_with_date = f"{file_prefix}_{execution_date.strftime(date_format)}.csv"
             file_name = file_with_date if append_date else f"{file_prefix}.csv"
 
-            local_file_path = write_dict_csv(file_name, csv_data)
+            local_file_path = write_dict_csv(filename=file_name, data=csv_data, delimeter=";")
 
             auth_credentials_str = Secrets.get_secret(secret)
             auth_credentials = json.loads(auth_credentials_str)
@@ -123,7 +121,7 @@ for config in configs:
 
         (
             start_task()
-            >> extract_and_upload(query_path=query_path, secret=secret)
+            >> extract_and_upload(table_name=table_name, secret=secret)
             >> end_task()
         )
 

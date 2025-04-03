@@ -74,7 +74,7 @@ def make_request(
     return response
 
 
-def write_dict_csv(filename: str, data: dict) -> str:
+def write_dict_csv(filename: str, data: dict, delimeter: str = ",") -> str:
     """
     Writes data from a dic into a csv file and saves it into the /tmp dir
 
@@ -100,6 +100,7 @@ def write_dict_csv(filename: str, data: dict) -> str:
             quotechar='"',
             quoting=csv.QUOTE_NONNUMERIC,
             escapechar="\\",
+            delimiter=delimeter,
         )
         writer.writeheader()
         try:
