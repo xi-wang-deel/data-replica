@@ -8,6 +8,7 @@ include: "/looker/views/deel_engage/*/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
+include: "/looker/views/core/*/*dim_contracts.view.lkml"
 include: "../views/core/*/*dim_organization.view.lkml"
 include: "../views/core/*/*dim_hris_organization_users.view.lkml"
 include: "/looker/views/core/*/*dim_hris_profiles.view.lkml"
@@ -219,6 +220,14 @@ explore: dim_deel_engage_companies {
     type: left_outer
     relationship: one_to_one
     sql_on: ${company_users.hris_organization_user_id} = ${deel_hq_goals.created_by_hris_organization_user_id} ;;
+  }
+
+  join: dim_contracts {
+    view_label: "Contracts"
+    from: dim_contracts
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${hris_profiles.hris_profile_id} =  ${dim_contracts.hris_profile_id} ;;
   }
 
 }

@@ -120,8 +120,20 @@ view: fact_deel_engage_linked_urls {
     description: "Last update timestamp"
   }
 
+  dimension: has_url {
+    type: string
+    html:
+    {% if value == 'yes' %}
+    <p style="color: black; background-color: lightgreen;">{{ value }}</p>
+    {% else %}
+    <p style="color: white; background-color: red;">{{ value }}</p>
+    {% endif %};;
+    sql: CASE WHEN ${TABLE}.url IS NULL THEN 'no' ELSE 'yes' END;;
+    description: "True if a Linked url has been added to the goal"
+  }
+
 ##################
-#---DIMENSIONS---#
+#---MEASURES---#
 ##################
 
   measure: count_linked_urls {

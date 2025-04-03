@@ -100,6 +100,12 @@ view: dim_deel_engage_health_and_safety_completions {
     description: "unique key, primary key"
   }
 
+  measure: count_distinct_workers_with_completions {
+    type: count_distinct
+    sql: ${TABLE}.hris_organization_user_id ;;
+    description: "Count of distinct workers that have completed and asked for a certificate"
+  }
+
 
 #}
 

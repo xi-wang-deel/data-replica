@@ -11,8 +11,8 @@ view: dim_deel_engage_goals {
 #{
 
 ## Owner:'NANA_ABRAMPAH' ;;
-## Created date:03/24/25;;
-## Updated date:03/24/25;;
+## Created date:03/31/25;;
+## Updated date:03/31/25;;
 ## Description:'';;
 
 #}
@@ -42,16 +42,16 @@ view: dim_deel_engage_goals {
     description: "hris user ID that created the goal"
   }
 
-  dimension: visibility_slug {
+  dimension: visibility_type {
     type: string
     sql: ${TABLE}.visibility_slug ;;
-    description: "TBD"
+    description: "Visibility Type"
   }
 
   dimension: goal_type {
     type: string
     sql: ${TABLE}.goal_type_slug ;;
-    description: "Type of goal"
+    description: "The type of goal"
   }
 
   dimension: approved_by_hris_organization_user_id {
@@ -75,7 +75,7 @@ view: dim_deel_engage_goals {
   dimension: goal_title {
     type: string
     sql: ${TABLE}.goal_title ;;
-    description: "Title of the goal"
+    description: "The goal title"
   }
 
   dimension: goal_path {
@@ -88,6 +88,24 @@ view: dim_deel_engage_goals {
     type: yesno
     sql: ${TABLE}.should_sub_goals_inherit_visibility ;;
     description: "Boolean, if sub goals should inherit visibility flag"
+  }
+
+  dimension: richtext_description {
+    type: string
+    sql: ${TABLE}.richtext_description ;;
+    description: "Text description of goal"
+  }
+
+  dimension: is_progress_tracking_disabled {
+    type: yesno
+    sql: ${TABLE}.is_progress_tracking_disabled ;;
+    description: "Boolean, true if progress tracking is disabled"
+  }
+
+  dimension: goal_status_id {
+    type: string
+    sql: ${TABLE}.goal_status_id ;;
+    description: "The goal status ID"
   }
 
   dimension_group: starts_at {
@@ -120,21 +138,6 @@ view: dim_deel_engage_goals {
     description: "Goals due at timestamp"
   }
 
-  dimension_group: deleted_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.deleted_at ;;
-    description: "The goal Deleted at timestamp"
-  }
-
   dimension_group: created_at {
     type: time
     timeframes: [
@@ -148,21 +151,6 @@ view: dim_deel_engage_goals {
     ]
     sql: ${TABLE}.created_at ;;
     description: "Goals created at timestamp"
-  }
-
-  dimension_group: updated_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.updated_at ;;
-    description: "The goal updated at timestamp"
   }
 
   dimension_group: approved_at {
@@ -192,7 +180,7 @@ view: dim_deel_engage_goals {
       year
     ]
     sql: ${TABLE}.rejected_at ;;
-    description: "Fivetran rejected at timestamp"
+    description: "Goal rejected at timestamp"
   }
 
   dimension_group: marked_as_pending_at {
@@ -210,8 +198,50 @@ view: dim_deel_engage_goals {
     description: "Timestamp when goal was marked as pending"
   }
 
-#}
+  dimension_group: latest_updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.latest_updated_at ;;
+    description: "The goal updated at timestamp"
+  }
 
+  dimension: latest_goal_status {
+    type: string
+    sql: ${TABLE}.latest_goal_status ;;
+    html:
+    {% if value == 'on-track' %}
+    <p style="color: black; background-color: lightgreen;">{{ value }}</p>
+    {% elsif value == 'progressing' %}
+    <p style="color: black; background-color: orange;">{{ value }}</p>
+    {% else %}
+    <p style="color: white; background-color: red;">{{ value }}</p>
+    {% endif %} ;;
+    description: "Slugified version of the goal status label"
+  }
+
+  dimension: goal_approval_status {
+    type: string
+    sql: ${TABLE}.goal_approval_status ;;
+    html:
+    {% if value == 'approved' %}
+    <p style="color: black; background-color: lightgreen;">{{ value }}</p>
+    {% elsif value == 'awaiting decision' %}
+    <p style="color: black; background-color: orange;">{{ value }}</p>
+    {% else %}
+    <p style="color: white; background-color: red;">{{ value }}</p>
+    {% endif %};;
+    description: "The latest approval status of the goal i.e. has it been approved or rejected"
+  }
+
+#}
 
 ##################
 #---MEASURES---#
