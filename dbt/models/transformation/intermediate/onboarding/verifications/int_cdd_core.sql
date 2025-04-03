@@ -35,6 +35,7 @@ final as (
         core.cdd_core_id,
         core.organization_id,
         core.legal_entity_id,
+        ent.created_at as legal_entity_created_at,
         core.type,
         core.status,
         core.updated_at,
@@ -63,6 +64,8 @@ final as (
             on core.legal_entity_id = leo.legal_entity_id
         left join {{ ref('stg_deel_cdd__organization_to_cdd_flows') }} as otcf
             on core.organization_id = otcf.organization_id
+        left join {{ ref('stg_deel_public__legal_entities') }} as ent
+            on ent.legal_entity_id = core.legal_entity_id
         left join rejection_reasons as rr
             on core.cdd_core_id = rr.cdd_core_id
         left join documents as docs

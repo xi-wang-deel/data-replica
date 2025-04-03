@@ -44,6 +44,10 @@ models:
         description: |
           {{ doc("int_mobility_processes__is_closed") }}
 
+      - name: has_rfe
+        description: |
+          {{ doc("int_mobility_processes__has_rfe") }}
+
       - name: minutes_in_application_preparation
         description: |
           {{ doc("int_mobility_processes__minutes_in_application_preparation") }}

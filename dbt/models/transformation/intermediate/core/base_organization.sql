@@ -437,6 +437,14 @@ client_payment_settings as (
     from {{ ref('stg_deel_client_payments__client_payment_settings') }}
 ),
 
+verification_letter_settings as (
+    select
+        organization_id,
+        boolor_agg(enabled) as enabled
+    from {{ ref('stg_deel_public__verification_letter_organization_settings') }}
+    group by 1
+),
+
 products_of_interest as (
     select
         organization_id,
@@ -776,6 +784,7 @@ final as (
         iff(tfrt.organization_id is not null, true, false) as is_tfour_release,
         coalesce(tc.organization_id is not null, false) as is_trading_company,
         dd_settings.is_daily_digest_active,
+        verification_letter_settings.enabled as is_verification_letter_settings_enabled,
         oss.is_support_enabled,
         salesforce_accounts.is_opted_out_of_reference_participation,
         bgc_orgs.org_request_bgc as has_org_requested_bgc,
@@ -1029,6 +1038,8 @@ final as (
             on org.organization_id = reseller_orgs.organization_id
         left join active_integrations
             on org.organization_id = active_integrations.organization_id
+        left join verification_letter_settings
+            on org.organization_id = verification_letter_settings.organization_id
 )
 
 select *

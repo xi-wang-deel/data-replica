@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__activity_events
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_mobility.activity_events source for downstream data modeling.
+    columns:
+      - name: activity_event_id
+        description: |
+          {{ doc("stg_deel_mobility__activity_events__activity_event_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: process_id
+        description: |
+          {{ doc("stg_deel_mobility__activity_events__process_id") }}
+      
+      - name: external_profile_id
+        description: |
+          {{ doc("stg_deel_mobility__activity_events__external_profile_id") }}
+      
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_mobility__activity_events__profile_id") }}
+      
+      - name: type
+        description: |
+          {{ doc("stg_deel_mobility__activity_events__type") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_mobility__activity_events___fivetran_deleted") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_mobility__activity_events___fivetran_synced") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_mobility__activity_events__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_mobility__activity_events__created_at") }}
+      
+      - name: details
+        description: |
+          {{ doc("stg_deel_mobility__activity_events__details") }}
+      

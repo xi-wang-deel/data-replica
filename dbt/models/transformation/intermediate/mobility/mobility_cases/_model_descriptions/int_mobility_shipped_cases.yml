@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: int_mobility_shipped_cases
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      Table for managing who shipped immigration cases as well as the time they were submitted
+
+    columns:
+      - name: case_shipment_id
+        description: |
+          {{ doc("int_mobility_shipped_cases__case_shipment_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: case_id
+        description: |
+          {{ doc("int_mobility_cases__case_id") }}
+
+      - name: process_id
+        description: |
+          {{ doc("int_mobility_processes__process_id") }}
+
+      - name: has_rfe
+        description: |
+          {{ doc("int_mobility_processes__has_rfe") }}
+
+      - name: shipped_by
+        description: |
+          {{ doc("int_mobility_shipped_cases__shipped_by") }}
+
+      - name: shipped_at
+        description: |
+          {{ doc("int_mobility_shipped_cases__shipped_at") }}

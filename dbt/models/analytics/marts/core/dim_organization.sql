@@ -499,6 +499,7 @@ final as (
         oo.is_onboarding_completed,
         base_organization.is_opted_out_of_reference_participation,
         base_organization.has_mandatory_overdue_fee,
+        base_organization.is_verification_letter_settings_enabled,
 
         -- Booleans - Product Activation
         base_organization.has_api_enabled,

@@ -1,0 +1,46 @@
+-- stg_deel_mobility__activity_events
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_mobility',
+    tags = ['hourly']
+  )
+}}
+
+with final as (
+    select
+        -- Primary Key
+
+        -- IDs
+        process_id,
+        external_profile_id,
+        id as activity_event_id,
+        profile_id,
+
+        -- Strings
+        type,
+
+        -- Numerics
+
+        -- Booleans
+        _fivetran_deleted,
+
+        -- Dates
+
+        -- Timestamps
+        _fivetran_synced,
+        updated_at,
+        created_at,
+
+        -- Semi-structured data
+        details
+
+        -- Other
+
+    from {{ source('deel_mobility', 'activity_events') }}
+    where _fivetran_deleted = false
+)
+
+select *
+from final

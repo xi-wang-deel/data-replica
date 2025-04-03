@@ -52,18 +52,13 @@ case_agents as ( --getting all the names of the Case team in the UI
             on cases.print_ship_agent_id = print_ship.profile_uuid
 ),
 
-shipped_processes as ( --getting every case that passed the application_shipped status. This is done so we can create a leader board for shipped cases per deel employee
+shipped_processes as (--getting every case that passed the application_shipped status. This is done so we can create a leader board for shipped cases per deel employee
     select
-        processes.case_id,
-        status_updates.updated_at as shipped_at
-    from {{ ref('stg_deel_mobility__processes') }} as processes
-        left join {{ ref('stg_deel_mobility__process_status_updates') }} as status_updates
-            on processes.process_id = status_updates.process_id
-        left join {{ ref('stg_deel_mobility__process_statuses') }} as process_statuses
-            on status_updates.process_status_id = process_statuses.process_status_id
-    where
-        process_statuses.process_status_name = 'APPLICATION_SHIPPED'
-    qualify row_number() over (partition by processes.case_id order by status_updates.updated_at desc) = 1 -- deduping and getting the latest status change
+        ip.case_id,
+        ip.shipped_by as shipping_agent_name,
+        ip.shipped_at
+    from {{ ref('int_mobility_shipped_cases') }} as ip
+    qualify row_number() over (partition by ip.case_id order by ip.shipped_at desc) = 1 -- deduping and getting the latest status change
 ),
 
 application_case_types as (
@@ -178,6 +173,14 @@ last_public_note as (
     qualify row_number() over (partition by pr.case_id order by nt.created_at desc) = 1
 ),
 
+processes_purpose as (
+    select
+        case_id,
+        listagg(distinct purpose) as case_purposes
+    from {{ ref('stg_deel_mobility__processes') }}
+    group by 1
+),
+
 final as (
     select
         -- ids
@@ -202,6 +205,7 @@ final as (
         cases.current_process_id,
         process.gm_agent_id as current_process_assignee_id,
         process.process_type_name as current_process_type_name,
+        process.process_status_name as current_process_status,
         process.gm_agent as current_process_assignee,
         process.last_status_change_at as current_process_last_status_change_at,
 
@@ -239,6 +243,7 @@ final as (
         vtag.vendor_name,
         coalesce(ctag.is_fast_track, false) as is_fast_track,
         lpn.created_at is not null as has_external_note,
+        purpose.case_purposes,
 
         -- slas data
         cases.expected_completion_date,
@@ -258,6 +263,7 @@ final as (
         agents.paralegal_agent_name,
         agents.attorney_agent_name,
         agents.print_ship_agent_name,
+        shipped.shipping_agent_name,
 
         -- new case data
         cases.new_case_id is not null as has_new_case,
@@ -332,6 +338,8 @@ final as (
                 coalesce(cases.document_type_id, 'none') = slas.document_type_id
         left join last_public_note as lpn
             on cases.case_id = lpn.case_id
+        left join processes_purpose as purpose
+            on cases.case_id = purpose.case_id
 )
 
 select *

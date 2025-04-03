@@ -92,6 +92,10 @@ Additional explanation as to why the process was rejected
 Reason for process rejection
 {% enddocs %}
 
+{% docs int_mobility_processes__has_rfe %}
+Boolean for the process having US request for evidence
+{% enddocs %}
+
 {% docs int_mobility_processes__closed_at %}
 timestamp for record closure
 {% enddocs %}

@@ -1149,3 +1149,7 @@ models:
       - name: gs_company_id
         description: |
           {{ doc("stg_gainsight_deel__company__gs_company_id") }}
+
+      - name: is_verification_letter_settings_enabled
+        description: |
+          {{ doc("stg_deel_public__verification_letter_organization_settings__enabled") }}

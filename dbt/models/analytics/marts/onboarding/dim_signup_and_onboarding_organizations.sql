@@ -34,7 +34,7 @@ sales_signup_orgs as (
             on
                 bas.organization_id = piv.organization_id
                 and
-                acc.first_prospect_created_at < piv.setup_basic_completed_at
+                acc.first_prospect_created_at < coalesce(piv.setup_basic_completed_at, current_date)
 ),
 
 no_owner_accounts as (
@@ -48,7 +48,7 @@ no_owner_accounts as (
             on
                 bas.organization_id = piv.organization_id
                 and
-                fa.first_account_date < piv.setup_basic_completed_at
+                fa.first_account_date < coalesce(piv.setup_basic_completed_at, current_date)
 ),
 
 final as (
