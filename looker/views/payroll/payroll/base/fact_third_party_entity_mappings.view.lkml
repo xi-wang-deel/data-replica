@@ -135,6 +135,22 @@ view: fact_third_party_entity_mappings {
     drill_fields: [detail*]
   }
 
+  measure: count_third_parties_mandatory {
+    type: count_distinct
+    sql: ${third_party_id} ;;
+    description: "Count distinct third parties mandatory"
+    filters: [is_mandatory_for_all_entities: "yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_third_parties_optional_mapped {
+    type: count_distinct
+    sql: ${third_party_id} ;;
+    description: "Count distinct third parties optional but are mapped to at least one entity"
+    filters: [is_mandatory_for_all_entities: "no"]
+    drill_fields: [detail*]
+  }
+
   set: detail { fields: [third_party_id, third_party_name, payroll_legal_entity_id, legal_entity_name, experience_type, entity_mapping_created_date, is_mandatory_for_all_entities] }
 
 

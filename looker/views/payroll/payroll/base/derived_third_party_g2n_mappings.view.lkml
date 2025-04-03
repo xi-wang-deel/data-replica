@@ -7,6 +7,7 @@ view: derived_third_party_g2n_mappings {
               tp.third_party_country,
               g.third_party_g2n_mapping_group_id,
               g.icp_name,
+              case when g.icp_name ilike 'DEEL-%' and g.icp_name ilike '%-GP' then true else false end as is_deel_iso_gp_third_party,
               case when icp_name ilike '%DEEL%' then substr(g.icp_name,9,3) else null end as experience_type,
               g.group_mapping_scope,
               g.state,
@@ -62,6 +63,12 @@ view: derived_third_party_g2n_mappings {
       sql: ${TABLE}."STATE" ;;
     }
 
+  dimension: is_deel_iso_gp_third_party {
+    type: yesno
+    sql: ${TABLE}.is_deel_iso_gp_third_party ;;
+    description: "This third party is formatted as DEEL-[ISO-2-letter-country-code]-GP"
+  }
+
     dimension_group: group_created {
       type: time
       timeframes: [
@@ -100,6 +107,14 @@ view: derived_third_party_g2n_mappings {
     sql: ${third_party_id} ;;
     filters: [third_party_g2n_mapping_group_id: "-NULL"]
     description: "Count distinct third parties"
+    drill_fields: [detail*]
+  }
+
+  measure: count_third_parties_deel_iso_gp {
+    type: count_distinct
+    sql: ${third_party_id} ;;
+    filters: [is_deel_iso_gp_third_party: "yes"]
+    description: "Count distinct third parties that are formatted as DEEL-[ISO-2-letter-country-code]-GP"
     drill_fields: [detail*]
   }
 
