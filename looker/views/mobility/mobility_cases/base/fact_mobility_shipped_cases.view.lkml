@@ -26,7 +26,7 @@ view: fact_mobility_shipped_cases {
   dimension: case_shipment_id {
     type: string
     sql: ${TABLE}.case_shipment_id ;;
-    pimary_key: yes
+    primary_key: yes
     description: "Unique ID for the record"
   }
 

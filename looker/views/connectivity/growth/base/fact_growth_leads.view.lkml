@@ -54,16 +54,22 @@ view: fact_growth_leads {
     description: "The URL of the page where the form was submitted."
   }
 
-  dimension: first_url_visited {
+  dimension: lead_source_detail {
     type: string
-    sql: ${TABLE}.first_url_visited ;;
-    description: "The first URL visited by the contact."
+    sql: ${TABLE}.lead_source_detail ;;
+    description: "The lead_source_detail field from hubspot"
   }
 
-  dimension: last_url_visited {
+  dimension: lead_source {
     type: string
-    sql: ${TABLE}.last_url_visited ;;
-    description: "The last URL visited by the contact."
+    sql: ${TABLE}.lead_source_detail ;;
+    description: "Lead source name resultant of mapping of lead_source_detail to name of the lead source"
+  }
+
+  dimension: lead_category {
+    type: string
+    sql: ${TABLE}.lead_category ;;
+    description: "Grouping of lead_sources to generic lead category"
   }
 
   dimension: event_label {
