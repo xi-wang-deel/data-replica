@@ -10,3 +10,4 @@ sources:
       - name: payments_transaction_allocations
       - name: payment_statement_transactions
       - name: auto_billing_configuration_payment_attempts
+      - name: payment_statements
