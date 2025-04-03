@@ -155,9 +155,12 @@ class JiraAdminApiOperator(BaseOperator):
         Get the data from the Jira admin API and store it as a CSV in S3.
         Uses cursor param to paginate. The value is pulled and stored back in Airflow variables.
         """
-        params = {
-            "cursor": cursor
-        }
+        if not cursor:
+            params = {}
+        else:
+            params = {
+                "cursor": cursor
+            }
         has_more = True
         merged_data = []
         while has_more:
