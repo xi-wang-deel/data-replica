@@ -1,7 +1,7 @@
 # base_deel_payments__payment_transactions
 
 {% docs base_deel_payments__payment_transactions__amount %}
-Transaction amount, multiplied by -1
+Transaction amount
 {% enddocs %}
 
 {% docs base_deel_payments__payment_transactions__fixerio_rate %}

@@ -83,8 +83,8 @@ select
     pti.review_status,
 
     -- Numerics
-    (t.amount * -1) as amount,
-    cs.fx_rate as fixerio_rate,
+    t.amount,
+    iff(t.currency = 'USDC', 1, cs.fx_rate) as fixerio_rate,
     datediff(minute, t.created_at, ape.first_status_change_by_agent_timestamp) / 60 as hours_to_first_status_change_by_agent,
     datediff(minute, t.created_at, ape.status_changed_by_agent_to_completed_timestamp) / 60 as hours_to_completed_by_agent,
 
