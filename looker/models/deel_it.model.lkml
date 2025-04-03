@@ -28,6 +28,10 @@ explore: fact_deel_it_bookings {
   view_label: "» Deel IT Bookings"
 }
 
+explore: fact_deel_it_byod_order_items {
+  view_label: "» Deel IT Byod Order Items"
+}
+
 explore: fact_deel_it_catalogue_daily {
   view_label: "» Deel IT Catalogue Daily"
 }
