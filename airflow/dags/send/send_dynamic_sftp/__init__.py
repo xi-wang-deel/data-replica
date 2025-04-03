@@ -4,7 +4,7 @@ from airflow.utils.dag_parsing_context import get_parsing_context
 from datetime import timedelta, datetime
 from deel_custom_packages.utils.airflow_utils import is_prod, write_dict_csv
 from deel_custom_packages.utils.aws_utils import Secrets
-from deel_custom_packages.utils.sftp_utils import SFTPClient
+from deel_custom_packages.utils.sftp_utils import SFTPClient, FTPClient
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.snowflake_utils import execute_query
 import glob
@@ -40,6 +40,11 @@ for config in configs:
     secret = config["secret"]
     sftp_folder_name = config["sftp_folder_name"]
     file_prefix = config["file_prefix"]
+
+    # optional args
+    client_type = config.get("client", "sftp")
+    date_format = config.get("date_format", "%Y-%m-%d-%H-%M-%S")
+    append_date = config.get("append_date", True)
 
     default_args = {
         "owner": owner,
@@ -79,7 +84,8 @@ for config in configs:
 
             headers = list(result[0].keys())
             csv_data = {"headers": headers, "rows": result}
-            file_name = f"{file_prefix}_{execution_date.strftime('%Y-%m-%d-%H-%M-%S')}.csv"
+            file_with_date = f"{file_prefix}_{execution_date.strftime(date_format)}.csv"
+            file_name = file_with_date if append_date else f"{file_prefix}.csv"
 
             local_file_path = write_dict_csv(file_name, csv_data)
 
@@ -87,7 +93,7 @@ for config in configs:
             auth_credentials = json.loads(auth_credentials_str)
             file_name = os.path.basename(local_file_path)
             remote_file_path = os.path.join(sftp_folder_name, file_name)
-            client = SFTPClient(**auth_credentials)
+            client = SFTPClient(**auth_credentials) if client_type == "sftp" else FTPClient(**auth_credentials)
             client.connect()
             client.test_connection()
             client.create_directory(sftp_folder_name)

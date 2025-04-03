@@ -1,5 +1,6 @@
 
-from airflow import AirflowException
+from airflow.exceptions import AirflowException
+from ftplib import FTP
 from io import StringIO
 import logging
 import paramiko
@@ -32,12 +33,19 @@ class SFTPClient:
         """
         Creates the SFTP connection and starts an SFTP session.
         """
+        login_credentials = {
+            "username": self.username,
+        }
         try:
-            private_key_file = StringIO(self.private_key_content)
-            private_key = paramiko.RSAKey.from_private_key(private_key_file, password=self.password)
+            if self.private_key_content:
+                private_key_file = StringIO(self.private_key_content)
+                private_key = paramiko.RSAKey.from_private_key(private_key_file, password=self.password)
+                login_credentials["pkey"] = private_key
+            else:
+                login_credentials["password"] = self.password
 
             self.transport = paramiko.Transport((self.hostname, self.port))
-            self.transport.connect(username=self.username, pkey=private_key)
+            self.transport.connect(**login_credentials)
 
             self.sftp = paramiko.SFTPClient.from_transport(self.transport)
             log.info("SFTP connection established successfully.")
@@ -123,3 +131,112 @@ class SFTPClient:
         if self.transport:
             self.transport.close()
         log.info("SFTP connection closed.")
+
+
+class FTPClient:
+    """
+    FTPClient class for connecting to an FTP server.
+    It requires a connection dictionary with:
+    - hostname: str
+    - username: str
+    - password: str
+    - port: int (default: 21 for FTP)
+    """
+
+    def __init__(self, **credentials):
+        self.hostname = credentials.get("hostname")
+        self.username = credentials.get("username")
+        self.password = credentials.get("password")
+        self.port = credentials.get("port", 21)
+        self.ftp = None
+
+    def connect(self):
+        """
+        Connects to the FTP server and logs in.
+        """
+        try:
+            self.ftp = FTP()
+            self.ftp.connect(self.hostname, self.port)
+            self.ftp.login(self.username, self.password)
+            log.info("FTP connection established successfully.")
+        except Exception as e:
+            self.close()
+            raise Exception(f"Failed to establish FTP connection: {e}")
+
+    def test_connection(self):
+        """
+        Tests the connection to the FTP server.
+        """
+        if self.ftp:
+            try:
+                self.ftp.dir()
+                log.info("Connection test successful.")
+            except Exception as e:
+                raise Exception(f"Connection test failed: {e}")
+        else:
+            raise Exception("FTP connection not established.")
+
+    def upload_file(self, local_file_path: str, remote_file_path: str):
+        """
+        Uploads a file to the FTP server.
+        """
+        try:
+            with open(local_file_path, "rb") as file:
+                self.ftp.storbinary(f"STOR {remote_file_path}", file)
+            log.info(f"File uploaded to {remote_file_path}")
+        except Exception as e:
+            raise Exception(f"Failed to upload file: {e}")
+
+    def create_directory(self, remote_directory: str):
+        """
+        Creates a directory on the FTP server.
+        """
+        try:
+            self.ftp.mkd(remote_directory)
+            log.info(f"Directory created: {remote_directory}")
+        except IOError:
+            log.info(f"Directory {remote_directory} already exists or could not be created.")
+        except Exception as e:
+            log.info(f"Directory {remote_directory} already exists or could not be created with error: {e}")
+
+    def list_directories(self, remote_directory: str):
+        """
+        Lists the directories in a directory on the FTP server.
+        """
+        try:
+            directories = self.ftp.nlst(remote_directory)
+            log.info(f"Directories in {remote_directory}:")
+            for directory in directories:
+                log.info(directory)
+        except Exception as e:
+            raise Exception(f"Failed to list directories: {e}")
+
+    def list_files(self, remote_directory: str):
+        """
+        Lists the files in a directory on the FTP server.
+        """
+        try:
+            files = self.ftp.nlst(remote_directory)
+            log.info(f"Files in {remote_directory}:")
+            for file in files:
+                log.info(file)
+        except Exception as e:
+            raise Exception(f"Failed to list files: {e}")
+
+    def delete_file(self, remote_file_path: str):
+        """
+        Deletes a file from the FTP server.
+        """
+        try:
+            self.ftp.delete(remote_file_path)
+            log.info(f"File {remote_file_path} deleted successfully.")
+        except Exception as e:
+            raise Exception(f"Failed to delete file: {e}")
+
+    def close(self):
+        """
+        Closes FTP connection.
+        """
+        if self.ftp:
+            self.ftp.quit()
+        log.info("FTP connection closed.")
