@@ -40,6 +40,7 @@ For payroll cycles paid by SELF (client), it is the timestamp when the client ma
 
 {% docs dim_gp_entities_historical__first_regular_payroll_mark_completed_at %}
 The payroll completion timestamp of the first regular payroll cycle
+Date and time of first 'mark completed' payroll event step action for REGULAR cycles
 {% enddocs %}
 
 {% docs dim_gp_entities_historical__first_regular_payroll_payment_method %}
@@ -275,7 +276,7 @@ Organization ID of the entity
 {% enddocs %}
 
 {% docs dim_gp_entities_historical__first_regular_payroll_cycle_completed_at %}
-Cycle ebd date of the entity first REGULAR payroll cycle
+Cycle end date of the entity first REGULAR payroll cycle
 {% enddocs %}
 
 {% docs dim_gp_entities_historical__first_regular_payroll_cycle_generated_at %}

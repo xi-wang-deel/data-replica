@@ -102,8 +102,6 @@ first_regular_cycle_date_by_entity as (
     -- for payment step, the timestamp in payroll event steps is useful for SELF (CLIENT) payroll cycle payments
     select
         payroll_legal_entity_id,
-        cycle_action_state as first_regular_cycle_action_state,
-        payroll_payment_method as first_regular_payroll_payment_method,
         min(cycle_start_date) as first_regular_payroll_cycle_generated_at,
         min(cycle_end_date) as first_regular_payroll_cycle_completed_at,
         min(first_payroll_submitted_at) as first_regular_payroll_submitted_at,
@@ -111,8 +109,17 @@ first_regular_cycle_date_by_entity as (
         min(first_payroll_mark_paid_at) as first_regular_payroll_mark_paid_at, -- useful for SELF payment cycles
         min(first_payroll_mark_completed_at) as first_regular_payroll_mark_completed_at
     from {{ ref('int_payroll_calendar_steps_mapped') }}
-    where is_first_regular_cycle = true
-    group by 1, 2, 3
+    where payroll_event_type = 'REGULAR'
+    group by 1
+),
+
+first_regular_cycle_dimensions as (
+    select
+        payroll_legal_entity_id,
+        cycle_action_state as first_regular_cycle_action_state,
+        payroll_payment_method as first_regular_payroll_payment_method
+    from {{ ref('int_payroll_calendar_steps_mapped') }}
+    where is_first_regular_cycle
 ),
 
 first_regular_cycle_payout_packages as (
@@ -327,8 +334,8 @@ final as (
         settings.deactivation_reason,
         settings.deactivation_subreason,
         settings.deactivation_reason_additional_details,
-        frce.first_regular_cycle_action_state,
-        frce.first_regular_payroll_payment_method,
+        frcd.first_regular_cycle_action_state,
+        frcd.first_regular_payroll_payment_method,
 
         -- Booleans
         gp_pricing.legal_entity_id is not null as has_pricing_set,
@@ -486,6 +493,8 @@ final as (
             on settings.payroll_legal_entity_id = fpce.payroll_legal_entity_id
         left join first_regular_cycle_date_by_entity as frce
             on settings.payroll_legal_entity_id = frce.payroll_legal_entity_id
+        left join first_regular_cycle_dimensions as frcd
+            on settings.payroll_legal_entity_id = frcd.payroll_legal_entity_id
         left join customer_deliverables as cd
             on settings.payroll_legal_entity_id = cd.legal_entity_id
         left join gp_pricing
