@@ -8,13 +8,22 @@
 
 with contract_benefits_deduplicated as (
 
-    select *
+    select
+        *,
+           {{ dbt_utils.generate_surrogate_key([
+                'contract_id',
+                'benefit_id',
+                'coverage_start_at']) }} as grouping_key,
+        row_number() over (
+            partition by grouping_key
+            order by effective_from desc, effective_to desc nulls first
+        ) as event_rn
     from {{ ref('stg_deel_public__ba_contract_benefits') }}
     -- Use this qualify to work-around a recent re-factor by Benefits engineers, where the ba_contract_benefit_id for a single enrollment
     -- changes as details (e.g. status) also change. A single enrollment can be identified with contract_id, benefit_id, coverage_start_at
     qualify row_number() over (
         partition by
-            contract_id, benefit_id, coverage_start_at,
+            grouping_key,
             selected_benefit_provider_id, selected_benefit_provider_plan_id
         order by effective_from desc, effective_to desc nulls first
     ) = 1
@@ -82,6 +91,15 @@ ba_contract_benefits as (
     from contract_benefits_deduplicated as ba_contract_benefit
         left join {{ ref('stg_deel_public__ba_contract_benefit_offerings') }} as csm
             on ba_contract_benefit.ba_contract_benefit_id = csm.ba_contract_benefit_id
+        left join contract_benefits_deduplicated as latest_record
+            on
+                ba_contract_benefit.grouping_key = latest_record.grouping_key
+                and latest_record.event_rn = 1
+    where not (
+        ba_contract_benefit.selected_benefit_provider_id is null
+        and latest_record.selected_benefit_provider_id is not null
+        and ba_contract_benefit.status not in ('ENROLLED', 'NOT_ENROLLED')
+    )
 ),
 
 ba_benefit_providers as (
