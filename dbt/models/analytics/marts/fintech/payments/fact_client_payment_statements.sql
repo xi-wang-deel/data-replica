@@ -44,6 +44,8 @@ with final as (
         payment_amount_due_usd,
         reconciled_amount_usd,
         fx_exchange_fee_usd,
+        payment_adjustment_amount,
+        payment_adjustment_amount_usd,
 
         -- Booleans
 
@@ -63,7 +65,7 @@ with final as (
         -- Semi-structured data
 
         -- Other
-    from {{ ref('int_payment_ops_payment_statements') }}
+    from {{ ref('int_client_payment_statements') }}
 )
 
 select *

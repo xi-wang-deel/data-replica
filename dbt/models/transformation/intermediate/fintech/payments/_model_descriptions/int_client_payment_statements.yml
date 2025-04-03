@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: int_payment_ops_payment_statements
+  - name: int_client_payment_statements
     config:
       group: payments
     description: |
@@ -136,24 +136,32 @@ models:
 
       - name: payment_conversion_rate
         description: |
-          {{ doc("int_payment_ops_payment_statements__payment_conversion_rate") }}
+          {{ doc("int_client_payment_statements__payment_conversion_rate") }}
 
       - name: payment_amount_usd
         description: |
-          {{ doc("int_payment_ops_payment_statements__payment_amount_usd") }}
+          {{ doc("int_client_payment_statements__payment_amount_usd") }}
 
       - name: payment_amount_due_usd
         description: |
-          {{ doc("int_payment_ops_payment_statements__payment_amount_due_usd") }}
+          {{ doc("int_client_payment_statements__payment_amount_due_usd") }}
 
       - name: reconciled_amount_usd
         description: |
-          {{ doc("int_payment_ops_payment_statements__reconciled_amount_usd") }}
+          {{ doc("int_client_payment_statements__reconciled_amount_usd") }}
 
       - name: fx_exchange_fee_usd
         description: |
-          {{ doc("int_payment_ops_payment_statements__fx_exchange_fee_usd") }}
+          {{ doc("int_client_payment_statements__fx_exchange_fee_usd") }}
 
       - name: _fivetran_synced
         description: |
           {{ doc("common_fields___fivetran_synced") }}
+
+      - name: payment_adjustment_amount
+        description: |
+          {{ doc("int_client_payment_statements__payment_adjustment_amount") }}
+
+      - name: payment_adjustment_amount_usd
+        description: |
+          {{ doc("int_client_payment_statements__payment_adjustment_amount_usd") }}

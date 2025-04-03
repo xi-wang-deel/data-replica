@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: stg_deel_public__payment_adjustment
+    config:
+      group: payments
+    description: |
+      This staging file is for preparing the raw.deel_public.paymentadjustment source for downstream data modeling. paymentAdjustment is how
+      we previously stored over and under payments. So if a client’s statement is for 1000 USD and we assigned a transaction that’s 900 USD to it,
+      we’ll add an entry here saying 100 underpaid against statement id X, and generate an underpayment invoice that goes into their next payment
+    columns:
+      - name: payment_adjustment_id
+        description: |
+          {{ doc("stg_deel_public__payment_adjustment__payment_adjustment_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: settlement_invoice_id
+        description: |
+          {{ doc("stg_deel_public__payment_adjustment__settlement_invoice_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__payment_adjustment__organization_id") }}
+      
+      - name: team_id
+        description: |
+          {{ doc("stg_deel_public__payment_adjustment__team_id") }}
+      
+      - name: originating_invoice_id
+        description: |
+          {{ doc("stg_deel_public__payment_adjustment__originating_invoice_id") }}
+        data_tests:
+          - unique
+      
+      - name: deel_account
+        description: |
+          {{ doc("stg_deel_public__payment_adjustment__deel_account") }}
+      
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__payment_adjustment__currency") }}
+      
+      - name: adjustment_reason
+        description: |
+          {{ doc("stg_deel_public__payment_adjustment__adjustment_reason") }}
+      
+      - name: amount
+        description: |
+          {{ doc("stg_deel_public__payment_adjustment__amount") }}
+      
+      - name: settled
+        description: |
+          {{ doc("stg_deel_public__payment_adjustment__settled") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("common_fields___fivetran_synced") }}
+      

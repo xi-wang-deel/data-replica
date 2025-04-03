@@ -1,4 +1,4 @@
--- int_payment_ops_payment_statements
+-- int_client_payment_statements
 
 {{
   config(
@@ -61,7 +61,8 @@ final as (
         round(ps.payment_amount_due / payment_conversion_rate, 2) as payment_amount_due_usd,
         round(ps.reconciled_amount / payment_conversion_rate, 2) as reconciled_amount_usd,
         round(ps.fx_exchange_fee_payment_currency / payment_conversion_rate, 2) as fx_exchange_fee_usd,
-
+        coalesce(pa.amount, 0) as payment_adjustment_amount,
+        round(payment_adjustment_amount / payment_conversion_rate, 2) as payment_adjustment_amount_usd,
         -- Booleans
 
         -- Dates
@@ -85,6 +86,8 @@ final as (
             on
                 ps.payment_currency = fx.to_currency
                 and coalesce(ps.paid_at, ps.updated_at)::date = fx.conversion_date
+        left join {{ ref('stg_deel_public__payment_adjustment') }} as pa
+            on ps.payment_statement_id = pa.originating_invoice_id
 )
 
 select *
