@@ -30,6 +30,10 @@ models:
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_lead_source_detail") }}
 
+      - name: email
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_email") }}
+
       - name: form_submitted_at
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_form_submitted_at") }}

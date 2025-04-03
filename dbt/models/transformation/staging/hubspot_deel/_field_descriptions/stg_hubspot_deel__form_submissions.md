@@ -35,3 +35,7 @@ The host/domain name that serves as the main address where form URL is hosted.
 {% docs stg_hubspot_deel__form_submissions_page_path %}
 The path of the page where the form was submitted.
 {% enddocs %}
+
+{% docs stg_hubspot_deel__form_submissions_email %}
+The email submitted in the form.
+{% enddocs %}

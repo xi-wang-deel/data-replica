@@ -7,53 +7,60 @@
     tags = ['bi_daily']
 ) }}
 
-with submissions as ( -- first form submission on growth pages per user
+with submissions as ( -- first form submission per email and lead source
 
     select
         form_submission_id,
-        hubspot_id,
+        hubspot_id as hubspot_contact_id,
+        email as lead_email,
+        lead_source_detail,
+        case
+            when lead_source_detail in ('misclassification quiz', 'growth-tools') then 'Misclassification Assessment'
+            when lead_source_detail = 'leadsourcedetails' then 'Employee Cost Calculator'
+            when lead_source_detail = 'take home calculator' then 'Take Home Pay Calculator'
+            when lead_source_detail = 'hris calculator' then 'HRIS Calculator'
+            when lead_source_detail = 'eor vs entity' then 'EOR vs Entity Calculator'
+            when lead_source_detail = 'benefits tool' then 'Global Benefits Tool'
+            when lead_source_detail = 'salary insights' then 'Salary Insights Tool'
+            when lead_source_detail = 'eor comparison' then 'Global Employment Comparison'
+        end as lead_source,
+        'Growth Tools' as lead_category,
+        event_label,
         page_path,
         page_url,
-        event_label,
         event_at as form_submitted_at
     from {{ ref('int_hubspot_form_submission_events') }}
     where
-        page_path in ('employee-salary-calculator-redesign', 'misclassification-quiz')
-        and page_url not like '%localhost%'
-    qualify row_number() over (partition by hubspot_id order by event_at) = 1
-
-),
-
-contacts as (  -- users
-
-    select
-        hubspot_id,
-        email as contact_email,
-        first_url as first_url_visited,
-        last_url as last_url_visited
-    from {{ ref('stg_hubspot_deel__contacts') }}
-    where not email like any ('%deel.com%', '%deel.wtf%') -- exclude internal and test emails
+        lead_source_detail in (
+            'misclassification quiz', 'growth-tools',
+            'take home calculator', 'leadsourcedetails',
+            'benefits tool', 'hris calculator',
+            'eor vs entity', 'salary insights',
+            'eor comparison', 'take home calculator'
+        )
+        and email is not null
+        and not page_url like any ('%localhost%', '%growth.deel.training%') -- exclude internal and test URLs
+        and not email like any ('%deel.com%', '%letsdeel.co%', '%deel.wtf%')  -- exclude internal and test emails
+    qualify row_number() over (partition by email, lead_source_detail order by event_at) = 1
 
 ),
 
 final as (
 
     select
-        submissions.form_submission_id,
-        submissions.hubspot_id as hubspot_contact_id,
-        contacts.contact_email,
-        submissions.page_path,
-        submissions.page_url,
-        contacts.first_url_visited,
-        contacts.last_url_visited,
-        submissions.event_label,
-        submissions.form_submitted_at
+        form_submission_id,
+        hubspot_contact_id,
+        lead_email,
+        lead_source_detail,
+        lead_source,
+        lead_category,
+        event_label,
+        page_path,
+        page_url,
+        form_submitted_at
     from submissions
-        inner join contacts
-            on submissions.hubspot_id = contacts.hubspot_id
 
 )
-
 
 select *
 from final

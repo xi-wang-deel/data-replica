@@ -59,3 +59,7 @@ models:
       - name: content_name
         description: |
           {{ doc("int_account_user_property_assignment__content_name") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_email") }}

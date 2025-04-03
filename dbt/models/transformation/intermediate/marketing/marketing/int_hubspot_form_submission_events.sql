@@ -37,6 +37,7 @@ cleaned as (
 
         -- Strings
         fs.lead_source_detail,
+        fs.email,
         fs.funnel_type,
         fs.utm_medium,
         fs.utm_source,
@@ -71,6 +72,7 @@ final as (
         c.page_path,
         c.page_host,
         c.lead_source_detail,
+        c.email,
         c.content_name,
         -- for gated content pieces, the funnel type is not available in the form submission data as not set in CMS
         coalesce(c.funnel_type, mf.funnel_type) as content_funnel_type,
