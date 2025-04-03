@@ -164,3 +164,7 @@ models:
       - name: contract_type_main
         description: |
           {{ doc('stg_deel_public__contract__contract_type_main') }}
+
+      - name: time_off_category
+        description: |
+          {{ doc('im_time_off__time_off_category') }}

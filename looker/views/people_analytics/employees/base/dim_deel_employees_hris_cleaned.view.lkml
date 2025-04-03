@@ -1006,6 +1006,24 @@ view: dim_deel_employees_hris_cleaned {
     description: "The tier of a country. It goes from 1 to 4, where 1 is the highest tier and 4 is the lowest"
   }
 
+  dimension: salesforce_region {
+    type: string
+    sql: ${TABLE}.salesforce_region ;;
+    description: "The sales region the user is supporting"
+  }
+
+  dimension: salesforce_sub_region {
+    type: string
+    sql: ${TABLE}.salesforce_sub_region ;;
+    description: "Sales subregion the user is supporting"
+  }
+
+  dimension: user_sales_segment {
+    type: string
+    sql: ${TABLE}.user_sales_segment ;;
+    description: "Segment the user is supporting, mapped to SMB / MM / ENT. In case of multiple segments specified no_business_unit_attributed will be used"
+  }
+
 #}
 
 }

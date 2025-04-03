@@ -346,7 +346,10 @@ salesforce as ( -- Get information regarding Salesforce users
     select
         user_id as sfdc_user_id,
         email,
+        segment as user_sales_segment,
         sales_lead as sfdc_sales_lead,
+        region,
+        sub_region,
         'Sales ' || sub_region as sfdc_team,
         products as sfdc_products
     from {{ ref('salesforce_users') }}
@@ -472,6 +475,9 @@ final as (
         sf.sfdc_team,
         sf.sfdc_products,
         sf.sfdc_sales_lead,
+        sf.region as salesforce_region,
+        sf.sub_region as salesforce_sub_region,
+        sf.user_sales_segment,
         case
             when wi.worker_start_date > current_date then 'future start'
             when wi.worker_start_date <= current_date and coalesce(ci.actual_end_date > current_date, true) then 'active'
