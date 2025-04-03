@@ -78,14 +78,55 @@ models:
         description: |
           {{ doc("deel_marketing_int_attribution_prospects__sales_working") }}
 
-      - name: sales_qualified
-        description: |
-          {{ doc("deel_marketing_int_attribution_opportunities__sales_qualified") }}
 
-      - name: closed_won
+      - name: opportunities_new_logo_sales_qualified
         description: |
-          {{ doc("deel_marketing_int_attribution_opportunities__closed_won") }}
-          
+          {{ doc("int_paid_marketing_conversions__opportunities_sales_qualified") }}
+
+      - name: opportunities_new_logo_closed_won
+        description: |
+          {{ doc("int_paid_marketing_conversions__opportunities_closed_won") }}
+
+      - name: pipeline_mrr_new_logo
+        description: |
+          {{ doc("int_paid_marketing_conversions__pipeline_mrr") }}              
+
+      - name: estimated_arr_forecast_new_logo
+        description: |
+          {{ doc("int_paid_marketing_conversions__estimated_arr_forecast") }}               
+
+      - name: opportunities_cross_sell_sales_qualified
+        description: |
+          {{ doc("int_paid_marketing_conversions__opportunities_sales_qualified") }}
+
+      - name: opportunities_cross_sell_closed_won
+        description: |
+          {{ doc("int_paid_marketing_conversions__opportunities_closed_won") }}
+
+      - name: pipeline_mrr_cross_sell
+        description: |
+          {{ doc("int_paid_marketing_conversions__pipeline_mrr") }}              
+
+      - name: estimated_arr_forecast_cross_sell
+        description: |
+          {{ doc("int_paid_marketing_conversions__estimated_arr_forecast") }}                
+
+      - name: opportunities_expansion_sales_qualified
+        description: |
+          {{ doc("int_paid_marketing_conversions__opportunities_sales_qualified") }}
+
+      - name: opportunities_expansion_closed_won
+        description: |
+          {{ doc("int_paid_marketing_conversions__opportunities_closed_won") }}
+
+      - name: pipeline_mrr_expansion
+        description: |
+          {{ doc("int_paid_marketing_conversions__pipeline_mrr") }}              
+
+      - name: estimated_arr_forecast_expansion
+        description: |
+          {{ doc("int_paid_marketing_conversions__estimated_arr_forecast") }}   
+
 
 
 

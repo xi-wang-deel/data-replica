@@ -7,6 +7,8 @@
     tags = ['salesforce']
 ) }}
 
+{% set opportunity_types = ['new_logo', 'expansion', 'cross_sell'] %}
+
 with platforms as (
     select * from {{ ref('int_tmp_paid_marketing_platforms') }}
 ),
@@ -40,10 +42,15 @@ final as (
         conversions.prospects_sales_ready,
         conversions.prospects_sales_working,
         conversions.prospects_demo_occurred,
-        conversions.opportunities_sales_qualified,
-        conversions.opportunities_closed_won,
-        conversions.pipeline_mrr,
-        conversions.estimated_arr_forecast
+        {% for opportunity_type in opportunity_types %}
+            conversions.opportunities_{{ opportunity_type }}_sales_qualified,
+            conversions.opportunities_{{ opportunity_type }}_closed_won,
+            conversions.pipeline_mrr_{{ opportunity_type }},
+            conversions.estimated_arr_forecast_{{ opportunity_type }}
+            {% if not loop.last %}
+                ,
+            {% endif %}
+        {% endfor %}
     from
         platforms
         full outer join conversions

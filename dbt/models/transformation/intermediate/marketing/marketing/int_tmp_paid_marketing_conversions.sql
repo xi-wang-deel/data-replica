@@ -6,6 +6,8 @@
     tags = ['salesforce']
 ) }}
 
+{% set opportunity_types = ['new_logo', 'expansion', 'cross_sell'] %}
+
 -- Import CTEs
 with date_base as (
     select date
@@ -26,8 +28,6 @@ opportunity_attribution as (
     where
         sales_qualified_date is not null
         and (marketing_team = 'paid' or marketing_program = 'regional')
-        and opportunity_type_gtm = 'new_logo'
-        and (marketing_direct > 0 or marketing_influenced > 0)
 ),
 
 -- pre-opportunity attribution
@@ -67,10 +67,27 @@ opportunity_conversions as (
             'opportunity_country_code', 'utm_campaign', 'ad_name']) }} as unique_key,
         count(distinct touchpoint_id) as touchpoints,
         -- ensure no double counting, each Opportunity totals to 1 when product dimension is excluded
-        sum(opportunity_multiplier * product_opportunity_multiplier) as opportunities_sales_qualified,
-        sum(closed_won * opportunity_multiplier * product_opportunity_multiplier) as opportunities_closed_won,
-        sum(pipeline_mrr_generated * opportunity_multiplier * product_opportunity_multiplier) as pipeline_mrr,
-        sum(estimated_arr_forecast * opportunity_multiplier * product_opportunity_multiplier) as estimated_arr_forecast
+        {% for opportunity_type in opportunity_types %}
+            sum(case
+                when opportunity_type_gtm = '{{ opportunity_type }}'
+                    then opportunity_multiplier * product_opportunity_multiplier
+            end) as opportunities_{{ opportunity_type }}_sales_qualified,
+            sum(case
+                when opportunity_type_gtm = '{{ opportunity_type }}'
+                    then closed_won * opportunity_multiplier * product_opportunity_multiplier
+            end) as opportunities_{{ opportunity_type }}_closed_won,
+            sum(case
+                when opportunity_type_gtm = '{{ opportunity_type }}'
+                    then pipeline_mrr_generated * opportunity_multiplier * product_opportunity_multiplier
+            end) as pipeline_mrr_{{ opportunity_type }},
+            sum(case
+                when opportunity_type_gtm = '{{ opportunity_type }}'
+                    then estimated_arr_forecast * opportunity_multiplier * product_opportunity_multiplier
+            end) as estimated_arr_forecast_{{ opportunity_type }}
+            {% if not loop.last %}
+                ,
+            {% endif %}
+        {% endfor %}
     from opportunity_attribution
     group by all
 ),
@@ -184,10 +201,15 @@ final as (
         pm.prospects_sales_ready,
         pm.prospects_sales_working,
         pm.prospects_demo_occurred,
-        oca.opportunities_sales_qualified,
-        oca.opportunities_closed_won,
-        oca.pipeline_mrr,
-        oca.estimated_arr_forecast
+        {% for opportunity_type in opportunity_types %}
+            oca.opportunities_{{ opportunity_type }}_sales_qualified,
+            oca.opportunities_{{ opportunity_type }}_closed_won,
+            oca.pipeline_mrr_{{ opportunity_type }},
+            oca.estimated_arr_forecast_{{ opportunity_type }}
+            {% if not loop.last %}
+                ,
+            {% endif %}
+        {% endfor %}
     from
         date_spine as ds
         left join opportunity_conversions as oca
