@@ -38,8 +38,9 @@ default_args = {
 }
 
 
-def check_day_of_week_fn():
-    today = datetime.today()
+def check_day_of_week_fn(date: str):
+    today = datetime.fromisoformat(date)
+    logging.info(f"Checking day of week for date: {date}")
     if today.weekday() == 6:
         logging.info("It's Sunday, going to the Sunday workflow")
         return 'sunday_workflow.drop_cursor'
@@ -107,6 +108,7 @@ end_task = DummyOperator(task_id='end_task', dag=dag)
 check_day_of_week = BranchPythonOperator(
     task_id='check_day_of_week',
     python_callable=check_day_of_week_fn,
+    op_kwargs={'date': '{{ data_interval_end }}'},
 )
 
 users_create_table = PythonOperator(
