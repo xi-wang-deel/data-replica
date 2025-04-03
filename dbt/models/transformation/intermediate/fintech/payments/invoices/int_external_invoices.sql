@@ -53,6 +53,9 @@ with generated_invoices as (
         voided_at,
         issued_at
     from {{ ref('int_deel_invoicing__invoice') }}
+    where
+        use_case = 'external_contractor_invoice'
+        and invoice_number_override like 'EINV-%'
 ),
 
 uploaded_invoice as (
