@@ -164,7 +164,7 @@ class JiraAdminApiOperator(BaseOperator):
         has_more = True
         merged_data = []
         while has_more:
-            results = self.hook.get(endpoint=endpoint, params=params)
+            results = self.hook.get(endpoint=endpoint, params=params, actual_data_keypath="data")
             data = results["data"]
             next_link = results["links"].get("next")
             if data:
