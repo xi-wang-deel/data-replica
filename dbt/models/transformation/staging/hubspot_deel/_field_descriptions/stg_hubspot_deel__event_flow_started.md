@@ -1,7 +1,7 @@
 # stg_hubspot_deel__event_flow_started
 
-{% docs stg_hubspot_deel__event_flow_started__event_id %}
-A unique identifier for the event flow that has started.
+{% docs stg_hubspot_deel__event_flow_started__unique_key %}
+Surrogate key of the table composed of hubspot_id | event_flow_name | event_project_name | event_step_name | event_at
 {% enddocs %}
 
 {% docs stg_hubspot_deel__event_flow_started__event_flow_name %}

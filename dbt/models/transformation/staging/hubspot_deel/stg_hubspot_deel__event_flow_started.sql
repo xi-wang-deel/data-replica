@@ -2,16 +2,15 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'hubspot_deel',
     tags = ['salesforce']
   )
 }}
 
-with final as (
-    select
+with raw as (
+    select distinct
         -- IDs
-        id as event_id,
         objectid as hubspot_id,
 
         -- Strings
@@ -23,6 +22,15 @@ with final as (
         occurredat as event_at
 
     from {{ source('hubspot_deel_data_share', 'events_flow_started_1757948') }}
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(
+          ['hubspot_id', 'event_flow_name', 'event_project_name', 'event_step_name', 'event_at']
+        ) }} as unique_key,
+        *
+    from raw
 )
 
 select * from final

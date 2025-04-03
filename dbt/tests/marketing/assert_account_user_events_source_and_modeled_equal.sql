@@ -58,7 +58,7 @@ with base as (
         inner join {{ ref('int_account_users') }} as u
             on u.hubspot_id = e.hubspot_id
     where event_flow_name is not null
-        and event_at::date = current_date() - 1
+        and event_at::date = current_date()
 ),
 
 modeled as (

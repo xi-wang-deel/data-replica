@@ -8,9 +8,9 @@ models:
       This staging model captures the events where emails sent through Hubspot have unsubscribed.
 
     columns:
-      - name: event_id
+      - name: unique_key
         description: |
-          {{ doc("stg_hubspot_deel__event_flow_started__event_id") }}
+          {{ doc("stg_hubspot_deel__event_flow_started__unique_key") }}
         data_tests:
           - unique
           - not_null
