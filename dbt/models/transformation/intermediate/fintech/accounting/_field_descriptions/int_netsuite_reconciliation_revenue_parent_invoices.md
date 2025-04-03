@@ -12,6 +12,10 @@ Unique identifier for each reconciliation entry
 Journal entry ID from Netsuite
 {% enddocs %}
 
+{% docs int_netsuite_reconciliation_revenue_parent_invoices__invoice_id %}
+Unique identifier for each invoice
+{% enddocs %}
+
 {% docs int_netsuite_reconciliation_revenue_parent_invoices__ns_account_number %}
 Account number from Netsuite 
 {% enddocs %}
@@ -92,6 +96,10 @@ Boolean flag indicating if the amount in local currency matches exactly
 Boolean flag indicating if the amount in local currency is a close match
 {% enddocs %}
 
+{% docs int_netsuite_reconciliation_revenue_parent_invoices__has_multiple_invoice_type %}
+Indicates whether the invoice has a reconciliation with a different client_invoice_payment_type (one-one, one-many, many-many)
+{% enddocs %}
+
 {% docs int_netsuite_reconciliation_revenue_parent_invoices__invoice_paid_at %}
 Timestamp indicating when the invoice was paid
 {% enddocs %}
@@ -104,8 +112,16 @@ Transaction date recorded in Netsuite
 Timestamp indicating when the transaction was created in the TMS system
 {% enddocs %}
 
-{% docs int_netsuite_reconciliation_revenue_parent_invoices__invoice_id %}
+{% docs int_netsuite_reconciliation_revenue_parent_invoices__ns_posting_date %}
+Posting period recorded in Netsuite
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_revenue_parent_invoices__invoice_id_array %}
 Array of invoices
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_revenue_parent_invoices__reconciliation_id_array %}
+Array of reconciliation_id
 {% enddocs %}
 
 {% docs int_netsuite_reconciliation_revenue_parent_invoices__invoice_status %}

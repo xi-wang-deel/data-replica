@@ -24,6 +24,10 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__ns_journal_entry_id") }}
 
+      - name: invoice_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__invoice_id") }}          
+
       - name: ns_account_number
         description: |
           {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__ns_account_number") }}
@@ -88,25 +92,49 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__reconciliation_exists_in_tms") }}
 
+      - name: is_amount_consistent_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__is_amount_consistent_lc") }}
+
       - name: is_amount_consistent_usd
         description: |
           {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__is_amount_consistent_usd") }}
+
+      - name: is_amount_close_match_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__is_amount_close_match_lc") }}
 
       - name: is_amount_close_match_usd
         description: |
           {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__is_amount_close_match_usd") }}
 
+      - name: has_multiple_invoice_type
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__has_multiple_invoice_type") }}          
+
+      - name: tms_transaction_created_at
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__tms_transaction_created_at") }}
+
       - name: invoice_paid_at
         description: |
           {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__invoice_paid_at") }}
+
+      - name: ns_posting_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__ns_posting_date") }}
 
       - name: ns_transaction_date
         description: |
           {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__ns_transaction_date") }}
 
-      - name: invoice_id
+      - name: invoice_id_array
         description: |
-          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__invoice_id") }}
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__invoice_id_array") }}
+
+      - name: reconciliation_id_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__reconciliation_id_array") }}          
 
       - name: invoice_status
         description: |

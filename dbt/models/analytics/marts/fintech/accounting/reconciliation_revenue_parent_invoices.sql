@@ -14,6 +14,7 @@ with final as (
         reconciliation_id,
         ns_journal_entry_id,
         ns_account_number,
+        invoice_id,
         -- Strings
         source,
         match_case_description,
@@ -36,14 +37,17 @@ with final as (
         is_amount_close_match_usd,
         is_amount_consistent_lc,
         is_amount_close_match_lc,
+        has_multiple_invoice_type,
         -- Dates
         -- Timestamps
         invoice_paid_at,
         ns_transaction_date,
+        ns_posting_date,
         tms_transaction_created_at,
         -- Semi-structured data
-        invoice_id,
-        invoice_status
+        invoice_id_array,
+        invoice_status,
+        reconciliation_id_array
 
     from {{ ref('int_netsuite_reconciliation_revenue_parent_invoices') }}
 )

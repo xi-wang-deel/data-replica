@@ -37,47 +37,46 @@ int_reconciliation_invoices as (
     from {{ ref('int_reconciliation_invoices') }}
 ),
 
-int_reconciliation_invoices_unique_invoice as (
-    select distinct
-        invoice_id,
-        reconciliation_id
-    from int_reconciliation_invoices
-),
-
-base_ns as (
-    select
-        reconciliation_id,
-        journal_entry_id as ns_journal_entry_id,
-        account_number as ns_account_number,
-
-        account_description,
-        account_name,
-        account_type,
-
-        sum(lc_amount) as ns_lc_amount,
-        sum(usd_amount) as ns_usd_amount,
-
-        transaction_date as paid_at,
-        transaction_date as ns_transaction_date
+int_netsuite_transaction_lines as (
+    select *
     from {{ ref('int_netsuite_transaction_lines') }}
     where
         reversal_date is null
         and account_number in ('400015', '400014', '400013', '400081')
+),
+
+int_reconciliation_invoices_joined as (
+    select
+        i.reconciliation_id,
+        i.invoice_id,
+        p.client_payment_invoice_type,
+        case
+            when
+                p.client_payment_invoice_type like ('%one invoice many transactions%')
+                or p.client_payment_invoice_type like ('%many invoices many transaction%') then 3
+            when p.client_payment_invoice_type like ('%many invoices one transaction%') then 2
+            else 1
+        end as invoice_type_category
+    from int_reconciliation_invoices as i
+        left join int_fintech_parent_invoices as p
+            on i.invoice_id = p.invoice_id
+),
+
+int_reconciliation_invoices_joined_bool as (
+    select
+        reconciliation_id,
+        count(distinct invoice_type_category) > 1 as has_multiple_invoice_type
+    from int_reconciliation_invoices_joined
     group by all
 ),
 
-base_rec_invoice as ( /* aggregate invoice fields per reconciliation_id */
+int_reconciliation_invoices_relationship_count as ( /*boolean to flag if invoice_id has reconciliation with more than one client_payment_invoice_type */
     select
-        i.reconciliation_id,
-        array_agg(distinct i.invoice_id) as invoice_id,
-        array_agg(distinct fi.status) as invoice_status,
-        array_agg(i.transaction_created_at) within group (
-            order by i.direction asc, i.transaction_created_at desc
-        )[0]::string as tms_transaction_created_at
-
-    from int_reconciliation_invoices as i
-        left join dim_invoices as fi
-            on i.invoice_id = fi.invoice_id
+        ij.invoice_id,
+        max(ib.has_multiple_invoice_type) as has_multiple_invoice_type
+    from int_reconciliation_invoices_joined as ij
+        left join int_reconciliation_invoices_joined_bool as ib
+            on ij.reconciliation_id = ib.reconciliation_id
     group by all
 ),
 
@@ -104,9 +103,12 @@ int_fintech_parent_invoices_filtered as ( /*payment statements fields excluding 
         p.payment_fees_revenue,
         p.service_fees_revenue,
         p.fintech_revenue,
-        p.fintech_revenue_usd
+        p.fintech_revenue_usd,
+        coalesce(r.has_multiple_invoice_type, false) as has_multiple_invoice_type
     from int_fintech_parent_invoices as p
-    qualify row_number() over (partition by p.invoice_id order by p.paid_at desc) = 1
+        left join int_reconciliation_invoices_relationship_count as r
+            on p.invoice_id = r.invoice_id
+    where p.unique_invoice_filter = true
 ),
 
 int_fintech_refund_payin_preunion as (
@@ -133,7 +135,9 @@ int_fintech_refund_payin_preunion as (
         0 as service_fees_revenue,
 
         r.fintech_revenue,
-        r.fintech_revenue_usd
+        r.fintech_revenue_usd,
+        false as has_multiple_invoice_type
+
     from int_fintech_refund_payin as r
     where
         r.reconciliation_id is not null
@@ -145,13 +149,126 @@ payin_union as ( /*all paid, processing and refunded invoices */
     select * from int_fintech_refund_payin_preunion
 ),
 
+payin_union_many_transactions as (/*list all many transactions invoices */
+    select *
+    from payin_union
+    where
+        client_payment_invoice_type like ('%one invoice many transactions%')
+        or client_payment_invoice_type like ('%many invoices many transaction%')
+),
+
+base_ns_per_reconciliation as (
+    select
+        i.reconciliation_id,
+        to_array(i.reconciliation_id) as reconciliation_id_array,
+        i.journal_entry_id as ns_journal_entry_id,
+        i.account_number as ns_account_number,
+
+        i.account_description,
+        i.account_name,
+        i.account_type,
+
+        sum(i.lc_amount) as ns_lc_amount,
+        sum(i.usd_amount) as ns_usd_amount,
+
+        i.transaction_date as paid_at,
+        i.transaction_date as ns_transaction_date,
+        i.posting_date as ns_posting_date
+    from int_netsuite_transaction_lines as i
+    group by all
+),
+
+base_ns_per_invoice as (
+    select
+        i.invoice_id,
+        i.account_number as ns_account_number,
+        i.account_description,
+        i.account_name,
+        i.account_type,
+
+
+        array_agg(distinct i.reconciliation_id) as reconciliation_id_array,
+        array_agg(distinct i.journal_entry_id) as ns_journal_entry_id_array,
+        array_agg(distinct i.journal_entry_id)[0] as ns_journal_entry_id,
+        sum(i.lc_amount) as ns_lc_amount,
+        sum(i.usd_amount) as ns_usd_amount,
+        array_agg(distinct i.transaction_date)[0] as paid_at,
+        array_agg(distinct i.transaction_date)[0] as ns_transaction_date,
+        array_agg(distinct i.posting_date)[0] as ns_posting_date
+
+    from int_netsuite_transaction_lines as i
+    group by all
+),
+
+base_rec_invoice as ( /* aggregate invoice fields per reconciliation_id */
+    select
+        i.reconciliation_id,
+        array_agg(distinct i.invoice_id)[0] as invoice_id,
+        array_agg(distinct i.invoice_id)[0] as invoice_id_array,
+        array_agg(distinct fi.status) as invoice_status,
+        array_agg(i.transaction_created_at) within group (
+            order by i.direction asc, i.transaction_created_at desc
+        )[0]::string as tms_transaction_created_at
+
+    from int_reconciliation_invoices as i
+        left join dim_invoices as fi
+            on i.invoice_id = fi.invoice_id
+    group by all
+),
+
+payin_union_one_invoice_one_transaction_with_ns as ( /* join one invoice one transaction with ns*/
+    select
+        case
+            when p.reconciliation_id is not null and b.reconciliation_id is not null then 'both'
+            when p.reconciliation_id is not null and b.reconciliation_id is null then 'pay-in'
+            else 'netsuite'
+        end as source,
+        to_array(p.invoice_id) as invoice_id_array,
+        p.invoice_id as invoice_id,
+        to_array(p.invoice_status) as invoice_status,
+        b.ns_journal_entry_id,
+        b.reconciliation_id_array,
+        p.reconciliation_id,
+        b.ns_account_number,
+        b.account_name,
+        b.account_description,
+        p.fintech_invoice_payment_status,
+        p.client_payment_invoice_type,
+        p.fx_payin_spread,
+        p.fintech_revenue_reconciliation,
+        p.payin_provider_fixed_revenue,
+        p.provider_variable_revenue,
+        p.payment_fees_revenue,
+        p.service_fees_revenue,
+        b.ns_lc_amount,
+        b.ns_usd_amount,
+        p.fintech_revenue,
+        p.fintech_revenue_usd,
+        p.fx_payin_spread_usd,
+        p.payin_provider_fixed_revenue_usd,
+        p.provider_variable_revenue_usd,
+        p.payment_fees_revenue_usd,
+        p.service_fees_revenue_usd,
+        p.has_multiple_invoice_type,
+        p.paid_at as invoice_paid_at,
+        b.ns_transaction_date,
+        b.ns_posting_date
+    from payin_union as p
+        left join base_ns_per_reconciliation as b
+            on p.reconciliation_id = b.reconciliation_id
+    where
+        p.client_payment_invoice_type like ('%one invoice one transaction%')
+        or p.client_payment_invoice_type is null
+),
+
 payin_union_many_invoices_one_transaction as ( /*list all many invoices one transaction*/
     select
         p.reconciliation_id,
         p.client_payment_invoice_type,
         p.source,
         any_value(p.fintech_invoice_payment_status) as fintech_invoice_payment_status,
-        array_agg(p.invoice_id) as invoice_id,
+        array_agg(p.invoice_id) as invoice_id_array,
+        array_agg(p.invoice_id)[0] as invoice_id,
         array_agg(p.invoice_status) as invoice_status,
         max(p.paid_at) as paid_at,
         sum(p.fx_payin_spread) as fx_payin_spread,
@@ -167,7 +284,8 @@ payin_union_many_invoices_one_transaction as ( /*list all many invoices one tran
         sum(p.payin_provider_fixed_revenue_usd) as payin_provider_fixed_revenue_usd,
         sum(p.provider_variable_revenue_usd) as provider_variable_revenue_usd,
         sum(p.payment_fees_revenue_usd) as payment_fees_revenue_usd,
-        sum(p.service_fees_revenue_usd) as service_fees_revenue_usd
+        sum(p.service_fees_revenue_usd) as service_fees_revenue_usd,
+        max(p.has_multiple_invoice_type) as has_multiple_invoice_type
     from payin_union as p
     where
         p.client_payment_invoice_type like ('%many invoices one transaction%')
@@ -181,9 +299,11 @@ payin_union_many_invoices_one_transaction_with_ns as ( /* join many invoices one
             when p.reconciliation_id is not null and b.reconciliation_id is null then 'pay-in'
             else 'netsuite'
         end as source,
+        p.invoice_id_array,
         p.invoice_id,
         p.invoice_status,
         b.ns_journal_entry_id,
+        b.reconciliation_id_array,
         p.reconciliation_id,
         b.ns_account_number,
         b.account_name,
@@ -205,73 +325,28 @@ payin_union_many_invoices_one_transaction_with_ns as ( /* join many invoices one
         p.provider_variable_revenue_usd,
         p.payment_fees_revenue_usd,
         p.service_fees_revenue_usd,
+        p.has_multiple_invoice_type,
         p.paid_at as invoice_paid_at,
-        b.ns_transaction_date
+        b.ns_transaction_date,
+        b.ns_posting_date
     from payin_union_many_invoices_one_transaction as p
-        left join base_ns as b
+        left join base_ns_per_reconciliation as b
             on p.reconciliation_id = b.reconciliation_id
 ),
 
-payin_union_one_invoice_one_transaction_with_ns as ( /* join one invoice one transaction with ns*/
-    select
-        case
-            when p.reconciliation_id is not null and b.reconciliation_id is not null then 'both'
-            when p.reconciliation_id is not null and b.reconciliation_id is null then 'pay-in'
-            else 'netsuite'
-        end as source,
-        to_array(p.invoice_id) as invoice_id,
-        to_array(p.invoice_status) as invoice_status,
-        b.ns_journal_entry_id,
-        p.reconciliation_id,
-        b.ns_account_number,
-        b.account_name,
-        b.account_description,
-        p.fintech_invoice_payment_status,
-        p.client_payment_invoice_type,
-        p.fx_payin_spread,
-        p.fintech_revenue_reconciliation,
-        p.payin_provider_fixed_revenue,
-        p.provider_variable_revenue,
-        p.payment_fees_revenue,
-        p.service_fees_revenue,
-        b.ns_lc_amount,
-        b.ns_usd_amount,
-        p.fintech_revenue,
-        p.fintech_revenue_usd,
-        p.fx_payin_spread_usd,
-        p.payin_provider_fixed_revenue_usd,
-        p.provider_variable_revenue_usd,
-        p.payment_fees_revenue_usd,
-        p.service_fees_revenue_usd,
-        p.paid_at as invoice_paid_at,
-        b.ns_transaction_date
-    from payin_union as p
-        left join base_ns as b
-            on p.reconciliation_id = b.reconciliation_id
-    where
-        p.client_payment_invoice_type like ('%one invoice one transaction%')
-        or p.client_payment_invoice_type is null
-),
-
-payin_union_many_transactions as (/*list all many transactions invoices */
-    select *
-    from payin_union
-    where
-        client_payment_invoice_type like ('%one invoice many transactions%')
-        or client_payment_invoice_type like ('%many invoices many transaction%')
-),
-    
 payin_union_many_transactions_with_ns as (/* join many transactions invoices with ns*/
     select
         case
-            when p.invoice_id is not null and b.reconciliation_id is not null then 'both'
-            when p.invoice_id is not null and b.reconciliation_id is null then 'pay-in'
+            when p.invoice_id is not null and b.invoice_id is not null then 'both'
+            when p.invoice_id is not null and b.invoice_id is null then 'pay-in'
             else 'netsuite'
         end as source,
-        to_array(p.invoice_id) as invoice_id,
+        to_array(p.invoice_id) as invoice_id_array,
+        p.invoice_id as invoice_id,
         to_array(p.invoice_status) as invoice_status,
         b.ns_journal_entry_id,
-        i.reconciliation_id,
+        b.reconciliation_id_array,
+        p.reconciliation_id,
         b.ns_account_number,
         b.account_name,
         b.account_description,
@@ -292,21 +367,23 @@ payin_union_many_transactions_with_ns as (/* join many transactions invoices wit
         p.provider_variable_revenue_usd,
         p.payment_fees_revenue_usd,
         p.service_fees_revenue_usd,
+        p.has_multiple_invoice_type,
         p.paid_at as invoice_paid_at,
-        b.ns_transaction_date
+        b.ns_transaction_date,
+        b.ns_posting_date
     from payin_union_many_transactions as p
-        left join int_reconciliation_invoices_unique_invoice as i
-            on p.invoice_id = i.invoice_id
-        left join base_ns as b
-            on i.reconciliation_id = b.reconciliation_id
+        left join base_ns_per_invoice as b
+            on p.invoice_id = b.invoice_id
 ),
 
 ns_not_in_payin as ( /* list all je that are ns only*/
     select
         'netsuite' as source,
+        null as invoice_id_array,
         null as invoice_id,
         null as invoice_status,
         b.ns_journal_entry_id,
+        to_array(b.reconciliation_id) as reconciliation_id_array,
         b.reconciliation_id,
         b.ns_account_number,
         b.account_name,
@@ -328,9 +405,11 @@ ns_not_in_payin as ( /* list all je that are ns only*/
         p.provider_variable_revenue_usd,
         p.payment_fees_revenue_usd,
         p.service_fees_revenue_usd,
+        p.has_multiple_invoice_type,
         p.paid_at as invoice_paid_at,
-        b.ns_transaction_date
-    from base_ns as b
+        b.ns_transaction_date,
+        b.ns_posting_date
+    from base_ns_per_reconciliation as b
         left join payin_union as p
             on b.reconciliation_id = p.reconciliation_id
     where p.reconciliation_id is null
@@ -351,6 +430,7 @@ union_all_invoices_transactions_ns_joined as (
         -- IDs
         coalesce(b.reconciliation_id, r.reconciliation_id) as reconciliation_id,
         b.ns_journal_entry_id,
+        b.invoice_id,
         b.ns_account_number,
         -- Strings
         b.source,
@@ -376,8 +456,8 @@ union_all_invoices_transactions_ns_joined as (
             when b.ns_account_number = 400017 then coalesce(b.payin_provider_fixed_revenue, 0)
             else b.fintech_revenue
         end as payin_rev_amount_lc,
-        abs(b.ns_lc_amount) as ns_lc_amount,
-        round(abs(coalesce(payin_rev_amount_lc, 0)) - abs(coalesce(b.ns_lc_amount, 0)), 1) as diff_lc,
+        b.ns_lc_amount as ns_lc_amount,
+        round(coalesce(payin_rev_amount_lc, 0) - coalesce(b.ns_lc_amount, 0), 1) as diff_lc,
         round(case
             when b.ns_account_number = 400015 then coalesce(b.fx_payin_spread_usd, 0)
             when b.ns_account_number = 400013 then coalesce(b.payin_provider_fixed_revenue_usd, 0)
@@ -387,8 +467,8 @@ union_all_invoices_transactions_ns_joined as (
             when b.ns_account_number = 400017 then coalesce(b.payin_provider_fixed_revenue_usd, 0)
             else b.fintech_revenue_usd
         end, 2) as payin_rev_amount_usd,
-        abs(b.ns_usd_amount) as ns_usd_amount,
-        round(abs(coalesce(payin_rev_amount_usd, 0)) - abs(coalesce(b.ns_usd_amount, 0)), 1) as diff_usd,
+        b.ns_usd_amount as ns_usd_amount,
+        round(coalesce(payin_rev_amount_usd, 0) - coalesce(b.ns_usd_amount, 0), 1) as diff_usd,
         round(b.fintech_revenue_usd, 2) as fintech_revenue_usd,
         -- Booleans
         ftr.reconciliation_id is not null as reconciliation_exists_in_tms,
@@ -396,15 +476,18 @@ union_all_invoices_transactions_ns_joined as (
         coalesce(abs(diff_usd) < 5, false) as is_amount_close_match_usd,
         coalesce(abs(diff_lc) < 1, false) as is_amount_consistent_lc,
         coalesce(abs(diff_lc) < 5, false) as is_amount_close_match_lc,
+        b.has_multiple_invoice_type,
         -- Dates
         -- Timestamps
         b.invoice_paid_at,
         b.ns_transaction_date,
+        b.ns_posting_date,
         r.tms_transaction_created_at,
-        -- Semi-structured data
-        coalesce(b.invoice_id, to_array(r.invoice_id)) as invoice_id,
-        coalesce(b.invoice_status, to_array(r.invoice_status)) as invoice_status
 
+        -- Semi-structured data
+        coalesce(b.invoice_id_array, to_array(r.invoice_id)) as invoice_id_array,
+        coalesce(b.invoice_status, to_array(r.invoice_status)) as invoice_status,
+        b.reconciliation_id_array
     from union_all_invoices_transactions_ns as b
         left join base_rec_invoice as r
             on b.reconciliation_id = r.reconciliation_id
@@ -425,6 +508,7 @@ final as (
         reconciliation_id,
         ns_journal_entry_id,
         ns_account_number,
+        invoice_id,
         -- Strings
         source,
         case
@@ -456,14 +540,17 @@ final as (
         is_amount_close_match_usd,
         is_amount_consistent_lc,
         is_amount_close_match_lc,
+        has_multiple_invoice_type,
         -- Dates
         -- Timestamps
         invoice_paid_at,
         ns_transaction_date,
         tms_transaction_created_at,
+        ns_posting_date,
         -- Semi-structured data
-        invoice_id,
-        invoice_status
+        invoice_id_array,
+        invoice_status,
+        reconciliation_id_array
     from union_all_invoices_transactions_ns_joined
 )
 
