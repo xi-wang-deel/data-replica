@@ -54,12 +54,45 @@ view: +balance_sheet_transactions {
     description: "Use this field to select the balance sheet as of date"
   }
 
+  parameter: pnl_from_date {
+    type: date
+    label: "PnL From date (>=)"
+    group_label: "Date Filter Parameters"
+    description: "Use this field to select the balance sheet as of date"
+  }
+
+  parameter: pnl_to_date {
+    type: date
+    label: "PnL to date (<)"
+    group_label: "Date Filter Parameters"
+    description: "Use this field to select the balance sheet as of date"
+  }
 
   dimension: is_balance_as_of {
     type: yesno
+    group_label: " Boolean - Financial Report"
     sql:
       ${posting_raw} <= {% parameter balance_as_of %}
       and (${reversal_raw} > {% parameter balance_as_of %} or ${reversal_raw} is null) ;;
+    description: "Use this field to select the balance sheet as of date"
+  }
+
+  dimension: is_pnl_valid_reversal { # for some reason, adding the reversal makes the result wrong for the PnL
+    type: yesno
+    sql:
+      ${reversal_raw} > {% parameter pnl_to_date %}
+      or ${reversal_raw} is null
+      ;;
+    description: "First number of the financial account"
+  }
+
+  dimension: is_pnl {
+    type: yesno
+    group_label: " Boolean - Financial Report"
+    sql:
+      ${posting_raw} >= {% parameter pnl_from_date %}
+      and ${posting_raw} < {% parameter pnl_to_date %}
+    ;;
     description: "Use this field to select the balance sheet as of date"
   }
 
@@ -137,11 +170,17 @@ view: +balance_sheet_transactions {
     ${sum_deel_inc_accounts_receivable_intercompany_usd}
     + ${sum_deel_inc_accounts_payable_intercompany_usd}
     + ${sum_deel_inc_vendor_receivable_client_usd}
+    + ${sum_deel_inc_related_parties_payable_usd}
+    + ${sum_deel_inc_related_parties_receivable_usd}
     ;;
-    description: ""
+    description: "
+      sum_deel_inc_accounts_receivable_intercompany_usd
+    + sum_deel_inc_accounts_payable_intercompany_usd
+    + sum_deel_inc_vendor_receivable_client_usd
+    + sum_deel_inc_related_parties_payable_usd
+    + sum_deel_inc_related_parties_receivable_usd"
     drill_fields: [detail*]
   }
-
 
   measure: sum_account_receivable_130360 {
     type: sum
@@ -161,6 +200,24 @@ view: +balance_sheet_transactions {
     drill_fields: [detail*]
   }
 
+  measure: sum_related_parties_receivable_135003 {
+    type: sum
+    group_label: " Intercompany Elimitation Report"
+    value_format_name: decimal_0
+    sql: iff(${account_number} = '135003',${usd_amount}, 0) ;;
+    description: "Related Parties Receivable : Deel Inc"
+    drill_fields: [detail*]
+  }
+
+  measure: sum_related_parties_payable_200503 {
+    type: sum
+    group_label: " Intercompany Elimitation Report"
+    value_format_name: decimal_0
+    sql: iff(${account_number} = '200503',${usd_amount}, 0) ;;
+    description: "Related Parties Payables : Deel Inc"
+    drill_fields: [detail*]
+  }
+
   measure:  net_ap_ac {
     type: number
     group_label: " Intercompany Elimitation Report"
@@ -168,7 +225,64 @@ view: +balance_sheet_transactions {
     sql:
     ${sum_account_receivable_130360}
     + ${sum_account_payable_200260}
+    + ${sum_related_parties_receivable_135003}
+    + ${sum_related_parties_payable_200503}
     ;;
+    description: "sum_account_receivable_130360
+    + sum_account_payable_200260
+    + sum_related_parties_receivable_135003
+    + sum_related_parties_payable_200503"
+    drill_fields: [detail*]
+  }
+
+  measure: pnl_standard_balance_usd {
+    type: sum
+    group_label: " PnL"
+    value_format_name: decimal_0
+    sql: iff(${transaction_type} = 'je_standard',${usd_amount}, 0) ;;
+    description: ""
+    drill_fields: [detail*]
+  }
+
+  measure: pnl_standard_balance_usd {
+    type: sum
+    group_label: " PnL"
+    value_format_name: decimal_0
+    sql:
+    iff(
+      ${transaction_type} = 'je_standard',
+      ${usd_amount},
+      0
+    )
+    ;;
+    description: ""
+    drill_fields: [detail*]
+  }
+
+  measure: pnl_reversal_balance_usd {
+    type: sum
+    group_label: " PnL"
+    value_format_name: decimal_0
+    sql:
+      iff(
+        ${transaction_type} = 'je_reversal',
+        ${usd_amount},
+        0
+        ) ;;
+    description: ""
+    drill_fields: [detail*]
+  }
+
+  measure: pnl_fx_reevaluation_balance_usd {
+    type: sum
+    group_label: " PnL"
+    value_format_name: decimal_0
+    sql:
+    iff(
+      ${transaction_type} in
+        ('fx_reevaluation_standard', 'fx_reevaluation_reversal') ,
+      ${usd_amount},
+      0) ;;
     description: ""
     drill_fields: [detail*]
   }
