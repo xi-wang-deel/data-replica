@@ -40,6 +40,10 @@ MODELS_CONFIG = {
             "deel_adjusted_crediting_window_end_date": "adjusted_crediting_window_end_date__c",
             "TOTAL_OVERDUE_EOR_WORK_INVOICES_USD": "total_overdue_eor_work_invoices_usd__c",
             "OVERDUE_EOR_INVOICE_EXPECTED_PAYMENT_DATE": "overdue_eor_invoice_expected_payment__c",
+            "hq_country_name_enriched": "country_data_vendor__c",
+            "sub_region_enriched": "sub_region_data_vendor__c",
+            "segment_enriched": "segment_data_vendor__c",
+            "num_employees_enriched": "employee_count_data_vendor__c",
         },
     },
     "cross_sell_eligibility": {
