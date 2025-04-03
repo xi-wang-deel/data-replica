@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_deel_public__task_assignees
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_public.task_assignees source for downstream data modeling.
+    columns:
+      - name: task_id
+        description: |
+          {{ doc("stg_deel_public__task_assignees__task_id") }}
+      
+      - name: task_assignee_id
+        description: |
+          {{ doc("stg_deel_public__task_assignees__task_assignee_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: assignee_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_public__task_assignees__assignee") }}
+      
+      - name: dismissed_at
+        description: |
+          {{ doc("stg_deel_public__task_assignees__dismissed_at") }}

@@ -396,3 +396,8 @@ sources:
       - name: verification_letter_organization_settings
       - name: contract_copies
       - name: paymentadjustment
+      - name: tasks
+      - name: task_assignees
+      - name: task_call_to_actions
+      - name: task_resources
+      - name: task_types

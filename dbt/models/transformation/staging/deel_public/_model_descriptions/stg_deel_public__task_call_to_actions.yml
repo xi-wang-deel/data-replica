@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_deel_public__task_call_to_actions
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_public.task_call_to_actions source for downstream data modeling.
+    columns:
+      - name: task_id
+        description: |
+          {{ doc("stg_deel_public__task_call_to_actions__task_id") }}
+      
+      - name: task_call_to_action_id
+        description: |
+          {{ doc("stg_deel_public__task_call_to_actions__task_call_to_action_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: custom_internal_route
+        description: |
+          {{ doc("stg_deel_public__task_call_to_actions__custom_internal_route") }}
+      
+      - name: label
+        description: |
+          {{ doc("stg_deel_public__task_call_to_actions__label") }}
+      
+      - name: route
+        description: |
+          {{ doc("stg_deel_public__task_call_to_actions__route") }}
+      
+      - name: custom_route
+        description: |
+          {{ doc("stg_deel_public__task_call_to_actions__custom_route") }}
