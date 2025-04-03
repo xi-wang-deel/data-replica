@@ -101,8 +101,9 @@ view: +reconciliation_revenue_parent_invoices {
         invoice_paid_date,
         ns_transaction_date,
         tms_transaction_created_date,
-        invoice_id,
-        invoice_status
+        invoice_status,
+        reconciliation_id_array,
+        invoice_id_array,
     ]
   }
 

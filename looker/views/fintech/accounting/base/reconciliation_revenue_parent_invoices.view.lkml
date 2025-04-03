@@ -208,6 +208,21 @@ view: reconciliation_revenue_parent_invoices {
     description: "Transaction date recorded in Netsuite"
   }
 
+  dimension_group: ns_posting {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.ns_posting_date ;;
+    description: "Posting period recorded in Netsuite"
+  }
+
   dimension_group: tms_transaction_created {
     type: time
     timeframes: [
@@ -227,7 +242,21 @@ view: reconciliation_revenue_parent_invoices {
     type: string
     group_label: " IDs"
     sql: ${TABLE}.invoice_id ;;
+    description: "invoice_id"
+  }
+
+  dimension: invoice_id_array {
+    type: string
+    group_label: " IDs"
+    sql: ${TABLE}.invoice_id_array ;;
     description: "Array of invoices"
+  }
+
+  dimension: reconciliation_id_array {
+    type: string
+    group_label: " IDs"
+    sql: ${TABLE}.reconciliation_id_array ;;
+    description: "Array of reconciliation_id"
   }
 
   dimension: invoice_status {
