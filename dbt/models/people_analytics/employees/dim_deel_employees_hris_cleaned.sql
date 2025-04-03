@@ -338,6 +338,8 @@ countries as ( -- Get informations about country codes and their region and tier
             else webflow_name
         end
             as country_name,
+        deel_region,
+        sub_region,
         region_tier
     from {{ ref('dim_country') }}
 ),
@@ -493,7 +495,11 @@ final as (
             when year(wi.date_of_birth) between 1928 and 1945 then 'Silent'
         end as generation_bucket,
         co.country_name as residence_country,
+        co.deel_region as residence_deel_region,
+        co.sub_region as residence_deel_sub_region,
         coc.country_name as contract_country,
+        coc.deel_region as contract_deel_region,
+        coc.sub_region as contract_deel_sub_region,
         ct.tier::int as country_tier,
         coc.region_tier as region_tier,
         ci.contract_type_main,
