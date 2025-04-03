@@ -816,6 +816,13 @@ explore: eor_contracts {
     relationship: many_to_one
     sql_on: ${organization.csm_id} = ${customer_success_manager.user_id} ;;
   }
+  join: fact_eor_offboarding_cost_calculations {
+    from: fact_eor_offboarding_cost_calculations
+    view_label: "EOR Offboarding Cost Calculations"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${eor_contracts_base.eor_contract_id} = ${fact_eor_offboarding_cost_calculations.eor_contract_id} ;;
+  }
 }
 
 explore: eor_payslip_approvals {
