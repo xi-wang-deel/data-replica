@@ -84,6 +84,21 @@ view: fact_cdd_core {
     description: "timestamp for record creation"
   }
 
+  dimension_group: legal_entity_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.legal_entity_created_at ;;
+    description: "timestamp for record legal entity creation"
+  }
+
   dimension: cdd_supplementals_status {
     type: string
     sql: ${TABLE}.cdd_supplementals_status ;;

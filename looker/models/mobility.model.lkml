@@ -277,6 +277,14 @@ explore:  deel_mobility_visa_applicants {
     sql_on: ${cases.case_id} = ${processes.case_id};;
   }
 
+  join: shipped_cases {
+    from: fact_mobility_shipped_cases
+    view_label: "MBP Shipped Cases"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${cases.case_id} = ${shipped_cases.case_id} and ${processes.process_id} = ${shipped_cases.process_id} ;;
+  }
+
   join: process_petitions {
     from: fact_mobility_process_petitions
     view_label: "MBP Process Petitions"

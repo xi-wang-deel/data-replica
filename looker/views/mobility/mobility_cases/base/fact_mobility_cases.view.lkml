@@ -620,6 +620,24 @@ view: fact_mobility_cases {
     description: "The name of the Print and Ship agent that was assigned to the case"
   }
 
+  dimension: current_process_status {
+    type: string
+    sql: ${TABLE}.current_process_status ;;
+    description: "Status of the current case process"
+  }
+
+  dimension: shipping_agent_name {
+    type: string
+    sql: ${TABLE}.shipping_agent_name ;;
+    description: "The name of the agent that shipped the case in last place"
+  }
+
+  dimension: case_purposes {
+    type: string
+    sql: ${TABLE}.case_purposes ;;
+    description: "The different purposes of the case processes"
+  }
+
   dimension_group: shipped_at {
     type: time
     timeframes: [

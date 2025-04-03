@@ -1739,6 +1739,12 @@ view: dim_organization {
     sql: ${TABLE}.is_auto_billing_enabled ;;
   }
 
+  dimension: is_verification_letter_settings_enabled {
+    group_label: "2) Organization Booleans"
+    description: "Returns True if the client has enabled the creation of verification letters for its employees"
+    type: yesno
+    sql: ${TABLE}.is_verification_letter_settings_enabled ;;
+  }
 
   dimension: is_autopay_enabled {
     group_label: "2) Organization Booleans"
