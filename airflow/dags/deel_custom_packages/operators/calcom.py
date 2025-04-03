@@ -1,7 +1,9 @@
 import os
 import logging
+import time
 from airflow.exceptions import AirflowException, AirflowSkipException
 from airflow.models.baseoperator import BaseOperator
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta
 from deel_custom_packages.hooks.calcom import CalcomHook
 from deel_custom_packages.utils.airflow_utils import write_dict_csv, is_prod
@@ -13,6 +15,7 @@ log = logging.getLogger("airflow.task")
 raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
 role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
 warehouse = os.getenv("SNOWFLAKE_LOADING_WAREHOUSE", "DEV")
+max_workers = 10
 
 
 class CalComV2(BaseOperator):
@@ -118,9 +121,32 @@ class CalComV2(BaseOperator):
 
         return data
 
-    def _get_slots(self, context: dict):
+    def _get_single_event_slots(self, event, context: dict):
         start_date = context["logical_date"].strftime("%Y-%m-%d")
         end_date = (context["logical_date"] + timedelta(days=30)).strftime("%Y-%m-%d")
+        params = {"startTime": start_date, "endTime": end_date, "eventTypeId": event}
+        slots = self._get_endpoint_data(
+            endpoint="v2/slots/available",
+            params=params,
+            data_keypath="data.slots",
+            skip_if_error=True,
+        )
+        execution_ts = context["ts_nodash_with_tz"]
+        if slots:
+            slots_data = []
+            for date_, times_ in slots.items():
+                for time_entry in times_:
+                    data = {
+                        "date": date_,
+                        "time": time_entry["time"],
+                        "event_id": event,
+                        "extracted_date": self._str_to_sf_timestamp_tz(execution_ts),
+                    }
+                    slots_data.append(data)
+
+            return slots_data
+
+    def _get_slots(self, context: dict):
         events_query = f"""
             -- get only current events. if an event is deleted, we get a 404 if we try to get it's slots
             select
@@ -129,7 +155,7 @@ class CalComV2(BaseOperator):
             where true
                 and event_id is not null
                 and extracted_date = (select max(extracted_date) from {raw_db}.api.cal_group_event_types)
-            union
+            union all
             select
                 distinct event_id
             from {raw_db}.api.cal_user_event_types
@@ -142,28 +168,29 @@ class CalComV2(BaseOperator):
             event["EVENT_ID"] for event in
             execute_query(query=events_query, role=role, warehouse=warehouse, returns_results=True)
         ]
+        slots = []
+        total_batches = (len(events) + max_workers - 1) // max_workers
+        with ThreadPoolExecutor(max_workers=max_workers) as executor:
+            futures = []
 
-        data = []
-        for event in events:
-            params = {"startTime": start_date, "endTime": end_date, "eventTypeId": event}
-            slots = self._get_endpoint_data(
-                endpoint="v2/slots/available",
-                params=params,
-                data_keypath="data.slots",
-                skip_if_error=True,
-            )
-            execution_ts = context["ts_nodash_with_tz"]
-            if slots:
-                for date_, times_ in slots.items():
-                    for time_entry in times_:
-                        data.append({
-                            "date": date_,
-                            "time": time_entry["time"],
-                            "event_id": event,
-                            "extracted_date": self._str_to_sf_timestamp_tz(execution_ts),
-                        })
+            for idx, event in enumerate(events):
+                futures.append(executor.submit(self._get_single_event_slots, event, context))
 
-        return data
+                if (idx + 1) % max_workers == 0 or idx == len(events) - 1:
+                    batch_number = (idx // max_workers) + 1
+                    batch_results = []
+
+                    for future in as_completed(futures[-max_workers:]):
+                        if future.result():
+                            batch_results.extend(future.result())
+                        else:
+                            log.warning("No data found for event")
+
+                    slots.extend(batch_results)
+                    log.info(f"Processed batch {batch_number} of {total_batches}.Pausing for 60 seconds")
+                    time.sleep(60)
+
+        return slots
 
     def _get_users(self):
         params = {
@@ -184,40 +211,63 @@ class CalComV2(BaseOperator):
 
         return data
 
+    def _get_single_user_event_types(self, user, context: dict):
+        params = {"username": user}
+        headers = {"cal-api-version": "2024-06-14"}
+        response_data = self._get_endpoint_data(
+            endpoint="v2/event-types",
+            params=params,
+            headers=headers,
+            data_keypath="data",
+            skip_if_error=True,
+        )
+        if response_data:
+            for result in response_data:
+                execution_ts = context["ts_nodash_with_tz"]
+                required_data = {
+                    "event_id": result["id"],
+                    "event_title": result["title"],
+                    "event_owner_id": result["ownerId"],
+                    "event_description": result["description"],
+                    "event_slug": result["slug"],
+                    "event_length": result["lengthInMinutes"],
+                    "minimum_booking_notice": result["minimumBookingNotice"],
+                    "is_instant_event": result["isInstantEvent"],
+                    "extracted_date": self._str_to_sf_timestamp_tz(execution_ts)
+                }
+
+                return required_data
+
     def _get_user_event_types(self, context: dict):
         users_query = f"select distinct username from {raw_db}.api.cal_users where username is not null"
         users = [
             user["USERNAME"] for user in
             execute_query(query=users_query, role=role, warehouse=warehouse, returns_results=True)
         ]
-        data = []
-        for user in users:
-            params = {"username": user}
-            headers = {"cal-api-version": "2024-06-14"}
-            response_data = self._get_endpoint_data(
-                endpoint="v2/event-types",
-                params=params,
-                headers=headers,
-                data_keypath="data",
-                skip_if_error=True,
-            )
-            if response_data:
-                for result in response_data:
-                    execution_ts = context["ts_nodash_with_tz"]
-                    required_data = {
-                        "event_id": result["id"],
-                        "event_title": result["title"],
-                        "event_owner_id": result["ownerId"],
-                        "event_description": result["description"],
-                        "event_slug": result["slug"],
-                        "event_length": result["lengthInMinutes"],
-                        "minimum_booking_notice": result["minimumBookingNotice"],
-                        "is_instant_event": result["isInstantEvent"],
-                        "extracted_date": self._str_to_sf_timestamp_tz(execution_ts)
-                    }
-                    data.append(required_data)
+        events = []
+        total_batches = (len(users) + max_workers - 1) // max_workers
 
-        return data
+        with ThreadPoolExecutor(max_workers=max_workers) as executor:
+            futures = []
+
+            for idx, user in enumerate(users):
+                futures.append(executor.submit(self._get_single_user_event_types, user, context))
+
+                if (idx + 1) % max_workers == 0 or idx == len(users) - 1:
+                    batch_number = (idx // max_workers) + 1
+                    batch_results = []
+
+                    for future in as_completed(futures[-max_workers:]):
+                        if future.result():
+                            batch_results.append(future.result())
+                        else:
+                            log.warning("No data found for event")
+
+                    events.extend(batch_results)
+                    log.info(f"Processed batch {batch_number} of {total_batches}.Pausing for 60 seconds")
+                    time.sleep(60)
+
+        return events
 
     def _get_bookings(self):
         params = {
