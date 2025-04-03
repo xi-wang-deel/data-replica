@@ -342,6 +342,7 @@ final as (
         base_organization.credit_control_email,
         base_organization.cs_customer_tier,
         base_organization.main_poc_territory,
+        base_organization.ae_territory_designation,
         base_organization.sf_onboarding_status,
         base_organization.sf_stage,
         base_organization.csm_journey,

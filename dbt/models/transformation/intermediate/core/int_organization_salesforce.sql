@@ -1,7 +1,7 @@
 -- int_organization_salesforce.sql
 
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'core',
     tags = ['salesforce', 'core']
 ) }}
@@ -83,6 +83,7 @@ denormalized_accounts as (
         sa_platform.credit_control_email,
         salesforce_accounts.cs_customer_tier,
         salesforce_accounts.main_poc_territory,
+        salesforce_accounts.ae_territory_designation,
         salesforce_accounts.vitally_onboarding_status as sf_onboarding_status,
         salesforce_accounts.vitally_target_first_payment_date as target_first_payment_date,
         salesforce_accounts.account_stage as sf_stage,
@@ -196,6 +197,7 @@ final as (
         credit_control_email,
         cs_customer_tier,
         main_poc_territory,
+        ae_territory_designation,
         sf_onboarding_status,
         target_first_payment_date,
         sf_stage,
@@ -254,6 +256,7 @@ final as (
         null as credit_control_email,
         null as cs_customer_tier,
         null as main_poc_territory,
+        null as ae_territory_designation,
         null as sf_onboarding_status,
         null as target_first_payment_date,
         null as sf_stage,

@@ -395,3 +395,12 @@ URL of the account's LinkedIn page
 {% docs stg_salesforce_deel_accounts__partner_tier %}
 Tier of the Partner Account. Can be Platinum, Gold, Silver or Bronze
 {% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__main_poc_territory %}
+Territory of the account’s main point of contact.
+Useful for slicing accounts by who is responsible for them at the regional or territory level.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__ae_territory_designation %}
+Territory assigned to the account’s Account Executive.
+{% enddocs %}

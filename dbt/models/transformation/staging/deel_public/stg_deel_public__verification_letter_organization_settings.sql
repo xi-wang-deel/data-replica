@@ -43,5 +43,4 @@ with final as (
     where _fivetran_deleted = false
 )
 
-select *
-from final
+select * from final

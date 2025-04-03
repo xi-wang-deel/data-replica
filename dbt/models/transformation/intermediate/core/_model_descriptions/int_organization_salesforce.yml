@@ -78,3 +78,11 @@ models:
       - name: mobility_sdr_account_owner_id
         description: |
           {{ doc("stg_salesforce_deel_accounts__mobility_sdr_account_owner_id") }}
+
+      - name: main_poc_territory
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__main_poc_territory") }}
+
+      - name: ae_territory_designation
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__ae_territory_designation") }}

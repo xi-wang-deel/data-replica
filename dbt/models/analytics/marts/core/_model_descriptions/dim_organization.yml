@@ -224,7 +224,8 @@ models:
         description: "Current tier value entered on salesforce"
 
       - name: main_poc_territory
-        description: "Territory for main point of contact at organization"
+        description: |
+          {{ doc("base_organization__main_poc_territory") }}
 
       - name: sf_onboarding_status
         description: ""
@@ -1153,3 +1154,7 @@ models:
       - name: is_verification_letter_settings_enabled
         description: |
           {{ doc("stg_deel_public__verification_letter_organization_settings__enabled") }}
+
+      - name: is_verification_letter_settings_enabled
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__ae_territory_designation") }}

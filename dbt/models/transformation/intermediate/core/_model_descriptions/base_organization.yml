@@ -854,3 +854,7 @@ models:
       - name: is_verification_letter_settings_enabled
         description: |
           {{ doc("stg_deel_public__verification_letter_organization_settings__enabled") }}
+
+      - name: ae_territory_designation
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__ae_territory_designation") }}

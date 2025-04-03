@@ -723,6 +723,7 @@ final as (
         salesforce_accounts.credit_control_email,
         salesforce_accounts.cs_customer_tier,
         salesforce_accounts.main_poc_territory,
+        salesforce_accounts.ae_territory_designation,
         salesforce_accounts.sf_onboarding_status,
         salesforce_accounts.sf_stage,
         gs.csm_journey,
