@@ -277,4 +277,24 @@ view: lifecycle_marketing_performance_product_daily {
     value_format_name: usd_0
   }
 
+  measure: prospects_sales_ready_non_additive {
+    hidden: yes
+    type: sum
+    group_label: "Conversions"
+    label: "# SRL"
+    sql: ${TABLE}.prospects_sales_ready ;;
+    description: "The number of existing business contacts that have been stamped as sales ready leads"
+    value_format_name: decimal_1
+  }
+
+  measure: prospects_demo_occured_non_additive {
+    hidden: yes
+    type: sum
+    group_label: "Conversions"
+    label: "# Demos"
+    sql: ${TABLE}.prospects_demo_occurred ;;
+    description: "The number of existing business contacts for which a demo has occured."
+    value_format_name: decimal_1
+  }
+
 }

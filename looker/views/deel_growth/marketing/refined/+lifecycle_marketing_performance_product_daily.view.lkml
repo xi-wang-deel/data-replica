@@ -94,6 +94,26 @@ view: +lifecycle_marketing_performance_product_daily {
     value_format_name: decimal_1
   }
 
+  measure: prospects_sales_ready_ {
+    type: number
+    group_label: "Conversions"
+    label: "# SRL"
+    sql: case when ${has_product} then ${lifecycle_marketing_performance_product_daily.prospects_sales_ready_non_additive}
+      else ${lifecycle_marketing_performance_daily.prospects_sales_ready} end ;;
+    description: "The number of existing business contacts that have been stamped as sales ready leads"
+    value_format_name: decimal_1
+  }
+
+  measure: prospects_demo_occured {
+    type: number
+    group_label: "Conversions"
+    label: "# Demos"
+    sql: case when ${has_product} then ${lifecycle_marketing_performance_product_daily.prospects_demo_occured_non_additive}
+      else ${lifecycle_marketing_performance_daily.prospects_demo_occured} end ;;
+    description: "The number of existing business contacts for which a demo has occured."
+    value_format_name: decimal_1
+  }
+
 
   #--- Ratios ---#
 
