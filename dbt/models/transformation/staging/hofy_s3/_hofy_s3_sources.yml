@@ -41,6 +41,7 @@ sources:
       - name: fct_saas_subscriptions
       - name: fct_shipments
       - name: fct_storage_assignments
+      - name: fct_byod_order_items
       - name: mtr_organization_new_user_equip_rate_per_month
       - name: mtr_organization_service_uptake_by_month
       - name: mtr_organization_new_users_equipped_per_day

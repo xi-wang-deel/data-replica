@@ -1,0 +1,178 @@
+version: 2
+
+models:
+
+  - name: stg_hofy_s3__byod_order_items
+    config:
+      group: deel_it
+    description: |
+      Bring-your-own-device (BYOD) order items are orders of items that are organization-owned from the start. The customer uploads the asset for tracking with us, and we track their variants, shipping etc. 
+      We charge them a fee for doing this, and for also managing storing, moving the devices. Essentially, what this means is that byod order items is an aggregated field of items (plural) that are attached to each byod order, 
+      but we can't track each item's status on an item-level yet. 
+    columns:
+      - name: byod_order_item_id
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_byod_order_item_id') }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: byod_order_id
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_byod_order_id') }}
+
+      - name: storage_fee_amount
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_storage_fee_amount') }}
+
+      - name: storage_fee_currency
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_storage_fee_currency') }}
+
+      - name: unit_purchase_price_amount
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_unit_purchase_price_amount') }}
+
+      - name: unit_purchase_price_currency
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_unit_purchase_price_currency') }}
+
+      - name: grace_period_in_months
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_grace_period_in_months') }}
+
+      - name: expected_quantity
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_expected_quantity') }}
+
+      - name: received_quantity
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_received_quantity') }}
+
+      - name: outstanding_quantity
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_outstanding_quantity') }}
+
+      - name: order_reference
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_order_reference') }}
+
+      - name: status
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_status') }}
+
+      - name: created_at
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_created_at') }}
+
+      - name: completed_at
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_completed_at') }}
+
+      - name: cancelled_at
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_cancelled_at') }}
+
+      - name: updated_at
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_updated_at') }}
+
+      - name: estimated_receive_on
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_estimated_receive_on') }}
+
+      - name: partially_received_at
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_partially_received_at') }}
+
+      - name: with_courier_at
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_with_courier_at') }}
+
+      - name: courier_reference
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_courier_reference') }}
+
+      - name: tracking_link
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_tracking_link') }}
+
+      - name: variant_id
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_variant_id') }}
+
+      - name: sku
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_sku') }}
+
+      - name: variant_style
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_variant_style') }}
+
+      - name: product_name
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_product_name') }}
+
+      - name: product_brand
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_product_brand') }}
+
+      - name: product_category
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_product_category') }}
+
+      - name: warehouse_id
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_warehouse_id') }}
+
+      - name: warehouse_name
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_warehouse_name') }}
+
+      - name: warehouse_country_code
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_warehouse_country_code') }}
+
+      - name: warehouse_country_name
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_warehouse_country_name') }}
+
+      - name: warehouse_country_region
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_warehouse_country_region') }}
+
+      - name: is_warehouse_in_core_country
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_is_warehouse_in_core_country') }}
+
+      - name: is_main_hofy_warehouse
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_is_main_hofy_warehouse') }}
+
+      - name: organization_id
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_organization_id') }}
+
+      - name: organization_name
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_organization_name') }}
+
+      - name: deel_uuid
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_deel_uuid') }}
+
+      - name: is_deel_it_ready
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_is_deel_it_ready') }}
+
+      - name: deel_last_updated_at
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_deel_last_updated_at') }}
+
+      - name: organization_type
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_organization_type') }}
+
+      - name: organization_status
+        description: |
+          {{ doc('stg_hofy_s3__byod_order_items_organization_status') }}
