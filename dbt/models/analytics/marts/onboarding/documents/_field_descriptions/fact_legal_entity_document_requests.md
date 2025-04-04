@@ -59,3 +59,11 @@ Indicates if the submitted documents of requirement requires approvement
 {% docs fact_legal_entity_document_requests__is_submission_required %}
 Indicates if the submission of documents is required
 {% enddocs %}
+
+{% docs fact_legal_entity_document_requests__reviewed_by_user_email %}
+Email of the user, who reviewed the document
+{% enddocs %}
+
+{% docs fact_legal_entity_document_requests__submitted_by_profile_email %}
+Email of the profile, who submitted the document
+{% enddocs %}

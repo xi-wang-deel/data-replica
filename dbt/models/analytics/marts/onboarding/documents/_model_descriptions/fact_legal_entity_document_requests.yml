@@ -71,3 +71,31 @@ models:
       - name: is_submission_required
         description: |
           {{ doc("stg_deel_public__legal_entity_document_requirements__is_submission_required") }}
+
+      - name: reviewed_by_user_id
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submissions__reviewed_by_user_id") }}
+
+      - name: submitted_by_profile_id
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submissions__submitted_by_profile_id") }}
+
+      - name: submission_reason
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submissions__submitted_by_profile_id") }}
+
+      - name: rejection_reason
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submissions__submitted_by_profile_id") }}
+
+      - name: reviewed_by_user_email
+        description: |
+          {{ doc("fact_legal_entity_document_requests__reviewed_by_user_email") }}
+
+      - name: submitted_by_profile_email
+        description: |
+          {{ doc("fact_legal_entity_document_requests__submitted_by_profile_email") }}
+
+      - name: legal_entity_document_requirements_product_type
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_requirements__product_type") }}

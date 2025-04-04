@@ -15,6 +15,8 @@ with final as (
         document_requests.organization_id, --noqa
         document_requests.legal_entity_document_submission_id, --noqa
         document_requests.legal_entity_id, --noqa
+        document_submissions.reviewed_by_user_id,
+        document_submissions.submitted_by_profile_id,
 
         -- Strings
         document_requests.matched_country, --noqa
@@ -22,6 +24,10 @@ with final as (
         document_requests.status, --noqa
         document_requirements.name as legal_entity_document_requirements_name, --noqa
         document_requirements.product_type as legal_entity_document_requirements_product_type,
+        document_submissions.submission_reason,
+        document_submissions.rejection_reason,
+        dim_user.email as reviewed_by_user_email,
+        dim_profile.email as submitted_by_profile_email,
 
         -- Booleans
         document_requirements.is_approval_required,
@@ -35,6 +41,13 @@ with final as (
     from {{ ref('stg_deel_external_data__legal_entity_document_requests') }} as document_requests
         left join {{ ref('stg_deel_public__legal_entity_document_requirements') }} as document_requirements --noqa
             on document_requests.legal_entity_document_requirement_id = document_requirements.legal_entity_document_requirements_id
+        left join {{ ref('stg_deel_public__legal_entity_document_submissions')}} as document_submissions
+            on  document_requests.legal_entity_document_submission_id = document_submissions.legal_entity_document_submissions_id
+        left join {{ ref('dim_user')}} as dim_user
+            on dim_user.user_id = document_submissions.reviewed_by_user_id
+        left join {{ ref('dim_profile')}} as dim_profile
+            on dim_profile.profile_id = document_submissions.submitted_by_profile_id
+
 )
 
 select * from final
