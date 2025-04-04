@@ -2663,6 +2663,17 @@ dimension_group: sla_starting_timer{
     Business Owner: nadia.alaee@deel.com "
   }
 
+  dimension: customfield_19023_gsc_rfp_escalation_team {
+    type: string
+    label: "GSC RFP Escalation Team"
+    group_label: "GSC"
+    sql: ${TABLE}.customfield_19023_gsc_rfp_escalation_team ;;
+    description: "GSC Service Desk: GSC RFP Escalation Team  -
+    label: GSC RFP Escalation Team -
+    Source: JIRA  - customfield_19023 -
+    Business Owner: susan.mbogo@deel.com"
+  }
+
   dimension: customfield_15061_deal_desk_order_form_creation {
     type: string
     label: "Deal Desk Order Form Creation"
@@ -2810,6 +2821,160 @@ dimension_group: sla_starting_timer{
     label: GOISD - PTO Category -
     Source: JIRA  - customfield_14027 -
     Business Owner: marta.zyla@deel.com."
+  }
+
+   dimension: customfield_16884_start_date {
+    group_label: "GOISD"
+    label: "Start date"
+    type: date_time
+    sql: ${TABLE}.customfield_16884_start_date ;;
+    description: "GOISD Service Desk: Start date -
+    Label: GOISD - Start date -
+    Source: JIRA - customfield_16884 -
+    Business Owner: olga.pastuszak@deel.com."
+  }
+
+  dimension: customfield_16885_end_date {
+    group_label: "GOISD"
+    label: "End date"
+    type: date_time
+    sql: ${TABLE}.customfield_16885_end_date ;;
+    description: "GOISD Service Desk: End date -
+    Label: GOISD - End date -
+    Source: JIRA - customfield_16885 -
+    Business Owner: olga.pastuszak@deel.com."
+  }
+
+  dimension: customfield_19977_event_time {
+    group_label: "GOISD"
+    label: "Event time"
+    type: date_time
+    sql: ${TABLE}.customfield_19977_event_time ;;
+    description: "GOISD Service Desk: Event time -
+    Label: GOISD - Event time -
+    Source: JIRA - customfield_19977 -
+    Business Owner: olga.pastuszak@deel.com."
+  }
+
+  dimension: customfield_19954_manager {
+    group_label: "GOISD"
+    label: "Manager"
+    type: string
+    sql: ${TABLE}.customfield_19954_manager ;;
+    description: "GOISD Service Desk: Manager -
+    Label: GOISD - Manager -
+    Source: JIRA - customfield_19954 -
+    Business Owner: olga.pastuszak@deel.com."
+  }
+
+  dimension: customfield_19955_deduction_type {
+    group_label: "GOISD"
+    label: "Deduction type"
+    type: string
+    sql: ${TABLE}.customfield_19955_deduction_type ;;
+    description: "GOISD Service Desk: Deduction type -
+    Label: GOISD - Deduction type -
+    Source: JIRA - customfield_19955 -
+    Business Owner: olga.pastuszak@deel.com."
+  }
+
+  dimension: customfield_19956_link_to_bug_outage {
+    group_label: "GOISD"
+    label: "Link to Bug / Outage"
+    type: string
+    sql: ${TABLE}.customfield_19956_link_to_bug_outage ;;
+    description: "GOISD Service Desk: Link to Bug / Outage -
+    Label: GOISD - Link to Bug / Outage -
+    Source: JIRA - customfield_19956 -
+    Business Owner: olga.pastuszak@deel.com."
+  }
+
+  dimension: customfield_19957_link_to_hofy_support_ticket {
+    group_label: "GOISD"
+    label: "Link to Hofy Support Ticket"
+    type: string
+    sql: ${TABLE}.customfield_19957_link_to_hofy_support_ticket ;;
+    description: "GOISD Service Desk: Link to Hofy Support Ticket -
+    Label: GOISD - Link to Hofy Support Ticket -
+    Source: JIRA - customfield_19957 -
+    Business Owner: olga.pastuszak@deel.com."
+  }
+
+  dimension: customfield_19958_link_to_project_output {
+    group_label: "GOISD"
+    label: "Link to Project Output"
+    type: string
+    sql: ${TABLE}.customfield_19958_link_to_project_output ;;
+    description: "GOISD Service Desk: Link to Project Output -
+    Label: GOISD - Link to Project Output -
+    Source: JIRA - customfield_19958 -
+    Business Owner: olga.pastuszak@deel.com."
+  }
+
+  dimension: customfield_19959_other_link {
+    group_label: "GOISD"
+    label: "Other Link"
+    type: string
+    sql: ${TABLE}.customfield_19959_other_link ;;
+    description: "GOISD Service Desk: Other Link -
+    Label: GOISD - Other Link -
+    Source: JIRA - customfield_19959 -
+    Business Owner: olga.pastuszak@deel.com."
+  }
+
+  dimension: customfield_19979_event_time_confirmation {
+    group_label: "GOISD"
+    label: "Event time confirmation"
+    type: string
+    sql: ${TABLE}.customfield_19979_event_time_confirmation ;;
+    description: "GOISD Service Desk: Event time confirmation -
+    Label: GOISD - Event time confirmation -
+    Source: JIRA - customfield_19979 -
+    Business Owner: olga.pastuszak@deel.com."
+  }
+
+  dimension: customfield_19978_deduction_claim_in_mins {
+    group_label: "GOISD"
+    label: "Deduction claim (in mins)"
+    type: number
+    sql: ${TABLE}.customfield_19978_deduction_claim_in_mins ;;
+    description: "GOISD Service Desk: Deduction claim (in mins) -
+    Label: GOISD - Deduction claim (in mins) -
+    Source: JIRA - customfield_19978 -
+    Business Owner: olga.pastuszak@deel.com."
+  }
+
+  dimension: customfield_19960_onb_support_process_affected {
+    group_label: "GOISD"
+    label: "ONB / ONB Support Process affected"
+    type: string
+    sql: ${TABLE}.customfield_19960_onb_support_process_affected ;;
+    description: "GOISD Service Desk: ONB / ONB Support Process affected -
+    Label: GOISD - ONB / ONB Support Process affected -
+    Source: JIRA - customfield_19960 -
+    Business Owner: olga.pastuszak@deel.com."
+  }
+
+  dimension: customfield_19971_deduction_details {
+    group_label: "GOISD"
+    label: "Deduction details"
+    type: string
+    sql: ${TABLE}.customfield_19971_deduction_details ;;
+    description: "GOISD Service Desk: Deduction details -
+    Label: GOISD - Deduction details -
+    Source: JIRA - customfield_19971 -
+    Business Owner: olga.pastuszak@deel.com."
+  }
+
+  dimension: customfield_19970_team_impact {
+    group_label: "GOISD"
+    label: "Team impact"
+    type: string
+    sql: ${TABLE}.customfield_19970_team_impact ;;
+    description: "GOISD Service Desk: Team impact -
+    Label: GOISD - Team impact -
+    Source: JIRA - customfield_19970 -
+    Business Owner: olga.pastuszak@deel.com."
   }
 
   ############################

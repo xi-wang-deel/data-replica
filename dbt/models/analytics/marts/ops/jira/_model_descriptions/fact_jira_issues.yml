@@ -1554,6 +1554,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__gsc_peo_prospect_confirmation_date") }}
 
+      - name: customfield_19023_gsc_rfp_escalation_team
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19023_gsc_rfp_escalation_team") }}
+
       - name: goisd_additional_score_1
         description: |
           {{ doc("int_jira_deel_issues__goisd_additional_score_1") }}
@@ -1577,6 +1581,63 @@ models:
       - name: goisd_pto_category
         description: |
           {{ doc("int_jira_deel_issues__goisd_pto_category") }}
+          
+
+      - name: customfield_16884_start_date
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_16884_start_date") }}
+
+      - name: customfield_16885_end_date
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_16885_end_date") }}
+
+      - name: customfield_19977_event_time
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19977_event_time") }}
+
+      - name: customfield_19954_manager
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19954_manager") }}
+
+      - name: customfield_19955_deduction_type
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19955_deduction_type") }}
+
+      - name: customfield_19956_link_to_bug_outage
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19956_link_to_bug_outage") }}
+
+      - name: customfield_19957_link_to_hofy_support_ticket
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19957_link_to_hofy_support_ticket") }}
+
+      - name: customfield_19958_link_to_project_output
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19958_link_to_project_output") }}
+
+      - name: customfield_19959_other_link
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19959_other_link") }}
+
+      - name: customfield_19979_event_time_confirmation
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19979_event_time_confirmation") }}
+
+      - name: customfield_19978_deduction_claim_in_mins
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19978_deduction_claim_in_mins") }}
+
+      - name: customfield_19960_onb_support_process_affected
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19960_onb_support_process_affected") }}
+
+      - name: customfield_19971_deduction_details
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19971_deduction_details") }}
+
+      - name: customfield_19970_team_impact
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19970_team_impact") }}
 
       - name: ec_legal_watch_team
         description: |

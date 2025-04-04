@@ -585,6 +585,7 @@ final as (
         issues.customfield_17709_gsc_initiated_by,
         issues.customfield_17737_gsc_team_scope,
         issues.customfield_18068_gsc_type_of_process,
+        issues.customfield_19023_gsc_rfp_escalation_team,
         issues.gsc_peo_preferred_go_live_date,
         issues.goisd_additional_score_1,
         issues.goisd_additional_score_2,
@@ -592,6 +593,17 @@ final as (
         issues.goisd_pto_end_date,
         issues.goisd_pto_days_requested,
         issues.goisd_pto_category,
+        issues.customfield_19954_manager,
+        issues.customfield_19955_deduction_type,
+        issues.customfield_19956_link_to_bug_outage,
+        issues.customfield_19957_link_to_hofy_support_ticket,
+        issues.customfield_19958_link_to_project_output,
+        issues.customfield_19959_other_link,
+        issues.customfield_19979_event_time_confirmation,
+        issues.customfield_19960_onb_support_process_affected,
+        issues.customfield_19971_deduction_details,
+        issues.customfield_19970_team_impact,
+
         issues.ec_legal_watch_team,
         issues.ec_legal_responsible,
         issues.ec_hrx_responsible,
@@ -810,6 +822,7 @@ final as (
         issues.customfield_14642_new_entity_id,
         issues.customfield_18152_time_required_before_automation,
         issues.customfield_18153_time_required_after_automation,
+        issues.customfield_19978_deduction_claim_in_mins,
 
         -- Booleans
         issues.is_assignee_account_deactivated,
@@ -886,6 +899,9 @@ final as (
         issues.customfield_16750_onboarding_new_go_live_date,
         issues.customfield_18104_expected_completion_date,
         issues.customfield_18154_sla_due_date,
+        issues.customfield_16884_start_date,
+        issues.customfield_16885_end_date,
+        issues.customfield_19977_event_time,
 
         -- Timestamps
         issues.created_at,

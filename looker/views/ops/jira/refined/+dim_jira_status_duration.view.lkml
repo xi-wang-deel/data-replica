@@ -1035,6 +1035,60 @@ view: +dim_jira_status_duration {
     drill_fields: [gsc_details*]
   }
 
+
+#############################
+#     CUSTOM GSC Dimensions #
+#############################
+
+    dimension: fcr_case_boolean_dimension {
+    group_label: "GSC"
+    label: "First Contact Resolution?"
+    type: yesno
+    sql:
+    CASE
+      WHEN ${total_hours_as_any_pending_status} > 0 THEN false
+      ELSE true
+    END ;;
+    description: "FCR Case Boolean Dimension: Indicates whether there are pending statuses (NO if there are, YES if none). Owner: marta.zyla@deel.com"
+    drill_fields: [gsc_details*]
+  }
+
+  measure: gsc_avg_hours_as_pending {
+    label: "Avg Total Hs in any Pending Statutes"
+    type: average
+    value_format: "0.00"
+    sql:(${total_hours_as_any_pending_status}) ;;
+    description: "GSC: Total hours on average the issues are in pending statuses"
+    drill_fields: [gsc_details*]
+  }
+
+  measure: gsc_fcr_count_yes {
+    group_label: "GSC"
+    label: "FCR True #"
+    type: count_distinct
+    sql:
+    CASE
+      WHEN ${fcr_case_boolean_dimension} = TRUE THEN 1
+      ELSE NULL
+    END ;;
+    description: "Count of First Contact Resolution cases where the status is 'YES' (no pending statuses). Owner: marta.zyla@deel.com"
+    drill_fields: [gsc_details*]
+  }
+
+  measure: gsc_fcr_count_no {
+    group_label: "GSC"
+    label: "FCR False #"
+    type: count_distinct
+    sql:
+    CASE
+      WHEN ${fcr_case_boolean_dimension} = false THEN 1
+      ELSE NULL
+    END ;;
+    description: "Count of First Contact Resolution cases where the status is 'No' (was in pending statuses). Owner: marta.zyla@deel.com"
+    drill_fields: [gsc_details*]
+  }
+
+
 ##########################################################
 #     DUMMY MEASURES - FOR DIFFERENT DRILL DOWN SETS     #
 ##########################################################

@@ -82,7 +82,17 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         'gtm_product_team2', 'issue_domain', 'issue_domain2', 'opsf_issue_manager', 'customfield_10355_manager', 'customfield_14965_sentry_code_owner', 'customfield_15044_sentry_code_owner',
         'pf_desired_solution', 'customfield_12775_desired_solution', 'customfield_12841_desired_solution', 'customfield_15091_oshd_subcategory_deel_engage_performance',
         'customfield_15092_oshd_subcategory_deel_engage_learning', 'customfield_15093_oshd_subcategory_deel_engage_career', 'customfield_15094_oshd_subcategory_deel_engage_surveys',
-        'customfield_15095_oshd_subcategory_deel_engage_ats', 'customfield_15090_main_category_deel_engage', 'customfield_10890_documentation_gtm', 'customfield_11177_documentation_gtm']) }},
+        'customfield_15095_oshd_subcategory_deel_engage_ats', 'customfield_15090_main_category_deel_engage', 'customfield_10890_documentation_gtm', 'customfield_11177_documentation_gtm',
+        'customfield_19954_manager', 'customfield_19961_manager',
+        'customfield_19955_deduction_type', 'customfield_19969_deduction_type',
+        'customfield_19956_link_to_bug_outage', 'customfield_19973_link_to_bug_outage',
+        'customfield_19957_link_to_hofy_support_ticket', 'customfield_19974_link_to_hofy_support_ticket',
+        'customfield_19958_link_to_project_output', 'customfield_19975_link_to_project_output',
+        'customfield_19959_other_link', 'customfield_19976_other_link',
+        'customfield_19979_event_time_confirmation', 'customfield_19981_event_time_confirmation',
+        'customfield_19978_deduction_claim_in_mins', 'customfield_19980_deduction_claim_in_mins'
+
+        ]) }},
         --l2_and_l3_main_or_sub_category logic
         coalesce(
             acf.oshd_subcategory_deleted1,
@@ -205,6 +215,18 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         coalesce(acf.customfield_15044_sentry_code_owner, acf.customfield_14965_sentry_code_owner) as customfield_14965_15044__sentry_code_owner,
         coalesce(acf.pf_desired_solution, acf.customfield_12775_desired_solution, acf.customfield_12841_desired_solution) as pf_desired_solution,
         coalesce(acf.customfield_11177_documentation_gtm, acf.customfield_10890_documentation_gtm) as customfield_10890_documentation_gtm,
+        coalesce(acf.customfield_19954_manager, acf.customfield_19961_manager) as customfield_19954_manager,
+        coalesce(acf.customfield_19955_deduction_type, acf.customfield_19969_deduction_type) as customfield_19955_deduction_type,
+        coalesce(acf.customfield_19956_link_to_bug_outage, acf.customfield_19973_link_to_bug_outage) as customfield_19956_link_to_bug_outage,
+        coalesce(acf.customfield_19957_link_to_hofy_support_ticket, acf.customfield_19974_link_to_hofy_support_ticket)
+            as customfield_19957_link_to_hofy_support_ticket,
+        coalesce(acf.customfield_19958_link_to_project_output, acf.customfield_19975_link_to_project_output)
+            as customfield_19958_link_to_project_output,
+        coalesce(acf.customfield_19959_other_link, acf.customfield_19976_other_link) as customfield_19959_other_link,
+        coalesce(acf.customfield_19979_event_time_confirmation, acf.customfield_19981_event_time_confirmation)
+            as customfield_19979_event_time_confirmation,
+        try_to_number(coalesce(acf.customfield_19978_deduction_claim_in_mins, acf.customfield_19980_deduction_claim_in_mins))
+            as customfield_19978_deduction_claim_in_mins,
         iff(
             acf.all_countries_multiselect_2 is not null,
             concat(
@@ -934,6 +956,7 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_18068_gsc_type_of_process,
         try_to_date(aifhf.gsc_peo_preferred_go_live_date) as gsc_peo_preferred_go_live_date,
         try_to_date(aifhf.gsc_peo_prospect_confirmation_date) as gsc_peo_prospect_confirmation_date,
+        aifhf.customfield_19023_gsc_rfp_escalation_team,
         --GOISD_project
         trim(aifhf.goisd_additional_score_1, '%') as goisd_additional_score_1,
         trim(aifhf.goisd_additional_score_2, '%') as goisd_additional_score_2,
@@ -941,6 +964,20 @@ final as ( -- final to combine all CTEs
         aifhf.goisd_pto_end_date,
         aifhf.goisd_pto_days_requested,
         aifhf.goisd_pto_category,
+        try_to_timestamp(aifhf.customfield_16884_start_date) as customfield_16884_start_date,
+        try_to_timestamp(aifhf.customfield_16885_end_date) as customfield_16885_end_date,
+        try_to_timestamp(aifhf.customfield_19977_event_time) as customfield_19977_event_time,
+        aifhf.customfield_19954_manager,
+        aifhf.customfield_19955_deduction_type,
+        aifhf.customfield_19956_link_to_bug_outage,
+        aifhf.customfield_19957_link_to_hofy_support_ticket,
+        aifhf.customfield_19958_link_to_project_output,
+        aifhf.customfield_19959_other_link,
+        aifhf.customfield_19979_event_time_confirmation,
+        aifhf.customfield_19978_deduction_claim_in_mins,
+        aifhf.customfield_19960_onb_support_process_affected,
+        aifhf.customfield_19971_deduction_details,
+        aifhf.customfield_19970_team_impact,
         --eor_compliance_project
         aifhf.ec_legal_watch_team,
         aifhf.ec_kt_due_date,

@@ -1439,6 +1439,7 @@ measure: count_cs_dev_tickets {
   }
 
   measure: total_goisd_pto_days_requested {
+    group_label: "GOISD"
     label: "Total number of days requested"
     type: sum
     sql: ${goisd_pto_days_requested};;
@@ -1448,6 +1449,29 @@ measure: count_cs_dev_tickets {
     Source: JIRA  - customfield_14028 -
     Business Owner: marta.zyla@deel.com."
   }
+
+  measure: total_deduction_claim_in_mins {
+    group_label: "GOISD"
+    label: "Total Deduction Claim (in mins)"
+    type: sum
+    sql: ${customfield_19978_deduction_claim_in_mins} ;;
+    description: "GOISD Service Desk: Total deduction claim (sum) in minutes -
+    Label: GOISD - Total Deduction Claim (in mins) -
+    Source: JIRA - customfield_19978 -
+    Business Owner: olga.pastuszak@deel.com."
+  }
+
+  measure: avg_deduction_claim_in_mins {
+    group_label: "GOISD"
+    label: "Average Deduction Claim (in mins)"
+    type: average
+    sql: ${customfield_19978_deduction_claim_in_mins} ;;
+    description: "GOISD Service Desk: Average deduction claim (in mins) -
+    Label: GOISD - Average Deduction Claim (in mins) -
+    Source: JIRA - customfield_19978 -
+    Business Owner: olga.pastuszak@deel.com."
+  }
+
 
   measure: count_created_mtd {
     type: count_distinct

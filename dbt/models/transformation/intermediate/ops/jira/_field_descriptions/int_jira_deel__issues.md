@@ -2489,6 +2489,13 @@ Source: JIRA  - customfield_14400 -
 Business Owner: sebastian.johnson@deel.com
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_19023_gsc_rfp_escalation_team %}
+GSC Service Desk: GSC RFP Escalation Team  - 
+label: GSC RFP Escalation Team - 
+Source: JIRA  - customfield_19023 - 
+Business Owner: susan.mbogo@deel.com
+{% enddocs %}
+
 {% docs int_jira_deel_issues__customfield_15061_deal_desk_order_form_creation %}
 COHD Project: Deal Desk - Order Form Creation -
 Source: JIRA customfield_15061 -
@@ -2559,6 +2566,104 @@ GOISD Service Desk: PTO Category -
 label: GOISD - PTO Category - 
 Source: JIRA  - customfield_14027 - 
 Business Owner: marta.zyla@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_16884_start_date %}
+GOISD Service Desk: Start date -  
+Label: GOISD - Start date -  
+Source: JIRA - customfield_16884 -  
+Business Owner: olga.pastuszak@deel.com.  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_16885_end_date %}
+GOISD Service Desk: End date -  
+Label: GOISD - End date -  
+Source: JIRA - customfield_16885 -  
+Business Owner: olga.pastuszak@deel.com.  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_19977_event_time %}
+GOISD Service Desk: Event time -  
+Label: GOISD - Event time -  
+Source: JIRA - customfield_19977 -  
+Business Owner: olga.pastuszak@deel.com.  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_19954_manager %}
+GOISD Service Desk: Manager -  
+Label: GOISD - Manager -  
+Source: JIRA - customfield_19954 -  
+Business Owner: olga.pastuszak@deel.com.  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_19955_deduction_type %}
+GOISD Service Desk: Deduction type -  
+Label: GOISD - Deduction type -  
+Source: JIRA - customfield_19955 -  
+Business Owner: olga.pastuszak@deel.com.  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_19956_link_to_bug_outage %}
+GOISD Service Desk: Link to Bug / Outage -  
+Label: GOISD - Link to Bug / Outage -  
+Source: JIRA - customfield_19956 -  
+Business Owner: olga.pastuszak@deel.com.  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_19957_link_to_hofy_support_ticket %}
+GOISD Service Desk: Link to Hofy Support Ticket -  
+Label: GOISD - Link to Hofy Support Ticket -  
+Source: JIRA - customfield_19957 -  
+Business Owner: olga.pastuszak@deel.com.  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_19958_link_to_project_output %}
+GOISD Service Desk: Link to Project Output -  
+Label: GOISD - Link to Project Output -  
+Source: JIRA - customfield_19958 -  
+Business Owner: olga.pastuszak@deel.com.  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_19959_other_link %}
+GOISD Service Desk: Other Link -  
+Label: GOISD - Other Link -  
+Source: JIRA - customfield_19959 -  
+Business Owner: olga.pastuszak@deel.com.  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_19979_event_time_confirmation %}
+GOISD Service Desk: Event time confirmation -  
+Label: GOISD - Event time confirmation -  
+Source: JIRA - customfield_19979 -  
+Business Owner: olga.pastuszak@deel.com.  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_19978_deduction_claim_in_mins %}
+GOISD Service Desk: Deduction claim (in mins) -  
+Label: GOISD - Deduction claim (in mins) -  
+Source: JIRA - customfield_19978 -  
+Business Owner: olga.pastuszak@deel.com.  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_19960_onb_support_process_affected %}
+GOISD Service Desk: ONB / ONB Support Process affected -  
+Label: GOISD - ONB / ONB Support Process affected -  
+Source: JIRA - customfield_19960 -  
+Business Owner: olga.pastuszak@deel.com.  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_19971_deduction_details %}
+GOISD Service Desk: Deduction details -  
+Label: GOISD - Deduction details -  
+Source: JIRA - customfield_19971 -  
+Business Owner: olga.pastuszak@deel.com.  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_19970_team_impact %}
+GOISD Service Desk: Team impact -  
+Label: GOISD - Team impact -  
+Source: JIRA - customfield_19970 -  
+Business Owner: olga.pastuszak@deel.com.  
 {% enddocs %}
 
 {% docs int_jira_deel_issues__ec_legal_watch_team %}
