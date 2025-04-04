@@ -96,6 +96,42 @@ view: fact_legal_entity_document_requests {
     description: "Indicates if the submission of documents is required"
   }
 
+  dimension: reviewed_by_user_id {
+    type: string
+    sql: ${TABLE}.reviewed_by_user_id ;;
+    description: "Indicates User ID who reviewed the document"
+  }
+
+  dimension: submitted_by_profile_id {
+    type: string
+    sql: ${TABLE}.submitted_by_profile_id ;;
+    description: "Indicates Profile ID who submitted the document"
+  }
+
+  dimension: reviewed_by_user_email {
+    type: string
+    sql: ${TABLE}.reviewed_by_user_email ;;
+    description: "Indicates email of the user who reviewed the document"
+  }
+
+  dimension: submitted_by_profile_email {
+    type: string
+    sql: ${TABLE}.submitted_by_profile_email ;;
+    description: "Indicates email of the profile who submitted the document"
+  }
+
+  dimension: submission_reason {
+    type: string
+    sql: ${TABLE}.submission_reason ;;
+    description: "Reason why document has been submitted"
+  }
+
+  dimension: rejection_reason {
+    type: string
+    sql: ${TABLE}.rejection_reason ;;
+    description: "Reason why document has been rejected"
+  }
+
   dimension_group: reviewed_at {
     type: time
     timeframes: [
