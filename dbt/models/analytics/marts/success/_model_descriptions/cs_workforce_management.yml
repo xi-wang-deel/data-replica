@@ -38,6 +38,14 @@ models:
         description: |
           {{ doc("cs_workforce_management__csm_manager_name") }}
 
+      - name: csm_job_title
+        description: |
+          {{ doc("cs_workforce_management__csm_job_title") }}
+
+      - name: csm_job_title_adjusted
+        description: |
+          {{ doc("cs_workforce_management__csm_job_title_adjusted") }}
+
       - name: csm_main_segment
         description: |
           {{ doc("cs_workforce_management__csm_main_segment") }}

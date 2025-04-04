@@ -28,6 +28,42 @@ int_salesforce_accounts_monthly as (
                 and dd.is_month_last_day_or_now
 ),
 
+job_titles as (
+    select
+        lower(hp.work_email) as csm_work_email,
+        iet.employment_term_effective_date::date as title_valid_from,
+        coalesce(dateadd(day, -1, lead(title_valid_from) over (partition by csm_work_email order by title_valid_from asc)), current_date)
+            as title_valid_until_or_today,
+        lower(iet.job_title) as csm_job_title,
+        case
+            when csm_job_title like '%head%' then 'head of cs'
+            when csm_job_title like '%associate%director%' then 'associate cs director'
+            when csm_job_title like '%director%' then 'cs director'
+            when csm_job_title like '%lead%' then 'cs lead'
+            when csm_job_title like '%advocate%' then 'cs advocate'
+            when csm_job_title like '%consultant%' then 'cs consultant'
+            when csm_job_title like 'senior manager,%' then 'senior cs manager'
+            when csm_job_title like 'manager,%' then 'cs manager'
+            when csm_job_title like '%senior%customer%success%manager%' then 'senior csm'
+            when
+                (csm_job_title like '%associate%customer%success%manager%' or csm_job_title like '%customer%success%associate%')
+                then 'associate csm'
+            when csm_job_title like '%customer%success%manager%' then 'csm'
+            else 'other'
+        end as csm_job_title_adjusted,
+        iff(csm_job_title_adjusted in ('senior csm', 'csm', 'associate csm'), csm_job_title_adjusted, 'senior csm') as csm_engagement_score_target_level
+
+    from
+        {{ ref('int_employment_terms') }} as iet
+        inner join {{ ref('stg_deel_public__hris_profiles') }} as hp
+            on iet.hris_profile_id = hp.hris_profile_id
+
+    where
+        iet.organization_id = '3536'
+        and lower(iet.job_title) like '%customer%success%'
+        and hp.work_email is not null
+),
+
 organization_monthly as (
     select
         iocm.reporting_month,
@@ -43,6 +79,8 @@ organization_monthly as (
         sud.manager_name as csm_manager_name,
         lower(bo.account_owner_region) as account_owner_region,
         lower(bo.account_owner_sub_region) as account_owner_sub_region,
+        jt.csm_job_title,
+        jt.csm_job_title_adjusted,
         sum(iocm.active_peo_contracts) as count_peo_contracts_active,
         sum(iocm.active_gp_contracts) as count_gp_contracts_active,
         sum(iocm.active_eor_contracts) as count_eor_contracts_active,
@@ -68,7 +106,11 @@ organization_monthly as (
                 and isam.account_csm_id = sud.user_id
                 and sud.is_currently_active
                 and not sud.is_manager
-                and coalesce(lower(sud.name), 'null') not in ('scaled pooled', 'csm team', 'null')
+                and coalesce(lower(sud.name), 'null') not in ('scaled pooled', 'csm team', 'null', 'support team', 'csm urgent assist')
+        left join job_titles as jt
+            on
+                isam.reporting_date between jt.title_valid_from and jt.title_valid_until_or_today
+                and lower(sud.email)  = jt.csm_work_email
 
     where
         isam.account_csm_id is not null
@@ -233,6 +275,8 @@ csm_daily_enriched as (
         coalesce(acmr.csm_main_region, om.csm_region) as csm_region_final,
         coalesce(acmr.csm_main_sub_region, om.csm_sub_region) as csm_sub_region_final,
         om.csm_manager_name,
+        om.csm_job_title,
+        om.csm_job_title_adjusted,
         acms.csm_main_segment,
         case
             when csm_sub_region_final = 'nam' then acms.csm_main_segment
@@ -330,6 +374,8 @@ final as (
         iff(csm_region_final = 'brazil', 'ams', csm_region_final) as csm_region_final,
         csm_sub_region_final,
         csm_manager_name,
+        csm_job_title,
+        csm_job_title_adjusted,
         csm_main_segment,
         csm_main_segment_adjusted,
 

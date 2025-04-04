@@ -28,6 +28,14 @@ CSM sub-region, based on the most popular account owner sub-region of their orga
 Name of the manager of the CSM.
 {% enddocs %}
 
+{% docs cs_workforce_management__csm_job_title %}
+The job title of the CSM assigned to that Account in the reporting month.
+{% enddocs %}
+
+{% docs cs_workforce_management__csm_job_title_adjusted %}
+The simplified job title of the CSM assigned to that Account in the reporting month.
+{% enddocs %}
+
 {% docs cs_workforce_management__csm_main_segment %}
 CSM main segment, based on the most popular segment of their organizations.
 {% enddocs %}
