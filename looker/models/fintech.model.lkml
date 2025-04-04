@@ -590,6 +590,19 @@ explore: fact_expense_cards_transactions {
   }
 }
 
+explore: fact_client_payment_statements {
+  label: "Client Payment Statements"
+  view_label: "» Client Payment Statements"
+
+  join: dim_organization {
+    view_label: "Organizations"
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_client_payment_statements.organization_id} = ${dim_organization.organization_id} ;;
+  }
+}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {
