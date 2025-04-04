@@ -59,3 +59,10 @@ Deel when it's a internal product and others for acquired companies
 {% docs fact_revenues_base__primary_product_code %}
 Primary product code of the given revenue. It can be eor, cor, ic, etc 
 {% enddocs %}
+
+{% docs fact_revenues_base__org_count_per_profile %}
+Count of organizations linked to a given profile
+{% enddocs %}
+
+
+

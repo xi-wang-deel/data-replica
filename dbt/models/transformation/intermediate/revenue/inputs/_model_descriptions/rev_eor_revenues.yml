@@ -4,8 +4,258 @@ models:
   - name: rev_eor_revenues
     config:
       group: revenue
+    description: |
+      Input model responsible for bringing all revenues linked to EOR
     columns:
       - name: unique_key
         data_tests:
           - unique
           - not_null
+
+      - name: report_id
+        description: |
+          {{ doc("rev_eor_revenues__report_id") }}
+
+      - name: transaction_id
+        description: |
+          {{ doc("rev_eor_revenues__transaction_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("rev_eor_revenues__invoice_id") }}
+
+      - name: invoice_oid
+        description: |
+          {{ doc("rev_eor_revenues__invoice_oid") }}
+
+      - name: invoice_amount
+        description: |
+          {{ doc("rev_eor_revenues__invoice_amount") }}
+
+      - name: invoice_currency
+        description: |
+          {{ doc("rev_eor_revenues__invoice_currency") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("rev_eor_revenues__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("rev_eor_revenues__contract_oid") }}
+
+      - name: invoice_status
+        description: |
+          {{ doc("rev_eor_revenues__invoice_status") }}
+
+      - name: invoice_issued_at
+        description: |
+          {{ doc("rev_eor_revenues__invoice_issued_at") }}
+
+      - name: invoice_paid_at
+        description: |
+          {{ doc("rev_eor_revenues__invoice_paid_at") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("rev_eor_revenues__profile_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("rev_eor_revenues__team_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("rev_eor_revenues__organization_id") }}
+
+      - name: contract_currency
+        description: |
+          {{ doc("rev_eor_revenues__contract_currency") }}
+
+      - name: eor_country
+        description: |
+          {{ doc("rev_eor_revenues__eor_country") }}
+
+      - name: eor_type
+        description: |
+          {{ doc("rev_eor_revenues__eor_type") }}
+
+      - name: employee_legal_name
+        description: |
+          {{ doc("rev_eor_revenues__employee_legal_name") }}
+
+      - name: employee_email
+        description: |
+          {{ doc("rev_eor_revenues__employee_email") }}
+
+      - name: eor_email
+        description: |
+          {{ doc("rev_eor_revenues__eor_email") }}
+
+      - name: eor_name
+        description: |
+          {{ doc("rev_eor_revenues__eor_name") }}
+
+      - name: fx_rate_from_invoice
+        description: |
+          {{ doc("rev_eor_revenues__fx_rate_from_invoice") }}
+
+      - name: fx_rate_from_forex
+        description: |
+          {{ doc("rev_eor_revenues__fx_rate_from_forex") }}
+
+      - name: fx_rate
+        description: |
+          {{ doc("rev_eor_revenues__fx_rate") }}
+
+      - name: has_management_line_item
+        description: |
+          {{ doc("rev_eor_revenues__has_management_line_item") }}
+
+      - name: has_local_collection_line_item
+        description: |
+          {{ doc("rev_eor_revenues__has_local_collection_line_item") }}
+
+      - name: management_fee
+        description: |
+          {{ doc("rev_eor_revenues__management_fee") }}
+
+      - name: management_fee_usd
+        description: |
+          {{ doc("rev_eor_revenues__management_fee_usd") }}
+
+      - name: documentation_fee_usd
+        description: |
+          {{ doc("rev_eor_revenues__documentation_fee_usd") }}
+
+      - name: documentation_fee
+        description: |
+          {{ doc("rev_eor_revenues__documentation_fee") }}
+
+      - name: eor_management_commission
+        description: |
+          {{ doc("rev_eor_revenues__eor_management_commission") }}
+
+      - name: original_eor_management_commission
+        description: |
+          {{ doc("rev_eor_revenues__original_eor_management_commission") }}
+
+      - name: has_work_visa
+        description: |
+          {{ doc("rev_eor_revenues__has_work_visa") }}
+
+      - name: mgmt_fee_from_eor_sow
+        description: |
+          {{ doc("rev_eor_revenues__mgmt_fee_from_eor_sow") }}
+
+      - name: adjustments
+        description: |
+          {{ doc("rev_eor_revenues__adjustments") }}
+
+      - name: adjustments_usd
+        description: |
+          {{ doc("rev_eor_revenues__adjustments_usd") }}
+
+      - name: mobility_management_fee
+        description: |
+          {{ doc("rev_eor_revenues__mobility_management_fee") }}
+
+      - name: mobility_management_fee_usd
+        description: |
+          {{ doc("rev_eor_revenues__mobility_management_fee_usd") }}
+
+      - name: immigration_fees
+        description: |
+          {{ doc("rev_eor_revenues__immigration_fees") }}
+
+      - name: immigration_fees_usd
+        description: |
+          {{ doc("rev_eor_revenues__immigration_fees_usd") }}
+
+      - name: amount
+        description: |
+          {{ doc("rev_eor_revenues__amount") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("rev_eor_revenues__amount_usd") }}
+
+      - name: immigration_fees_split
+        description: |
+          {{ doc("rev_eor_revenues__immigration_fees_split") }}
+
+      - name: immigration_fees_usd_split
+        description: |
+          {{ doc("rev_eor_revenues__immigration_fees_usd_split") }}
+
+      - name: expense_fees
+        description: |
+          {{ doc("rev_eor_revenues__expense_fees") }}
+
+      - name: expense_fees_usd
+        description: |
+          {{ doc("rev_eor_revenues__expense_fees_usd") }}
+
+      - name: local_collection_fee
+        description: |
+          {{ doc("rev_eor_revenues__local_collection_fee") }}
+
+      - name: local_collection_fee_usd
+        description: |
+          {{ doc("rev_eor_revenues__local_collection_fee_usd") }}
+
+      - name: mobility_revenue
+        description: |
+          {{ doc("rev_eor_revenues__mobility_revenue") }}
+
+      - name: mobility_revenue_usd
+        description: |
+          {{ doc("rev_eor_revenues__mobility_revenue_usd") }}
+
+      - name: off_boarding_fee
+        description: |
+          {{ doc("rev_eor_revenues__off_boarding_fee") }}
+
+      - name: off_boarding_fee_usd
+        description: |
+          {{ doc("rev_eor_revenues__off_boarding_fee_usd") }}
+
+      - name: anytime_payroll_fee
+        description: |
+          {{ doc("rev_eor_revenues__anytime_payroll_fee") }}
+
+      - name: anytime_payroll_fee_usd
+        description: |
+          {{ doc("rev_eor_revenues__anytime_payroll_fee_usd") }}
+
+      - name: setup_fee
+        description: |
+          {{ doc("rev_eor_revenues__setup_fee") }}
+
+      - name: setup_fee_usd
+        description: |
+          {{ doc("rev_eor_revenues__setup_fee_usd") }}
+
+      - name: wet_ink_fee
+        description: |
+          {{ doc("rev_eor_revenues__wet_ink_fee") }}
+
+      - name: wet_ink_fee_usd
+        description: |
+          {{ doc("rev_eor_revenues__wet_ink_fee_usd") }}    
+
+      - name: foreign_currency_contract_fee
+        description: |
+          {{ doc("rev_eor_revenues__foreign_currency_contract_fee") }}
+
+      - name: foreign_currency_contract_fee_usd
+        description: |
+          {{ doc("rev_eor_revenues__foreign_currency_contract_fee_usd") }}
+
+      - name: tax_ruling_fee
+        description: |
+          {{ doc("rev_eor_revenues__tax_ruling_fee") }}
+
+      - name: tax_ruling_fee_usd
+        description: |
+          {{ doc("rev_eor_revenues__tax_ruling_fee_usd") }}

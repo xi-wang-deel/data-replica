@@ -4,8 +4,98 @@ models:
   - name: rev_miscellaneous_fees
     config:
       group: revenue
+    description: |
+      Input model responsible for bringing all the miscelaneous revenues
     columns:
       - name: report_id
         data_tests:
           - unique
           - not_null
+
+      - name: transaction_id
+        description: |
+          {{ doc("rev_eor_revenues__transaction_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("rev_eor_revenues__invoice_id") }}
+
+      - name: invoice_oid
+        description: |
+          {{ doc("rev_eor_revenues__invoice_oid") }}
+
+      - name: period_date
+        description: |
+          {{ doc("rev_background_checks__revenue_date") }}  
+
+      - name: root_invoice_id
+        description: |
+          {{ doc("stg_deel_public__invoice__root_invoice_id") }}
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("rev_common_fields__revenue_stream_id") }} 
+
+      - name: revenue_date
+        description: |
+          {{ doc("rev_background_checks__revenue_date") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("rev_eor_revenues__contract_id") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("rev_eor_revenues__contract_oid") }}
+
+      - name: invoice_description
+        description: |
+          {{ doc("stg_deel_public__invoice__description") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("rev_eor_revenues__profile_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("rev_eor_revenues__team_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("rev_eor_revenues__organization_id") }}
+
+      - name: paid_at
+        description: |
+          {{ doc("rev_eor_revenues__invoice_paid_at") }}
+
+      - name: issued_at
+        description: |
+          {{ doc("rev_eor_revenues__invoice_issued_at") }}
+
+      - name: status
+        description: |
+          {{ doc("rev_eor_revenues__invoice_status") }}
+
+      - name: currency
+        description: |
+          {{ doc("rev_eor_revenues__invoice_currency") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public_service_reports__type") }} 
+
+      - name: miscellaneous_fee
+        description: |
+          {{ doc("rev_eor_revenues__amount") }}
+
+      - name: fx_rate
+        description: |
+          {{ doc("rev_eor_revenues__fx_rate_from_invoice") }}
+
+      - name: miscellaneous_fee_usd
+        description: |
+          {{ doc("rev_eor_revenues__amount_usd") }}

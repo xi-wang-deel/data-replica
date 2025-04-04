@@ -7,7 +7,8 @@
 ) }}
 
 {% set miscellaneous_fees = ('netx_fee', 'deel_entity_setup_fee', 'office_solution_fee', 'cor_start_delay',
-    'ic_start_delay', 'eor_start_delay', 'gp_start_delay', 'system_integrator_fee', 'health_insurance_monthly_subscription_fee', 'prepaid_billing_expired_credits')
+    'ic_start_delay', 'eor_start_delay', 'gp_start_delay', 'system_integrator_fee', 'health_insurance_monthly_subscription_fee',
+    'prepaid_billing_expired_credits', 'deel_maintenance_fee')
     %}
 
 with conversion as (
@@ -116,6 +117,7 @@ final as (
             when mf.type = 'system_integrator_fee' then 131
             when mf.type = 'health_insurance_monthly_subscription_fee' then 139
             when mf.type = 'prepaid_billing_expired_credits' then 146
+            when mf.type = 'deel_maintenance_fee' then 150
         end as revenue_stream_id,
         case
             when mf.type in ('cor_start_delay', 'ic_start_delay', 'eor_start_delay', 'gp_start_delay') then mf.period_date
