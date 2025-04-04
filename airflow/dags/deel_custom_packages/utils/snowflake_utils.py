@@ -174,6 +174,32 @@ def get_last_updated_at(
     return last_updated_at or default
 
 
+def check_and_add_columns(
+    database: str, schema: str, table_name: str, headers: set, role: str = None
+):
+    """
+    Check for new columns in the provided set and add them to the Snowflake table if they don't exist.
+
+    Args:
+        database (str): The Snowflake database name.
+        schema (str): The Snowflake schema name.
+        table_name (str): The Snowflake table name.
+        headers (set): A set of column names to check and add if missing.
+        role (str, optional): The Snowflake role to use for the connection. Defaults to None.
+    """
+    existing_columns = get_table_column_names(database, schema, table_name)
+    missing_columns = headers - existing_columns
+
+    if missing_columns:
+        log.warning(f"New columns detected in {table_name}: {missing_columns}")
+        for column in missing_columns:
+            add_column(
+                database, schema, table_name, column, role
+            )
+    else:
+        log.info(f"No new columns detected for {table_name}.")
+
+
 def get_table_column_names(
     database: str,
     schema_name: str,
@@ -738,7 +764,9 @@ def insert_delta_data(
     delta_col_str = ", ".join(f'"{col}"' for col in delta_column_names)
     prefixed_delta_cols_str = ", ".join(f'delta."{col}"' for col in delta_column_names)
     unique_keys = unique_key.split(", ") if isinstance(unique_key, str) else unique_key
-    special_cols = [c.upper() for c in special_cols] if special_cols else []  # col names that are sql reserved words
+    special_cols = (
+        [c.upper() for c in special_cols] if special_cols else []
+    )  # col names that are sql reserved words
     delta_col_names_with_special = [
         f'"{col}"' if col.upper() in special_cols else col for col in delta_column_names
     ]
@@ -908,7 +936,9 @@ class SnowflakeLoader:
                 "Wrong table_name format. Use a fully qualified table name: <db>.<schema>.<table>"
             )
         self.filepath = filepath
-        self.full_table_name = f"{full_table_name}_delta" if is_delta_load else full_table_name
+        self.full_table_name = (
+            f"{full_table_name}_delta" if is_delta_load else full_table_name
+        )
         self.file_format = file_format
         self.stage = stage
         self.is_delta_load = is_delta_load
@@ -999,7 +1029,7 @@ def add_new_api_cols(
     )
     current_cols_set = {col.lower() for col in current_cols}
     csv_headers = ti.xcom_pull(task_ids=csv_headers_task, key=csv_headers_xcom_key)
-    csv_headers_set = {str(col).lower().replace('"', '') for col in csv_headers}
+    csv_headers_set = {str(col).lower().replace('"', "") for col in csv_headers}
     new_cols = csv_headers_set - current_cols_set
     if new_cols:
         log.info(f"found new columns in the API {new_cols}")

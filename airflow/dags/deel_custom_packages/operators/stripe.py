@@ -8,9 +8,15 @@ from airflow.models import SkipMixin
 from airflow.models.baseoperator import BaseOperator
 from datetime import datetime, timezone
 from deel_custom_packages.hooks.stripe import StripeHook
-from deel_custom_packages.utils.snowflake_utils import get_last_updated_at, get_table_column_names
+from deel_custom_packages.utils.snowflake_utils import (
+    get_last_updated_at,
+    get_table_column_names,
+)
 from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file
-from deel_custom_packages.utils.airflow_utils import write_dict_csv, write_generator_object
+from deel_custom_packages.utils.airflow_utils import (
+    write_dict_csv,
+    write_generator_object,
+)
 
 
 log = logging.getLogger("airflow.task")
@@ -30,14 +36,21 @@ class StripeOperator(BaseOperator):
             logging.info("There is no new data to process")
             return "use schema raw.api;"
 
+        table_headers = {name: data["headers"] for name, data in self.tables.items()}
+        ti = context["ti"]
+        ti.xcom_push(key="table_headers", value=table_headers)
+
         s3 = S3Interface()
         csv_files = [
             write_dict_csv(f"{name}.csv", data) for name, data in self.tables.items()
         ]
 
         copy_sql = prep_copy_file(s3, csv_files, "stripe", do_truncate=False)
-
-        return copy_sql if copy_sql else "use schema raw.api;"
+        ti.xcom_push(
+            key="copy_sql",
+            value=copy_sql,
+        )
+        return
 
     def _fetch_records(self, endpoint):
         table_name = f"stripe_{endpoint}_api_data"
@@ -62,16 +75,19 @@ class StripeOperator(BaseOperator):
         )
         has_more = True
         while has_more:
-            r = self.hook.get(endpoint=endpoint, params=params, actual_data_keypath="data")
+            r = self.hook.get(
+                endpoint=endpoint, params=params, actual_data_keypath="data"
+            )
             has_more = r.get("has_more")
             result = r.get("data")
-            if not result:  # If no more disputes are available, the resulting array will be empty.
+            if (
+                not result
+            ):  # If no more disputes are available, the resulting array will be empty.
                 break
             last_record_id = result[-1].get("id")
             params["starting_after"] = last_record_id
             for rsl in result:
                 self._holder(table_name, rsl)
-
         return
 
     def _holder(self, table_name: str, data: dict):
@@ -93,7 +109,15 @@ class StripeReportsOperator(BaseOperator, SkipMixin):
     - GET request to get the report data
     """
 
-    def __init__(self, report_name: str, start_date: str, end_date: str, columns: list = None, *args, **kwargs):
+    def __init__(
+        self,
+        report_name: str,
+        start_date: str,
+        end_date: str,
+        columns: list = None,
+        *args,
+        **kwargs,
+    ):
         self.report_name = report_name
         self.start_date = start_date
         self.end_date = end_date
@@ -103,7 +127,9 @@ class StripeReportsOperator(BaseOperator, SkipMixin):
 
     def execute(self, context: dict):
         self.hook = StripeHook(**context)
-        log.info(f"Creating report {self.report_name} for dates from {self.start_date} to {self.end_date}")
+        log.info(
+            f"Creating report {self.report_name} for dates from {self.start_date} to {self.end_date}"
+        )
         report_id = self._create_report()
         report_file_url = self._get_report_status(report_id)
         if report_file_url:
@@ -157,10 +183,14 @@ class StripeReportsOperator(BaseOperator, SkipMixin):
                 report_file_url = r["result"]["url"]
                 has_more = r["result"]["links"]["has_more"]
                 if has_more:
-                    raise AirflowException("Report has more files to download, check on how to handle that!")
+                    raise AirflowException(
+                        "Report has more files to download, check on how to handle that!"
+                    )
             else:
-                log.info(f"status is {status}. Waiting 5 minutes before checking again starting at {datetime.now()}")
-                time.sleep(60*5)
+                log.info(
+                    f"status is {status}. Waiting 5 minutes before checking again starting at {datetime.now()}"
+                )
+                time.sleep(60 * 5)
 
         return report_file_url
 
@@ -172,7 +202,9 @@ class StripeReportsOperator(BaseOperator, SkipMixin):
         url = report_file_url
         filename = f"{self.table_name}_delta.csv"
         results = self.hook.get(endpoint=url, is_full_url=True, output_type="text")
-        write_results = write_generator_object(filename=filename, data_generator=results)
+        write_results = write_generator_object(
+            filename=filename, data_generator=results
+        )
 
         if write_results["rows"]:
             s3 = S3Interface()
