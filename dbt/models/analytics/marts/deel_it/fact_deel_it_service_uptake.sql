@@ -21,9 +21,10 @@ with final as (
         service_category,
 
         -- numerics
-
+        
         -- booleans
-
+        is_deel_it_organization, 
+        
         -- dates
         date_day
 

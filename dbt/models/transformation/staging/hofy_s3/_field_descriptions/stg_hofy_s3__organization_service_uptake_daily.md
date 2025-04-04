@@ -23,3 +23,7 @@ Organization billing country name.
 {% docs stg_hofy_s3__organization_service_uptake_daily__service_category %}
 The service category which the invoice belongs to. Can be 'equipment_ordering', 'support_services', 'saas', 'lifecycle_management', 'mdm', or 'service_desk'. 
 {% enddocs %}
+
+{% docs stg_hofy_s3__organization_service_uptake_daily__is_deel_it_organization%}
+Boolean to indicate if the Hofy org has already been migrated to Deel IT. True if it has been migrated, or at least, enabled Deel IT. For customer segmentation. 
+{% enddocs %}

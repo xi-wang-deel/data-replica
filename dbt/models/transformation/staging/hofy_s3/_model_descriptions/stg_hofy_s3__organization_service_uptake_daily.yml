@@ -39,3 +39,7 @@ models:
       - name: service_category 
         description: |
           {{ doc("stg_hofy_s3__organization_service_uptake_daily__service_category") }}
+
+      - name: is_deel_it_organization
+        description: |
+          {{ doc("stg_hofy_s3__organization_service_uptake_daily__is_deel_it_organization") }}

@@ -8,7 +8,7 @@
   )
 }}
 
-with source as (
+with final as (
 
     select 
         "date_day" as date_day,
@@ -16,7 +16,8 @@ with source as (
         "invoice_entry_id" as invoice_entry_id,
         "organization_billing_country_code" as organization_billing_country_code,
         "organization_billing_country_name" as organization_billing_country_name,
-        "service_category" as service_category 
+        "service_category" as service_category, 
+        "is_deel_it_organization" as is_deel_it_organization
     from {{ source('hofy_s3', 'mtr_organization_service_uptake_by_day') }}
 
 )
@@ -30,4 +31,4 @@ select
         ]
     ) }} as unique_key,
   * 
-from source
+from final
