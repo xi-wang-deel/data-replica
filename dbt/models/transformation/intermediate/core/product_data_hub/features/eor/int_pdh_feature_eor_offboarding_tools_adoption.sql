@@ -26,11 +26,20 @@ feature_specific_logic_cte as (
         t.termination_created_at::date as date,
         1::integer as metric_result
     from {{ ref('int_eor_contracts') }} as t
-    inner join {{ ref('int_amplitude_events') }} as a
-    on t.organization_id = a.organization_id
-        and a.event_at::date between t.termination_created_at::date - 30 and t.termination_created_at::date
-        and (a.event_type = 'Offboarding Calculator - Calculate Cost' or a.page_path = '/offboarding-assistant')
+        inner join {{ ref('int_amplitude_events') }} as a
+            on
+                t.organization_id = a.organization_id
+                and a.event_at::date between t.termination_created_at::date - 30 and t.termination_created_at::date
+                and (a.event_type = 'Offboarding Calculator - Calculate Cost' or a.page_path = '/offboarding-assistant')
     group by all
+),
+
+orgs_requested_termination as (
+
+    select distinct organization_id
+    from {{ ref('int_eor_contracts') }}
+    where has_termination_details = true
+
 ),
 
 joined as (
@@ -42,9 +51,11 @@ joined as (
         sum(feature_specific_logic_cte.metric_result) as count_dates_offboarding_features_used_30d
     from spine
         left join feature_specific_logic_cte
-            on spine.organization_id = feature_specific_logic_cte.organization_id
-            and feature_specific_logic_cte.date <= spine.reporting_date
---     where spine.eor_contracts_active > 0
+            on
+                spine.organization_id = feature_specific_logic_cte.organization_id
+                and spine.reporting_date >= feature_specific_logic_cte.date
+        inner join orgs_requested_termination as ot
+            on spine.organization_id = ot.organization_id
     group by 1, 2
 ),
 
@@ -57,7 +68,7 @@ adoption_metric as (
         pf.feature_name,
         'adoption' as metric_category, -- replace here metric category
         'count_dates_offboarding_features_used_30d' as metric_name, -- replace here metric name
-        coalesce(count_dates_offboarding_features_used_30d, 0) as metric_value, -- implement here metric value (coming from feature_specific_logic_cte)
+        coalesce(joined.count_dates_offboarding_features_used_30d, 0) as metric_value, -- implement here metric value (coming from feature_specific_logic_cte)
         case
             when metric_value > 0 then 'adopted'
             else 'no_adoption'
