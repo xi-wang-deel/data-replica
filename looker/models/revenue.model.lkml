@@ -23,6 +23,7 @@ include: "/looker/views/core/*/*fact_saas_fees.view.lkml"
 include: "/looker/views/core/*/*dim_profile.view.lkml"
 include: "/looker/views/core/invoices/*/*fact_hourly_report.view.lkml"
 include: "/looker/views/core/*/*dim_contracts.view.lkml"
+include: "/looker/views/contracts/contractors/base/dim_ic_contracts.view.lkml"
 include: "/looker/views/core/*/*fact_contracts_activity.view.lkml"
 include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
@@ -225,10 +226,22 @@ explore: revenues {
       revenue_contracts.created_at_date,
       revenue_contracts.created_at_month,
       revenue_contracts.created_at_time,
-      revenue_contracts.created_at_year]
+      revenue_contracts.created_at_year
+      ]
     type: left_outer
     relationship: many_to_one
     sql_on: ${revenues.contract_id} = ${revenue_contracts.contract_id} ;;
+  }
+
+  join: revenue_cor_contracts {
+    from: dim_ic_contracts
+    fields: [
+      revenue_cor_contracts.is_shielded,
+      revenue_cor_contracts.is_cor_lite
+      ]
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${revenues.contract_id} = ${revenue_cor_contracts.contract_id} ;;
   }
 
   join: contract_legal_entity {
