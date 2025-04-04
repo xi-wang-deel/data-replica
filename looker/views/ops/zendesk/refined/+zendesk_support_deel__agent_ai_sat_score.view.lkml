@@ -98,6 +98,7 @@ view: +zendesk_support_deel__agent_ai_sat_score {
     group_label: "2 - AI Analysis"
     type: average
     sql: ${final_sat_score} ;;
+    value_format: "0.00"
     description: "Average AI SAT score."
     drill_fields: [ai_analysis_fields*]
   }
