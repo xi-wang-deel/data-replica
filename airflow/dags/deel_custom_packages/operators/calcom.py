@@ -187,8 +187,8 @@ class CalComV2(BaseOperator):
                             log.warning("No data found for event")
 
                     slots.extend(batch_results)
-                    log.info(f"Processed batch {batch_number} of {total_batches}.Pausing for 60 seconds")
-                    time.sleep(60)
+                    log.info(f"Processed batch {batch_number} of {total_batches}.Pausing for 2 seconds")
+                    time.sleep(2)
 
         return slots
 
@@ -264,8 +264,8 @@ class CalComV2(BaseOperator):
                             log.warning("No data found for event")
 
                     events.extend(batch_results)
-                    log.info(f"Processed batch {batch_number} of {total_batches}.Pausing for 60 seconds")
-                    time.sleep(60)
+                    log.info(f"Processed batch {batch_number} of {total_batches}.Pausing for 2 seconds")
+                    time.sleep(2)
 
         return events
 
