@@ -48,6 +48,7 @@ with final as (
         payment_adjustment_amount_usd,
 
         -- Booleans
+        is_org_to_be_allocated_since_2024,
 
         -- Dates
 

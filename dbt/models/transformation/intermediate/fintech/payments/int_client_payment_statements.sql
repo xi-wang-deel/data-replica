@@ -24,6 +24,20 @@ with conversion as (
     from {{ ref('int_forex') }}
 ),
 
+payments_transaction_info as (
+    select distinct
+        pti.organization_id,
+        max(iff(
+            pti.payment_type = 'client_payment'
+            and pti.allocation_status in ('UNALLOCATED', 'PARTIALLY_ALLOCATED')
+            and t.created_at > '2024-01-01', true, false
+        ))
+            over (partition by pti.organization_id) as is_org_to_be_allocated_since_2024 --True if the org has at least 1 payment transaction id to be allocated since 2024
+    from {{ ref('stg_deel_admin__payments_transaction_info') }} as pti
+        left join {{ ref('stg_deel_payments__transaction') }} as t
+            on pti.payments_transaction_id = t.payment_transaction_id
+),
+
 final as (
     select
     -- Primary Key
@@ -63,7 +77,9 @@ final as (
         round(ps.fx_exchange_fee_payment_currency / payment_conversion_rate, 2) as fx_exchange_fee_usd,
         coalesce(pa.amount, 0) as payment_adjustment_amount,
         round(payment_adjustment_amount / payment_conversion_rate, 2) as payment_adjustment_amount_usd,
+
         -- Booleans
+        pti.is_org_to_be_allocated_since_2024,
 
         -- Dates
 
@@ -88,6 +104,8 @@ final as (
                 and coalesce(ps.paid_at, ps.updated_at)::date = fx.conversion_date
         left join {{ ref('stg_deel_public__payment_adjustment') }} as pa
             on ps.payment_statement_id = pa.originating_invoice_id
+        left join payments_transaction_info as pti
+            on ps.organization_id = pti.organization_id
 )
 
 select *

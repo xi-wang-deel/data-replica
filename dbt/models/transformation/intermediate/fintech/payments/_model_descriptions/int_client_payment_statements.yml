@@ -165,3 +165,7 @@ models:
       - name: payment_adjustment_amount_usd
         description: |
           {{ doc("int_client_payment_statements__payment_adjustment_amount_usd") }}
+
+      - name: is_org_to_be_allocated_since_2024
+        description: |
+          {{ doc("base_deel_payments__payment_transactions__is_org_to_be_allocated_since_2024") }}

@@ -59,7 +59,7 @@ payments_transaction_info as (
         max(iff(
             pti.payment_type = 'client_payment'
             and pti.allocation_status in ('UNALLOCATED', 'PARTIALLY_ALLOCATED')
-            and t.created_at::date > '2024-01-01', true, false
+            and t.created_at > '2024-01-01', true, false
         ))
             over (partition by pti.organization_id) as is_org_to_be_allocated_since_2024 --True if the org has at least 1 payment transaction id to be allocated since 2024
     from {{ ref('stg_deel_admin__payments_transaction_info') }} as pti
