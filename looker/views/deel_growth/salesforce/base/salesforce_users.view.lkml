@@ -74,6 +74,13 @@ view: salesforce_users {
     sql: ${TABLE}."MANAGER_EMAIL" ;;
   }
 
+  dimension: manager_id {
+    group_label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %}"
+    type: string
+    description: "Based on manager_id"
+    sql: ${TABLE}."MANAGER_ID" ;;
+  }
+
   dimension: name {
     group_label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %}"
     type: string

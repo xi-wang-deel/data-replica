@@ -816,6 +816,12 @@ explore: eor_contracts {
     relationship: many_to_one
     sql_on: ${organization.csm_id} = ${customer_success_manager.user_id} ;;
   }
+  join: csm_manager {
+    from: salesforce_users
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${customer_success_manager.manager_id} = ${csm_manager.user_id} ;;
+  }
   join: fact_eor_offboarding_cost_calculations {
     from: fact_eor_offboarding_cost_calculations
     view_label: "EOR Offboarding Cost Calculations"
