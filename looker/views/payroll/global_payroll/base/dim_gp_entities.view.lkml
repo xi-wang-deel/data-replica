@@ -628,12 +628,13 @@ For payroll cycles paid by SELF (client), it is the timestamp when the client ma
     sql: ${TABLE}.alivere_screening_submitted_at ;;
   }
 
-  dimension_group: first_calendar_cycle_start_date {
+  dimension_group: first_regular_active_pg_cycle_start {
+    label: "First Regular and Active PG Cycle Start"
     group_label: "Date Fields"
-    description: "The first expected cycle start date uploaded in payroll calendar"
+    description: "The first regular cycle start date considering only active payroll groups. It is the 'first payroll cycle' in admin in 'Payroll groups details' section"
     type: time
     timeframes: [raw, date, week, month, quarter, year]
-    sql: ${TABLE}.first_calendar_cycle_start_date;;
+    sql: ${TABLE}.first_regular_active_pg_cycle_start_date;;
   }
 
   dimension_group: first_regular_approved_cycle_start_date {
