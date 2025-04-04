@@ -76,6 +76,7 @@ with final as (
         le.is_gp_expenses_enabled,
         le.onboarded_with_existing_payroll_provider as was_onboarded_with_existing_payroll_provider,
         le.registration_status = 'DRAFT' as is_registration_action_required,
+        le.is_eor_local_payments_enabled,
 
         -- Dates
         -- Timestamps

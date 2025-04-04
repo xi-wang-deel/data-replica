@@ -207,3 +207,7 @@ Description of the industry or economic activity.
 {% docs stg_deel_public__legal_entities__industry_category %}
 Category of the industry selection. 'industry not listed' means the industry was not found in the predefined list.
 {% enddocs %}
+
+{% docs stg_deel_public__legal_entities__is_eor_local_payments_enabled %}
+Indicates if extra management fee is applied for local payments in eor or shield contracts in this entity.
+{% enddocs %}

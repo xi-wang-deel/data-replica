@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_deel_public__assessments
+    config:
+      group: contractors
+    description:  |
+        Staging model for storing public.assessments source.
+
+    columns:
+      - name: assessment_id
+        description: |
+          {{ doc("stg_deel_public__assessments__assessment_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: assessment_questionnaire_id
+        description: |
+          {{ doc("stg_deel_public__assessments__assessment_questionnaire_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__assessments__contract_id") }}
+
+      - name: is_eligible
+        description: |
+          {{ doc("stg_deel_public__assessments__is_eligible") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__assessments__updated_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__assessments__created_at") }}
+
+      - name: answers
+        description: |
+          {{ doc("stg_deel_public__assessments__answers") }}

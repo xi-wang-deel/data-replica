@@ -1,0 +1,117 @@
+version: 2
+
+models:
+  - name: cor_compliance_risks
+    config:
+      group: contractors
+    description: |
+
+      This model is for storing possible complaince risks that may arise for COR contracts.
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_hris_profiles__organization_id") }}
+
+      - name: worker_profile_id
+        description: |
+          {{ doc("int_contracts__worker_profile_id") }}
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("int_contract_country_mapping__client_legal_entity_id") }}
+
+      - name: admin_dash_link
+        description: |
+          {{ doc("stg_deel_public__contract__admin_dash_link") }}
+
+      - name: is_cor_lite
+        description: |
+          {{ doc("deel_public_shield_agreements__is_deel_assign") }}
+
+      - name: ic_is_premium_active
+        description: |
+          {{ doc("int_contracts__ic_is_premium_active") }}
+
+      - name: is_active_now
+        description: |
+          {{ doc("int_contract_milestone_dates__is_active_now") }}
+
+      - name: contract_owning_legal_entity_country
+        description: |
+          {{ doc("int_contract_country_mapping__contract_owning_legal_entity_country") }}
+
+      - name: client_legal_entity_country
+        description: |
+          {{ doc("int_contract_country_mapping__client_legal_entity_country") }}
+
+      - name: worker_tax_residence_country
+        description: |
+          {{ doc("int_contract_country_mapping__worker_tax_residence_country") }}
+
+      - name: job_title
+        description: |
+          {{ doc("cor_compliance_risks__job_title") }}     
+
+      - name: seniority_level
+        description: |
+          {{ doc("int_contracts__seniority_level") }}
+
+      - name: seniority_name
+        description: |
+          { doc("int_contracts__seniority_name") }}
+
+      - name: industry
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_industry") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("stg_deel_public__contract__activated_at") }}
+
+      - name: deactivated_at
+        description: |
+          {{ doc("stg_deel_public__contract__deactivated_at") }}
+
+      - name: is_in_risk_category_1
+        description: |
+          {{ doc("cor_compliance_risks__is_in_risk_category_1") }}
+
+      - name: is_in_risk_category_2
+        description: |
+          {{ doc("cor_compliance_risks__is_in_risk_category_2") }}
+
+      - name: is_in_risk_category_3
+        description: |
+          {{ doc("cor_compliance_risks__is_in_risk_category_3") }}
+
+      - name: is_in_risk_category_4
+        description: |
+          {{ doc("cor_compliance_risks__is_in_risk_category_4") }}
+
+      - name: is_worker_in_us
+        description: |
+          {{ doc("cor_compliance_risks__is_worker_in_us") }}
+
+      - name: is_contract_older_than_one_year
+        description: |
+          {{ doc("cor_compliance_risks__is_contract_older_than_one_year") }}
+
+      - name: is_tax_residency_equal_to_any_client_entity_country
+        description: |
+          {{ doc("cor_compliance_risks__is_tax_residency_equal_to_any_client_entity_country") }}
+
+      - name: has_fully_submitted_compliance_docs
+        description: |
+          {{ doc("cor_compliance_risks__has_fully_submitted_compliance_docs") }}
+
+      - name: has_client_le_with_local_payment
+        description: |
+          {{ doc("cor_compliance_risks__has_client_le_with_local_payment") }}

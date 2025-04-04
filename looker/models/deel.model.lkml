@@ -37,6 +37,8 @@ include: "/looker/views/contracts/framework/*/*document_templates.view.lkml"
 include: "/looker/views/contracts/peo/*/*peo_pricing.view.lkml"
 include: "/looker/views/contracts/shield/*/*shielded_contract_refund_methods.view.lkml"
 include: "/looker/views/contracts/shield/*/*shield_deposit_refunds.view.lkml"
+include: "/looker/views/contracts/shield/*/*cor_compliance_risks.view.lkml"
+
 
 include: "/looker/views/core/*/*dim_hris_profiles.view.lkml"
 include: "/looker/views/core/*/*dim_contracts.view.lkml"
@@ -195,6 +197,13 @@ explore: active_clients { #new explore for merge queries
   label: "Organizations Activity"
   description: "This explore returns one row per day on running 30, 14, 7 days of unique active clients"
 }
+
+explore: cor_compliance_risks {
+  description: "This model shows the product recommendation cycles and adoption status to track the success of recommendations made through various channels"
+  label: "COR Compliance Risks"
+  view_label: "» COR Compliance Risks"
+}
+
 
 
 explore: dim_date {

@@ -389,6 +389,8 @@ sources:
       - name: invoice_payroll_mappings
       - name: tax_data
       - name: hris_organization_users
+      - name: assessments
+      - name: assessmentquestionnaires
       - name: ytd_batches
       - name: ytd_templates
       - name: mobile_mfa_devices

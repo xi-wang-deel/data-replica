@@ -215,3 +215,7 @@ models:
       - name: division
         description: |
           {{ doc("stg_deel_public__legal_entities__division") }}
+
+      - name: is_eor_local_payments_enabled
+        description: |
+          {{ doc("stg_deel_public__legal_entities__is_eor_local_payments_enabled") }}
