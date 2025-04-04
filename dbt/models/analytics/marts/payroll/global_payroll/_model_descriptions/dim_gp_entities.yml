@@ -165,9 +165,9 @@ models:
         description: |
           {{ doc("dim_gp_entities_historical__first_regular_payroll_payment_method") }}          
 
-      - name: first_calendar_cycle_start_date
+      - name: first_regular_active_pg_cycle_start_date
         description: |
-          {{ doc("dim_gp_entities_historical__first_calendar_cycle_start_date") }}
+          {{ doc("dim_gp_entities_historical__first_regular_active_pg_cycle_start_date") }}
 
       - name: first_regular_approved_cycle_start_date
         description: |

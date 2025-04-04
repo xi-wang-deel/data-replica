@@ -103,6 +103,7 @@ first_regular_cycle_date_by_entity as (
     select
         payroll_legal_entity_id,
         min(cycle_start_date) as first_regular_payroll_cycle_generated_at,
+        min(iff(is_payroll_entity_setting_active = true, cycle_start_date, null)) as first_regular_active_pg_cycle_start_date,
         min(cycle_end_date) as first_regular_payroll_cycle_completed_at,
         min(first_payroll_submitted_at) as first_regular_payroll_submitted_at,
         min(first_payroll_approved_at) as first_regular_payroll_approved_at,
@@ -288,16 +289,6 @@ country_cfms as (
     group by 1
 ),
 
-first_calendar_cycle_start_dates as (
-    select
-        ps.payroll_legal_entity_id,
-        min(pc.cycle_start_date) as first_calendar_cycle_start_date
-    from {{ ref('stg_deel_employment__payroll_calendar') }} as pc
-        inner join gp_entity_settings as ps
-            on pc.payroll_settings_id = ps.payroll_settings_id
-    group by all
-),
-
 first_regular_approved_cycle_start_dates as (
     select
         pe.payroll_legal_entity_id,
@@ -366,7 +357,7 @@ final as (
         coalesce(active_contracts.count_active_gp_contracts, 0) as count_active_gp_contracts,
         coalesce(cc.count_cost_centers, 0) as count_cost_centers,
         eelc.count_gp_employees_in_last_approved_cycle,
-        calendar_cycle.first_calendar_cycle_start_date,
+        frce.first_regular_active_pg_cycle_start_date,
         regular_approved.first_regular_approved_cycle_start_date,
 
         -- Timestamps
@@ -536,8 +527,6 @@ final as (
 
         left join {{ ref('stg_deel_public__legal_entities') }} as stg_entities
             on settings.payroll_legal_entity_id = stg_entities.legal_entity_id
-        left join first_calendar_cycle_start_dates as calendar_cycle
-            on settings.payroll_legal_entity_id = calendar_cycle.payroll_legal_entity_id
         left join first_regular_approved_cycle_start_dates as regular_approved
             on settings.payroll_legal_entity_id = regular_approved.payroll_legal_entity_id
 )

@@ -47,8 +47,9 @@ Date and time of first 'mark completed' payroll event step action for REGULAR cy
 The payment method (DEEL or SELF) for the first regular payroll cycle
 {% enddocs %}
 
-{% docs dim_gp_entities_historical__first_calendar_cycle_start_date %}
-The first expected cycle start date uploaded in payroll calendar
+{% docs dim_gp_entities_historical__first_regular_active_pg_cycle_start_date %}
+The first regular cycle start date considering only active payroll groups. It is the 'first payroll cycle' in admin in 'Payroll groups details' section: 
+https://admin.deel.network/organizations/53481/entities/44032/payroll
 {% enddocs %}
 
 {% docs dim_gp_entities_historical__first_regular_approved_cycle_start_date %}
