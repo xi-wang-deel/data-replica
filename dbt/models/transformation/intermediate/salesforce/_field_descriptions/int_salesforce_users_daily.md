@@ -23,3 +23,11 @@ Calcualtion to find the difference in horus from utc and the user's timezone
 {% docs stg_salesforce_deel_users_daily__crediting_role %}
 When the role is GWC then 'Expansion' and when role is AE then 'New Business'. If the role is head of/hybrid/leader etc then 'Both'
 {% enddocs %}
+
+{% docs int_salesforce_users_daily__partition_date %}
+Date that the snapshot is for, taken at midnight before the next day
+{% enddocs %}
+
+{% docs int_salesforce_users_daily__max_partition_date %}
+Maximum snapshot date in the table, can be compared to partition date to find the most recent row for an entity in the table
+{% enddocs %}

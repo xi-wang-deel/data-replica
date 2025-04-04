@@ -19,7 +19,7 @@ models:
         description: |
           {{ doc("int_sales_headcount_region_monthly__reporting_month") }}
 
-      - name: deel_region
+      - name: region
         description: |
           {{ doc("int_country__deel_region") }}
 
@@ -29,7 +29,15 @@ models:
 
       - name: segment
         description: |
-          {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}  
+          {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("business_unit_revenue_mapping__business_unit") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("business_unit_revenue_mapping__primary_product_code") }}
 
       - name: ae_active
         description: |

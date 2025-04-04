@@ -10,7 +10,7 @@ with users_daily as ( -- Pick out snapshots to use for each month:
     select *
     from {{ ref('int_salesforce_users_daily') }}
     where
-        is_active and (sales_role != 'AE' or products = 'Deel Core')
+        is_active and (sales_role != 'AE' or products in ('Deel Core', 'EOR/IC'))
         and partition_date = date_trunc('month', partition_date)
 ),
 

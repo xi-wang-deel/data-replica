@@ -62,10 +62,6 @@ models:
         description: |
           {{ doc("int_salesforce_users_daily__sales_role") }}
 
-      - name: team
-        description: |
-          {{ doc("stg_salesforce_deel_users_daily__team") }}
-
       - name: sales_lead
         description: |
           {{ doc("stg_salesforce_deel_users_daily__user_id") }}
@@ -101,3 +97,44 @@ models:
       - name: crediting_role
         description: |
           {{ doc("stg_salesforce_deel_users_daily__crediting_role") }}
+
+      - name: sub_department
+        description: |
+          {{ doc("stg_salesforce_deel_users__sub_department") }}
+
+      - name: department
+        description: |
+          {{ doc("stg_salesforce_deel_users__deel_department") }}
+
+
+      - name: is_manager
+        description: |
+          {{ doc("stg_salesforce_deel_users__is_manager") }}
+
+      - name: is_currently_active
+        description: |
+          {{ doc("stg_salesforce_deel_users__is_currently_active") }}
+
+      - name: is_active
+        description: |
+          {{ doc("stg_salesforce_deel_users__is_currently_active") }}
+
+      - name: user_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_users__user_created_at") }}
+
+      - name: user_last_modified_at
+        description: |
+          {{ doc("stg_salesforce_deel_users__user_last_modified_at") }}
+
+      - name: segment_detailed
+        description: |
+          {{ doc("stg_salesforce_deel_users__segment_detailed") }} 
+
+      - name: partition_date
+        description: |
+          {{ doc("int_salesforce_users_daily__partition_date") }}
+
+      - name: max_partition_date
+        description: |
+          {{ doc("int_salesforce_users_daily__max_partition_date") }}
