@@ -184,7 +184,7 @@ def check_and_add_columns(
         database (str): The Snowflake database name.
         schema (str): The Snowflake schema name.
         table_name (str): The Snowflake table name.
-        headers (set): A set of column names to check and add if missing.
+        headers (set): A set of column names to check and add if missing. Make sure the columns are upper case.
         role (str, optional): The Snowflake role to use for the connection. Defaults to None.
     """
     existing_columns = get_table_column_names(database, schema, table_name)

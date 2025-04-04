@@ -4,7 +4,11 @@ from airflow import DAG
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from airflow.operators.python_operator import PythonOperator
 from dag_owners.owners import get_owner
-from deel_custom_packages.utils.snowflake_utils import execute_query, check_and_add_columns
+
+from deel_custom_packages.utils.snowflake_utils import (
+    execute_query,
+    check_and_add_columns,
+)
 from deel_custom_packages.operators.stripe import StripeOperator
 from deel_custom_packages.operators.dbt import DbtCoreOperator
 from deel_custom_packages.utils.slack_utils import slack
@@ -36,8 +40,10 @@ def add_new_columns(ti):
     Add new columns to the table in Snowflake, if any are missing.
     """
     table_headers: dict = ti.xcom_pull(task_ids="fetch_endpoints", key="table_headers")
-    role = "developer" if os.getenv("IS_PROD_AIRFLOW".lower()) != "false" else "loader"
+    role = "developer" if os.getenv("IS_PROD_AIRFLOW").lower() != "false" else "loader"
+
     for table, headers in table_headers.items():
+        headers = {header.upper() for header in headers}
         check_and_add_columns(
             database=raw_db,
             schema="api",
@@ -62,7 +68,7 @@ dbt_build = DbtCoreOperator(
     task_id="dbt_build",
     dbt_command=f"dbt --use-experimental-parser build -s tag:stripe_api {DBT_CONFIG}",
     on_failure_callback=dbt_post_execution_callback,
-    on_success_callback=dbt_post_execution_callback
+    on_success_callback=dbt_post_execution_callback,
 )
 
 api_task = StripeOperator(task_id="fetch_endpoints", dag=dag)
