@@ -65,6 +65,10 @@ Amount difference between the attachment and the payment
 Flags if the Reconciliation is True/False
 {% enddocs %}
 
+{% docs int_treasury_reconciliations__is_processed %}
+Flags if the reconciliation is processed; reconciliations that are not failed/returned
+{% enddocs %}
+
 {% docs int_treasury_reconciliations__deel_platform_id %}
 Unique identifier to link to an admin event
 {% enddocs %}
@@ -90,4 +94,8 @@ Timestamp for financial account creation
 
 {% docs int_treasury_reconciliations__reconciled_at %}
 Timestamp for is_reconciled = true
+{% enddocs %}
+
+{% docs int_treasury_reconciliations__reconciled_by %}
+If manually reconciled, the email of the person who reconciled the transaction
 {% enddocs %}

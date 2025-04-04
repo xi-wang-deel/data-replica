@@ -5,7 +5,7 @@
     unique_key = 'reconciliation_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'treasury',
-    tags = ['quicksync']
+    tags = ['hourly']
 ) }}
 
 with final as (
@@ -31,6 +31,7 @@ with final as (
         attachment_currency,
         -- Booleans
         is_reconciled,
+        is_processed,
         -- Dates
         -- Timestamps
         created_at,

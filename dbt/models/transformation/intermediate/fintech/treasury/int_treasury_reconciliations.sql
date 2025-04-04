@@ -43,6 +43,11 @@ final as (
         r.difference,
         -- Booleans
         r.is_reconciled,
+        case
+            when r.type in ('Inter-Account', 'Inter-Company') then true /*Intercompany transactions should include or receiver_id and sender_id to identify the pair*/
+            when r.receiver_id is not null or sender_id is not null then false /*If has sender/receiver and it's not intercompany, the transaction is considered failed or returned*/
+            else true
+        end as is_processed,
         -- Dates
         -- Timestamps
         r.created_at,

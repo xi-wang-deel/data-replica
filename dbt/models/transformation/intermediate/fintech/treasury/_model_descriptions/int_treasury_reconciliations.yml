@@ -40,6 +40,10 @@ models:
         description: |
           {{ doc("int_treasury_reconciliations__type") }}
 
+      - name: reconciled_by
+        description: |
+          {{ doc("int_treasury_reconciliations__reconciled_by") }}          
+
       - name: attachment_counter_party_amount
         description: |
           {{ doc("int_treasury_reconciliations__attachment_counter_party_amount") }}
@@ -72,6 +76,10 @@ models:
         description: |
           {{ doc("int_treasury_reconciliations__is_reconciled") }}
 
+      - name: is_processed
+        description: |
+          {{ doc("int_treasury_reconciliations__is_processed") }}          
+
       - name: deel_platform_id
         description: |
           {{ doc("int_treasury_reconciliations__deel_platform_id") }}
@@ -91,3 +99,7 @@ models:
       - name: created_at
         description: |
           {{ doc("int_treasury_reconciliations__created_at") }}
+
+      - name: reconciled_at
+        description: |
+          {{ doc("int_treasury_reconciliations__reconciled_at") }}
