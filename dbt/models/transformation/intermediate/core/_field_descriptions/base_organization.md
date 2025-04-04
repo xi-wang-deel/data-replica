@@ -485,3 +485,7 @@ Boolean, whether the organization has reseller tag in the admin platform.
 {% docs base_organization__enabled_integrations %}
 List of enabled integrations linked to an organization.
 {% enddocs %}
+
+{% docs base_organization__first_contract_activated_at %}
+Timestamp when the first contract of the organization got activated
+{% enddocs %}

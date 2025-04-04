@@ -48,7 +48,8 @@ first_date_for_organization_profiles_input as ( -- noqa: PRS
 first_date_for_organization_contracts_input as (
     select
         coalesce(bt.organization_id, eo.organization_id) as organization_id,
-        min(c.created_at) as first_contract_date
+        min(c.created_at) as first_contract_date,
+        min(c.activated_at) as first_contract_activated_at
     from
         {{ ref('stg_deel_public__contract') }} as c
         left join {{ ref('base_team') }} as bt
@@ -899,6 +900,7 @@ final as (
         aopt.netx_terms_created_at,
         cs.first_credit_score_created_at,
         aeo.organization_feature_created_at as ats_enabled_at,
+        fco.first_contract_activated_at,
 
         -- Timestamps - Product Activation
         org.deel_it_activated_at,
@@ -1041,6 +1043,8 @@ final as (
             on org.organization_id = active_integrations.organization_id
         left join verification_letter_settings
             on org.organization_id = verification_letter_settings.organization_id
+        left join first_date_for_organization_contracts_input as fco
+            on org.organization_id = fco.organization_id
 )
 
 select *

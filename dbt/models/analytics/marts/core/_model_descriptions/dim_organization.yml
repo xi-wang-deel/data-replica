@@ -1158,3 +1158,7 @@ models:
       - name: is_verification_letter_settings_enabled
         description: |
           {{ doc("stg_salesforce_deel_accounts__ae_territory_designation") }}
+
+      - name: first_contract_activated_at
+        description: |
+          {{ doc("base_organization__first_contract_activated_at") }}
