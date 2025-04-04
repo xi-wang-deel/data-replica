@@ -816,3 +816,14 @@
 
   model: alert_treasury_mercury_account_migration
   slack_users_column: csm_slack_id
+
+- name: alert_payments_alviere_weekly_clients_usp
+  owner: payments
+  type: send_query_results
+  schedule_interval: '0 9 * * 1'
+  channel: C08944A3P7V
+  message: |
+    Here is a list of the USP clients that had high-volume Alviere transaction(s) last week:
+    
+    cc: <@U04CF0AB5ST>, <@U03RFATB2JH>
+  model: alert_payments_alviere_weekly_clients_usp

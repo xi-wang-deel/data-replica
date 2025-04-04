@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: alert_payments_alviere_weekly_clients_usp
+    config:
+      group: payments
+    description: |
+      This alert sends a weekly alert to usp-payin-limits on the clients and amounts paid via Alviere in the past week.
+    columns:
+      - name: legal_entity_id
+        description: |
+          {{ doc("alert_payments_alviere_weekly_clients_usp__legal_entity_id") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("alert_payments_alviere_weekly_clients_usp__legal_entity_name") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("alert_payments_alviere_weekly_clients_usp__payment_method") }}
+
+      - name: sum_amount_usd
+        description: |
+          {{ doc("alert_payments_alviere_weekly_clients_usp__sum_amount_usd") }}
