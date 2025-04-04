@@ -25,7 +25,8 @@ account_users as (
 
 open_opportunities as (
     select * from {{ ref('stg_salesforce_deel__opportunities_daily') }}
-    where partition_date >= '2025-03-10' -- scoring starts only from March 2025
+    where
+        partition_date >= '2025-03-10' -- scoring starts only from March 2025
         and stage_name not in ('Closed Won', 'Closed Lost')
 ),
 
@@ -33,10 +34,9 @@ events_scored as (
     select
         e.*,
         coalesce(
-            iff(event_lifecycle_status = 'existing', s.existing_business_event_score, s.event_score), 0
+            iff(e.event_lifecycle_status = 'existing', s.existing_business_event_score, s.event_score), 0
         ) as event_score,
-        s.marketing_qualified_reason,
-        row_number() over (partition by e.account_user_id order by e.event_at) as row_num
+        s.marketing_qualified_reason
     from events as e
         inner join scores as s
             on e.event_unique_key = s.unique_key
@@ -54,13 +54,24 @@ events_with_opportunities as (
         left join account_users as au
             on es.account_user_id = au.account_user_id
         left join open_opportunities as oo
-            on au.contact_id = oo.main_poc_c
-            and es.event_at >= oo.partition_date
-    where event_score > 0
+            on
+                au.contact_id = oo.main_poc_c
+                and es.event_at >= oo.partition_date
+    where es.event_score > 0
     group by all
 ),
 
-recursive_scoring AS (
+events_ordered as (
+    select
+        *,
+        row_number() over (
+            partition by account_user_id
+            order by event_at
+        ) as row_num
+    from events_with_opportunities
+),
+
+recursive_scoring as (
     -- Base case: first row for each user
     select
         *,
@@ -71,8 +82,8 @@ recursive_scoring AS (
         -- if we did reset on this row, record last_reset_at as event_at, else null
         iff(event_score >= {{ marketing_qualified_score_threshold }}, event_at, null) as last_reset_at,
         -- initialize reset_group
-        1 AS reset_group
-    from events_with_opportunities
+        1 as reset_group
+    from events_ordered
     where row_num = 1
 
     union all
@@ -100,9 +111,10 @@ recursive_scoring AS (
         -- if the parent row triggered a reset, *this* row starts a new group; otherwise stay in the parent's group
         iff(rs.score_reset_flag = 1, rs.reset_group + 1, rs.reset_group) as reset_group
     from recursive_scoring as rs
-        inner join events_with_opportunities as eo
-            on rs.account_user_id = eo.account_user_id
-            and rs.row_num + 1 = eo.row_num
+        inner join events_ordered as eo
+            on
+                rs.account_user_id = eo.account_user_id
+                and rs.row_num + 1 = eo.row_num
 ),
 
 property_flagged as (
@@ -121,22 +133,30 @@ property_flagged as (
         ) as event_object,
         -- get the last valid marketing_qualified reason of the reset group
         last_value(marketing_qualified_reason ignore nulls)
-            over (partition by account_user_id, reset_group order by event_at)
+            over (
+                partition by account_user_id, reset_group
+                order by event_at
+            )
             as reset_group_last_marketing_qualified_reason,
-        datediff('day',
-            lag(last_reset_at) over (partition by account_user_id order by event_at)
-            , last_reset_at
+        datediff(
+            'day',
+            lag(last_reset_at) over (
+                partition by account_user_id
+                order by event_at
+            ),
+            last_reset_at
         ) as days_since_last_reset,
         /* MQL Conditions:
         - Achieve threshold score (100) after last reset.
         - Enforce 90-day cooldown before requalifying as MQL.
         - Exception: Immediate MQL if reason includes 'Demo' and contact has no open opportunity.
         */
-        iff(score_reset_flag = 1
-                and (
-                    (days_since_last_reset is null or days_since_last_reset >= {{ marketing_qualified_cooldown_days }})
-                    or (marketing_qualified_reason like ('% Demo') and event_has_open_opportunity = false)
-                ),
+        iff(
+            score_reset_flag = 1
+            and (
+                (days_since_last_reset is null or days_since_last_reset >= {{ marketing_qualified_cooldown_days }})
+                or (marketing_qualified_reason like ('% Demo') and event_has_open_opportunity = false)
+            ),
             'marketing_qualified_reason',
             null
         ) as property,

@@ -71,7 +71,9 @@ modeled as (
             when event_action in ('content_downloaded', 'form_submitted') then 'int_hubspot_form_submission_events'
         end as source,
         count(*) as num_rows
-    from {{ ref('int_account_user_events') }}
+    from {{ ref('int_account_user_events') }} as e
+        inner join {{ ref('int_account_users') }} as u
+            on e.account_user_id = u.account_user_id
     where event_at::date = current_date()
         and source is not null
     group by 1
