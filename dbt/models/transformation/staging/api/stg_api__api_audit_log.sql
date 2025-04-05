@@ -13,7 +13,7 @@ with final as (
         -- Primary Key
 
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['dag_id', 'task_id', 'url', 'created_at']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['dag_id', 'task_id', 'url', 'created_at', 'parameters', 'request_started_at']) }} as unique_key,
         dag_id,
         task_id,
 
