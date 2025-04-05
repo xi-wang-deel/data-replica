@@ -174,35 +174,35 @@ dimension_group: deactivated_at {
   https://docs.google.com/document/d/1mpbK6u9DGTxqLHL5Np5Wyzbp0GZrdjKyjtzgfcCLrC8/edit?tab=t.0#heading=h.ynpcb2bo2bau"
 }
 
-  dimension: is_in_risk_critera_1 {
+  dimension: is_in_risk_category_1 {
     type: yesno
     group_label: "COR Compliance Risk Identifiers"
-    sql: ${TABLE}.is_in_risk_critera_1 ;;
-    description: "This risk criteria is true if the contract has a COR eligibility assessment (record exists)"
+    sql: ${TABLE}.is_in_risk_category_1 ;;
+    description: "This risk category is true if the contract has a COR eligibility assessment (record exists)"
   }
 
-dimension: is_in_risk_critera_2 {
+dimension: is_in_risk_category_2 {
   type: yesno
   group_label: "COR Compliance Risk Identifiers"
-  sql: ${TABLE}.is_in_risk_critera_2 ;;
-  description: "This risk criteria is true if worker tax residency country is the same as client legal entity country"
+  sql: ${TABLE}.is_in_risk_category_2 ;;
+  description: "This risk category is true if worker tax residency country is the same as client legal entity country"
 }
 
-dimension: is_in_risk_critera_3 {
+dimension: is_in_risk_category_3 {
   type: yesno
   group_label: "COR Compliance Risk Identifiers"
-  sql: ${TABLE}.is_in_risk_critera_3 ;;
-  description: "This risk criteria is true if any of below is true:
+  sql: ${TABLE}.is_in_risk_category_3 ;;
+  description: "This risk category is true if any of below is true:
   1. Job title / Seniority level is one of Prohibited Seniorities (level 4 and above)
   2. Job title is one of Excluded Proffessions (eg. Doctor, laborer etc.)
   3. Organization Industry is one of Porhibited industries (eg. crypto, gambling etc.)"
 }
 
-dimension: is_in_risk_critera_4 {
+dimension: is_in_risk_category_4 {
   type: yesno
   group_label: "COR Compliance Risk Identifiers"
-  sql: ${TABLE}.is_in_risk_critera_4 ;;
-  description: "This risk criteria is true if worker tax residency country is in an extreme risk Country (eg. AF, CD)"
+  sql: ${TABLE}.is_in_risk_category_4 ;;
+  description: "This risk category is true if worker tax residency country is in an extreme risk Country (eg. AF, CD)"
 }
 
 dimension: is_worker_in_us {
@@ -270,108 +270,108 @@ dimension: has_client_le_with_local_payment {
     description: "Total number of client legal entities that have/had cor contracts"
   }
 
-  measure: count_cor_contracts_that_pass_all_risk_criteria {
+  measure: count_cor_contracts_that_pass_all_risk_categories {
     type: count_distinct
-    label: "Count COR Contracts that pass all risk criteria"
+    label: "Count COR Contracts that pass all risk categories"
     sql: ${contract_id} ;;
-    description: "Total number of COR contracts that pass all risk criteria."
-    filters: [is_in_risk_critera_2: "no", is_in_risk_critera_3: "no", is_in_risk_critera_4: "no"]
+    description: "Total number of COR contracts that pass all risk categories."
+    filters: [is_in_risk_category_1: "no", is_in_risk_category_2: "no", is_in_risk_category_3: "no", is_in_risk_category_4: "no"]
   }
 
-  measure: count_cor_contracts_that_fail_one_plus_risk_criterias {
+  measure: count_cor_contracts_that_fail_one_plus_risk_categories {
     type: count_distinct
-    label: "Count COR Contracts that fail 1+ risk criterias"
+    label: "Count COR Contracts that fail 1+ risk categories"
     sql: CASE
           WHEN
-            (CASE WHEN ${is_in_risk_critera_1} THEN 1 ELSE 0 END) +
-            (CASE WHEN ${is_in_risk_critera_2} THEN 1 ELSE 0 END) +
-            (CASE WHEN ${is_in_risk_critera_3} THEN 1 ELSE 0 END) +
-            (CASE WHEN ${is_in_risk_critera_4} THEN 1 ELSE 0 END)
+            (CASE WHEN ${is_in_risk_category_1} THEN 1 ELSE 0 END) +
+            (CASE WHEN ${is_in_risk_category_2} THEN 1 ELSE 0 END) +
+            (CASE WHEN ${is_in_risk_category_3} THEN 1 ELSE 0 END) +
+            (CASE WHEN ${is_in_risk_category_4} THEN 1 ELSE 0 END)
           >= 1
           THEN${contract_id}
           ELSE NULL
           END ;;
-    description: "Count COR Contracts that fail 1 or more risk criterias"
+    description: "Count COR Contracts that fail 1 or more risk categories"
   }
 
-  measure: count_cor_contracts_that_fail_two_plus_risk_criterias {
+  measure: count_cor_contracts_that_fail_two_plus_risk_categories {
     type: count_distinct
-    label: "Count COR Contracts that fail 2+ risk criterias"
+    label: "Count COR Contracts that fail 2+ risk categories"
     sql: CASE
           WHEN
-            (CASE WHEN ${is_in_risk_critera_1} THEN 1 ELSE 0 END) +
-            (CASE WHEN ${is_in_risk_critera_2} THEN 1 ELSE 0 END) +
-            (CASE WHEN ${is_in_risk_critera_3} THEN 1 ELSE 0 END) +
-            (CASE WHEN ${is_in_risk_critera_4} THEN 1 ELSE 0 END)
+            (CASE WHEN ${is_in_risk_category_1} THEN 1 ELSE 0 END) +
+            (CASE WHEN ${is_in_risk_category_2} THEN 1 ELSE 0 END) +
+            (CASE WHEN ${is_in_risk_category_3} THEN 1 ELSE 0 END) +
+            (CASE WHEN ${is_in_risk_category_4} THEN 1 ELSE 0 END)
           >= 2
           THEN${contract_id}
           ELSE NULL
           END ;;
-    description: "Count COR Contracts that fail 2 or more risk criterias"
+    description: "Count COR Contracts that fail 2 or more risk categories"
   }
 
-  measure: count_cor_contracts_that_fail_three_plus_risk_criterias {
+  measure: count_cor_contracts_that_fail_three_plus_risk_categories {
     type: count_distinct
-    label: "Count COR Contracts that fail 3+ risk criterias"
+    label: "Count COR Contracts that fail 3+ risk categories"
     sql: CASE
     WHEN
-      (CASE WHEN ${is_in_risk_critera_1} THEN 1 ELSE 0 END) +
-      (CASE WHEN ${is_in_risk_critera_2} THEN 1 ELSE 0 END) +
-      (CASE WHEN ${is_in_risk_critera_3} THEN 1 ELSE 0 END) +
-      (CASE WHEN ${is_in_risk_critera_4} THEN 1 ELSE 0 END)
+            (CASE WHEN ${is_in_risk_category_1} THEN 1 ELSE 0 END) +
+            (CASE WHEN ${is_in_risk_category_2} THEN 1 ELSE 0 END) +
+            (CASE WHEN ${is_in_risk_category_3} THEN 1 ELSE 0 END) +
+            (CASE WHEN ${is_in_risk_category_4} THEN 1 ELSE 0 END)
     >= 3
     THEN${contract_id}
     ELSE NULL
     END ;;
-    description: "Count COR Contracts that fail 3 or more risk criterias"
+    description: "Count COR Contracts that fail 3 or more risk categories"
   }
 
-  measure: count_cor_contracts_that_fail_all_risk_criterias {
+  measure: count_cor_contracts_that_fail_all_risk_categories {
     type: count_distinct
-    label: "Count COR Contracts that fail all risk criterias"
+    label: "Count COR Contracts that fail all risk categories"
     sql:${contract_id} ;;
-    description: "Count COR Contracts that fail all 4 of the risk criterias"
-    filters: [is_in_risk_critera_2: "yes", is_in_risk_critera_3: "yes", is_in_risk_critera_4: "yes"]
+    description: "Count COR Contracts that fail all 4 of the risk categories"
+    filters: [is_in_risk_category_1: "yes", is_in_risk_category_2: "yes", is_in_risk_category_3: "yes", is_in_risk_category_4: "yes"]
   }
 
-  measure: pct_cor_contracts_that_pass_all_risk_criterias {
+  measure: pct_cor_contracts_that_pass_all_risk_categories {
     type: number
-    label: "% COR contracts that pass all risk criteria"
-    sql: ${count_cor_contracts_that_pass_all_risk_criteria} / nullif(${count_cor_contracts}, 0) ;;
+    label: "% COR contracts that pass all risk categories"
+    sql: ${count_cor_contracts_that_pass_all_risk_categories} / nullif(${count_cor_contracts}, 0) ;;
     value_format_name: percent_1
-    description: "Percentage of COR contracts that passes all risk criteria"
+    description: "Percentage of COR contracts that passes all risk categories"
   }
 
-  measure: pct_cor_contracts_that_fail_all_risk_criterias {
+  measure: pct_cor_contracts_that_fail_all_risk_categories {
     type: number
-    label: "% COR contracts that fail all risk criterias"
-    sql: ${count_cor_contracts_that_fail_all_risk_criterias} / nullif(${count_cor_contracts}, 0) ;;
+    label: "% COR contracts that fail all risk categories"
+    sql: ${count_cor_contracts_that_fail_all_risk_categories} / nullif(${count_cor_contracts}, 0) ;;
     value_format_name: percent_1
-    description: "Percentage of COR contracts that fails all risk criterias"
+    description: "Percentage of COR contracts that fails all risk categories"
   }
 
-  measure: pct_cor_contracts_that_fail_one_plus_risk_criterias {
+  measure: pct_cor_contracts_that_fail_one_plus_risk_categories {
     type: number
-    label: "% COR contracts that fail 1+ risk criterias"
-    sql: ${count_cor_contracts_that_fail_one_plus_risk_criterias} / nullif(${count_cor_contracts}, 0) ;;
+    label: "% COR contracts that fail 1+ risk categories"
+    sql: ${count_cor_contracts_that_fail_one_plus_risk_categories} / nullif(${count_cor_contracts}, 0) ;;
     value_format_name: percent_1
-    description: "Percentage of COR contracts that 1 or more risk criterias"
+    description: "Percentage of COR contracts that 1 or more risk categories"
   }
 
-  measure: pct_cor_contracts_that_fail_two_plus_risk_criterias {
+  measure: pct_cor_contracts_that_fail_two_plus_risk_categories{
     type: number
-    label: "% COR contracts that fail 2+ risk criterias"
-    sql: ${count_cor_contracts_that_fail_two_plus_risk_criterias} / nullif(${count_cor_contracts}, 0) ;;
+    label: "% COR contracts that fail 2+ risk categories"
+    sql: ${count_cor_contracts_that_fail_two_plus_risk_categories} / nullif(${count_cor_contracts}, 0) ;;
     value_format_name: percent_1
-    description: "Percentage of COR contracts that 2 or more risk criterias"
+    description: "Percentage of COR contracts that 2 or more risk categories"
   }
 
-  measure: pct_cor_contracts_that_fail_three_plus_risk_criterias {
+  measure: pct_cor_contracts_that_fail_three_plus_risk_categories {
     type: number
-    label: "% COR contracts that fail 3+ risk criterias"
-    sql: ${count_cor_contracts_that_fail_three_plus_risk_criterias} / nullif(${count_cor_contracts}, 0) ;;
+    label: "% COR contracts that fail 3+ risk categories"
+    sql: ${count_cor_contracts_that_fail_three_plus_risk_categories} / nullif(${count_cor_contracts}, 0) ;;
     value_format_name: percent_1
-    description: "Percentage of COR contracts that 3 or more risk criterias"
+    description: "Percentage of COR contracts that 3 or more risk categories"
   }
 
 
