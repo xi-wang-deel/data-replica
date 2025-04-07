@@ -95,3 +95,19 @@ models:
           {{ doc("stg_deel_revenue__is_manual") }}
         data_tests:
           - not_null
+
+      - name: governing_company
+        description: |
+          {{ doc("fact_revenues_base__governing_company") }}    
+
+      - name: primary_product_code
+        description: |
+          {{ doc("fact_revenues_base__primary_product_code") }}  
+
+      - name: revenue_stream_code
+        description: |
+          {{ doc("stg_deel_revenue__revenue_stream_code") }}    
+
+      - name: recognition_date_source
+        description: |
+          {{ doc("stg_deel_revenue__recognition_date_source") }}

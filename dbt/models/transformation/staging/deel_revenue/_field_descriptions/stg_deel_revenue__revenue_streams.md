@@ -1,4 +1,3 @@
-
 # stg_deel_revenue__revenue_streams
 
 {% docs stg_deel_revenue__revenue_stream_id %}
@@ -81,4 +80,12 @@ New revenue stream name defined by business controls
 
 {% docs stg_deel_revenue__is_manual  %}
 Boolean field identifying if that revenue streams comes from Finance manual sources
+{% enddocs %}
+
+{% docs stg_deel_revenue__revenue_stream_code %}
+Revenue stream name with underscores 
+{% enddocs %}
+
+{% docs stg_deel_revenue__recognition_date_source %}
+Source of the recognition date. It can be invoice issued date, service report period, cycle end date, etc   
 {% enddocs %}
