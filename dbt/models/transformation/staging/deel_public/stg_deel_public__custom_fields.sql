@@ -14,6 +14,7 @@ with final as (
         id as custom_field_id,
         teamid as team_id,
         organizationid as organization_id,
+        data_change_approval_policy_id,
 
         -- Strings
         field_placement,
@@ -23,11 +24,16 @@ with final as (
         provided_by as provided_by_client_or_worker,
         name,
         type,
+        currency,
+        association_name,
+        group_permission_set,
 
         -- Booleans
         required as is_required,
         is_enabled,
         is_sensitive,
+        is_multiselect,
+        enable_associations as are_associations_enabled,
 
         -- Array
         only_for_worker_types,

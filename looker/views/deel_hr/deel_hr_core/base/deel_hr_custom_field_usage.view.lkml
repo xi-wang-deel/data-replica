@@ -41,21 +41,25 @@ view: deel_hr_custom_field_usage {
 
   dimension: field_name {
     type: string
+    description: "Name of the custom field"
     sql: ${TABLE}."FIELD_NAME" ;;
   }
 
   dimension: field_type {
     type: string
+    description: "Type of custom field"
     sql: ${TABLE}."FIELD_TYPE" ;;
   }
 
   dimension: field_value {
     type: string
+    description: "Value in field"
     sql: ${TABLE}."FIELD_VALUE" ;;
   }
 
   dimension: field_placement {
     type: string
+    description: "To define the place where we will connect the value: contract or hris_profile"
     sql: ${TABLE}."FIELD_PLACEMENT" ;;
   }
 
@@ -105,24 +109,43 @@ view: deel_hr_custom_field_usage {
 
   dimension: default_value {
     type: string
+    description: "Default value for the custom field"
     sql: ${TABLE}."DEFAULT_VALUE" ;;
   }
+
   dimension: provided_by_client_or_worker {
     type: string
+    description: "Specifies if the custom field is to be provided by client or worker"
     sql: ${TABLE}."PROVIDED_BY_CLIENT_OR_WORKER" ;;
   }
+
+  dimension: group_permission_set {
+    type: string
+    description: "Permissions set group that can view/edit this custom field"
+    sql: ${TABLE}."GROUP_PERMISSION_SET" ;;
+  }
+
+  dimension: data_change_approval_policy_id {
+    type: string
+    description: "FK to approval_policies. Reference to the approval policy governing changes to values in this custom field"
+    sql: ${TABLE}."DATA_CHANGE_APPROVAL_POLICY_ID" ;;
+  }
+
   dimension: is_required {
     type: yesno
+    description: "Specifies if the custom field is mandatory or not"
     sql: ${TABLE}."IS_REQUIRED" ;;
   }
 
   dimension: is_enabled {
     type: yesno
+    description: "Specifies if the custom field is enabled or not"
     sql: ${TABLE}."IS_ENABLED" ;;
   }
 
   dimension: is_sensitive {
     type: yesno
+    description: "Specifies if the custom field contains sensitive information"
     sql: ${TABLE}."IS_SENSITIVE" ;;
   }
 

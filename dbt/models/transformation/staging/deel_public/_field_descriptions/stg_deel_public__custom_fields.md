@@ -55,3 +55,19 @@ Specifies if the custom field contains sensitive information
 {% docs deel_public_custom_fields__only_for_worker_types %}
 Specifies if the custom field is only meant for a specific type of workers
 {% enddocs %}
+
+{% docs deel_public_custom_fields__group_permission_set %}
+Permissions set group that can view/edit this custom field
+{% enddocs %}
+
+{% docs deel_public_custom_fields__data_change_approval_policy_id %}
+FK to approval_policies. Reference to the approval policy governing changes to values in this custom field
+{% enddocs %}
+
+{% docs deel_public_custom_fields__field_placement %}
+To define the place where we will connect the value: contract or hris_profile
+{% enddocs %}
+
+{% docs deel_public_custom_fields__description %}
+Description of the field (optional)
+{% enddocs %}

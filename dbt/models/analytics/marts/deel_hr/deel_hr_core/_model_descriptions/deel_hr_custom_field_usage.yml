@@ -4,10 +4,7 @@ models:
   - name: deel_hr_custom_field_usage
     config:
       group: deelhr_engage_onboarding
-    description: |
-      Owner: Elijah Evans, Platform Team
-      Slack Channel ID: C053J8H89K2
-
+    description:
       Table used by Deel HR product team to measure the adoption and understand client usage of 
       custom fields for Deel HR
 
@@ -51,3 +48,19 @@ models:
       - name: value_created_at
         description: |
           {{ doc("int_deel_hr_custom_field_usage__value_created_at") }}
+
+      - name: group_permission_set
+        description: |
+          {{ doc("deel_public_custom_fields__group_permission_set") }}
+
+      - name: data_change_approval_policy_id
+        description: |
+          {{ doc("deel_public_custom_fields__data_change_approval_policy_id") }}
+
+      - name: field_placement
+        description: |
+          {{ doc("deel_public_custom_fields__field_placement") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_public_custom_fields__description") }}

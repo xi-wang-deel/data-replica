@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public__custom_fields
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Elijah Evans, Platform Team
-      Slack Channel ID: C053J8H89K2
-
-      DEV Owner: TBD
-
       This model is for storing the deel_public.customfields source.
 
     columns:
@@ -69,3 +66,19 @@ models:
       - name: only_for_worker_types
         description: |
           {{ doc("deel_public_custom_fields__only_for_worker_types") }}
+
+      - name: group_permission_set
+        description: |
+          {{ doc("deel_public_custom_fields__group_permission_set") }}
+
+      - name: data_change_approval_policy_id
+        description: |
+          {{ doc("deel_public_custom_fields__data_change_approval_policy_id") }}
+
+      - name: field_placement
+        description: |
+          {{ doc("deel_public_custom_fields__field_placement") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_public_custom_fields__description") }}

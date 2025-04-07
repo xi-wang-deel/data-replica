@@ -48,6 +48,8 @@ final as (
         cf.is_enabled,
         cf.is_sensitive,
         cf.only_for_worker_types,
+        cf.group_permission_set,
+        cf.data_change_approval_policy_id,
         coalesce(hp.value, ccf.value, cf.filed_values) as field_value,
         coalesce(hp.created_at, ccf.created_at, cf.created_at) as value_created_at,
         coalesce(cfc.custom_field_id is not null, false) as is_country_specific_field,
