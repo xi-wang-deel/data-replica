@@ -44,7 +44,7 @@ deel_ai,connectivity,feature,Connectivity Data Team,TRUE,TRUE,TRUE,FALSE,csm,>=1
 deel_hr_org_chart_relationships,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,TRUE,FALSE,csm,no_adoption: no usage; adoption:  >=1 uses
 eor_hourly_contracts,contract_type,feature,EOR Data Analytics,TRUE,FALSE,TRUE,FALSE,sales,adopted: at least 1 active eor_hourly contract
 hris_contracts,contract_type,product,"Deel HR, Engage & Onboarding",FALSE,TRUE,TRUE,FALSE,sales,adopted: at least 1 active hris contract
-misclassification_assessment,contracts,feature,IC Data Analytics,FALSE,TRUE,TRUE,FALSE,,% of active profiles (IC) with misclassification assessment in the last 12 months; no_adoption 0%; early_adoption <10%; adopted >=10%
+misclassification_assessment,connectivity,feature,Connectivity Data Team,TRUE,TRUE,TRUE,FALSE,,% of active profiles (IC) with misclassification assessment in the last 12 months; no_adoption 0%; early_adoption <10%; adopted >=10%
 deel_hr_setup,hr,product,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,FALSE,,"If an org has active contracts and deel HR setup date is in place, we consider it as adopted."
 deel_hr_custom_fields,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,FALSE,,% of active contracts with at least one custom field value applied; no_adoption =0%; early_adoption <10%; adopted >=10%
 documents_engagement,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,FALSE,,"% of active profiles with document engagement (submission, signature, acknowledgement) in last 180 days; no_adoption = 0%; early_adoption <2%; adopted >=2%"

@@ -5,7 +5,7 @@ models:
     group: contractors
     contract:
       enforced: true
-  description: TBD
+  description: Calculates the daily adoption of the misclassification assessment feature per organization based on completed assessments within a 365-day rolling window.
   columns:
   - name: unique_key
     data_type: string
