@@ -113,6 +113,7 @@ view: +fact_organization_product_features_usage_monthly {
     allowed_value: {label: "Feature: EOR Own Entity Calculator" value: "eor_own_entity_calculator"}
     allowed_value: {label: "Feature: EOR Onboarding AI Passport Validation" value: "eor_onboarding_ai_passport_validation"}
     allowed_value: {label: "Feature: EOR Offboarding Cost Calculator" value: "eor_offboarding_cost_calculator"}
+    allowed_value: {label: "Feature: EOR Offboarding Tools" value: "eor_offboarding_tools_adoption"}
     allowed_value: {label: "Feature: EOR Custom Employee Agreements" value: "eor_custom_employee_agreements"}
     allowed_value: {label: "Feature: EOR Benefit - Pension" value: "eor_benefits_pension"}
     allowed_value: {label: "Feature: EOR Benefit - Mental Health" value: "eor_benefits_mental_health"}
@@ -249,6 +250,7 @@ view: +fact_organization_product_features_usage_monthly {
           when ${feature_name} = 'eor_own_entity_calculator' then 'Feature: EOR Own Entity Calculator'
           when ${feature_name} = 'eor_onboarding_ai_passport_validation' then 'Feature: EOR Onboarding AI Passport Validation'
           when ${feature_name} = 'eor_offboarding_cost_calculator' then 'Feature: EOR Offboarding Cost Calculator'
+          when ${feature_name} = 'eor_offboarding_tools_adoption' then 'Feature: EOR Offboarding Tools'
           when ${feature_name} = 'eor_custom_employee_agreements' then 'Feature: EOR Custom Employee Agreements'
           when ${feature_name} = 'eor_benefits_pension' then 'Feature: EOR Benefit - Pension'
           when ${feature_name} = 'eor_benefits_mental_health' then 'Feature: EOR Benefit - Mental Health'
@@ -370,6 +372,7 @@ view: +fact_organization_product_features_usage_monthly {
           when ${output_metric_name} = 'count_deel_engage_assignments_last_90_days' then 'Count deel engage assignments last 90 days'
           when ${output_metric_name} = 'pct_active_ic_contracts_with_health_insurance' then '% Active IC contracts with health insurance'
           when ${output_metric_name} = 'count_time_tracking_shifts_submitted_30d' then 'Count of time tracking shifts submitted last 30 days'
+          when ${output_metric_name} = 'count_dates_offboarding_features_used_30d' then 'Count of organizations that used offboarding tools' 
           else ${output_metric_name}
         end ;;
     description: "Clean version of an output metric name."
