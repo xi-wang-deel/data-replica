@@ -87,7 +87,7 @@ view: fact_deel_it_service_uptake {
     ]
     sql: ${TABLE}.date_day ;;
     description: "Date (or any less granular time) in which the employees were added / laptops issued"
-    allow_fill: no
+    # allow_fill: no
   }
 
 
