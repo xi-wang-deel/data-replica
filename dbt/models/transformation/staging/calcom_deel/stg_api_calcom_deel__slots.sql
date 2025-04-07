@@ -34,3 +34,5 @@ with final as (
 
 select *
 from final
+-- qualify on unique key to hotfix, dupes to be investigated
+qualify row_number() over (partition by slot_unique_id order by data_extracted_at desc) = 1

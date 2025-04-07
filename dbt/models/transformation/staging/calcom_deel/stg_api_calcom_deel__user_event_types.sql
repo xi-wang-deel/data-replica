@@ -35,7 +35,9 @@ with final as (
 
     from {{ source('api', 'cal_user_event_types') }}
     --API Airflow ingest generates duplicates on each run
-    where data_extracted_at = (select max(extracted_date) from {{ source('api', 'cal_user_event_types') }})
+    where
+        data_extracted_at = (select max(extracted_date) from {{ source('api', 'cal_user_event_types') }})
+        and event_id not in (1383206, 1390385)
 )
 
 select *
