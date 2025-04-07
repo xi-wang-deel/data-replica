@@ -5,7 +5,7 @@ models:
     group: connectivity
     contract:
       enforced: true
-  description: TBD
+  description: This model tracks daily Deel AI adoption based on organizations with AI conversations in the past 30 days.
   columns:
   - name: unique_key
     data_type: string
