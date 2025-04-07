@@ -70,22 +70,6 @@ contractor_withdrawals_fintech_margin as ( -- fintech withdrawal data.
     qualify row_number() over (partition by transaction_id order by withdrawal_created_at asc) = 1
 ),
 
-treasury_reconciliations_agg as ( -- reconciled treasury financial transactions
-    select
-        r.deel_platform_id,
-        r.deel_platform_type,
-        sum(iff(t.direction = 'INCOMING', t.usd_amount, t.usd_amount * -1)) as usd_amount,
-        sum(iff(t.direction = 'INCOMING', t.fee * t.usd_amount / t.amount, t.fee * t.usd_amount / t.amount * -1)) as usd_fee,
-        sum(iff(t.direction = 'INCOMING', t.amount, t.amount * -1)) as amount,
-        sum(iff(t.direction = 'INCOMING', t.fee, t.fee * -1)) as fee
-    from {{ ref('int_treasury_transactions') }} as t
-        left join {{ ref('int_treasury_reconciliations') }} as r
-            on t.reconciliation_id = r.reconciliation_id
-    where
-        r.is_reconciled = true
-    group by all
-),
-
 base_revenue as ( -- transaction early payout revenue
     select
         transaction_id,
@@ -129,46 +113,7 @@ base_refunds as (
 treasury_reconciliation as (
     select *
     from {{ ref('int_reconciliation_funding_transaction') }}
-),
-
-treasury_reconciliations as (-- fix deel_platform_id in TMS to join with transaction_id
-    /*
-    the deel_platform_id in TMS sometimes is not using the right transaction_id, instead it's joining a pay-in with a pay-out with a similar amount
-    the id_adjustment will fix the deel_platform_type by subtracting 0, 1 or 2 to find the correct pay-in transaction
-     */
-    select
-        t.deel_platform_id,
-        t.deel_platform_type,
-        t.usd_amount,
-        t.usd_fee,
-        t.amount,
-        t.fee,
-        case
-            when ft0.transaction_id is not null then 0
-            when ft1.transaction_id is not null then 1
-            when ft2.transaction_id is not null then 2
-        end as id_adjustment,
-        row_number() over (partition by t.deel_platform_id - id_adjustment order by id_adjustment asc) as rn
-
-    from treasury_reconciliations_agg as t
-        left join int_transactions as ft0
-            on
-                t.deel_platform_type = 'Transaction'
-                and t.deel_platform_id = ft0.transaction_id
-                and ft0.transaction_type = 'pay_in'
-        left join int_transactions as ft1
-            on
-                t.deel_platform_type = 'Transaction'
-                and t.deel_platform_id - 1 = ft1.transaction_id
-                and ft1.transaction_type = 'pay_in'
-        left join int_transactions as ft2
-            on
-                t.deel_platform_type = 'Transaction'
-                and t.deel_platform_id - 2 = ft2.transaction_id
-                and ft2.transaction_type = 'pay_in'
-    qualify
-        -- (2024-09) there are 2 transactions that will cause duplication. Applying a row_number to filter out
-        rn = 1
+    where is_processed = true
 ),
 
 base_repayment_rates as (

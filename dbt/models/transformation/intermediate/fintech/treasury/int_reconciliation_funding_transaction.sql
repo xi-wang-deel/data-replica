@@ -33,6 +33,7 @@ treasury_reconciliations_agg as ( -- reconciled treasury financial transactions
         r.deel_platform_id,
         r.deel_platform_type,
         r.reconciliation_id,
+        r.is_processed,
         t.created_at as transaction_created_at,
         sum(iff(t.direction = 'INCOMING', t.usd_amount, t.usd_amount * -1)) as usd_amount,
         sum(iff(t.direction = 'INCOMING', t.fee * div0(t.usd_amount, t.amount), t.fee * div0(t.usd_amount, t.amount) * -1)) as usd_fee,
@@ -66,6 +67,7 @@ treasury_reconciliations as (-- fix deel_platform_id in TMS to join with transac
         t.usd_fee,
         t.amount,
         t.fee,
+        t.is_processed,
         t.transaction_created_at,
         row_number() over (partition by t.deel_platform_id - id_adjustment order by id_adjustment asc) as rn
 
@@ -104,7 +106,7 @@ final as (
         fee,
 
         -- Booleans
-
+        is_processed,
         -- Dates
 
         -- Timestamps

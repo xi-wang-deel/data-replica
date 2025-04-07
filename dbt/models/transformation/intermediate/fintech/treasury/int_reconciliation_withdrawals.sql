@@ -20,7 +20,7 @@ with final as (
         -- Strings
         tt.provider,
         tr.type,
-        tt.currency,    
+        tt.currency,
         tt.provider_tax_fee_currency,
         tt.direction,
         -- Numerics
@@ -39,10 +39,11 @@ with final as (
         tt.market_fx_rate,
         -- Booleans
         tr.is_reconciled,
+        tr.is_processed,
         -- Dates
         -- Timestamps
         tr.reconciled_at,
-        tt.created_at,
+        tt.created_at
         -- Semi-structured data    
 
     from

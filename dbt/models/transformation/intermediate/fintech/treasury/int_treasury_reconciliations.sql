@@ -24,6 +24,7 @@ final as (
         r.external_financial_account_id,
         r.receiver_id,
         receiver.reconciliation_id as sender_id, /*this field exist in the treasury page, but not in the raw data*/
+        coalesce(r.receiver_id, sender_id) as return_id,
         r.deel_platform_id,
         r.netsuite_journal_entry_id,
         r.payments_transaction_id,
@@ -45,7 +46,7 @@ final as (
         r.is_reconciled,
         case
             when r.type in ('Inter-Account', 'Inter-Company') then true /*Intercompany transactions should include or receiver_id and sender_id to identify the pair*/
-            when r.receiver_id is not null or sender_id is not null then false /*If has sender/receiver and it's not intercompany, the transaction is considered failed or returned*/
+            when return_id is not null then false /*If has sender/receiver and it's not intercompany, the transaction is considered failed or returned*/
             else true
         end as is_processed,
         -- Dates

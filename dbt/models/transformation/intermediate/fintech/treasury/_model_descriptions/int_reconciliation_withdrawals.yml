@@ -15,9 +15,9 @@ models:
           - unique
           - not_null
 
-      - name: deel_platform_id
+      - name: withdrawal_id
         description: |
-          {{ doc("int_treasury_reconciliations__deel_platform_id") }}
+          {{ doc("stg_deel_public__withdrawal__withdrawal_id") }}
 
       - name: financial_account_id
         description: |
@@ -71,6 +71,10 @@ models:
         description: |
           {{ doc("int_treasury_reconciliations__is_reconciled") }}
 
+      - name: is_processed
+        description: |
+          {{ doc("int_treasury_reconciliations__is_processed") }}          
+
       - name: market_fx_rate
         description: |
           {{ doc("int_treasury_transactions__market_fx_rate") }}
@@ -110,3 +114,7 @@ models:
       - name: created_at
         description: |
           {{ doc("int_treasury_transactions__created_at") }}
+
+      - name: reconciled_at
+        description: |
+          {{ doc("int_treasury_reconciliations__reconciled_at") }}          

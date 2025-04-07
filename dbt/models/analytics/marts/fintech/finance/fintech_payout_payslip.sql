@@ -1,4 +1,4 @@
---fintech_payout_payslip.sql
+--fintech_payout_payslip
 
 {{ config(
     materialized = 'table',
@@ -87,6 +87,8 @@ base_tms as (
     from {{ ref('int_treasury_transactions') }} as itt
         left join {{ ref('int_treasury_reconciliations') }} as itr
             on itt.reconciliation_id = itr.reconciliation_id
+    where
+        itr.is_processed = true
 ),
 
 final as (

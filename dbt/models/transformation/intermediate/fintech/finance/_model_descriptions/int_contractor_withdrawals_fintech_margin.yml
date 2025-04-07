@@ -30,13 +30,21 @@ models:
         description: |
           {{ doc("int_contractor_withdrawals_fintech_margin__tms_financial_transaction_id") }}
 
+      - name: tms_reconciliation_id
+        description: |
+          {{ doc("int_treasury_reconciliations__reconciliation_id") }}          
+
       - name: tms_financial_account_id
         description: |
           {{ doc("int_contractor_withdrawals_fintech_margin__tms_financial_account_id") }}
 
-      - name: withdrawal_status
+      - name: payment_id
         description: |
-          {{ doc("int_contractor_withdrawals_fintech_margin__withdrawal_status") }}
+          {{ doc("stg_deel_payments__payment__payment_id") }}
+
+      - name: card_transaction_id
+        description: |
+          {{ doc("stg_deel_public__transactions__deel_card_tx_id") }}          
 
       - name: payment_method
         description: |
@@ -189,10 +197,6 @@ models:
       - name: provider_applied_rate
         description: |
           {{ doc("int_contractor_withdrawals_fintech_margin__provider_applied_rate") }}
-
-      - name: tms_provider_fx_rate
-        description: |
-          {{ doc("int_contractor_withdrawals_fintech_margin__tms_provider_fx_rate") }}
 
       - name: total_cashout_lc
         description: |

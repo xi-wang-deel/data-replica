@@ -104,10 +104,6 @@ models:
         description: |
           {{ doc("int_fintech_refund_payin__tms_fx_rate") }}
 
-      - name: count_reconciliations
-        description: |
-          {{ doc("int_fintech_refund_payin__count_reconciliations") }}
-
       - name: settlement_amount
         description: |
           {{ doc("stg_deel_public__withdrawal__settlement_amount") }}

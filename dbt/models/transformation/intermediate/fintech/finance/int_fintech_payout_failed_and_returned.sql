@@ -19,11 +19,15 @@ int_treasury_reconciliations as (
 ),
 
 int_treasury_reconciliations_returned_payouts as (
-    select *
-    from int_treasury_reconciliations
+    /* Distinct is needed because there are aggregated reconciliations (1 rec, many transactions), but all should have the same direction */
+    select distinct r.*
+    from int_treasury_reconciliations as r
+        left join int_treasury_transactions as t
+            on r.reconciliation_id = t.reconciliation_id
     where
-        receiver_id is not null
-        and deel_platform_type in ('Withdrawal', 'ClientRefund', 'Payslip', 'LiabilityReportItem')
+        r.is_processed = false
+        and r.deel_platform_type in ('Withdrawal', 'ClientRefund', 'Payslip', 'LiabilityReportItem')
+        and t.direction = 'OUTGOING'
 ),
 
 int_treasury_account as (
@@ -36,7 +40,7 @@ fact_withdrawals as (
     from {{ ref('fact_withdrawals') }}
 ),
 
-final as ( /*join the payout financial transaction with receiver_id with the returned/failed financial transaction*/
+final as ( /*join the payout financial transaction with return_id with the returned/failed financial transaction*/
     select
         -- IDs
         {{ dbt_utils.generate_surrogate_key(['tt.financial_transaction_id', 'tt2.financial_transaction_id']) }} as unique_key,
@@ -89,7 +93,7 @@ final as ( /*join the payout financial transaction with receiver_id with the ret
         left join int_treasury_transactions as tt
             on rr.reconciliation_id = tt.reconciliation_id
         left join int_treasury_reconciliations as rr2
-            on rr.receiver_id = rr2.reconciliation_id
+            on rr.return_id = rr2.reconciliation_id
         left join int_treasury_transactions as tt2
             on rr2.reconciliation_id = tt2.reconciliation_id
         left join fact_withdrawals as w

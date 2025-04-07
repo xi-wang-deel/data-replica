@@ -83,6 +83,7 @@ tms_base as (
             on t.financial_account_id = a.financial_account_id
     where
         r.deel_platform_type in ('Withdrawal', 'ClientRefund')
+        and r.is_processed = true
     group by all
 ),
 
@@ -94,8 +95,8 @@ base_client_balance_transactions as (
         sum(iff(type = 'DEPOSIT_REFUND', amount, 0)) as invoice_deposit_refund_from_client_balance,
         sum(iff(type = 'REFUND', amount_usd, 0)) as invoice_refund_from_client_balance_usd,
         sum(iff(type = 'REFUND', amount, 0)) as invoice_refund_from_client_balance,
-        sum(iff(type = 'MANUAL_ADJUSTMENT', amount_usd, 0)) as invoice_ajustment_from_client_balance_usd,
-        sum(iff(type = 'MANUAL_ADJUSTMENT', amount, 0)) as invoice_ajustment_from_client_balance
+        sum(iff(type = 'MANUAL_ADJUSTMENT', amount_usd, 0)) as invoice_adjustment_from_client_balance_usd,
+        sum(iff(type = 'MANUAL_ADJUSTMENT', amount, 0)) as invoice_adjustment_from_client_balance
 
     from {{ ref('int_client_balance_transactions') }}
     where
@@ -131,12 +132,12 @@ base_invoices_refunds as (
         coalesce(bc.invoice_deposit_refund_from_client_balance, 0) as deposit_refund_from_client_balance,
         coalesce(bc.invoice_refund_from_client_balance_usd, 0) as refund_from_client_balance_usd,
         coalesce(bc.invoice_refund_from_client_balance, 0) as refund_from_client_balance,
-        coalesce(bc.invoice_ajustment_from_client_balance_usd, 0) as ajustment_from_client_balance_usd,
-        coalesce(bc.invoice_ajustment_from_client_balance, 0) as ajustment_from_client_balance,
+        coalesce(bc.invoice_adjustment_from_client_balance_usd, 0) as adjustment_from_client_balance_usd,
+        coalesce(bc.invoice_adjustment_from_client_balance, 0) as adjustment_from_client_balance,
         i.payment_amount
-        + (deposit_refund_from_client_balance + refund_from_client_balance + ajustment_from_client_balance) as net_payment_amount,
+        + (deposit_refund_from_client_balance + refund_from_client_balance + adjustment_from_client_balance) as net_payment_amount,
         i.payment_amount_usd
-        + (deposit_refund_from_client_balance_usd + refund_from_client_balance_usd + ajustment_from_client_balance_usd) as net_payment_amount_usd,
+        + (deposit_refund_from_client_balance_usd + refund_from_client_balance_usd + adjustment_from_client_balance_usd) as net_payment_amount_usd,
         bc.invoice_id is not null as is_client_balance_transaction,
         bc.refund_client_balance_currency
     from base_invoices as i
@@ -201,8 +202,8 @@ base_invoices_refunds_joined as (
         i.deposit_refund_from_client_balance,
         i.refund_from_client_balance_usd,
         i.refund_from_client_balance,
-        i.ajustment_from_client_balance_usd,
-        i.ajustment_from_client_balance,
+        i.adjustment_from_client_balance_usd,
+        i.adjustment_from_client_balance,
         i.net_payment_amount,
         i.net_payment_amount_usd,
         coalesce(tms_withdrawal.base_total_fees, tms_client_refund.base_total_fees) as total_fees,
@@ -296,8 +297,8 @@ final as (
         deposit_refund_from_client_balance,
         refund_from_client_balance_usd,
         refund_from_client_balance,
-        ajustment_from_client_balance_usd,
-        ajustment_from_client_balance,
+        adjustment_from_client_balance_usd,
+        adjustment_from_client_balance,
         net_payment_amount,
         net_payment_amount_usd,
         total_fees,

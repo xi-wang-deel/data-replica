@@ -41,7 +41,7 @@ tms_base as ( --base CTE with all TMS data
     from {{ ref('int_reconciliation_withdrawals') }}
     where
         direction = 'OUTGOING'
-        and receiver_id is null /*exclude refunds*/
+        and is_processed = true
 ),
 
 fact_withdrawals as (

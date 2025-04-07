@@ -100,9 +100,9 @@ models:
         description: |
           {{ doc("int_fintech_refund_payin__refund_source") }}
 
-      - name: count_reconciliations
+      - name: tms_fx_rate
         description: |
-          {{ doc("int_fintech_refund_payin__count_reconciliations") }}
+          {{ doc("int_fintech_refund_payin__tms_fx_rate") }}
 
       - name: settlement_amount
         description: |
@@ -159,6 +159,38 @@ models:
       - name: fintech_revenue_reconciliation_usd
         description: |
           {{ doc("int_fintech_refund_payin__fintech_revenue_reconciliation_usd") }}
+
+      - name: deposit_refund_from_client_balance_usd
+        description: |
+          {{ doc("int_fintech_refund_payin__deposit_refund_from_client_balance_usd") }}
+
+      - name: deposit_refund_from_client_balance
+        description: |
+          {{ doc("int_fintech_refund_payin__deposit_refund_from_client_balance") }}
+
+      - name: refund_from_client_balance_usd
+        description: |
+          {{ doc("int_fintech_refund_payin__refund_from_client_balance_usd") }}
+
+      - name: refund_from_client_balance
+        description: |
+          {{ doc("int_fintech_refund_payin__refund_from_client_balance") }}
+
+      - name: adjustment_from_client_balance_usd
+        description: |
+          {{ doc("int_fintech_refund_payin__adjustment_from_client_balance_usd") }}
+
+      - name: adjustment_from_client_balance
+        description: |
+          {{ doc("int_fintech_refund_payin__adjustment_from_client_balance") }}
+
+      - name: net_payment_amount
+        description: |
+          {{ doc("int_fintech_refund_payin__net_payment_amount") }}
+
+      - name: net_payment_amount_usd
+        description: |
+          {{ doc("int_fintech_refund_payin__net_payment_amount_usd") }}
 
       - name: total_fees
         description: |
@@ -218,7 +250,7 @@ models:
 
       - name: is_paired
         description: |
-          {{ doc("int_fintech_refund_payin__is_paired") }}
+          {{ doc("int_fintech_refund_payin__is_paired") }}          
 
       - name: is_currency_consistent
         description: |
@@ -227,10 +259,6 @@ models:
       - name: is_amount_consistent
         description: |
           {{ doc("int_fintech_refund_payin__is_amount_consistent") }}
-
-      - name: is_deel_internal
-        description: |
-          {{ doc("int_fintech_refund_payin__is_deel_internal") }}
 
       - name: has_incoming_transaction
         description: |

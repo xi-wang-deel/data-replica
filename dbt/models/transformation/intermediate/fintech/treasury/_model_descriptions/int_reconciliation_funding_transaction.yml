@@ -46,6 +46,10 @@ models:
         description: |
            {{ doc("int_reconciliation_funding_transaction__fee") }}
 
+      - name: is_processed
+        description: |
+          {{ doc("int_treasury_reconciliations__is_processed") }}     
+
       - name: transaction_created_at
         description: |
            {{ doc("int_reconciliation_funding_transaction__transaction_created_at") }}

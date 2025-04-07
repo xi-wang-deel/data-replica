@@ -45,8 +45,23 @@ int_treasury_transactions as (
 int_treasury_reconciliations as (
     select *
     from {{ ref('int_treasury_reconciliations') }}
+),
+
+int_treasury_reconciliations_withdrawals as (
+    select *
+    from int_treasury_reconciliations
     where
         deel_platform_type = 'Withdrawal'
+        and is_processed = true
+),
+
+int_treasury_transactions_reconciliations as (
+    select t.*
+    from int_treasury_transactions as t
+        left join int_treasury_reconciliations as r
+            on t.reconciliation_id = r.reconciliation_id
+    where
+        r.is_processed = true
 ),
 
 int_fintech_refund_payin as (
@@ -131,7 +146,7 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
                 cb.adjusted_item_id = ci.invoice_id
                 and cb.adjusted_type in ('EOR_FUNDING_PAY_IN')
 
-        left join int_treasury_reconciliations as ftr
+        left join int_treasury_reconciliations_withdrawals as ftr
             on
                 cb.adjusted_item_id = ftr.deel_platform_id
                 and cb.adjusted_type in ('WITHDRAWAL')
@@ -139,7 +154,7 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         left join fact_withdrawals as fw
             on ftr.deel_platform_id = fw.withdrawal_id
 
-        left join int_treasury_transactions as ftt
+        left join int_treasury_transactions_reconciliations as ftt
             on ftr.reconciliation_id = ftt.reconciliation_id
 
         left join int_fintech_refund_payin as fmr

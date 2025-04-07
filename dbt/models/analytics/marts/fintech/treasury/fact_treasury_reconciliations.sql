@@ -15,6 +15,7 @@ with final as (
         external_financial_account_id,
         receiver_id,
         sender_id,
+        return_id,
         deel_platform_id,
         netsuite_journal_entry_id,
         -- Strings

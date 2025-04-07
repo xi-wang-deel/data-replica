@@ -32,9 +32,13 @@ models:
         description: |
           {{ doc("gross_to_net_payroll_reports__g2n_report_id") }}
 
+      - name: g2n_report_item_id
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__g2n_report_item_id") }}          
+
       - name: payslip_id
         description: |
-          {{ doc("deel_public__payslips_payslip_id") }}
+          {{ doc("deel_public__payslips_payslip_id") }}          
 
       - name: reconciliation_id
         description: |
@@ -80,7 +84,7 @@ models:
         description: |
           {{ doc("fintech_payout_payslip__payslip_tms_type") }}
 
-      - name: contract_type_main
+      - name: payslip_type
         description: |
           {{ doc("fact_payslips__contract_type_main") }}
 

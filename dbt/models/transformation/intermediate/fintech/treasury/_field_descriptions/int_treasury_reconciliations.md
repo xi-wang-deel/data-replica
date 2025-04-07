@@ -17,6 +17,10 @@ Unique identifier for the sender.
 It's created on analytics, it does not exist in the raw data
 {% enddocs %}
 
+{% docs int_treasury_reconciliations__return_id %}
+Coalesce between the receiver_id and sender_id
+{% enddocs %}
+
 {% docs int_treasury_reconciliations__explanation %}
 Describes the transaction
 {% enddocs %}

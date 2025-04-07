@@ -21,9 +21,17 @@ models:
         description: |
           {{ doc("int_contractor_balances_cumulative__profile_id") }}
 
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__transactions__contract_id") }}
+
+      - name: advance_id
+        description: |
+          {{ doc("stg_deel_public__transactions__advance_id") }}          
+
       - name: email
         description: |
-          {{ doc("int_contractor_balances_cumulative__email") }}
+          {{ doc("int_contractor_balances_cumulative__email") }}          
 
       - name: admin_link_to_profile
         description: |
@@ -80,6 +88,10 @@ models:
         description: |
           {{ doc("int_contractor_balances_cumulative__blocked_for_days") }}
 
+      - name: amount_diff
+        description: |
+          {{ doc("int_contractor_balances__amount_diff") }}
+
       - name: is_current_balance
         description: |
           {{ doc("int_contractor_balances_cumulative__is_current_balance") }}
@@ -103,6 +115,14 @@ models:
       - name: has_currently_active_contract
         description: |
           {{ doc("int_contractor_balances_cumulative__has_currently_active_contract") }}
+
+      - name: is_invoice
+        description: |
+          {{ doc("int_contractor_balances__is_invoice") }}
+
+      - name: is_trading_company
+        description: |
+          {{ doc("base_organization__is_trading_company") }}
 
       - name: is_deel_shield
         description: |
@@ -152,7 +172,7 @@ models:
         description: |
           {{ doc("int_contractor_balances_cumulative__paid_at") }}
 
-      - name: fivetran_synced
+      - name: _fivetran_synced
         description: |
           {{ doc("int_contractor_balances_cumulative___fivetran_synced") }}          
 

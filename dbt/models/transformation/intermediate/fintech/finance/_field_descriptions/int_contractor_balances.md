@@ -42,7 +42,18 @@ Tracking cases where it's a cross border refund from contractor withdrawal
 boolean to check if transaction is_deel_shield or is_early_payout_revenue or is_funding_transaction or is_deel_advance or is_paired_margin_model
 {% enddocs %}
 
+{% docs int_contractor_balances__is_invoice %}
+boolean to check if transaction an paired with an invoice
+{% enddocs %}
+
+{% docs int_contractor_balances__amount_diff %}
+Numeric field to check if amount is consistent 
+It can compare amounts for: margin models, deel cards (TMS amount), and deel advance.
+{% enddocs %}
+
 {% docs int_contractor_balances__is_amount_consistent %}
 boolean to check if amount is consistent. 
 It can compare amounts for: margin models, deel cards (TMS amount), and deel advance.
 {% enddocs %}
+
+
