@@ -221,6 +221,7 @@ class CalComV2(BaseOperator):
             data_keypath="data",
             skip_if_error=True,
         )
+        data = []
         if response_data:
             for result in response_data:
                 execution_ts = context["ts_nodash_with_tz"]
@@ -235,8 +236,9 @@ class CalComV2(BaseOperator):
                     "is_instant_event": result["isInstantEvent"],
                     "extracted_date": self._str_to_sf_timestamp_tz(execution_ts)
                 }
+                data.append(required_data)
 
-                return required_data
+        return data
 
     def _get_user_event_types(self, context: dict):
         users_query = f"select distinct username from {raw_db}.api.cal_users where username is not null"
@@ -259,7 +261,7 @@ class CalComV2(BaseOperator):
 
                     for future in as_completed(futures[-max_workers:]):
                         if future.result():
-                            batch_results.append(future.result())
+                            batch_results.extend(future.result())
                         else:
                             log.warning("No data found for event")
 

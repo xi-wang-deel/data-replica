@@ -66,19 +66,19 @@ def configs():
     table_configs = [
         {
             "table_name": "cal_group_event_types",
-            "unique_keys": ["extracted_date"],
+            "unique_keys": ["extracted_date", "event_id"],
             "delta_table_cols": cal_group_event_types_delta_cols,
             "main_table_cols": {**cal_group_event_types_delta_cols, **airflow_audit_cols},
         },
         {
             "table_name": "cal_slots",
-            "unique_keys": ["extracted_date"],
+            "unique_keys": ["extracted_date", "event_id", "time"],
             "delta_table_cols": cal_slots_delta_cols,
             "main_table_cols": {**cal_slots_delta_cols, **airflow_audit_cols},
         },
         {
             "table_name": "cal_user_event_types",
-            "unique_keys": ["extracted_date"],
+            "unique_keys": ["extracted_date", "event_id"],
             "delta_table_cols": cal_user_event_types_delta_cols,
             "main_table_cols": {**cal_user_event_types_delta_cols, **airflow_audit_cols},
         },
