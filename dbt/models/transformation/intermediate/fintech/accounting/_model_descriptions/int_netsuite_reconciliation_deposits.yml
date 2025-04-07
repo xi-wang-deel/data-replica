@@ -15,15 +15,7 @@ models:
           - unique
           - not_null
 
-      - name: contract_id
-        description: |
-          {{ doc("int_netsuite_reconciliation_deposits__contract_id") }}
-
       - name: invoice_id
-        description: |
-          {{ doc("int_netsuite_reconciliation_deposits__invoice_id") }}
-
-      - name: ns_invoice_id
         description: |
           {{ doc("int_netsuite_reconciliation_deposits__invoice_id") }}          
 
@@ -134,3 +126,11 @@ models:
       - name: transacted_date
         description: |
           {{ doc("int_netsuite_reconciliation_deposits__transacted_date") }}
+
+      - name: money_received_at
+        description: |
+          {{ doc("dim_child_invoices__money_received_at") }}          
+
+      - name: posting_date
+        description: |
+          {{ doc("stg_netsuite_deel__accounting_period__posting_date") }}          

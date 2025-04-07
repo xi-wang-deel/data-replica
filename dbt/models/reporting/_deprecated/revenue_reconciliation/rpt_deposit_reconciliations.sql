@@ -4,7 +4,8 @@
     materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'revenue_reconciliation',
-    tags = ['daily']
+    tags = ['daily'],
+    enabled = false
 ) }}
 
 with final as (
@@ -12,9 +13,7 @@ with final as (
         -- IDs
         unique_key,
         invoice_id,
-        ns_invoice_id,
         ns_journal_entry_id,
-        contract_id,
         ns_account_number,
         ns_transaction_id,
 

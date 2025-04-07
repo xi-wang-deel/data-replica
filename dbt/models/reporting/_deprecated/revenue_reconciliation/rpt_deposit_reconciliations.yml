@@ -11,9 +11,6 @@ models:
 
     columns:
       - name: unique_key
-        data_tests:
-          - unique
-          - not_null
 
       - name: contract_id
         description: |

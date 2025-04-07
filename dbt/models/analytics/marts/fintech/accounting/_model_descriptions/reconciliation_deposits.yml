@@ -15,21 +15,13 @@ models:
           - unique
           - not_null
 
-      - name: contract_id
-        description: |
-          {{ doc("rpt_deposit_reconciliations__contract_id") }}
-
       - name: invoice_id
         description: |
-          {{ doc("rpt_deposit_reconciliations__invoice_id") }}
-
-      - name: ns_invoice_id
-        description: |
-          {{ doc("rpt_deposit_reconciliations__invoice_id") }}          
+          {{ doc("int_netsuite_reconciliation_deposits__invoice_id") }}          
 
       - name: ns_journal_entry_id
         description: |
-          {{ doc("rpt_deposit_reconciliations__ns_journal_entry_id") }}
+          {{ doc("int_netsuite_reconciliation_deposits__ns_journal_entry_id") }}
 
       - name: created_by_email
         description: |
@@ -37,100 +29,108 @@ models:
 
       - name: close_match
         description: |
-          {{ doc("rpt_deposit_reconciliations__close_match") }}
+          {{ doc("int_netsuite_reconciliation_deposits__close_match") }}
 
       - name: deposit_currency
         description: |
-          {{ doc("rpt_deposit_reconciliations__deposit_currency") }}
+          {{ doc("int_netsuite_reconciliation_deposits__deposit_currency") }}
 
       - name: payment_currency
         description: |
-          {{ doc("rpt_deposit_reconciliations__payment_currency") }}          
+          {{ doc("int_netsuite_reconciliation_deposits__payment_currency") }}          
 
       - name: diff_lc
         description: |
-          {{ doc("rpt_deposit_reconciliations__diff_lc") }}
+          {{ doc("int_netsuite_reconciliation_deposits__diff_lc") }}
 
       - name: diff_usd
         description: |
-          {{ doc("rpt_deposit_reconciliations__diff_usd") }}
+          {{ doc("int_netsuite_reconciliation_deposits__diff_usd") }}
 
       - name: is_currency_match
         description: |
-          {{ doc("rpt_deposit_reconciliations__is_currency_match") }}
+          {{ doc("int_netsuite_reconciliation_deposits__is_currency_match") }}
 
       - name: is_deposit_date_match
         description: |
-          {{ doc("rpt_deposit_reconciliations__is_deposit_date_match") }}
+          {{ doc("int_netsuite_reconciliation_deposits__is_deposit_date_match") }}
 
       - name: is_deposit_year_month_match
         description: |
-          {{ doc("rpt_deposit_reconciliations__is_deposit_year_month_match") }}
+          {{ doc("int_netsuite_reconciliation_deposits__is_deposit_year_month_match") }}
 
       - name: is_lc_amount_approximate_match
         description: |
-          {{ doc("rpt_deposit_reconciliations__is_lc_amount_approximate_match") }}
+          {{ doc("int_netsuite_reconciliation_deposits__is_lc_amount_approximate_match") }}
 
       - name: is_usd_amount_approximate_match
         description: |
-          {{ doc("rpt_deposit_reconciliations__is_usd_amount_approximate_match") }}
+          {{ doc("int_netsuite_reconciliation_deposits__is_usd_amount_approximate_match") }}
 
       - name: lc_amount
         description: |
-          {{ doc("rpt_deposit_reconciliations__lc_amount") }}
+          {{ doc("int_netsuite_reconciliation_deposits__lc_amount") }}
 
       - name: match_case_description
         description: |
-          {{ doc("rpt_deposit_reconciliations__match_case_description") }}
+          {{ doc("int_netsuite_reconciliation_deposits__match_case_description") }}
 
       - name: ns_account_number
         description: |
-          {{ doc("rpt_deposit_reconciliations__ns_account_number") }}
+          {{ doc("int_netsuite_reconciliation_deposits__ns_account_number") }}
 
       - name: ns_currency
         description: |
-          {{ doc("rpt_deposit_reconciliations__ns_currency") }}
+          {{ doc("int_netsuite_reconciliation_deposits__ns_currency") }}
 
       - name: ns_lc_amount
         description: |
-          {{ doc("rpt_deposit_reconciliations__ns_lc_amount") }}
+          {{ doc("int_netsuite_reconciliation_deposits__ns_lc_amount") }}
 
       - name: ns_usd_amount
         description: |
-          {{ doc("rpt_deposit_reconciliations__ns_usd_amount") }}
+          {{ doc("int_netsuite_reconciliation_deposits__ns_usd_amount") }}
 
       - name: source
         description: |
-          {{ doc("rpt_deposit_reconciliations__source") }}
+          {{ doc("int_netsuite_reconciliation_deposits__source") }}
 
       - name: transaction_type
         description: |
-          {{ doc("rpt_deposit_reconciliations__transaction_type") }}
+          {{ doc("int_netsuite_reconciliation_deposits__transaction_type") }}
 
       - name: type
         description: |
-          {{ doc("rpt_deposit_reconciliations__type") }}
+          {{ doc("int_netsuite_reconciliation_deposits__type") }}
 
       - name: usd_amount
         description: |
-          {{ doc("rpt_deposit_reconciliations__usd_amount") }}
+          {{ doc("int_netsuite_reconciliation_deposits__usd_amount") }}
 
       - name: is_dup_invoice
         description: |
-          {{ doc("rpt_deposit_reconciliations__is_dup_invoice") }}
+          {{ doc("int_netsuite_reconciliation_deposits__is_dup_invoice") }}
 
       - name: is_dup_ns_je
         description: |
-          {{ doc("rpt_deposit_reconciliations__is_dup_ns_je") }}          
+          {{ doc("int_netsuite_reconciliation_deposits__is_dup_ns_je") }}          
 
       - name: ns_transaction_date
         description: |
-          {{ doc("rpt_deposit_reconciliations__ns_transaction_date") }}
+          {{ doc("int_netsuite_reconciliation_deposits__ns_transaction_date") }}
 
       - name: ns_reversal_date
         description: |
-          {{ doc("int_netsuite_reconciliation_deposits__ns_reversal_date") }}
+          {{ doc("int_netsuite_reconciliation_deposits__ns_reversal_date") }}          
 
       - name: transacted_date
         description: |
-          {{ doc("rpt_deposit_reconciliations__transacted_date") }}
+          {{ doc("int_netsuite_reconciliation_deposits__transacted_date") }}
+
+      - name: money_received_at
+        description: |
+          {{ doc("dim_child_invoices__money_received_at") }}          
+
+      - name: posting_date
+        description: |
+          {{ doc("stg_netsuite_deel__accounting_period__posting_date") }}          

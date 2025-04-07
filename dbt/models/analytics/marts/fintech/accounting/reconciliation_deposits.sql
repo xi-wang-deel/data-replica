@@ -12,9 +12,7 @@ with final as (
         -- IDs
         unique_key,
         invoice_id,
-        ns_invoice_id,
         ns_journal_entry_id,
-        contract_id,
         ns_account_number,
         ns_transaction_id,
 
@@ -50,6 +48,8 @@ with final as (
 
         -- Dates
         transacted_date,
+        money_received_at,
+        ns_posting_date,
         ns_transaction_date,
         ns_reversal_date
 
