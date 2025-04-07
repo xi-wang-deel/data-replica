@@ -9,9 +9,6 @@ include: "@{slack_PATH}/*/*.view.lkml"
 
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 
-include: "//central_ops/views/slack/*/*.view.lkml"
-
-
 
 ################
 #---EXPLORES---#
