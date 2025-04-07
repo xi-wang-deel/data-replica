@@ -16,10 +16,18 @@ class DbtCoreOperator(BaseOperator):
 
     template_fields = ["dbt_command"]
 
-    def __init__(self, dbt_command: str, dbt_target_path: str = None, *args, **kwargs):
+    def __init__(
+        self,
+        dbt_command: str,
+        dbt_target_path: str = None,
+        session_variables: dict = None,
+        *args,
+        **kwargs
+    ):
         super().__init__(*args, **kwargs)
 
         self.dbt_command = dbt_command
+        self.session_variables = session_variables
         self.dbt_target_path = dbt_target_path
         self.dbt_core_hook = DbtCoreHook()
         self.return_values = {}
@@ -45,6 +53,7 @@ class DbtCoreOperator(BaseOperator):
 
         dbt_run_result = self.dbt_core_hook.run_dbt_command(
             dbt_command=self.dbt_command,
+            session_variables=self.session_variables,
             dbt_target_path=self.dbt_target_path,
             context=context
         )

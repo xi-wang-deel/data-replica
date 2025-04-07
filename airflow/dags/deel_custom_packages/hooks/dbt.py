@@ -65,10 +65,29 @@ class DbtCoreHook(BaseHook):
 
         return re.findall(pattern=r'tag:([a-zA-Z0-9_]+)', string=command_line)
 
+    def __get_session_variables(self, session_variables: dict) -> str:
+        """
+        A python function that returns a list of environment variables
+        following the KEY=VALUE standard if they are set to session_variables
+        parameter.
+
+        Args:
+            session_variables (dict): A dictionary containing the input session variables.
+
+        Returns:
+            str: A string containing the session variables set commands. E.g. KEY=VALUE KEY_2=VALUE_2.
+        """
+
+        if not session_variables:
+            return None
+
+        return " ".join(map(lambda item: f"{item[0]}={item[1]}", session_variables.items()))
+
     def run_dbt_command(
         self,
         dbt_command: str,
         dbt_target_path: str = None,
+        session_variables: dict = None,
         context=None
     ):
         """
@@ -95,6 +114,18 @@ class DbtCoreHook(BaseHook):
                 "The command provided to the parameter dbt_command is not a dbt command,"
                 " please review it and try again."
             )
+
+        if session_variables:
+            session_variables_expression = self.__get_session_variables(
+                session_variables=session_variables
+            )
+
+            self.log.info(
+                "Setting session environment variables before executing the dbt command."
+                f" Set Expression: {session_variables_expression}."
+            )
+
+            dbt_command = f"{session_variables_expression} {dbt_command}"
 
         if not dbt_target_path and context:
             dbt_target_path = f'{os.getenv("DBT_TARGET_PATH")}/{context["dag"].dag_id}/{context["ti"].task_id}'
