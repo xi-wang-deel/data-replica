@@ -1,5 +1,5 @@
 import logging
-
+import os
 from datetime import datetime, timezone
 
 from airflow.settings import Session
@@ -25,13 +25,14 @@ def setup_sentry():
         before_send=SentryAirflowEventFormatter(),
         ignore_errors=["DbtExecutionError"],
         max_request_body_size="always",
-        max_breadcrumbs=2
+        max_breadcrumbs=2,
     )
 
 
 class SentryAirflowEventFormatter:
 
     def __init__(self):
+
         self.logger = logging.getLogger("airflow.task")
 
     def __has_empty_exception(self, sentry_event: dict) -> bool:
@@ -74,23 +75,27 @@ class SentryAirflowEventFormatter:
 
             return None
 
-        execution_date = (
-             datetime.strptime(execution_date, "%Y-%m-%dT%H:%M:%S.%fZ").astimezone(timezone.utc)
-        )
+        execution_date = datetime.strptime(
+            execution_date, "%Y-%m-%dT%H:%M:%S.%fZ"
+        ).astimezone(timezone.utc)
 
         try:
             airflow_db_session = Session()
 
             airflow_task_instance_query = (
-                airflow_db_session.query(TaskInstance).filter(
+                airflow_db_session.query(TaskInstance)
+                .filter(
                     TaskInstance.dag_id == dag_id,
                     TaskInstance.task_id == task_id,
-                    TaskInstance.execution_date == execution_date
-                ).all()
+                    TaskInstance.execution_date == execution_date,
+                )
+                .all()
             )
 
             if len(airflow_task_instance_query) == 0:
-                self.logger.info("Airflow TaskInstance not found for the given Sentry Event. Skipping.")
+                self.logger.info(
+                    "Airflow TaskInstance not found for the given Sentry Event. Skipping."
+                )
                 return None
 
             return airflow_task_instance_query[0]
@@ -126,8 +131,10 @@ class SentryAirflowEventFormatter:
             )
             return sentry_event
 
-        sentry_event["exception"]["values"][0]["type"] = f":airflow: Failure on Airflow DAG {dag_id}"
-
+        sentry_event["exception"]["values"][0][
+            "type"
+        ] = f":airflow: Failure on Airflow DAG {dag_id}"
+        self.logger.warning(f"Setting Sentry Event title. {sentry_event['exception']['values'][0]['type']}")
         return sentry_event
 
     def __set_event_extras_and_tags(self, sentry_event: dict) -> dict:
@@ -149,14 +156,20 @@ class SentryAirflowEventFormatter:
             airflow_task_instance: TaskInstance = self.__get_airflow_task_instance(
                 sentry_event=sentry_event
             )
-
+            airflow_public_url = os.getenv("AIRFLOW_PUBLIC_URL")
+            airflow_webserver_base_url = os.getenv("AIRFLOW__WEBSERVER__BASE_URL")
             if airflow_task_instance:
                 sentry_event["extra"]["dag_id"] = airflow_task_instance.dag_id
                 sentry_event["extra"]["dag_run_id"] = airflow_task_instance.run_id
                 sentry_event["extra"]["task_id"] = airflow_task_instance.task_id
-                sentry_event["extra"]["log_url"] = airflow_task_instance.log_url
-
-                sentry_event["tags"]["log_url"] = airflow_task_instance.log_url
+                sentry_event["extra"]["log_url"] = (
+                    airflow_task_instance.log_url.replace(
+                        airflow_webserver_base_url, airflow_public_url
+                    )
+                )
+                sentry_event["tags"]["log_url"] = airflow_task_instance.log_url.replace(
+                    airflow_webserver_base_url, airflow_public_url
+                )
 
         except Exception as ex:
             self.logger.warning(
@@ -169,14 +182,12 @@ class SentryAirflowEventFormatter:
         self.logger.debug("Formatting Sentry Event before sending it.")
 
         try:
-
             if self.__has_empty_exception(sentry_event=event):
-                self.logger.warning("There is no error message discarding Sentry event.")
+                self.logger.warning("There is no error message, discarding Sentry event.")
                 return None
-
+            self.logger.info("Customizing Sentry event.")
             event = self.__set_event_extras_and_tags(sentry_event=event)
             event = self.__set_event_title(sentry_event=event)
-
             return event
         except Exception as ex:
             self.logger.warning(

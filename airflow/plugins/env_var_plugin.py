@@ -1,73 +1,125 @@
 import os
+import logging
+from enum import Enum
 from airflow.plugins_manager import AirflowPlugin
 from airflow.models import Variable
 from airflow.utils.log.secrets_masker import mask_secret
 
 
-def mask_secrets():
+class EnvironmentEnum(Enum):
     """
-    Mask secrets in the environment variables for logging purposes.
+    Enum class to define the different environments.
     """
 
-    secret_keys = [
-        "SNOWFLAKE_ACCOUNT",
-        "SNOWFLAKE_DBT_USER",
-        "SNOWFLAKE_DBT_USER_PRIVATE_KEY",
-        "SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE",
-    ]
-    for key in secret_keys:
-        if "\n" in os.getenv(key):
-            for line in os.getenv(key).splitlines():
-                mask_secret(secret=line)
-        else:
-            mask_secret(secret=os.getenv(key))
-
-    return
+    LOCAL = "local"
+    DEV = "dev"
+    PROD = "prod"
 
 
 class EnvVarPlugin(AirflowPlugin):
     name = "env_var_plugin"
 
-    def on_load(*args, **kwargs):
-        # perform Plugin boot actions
-        os.environ["PATH"] = (
-            os.getenv("PATH")
-            + ":/usr/local/airflow/.local/lib/python3.7/site-packages:/usr/local/airflow/plugins/"
-        )
-        airflow_env = Variable.get("airflow_env", "local")
+    def on_load(self, *args, **kwargs):
+        self.log = logging.getLogger("airflow.task")
 
-        if airflow_env == "local":
-            from dotenv import load_dotenv
+        # Set the Airflow environment
+        airflow_env_name = os.getenv("AIRFLOW_ENV_NAME", "").lower()
+        airflow_env = self._determine_airflow_env(airflow_env_name)
+        os.environ["AIRFLOW_ENV"] = airflow_env.value
 
-            load_dotenv()
-            # The Bellow Vars must be set on the .env file locally!
-            mandatory_vars = [
-                "SNOWFLAKE_ACCOUNT",
-                "SNOWFLAKE_DBT_USER",
-                "SNOWFLAKE_DBT_USER_PRIVATE_KEY",
-                "SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE",
-            ]
-            for var in mandatory_vars:
-                if not os.getenv(var):
-                    raise Exception(
-                        f"Missing env var: {var}. Make sure that the following vars are set on the "
-                        f".env file: {','.join(mandatory_vars)}"
-                    )
-
+        # Load environment-specific settings
+        if airflow_env == EnvironmentEnum.LOCAL:
+            self._setup_local_env()
         else:
-            doppler_secrets = Variable.get("doppler", deserialize_json=True)
-            os.environ["SNOWFLAKE_ACCOUNT"] = doppler_secrets.get("SNOWFLAKE_ACCOUNT")
+            self._setup_remote_env(airflow_env)
 
-        # Set dbt profile vars for Staging and Prod environments
-        if airflow_env == "dev":
-            os.environ["SNOWFLAKE_DBT_USER"] = doppler_secrets.get("SNOWFLAKE_DEV_AIRFLOW_USER")
+        # Set common environment variables
+        self._set_common_env_vars(airflow_env)
+
+        self._mask_secrets()
+        self.log.info("ENV_VARS plugin loaded successfully!")
+
+    def _mask_secrets(self):
+        """
+        Mask secrets in the environment variables for logging purposes.
+        """
+        secret_keys = [
+            "SNOWFLAKE_ACCOUNT",
+            "SNOWFLAKE_DBT_USER",
+            "SNOWFLAKE_DBT_USER_PRIVATE_KEY",
+            "SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE",
+        ]
+        for key in secret_keys:
+            secret_value = os.getenv(key)
+            if secret_value:
+                if "\n" in secret_value:
+                    for line in secret_value.splitlines():
+                        mask_secret(secret=line)
+                else:
+                    mask_secret(secret=secret_value)
+
+        self.log.info("Secrets have been masked.")
+
+    def _determine_airflow_env(self, airflow_env_name: str) -> EnvironmentEnum:
+        """Determine the Airflow environment based on the environment name."""
+        if not airflow_env_name:
+            return EnvironmentEnum.LOCAL
+        elif "airflow-prod" in airflow_env_name:
+            return EnvironmentEnum.PROD
+        else:
+            return EnvironmentEnum.DEV
+
+    def _setup_local_env(self):
+        """Set up environment variables for the local environment."""
+        from dotenv import load_dotenv
+
+        self.log.info("Loading local environment variables from .env file.")
+        load_dotenv()
+
+        # Mandatory variables for local environment
+        mandatory_vars = [
+            "SNOWFLAKE_ACCOUNT",
+            "SNOWFLAKE_DBT_USER",
+            "SNOWFLAKE_DBT_USER_PRIVATE_KEY",
+            "SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE",
+        ]
+        for var in mandatory_vars:
+            if not os.getenv(var):
+                raise ValueError(
+                    f"Missing environment variable: {var}. Ensure it is set in the .env file."
+                )
+
+        os.environ["AIRFLOW_PUBLIC_URL"] = os.getenv(
+            "AIRFLOW_PUBLIC_URL", "http://localhost:8080"
+        )
+        os.environ["AIRFLOW__SENTRY__SENTRY_ON"] = "True"
+
+    def _setup_remote_env(self, airflow_env: EnvironmentEnum):
+        """Set up environment variables for remote environments (dev/prod)."""
+        self.log.info(
+            f"Setting up environment variables for {airflow_env.value} environment."
+        )
+        doppler_secrets = Variable.get("doppler", deserialize_json=True)
+
+        # Common Snowflake variables
+        os.environ["SNOWFLAKE_ACCOUNT"] = doppler_secrets.get("SNOWFLAKE_ACCOUNT")
+
+        if airflow_env == EnvironmentEnum.DEV:
+            os.environ["SNOWFLAKE_DBT_USER"] = doppler_secrets.get(
+                "SNOWFLAKE_DEV_AIRFLOW_USER"
+            )
             os.environ["SNOWFLAKE_DBT_USER_PRIVATE_KEY"] = doppler_secrets.get(
                 "SNOWFLAKE_DEV_AIRFLOW_USER_PRIVATE_KEY"
             )
             os.environ["SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE"] = (
                 doppler_secrets.get("SNOWFLAKE_DEV_AIRFLOW_USER_PRIVATE_KEY_PASSPHRASE")
             )
-        if airflow_env == "prod":
+            os.environ["AIRFLOW_PUBLIC_URL"] = os.getenv(
+                "AIRFLOW_DEV_PUBLIC_URL", "https://airflow-webserver-staging.prod.deel"
+            )
+            os.environ["AIRFLOW__SENTRY__SENTRY_ON"] = "True"
+
+        elif airflow_env == EnvironmentEnum.PROD:
             os.environ["SNOWFLAKE_DBT_USER"] = doppler_secrets.get("SNOWFLAKE_DBT_USER")
             os.environ["SNOWFLAKE_DBT_USER_PRIVATE_KEY"] = doppler_secrets.get(
                 "SNOWFLAKE_DBT_USER_PRIVATE_KEY"
@@ -75,28 +127,23 @@ class EnvVarPlugin(AirflowPlugin):
             os.environ["SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE"] = (
                 doppler_secrets.get("SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE")
             )
+            os.environ["AIRFLOW_PUBLIC_URL"] = os.getenv(
+                "AIRFLOW_PROD_PUBLIC_URL", "https://airflow-webserver.prod.deel"
+            )
+            os.environ["AIRFLOW__SENTRY__SENTRY_ON"] = "True"
 
-        # New dbt vars, we can remove the flags on the dbt commands
-        if airflow_env == "prod":
-            db_prefix = ""
-            os.environ["IS_PROD_AIRFLOW"] = "true"
-        else:
-            db_prefix = "DEV_"
-            os.environ["IS_PROD_AIRFLOW"] = "false"
+    def _set_common_env_vars(self, airflow_env: EnvironmentEnum):
+        """Set common environment variables for all environments."""
+        self.log.info("Setting common environment variables.")
+        db_prefix = "" if airflow_env == EnvironmentEnum.PROD else "DEV_"
+        os.environ["IS_PROD_AIRFLOW"] = (
+            "true" if airflow_env == EnvironmentEnum.PROD else "false"
+        )
 
-        # set up DBs, Warehouses and roles
-        if airflow_env == "prod":
-            os.environ["SNOWFLAKE_LOADING_WAREHOUSE"] = "LOADING"
-
-        else:
-            os.environ["SNOWFLAKE_LOADING_WAREHOUSE"] = "DEV"
-
-        # common vars
-        DBT_HOME = Variable.get("dbt_home")
-        os.environ["DBT_PROJECT_DIR"] = DBT_HOME
-        os.environ["DBT_PROFILES_DIR"] = DBT_HOME
-        os.environ["DBT_TARGET_PATH"] = "/tmp/dbt_target"
-        os.environ["DBT_LOG_PATH"] = "/tmp/dbt_log"
+        # Snowflake variables
+        os.environ["SNOWFLAKE_LOADING_WAREHOUSE"] = (
+            "LOADING" if airflow_env == EnvironmentEnum.PROD else "DEV"
+        )
         os.environ["SNOWFLAKE_ANALYTICS_DB"] = f"{db_prefix}ANALYTICS"
         os.environ["SNOWFLAKE_TRANSFORMATION_DB"] = f"{db_prefix}TRANSFORMATION"
         os.environ["SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB"] = (
@@ -108,4 +155,14 @@ class EnvVarPlugin(AirflowPlugin):
         os.environ["SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB"] = (
             f"{db_prefix}CUSTOMER_ANALYTICS_REPORTING"
         )
-        mask_secrets()
+
+        # DBT variables
+        dbt_home = os.path.join(os.getenv("AIRFLOW_HOME"), "dags", "dbt")
+        os.environ["DBT_HOME"] = dbt_home
+        os.environ["DBT_PROJECT_DIR"] = dbt_home
+        os.environ["DBT_PROFILES_DIR"] = dbt_home
+        os.environ["DBT_TARGET_PATH"] = "/tmp/dbt_target"
+        os.environ["DBT_LOG_PATH"] = "/tmp/dbt_log"
+
+        self.log.info("ENV_VARS plugin loaded!!!")
+        # self._mask_secrets()
