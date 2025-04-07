@@ -2,6 +2,7 @@
 
 {{ config(
     materialized = 'incremental',
+    unique_key = 'unique_key',
     transient = false,
     schema = 'data_internal',
     tags = ['daily'],

@@ -2,6 +2,7 @@
 
 {{ config(
     materialized = 'incremental',
+    unique_key = 'looker_history_id',
     transient = false,
     schema = 'data_internal',
     tags = ['daily'],
@@ -48,6 +49,7 @@ snowflake_history_filtered as (
     {% if is_incremental() %} --noqa
         and start_time > (select max(query_start_time) from {{ this }}) --noqa
     {% endif %} --noqa
+    qualify row_number() over (partition by history_slug order by start_time desc) = 1
 
 ),
 

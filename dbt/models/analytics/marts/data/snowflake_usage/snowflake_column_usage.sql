@@ -2,6 +2,7 @@
 
 {{ config(
     materialized = 'incremental',
+    unique_key = 'unique_key',
     transient = false,
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'data_internal',

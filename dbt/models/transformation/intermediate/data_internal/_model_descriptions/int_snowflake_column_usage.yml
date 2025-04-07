@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: int_snowflake_column_usage
+    config:
+      group: data_platform
+    columns:
+      - name: unique_key
+        data_tests:
+          - not_null
+          - unique
+      - name: query_id
+      - name: user_name
+      - name: user_name_raw
+      - name: user_email
+      - name: query_start_time
+      - name: reference
+      - name: db
+      - name: table_schema
+      - name: table_name
+      - name: column_name
+      - name: is_looker_query
+      - name: is_sensitive
+      - name: is_explicit_select
+      - name: is_human_user

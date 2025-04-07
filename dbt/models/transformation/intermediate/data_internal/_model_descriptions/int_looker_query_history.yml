@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: int_looker_query_history
+    config:
+      group: data_platform
+    columns:
+      - name: looker_history_id
+        data_tests:
+          - not_null
+          - unique:
+              where: 'extracted_from_looker_at >= current_date - 30'
+
+      - name: snowflake_query_id
+        data_tests:
+          - unique
+      - name: looker_history_slug
+      - name: looker_query_id
+      - name: looker_user_id
+      - name: looker_dashboard_id
+      - name: looker_dashboard_url
+      - name: looker_history_status
+      - name: looker_history_result_source
+      - name: looker_explore
+      - name: looker_user_name
+      - name: snowflake_user_name
+      - name: user_email
+      - name: looker_dashboard_title
+      - name: query_text
+      - name: looker_history_created_date
+      - name: query_start_time
+      - name: extracted_from_looker_at
+      - name: looker_query_fields
