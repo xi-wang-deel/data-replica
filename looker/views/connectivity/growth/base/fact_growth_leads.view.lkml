@@ -36,10 +36,10 @@ view: fact_growth_leads {
     description: "The unique identifier of Hubspot contacts and functions as the row-level primary key."
   }
 
-  dimension: contact_email {
+  dimension: lead_email {
     type: string
-    sql: ${TABLE}.contact_email ;;
-    description: "The email address of the contact."
+    sql: ${TABLE}.lead_email ;;
+    description: "The email address of the contact that was saved in Hubspot."
   }
 
   dimension: page_path {
