@@ -15,6 +15,13 @@ with raw_astute as (
     from {{ ref('fact_astute_company_data') }}
 ),
 
+deel_internal_contracts as (
+    select distinct contracts.contract_oid
+    from {{ ref('dim_deelers_categorization') }} as int_deel
+        left join {{ ref('dim_contracts') }} as contracts
+            on int_deel.hris_profile_id = contracts.hris_profile_id
+),
+
 agg_astute as (
     select
         date_trunc('month', file_date) as month,
@@ -106,12 +113,14 @@ payslips_data as (
     from {{ ref('fact_payslips') }} as p
         left join {{ ref('fact_payroll_cycles') }} as pc
             on p.payroll_event_external_id = pc.payroll_event_id
+        left join deel_internal_contracts as int_c
+            on p.contract_oid = int_c.contract_oid
     where
         1 = 1
         and p.payslip_status = 'published'
         and month >= '2024-01-01'
-        -- filter out Deel HQ org for reporting
-        and pc.organization_id != '3536'
+        -- filter out Deel internal employees
+        and int_c.contract_oid is null
     group by all
     order by 1, 2
 
@@ -119,19 +128,32 @@ payslips_data as (
 
 cycle_data as (
     select
-        date_trunc('month', cycle_start_date) as month,
-        payroll_legal_entity_country_code as country,
-        count(case when experience_type = 'GP' and has_embedded_payroll_enabled = false then payroll_event_id end) as count_gp_cycles,
-        count(case when experience_type = 'GP' and has_embedded_payroll_enabled = true then payroll_event_id end) as count_usp_cycles,
-        count(case when experience_type = 'EOR' then payroll_event_id end) as count_eor_cycles,
-        count(case when experience_type = 'PEO' then payroll_event_id end) as count_peo_cycles
-    from {{ ref('fact_payroll_cycles') }}
+        date_trunc('month', pp.cycle_start_date) as month,
+        pp.payroll_legal_entity_country_code as country,
+        count(
+            distinct case
+                when
+                    pp.experience_type = 'GP' and pp.cycle_action_state = 'COMPLETE' and pp.has_embedded_payroll_enabled = false
+                    then pp.payroll_event_id
+            end
+        ) as count_gp_cycles,
+        count(
+            distinct case
+                when
+                    pp.experience_type = 'GP' and pp.cycle_action_state = 'COMPLETE' and pp.has_embedded_payroll_enabled = true
+                    then pp.payroll_event_id
+            end
+        ) as count_usp_cycles,
+        count(distinct case when pp.experience_type = 'EOR' and pp.cycle_state = 'CLOSED' then pp.payroll_event_id end) as count_eor_cycles,
+        count(distinct case when pp.experience_type = 'PEO' and pp.cycle_action_state = 'COMPLETE' then pp.payroll_event_id end) as count_peo_cycles
+    from {{ ref('fact_payroll_processing') }} as pp
+        left join deel_internal_contracts as int_c
+            on pp.contract_oid = int_c.contract_oid
     where
         1 = 1
-        and cycle_action_state = 'COMPLETE'
-        and net_salaries > 0
-        -- filter out Deel HQ org for reporting
-        and organization_id != '3536'
+        and pp.net_pay > 0
+        -- filter out Deel internal employees
+        and int_c.contract_oid is null
     group by all
     order by 1, 2
 
@@ -150,6 +172,9 @@ eor_deel_data as (
     from {{ ref('fact_contracts_activity') }} as ca
         left join {{ ref('dim_eor_contracts') }} as c
             on ca.contract_oid = c.contract_oid
+        left join deel_internal_contracts as int_c
+            on ca.contract_oid = int_c.contract_oid
+
     where
         1 = 1
         and ca.date >= '2024-01-01'
@@ -157,8 +182,8 @@ eor_deel_data as (
         and ca.is_active_on_date = true
         -- filter out legacy entities (Capital GES SA, GoGlobal GEO Limited) for EOR entities reporting
         and c.eor_legal_entity_id not in ('27744', '27788', '27723')
-        -- filter out Deel HQ org for reporting
-        and c.organization_id != '3536'
+        -- filter out Deel internal employees
+        and int_c.contract_oid is null
     group by all
 ),
 
@@ -174,13 +199,15 @@ peo_deel_data as (
     from {{ ref('fact_contracts_activity') }} as ca
         left join {{ ref('dim_contracts') }} as c
             on ca.contract_oid = c.contract_oid
+        left join deel_internal_contracts as int_c
+            on ca.contract_oid = int_c.contract_oid
     where
         1 = 1
         and ca.date >= '2024-01-01'
         and ca.contract_type_main = 'peo'
         and ca.is_active_on_date = true
-        -- filter out Deel HQ org for reporting
-        and c.organization_id != '3536'
+        -- filter out Deel internal employees
+        and int_c.contract_oid is null
     group by all
 ),
 
@@ -201,6 +228,8 @@ gp_deel_data as (
             on e.organization_id = t.organization_id
         left join {{ ref('fact_payroll_cycles') }} as pc
             on ea.payroll_event_id = pc.payroll_event_id
+        left join deel_internal_contracts as int_c
+            on ea.contract_oid = int_c.contract_oid
     where
         1 = 1
         and (e.is_soft_gp_enabled = false or e.is_soft_gp_enabled is null)
@@ -208,8 +237,8 @@ gp_deel_data as (
         and month >= '2024-01-01'
         and (t.is_pay_group = false or t.is_pay_group is null)
         and pc.experience_type = 'GP'
-        -- filter out Deel HQ org for reporting
-        and pc.organization_id != '3536'
+        -- filter out Deel internal employees
+        and int_c.contract_oid is null
     group by all
 ),
 
@@ -225,14 +254,16 @@ usp_deel_data as (
     from {{ ref('fact_contracts_activity') }} as ca
         left join {{ ref('dim_contracts') }} as c
             on ca.contract_oid = c.contract_oid
+        left join deel_internal_contracts as int_c
+            on ca.contract_oid = int_c.contract_oid
     where
         1 = 1
         and ca.date >= '2024-01-01'
         and ca.contract_type_main = 'gp'
         and ca.is_usp_embedded_contract = true
         and ca.is_active_on_date = true
-        -- filter out Deel HQ org for reporting
-        and c.organization_id != '3536'
+        -- filter out Deel internal employees
+        and int_c.contract_oid is null
     group by all
 ),
 
