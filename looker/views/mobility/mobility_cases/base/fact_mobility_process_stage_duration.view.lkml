@@ -61,6 +61,33 @@ view: fact_mobility_process_stage_duration {
     description: "Order of the process status"
   }
 
+  dimension: is_sla_breached {
+    type: yesno
+    sql: ${TABLE}.is_sla_breached ;;
+    description: "Boolean for the process stage not being completed inside the sla range"
+  }
+
+  dimension: sla_days {
+    type: number
+    sql: ${TABLE}.sla_days ;;
+    description: "days it should take the agent to complete the process"
+  }
+
+  dimension_group: due {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.due_date ;;
+    description: "date the process should be delivered"
+  }
+
   dimension: is_last_stage {
     type: yesno
     sql: ${TABLE}.is_last_stage ;;

@@ -28,7 +28,7 @@ assignment as (
         ip.case_id,
         ae.process_id,
         ae.updated_at,
-        ae.details:agent:fullName::varchar as assignee
+        coalesce(ae.details:agent:fullName::varchar, ae.details:prevAgent:fullName::varchar) as assignee
     from {{ ref('stg_deel_mobility__activity_events') }} as ae
         left join {{ ref('stg_deel_mobility__processes') }} as ip
             on ae.process_id = ip.process_id

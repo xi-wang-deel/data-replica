@@ -88,42 +88,6 @@ Timestamp for record last updated time
 ""
 {% enddocs %}
 
-
- # stg_deel_mobility__process_status_updates
-
-{% docs stg_deel_mobility__process_status_updates__author_id %}
-Id of the agent who is performing the status update
-{% enddocs %}
-
-{% docs stg_deel_mobility__process_status_updates__created_by_id %}
-Id of the agent who created the status update
-{% enddocs %}
-
-{% docs stg_deel_mobility__process_status_updates__note %}
-Any notes the agent might have from the status change
-{% enddocs %}
-
-{% docs stg_deel_mobility__process_status_updates__process_status_update_id %}
-Unique ID for the record
-{% enddocs %}
-
-{% docs stg_deel_mobility__process_status_updates__estimated_completion_date %}
-Estimated date for the status completion
-{% enddocs %}
-
-{% docs stg_deel_mobility__process_status_updates__created_at %}
-Timestamp for record creation
-{% enddocs %}
-
-{% docs stg_deel_mobility__process_status_updates__updated_at %}
-Timestamp for record last updated time
-{% enddocs %}
-
-{% docs stg_deel_mobility__process_status_updates___fivetran_synced %}
-""
-{% enddocs %}
-
-
  # stg_deel_mobility__document_files
 
 {% docs stg_deel_mobility__document_files__file_id %}

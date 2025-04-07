@@ -37,6 +37,14 @@ view: +fact_mobility_process_stage_duration {
     description: "Measure for the number of processes"
   }
 
+  measure: number_breached_stages {
+    type: count_distinct
+    sql: ${process_state_duration_id};;
+    filters: [is_sla_breached: "Yes"]
+    drill_fields: [detail*]
+    description: "Measure for the number of stages that breached sla"
+  }
+
   measure: avg_hours_in_status {
     type: average
     sql: ${minutes_in_status} / 60 ;;

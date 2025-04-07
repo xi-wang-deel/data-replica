@@ -1,5 +1,4 @@
-
- # int_deel_mobility__process_stage_duration
+# int_mobility_process_stage_duration
 
 {% docs int_deel_mobility__process_stage_duration__process_id %}
 Unique ID for the process
@@ -17,10 +16,6 @@ how many minutes has the process been in this status
 what is the status that followed the current one
 {% enddocs %}
 
-{% docs int_deel_mobility__process_stage_duration__process_status_name %}
-Name of the process status
-{% enddocs %}
-
 {% docs int_deel_mobility__process_stage_duration__process_state_duration_id %}
 unique ID for the record
 {% enddocs %}
@@ -29,6 +24,6 @@ unique ID for the record
 timestamp for when the process changed status
 {% enddocs %}
 
-{% docs int_deel_mobility__process_stage_duration__updated_at %}
-Timestamp for record last updated time
+{% docs int_deel_mobility__process_stage_duration__is_sla_breached %}
+Boolean for the process stage not being completed inside the sla range
 {% enddocs %}

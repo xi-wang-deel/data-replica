@@ -17,11 +17,15 @@ models:
 
       - name: process_id
         description: |
-          {{ doc("int_deel_mobility__process_stage_duration__process_id") }}
+          {{ doc("stg_deel_mobility__processes__process_id") }}
 
       - name: is_last_stage
         description: |
           {{ doc("int_deel_mobility__process_stage_duration__is_last_stage") }}
+
+      - name: is_sla_breached
+        description: |
+          {{ doc("int_deel_mobility__process_stage_duration__is_sla_breached") }}
 
       - name: minutes_in_status
         description: |
@@ -33,7 +37,11 @@ models:
 
       - name: process_status_name
         description: |
-          {{ doc("int_deel_mobility__process_stage_duration__process_status_name") }}
+          {{ doc("stg_deel_mobility__process_statuses__process_status_name") }}
+
+      - name: process_status_order
+        description: |
+          {{ doc("stg_deel_mobility__process_statuses__process_status_order") }}
 
       - name: next_status_updated_at
         description: |
@@ -41,4 +49,12 @@ models:
 
       - name: updated_at
         description: |
-          {{ doc("int_deel_mobility__process_stage_duration__updated_at") }}
+          {{ doc("stg_deel_mobility__process_status_updates__updated_at") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_deel_mobility__process_status_updates__due_date") }}
+
+      - name: sla_days
+        description: |
+          {{ doc("stg_deel_mobility__process_status_updates__sla_days") }}

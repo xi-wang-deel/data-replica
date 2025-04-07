@@ -22,11 +22,13 @@ with final as (
         note,
 
         -- Numerics
+        sla_days,
 
         -- Booleans
 
         -- Dates
         estimated_completion_date::date as estimated_completion_date,
+        due_date::date as due_date,
         -- Timestamps
 
         created_at,
