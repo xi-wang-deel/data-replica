@@ -47,9 +47,7 @@ view: +deposit_reconciliations {
   set: detail {
     fields: [
         invoice_id,
-        ns_invoice_id,
         ns_journal_entry_id,
-        contract_id,
         ns_account_number,
         source,
         type,

@@ -127,6 +127,7 @@ view: +reconciliation_revenue_parent_invoices {
     value_format_name: decimal_0
     sql: ${unique_key} ;;
     description: "Count of model lines"
+    drill_fields: [detail*]
   }
 
   measure: count_reconciliations {
@@ -134,6 +135,7 @@ view: +reconciliation_revenue_parent_invoices {
     value_format_name: decimal_0
     sql: ${reconciliation_id} ;;
     description: "Count of reconciliations"
+    drill_fields: [detail*]
   }
 
   measure: sum_payin_rev_amount_lc {
@@ -141,6 +143,7 @@ view: +reconciliation_revenue_parent_invoices {
     value_format_name: decimal_0
     sql: ${payin_rev_amount_lc} ;;
     description: "Local currency amount for the pay-in revenue stream"
+    drill_fields: [detail*]
   }
 
   measure: sum_ns_lc_amount {
@@ -148,6 +151,7 @@ view: +reconciliation_revenue_parent_invoices {
     value_format_name: decimal_0
     sql: ${ns_lc_amount} ;;
     description: "Local currency amount recorded in Netsuite"
+    drill_fields: [detail*]
   }
 
   measure: sum_diff_lc {
@@ -155,6 +159,7 @@ view: +reconciliation_revenue_parent_invoices {
     value_format_name: decimal_0
     sql: ${diff_lc} ;;
     description: "Difference in local currency between pay-in revenue and Netsuite records"
+    drill_fields: [detail*]
   }
 
   measure: sum_payin_rev_amount_usd {
@@ -162,6 +167,7 @@ view: +reconciliation_revenue_parent_invoices {
     value_format_name: decimal_0
     sql: ${payin_rev_amount_usd} ;;
     description: "USD amount for the pay-in revenue stream"
+    drill_fields: [detail*]
   }
 
   measure: sum_ns_usd_amount {
@@ -169,6 +175,7 @@ view: +reconciliation_revenue_parent_invoices {
     value_format_name: decimal_0
     sql: ${ns_usd_amount} ;;
     description: "USD amount recorded in Netsuite"
+    drill_fields: [detail*]
   }
 
   measure: sum_diff_usd {
@@ -176,6 +183,7 @@ view: +reconciliation_revenue_parent_invoices {
     value_format_name: decimal_0
     sql: ${diff_usd} ;;
     description: "Difference in USD between pay-in revenue and Netsuite records"
+    drill_fields: [detail*]
   }
 
   measure: sum_abs_diff_usd {
@@ -183,6 +191,7 @@ view: +reconciliation_revenue_parent_invoices {
     value_format_name: decimal_0
     sql: abs(${diff_usd}) ;;
     description: "Difference in USD between pay-in revenue and Netsuite records"
+    drill_fields: [detail*]
   }
 
   measure: sum_fintech_revenue_usd {
@@ -190,6 +199,7 @@ view: +reconciliation_revenue_parent_invoices {
     value_format_name: decimal_0
     sql: ${fintech_revenue_usd} ;;
     description: "Total fintech revenue in USD"
+    drill_fields: [detail*]
   }
 
 #}

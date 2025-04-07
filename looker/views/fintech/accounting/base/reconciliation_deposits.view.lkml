@@ -34,7 +34,7 @@ view: deposit_reconciliations {
   dimension: invoice_id {
     type: string
     group_label: " IDs"
-    sql: ${TABLE}.invoice_id ;;
+    sql: round(${TABLE}.invoice_id,0) ;;
     description: "Id of the invoice"
     link: {
       label: "View Invoice in Admin"
@@ -45,7 +45,7 @@ view: deposit_reconciliations {
   dimension: ns_invoice_id {
     type: string
     group_label: " IDs"
-    sql: ${TABLE}.ns_invoice_id ;;
+    sql: ${TABLE}.invoice_id ;;
     description: "Id of the invoice"
     link: {
       label: "View Invoice in Admin"
@@ -58,13 +58,6 @@ view: deposit_reconciliations {
     group_label: " IDs"
     sql: ${TABLE}.ns_journal_entry_id ;;
     description: "Journal Entry ID from NetSuite transaction lines"
-  }
-
-  dimension: contract_id {
-    type: string
-    group_label: " IDs"
-    sql: ${TABLE}.contract_id ;;
-    description: "References publiccontractid"
   }
 
   dimension: ns_transaction_id {
