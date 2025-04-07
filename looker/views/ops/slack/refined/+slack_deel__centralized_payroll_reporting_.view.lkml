@@ -1,6 +1,6 @@
- include: "../base/slack_deel__centralized_payroll_reporting.view.lkml"
+ include: "../base/slack_deel__centralized_payroll_reporting_.view.lkml"
 
-  view: +slack_deel__centralized_payroll_reporting {
+  view: +slack_deel__centralized_payroll_reporting_ {
 
 ##################
 #---VIEW ADMIN---#

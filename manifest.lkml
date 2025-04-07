@@ -17,6 +17,14 @@ constant: analytics_deel_connection {
   value:"snowflake_analytics"
 }
 
+######    PROJECTS    ########
+##############################
+
+# The project to import
+local_dependency: {
+  project: "central_ops"
+}
+
 ######### DATABASES ###############
 ##############################
 

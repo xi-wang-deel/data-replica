@@ -1,4 +1,4 @@
-view: slack_deel__centralized_payroll_reporting {
+view: slack_deel__centralized_payroll_reporting_ {
   sql_table_name:
    -- if dev -- dev_analytics.ops.slack_deel__centralized_payroll_reporting
    -- if prod -- analytics.ops.slack_deel__centralized_payroll_reporting
