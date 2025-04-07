@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: rpt_payroll_processing_time_spent_per_cycle
+    config:
+      group: payroll
+    description:  |
+
+      The reporting table displays the time spent on each milestone task within a given payroll cycle.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_payroll_processing_time_spent_per_cycle__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("rpt_payroll_processing_time_spent_per_cycle__payroll_event_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("rpt_payroll_processing_time_spent_per_cycle__payroll_legal_entity_id") }}
+
+      - name: task_template_id
+        description: |
+          {{ doc("rpt_payroll_processing_time_spent_per_cycle__task_template_id") }}
+
+      - name: experience_type
+        description: |
+          {{ doc("rpt_payroll_processing_time_spent_per_cycle__experience_type") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("rpt_payroll_processing_time_spent_per_cycle__legal_entity_name") }}
+
+      - name: payroll_current_version
+        description: |
+          {{ doc("rpt_payroll_processing_time_spent_per_cycle__payroll_current_version") }}
+
+      - name: payroll_event_type
+        description: |
+          {{ doc("rpt_payroll_processing_time_spent_per_cycle__payroll_event_type") }}
+
+      - name: payroll_legal_entity_country_code
+        description: |
+          {{ doc("rpt_payroll_processing_time_spent_per_cycle__payroll_legal_entity_country_code") }}
+
+      - name: previous_completed_task_name
+        description: |
+          {{ doc("rpt_payroll_processing_time_spent_per_cycle__previous_completed_task_name") }}
+
+      - name: task_name_ed
+        description: |
+          {{ doc("rpt_payroll_processing_time_spent_per_cycle__task_name_ed") }}
+
+      - name: time_to_complete_days
+        description: |
+          {{ doc("rpt_payroll_processing_time_spent_per_cycle__time_to_complete_days") }}
+
+      - name: time_to_complete_hours
+        description: |
+          {{ doc("rpt_payroll_processing_time_spent_per_cycle__time_to_complete_hours") }}
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("rpt_payroll_processing_time_spent_per_cycle__cycle_end_date") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("rpt_payroll_processing_time_spent_per_cycle__cycle_start_date") }}
+
+      - name: last_payroll_submitted_at
+        description: |
+          {{ doc("rpt_payroll_processing_time_spent_per_cycle__last_payroll_submitted_at") }}
+
+      - name: previous_completed_task_at
+        description: |
+          {{ doc("rpt_payroll_processing_time_spent_per_cycle__previous_completed_task_at") }}
+
+      - name: task_completed_at
+        description: |
+          {{ doc("rpt_payroll_processing_time_spent_per_cycle__task_completed_at") }}

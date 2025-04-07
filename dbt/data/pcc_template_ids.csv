@@ -64,7 +64,7 @@ phases_id,phases_name,groups_id,groups_name,tasks_id,tasks_name,tasks_label
 3,Payouts,9,Salary payouts,325,Generate Net Salary Payout Package,User synchronous call
 3,Payouts,9,Salary payouts,326,[QA] Payments QA (eor_payments),System processing
 3,Payouts,9,Salary payouts,327,Payout package approval,System processing
-3,Payouts,10,Liabilities payments,327,Upload Deel Liabilities Report (.csv),Upload document
+3,Payouts,10,Liabilities payments,337,Upload Deel Liabilities Report (.csv),Upload document
 3,Payouts,10,Liabilities payments,328,Upload Liabilities Report (.csv) ,Upload document
 3,Payouts,10,Liabilities payments,329,Generate Third Party Payout Package ,User synchronous call
 3,Payouts,10,Liabilities payments,330,Upload Liabilities Payment File,Manual

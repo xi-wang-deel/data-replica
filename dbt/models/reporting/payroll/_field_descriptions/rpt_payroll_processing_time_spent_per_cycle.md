@@ -1,0 +1,73 @@
+# rpt_payroll_processing_time_spent_per_cycle
+
+{% docs rpt_payroll_processing_time_spent_per_cycle__payroll_event_id %}
+Identify the payroll event (cycle)
+{% enddocs %}
+
+{% docs rpt_payroll_processing_time_spent_per_cycle__payroll_legal_entity_id %}
+Identify the entity running the payroll event
+{% enddocs %}
+
+{% docs rpt_payroll_processing_time_spent_per_cycle__task_template_id %}
+Template id for task
+{% enddocs %}
+
+{% docs rpt_payroll_processing_time_spent_per_cycle__experience_type %}
+Identifies the type of experience (GP or EOR) these settings refer to
+{% enddocs %}
+
+{% docs rpt_payroll_processing_time_spent_per_cycle__legal_entity_name %}
+The name of the legal entity
+{% enddocs %}
+
+{% docs rpt_payroll_processing_time_spent_per_cycle__payroll_current_version %}
+Current version of the same payroll cycle
+{% enddocs %}
+
+{% docs rpt_payroll_processing_time_spent_per_cycle__payroll_event_type %}
+Payroll event type. E.g, 'REGULAR'
+{% enddocs %}
+
+{% docs rpt_payroll_processing_time_spent_per_cycle__payroll_legal_entity_country_code %}
+Payroll legal entity country code in alpha-2 format
+{% enddocs %}
+
+{% docs rpt_payroll_processing_time_spent_per_cycle__previous_completed_task_name %}
+The name of the previous task completed
+{% enddocs %}
+
+{% docs rpt_payroll_processing_time_spent_per_cycle__task_name_ed %}
+The editted task name
+{% enddocs %}
+
+{% docs rpt_payroll_processing_time_spent_per_cycle__time_to_complete_days %}
+Time to complete the task in days
+{% enddocs %}
+
+{% docs rpt_payroll_processing_time_spent_per_cycle__time_to_complete_hours %}
+Time to complete the task in hours
+{% enddocs %}
+
+{% docs rpt_payroll_processing_time_spent_per_cycle__cycle_end_date %}
+Cycle end date
+{% enddocs %}
+
+{% docs rpt_payroll_processing_time_spent_per_cycle__cycle_start_date %}
+Cycle start date
+{% enddocs %}
+
+{% docs rpt_payroll_processing_time_spent_per_cycle__last_payroll_submitted_at %}
+Last date the client submitted the payroll report
+{% enddocs %}
+
+{% docs rpt_payroll_processing_time_spent_per_cycle__previous_completed_task_at %}
+The previous task completed at timestamp
+{% enddocs %}
+
+{% docs rpt_payroll_processing_time_spent_per_cycle__task_completed_at %}
+Timestamp the task was completed at
+{% enddocs %}
+
+{% docs rpt_payroll_processing_time_spent_per_cycle__unique_key %}
+Primary key
+{% enddocs %}
