@@ -340,3 +340,6 @@ final as (
 )
 
 select * from final
+-- temp qualify while we figure out best way to dedupe audit requests. Randomly using credit_owner_email to distinguish
+-- which is the only column that differs in the observed case
+qualify row_number() over (partition by uid order by credit_owner_email desc) = 1
