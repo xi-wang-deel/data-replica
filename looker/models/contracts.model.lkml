@@ -116,6 +116,20 @@ explore: dim_ic_contracts {
       is_likely_fake_contract: "No"
     ]
   }
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_ic_contracts.organization_id} = ${organization.id} ;;
+    fields: [
+      organization.first_contract_activated_at_date,
+      organization.first_contract_activated_at_month,
+      organization.first_contract_activated_at_quarter,
+      organization.first_contract_activated_at_time,
+      organization.first_contract_activated_at_week,
+      organization.first_contract_activated_at_year,
+      ]
+  }
 }
 
 explore: ic_contract_terminations {

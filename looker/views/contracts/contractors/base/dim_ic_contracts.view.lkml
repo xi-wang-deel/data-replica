@@ -2327,7 +2327,7 @@ view: dim_ic_contracts {
     description: "Client entity that is associated with this contract as shown in the contract page in admin"
   }
 
-  dimension: client_organization {
+  dimension: client_company_name {
     type: string
     group_label: "Contract Core Info"
     sql: ${TABLE}.client_company_name ;;

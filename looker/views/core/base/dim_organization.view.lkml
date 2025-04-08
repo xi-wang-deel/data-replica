@@ -743,6 +743,21 @@ view: dim_organization {
     description: "Timestamp identifying when Deel IT was activated"
   }
 
+  dimension_group: first_contract_activated_at {
+    group_label: "1) Organization Dimensions"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_contract_activated_at ;;
+    description: "Timestamp when the first contract of the organization got activated"
+  }
+
   dimension: credit_score_probability {
     group_label: "1) Organization Dimensions"
     type: number
