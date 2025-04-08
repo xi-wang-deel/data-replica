@@ -274,7 +274,8 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
             when ihr.type = 'pension' and ihr.description = 'Pension contribution' then true
         end as is_hr_employer_cost_pension,
         case
-            when bc.is_contract_ic then false
+            when bc.is_contract_ic then false /*if contractor, amount will to go contractor balance*/
+            when ihr.type in ('employer_cost') then true /*the code should consider it as an employer cost, no matter the ihr.status*/
             when ihr.status = 'not_payable' then false
             when ihr.type in ('pension') then true
             when is_hr_employer_cost_pension then true
@@ -534,8 +535,8 @@ child_invoices as ( /* select child invoices */
         i.paid_at,
         i.type,
         i._fivetran_synced,
-        iff(i.type in ('PREPAID_BILLING_FUNDING_STATEMENT'), i.amount, 0) as prepaid_funding_amount_lc,
-        iff(i.type in ('PREPAID_BILLING_FUNDING_STATEMENT'), i.amount_usd, 0) as prepaid_funding_amount_usd,
+        iff(i.type in ('PREPAID_BILLING_FUNDING_STATEMENT', 'PREPAID_BILLING'), i.amount, 0) as prepaid_funding_amount_lc,
+        iff(i.type in ('PREPAID_BILLING_FUNDING_STATEMENT', 'PREPAID_BILLING'), i.amount_usd, 0) as prepaid_funding_amount_usd,
 
         /*contracts*/
         bc.contract_aggregation,

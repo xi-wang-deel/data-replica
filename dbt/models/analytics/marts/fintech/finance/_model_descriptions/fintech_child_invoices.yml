@@ -16,10 +16,6 @@ models:
           - unique
           - not_null
 
-      - name: adjustment_vat
-        description: |
-          {{ doc("stg_deel_public__invoice__adjustment") }}
-
       - name: contract_id
         description: |
           {{ doc("stg_deel_public__invoice__contract_id") }}
@@ -532,11 +528,11 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices__wework_access_fee_revenue_usd") }}          
 
-      - name: hofy_equipment__revenue_lc
+      - name: hofy_equipment_revenue_lc
         description: |
           {{ doc("int_fintech_child_invoices__hofy_equipment_revenue_lc") }}
 
-      - name: hofy_equipment__revenue_usd
+      - name: hofy_equipment_revenue_usd
         description: |
           {{ doc("int_fintech_child_invoices__hofy_equipment_revenue_lc") }}      
 
