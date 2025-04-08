@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: int_ashby_openings_custom_fields
+    config:
+      group: people
+    description: |
+      Intermediate model containing the custom fields curated for the opening tables
+    
+    columns:
+      - name: opening_id
+        description: |
+          {{ doc('stg_ashby_deel__openings_history__opening_id') }}
+        data_tests:
+          - unique
+          - not_null

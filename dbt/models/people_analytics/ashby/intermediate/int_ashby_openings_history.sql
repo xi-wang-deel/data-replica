@@ -9,19 +9,12 @@
   )
 }}
 
-with cleaned_custom_fields as ( -- Base for the Custom fields, already filtered on the Opening Version type, and where they are still valid
-    select
-        custom_field_id,
-        custom_field_title,
-        field_type
-    from {{ ref('stg_ashby_deel__custom_fields') }}
-    where
-        object_type = 'opening_version'
-        and deactivated_at is null
-
+with custom_fields_base as ( -- Base for the Custom fields, already filtered on the Opening Version type, and where they are still valid
+    select *
+    from {{ ref('int_ashby_openings_custom_fields') }}
 ),
 
-expanded_table as ( -- CTE to expand the custom fields json and join it with the base table
+base as ( -- Linking each custom field to it's own column
     select
         oh.opening_history_id,
         oh.opening_id,
@@ -30,74 +23,11 @@ expanded_table as ( -- CTE to expand the custom fields json and join it with the
         oh.opening_history_created_at,
         oh.opening_history_updated_at,
         oh.state_changed_at,
-        cf.custom_field_id,
-        cf.custom_field_title,
-        cf.field_type,
-        case
-            when
-                cf.field_type = 'Currency'
-                then json_fields[cf.custom_field_id]:value::string || ' ' || json_fields[cf.custom_field_id]:currencyCode::string --noqa
-            when cf.field_type in ('String', 'ValueSelect', 'Date', 'LongText') then json_fields[cf.custom_field_id]::string --noqa
-            when cf.field_type = 'Boolean' then json_fields[cf.custom_field_id]::boolean::string --noqa
-            when cf.field_type = 'Number' then json_fields[cf.custom_field_id]::number::string --noqa
-            when cf.field_type = 'MultiValueSelect' then json_fields[cf.custom_field_id]::string --noqa
-            else json_fields[cf.custom_field_id]::string --noqa
-        end as field_value
+        c.* exclude opening_id
+
     from {{ ref('stg_ashby_deel__openings_history') }} as oh
-        left join {{ ref('stg_ashby_deel__openings_version') }} as ov
-            on oh.opening_id = ov.opening_id
-        cross join cleaned_custom_fields as cf,
-        lateral (select parse_json(ov.custom_fields) as json_fields)
-
-    where json_fields[cf.custom_field_id] is not null --noqa
-),
-
-base as ( -- Linking each custom field to it's own column
-    select
-        opening_history_id,
-        opening_id,
-        state_changed_by_user_id,
-        opening_state,
-        opening_history_created_at,
-        opening_history_updated_at,
-        state_changed_at,
-        max(case when custom_field_title = 'PRM and PIM Job Family' then field_value end) as prm_pim_family,
-        max(case when custom_field_title = 'Change History + Notes' then field_value end) as change_history,
-        max(case when custom_field_title = 'Is Backfill?' then field_value end) as is_backfill,
-        max(case when custom_field_title = 'Target Hire Month' then field_value end) as target_hire_month,
-        max(case when custom_field_title = 'Finance Department' then field_value end) as finance_department,
-        max(case when custom_field_title = 'Sales - Product Line' then field_value end) as sales_product_line,
-        max(case when custom_field_title = 'Standardized Job Title' then field_value end) as standardized_job_title,
-        max(case when custom_field_title = 'Head of Department' then field_value end) as department_head,
-        max(case when custom_field_title = 'Sales Region' then field_value end) as sales_region,
-        max(case when custom_field_title = 'Sales - Sub Region' then field_value end) as sales_sub_region,
-        max(case when custom_field_title = 'Sales - Segment' then field_value end) as sales_segment,
-        max(case when trim(custom_field_title) = 'HC Type' then field_value end) as hc_type,
-        max(case when trim(custom_field_title) = 'Country Tier' then field_value end) as country_tier,
-        max(case when trim(custom_field_title) = 'Org' then field_value end) as org,
-        max(case when trim(custom_field_title) = 'Director' then field_value end) as director,
-        max(case when trim(custom_field_title) = 'Compensation Range' then field_value end) as compensation_range,
-        max(case when trim(custom_field_title) = 'Employment Type' then field_value end) as employment_type,
-        max(case when trim(custom_field_title) = 'Target Start Date' then field_value end) as cf_target_start_date,
-        max(case when trim(custom_field_title) = 'Sales - Sales Lead' then field_value end) as sales_lead,
-        max(case when trim(custom_field_title) = 'Entity' then field_value end) as entity,
-        max(case when trim(custom_field_title) = 'Target Hire Date' then field_value end) as custom_field_target_hire_date,
-        max(case when trim(custom_field_title) = 'Deel Job Profile' then field_value end) as deel_job_profile,
-        max(case when trim(custom_field_title) = 'Sales Job Profile' then field_value end) as sales_job_profile,
-        max(case when trim(custom_field_title) = 'Change Date' then field_value end) as change_date,
-        max(case when trim(custom_field_title) = 'Audit Test' then field_value end) as audit_test,
-        max(case when trim(custom_field_title) = 'Employment Type (FTE/IC)' then field_value end) as employment_type_fte_ic,
-        max(case when trim(custom_field_title) = 'Priority' then field_value end) as priority,
-        max(case when trim(custom_field_title) = 'Approved by' then field_value end) as approved_by,
-        max(case when trim(custom_field_title) = 'PRM / PIM Country' then field_value end) as prm_pim_country,
-        max(case when trim(custom_field_title) = 'Sub-team' then field_value end) as sub_team,
-        max(case when trim(custom_field_title) = 'Job Seniority Level' then field_value end) as job_seniority_level,
-        max(case when trim(custom_field_title) = 'Sales - Sales Team' then field_value end) as sales_team,
-        max(case when trim(custom_field_title) = 'Hiring Manager' then field_value end) as cf_hiring_manager,
-        max(case when custom_field_title = 'Backfill team member name' then field_value end) as backfill_name
-
-    from expanded_table
-    group by all
+        left join custom_fields_base as c
+            on oh.opening_id = c.opening_id
 ),
 
 openings as ( -- Brings information about the openings, the jobs a worker can apply to
