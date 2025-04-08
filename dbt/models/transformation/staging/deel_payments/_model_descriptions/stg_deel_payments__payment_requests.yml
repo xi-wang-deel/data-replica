@@ -83,3 +83,21 @@ models:
       - name: is_aggregated
         description: |
           {{ doc("stg_deel_payments__payment_requests__is_aggregated") }}
+
+      - name: purpose_code
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__purpose_code") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__deleted_at") }}
+
+      - name: payment_reference
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__payment_reference") }}
+
+      - name: is_payroll_offcycle
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__is_payroll_offcycle") }}
+          
+          

@@ -241,9 +241,6 @@ final as (
         prs.updated_at as request_updated_at,
         prs.deleted_at as request_deleted_at,
         ptpr.invoice_due_date,
-        -- prs.request_canceled_at, --- todo: replace fields which are no longer available
-        -- prs.request_failed_at, --- todo: replace fields which are no longer available
-        -- prs.request_approved_at, --- todo: replace fields which are no longer available
         cf.request_completed_at,
         prr.request_first_retried_at,
         prr.request_last_retried_at,

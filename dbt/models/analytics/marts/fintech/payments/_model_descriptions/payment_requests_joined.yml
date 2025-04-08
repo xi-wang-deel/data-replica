@@ -11,14 +11,14 @@ models:
     columns:
       - name: request_id
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__request_id") }}
+          {{ doc("stg_deel_payments__payment_requests__payment_request_id") }}
         data_tests:
           - unique
           - not_null
 
       - name: external_id
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__external_id") }}
+          {{ doc("stg_deel_payments__payment__provider_ref") }}
 
       - name: bts_request_id
         description: |
@@ -30,15 +30,15 @@ models:
 
       - name: employment_country
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__employment_country") }}
+          {{ doc("stg_deel_payments__payment_requests__source_country") }}
 
       - name: product
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__product") }}
+          {{ doc("int_payment_requests__product") }}
 
       - name: status
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__status") }}
+          {{ doc("stg_deel_payments__payment_requests__status") }}
 
       - name: bts_currency
         description: |
@@ -54,15 +54,15 @@ models:
 
       - name: payout_type
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__payout_type") }}
+          {{ doc("stg_deel_payments__payment_requests__payout_type") }}
 
       - name: payer
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__payer") }}
+          {{ doc("stg_deel_payments__payment_requests__payer") }}
 
       - name: amount
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__amount") }}
+          {{ doc("stg_deel_payments__payment_requests__amount") }}
 
       - name: bts_amount
         description: |
@@ -70,11 +70,11 @@ models:
 
       - name: request_created_at
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__request_created_at") }}
+          {{ doc("stg_deel_payments__payment_requests__created_at") }}
 
       - name: request_updated_at
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__request_updated_at") }}
+          {{ doc("stg_deel_payments__payment_requests__updated_at") }}
 
       - name: bts_request_created_at
         description: |

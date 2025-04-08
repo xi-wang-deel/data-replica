@@ -4,7 +4,8 @@
     config(
         materialized = 'view',
         schema = 'deel_payments_admin',
-        tags = ['hourly', 'transform']
+        tags = ['hourly', 'transform'],
+        enabled = false
     )
 }}
 

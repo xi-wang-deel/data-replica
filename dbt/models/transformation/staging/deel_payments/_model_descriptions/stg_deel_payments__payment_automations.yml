@@ -52,3 +52,18 @@ models:
         description: |
           {{ doc("stg_deel_payments__automation_result_error_code") }}
 
+      - name: automation_result_message
+        description: |
+          {{ doc("stg_deel_payments__automation_result_message") }}
+
+      - name: automation_result_name
+        description: |
+          {{ doc("stg_deel_payments__automation_result_name") }}
+
+      - name: automation_result_reason
+        description: |
+          {{ doc("stg_deel_payments__automation_result_reason") }}
+
+      - name: automation_result_error_code
+        description: |
+          {{ doc("stg_deel_payments__automation_result_error_code") }}

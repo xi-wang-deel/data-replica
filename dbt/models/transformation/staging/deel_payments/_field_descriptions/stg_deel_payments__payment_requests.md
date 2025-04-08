@@ -71,3 +71,20 @@ id of payment request that is used for aggregating this payment request with oth
 {% docs stg_deel_payments__payment_requests__is_aggregated %}
 defines if this payment request is aggregated from other payments
 {% enddocs %}
+
+{% docs stg_deel_payments__payment_requests__deleted_at %}
+record deleted_at timestamp
+{% enddocs %}
+
+{% docs stg_deel_payments__payment_requests__purpose_code %}
+record deleted_at timestamp
+{% enddocs %}
+
+{% docs stg_deel_payments__payment_requests__payment_reference %}
+payment reference extracted from data json
+{% enddocs %}
+
+{% docs stg_deel_payments__payment_requests__is_payroll_offcycle %}
+is payout_type ilike 'offcycle'
+{% enddocs %}
+

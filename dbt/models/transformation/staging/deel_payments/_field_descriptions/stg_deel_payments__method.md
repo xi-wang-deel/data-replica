@@ -138,3 +138,11 @@ Timestamp when the payments method record was (soft) deleted
 JSON object with method details. i.e: address, account information. Every method has a "currency" field which is the target currency of the transfer, except for coinbase which has `withdrawalCurrency`. 
 The blob is specifically formatted against the provider of the data row, and are not reusable with any other provider options.
 {% enddocs %}
+
+{% docs stg_deel_payments_method__beneficiary_bank_name %}
+beneficiary_bank_name extracted from data json
+{% enddocs %}
+
+{% docs stg_deel_payments_method__beneficiary_account_number %}
+beneficiary_account_number extracted from data json
+{% enddocs %}

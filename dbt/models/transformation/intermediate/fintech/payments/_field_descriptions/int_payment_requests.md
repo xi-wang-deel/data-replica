@@ -47,3 +47,16 @@ Timestamp when the debit was confirmed from debit_confirmation_data JSON
 {% docs int_payment_requests__is_earned_wage_access %}
 True if the payment request comes from an Earned Wage Access withdrawal
 {% enddocs %}
+
+{% docs int_payment_requests__product %}
+payout_type in ('EOR_LIABILITIES', 'EOR_BENEFITS', 'GP_BENEFITS', 'GP_LIABILITIES', 'CORPORATE_LIABILITIES') then 'THIRD_PARTY_V1'
+when payout_type in ('FUNDING', 'VENDOR') from payment requests stg
+{% enddocs %}
+
+{% docs int_payment_requests__is_debit_confirmed %}
+when debit confirmations data has the payment_id then it is confirmed
+{% enddocs %}
+
+{% docs int_payment_requests__is_automation_triggered %}
+when automation data has the payment_id then it is triggered
+{% enddocs %}

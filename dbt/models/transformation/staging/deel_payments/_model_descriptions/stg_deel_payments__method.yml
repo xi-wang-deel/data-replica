@@ -135,3 +135,11 @@ models:
       - name: data
         description: |
           {{ doc("stg_deel_payments_method__data") }}
+
+      - name: beneficiary_bank_name
+        description: |
+          {{ doc("stg_deel_payments_method__beneficiary_bank_name") }}
+
+      - name: beneficiary_account_number
+        description: |
+          {{ doc("stg_deel_payments_method__beneficiary_account_number") }}

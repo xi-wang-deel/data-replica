@@ -40,3 +40,14 @@ timestamp in which record was updated at
 Automation error code
 {% enddocs %}
 
+{% docs stg_deel_payments__automation_result_message %}
+message extracted from result json
+{% enddocs %}
+
+{% docs stg_deel_payments__automation_result_name %}
+name extracted from result json
+{% enddocs %}
+
+{% docs stg_deel_payments__automation_result_reason %}
+reason extracted from result json
+{% enddocs %}

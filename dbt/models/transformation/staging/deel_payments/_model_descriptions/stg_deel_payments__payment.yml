@@ -196,3 +196,7 @@ models:
       - name: initiated_at
         description: |
           {{ doc("stg_deel_payments__payment__initiated_at") }}
+
+      - name: debtor_details
+        description: |
+          {{ doc("stg_deel_payments__payment__debtor_details") }}

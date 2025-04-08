@@ -203,3 +203,7 @@ Payment provider identifier that was used to send the money for this payment man
 {% docs stg_deel_payments__payment__initiated_at %}
 the date when the payment was initiated by API
 {% enddocs %}
+
+{% docs stg_deel_payments__payment__debtor_details %}
+debtor details extracted from data json
+{% enddocs %}

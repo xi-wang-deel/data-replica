@@ -11,42 +11,38 @@ models:
     columns:
       - name: request_id
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__request_id") }}
+          {{ doc("stg_deel_payments__payment_requests__payment_request_id") }}
         data_tests:
           - unique
           - not_null
 
       - name: external_id
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__external_id") }}
+          {{ doc("stg_deel_payments__payment__provider_ref") }}
 
       - name: legal_entity_id
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__legal_entity_id") }}
-
-      - name: payroll_id
-        description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__payroll_id") }}
+          {{ doc("stg_deel_payments__payment_packages__legal_entity_id") }}
 
       - name: beneficiary_id
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__beneficiary_id") }}
+          {{ doc("stg_deel_payments__payment_requests__client_ref") }}
 
       - name: beneficiary_profile_id
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__beneficiary_profile_id") }}
+          {{ doc("stg_deel_payments__beneficiaries__profile_id") }}
 
       - name: payout_package_id
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__payout_package_id") }}
+          {{ doc("stg_deel_payments__payment_requests__payment_package_id") }}
 
       - name: method_uuid
         description: |
-          {{ doc("stg_deel_payments_admin__payment_request_parts__method_uuid") }}
+          {{ doc("stg_deel_payments__payment__method_uuid") }}
 
       - name: method_chain_id
         description: |
-          {{ doc("stg_deel_payments_admin__payment_request_parts__method_chain_id") }}
+          {{ doc("stg_deel_payments_method__payment_method_chain_id") }}
 
       - name: payroll_event_id
         description: |
@@ -62,95 +58,83 @@ models:
 
       - name: manual_psp
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__manual_psp") }}
+          {{ doc("stg_deel_payments__payment__manual_provider") }}
 
       - name: legal_entity_name
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__legal_entity_name") }}
+          {{ doc("stg_deel_payments__payment_packages__legal_entity_name") }}
 
       - name: beneficiary_name
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__beneficiary_name") }}
-
-      - name: beneficiary_type
-        description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__beneficiary_type") }}
+          {{ doc("stg_deel_payments__beneficiaries__beneficiary_name") }}
 
       - name: purpose_code
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__purpose_code") }}
+          {{ doc("stg_deel_payments__payment_requests__purpose_code") }}
 
       - name: product
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__product") }}
+          {{ doc("int_payment_requests__product") }}
 
       - name: status
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__status") }}
+          {{ doc("stg_deel_payments__payment_requests__status") }}
 
       - name: employment_country
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__employment_country") }}
-
-      - name: initiated_via
-        description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__initiated_via") }}
+          {{ doc("stg_deel_payments__payment_requests__source_country") }}
 
       - name: beneficiary_bank_name
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__beneficiary_bank_name") }}
+          {{ doc("stg_deel_payments_method__beneficiary_bank_name") }}
 
       - name: beneficiary_account_number
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__beneficiary_account_number") }}
-
-      - name: debtor_provider
-        description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__debtor_provider") }}
+          {{ doc("stg_deel_payments_method__beneficiary_account_number") }}
 
       - name: payment_reference
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__payment_reference") }}
+          {{ doc("stg_deel_payments__payment_requests__payment_reference") }}
 
       - name: currency
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__currency") }}
+          {{ doc("stg_deel_payments__payment_requests__currency") }}
 
       - name: payout_type
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__payout_type") }}
+          {{ doc("stg_deel_payments__payment_requests__payout_type") }}
 
       - name: payer
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__payer") }}
+          {{ doc("stg_deel_payments__payment_requests__payer") }}
 
       - name: package_name
         description: |
-          {{ doc("stg_deel_payments_admin_payout_packages__package_name") }}
+          {{ doc("stg_deel_payments__payment_packages__name") }}
 
       - name: automation_status
         description: |
-          {{ doc("stg_deel_payments_admin__payment_request_parts__automation_status") }}
+          {{ doc("stg_deel_payments__payment_automations__status") }}
 
       - name: automation_result_message
         description: |
-          {{ doc("stg_deel_payments_admin__payment_request_parts__automation_result_message") }}
+          {{ doc("stg_deel_payments__automation_result_message") }}
 
       - name: automation_result_name
         description: |
-          {{ doc("stg_deel_payments_admin__payment_request_parts__automation_result_name") }}
+          {{ doc("stg_deel_payments__automation_result_name") }}
 
       - name: automation_result_reason
         description: |
-          {{ doc("stg_deel_payments_admin__payment_request_parts__automation_result_reason") }}
+          {{ doc("stg_deel_payments__automation_result_reason") }}
 
       - name: automation_result
         description: |
-          {{ doc("stg_deel_payments_admin__payment_request_parts__automation_result") }}
+          {{ doc("stg_deel_payments__payment_automations__result") }}
 
       - name: amount
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__amount") }}
+          {{ doc("stg_deel_payments__payment_requests__amount") }}
 
       - name: amount_usd
         description: |
@@ -162,11 +146,11 @@ models:
 
       - name: payroll_is_offcycle
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__payroll_is_offcycle") }}
+          {{ doc("stg_deel_payments__payment_requests__is_payroll_offcycle") }}
 
       - name: is_ocp
         description: |
-          {{ doc("stg_deel_payments_admin_payout_packages__is_ocp") }}
+          {{ doc("stg_deel_payments__payment_packages__automated_flow") }}
 
       - name: is_payment_retried
         description: |
@@ -182,11 +166,11 @@ models:
 
       - name: payroll_cycle_start
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__payroll_cycle_start") }}
+          {{ doc("stg_deel_payments__payment_packages__payroll_cycle_start") }}
 
       - name: payroll_cycle_end
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__payroll_cycle_end") }}
+          {{ doc("stg_deel_payments__payment_packages__payroll_cycle_end") }}
 
       - name: payout_package_due_date
         description: |
@@ -194,39 +178,23 @@ models:
 
       - name: max_arrival_time
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__max_arrival_time") }}
+          {{ doc("stg_deel_payments__payment_requests__due_date") }}
 
       - name: request_initiated_at
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__request_initiated_at") }}
+          {{ doc("stg_deel_payments__payment__initiated_at") }}
 
       - name: request_created_at
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__request_created_at") }}
+          {{ doc("stg_deel_payments__payment_requests__created_at") }}
 
       - name: request_updated_at
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__request_updated_at") }}
+          {{ doc("stg_deel_payments__payment_requests__updated_at") }}
 
       - name: request_deleted_at
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__request_deleted_at") }}
-
-      - name: request_canceled_at
-        description: |
-          {{ doc("base_deel_payments_admin__payment_requests__request_canceled_at") }}
-
-      - name: request_failed_at
-        description: |
-          {{ doc("base_deel_payments_admin__payment_requests__request_failed_at") }}
-
-      - name: request_approved_at
-        description: |
-          {{ doc("base_deel_payments_admin__payment_requests__request_approved_at") }}
-
-      - name: request_completed_at
-        description: |
-          {{ doc("base_deel_payments_admin__payment_requests__request_completed_at") }}
+          {{ doc("stg_deel_payments__payment_requests__deleted_at") }}
 
       - name: request_first_retried_at
         description: |
@@ -238,27 +206,19 @@ models:
 
       - name: execution_date
         description: |
-          {{ doc("stg_deel_payments_admin__payment_request_parts__execution_date") }}
-
-      - name: psp_request_payload
-        description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__psp_request_payload") }}
+          {{ doc("stg_deel_payments__payment_automations__initiation_date") }}
 
       - name: psp_response_payload
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__psp_response_payload") }}
-
-      - name: payment_request_payload
-        description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__payment_request_payload") }}
+          {{ doc("stg_deel_payments__payment__result") }}
 
       - name: beneficiary_details
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__beneficiary_details") }}
+          {{ doc("stg_deel_payments_method__data") }}
 
       - name: debtor_details
         description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__debtor_details") }}
+          {{ doc("stg_deel_payments__payment__debtor_details") }}
 
       - name: debit_confirmed_at
         description: |
@@ -266,11 +226,11 @@ models:
 
       - name: is_debit_confirmed
         description: |
-          {{ doc("stg_deel_payments_admin__payment_request_parts__is_debit_confirmed") }}
+          {{ doc("int_payment_requests__is_debit_confirmed") }}
 
       - name: is_automation_triggered
         description: |
-          {{ doc("stg_deel_payments_admin__payment_request_parts__is_automation_triggered") }}
+          {{ doc("int_payment_requests__is_automation_triggered") }}
 
       - name: is_earned_wage_access
         description: |
