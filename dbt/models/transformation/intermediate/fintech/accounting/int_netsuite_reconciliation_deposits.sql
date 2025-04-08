@@ -34,12 +34,9 @@ int_fintech_child_invoices_shield as (
     from {{ ref('int_fintech_child_invoices_shield') }}
 ),
 
-credit_notes_and_refunds_statements as (
-    {{ dbt_utils.union_relations([
-        ref('int_credit_notes'),
-        ref('int_refund_statements')
-    ]) }}
-),
+credit_notes_and_refunds_statements as ( --noqa
+    {{ dbt_utils.union_relations([ ref('int_credit_notes'), ref('int_refund_statements') ]) }} --noqa
+), --noqa
 
 int_payment_statements as (
     select *
@@ -359,3 +356,4 @@ final as ( /* add categorical fields and booleans descriptions */
 
 select *
 from final
+qualify row_number() over (partition by unique_key order by ns_posting_date desc) = 1
