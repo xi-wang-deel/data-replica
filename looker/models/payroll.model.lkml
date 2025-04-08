@@ -2296,3 +2296,31 @@ explore: fact_payroll_parsing_engine_batches {
   description: "Table to register usage of the feature with payroll parsing engine.
 Feature description: https://docs.google.com/document/d/1JgEBsqexpcb9KfY4ryIxR2jpylpPEQBCht_b1MaBB_8/edit?tab=t.0#heading=h.nmtts8ti32wk"
 }
+
+explore: rpt_payroll_processing_time_spent_per_cycle {
+  label: "Payroll Processing Efficiency Metrics"
+  view_label: "» Payroll Processing Efficiency Metrics"
+  description: "The reporting table displays the time spent on each milestone task within a given payroll cycle"
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_payroll_processing_time_spent_per_cycle.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
+  join: dim_legal_entity {
+    view_label: "All Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_payroll_processing_time_spent_per_cycle.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
+  join: dim_gp_entities {
+    view_label: "GP Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_payroll_processing_time_spent_per_cycle.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
+  }
+
+}
