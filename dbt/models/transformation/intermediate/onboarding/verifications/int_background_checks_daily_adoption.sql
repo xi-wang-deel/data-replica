@@ -4,7 +4,7 @@
     materialized = 'table',
     schema = 'onboarding',
     unique_key = ['unique_key'],
-    tags = ['hourly', 'product']
+    tags = ['daily']
 ) }}
 
 with base_date as (
