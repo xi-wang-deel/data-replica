@@ -263,3 +263,7 @@ models:
       - name: jira_avg_csat_score_sma28
         description: |
           {{ doc("fact_ops_agent_activity_daily__jira_avg_csat_score_sma28") }}
+
+      - name: ops_formatted_department
+        description: |
+          {{ doc("fact_ops_agent_activity_daily__ops_formatted_department") }}

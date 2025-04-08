@@ -37,13 +37,13 @@ support_case_metrics as (
         count(case when metric = 'support_case_next_reply_time' then ticket_id end) as support_case_next_reply_time_metric_instances,
 
         -- take the first 'first_reply_time' on the tickets linked to the root ticket
-        max_by(business_minutes_used_to_fulfill_sla, case when metric = 'first_reply_time' then metric_activated_at end)
+        min_by(business_minutes_used_to_fulfill_sla, case when metric = 'first_reply_time' then metric_activated_at end)
             as first_reply_time_business_minutes,
-        max_by(calendar_minutes_used_to_fulfill_sla, case when metric = 'first_reply_time' then metric_activated_at end)
+        min_by(calendar_minutes_used_to_fulfill_sla, case when metric = 'first_reply_time' then metric_activated_at end)
             as first_reply_time_calendar_minutes,
-        max_by(business_seconds_used_to_fulfill_sla, case when metric = 'first_reply_time' then metric_activated_at end)
+        min_by(business_seconds_used_to_fulfill_sla, case when metric = 'first_reply_time' then metric_activated_at end)
             as first_reply_time_business_seconds,
-        max_by(calendar_seconds_used_to_fulfill_sla, case when metric = 'first_reply_time' then metric_activated_at end)
+        min_by(calendar_seconds_used_to_fulfill_sla, case when metric = 'first_reply_time' then metric_activated_at end)
             as first_reply_time_calendar_seconds
 
     from metrics
