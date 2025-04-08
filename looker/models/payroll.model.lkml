@@ -2324,3 +2324,9 @@ explore: rpt_payroll_processing_time_spent_per_cycle {
   }
 
 }
+
+explore: derived_gp_contract_movements_sankey {
+  label: "GP Active Contracts Movements"
+  view_label: "» GP Active Contracts Movements"
+  description: "The reporting table dispays the contract movements for the last two complete month. Build to support sankey diagram in reporting"
+}
