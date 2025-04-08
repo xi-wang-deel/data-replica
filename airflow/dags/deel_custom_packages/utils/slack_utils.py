@@ -55,7 +55,7 @@ class SlackMessages:
         ti = context["task_instance"]
         context_log_url = context.get("dag_run").get_task_instance(ti.task_id).log_url
         webserver_base_url = os.getenv(BASE_URL_ENV_VAR, "")
-        airflow_public_url = os.getenv(PUBLIC_URL_ENV_VAR, "")
+        airflow_public_url = os.getenv(PUBLIC_URL_ENV_VAR, "https://airflow-webserver.prod.deel")
 
         if not webserver_base_url:
             log.info(f"{BASE_URL_ENV_VAR} is not set. Using the context log URL.")
