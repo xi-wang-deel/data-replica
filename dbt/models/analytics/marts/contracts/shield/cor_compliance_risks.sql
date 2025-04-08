@@ -78,7 +78,7 @@ final as (
 
         -- Define 4 Risk Categories
         -- COR contracts with COR eligibility questions (record exists)
-        coalesce(cor_eligibility_questionnaire.contract_id is not null, false) as is_in_risk_category_1,
+        iff(cor_eligibility_questionnaire.contract_id is null, true, false) as is_in_risk_category_1,
 
         -- Worker tax residence does matches client entity country
         iff(cor_contracts.worker_tax_residence_country = cor_contracts.client_legal_entity_country, true, false) as is_in_risk_category_2,
