@@ -15,9 +15,9 @@ with raw_union as (
     from {{ ref('stg_deel_email__sendgrid_email_events') }}
     where email_event in ('Opted Out', 'Marked Spam')
     group by 1
-    
+
     union
-    
+
     select
         email,
         'hubspot' as channel,
@@ -27,7 +27,7 @@ with raw_union as (
     group by 1
 
     union
-    
+
     select
         pe.prospect_email as email,
         'outreach' as channel,
@@ -75,6 +75,13 @@ with raw_union as (
         created_at::timestamp as unsubscribe_time
     from {{ ref('dim_user') }}
     where email ilike '%@klarna%'
+    union
+    select
+        email,
+        'default_simpliigence' as channel,
+        created_at::timestamp as unsubscribe_time
+    from {{ ref('dim_user') }}
+    where email ilike '%@simpliigence%'
 ),
 
 final as (
