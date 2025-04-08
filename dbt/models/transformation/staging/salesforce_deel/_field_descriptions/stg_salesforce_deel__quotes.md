@@ -95,3 +95,7 @@ The quote agreement's end date. In case of a committed deal, it defines the end 
 The time when the approval process for a quote started
 {% enddocs %}
 
+{% docs stg_salesforce_deel_quotes__supersede_reason_description %}
+Detailed description of why a quote is being superseded
+{% enddocs %}
+

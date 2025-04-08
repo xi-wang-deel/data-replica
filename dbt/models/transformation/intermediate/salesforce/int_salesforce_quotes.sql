@@ -40,6 +40,7 @@ quotes_approvals as (
         approval_workflows.dealhub_workflow_reasons,
         approval_workflows.dealhub_workflow_status,
         approval_workflows.auto_approver,
+        quotes.supersede_reason_description,
 
         -- Numerics
         quotes.quote_discount,

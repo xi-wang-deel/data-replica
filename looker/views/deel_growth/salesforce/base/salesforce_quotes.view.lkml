@@ -103,6 +103,14 @@ view: salesforce_quotes {
     description: ""
   }
 
+  dimension: supersede_reason_description {
+    group_label: "Quote Details"
+    type: string
+    sql: ${TABLE}.supersede_reason_description ;;
+    description: "Detailed description of why a quote was superseded"
+  }
+
+
   dimension: deal_type {
     group_label: "Quote Details"
     type: string

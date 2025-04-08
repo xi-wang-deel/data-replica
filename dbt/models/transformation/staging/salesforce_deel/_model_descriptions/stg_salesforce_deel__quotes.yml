@@ -92,3 +92,7 @@ models:
       - name: quote_approval_started_at
         description: |
           {{ doc("stg_salesforce_deel_quotes__quote_approval_started_at") }}
+
+      - name: supersede_reason_description
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__supersede_reason_description") }}
