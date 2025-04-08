@@ -205,7 +205,8 @@ base_revenue as (/* child invoice IC and EOR revenue */
             'EOR', 'Contractor fees', 'Global payroll', 'EOR immigration fees', 'TravelInsurance',
             'WeWork Access Fee', 'hofyEquipment', 'Premium', 'Background Checks Fee', 'Fintech invoice',
             'Not SaaS EOR', 'Global HR Consulting', 'Equity', 'Deel Engage', 'Deel shield', 'Consulting Services',
-            'US Payroll', 'Mobility', 'Equipment', 'CustomDomain', 'DPA Agreement', 'PEO Revenues', 'Other'
+            'US Payroll', 'Mobility', 'Equipment', 'CustomDomain', 'DPA Agreement', 'PEO Revenues', 'Other',
+            'Benefits'
         )
         and invoice_id is not null
     group by all
