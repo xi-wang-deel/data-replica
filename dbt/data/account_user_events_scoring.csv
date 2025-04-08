@@ -68,3 +68,9 @@ page_clicked,benefits_tool,,0,60,Benefits Tool
 page_clicked,hris_calculator,,0,60,HRIS Calculator
 page_clicked,eor_vs_entity_calculator,,0,100,EOR vs Entity Calculator
 page_clicked,navattic_demo,,100,100,Product Tour
+product_lead_qualified,misclassification_assessment,,0,60,PQL
+product_lead_qualified,temp_eor_quote_opening_entity,,0,60,PQL
+product_lead_qualified,eor_quote_not_accepted_5_days,,0,60,PQL
+product_lead_qualified,ic_contract_18m,,0,60,PQL
+product_lead_qualified,ic_contract_24m,,0,60,PQL
+product_lead_qualified,employee_cost_calculator,,0,60,PQL
