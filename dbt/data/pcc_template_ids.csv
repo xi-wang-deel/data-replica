@@ -102,3 +102,29 @@ phases_id,phases_name,groups_id,groups_name,tasks_id,tasks_name,tasks_label
 6,Deel G2N Report,10,G2N,58,Employee discrepancies,Manual
 6,Deel G2N Report,10,G2N,56,Negative or zero pay,Manual
 6,Deel G2N Report,10,G2N,60,Joiners and leavers,Manual
+301,Payroll preparation,301,Employee data,345,Data updates
+ , ,17,Timesheets,46,Summary Timesheet report
+501,Payroll preparation,503,Payroll reports,516,Additional Reports
+ , ,16,Additional reports,63,Earned Wage Access Report
+ , ,16,Additional reports,49,Time off report (Edited/Deleted)
+ , ,17,Timesheets,62,Summary Timesheet report (Open API)
+4,Payslips and payments,14,Payments,3003,Funding
+1,Payroll preparation,2,Client submission and payroll reports,64,Add submission FX rate
+ , ,17,Timesheets,45,On-call report
+1,Payroll preparation,2,Client submission and payroll reports,48,Additional Reports
+2,Payroll package generation,11,Payslips,3017,Payslips QA
+301,Payroll preparation,305,Timesheets,341,Summary Timesheet report
+304,Payslips and payments,313,Invoices & payments,340,Liabilities Payment Execution
+301,Payroll preparation,347,Workbench,346,Workbench tasks
+1,Payroll preparation,1,Employee data,3004,Payroll software sync
+301,Payroll preparation,305,Timesheets,353,On-call report
+4,Payslips and payments,8,Payslips,3016,Publish payslips to employees
+1,Payroll preparation,1,Employee data,53,Data updates
+1,Payroll preparation,54,Workbench,55,Workbench tasks
+502,Payroll package generation,505,G2N,517,Other QA flags
+ , ,undefined,undefined,343,Additional Reports
+ ,Payslips and payments,8,Payslips,3018,Payslip Approval
+ , ,16,Additional reports,50,Time off report (Aggregated)
+ , ,15,Client submission,44,Recurring Payroll Items report
+301,Payroll preparation,303,Payroll processing inputs,344,Finalized payroll reports
+301,Payroll preparation,303,Payroll processing inputs,352,Estimated ODP Gross Adjustments Report
