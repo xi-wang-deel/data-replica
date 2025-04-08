@@ -60,7 +60,7 @@ base_ns as (
         am.type,
         tl.created_by_email as ns_created_by_email,
         coalesce(rs.invoice_id is not null, false) as is_refund_statement_invoice,
-
+        listagg(tl.unique_key, ', ') as ns_transaction_lines,
         sum(tl.lc_amount) as ns_lc_amount,
         sum(tl.usd_amount) as ns_usd_amount,
         iff(ns_lc_amount < 0, 'refund', 'deposit') as transaction_type
@@ -163,7 +163,9 @@ base_deposits_joined_ns as ( /* join ns and deposit liabilities*/
         coalesce(ns.ns_lc_amount, ns_shield_gp.ns_lc_amount) as ns_lc_amount_support,
 
         coalesce(ns_lc_amount_support, 0) as ns_lc_amount,
-        coalesce(ns_usd_amount_support, 0) as ns_usd_amount
+        coalesce(ns_usd_amount_support, 0) as ns_usd_amount,
+
+        coalesce(ns.ns_transaction_lines, ns_shield_gp.ns_transaction_lines) as ns_transaction_lines
 
     from base_deposits as l
     /* due to NS integration, the join is different for eor (child invoice) or gp + shield invoices (adjusted parent invoice) */
@@ -207,7 +209,9 @@ base_refunds_joined_ns as (
         ns.ns_lc_amount as ns_lc_amount_support,
 
         coalesce(ns_lc_amount_support, 0) as ns_lc_amount,
-        coalesce(ns_usd_amount_support, 0) as ns_usd_amount
+        coalesce(ns_usd_amount_support, 0) as ns_usd_amount,
+
+        ns.ns_transaction_lines
 
     from base_refunds as l
         left join base_ns as ns
@@ -251,7 +255,8 @@ only_ns as ( /* union NS JE that were not able to join in the CTE above, many ca
         ns_usd_amount as ns_usd_amount_support,
         ns_lc_amount as ns_lc_amount_support,
         coalesce(ns_lc_amount_support, 0) as ns_lc_amount,
-        coalesce(ns_usd_amount_support, 0) as ns_usd_amount
+        coalesce(ns_usd_amount_support, 0) as ns_usd_amount,
+        ns_transaction_lines
     from base_ns as b
 
     where not exists (
@@ -283,7 +288,7 @@ final as ( /* add categorical fields and booleans descriptions */
     select
     -- IDs
         {{ dbt_utils.generate_surrogate_key(['invoice_id','payment_currency', 'ns_invoice_id','ns_journal_entry_id',
-            'deposit_currency', 'ns_transaction_id', 'ns_account_number', 'ns_reversal_date']) }}
+            'deposit_currency', 'ns_transaction_id', 'ns_account_number', 'ns_reversal_date', 'ns_transaction_lines']) }}
             as unique_key,
         coalesce(invoice_id, ns_invoice_id) as invoice_id,
         ns_journal_entry_id,
@@ -346,14 +351,15 @@ final as ( /* add categorical fields and booleans descriptions */
         money_received_at,
         ns_posting_date,
         ns_transaction_date,
-        ns_reversal_date
+        ns_reversal_date,
 
         -- Timestamps
 
         -- Semi-structured data
+        ns_transaction_lines
+
     from unioned_data_with_invoice_categorization
 )
 
 select *
 from final
-qualify row_number() over (partition by unique_key order by ns_posting_date desc) = 1

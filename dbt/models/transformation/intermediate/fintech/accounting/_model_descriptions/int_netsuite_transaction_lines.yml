@@ -17,6 +17,11 @@ models:
         data_tests:
           - unique
           - not_null
+          - relationships:
+              config:
+                severity: warn
+              to: ref('stg_netsuite_deel__transaction_lines')
+              field: unique_key
 
       - name: account_number
         description: |

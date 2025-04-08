@@ -15,6 +15,10 @@ models:
           - unique
           - not_null
 
+      - name: ns_transaction_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__transaction_id") }} 
+
       - name: invoice_id
         description: |
           {{ doc("int_netsuite_reconciliation_deposits__invoice_id") }}          
@@ -23,7 +27,7 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_deposits__ns_journal_entry_id") }}
 
-      - name: created_by_email
+      - name: ns_created_by_email
         description: |
           {{ doc("int_netsuite_transaction_lines__created_by_email") }}          
 
@@ -131,6 +135,11 @@ models:
         description: |
           {{ doc("dim_child_invoices__money_received_at") }}          
 
-      - name: posting_date
+      - name: ns_posting_date
         description: |
-          {{ doc("stg_netsuite_deel__accounting_period__posting_date") }}          
+          {{ doc("stg_netsuite_deel__accounting_period__posting_date") }}
+
+      - name: ns_transaction_lines
+        description: |
+          {{ doc("stg_netsuite_deel__accounting_period__posting_date") }}
+
