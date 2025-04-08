@@ -30,7 +30,7 @@ eor_own_entity_calculator,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,FALSE
 client_payment_automated_payments,fintech,feature,Data Payments Analytics,TRUE,TRUE,TRUE,FALSE,csm,Has the organization enabled autopay configurations? no_adoption: no; adopted: yes
 contracts_provided_equipment,contracts,feature,IC Data Analytics,TRUE,TRUE,TRUE,FALSE,csm,Percentage of active contracts with at least one equipment currently tracked out of all relevant contracts. This DOES NOT includes HOFY or equipment tracked through Deel. no_adoption: 0%; early_adoption: <10% of contracts; adopted: >10% of contracts
 equity_grants,equity,feature,IC Data Analytics,TRUE,TRUE,TRUE,FALSE,sales,% of active contracts with equity tracked (granted or offered); no_adoption 0%; early_adoption <5%; adopted >=5%
-deel_hr_time_off,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,TRUE,FALSE,csm,% of active contracts (all except IC) with time off requests submitted in the last 30 days; no_adoption 0%; early_adoption <20%; adopted >=20%
+deel_hr_time_off,hr,feature,"Deel HR, Engage & Onboarding",TRUE,TRUE,TRUE,FALSE,csm,% of active contracts (all except IC) with time off requests submitted in the last 6 months; no_adoption 0%; early_adoption <20%; adopted >=20%
 eor_expenses,eor,feature,Data Payments Analytics,TRUE,TRUE,TRUE,FALSE,csm,% of active contracts with expense in last 3 months; no_adoption 0%; early_adoption <30%; adopted >=30%
 integrations_accounting,connectivity,integration,Connectivity Data Team,TRUE,TRUE,TRUE,FALSE,csm,adopted: the organization has an accounting integration
 integrations_ats,connectivity,integration,Connectivity Data Team,TRUE,TRUE,TRUE,FALSE,csm,adopted: the organization has an ats integration
