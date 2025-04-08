@@ -24,8 +24,8 @@ with final as (
         direction_payout,
         tms_type_payout,
         currency_payout,
-        return_document_type,
-        return_direction,
+        document_type_return,
+        direction_return,
         tms_type_return,
         currency_return,
 

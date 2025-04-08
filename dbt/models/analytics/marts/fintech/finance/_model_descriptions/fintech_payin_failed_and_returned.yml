@@ -1,0 +1,146 @@
+version: 2
+
+models:
+  - name: fintech_payin_failed_and_returned
+    config:
+      group: finance
+    description: |
+          Capture failed and returned pay-in financial transactions and their counterparty
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: transaction_id_payin
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__transaction_id_payin") }}
+        data_tests:
+          - not_null
+
+      - name: reconciliation_id_payin
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__reconciliation_id_payin") }}
+
+      - name: document_id
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__document_id") }}
+
+      - name: financial_transaction_id_return
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__financial_transaction_id_return") }}
+
+      - name: financial_reconciliation_id_return
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__financial_reconciliation_id_return") }}
+
+      - name: document_type
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__document_type") }}
+
+      - name: document_status
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__document_status") }}
+
+      - name: bank_account_payin
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__bank_account_payin") }}
+
+      - name: direction_payin
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__direction_payin") }}
+
+      - name: tms_type_payin
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__tms_type_payin") }}
+
+      - name: currency_payin
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__currency_payin") }}
+
+      - name: document_type_return
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__document_type_return") }}
+
+      - name: direction_return
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__direction_return") }}
+
+      - name: tms_type_return
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__tms_type_return") }}
+
+      - name: currency_return
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__currency_return") }}
+
+      - name: amount_payin_lc
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__amount_payin_lc") }}
+
+      - name: amount_payin_usd
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__amount_payin_usd") }}
+
+      - name: fixed_fee_payin_lc
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__fixed_fee_payin_lc") }}
+
+      - name: amount_return_lc
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__amount_return_lc") }}
+
+      - name: amount_return_usd
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__amount_return_usd") }}
+
+      - name: fixed_fee_return_lc
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__fixed_fee_return_lc") }}
+
+      - name: cost_estimation_lc
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__cost_estimation_lc") }}
+
+      - name: total_cost_lc
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__total_cost_lc") }}
+
+      - name: total_cost_usd
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__total_cost_usd") }}
+
+      - name: perc_total_cost_usd
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__perc_total_cost_usd") }}
+
+      - name: days_payin_return
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__days_payin_return") }}
+
+      - name: is_doc_type_consistent
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__is_doc_type_consistent") }}
+
+      - name: is_doc_id_consistent
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__is_doc_id_consistent") }}
+
+      - name: is_currency_consistent
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__is_currency_consistent") }}
+
+      - name: is_bank_account_consistent
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__is_bank_account_consistent") }}
+
+      - name: created_at_payin
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__created_at_payin") }}
+
+      - name: created_at_return
+        description: |
+          {{ doc("int_fintech_payin_failed_and_returned__created_at_return") }}

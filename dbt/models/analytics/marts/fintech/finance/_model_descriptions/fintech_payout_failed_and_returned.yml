@@ -59,13 +59,13 @@ models:
         description: |
           {{ doc("int_fintech_payout_failed_and_returned__currency_payout") }}
 
-      - name: return_document_type
+      - name: document_type_return
         description: |
-          {{ doc("int_fintech_payout_failed_and_returned__return_document_type") }}
+          {{ doc("int_fintech_payout_failed_and_returned__document_type_return") }}
 
-      - name: return_direction
+      - name: direction_return
         description: |
-          {{ doc("int_fintech_payout_failed_and_returned__return_direction") }}
+          {{ doc("int_fintech_payout_failed_and_returned__direction_return") }}
 
       - name: tms_type_return
         description: |

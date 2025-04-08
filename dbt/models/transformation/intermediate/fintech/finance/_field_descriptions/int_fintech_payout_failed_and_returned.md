@@ -48,11 +48,11 @@ Type of TMS reconciliation record for the payout (Third-Party, Inter-Company, Th
 Currency code used in the payout transaction
 {% enddocs %}
 
-{% docs int_fintech_payout_failed_and_returned__return_document_type %}
+{% docs int_fintech_payout_failed_and_returned__document_type_return %}
 Type of the return document indicating its category (e.g., Withdrawal, ClientRefund, etc.)
 {% enddocs %}
 
-{% docs int_fintech_payout_failed_and_returned__return_direction %}
+{% docs int_fintech_payout_failed_and_returned__direction_return %}
 Indicates the direction of the payout transaction (e.g., INCOMING or OUTGOING)
 {% enddocs %}
 

@@ -58,8 +58,8 @@ final as ( /*join the payout financial transaction with return_id with the retur
         rr.type as tms_type_payout,
         tt.currency as currency_payout,
 
-        rr2.deel_platform_type as return_document_type,
-        tt2.direction as return_direction,
+        rr2.deel_platform_type as document_type_return,
+        tt2.direction as direction_return,
         rr2.type as tms_type_return,
         tt2.currency as currency_return,
 
