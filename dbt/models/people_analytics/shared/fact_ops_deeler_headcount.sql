@@ -4,7 +4,7 @@
   config(
     database = env_var('SNOWFLAKE_PEOPLE_ANALYTICS_DB'),
     materialized = 'table',
-    schema = 'ops',
+    schema = 'shared',
     tags = ['daily']
   )
 }}
