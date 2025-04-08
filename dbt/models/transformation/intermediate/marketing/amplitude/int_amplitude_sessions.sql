@@ -20,7 +20,8 @@ with events as (
         -- Filter out dirty events from the future, so that they don't throw off max(session_date) in the next step
         event_at::date <= current_date
     {% if is_incremental() %} --noqa
-        and event_at >= (select max(session_date)::date from {{ this }}) - interval '1 day' --noqa
+        -- TEMP WILL REVERSE AFTER RUNNING THE TABLE
+        and event_at >= (select max(session_date)::date from {{ this }}) - interval '15 day' --noqa
     {% endif %} --noqa
 ),
 
