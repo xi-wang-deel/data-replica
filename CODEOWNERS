@@ -46,9 +46,10 @@
 /looker/models/deel_core.model.lkml @letsdeel/data-platform-analytics-engineering @petter-premberg-deel
 
 # Product Data Hub + Golden Deel
-/dbt/models/transformation/intermediate/core/product_usage @letsdeel/data-platform-analytics-engineering @maciej-szturo-deel
-/dbt/models/analytics/marts/core/product_usage @letsdeel/data-platform-analytics-engineering @maciej-szturo-deel
+/dbt/models/transformation/intermediate/core/product_usage @letsdeel/data-platform-analytics-engineering @maciej-szturo-deel @isin-pesch-deel
+/dbt/models/transformation/intermediate/core/product_data_hub @letsdeel/data-platform-analytics-engineering @maciej-szturo-deel @isin-pesch-deel
 /dbt/models/transformation/intermediate/core/golden_deel @letsdeel/data-platform-analytics-engineering @maciej-szturo-deel
+/dbt/models/analytics/marts/core/product_usage @letsdeel/data-platform-analytics-engineering @maciej-szturo-deel @isin-pesch-deel
 /dbt/models/analytics/marts/core/golden_deel @letsdeel/data-platform-analytics-engineering @maciej-szturo-deel
 /looker/views/core/base/fact_organization_product_usage_daily.view.lkml @letsdeel/data-platform-analytics-engineering @maciej-szturo-deel
 /looker/views/core/refined/+fact_organization_product_usage_daily.view.lkml @letsdeel/data-platform-analytics-engineering @maciej-szturo-deel
@@ -75,6 +76,7 @@
 /dbt/models/outbound_integrations/s3 @letsdeel/data-engineering-team
 /dbt/models/outbound_integrations/client_intelligence_hub @letsdeel/data-engineering-team
 /dbt/models/outbound_integrations/deel_admin_panel @letsdeel/data-engineering-team
+/CODEOWNERS @letsdeel/data-engineering-team
 
 # Data Science
 /dbt/models/transformation/machine_learning @letsdeel/data-science
