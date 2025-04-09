@@ -115,7 +115,7 @@ models:
         description: |
           {{ doc("int_golden_deel__points_integration_ats") }}
 
-      - name: points_integration_bookkeepin
+      - name: points_integration_bookkeeping
         description: |
           {{ doc("int_golden_deel__points_integration_bookkeeping") }}
 
@@ -194,3 +194,39 @@ models:
       - name: points_eor_equity_service
         description: |
           {{ doc("int_golden_deel__points_eor_equity_service") }}
+
+      - name: points_eor_cost_calculator
+        description: |
+          {{ doc("int_golden_deel__points_eor_cost_calculator") }}
+
+      - name: points_deel_advance
+        description: |
+          {{ doc("int_golden_deel__points_deel_advance") }}
+
+      - name: points_deel_hr_custom_reports
+        description: |
+          {{ doc("int_golden_deel__points_deel_hr_custom_reports") }}
+
+      - name: points_client_payment_automated_billing
+        description: |
+          {{ doc("int_golden_deel__points_client_payment_automated_billing") }}
+
+      - name: points_client_payment_prefunding
+        description: |
+          {{ doc("int_golden_deel__points_client_payment_prefunding") }}
+
+      - name: points_gp_expenses
+        description: |
+          {{ doc("int_golden_deel__points_gp_expenses") }}
+
+      - name: points_eor_bundle
+        description: |
+          {{ doc("int_golden_deel__points_eor_bundle") }}
+
+      - name: points_ic_bundle
+        description: |
+          {{ doc("int_golden_deel__points_ic_bundle") }}
+
+      - name: bundle_points
+        description: |
+          {{ doc("int_golden_deel__bundle_points") }}

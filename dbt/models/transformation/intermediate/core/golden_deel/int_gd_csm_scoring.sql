@@ -17,30 +17,36 @@ csm_scoring as (
         product_hub.organization_id,
         --FEATURE POINTS
         iff(product_hub.workflows_usage_level = 'adopted', 1, 0) as points_feature_workflows,
-        iff(product_hub.org_chart_usage_level = 'adopted', 1, 0) as points_feature_org_chart,
+        iff(product_hub.org_chart_usage_level = 'adopted', 2, 0) as points_feature_org_chart,
         iff(product_hub.deel_hr_usage_level = 'adopted', 2, 0) as points_feature_deel_hr,
         iff(product_hub.roles_usage_level = 'adopted', 1, 0) as points_feature_roles,
         iff(product_hub.equipment_usage_level = 'adopted', 1, 0) as points_feature_equipment,
-        iff(product_hub.autopay_usage_level = 'adopted', 1, 0) as points_feature_autopay,
+        iff(product_hub.autopay_usage_level = 'adopted', 2, 0) as points_feature_autopay,
         iff(product_hub.documents_usage_level = 'adopted', 1, 0) as points_feature_documents,
         iff(product_hub.travel_insurance_usage_level = 'adopted', 1, 0) as points_feature_travel_insurance,
-        iff(product_hub.background_check_usage_level = 'adopted', 1, 0) as points_feature_background_check,
+        iff(product_hub.background_check_usage_level = 'adopted', 2, 0) as points_feature_background_check,
         iff(product_hub.expenses_usage_level = 'adopted', 1, 0) as points_feature_expenses,
         iff(product_hub.equity_usage_level = 'adopted', 1, 0) as points_feature_equity,
-        iff(product_hub.time_off_usage_level = 'adopted', 1, 0) as points_feature_time_off,
+        iff(product_hub.time_off_usage_level = 'adopted', 2, 0) as points_feature_time_off,
         iff(product_hub.custom_field_usage_level = 'adopted', 1, 0) as points_feature_custom_field,
-        iff(product_hub.benefits_usage_level = 'adopted', 1, 0) as points_feature_benefits,
-        iff(product_hub.misclassification_assessment_usage_level = 'adopted', 1, 0) as points_feature_misclassification_assessment,
-        iff(product_hub.deel_ai_usage_level = 'adopted', 1, 0) as points_feature_deel_ai,
+        iff(product_hub.benefits_usage_level = 'adopted', 2, 0) as points_feature_benefits,
+        iff(product_hub.misclassification_assessment_usage_level = 'adopted', 2, 0) as points_feature_misclassification_assessment,
+        iff(product_hub.deel_ai_usage_level = 'adopted', 2, 0) as points_feature_deel_ai,
         iff(product_hub.peo_autopayroll_usage_level = 'adopted', 1, 0) as points_feature_peo_autopayroll,
         iff(product_hub.eor_equity_service_usage_level = 'adopted', 1, 0) as points_eor_equity_service,
+        iff(product_hub.eor_cost_calculator_usage_level = 'adopted', 1, 0) as points_eor_cost_calculator,
+        iff(product_hub.deel_advance_usage_level = 'adopted', 1, 0) as points_deel_advance,
+        iff(product_hub.deel_hr_custom_reports_usage_level = 'adopted', 1, 0) as points_deel_hr_custom_reports,
+        iff(product_hub.client_payment_automated_billing_usage_level = 'adopted', 1, 0) as points_client_payment_automated_billing,
+        iff(product_hub.client_payment_prefunding_usage_level = 'adopted', 1, 0) as points_client_payment_prefunding,
+        iff(product_hub.gp_expenses_usage_level = 'adopted', 1, 0) as points_gp_expenses,
 
         --ENGAGEMENT POINTS
         iff(product_hub.stakeholder_seniority_level_finance_usage_level = 'adopted', 1, 0) as points_engagement_stakeholder_seniority_finance,
         iff(product_hub.stakeholder_seniority_level_hr_usage_level = 'adopted', 1, 0) as points_engagement_stakeholder_seniority_hr,
 
         --PRODUCT POINTS
-        iff(product_hub.gp_contracts_usage_level = 'adopted', 1, 0) as points_product_gp,
+        iff(product_hub.gp_contracts_usage_level = 'adopted', 2, 0) as points_product_gp,
         iff(product_hub.eor_contracts_usage_level = 'adopted', 1, 0) as points_product_eor,
         iff(product_hub.peo_contracts_usage_level = 'adopted', 1, 0) as points_product_peo,
         iff(product_hub.ic_contracts_usage_level = 'adopted', 1, 0) as points_product_ic,
@@ -61,6 +67,10 @@ csm_scoring as (
         iff(product_hub.integrations_equity_usage_level = 'adopted', 1, 0) as points_integration_equity,
         iff(product_hub.integrations_equity_usage_level = 'adopted', 1, 0) as points_integration_api,
 
+        --RETENTION BUNDLES POINTS
+        iff(product_hub.eor_contracts_usage_level = 'adopted' and product_hub.deel_ai_usage_level = 'adopted' and product_hub.benefits_usage_level = 'adopted' and product_hub.expenses_usage_level = 'adopted' and product_hub.time_off_usage_level = 'adopted' and product_hub.org_chart_usage_level = 'adopted', 1, 0) as points_eor_bundle,
+        iff(product_hub.ic_contracts_usage_level = 'adopted' and product_hub.deel_ai_usage_level = 'adopted' and product_hub.time_off_usage_level = 'adopted' and product_hub.org_chart_usage_level = 'adopted' and product_hub.deel_hr_usage_level = 'adopted', 1, 0) as points_ic_bundle,
+
         --TOTAL POINTS
         points_feature_workflows
         + points_feature_org_chart
@@ -79,7 +89,13 @@ csm_scoring as (
         + points_feature_misclassification_assessment
         + points_feature_deel_ai
         + points_feature_peo_autopayroll
-        + points_eor_equity_service as feature_points,
+        + points_eor_equity_service
+        + points_eor_cost_calculator
+        + points_deel_advance
+        + points_deel_hr_custom_reports
+        + points_client_payment_automated_billing
+        + points_client_payment_prefunding
+        + points_gp_expenses as feature_points,
 
         points_engagement_stakeholder_seniority_finance
         + points_engagement_stakeholder_seniority_hr as engagement_points,
@@ -104,14 +120,17 @@ csm_scoring as (
         + points_integration_equity
         + points_integration_api as integration_points,
 
-        feature_points + product_points + integration_points + engagement_points as total_points,
+        points_eor_bundle
+        + points_ic_bundle as bundle_points,
+
+        feature_points + product_points + integration_points + engagement_points + bundle_points as total_points,
 
         case
-            when product_hub.account_csm_segment ilike '%scale%' then 8
-            when product_hub.account_csm_segment ilike '%l3%' then 8
-            when product_hub.account_csm_segment ilike '%l2%' then 10
-            when product_hub.account_csm_segment ilike '%l1%' then 12
-            when product_hub.account_csm_segment is null then 12
+            when product_hub.account_csm_segment ilike '%scale%' then 11
+            when product_hub.account_csm_segment ilike '%l3%' then 11
+            when product_hub.account_csm_segment ilike '%l2%' then 14
+            when product_hub.account_csm_segment ilike '%l1%' then 17
+            when product_hub.account_csm_segment is null then 17
         end as golden_threshold,
 
         iff(total_points >= golden_threshold, true, false) as is_golden_organization

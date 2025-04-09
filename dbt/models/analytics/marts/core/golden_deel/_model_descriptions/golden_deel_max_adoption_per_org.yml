@@ -54,7 +54,7 @@ models:
         description: |
           {{ doc("golden_deel_max_adoption_per_org__max_points_feature_peo_autopayroll") }}
 
-      - name: max_points_feature_peo_autopayroll
+      - name: max_points_eor_equity_service
         description: |
           {{ doc("golden_deel_max_adoption_per_org__max_points_eor_equity_service") }}
 
@@ -173,3 +173,43 @@ models:
       - name: deel_hr_first_adoption_date
         description: |
           {{ doc("golden_deel_max_adoption_per_org__deel_hr_first_adoption_date") }}
+
+      - name: max_points_eor_cost_calculator
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_eor_cost_calculator") }}
+
+      - name: max_points_deel_advance
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_deel_advance") }}
+
+      - name: max_points_deel_hr_custom_reports
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_deel_hr_custom_reports") }}
+
+      - name: max_points_client_payment_automated_billing
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_client_payment_automated_billing") }}
+
+      - name: max_points_client_payment_prefunding
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_client_payment_prefunding") }}
+
+      - name: max_points_gp_expenses
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_gp_expenses") }}
+
+      - name: max_points_integration_api
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_integration_api") }}
+
+      - name: max_points_integration_equity
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_integration_equity") }}
+
+      - name: max_points_engagement_stakeholder_seniority_finance
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_engagement_stakeholder_seniority_finance") }}
+
+      - name: max_points_engagement_stakeholder_seniority_hr
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_engagement_stakeholder_seniority_hr") }}

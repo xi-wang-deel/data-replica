@@ -732,6 +732,114 @@ organizations_eor_equity_service as (
                 and opud.feature_name = 'eor_equity_service'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
+),
+
+-- eor_cost_calculator
+organizations_eor_cost_calculator as (
+    select
+        ob.organization_id,
+        coalesce(opud.output_metric, 0) as is_org_an_eor_cost_calculator_user,
+        pf.adoption_threshold_definition as eor_cost_calculator_threshold_definition,
+        coalesce(opud.adoption_status, 'no_adoption') as eor_cost_calculator_usage_level,
+        coalesce(opud.is_adopted, false) as has_eor_cost_calculator_adopted
+    from organizations_base as ob
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
+            on
+                ob.organization_id = opud.organization_id
+                and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.feature_name = 'eor_cost_calculator'
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
+),
+
+-- deel_advance
+organizations_deel_advance as (
+    select
+        ob.organization_id,
+        coalesce(opud.output_metric, 0) as pct_ic_profiles_w_ongoing_approved_advance,
+        pf.adoption_threshold_definition as deel_advance_threshold_definition,
+        coalesce(opud.adoption_status, 'no_adoption') as deel_advance_usage_level,
+        coalesce(opud.is_adopted, false) as has_deel_advance_adopted
+    from organizations_base as ob
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
+            on
+                ob.organization_id = opud.organization_id
+                and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.feature_name = 'deel_advance'
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
+),
+
+-- deel_hr_custom_reports
+organizations_deel_hr_custom_reports as (
+    select
+        ob.organization_id,
+        coalesce(opud.output_metric, 0) as count_custom_reports_30d,
+        pf.adoption_threshold_definition as deel_hr_custom_reports_threshold_definition,
+        coalesce(opud.adoption_status, 'no_adoption') as deel_hr_custom_reports_usage_level,
+        coalesce(opud.is_adopted, false) as has_deel_hr_custom_reports_adopted
+    from organizations_base as ob
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
+            on
+                ob.organization_id = opud.organization_id
+                and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.feature_name = 'deel_hr_custom_reports'
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
+),
+
+-- client_payment_automated_billing
+organizations_client_payment_automated_billing as (
+    select
+        ob.organization_id,
+        coalesce(opud.output_metric, 0) as pct_orgs_w_autobilling,
+        pf.adoption_threshold_definition as client_payment_automated_billing_threshold_definition,
+        coalesce(opud.adoption_status, 'no_adoption') as client_payment_automated_billing_usage_level,
+        coalesce(opud.is_adopted, false) as has_client_payment_automated_billing_adopted
+    from organizations_base as ob
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
+            on
+                ob.organization_id = opud.organization_id
+                and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.feature_name = 'client_payment_automated_billing'
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
+),
+
+-- client_payment_prefunding
+organizations_client_payment_prefunding as (
+    select
+        ob.organization_id,
+        coalesce(opud.output_metric, 0) as pct_orgs_w_prefunded_balance,
+        pf.adoption_threshold_definition as client_payment_prefunding_threshold_definition,
+        coalesce(opud.adoption_status, 'no_adoption') as client_payment_prefunding_usage_level,
+        coalesce(opud.is_adopted, false) as has_client_payment_prefunding_adopted
+    from organizations_base as ob
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
+            on
+                ob.organization_id = opud.organization_id
+                and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.feature_name = 'client_payment_prefunding'
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
+),
+
+-- gp_expenses
+organizations_gp_expenses as (
+    select
+        ob.organization_id,
+        coalesce(opud.output_metric, 0) as pct_active_gp_contracts_w_expenses,
+        pf.adoption_threshold_definition as gp_expenses_threshold_definition,
+        coalesce(opud.adoption_status, 'no_adoption') as gp_expenses_usage_level,
+        coalesce(opud.is_adopted, false) as has_gp_expenses_adopted
+    from organizations_base as ob
+        left join {{ ref('int_organization_product_features_usage_monthly') }} as opud
+            on
+                ob.organization_id = opud.organization_id
+                and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.feature_name = 'gp_expenses'
+        left join {{ ref('int_product_features') }} as pf
+            on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 )
 
 select
@@ -771,7 +879,13 @@ select
     integrations_equity.* exclude (organization_id),
     cpe.* exclude (organization_id),
     org_roles.* exclude (organization_id),
-    eor_equity_service.* exclude (organization_id)
+    eor_equity_service.* exclude (organization_id),
+    eor_cost_calculator.* exclude (organization_id),
+    deel_advance.* exclude (organization_id),
+    deel_hr_custom_reports.* exclude (organization_id),
+    client_payment_automated_billing.* exclude (organization_id),
+    client_payment_prefunding.* exclude (organization_id),
+    gp_expenses.* exclude (organization_id)
 
 from organizations_base as ob
     left join organizations_engagement_stakeholder_seniority_finance as sen_finance
@@ -846,3 +960,15 @@ from organizations_base as ob
         on ob.organization_id = org_roles.organization_id
     left join organizations_eor_equity_service as eor_equity_service
         on ob.organization_id = eor_equity_service.organization_id
+    left join organizations_eor_cost_calculator as eor_cost_calculator
+        on ob.organization_id = eor_cost_calculator.organization_id
+    left join organizations_deel_advance as deel_advance
+        on ob.organization_id = deel_advance.organization_id
+    left join organizations_deel_hr_custom_reports as deel_hr_custom_reports
+        on ob.organization_id = deel_hr_custom_reports.organization_id
+    left join organizations_client_payment_automated_billing as client_payment_automated_billing
+        on ob.organization_id = client_payment_automated_billing.organization_id
+    left join organizations_client_payment_prefunding as client_payment_prefunding
+        on ob.organization_id = client_payment_prefunding.organization_id
+    left join organizations_gp_expenses as gp_expenses
+        on ob.organization_id = gp_expenses.organization_id

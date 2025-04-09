@@ -160,3 +160,46 @@ Maximum number of total points an organization collected throughout golden deel 
 Date when Deel HR was adopted for the first time, based on Golden Deel History. All dates 2023-11-20 means that Deel HR was adopted prior that date, but due to limited history we are not able to indicate when exactly.
 {% enddocs %}
 
+{% docs golden_deel_max_adoption_per_org__max_points_eor_cost_calculator %}
+Maximum number of eor cost calculator points an organization collected throughout golden deel model existence.
+{% enddocs %}
+
+{% docs golden_deel_max_adoption_per_org__max_points_deel_advance %}
+Maximum number of deel advance points an organization collected throughout golden deel model existence.
+{% enddocs %}
+
+{% docs golden_deel_max_adoption_per_org__max_points_deel_hr_custom_reports %}
+Maximum number of deel HR custom reports points an organization collected throughout golden deel model existence.
+{% enddocs %}
+
+{% docs golden_deel_max_adoption_per_org__max_points_client_payment_automated_billing %}
+Maximum number of client payment automated billing points an organization collected throughout golden deel model existence.
+{% enddocs %}
+
+{% docs golden_deel_max_adoption_per_org__max_points_client_payment_prefunding %}
+Maximum number of client payment prefunding points an organization collected throughout golden deel model existence.
+{% enddocs %}
+
+{% docs golden_deel_max_adoption_per_org__max_points_gp_expenses %}
+Maximum number of GP expenses points an organization collected throughout golden deel model existence.
+{% enddocs %}
+
+{% docs golden_deel_max_adoption_per_org__max_points_integration_api %}
+Maximum number of integration API points an organization collected throughout golden deel model existence.
+{% enddocs %}
+
+{% docs golden_deel_max_adoption_per_org__max_points_integration_equity %}
+Maximum number of integration equity points an organization collected throughout golden deel model existence.
+{% enddocs %}
+
+{% docs golden_deel_max_adoption_per_org__max_points_engagement_stakeholder_seniority_finance %}
+Maximum number of engagement stakeholder seniority finance points an organization collected throughout golden deel model existence.
+{% enddocs %}
+
+{% docs golden_deel_max_adoption_per_org__max_points_engagement_stakeholder_seniority_hr %}
+Maximum number of engagement stakeholder seniority HR points an organization collected throughout golden deel model existence.
+{% enddocs %}
+
+
+
+

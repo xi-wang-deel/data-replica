@@ -664,3 +664,135 @@ models:
         description: |
           {{ doc("int_golden_deel__points_eor_equity_service") }}
 
+      - name: points_eor_cost_calculator
+        description: |
+          {{ doc("int_golden_deel__points_eor_cost_calculator") }}
+
+      - name: points_deel_advance
+        description: |
+          {{ doc("int_golden_deel__points_deel_advance") }}
+
+      - name: points_deel_hr_custom_reports
+        description: |
+          {{ doc("int_golden_deel__points_deel_hr_custom_reports") }}
+
+      - name: points_client_payment_automated_billing
+        description: |
+          {{ doc("int_golden_deel__points_client_payment_automated_billing") }}
+
+      - name: points_client_payment_prefunding
+        description: |
+          {{ doc("int_golden_deel__points_client_payment_prefunding") }}
+
+      - name: points_gp_expenses
+        description: |
+          {{ doc("int_golden_deel__points_gp_expenses") }}
+
+      - name: is_org_an_eor_cost_calculator_user
+        description: |
+          {{ doc("int_golden_deel__is_org_an_eor_cost_calculator_user") }}
+
+      - name: eor_cost_calculator_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__eor_cost_calculator_threshold_definition") }}
+
+      - name: eor_cost_calculator_usage_level
+        description: |
+          {{ doc("int_golden_deel__eor_cost_calculator_usage_level") }}
+
+      - name: has_eor_cost_calculator_adopted
+        description: |
+          {{ doc("int_golden_deel__has_eor_cost_calculator_adopted") }}
+
+      - name: pct_ic_profiles_w_ongoing_approved_advance
+        description: |
+          {{ doc("int_golden_deel__pct_ic_profiles_w_ongoing_approved_advance") }}
+
+      - name: deel_advance_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__deel_advance_threshold_definition") }}
+
+      - name: deel_advance_usage_level
+        description: |
+          {{ doc("int_golden_deel__deel_advance_usage_level") }}
+
+      - name: has_deel_advance_adopted
+        description: |
+          {{ doc("int_golden_deel__has_deel_advance_adopted") }}
+
+      - name: count_custom_reports_30d
+        description: |
+          {{ doc("int_golden_deel__count_custom_reports_30d") }}
+
+      - name: deel_hr_custom_reports_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__deel_hr_custom_reports_threshold_definition") }}
+
+      - name: deel_hr_custom_reports_usage_level
+        description: |
+          {{ doc("int_golden_deel__deel_hr_custom_reports_usage_level") }}
+
+      - name: has_deel_hr_custom_reports_adopted
+        description: |
+          {{ doc("int_golden_deel__has_deel_hr_custom_reports_adopted") }}
+
+      - name: pct_orgs_w_autobilling
+        description: |
+          {{ doc("int_golden_deel__pct_orgs_w_autobilling") }}
+
+      - name: client_payment_automated_billing_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__client_payment_automated_billing_threshold_definition") }}
+
+      - name: client_payment_automated_billing_usage_level
+        description: |
+          {{ doc("int_golden_deel__client_payment_automated_billing_usage_level") }}
+
+      - name: has_client_payment_automated_billing_adopted
+        description: |
+          {{ doc("int_golden_deel__has_client_payment_automated_billing_adopted") }}
+
+      - name: pct_orgs_w_prefunded_balance
+        description: |
+          {{ doc("int_golden_deel__pct_orgs_w_prefunded_balance") }}
+
+      - name: client_payment_prefunding_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__client_payment_prefunding_threshold_definition") }}
+
+      - name: client_payment_prefunding_usage_level
+        description: |
+          {{ doc("int_golden_deel__client_payment_prefunding_usage_level") }}
+
+      - name: has_client_payment_prefunding_adopted
+        description: |
+          {{ doc("int_golden_deel__has_client_payment_prefunding_adopted") }}
+
+      - name: pct_active_gp_contracts_w_expenses
+        description: |
+          {{ doc("int_golden_deel__pct_active_gp_contracts_w_expenses") }}
+
+      - name: gp_expenses_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__gp_expenses_threshold_definition") }}
+
+      - name: gp_expenses_usage_level
+        description: |
+          {{ doc("int_golden_deel__gp_expenses_usage_level") }}
+
+      - name: has_gp_expenses_adopted
+        description: |
+          {{ doc("int_golden_deel__has_gp_expenses_adopted") }}
+
+      - name: points_eor_bundle
+        description: |
+          {{ doc("int_golden_deel__points_eor_bundle") }}
+
+      - name: points_ic_bundle
+        description: |
+          {{ doc("int_golden_deel__points_ic_bundle") }}
+
+      - name: bundle_points
+        description: |
+          {{ doc("int_golden_deel__bundle_points") }}
+
