@@ -157,6 +157,7 @@ final as (
         lv.last_verified_by_user_id,
         reviews.review_id,
         a.adjustment_group_id,
+        a.adjustment_request_oid,
         -- Strings
         a.integration_name,
         a.contract_type,

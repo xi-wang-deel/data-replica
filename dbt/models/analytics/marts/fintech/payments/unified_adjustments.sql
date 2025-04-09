@@ -27,6 +27,7 @@ final as (
         -- IDs
         {{ dbt_utils.generate_surrogate_key(['a.adjustments_id', 'a.original_currency_amount', 'a.adjustment_at']) }} as unique_key,
         a.adjustments_id,
+        a.adjustment_request_oid,
         a.contract_oid,
         a.organization_id,
         a.integration_id,
@@ -64,6 +65,8 @@ final as (
         a.adjustment_group_name,
         a.adjustment_group_reason,
         a.adjustment_group_type,
+        'https://prm.deel.com/verify-expenses/' || a.adjustment_request_oid as prm_expense_link,
+
         -- Numerics
         a.original_currency_amount,
         a.contract_currency_amount,
