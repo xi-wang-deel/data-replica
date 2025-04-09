@@ -5,7 +5,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'core',
-    tags = ['weekly', 'core']
+    tags = ['core']
   )
 }}
 with accounts_email_domain as (
