@@ -40,7 +40,7 @@ integrations_equity,connectivity,integration,Connectivity Data Team,TRUE,TRUE,TR
 integrations_expense_management,connectivity,integration,Connectivity Data Team,TRUE,TRUE,TRUE,FALSE,csm,adopted: the organization has an expense_management integration
 integrations_hris,connectivity,integration,Connectivity Data Team,TRUE,TRUE,TRUE,FALSE,csm,adopted: the organization has an hris integration
 integrations_sso,connectivity,integration,Connectivity Data Team,TRUE,TRUE,TRUE,FALSE,csm,adopted: the organization has an sso integration
-deel_ai,connectivity,feature,Connectivity Data Team,TRUE,TRUE,TRUE,FALSE,csm,>=1 conversation from client or worker in last 30 day; no_adoption: 0 conversations in the last 30 days; adoption: at least 1 conversation in the last 30 days
+deel_ai,connectivity,feature,Connectivity Data Team,TRUE,FALSE,TRUE,FALSE,csm,>=1 conversation from client or worker in last 30 day; no_adoption: 0 conversations in the last 30 days; adoption: at least 1 conversation in the last 30 days
 deel_hr_org_chart_relationships,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,TRUE,FALSE,csm,no_adoption: no usage; adoption:  >=1 uses
 eor_hourly_contracts,contract_type,feature,EOR Data Analytics,TRUE,FALSE,TRUE,FALSE,sales,adopted: at least 1 active eor_hourly contract
 hris_contracts,contract_type,product,"Deel HR, Engage & Onboarding",FALSE,TRUE,TRUE,FALSE,sales,adopted: at least 1 active hris contract
@@ -83,8 +83,8 @@ contracts_travel_insurance,contracts,feature,IC Data Analytics,TRUE,FALSE,TRUE,T
 background_checks,onboarding,feature,"Deel HR, Engage & Onboarding",TRUE,TRUE,TRUE,TRUE,csm,One BGC requested out of the last three active contracts created of the relevant type
 eor_mobility_contracts,contract_type,product,EOR Data Analytics,FALSE,TRUE,TRUE,TRUE,sales,adopted: at least 1 active eor_mobility contract
 ic_shielded_contracts,contract_type,product,IC Data Analytics,TRUE,TRUE,TRUE,TRUE,sales,adopted: at least 1 active ic_shielded contract
-eor_contracts,contract_type,product,EOR Data Analytics,FALSE,TRUE,TRUE,TRUE,sales,adopted: at least 1 active eor contract
-ic_contracts,contract_type,product,IC Data Analytics,TRUE,TRUE,TRUE,TRUE,sales,adopted: at least 1 active IC contract
+eor_contracts,contract_type,product,EOR Data Analytics,FALSE,FALSE,TRUE,TRUE,sales,adopted: at least 1 active eor contract
+ic_contracts,contract_type,product,IC Data Analytics,TRUE,FALSE,TRUE,TRUE,sales,adopted: at least 1 active IC contract
 peo_contracts,contract_type,product,PEO Data Analytics,FALSE,TRUE,TRUE,TRUE,sales,adopted: at least 1 active peo contract
 gp_contracts,contract_type,product,Payroll Analytics,TRUE,TRUE,TRUE,TRUE,sales,adopted: at least 1 active GP contract
 contracts_ic_health_insurance,contracts,feature,IC Data Analytics,TRUE,TRUE,TRUE,TRUE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more
