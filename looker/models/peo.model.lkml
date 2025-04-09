@@ -11,6 +11,8 @@ include: "/looker/views/core/*/*dim_contracts.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_profile.view.lkml"
 include: "/looker/views/core/emails/*/*fact_emails.view.lkml"
+include: "/looker/views/payroll/payroll/base/fact_us_tax_registrations.view.lkml"
+include: "/looker/views/core/base/dim_legal_entity.view.lkml"
 
 
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
@@ -177,6 +179,24 @@ explore: peo_contracts {
     view_label: "PEO Variable Compensation"
     relationship: one_to_many
     sql_on: ${peo_contracts.peo_contract_id} = ${peo_variable_compensation.peo_contract_id} ;;
+  }
+
+  join: dim_legal_entity {
+    from: dim_legal_entity
+    fields: [
+      dim_legal_entity.postal_address_city,
+      dim_legal_entity.postal_address_province,
+      dim_legal_entity.postal_address_province,
+      dim_legal_entity.postal_address_street,
+      dim_legal_entity.postal_address_zip]
+    relationship: one_to_many
+    sql_on: ${dim_organization.id} = ${dim_legal_entity.organization_id} ;;
+  }
+
+  join: fact_us_tax_registrations {
+    from: fact_us_tax_registrations
+    relationship: one_to_many
+    sql_on: ${dim_legal_entity.legal_entity_id} = ${fact_us_tax_registrations.legal_entity_id} ;;
   }
 
 }
