@@ -82,7 +82,7 @@ adoption_metric as (
         joined.organization_id,
         pf.category as feature_category,
         pf.feature_name,
-        'activation' as metric_category,
+        'adoption' as metric_category,
         'count_discovery_steps_completed' as metric_name,
         coalesce(joined.completed_steps, 0) as metric_value,
         case
