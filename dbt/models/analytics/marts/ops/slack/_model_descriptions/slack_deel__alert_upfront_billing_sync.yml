@@ -1,17 +1,12 @@
 version: 2
 
 models:
-  - name: slack_deel__knime_channel_messages
+  - name: slack_deel__alert_upfront_billing_sync
     config:
       group: ops
     description: |
-      Data Owner: Javier Gamboa, Ops Data
 
-      OPS Owner: Jaafar Al Tell (jaafar.altell@deel.com)
-
-      Dev Owner: Piotr Goral (piotr.goral@deel.com)
-
-      Table with all messages sent to fast lane slack channels, daily used by operations to manage tasks that require fast action.
+      Table with all messages sent to alert-upfront-billing-sync channel
 
     columns:
       - name: channel_message_id
@@ -29,17 +24,9 @@ models:
         description: |
           {{ doc("stg_slack_deel__knime_channel_messages__slack_channel_name") }}
 
-      - name: emoji_reactions
-        description: |
-          {{ doc("stg_slack_deel__knime_channel_messages__emoji_reactions") }}
-
       - name: created_at
         description: |
           {{ doc("stg_slack_deel__knime_channel_messages__created_at") }}
-
-      - name: updated_at
-        description: |
-          {{ doc("stg_slack_deel__knime_channel_messages__updated_at") }}
 
       - name: message_data
         description: |
@@ -51,16 +38,20 @@ models:
 
       - name: message
         description: |
-          {{ doc("stg_slack_deel__knime_channel_messages__message") }}
+          {{ doc("slack_deel__alert_upfront_billing_sync__message") }}
 
       - name: opportunity_id
         description: |
-          {{ doc("stg_slack_deel__knime_channel_messages__opportunity_id") }}
+          {{ doc("slack_deel__alert_upfront_billing_sync__opportunity_id") }}
 
       - name: slack_user
         description: |
-          {{ doc("stg_slack_deel__knime_channel_messages__slack_user") }}
+          {{ doc("slack_deel__alert_upfront_billing_sync__slack_user") }}
 
       - name: error
         description: |
-          {{ doc("stg_slack_deel__knime_channel_messages__error") }}
+          {{ doc("slack_deel__alert_upfront_billing_sync__error") }}
+
+      - name: is_error_alert
+        description: |
+          {{ doc("slack_deel__alert_upfront_billing_sync__error") }}

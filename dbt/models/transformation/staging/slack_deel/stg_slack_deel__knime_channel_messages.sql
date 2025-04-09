@@ -48,12 +48,9 @@ final as (
             when c.channel_name = 'C0780CQAE4W' then 'mobility-discount-request'
             when c.channel_name = 'C05PFD9KMPE' then 'sales-deal-desk'
             when c.channel_name = 'C07S1CH0EE8' then 'support-to-success'
+            when c.channel_name = 'C0799GW4876' then 'alert-upfront-billing-sync'
         end as slack_channel_name,
         e.emoji_reactions,
-        c.message_analytics['Message']::text as message,
-        c.message_analytics['Opportunity_ID']::text as opportunity_id,
-        c.message_analytics['User']::text as slack_user,
-        c.message_analytics['Error']::text as error,
 
         -- Numerics
 

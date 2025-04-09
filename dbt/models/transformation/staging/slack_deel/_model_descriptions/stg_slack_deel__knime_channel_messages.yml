@@ -49,20 +49,4 @@ models:
         description: |
           {{ doc("stg_slack_deel__knime_channel_messages__message_analytics") }}
 
-      - name: message
-        description: |
-          {{ doc("stg_slack_deel__knime_channel_messages__message") }}
-
-      - name: opportunity_id
-        description: |
-          {{ doc("stg_slack_deel__knime_channel_messages__opportunity_id") }}
-
-      - name: slack_user
-        description: |
-          {{ doc("stg_slack_deel__knime_channel_messages__slack_user") }}
-
-      - name: error
-        description: |
-          {{ doc("stg_slack_deel__knime_channel_messages__error") }}
-
 
