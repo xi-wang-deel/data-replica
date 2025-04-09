@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    unique_key = 'batch_id',
+    unique_key = 'unique_key',
     schema = 'payroll',
     tags = ['hourly']
 ) }}
@@ -22,7 +22,7 @@ with batches as (
         created_at,
         updated_at,
         count(distinct value:id::string) as count_parsed_ids
-    from {{ ref('stg_deel_public__ytd_batches') }} bat,
+    from {{ ref('stg_deel_public__ytd_batches') }} as bat,
         lateral flatten(input => bat.final_data)
     group by all
 ),
@@ -30,10 +30,11 @@ with batches as (
 final as (
     select
         -- IDs
+        {{ dbt_utils.generate_surrogate_key(['templ.template_id', 'bat.batch_id']) }} as unique_key,
+        templ.template_id,
         bat.batch_id,
         bat.organization_id,
         bat.entity_id as legal_entity_id,
-        bat.template_id,
 
 
         -- Strings
@@ -63,9 +64,9 @@ final as (
         templ.template_updated_at
 
 
-    from batches as bat
-        left join {{ ref('stg_deel_public__ytd_templates') }} as templ
-            on bat.template_id = templ.template_id
+    from {{ ref('stg_deel_public__ytd_templates') }} as templ
+        left join batches as bat
+            on templ.template_id = bat.template_id
         left join {{ ref('dim_user') }} as u
             on bat.created_by_user_id = u.user_id
         left join {{ ref('dim_user') }} as u2

@@ -1,5 +1,9 @@
 # fact_payroll_parsing_engine_batches
 
+{% docs fact_payroll_parsing_engine_batches__unique_key %}
+Unique key for the table
+{% enddocs %}
+
 {% docs fact_payroll_parsing_engine_batches__batch_id %}
 Id of the parsing attempt
 {% enddocs %}
