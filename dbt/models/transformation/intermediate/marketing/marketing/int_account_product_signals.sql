@@ -211,8 +211,8 @@ account_product_signal_contact as (
     select
         coalesce(aue.account_user_id, aua.account_user_id) as account_user_id,
         a.sf_account_id as account_id,
-        'product_lead_qualified' as event_action,
         u.event_category,
+        'product_lead_qualified' as event_action,
         u.event_label,
         null as event_engagement_level,
         u.primary_product_code,
