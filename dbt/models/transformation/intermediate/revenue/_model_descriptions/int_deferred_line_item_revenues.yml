@@ -1,13 +1,14 @@
 version: 2
 
 models:
-  - name: int_standard_line_items_revenues
+  - name: int_deferred_line_item_revenues
     config:
       group: revenue
     description: |
-      Intermediate model using the line items as source of revenues for standard revenues. The standard revenues 
-      are the ones not part as deferrals, non-line item revenues or any other revenue stream that we don't recognize 
-      simply extracting the full amount of line items. 
+      Intermediate model using the line items as source of revenues for deferred revenues. The deferred revenues 
+      are all the revenues that we receive the amount at once for subscriptions. When this happens, we split the whole amount 
+      by the period of the subscription equally. So for a one year subscription, we split the amount by 12 and recognize the amount 
+      monthly during the period of the subscription
 
     columns:
       - name: unique_key
@@ -68,3 +69,8 @@ models:
       - name: sales_revenue_date
         description: |
           {{ doc("rev_advance_fee__sales_revenue_date") }}
+
+      - name: description
+        description: |
+          {{ doc("fact_invoice_line_item__description") }}
+

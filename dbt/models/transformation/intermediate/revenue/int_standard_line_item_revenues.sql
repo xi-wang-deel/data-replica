@@ -1,4 +1,4 @@
---int_standard_line_items_revenues.sql
+--int_standard_line_item_revenues.sql
 {{ config(
     materialized = 'table',
     schema = 'revenue',
@@ -20,7 +20,7 @@ with reports as (
 ),
 
 line_item_revenue_mapping as (
-    select * from {{ ref('line_item_revenue_mapping') }}
+    select * from {{ ref('line_item_revenue_mapping') }} where line_item_revenue_source in ('deferred')
 ),
 
 line_item as (
@@ -78,7 +78,7 @@ final as (
                 and mp.revenue_stream_code not in {{ standard_recognition_without_open_invoices }}
                 and ci.status in ('open', 'pending', 'processing', 'paid') then true
             else false
-        end as is_revenue_recognizible,
+        end as is_revenue_recognizable,
 
         --Numbers
         ci.conversion_rate,
@@ -95,7 +95,7 @@ final as (
         left join reports as rp
             on li.report_id = rp.public_id
     where
-        is_revenue_recognizible = true
+        is_revenue_recognizable = true
         and ci.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE')
         and revenue_date < current_date()
     group by all

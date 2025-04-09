@@ -68,3 +68,9 @@ models:
       - name: sales_revenue_date
         description: |
           {{ doc("rev_advance_fee__sales_revenue_date") }}
+
+      - name: description
+        description: |
+          {{ doc("fact_invoice_line_item__description") }}
+          
+

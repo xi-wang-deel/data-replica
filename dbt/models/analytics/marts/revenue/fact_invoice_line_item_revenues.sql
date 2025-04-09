@@ -6,4 +6,10 @@
     tags = ['daily'],
 ) }}
 
-select * from {{ ref('int_standard_line_items_revenues') }}
+with base as (
+    select * from {{ ref('int_standard_line_item_revenues') }}
+    union all
+    select * from {{ ref('int_deferred_line_item_revenues') }}
+)
+    select * from base
+
