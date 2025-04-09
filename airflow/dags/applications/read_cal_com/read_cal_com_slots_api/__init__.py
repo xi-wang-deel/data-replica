@@ -20,6 +20,7 @@ from deel_custom_packages.utils.snowflake_utils import (
     load_delta_table,
     insert_delta_data,
     add_new_api_cols,
+    dedup_table,
 )
 import logging
 import os
@@ -134,6 +135,18 @@ def main():
             )
 
         @task
+        def dedup_delta():
+            dedup_table(
+                db=raw_db,
+                schema=schema,
+                table_name=f"{table_name}_delta",
+                unique_keys=unique_keys,
+                order_by=unique_keys,
+                role=role,
+                warehouse=warehouse,
+            )
+
+        @task
         def merge_data():
             insert_delta_data(
                 db=raw_db,
@@ -151,6 +164,7 @@ def main():
             get_data(table_name=table_name)
             >> [create_main_table(), create_delta_table()]
             >> load_delta()
+            >> dedup_delta()
             >> merge_data()
             >> drop_delta()
         )
