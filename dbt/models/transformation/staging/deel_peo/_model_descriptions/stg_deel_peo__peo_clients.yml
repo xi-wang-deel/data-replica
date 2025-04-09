@@ -100,3 +100,7 @@ models:
       - name: is_active
         description: |
           {{ doc("deel_peo_clients__is_active") }}
+
+      - name: fed_id_number
+        description: |
+          {{ doc("deel_peo_clients__fed_id_number") }}

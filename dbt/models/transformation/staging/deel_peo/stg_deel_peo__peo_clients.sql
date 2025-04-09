@@ -13,6 +13,7 @@ with final as (
         deel_address_id as deel_client_address_id,
         prism_client_id,
         deel_entity_id,
+        fed_id_number,
 
         -- Strings
         primary_peo,
@@ -21,7 +22,6 @@ with final as (
         service_type,
         deliver_checks,
         corporation_type,
-        fed_id_number,
         client_name,
         legal_name,
 

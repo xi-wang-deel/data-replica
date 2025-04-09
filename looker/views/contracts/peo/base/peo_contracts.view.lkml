@@ -81,6 +81,13 @@ view: peo_contracts {
     description: "The id of each organization in the Deel platform"
   }
 
+  dimension: client_fed_id_number {
+    type: string
+    group_label: "IDs"
+    sql: ${TABLE}.client_fed_id_number ;;
+    description: "The client fedId number"
+  }
+
   dimension: i9_alien_registration_number {
     type: string
     group_label: "I9 details"

@@ -19,7 +19,8 @@ peo_clients as (
         c.activated_at,
         c.deactivated_at,
         c.is_active,
-        c.deel_entity_id
+        c.deel_entity_id,
+        c.fed_id_number
     from {{ ref('stg_deel_peo__peo_clients') }} as c
     qualify row_number() over (partition by c.deel_entity_id order by c.updated_at desc) = 1
 
@@ -103,6 +104,7 @@ base_contracts as (
         peo_contracts.prism_client_id is not null as is_prism_client_profile_created,
 
         peo_clients.id as peo_client_id,
+        peo_clients.fed_id_number as client_fed_id_number,
         coalesce(peo_clients.client_name, contract.company_name) as peo_company_name,
         peo_clients.activated_at as client_activated_at,
         peo_clients.deactivated_at as client_deactivated_at,
