@@ -637,3 +637,7 @@ models:
       - name: contract_deel_sub_region
         description: |
           {{ doc("int_country__sub_region") }}
+
+      - name: external_id
+        description: |
+          {{ doc('deel_public_hris_profiles__external_id') }}

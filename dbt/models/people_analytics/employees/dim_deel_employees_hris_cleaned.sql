@@ -18,6 +18,7 @@ with workers_info as ( --DONE
         wi.contract_status,
         wi.contract_type,
         wi.worker_id,
+        wi.external_id,
         wi.deel_people_id,
         le.name as legal_entity_name,
         wi.preferred_first_name,
