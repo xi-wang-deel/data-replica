@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: fact_ops_workbench_task_notes
+    config:
+      group: connectivity
+    description: |
+      This model provides user-created notes for Ops Workbench tasks.
+
+    columns:
+      - name: task_note_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_task_notes__task_note_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: task_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_task_notes__task_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_task_notes__organization_id") }}
+
+      - name: created_by_user_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_task_notes__created_by_user_id") }}
+
+      - name: task_note
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_task_notes__task_note") }}
+
+      - name: task_note_created_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_task_notes__task_note_created_at") }}
+
+      - name: task_note_updated_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_task_notes__task_note_updated_at") }}
+
