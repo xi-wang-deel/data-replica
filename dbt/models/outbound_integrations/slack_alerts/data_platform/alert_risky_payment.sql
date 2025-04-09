@@ -17,6 +17,8 @@ select -- noqa: ST06
     employment_country,
     to_char(annual_rate_usd, 'FM$999,999,999') as "AMOUNT",
     admin_dash_link,
+    activated_at,
+    is_active_now,
     to_varchar(created_at, 'YYYY-MM-DD HH24:MI:SS')
         as "CREATED AT" -- noqa: RF05
 from {{ ref('rpt_high_salary_contracts') }}

@@ -4,6 +4,7 @@
     materialized = 'incremental',
     transient = false,
     full_refresh = false,
+    on_schema_change = 'append_new_columns',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payments',
     tags = ['risky_payments']
@@ -30,8 +31,10 @@ enriched_contracts as (
         fc.compensation_currency as currency,
         fc.status as contract_status,
         fc.created_at,
+        fc.activated_at,
         fc.effective_date,
-        fc.admin_dash_link
+        fc.admin_dash_link,
+        fc.is_active_now
     from
         {{ ref('int_contracts') }} as fc
         left join {{ ref('dim_legal_entity') }} as le
@@ -40,7 +43,6 @@ enriched_contracts as (
             on le.organization_id = o.organization_id
     where
         fc.status not in ('user_cancelled', 'cancelled', 'completed', 'rejected')
-        and fc.is_active_now = true
 ),
 
 latest_work_statement_info as (
@@ -69,8 +71,10 @@ gp_contracts as (
         ec.contract_status,
         iff(et.scale = 'annual', et.rate / forex.fx, (et.rate / forex.fx) * 12) as annual_rate_usd,
         ec.created_at,
+        ec.activated_at,
         et.effective_date,
-        ec.admin_dash_link
+        ec.admin_dash_link,
+        ec.is_active_now
     from {{ ref('stg_deel_employment__employments') }} as emp
         left join {{ ref('stg_deel_employment__employment_terms') }} as et
             on emp.employment_id = et.employment_id
@@ -101,8 +105,10 @@ eor_contracts as (
         ec.contract_status,
         fec.compensation_rate_usd as annual_rate_usd,
         fec.created_at,
+        fec.activated_at,
         ec.effective_date,
-        ec.admin_dash_link
+        ec.admin_dash_link,
+        ec.is_active_now
     from
         {{ ref('int_eor_contracts') }} as fec
         inner join enriched_contracts as ec
@@ -121,6 +127,7 @@ ic_contracts as (
         ec.contract_type_group as contract_type,
         ec.contract_status,
         ec.created_at,
+        ec.activated_at,
         ec.effective_date,
         ec.admin_dash_link,
         wsi.latest_rate / forex.fx as rate_usd,
@@ -129,7 +136,8 @@ ic_contracts as (
             when wsi.latest_cycle_scale = 'semimonthly' then rate_usd * 24
             when wsi.latest_cycle_scale = 'weekly' then rate_usd * 52
             when wsi.latest_cycle_scale = 'biweekly' then rate_usd * 25.5
-        end as annual_rate_usd
+        end as annual_rate_usd,
+        ec.is_active_now,
     from
         enriched_contracts as ec
         left join latest_work_statement_info as wsi
@@ -163,8 +171,10 @@ final as (
         contract_status,
         annual_rate_usd,
         created_at,
+        activated_at,
         effective_date,
         admin_dash_link,
+        is_active_now,
         current_timestamp(2) as inserted_at
     from ic_contracts
 
