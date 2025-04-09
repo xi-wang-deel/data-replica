@@ -2330,3 +2330,9 @@ explore: derived_gp_contract_movements_sankey {
   view_label: "» GP Active Contracts Movements"
   description: "The reporting table dispays the contract movements for the last two complete month. Build to support sankey diagram in reporting"
 }
+
+explore: derived_gp_msa_sla_by_clients {
+  label: "GP MSA SLA by CLients"
+  view_label: "» GP MSA SLA by CLients"
+  description: "The reporting table calculate whether the client had their MSA SLAs breached"
+}
