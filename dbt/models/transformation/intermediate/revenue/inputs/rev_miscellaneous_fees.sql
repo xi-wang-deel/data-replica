@@ -51,7 +51,7 @@ invoices as (
         currency
     from {{ ref('stg_deel_public__invoice') }}
     where
-        contract_id in (-246, -233, -245, -261, -258, -260)
+        contract_id in (-246, -233, -245, -261, -258, -260, -229)
         and type in (
             'NETX_FEE',
             'ENTITY_SETUP_SERVICE',
