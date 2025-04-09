@@ -4018,6 +4018,28 @@ Source: JIRA  - label reopened in issue_multiselect_history -
 Business Owner: .
 {% enddocs %}
 
+{% docs int_jira_deel_issues__custom_fincrime_ops_case_category %}
+This dimension categorizes FinCrime-related Jira issues into specific operational case types, based on issue type, labels, and project key. It is used to simplify reporting and analytics on the nature of FinCrime Ops tasks.
+
+**Category Logic:**
+
+- **SOP**: Issues with type `'FinTech - FinCrime Reviews SOP'`
+- **Sanctions**: Issues labeled with `'fincrime_sanctions_hit'` under the `'FinTech - FinCrime Reviews'` type
+- **PEP**: Issues labeled with `'fincrime_pep_review'` under the `'FinTech - FinCrime Reviews'` type
+- **CDD1**: Issues labeled with `'fincrime_general_cdd1'` under the `'FinTech - FinCrime Reviews'` type
+- **CDD2**: Issues labeled with `'fincrime_general_cdd2'` under the `'FinTech - FinCrime Reviews'` type
+- **FTI**: First-time invoices reviewed by the Compliance Team under project `'FNCRM'`
+- **Adverse Media**: Issues labeled with `'fincrime_adverse_media'`
+- **Fraud Incident Investigation**: Fraud incidents under project `'FNCRM'`
+- **Payment Review**: Internal-only reviews labeled with `'fincrime_payment_review'`
+- **2FA Reset**: 2FA Reset requests under project `'OSHD'`
+- **Data Review Request**: Data review issues under project `'OSHD'`
+- **EOR Entity Assignment**: EOR Entity Assignment where issue type = 'Fintech - FinCrime EOR Entity Assignment' under project `'OSHD'`
+- **Vendor Approval Request**: Vendor Approval or Due Diligence issues under project `'FNCRM'`
+- **Other**: All other issues that do not match the above conditions
+
+{% enddocs %}
+
 {% docs int_jira_deel_issues__caused_by_issue_financial_implications %}
 Service Desk:  GTM Financial Implications -
 Source: JIRA  - minimum customfield_11181 of linked issues - 

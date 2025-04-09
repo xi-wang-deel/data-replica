@@ -312,6 +312,7 @@ select
     t.g2n_what_was_the_reason_provided,
     t.g2n_have_you_been_overpaid_or_underpaid,
     t.escalation_decline_reason,
+    t.custom_fincrime_ops_case_category,
 
     feedback_agent.name as agent_filling_ticket_name,
     feedback_agent.support_team_lead as agent_filling_ticket_team,

@@ -293,6 +293,7 @@ final as (
         t.all_tags_aggregated,
 
         t.is_jira_active,
+        t.is_spam_root_cause,
         t.brand_is_active,
         t.brand_is_default,
 
@@ -374,7 +375,34 @@ final as (
         tg.is_tagged_escalation_declined_min_at as tag_escalation_declined_at,
         tg.is_tagged__1_zd_incident_reviewed_at_min_at as tag_l1_incident_reviewed_at,
         iff(admin_tags.organization_id is not null, true, false) as is_paygroup_tag_in_admin,
-        t.is_spam_root_cause,
+        case
+            when
+                t.all_tags_aggregated ilike '%withdrawals__rfi%'
+                or t.all_tags_aggregated ilike '%pay-out__rfis%'
+                then 'RFI'
+            when t.all_tags_aggregated ilike '%fincrime__transaction_monitoring%'
+                then 'Transaction Monitoring'
+            when
+                t.all_tags_aggregated ilike '%new_kyc_request%'
+                or t.all_tags_aggregated ilike '%manual_kyc%'
+                or t.all_tags_aggregated ilike '%fincrime__kyc_approval%'
+                or t.all_tags_aggregated ilike '%fincrime__kyc_rejection%'
+                then 'KYC'
+            when
+                t.all_tags_aggregated ilike '%fincrime__edd_1_general%'
+                or t.all_tags_aggregated ilike '%fincrime__edd_2_general%'
+                or t.all_tags_aggregated ilike '%fincrime__cdd_1_general%'
+                or t.all_tags_aggregated ilike '%fincrime__cdd_2_general%'
+                then 'EDD'
+            when
+                t.all_tags_aggregated ilike '%fincrime_poa%'
+                or t.all_tags_aggregated ilike '%fincrime__proof_of_location%'
+                or t.all_tags_aggregated ilike '%proof_of_location%'
+                then 'POA'
+            else 'Other'
+        end as custom_fincrime_ops_case_category,
+
+
         coalesce(datediff('second', t.created_at, field_history.first_closed_at) < 2, false) as was_closed_in_under_1_sec,
         (t.is_spam_root_cause or was_closed_in_under_1_sec) as exclude_from_analytics,
         (submitter.role in ('agent', 'admin')) as is_submitted_by_deel,

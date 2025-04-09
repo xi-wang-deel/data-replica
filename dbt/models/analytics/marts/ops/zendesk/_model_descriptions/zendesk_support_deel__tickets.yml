@@ -266,6 +266,10 @@ models:
       description: |
         {{ doc("zendesk_support_deel_tickets__g2n_have_you_been_overpaid_or_underpaid") }}
 
+    - name: custom_fincrime_ops_case_category
+      description: |
+        {{ doc("int_zendesk_support_deel__tickets__custom_fincrime_ops_case_category") }}
+
     - name: long_process_tracker_status
       description: |
         {{ doc("zendesk_support_deel_tickets__long_process_tracker_status") }}

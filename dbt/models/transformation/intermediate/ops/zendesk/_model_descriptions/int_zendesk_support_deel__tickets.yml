@@ -644,6 +644,10 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__tickets__is_paygroup_tag_in_admin") }}
 
+      - name: custom_fincrime_ops_case_category
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets__custom_fincrime_ops_case_category") }}
+
       - name: is_public
         description: |
           {{ doc("zendesk_support_deel_tickets__is_public") }}

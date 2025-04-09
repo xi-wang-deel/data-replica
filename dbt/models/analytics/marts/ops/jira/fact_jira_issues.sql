@@ -539,6 +539,7 @@ final as (
         issues.fincrime_type_of_review_requested,
         issues.fincrime_type_of_fraud_incident,
         issues.fincrime_accounts_count,
+        issues.custom_fincrime_ops_case_category,
         issues.opsf_client_segment,
         issues.opsf_issue_category,
         issues.opsf_admin_org_link,

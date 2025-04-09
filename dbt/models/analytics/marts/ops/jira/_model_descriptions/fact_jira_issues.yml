@@ -2160,6 +2160,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__fincrime_accounts_count") }}
 
+      - name: custom_fincrime_ops_case_category
+        description: |
+          {{ doc("int_jira_deel_issues__custom_fincrime_ops_case_category") }}
+
       - name: decline_reason
         description: |
           {{ doc("int_jira_deel_issues__decline_reason") }}

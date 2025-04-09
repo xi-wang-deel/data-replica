@@ -2450,6 +2450,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__label_was_reopened") }}
 
+      - name: custom_fincrime_ops_case_category
+        description: |
+          {{ doc("int_jira_deel_issues__custom_fincrime_ops_case_category") }}
+
       - name: caused_by_issue_financial_implications
         description: |
           {{ doc("int_jira_deel_issues__caused_by_issue_financial_implications") }}

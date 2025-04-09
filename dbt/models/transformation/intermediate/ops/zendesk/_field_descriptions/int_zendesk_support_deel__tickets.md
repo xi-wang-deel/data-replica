@@ -188,6 +188,20 @@ Indicates whether the ticket is tagged with an upset client marker.
 Indicates whether the organization linked to the ticket is tagged as Paygroup in admin
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__tickets__custom_fincrime_ops_case_category %}
+Indicates the FinCrime Ops category assigned to the Zendesk FinCrime Ops ticket based on tags present in the `all_tags_aggregated` field.
+
+**Mapping logic:**
+  - **RFI** — Tags include `withdrawals__rfi` or `pay-out__rfis`
+  - **Transaction Monitoring** — Tag includes `fincrime__transaction_monitoring`
+  - **KYC** — Tags include `new_kyc_request`, `manual_kyc`, `fincrime__kyc_approval`, or `fincrime__kyc_rejection`
+  - **EDD** — Tags include `fincrime__edd_1_general` or `fincrime__edd_2_general` or `fincrime__cdd_1_general` or `fincrime__cdd_2_general` 
+  - **POA** — Tags include `fincrime_poa`, `fincrime__proof_of_location`, or `proof_of_location`
+  - **Other** — Returned when none of the above tags are present
+
+This field helps classify Zendesk FinCrime Ops tickets into operational categories.
+{% enddocs %}
+
 {% docs int_zendesk_support_deel__tickets__last_group_category_ever %}
 Most recent group category on the ticket
 {% enddocs %}

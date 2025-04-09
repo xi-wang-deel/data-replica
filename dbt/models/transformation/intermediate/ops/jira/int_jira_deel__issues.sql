@@ -1255,7 +1255,44 @@ final as ( -- final to combine all CTEs
         iff(ilspr.labels_array::text ilike '%escalated-tech-ops%', true, null) as label_was_escalated_to_techops,
         iff(ilspr.labels_array::text ilike '%Declined%', true, null) as label_was_declined,
         iff(ilspr.labels_array::text ilike '%re-opened%', true, null) as label_was_reopened,
-
+        case
+            when ilspr.issue_type = 'FinTech - FinCrime Reviews SOP' then 'SOP'
+            when
+                ilspr.issue_type = 'FinTech - FinCrime - Reviews'
+                and ilspr.labels_array::text ilike '%fincrime_sanctions_hit%' then 'Sanctions'
+            when
+                ilspr.issue_type = 'FinTech - FinCrime - Reviews'
+                and ilspr.labels_array::text ilike '%fincrime_pep_review%' then 'PEP'
+            when
+                ilspr.issue_type = 'FinTech - FinCrime - Reviews'
+                and ilspr.labels_array::text ilike '%fincrime_general_cdd1%' then 'CDD1'
+            when
+                ilspr.issue_type = 'FinTech - FinCrime - Reviews'
+                and ilspr.labels_array::text ilike '%fincrime_general_cdd2%' then 'CDD2'
+            when
+                aifhf.fincrime_type_of_review_requested = 'First-Time Invoices (Compliance Team Review)'
+                and ilspr.project_key = 'FNCRM' then 'FTI'
+            when ilspr.labels_array::text ilike '%fincrime_adverse_media%' then 'Adverse Media'
+            when
+                ilspr.issue_type = 'FinTech - FinCrime - Fraud Incidents'
+                and ilspr.project_key = 'FNCRM' then 'Fraud Incident Investigation'
+            when
+                ilspr.issue_type = 'FinTech - FinCrime - Reviews - Internal Only'
+                and ilspr.labels_array::text ilike '%fincrime_payment_review%' then 'Payment Review'
+            when
+                ilspr.issue_type = 'FinTech - FinCrime - 2FA Reset'
+                and ilspr.project_key = 'OSHD' then '2FA Reset'
+            when
+                ilspr.issue_type = 'FinCrime Data Review Request'
+                and ilspr.project_key = 'OSHD' then 'Data Review Request'
+            when
+                ilspr.issue_type = 'Fintech - FinCrime EOR Entity Assignment'
+                and ilspr.project_key = 'OSHD' then 'EOR Entity Assignment'
+                        when
+                ilspr.issue_type = 'Vendor Approval'
+                and ilspr.project_key = 'FNCRM' then 'Vendor Approval - Due Diligence'
+            else 'Other'
+        end as custom_fincrime_ops_case_category,
         linked_if.caused_by_issue_financial_implications,
         iff(linked_if.caused_by_issue_ids = [], null, linked_if.caused_by_issue_ids) as caused_by_issue_ids,
         iff(linked_if.caused_by_issue_keys = [], null, linked_if.caused_by_issue_keys) as caused_by_issue_keys,
