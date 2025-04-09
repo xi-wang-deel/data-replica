@@ -24,22 +24,6 @@ with retention_organization_spine as ( -- Defines the same spine as the retentio
     where dd.date < current_date
 ),
 
-activities as ( -- Get the Gainsight activities related to the disengaged clients definition
-    select
-        organization_id,
-        max(activity_date) as last_activity_date,
-        max(case when type_name != 'Email' then activity_date end) as last_non_email_activity_date
-    from {{ ref('int_gainsight_activity_timeline') }}
-    where
-        type_name in ( -- Event types defined in the Disengaged Clients definition
-            'Meeting', 'Email', 'Call',
-            'Client Business Review',
-            'Success Plan & Meeting',
-            'Client Visit', 'Slack/WhatsApp'
-        )
-    group by 1
-),
-
 /*
 ** TODO: The Order form section below (next 3 CTEs) needs to be replaced with an INT level model for unified Order Forms.
 ** As of Dec 13th, 2024 this unified OF model is being handled by @floss-pearson-deel for Jan 2025.
@@ -112,6 +96,53 @@ daily_csm_owner as (
             on
                 isad.account_csm_id = isud.user_id
                 and isad.partition_date = isud.partition_date
+),
+
+activities_union as ( -- Get the Gainsight activities related to the disengaged clients definition
+    select
+        organization_id,
+        max(activity_date) as last_activity_date,
+        max(case when type_name != 'Email' then activity_date end) as last_non_email_activity_date
+
+    from {{ ref('int_gainsight_activity_timeline') }}
+
+    where
+        type_name in ( -- Event types defined in the Disengaged Clients definition
+            'Meeting', 'Email', 'Call',
+            'Client Business Review',
+            'Success Plan & Meeting',
+            'Client Visit', 'Slack/WhatsApp'
+        )
+    group by 1
+
+    union all
+
+    select
+        izsdt.ticket_linked_organization_id as organization_id,
+        max(izsdt.created_at::date) as last_activity_date,
+        max(izsdt.created_at::date) as last_non_email_activity_date
+
+    from
+        {{ ref('int_zendesk_support_deel__tickets') }} as izsdt
+        inner join daily_csm_owner as dco
+            on
+                izsdt.organization_id = dco.organization_id
+                and izsdt.created_at::date = dco.partition_date
+                -- we can only take into account ZD tickets if the client was assigned to Pooled Scale at the time the ticket was created
+                and dco.account_csm_name = 'csm urgent assist'
+
+    group by 1
+),
+
+activities as (
+    select
+        organization_id,
+        max(last_activity_date) as last_activity_date,
+        max(last_non_email_activity_date) as last_non_email_activity_date
+
+    from activities_union
+
+    group by 1
 ),
 
 revenue_monthly_product_filter as (
@@ -234,7 +265,7 @@ daily_clients_with_activities_and_owners as ( -- Joins daily clients with GS act
                 and dc.reporting_date - interval '1 day' = co_fallback.partition_date
 ),
 
-lagged_revenue_monthly as ( -- Check revenus and products for a 12-month window or first month of less than 12
+lagged_revenue_monthly as ( -- Check revenues and products for a 12-month window or first month of less than 12
     select
         *,
         lag(saas_revenue_usd_m0) over (partition by organization_id order by reporting_month) as saas_revenue_usd_m1,
@@ -376,7 +407,6 @@ final as ( -- Classify the engagement status on daily level
         saas_primary_product_codes_m0,
         client_engagement_status,
         csm_engagement_framework_status,
-        csm_engagement_framework_score,
 
         -- Dates
         reporting_date,
@@ -392,6 +422,7 @@ final as ( -- Classify the engagement status on daily level
         total_points_to_golden,
         saas_revenue_growth_in_window,
         num_saas_primary_products_added,
+        csm_engagement_framework_score,
 
         --Booleans
         is_week_last_day_or_now::boolean as is_week_last_day_or_now,

@@ -149,11 +149,7 @@
                 case
                     when
                         lower(rev_stream.business_unit) = 'deel_it'
-                        and date_trunc('month', base.revenue_date) = (
-                            select max(date_trunc('month', revenue_date))
-                            from {{ ref('rev_deel_it') }}
-                            where revenue_date <= current_date()
-                        )
+                        and date_trunc('month', base.revenue_date) = date_trunc('month', dateadd(month, -1, current_date()))
                         then base.arr_in_usd
                     else 0
                 end
