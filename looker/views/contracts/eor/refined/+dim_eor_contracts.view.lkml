@@ -690,6 +690,12 @@ view: +dim_eor_contracts {
     drill_fields: [detail*]
   }
 
+  measure: count_distinct_organizations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    description: "Count distinct Organizations"
+  }
+
   measure: avg_quote_ammendments {
     type: average
     group_label: "Contract Features"
@@ -788,7 +794,7 @@ view: +dim_eor_contracts {
     group_label: "Contract Counts"
   }
 
-  # BENEFITS MEASURES
+  # BENEFITS MEASURES - CONTRACT GRANULARITY
 
   measure: count_healthcare_benefit_offered {
     type: count
@@ -1106,6 +1112,140 @@ view: +dim_eor_contracts {
     drill_fields: [details_benefits_mental_health*]
     value_format_name: percent_2
     description: "% of EOR contracts enrolled to mental health benefit out of all EOR contracts"
+  }
+
+  # BENEFITS MEASURES - ORGANIZATION GRANULARITY
+
+  measure: count_orgs_healthcare_benefit_offered {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    group_label: "Benefits - Orgs"
+    filters: {
+      field: is_healthcare_benefit_offered
+      value: "yes"
+    }
+    drill_fields: [details_benefits_healthcare*]
+    description: "Count Organizations with healthcare benefit offered"
+  }
+
+  measure: count_orgs_pension_benefit_offered {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    group_label: "Benefits - Orgs"
+    filters: {
+      field: is_pension_benefit_offered
+      value: "yes"
+    }
+    drill_fields: [details_benefits_pension*]
+    description: "Count Organizations with pension benefit offered"
+  }
+
+  measure: count_orgs_life_benefit_offered {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    group_label: "Benefits - Orgs"
+    filters: {
+      field: is_life_benefit_offered
+      value: "yes"
+    }
+    drill_fields: [details_benefits_life*]
+    description: "Count Organizations with life insurance benefit offered"
+  }
+
+  measure: count_orgs_meal_voucher_benefit_offered {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    group_label: "Benefits - Orgs"
+    filters: {
+      field: is_meal_voucher_benefit_offered
+      value: "yes"
+    }
+    drill_fields: [details_benefits_meal_voucher*]
+    description: "Count Organizations with meal voucher benefit offered"
+  }
+
+  measure: count_orgs_fertility_benefit_offered {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    group_label: "Benefits - Orgs"
+    filters: {
+      field: is_fertility_benefit_offered
+      value: "yes"
+    }
+    drill_fields: [details_benefits_fertility*]
+    description: "Count Organizations with fertility benefit offered"
+  }
+
+  measure: count_orgs_mental_health_benefit_offered {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    group_label: "Benefits - Orgs"
+    filters: {
+      field: is_mental_health_benefit_offered
+      value: "yes"
+    }
+    drill_fields: [details_benefits_mental_health*]
+    description: "Count Organizations with mental health benefit offered"
+  }
+
+   measure: pct_orgs_healthcare_benefit_offered {
+    type: number
+    label: "% Orgs with healthcare offered"
+    group_label: "Benefits - Orgs"
+    sql: ${count_orgs_healthcare_benefit_offered} / ${count_distinct_organizations};;
+    drill_fields: [organization_id, count_healthcare_benefit_offered]
+    value_format_name: percent_2
+    description: "% of Orgs with healthcare benefit offered out of all Orgs"
+  }
+
+  measure: pct_orgs_pension_benefit_offered {
+    type: number
+    label: "% Orgs with pension offered"
+    group_label: "Benefits - Orgs"
+    sql: ${count_orgs_pension_benefit_offered} / ${count_distinct_organizations};;
+    drill_fields: [organization_id, count_pension_benefit_offered]
+    value_format_name: percent_2
+    description: "% of Orgs with pension benefit offered out of all Orgs"
+  }
+
+  measure: pct_orgs_life_benefit_offered {
+    type: number
+    label: "% Orgs with life insurance offered"
+    group_label: "Benefits - Orgs"
+    sql: ${count_orgs_life_benefit_offered} / ${count_distinct_organizations};;
+    drill_fields: [organization_id, count_life_benefit_offered]
+    value_format_name: percent_2
+    description: "% of Orgs with life insurance benefit offered out of all Orgs"
+  }
+
+  measure: pct_orgs_meal_voucher_benefit_offered {
+    type: number
+    label: "% Orgs with meal voucher offered"
+    group_label: "Benefits - Orgs"
+    sql: ${count_orgs_meal_voucher_benefit_offered} / ${count_distinct_organizations};;
+    drill_fields: [organization_id, count_meal_voucher_benefit_offered]
+    value_format_name: percent_2
+    description: "% of Orgs with meal voucher benefit offered out of all Orgs"
+  }
+
+  measure: pct_orgs_fertility_benefit_offered {
+    type: number
+    label: "% Orgs with fertility offered"
+    group_label: "Benefits - Orgs"
+    sql: ${count_orgs_fertility_benefit_offered} / ${count_distinct_organizations};;
+    drill_fields: [organization_id, count_fertility_benefit_offered]
+    value_format_name: percent_2
+    description: "% of Orgs with fertility benefit offered out of all Orgs"
+  }
+
+  measure: pct_orgs_mental_health_benefit_offered {
+    type: number
+    label: "% Orgs with mental health offered"
+    group_label: "Benefits - Orgs"
+    sql: ${count_orgs_mental_health_benefit_offered} / ${count_distinct_organizations};;
+    drill_fields: [organization_id, count_mental_health_benefit_offered]
+    value_format_name: percent_2
+    description: "% of Orgs with mental health benefit offered out of all Orgs"
   }
 
   measure: sum_nonoptional_missing_contract_requirements {
