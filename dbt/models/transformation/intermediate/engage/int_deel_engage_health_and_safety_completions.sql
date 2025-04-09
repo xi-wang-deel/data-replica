@@ -13,6 +13,7 @@ with base as (
         q.text,
         ao.label,
         f.assignable_type,
+        f.assignable_id,
         f.created_at,
         f.updated_at
     from {{ ref('stg_deel_hr_suite__form_submission_scopes') }} as fss
@@ -43,15 +44,20 @@ with base as (
 final as (
 
     select
-        {{ dbt_utils.generate_surrogate_key(['hris_organization_user_id','created_at', 'updated_at']) }} as unique_key,
-        hris_organization_user_id,
-        organization_id,
-        text,
-        label,
-        assignable_type,
-        created_at,
-        updated_at
-    from base
+        {{ dbt_utils.generate_surrogate_key(['b.hris_organization_user_id','b.created_at', 'b.updated_at']) }} as unique_key,
+        b.hris_organization_user_id,
+        b.organization_id,
+        b.text,
+        b.label,
+        b.assignable_type,
+        b.assignable_id,
+        j.title as journey_title,
+        j.description as journey_description,
+        b.created_at,
+        b.updated_at
+    from base as b
+        left join {{ ref('stg_deel_hr_suite__journeys') }} as j
+            on b.assignable_id = j.journey_id
 
 )
 

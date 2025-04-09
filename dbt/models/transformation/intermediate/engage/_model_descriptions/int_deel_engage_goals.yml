@@ -110,8 +110,17 @@ models:
         description: |
           {{ doc("stg_deel_hr_suite__goal_cycles__updated_at") }}
 
-      - name: goal_cycle_updated_at
+      - name: goal_cycle_created_at
         description: |
-          {{ doc("stg_deel_hr_suite__goal_cycles__updated_at") }}
+          {{ doc("stg_deel_hr_suite__goal_cycles__created_at") }}
+
+      - name: value
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_progresses__value") }}
+
+      - name: normalized_value_percentage
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_progresses__normalized_value_percentage") }}
+
 
       

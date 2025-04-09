@@ -17,6 +17,7 @@ with final as (
         text,
         label,
         assignable_type,
+        assignable_id,
         created_at,
         updated_at
     from {{ ref('int_deel_engage_health_and_safety_completions') }}

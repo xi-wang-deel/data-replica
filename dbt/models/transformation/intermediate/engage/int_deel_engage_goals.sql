@@ -44,6 +44,16 @@ approved_or_rejected as (
 
 ),
 
+goal_progresses as (
+    select
+        goal_id,
+        value,
+        normalized_value_percentage
+    from {{ ref('stg_deel_hr_suite__goal_progresses') }}
+    qualify row_number() over (partition by goal_id order by updated_at desc) = 1 ----get the latest values
+
+),
+
 goal_cycles as (
 
     select
@@ -98,6 +108,8 @@ final as (
         gc.updated_at as goal_cycle_updated_at,
         g.status_updated_at as latest_updated_at,
         g.goal_status as latest_goal_status,
+        gp.value,
+        gp.normalized_value_percentage,
         case
             when a.max_approved_at > a.max_rejected_at then 'approved'
             when a.max_approved_at is not null and a.max_rejected_at is null then 'approved'
@@ -112,6 +124,8 @@ final as (
             on b.goal_id = a.goal_id
         left join goal_cycles as gc
             on b.goal_id = gc.goal_id
+        left join goal_progresses as gp
+            on b.goal_id = gp.goal_id
 
 )
 

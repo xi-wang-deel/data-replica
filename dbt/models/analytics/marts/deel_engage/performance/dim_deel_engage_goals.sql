@@ -33,6 +33,8 @@ with final as (
         goal_cycle_title,
         goal_cycle_created_at,
         goal_cycle_updated_at,
+        value,
+        normalized_value_percentage,
         marked_as_pending_at,
         latest_updated_at,
         latest_goal_status,

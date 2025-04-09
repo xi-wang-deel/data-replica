@@ -45,3 +45,4 @@ sources:
       - name: url_linkable_linked_urls
       - name: goal_cycle_goals
       - name: goal_cycles
+      - name: goal_progresses

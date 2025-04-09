@@ -44,3 +44,15 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_hr_suite__assignments__updated_at") }}
+
+      - name: journey_title
+        description: |
+          {{ doc("stg_deel_hr_suite__journeys__title") }}
+
+      - name: journey_description
+        description: |
+          {{ doc("stg_deel_hr_suite__journeys__description") }}
+
+      - name: assignable_id
+        description: |
+          {{ doc("stg_deel_hr_suite__assignments__assignable_id") }}

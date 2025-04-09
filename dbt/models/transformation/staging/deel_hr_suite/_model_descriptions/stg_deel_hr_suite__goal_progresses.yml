@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__goal_progresses
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.goal_progresses source for downstream data modeling.
+    columns:
+      - name: goal_progress_id
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_progresses__goal_progress_id") }}
+        data_tests:
+          - unique
+          - not_null
+          
+      - name: created_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_progresses__created_by_hris_organization_user_id") }}
+      
+      - name: goal_id
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_progresses__goal_id") }}
+      
+      - name: goal_progress_config_id
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_progresses__goal_progress_config_id") }}
+      
+      - name: value
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_progresses__value") }}
+      
+      - name: normalized_value_percentage
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_progresses__normalized_value_percentage") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_progresses___fivetran_synced") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_progresses__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_progresses__updated_at") }}
+      
