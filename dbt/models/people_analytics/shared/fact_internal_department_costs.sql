@@ -18,7 +18,7 @@ with base as (
         department_tier_4,
         contract_country,
         job_title,
-        trim(
+        initcap(lower(trim(
         /* 4) collapse multiple spaces to one */
             regexp_replace(
             /* 3) remove all commas */
@@ -42,7 +42,7 @@ with base as (
                 ',',
                 ''
             )
-        ) as simplified_job_title,
+        ))) as simplified_job_title,
         sum(total_active_workers) as headcount,
         sum(total_worker_cost_usd_estimated) as worker_cost_usd,
         sum(total_hired_workers) as starters,

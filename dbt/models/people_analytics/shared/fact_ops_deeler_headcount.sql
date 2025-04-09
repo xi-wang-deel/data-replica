@@ -30,7 +30,7 @@ final as (
         f.department_tier_3,
         f.department_tier_4,
         f.contract_country,
-        trim(
+        initcap(lower(trim(
             /* 4) collapse multiple spaces to one */
             regexp_replace(
                 /* 3) remove all commas */
@@ -54,7 +54,7 @@ final as (
                 ',',
                 ''
             )
-        ) as simplified_job_title,
+        ))) as simplified_job_title,
         f.job_title,
         f.was_active_first_day_of_month
 
