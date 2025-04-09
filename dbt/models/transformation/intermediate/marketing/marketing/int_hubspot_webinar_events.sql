@@ -26,7 +26,7 @@ final as (
 
         -- Strings
         'webinar' as event_category,
-        iff(event_attendance_status in ('registered', 'attended'), concat('event_', event_attendance_status), null) as event_action,
+        iff(a.event_attendance_status in ('registered', 'attended'), concat('event_', a.event_attendance_status), null) as event_action,
         a.event_label,
 
         -- Timestamps
@@ -34,6 +34,7 @@ final as (
     from attendances as a
         inner join attendances_to_contacts as atc
             on a.attendance_id = atc.attendance_id
+    qualify row_number() over (partition by atc.hubspot_id, event_action, a.event_label order by a.event_attended_at asc) = 1
 )
 
 select * from final

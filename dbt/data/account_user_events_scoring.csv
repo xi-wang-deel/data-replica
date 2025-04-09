@@ -60,8 +60,6 @@ banner_clicked,,,0,20,Braze Banner Click
 page_viewed,blog,,0,20,Blog
 page_clicked,product_page,,0,50,In-app CTA
 page_viewed,case_study,,0,50,Case Study
-page_clicked,misclassification_assessment,,0,60,Misclassification Assessment
-page_clicked,employee_cost_calculator,,0,60,Employee Cost Calculator
 page_clicked,salary_insights,,0,60,Salary Insights
 page_clicked,take_home_pay_calculator,,0,60,Take Home Pay Calculator
 page_clicked,benefits_tool,,0,60,Benefits Tool

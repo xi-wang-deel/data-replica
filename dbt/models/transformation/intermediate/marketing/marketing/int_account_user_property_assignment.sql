@@ -15,26 +15,73 @@ with scores as (
     select * from {{ ref('account_user_events_scoring_snapshot') }}
 ),
 
-events as (
+revenue as (
+    select * from {{ ref('fact_revenues_base') }}
+),
+
+revenue_streams as (
+    select * from {{ ref('stg_deel_revenue__revenue_streams') }}
+),
+
+ -- Extract dates where each account had revenue
+revenue_by_date as (
+    select
+        r.account_id,
+        r.revenue_date
+    from revenue as r
+        inner join revenue_streams as rs
+            on r.revenue_stream_id = rs.revenue_stream_id
+    where rs.is_saas
+    group by 1, 2
+),
+
+events_unioned as (
+    select * from {{ ref('int_account_product_signals') }}
+    union
     select * from {{ ref('int_account_user_events') }}
 ),
 
+events as (
+    select
+        eu.event_unique_key,
+        eu.account_user_id,
+        eu.event_category,
+        eu.event_action,
+        eu.event_at,
+        eu.event_label,
+        eu.event_engagement_level,
+        -- last revenue date before each event
+        max(rbd.revenue_date) as max_account_revenue_date
+    from events_unioned as eu
+        left join revenue_by_date as rbd
+            on eu.account_id = rbd.account_id
+            and rbd.revenue_date < eu.event_at::date
+    group by all
+),
+
 account_users as (
-    select * from {{ ref('int_account_users') }}
+    select
+        contact_id,
+        deel_client_profile_id,
+        max_by(account_user_id, account_user_created_at) as account_user_id
+    from {{ ref('int_account_users') }}
+    group by 1,2
 ),
 
 open_opportunities as (
     select * from {{ ref('stg_salesforce_deel__opportunities_daily') }}
-    where
-        partition_date >= '2025-03-10' -- scoring starts only from March 2025
-        and stage_name not in ('Closed Won', 'Closed Lost')
+    where partition_date >= '2025-03-10' -- scoring starts only from March 2025
+        and stage_name not in ('Closed Won', 'Closed Lost', 'Pre-Qualification')
 ),
 
 events_scored as (
     select
         e.*,
+        iff(
+            datediff('days', e.max_account_revenue_date, e.event_at::date) <= 180, 'existing', 'new'
+        ) as event_lifecycle_status,
         coalesce(
-            iff(e.event_lifecycle_status = 'existing', s.existing_business_event_score, s.event_score), 0
+            iff(event_lifecycle_status = 'existing', s.existing_business_event_score, s.event_score), 0
         ) as event_score,
         s.marketing_qualified_reason
     from events as e

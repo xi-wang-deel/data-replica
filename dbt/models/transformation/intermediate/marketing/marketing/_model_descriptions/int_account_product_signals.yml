@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: int_account_product_signals
+    config:
+      group: marketing
+    description: |
+      
+      This model contains event data for PQLs (product qualified leads); composite signals based on user events on Deel's 
+      website and platform. These are used for marking users as marketing qualified. If the events can be tied to a specific 
+      user, that user will be marketing qualified, if not the main POC on the account in question
+
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_account_user_events__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: account_user_id
+        description: |
+          {{ doc("int_account_users__account_user_id") }}
+
+      - name: event_category
+        description: |
+          {{ doc("int_account_user_events__event_category") }}
+
+      - name: event_action
+        description: |
+          {{ doc("int_account_user_events__event_action") }}
+        data_tests:
+          - not_null
+
+      - name: event_at
+        description: |
+          {{ doc("int_account_user_events__event_at") }}
+        data_tests:
+          - not_null
+
+      - name: event_label
+        description: |
+          {{ doc("int_account_user_events__event_label") }}
+
+      - name: event_engagement_level
+        description: |
+          {{ doc("int_account_user_events__event_engagement_level") }}
+
+      - name: event_unique_key
+        description: |
+          {{ doc("int_account_user_events__event_unique_key") }}
+
+      - name: event_lifecycle_status
+        description: |
+          {{ doc("int_account_users__event_lifecycle_status") }}
