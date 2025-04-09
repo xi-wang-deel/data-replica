@@ -48,3 +48,12 @@ models:
       - name: assignable_id
         description: |
           {{ doc("stg_deel_hr_suite__assignments__assignable_id") }}
+
+      - name: journey_title
+        description: |
+          {{ doc("stg_deel_hr_suite__journeys__title") }}
+
+      - name: journey_description
+        description: |
+          {{ doc("stg_deel_hr_suite__journeys__description") }}
+
