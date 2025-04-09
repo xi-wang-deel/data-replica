@@ -60,12 +60,8 @@ events as (
 ),
 
 account_users as (
-    select
-        contact_id,
-        deel_client_profile_id,
-        max_by(account_user_id, account_user_created_at) as account_user_id
-    from {{ ref('int_account_users') }}
-    group by 1,2
+    select * from {{ ref('int_account_users') }}
+    where has_excluded_email_domain = false -- only include users with accepted email domains
 ),
 
 open_opportunities as (

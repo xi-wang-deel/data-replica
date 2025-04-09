@@ -22,6 +22,10 @@ deel_profiles as (
     select * from {{ ref('stg_deel_public__profile') }}
 ),
 
+email_domain_exclusion_list as (
+    select * from {{ ref('account_users_email_domain_exclusion_list') }}
+),
+
 profile_users as (
     select
         email,
@@ -106,16 +110,25 @@ unioned as (
     select * from lead_users
 ),
 
-final as (
+flagged as (
     select
-        {{ dbt_utils.generate_surrogate_key(['lead_contact_id']) }} as account_user_id,
-        *,
+        u.*,
         iff(amplitude_device_id is not null and amplitude_session_id is not null,
             amplitude_session_id || ' | ' || amplitude_device_id,
             null
         ) as account_user_session_join_key,
         least_ignore_nulls(contact_created_at, lead_created_at) as account_user_created_at,
-    from unioned
+        coalesce(el.email_domain is not null, false) as has_excluded_email_domain,
+    from unioned as u
+        left join email_domain_exclusion_list as el
+            on u.account_user_email_domain = el.email_domain
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['lead_contact_id']) }} as account_user_id,
+        *
+    from flagged
 )
 
 select * from final

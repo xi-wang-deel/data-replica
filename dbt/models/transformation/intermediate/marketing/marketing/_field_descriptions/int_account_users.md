@@ -49,3 +49,11 @@ Mapping of account users tied to Amplitude sessions based on session ID and devi
 {% docs int_account_users__account_user_email_domain %}
 The email domain of the email address of the accout user.
 {% enddocs %}
+
+{% docs int_account_users__has_excluded_email_domain %}
+Flag indicating if user has an email domain that should be excluded from lead scoring.
+{% enddocs %}
+
+{% docs int_account_users__lead_contact_id %}
+ID generated from lead_id if one exists, otherwise contact_id
+{% enddocs %}

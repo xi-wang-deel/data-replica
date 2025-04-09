@@ -33,6 +33,14 @@ models:
         description: |
           {{ doc("int_account_users__account_id") }}
 
+      - name: prospect_id
+        description: |
+          {{ doc("int_account_users_enriched__prospect_id") }}
+
+      - name: has_excluded_email_domain
+        description: |
+          {{ doc("int_account_users__has_excluded_email_domain") }}
+
       - name: account_user_last_marketing_qualified_reason
         description: |
           {{ doc("int_account_users_enriched__account_user_last_marketing_qualified_reason") }}

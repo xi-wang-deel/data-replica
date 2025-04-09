@@ -79,7 +79,7 @@ final as (
         case
             when f.form_name like '%demo%' and c.utm_medium = 'sdr' then 'sdr_demo'
             when f.form_name like '%demo%' and c.utm_source = 'linkedin' and c.page_host = 'www.linkedin.com' then 'linkedin_demo'
-            when f.form_name like '%demo%' then 'demo'
+            when f.form_name like any ('%demo%', '%deel immigration%') then 'demo'
             when f.form_name = 'partners form' then 'partner'
             when f.form_name like '%download%' and content_funnel_type in ('bofu', 'mofu', 'tofu') then content_funnel_type
         end as event_category,

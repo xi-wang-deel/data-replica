@@ -12,8 +12,9 @@ with base as (
         inner join {{ ref('int_account_users') }} as u
             on u.hubspot_id = e.hubspot_id
     where event_action is not null
-        and event_action != 'event_registered'
-        and event_at::date = current_date()
+        and e.event_action != 'event_registered'
+        and e.event_at::date = current_date()
+        and u.has_excluded_email_domain = false
 
     union all
 
@@ -24,8 +25,9 @@ with base as (
         inner join {{ ref('int_account_users') }} as u
             on u.hubspot_id = e.hubspot_id
     where event_action is not null
-        and event_action != 'event_registered'
-        and event_at::date = current_date()
+        and e.event_action != 'event_registered'
+        and e.event_at::date = current_date()
+        and u.has_excluded_email_domain = false
 
     union all
 
@@ -35,8 +37,9 @@ with base as (
     from {{ ref('int_hubspot_list_memberships_events') }} as e
         inner join {{ ref('int_account_users') }} as u
             on u.hubspot_id = e.hubspot_id
-    where event_action is not null
-        and event_at::date = current_date()
+    where e.event_action is not null
+        and e.event_at::date = current_date()
+        and u.has_excluded_email_domain = false
 
     union all
 
@@ -46,8 +49,9 @@ with base as (
     from {{ ref('int_hubspot_form_submission_events') }} as e
         inner join {{ ref('int_account_users') }} as u
             on u.hubspot_id = e.hubspot_id
-    where event_action is not null
-        and event_at::date = current_date()
+    where e.event_action is not null
+        and e.event_at::date = current_date()
+        and u.has_excluded_email_domain = false
 
     union all
 
@@ -57,24 +61,25 @@ with base as (
     from {{ ref('stg_hubspot_deel__event_flow_started') }} as e
         inner join {{ ref('int_account_users') }} as u
             on u.hubspot_id = e.hubspot_id
-    where event_flow_name is not null
-        and event_at::date = current_date()
+    where e.event_flow_name is not null
+        and e.event_at::date = current_date()
+        and u.has_excluded_email_domain = false
 ),
 
 modeled as (
     select
         case
-            when event_category = 'webinar' and event_action != 'event_registered' then 'int_hubspot_webinar_events'
-            when event_category = 'navattic_demo' then 'stg_hubspot_deel__event_flow_started'
-            when event_action in ('signup_completed', 'event_attended') then 'int_hubspot_marketing_events'
-            when event_action in ('list_uploaded', 'content_syndication_engaged') then 'int_hubspot_list_memberships_events'
-            when event_action in ('content_downloaded', 'form_submitted') then 'int_hubspot_form_submission_events'
+            when e.event_category = 'webinar' and e.event_action != 'event_registered' then 'int_hubspot_webinar_events'
+            when e.event_category = 'navattic_demo' then 'stg_hubspot_deel__event_flow_started'
+            when e.event_action in ('signup_completed', 'event_attended') then 'int_hubspot_marketing_events'
+            when e.event_action in ('list_uploaded', 'content_syndication_engaged') then 'int_hubspot_list_memberships_events'
+            when e.event_action in ('content_downloaded', 'form_submitted') then 'int_hubspot_form_submission_events'
         end as source,
         count(*) as num_rows
     from {{ ref('int_account_user_events') }} as e
         inner join {{ ref('int_account_users') }} as u
             on e.account_user_id = u.account_user_id
-    where event_at::date = current_date()
+    where e.event_at::date = current_date()
         and source is not null
     group by 1
 )

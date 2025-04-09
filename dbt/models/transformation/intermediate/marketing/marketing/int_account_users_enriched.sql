@@ -70,6 +70,7 @@ final as (
         lrd.contact_id,
         lrd.lead_id,
         lrd.account_id,
+        lrd.has_excluded_email_domain,
 
         -- Strings
         -- if the account of the user had revenue within 6 months before user's creation, then considered 'existing', otherwise 'new'

@@ -284,3 +284,7 @@ models:
       - name: prospect_type
         description: |
           {{ doc("int_account_users_enriched__account_user_type") }}
+
+      - name: has_excluded_email_domain
+        description: |
+          {{ doc("int_account_users__has_excluded_email_domain") }}
