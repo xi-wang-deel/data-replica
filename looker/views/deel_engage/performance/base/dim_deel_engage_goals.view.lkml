@@ -218,11 +218,11 @@ view: dim_deel_engage_goals {
     sql: ${TABLE}.latest_goal_status ;;
     html:
     {% if value == 'on-track' %}
-    <p style="color: black; background-color: lightgreen;">{{ value }}</p>
+    <p style="color: black; background-color: #C2EEB5;">{{ value }}</p>
     {% elsif value == 'progressing' %}
-    <p style="color: black; background-color: orange;">{{ value }}</p>
+    <p style="color: black; background-color: #FFCF25;">{{ value }}</p>
     {% else %}
-    <p style="color: white; background-color: red;">{{ value }}</p>
+    <p style="color: white; background-color: #FFA69B;">{{ value }}</p>
     {% endif %} ;;
     description: "Slugified version of the goal status label"
   }
@@ -232,11 +232,11 @@ view: dim_deel_engage_goals {
     sql: ${TABLE}.goal_approval_status ;;
     html:
     {% if value == 'approved' %}
-    <p style="color: black; background-color: lightgreen;">{{ value }}</p>
+    <p style="color: black; background-color: #C2EEB5;">{{ value }}</p>
     {% elsif value == 'awaiting decision' %}
-    <p style="color: black; background-color: orange;">{{ value }}</p>
+    <p style="color: black; background-color: #FFCF25;">{{ value }}</p>
     {% else %}
-    <p style="color: white; background-color: red;">{{ value }}</p>
+    <p style="color: white; background-color: #FFA69B;">{{ value }}</p>
     {% endif %};;
     description: "The latest approval status of the goal i.e. has it been approved or rejected"
   }
@@ -275,6 +275,18 @@ view: dim_deel_engage_goals {
     ]
     sql: ${TABLE}.goal_cycle_updated_at ;;
     description: "Date when the goal cycle was last updated"
+  }
+
+  dimension: value {
+    type: number
+    sql: ${TABLE}.value ;;
+    description: "Progress value"
+  }
+
+  dimension: normalized_value_percentage {
+    type: number
+    sql: ${TABLE}.normalized_value_percentage ;;
+    description: "Normalized value percentage for the progress"
   }
 
 #}

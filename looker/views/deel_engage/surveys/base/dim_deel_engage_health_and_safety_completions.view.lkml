@@ -15,6 +15,31 @@ view: dim_deel_engage_health_and_safety_completions {
 ## Updated date:03/27/25;;
 ## Description:'';;
 
+
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: detail {
+    fields: [
+      hris_organization_user_id,
+      organization_id,
+      label,
+      text,
+      assignable_type,
+      assignable_id,
+      journey_title,
+      journey_description,
+      created_at_date,
+      updated_at_date,
+      dim_deel_engage_companies.name
+    ]
+  }
+
+#}
+
 #}
 
 ##################
@@ -91,18 +116,38 @@ view: dim_deel_engage_health_and_safety_completions {
     description: "Timestamp when the assignment record was last updated"
   }
 
+  dimension: assignable_id {
+    type: string
+    sql: ${TABLE}.assignable_id ;;
+    description: "Unique identifier for the object that is being assigned"
+  }
+
+  dimension: journey_description {
+    type: string
+    sql: ${TABLE}.journey_description ;;
+    description: "Description of the journey"
+  }
+
+  dimension: journey_title {
+    type: string
+    sql: ${TABLE}.journey_title ;;
+    description: "Title of the journey"
+  }
+
 ##################
 #---MEASURES---#
 ##################
 
   measure: count {
     type: count
+    drill_fields: [detail*]
     description: "unique key, primary key"
   }
 
   measure: count_distinct_workers_with_completions {
     type: count_distinct
     sql: ${TABLE}.hris_organization_user_id ;;
+    drill_fields: [detail*]
     description: "Count of distinct workers that have completed and asked for a certificate"
   }
 

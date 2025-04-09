@@ -15,6 +15,22 @@ view: dim_deel_engage_assignments {
 ## Updated date:12/13/24;;
 ## Description:'';;
 
+# ############
+# #---SETS---#
+# ############
+
+#{
+  set: detail {
+    fields: [
+        assignment_id,
+        assignable_type,
+        assigned_by_company_user_id,
+        created_at_date,
+        updated_at_date
+    ]
+  }
+
+
 #}
 
 ##################

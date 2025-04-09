@@ -26,8 +26,12 @@ view: fact_deel_engage_assignments {
   set: detail {
     fields: [
       assignment_id,
-      organization_id,
-      hris_organization_user_id
+      assignment_type,
+      hris_organization_user_id,
+      created_at_date,
+      updated_at_date,
+      dim_deel_engage_companies.organization_id,
+      dim_deel_engage_companies.company_name
     ]
   }
 

@@ -17,6 +17,28 @@ view: dim_deel_engage_completions {
 
 #}
 
+
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: detail {
+    fields: [
+      completable_type,
+      completable_id,
+      percentage,
+      created_at_date,
+      updated_at_date,
+      dim_deel_engage_companies.organization_id,
+      dim_deel_engage_companies.company_name
+    ]
+  }
+
+#}
+
+
 ##################
 #---DIMENSIONS---#
 ##################
