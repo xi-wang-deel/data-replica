@@ -3351,6 +3351,26 @@ view: tickets{
       sql:${TABLE}.first_open_at ;;
     }
 
+
+  dimension: custom_fincrime_ops_case_category {
+    group_label: "FinCrime"
+    label: "FinCrime Ops Case Category"
+    type: string
+    sql:${TABLE}.custom_fincrime_ops_case_category;;
+    description: "
+    Indicates the FinCrime Ops category assigned to the Zendesk ticket based on tags present in the `all_tags_aggregated` field.
+
+    **Mapping logic:**
+      - **RFI** — Tags include `withdrawals__rfi` or `pay-out__rfis`
+      - **Transaction Monitoring** — Tag includes `fincrime__transaction_monitoring`
+      - **KYC** — Tags include `new_kyc_request`, `manual_kyc`, `fincrime__kyc_approval`, or `fincrime__kyc_rejection`
+      - **EDD** — Tags include `fincrime__edd_1_general` or `fincrime__edd_2_general` or `fincrime__cdd_1_general` or `fincrime__cdd_2_general`
+      - **POA** — Tags include `fincrime_poa`, `fincrime__proof_of_location`, or `proof_of_location`
+      - **Other** — Returned when none of the above tags are present
+
+    This field helps classify tickets into operational categories for reporting and workflow routing."
+  }
+
 #}
 
   }

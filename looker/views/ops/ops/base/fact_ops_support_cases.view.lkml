@@ -402,7 +402,7 @@ view: fact_ops_support_cases {
   dimension: ticket_ids {
     group_label: "IDs"
     type: string
-    sql: ${TABLE}.ticket_ids ;;
+    sql: ${TABLE}.ticket_ids::string ;;
     description: "Lists the IDs of Zendesk tickets associated with the conversation."
   }
 

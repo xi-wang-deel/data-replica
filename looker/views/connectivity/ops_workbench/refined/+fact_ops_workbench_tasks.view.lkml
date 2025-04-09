@@ -227,6 +227,15 @@ view: +fact_ops_workbench_tasks {
     value_format_name: decimal_0
   }
 
+  measure: avg_resolution_time_hs {
+    label: "Avg Resolution Time Hs"
+    type: average
+    sql: datediff(hours, ${created_raw}, ${completed_raw});;
+    drill_fields: [drill_details_2*]
+    description: "Time from the creation to resolution in Hs"
+    value_format_name: decimal_0
+  }
+
   measure: avg_resolution_time_excluding_escalated {
     type: average
     sql: datediff(minutes, ${created_raw}, ${completed_raw}) - coalesce(${time_in_escalated_minutes}, 0);;
@@ -408,6 +417,55 @@ view: +fact_ops_workbench_tasks {
 
 #}
 
+#########################################
+#---FinCrime Custom Measures         ---#
+#########################################
+#{
+
+  dimension: transaction_type_classification {
+    label: "Transaction Monitoring Type"
+    group_label: "FinCrime"
+    type: string
+    sql: CASE
+          WHEN ${source_type} = 'TRANSACTION_MONITORING' AND ${name} LIKE '%Withdrawals%' THEN 'Withdrawals'
+          WHEN ${source_type} = 'TRANSACTION_MONITORING' AND ${name} LIKE '%Payments%' THEN 'Payments'
+          ELSE NULL
+        END ;;
+    description: "Classifies the task name as Withdrawals or Payments based on content"
+  }
+
+  measure: count_withdrawals {
+    label: "Withdrawals #"
+    group_label: "FinCrime"
+    type: number
+    sql: COUNT(DISTINCT CASE WHEN ${name} LIKE '%Withdrawals%' AND ${source_type} = 'TRANSACTION_MONITORING' THEN ${task_id} ELSE NULL END) ;;
+    drill_fields: [drill_details_2*]
+    description: "The number of Withdrawals"
+    value_format_name: decimal_0
+  }
+
+  measure: count_payments {
+    label: "Payments #"
+    group_label: "FinCrime"
+    type: number
+    sql: COUNT(DISTINCT CASE WHEN ${name} LIKE '%Payments%' AND ${source_type} = 'TRANSACTION_MONITORING' THEN ${task_id} ELSE NULL END) ;;
+    drill_fields: [drill_details_2*]
+    description: "The number of Payments"
+    value_format_name: decimal_0
+  }
+
+  measure: count_external_rfis_alviere_peo_vendor {
+    label: "External RFIs(Alviere) #"
+    group_label: "FinCrime"
+    type: number
+    sql: COUNT(DISTINCT CASE WHEN ${task_type_name} = 'US PAYROLL RFI' THEN ${task_id} ELSE NULL END) ;;
+    drill_fields: [drill_details_2*]
+    description: "The number of External RFIs with PEO Vendor Alviere"
+    value_format_name: decimal_0
+  }
+
+
+#}
 #########################################
 #---DUMMY MEASURES - FOR DRILL DOWN SETS---#
 #########################################

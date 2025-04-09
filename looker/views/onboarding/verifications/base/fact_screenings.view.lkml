@@ -193,6 +193,12 @@ view: fact_screenings {
     drill_fields: [details*]
   }
 
+  measure: count_failed {
+    type: count
+    filters: [status: "failed"]
+    drill_fields: [details*]
+  }
+
   measure: count_verified {
     type: count
     filters: [status: "verified"]
@@ -211,9 +217,49 @@ view: fact_screenings {
     drill_fields: [details*]
   }
 
+  measure: count_approved {
+    type: count
+    filters: [status: "approved"]
+    drill_fields: [details*]
+  }
+
+  measure: count_passed {
+    type: count
+    filters: [status: "passed"]
+    drill_fields: [details*]
+  }
+
+  measure: count_adverse_media {
+    label: "Adverse Media #"
+    group_label: "Screening Type"
+    type: count
+    filters: [type: "ADVERSE_MEDIA"]
+    drill_fields: [details*]
+  }
+
+  measure: count_pep {
+    label: "PEP #"
+    group_label: "Screening Type"
+    type: count
+    filters: [type: "POLITICAL_EXPOSED_PERSON"]
+    drill_fields: [details*]
+  }
+
+  measure: count_sanctions {
+    label: "Sanctions #"
+    group_label: "Screening Type"
+    type: count
+    filters: {
+      field: type
+      value: "veriff,customVerification"
+    }
+    drill_fields: [details*]
+  }
+
   measure: pct_verified {
     type: number
     label: "% Verified"
+    value_format: "0.0%"
     sql: div0(${count_verified},${count}) ;;
     drill_fields: [details*]
   }
@@ -221,6 +267,7 @@ view: fact_screenings {
   measure: pct_trusted {
     type: number
     label: "% Trusted"
+    value_format: "0.0%"
     sql: div0(${count_trusted},${count}) ;;
     drill_fields: [details*]
   }
@@ -228,7 +275,32 @@ view: fact_screenings {
   measure: pct_suspected {
     type: number
     label: "% Suspected"
+    value_format: "0.0%"
     sql: div0(${count_suspected},${count}) ;;
+    drill_fields: [details*]
+  }
+
+  measure: pct_failed {
+    type: number
+    label: "% Failed"
+    value_format: "0.0%"
+    sql: div0(${count_failed},${count}) ;;
+    drill_fields: [details*]
+  }
+
+  measure: pct_approved {
+    type: number
+    label: "% Approved"
+    value_format: "0.0%"
+    sql: div0(${count_approved},${count}) ;;
+    drill_fields: [details*]
+  }
+
+  measure: pct_approved_verified {
+    type: number
+    label: "% Passed or Verified"
+    value_format: "0.0%"
+    sql: div0(${count_passed} + ${count_verified}, ${count}) ;;
     drill_fields: [details*]
   }
 

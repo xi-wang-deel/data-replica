@@ -1857,6 +1857,7 @@ dimension_group: sla_starting_timer{
 
   dimension: fincrime_type_of_review_requested {
     label: "Fincrime Type of Review Requested"
+    group_label: "FinCrime"
     type: string
     sql: ${TABLE}.fincrime_type_of_review_requested  ;;
     description: "FNCRM Desk: Categorical field which indicates the type of fincrime review requested on a ticket -
@@ -1866,8 +1867,9 @@ dimension_group: sla_starting_timer{
   }
 
   dimension: fincrime_type_of_fraud_incident {
-    type: string
     label: "Fincrime Type of Fraud Incident"
+    group_label: "FinCrime"
+    type: string
     sql: ${TABLE}.fincrime_type_of_review_requested  ;;
     description: "FNCRM Desk: Categorical field which indicates the type of fincrime fraud incident on a ticket -
     label: Fincrime Account Count -
@@ -1877,12 +1879,38 @@ dimension_group: sla_starting_timer{
 
   dimension: fincrime_accounts_count {
     label: "Fincrime Account Count"
+    group_label: "FinCrime"
     type: number
     sql: ${TABLE}.fincrime_accounts_count  ;;
     description: "FNCRM Desk: Numerical field which indicates the number of accounts being reviewed in the ticket -
     label: Fincrime Account Count -
     Source: JIRA  -customfield_10667-
     Business Owner: raunaq.sawhney@deel.com."
+  }
+
+  dimension: custom_fincrime_ops_case_category {
+    label: "Fincrime OPS Case Category"
+    group_label: "FinCrime"
+    type: string
+    sql: ${TABLE}.custom_fincrime_ops_case_category  ;;
+    description: "This dimension categorizes FinCrime-related Jira issues into specific operational case types, based on issue type, labels, and project key. It is used to simplify reporting and analytics on the nature of FinCrime Ops tasks.
+
+      **Category Logic:**
+
+      - **SOP**: Issues with type `'FinTech - FinCrime Reviews SOP'`
+      - **Sanctions**: Issues labeled with `'fincrime_sanctions_hit'` under the `'FinTech - FinCrime Reviews'` type
+      - **PEP**: Issues labeled with `'fincrime_pep_review'` under the `'FinTech - FinCrime Reviews'` type
+      - **CDD1**: Issues labeled with `'fincrime_general_cdd1'` under the `'FinTech - FinCrime Reviews'` type
+      - **CDD2**: Issues labeled with `'fincrime_general_cdd2'` under the `'FinTech - FinCrime Reviews'` type
+      - **FTI**: First-time invoices reviewed by the Compliance Team under project `'FNCRM'`
+      - **Adverse Media**: Issues labeled with `'fincrime_adverse_media'`
+      - **Fraud Incident Investigation**: Fraud incidents under project `'FNCRM'`
+      - **Payment Review**: Internal-only reviews labeled with `'fincrime_payment_review'`
+      - **2FA Reset**: 2FA Reset requests under project `'OSHD'`
+      - **Data Review Request**: Data review issues under project `'OSHD'`
+      - **EOR Entity Assignment**: EOR Entity Assignment where issue type = 'Fintech - FinCrime EOR Entity Assignment' under project `'OSHD'`
+      - **Vendor Approval Request**: Vendor Approval or Due Diligence issues under project `'FNCRM'`
+      - **Other**: All other issues that do not match the above conditions"
   }
 
 ######################
@@ -2722,6 +2750,78 @@ dimension_group: sla_starting_timer{
     description: "COHD Project: CPQ Sync Fail Reason -
     Source: JIRA customfield_19057 -
     Business Owner: oleksandr.shtanoprud@deel.com"
+  }
+
+  ####IMMESC Immigration Project ##########
+
+  dimension: customfield_19947_client_name {
+    type: string
+    label: "Client Name"
+    group_label: "IMMESC"
+    sql: ${TABLE}.customfield_19947_client_name ;;
+    description: "IMMESC Project: Client Name -
+    Source: JIRA customfield_19947 -
+    Business Owner: ahmed.nadim@deel.com"
+  }
+
+  dimension: customfield_19948_case_link {
+    type: string
+    label: "Case Link"
+    group_label: "IMMESC"
+    sql: ${TABLE}.customfield_19948_case_link ;;
+    description: "IMMESC Project: Case Link -
+    Source: JIRA customfield_19948 -
+    Business Owner: ahmed.nadim@deel.com"
+  }
+
+  dimension: customfield_19949_country_of_employment {
+    type: string
+    label: "Country of Employment"
+    group_label: "IMMESC"
+    sql: ${TABLE}.customfield_19949_country_of_employment ;;
+    description: "IMMESC Project: Country of Employment -
+    Source: JIRA customfield_19949 -
+    Business Owner: ahmed.nadim@deel.com"
+  }
+
+  dimension: customfield_19950_case_type {
+    type: string
+    label: "Case Type"
+    group_label: "IMMESC"
+    sql: ${TABLE}.customfield_19950_case_type ;;
+    description: "IMMESC Project: Case Type -
+    Source: JIRA customfield_19950 -
+    Business Owner: ahmed.nadim@deel.com"
+  }
+
+  dimension: customfield_19951_reason {
+    type: string
+    label: "Reason"
+    group_label: "IMMESC"
+    sql: ${TABLE}.customfield_19951_reason ;;
+    description: "IMMESC Project: Reason -
+    Source: JIRA customfield_19951 -
+    Business Owner: ahmed.nadim@deel.com"
+  }
+
+  dimension: customfield_19952_source {
+    type: string
+    label: "Source"
+    group_label: "IMMESC"
+    sql: ${TABLE}.customfield_19952_source ;;
+    description: "IMMESC Project: Source -
+    Source: JIRA customfield_19952 -
+    Business Owner: ahmed.nadim@deel.com"
+  }
+
+  dimension: customfield_19953_organization_id {
+    type: string
+    label: "Organization ID"
+    group_label: "IMMESC"
+    sql: ${TABLE}.customfield_19953_organization_id ;;
+    description: "IMMESC Project: Organization ID -
+    Source: JIRA customfield_19953 -
+    Business Owner: ahmed.nadim@deel.com"
   }
 
   dimension: gsc_peo_case_chosen {

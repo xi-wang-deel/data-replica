@@ -2177,6 +2177,72 @@ measure: count_cs_dev_tickets {
       description: "Fincrime Numerical field which indicates the number of accounts being reviewed in the ticket"
     }
 
+  measure: count_fincrime_accounts {
+    label: "FinCrime Accounts #"
+    group_label: "FinCrime"
+    type: sum
+    sql: ${fincrime_accounts_count} ;;
+    description: "Fincrime Numerical field which indicates the number of accounts being reviewed in the ticket"
+  }
+
+  measure: count_fincrime_escalated_to_aml {
+    label: "FinCrime Escalated to AML #"
+    group_label: "FinCrime"
+    type: count_distinct
+    sql: CASE WHEN ${status_name} ILIKE '%BSA/AML%' THEN ${issue_id} END ;;
+    drill_fields: [issue_detail*]
+    description: "Count of issues escalated to BSA/AML based on status_name: status has BSA/AML in it"
+  }
+
+  measure: count_fincrime_not_escalated_to_aml {
+    label: "FinCrime Not Escalated to AML #"
+    group_label: "FinCrime"
+    type: count_distinct
+    sql: CASE WHEN ${status_name} NOT ILIKE '%BSA/AML%' THEN ${issue_id} END ;;
+    description: "Count of FinCrime issues not escalated to BSA/AML based on status_name: status doesnt have BSA/AML in it"
+  }
+
+  measure: count_fincrime_passed {
+    label: "FinCrime Passed #"
+    group_label: "FinCrime"
+    type: count_distinct
+    sql: CASE WHEN ${status_name} not in ('Failed', 'Declined', 'BSA/AML - Unsafe') THEN ${issue_id} END ;;
+    drill_fields: [issue_detail*]
+    description: "Count of issues that dont have any of these statuses: ('Failed', 'Declined', 'BSA/AML - Unsafe')"
+  }
+
+  measure: pct_fincrime_passed {
+    label: "FinCrime Passed %"
+    group_label: "FinCrime"
+    value_format: "0.00%"
+    type: number
+    sql: 1.00 * ${count_fincrime_passed} / nullif(${count}, 0) ;;
+    drill_fields: [issue_detail*]
+    description: "Percentage of issues that dont have any of these statuses: ('Failed', 'Declined', 'BSA/AML - Unsafe')"
+  }
+
+  measure: pct_fincrime_escalated_to_aml {
+    label: "FinCrime Escalated to AML %"
+    group_label: "FinCrime"
+    value_format: "0.00%"
+    type: number
+    sql: 1.00 * ${count_fincrime_escalated_to_aml} / nullif(${count}, 0) ;;
+    drill_fields: [issue_detail*]
+    description: "Percentage of issues escalated to AML from FinCrime based on status_name: status has BSA/AML in it"
+  }
+
+  measure: pct_fincrime_not_escalated_to_aml {
+    label: "FinCrime Not Escalated to AML %"
+    group_label: "FinCrime"
+    value_format: "0.00%"
+    type: number
+    sql: 1.00 * ${count_fincrime_not_escalated_to_aml} / nullif(${count}, 0) ;;
+    drill_fields: [issue_detail*]
+    description: "Percentage of issues not escalated to AML from FinCrime based on status_name: status has BSA/AML in it"
+  }
+
+
+
   #}
 
 ### TIME FROM NEW TO RESOLUTION (including escalated tickets) - GENERAL MEASURE ###

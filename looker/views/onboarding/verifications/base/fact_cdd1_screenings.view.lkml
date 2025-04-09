@@ -190,6 +190,7 @@ view: fact_cdd1_screenings {
   measure: pct_approved {
     type: number
     label: "% Approved"
+    value_format: "0.0%"
     sql: ${count_approved}/${count} ;;
     drill_fields: [details*]
   }
@@ -197,6 +198,7 @@ view: fact_cdd1_screenings {
   measure: pct_awaiting_review {
     type: number
     label: "% Awaiting Review"
+    value_format: "0.0%"
     sql: ${count_awaiting_review}/${count} ;;
     drill_fields: [details*]
   }
@@ -204,6 +206,7 @@ view: fact_cdd1_screenings {
   measure: pct_failed {
     type: number
     label: "% Failed"
+    value_format: "0.0%"
     sql: ${count_failed}/${count} ;;
     drill_fields: [details*]
   }
@@ -218,6 +221,7 @@ view: fact_cdd1_screenings {
   measure: pct_finished {
     type: number
     label: "% Finished (approved + failed)"
+    value_format: "0.0%"
     sql: ${pct_approved} + ${pct_failed} ;;
     drill_fields: [details*]
   }
