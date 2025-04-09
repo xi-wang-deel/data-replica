@@ -609,6 +609,7 @@ final as (
         base_organization.first_credit_score_created_at,
         base_organization.ats_enabled_at,
         base_organization.first_contract_activated_at,
+        base_organization.first_contract_created_at,
 
         -- Timestamps - Product Activation
         base_organization.deel_hr_last_enabled_at,

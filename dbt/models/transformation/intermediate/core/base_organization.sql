@@ -48,7 +48,7 @@ first_date_for_organization_profiles_input as ( -- noqa: PRS
 first_date_for_organization_contracts_input as (
     select
         coalesce(bt.organization_id, eo.organization_id) as organization_id,
-        min(c.created_at) as first_contract_date,
+        min(c.created_at) as first_contract_created_at,
         min(c.activated_at) as first_contract_activated_at
     from
         {{ ref('stg_deel_public__contract') }} as c
@@ -82,7 +82,7 @@ first_date_for_organization as (
             least(
                 coalesce(base_team.created_at, '2999-12-31'),
                 coalesce(fdop.first_profile_date, '2999-12-31'),
-                coalesce(fdoc.first_contract_date, '2999-12-31'),
+                coalesce(fdoc.first_contract_created_at, '2999-12-31'),
                 coalesce(fdoi.first_invoice_date, '2999-12-31')
             )
         ) as first_org_date,
@@ -901,6 +901,7 @@ final as (
         cs.first_credit_score_created_at,
         aeo.organization_feature_created_at as ats_enabled_at,
         fco.first_contract_activated_at,
+        fco.first_contract_created_at,
 
         -- Timestamps - Product Activation
         org.deel_it_activated_at,

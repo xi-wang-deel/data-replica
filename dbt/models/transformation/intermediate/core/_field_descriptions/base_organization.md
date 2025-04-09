@@ -489,3 +489,7 @@ List of enabled integrations linked to an organization.
 {% docs base_organization__first_contract_activated_at %}
 Timestamp when the first contract of the organization got activated
 {% enddocs %}
+
+{% docs base_organization__first_contract_created_at %}
+Timestamp when the first contract of the organization got created
+{% enddocs %}
