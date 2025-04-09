@@ -61,7 +61,7 @@ Main aggregation of revenue stream based on the business unit. It can be allocat
 - Payroll
 - Mobility
 - HRIS/People Software
-- Incubation
+- Others
 {% enddocs %}
 
 {% docs stg_deel_revenue__new_revenue_type  %}

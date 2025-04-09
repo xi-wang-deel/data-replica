@@ -50,7 +50,7 @@ models:
           {{ doc("stg_deel_revenue__business_unit") }}
         data_tests:
           - accepted_values:
-              values: ['financial_services','contractor','incubation','eor','hris','mobility','peo','deel_it',
+              values: ['financial_services','contractor','others','eor','hris','mobility','peo','deel_it',
                        'payroll', 'no_business_unit_attributed', 'infrastructure_and_platform', 'expert_services',
                        'benefits', 'us_services']
 

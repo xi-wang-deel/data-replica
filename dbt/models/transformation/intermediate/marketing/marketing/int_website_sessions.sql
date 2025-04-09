@@ -72,7 +72,7 @@ enriched as (
             when utm_term ilike any ('%contractor%', '%freelancer%') then 'contractor'
             when utm_term ilike '%payroll%' then 'payroll'
             when utm_term ilike '%visa%' then 'mobility'
-            when utm_term ilike '%peo%' then 'incubation'
+            when utm_term ilike '%peo%' then 'others'
         end as utm_term_business_unit,
         utm_place,
         referrer,

@@ -1,4 +1,5 @@
 -- stg_deel_revenue__revenue_streams.sql
+
 {{ config(
     materialized = 'view',
     schema = 'deel_revenue',
