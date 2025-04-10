@@ -1,14 +1,19 @@
 -- int_salesforce_accounts_daily.sql
 
 {{ config(
+    materialized = 'incremental',
+    transient = false,
+    unique_key = 'account_date_id',
     schema = 'salesforce',
-    tags = ['salesforce'],
-    materialized = 'table'
+    tags = ['salesforce', 'weekly_full_refresh']
 ) }}
 
 with accounts as (
     select *
     from {{ ref('stg_salesforce_deel__accounts_daily') }}
+    {% if is_incremental() %}
+        where partition_date >= (select max(partition_date) from {{ this }}) -- noqa
+    {% endif %}
 ),
 
 deel_public_mapping as (

@@ -226,7 +226,7 @@ account_product_signal_contact as (
         left join accounts_daily as ad
             on
                 a.sf_account_id = ad.account_id
-                and u.event_at::date = ad.partition_date - interval '1 day'
+                and u.event_at::date - interval '1 day' = ad.partition_date
         left join account_users as aua
             on ad.account_main_poc_contact_id = aua.contact_id
 ),
@@ -241,7 +241,7 @@ final as (
         ) }} as event_unique_key,
         *
     from account_product_signal_contact
-    where account_user_id is not null
+    where account_user_id is not null and event_at::date <= current_date
 )
 
 select * from final

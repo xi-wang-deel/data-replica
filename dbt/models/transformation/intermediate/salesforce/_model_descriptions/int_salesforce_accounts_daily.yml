@@ -15,7 +15,9 @@ models:
         description: |
           {{ doc("int_salesforce_accounts_daily__account_date_id") }}
         data_tests:
-          - unique
+          - unique:
+              config:
+                where: "partition_date > current_date - 7"
           - not_null
       - name: partition_date
         description: |
