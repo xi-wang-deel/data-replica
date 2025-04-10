@@ -190,6 +190,30 @@ measure: count_clients_msa_slas_breached {
   drill_fields: [detail*]
 }
 
+  measure: count_clients_with_late_payment {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    description: "count distinct clients with late payment post justified reasons"
+    filters: [is_late_payment_post_justifed: "yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_clients_with_inaccurate_payslip {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    description: "count distinct clients with inaccurate payslips - meaning the client has their contracts with net pay variances created after the package has been approved"
+    filters: [is_payslip_inaccurate: "yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_clients_with_late_incident_response {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    description: "count distinct clients with late inident response - the escalated Jira ticket has breached SLAs"
+    filters: [is_ticket_sla_breached: "yes"]
+    drill_fields: [detail*]
+  }
+
 set: detail {
   fields: [
     organization_id,

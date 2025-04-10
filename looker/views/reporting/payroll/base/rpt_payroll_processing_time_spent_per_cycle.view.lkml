@@ -190,6 +190,31 @@ view: rpt_payroll_processing_time_spent_per_cycle {
     filters: [time_to_complete_hours: ">=0"]
   }
 
+  measure: min_hours_complete_tasks {
+    type: number
+    sql: min(${time_to_complete_hours}) ;;
+    description: "Minimum hours to complete tasks"
+    value_format: "0 \" h\""
+    drill_fields: [detail*]
+  }
+
+  measure: max_hours_complete_tasks {
+    type: number
+    sql: max(${time_to_complete_hours}) ;;
+    description: "Maximum hours to complete tasks"
+    value_format: "0 \" h\""
+    drill_fields: [detail*]
+  }
+
+  measure: median_hours_complete_tasks {
+    type: number
+    sql: median(${time_to_complete_hours}) ;;
+    description: "Median hours to complete tasks"
+    value_format: "0 \" h\""
+    drill_fields: [detail*]
+  }
+
+
   measure: total_hours_to_complete_tasks {
     type: sum
     description: "Total hours to complete task"
@@ -200,11 +225,30 @@ view: rpt_payroll_processing_time_spent_per_cycle {
     drill_fields: [legal_entity_name, task_name_ed, time_to_complete_hours]
   }
 
+  measure: total_days_to_complete_tasks {
+    type: number
+    description: "Total days to complete task"
+    sql: ${total_hours_to_complete_tasks}/24 ;;
+    value_format: "0.00 \" d\""
+    group_label: "Time to Complete Task Metric"
+    drill_fields: [detail*]
+  }
+
   measure: count_milestone_tasks {
     type: count
     description: "Count milestone tasks"
     drill_fields: [legal_entity_name, task_template_id, task_name_ed, time_to_complete_hours]
   }
+
+#{
+
+  set: detail {
+    fields: [legal_entity_name, payroll_event_id, cycle_start_date, cycle_end_date, task_name_ed, time_to_complete_hours]
+  }
+#}
+
+
+
 
 #}
 
