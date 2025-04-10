@@ -92,10 +92,10 @@ eor_ms_task as (
         pc.cycle_end_date,
         pc.last_payroll_submitted_at,
         case
-            when pt.task_name = 'Payroll Report' then '1. Payroll Report'
-            when pt.task_name = 'Generate Deel G2N' then '2. Generate Deel G2N'
-            when pt.task_name in ('Upload Payslips', 'Upload payslips') then '3. Upload Payslips'
-            when pt.task_name = 'Generate Net Salary Payout Package' then '4. Generate Net Salary Payout Package'
+            when pt.task_name = 'Payroll Report' then '0. Payroll Report'
+            when pt.task_name = 'Generate Deel G2N' then '1. Generate Deel G2N'
+            when pt.task_name in ('Upload Payslips', 'Upload payslips') then '2. Upload Payslips'
+            when pt.task_name = 'Generate Net Salary Payout Package' then '3. Generate Net Salary Payout Package'
         --    when pt.task_name = 'Publish Payslips to employees' then '5. Publish Payslips to employees'
         end as task_name_ed,
         pt.task_template_id,
@@ -142,6 +142,7 @@ eor_final as (
         datediff(day, previous_completed_task_at, task_completed_at)
             as time_to_complete_days
     from eor_prev_task
+    where task_name_ed != '0. Payroll Report'
     order by payroll_event_id asc, task_name_ed asc
 ),
 
