@@ -18,14 +18,28 @@ salesforce_accounts as (
 
 salesforce_opportunities as (
     select *
-    from {{ ref('stg_salesforce_deel__opportunities') }}
+    from {{ ref('int_salesforce_opportunities') }}
+),
+
+salesforce_opportunities_onboarding as (
+    select *
+    from salesforce_opportunities
     where stage_name = 'Onboarding'
+),
+
+salesforce_opportunities_closed_won_gp as (
+    select *
+    from salesforce_opportunities
+    where
+        stage_name = 'Closed Won'
+        and product_code_list like '%gp%'
+        and opportunity_close_date >= dateadd(day, -90, current_date())
 ),
 
 salesforce_onboarding_orgs as (
     select distinct sa.organization_id
     from
-        salesforce_opportunities as so
+        salesforce_opportunities_onboarding as so
         inner join salesforce_accounts as sa
             on so.account_id = sa.account_id
 ),
@@ -63,15 +77,19 @@ salesforce as (
         salesforce_accounts.current_hris,
         salesforce_accounts.current_contractor_eor_provider,
         salesforce_accounts.current_domestic_payroll_provider,
-        min(salesforce_opportunities.onboarding_journey_types) as onboarding_journey_types
+        min(salesforce_opportunities_onboarding.onboarding_journey_types) as onboarding_journey_types,
+        (salesforce_opportunities_closed_won_gp.account_id is not null) as is_gp_cw_l90d
     from
         salesforce_accounts
-        left join salesforce_opportunities
+        left join salesforce_opportunities_onboarding
             on
-                salesforce_accounts.account_id = salesforce_opportunities.account_id
-                and salesforce_opportunities.onboarding_journey_types in (
+                salesforce_accounts.account_id = salesforce_opportunities_onboarding.account_id
+                and salesforce_opportunities_onboarding.onboarding_journey_types in (
                     'IC - Drip Campaign', 'Deel HR - Drip Campaign;IC - Drip Campaign' -- noqa: RF01
                 )
+        left join salesforce_opportunities_closed_won_gp
+            on
+                salesforce_accounts.account_id = salesforce_opportunities_closed_won_gp.account_id
     group by
         all
 ),

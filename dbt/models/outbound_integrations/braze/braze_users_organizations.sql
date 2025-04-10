@@ -137,7 +137,7 @@ organization_properties as (
         organizations.is_usp_enabled,
         organization_contracts.has_active_eor,
         organization_contracts.has_active_ic,
-        organization_contracts.has_active_gp,
+        (organization_contracts.has_active_gp or salesforce_gainsight.is_gp_cw_l90d) as has_active_gp,
         organization_contracts.has_active_shield,
         organization_contracts.has_active_peo,
         organization_contracts.has_active_immigration,
