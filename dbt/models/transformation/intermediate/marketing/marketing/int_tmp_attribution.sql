@@ -61,10 +61,6 @@ touchpoints_with_opportunity_id as (
             on t.contact_id = ocr.contact_id
 ),
 
-marketing_programs as (
-    select * from {{ ref('int_marketing_programs') }}
-),
-
 -- Join touchpoints to opportunities
 touchpoints_opportunities as (
     select
@@ -92,7 +88,7 @@ touchpoints_opportunities as (
         left join touchpoints_with_opportunity_id as twoi
             on
                 o.opportunity_id = twoi.opportunity_id
-                and twoi.touched_at::date between dateadd('days', -90, o.opportunity_created_at) and o.opportunity_created_at::date
+                and twoi.touched_at::date between dateadd('days', -180, o.sales_qualified_date) and o.sales_qualified_date
 ),
 
 

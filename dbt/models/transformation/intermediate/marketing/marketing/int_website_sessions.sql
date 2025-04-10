@@ -55,11 +55,11 @@ enriched as (
         device_id,
         session_join_key,
         session_source,
-        utm_source,
-        utm_medium,
-        utm_campaign,
-        utm_content,
-        utm_term,
+        lower(utm_source) as utm_source,
+        lower(utm_medium) as utm_medium,
+        lower(utm_campaign) as utm_campaign,
+        lower(utm_content) as utm_content,
+        lower(utm_term) as utm_term,
         case
             when utm_term ilike any ('%eor%', '%employer of record%') then 'eor'
             when utm_term ilike any ('%contractor%', '%freelancer%') then 'ic'
@@ -74,7 +74,7 @@ enriched as (
             when utm_term ilike '%visa%' then 'mobility'
             when utm_term ilike '%peo%' then 'others'
         end as utm_term_business_unit,
-        utm_place,
+        lower(utm_place) as utm_place,
         referrer,
         session_date,
         session_started_at
