@@ -2330,7 +2330,13 @@ If this value is null, it indicates that the organization has not yet started ge
     label: "Is Golden Organization"
     type: yesno
     sql: ${TABLE}.is_golden_organization ;;
-    description: "Flag (T/F) indicating if an organization is Golden organization. Golden organization has at least 10 points collected from features, products and integratios"
+    description: "Flag (T/F) indicating if an organization is Golden organization."
+    html: {% if value == 'No' %}
+    <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
+    {% elsif value == 'Yes' %}
+    <b><p style="color: #FFD700; font-size:100%; text-align:center">🟡 {{ rendered_value }}</p></b>
+    {% endif %}
+    ;;
   }
 
 #}
