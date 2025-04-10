@@ -21,10 +21,6 @@ models:
         description: |
           {{ doc("stg_deel_mobility__notes__process_id") }}
 
-      - name: profile_id
-        description: |
-          {{ doc("stg_deel_mobility__notes__profile_id") }}
-
       - name: message
         description: |
           {{ doc("stg_deel_mobility__notes__message") }}

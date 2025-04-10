@@ -12,7 +12,7 @@
 
 with final as (
     select *
-    from {{ ref('stg_deel_mobility__notes') }}
+    from {{ ref('int_mobility_notes') }}
 )
 
 select *

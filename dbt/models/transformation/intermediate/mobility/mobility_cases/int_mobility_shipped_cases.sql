@@ -13,14 +13,20 @@ with shipped_at as (
     select
         ip.case_id,
         ae.process_id,
-        ae.updated_at as shipped_at
+        ae.updated_at as shipped_at,
+        a.type,
+        pa.name
     from {{ ref('stg_deel_mobility__activity_events') }} as ae
         left join {{ ref('stg_deel_mobility__processes') }} as ip
             on ae.process_id = ip.process_id
+        left join {{ ref('stg_deel_mobility__agents') }} as a
+            on ae.external_profile_id = a.public_profile_id
+        left join {{ ref('int_profile') }} as pa
+            on a.public_profile_id = pa.profile_uuid
     where
         ae.type = 'CM_PROCESS_STATUS'
         and
-        ae.details:status::varchar = 'APPLICATION_SHIPPED'
+        ae.status = 'APPLICATION_SHIPPING'
 ),
 
 assignment as (
@@ -28,7 +34,7 @@ assignment as (
         ip.case_id,
         ae.process_id,
         ae.updated_at,
-        coalesce(ae.details:agent:fullName::varchar, ae.details:prevAgent:fullName::varchar) as assignee
+        coalesce(ae.agent_full_name, ae.prev_agent_full_name) as assignee
     from {{ ref('stg_deel_mobility__activity_events') }} as ae
         left join {{ ref('stg_deel_mobility__processes') }} as ip
             on ae.process_id = ip.process_id
@@ -45,17 +51,13 @@ final as (
         sa.process_id,
         sa.shipped_at,
         p.rfe_deadline_date is not null as has_rfe,
-        coalesce(ass.assignee, pa.name) as shipped_by
+        coalesce(iff(sa.type = 'PARALEGAL', sa.name, null), ass.assignee, sa.name) as shipped_by
     from
         shipped_at as sa
         left join assignment as ass
             on
                 sa.case_id = ass.case_id
                 and sa.shipped_at > ass.updated_at
-        left join {{ ref('stg_deel_mobility__cases') }} as c
-            on sa.case_id = c.case_id
-        left join {{ ref('int_profile') }} as pa
-            on c.paralegal_agent_id = pa.profile_uuid
         left join {{ ref('stg_deel_mobility__processes') }} as p
             on sa.process_id = p.process_id
     qualify row_number() over (partition by sa.process_id, sa.shipped_at order by ass.updated_at desc) = 1

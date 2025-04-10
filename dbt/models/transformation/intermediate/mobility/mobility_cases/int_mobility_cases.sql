@@ -166,7 +166,7 @@ last_public_note as (
         pr.case_id,
         nt.created_at
     from
-        {{ ref('stg_deel_mobility__notes') }} as nt
+        {{ ref('int_mobility_notes') }} as nt
         left join {{ ref('stg_deel_mobility__processes') }} as pr
             on nt.process_id = pr.process_id
     where nt.note_type = 'EXTERNAL'

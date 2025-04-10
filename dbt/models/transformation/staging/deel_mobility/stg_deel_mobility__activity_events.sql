@@ -20,6 +20,11 @@ with final as (
 
         -- Strings
         type,
+        details:message::varchar as message,
+        details:noteType::varchar as note_type,
+        details:status::varchar as status,
+        details:agent:fullName::varchar as agent_full_name,
+        details:prevAgent:fullName::varchar as prev_agent_full_name,
 
         -- Numerics
 

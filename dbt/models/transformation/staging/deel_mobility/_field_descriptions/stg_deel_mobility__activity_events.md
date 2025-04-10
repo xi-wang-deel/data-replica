@@ -39,3 +39,23 @@ Timestamp when activity event was created
 {% docs stg_deel_mobility__activity_events__details %}
 Stores the information about an specific event (can have different information depending on the type of activity event)
 {% enddocs %}
+
+{% docs stg_deel_mobility__activity_events__message %}
+Message in the case note
+{% enddocs %}
+
+{% docs stg_deel_mobility__activity_events__status %}
+Status that the process was changed too
+{% enddocs %}
+
+{% docs stg_deel_mobility__activity_events__note_type %}
+Type of the note
+{% enddocs %}
+
+{% docs stg_deel_mobility__activity_events__agent_full_name %}
+Name of the agent who shipped the case
+{% enddocs %}
+
+{% docs stg_deel_mobility__activity_events__prev_agent_full_name %}
+Name of the agent who shipped the case
+{% enddocs %}

@@ -35,12 +35,6 @@ view: fact_mobility_notes {
     description: "unique id for the notes process"
   }
 
-  dimension: profile_id {
-    type: string
-    sql: ${TABLE}.profile_id ;;
-    description: "id for the person who created the note"
-  }
-
   dimension: external_profile_id {
     type: string
     sql: ${TABLE}.external_profile_id ;;

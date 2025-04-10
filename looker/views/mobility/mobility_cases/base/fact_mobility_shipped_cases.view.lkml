@@ -18,6 +18,19 @@ view: fact_mobility_shipped_cases {
 #}
 
 ##################
+#------SETS------#
+##################
+
+#{
+  set: detail {
+    fields: [case_id,
+      process_id,
+      shipped_at,
+      has_rfe,
+      shipped_by]
+  }
+
+##################
 #---DIMENSIONS---#
 ##################
 
@@ -67,6 +80,21 @@ view: fact_mobility_shipped_cases {
     type: string
     sql: ${TABLE}.shipped_by ;;
     description: "Who was the paralegal agent that shipped the case"
+  }
+
+#}
+
+
+##################
+#----MEASURES----#
+##################
+
+#{
+
+  measure: count {
+    hidden: no
+    type: count
+    drill_fields: [detail*]
   }
 
 #}

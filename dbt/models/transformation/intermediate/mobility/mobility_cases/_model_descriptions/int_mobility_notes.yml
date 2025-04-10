@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: int_mobility_notes
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      Table containing process notes data
+
+    columns:
+      - name: note_id
+        description: |
+          {{ doc("stg_deel_mobility__notes__note_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: external_profile_id
+        description: |
+          {{ doc("stg_deel_mobility__notes__external_profile_id") }}
+
+      - name: process_id
+        description: |
+          {{ doc("stg_deel_mobility__notes__process_id") }}
+
+      - name: message
+        description: |
+          {{ doc("stg_deel_mobility__notes__message") }}
+
+      - name: note_type
+        description: |
+          {{ doc("stg_deel_mobility__notes__note_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_mobility__notes__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_mobility__notes__updated_at") }}

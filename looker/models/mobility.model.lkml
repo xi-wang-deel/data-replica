@@ -282,7 +282,7 @@ explore:  deel_mobility_visa_applicants {
     view_label: "MBP Shipped Cases"
     type: left_outer
     relationship: one_to_many
-    sql_on: ${cases.case_id} = ${shipped_cases.case_id} and ${processes.process_id} = ${shipped_cases.process_id} ;;
+    sql_on: ${cases.case_id} = ${shipped_cases.case_id};;
   }
 
   join: process_petitions {

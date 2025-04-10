@@ -49,4 +49,24 @@ models:
       - name: details
         description: |
           {{ doc("stg_deel_mobility__activity_events__details") }}
+
+      - name: message
+        description: |
+          {{ doc("stg_deel_mobility__activity_events__message") }}
+
+      - name: note_type
+        description: |
+          {{ doc("stg_deel_mobility__activity_events__note_type") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_mobility__activity_events__status") }}
+
+      - name: agent_full_name
+        description: |
+          {{ doc("stg_deel_mobility__activity_events__agent_full_name") }}
+
+      - name: prev_agent_full_name
+        description: |
+          {{ doc("stg_deel_mobility__activity_events__prev_agent_full_name") }}
       
