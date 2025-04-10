@@ -25,7 +25,7 @@ view: fact_mobility_shipped_cases {
   set: detail {
     fields: [case_id,
       process_id,
-      shipped_at,
+      shipped_at_date,
       has_rfe,
       shipped_by]
   }
