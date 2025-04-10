@@ -18,16 +18,18 @@ renamed as (
 
     select
         "country" as country,
+        "country_region" as country_region,
+        "is_core_country" as is_core_country,
         "date_day" as date_day,
         "product_brand" as product_brand,
         "product_category" as product_category,
         "product_id" as product_id,
         "product_name" as product_name,
         "product_tier" as product_tier,
-        "variant_id" as variant_id
+        "variant_id" as variant_id,
+        "sku" as sku
 
     from source
-
 ),
 
 final as (
@@ -42,6 +44,8 @@ final as (
         }} as unique_key,
         *
     from renamed
+    where variant_id is not null -- these ~4.6k out of 3.1m rows are abandoned changes to country availability in the upstream denormalised variant logs table. variant_id is chosen here as it is the primary key for the variant logs table,
+    -- we do not need to track non-changes to the variant. 
 
 )
 

@@ -12,7 +12,7 @@ models:
 
       - name: unique_key
         description: |
-          {{ doc('stg_hofy_s3__unique_key') }}
+          {{ doc("common_fields__unique_key") }}
         data_tests:
           - not_null
           - unique
@@ -28,6 +28,14 @@ models:
       - name: country
         description: |
           {{ doc("stg_hofy_s3__catalogue_daily__country") }}
+
+      - name: country_region
+        description: |
+          {{ doc("stg_hofy_s3__catalogue_daily__country_region") }}
+      
+      - name: is_core_country
+        description: |
+          {{ doc("stg_hofy_s3__catalogue_daily__is_core_country") }}
 
       - name: date_day
         description: |
@@ -48,5 +56,9 @@ models:
       - name: product_tier
         description: |
           {{ doc("stg_hofy_s3__catalogue_daily__product_tier") }}
+
+      - name: sku
+        description: |
+          {{ doc("stg_hofy_s3__catalogue_daily__sku") }}
 
 

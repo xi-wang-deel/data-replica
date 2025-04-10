@@ -14,17 +14,23 @@ with final as (
         -- ids
         unique_key,
         product_id,
-        variant_id
+        variant_id,
+        sku,
 
         -- strings
-            as country,
+        country,
+        country_region,
         product_brand,
         product_category,
         product_name,
         product_tier,
 
+        -- booleans 
+        is_core_country,
+
         -- dates
         date_day
+
 
     from {{ ref('stg_hofy_s3__catalogue_daily') }}
 
