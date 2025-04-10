@@ -31,3 +31,7 @@ PK
 {% docs stg_netsuite_deel__transaction_lines___fivetran_synced %}
 The UTC timestamp when Fivetran last successfully synced the row.
 {% enddocs %}
+
+{% docs stg_netsuite_deel__transaction_lines__subsidiary_id %}
+subsidiary id
+{% enddocs %}

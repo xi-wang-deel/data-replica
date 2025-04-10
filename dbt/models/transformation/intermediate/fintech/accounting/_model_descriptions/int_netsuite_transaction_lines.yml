@@ -162,3 +162,23 @@ models:
         description: |
           {{ doc("stg_netsuite_deel__transactions__reversal_date") }}
         data_type: date
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_netsuite_deel__transaction_lines___fivetran_synced") }}
+
+      - name: posting_date
+        description: |
+          {{ doc("stg_netsuite_deel__accounting_period__posting_date") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_netsuite_transaction_lines__organization_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("int_netsuite_transaction_lines__profile_id") }}
+
+      - name: subsidiary_id
+        description: |
+          {{ doc("stg_netsuite_deel__transaction_lines__subsidiary_id") }}

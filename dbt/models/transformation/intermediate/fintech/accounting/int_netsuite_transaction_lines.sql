@@ -2,12 +2,10 @@
 
 {{
   config(
-    materialized = 'incremental',
+    materialized = 'table',
     unique_key = 'unique_key',
-    incremental_strategy = 'delete+insert',
-    transient = false,
     schema = 'fintech',
-    tags = ['hourly','weekly_full_refresh']
+    tags = ['hourly']
   )
 }}
 
@@ -20,11 +18,6 @@ with stg_netsuite_deel__transaction_lines as (
         coalesce(admin_link_invoice_id, client_deposit_invoice_id, custcol_original_deposit_invoiceid, custcol_deal_inv_number)
             as transaction_line_invoice_id
     from {{ ref('stg_netsuite_deel__transaction_lines') }}
-    -- making the model incremental, by only ingesting those transaction lines that have been recently updated
-    -- this will ensure that whenever a historical record is updated, we bring it in and update it in every run
-    {% if is_incremental() %}
-        where _fivetran_synced >= (select max(_fivetran_synced) from {{ this }})
-    {% endif %}
 ),
 
 final as (
