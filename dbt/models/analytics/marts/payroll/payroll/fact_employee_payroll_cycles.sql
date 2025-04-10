@@ -12,6 +12,14 @@ with employee_recurring_items as (
     from {{ ref('stg_deel_employment__employee_recurring_items') }}
 ),
 
+automations as (
+    select
+        payment_id,
+        initiation_date as execution_date
+    from {{ ref('stg_deel_payments__payment_automations') }}
+    where is_dry_run = false
+),
+
 all_payments as (
     select
         epp.payroll_event_id,
@@ -19,7 +27,7 @@ all_payments as (
         min(pr.request_created_at) as payment_request_created_at,
         max(prp.initiated_at) as payment_request_initiated_at,
         max(case when pr.status = 'COMPLETED' then pr.request_updated_at end) as payment_request_completed_at,
-        max(prp.execution_date) as payment_request_execution_date,
+        max(pa.execution_date) as payment_request_execution_date,
         max(pr.max_arrival_time) as payment_request_max_arrival_time
     from
         {{ ref('stg_deel_employment__payout_packages') }} as epp
@@ -27,8 +35,10 @@ all_payments as (
             on epp.payout_package_id = pp.client_ref
         left join {{ ref('int_payment_requests') }} as pr
             on pp.payment_package_id = pr.payout_package_id
-        left join {{ ref('stg_deel_payments_admin__payment_request_parts') }} as prp
+        left join {{ ref('stg_deel_payments__payment') }} as prp
             on pr.request_id = prp.payment_request_id
+        left join automations as pa
+            on prp.payment_id = pa.payment_id
     group by 1, 2
 ),
 
