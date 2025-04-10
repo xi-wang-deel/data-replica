@@ -12,7 +12,7 @@ view: +fact_deel_it_catalogue_daily {
 
   #{
     set: detail {
-      fields: [country, product_category, product_brand]
+      fields: [country,is_core_country, product_name, product_category, product_brand]
     }
   #}
 
@@ -39,10 +39,18 @@ view: +fact_deel_it_catalogue_daily {
   #{
     measure: count_products {
       label: "Count Products Available"
-      group_label: "Products"
       type: count_distinct
       sql: ${product_id} ;;
       drill_fields: [detail*]
+      value_format: "#"
+    }
+
+    measure: count_sku {
+      label: "Count SKUs Available"
+      type: count_distinct
+      sql: ${sku} ;;
+      drill_fields: [detail*]
+      value_format: "#"
     }
   #}
 }

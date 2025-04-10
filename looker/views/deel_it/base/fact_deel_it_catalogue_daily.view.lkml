@@ -1,5 +1,5 @@
 view: fact_deel_it_catalogue_daily {
-  sql_table_name: 
+  sql_table_name:
    -- if dev -- dev_analytics.deel_it.fact_deel_it_catalogue_daily
    -- if prod -- analytics.deel_it.fact_deel_it_catalogue_daily
    ;;
@@ -7,7 +7,7 @@ view: fact_deel_it_catalogue_daily {
 ##################
 #---VIEW ADMIN---#
 ##################
-    
+
 #{
 
 ## Owner:'PETE_OWLETT' ;;
@@ -20,7 +20,7 @@ view: fact_deel_it_catalogue_daily {
 ##################
 #---DIMENSIONS---#
 ##################
-    
+
 #{
 
   dimension: unique_key {
@@ -39,11 +39,39 @@ view: fact_deel_it_catalogue_daily {
     description: "ID for the product in the catalogue"
   }
 
+  dimension: variant_id {
+    type: string
+    group_label: "Product"
+    sql: ${TABLE}.variant_id ;;
+    description: "ID for the variant in the catalogue. We think about the catalogue in terms of variants (what variants were offered on each day)"
+  }
+
+  dimension: sku {
+    type: string
+    group_label: "Product"
+    sql: ${TABLE}.sku ;;
+    description: "Stock keeping unit for the item. This is a public facing field. i.e. What is seen in the Hofy admin app. This maintains a 1:1 relationship with variant_id."
+  }
+
   dimension: country {
     type: string
     group_label: "Location"
     sql: ${TABLE}.country ;;
     description: "Country for which this catalogue is valid. We offer different catalogues in different countries, in part because the customers have different needs and wants in different countries, and because we varying supply chains."
+  }
+
+  dimension: country_region {
+    type: string
+    group_label: "Location"
+    sql: ${TABLE}.country_region ;;
+    description: "Region the country is in. For e.g. Ireland or Germany would be EEA."
+  }
+
+  dimension: is_core_country {
+    type: string
+    group_label: "Location"
+    sql: ${TABLE}.is_core_country ;;
+    description: "Is a core country boolean. Typically, this is a place where we have a warehouse, which for now, are serving the core countries within the EEA, UK, and US."
   }
 
   dimension: product_brand {
@@ -94,4 +122,3 @@ view: fact_deel_it_catalogue_daily {
 #}
 
 }
-
