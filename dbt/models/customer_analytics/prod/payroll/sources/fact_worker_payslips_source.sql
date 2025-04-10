@@ -144,7 +144,7 @@ final as (
                 and payroll_events.cycle_start_date::date = fx.conversion_date
     where
         payslips.contract_category is not null
-        and payslips.contract_category != 'eor' -- We filter out all EOR payroll data as it's internal information
+        and not (payslips.contract_category = 'eor' and orgs.organization_id != 3536) -- We filter out all EOR payroll data as it's internal information
 )
 
 select *

@@ -87,6 +87,7 @@ eor_contracts as ( -- Used to filter out EOR fields where applicable
     select distinct deel_people_id
     from {{ ref('ddd_int_worker_contracts') }}
     where contract_category = 'eor'
+    and organization_id != 3536
 ),
 
 final as (

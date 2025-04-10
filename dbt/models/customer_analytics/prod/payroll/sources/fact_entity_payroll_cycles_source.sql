@@ -115,7 +115,7 @@ final as (
             on events.payroll_event_id = g2n.payroll_event_external_id
         left join organizations as orgs
             on events.organization_id = orgs.organization_id
-    where events.experience_type != 'EOR' -- filtering out the EOR experience type, as Client's don't have access
+    where not (events.experience_type = 'EOR' and orgs.organization_id != 3536) -- filtering out the EOR experience type for non-Deel, as Client's don't have access
 )
 
 select *
