@@ -12,7 +12,6 @@
 with base as (
     select
         m.hris_profile_id,
-        c.worker_id,
         m.manager_preferred_name,
         m.dbt_valid_from,
         m.dbt_valid_to
@@ -35,15 +34,19 @@ managers_order as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['hris_profile_id', 'dbt_valid_from' ]) }} as unique_key,
-        worker_id,
-        hris_profile_id,
-        manager_preferred_name,
-        dbt_valid_from,
-        case when max(manager_order) over (partition by worker_id) = manager_order then null else dbt_valid_to end as dbt_valid_to, -- the latest manager order should have dbt_valid_to set as null. This is necessary because the snapshot will record any changes in the manager route, thus adding a dbt_valid_to even if the direct manager hasn't changed
-        case when min(manager_order) over (partition by worker_id) = 2 then manager_order - 1 else manager_order end as manager_order -- if the min manager order is 2, it means that the manager order 1 was deleted, therefore all the remaining manager orders needs to be shifted down by 1
+        {{ dbt_utils.generate_surrogate_key(['m.hris_profile_id', 'm.dbt_valid_from' ]) }} as unique_key,
+        c.worker_id,
+        m.hris_profile_id,
+        m.manager_preferred_name,
+        m.dbt_valid_from,
+        case when max(m.manager_order) over (partition by c.worker_id) = m.manager_order then null else m.dbt_valid_to end as dbt_valid_to, -- the latest manager order should have dbt_valid_to set as null. This is necessary because the snapshot will record any changes in the manager route, thus adding a dbt_valid_to even if the direct manager hasn't changed
+        case when min(m.manager_order) over (partition by c.worker_id) = 2 then m.manager_order - 1 else m.manager_order end as manager_order -- if the min manager order is 2, it means that the manager order 1 was deleted, therefore all the remaining manager orders needs to be shifted down by 1
 
-    from managers_order
+    from managers_order as m
+        left join {{ ref('ddd_int_worker_contracts') }} as c
+            on c.hris_profile_id = m.hris_profile_id
+    where c.organization_uuid = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
+       and c.is_primary_employment
 )
 
 select * from final

@@ -19,22 +19,30 @@ models:
         description: |
           {{ doc('deel_hr__hris_profiles__worker_id') }}
           
+      - name: category
+        description: |
+          {{ doc("fact_worker_change_logs_source__category") }}
+
+      - name: field_name
+        description: | 
+          {{ doc("fact_worker_change_logs_source__field_name") }}
+
       - name: old_value
         description: |
-          {{ doc('im_workers_change_logs__old_value') }}
-          
+          {{ doc("fact_worker_change_logs_source__old_value") }}
+
       - name: new_value
+        description: | 
+          {{ doc("fact_worker_change_logs_source__new_value") }}
+
+      - name: changed_at
         description: |
-          {{ doc('im_workers_change_logs__new_value') }}
-          
-      - name: changed_field
+          {{ doc("fact_worker_change_logs_source__changed_at") }}
+
+      - name: changed_month
         description: |
-          {{ doc('im_workers_change_logs__changed_field') }}
-          
-      - name: change_date
+          {{ doc("fact_worker_change_logs_source__month") }}
+
+      - name: attribution_order
         description: |
-          {{ doc('im_workers_change_logs__change_date') }}
-          
-      - name: change_order
-        description: |
-          {{ doc('im_workers_change_logs__change_order') }}
+          {{ doc("im_workers_change_logs__attribution_order") }}

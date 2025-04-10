@@ -36,12 +36,16 @@ with recursive manager_hierarchy as (
 )
 
 select
-    {{ dbt_utils.generate_surrogate_key(['hris_profile_id', 'manager_order' ])}} as unique_key,
-    hris_profile_id,
-    worker_id,
-    from_manager,
-    to_manager,
-    change_date,
-    manager_order
-from manager_hierarchy
-where from_manager is not null or to_manager is not null -- as the logs come from a snapshot, sometimes the first created record registers a null, so we are excluding it
+    {{ dbt_utils.generate_surrogate_key(['c.deel_people_id', 'm.manager_order' ])}} as unique_key,
+    m.hris_profile_id,
+    c.deel_people_id,
+    m.worker_id,
+    m.from_manager,
+    m.to_manager,
+    m.change_date,
+    m.manager_order
+from manager_hierarchy as m
+left join {{ ref('ddd_int_worker_contracts') }} as c
+    on m.hris_profile_id = c.hris_profile_id
+where c.organization_uuid = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
+and c.is_primary_employment
