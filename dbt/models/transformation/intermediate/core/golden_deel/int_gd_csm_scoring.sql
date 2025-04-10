@@ -65,11 +65,28 @@ csm_scoring as (
         iff(product_hub.is_deel_engage_enabled = true, 1, 0) as points_integration_deel_engage,
         iff(product_hub.integrations_hris_usage_level = 'adopted', 1, 0) as points_integration_sso,
         iff(product_hub.integrations_equity_usage_level = 'adopted', 1, 0) as points_integration_equity,
-        iff(product_hub.integrations_equity_usage_level = 'adopted', 1, 0) as points_integration_api,
+        iff(product_hub.is_api_integration_adopted = true, 1, 0) as points_integration_api,
 
         --RETENTION BUNDLES POINTS
-        iff(product_hub.eor_contracts_usage_level = 'adopted' and product_hub.deel_ai_usage_level = 'adopted' and product_hub.benefits_usage_level = 'adopted' and product_hub.expenses_usage_level = 'adopted' and product_hub.time_off_usage_level = 'adopted' and product_hub.org_chart_usage_level = 'adopted', 1, 0) as points_eor_bundle,
-        iff(product_hub.ic_contracts_usage_level = 'adopted' and product_hub.deel_ai_usage_level = 'adopted' and product_hub.time_off_usage_level = 'adopted' and product_hub.org_chart_usage_level = 'adopted' and product_hub.deel_hr_usage_level = 'adopted', 1, 0) as points_ic_bundle,
+        iff(
+            product_hub.eor_contracts_usage_level = 'adopted'
+            and product_hub.deel_ai_usage_level = 'adopted'
+            and product_hub.benefits_usage_level = 'adopted'
+            and product_hub.expenses_usage_level = 'adopted'
+            and product_hub.time_off_usage_level = 'adopted'
+            and product_hub.org_chart_usage_level = 'adopted',
+            1,
+            0
+        ) as points_eor_bundle,
+        iff(
+            product_hub.ic_contracts_usage_level = 'adopted'
+            and product_hub.deel_ai_usage_level = 'adopted'
+            and product_hub.time_off_usage_level = 'adopted'
+            and product_hub.org_chart_usage_level = 'adopted'
+            and product_hub.deel_hr_usage_level = 'adopted',
+            1,
+            0
+        ) as points_ic_bundle,
 
         --TOTAL POINTS
         points_feature_workflows
