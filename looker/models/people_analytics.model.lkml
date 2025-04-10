@@ -180,14 +180,6 @@ explore: dim_deel_employees_hris_cleaned {
 
   ### SHARED SCHEMA EXPLORES ###
   
-explore: fact_internal_cogs_costs {
-  required_access_grants: [internal_comp]
-  label: "Internal COGS Costs"
-  view_label: "Internal COGS Costs"
-  description: "This model brings information of costs on COGS split by finance departments"
-  
-}
-
 explore: fact_internal_department_costs {
   required_access_grants: [internal_comp]
   label: "Internal Department Costs"
