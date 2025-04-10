@@ -534,6 +534,19 @@ view: unified_adjustments {
     description: "Timestamp of when the adjustment was reviewed by AI"
   }
 
+  dimension: adjustment_request_oid {
+    group_label: "Adjustment Details"
+    type: string
+    sql: ${TABLE}.adjustment_request_oid ;;
+    description: "Unique public uuid identifier"
+  }
+
+  dimension: prm_expense_link {
+    group_label: "Adjustment Details"
+    type: string
+    sql: ${TABLE}.prm_expense_link ;;
+    description: "Link to the expense on the PRM portal"
+  }
 
 #}
 
