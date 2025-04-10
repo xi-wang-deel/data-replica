@@ -34,7 +34,7 @@ view: reconciliation_revenue_parent_invoices {
   dimension: reconciliation_id {
     type: string
     group_label: " IDs"
-    sql: ${TABLE}.reconciliation_id ;;
+    sql: round(${TABLE}.reconciliation_id, 0) ;;
     description: "Unique identifier for each reconciliation entry"
   }
 
@@ -56,6 +56,12 @@ view: reconciliation_revenue_parent_invoices {
     type: string
     sql: ${TABLE}.source ;;
     description: "Indicates whether the entry originates from pay-in, Netsuite, or both"
+  }
+
+  dimension: external_id_prefix {
+    type: string
+    sql: ${TABLE}.external_id_prefix ;;
+    description: "External id prefix - string before the ':'"
   }
 
   dimension: match_case_description {

@@ -158,6 +158,13 @@ view: deposit_reconciliations {
     description: "Difference between deposit usd_amount and ns_usd_amount"
   }
 
+  dimension: rn_invoice_filter {
+    type: number
+    value_format_name: decimal_0
+    sql: ${TABLE}.rn_invoice_filter ;;
+    description: "Sometimes the same refund appears in multiple JEs, which makes the sum of deposit_liabilities incorrect. This field will be used to calculate the correct total for deposit_liabilities"
+  }
+
   dimension: close_match {
     type: yesno
     group_label: " Booleans"

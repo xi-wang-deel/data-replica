@@ -52,8 +52,8 @@ view: +reconciliation_revenue_parent_invoices {
   dimension: is_ns_date_within_parameters {
     type: yesno
     sql: (${ns_transaction_date} is not null and
-          coalesce({% parameter min_date_parameter %} <= ${ns_transaction_date}, true) and
-          coalesce({% parameter max_date_parameter %} > ${ns_transaction_date}, true)) ;;
+          coalesce({% parameter min_date_parameter %} <= ${ns_posting_date}, true) and
+          coalesce({% parameter max_date_parameter %} > ${ns_posting_date}, true)) ;;
     hidden: yes
     description: "Is the NS Date within the Min/Max Date Parameters."
   }
@@ -64,6 +64,15 @@ view: +reconciliation_revenue_parent_invoices {
     sql:
       ${is_date_within_parameters} or ${is_ns_date_within_parameters} ;;
     description: "If either deposit date or NS Date are within the Min/Max Date Parameters."
+  }
+
+  dimension: platform_date_mismatch_with_ns {
+    type: yesno
+    group_label: "Date Filter Field"
+    sql:
+      ${is_date_within_parameters} = false
+      and ${is_ns_date_within_parameters} = true;;
+    description: "If deposit date is not and NS Date is within the Min/Max Date Parameters."
   }
 #}
 
