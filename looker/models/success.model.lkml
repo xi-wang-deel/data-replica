@@ -12,6 +12,7 @@ include: "/looker/views/connectivity/ops_workbench/*/*fact_ops_workbench_daily_u
 include: "/looker/views/connectivity/ops_workbench/*/*fact_ops_workbench__team_roles.view.lkml"
 include: "/looker/views/connectivity/ops_workbench/*/*fact_ops_workbench_process_templates.view.lkml"
 include: "/looker/views/connectivity/ops_workbench/*/*fact_ops_workbench_process_steps.view.lkml"
+include: "/looker/views/connectivity/ops_workbench/*/*fact_ops_workbench_task_notes.view.lkml"
 
 include: "/looker/views/core/*/*dim_contracts.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
@@ -278,6 +279,18 @@ explore: fact_ops_workbench_tasks {
       status,
       count_issues
     ]
+  }
+}
+
+explore: ops_workbench_task_notes {
+  from: fact_ops_workbench_tasks
+  label: "Ops Workbench Task Notes"
+  view_label: "» Tasks"
+  join: fact_ops_workbench_task_notes {
+    view_label: "Notes"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${ops_workbench_task_notes.task_id} = ${fact_ops_workbench_task_notes.task_id} ;;
   }
 }
 
