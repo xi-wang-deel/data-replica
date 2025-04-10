@@ -51,6 +51,10 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_deposits__diff_usd") }}
 
+      - name: rn_invoice_filter
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__rn_invoice_filter") }}
+
       - name: is_currency_match
         description: |
           {{ doc("int_netsuite_reconciliation_deposits__is_currency_match") }}

@@ -33,7 +33,7 @@ with final as (
         ns_usd_amount,
         diff_lc,
         diff_usd,
-
+        rn_invoice_filter,
         -- Booleans
         close_match,
         is_deposit_date_match,
@@ -51,11 +51,12 @@ with final as (
         money_received_at,
         ns_posting_date,
         ns_transaction_date,
-        ns_reversal_date
+        ns_reversal_date,
 
         -- Timestamps
 
         -- Semi-structured data
+        ns_transaction_lines
     from {{ ref('int_netsuite_reconciliation_deposits') }}
 )
 

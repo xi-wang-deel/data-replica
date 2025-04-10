@@ -16,6 +16,7 @@ with final as (
         ns_account_number,
         invoice_id,
         -- Strings
+        external_id_prefix,
         source,
         match_case_description,
         ns_account_name,

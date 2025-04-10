@@ -32,6 +32,11 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__ns_account_number") }}
 
+      - name: external_id_prefix
+        description: |
+          {{ doc("int_netsuite_transaction_lines__external_id_prefix") }}
+        data_type: varchar
+
       - name: source
         description: |
           {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__source") }}

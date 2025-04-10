@@ -63,6 +63,11 @@ Indicates whether the difference between usd_amount and ns_usd_amount is less th
 Local currency amount from the deposit
 {% enddocs %}
 
+{% docs int_netsuite_reconciliation_deposits__rn_invoice_filter %}
+Sometimes the same refund appears in multiple JEs, which makes the sum of deposit_liabilities incorrect
+This field will be used to calculate the correct total for deposit_liabilities
+{% enddocs %}
+
 {% docs int_netsuite_reconciliation_deposits__match_case_description %}
 Describes the matching case between deposit data and NetSuite data based on date and amount comparisons
 {% enddocs %}

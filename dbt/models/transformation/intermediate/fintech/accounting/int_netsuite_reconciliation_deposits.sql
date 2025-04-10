@@ -276,7 +276,15 @@ unioned_data_with_invoice_categorization as ( /* bring invoice field to categori
     select
         ud.*,
         ps.invoice_id is not null as is_parent_invoice,
-        coalesce(ps.status, ci.status) as status
+        coalesce(ps.status, ci.status) as status,
+        case
+        /* Sometimes the same refund appears in multiple JEs, which makes the sum of deposit_liabilities incorrect
+        This field will be used to calculate the correct total for deposit_liabilities*/
+            when ud.transaction_type = 'refund' and ud.ns_lc_amount < 0 then 1
+            when ud.transaction_type = 'refund' and ud.ns_lc_amount > 0 then 2
+            when ud.transaction_type = 'deposit' and ud.ns_lc_amount > 0 then 1
+            when ud.transaction_type = 'deposit' and ud.ns_lc_amount < 0 then 2
+        end as rn_order_by
     from unioned_data as ud
         left join int_payment_statements as ps
             on ud.ns_invoice_id = ps.invoice_id
@@ -290,7 +298,7 @@ final as ( /* add categorical fields and booleans descriptions */
         {{ dbt_utils.generate_surrogate_key(['invoice_id','payment_currency', 'ns_invoice_id','ns_journal_entry_id',
             'deposit_currency', 'ns_transaction_id', 'ns_account_number', 'ns_reversal_date', 'ns_transaction_lines']) }}
             as unique_key,
-        coalesce(invoice_id, ns_invoice_id) as invoice_id,
+        coalesce(invoice_id::string, ns_invoice_id::string) as invoice_id,
         ns_journal_entry_id,
         ns_account_number,
         ns_transaction_id,
@@ -316,7 +324,7 @@ final as ( /* add categorical fields and booleans descriptions */
         ns_usd_amount,
         coalesce(lc_amount, 0) - coalesce(ns_lc_amount, 0) as diff_lc,
         coalesce(usd_amount, 0) - coalesce(ns_usd_amount, 0) as diff_usd,
-
+        row_number() over (partition by invoice_id order by rn_order_by asc, abs(diff_usd) asc, issued_at asc) as rn_invoice_filter,
         -- Booleans
         coalesce(abs(lc_amount - ns_lc_amount) < 5, false) as close_match,
         coalesce(issued_at::date = ns_transaction_date::date, false) as is_deposit_date_match,
