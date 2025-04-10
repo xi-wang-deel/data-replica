@@ -12,16 +12,16 @@
 
 select
     -- IDs
-    payout_package_id,
-    reference,
+    payment_package_id as payout_package_id,
+    client_ref as reference,
 
     -- Strings
-    package_name,
+    name as package_name,
 
     -- Numerics
 
     -- Booleans
-    is_ocp,
+    automated_flow as is_ocp,
 
     -- Dates
 
@@ -31,4 +31,4 @@ select
 
     -- Semi-structured data
 
-from {{ ref('stg_deel_payments_admin__payout_packages') }}
+from {{ ref('stg_deel_payments__payment_packages') }}

@@ -65,3 +65,19 @@
 {% docs fact_employee_payroll_cycles__payment_request_max_arrival_time %}
 "Timestamp to specify max date when the money for this payment request is supposed to reach the beneficiary’s bank account. This is used mostly for filtering and running payroll however it’s NOT used for the actual payment process, so it is NOT guaranteed in any how that the money will actually arrive by this date"
 {% enddocs %}
+
+{% docs fact_employee_payroll_cycles__amount_recurring_items %}
+sum of recurring items
+{% enddocs %}
+
+{% docs fact_employee_payroll_cycles__employment_id %}
+employee id from int_deel_employment_payroll_events_joined
+{% enddocs %}
+
+{% docs fact_employee_payroll_cycles__active_employee_recurring_items %}
+count of recurring item_id from stg_deel_employment__employee_recurring_items 
+{% enddocs %}
+
+{% docs fact_employee_payroll_cycles__has_employee_recurring_items %}
+if active_employee_recurring_items has greater than 0 results then true, else false
+{% enddocs %}

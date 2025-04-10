@@ -23,10 +23,10 @@ all_payments as (
         max(pr.max_arrival_time) as payment_request_max_arrival_time
     from
         {{ ref('stg_deel_employment__payout_packages') }} as epp
-        left join {{ ref('stg_deel_payments_admin__payout_packages') }} as pp
-            on epp.payout_package_id = pp.reference
+        left join {{ ref('stg_deel_payments__payment_packages') }} as pp
+            on epp.payout_package_id = pp.client_ref
         left join {{ ref('int_payment_requests') }} as pr
-            on pp.payout_package_id = pr.payout_package_id
+            on pp.payment_package_id = pr.payout_package_id
         left join {{ ref('stg_deel_payments_admin__payment_request_parts') }} as prp
             on pr.request_id = prp.payment_request_id
     group by 1, 2

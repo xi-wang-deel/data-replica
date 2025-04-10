@@ -71,3 +71,19 @@ models:
       - name: payment_request_max_arrival_time
         description: |
           {{ doc("fact_employee_payroll_cycles__payment_request_max_arrival_time") }}
+
+      - name: amount_recurring_items
+        description: |
+          {{ doc("fact_employee_payroll_cycles__amount_recurring_items") }}
+
+      - name: employment_id
+        description: |
+          {{ doc("fact_employee_payroll_cycles__employment_id") }}
+
+      - name: active_employee_recurring_items
+        description: |
+          {{ doc("fact_employee_payroll_cycles__payment_request_max_arrival_time") }}
+
+      - name: has_employee_recurring_items
+        description: |
+          {{ doc("fact_employee_payroll_cycles__payment_request_max_arrival_time") }}

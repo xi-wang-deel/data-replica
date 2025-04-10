@@ -4,7 +4,8 @@
   config(
     materialized = 'view',
     schema = 'deel_payments_admin',
-    tags = ['daily']
+    tags = ['daily'],
+    enabled = false
   )
 }}
 
