@@ -37,7 +37,9 @@ view: +golden_deel {
       total_points,
       product_points,
       integration_points,
-      feature_points
+      feature_points,
+      bundle_points,
+      engagement_points
     ]
   }
 
@@ -47,25 +49,25 @@ view: +golden_deel {
       legal_company_name_clean,
       csm,
       is_golden_organization,
+
       autopay_usage_level,
-      pct_active_contracts_with_autopay,
+      count_clients_payment_autopay,
       workflows_usage_level,
       total_active_workflows_per_org,
       equipment_usage_level,
       pct_active_contracts_with_equipment,
       documents_usage_level,
-      pct_active_contracts_with_documents,
+      pct_active_profiles_with_documents,
       org_chart_usage_level,
       is_org_chart_adopted,
       background_check_usage_level,
+      has_background_check_adopted,
       expenses_usage_level,
       pct_active_contracts_with_expenses,
       deel_hr_usage_level,
       is_deel_hr_adopted,
       roles_usage_level,
-      profiles_with_org_admin_role,
-      profiles_with_team_admin_role,
-      profiles_with_non_admin_role,
+      pct_profiles_w_non_admin_roles_assigned,
       travel_insurance_usage_level,
       pct_active_contracts_with_travel_insurance,
       equity_usage_level,
@@ -75,14 +77,28 @@ view: +golden_deel {
       custom_field_usage_level,
       pct_active_workers_with_custom_field_value,
       benefits_usage_level,
+      pct_active_contracts_with_benefits,
       active_contracts_with_benefits,
       misclassification_assessment_usage_level,
-      pct_active_contracts_with_misclassification_assessment,
+      pct_active_profiles_with_misclassification_assessment,
       deel_ai_usage_level,
+      deel_ai_conversations_last_30_days,
       stakeholder_seniority_level_finance_usage_level,
       stakeholder_seniority_level_hr_usage_level,
       peo_autopayroll_usage_level,
-      eor_equity_service_usage_level
+      eor_equity_service_usage_level,
+      pct_active_hris_profiles_eor_equity_enabled,
+      client_payment_prefunding_usage_level,
+      pct_orgs_w_prefunded_balance,
+      client_payment_automated_billing_usage_level,
+      deel_advance_usage_level,
+      pct_ic_profiles_w_ongoing_approved_advance,
+      eor_cost_calculator_usage_level,
+      is_org_an_eor_cost_calculator_user,
+      deel_hr_custom_reports_usage_level,
+      count_custom_reports_30d,
+      gp_expenses_usage_level,
+      pct_active_gp_contracts_w_expenses
     ]
   }
 
