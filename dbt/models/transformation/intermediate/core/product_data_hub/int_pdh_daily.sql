@@ -100,6 +100,7 @@
 'total_contracts',
 'engagement_stakeholder_seniority_finance',
 'engagement_stakeholder_seniority_hr',
+'deel_advocate'
 ] %}
 
 with unioned as (

@@ -397,3 +397,7 @@ models:
       - name: ae_territory_designation
         description: |
           {{ doc("stg_salesforce_deel_accounts__ae_territory_designation") }}
+
+      - name: has_active_reference
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__has_active_reference") }}

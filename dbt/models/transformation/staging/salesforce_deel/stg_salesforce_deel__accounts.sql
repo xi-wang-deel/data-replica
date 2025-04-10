@@ -104,6 +104,7 @@ with final as (
         is_reseller_c as is_reseller,
         high_potential_account_c as is_high_potential_account,
         opted_out_of_reference_participation_c as is_opted_out_of_reference_participation,
+        has_active_reference_c as has_active_reference,
 
         --Dates
         crediting_window_start_date_c as crediting_window_start_date,

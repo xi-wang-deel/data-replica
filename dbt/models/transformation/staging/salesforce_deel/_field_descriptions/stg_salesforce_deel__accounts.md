@@ -404,3 +404,7 @@ Useful for slicing accounts by who is responsible for them at the regional or te
 {% docs stg_salesforce_deel_accounts__ae_territory_designation %}
 Territory assigned to the account’s Account Executive.
 {% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__has_active_reference %}
+Boolean showing true if the organization is an active participant of Deel advocate program which is used to recruit customers to become formal advocates who are willing to be sales references for Deel.
+{% enddocs %}
