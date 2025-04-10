@@ -1546,6 +1546,34 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_19057_cpq_sync_fail_reason") }}
 
+      - name: customfield_19947_client_name
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19947_client_name") }}
+
+      - name: customfield_19948_case_link
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19948_case_link") }}
+
+      - name: customfield_19949_country_of_employment
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19949_country_of_employment") }}
+
+      - name: customfield_19950_case_type
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19950_case_type") }}
+
+      - name: customfield_19951_reason
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19951_reason") }}
+
+      - name: customfield_19952_source
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19952_source") }}
+
+      - name: customfield_19953_organization_id
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19953_organization_id") }}
+
       - name: gsc_peo_preferred_go_live_date
         description: |
           {{ doc("int_jira_deel_issues__gsc_peo_preferred_go_live_date") }}

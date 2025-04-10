@@ -1024,6 +1024,14 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_17175_deal_desk_order_form_category,
         aifhf.customfield_17208_deal_desk_cpq_category,
         aifhf.customfield_19057_cpq_sync_fail_reason,
+        -- IMMESC Immigration project
+        aifhf.customfield_19947_client_name,
+        aifhf.customfield_19948_case_link,
+        aifhf.customfield_19949_country_of_employment,
+        aifhf.customfield_19950_case_type,
+        aifhf.customfield_19951_reason,
+        aifhf.customfield_19952_source,
+        aifhf.customfield_19953_organization_id,
         -----active_issue_field_history_fields
         aifhf.bug_discovered_on,
         aifhf.manual_redlines_ea_change_required,
@@ -1288,7 +1296,7 @@ final as ( -- final to combine all CTEs
             when
                 ilspr.issue_type = 'Fintech - FinCrime EOR Entity Assignment'
                 and ilspr.project_key = 'OSHD' then 'EOR Entity Assignment'
-                        when
+            when
                 ilspr.issue_type = 'Vendor Approval'
                 and ilspr.project_key = 'FNCRM' then 'Vendor Approval - Due Diligence'
             else 'Other'

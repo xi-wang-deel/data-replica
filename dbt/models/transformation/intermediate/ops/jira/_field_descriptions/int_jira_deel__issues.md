@@ -2526,6 +2526,48 @@ Source: JIRA customfield_19057 -
 Business Owner: oleksandr.shtanoprud@deel.com
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_19947_client_name %}
+IMMESC Project: Client Name -  
+Source: JIRA customfield_19947 -  
+Business Owner: ahmed.nadim@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_19948_case_link %}
+IMMESC Project: Case Link -  
+Source: JIRA customfield_19948 -  
+Business Owner: ahmed.nadim@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_19949_country_of_employment %}
+IMMESC Project: Country of Employment -  
+Source: JIRA customfield_19949 -  
+Business Owner: ahmed.nadim@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_19950_case_type %}
+IMMESC Project: Case Type -  
+Source: JIRA customfield_19950 -  
+Business Owner: ahmed.nadim@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_19951_reason %}
+IMMESC Project: Reason -  
+Source: JIRA customfield_19951 -  
+Business Owner: ahmed.nadim@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_19952_source %}
+IMMESC Project: Source -  
+Source: JIRA customfield_19952 -  
+Business Owner: ahmed.nadim@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_19953_organization_id %}
+IMMESC Project: Organization ID -  
+Source: JIRA customfield_19953 -  
+Business Owner: ahmed.nadim@deel.com
+{% enddocs %}
+
 {% docs int_jira_deel_issues__goisd_additional_score_1 %}
 GSC Service Desk: Additional Score 1 - 
 label: Additional Score 1 - 

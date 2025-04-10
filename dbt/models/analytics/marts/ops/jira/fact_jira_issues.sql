@@ -604,6 +604,13 @@ final as (
         issues.customfield_19960_onb_support_process_affected,
         issues.customfield_19971_deduction_details,
         issues.customfield_19970_team_impact,
+        issues.customfield_19947_client_name,
+        issues.customfield_19948_case_link,
+        issues.customfield_19949_country_of_employment,
+        issues.customfield_19950_case_type,
+        issues.customfield_19951_reason,
+        issues.customfield_19952_source,
+        issues.customfield_19953_organization_id,
 
         issues.ec_legal_watch_team,
         issues.ec_legal_responsible,
