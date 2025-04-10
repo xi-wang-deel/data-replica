@@ -17,6 +17,7 @@ with final as (
         benefit_id,
         contract_id,
         offered_through_qle_id,
+        event_id,
         offered_through_oe_id,
         -- Strings
         contract_type,

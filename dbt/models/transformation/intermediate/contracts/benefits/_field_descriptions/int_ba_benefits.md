@@ -333,3 +333,8 @@ End date of Benefit eligibility. Refers to the last day of the month of the cont
 Flag indicating if benefit is mandatory. 
 Based on: Provider legal entity, whether or not the contract is part-time, and contract's work hours per week.
 {% enddocs %}
+
+{% docs int_ba_benefits__enrollment_id %}
+Proxy surrogate key used to distinguish unique benefit enrollments. 
+This is created using a combo of contract_id, benefit_id, and offered_at
+{% enddocs %}

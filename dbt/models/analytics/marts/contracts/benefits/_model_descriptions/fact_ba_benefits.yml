@@ -336,3 +336,19 @@ models:
       - name: is_benefit_mandatory
         description: |
           {{ doc("int_ba_benefits__is_benefit_mandatory") }}
+
+      - name: enrollment_id
+        description: |
+          {{ doc("int_ba_benefits__enrollment_id") }}
+
+      - name: benefit_id
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefits__benefit_id") }}
+
+      - name: event_id
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefits__event_id") }}
+
+      - name: offered_at
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefit_offerings__offered_at") }}

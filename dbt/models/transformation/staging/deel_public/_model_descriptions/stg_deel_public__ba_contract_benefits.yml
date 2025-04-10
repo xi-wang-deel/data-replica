@@ -93,3 +93,11 @@ models:
       - name: billing_ended_at
         description: |
           {{ doc("stg_deel_public__ba_contract_benefits__billing_ended_at") }}
+
+      - name: benefit_id
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefits__benefit_id") }}
+
+      - name: event_id
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefits__event_id") }}

@@ -6,31 +6,7 @@
     tags = ['hourly', 'eor']
 ) }}
 
-with contract_benefits_deduplicated as (
-
-    select
-        *,
-           {{ dbt_utils.generate_surrogate_key([
-                'contract_id',
-                'benefit_id',
-                'coverage_start_at']) }} as grouping_key,
-        row_number() over (
-            partition by grouping_key
-            order by effective_from desc, effective_to desc nulls first
-        ) as event_rn
-    from {{ ref('stg_deel_public__ba_contract_benefits') }}
-    -- Use this qualify to work-around a recent re-factor by Benefits engineers, where the ba_contract_benefit_id for a single enrollment
-    -- changes as details (e.g. status) also change. A single enrollment can be identified with contract_id, benefit_id, coverage_start_at
-    qualify row_number() over (
-        partition by
-            grouping_key,
-            selected_benefit_provider_id, selected_benefit_provider_plan_id
-        order by effective_from desc, effective_to desc nulls first
-    ) = 1
-
-),
-
-ba_contract_benefits as (
+with ba_contract_benefits_pre_filter as (
 
     select
     -- IDs
@@ -43,6 +19,19 @@ ba_contract_benefits as (
         ba_contract_benefit.contract_id,
         ba_contract_benefit.offered_through_qle_id,
         ba_contract_benefit.offered_through_oe_id,
+        ba_contract_benefit.benefit_id,
+        ba_contract_benefit.event_id,
+
+        -- To-do: Change this to use event_id when the field is ready and reliable
+        {{ dbt_utils.generate_surrogate_key([
+            'ba_contract_benefit.contract_id',
+            'ba_contract_benefit.benefit_id',
+            "case
+                when ba_contract_benefit.contract_type = 'EOR' then csm.offered_at::string
+                else ba_contract_benefit.offered_through_oe_id::string
+            end"
+        ]) }} as enrollment_id,
+
         -- Strings
         ba_contract_benefit.contract_type,
         ba_contract_benefit.rejection_reason,
@@ -85,21 +74,41 @@ ba_contract_benefits as (
         ba_contract_benefit.billing_ended_at,
         csm.offered_at,
         ba_contract_benefit.effective_from,
-        ba_contract_benefit.effective_to
-        -- Semi-structured data
+        ba_contract_benefit.effective_to,
+        row_number() over (
+            partition by enrollment_id
+            order by ba_contract_benefit.effective_from desc, ba_contract_benefit.effective_to desc nulls first
+        ) as event_rn -- Row number not considering employee-selected provider. This will be used to filter null cases before enrollment.
 
-    from contract_benefits_deduplicated as ba_contract_benefit
+        -- Semi-structured data
+    from {{ ref('stg_deel_public__ba_contract_benefits') }} as ba_contract_benefit
         left join {{ ref('stg_deel_public__ba_contract_benefit_offerings') }} as csm
             on ba_contract_benefit.ba_contract_benefit_id = csm.ba_contract_benefit_id
-        left join contract_benefits_deduplicated as latest_record
-            on
-                ba_contract_benefit.grouping_key = latest_record.grouping_key
-                and latest_record.event_rn = 1
+    -- Use this qualify to work-around a recent re-factor by Benefits engineers, where the ba_contract_benefit_id for a single enrollment
+    -- changes as details (e.g. status) also change. A single enrollment can be identified with contract_id, benefit_id, coverage_start_at
+    qualify row_number() over (
+        partition by
+            enrollment_id,
+            ba_contract_benefit.selected_benefit_provider_id,
+            ba_contract_benefit.selected_benefit_provider_plan_id
+        order by ba_contract_benefit.effective_from desc, ba_contract_benefit.effective_to desc nulls first
+    ) = 1
+
+),
+
+ba_contract_benefits as (
+
+    select main.*
+    from ba_contract_benefits_pre_filter as main
+    left join ba_contract_benefits_pre_filter as latest_record
+    on main.enrollment_id = latest_record.enrollment_id
+    and latest_record.event_rn = 1
     where not (
-        ba_contract_benefit.selected_benefit_provider_id is null
-        and latest_record.selected_benefit_provider_id is not null
-        and ba_contract_benefit.status not in ('ENROLLED', 'NOT_ENROLLED')
+        main.employee_selected_provider_id is null
+        and latest_record.employee_selected_provider_id is not null
+        and main.status not in ('ENROLLED', 'NOT_ENROLLED')
     )
+
 ),
 
 ba_benefit_providers as (
@@ -209,6 +218,10 @@ final as (
         end as status,
         ba_contract_benefits.client_selected_provider_id,
         ba_contract_benefits.client_selected_plan_id,
+        ba_contract_benefits.event_id,
+        ba_contract_benefits.benefit_id,
+        ba_contract_benefits.offered_at,
+        ba_contract_benefits.enrollment_id,
         iff(
             contracts.eor_contract_id is not null or ba_contract_benefits.contract_type = 'EOR',
             csp.benefit_name,

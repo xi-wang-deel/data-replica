@@ -79,3 +79,11 @@ The time when the employee benefit coverage started.
 {% docs  stg_deel_public__ba_contract_benefits__billing_ended_at %}
 The time when the employee benefit billing ended.
 {% enddocs %}
+
+{% docs  stg_deel_public__ba_contract_benefits__benefit_id %}
+ID indicating the type of benefit (Healthcare, Life Insurance, etc.)
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_contract_benefits__event_id %}
+ID indicating the event during which the benefit was offered
+{% enddocs %}

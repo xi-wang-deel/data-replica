@@ -278,7 +278,7 @@ final as (
                 and (p.country_code = 'GLOBAL' or c.country = p.country_code)
         left join fx_conversion as fx
             on c.currency = fx.to_currency
-    where k.month between coalesce(p.premium_start_date, '2000-01-01') and coalesce(p.premium_end_date, current_date)
+--     where k.month between coalesce(p.premium_start_date, '2000-01-01') and coalesce(p.premium_end_date, current_date)
     qualify
         row_number()
             over (partition by
