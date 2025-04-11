@@ -2318,6 +2318,17 @@ measure: count_cs_dev_tickets {
       description: "Median Hours elapsed from the Issue SLA started until it was resolved including escalation time"
     }
 
+    measure: p95_hours_to_resolve_from_new_incl_escalations {
+      type: percentile
+      percentile: 95
+      label: "P95 hours to resolve"
+      group_label: "Time from new to resolved (escalations included)"
+      value_format: "0.0"
+      sql: ${minutes_time_from_opened_to_resolved}/60 ;;
+      drill_fields: [issue_detail*]
+      description: "P95 Hours elapsed from the Issue SLA started until it was resolved including escalation time"
+    }
+
 #}
 
 ### TIME FROM NEW TO FIRST RESPONSE ###
@@ -2361,6 +2372,17 @@ measure: count_cs_dev_tickets {
       sql: median(${minutes_time_to_first_response}/60) ;;
       drill_fields: [issue_detail*]
       description: "Median hours elapsed from the Issue SLA started until the 1st response time"
+    }
+
+    measure: p95_hours_to_response_from_new {
+      type: percentile
+      label: "P95 hours to first response"
+      group_label: "Time to first response"
+      value_format: "0.0"
+      percentile: 95
+      sql: ${minutes_time_to_first_response}/60 ;;
+      drill_fields: [issue_detail*]
+      description: "P95 hours elapsed from the Issue SLA started until the 1st response time"
     }
 
 #}

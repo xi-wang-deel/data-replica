@@ -1625,6 +1625,18 @@ view: tickets{
       - `inbound_or_outbound`: 'outbound' if the submitter is either an agent or admin and the recipient email is not null; otherwise, 'inbound'."
     }
 
+    dimension: outbound_inbound {
+      group_label: "» Tickets"
+      type: string
+      sql: ${TABLE}.inbound_or_outbound;;
+      description: "NEW LOGIC. Replicates logic for Outbound/Inbound field in ZD. - Organization name is not Deel
+        - submitter is an agent (or is it requester?)
+        - first comment is public
+        OR
+        - tags contain eor_welcome_email (this is to catch the bulk email linked above)
+        Everything else is inbound"
+    }
+
     dimension: support_internal_help_request_type {
       group_label: "Internal Help"
       type: string

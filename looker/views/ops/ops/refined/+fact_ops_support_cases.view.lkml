@@ -394,6 +394,26 @@ view: +fact_ops_support_cases {
     drill_fields: [support_case_overview*]
   }
 
+  measure: count_inbound_support_cases {
+    type: count_distinct
+    sql: ${support_case_id} ;;
+    group_label: "Count Support Cases"
+    group_item_label: "Inbound"
+    description: "Unique count of INBOUND support cases"
+    filters: [is_outbound: "no"]
+    drill_fields: [support_case_overview*]
+  }
+
+  measure: count_outbound_support_cases {
+    type: count_distinct
+    sql: ${support_case_id} ;;
+    group_label: "Count Support Cases"
+    group_item_label: "Outbound"
+    description: "Unique count of OUTBOUND support cases"
+    filters: [is_outbound: "yes"]
+    drill_fields: [support_case_overview*]
+  }
+
   measure: count_support_cases_from_ai {
     type: count_distinct
     sql: ${support_case_id} ;;
@@ -556,6 +576,43 @@ view: +fact_ops_support_cases {
     sql: ${negative_zd_csats_submitted} ;;
     group_label: "CSAT"
     description: "Number of negative ZD CSATs submitted"
+    drill_fields: [csats*]
+  }
+
+  measure: sum_zd_aisats_submitted {
+    hidden: yes
+    label: "Sum ZD AISAT Score"
+    type: sum
+    sql: ${zd_aisat_total_score} ;;
+    group_label: "AISAT"
+    description: "Total AISAT score"
+    drill_fields: [csats*]
+  }
+
+  measure: count_zd_aisats_submitted {
+    label: "Count ZD AISATs"
+    type: sum
+    sql: ${zd_aisats_submitted} ;;
+    group_label: "AISAT"
+    description: "Number of ZD AISATs submitted"
+    drill_fields: [csats*]
+  }
+
+  measure: count_negative_zd_aisats_submitted {
+    label: "Count Negative ZD AISATs"
+    type: sum
+    sql: ${negative_zd_aisats_submitted} ;;
+    group_label: "AISAT"
+    description: "Number of negative ZD AISATs submitted"
+    drill_fields: [csats*]
+  }
+
+  measure: avg_zd_aisat_score {
+    label: "Avg AISAT Score"
+    type: number
+    sql: ${sum_zd_aisats_submitted}/${count_zd_aisats_submitted} ;;
+    group_label: "AISAT"
+    description: "Number of negative ZD AISATs submitted"
     drill_fields: [csats*]
   }
 

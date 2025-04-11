@@ -240,6 +240,30 @@ view: fact_ops_support_cases {
     description: "Total score of all CSATS submitted for tickets in the support case chain"
   }
 
+  dimension: zd_aisats_submitted {
+    label: "ZD AISATs Submitted"
+    group_label: "AISAT"
+    type: number
+    sql: ${TABLE}.zd_aisats_submitted ;;
+    description: "Total number of AISATs submitted for tickets in the support case chain"
+  }
+
+  dimension: negative_zd_aisats_submitted {
+    label: "ZD Negative AISATs Submitted"
+    group_label: "AISAT"
+    type: number
+    sql: ${TABLE}.negative_zd_aisats_submitted ;;
+    description: "Number of negative AISATs submitted for Zendesk tickets across the support case"
+  }
+
+  dimension: zd_aisat_total_score {
+    hidden: yes # hiding until we figure out CSAT comparison
+    group_label: "AISAT"
+    type: number
+    sql: ${TABLE}.zd_aisat_total_score ;;
+    description: "Total score of all AISATs submitted for tickets in the support case chain"
+  }
+
   dimension: deel_ai_csats_submitted {
     hidden: yes
     label: "Deel AI CSATs Submitted"
@@ -353,6 +377,13 @@ view: fact_ops_support_cases {
     type: number
     sql: ${TABLE}.time_to_close_business_seconds ;;
     description: "Seconds between created at and solved at, including weekends"
+  }
+
+  dimension: is_outbound {
+    group_label: "Root Ticket fields"
+    type: yesno
+    sql: ${TABLE}.is_outbound ;;
+    description: "Boolean to indicate if the support case was outbound"
   }
 
   dimension_group: created_at {

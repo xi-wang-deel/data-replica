@@ -42,13 +42,12 @@ view: +fact_ops_workbench_custom_fields {
     hidden: yes
     type: yesno
     sql: CASE
-          WHEN ${custom_field_name} = 'FinCrime Review Status'
-            AND ${custom_value} != 'Unsafe'
-          THEN true
-          ELSE false
-        END ;;
+        WHEN ${custom_field_name} = 'FinCrime Review Status'
+          AND ${custom_value} NOT IN ('Unsafe', 'Don''t Process - User Didn''t Respond')
+        THEN true
+        ELSE false
+      END ;;
   }
-
 
   measure: fincrime_pass_count {
     label: "FinCrime Pass #"

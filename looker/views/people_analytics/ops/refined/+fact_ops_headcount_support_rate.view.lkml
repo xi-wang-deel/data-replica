@@ -182,6 +182,16 @@ view: +fact_ops_headcount_support_rate {
     value_format: "#,##0.00"
   }
 
+  measure: avg_cost_per_headcount {
+    label: "Cost Per HC"
+    group_label: "4 - Department"
+    type: number
+    sql: ${total_worker_cost} / NULLIF(${total_headcount}, 0) ;;
+    description: "Average cost per headcount"
+    drill_fields: [details*]
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+  }
+
   measure: chats_per_head {
     label: " 0 - Support Cases Per HC"
     group_label: "4 - Efficiency"

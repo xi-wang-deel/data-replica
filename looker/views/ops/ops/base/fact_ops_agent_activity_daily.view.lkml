@@ -100,6 +100,14 @@ view: fact_ops_agent_activity_daily {
     group_label: "Agent"
   }
 
+  dimension: ops_formatted_department {
+    label: "Ops Department"
+    type: string
+    sql: ${TABLE}.ops_formatted_department ;;
+    description: "Widely recognised ops department"
+    group_label: "Agent"
+  }
+
   dimension: agent_job_title {
     type: string
     sql: ${TABLE}.agent_job_title ;;
