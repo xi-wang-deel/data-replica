@@ -128,6 +128,11 @@ explore: dim_ic_contracts {
       organization.first_contract_activated_at_time,
       organization.first_contract_activated_at_week,
       organization.first_contract_activated_at_year,
+      organization.created_at_date,
+      organization.created_at_month,
+      organization.created_at_quarter,
+      organization.created_at_week,
+      organization.created_at_year,
       ]
   }
 }
