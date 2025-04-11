@@ -533,6 +533,7 @@ final as (
         base_organization.contract_creation_approval_policy_status,
         base_organization.has_ats_enabled,
         base_organization.has_reseller_tag,
+        base_organization.has_paygroup_tag,
 
         -- Booleans - Product Interest
         base_organization.has_product_interest,

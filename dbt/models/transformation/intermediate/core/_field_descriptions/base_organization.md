@@ -482,6 +482,10 @@ Boolean, whether the organization has ATS enabled or not
 Boolean, whether the organization has reseller tag in the admin platform.
 {% enddocs %}
 
+{% docs base_organization__has_paygroup_tag %}
+Boolean, whether the organization has pay group customer tag in the admin platform.
+{% enddocs %}
+
 {% docs base_organization__enabled_integrations %}
 List of enabled integrations linked to an organization.
 {% enddocs %}

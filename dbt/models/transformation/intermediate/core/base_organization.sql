@@ -638,10 +638,11 @@ ats_enabled_organizations as (
     qualify row_number() over (partition by organization_id order by organization_feature_created_at desc) = 1
 ),
 
-reseller_orgs as (
+product_admin_tags as (
     select
         organization_id,
-        boolor_agg(tag_id = 499) as has_reseller_tag
+        boolor_agg(tag_id = 499) as has_reseller_tag,
+        boolor_agg(tag_id = 1063) as has_paygroup_tag
     from {{ ref('product_admin_tags') }}
     group by all
 ),
@@ -794,7 +795,8 @@ final as (
         apcc.has_contract_creation_approval_policy,
         ofs.organization_id is not null as has_mandatory_overdue_fee,
         iff(aeo.organization_id is not null, true, false) as has_ats_enabled,
-        coalesce(reseller_orgs.has_reseller_tag, false) as has_reseller_tag,
+        coalesce(product_admin_tags.has_reseller_tag, false) as has_reseller_tag,
+        coalesce(product_admin_tags.has_paygroup_tag, false) as has_paygroup_tag,
 
         -- Booleans - Product Activation Pane on Org
         pa.is_deel_hr_enabled,
@@ -1038,8 +1040,8 @@ final as (
             on org.organization_id = ofs.organization_id
         left join ats_enabled_organizations as aeo
             on org.organization_uuid = aeo.organization_id
-        left join reseller_orgs
-            on org.organization_id = reseller_orgs.organization_id
+        left join product_admin_tags
+            on org.organization_id = product_admin_tags.organization_id
         left join active_integrations
             on org.organization_id = active_integrations.organization_id
         left join verification_letter_settings
