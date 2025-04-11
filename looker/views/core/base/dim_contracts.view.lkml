@@ -1114,6 +1114,22 @@ view: dim_contracts {
       description: "The estimated annual gross compensation in USD. The FX rate used for conversion is the most recent value (current_date). Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based IC contract type and hourly EOR) and CUSTOM compensation scale          "
     }
 
+  dimension: annualized_earnings {
+    group_label: "Employment Terms"
+    type: number
+    sql: ${TABLE}.annualized_earnings ;;
+    description: "It is the annualized amount, in local currency, for the contract's earnings based in the paid invoices
+for the last three months from the last paid invoice."
+  }
+
+  dimension: annualized_earnings_usd {
+    group_label: "Employment Terms"
+    type: number
+    sql: ${TABLE}.annualized_earnings_usd ;;
+    description: "It is the annualized amount, in USD, for the contract's earnings based in the paid invoices
+for the last three months from the last paid invoice. The field is pulled from invoice model already in USD (amount_usd)"
+  }
+
     dimension: is_hourly_compensation {
       group_label: "Employment Terms"
       type: yesno
