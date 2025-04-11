@@ -42,6 +42,8 @@ final as (
         conversions.prospects_sales_ready,
         conversions.prospects_sales_working,
         conversions.prospects_demo_occurred,
+        conversions.prospects_demo_occurred_marketing_direct,
+        conversions.prospects_demo_occurred_marketing_influenced,
         {% for opportunity_type in opportunity_types %}
             conversions.opportunities_{{ opportunity_type }}_sales_qualified,
             conversions.opportunities_{{ opportunity_type }}_closed_won,

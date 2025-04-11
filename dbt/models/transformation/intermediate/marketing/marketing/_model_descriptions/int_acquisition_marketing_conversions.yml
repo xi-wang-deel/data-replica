@@ -18,3 +18,107 @@ models:
         data_tests:
           - unique
           - not_null
+
+      - name: reporting_date
+        description: |
+          {{ doc('int_acquisition_marketing_conversions__reporting_date') }}
+
+      - name: funnel_stage
+        description: |
+          {{ doc("int_marketing_campaigns__funnel_stage") }}
+
+      - name: marketing_program
+        description: |
+          {{ doc("int_marketing_campaigns__marketing_program") }}
+
+      - name: marketing_team
+        description: |
+          {{ doc("int_marketing_campaigns__marketing_team") }}
+
+      - name: traffic_source
+        description: |
+          {{ doc('int_acquisition_marketing_conversions__traffic_source') }}
+
+      - name: region
+        description: |
+          {{ doc("int_country__deel_region") }}
+
+      - name: sub_region
+        description: |
+          {{ doc("int_country__sub_region") }}
+
+      - name: segment
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}   
+
+      - name: business_unit
+        description: |
+          {{ doc("stg_google_sheets_deel__map_primary_product__business_unit") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("stg_google_sheets_deel__map_primary_product__primary_product_code") }}
+
+      - name: prospects_sales_ready
+        description: |
+          {{ doc('int_acquisition_marketing_conversions__prospects_sales_ready') }}
+
+      - name: prospects_sales_working
+        description: |
+          {{ doc('int_acquisition_marketing_conversions__prospects_sales_working') }}
+
+      - name: prospects_demo_occurred
+        description: |
+          {{ doc('int_acquisition_marketing_conversions__prospects_demo_occurred') }}
+
+      - name: prospects_demo_occurred_marketing_direct
+        description: |
+          {{ doc('int_acquisition_marketing_conversions__prospects_demo_occurred_marketing_direct') }}
+
+      - name: prospects_demo_occurred_marketing_influenced
+        description: |
+          {{ doc('int_acquisition_marketing_conversions__prospects_demo_occurred_marketing_influenced') }}
+
+      - name: opportunities_sales_qualified
+        description: |
+          {{ doc('int_acquisition_marketing_conversions__opportunities_sales_qualified') }}
+
+      - name: opportunities_sales_qualified_marketing_direct
+        description: |
+          {{ doc('int_acquisition_marketing_conversions__opportunities_sales_qualified_marketing_direct') }}
+
+      - name: opportunities_closed_won
+        description: |
+          {{ doc('int_acquisition_marketing_conversions__opportunities_closed_won') }}
+
+      - name: opportunities_closed_won_marketing_direct
+        description: |
+          {{ doc('int_acquisition_marketing_conversions__opportunities_closed_won_marketing_direct') }}
+
+      - name: pipeline_mrr
+        description: |
+          {{ doc('int_acquisition_marketing_conversions__pipeline_mrr') }}
+
+      - name: pipeline_mrr_marketing_direct
+        description: |
+          {{ doc('int_acquisition_marketing_conversions__pipeline_mrr_marketing_direct') }}
+
+      - name: estimated_arr_forecast
+        description: |
+          {{ doc('int_acquisition_marketing_conversions__estimated_arr_forecast') }}
+
+      - name: estimated_arr_forecast_marketing_direct
+        description: |
+          {{ doc('int_acquisition_marketing_conversions__estimated_arr_forecast_marketing_direct') }}
+
+      - name: opportunities_sales_qualified_for_total
+        description: |
+          {{ doc('int_acquisition_marketing_conversions__opportunities_sales_qualified_for_total') }}
+
+      - name: opportunities_sales_qualified_marketing_direct_for_total
+        description: |
+          {{ doc('int_acquisition_marketing_conversions__opportunities_sales_qualified_marketing_direct_for_total') }}
+
+      - name: opportunities_closed_won_for_total
+        description: |
+          {{ doc('int_acquisition_marketing_conversions__opportunities_closed_won_marketing_direct_for_total') }}

@@ -56,7 +56,7 @@ prospects_sales_ready as (
         prospect_owner_segment as segment,
         prospect_owner_region as region,
         prospect_owner_sub_region as sub_region,
-        count(distinct prospect_id) as prospects_sales_ready
+        count(prospect_id) as prospects_sales_ready
     from prospect_attribution
     where sales_ready_date is not null
     group by all
@@ -77,7 +77,7 @@ prospects_sales_working as (
         prospect_owner_segment as segment,
         prospect_owner_region as region,
         prospect_owner_sub_region as sub_region,
-        count(distinct prospect_id) as prospects_sales_working
+        count(prospect_id) as prospects_sales_working
     from prospect_attribution
     where sales_working_at is not null
     group by all
@@ -98,7 +98,9 @@ prospects_demo_occurred as (
         prospect_owner_segment as segment,
         prospect_owner_region as region,
         prospect_owner_sub_region as sub_region,
-        count(distinct prospect_id) as prospects_demo_occurred
+        count(prospect_id) as prospects_demo_occurred,
+        count(case when mql_reason = 'Website Direct Demo' then prospect_id end) as prospects_demo_occurred_marketing_direct,
+        count(case when mql_reason != 'Website Direct Demo' then prospect_id end) as prospects_demo_occurred_marketing_influenced
     from prospect_attribution
     where first_demo_occurred_date is not null
     group by all
@@ -297,6 +299,8 @@ final as (
         psr.prospects_sales_ready,
         psw.prospects_sales_working,
         pdo.prospects_demo_occurred,
+        pdo.prospects_demo_occurred_marketing_direct,
+        pdo.prospects_demo_occurred_marketing_influenced,
         osq.opportunities_sales_qualified,
         osq.opportunities_sales_qualified_marketing_direct,
         ocw.opportunities_closed_won,

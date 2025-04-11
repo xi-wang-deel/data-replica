@@ -118,10 +118,14 @@ prospect_conversions as (
         ) as ad_name,
         {{ dbt_utils.generate_surrogate_key(['reporting_date', 'funnel_stage', 'marketing_program', 'traffic_source',
             'prospect_country_code_adjusted', 'campaign_join_key', 'ad_name']) }} as unique_key,
-        count(distinct prospect_id) as prospects,
-        count(distinct iff(sales_ready_date is not null, prospect_id, null)) as prospects_sales_ready,
-        count(distinct iff(sales_working_at is not null, prospect_id, null)) as prospects_sales_working,
-        count(distinct iff(first_demo_occurred_date is not null, prospect_id, null)) as prospects_demo_occurred,
+        count(prospect_id) as prospects,
+        count(iff(sales_ready_date is not null, prospect_id, null)) as prospects_sales_ready,
+        count(iff(sales_working_at is not null, prospect_id, null)) as prospects_sales_working,
+        count(iff(first_demo_occurred_date is not null, prospect_id, null)) as prospects_demo_occurred,
+        count(iff(first_demo_occurred_date is not null and mql_reason = 'Website Direct Demo', prospect_id, null))
+            as prospects_demo_occurred_marketing_direct,
+        count(iff(first_demo_occurred_date is not null and mql_reason != 'Website Direct Demo', prospect_id, null))
+            as prospects_demo_occurred_marketing_influenced,
         prospects as touchpoints -- last click approach; 1 prospect = 1 touch
     from prospect_attribution
     group by all
@@ -201,6 +205,8 @@ final as (
         pm.prospects_sales_ready,
         pm.prospects_sales_working,
         pm.prospects_demo_occurred,
+        pm.prospects_demo_occurred_marketing_direct,
+        pm.prospects_demo_occurred_marketing_influenced,
         {% for opportunity_type in opportunity_types %}
             oca.opportunities_{{ opportunity_type }}_sales_qualified,
             oca.opportunities_{{ opportunity_type }}_closed_won,
