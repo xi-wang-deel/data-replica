@@ -76,18 +76,18 @@ view: +deposit_reconciliations {
 #{
   dimension: is_deposit_date_within_parameters {
     type: yesno
-    sql: (${transacted_date} is not null and
-          coalesce({% parameter min_date_parameter %} <= ${transacted_date}, true) and
-          coalesce({% parameter max_date_parameter %} > ${transacted_date}, true)) ;;
+    sql: (${money_received_date} is not null and
+          coalesce({% parameter min_date_parameter %} <= ${money_received_date}, true) and
+          coalesce({% parameter max_date_parameter %} > ${money_received_date}, true)) ;;
     hidden: yes
     description: "Is the deposit Date within the Min/Max Date Parameters."
   }
 
   dimension: is_ns_date_within_parameters {
     type: yesno
-    sql: (${ns_transaction_date} is not null and
-          coalesce({% parameter min_date_parameter %} <= ${ns_transaction_date}, true) and
-          coalesce({% parameter max_date_parameter %} > ${ns_transaction_date}, true)) ;;
+    sql: (${ns_posting_date} is not null and
+          coalesce({% parameter min_date_parameter %} <= ${ns_posting_date}, true) and
+          coalesce({% parameter max_date_parameter %} > ${ns_posting_date}, true)) ;;
     hidden: yes
     description: "Is the NS Date within the Min/Max Date Parameters."
   }
@@ -98,6 +98,20 @@ view: +deposit_reconciliations {
     sql:
       ${is_deposit_date_within_parameters} or ${is_ns_date_within_parameters} ;;
     description: "If either deposit date or NS Date are within the Min/Max Date Parameters."
+  }
+
+  dimension: date_category {
+    type: string
+    group_label: "Date Filter Field"
+    sql:
+      case
+        when ${is_ns_date_within_parameters} = true and ${is_deposit_date_within_parameters} = true then 'both_dates_within_range'
+        when ${is_ns_date_within_parameters} = true and ${is_deposit_date_within_parameters} = false then 'ns_within_date_range'
+        when ${is_ns_date_within_parameters} = false and ${is_deposit_date_within_parameters} = true then 'platform_within_date_range'
+        when ${is_ns_date_within_parameters} = false and ${is_deposit_date_within_parameters} = false then 'outside_date_range'
+      end
+      ;;
+    description: "If platform date is and NS Date are within the Min/Max Date Parameters."
   }
 #}
 
