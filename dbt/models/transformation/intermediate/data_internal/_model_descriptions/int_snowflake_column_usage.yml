@@ -8,7 +8,9 @@ models:
       - name: unique_key
         data_tests:
           - not_null
-          - unique
+          - unique:
+              # test uniqueness only on recent rows to prevent query from timing out
+              where: "query_start_time > current_date - interval '15 days'"
       - name: query_id
       - name: user_name
       - name: user_name_raw

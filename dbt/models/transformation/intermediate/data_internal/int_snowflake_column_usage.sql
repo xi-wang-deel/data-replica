@@ -1,5 +1,6 @@
 -- int_snowflake_column_usage.sql
 
+
 {{ config(
     materialized = 'incremental',
     unique_key = 'unique_key',
