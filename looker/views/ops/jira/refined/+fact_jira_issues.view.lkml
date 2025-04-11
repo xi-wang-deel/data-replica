@@ -439,6 +439,26 @@ view: +fact_jira_issues {
     description: "GTM Latest Release Date - JIRA Project Customfield"
   }
 
+  dimension: current_release_quarter {
+    label: "Release Quarter"
+    group_label: "GTM"
+    type: string
+    sql: extract(year from ${current_release_date}::date) || ' Q' || extract(quarter from ${current_release_date}::date);;
+    description: "GTM quarter when the feature was released, based on the current release date.
+    - Source: Current Release Date - JIRA Project Customfield
+    - Business Owner: isabel.rojas@deel.com"
+  }
+
+  dimension: days_since_release {
+    label: "Days since Release"
+    group_label: "GTM"
+    type: number
+    sql: datediff(day,${current_release_date}, current_date());;
+    description: "Number of days passed since the feature release date up until the current date
+    - Source: Current Release Date - JIRA Project Customfield
+    - Business Owner: isabel.rojas@deel.com"
+  }
+
   dimension: is_resolved_before_target_end  {
     type: yesno
     sql:  case

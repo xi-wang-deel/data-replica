@@ -42,7 +42,7 @@ include: "/looker/views/onboarding/verifications/*/*fact_cdd2_screenings.view.lk
 
 include: "/looker/views/ops/admin/*/*dim_country_assignments.view.lkml"
 include: "/looker/views/ops/admin/*/*dim_entity_assignments.view.lkml"
-include: "/looker/views/ops/jira/base/fact_jira_issues.view.lkml"
+include: "/looker/views/ops/jira/*/*fact_jira_issues.view.lkml"
 include: "/looker/views/ops/simplesat/*/*simplesat_hrx_nps_surveys.view.lkml"
 include: "/looker/views/ops/zendesk/base/tickets.view.lkml"
 include: "/looker/views/ops/zendesk/*/*zendesk_support_deel__events_history.view.lkml"
@@ -1677,7 +1677,8 @@ explore: fact_payroll_features_adoption {
       fact_jira_issues.gtm_product_ops_manager,fact_jira_issues.gtm_success_metric,
       fact_jira_issues.gtm_release_friendly_name, fact_jira_issues.release_tier,
       fact_jira_issues.current_release_date, fact_jira_issues.issue_summary,
-      fact_jira_issues.status_name]
+      fact_jira_issues.status_name, fact_jira_issues.current_release_quarter,
+      fact_jira_issues.days_since_release]
   }
 }
 
