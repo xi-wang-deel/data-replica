@@ -712,6 +712,14 @@ final as (
             when coalesce(base_team.organization_id, employee_org.organization_id) = '3536' then null
             else et.annualized_compensation_estimated_usd
         end as annualized_compensation_estimated_usd,
+        case
+            when coalesce(base_team.organization_id, employee_org.organization_id) = '3536' then null
+            else et.annualized_earnings
+        end as annualized_earnings,
+        case
+            when coalesce(base_team.organization_id, employee_org.organization_id) = '3536' then null
+            else et.annualized_earnings_usd
+        end as annualized_earnings_usd,
         coalesce(et.is_hourly_compensation, false) as is_hourly_compensation,
         coalesce(et.job_title, trim(eor_sow.job_title), contracts.job_title_name) as job_title,
         et.job_title_clean, -- Double check: What do do here?

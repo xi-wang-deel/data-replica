@@ -178,6 +178,8 @@ with final as (
         contracts.compensation_rate_usd,
         contracts.annualized_compensation_estimated,
         contracts.annualized_compensation_estimated_usd,
+        contracts.annualized_earnings,
+        contracts.annualized_earnings_usd,
         contracts.is_hourly_compensation,
         contracts.compensation_effective_date,
         contracts.job_title,

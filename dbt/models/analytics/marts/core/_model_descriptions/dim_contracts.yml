@@ -237,7 +237,15 @@ models:
 
       - name: annualized_compensation_estimated_usd
         description: |
-          {{ doc("int_employment_terms__annualized_compensation_estimated_usd") }}          
+          {{ doc("int_employment_terms__annualized_compensation_estimated_usd") }} 
+
+      - name: annualized_earnings
+        description: |
+          {{ doc("int_employment_terms__annualized_earnings") }}        
+
+      - name: annualized_earnings_usd
+        description: |
+          {{ doc("int_employment_terms__annualized_earnings_usd") }}          
 
       - name: payment_cycle_status
         description: |
