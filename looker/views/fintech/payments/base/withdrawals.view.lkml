@@ -351,6 +351,14 @@ view: withdrawals {
     description: "Time since withdrawal was created and completed/failed/cancelled"
   }
 
+  dimension_group: between_created_and_paid {
+    group_label: "Processing Times"
+    type: duration
+    intervals: [minute, hour, day, week, month, year]
+    sql_start: ${created_raw} ;;
+    sql_end: ${paid_raw} ;;
+  }
+
 
   ############
   #---SETS---#
@@ -555,6 +563,24 @@ view: withdrawals {
     sql: ${count_withdrawal_24hs_sla_breached} / nullif(${count_manual_withdrawal}, 0) ;;
     drill_fields: [detail*]
     value_format: "0.0%"
+  }
+
+  measure: avg_time_to_pay_minutes {
+    label: "Avg Time to Pay (min)"
+    group_label: "Processing times"
+    type: average
+    sql: ${minutes_between_created_and_paid} ;;
+    value_format_name: decimal_1
+    description: "Avg Time to Pay (min) - time between created and paid"
+  }
+
+  measure: avg_time_to_pay_hours {
+    label: "Avg Time to Pay (hs)"
+    group_label: "Processing times"
+    type: average
+    sql: ${hours_between_created_and_paid} ;;
+    value_format_name: decimal_1
+    description: "Avg Time to Pay (hrs) - time between created and paid"
   }
 
   measure: pct_withdrawal_automated {

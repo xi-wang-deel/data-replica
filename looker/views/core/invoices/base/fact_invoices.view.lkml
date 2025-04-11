@@ -1005,6 +1005,14 @@ view: fact_invoices {
     description: "Automation_rule_id > 0 or -202"
   }
 
+  dimension_group: between_created_and_processed {
+    group_label: "Processing Times"
+    type: duration
+    intervals: [minute, hour, day, week, month, year]
+    sql_start: ${created_raw} ;;
+    sql_end: ${processed_raw} ;;
+  }
+
   ############
   #---SETS---#
   ############
@@ -1399,5 +1407,23 @@ view: fact_invoices {
     value_format_name: percent_1
     group_label: "Credit Control measures"
     description: "% of amount of overdue invoices >30 days out of total invoices amount"
+  }
+
+  measure: avg_time_to_processed_minutes {
+    label: "Avg Time to Processed (min)"
+    group_label: "Processing times"
+    type: average
+    sql: ${minutes_between_created_and_processed} ;;
+    value_format_name: decimal_1
+    description: "Avg Time to Process (min) - time between created and Processed"
+  }
+
+  measure: avg_time_to_processed_hours {
+    label: "Avg Time to Processed (hs)"
+    group_label: "Processing times"
+    type: average
+    sql: ${hours_between_created_and_processed} ;;
+    value_format_name: decimal_1
+    description: "Avg Time to Process (hrs) - time between created and Processed"
   }
 }
