@@ -70,7 +70,8 @@ final as (
         -- Dates
         t.transaction_date,
         t.reversal_date,
-        ap.posting_date
+        ap.posting_date,
+        t._fivetran_synced
 
     from {{ ref('stg_netsuite_deel__transactions') }} as t
         left join {{ ref('stg_netsuite_deel__transaction_lines') }} as tl

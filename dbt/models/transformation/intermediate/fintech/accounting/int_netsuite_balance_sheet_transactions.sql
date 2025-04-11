@@ -17,7 +17,7 @@ with data_union as ( /* union JE and FX revaluations */
 
         account_number,
         year(transaction_date) as transaction_year,
-        sum(usd_amount) as usd_amount,
+        usd_amount,
 
         account_name,
         account_type,
@@ -38,7 +38,6 @@ with data_union as ( /* union JE and FX revaluations */
     where
         usd_amount is not null
         and usd_amount <> 0
-    group by all
 
     union all
 
@@ -49,7 +48,7 @@ with data_union as ( /* union JE and FX revaluations */
 
         account_number,
         year(transaction_date) as transaction_year,
-        sum(usd_amount) as usd_amount,
+        usd_amount,
 
         account_name,
         account_type,
@@ -65,11 +64,11 @@ with data_union as ( /* union JE and FX revaluations */
         transaction_date,
         reversal_date,
         posting_date
+
     from {{ ref('int_netsuite_fx_reevaluation') }}
     where
         usd_amount is not null
         and usd_amount <> 0
-    group by all
 ),
 
 final as (

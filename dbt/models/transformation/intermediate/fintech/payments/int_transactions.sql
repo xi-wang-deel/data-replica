@@ -50,9 +50,6 @@ invoices as (
         payment_method,
         _fivetran_synced
     from {{ ref('stg_deel_public__invoice') }}
-    {% if is_incremental() %}
-        where _fivetran_synced >= (select max(_fivetran_synced)::date from {{ this }})
-    {% endif %}
 ),
 
 contracts as (
@@ -74,22 +71,35 @@ conversion as (
 ),
 
 withdrawals as (
-    select *
+    select
+        transaction_id,
+        country,
+        used_psp,
+        rates,
+        _fivetran_synced
     from {{ ref('stg_deel_public__withdrawal') }}
 ),
 
 team as (
-    select *
+    select
+        team_id,
+        country
     from {{ ref('base_team') }}
 ),
 
 profile as (
-    select *
+    select
+        profile_id,
+        country,
+        _fivetran_synced
     from {{ ref('stg_deel_public__profile') }}
 ),
 
 withdraw_method as (
-    select *
+    select
+        payment_method_id,
+        payment_method,
+        _fivetran_synced
     from {{ ref('stg_deel_payments__method') }}
     where
         archived_at is null
@@ -104,7 +114,7 @@ joined_cte as (
         i.invoice_id,
         i.invoice_oid,
         coalesce(i.team_id, c.team_id, c2.team_id) as team_id,
-        c.country as transaction_country,
+        coalesce(c.country, wi.country, bt.country, p.country, 'Unknown') as transaction_country,
         wi.country as withdrawal_country,
         p.country as profile_country,
         coalesce(i.payment_method, wi.used_psp, wm.payment_method) as used_psp,
@@ -116,6 +126,7 @@ joined_cte as (
         t.currency,
         t.amount,
         iff(t.currency in ('USD', 'USDC'), 1, coalesce(i.currency_rates['rates'][t.currency], wi.rates['rates'][t.currency], fx.fx_rate)::numeric(38, 8)) as currency_fx_rate, -- apply conversion directly here
+        abs(t.amount) / currency_fx_rate as amount_usd,
         t.pending,
         t.completed_at,
         t.created_at,
@@ -144,6 +155,8 @@ joined_cte as (
             on wi.transaction_id = wm.payment_method_id
         left join profile as p
             on t.profile_id = p.profile_id
+        left join team as bt
+            on coalesce(i.team_id, c.team_id, c2.team_id) = bt.team_id
 
 ),
 
@@ -164,7 +177,7 @@ final as (
         -- Strings
         t.transaction_type,
         t.currency,
-        coalesce(t.transaction_country, t.withdrawal_country, bt.country, t.profile_country, 'Unknown') as transaction_country,
+        t.transaction_country,
         t.used_psp,
         -- Numerics
         t.amount,
@@ -184,14 +197,8 @@ final as (
 
         -- Semi-structured data
     from joined_cte as t
-        left join team as bt
-            on t.team_id = bt.team_id
 
 )
 
 select *
 from final
-
-{% if is_incremental() %}
-    where _fivetran_synced >= (select max(_fivetran_synced)::date from {{ this }})
-{% endif %}

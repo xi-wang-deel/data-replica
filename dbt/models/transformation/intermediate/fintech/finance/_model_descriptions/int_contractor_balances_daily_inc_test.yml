@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: int_contractor_balances_daily_inc_test
+    config:
+      group: finance
+    description: |
+
+      Table for tracking contractor balances daily. Each row is the contractors end of day balance
+
+    columns:
+      - name: contractor_balances_daily_id
+        description: |
+          {{ doc("int_contractor_balances_daily__contractor_balances_daily_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("int_contractor_balances_daily__profile_id") }}
+
+      - name: admin_link_to_profile
+        description: |
+          {{ doc("int_contractor_balances_cumulative__admin_link_to_profile") }}
+
+      - name: count_balance_days_type
+        description: |
+          {{ doc("int_contractor_balances_daily__count_balance_days_type") }}
+
+      - name: currency
+        description: |
+          {{ doc("int_contractor_balances_daily__currency") }}
+
+      - name: balance_eod_usd
+        description: |
+          {{ doc("int_contractor_balances_daily__balance_eod_usd") }}
+
+      - name: balance_eod_lc
+        description: |
+          {{ doc("int_contractor_balances_daily__balance_eod_lc") }}
+
+      - name: deel_balance_eod_lc
+        description: |
+          {{ doc("int_contractor_balances_daily__deel_balance_eod_usd") }}
+
+      - name: deel_balance_eod_usd
+        description: |
+          {{ doc("int_contractor_balances_daily__deel_balance_eod_usd") }}          
+
+      - name: is_last_day_month
+        description: |
+          {{ doc("int_contractor_balances_daily__is_last_day_month") }}
+
+      - name: is_deel_internal
+        description: |
+          {{ doc("int_contractor_balances_cumulative__is_deel_internal") }}
+
+      - name: count_positives_balance_days
+        description: |
+          {{ doc("int_contractor_balances_daily__count_positives_balance_days") }}
+
+      - name: count_negative_balance_days
+        description: |
+          {{ doc("int_contractor_balances_daily__count_negative_balance_days") }}
+
+      - name: balance_date
+        description: |
+          {{ doc("int_contractor_balances_daily__balance_date") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("int_contractor_balances_cumulative___fivetran_synced") }}          
