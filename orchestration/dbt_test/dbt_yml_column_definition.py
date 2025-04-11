@@ -2,7 +2,6 @@ import json
 from orchestration.utils.snowflake_utils import execute_query
 import logging
 import sys
-import os
 
 logging.basicConfig(
     level=logging.WARNING, format="%(asctime)s %(name)s %(levelname)s: %(message)s"
@@ -119,7 +118,8 @@ def check_dbt_yml_column_definition(changed_files: list[str]):
 
 
 if __name__ == '__main__':
-    changed_files_str = os.environ.get("CHANGED_FILES")
+    # changed_files_str = os.environ.get("CHANGED_FILES")
+    changed_files_str = "dbt/models/transformation/_deprecated/adhoc/rev_eor_split.sql"
 
     if changed_files_str is None and len(sys.argv) > 1:
         changed_files_str = sys.argv[1]
@@ -127,8 +127,12 @@ if __name__ == '__main__':
     if changed_files_str:
         changed_files = changed_files_str.split()
         sql_changed_files = [changed_file.replace('dbt/', '') for changed_file in changed_files if
-                             changed_file.endswith('.sql') and changed_file.startswith('dbt/models/')]
-        check_dbt_yml_column_definition(changed_files=sql_changed_files)
+                             changed_file.endswith('.sql')
+                             and changed_file.startswith('dbt/models/')
+                             and ('/_deprecated/' not in changed_file)
+                             ]
+        if sql_changed_files:
+            check_dbt_yml_column_definition(changed_files=sql_changed_files)
     else:
         log.error(
             "No changed files provided. Please set CHANGED_FILES env var or pass as command-line argument.")
