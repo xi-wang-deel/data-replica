@@ -27,8 +27,7 @@ base_parent_invoices as ( -- parent invoices paid pay-in
         provider_variable_revenue_usd,
         payin_provider_fixed_revenue_usd,
         payment_fees_revenue_usd,
-        service_fees_revenue_usd,
-        shield_revenue_usd
+        service_fees_revenue_usd
 
     from {{ ref('fintech__margin_payin') }}
     where
@@ -44,8 +43,7 @@ base_payin as ( -- aggregate parent invoices paid payin revenue per month
         round(sum(fx_payin_spread_usd), 0) as fx_pread_usd,
         round(sum(payin_provider_fixed_revenue_usd), 0) as provider_fixed_usd,
         round(sum(payment_fees_revenue_usd), 0) as payment_fees_usd,
-        round(sum(service_fees_revenue_usd), 0) as service_fees_usd,
-        round(sum(shield_revenue_usd), 0) as shield_revenue_usd
+        round(sum(service_fees_revenue_usd), 0) as service_fees_usd
 
     from base_parent_invoices
     group by all

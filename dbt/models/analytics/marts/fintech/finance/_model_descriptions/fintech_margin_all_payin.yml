@@ -76,9 +76,9 @@ models:
         description: |
           {{ doc("int_fintech_parent_invoices__late_payment_fee_revenue_usd") }}
 
-      - name: shield_revenue_usd
+      - name: service_fees_revenue_usd
         description: |
-          {{ doc("int_fintech_parent_invoices__shield_revenue_usd") }}
+          {{ doc("int_fintech_parent_invoices__service_fees_revenue_usd") }}
 
       - name: fintech_revenue_usd
         description: |

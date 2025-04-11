@@ -132,10 +132,6 @@ models:
         description: |
           {{ doc("int_fintech_parent_invoices__adjustment_vat_usd") }}
 
-      - name: sum_child_invoice_amount
-        description: |
-          {{ doc("int_fintech_parent_invoices__sum_child_invoice_amount") }}
-
       - name: sum_child_invoice_amount_usd
         description: |
           {{ doc("int_fintech_parent_invoices__sum_child_invoice_amount_usd") }}
@@ -172,30 +168,6 @@ models:
         description: |
           {{ doc("int_fintech_parent_invoices__payment_fees_revenue_usd") }}
 
-      - name: late_payment_fee_revenue
-        description: |
-          {{ doc("int_fintech_parent_invoices__late_payment_fee_revenue") }}
-
-      - name: late_payment_fee_revenue_usd
-        description: |
-          {{ doc("int_fintech_parent_invoices__late_payment_fee_revenue_usd") }}
-
-      - name: netx_service_fee_revenue
-        description: |
-          {{ doc("int_fintech_parent_invoices__netx_service_fee_revenue") }}
-
-      - name: netx_service_fee_revenue_usd
-        description: |
-          {{ doc("int_fintech_parent_invoices__netx_service_fee_revenue_usd") }}          
-
-      - name: shield_revenue
-        description: |
-          {{ doc("int_fintech_parent_invoices__shield_revenue") }}
-
-      - name: shield_revenue_usd
-        description: |
-          {{ doc("int_fintech_parent_invoices__shield_revenue_usd") }}
-
       - name: fintech_revenue
         description: |
           {{ doc("int_fintech_parent_invoices__fintech_revenue") }}
@@ -231,6 +203,22 @@ models:
       - name: tms_fees_usd
         description: |
           {{ doc("int_fintech_parent_invoices__tms_fees_usd") }}
+
+      - name: tms_cashin
+        description: |
+          {{ doc("int_fintech_parent_invoices__tms_cashin") }}
+
+      - name: tms_cashin_usd
+        description: |
+          {{ doc("int_fintech_parent_invoices__tms_cashin_usd") }}
+
+      - name: tms_cashout
+        description: |
+          {{ doc("int_fintech_parent_invoices__tms_cashout") }}
+
+      - name: tms_cashout_usd
+        description: |
+          {{ doc("int_fintech_parent_invoices__tms_cashout_usd") }}
 
       - name: net_tms_cashin
         description: |
@@ -319,10 +307,6 @@ models:
       - name: is_parent_invoice
         description: |
           {{ doc("int_child_invoices__is_parent_invoice") }}
-
-      - name: shield_msa_invoice_id
-        description: |
-          {{ doc("int_child_invoices__shield_msa_invoice_id") }}
 
       - name: adjustment_vat
         description: |

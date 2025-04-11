@@ -121,8 +121,8 @@ fact_invoice_line_item as (/* child invoice line item amount explanation */
                 when li.type = 'PEO_PAYROLL_COST' then li.total
                 else 0
             end
-        ) as peo_payroll_cost_lc,
-        sum(iff(li.type != 'ENTITY_SETUP_FEE', li.total, 0)) as not_entity_setup_fee_lc
+        ) as peo_payroll_cost_lc
+    --         sum(iff(li.type != 'ENTITY_SETUP_FEE', li.total, 0)) as not_entity_setup_fee_lc
 
     from {{ ref('stg_deel_public__invoice_line_item') }} as li
         left join int_child_invoices as ci
@@ -168,9 +168,8 @@ base_revenue as (/* child invoice IC and EOR revenue */
         sum(iff(revenue_category = 'Mobility' and revenue_stream_id != 38, revenue_in_usd, 0)) as mobility_fee_usd,
         sum(iff(revenue_category = 'PEO Revenues', revenue_in_local_currency, 0)) as peo_fee_lc,
         sum(iff(revenue_category = 'PEO Revenues', revenue_in_usd, 0)) as peo_fee_usd,
-
-        sum(iff(revenue_category = 'TravelInsurance', revenue_in_local_currency, 0)) as travel_insurance_revenue_lc,
-        sum(iff(revenue_category = 'TravelInsurance', revenue_in_usd, 0)) as travel_insurance_revenue_usd,
+        sum(iff(revenue_stream_id in (67, 71), revenue_in_local_currency, 0)) as travel_insurance_revenue_lc,
+        sum(iff(revenue_stream_id in (67, 71), revenue_in_usd, 0)) as travel_insurance_revenue_usd,
         sum(iff(revenue_category = 'WeWork Access Fee', revenue_in_local_currency, 0)) as wework_access_fee_revenue_lc,
         sum(iff(revenue_category = 'WeWork Access Fee', revenue_in_usd, 0)) as wework_access_fee_revenue_usd,
         sum(iff(revenue_category = 'hofyEquipment', revenue_in_local_currency, 0)) as hofy_equipment_revenue_lc,
@@ -658,7 +657,6 @@ child_invoices as ( /* select child invoices */
             when i.status = 'refunded' then 0
             when coalesce(h.pass_through_expense_lc, 0) != 0 then coalesce(h.pass_through_expense_lc, 0) /* hourly report passthrough*/
             when i.type = 'US_PAYROLL' then coalesce(li.us_payroll_lc, 0) /* invoice line item passthrough*/
-            when i.type = 'ENTITY_SETUP_SERVICE' then coalesce(li.not_entity_setup_fee_lc, 0)
             else
                 coalesce(li.office_solution_amount_lc, 0)
                 + iff(i.type = 'MOBILITY_OFFCYCLE', coalesce(li.mobility_expense_amount_lc, 0), 0) /* invoice line item passthrough*/

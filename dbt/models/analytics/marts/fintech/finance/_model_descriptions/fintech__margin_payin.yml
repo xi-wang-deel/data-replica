@@ -52,6 +52,10 @@ models:
         description: |
           {{ doc("int_fintech_parent_invoices__payment_method") }}
 
+      - name: provider
+        description: |
+          {{ doc("int_treasury_transactions__provider") }}
+
       - name: status
         description: |
           {{ doc("int_fintech_parent_invoices__status") }}
@@ -67,10 +71,6 @@ models:
       - name: payment_currency
         description: |
           {{ doc("fintech_invoice_monthly_checks__payment_currency") }}
-
-      - name: provider
-        description: |
-          {{ doc("int_treasury_transactions__provider") }}
 
       - name: name
         description: |
@@ -116,9 +116,21 @@ models:
         description: |
           {{ doc("int_fintech_parent_invoices__payment_amount_usd") }}
 
-      - name: sum_child_invoice_amount
+      - name: deel_fee
         description: |
-          {{ doc("int_fintech_parent_invoices__sum_child_invoice_amount") }}
+          {{ doc("int_payment_statements__deel_fee") }}
+
+      - name: deel_fee_usd
+        description: |
+          {{ doc("int_fintech_parent_invoices__deel_fee_usd") }}
+
+      - name: adjustment_vat
+        description: |
+          {{ doc("int_fintech_parent_invoices__adjustment_vat") }}
+
+      - name: adjustment_vat_usd
+        description: |
+          {{ doc("int_fintech_parent_invoices__adjustment_vat_usd") }}
 
       - name: sum_child_invoice_amount_usd
         description: |
@@ -155,30 +167,6 @@ models:
       - name: payment_fees_revenue_usd
         description: |
           {{ doc("int_fintech_parent_invoices__payment_fees_revenue_usd") }}
-
-      - name: late_payment_fee_revenue
-        description: |
-          {{ doc("int_fintech_parent_invoices__late_payment_fee_revenue") }}
-
-      - name: late_payment_fee_revenue_usd
-        description: |
-          {{ doc("int_fintech_parent_invoices__late_payment_fee_revenue_usd") }}
-
-      - name: netx_service_fee_revenue
-        description: |
-          {{ doc("int_fintech_parent_invoices__netx_service_fee_revenue") }}
-
-      - name: netx_service_fee_revenue_usd
-        description: |
-          {{ doc("int_fintech_parent_invoices__netx_service_fee_revenue_usd") }}          
-
-      - name: shield_revenue
-        description: |
-          {{ doc("int_fintech_parent_invoices__shield_revenue") }}
-
-      - name: shield_revenue_usd
-        description: |
-          {{ doc("int_fintech_parent_invoices__shield_revenue_usd") }}
 
       - name: fintech_revenue
         description: |
@@ -218,11 +206,11 @@ models:
 
       - name: tms_cashin
         description: |
-          {{ doc("int_fintech_parent_invoices__net_tms_cashin") }}
+          {{ doc("int_fintech_parent_invoices__tms_cashin") }}
 
       - name: tms_cashin_usd
         description: |
-          {{ doc("int_fintech_parent_invoices__net_tms_cashin_usd") }}
+          {{ doc("int_fintech_parent_invoices__tms_cashin_usd") }}
 
       - name: tms_cashout
         description: |
@@ -278,7 +266,7 @@ models:
 
       - name: eor_funding_from_client_balance_usd
         description: |
-          {{ doc("int_fintech_parent_invoices__eor_funding_from_client_balance_usd") }}
+          {{ doc("int_fintech_parent_invoices__eor_funding_from_client_balance_usd") }}          
 
       - name: fee_credit_applied
         description: |
@@ -315,6 +303,18 @@ models:
       - name: fintech_cost_reconciliation_usd
         description: |
           {{ doc("int_fintech_parent_invoices__fintech_cost_reconciliation_usd") }}
+
+      - name: is_parent_invoice
+        description: |
+          {{ doc("int_child_invoices__is_parent_invoice") }}
+
+      - name: adjustment_vat
+        description: |
+          {{ doc("int_child_invoices__adjustment") }}
+
+      - name: adjustment_vat_usd
+        description: |
+          {{ doc("int_child_invoices__adjustment") }}
 
       - name: has_invoice_more_than_1_reconciliation
         description: |
@@ -356,13 +356,13 @@ models:
         description: |
           {{ doc("int_treasury_reconciliations__reconciled_at") }}
 
-      - name: money_received_at
-        description: |
-          {{ doc("stg_deel_public__invoice__money_received_at") }}") }}
-
       - name: paid_at
         description: |
           {{ doc("int_fintech_parent_invoices__paid_at") }}
+
+      - name: money_received_at
+        description: |
+          {{ doc("int_child_invoices__money_received_at") }}
 
       - name: _fivetran_synced
         description: |

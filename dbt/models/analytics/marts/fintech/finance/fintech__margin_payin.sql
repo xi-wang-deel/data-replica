@@ -53,8 +53,6 @@ select
     provider_variable_revenue_usd,
     payment_fees_revenue,
     payment_fees_revenue_usd,
-    shield_revenue,
-    shield_revenue_usd,
     fintech_revenue,
     fintech_revenue_usd,
     fintech_fx_shield_revenue_usd,

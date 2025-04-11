@@ -70,8 +70,6 @@ aggregated_payin_revenue as (/* Aggregated revenue per parent invoice */
         sum(iff(fr.revenue_stream_id = 112, fr.revenue_in_usd, 0)) as netx_service_fee_revenue_usd,
         sum(iff(fr.revenue_stream_id = 29, fr.revenue_in_local_currency, 0)) as service_fees_revenue,
         sum(iff(fr.revenue_stream_id = 29, fr.revenue_in_usd, 0)) as service_fees_revenue_usd,
-        sum(iff(fr.revenue_stream_id = 5, fr.revenue_in_local_currency, 0)) as shield_revenue,
-        sum(iff(fr.revenue_stream_id = 5, fr.revenue_in_usd, 0)) as shield_revenue_usd,
         sum(iff(fr.revenue_category = 'Fintech invoice' and fr.revenue_stream_id not in ('76', '112'), fr.revenue_in_local_currency, 0))
             as fintech_revenue,
         sum(iff(fr.revenue_category = 'Fintech invoice' and fr.revenue_stream_id not in ('76', '112'), fr.revenue_in_usd, 0)) as fintech_revenue_usd
@@ -511,8 +509,6 @@ final as (
         r.late_payment_fee_revenue_usd,
         r.netx_service_fee_revenue,
         r.netx_service_fee_revenue_usd,
-        r.shield_revenue,
-        r.shield_revenue_usd,
         r.fintech_revenue,
         r.fintech_revenue_usd,
         coalesce(sr.fintech_fx_shield_revenue_usd, 0) as fintech_fx_shield_revenue_usd,
@@ -694,8 +690,6 @@ select
     provider_variable_revenue_usd,
     payment_fees_revenue,
     payment_fees_revenue_usd,
-    shield_revenue,
-    shield_revenue_usd,
     fintech_revenue,
     fintech_revenue_usd,
     fintech_fx_shield_revenue_usd,
