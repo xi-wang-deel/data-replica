@@ -92,7 +92,6 @@ class EnvVarPlugin(AirflowPlugin):
         os.environ["AIRFLOW_PUBLIC_URL"] = os.getenv(
             "AIRFLOW_PUBLIC_URL", "http://localhost:8080"
         )
-        os.environ["AIRFLOW__SENTRY__SENTRY_ON"] = "True"
 
     def _setup_remote_env(self, airflow_env: EnvironmentEnum):
         """Set up environment variables for remote environments (dev/prod)."""
@@ -117,7 +116,6 @@ class EnvVarPlugin(AirflowPlugin):
             os.environ["AIRFLOW_PUBLIC_URL"] = os.getenv(
                 "AIRFLOW_DEV_PUBLIC_URL", "https://airflow-webserver-staging.prod.deel"
             )
-            os.environ["AIRFLOW__SENTRY__SENTRY_ON"] = "True"
 
         elif airflow_env == EnvironmentEnum.PROD:
             os.environ["SNOWFLAKE_DBT_USER"] = doppler_secrets.get("SNOWFLAKE_DBT_USER")
@@ -130,7 +128,6 @@ class EnvVarPlugin(AirflowPlugin):
             os.environ["AIRFLOW_PUBLIC_URL"] = os.getenv(
                 "AIRFLOW_PROD_PUBLIC_URL", "https://airflow-webserver.prod.deel"
             )
-            os.environ["AIRFLOW__SENTRY__SENTRY_ON"] = "True"
 
     def _set_common_env_vars(self, airflow_env: EnvironmentEnum):
         """Set common environment variables for all environments."""

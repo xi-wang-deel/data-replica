@@ -4,6 +4,7 @@ apache-airflow-providers-slack
 apache-airflow-providers-snowflake
 apache-airflow-providers-amazon
 apache-airflow-providers-cncf-kubernetes
+apache-airflow-providers-google
 python-dotenv
 beautifulsoup4
 cron-descriptor
@@ -23,3 +24,4 @@ slack_bolt
 nltk==3.9.1
 #remove for prod
 virtualenv
+pgpy==0.6.0
