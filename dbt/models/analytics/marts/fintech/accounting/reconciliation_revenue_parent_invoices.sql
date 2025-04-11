@@ -32,6 +32,7 @@ with final as (
         ns_usd_amount,
         diff_usd,
         fintech_revenue_usd,
+        parent_child_amount_diff,
         -- Booleans
         reconciliation_exists_in_tms,
         is_amount_consistent_usd,

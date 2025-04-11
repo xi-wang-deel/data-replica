@@ -97,6 +97,10 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__reconciliation_exists_in_tms") }}
 
+      - name: parent_child_amount_diff
+        description: |
+          {{ doc("int_fintech_parent_invoices__parent_child_amount_diff") }}
+
       - name: is_amount_consistent_lc
         description: |
           {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__is_amount_consistent_lc") }}

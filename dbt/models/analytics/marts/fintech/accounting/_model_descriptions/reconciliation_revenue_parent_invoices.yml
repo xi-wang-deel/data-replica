@@ -93,6 +93,10 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__fintech_revenue_usd") }}
 
+      - name: parent_child_amount_diff
+        description: |
+          {{ doc("int_fintech_parent_invoices__parent_child_amount_diff") }}          
+
       - name: reconciliation_exists_in_tms
         description: |
           {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__reconciliation_exists_in_tms") }}
