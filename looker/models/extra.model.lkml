@@ -93,6 +93,33 @@ explore: dim_requisitions {
   }
 }
 
+explore: fact_talent_partners {
+  label: "Deel Talent Partners"
+  from: fact_talent_partners
+  view_label: "» Talent Partners"
+
+   join: dim_vendor_requisitions {
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_talent_partners.vendor_id} = ${dim_vendor_requisitions.vendor_id} ;;
+    view_label: "Vendor Requisitions"
+  }
+
+  join: dim_requisitions {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_vendor_requisitions.requisition_id} = ${dim_requisitions.requisition_id} ;;
+    view_label: "Requisitions"
+  }
+
+  join: dim_candidates {
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_vendor_requisitions.vendor_requisition_id} = ${dim_candidates.vendor_requisition_id} ;;
+    view_label: "Candidates"
+  }
+}
+
 explore: ic_health_insurance {
   label: "IC Health Insurance"
   view_label: "» IC Health Insurance"
