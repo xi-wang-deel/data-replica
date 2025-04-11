@@ -371,10 +371,20 @@ view: +fact_success_organization_monthly {
     value_format_name: decimal_0
   }
 
+  measure: count_organizations_active_start_of_month {
+    group_label: "General Metrics"
+    label: "Count Organizations Active Start Of Month"
+    description: "Number of organizations that were active at the start of the month."
+    sql: ${organization_id};;
+    filters: [is_active_start_of_month: "Yes"]
+    type: count_distinct
+    value_format_name: decimal_0
+  }
+
   measure: count_organizations_500_active_start_of_month {
     group_label: "General Metrics"
     label: "Count Organizations >$500 Active Start Of Month"
-    description: "Number of organizations that with revenue higher than $500 that were active at the beginning of the month."
+    description: "Number of organizations with revenue higher than $500 that were active at the start of the month."
     sql: ${organization_id};;
     filters: [is_active_start_of_month: "Yes", is_under_500_usd: "No"]
     type: count_distinct
@@ -391,10 +401,20 @@ view: +fact_success_organization_monthly {
   }
 
   ### CHURN ###
+  measure: count_organizations_churned {
+    group_label: "Churn Metrics"
+    label: "Count Organizations Churned"
+    description: "Number of churned organizations (active at the start of the month)."
+    sql: ${organization_id};;
+    filters: [is_active_start_of_month: "Yes", is_churning_end_of_month: "Yes"]
+    type: count_distinct
+    value_format_name: decimal_0
+  }
+
   measure: count_organizations_500_churned {
     group_label: "Churn Metrics"
     label: "Count Organizations >$500 Churned"
-    description: "Number of churned organizations with revenue higher than $500."
+    description: "Number of churned organizations (active at the start of the month, with revenue higher than $500)."
     sql: ${organization_id};;
     filters: [is_active_start_of_month: "Yes", is_under_500_usd: "No", is_churning_end_of_month: "Yes"]
     type: count_distinct
@@ -412,8 +432,17 @@ view: +fact_success_organization_monthly {
 
   measure: perc_organizations_churned {
     group_label: "Churn Metrics"
+    label: "% Organizations Churned"
+    description: "Percentage of churned organizations (active at the start of the month)."
+    sql: ${count_organizations_churned} / nullif(${count_organizations_active_start_of_month},0) ;;
+    type: number
+    value_format_name: percent_2
+  }
+
+  measure: perc_organizations_500_churned {
+    group_label: "Churn Metrics"
     label: "% Organizations >$500 Churned"
-    description: "Percentage of churned organizations with revenue higher than $500."
+    description: "Percentage of churned organizations (active at the start of the month, with revenue higher than $500)."
     sql: ${count_organizations_500_churned} / nullif(${count_organizations_500_active_start_of_month},0) ;;
     type: number
     value_format_name: percent_2
@@ -610,6 +639,15 @@ view: +fact_success_organization_monthly {
   }
 
   measure: avg_arr_per_org {
+    group_label: "Revenue Metrics"
+    label: "AVG ARR per Organization"
+    description: "Average ARR per organization (active in month)."
+    sql: ${arr} / nullif(${count_organizations_active_start_of_month}, 0);;
+    type: number
+    value_format_name: usd_0
+  }
+
+  measure: avg_arr_per_org_500 {
     group_label: "Revenue Metrics"
     label: "AVG ARR per Organization >$500"
     description: "Average ARR per organization (>$500 and active in month)."
