@@ -570,3 +570,11 @@ Possible values:
 {% docs zendesk_support_deel_tickets__explain_the_core_issue_reported_techops %} 
 Field to provide an explanation about the techops issue reported to give more context to the ticket
 {% enddocs %}
+
+{% docs zendesk_support_deel_tickets__outbound_inbound %} 
+Custom field from Zendesk which tags the ticket as inbound or outbound.
+Logic is 
+Organization name is not Deel
+submitter is an agent (or is it requester?)
+first comment is public
+{% enddocs %}

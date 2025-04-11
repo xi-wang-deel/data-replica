@@ -35,6 +35,11 @@ tickets_field_history_aggregated as (
     from {{ ref('int_zendesk_support_deel__tickets_field_history_aggregated') }}
 ),
 
+stg_aisat_scores as (
+    select *
+    from {{ ref('stg_data_science_deel__ai_sat_score') }}
+),
+
 satisfaction_ratings as (
     select
         csat.*,
@@ -103,6 +108,13 @@ final as (
         field_history.agent_assigned_atm_incident_raised_user_id,
         t.ticket_form_id,
         csat.csat_group_id,
+        iff(
+            t.transferred_from_ticket_id is not null or t.follow_up_from_ticket_id is not null,
+            null,
+            t.escalated_from_ticket_id
+        ) as escalated_from_ticket_id_cleaned,
+        t.follow_up_from_ticket_id as follow_up_from_ticket_id_cleaned,
+        iff(t.follow_up_from_ticket_id is not null, null, t.transferred_from_ticket_id) as transferred_from_ticket_id_cleaned,
 
         t.type,
         t.url,
@@ -199,11 +211,14 @@ final as (
         csat.enduser_profile_type as csat_enduser_type,
         iff(
             has_csat_score = true,
-            coalesce(csat.csat_inserted_at, field_history.csat_created_at, t.created_at),
+            coalesce(csat.csat_inserted_at, field_history.csat_created_at, field_history.solved_at),
             null
         ) as csat_inserted_at,
         field_history.is_negative_csat,
         csat.csat_group_name,
+
+        -- AISAT details
+        aisat.final_sat_score as aisat_score,
 
         -- Custom fields
         t.custom_domain, --will update name later
@@ -266,7 +281,16 @@ final as (
         t.seconds_spent_on_last_ticket_update,
         t.total_seconds_spent_on_ticket,
         t.escalation_decline_reason,
-
+        coalesce(
+            t.outbound_inbound, -- field directly from ZD
+            case -- for tickets both this field was created, we replicate the logic of the field
+                when t.organization_name != 'Deel' and submitter.role = 'agent' and t.first_comment_is_public
+                    then 'outbound_ticket'
+                when contains(t.all_tags_aggregated, 'eor_welcome_email')
+                    then 'outbound_ticket'
+                else 'inbound_ticket'
+            end
+        ) as outbound_inbound,
         field_history.deel_advance_decision,
         field_history.poa_decision,
         field_history.eor_quote_decision,
@@ -298,6 +322,11 @@ final as (
         t.brand_is_default,
 
         --Tickets tagging for different flows
+        (
+            escalated_from_ticket_id_cleaned is null
+            and transferred_from_ticket_id_cleaned is null
+            and follow_up_from_ticket_id_cleaned is null
+        ) as is_root_ticket,
         tg.is_tagged_norah_pod as is_norah,
         tg.is_tagged_cx_escalated_to_external_teams as is_cx_escalated,
         tg.is_tagged_escalated_to__hrx as is_cx_escalated_to_ex,
@@ -385,8 +414,6 @@ final as (
             when
                 t.all_tags_aggregated ilike '%new_kyc_request%'
                 or t.all_tags_aggregated ilike '%manual_kyc%'
-                or t.all_tags_aggregated ilike '%fincrime__kyc_approval%'
-                or t.all_tags_aggregated ilike '%fincrime__kyc_rejection%'
                 then 'KYC'
             when
                 t.all_tags_aggregated ilike '%fincrime__edd_1_general%'
@@ -440,6 +467,8 @@ final as (
             on t.submitter_id = submitter.user_id
         left join int_users as requester
             on t.requester_id = requester.user_id
+        left join stg_aisat_scores as aisat
+            on t.ticket_id = aisat.ticket_id
 )
 
 select

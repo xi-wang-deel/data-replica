@@ -24,7 +24,7 @@ joined as (
         zd.root_ticket_id,
         zd.deel_ai_conversation_id,
         -- TODO: fix the below on the connectivity model to capture missing conversation_id in some ZD tickets
-        iff(zd.was_started_in_ai or zd.via_channel = 'deel_ai_email', 'AI', 'agent') as support_case_initiated_with, --hotfix to cover missing email cases from the connectivity model where deel_ai_conversation_id is missing in the ZD ticket
+        iff(zd.was_started_in_ai, 'AI', 'agent') as support_case_initiated_with, --hotfix to cover missing email cases from the connectivity model where deel_ai_conversation_id is missing in the ZD ticket
         'agent' as support_case_closed_by,
         zd.created_at,
         zd.solved_at as closed_at,
@@ -53,6 +53,9 @@ joined as (
         zd.csats_submitted as zd_csats_submitted,
         zd.negative_csats_submitted as negative_zd_csats_submitted,
         zd.csat_total_score as zd_csat_total_score,
+        zd.aisats_submitted as zd_aisats_submitted,
+        zd.negative_aisats_submitted as negative_zd_aisats_submitted,
+        zd.aisat_total_score as zd_aisat_total_score,
         deel_ai.feedbacks_submitted as deel_ai_csats_submitted,
         deel_ai.negative_feedbacks_submitted as negative_deel_ai_csats_submitted,
         deel_ai.feedback_total_score as deel_ai_csat_total_score,
@@ -67,7 +70,8 @@ joined as (
         zd.support_case_status,
         zd.case_type,
         zd.escalated_to_zd_at,
-        zd.conversation_ai_cost_usd
+        zd.conversation_ai_cost_usd,
+        zd.is_outbound
 
     from
         int_zendesk_support_cases as zd
@@ -109,6 +113,9 @@ joined as (
         0 as zd_csats_submitted,
         0 as negative_zd_csats_submitted,
         null as zd_csat_total_score,
+        0 as zd_aisats_submitted,
+        0 as negative_zd_aisats_submitted,
+        null as zd_aisat_total_score,
         feedbacks_submitted as deel_ai_csats_submitted,
         negative_feedbacks_submitted as negative_deel_ai_csats_submitted,
         feedback_total_score as deel_ai_csat_total_score,
@@ -128,7 +135,8 @@ joined as (
         end as support_case_status,
         null as case_type,
         null as escalated_to_zd_at,
-        conversation_ai_cost_usd
+        conversation_ai_cost_usd,
+        false as is_outbound
 
     from
         int_deel_ai_conversations
@@ -179,6 +187,9 @@ final as (
         joined.zd_csats_submitted,
         joined.negative_zd_csats_submitted,
         joined.zd_csat_total_score,
+        joined.zd_aisats_submitted,
+        joined.negative_zd_aisats_submitted,
+        joined.zd_aisat_total_score,
         coalesce(joined.deel_ai_csats_submitted, 0) as deel_ai_csats_submitted,
         coalesce(joined.negative_deel_ai_csats_submitted, 0) as negative_deel_ai_csats_submitted,
         joined.deel_ai_csat_total_score,
@@ -198,6 +209,9 @@ final as (
         joined.created_at,
         joined.closed_at,
         joined.escalated_to_zd_at as escalated_to_agent_at,
+
+        -- Booleans
+        joined.is_outbound,
 
         -- Semi-structured data
         joined.ticket_ids,

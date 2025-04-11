@@ -28,7 +28,7 @@ with chat_loads as (
         tic.is_spam_root_cause = false -- remove spam root causes
         and tic.form_name != 'Support Internal requests'
         and tic.via_channel != 'side_conversation'
-        and zd_groups.group_category = 'L1 Support'
+        and (zd_groups.group_category = 'L1 Support' or contains(tic.subject, '[MHR]')) -- hotfix to surface Managed HR tickets. TODO: understand need for L1 filter and see if we can remove it completely
 --and (zd_groups.name in ('Support L1', 'Norah') or tic.first_group_ever in ('Support L1', 'Norah'))
 ),
 

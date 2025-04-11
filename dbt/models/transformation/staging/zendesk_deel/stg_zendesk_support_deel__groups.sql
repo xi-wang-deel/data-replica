@@ -16,6 +16,7 @@ with final as (
         g.name,
         g.url,
         iff(g._fivetran_deleted = true, 'deleted', 'active') as group_status,
+        gc.ops_department,
         gc.group_category,
         gc.group_subcategory,
         case

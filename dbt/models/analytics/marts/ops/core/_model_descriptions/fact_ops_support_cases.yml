@@ -151,3 +151,19 @@ models:
       - name: escalated_to_agent_at
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__escalated_to_zd_at") }}
+
+      - name: is_outbound
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__is_outbound") }}
+
+      - name: zd_aisat_total_score
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__aisat_total_score") }}
+
+      - name: zd_aisats_submitted
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__aisats_submitted") }}
+
+      - name: zd_negative_aisats_submitted
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__negative_aisats_submitted") }}

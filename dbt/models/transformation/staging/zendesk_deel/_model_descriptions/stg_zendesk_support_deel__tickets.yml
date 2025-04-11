@@ -476,3 +476,7 @@ models:
       - name: total_seconds_spent_on_ticket
         description: |
           {{ doc("zendesk_support_deel_tickets__total_seconds_spent_on_ticket") }}
+
+      - name: outbound_inbound
+        description: |
+          {{ doc("zendesk_support_deel_tickets__outbound_inbound") }}

@@ -78,7 +78,10 @@ ticket_movement_and_linked_ticket_metrics as (
         listagg(distinct t.via_channel, ', ') as channel_list,
         count(t.agent_csat_score) as csats_submitted,
         count(case when t.agent_csat_score < 3 then t.ticket_id end) as negative_csats_submitted,
-        sum(t.agent_csat_score) as csat_total_score
+        sum(t.agent_csat_score) as csat_total_score,
+        count(t.aisat_score) as aisats_submitted,
+        count(case when t.aisat_score < 3 then t.ticket_id end) as negative_aisats_submitted,
+        sum(t.aisat_score) as aisat_total_score
 
     from
         int_events_history as e
@@ -95,8 +98,7 @@ other_ticket_metrics as (
         zd_events.root_ticket_id,
         min(zd_events.event_started_at) as created_at,
         count(distinct case when zd_events.event_category = 'assign' then zd_events.event_starting_value_raw end) as distinct_zd_agents,
-        count(distinct j.jira_assignee_id) as distinct_jira_agents,
-        boolor_agg(zd_events.event_category = 'ai_chat') as was_started_in_ai
+        count(distinct j.jira_assignee_id) as distinct_jira_agents
     from
         int_events_history as zd_events
         left join jira_assignees as j
@@ -161,6 +163,9 @@ final as (
         tm.csats_submitted,
         tm.negative_csats_submitted,
         tm.csat_total_score::int as csat_total_score,
+        tm.aisats_submitted,
+        tm.negative_aisats_submitted,
+        tm.aisat_total_score,
         metrics.first_reply_time_business_seconds,
         metrics.first_reply_time_calendar_seconds,
         metrics.processing_time_business_seconds,
@@ -177,16 +182,18 @@ final as (
         deel_ai.conversation_ai_cost_usd,
 
         -- Booleans
-        om.was_started_in_ai,
-        (
+        (root_ticket.deel_ai_conversation_id is not null) as was_started_in_ai,
+        coalesce(
             root_ticket.first_group_category_ever = 'L1 Support'
-            and tm.last_group_category = 'L1 Support'
+            and tm.last_group_category = 'L1 Support',
+            false
         ) as is_fully_handled_by_l1,
+        (root_ticket.outbound_inbound = 'outbound_ticket') as is_outbound,
 
         -- Timestamps
         om.created_at,
         tm.solved_at,
-        iff(om.was_started_in_ai, tm.zd_ticket_first_created_at, null) as escalated_to_zd_at,
+        iff(was_started_in_ai, tm.zd_ticket_first_created_at, null) as escalated_to_zd_at,
 
         -- Semi structured data
         tm.ticket_ids,
@@ -219,7 +226,6 @@ final as (
     where
         root_ticket.exclude_from_analytics = false
         and root_ticket.via_channel_category != 'internal'
-        and root_ticket.is_submitted_by_deel = false -- remove outbound support cases
 )
 
 select *

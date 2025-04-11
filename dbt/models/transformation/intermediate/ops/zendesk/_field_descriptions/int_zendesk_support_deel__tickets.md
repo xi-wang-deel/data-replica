@@ -310,4 +310,9 @@ Indicates the Product Team mapped to a Root Cause in the Master List.
 Indicates the Product Vertical mapped to a Root Cause in the Master List.
 {% enddocs %}
 
+{% docs int_zendesk_support_deel_tickets__outbound_inbound %}
+If the custom outbound_inbound field directly from ZD is not available, then we fall back on replicated logic.
+This will be the case for tickets before March 7th 2025.
+{% enddocs %}
+
 

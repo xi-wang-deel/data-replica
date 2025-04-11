@@ -115,3 +115,19 @@ Solved timestamp of the last ticket movement on the support case
 {% docs int_zendesk_support_deel__support_cases__escalated_to_zd_at %}
 Timestamp when the support case was escalated from AI to an agent.
 {% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__is_outbound %}
+True if the root ticket of the support case is outbound
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__aisat_total_score %}
+Total score of all AISATs submitted for tickets in the support case chain
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__aisats_submitted %}
+Total number of AISATs submitted for tickets in the support case chain
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__negative_aisats_submitted %}
+Total number of AISATs submitted for tickets in the support case chain that were less than 3
+{% enddocs %}

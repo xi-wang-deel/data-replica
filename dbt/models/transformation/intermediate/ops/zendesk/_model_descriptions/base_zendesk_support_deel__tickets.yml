@@ -50,3 +50,7 @@ models:
       - name: is_spam_root_cause
         description: |
           {{ doc("base_zendesk_support_deel__tickets__is_spam_root_cause") }}
+
+      - name: outbound_inbound
+        description: |
+          {{ doc("zendesk_support_deel_tickets__outbound_inbound") }}

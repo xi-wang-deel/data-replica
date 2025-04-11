@@ -138,6 +138,19 @@ all_tags_aggregated as (
     group by 1
 ),
 
+organizations as (
+    select *
+    from {{ ref('stg_zendesk_support_deel__organizations') }}
+),
+
+comment_type as (
+    select
+        ticket_id,
+        is_public
+    from {{ ref('stg_zendesk_support_deel__tickets_comments') }}
+    qualify row_number() over (partition by ticket_id order by created) = 1
+),
+
 channel_mappings as (
 /* --noqa
     This CTE creates a mapping for ticket channels based on a google sheet
@@ -307,6 +320,7 @@ final as (
         tickets.g2n_what_was_the_reason_provided,
         tickets.g2n_have_you_been_overpaid_or_underpaid,
         tickets.escalation_decline_reason,
+        tickets.outbound_inbound,
 
         airc.ai_root_cause,
         cm2.domain_label as ai_domain,
@@ -325,6 +339,8 @@ final as (
         all_tags.all_tags_aggregated,
 
         ticket_form.name as form_name,
+
+        o.name as organization_name,
 
         -- Numerics
         tickets.ai_sentiment_comment_count,
@@ -348,6 +364,7 @@ final as (
         b.is_active as brand_is_active,
         b.is_default as brand_is_default,
         (coalesce(tickets.custom_root_cause_support, '') in {{ spam_rc_list }}) as is_spam_root_cause,
+        c.is_public as first_comment_is_public,
 
         -- Dates
 
@@ -386,6 +403,10 @@ final as (
             on tickets.ticket_id = airc.ticket_id
         left join domain_product_team_matching as cm2
             on airc.ai_root_cause = cm2.root_cause_raw_name
+        left join organizations as o
+            on tickets.organization_id = o.organization_id
+        left join comment_type as c
+            on tickets.ticket_id = c.ticket_id
     -- removes duplicates due to sunshine error --noqa
     where contains(all_tags.all_tags_aggregated, 'sunshine_error1201') = false --noqa
         and tickets.status != 'deleted'

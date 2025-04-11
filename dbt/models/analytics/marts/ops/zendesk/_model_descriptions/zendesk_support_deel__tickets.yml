@@ -1744,3 +1744,7 @@ models:
     - name: first_open_at
       description: |
         {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__first_open_at") }}
+
+    - name: outbound_inbound
+      description: |
+        {{ doc("int_zendesk_support_deel_tickets__outbound_inbound") }}

@@ -46,7 +46,7 @@ zendesk_tickets as (  /* Zendesk tickets per conversation */
         min_by(ticket_id, created_at) as first_ticket_id,
         array_agg(ticket_id) within group (order by created_at) as ticket_ids,
         count(ticket_id) as count_of_zendesk_tickets
-    from {{ ref('stg_zendesk_support_deel__tickets') }}
+    from {{ ref('int_zendesk_support_deel__tickets') }}
     where
         deel_ai_conversation_id is not null
         and created_at >= '2024-08-23'  /* minumum available date */

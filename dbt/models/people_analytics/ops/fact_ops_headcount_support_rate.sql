@@ -25,8 +25,8 @@ with internal_department_costs as (
     select
         *,
         case
-            when department_tier_3 = 'FinTech Operations' and department_tier_4 in ('FinCrime', 'TechOps')
-                then nullif(department_tier_4, '')
+            when department_tier_3 = 'FinTech Operations'
+                then coalesce(nullif(department_tier_4, ''), 'FinTech Other')
             when department_tier_2 in ('Customer Operations', 'Operations')
                 then nullif(department_tier_3, '')
             when department_tier_2 in ('Safeguard Global', 'Safeguard Pay')
@@ -39,7 +39,7 @@ with internal_department_costs as (
             -- the reason for this is to protect the salary data
             when monthly_role_type_count < 3
                 then 'Other'
-            else simplified_job_title
+            else replace(simplified_job_title, 'Payment Operations Associate', 'Payment Operations Specialist') -- hotfix from this https://letsdeel.slack.com/archives/C08E2N8656V/p1744307361589599?thread_ts=1743766318.902079&cid=C08E2N8656V
         end as role_type,
         case
             when department = 'Customer Support & Services' and role_type not in {{ active_support_roles }}

@@ -36,6 +36,18 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__csats_submitted") }}
 
+      - name: aisat_total_score
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__aisat_total_score") }}
+
+      - name: aisats_submitted
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__aisats_submitted") }}
+
+      - name: negative_aisats_submitted
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__negative_aisats_submitted") }}
+
       - name: root_cause_support
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__root_cause_support") }}
@@ -151,3 +163,7 @@ models:
       - name: escalated_to_zd_at
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__escalated_to_zd_at") }}
+
+      - name: is_outbound
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__is_outbound") }}
