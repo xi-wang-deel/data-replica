@@ -1825,6 +1825,13 @@ view: dim_organization {
     description: "Boolean, whether the organization has reseller tag in the admin platform."
   }
 
+  dimension: has_paygroup_tag {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}.has_paygroup_tag ;;
+    description: "Boolean, whether the organization has pay group customer tag in the admin platform."
+  }
+
 #}
 
 ##################
