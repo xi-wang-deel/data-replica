@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: int_gp_pricing_breakpoint_changelogs
+    config:
+      group: payroll
+    description:  |
+
+      Changelog model storing historical platform fee, starter fee and leaver fee by breakpoints for GP entities. 
+      This model should be used ONLY to get historical pricing per entities. To query current entity pricing, use int_gp_pricing.sql.
+      Only pricing change done through Deel Admin is captured by this model. 
+      Pricing created/updated from the Salesforce flow is not captured as stated in link: https://letsdeel.slack.com/archives/C08D8F5SYQP/p1742266011794109?thread_ts=1741730661.271889&cid=C08D8F5SYQP
+      ~11% of entities don't have a record in int_gp_pricing_changelogs.sql model but with pricing data stored in int_gp_pricing.sql.
+      Some records/entities only exist in this model and not in int_gp_pricing.sql but the pricing data is null. For now, these records are not excluded because they are an attempt to create a new pricing and can be used downstream
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_gp_pricing_breakpoint_changelogs__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("int_gp_pricing__legal_entity_id") }}
+
+      - name: breakpoint_sequence
+        description: |
+          {{ doc("int_gp_pricing__breakpoint_sequence") }}
+
+      - name: currency
+        description: |
+          {{ doc("int_gp_pricing__currency") }}
+
+      - name: effective_from
+        description: |
+          {{ doc("int_gp_pricing_changelogs__effective_from") }}
+
+      - name: effective_to
+        description: |
+          {{ doc("int_gp_pricing_changelogs__effective_to") }}
+
+      - name: fee_leaver
+        description: |
+          {{ doc("int_gp_pricing__fee_leaver") }}
+
+      - name: fee_starter
+        description: |
+          {{ doc("int_gp_pricing__fee_starter") }}
+
+      - name: int_gp_pricing_changelog_unique_key
+        description: |
+          {{ doc("int_gp_pricing_changelogs__unique_key") }}
+
+      - name: lower_bound_contracts_count
+        description: |
+          {{ doc("int_gp_pricing__lower_bound_contracts_count") }}
+
+      - name: platform_fee
+        description: |
+          {{ doc("stg_deel_public__pricing_breakpoint__platform_fee") }}
+
+      - name: pricing_order
+        description: |
+          {{ doc("int_gp_pricing_changelogs__pricing_order") }}
+
+      - name: upper_bound_contracts_count
+        description: |
+          {{ doc("int_gp_pricing__upper_bound_contracts_count") }}
