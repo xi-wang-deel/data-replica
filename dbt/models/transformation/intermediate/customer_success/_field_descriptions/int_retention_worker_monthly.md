@@ -22,6 +22,14 @@ This field describes the type of product activity for an organization's worker i
     *Return: The worker's product activity resumed after being at risk.
 {% enddocs %}
 
+{% docs int_retention_worker_monthly__workers_expected_mom %}
+Number of workers that should be present this month if nothing had changed. Baseline to measure the impact of churn, upgrades, downgrades.
+{% enddocs %}
+
+{% docs int_retention_worker_monthly__workers_retained_mom %}
+Number of workers that should have continued into this month, if no new, upsell or saved activity occurred. 
+{% enddocs %}
+
 {% docs int_retention_worker_monthly__workers_new_business_mom %}
 Number of workers categorized as new business this month, based on generating their first SaaS revenue. Compared to the previous month.
 {% enddocs %}
@@ -52,6 +60,14 @@ Number of workers who churned this month, defined as two consecutive months with
 
 {% docs int_retention_worker_monthly__workers_win_back_mom %}
 Number of workers whose product activity resumed this month after previously being marked as churned. Compared to the previous month.
+{% enddocs %}
+
+{% docs int_retention_worker_monthly__mrr_expected_mom %}
+MRR the account should have generated this month if nothing had changed. Baseline to measure the impact of churn, upgrades, downgrades.
+{% enddocs %}
+
+{% docs int_retention_worker_monthly__mrr_retained_mom %}
+MRR that should have continued into this month, if no new, upsell or saved activity occurred. 
 {% enddocs %}
 
 {% docs int_retention_worker_monthly__mrr_new_mom %}

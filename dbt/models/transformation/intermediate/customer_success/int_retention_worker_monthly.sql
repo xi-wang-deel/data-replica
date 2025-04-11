@@ -212,8 +212,27 @@ final as (
 
             {% if not loop.last %} {% endif %}
         {% endfor %}
-
+        iff(
+            saas_revenue_activity_type not in ('new_business', 'win_back', 'price_up'),
+            1,
+            0
+        ) as workers_expected_mom,
+        iff(
+            saas_revenue_activity_type not in ('new_business', 'win_back', 'price_up', 'churn', 'churned', 'return'),
+            1,
+            0
+        ) as workers_retained_mom,
         -- MRR
+        iff(
+            saas_revenue_activity_type in ('new_business', 'win_back', 'price_up'),
+            0,
+            coalesce(prev_saas_revenue_usd_1mth, prev_saas_revenue_usd_2mth, 0)
+        ) as mrr_expected_mom,
+        iff(
+            saas_revenue_activity_type in ('new_business', 'win_back', 'price_up', 'churn', 'churned', 'return'),
+            0,
+            coalesce(prev_saas_revenue_usd_1mth, prev_saas_revenue_usd_2mth, 0)
+        ) as mrr_retained_mom,
         iff(saas_revenue_activity_type = 'new_business', saas_rev_diff, 0) as mrr_new_mom,
         iff(saas_revenue_activity_type = 'price_up', saas_rev_diff, 0) as mrr_expanded_mom,
         iff(saas_revenue_activity_type = 'price_down', saas_rev_diff, 0) as mrr_contracted_mom,

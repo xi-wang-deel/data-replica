@@ -39,6 +39,8 @@ final as (
         -- Numerics
         -- Product Activity Type
         workers_active_start_of_month,
+        workers_expected_mom,
+        workers_retained_mom,
         workers_new_business_mom,
         workers_flat_mom,
         workers_upgrade_mom,
@@ -49,6 +51,8 @@ final as (
         workers_win_back_mom,
 
         -- MRR
+        mrr_expected_mom,
+        mrr_retained_mom,
         mrr_new_mom,
         mrr_expanded_mom,
         mrr_contracted_mom,

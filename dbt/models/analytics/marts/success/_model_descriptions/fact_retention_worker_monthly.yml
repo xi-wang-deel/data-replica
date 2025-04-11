@@ -41,6 +41,14 @@ models:
       - name: product_activity_type
         description: |
           {{ doc("int_retention_worker_monthly__product_activity_type") }}
+      
+      - name: workers_expected_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__workers_expected_mom") }}
+          
+      - name: workers_retained_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__workers_retained_mom") }}
 
       - name: workers_new_business_mom
         description: |
@@ -73,6 +81,14 @@ models:
       - name: workers_win_back_mom
         description: |
           {{ doc("int_retention_worker_monthly__workers_win_back_mom") }}
+      
+      - name: mrr_expected_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__mrr_expected_mom") }}
+
+      - name: mrr_retained_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__mrr_retained_mom") }}
 
       - name: mrr_new_mom
         description: |
