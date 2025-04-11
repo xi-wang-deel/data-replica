@@ -297,3 +297,7 @@ Total number of overdue invoices for USP contracts
 {% docs export_gainsight_organizations__count_days_usp_outstanding %}
 The highest number of days between the due date and current date, pulled from the oldest outstanding invoice.
 {% enddocs %}
+
+{% docs gainsight_organizations__total_reporting_tool_usage %}
+The total number of times the Reporting Tool was used (Total Dashboard Usage + Total Custom Data Report Usage) in the last month.
+{% enddocs %}

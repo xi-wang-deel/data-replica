@@ -94,6 +94,7 @@ final as (
         count_gp_entity_soft_churn,
         count_gp_entity_hard_churn,
         count_entities,
+        total_reporting_tool_usage,
         -- Contracts
         count_contracts_active_total,
         count_contracts_active_eor,

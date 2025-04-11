@@ -603,6 +603,15 @@
 
         group by 1
     ),
+
+    org_tool_usage as (
+        select
+            organization_id,
+            sum(reporting_usage) as total_reporting_tool_usage
+        from {{ ref('rpt_cs_reporting_tool_usage') }}
+        where reporting_month = date_trunc('month', current_date - interval '1 month')
+        group by 1
+    ),
     -----------------------
     -----------------------
 
@@ -657,6 +666,7 @@
             gp_churn.count_gp_entity_soft_churn,
             gp_churn.count_gp_entity_hard_churn,
             o.count_entities,
+            otu.total_reporting_tool_usage,
 
             -- Contracts
             o.count_total_contracts_active as count_contracts_active_total,
@@ -850,6 +860,8 @@
                 on o.organization_id = pfrl.organization_id
             left join payroll_funding_reminders_dates as pfrd
                 on o.organization_id = pfrd.organization_id
+            left join org_tool_usage as otu
+                on o.organization_id = otu.organization_id
     )
 
     select *

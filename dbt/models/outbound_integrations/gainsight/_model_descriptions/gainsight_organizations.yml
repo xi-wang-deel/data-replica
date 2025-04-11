@@ -567,3 +567,7 @@ models:
       - name: enabled_integrations
         description: |
           {{ doc("base_organization__enabled_integrations") }}
+      
+      - name: total_reporting_tool_usage
+        description: |
+          {{ doc("gainsight_organizations__total_reporting_tool_usage") }}
