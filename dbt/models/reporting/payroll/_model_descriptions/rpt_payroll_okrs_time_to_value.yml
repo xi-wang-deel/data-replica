@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: rpt_payroll_okrs_time_to_value
+    config:
+      group: payroll
+    description:  |
+      This table provides interim reporting on the Entities Time to Value calculation for the Payroll Lifecycle Q2 OKRs
+
+    columns:
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("rpt_payroll_okrs_time_to_value__payroll_legal_entity_id") }}
+        data_tests:
+          - not_null
+          - unique
+          
+      - name: invoice_id
+        description: |
+          {{ doc("rpt_payroll_okrs_time_to_value__invoice_id") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("rpt_payroll_okrs_time_to_value__legal_entity_name") }}
+
+      - name: invoice_admin_dash_link
+        description: |
+          {{ doc("rpt_payroll_okrs_time_to_value__invoice_admin_dash_link") }}
+
+      - name: entity_time_to_value
+        description: |
+          {{ doc("rpt_payroll_okrs_time_to_value__entity_time_to_value") }}
+
+      - name: onboarding_start_date
+        description: |
+          {{ doc("rpt_payroll_okrs_time_to_value__onboarding_start_date") }}
+
+      - name: invoice_created_at
+        description: |
+          {{ doc("rpt_payroll_okrs_time_to_value__invoice_created_at") }}
+
+      - name: invoice_due_date
+        description: |
+          {{ doc("rpt_payroll_okrs_time_to_value__invoice_due_date") }}
