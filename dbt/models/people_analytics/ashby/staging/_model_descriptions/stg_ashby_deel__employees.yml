@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_ashby_deel__employees
+    config:
+      group: people
+    description: |
+      This staging file is for preparing the ashby_data_share.shares.employee source for downstream data modeling.
+    columns:
+      - name: employee_id
+        description: |
+          {{ doc("stg_ashby_deel__employees__employee_id") }}
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_ashby_deel__employees__organization_id") }}
+      
+      - name: manager_id
+        description: |
+          {{ doc("stg_ashby_deel__employees__manager_id") }}
+      
+      - name: user_id
+        description: |
+          {{ doc("stg_ashby_deel__employees__user_id") }}
+      
+      - name: imported_id
+        description: |
+          {{ doc("stg_ashby_deel__employees__imported_id") }}
+
+      - name: is_alumni
+        description: |
+          {{ doc("stg_ashby_deel__employees__is_alumni") }}
+      
+      - name: employment_end_date
+        description: |
+          {{ doc("stg_ashby_deel__employees__employment_end_date") }}
+      
+      - name: employment_start_date
+        description: |
+          {{ doc("stg_ashby_deel__employees__employment_start_date") }}
+      
+      - name: employee_updated_at
+        description: |
+          {{ doc("stg_ashby_deel__employees__employee_updated_at") }}
+      
+      - name: employee_created_at
+        description: |
+          {{ doc("stg_ashby_deel__employees__employee_created_at") }}
+      
+      - name: ___extracted_at
+        description: |
+          {{ doc("stg_ashby_deel__employees_____extracted_at") }}
+      

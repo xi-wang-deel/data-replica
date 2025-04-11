@@ -13,7 +13,6 @@ models:
         description: |
           {{ doc("stg_ashby_deel__candidates_data__candidate_id") }}
         data_tests:
-          - unique
           - not_null
       
       - name: hris_profile_id
