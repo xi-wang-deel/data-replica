@@ -97,12 +97,20 @@ explore: fact_organization_product_features_usage_monthly {
 }
 
 explore: fact_product_recommendations_adoption {
+  view_label: "» Product Recomendations Adoption - Evaluation model"
   description: "This model shows the product recommendation cycles and adoption status to track the success of recommendations made through various channels"
   join: dim_product_features {
     view_label: "Product / Feature details"
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_product_recommendations_adoption.product} = ${dim_product_features.feature_name} ;;
+  }
+
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_product_recommendations_adoption.organization_id} = to_char(${dim_organization.organization_id}) ;;
   }
 }
 
