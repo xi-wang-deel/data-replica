@@ -916,6 +916,14 @@ explore: dim_gp_entities {
 
   }
 
+  join:  dim_gp_employments {
+    view_label: "» Global Payroll Entities"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${dim_gp_employments.payroll_legal_entity_id} ;;
+    fields: [dim_gp_employments.count_contracts]
+  }
+
 }
 
 explore: fact_gp_employments_activity {
