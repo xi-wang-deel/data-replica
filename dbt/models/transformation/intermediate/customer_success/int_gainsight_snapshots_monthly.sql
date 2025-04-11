@@ -13,7 +13,11 @@ with monthly_snapshots as (
         date_trunc('month', partition_date) as reporting_month,
         partition_date as reporting_date,
         to_varchar(organization_id_2_gc) as organization_id,
-        csm_client_segment_gc as csm_client_segment
+        iff(
+            lower(csm_client_segment_gc) in ('smb - scale', 'smb - pooled scale'),
+            'smb - pooled scale',
+            lower(csm_client_segment_gc)
+        ) as csm_client_segment
 
     from
         {{ ref('stg_gainsight_deel__company_history') }}

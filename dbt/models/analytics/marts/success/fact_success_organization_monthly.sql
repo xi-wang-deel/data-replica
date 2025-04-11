@@ -267,7 +267,7 @@ int_retention_worker_monthly as (
 **                         CALCULATION CTEs                          **
 **********************************************************************/
 
--- Enrich int_retention_organization_monthly in order to be able to retrieve lagged engagement fields
+-- Enrich int_retention_organization_monthly in order to be able to retrieve lagged fields
 irom_enriched as (
     select
         irom.*,
@@ -281,7 +281,23 @@ irom_enriched as (
         e.days_since_last_non_email_activity,
         cts.data_score,
         cts.risk_score,
-        cts.tech_stack_score
+        cts.tech_stack_score,
+        -- Preparing to avoid conflict with DR-23359
+        igsm.csm_client_segment,
+        igsm.csm_client_segment_current,
+        isad.account_id,
+        isad.csm_id,
+        isad.csm_id_current,
+        isad.account_owner_id,
+        isad.account_owner_id_current,
+        su1.name as csm_name,
+        su2.name as csm_name_current,
+        su1.manager_name as csm_manager_name,
+        su2.manager_name as csm_manager_name_current,
+        su3.name as account_owner_name,
+        su4.name as account_owner_name_current,
+        lower(su3.sales_role) as sales_role_account_owner,
+        lower(su4.sales_role) as sales_role_account_owner_current,
 
     from
         int_retention_organization_monthly as irom
@@ -293,6 +309,23 @@ irom_enriched as (
             on
                 irom.organization_id = cts.organization_id
                 and irom.reporting_month = cts.reporting_month
+        left join int_gainsight_snapshots_monthly as igsm
+            on
+                irom.organization_id = igsm.organization_id
+                and irom.reporting_month = igsm.reporting_month
+        -- Preparing to avoid conflict with DR-23359
+        left join int_salesforce_accounts_daily as isad
+            on
+                irom.organization_id = isad.organization_id
+                and irom.reporting_month = isad.reporting_month
+        left join salesforce_users as su1
+            on isad.csm_id = su1.user_id
+        left join salesforce_users as su2
+            on isad.csm_id_current = su2.user_id
+        left join salesforce_users as su3
+            on isad.account_owner_id = su3.user_id
+        left join salesforce_users as su4
+            on isad.account_owner_id_current = su4.user_id
 ),
 
 -- Retrieve revenue for previous months
@@ -307,7 +340,8 @@ irome_lagged as (
         lag(engagement_strength, 2, null) over (partition by organization_id order by reporting_month asc) as engagement_strength_2m,
         lag(data_score, 2, null) over (partition by organization_id order by reporting_month asc) as data_score_2m,
         lag(risk_score, 2, null) over (partition by organization_id order by reporting_month asc) as risk_score_2m,
-        lag(tech_stack_score, 2, null) over (partition by organization_id order by reporting_month asc) as tech_stack_score_2m
+        lag(tech_stack_score, 2, null) over (partition by organization_id order by reporting_month asc) as tech_stack_score_2m,
+        lag(csm_client_segment, 12, null) over (partition by organization_id order by reporting_month asc) as csm_client_segment_12m
 
     from
         irom_enriched
@@ -319,11 +353,11 @@ final as (
         -- IDs --
         iromel.unique_key,
         iromel.organization_id,
-        isad.account_id,
-        isad.csm_id_current,
-        isad.csm_id,
-        isad.account_owner_id_current,
-        isad.account_owner_id,
+        iromel.account_id,
+        iromel.csm_id,
+        iromel.csm_id_current,
+        iromel.account_owner_id,
+        iromel.account_owner_id_current,
 
         -- Dates / Timestamps --
         iromel.reporting_month,
@@ -360,17 +394,18 @@ final as (
         iromel.csm_engagement_framework_status_2m,
         iromel.engagement_strength,
         iromel.engagement_strength_2m,
-        igsm.csm_client_segment_current,
-        su1.name as csm_name_current,
-        su1.manager_name as csm_manager_name_current,
-        su2.name as csm_name,
-        su2.manager_name as csm_manager_name,
-        su3.name as account_owner_name_current,
-        lower(su3.sales_role) as sales_role_account_owner_current,
-        su4.name as account_owner_name,
-        lower(su4.sales_role) as sales_role_account_owner,
+        iromel.csm_client_segment,
+        iromel.csm_client_segment_current,
+        iromel.csm_client_segment_12m,
+        iromel.csm_name,
+        iromel.csm_name_current,
+        iromel.csm_manager_name,
+        iromel.csm_manager_name_current,
+        iromel.account_owner_name,
+        iromel.account_owner_name_current,
+        iromel.sales_role_account_owner,
+        iromel.sales_role_account_owner_current,
         mp.saas_generating_primary_product_codes,
-        igsm.csm_client_segment as csm_client_segment,
 
         -- Numeric --
         iromel.revenue_usd,
@@ -443,22 +478,6 @@ final as (
             on
                 iromel.organization_id = mp.organization_id
                 and iromel.reporting_month = mp.reporting_month
-        left join int_gainsight_snapshots_monthly as igsm
-            on
-                iromel.organization_id = igsm.organization_id
-                and iromel.reporting_month = igsm.reporting_month
-        left join int_salesforce_accounts_daily as isad
-            on
-                iromel.organization_id = isad.organization_id
-                and iromel.reporting_month = isad.reporting_month
-        left join salesforce_users as su1
-            on isad.csm_id_current = su1.user_id
-        left join salesforce_users as su2
-            on isad.csm_id = su2.user_id
-        left join salesforce_users as su3
-            on isad.account_owner_id_current = su3.user_id
-        left join salesforce_users as su4
-            on isad.account_owner_id = su4.user_id
         -- we might still want to join this on looker in order to have drill-downs
         left join int_cached_overdue_invoices as icoi
             on

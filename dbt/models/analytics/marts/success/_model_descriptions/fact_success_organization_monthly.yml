@@ -22,21 +22,21 @@ models:
         description: |
           {{ doc("base_organization__account_id") }}
 
-      - name: csm_id_current
-        description: |
-          {{ doc("fact_success_organization_monthly__csm_id_current") }}
-
       - name: csm_id
         description: |
           {{ doc("fact_success_organization_monthly__csm_id") }}
 
-      - name: account_owner_id_current
+      - name: csm_id_current
         description: |
-          {{ doc("fact_success_organization_monthly__account_owner_id_current") }}
+          {{ doc("fact_success_organization_monthly__csm_id_current") }}
 
       - name: account_owner_id
         description: |
           {{ doc("fact_success_organization_monthly__account_owner_id") }}
+
+      - name: account_owner_id_current
+        description: |
+          {{ doc("fact_success_organization_monthly__account_owner_id_current") }}
 
       - name: reporting_month
         description: |
@@ -158,49 +158,53 @@ models:
         description: |
           {{ doc("fact_success_organization_monthly__engagement_strength_2m") }}
 
+      - name: csm_client_segment
+        description: |
+          {{ doc("fact_success_organization_monthly__csm_client_segment") }}
+
       - name: csm_client_segment_current
         description: |
           {{ doc("fact_success_organization_monthly__csm_client_segment_current") }}
 
-      - name: csm_name_current
+      - name: csm_client_segment_12m
         description: |
-          {{ doc("fact_success_organization_monthly__csm_name_current") }}
-
-      - name: csm_manager_name_current
-        description: |
-          {{ doc("fact_success_organization_monthly__csm_manager_name_current") }}
+          {{ doc("fact_success_organization_monthly__csm_client_segment_12m") }}
 
       - name: csm_name
         description: |
           {{ doc("fact_success_organization_monthly__csm_name") }}
 
+      - name: csm_name_current
+        description: |
+          {{ doc("fact_success_organization_monthly__csm_name_current") }}
+
       - name: csm_manager_name
         description: |
           {{ doc("fact_success_organization_monthly__csm_manager_name") }}
+
+      - name: csm_manager_name_current
+        description: |
+          {{ doc("fact_success_organization_monthly__csm_manager_name_current") }}
+        
+      - name: account_owner_name
+        description: |
+          {{ doc("fact_success_organization_monthly__account_owner_name") }}
 
       - name: account_owner_name_current
         description: |
           {{ doc("fact_success_organization_monthly__account_owner_name_current") }}
 
-      - name: sales_role_account_owner_current
-        description: |
-          {{ doc("fact_success_organization_monthly__sales_role_account_owner_current") }}
-
-      - name: account_owner_name
-        description: |
-          {{ doc("fact_success_organization_monthly__account_owner_name") }}
-
       - name: sales_role_account_owner
         description: |
           {{ doc("fact_success_organization_monthly__sales_role_account_owner") }}
 
+      - name: sales_role_account_owner_current
+        description: |
+          {{ doc("fact_success_organization_monthly__sales_role_account_owner_current") }}
+
       - name: saas_generating_primary_product_codes
         description: |
           {{ doc("fact_success_organization_monthly__saas_generating_primary_product_codes") }}
-
-      - name: csm_client_segment
-        description: |
-          {{ doc("fact_success_organization_monthly__csm_client_segment") }}
       
       - name: revenue_usd
         description: |

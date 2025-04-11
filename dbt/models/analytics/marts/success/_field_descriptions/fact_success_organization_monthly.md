@@ -1,19 +1,19 @@
 # fact_success_organization_monthly
 
-{% docs fact_success_organization_monthly__csm_id_current %}
-Salesforce user ID of the CSM assigned to the organization on the current date.
-{% enddocs %}
-
 {% docs fact_success_organization_monthly__csm_id %}
 Salesforce user ID of the CSM assigned to the organization on the reporting month.
 {% enddocs %}
 
-{% docs fact_success_organization_monthly__account_owner_id_current %}
-Salesforce user ID of the Account Onwer assigned to the organization on the current date.
+{% docs fact_success_organization_monthly__csm_id_current %}
+Salesforce user ID of the CSM assigned to the organization on the current date.
 {% enddocs %}
 
 {% docs fact_success_organization_monthly__account_owner_id %}
 Salesforce user ID of the Account Onwer assigned to the organization on the reporting month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__account_owner_id_current %}
+Salesforce user ID of the Account Onwer assigned to the organization on the current date.
 {% enddocs %}
 
 {% docs fact_success_organization_monthly__reporting_month %}
@@ -68,48 +68,52 @@ Classifies the Client's engagement level into a the CSM Engagement Framework cat
 Classification of the level of engagement strength for each Organization between 'Disengaged', 'Low Engagement', 'High Engagement' and 'Slack Engagement', 2 months prior to the Reporting Month.
 {% enddocs %}
 
+{% docs fact_success_organization_monthly__csm_client_segment %}
+Organization CSM segment at the reporting date.
+{% enddocs %}
+
 {% docs fact_success_organization_monthly__csm_client_segment_current %}
 Organization CSM segment at the current date.
 {% enddocs %}
 
-{% docs fact_success_organization_monthly__csm_name_current %}
-Name of the CSM assigned to the organization at the current date.
-{% enddocs %}
-
-{% docs fact_success_organization_monthly__csm_manager_name_current %}
-Name of the manager of the CSM assigned to the organization at the current date.
+{% docs fact_success_organization_monthly__csm_client_segment_12m %}
+Organization CSM segment 12 months prior to the Reporting Month.
 {% enddocs %}
 
 {% docs fact_success_organization_monthly__csm_name %}
 Name of the CSM assigned to the organization at the reporting date.
 {% enddocs %}
 
+{% docs fact_success_organization_monthly__csm_name_current %}
+Name of the CSM assigned to the organization at the current date.
+{% enddocs %}
+
 {% docs fact_success_organization_monthly__csm_manager_name %}
 Name of the manager of the CSM assigned to the organization at the reporting date.
 {% enddocs %}
 
-{% docs fact_success_organization_monthly__account_owner_name_current %}
-Name of the Account Owner assigned to the organization at the current date.
-{% enddocs %}
-
-{% docs fact_success_organization_monthly__sales_role_account_owner_current %}
-Sales role of the Account Owner assigned to the organization at the current date.
+{% docs fact_success_organization_monthly__csm_manager_name_current %}
+Name of the manager of the CSM assigned to the organization at the current date.
 {% enddocs %}
 
 {% docs fact_success_organization_monthly__account_owner_name %}
 Name of the Account Owner assigned to the organization at the reporting date.
 {% enddocs %}
 
+{% docs fact_success_organization_monthly__account_owner_name_current %}
+Name of the Account Owner assigned to the organization at the current date.
+{% enddocs %}
+
 {% docs fact_success_organization_monthly__sales_role_account_owner %}
 Sales role of the Account Owner assigned to the organization at the reporting date.
 {% enddocs %}
 
-{% docs fact_success_organization_monthly__saas_generating_primary_product_codes %}
-List of all the primary product codes that are generating revenue for the organization in the month of the reporting month.
+{% docs fact_success_organization_monthly__sales_role_account_owner_current %}
+Sales role of the Account Owner assigned to the organization at the current date.
 {% enddocs %}
 
-{% docs fact_success_organization_monthly__csm_client_segment %}
-Organization CSM segment at the reporting date.
+{% docs fact_success_organization_monthly__saas_generating_primary_product_codes %}
+List of all the primary product codes that are generating revenue for the organization in the month of the reporting month.
 {% enddocs %}
 
 {% docs fact_success_organization_monthly__revenue_usd_1m %}
