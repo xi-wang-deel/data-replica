@@ -350,22 +350,28 @@ view: fact_success_organization_monthly {
     hidden: yes
   }
 
-  dimension: csm_client_segment_ {
+  dimension: csm_client_segment {
     group_label: "Organization Dimensions"
     label: "CSM Client Segment"
     type: string
     sql: ${TABLE}.csm_client_segment ;;
     description: "Organization CSM segment at the reporting date."
-    hidden: yes
   }
 
-  dimension: csm_client_segment_current_ {
+  dimension: csm_client_segment_current {
     group_label: "Organization Dimensions"
     label: "CSM Client Segment Current"
     type: string
     sql: ${TABLE}.csm_client_segment_current ;;
     description: "Organization CSM segment at the current date."
-    hidden: yes
+  }
+
+  dimension: csm_client_segment_12m {
+    group_label: "Organization Dimensions"
+    label: "CSM Client Segment 12M"
+    type: string
+    sql: ${TABLE}.csm_client_segment_12m ;;
+    description: "Organization CSM segment at the current date."
   }
 
   dimension: csm_name {

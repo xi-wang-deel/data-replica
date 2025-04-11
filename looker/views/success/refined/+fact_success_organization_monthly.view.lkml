@@ -271,28 +271,6 @@ view: +fact_success_organization_monthly {
     ;;
   }
 
-  dimension: csm_client_segment {
-    group_label: "Organization Dimensions"
-    type: string
-    sql:
-      case
-        when ${csm_client_segment_} in ('SMB - Scale', 'SMB - Pooled Scale') then 'SMB - Pooled Scale'
-        else ${csm_client_segment_}
-      end;;
-    description: "Organization CSM segment at the reporting date."
-  }
-
-  dimension: csm_client_segment_current {
-    group_label: "Organization Dimensions"
-    type: string
-    sql:
-      case
-      when ${csm_client_segment_current_} in ('SMB - Scale', 'SMB - Pooled Scale') then 'SMB - Pooled Scale'
-      else ${csm_client_segment_current_}
-    end;;
-    description: "Organization CSM segment at the current date."
-  }
-
   dimension: engagement_charts_dimension {
     group_label: "Dashboard Dimensions"
     label: "CS Engagement Charts Dimension"
