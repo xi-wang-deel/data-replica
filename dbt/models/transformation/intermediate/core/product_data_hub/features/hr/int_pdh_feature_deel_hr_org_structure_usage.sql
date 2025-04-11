@@ -4,7 +4,7 @@
     materialized = 'incremental',
     schema = 'core',
     unique_key = 'unique_key',
-    tags = ['core', 'product_data_hub_new'],
+    tags = ['core', 'product_data_hub'],
     incremental_strategy='delete+insert',
     on_schema_change = 'fail',
     transient = false,
@@ -19,10 +19,96 @@ with spine as (
     {% endif %} --noqa
 ),
 
+events as (
+-- create org structures that are not default
+    select
+        organization_id,
+        created_at::date as event_date,
+        'ORGSTRUCTURE_' || hris_org_structure_id as event_id
+    from {{ ref('stg_deel_public__hris_org_structures') }}
+    where org_structure_type != 'DEPARTMENT'
+
+    union all
+
+    -- create teams that are not default
+    select
+        hos.organization_id,
+        ht.created_at::date as event_date,
+        'TEAM_' || ht.hris_team_id as event_id
+    from {{ ref('stg_deel_public__hris_org_structures') }} as hos
+        inner join {{ ref('stg_deel_public__hris_teams') }} as ht
+            on hos.hris_org_structure_id = ht.hris_org_structure_id
+    where hos.org_structure_type != 'DEPARTMENT'
+
+    union all
+
+    -- create relationships that are not default
+    select
+        organization_id,
+        created_at::date as event_date,
+        'RELTYPE_' || hris_relationship_type_id as event_id
+    from {{ ref('stg_deel_public__hris_relationship_types') }}
+    where is_default = false -- get only the ones that the org actually used as activity
+
+    union all
+
+    -- update teams that are not default
+    select
+        hos.organization_id,
+        ht.updated_at::date as event_date,
+        'TEAM_' || ht.hris_team_id as event_id
+    from {{ ref('stg_deel_public__hris_org_structures') }} as hos
+        inner join {{ ref('stg_deel_public__hris_teams') }} as ht
+            on hos.hris_org_structure_id = ht.hris_org_structure_id
+    where ht.created_at::date != ht.updated_at::date
+
+    union all
+
+    -- update relationships
+    select
+        organization_id,
+        updated_at::date as event_date,
+        'RELTYPE_' || hris_relationship_type_id as event_id
+    from {{ ref('stg_deel_public__hris_relationship_types') }}
+    where created_at::date != updated_at::date
+
+    union all
+
+    -- assigned a position - usage of org structures
+    select
+        hos.organization_id,
+        hp.created_at::date as event_date,
+        'POSITION_' || hp.hris_position_id as event_id
+    from {{ ref('stg_deel_public__hris_positions') }} as hp
+        inner join {{ ref('stg_deel_public__hris_teams') }} as ht
+            on hp.hris_team_id = ht.hris_team_id
+        inner join {{ ref('stg_deel_public__hris_org_structures') }} as hos
+            on ht.hris_org_structure_id = hos.hris_org_structure_id
+    where not hp.is_supportive
+
+    union all
+
+    -- assign a worker relationships
+    select
+        organization_id,
+        created_at::date as event_date,
+        'RELATIONSHIP_' || hris_relationship_id as event_id
+    from {{ ref('int_deel_hr__hris_relationships') }}
+),
+
 joined as (
-    select *
+    select
+        spine.reporting_date,
+        spine.organization_id,
+        count(distinct events.event_id) as count_org_structure_uses_30d
     from spine
-    where false -- to be removed when implementing the feature
+        left join events
+            on
+                spine.organization_id = events.organization_id
+                and events.event_date between spine.reporting_date::date - 30 and spine.reporting_date::date
+    where
+        spine.total_contracts_active > 0
+    group by all
 ),
 
 adoption_metric as (
@@ -32,10 +118,10 @@ adoption_metric as (
         pf.category as feature_category,
         pf.feature_name,
         'adoption' as metric_category,
-        '' as metric_name,
-        null::numeric(38, 6) as metric_value,
+        'count_org_structure_uses_30d' as metric_name,
+        coalesce(joined.count_org_structure_uses_30d, 0) as metric_value,
         case
-            when metric_value = 1 then 'adopted'
+            when metric_value >= 1 then 'adopted'
             else 'no_adoption'
         end as feature_metric_status,
         coalesce(feature_metric_status = 'adopted', false) as is_observed

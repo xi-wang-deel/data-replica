@@ -4,7 +4,7 @@
     materialized = 'incremental',
     schema = 'core',
     unique_key = 'unique_key',
-    tags = ['core', 'product_data_hub_new'],
+    tags = ['core', 'product_data_hub'],
     incremental_strategy='delete+insert',
     on_schema_change = 'fail',
     transient = false,
@@ -19,10 +19,30 @@ with spine as (
     {% endif %} --noqa
 ),
 
+setup_date as (
+    select
+        s.organization_id,
+        min(s.reporting_date) as start_date
+    from {{ ref('int_deel_hr_activation_setup') }} as s
+    where
+        s.has_setup_moment_on_date
+        and s.reporting_date is not null
+    group by all
+),
+
 joined as (
-    select *
+    select
+        spine.reporting_date,
+        spine.organization_id,
+        count(distinct setup_date.organization_id) as count_orgs_w_deel_hr_setup_date
     from spine
-    where false -- to be removed when implementing the feature
+        left join setup_date
+            on
+                spine.organization_id = setup_date.organization_id
+                and spine.reporting_date between setup_date.start_date and current_date
+    where
+        spine.total_contracts_active > 0
+    group by all
 ),
 
 adoption_metric as (
@@ -32,8 +52,8 @@ adoption_metric as (
         pf.category as feature_category,
         pf.feature_name,
         'adoption' as metric_category,
-        '' as metric_name,
-        null::numeric(38, 6) as metric_value,
+        'pct_orgs_w_deel_hr_setup_date' as metric_name,
+        coalesce(joined.count_orgs_w_deel_hr_setup_date, 0) as metric_value,
         case
             when metric_value = 1 then 'adopted'
             else 'no_adoption'

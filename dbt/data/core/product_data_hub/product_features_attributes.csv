@@ -6,11 +6,11 @@ client_w_push_payment_method,fintech,feature,Data Payments Analytics,TRUE,FALSE,
 client_balances,fintech,feature,Data Payments Analytics,TRUE,FALSE,FALSE,FALSE,,
 client_payment_prefunding,fintech,feature,Data Payments Analytics,TRUE,TRUE,FALSE,FALSE,csm,
 mass_line_item_uploads,contracts,feature,IC Data Analytics,TRUE,TRUE,FALSE,FALSE,csm,
-deel_hr_time_off_usage,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
+deel_hr_time_off_usage,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,FALSE,,no_adoption: no usage; adopted:  >=1 uses
 deel_hr_mass_editing,hr,feature,"Deel HR, Engage & Onboarding",TRUE,TRUE,FALSE,FALSE,csm,
-deel_hr_direct_employee_onboarding,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,FALSE,FALSE,csm,
-deel_hr_dashboards,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,FALSE,FALSE,csm,
-deel_hr_custom_reports,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,FALSE,FALSE,csm,
+deel_hr_direct_employee_onboarding,hr,feature,"Deel HR, Engage & Onboarding",TRUE,TRUE,FALSE,FALSE,csm,no_adoption: 0 workers onboarded; adoption: >= 1 workers onboarded
+deel_hr_dashboards,hr,feature,"Deel HR, Engage & Onboarding",TRUE,TRUE,FALSE,FALSE,csm,no_adoption: no usage; adopted:  >=1 uses
+deel_hr_custom_reports,hr,feature,"Deel HR, Engage & Onboarding",TRUE,TRUE,FALSE,FALSE,csm,no_adoption: no usage; adopted:  >=1 uses
 eor_onboarding_quote_automation,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,FALSE,,
 eor_onboarding_job_templates,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,FALSE,,
 eor_termination_documents_signed_in_platform_client,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,FALSE,,
@@ -41,12 +41,12 @@ integrations_expense_management,connectivity,integration,Connectivity Data Team,
 integrations_hris,connectivity,integration,Connectivity Data Team,TRUE,TRUE,TRUE,FALSE,csm,adopted: the organization has an hris integration
 integrations_sso,connectivity,integration,Connectivity Data Team,TRUE,TRUE,TRUE,FALSE,csm,adopted: the organization has an sso integration
 deel_ai,connectivity,feature,Connectivity Data Team,TRUE,FALSE,TRUE,FALSE,csm,>=1 conversation from client or worker in last 30 day; no_adoption: 0 conversations in the last 30 days; adoption: at least 1 conversation in the last 30 days
-deel_hr_org_chart_relationships,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,TRUE,FALSE,csm,no_adoption: no usage; adoption:  >=1 uses
+deel_hr_org_chart_relationships,hr,feature,"Deel HR, Engage & Onboarding",TRUE,TRUE,TRUE,FALSE,csm,no_adoption: no usage; adoption:  >=1 uses
 eor_hourly_contracts,contract_type,feature,EOR Data Analytics,TRUE,FALSE,TRUE,FALSE,sales,adopted: at least 1 active eor_hourly contract
 hris_contracts,contract_type,product,"Deel HR, Engage & Onboarding",FALSE,TRUE,TRUE,FALSE,sales,adopted: at least 1 active hris contract
 misclassification_assessment,connectivity,feature,Connectivity Data Team,TRUE,TRUE,TRUE,FALSE,,% of active profiles (IC) with misclassification assessment in the last 12 months; no_adoption 0%; early_adoption <10%; adopted >=10%
-deel_hr_setup,hr,product,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,FALSE,,"If an org has active contracts and deel HR setup date is in place, we consider it as adopted."
-deel_hr_custom_fields,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,FALSE,,% of active contracts with at least one custom field value applied; no_adoption =0%; early_adoption <10%; adopted >=10%
+deel_hr_setup,hr,product,"Deel HR, Engage & Onboarding",TRUE,FALSE,TRUE,FALSE,,"If an org has active contracts and deel HR setup date is in place, we consider it as adopted."
+deel_hr_custom_fields,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,TRUE,FALSE,,% of active contracts with at least one custom field value applied; no_adoption =0%; early_adoption <10%; adopted >=10%
 documents_engagement,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,FALSE,,"% of active profiles with document engagement (submission, signature, acknowledgement) in last 180 days; no_adoption = 0%; early_adoption <2%; adopted >=2%"
 peo_autopayroll,peo,feature,PEO Analytics,FALSE,TRUE,TRUE,FALSE,csm,"0 if it's not adopted, 1 if it's adopted"
 roles,platform,feature,Platform,TRUE,FALSE,TRUE,FALSE,,"Number of profiles with non-admin role (any other role than org or group admin); no_adoption: 0; early_adoption: 1, adopted: 2+"
@@ -91,29 +91,29 @@ contracts_ic_health_insurance,contracts,feature,IC Data Analytics,TRUE,TRUE,TRUE
 client_payment_automated_billing,fintech,feature,Data Payments Analytics,TRUE,TRUE,FALSE,FALSE,csm,no_adoption: 0; adopted: 1
 eor_bulk_cost_calculator,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,FALSE,,no adoption: 0%; total adoption: 100%
 deel_engage_enabled,deel_engage,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,TRUE,TRUE,,no adoption: 0%; total adoption: 100%
-deel_hr_workflows_adoption,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,TRUE,FALSE,csm,no_adoption: 0 active workflows on date; early_adoption: 1 active workflow on date; adopted:  >=2 active workflows on date
-deel_hr_direct_employee_offboarding,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,no_adoption: 0 workers offboarded; adoption: >= 1 workers offboarded
-deel_hr_direct_employee_logins,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,no_adoption: 0 workers logged in; adoption: >= 1 workers logged in
-deel_hr_workflows_engagement,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,active workflows per org; no_adoption =0; adopted >=1
+deel_hr_workflows_adoption,hr,feature,"Deel HR, Engage & Onboarding",TRUE,TRUE,TRUE,FALSE,csm,no_adoption: 0 active workflows on date; early_adoption: 1 active workflow on date; adopted:  >=2 active workflows on date
+deel_hr_direct_employee_offboarding,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,FALSE,,no_adoption: 0 workers offboarded; adoption: >= 1 workers offboarded
+deel_hr_direct_employee_logins,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,FALSE,,no_adoption: 0 workers logged in; adoption: >= 1 workers logged in
+deel_hr_workflows_engagement,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,FALSE,,active workflows per org; no_adoption =0; adopted >=1
 contracts_ai_sow,contracts,feature,IC Data Analytics,TRUE,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more
 temp_deel_hr_time_off_usage,temp_hr_habit_calculation,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
 temp_deel_hr_mass_editing,temp_hr_habit_calculation,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
 temp_deel_hr_direct_employee_onboarding,temp_hr_habit_calculation,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
 temp_deel_hr_dashboards,temp_hr_habit_calculation,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
-temp_deel_hr_custom_reports,temp_hr_habit_calculation,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
+temp_deel_hr_custom_reports,temp_hr_habit_calculation,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,no_adoption: no usage; adoption:  >=1 uses
 temp_deel_hr_org_chart_relationships,temp_hr_habit_calculation,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
 temp_deel_hr_direct_employee_offboarding,temp_hr_habit_calculation,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
 temp_deel_hr_direct_employee_logins,temp_hr_habit_calculation,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
 temp_deel_hr_workflows_engagement,temp_hr_habit_calculation,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
 temp_deel_hr_custom_fields_usage,temp_hr_habit_calculation,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
-deel_hr_org_chart_usage,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,no_adoption: no usage; adoption:  >=1 uses
-deel_hr_org_structure_usage,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,no_adoption: no usage; adoption:  >=1 uses
-deel_hr_org_structure_adoption,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: 10-50%; adopted:  >=50%
+deel_hr_org_chart_usage,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,FALSE,,no_adoption: no usage; adoption:  >=1 uses
+deel_hr_org_structure_usage,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,FALSE,,no_adoption: no usage; adoption:  >=1 uses
+deel_hr_org_structure_adoption,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: 10-50%; adopted:  >=50%
 contracts_approval_policies,contracts,feature,IC Data Analytics,TRUE,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more
 contracts_multiple_signatories_adoption,contracts,feature,IC Data Analytics,TRUE,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more
 contracts_multiple_signatories_enablement,contracts,feature,IC Data Analytics,TRUE,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more
 deel_hr_features_discovery,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,FALSE,,no_adoption: 0 discovered Deel HR features; adoption: >= 1 discovered Deel HR features
-deel_hr_org_chart_adoption,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: 0-10%; adopted:  >=10%
-deel_hr_time_tracking,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,FALSE,FALSE,,no_adoption: no usage; adopted:  >=1 uses
+deel_hr_org_chart_adoption,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: 0-10%; adopted:  >=10%
+deel_hr_time_tracking,hr,feature,"Deel HR, Engage & Onboarding",TRUE,TRUE,FALSE,FALSE,,no_adoption: no usage; adopted:  >=1 uses
 contracts_invoicing_policies,contracts,feature,IC Data Analytics,TRUE,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more
 deel_advocate,customer_success,feature,Customer Success,TRUE,FALSE,TRUE,FALSE,,no_adoption: 0 adopted: 1

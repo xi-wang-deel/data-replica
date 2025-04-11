@@ -4,7 +4,7 @@
     materialized = 'incremental',
     schema = 'core',
     unique_key = 'unique_key',
-    tags = ['core', 'product_data_hub_new'],
+    tags = ['core', 'product_data_hub'],
     incremental_strategy='delete+insert',
     on_schema_change = 'fail',
     transient = false,
@@ -19,10 +19,79 @@ with spine as (
     {% endif %} --noqa
 ),
 
+daily_hris_profile_spine as ( -- import date / hris_profile_id values for date spine
+    select
+        iac.date::date as reporting_date,
+        iac.hris_profile_id as hris_profile_id,
+        iac.organization_id,
+        count(distinct iac.contract_id) as count_active_contracts_on_date
+    from {{ ref('int_contract_activity_daily') }} as iac
+        left join {{ ref('int_hris_profiles') }} as ihp
+            on iac.hris_profile_id = ihp.hris_profile_id
+    where
+        iac.hris_profile_id is not null
+        and iac.organization_id is not null
+        and iac.is_active_on_date
+    group by all
+    having count_active_contracts_on_date > 0
+),
+
+events as (
+    -- assigned a position - usage of org structures
+    select
+        ihp.hris_profile_id,
+        hp.created_at::date as event_date
+    from {{ ref('stg_deel_public__hris_positions') }} as hp
+        left join {{ ref('int_hris_profiles') }} as ihp
+            on hp.hris_profile_id = ihp.hris_profile_oid
+    where
+        hp.hris_team_id is not null
+        and not hp.is_supportive
+
+    union all
+
+    -- assignment of relationships - parent
+    select
+        parent_hris_profile_id as hris_profile_id,
+        created_at::date as event_date
+    from {{ ref('stg_deel_public__hris_relationships') }}
+
+    union
+
+    -- assignment of relationships - child
+    select
+        child_hris_profile_id as hris_profile_id,
+        created_at::date as event_date
+    from {{ ref('stg_deel_public__hris_relationships') }}
+),
+
+org_events as (
+    select
+        daily_hris_profile_spine.reporting_date,
+        daily_hris_profile_spine.organization_id,
+        events.hris_profile_id
+    from daily_hris_profile_spine
+        left join events
+            on
+                daily_hris_profile_spine.hris_profile_id = events.hris_profile_id
+                and daily_hris_profile_spine.reporting_date >= events.event_date
+    group by all
+),
+
 joined as (
-    select *
+    select
+        spine.reporting_date,
+        spine.organization_id,
+        count(distinct org_events.hris_profile_id) as count_workers_w_org_structure_or_relation_assigned,
+        spine.hris_profiles_with_contract_active
     from spine
-    where false -- to be removed when implementing the feature
+        left join org_events
+            on
+                spine.organization_id = org_events.organization_id
+                and spine.reporting_date::date = org_events.reporting_date
+    where
+        spine.total_contracts_active > 0
+    group by all
 ),
 
 adoption_metric as (
@@ -32,10 +101,12 @@ adoption_metric as (
         pf.category as feature_category,
         pf.feature_name,
         'adoption' as metric_category,
-        '' as metric_name,
-        null::numeric(38, 6) as metric_value,
+        'pct_workers_w_org_structure_or_relation_assigned' as metric_name,
+        round(coalesce(joined.count_workers_w_org_structure_or_relation_assigned, 0) / nullif(joined.hris_profiles_with_contract_active, 0), 2)
+            as metric_value,
         case
-            when metric_value = 1 then 'adopted'
+            when metric_value >= .10 and metric_value < .50 then 'early_adoption'
+            when metric_value >= .50 then 'adopted'
             else 'no_adoption'
         end as feature_metric_status,
         coalesce(feature_metric_status = 'adopted', false) as is_observed

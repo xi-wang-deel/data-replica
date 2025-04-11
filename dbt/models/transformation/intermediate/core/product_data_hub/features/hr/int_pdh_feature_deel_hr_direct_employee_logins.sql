@@ -4,7 +4,7 @@
     materialized = 'incremental',
     schema = 'core',
     unique_key = 'unique_key',
-    tags = ['core', 'product_data_hub_new'],
+    tags = ['core', 'product_data_hub'],
     incremental_strategy='delete+insert',
     on_schema_change = 'fail',
     transient = false,
@@ -19,10 +19,35 @@ with spine as (
     {% endif %} --noqa
 ),
 
+logins as (
+    select
+        events.created_at::date as created_at,
+        mapping.organization_id,
+        count(events.profile_event_id) as count_direct_employee_logins
+    from {{ ref('stg_deel_public__profile_events') }} as events
+        inner join {{ ref('stg_deel_public__profile') }} as prof
+            on events.profile_id = prof.profile_id
+        inner join {{ ref('base_profile_organization_mapping') }} as mapping
+            on prof.profile_id = mapping.profile_id
+    where
+        events.type = 'login'
+        and prof.profile_type = 'hris_direct_employee'
+    group by all
+),
+
 joined as (
-    select *
+    select
+        spine.reporting_date,
+        spine.organization_id,
+        sum(logins.count_direct_employee_logins) as count_direct_employee_logins_30d
     from spine
-    where false -- to be removed when implementing the feature
+        left join logins
+            on
+                spine.organization_id = logins.organization_id
+                and logins.created_at between spine.reporting_date::date - 30 and spine.reporting_date::date
+    where
+        spine.total_contracts_active > 0
+    group by all
 ),
 
 adoption_metric as (
@@ -32,10 +57,10 @@ adoption_metric as (
         pf.category as feature_category,
         pf.feature_name,
         'adoption' as metric_category,
-        '' as metric_name,
-        null::numeric(38, 6) as metric_value,
+        'pct_orgs_with_direct_employees_logins' as metric_name,
+        coalesce(joined.count_direct_employee_logins_30d, 0) as metric_value,
         case
-            when metric_value = 1 then 'adopted'
+            when metric_value >= 1 then 'adopted'
             else 'no_adoption'
         end as feature_metric_status,
         coalesce(feature_metric_status = 'adopted', false) as is_observed

@@ -4,7 +4,7 @@
     materialized = 'incremental',
     schema = 'core',
     unique_key = 'unique_key',
-    tags = ['core', 'product_data_hub_new'],
+    tags = ['core', 'product_data_hub'],
     incremental_strategy='delete+insert',
     on_schema_change = 'fail',
     transient = false,
@@ -19,10 +19,62 @@ with spine as (
     {% endif %} --noqa
 ),
 
+time_offs as (
+    select
+        profiles.organization_id,
+        time_offs.requested_at as event_date,
+        time_offs.time_off_id as event_id
+    from {{ ref('stg_deel_time_off__time_offs') }} as time_offs
+        left join {{ ref('stg_deel_time_off__profiles') }} as profiles
+            on time_offs.requester_profile_id = profiles.time_off_profile_id
+
+    union all
+
+    -- approved & rejected time off requests
+    select
+        profiles.organization_id as organization_id,
+        time_offs.updated_at::date as event_date,
+        time_offs.time_off_id as event_id
+    from {{ ref('stg_deel_time_off__time_offs') }} as time_offs
+        left join {{ ref('stg_deel_time_off__profiles') }} as profiles
+            on time_offs.requester_profile_id = profiles.time_off_profile_id
+    where lower(time_offs.status) in ('approved', 'rejected')
+
+    union all
+
+    -- created time off policies
+    select
+        p.organization_id,
+        p.created_at as event_date,
+        p.policy_id as event_id
+    from {{ ref('stg_deel_time_off__policies') }} as p
+    where policy_origin_type = 'CLIENT'
+
+    union all
+
+    -- updated time off policies
+    select
+        p.organization_id,
+        p.updated_at as event_date,
+        p.policy_id as event_id
+
+    from {{ ref('stg_deel_time_off__policies') }} as p
+    where policy_origin_type = 'CLIENT'
+),
+
 joined as (
-    select *
+    select
+        spine.reporting_date,
+        spine.organization_id,
+        count(distinct time_offs.event_id) as count_time_off_uses_30d
     from spine
-    where false -- to be removed when implementing the feature
+        left join time_offs
+            on
+                spine.organization_id = time_offs.organization_id
+                and time_offs.event_date between spine.reporting_date::date - 30 and spine.reporting_date::date
+    where
+        spine.total_contracts_active > 0
+    group by all
 ),
 
 adoption_metric as (
@@ -32,10 +84,10 @@ adoption_metric as (
         pf.category as feature_category,
         pf.feature_name,
         'adoption' as metric_category,
-        '' as metric_name,
-        null::numeric(38, 6) as metric_value,
+        'count_time_off_uses_30d' as metric_name,
+        coalesce(joined.count_time_off_uses_30d, 0) as metric_value,
         case
-            when metric_value = 1 then 'adopted'
+            when metric_value >= 1 then 'adopted'
             else 'no_adoption'
         end as feature_metric_status,
         coalesce(feature_metric_status = 'adopted', false) as is_observed

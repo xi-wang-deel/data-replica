@@ -4,7 +4,7 @@
     materialized = 'incremental',
     schema = 'core',
     unique_key = 'unique_key',
-    tags = ['core', 'product_data_hub_new'],
+    tags = ['core', 'product_data_hub'],
     incremental_strategy='delete+insert',
     on_schema_change = 'fail',
     transient = false,
@@ -20,9 +20,20 @@ with spine as (
 ),
 
 joined as (
-    select *
+    select
+        spine.reporting_date,
+        spine.organization_id,
+        count(distinct cf.custom_field_worker_hris_profile_id) as count_workers_using_custom_fields_w_value,
+        spine.hris_profiles_with_contract_active
     from spine
-    where false -- to be removed when implementing the feature
+        left join {{ ref('int_deel_hr_custom_field_usage') }} as cf
+            on
+                spine.organization_id = cf.organization_id
+                and cf.field_value is not null
+                and spine.reporting_date >= cf.value_created_at
+    where
+        spine.hris_profiles_with_contract_active > 0
+    group by all
 ),
 
 adoption_metric as (
@@ -32,10 +43,12 @@ adoption_metric as (
         pf.category as feature_category,
         pf.feature_name,
         'adoption' as metric_category,
-        '' as metric_name,
-        null::numeric(38, 6) as metric_value,
+        'pct_workers_using_custom_fields_w_value' as metric_name,
+        round(coalesce(joined.count_workers_using_custom_fields_w_value, 0) / nullif(joined.hris_profiles_with_contract_active, 0), 2)
+            as metric_value,
         case
-            when metric_value = 1 then 'adopted'
+            when metric_value != 0 and metric_value < .10 then 'early_adoption'
+            when metric_value >= .10 then 'adopted'
             else 'no_adoption'
         end as feature_metric_status,
         coalesce(feature_metric_status = 'adopted', false) as is_observed

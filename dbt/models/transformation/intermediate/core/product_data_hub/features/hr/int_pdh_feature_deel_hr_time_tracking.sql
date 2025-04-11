@@ -4,7 +4,7 @@
     materialized = 'incremental',
     schema = 'core',
     unique_key = 'unique_key',
-    tags = ['core', 'product_data_hub_new'],
+    tags = ['core', 'product_data_hub'],
     incremental_strategy='delete+insert',
     on_schema_change = 'fail',
     transient = false,
@@ -19,10 +19,33 @@ with spine as (
     {% endif %} --noqa
 ),
 
+time_tracking as (
+    select
+        tt.shift_created_at::date as created_at,
+        le.organization_id,
+        tt.shift_id
+    from {{ ref('int_deel_time_tracking_new') }} as tt
+        left join {{ ref('int_legal_entity') }} as le
+            on
+                tt.contract_legal_entity_id = le.legal_entity_id
+    where tt.shift_id is not null
+    group by all
+),
+
 joined as (
-    select *
+    select
+        spine.reporting_date,
+        spine.organization_id,
+        count(time_tracking.shift_id) as count_time_tracking_shifts_submitted_30d
     from spine
-    where false -- to be removed when implementing the feature
+        left join time_tracking
+            on
+                spine.organization_id = time_tracking.organization_id
+                and time_tracking.created_at between spine.reporting_date::date - 30 and spine.reporting_date::date
+    where
+        spine.total_contracts_active > 0
+    group by all
+
 ),
 
 adoption_metric as (
@@ -32,10 +55,10 @@ adoption_metric as (
         pf.category as feature_category,
         pf.feature_name,
         'adoption' as metric_category,
-        '' as metric_name,
-        null::numeric(38, 6) as metric_value,
+        'count_time_tracking_shifts_submitted_30d' as metric_name,
+        coalesce(joined.count_time_tracking_shifts_submitted_30d, 0) as metric_value,
         case
-            when metric_value = 1 then 'adopted'
+            when metric_value >= 1 then 'adopted'
             else 'no_adoption'
         end as feature_metric_status,
         coalesce(feature_metric_status = 'adopted', false) as is_observed

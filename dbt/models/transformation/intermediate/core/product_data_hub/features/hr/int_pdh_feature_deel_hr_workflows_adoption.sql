@@ -4,7 +4,7 @@
     materialized = 'incremental',
     schema = 'core',
     unique_key = 'unique_key',
-    tags = ['core', 'product_data_hub_new'],
+    tags = ['core', 'product_data_hub'],
     incremental_strategy='delete+insert',
     on_schema_change = 'fail',
     transient = false,
@@ -19,10 +19,32 @@ with spine as (
     {% endif %} --noqa
 ),
 
+active_workflows as (
+    select
+        hws.organization_id::varchar as organization_id,
+        hws.dbt_valid_from::date as dbt_valid_from,
+        hws.dbt_valid_to::date as dbt_valid_to,
+        hws.id
+    from {{ ref('deel_public__hris_workflows_snapshot') }} as hws
+    where hws.is_active
+),
+
 joined as (
-    select *
+    select
+        spine.reporting_date,
+        spine.organization_id,
+        count(distinct active_workflows.id) as count_active_workflows
     from spine
-    where false -- to be removed when implementing the feature
+        left join active_workflows
+            on
+                active_workflows.organization_id::varchar = spine.organization_id
+                and spine.reporting_date::date between date(active_workflows.dbt_valid_from) and coalesce(
+                    date(active_workflows.dbt_valid_to), current_date
+                )
+    where
+        spine.total_contracts_active > 0
+    group by all
+
 ),
 
 adoption_metric as (
@@ -32,10 +54,11 @@ adoption_metric as (
         pf.category as feature_category,
         pf.feature_name,
         'adoption' as metric_category,
-        '' as metric_name,
-        null::numeric(38, 6) as metric_value,
+        'count_active_workflows' as metric_name,
+        coalesce(joined.count_active_workflows, 0) as metric_value,
         case
-            when metric_value = 1 then 'adopted'
+            when metric_value >= 2 then 'adopted'
+            when metric_value = 1 then 'early_adoption'
             else 'no_adoption'
         end as feature_metric_status,
         coalesce(feature_metric_status = 'adopted', false) as is_observed
