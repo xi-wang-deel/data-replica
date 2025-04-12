@@ -6,7 +6,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payroll',
     unique_key = 'unique_key',
-    tags = ['hourly'],
+    tags = ['hourly']
   )
 }}
 
@@ -27,12 +27,10 @@ qa_changelog as (
         message as last_change_log_message,
         created_at as last_change_log_message_created_at,
         user_id as last_user_id,
-        user_name as last_user_name,
-        listagg(message, ' | ') within group (order by created_at asc) over (partition by flag_id) as change_log_message_list,
-        listagg(created_at, ' | ') within group (order by created_at asc) over (partition by flag_id) as change_log_message_created_at_list,
-        listagg(user_name, ' | ') within group (order by created_at asc) over (partition by flag_id) as change_log_user_name_list
+        user_name as last_user_name
     from {{ ref('stg_deel_payroll_qa__flags_changelog') }}
-    where action = 'STATUS_CHANGED'
+    where
+        action = 'STATUS_CHANGED'
     qualify row_number() over (partition by flag_id order by created_at desc) = 1
 ),
 
@@ -134,12 +132,8 @@ final as (
         payroll_qa_flag.legal_entity_name,
         payroll_qa_flag.flag_status,
         qa_changelog.last_change_log_message,
-        qa_changelog.change_log_message_list,
-        qa_changelog.change_log_message_created_at_list,
         qa_changelog.last_user_id,
         qa_changelog.last_user_name,
-        qa_changelog.change_log_user_name_list,
-
 
         -- Numerics
         daily_active_contracts.count_daily_active_gp_contracts,
