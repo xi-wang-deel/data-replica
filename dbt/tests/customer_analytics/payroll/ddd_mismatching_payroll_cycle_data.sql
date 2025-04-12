@@ -34,8 +34,7 @@ raw as (
         events._fivetran_deleted = false
         and entities.deletedat is null
         and be.entity_id is null
-        and settings.experience_type != 'EOR'
-
+        and (settings.experience_type != 'EOR'  or entities.organizationid = 3536)
 ),
 
 ddd as (
