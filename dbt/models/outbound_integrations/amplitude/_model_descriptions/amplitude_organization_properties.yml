@@ -26,3 +26,9 @@ models:
       - name: group_properties
         description: |
           {{ doc("amplitude_organization_properties__group_properties") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("amplitude_organization_properties__updated_at") }}
+          
+          

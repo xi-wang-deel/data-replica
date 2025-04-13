@@ -15,6 +15,7 @@ with organizations as (
         organization_id,
         is_churn,
         cs_customer_tier,
+        account_csm_segment,
         is_onboarding_completed,
         is_deel_hr_enabled,
         is_global_payroll_enabled,
@@ -45,6 +46,7 @@ final as (
         object_construct(
             'is_organization_churned', organizations.is_churn,
             'cs_customer_tier', organizations.cs_customer_tier,
+            'account_csm_segment', organizations.account_csm_segment,
             'is_onboarding_completed', organizations.is_onboarding_completed,
             'is_deel_hr_enabled', organizations.is_deel_hr_enabled,
             'is_global_payroll_enabled', organizations.is_global_payroll_enabled,

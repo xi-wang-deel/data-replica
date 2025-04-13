@@ -12,6 +12,7 @@ A dictionary to map status to value, based on dim_organization:
     organization_id: organization_id,
     is_organization_churned: is_churn,
     cs_customer_tier: cs_customer_tier,
+    account_csm_segment: account_csm_segment,
     is_onboarding_completed: is_onboarding_completed,
     is_deel_hr_enabled: is_deel_hr_enabled,
     is_global_payroll_enabled: is_global_payroll_enabled,,
@@ -26,4 +27,8 @@ A dictionary to map status to value, based on dim_organization:
     count_peo_contracts_active, organizations.count_peo_contracts_active
 
 }
+{% enddocs %}
+
+{% docs amplitude_organization_properties__updated_at %}
+This is the timestamp of when the organization entry was last updated to reflect changes in the properties.
 {% enddocs %}
