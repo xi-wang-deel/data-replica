@@ -18,6 +18,8 @@ derived_table: {
         select
           ql.contract_oid,
           ql.payroll_event_id,
+          pc.payroll_legal_entity_id,
+          pc.payroll_legal_entity_country_code,
           ql.cycle_start_date,
           ql.cycle_end_date,
           ql.was_payroll_submission_late,
@@ -109,8 +111,18 @@ dimension_group: cycle_end {
 }
 
 dimension: was_payroll_submission_late {
-  type: yesno
-  sql: ${TABLE}."WAS_PAYROLL_SUBMISSION_LATE" ;;
+    type: yesno
+    sql: ${TABLE}."WAS_PAYROLL_SUBMISSION_LATE" ;;
+}
+
+dimension: payroll_legal_entity_id {
+    type: string
+    sql: ${TABLE}."PAYROLL_LEGAL_ENTITY_ID" ;;
+}
+
+dimension: payroll_legal_entity_country_code {
+  type: string
+  sql: ${TABLE}."PAYROLL_LEGAL_ENTITY_COUNTRY_CODE" ;;
 }
 
 dimension: payment_request_status {
@@ -217,14 +229,13 @@ measure: count_clients_msa_slas_breached {
 set: detail {
   fields: [
     organization_id,
+    payroll_legal_entity_country_code,
+    payroll_legal_entity_id,
     payroll_event_id,
     cycle_start_date,
     cycle_end_date,
     was_payroll_submission_late,
-    funding_status,
     was_funding_late,
-    funding_payment_completed_at_time,
-    expected_payroll_funding_date_time,
     payment_request_status,
     rerun_driver,
     is_late_payment_post_justifed,

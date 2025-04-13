@@ -2342,6 +2342,19 @@ explore: derived_gp_contract_movements_sankey {
 
 explore: derived_gp_msa_sla_by_clients {
   label: "GP MSA SLA by CLients"
-  view_label: "» GP MSA SLA by CLients"
+  view_label: "» GP MSA SLA by Clients"
   description: "The reporting table calculate whether the client had their MSA SLAs breached"
+}
+
+explore: derived_payroll_payslips_per_prm {
+  label: "Published Payslips and Completed Payroll Cycles per PRM"
+  view_label: "» Published Payslips and Completed Payroll Cycles per PRM"
+  description: "The reporting table calculates the number of completed payroll cycles and published payslips attributed to each assigned PRM"
+
+  join: dim_legal_entity {
+    view_label: "Legal Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${derived_payroll_payslips_per_prm.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
 }
