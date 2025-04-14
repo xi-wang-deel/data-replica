@@ -19,3 +19,11 @@ Refers to the object the action is performed on. e.g., page path if the action i
 {% docs int_braze_account_user_events__event_at %}
 The timestamp of when the event occurred. This is critical for tracking the temporal sequence of events.
 {% enddocs %}
+
+{% docs int_braze_account_user_events__external_user_id %}
+Identifier for the user in Braze. This is used to link events to specific Deel users.
+{% enddocs %}
+
+{% docs int_braze_account_user_events__event_products_of_interest %}
+Primary product code associated with the event extracted from Braze campaign name.
+{% enddocs %}

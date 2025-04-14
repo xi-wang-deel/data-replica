@@ -182,3 +182,15 @@ models:
       - name: entity_id
         description: |
           {{ doc("stg_amplitude_events__entity_id") }}
+
+      - name: organic_medium
+        description: |
+          {{ doc("stg_amplitude_events__organic_medium") }}
+
+      - name: organic_source
+        description: |
+          {{ doc("stg_amplitude_events__organic_source") }}
+
+      - name: page_product
+        description: |
+          {{ doc("stg_amplitude_events__page_product") }}

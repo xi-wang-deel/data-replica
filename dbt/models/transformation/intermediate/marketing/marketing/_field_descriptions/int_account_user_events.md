@@ -33,3 +33,7 @@ Surrogate key to identify whole event based on event_action | event_category | e
 Indicates whether the account user was classified as `new` or `existing` at the time of the event.
 A user is considered `existing` if their account generated revenue within the 6 months preceding the event; otherwise, they are classified as `new`.
 {% enddocs %}
+
+{% docs int_account_user_events__event_products_of_interest %}
+List of primary products associated with the event.
+{% enddocs %}

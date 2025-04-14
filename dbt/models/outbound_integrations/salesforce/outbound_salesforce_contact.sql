@@ -27,7 +27,7 @@ modified as (
         right(replace(account_user_event_history, '"', '\''), 2000) as last_marketing_qualified_reason_details,
         {{ dbt_utils.generate_surrogate_key(['account_user_last_marketing_qualified_at_ntz', 'account_user_last_marketing_qualified_reason',
             'last_marketing_qualified_reason_details']) }} as last_mql_reason_key
-    from {{ ref('int_account_users_enriched') }}
+    from {{ ref('int_client_intelligence_account_users') }}
     -- If a contact is connected to multiple leads with different MQL reason, only export the last reason
     qualify row_number() over (partition by contact_id order by account_user_last_marketing_qualified_at desc) = 1
 ),

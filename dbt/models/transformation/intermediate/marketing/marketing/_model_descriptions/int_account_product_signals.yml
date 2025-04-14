@@ -23,6 +23,10 @@ models:
         description: |
           {{ doc("int_account_users__account_user_id") }}
 
+      - name: account_id
+        description: |
+          {{ doc("int_account_users__account_id") }}
+
       - name: event_category
         description: |
           {{ doc("int_account_user_events__event_category") }}
@@ -51,6 +55,6 @@ models:
         description: |
           {{ doc("int_account_user_events__event_unique_key") }}
 
-      - name: event_lifecycle_status
+      - name: event_products_of_interest
         description: |
-          {{ doc("int_account_users__event_lifecycle_status") }}
+          {{ doc("int_account_user_events__event_products_of_interest") }}

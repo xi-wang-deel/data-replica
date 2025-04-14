@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: int_account_users_enriched
+  - name: int_client_intelligence_account_users
     config:
       group: marketing
     description: |
@@ -17,10 +17,6 @@ models:
           - unique
           - not_null
 
-      - name: account_user_type
-        description: |
-          {{ doc("int_account_users_enriched__account_user_type") }}
-
       - name: contact_id
         description: |
           {{ doc("stg_salesforce_deel_contacts__contact_id") }}
@@ -35,7 +31,7 @@ models:
 
       - name: prospect_id
         description: |
-          {{ doc("int_account_users_enriched__prospect_id") }}
+          {{ doc("int_client_intelligence_account_users__prospect_id") }}
 
       - name: has_excluded_email_domain
         description: |
@@ -43,16 +39,32 @@ models:
 
       - name: account_user_last_marketing_qualified_reason
         description: |
-          {{ doc("int_account_users_enriched__account_user_last_marketing_qualified_reason") }}
+          {{ doc("int_client_intelligence_account_users__account_user_last_marketing_qualified_reason") }}
 
       - name: account_user_last_marketing_qualified_at
         description: |
-          {{ doc("int_account_users_enriched__account_user_last_marketing_qualified_at") }}
+          {{ doc("int_client_intelligence_account_users__account_user_last_marketing_qualified_at") }}
 
       - name: account_user_event_history
         description: |
-          {{ doc("int_account_users_enriched__account_user_event_history") }}
+          {{ doc("int_client_intelligence_account_users__account_user_event_history") }}
         data_tests:
           - not_null:
               config:
                 where: "account_user_last_marketing_qualified_reason is not null"
+
+      - name: prospect_id
+        description: |
+          {{ doc("deel_marketing_int_salesforce_prospects__prospect_id") }}
+
+      - name: account_user_lifecycle_status
+        description: |
+          {{ doc("int_client_intelligence_account_users__account_user_lifecycle_status") }}
+
+      - name: account_user_last_product_of_interest
+        description: |
+          {{ doc("int_client_intelligence_account_users__account_user_last_product_of_interest") }}
+
+      - name: account_user_products_of_interest
+        description: |
+          {{ doc("int_client_intelligence_account_users__account_user_products_of_interest") }}

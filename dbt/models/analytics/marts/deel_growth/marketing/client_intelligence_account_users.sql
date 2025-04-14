@@ -1,4 +1,4 @@
--- account_users_enriched
+-- client_intelligence_account_users
 
 {{ config(
    materialized = 'view',
@@ -10,7 +10,7 @@
 
 
 with final as (
-    select * from {{ ref('int_account_users_enriched') }}
+    select * from {{ ref('int_client_intelligence_account_users') }}
 )
 
 select * from final

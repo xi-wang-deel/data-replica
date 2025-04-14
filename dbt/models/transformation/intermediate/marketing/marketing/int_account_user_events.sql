@@ -78,7 +78,7 @@ hubspot_marketing_events as (
     {% endif %}
 ),
 
-product_tour_events as (
+product_tours as (
     select * from {{ ref('stg_hubspot_deel__event_flow_started') }}
     where
         event_flow_name is not null
@@ -95,6 +95,7 @@ form_submission_events as (
         event_action,
         event_label,
         null as event_engagement_level,
+        products_of_interest as event_products_of_interest,
         event_at
     from hubspot_form_submissions
 ),
@@ -106,6 +107,7 @@ list_membership_events as (
         event_action,
         event_label,
         null as event_engagement_level,
+        null as event_products_of_interest,
         event_at
     from hubspot_list_memberships
 ),
@@ -117,6 +119,7 @@ deel_webinar_events as (
         event_action,
         event_label,
         null as event_engagement_level,
+        null as event_products_of_interest,
         event_at
     from hubspot_deel_webinar_events
 ),
@@ -128,8 +131,21 @@ marketing_events as (
         event_action,
         event_label,
         event_engagement_level,
+        null as event_products_of_interest,
         event_at
     from hubspot_marketing_events
+),
+
+product_tour_events as (
+    select
+        hubspot_id,
+        'navattic_demo' as event_category,
+        'page_clicked' as event_action,
+        event_project_name as event_label,
+        null as event_engagement_level,
+        event_products_of_interest,
+        event_at
+    from product_tours
 ),
 
 hubspot_events as (
@@ -146,6 +162,10 @@ hubspot_events as (
     union all
 
     select * from marketing_events
+
+    union all
+
+    select * from product_tour_events
 ),
 
 hubspot_events_with_account_users as (
@@ -156,8 +176,8 @@ hubspot_events_with_account_users as (
         he.event_action,
         he.event_label,
         he.event_engagement_level,
-        null as primary_product_code,
-        he.event_at
+        he.event_products_of_interest,
+        he.event_at::timestamp_tz as event_at
     from hubspot_events as he
         inner join account_users as au
             on he.hubspot_id = au.hubspot_id
@@ -171,8 +191,8 @@ amplitude_events_with_account_users as (
         event_action,
         event_label,
         null as event_engagement_level,
-        null as primary_product_code,
-        event_at
+        event_products_of_interest,
+        event_at::timestamp_tz as event_at
     from amplitude_events
 ),
 
@@ -184,27 +204,11 @@ braze_events_with_account_users as (
         be.event_action,
         be.event_label,
         null as event_engagement_level,
-        null as primary_product_code,
-        be.event_at
+        event_products_of_interest,
+        be.event_at::timestamp_tz as event_at
     from braze_events as be
         inner join account_users as au
             on be.external_user_id = au.deel_user_id
-),
-
-product_tour_events_with_account_users as (
-    select
-        au.account_user_id,
-        au.account_id,
-        'navattic_demo' as event_category,
-        'page_clicked' as event_action,
-        pte.event_project_name as event_label,
-        null as event_engagement_level,
-        null as primary_product_code,
-        event_at
-    from product_tour_events as pte
-        inner join account_users as au
-            on pte.hubspot_id = au.hubspot_id
-    group by all
 ),
 
 all_events_unioned as (
@@ -217,10 +221,6 @@ all_events_unioned as (
     union all
 
     select * from braze_events_with_account_users
-
-    union all
-
-    select * from product_tour_events_with_account_users
 ),
 
 final as (

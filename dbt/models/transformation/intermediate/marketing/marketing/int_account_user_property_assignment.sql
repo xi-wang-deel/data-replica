@@ -11,52 +11,8 @@
 -- a cooldown period during which a prospect cannot re-MQLed
 {% set marketing_qualified_cooldown_days = 90 %}
 
-with scores as (
-    select * from {{ ref('account_user_events_scoring_snapshot') }}
-),
-
-revenue as (
-    select * from {{ ref('fact_revenues_base') }}
-),
-
-revenue_streams as (
-    select * from {{ ref('stg_deel_revenue__revenue_streams') }}
-),
-
- -- Extract dates where each account had revenue
-revenue_by_date as (
-    select
-        r.account_id,
-        r.revenue_date
-    from revenue as r
-        inner join revenue_streams as rs
-            on r.revenue_stream_id = rs.revenue_stream_id
-    where rs.is_saas
-    group by 1, 2
-),
-
-events_unioned as (
-    select * from {{ ref('int_account_product_signals') }}
-    union
-    select * from {{ ref('int_account_user_events') }}
-),
-
-events as (
-    select
-        eu.event_unique_key,
-        eu.account_user_id,
-        eu.event_category,
-        eu.event_action,
-        eu.event_at,
-        eu.event_label,
-        eu.event_engagement_level,
-        -- last revenue date before each event
-        max(rbd.revenue_date) as max_account_revenue_date
-    from events_unioned as eu
-        left join revenue_by_date as rbd
-            on eu.account_id = rbd.account_id
-            and rbd.revenue_date < eu.event_at::date
-    group by all
+with events as (
+    select * from {{ ref('int_lead_scoring_events') }}
 ),
 
 account_users as (
@@ -70,47 +26,25 @@ open_opportunities as (
         and stage_name not in ('Closed Won', 'Closed Lost', 'Pre-Qualification')
 ),
 
-events_scored as (
-    select
-        e.*,
-        iff(
-            datediff('days', e.max_account_revenue_date, e.event_at::date) <= 180, 'existing', 'new'
-        ) as event_lifecycle_status,
-        coalesce(
-            iff(event_lifecycle_status = 'existing', s.existing_business_event_score, s.event_score), 0
-        ) as event_score,
-        s.marketing_qualified_reason
-    from events as e
-        inner join scores as s
-            on e.event_unique_key = s.unique_key
-            -- get the right scores for each event given when it happened
-            and e.event_at >= s.dbt_valid_from
-            and e.event_at <= coalesce(s.dbt_valid_to, current_timestamp())
-),
-
 events_with_opportunities as (
     select
-        es.*,
+        e.*,
         -- check if the main POC has an open opportunity at the time of the event
         max(coalesce(oo.id is not null, false)) as event_has_open_opportunity
-    from events_scored as es
+    from events as e
         left join account_users as au
-            on es.account_user_id = au.account_user_id
+            on e.account_user_id = au.account_user_id
         left join open_opportunities as oo
             on
                 au.contact_id = oo.main_poc_c
-                and es.event_at >= oo.partition_date
-    where es.event_score > 0
+                and e.event_at >= oo.partition_date
     group by all
 ),
 
 events_ordered as (
     select
         *,
-        row_number() over (
-            partition by account_user_id
-            order by event_at
-        ) as row_num
+        row_number() over (partition by account_user_id order by event_at) as row_num
     from events_with_opportunities
 ),
 
@@ -163,17 +97,6 @@ recursive_scoring as (
 property_flagged as (
     select
         *,
-        -- create event objects as stringified JSON
-        to_json(
-            object_construct(
-                'event_at', event_at,
-                'event_action', event_action,
-                'event_category', event_category,
-                'event_engagement_level', event_engagement_level,
-                'event_label', event_label,
-                'event_score', event_score
-            )
-        ) as event_object,
         -- get the last valid marketing_qualified reason of the reset group
         last_value(marketing_qualified_reason ignore nulls)
             over (
@@ -202,8 +125,7 @@ property_flagged as (
             ),
             'marketing_qualified_reason',
             null
-        ) as property,
-        listagg(event_object, ', ') over (partition by account_user_id, reset_group) as property_event_history
+        ) as property
     from recursive_scoring
 ),
 
@@ -215,7 +137,8 @@ final as (
         event_at as property_assigned_at,
         -- if the last event doesn't have a direct associated marketing_qualified reason, fallback to the last of the reset group
         coalesce(marketing_qualified_reason, reset_group_last_marketing_qualified_reason) as property_value,
-        property_event_history
+        -- latest event that qualified the user
+        event_payload as property_event_payload
     from property_flagged
     -- only records with property assignments
     where

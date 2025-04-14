@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: int_lead_scoring_events
+    config:
+      group: marketing
+    description: |
+      
+      This model reconciles and scores all lead scoring events. 
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_account_user_events__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: account_user_id
+        description: |
+          {{ doc("int_account_users__account_user_id") }}
+
+      - name: event_category
+        description: |
+          {{ doc("int_account_user_events__event_category") }}
+
+      - name: event_action
+        description: |
+          {{ doc("int_account_user_events__event_action") }}
+        data_tests:
+          - not_null
+
+      - name: event_at
+        description: |
+          {{ doc("int_account_user_events__event_at") }}
+        data_tests:
+          - not_null
+
+      - name: event_label
+        description: |
+          {{ doc("int_account_user_events__event_label") }}
+
+      - name: event_engagement_level
+        description: |
+          {{ doc("int_account_user_events__event_engagement_level") }}
+
+      - name: event_products_of_interest
+        description: |
+          {{ doc("int_account_user_events__event_products_of_interest") }}
+
+      - name: event_payload
+        description: |
+          {{ doc("int_lead_scoring_events__event_payload") }}
+
+      - name: event_score
+        description: |
+          {{ doc("account_user_events_scoring__event_score") }}
+
+      - name: marketing_qualified_reason
+        description: |
+          {{ doc("account_user_events_scoring__marketing_qualified_reason") }}

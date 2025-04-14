@@ -93,11 +93,6 @@ sessions as (
         client_profile_uuid,
         user_uuid,
         account_type,
-        min(iff(
-            page_url like '%/pricing%',
-            page_url,
-            null
-        )) as pricing_page_url,
         max(utm_source) as utm_source,
         max(utm_medium) as utm_medium,
         max(utm_campaign) as utm_campaign,

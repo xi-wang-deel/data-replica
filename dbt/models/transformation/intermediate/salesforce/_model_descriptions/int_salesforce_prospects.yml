@@ -281,9 +281,9 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_contacts__demo_booking_status") }}
 
-      - name: prospect_type
+      - name: prospect_lifecycle_status
         description: |
-          {{ doc("int_account_users_enriched__account_user_type") }}
+          {{ doc("int_client_intelligence_account_users__account_user_lifecycle_status") }}
 
       - name: has_excluded_email_domain
         description: |

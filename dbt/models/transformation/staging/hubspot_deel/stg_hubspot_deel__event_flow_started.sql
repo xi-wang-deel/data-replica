@@ -17,6 +17,15 @@ with raw as (
         lower(property_ue_flow_name) as event_flow_name,
         lower(property_ue_project_name) as event_project_name,
         lower(property_ue_step_name) as event_step_name,
+        case
+          when event_project_name like ('%eor%') then 'eor'
+          when event_project_name like ('%payroll%') then 'gp'
+          when event_project_name like any ('%immigration%', '%mobility%') then 'mob'
+          when event_project_name like any ('%contractor%', '%clock in%', '%time off%') then 'ic'
+          when event_project_name like any ('%engage%', '%performance management%', '%career management%', '%learning management%') then 'eng'
+          when event_project_name like ('%deel it%') then 'it'
+          when event_project_name like any ('% hr %', '%dhr%') then 'dhr'
+        end as event_products_of_interest,
 
         -- Timestamps
         occurredat as event_at

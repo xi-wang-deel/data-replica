@@ -4,10 +4,6 @@
 Surrogate key based on session_join_key | event_action | event_category | event_label | event_at
 {% enddocs %}
 
-{% docs int_amplitude_account_user_events__session_join_key %}
-Mapping of Amplitude sessions based on session ID and device ID
-{% enddocs %}
-
 {% docs int_amplitude_account_user_events__event_action %}
 The specific user action.
 {% enddocs %}

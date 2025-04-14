@@ -18,10 +18,9 @@ attendances_to_contacts as (
     select * from {{ ref('stg_hubspot_deel__marketing_events_attendances_to_contacts') }}
 ),
 
-final as (
+cleaned as (
     select
         -- IDs
-        a.attendance_id,
         atc.hubspot_id,
 
         -- Strings
@@ -35,6 +34,13 @@ final as (
         inner join attendances_to_contacts as atc
             on a.attendance_id = atc.attendance_id
     qualify row_number() over (partition by atc.hubspot_id, event_action, a.event_label order by a.event_attended_at asc) = 1
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['hubspot_id', 'event_action', 'event_label', 'event_at']) }} as unique_key,
+        *
+    from cleaned
 )
 
 select * from final

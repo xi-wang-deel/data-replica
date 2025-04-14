@@ -16,6 +16,9 @@ Title of the project containing the flow.
 Current step name within the active session.
 {% enddocs %}
 
+{% docs stg_hubspot_deel__event_flow_started__event_products_of_interest %}
+The code of primary product associated with the event.
+{% enddocs %}
 
 {% docs stg_hubspot_deel__event_flow_started__event_at %}
 The timestamp indicating when the flow started.

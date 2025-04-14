@@ -42,6 +42,13 @@ campaign_names as (
     select * from {{ ref('stg_braze__campaign_names') }}
 ),
 
+marketing_campaigns as (
+    select * from {{ ref('int_tmp_marketing_campaigns') }}
+    where utm_source = 'braze'
+        and marketing_program = 'customer_braze_communications'
+        and campaign_id is not null
+),
+
 email_events as (
     select
         external_user_id,
@@ -67,11 +74,12 @@ email_events_mapped as (
         eu.event_at,
         eu.event_action,
         'newsletter' as event_category,
-        cn.campaign_name as event_label
+        mc.campaign_name as event_label,
+        nullif(mc.primary_product_code, 'no_primary_product_attributed') as event_products_of_interest
     from email_events as eu
-    inner join campaign_names as cn
-        on eu.campaign_id = cn.campaign_id
-    where cn.campaign_name like '%newsletter%'
+    inner join marketing_campaigns as mc
+        on eu.campaign_id = mc.campaign_id
+    where mc.campaign_name like '%newsletter%'
 
 ),
 
@@ -82,10 +90,11 @@ banner_events_mapped as (
         bc.click_time::timestamp_ntz as event_at,
         'banner_clicked' as event_action,
         null event_category,
-        cn.campaign_name as event_label
+        mc.campaign_name as event_label,
+        nullif(mc.primary_product_code, 'no_primary_product_attributed') as event_products_of_interest
     from banners_clicked as bc
-    inner join campaign_names as cn
-        on bc.campaign_id = cn.campaign_id
+    inner join marketing_campaigns as mc
+        on bc.campaign_id = mc.campaign_id
 ),
 
 events_unioned as (

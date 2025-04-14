@@ -23,6 +23,7 @@ account_users as (
         deel_client_profile_id,
         max_by(account_user_id, account_user_created_at) as account_user_id
     from {{ ref('int_account_users') }}
+    where has_excluded_email_domain = false -- only include users with accepted email domains
     group by 1, 2
 ),
 
@@ -215,8 +216,8 @@ account_product_signal_contact as (
         'product_lead_qualified' as event_action,
         u.event_label,
         null as event_engagement_level,
-        u.primary_product_code,
-        u.event_at
+        u.primary_product_code as event_products_of_interest,
+        u.event_at::timestamp_tz as event_at
     from
         unioned as u
         left join accounts as a

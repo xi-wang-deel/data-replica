@@ -7,9 +7,9 @@ models:
     description: |
       Table storing Deel webinars attendance and registration events.
     columns:
-      - name: attendance_id
+      - name: unique_key
         description: |
-          {{ doc("stg_hubspot_deel__marketing_events_attendances_attendance_id") }}
+          {{ doc("int_hubspot_webinar_events_unique_key") }}
         data_tests:
           - unique
           - not_null

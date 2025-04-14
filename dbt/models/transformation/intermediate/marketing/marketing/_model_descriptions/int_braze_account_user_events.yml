@@ -31,3 +31,11 @@ models:
       - name: event_label
         description: |
           {{ doc("int_braze_account_user_events__event_label") }}
+
+      - name: external_user_id
+        description: |
+          {{ doc("int_braze_account_user_events__external_user_id") }}
+
+      - name: event_products_of_interest
+        description: |
+          {{ doc("int_braze_account_user_events__event_products_of_interest") }}

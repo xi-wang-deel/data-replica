@@ -16,33 +16,42 @@ models:
       - name: session_id
         description: |
           {{ doc("stg_amplitude_events__session_id") }}
+      
       - name: session_date_id
         description: |
           {{ doc("int_amplitude_sessions__session_date_id") }}
         data_tests:
           - unique
           - not_null
+      
       - name: utm_source
         description: |
           {{ doc("stg_amplitude_events__utm_source") }}
+      
       - name: utm_medium
         description: |
           {{ doc("stg_amplitude_events__utm_medium") }}
+      
       - name: utm_campaign
         description: |
           {{ doc("stg_amplitude_events__utm_campaign") }}
+      
       - name: utm_content
         description: |
           {{ doc("stg_amplitude_events__utm_content") }}
+      
       - name: utm_term
         description: |
           {{ doc("stg_amplitude_events__utm_term") }}
+      
       - name: session_date
         description: |
           {{ doc("int_amplitude_sessions__session_date") }}
+      
       - name: session_started_at
         description: |
           {{ doc("int_amplitude_sessions__session_started_at") }}
+      
       - name: session_completed_at
         description: |
           {{ doc("int_amplitude_sessions__session_completed_at") }}

@@ -33,6 +33,10 @@ models:
         description: |
           {{ doc("stg_hubspot_deel__event_flow_started__event_step_name") }}
 
+      - name: event_products_of_interest
+        description: |
+          {{ doc("stg_hubspot_deel__event_flow_started__event_products_of_interest") }}
+
       - name: event_at
         description: |
           {{ doc("stg_hubspot_deel__event_flow_started__event_at") }}

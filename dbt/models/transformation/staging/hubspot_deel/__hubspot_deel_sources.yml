@@ -24,5 +24,6 @@ sources:
       - name: events_mta_bounced_email_v2
       - name: events_updated_email_subscription_status_v2
       - name: events_flow_started_1757948
+      - name: events_content_download_v5
     freshness:
       warn_after: { count: 24, period: hour }

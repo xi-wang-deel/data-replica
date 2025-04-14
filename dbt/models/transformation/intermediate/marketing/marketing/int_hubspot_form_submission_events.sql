@@ -9,94 +9,76 @@
 }}
 
 with form_submissions as (
-    select * from {{ ref('stg_hubspot_deel__form_submissions') }}
-    -- Filter out dirty events from the future, so that they don't throw off max(event_at) in the next step
-    where form_submitted_at::date <= current_date
-),
-
-form_submissions_to_contacts as (
-    select * from {{ ref('stg_hubspot_deel__form_submissions_to_contacts') }}
-),
-
-forms as (
-    select * from {{ ref('stg_hubspot_deel__forms') }}
+    select * from {{ ref('base_hubspot_deel__form_submissions') }}
 ),
 
 funnel_type_mapping_fallback as (
     select * from {{ ref('gated_content_funnel_type_mapping') }}
 ),
 
--- flag genuine form submissions from the updates on submitted forms  
-cleaned as (
-    select
-        -- IDs
-        fs.form_submission_id,
-        foc.hubspot_id,
-        fs.form_id,
-        fs.cq_req_id,
-
-        -- Strings
-        fs.lead_source_detail,
-        fs.email,
-        fs.funnel_type,
-        fs.utm_medium,
-        fs.utm_source,
-        fs.page_url,
-        fs.page_path,
-        regexp_substr(fs.page_path, '.([^/]+)/?$') as content_name,
-        fs.page_host,
-
-        -- Boolean
-        -- flag genuine form submissions from the updates on submitted forms- not applied to content downlaads
-        iff(
-            fs.lead_source_detail != 'gated content' or fs.lead_source_detail is null,
-            row_number() over (partition by foc.hubspot_id, fs.form_id, fs.form_submitted_at::date, fs.cq_req_id order by fs.form_submitted_at),
-            1
-        ) as is_genuine_form_submission,
-
-        -- Timestamps
-        fs.form_submitted_at
-    from form_submissions as fs
-        inner join form_submissions_to_contacts as foc
-            on fs.form_submission_id = foc.form_submission_id
+/* ATM missing country hire guide download events, so can't be used as a source
+   but as a lookup table for content to funnel type and product code
+*/
+content_funnel_product_mapping as (
+    select distinct
+        content_name,
+        funnel_type,
+        primary_product_code
+    from {{ ref('stg_hubspot_deel__content_downloads') }}
+    where content_name is not null
+        and funnel_type is not null
+        and primary_product_code is not null
 ),
 
 final as (
     select
         -- IDs
-        c.form_submission_id,
-        c.hubspot_id,
+        fs.unique_key,
+        fs.form_submission_id,
+        fs.hubspot_id,
 
         -- Strings
-        c.page_url,
-        c.page_path,
-        c.page_host,
-        c.lead_source_detail,
-        c.email,
-        c.content_name,
+        fs.email,
+        fs.utm_campaign,
+        fs.utm_medium,
+        fs.utm_source,
+        fs.utm_content,
+        fs.utm_term,
+        fs.utm_place,
+        fs.campaign_name,
+        fs.campaign_type,
+        fs.page_url,
+        fs.page_path,
+        fs.page_host,
+        fs.form_name,
+        fs.lead_source_detail,
+        fs.content_name,
         -- for gated content pieces, the funnel type is not available in the form submission data as not set in CMS
-        coalesce(c.funnel_type, mf.funnel_type) as content_funnel_type,
+        coalesce(fs.funnel_type, cfpm.funnel_type, ftmf.funnel_type) as content_funnel_type,
         case
-            when f.form_name like '%demo%' and c.utm_medium = 'sdr' then 'sdr_demo'
-            when f.form_name like '%demo%' and c.utm_source = 'linkedin' and c.page_host = 'www.linkedin.com' then 'linkedin_demo'
-            when f.form_name like any ('%demo%', '%deel immigration%') then 'demo'
-            when f.form_name = 'partners form' then 'partner'
-            when f.form_name like '%download%' and content_funnel_type in ('bofu', 'mofu', 'tofu') then content_funnel_type
+            when fs.campaign_type = 'Demo Request' and fs.utm_medium = 'sdr' then 'sdr_demo'
+            when fs.campaign_type = 'Demo Request' and fs.utm_source = 'linkedin' and fs.page_host = 'www.linkedin.com' then 'linkedin_demo'
+            when fs.campaign_type = 'Demo Request' then 'demo'
+            when fs.campaign_type = 'Partner Demo Request' then 'partner'
+            when fs.campaign_type = 'Marketing Content' and content_funnel_type in ('bofu', 'mofu', 'tofu') then content_funnel_type
         end as event_category,
         case
             when event_category in ('bofu', 'mofu', 'tofu') then 'content_downloaded'
             when event_category in ('demo', 'sdr_demo', 'linkedin_demo', 'partner') then 'form_submitted'
         end as event_action,
-        iff(event_category in ('bofu', 'mofu', 'tofu'), c.content_name, f.form_name) as event_label,
+        iff(event_category in ('bofu', 'mofu', 'tofu'), fs.content_name, fs.form_name) as event_label,
+        case
+            when event_action = 'form_submitted' then fs.primary_products_of_interest
+            when event_action = 'content_downloaded' then cfpm.primary_product_code
+        end as products_of_interest,
 
         -- Timestamps
-        c.form_submitted_at as event_at
-    from cleaned as c
-        inner join forms as f
-            on c.form_id = f.form_id
-        left join funnel_type_mapping_fallback as mf
-            on c.content_name = mf.content_name
-    where c.is_genuine_form_submission = 1
+        fs.form_submitted_at as event_at
+    from form_submissions as fs
+        left join content_funnel_product_mapping as cfpm
+            on fs.content_name = cfpm.content_name
+        left join funnel_type_mapping_fallback as ftmf
+            on fs.content_name = ftmf.content_name
 )
 
 select * from final

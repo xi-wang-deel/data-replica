@@ -54,17 +54,17 @@ content_downloaded,tofu,,50,50,Content Download
 content_downloaded,partner_contributed_content,,5,5,Partner Content Download
 signup_completed,in_app,,100,100,In App Demo
 signup_completed,self_sign_up,,100,0,Free Account Sign Up
-email_opened,newsletter,,0,10,Newsletter
-email_clicked,newsletter,,0,50,Newsletter
-banner_clicked,,,0,20,Braze Banner Click
-page_viewed,blog,,0,20,Blog
-page_clicked,product_page,,0,50,In-app CTA
-page_viewed,case_study,,0,50,Case Study
-page_clicked,salary_insights,,0,60,Salary Insights
-page_clicked,take_home_pay_calculator,,0,60,Take Home Pay Calculator
-page_clicked,benefits_tool,,0,60,Benefits Tool
-page_clicked,hris_calculator,,0,60,HRIS Calculator
-page_clicked,eor_vs_entity_calculator,,0,100,EOR vs Entity Calculator
+email_opened,newsletter,,0,10,
+email_clicked,newsletter,,0,50,
+banner_clicked,,,0,20,
+page_viewed,blog,,0,20,
+page_clicked,product_page,,0,50,
+page_viewed,case_study,,0,50,
+page_clicked,salary_insights,,0,60,Interactive Website Tool
+page_clicked,take_home_pay_calculator,,0,60,Interactive Website Tool
+page_clicked,benefits_tool,,0,60,Interactive Website Tool
+page_clicked,hris_calculator,,0,60,Interactive Website Tool
+page_clicked,eor_vs_entity_calculator,,0,100,Interactive Website Tool
 page_clicked,navattic_demo,,100,100,Product Tour
 product_lead_qualified,misclassification_assessment,,0,60,PQL
 product_lead_qualified,temp_eor_quote_opening_entity,,0,60,PQL

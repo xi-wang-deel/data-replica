@@ -19,7 +19,7 @@ prospect_attribution as (
         coalesce(utm_source, 'no_traffic_source_attributed') as traffic_source,
         coalesce(products_of_interest, 'no_primary_product_attributed') as primary_product_code
     from {{ ref('int_salesforce_prospects') }}
-    where prospect_type = 'new'
+    where prospect_lifecycle_status = 'new'
 ),
 
 opportunity_attribution as (

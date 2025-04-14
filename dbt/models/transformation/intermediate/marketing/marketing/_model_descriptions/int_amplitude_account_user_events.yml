@@ -16,9 +16,13 @@ models:
           - unique
           - not_null
 
-      - name: session_join_key
+      - name: account_user_id
         description: |
-          {{ doc("int_amplitude_account_user_events__session_join_key") }}
+          {{ doc("int_account_users__account_user_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("int_account_users__account_id") }}
 
       - name: event_category
         description: |
@@ -35,3 +39,7 @@ models:
       - name: event_label
         description: |
           {{ doc("int_amplitude_account_user_events__event_label") }}
+
+      - name: event_products_of_interest
+        description: |
+          {{ doc("stg_amplitude_events__page_product") }}

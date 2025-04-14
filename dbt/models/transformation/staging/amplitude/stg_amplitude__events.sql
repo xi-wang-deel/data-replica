@@ -78,7 +78,8 @@ final as (
         event_properties['campaign_name']::varchar as campaign_name,
         event_properties['details']::varchar as details,
         event_properties['type_of_worker']::varchar as type_of_worker,
-
+        -- remove [] and replace the commas with semicolons
+        nullif(translate(event_properties['page_product']::varchar, ',[]"', ';'), '') as page_product,
         replace(parse_url(page_url, 1):parameters:utm_source::string, '%20', ' ') as utm_source,
         replace(parse_url(page_url, 1):parameters:utm_medium::string, '%20', ' ') as utm_medium,
         replace(parse_url(page_url, 1):parameters:utm_campaign::string, '%20', ' ') as utm_campaign,
@@ -98,7 +99,6 @@ final as (
         -- Booleans
         try_cast(event_properties['deel_internal']::varchar as boolean) as is_deel_internal,
         try_cast(event_properties['product_adopted']::varchar as boolean) as is_product_adopted,
-
 
         -- Timestamps
         event_time as event_at,

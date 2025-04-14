@@ -184,3 +184,15 @@ This is the legacy integer profile_id which connects to the BE tables
 {% docs stg_amplitude_events__entity_id %}
 Entity ID related to the event, which connects to the BE tables
 {% enddocs %}
+
+{% docs stg_amplitude_events__organic_medium %}
+Mapping of organic referrer channel to medium.
+{% enddocs %}
+
+{% docs stg_amplitude_events__organic_source %}
+Mapping of organic referrer channel to source.
+{% enddocs %}
+
+{% docs stg_amplitude_events__page_product %}
+The code of primary products associated with the page.
+{% enddocs %}
