@@ -65,7 +65,7 @@ view: fact_success_organization_monthly {
     label: "Account Owner ID"
     type: string
     sql: ${TABLE}.account_owner_id ;;
-    description: "Salesforce user ID of the Account Onwer assigned to the organization on the reporting month."
+    description: "Salesforce user ID of the Account Owner assigned to the organization on the reporting month."
   }
 
   dimension: account_owner_id_current {
@@ -424,7 +424,7 @@ view: fact_success_organization_monthly {
 
   dimension: account_owner_name_current {
     group_label: "Organization Dimensions"
-    label: "Account Onwer Name Current"
+    label: "Account Owner Name Current"
     type: string
     sql: ${TABLE}.account_owner_name_current ;;
     description: "Name of the Account Owner assigned to the organization at the current date."

@@ -115,6 +115,26 @@ view: +fact_success_organization_monthly {
       label: "CSM Segment (Current Date)"
       value: "csm_client_segment_current"
     }
+    allowed_value: {
+      label: "CSM Segment (12M)"
+      value: "csm_client_segment_12m"
+    }
+    allowed_value: {
+      label: "CSM (Reporting Date)"
+      value: "csm_name"
+    }
+    allowed_value: {
+      label: "CSM (Current Date)"
+      value: "csm_name_current"
+    }
+    allowed_value: {
+      label: "CSM Manager (Reporting Date)"
+      value: "csm_manager_name"
+    }
+    allowed_value: {
+      label: "CSM Manager (Current Date)"
+      value: "csm_manager_name_current"
+    }
     default_value: "account_owner_region"
     description: "Select a dimension for the chart breakdowns."
   }
@@ -329,6 +349,11 @@ view: +fact_success_organization_monthly {
         when '{% parameter breakdown_dimension_parameter %}' = 'account_owner_sub_region' then ${dim_organization.account_owner_sub_region}
         when '{% parameter breakdown_dimension_parameter %}' = 'csm_client_segment' then ${fact_success_organization_monthly.csm_client_segment}
         when '{% parameter breakdown_dimension_parameter %}' = 'csm_client_segment_current' then ${fact_success_organization_monthly.csm_client_segment_current}
+        when '{% parameter breakdown_dimension_parameter %}' = 'csm_client_segment_12m' then ${fact_success_organization_monthly.csm_client_segment_12m}
+        when '{% parameter breakdown_dimension_parameter %}' = 'csm_name' then ${fact_success_organization_monthly.csm_name}
+        when '{% parameter breakdown_dimension_parameter %}' = 'csm_name_current' then ${fact_success_organization_monthly.csm_name_current}
+        when '{% parameter breakdown_dimension_parameter %}' = 'csm_manager_name' then ${fact_success_organization_monthly.csm_manager_name}
+        when '{% parameter breakdown_dimension_parameter %}' = 'csm_manager_name_current' then ${fact_success_organization_monthly.csm_manager_name_current}
       end
     ;;
   }
