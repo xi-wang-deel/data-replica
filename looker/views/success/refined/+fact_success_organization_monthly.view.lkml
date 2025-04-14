@@ -403,6 +403,44 @@ view: +fact_success_organization_monthly {
     value_format_name: decimal_0
   }
 
+  measure: count_golden_organizations {
+    group_label: "General Metrics"
+    label: "Count Golden Organizations"
+    description: "Number of organizations that are Golden in the reporting month."
+    sql: ${organization_id};;
+    filters: [is_golden_organization: "Yes"]
+    type: count_distinct
+    value_format_name: decimal_0
+  }
+
+  measure: count_golden_organizations_active_start_of_month {
+    group_label: "General Metrics"
+    label: "Count Golden Organizations Active Start of Month"
+    description: "Number of active organizations that are Golden in the reporting month."
+    sql: ${organization_id};;
+    filters: [is_golden_organization: "Yes", is_active_start_of_month: "Yes"]
+    type: count_distinct
+    value_format_name: decimal_0
+  }
+
+  measure: perc_golden_organizations {
+    group_label: "General Metrics"
+    label: "% Golden Organizations"
+    description: "% of organizations that are Golden in the reporting month."
+    sql: ${count_golden_organizations} / nullif(${count_organizations}, 0) ;;
+    type: number
+    value_format_name: percent_2
+  }
+
+  measure: perc_golden_organizations_active_start_of_month {
+    group_label: "General Metrics"
+    label: "% Golden Organizations Active Start of Month"
+    description: "% of active organizations that are Golden in the reporting month."
+    sql: ${count_golden_organizations_active_start_of_month} / nullif(${count_organizations_active_start_of_month}, 0) ;;
+    type: number
+    value_format_name: percent_2
+  }
+
   ### CHURN ###
   measure: count_organizations_churned {
     group_label: "Churn Metrics"
@@ -587,6 +625,16 @@ view: +fact_success_organization_monthly {
     value_format_name: usd_0
   }
 
+  measure: mrr_golden_organizations {
+    group_label: "Revenue Metrics"
+    label: "MRR Golden Organizations"
+    description: "Monthly Recurring Revenue corresponding to Golden organizations."
+    sql: ${saas_revenue_usd_};;
+    filters: [is_golden_organization: "Yes"]
+    type: sum
+    value_format_name: usd_0
+  }
+
   measure: nrr {
     group_label: "Revenue Metrics"
     label: "% NRR"
@@ -657,6 +705,24 @@ view: +fact_success_organization_monthly {
     sql: ${arr} / nullif(${count_organizations_500_active_start_of_month}, 0);;
     type: number
     value_format_name: usd_0
+  }
+
+  measure: arr_golden_organizations {
+    group_label: "Revenue Metrics"
+    label: "ARR Golden Organizations"
+    description: "Annual Recurring Revenue corresponding to Golden organizations."
+    sql: ${mrr_golden_organizations} * 12;;
+    type: number
+    value_format_name: usd_0
+  }
+
+  measure: perc_arr_golden_organizations {
+    group_label: "Revenue Metrics"
+    label: "% ARR Golden Organizations"
+    description: "% of ARR corresponding to Golden organizations."
+    sql: ${arr_golden_organizations} / nullif(${arr}, 0);;
+    type: number
+    value_format_name: percent_2
   }
 
   ### CS ###

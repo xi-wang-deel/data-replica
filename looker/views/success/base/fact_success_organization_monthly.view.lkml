@@ -374,6 +374,22 @@ view: fact_success_organization_monthly {
     description: "Organization CSM segment at the current date."
   }
 
+  dimension: csm_journey {
+    group_label: "Organization Dimensions"
+    label: "CSM Journey"
+    type: string
+    sql: ${TABLE}.csm_journey ;;
+    description: "Organization CSM journey at the reporting date."
+  }
+
+  dimension: csm_journey_current {
+    group_label: "Organization Dimensions"
+    label: "CSM Journey Current"
+    type: string
+    sql: ${TABLE}.csm_journey_current ;;
+    description: "Organization CSM journey at the current date."
+  }
+
   dimension: csm_name {
     group_label: "Organization Dimensions"
     label: "CSM Name"
