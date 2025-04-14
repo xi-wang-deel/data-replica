@@ -383,62 +383,62 @@ view: fact_payment_requests {
 
   dimension: first_automation_result_message {
     type: string
-    sql: ${TABLE}."first_automation_result_message" ;;
+    sql: ${TABLE}.first_automation_result_message ;;
   }
 
   dimension: last_automation_result_message {
     type: string
-    sql: ${TABLE}."last_automation_result_message" ;;
+    sql: ${TABLE}.last_automation_result_message ;;
   }
 
   dimension: first_automation_result_name {
     type: string
-    sql: ${TABLE}."first_automation_result_name" ;;
+    sql: ${TABLE}.first_automation_result_name ;;
   }
 
   dimension: last_automation_result_name {
     type: string
-    sql: ${TABLE}."last_automation_result_name" ;;
+    sql: ${TABLE}.last_automation_result_name ;;
   }
 
   dimension: first_automation_result_reason {
     type: string
-    sql: ${TABLE}."first_automation_result_reason" ;;
+    sql: ${TABLE}.first_automation_result_reason ;;
   }
 
   dimension: last_automation_result_reason {
     type: string
-    sql: ${TABLE}."last_automation_result_reason" ;;
+    sql: ${TABLE}.last_automation_result_reason ;;
   }
 
   dimension: first_automation_result_error_code {
     type: string
-    sql: ${TABLE}."first_automation_result_error_code" ;;
+    sql: ${TABLE}.first_automation_result_error_code ;;
   }
 
   dimension: last_automation_result_error_code {
     type: string
-    sql: ${TABLE}."last_automation_result_error_code" ;;
+    sql: ${TABLE}.last_automation_result_error_code ;;
   }
 
   dimension: first_automation_result {
     type: string
-    sql: ${TABLE}."first_automation_result" ;;
+    sql: ${TABLE}.first_automation_result ;;
   }
 
   dimension: last_automation_result {
     type: string
-    sql: ${TABLE}."last_automation_result" ;;
+    sql: ${TABLE}.last_automation_result ;;
   }
 
   dimension: all_automations_succeeded {
     type: yesno
-    sql: ${TABLE}."all_automations_succeeded" ;;
+    sql: ${TABLE}.all_automations_succeeded ;;
   }
 
   dimension: all_payments_via_api {
     type: yesno
-    sql: ${TABLE}."all_payments_via_api" ;;
+    sql: ${TABLE}.all_payments_via_api ;;
   }
 
   dimension_group: last_execution {
