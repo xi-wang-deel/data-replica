@@ -508,6 +508,13 @@ view: dim_employee_contract_additional_info {
     sql: ${TABLE}.is_bav_transfer_requested ;;
     description: "Germany-specific - Flags if employee requested to transfer their current BAV (pension option) to Deel"
   }
+
+  dimension: is_tax_info_auto_approved {
+    type: yesno
+    sql: ${TABLE}.is_tax_info_auto_approved ;;
+    description: "Flag indicating if tax info auto-approval is enabled for payroll"
+  }
+
   ####### MEASURES ##########
 
   measure: count {

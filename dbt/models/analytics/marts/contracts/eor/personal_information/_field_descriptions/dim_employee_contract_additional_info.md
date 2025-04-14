@@ -63,3 +63,7 @@ India-specific voluntary benefit offered to employees as part of the National Pe
 {% docs dim_employee_contract_additional_info__is_bav_transfer_requested %}
 Whether or not employee answer "Yes" to "Do you wish to transfer your current BAV to Deel?"
 {% enddocs %}
+
+{% docs dim_employee_contract_additional_info__is_tax_info_auto_approved %}
+Flag indicating if tax info auto-approval is enabled for payroll
+{% enddocs %}
