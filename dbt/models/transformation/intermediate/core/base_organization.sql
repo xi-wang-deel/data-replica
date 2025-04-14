@@ -470,17 +470,10 @@ insights_org_min_timestamp as (
 
 active_integrations as (
     select
-        orgs.organization_id,
-        array_to_string(
-            array_agg(integration_enabled.key)
-            within group (order by integration_enabled.key),
-            '; '
-        ) as enabled_integrations
-    from
-        {{ ref('stg_deel_public__organizations') }} as orgs,
-        lateral flatten(input => orgs.integration_settings) as integration_enabled
-    where
-        integration_enabled.value:isEnabled::boolean = true
+        organization_id,
+        listagg(type, '; ') as enabled_integrations
+    from {{ ref('stg_deel_hr__integrations') }}
+    where status = 'ready'
     group by 1
 
 ),
