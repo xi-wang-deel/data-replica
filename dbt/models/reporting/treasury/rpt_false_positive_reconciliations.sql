@@ -19,11 +19,6 @@ with base_transactions as (
         and r.deel_platform_id is null
             as platform_id_is_null,
         r.is_reconciled = true
-        and r.deel_platform_type in ('Invoice', 'InvoicePaymentTransaction')
-        and t.direction = 'OUTGOING'
-        and r.receiver_id is null
-            as outgoing_receiver_id_null,
-        r.is_reconciled = true
         and r.deel_platform_type in ('Withdrawal', 'Payslip')
         and t.direction = 'INCOMING'
         and r.receiver_id is null
@@ -88,7 +83,6 @@ final as (
         unpivot
         (value for false_positive_type in (
             platform_id_is_null,
-            outgoing_receiver_id_null,
             incoming_receiver_id_is_null,
             incoming_platform_type_is_null,
             outgoing_platform_type_is_null,
