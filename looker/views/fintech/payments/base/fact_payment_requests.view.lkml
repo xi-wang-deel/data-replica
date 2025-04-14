@@ -358,48 +358,6 @@ view: fact_payment_requests {
     sql: ${TABLE}."STATUS" ;;
   }
 
-  dimension: automation_status {
-    type: string
-    sql: ${TABLE}."AUTOMATION_STATUS" ;;
-    group_label: "Automation details"
-    description: "The status of payment request automation"
-  }
-
-  dimension: automation_result_message {
-    type: string
-    sql: ${TABLE}."AUTOMATION_RESULT_MESSAGE" ;;
-    group_label: "Automation details"
-    description: "Returned message from request automation"
-  }
-
-  dimension: automation_result_name {
-    type: string
-    sql: ${TABLE}."AUTOMATION_RESULT_NAME" ;;
-    group_label: "Automation details"
-    description: "Returned result name from request automation"
-  }
-
-  dimension: automation_result_reason {
-    type: string
-    sql: ${TABLE}."AUTOMATION_RESULT_REASON" ;;
-    group_label: "Automation details"
-    description: "Returned result reason from request automation"
-  }
-
-  dimension: automation_result_error_code {
-    type: string
-    sql: ${TABLE}."AUTOMATION_RESULT_ERROR_CODE" ;;
-    group_label: "Automation details"
-    description: "Returned result error code from request automation"
-  }
-
-  dimension: automation_result {
-    type: string
-    sql: ${TABLE}."AUTOMATION_RESULT" ;;
-    group_label: "Automation details"
-    description: "JSON with automation result"
-  }
-
   dimension: is_automation_triggered {
     type: yesno
     sql: ${TABLE}."IS_AUTOMATION_TRIGGERED" ;;
@@ -413,19 +371,74 @@ view: fact_payment_requests {
     description: "True if the payment request comes from an Earned Wage Access withdrawal"
   }
 
-  dimension_group: execution {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."EXECUTION_DATE" ;;
-    description: "The date when the payment_request_part should be executed to reach the beneficiary's bank account on time"
+  dimension: first_automation_status {
+    type: string
+    sql: ${TABLE}."FIRST_AUTOMATION_STATUS" ;;
+  }
+
+  dimension: last_automation_status {
+    type: string
+    sql: ${TABLE}."LAST_AUTOMATION_STATUS" ;;
+  }
+
+  dimension: first_automation_result_message {
+    type: string
+    sql: ${TABLE}."first_automation_result_message" ;;
+  }
+
+  dimension: last_automation_result_message {
+    type: string
+    sql: ${TABLE}."last_automation_result_message" ;;
+  }
+
+  dimension: first_automation_result_name {
+    type: string
+    sql: ${TABLE}."first_automation_result_name" ;;
+  }
+
+  dimension: last_automation_result_name {
+    type: string
+    sql: ${TABLE}."last_automation_result_name" ;;
+  }
+
+  dimension: first_automation_result_reason {
+    type: string
+    sql: ${TABLE}."first_automation_result_reason" ;;
+  }
+
+  dimension: last_automation_result_reason {
+    type: string
+    sql: ${TABLE}."last_automation_result_reason" ;;
+  }
+
+  dimension: first_automation_result_error_code {
+    type: string
+    sql: ${TABLE}."first_automation_result_error_code" ;;
+  }
+
+  dimension: last_automation_result_error_code {
+    type: string
+    sql: ${TABLE}."last_automation_result_error_code" ;;
+  }
+
+  dimension: first_automation_result {
+    type: string
+    sql: ${TABLE}."first_automation_result" ;;
+  }
+
+  dimension: last_automation_result {
+    type: string
+    sql: ${TABLE}."last_automation_result" ;;
+  }
+
+  dimension: all_automations_succeeded {
+    type: yesno
+    sql: ${TABLE}."all_automations_succeeded" ;;
+  }
+
+  dimension: all_payments_via_api {
+    type: yesno
+    sql: ${TABLE}."all_payments_via_api" ;;
   }
 
   dimension_group: last_execution {
@@ -523,7 +536,7 @@ view: fact_payment_requests {
           and ${status} not in ('PENDING', 'CANCELLED')
           and ${request_created_date} >= '2023-01-01'
           and ${payout_type} in ('EOR_SALARY', 'GP_SALARY'))
-          or ${request_initiated_date} <= ${execution_date};;
+          or ${request_initiated_date} <= ${last_execution_date};;
     description: "Boolean field indicates whether the payout package was initiated before the execution date. It can only be No for applies for EOR and GP SALARY and not manual request parts"
   }
 
@@ -790,6 +803,6 @@ view: fact_payment_requests {
   measure: max_request_execution_date {
     type: date
     description: "Last date when the request was executed"
-    sql: max(${execution_date}) ;;
+    sql: max(${last_execution_date}) ;;
   }
 }
