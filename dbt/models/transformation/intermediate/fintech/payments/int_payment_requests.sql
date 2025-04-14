@@ -9,58 +9,98 @@
 }}
 
 with automations as (
-    select
+    select distinct
         pa.payment_id,
-        pa.status as automation_status,
-        pa.automation_result_message,
-        pa.automation_result_name,
-        pa.automation_result_reason,
-        pa.automation_result_error_code,
-        pa.result as automation_result,
         pa.payment_id is not null as is_automation_triggered,
-        pa.initiation_date as execution_date
+        
+        first_value(pa.status) over (partition by pa.payment_id order by pa.initiation_date asc) as first_automation_status,
+        last_value(pa.status) over (partition by pa.payment_id order by pa.initiation_date asc) as last_automation_status,
+
+        first_value(pa.automation_result_message) over (partition by pa.payment_id order by pa.initiation_date asc) as first_automation_result_message,
+        last_value(pa.automation_result_message) over (partition by pa.payment_id order by pa.initiation_date asc) as last_automation_result_message,
+
+        first_value(pa.automation_result_name) over (partition by pa.payment_id order by pa.initiation_date asc) as first_automation_result_name,
+        last_value(pa.automation_result_name) over (partition by pa.payment_id order by pa.initiation_date asc) as last_automation_result_name,
+
+        first_value(pa.automation_result_reason) over (partition by pa.payment_id order by pa.initiation_date asc) as first_automation_result_reason,
+        last_value(pa.automation_result_reason) over (partition by pa.payment_id order by pa.initiation_date asc) as last_automation_result_reason,
+
+        first_value(pa.automation_result_error_code) over (partition by pa.payment_id order by pa.initiation_date asc) as first_automation_result_error_code,
+        last_value(pa.automation_result_error_code) over (partition by pa.payment_id order by pa.initiation_date asc) as last_automation_result_error_code,
+
+        first_value(pa.result) over (partition by pa.payment_id order by pa.initiation_date asc) as first_automation_result,
+        last_value(pa.result) over (partition by pa.payment_id order by pa.initiation_date asc) as last_automation_result,
+
+        min(pa.initiation_date) over (partition by pa.payment_id) as first_execution_date,
+        max(pa.initiation_date) over (partition by pa.payment_id) as last_execution_date
     from {{ ref('stg_deel_payments__payment_automations') }} as pa
     where pa.is_dry_run = false
 ),
 
-execution_dates as (
+-- checking if automations and payments for a payment request are succeeded / via api
+all_automations_succeeded as (
     select
-        payment_id,
-        min(execution_date) as first_execution_date,
-        max(execution_date) as last_execution_date
-    from automations
-    group by all
+        payment_request_id,
+        case
+            when min(case when pa.status ilike 'succeeded' then 1 else 0 end) = 1
+                then true
+            else false
+        end as all_automations_succeeded
+    from {{ ref('stg_deel_payments__payment') }} as p
+        left join {{ ref('stg_deel_payments__payment_automations') }} as pa
+    group by 1
+),
+
+payments_via_api as (
+    select
+        payment_request_id,
+        case
+            when min(case when manual_provider is null then 1 else 0 end) = 1
+                then true
+            else false
+        end as all_payments_via_api
+    from {{ ref('stg_deel_payments__payment') }} as p
+    group by 1
 ),
 
 payment_request_parts as (
     select
-        p.payment_id,
         p.payment_request_id,
+        pa.payment_id,
         p.currency,
         p.result as psp_response_payload,
-        pa.automation_status,
-        pa.automation_result_message,
-        pa.automation_result_name,
-        pa.automation_result_reason,
-        pa.automation_result_error_code,
+        pa.first_automation_status,
+        pa.last_automation_status,
+        pa.first_automation_result_message,
+        pa.last_automation_result_message,
+        pa.first_automation_result_name,
+        pa.last_automation_result_name,
+        pa.first_automation_result_reason,
+        pa.last_automation_result_reason,
+        pa.first_automation_result_error_code,
+        pa.last_automation_result_error_code,
+        pa.first_automation_result,
+        pa.last_automation_result,
         p.method_uuid,
-        pa.automation_result,
         pa.is_automation_triggered,
-        pa.execution_date,
-        ed.first_execution_date,
-        ed.last_execution_date,
+        pa.first_execution_date,
+        pa.last_execution_date,
         p.debtor_details as debtor_details,
         p.initiated_at as request_initiated_at,
         p.provider,
         p.provider_ref as external_id,
         p.provider_ref is not null as is_payment_executed_via_api,
         p.provider_ref is not null as is_package_executed_via_api,
-        p.manual_provider as manual_psp
+        p.manual_provider as manual_psp,
+        aas.all_automations_succeeded,
+        api.all_payments_via_api
     from {{ ref('stg_deel_payments__payment') }} as p
         left join automations as pa
             on p.payment_id = pa.payment_id
-        left join execution_dates as ed
-            on p.payment_id = ed.payment_id
+        left join all_automations_succeeded as aas
+            on p.payment_request_id = aas.payment_request_id
+        left join payments_via_api as api
+            on p.payment_request_id = api.payment_request_id
 
     -- -- This filter insures that we only have the most up-to-date row / payment_request_id
     qualify row_number() over (partition by p.payment_request_id order by p.updated_at desc) = 1
@@ -207,12 +247,18 @@ final as (
         prs.payout_type,
         prs.payer,
         pp.name as package_name,
-        prp.automation_status,
-        prp.automation_result_message,
-        prp.automation_result_name,
-        prp.automation_result_reason,
-        prp.automation_result,
-        prp.automation_result_error_code,
+        prp.first_automation_status,
+        prp.last_automation_status,
+        prp.first_automation_result_message,
+        prp.last_automation_result_message,
+        prp.first_automation_result_name,
+        prp.last_automation_result_name,
+        prp.first_automation_result_reason,
+        prp.last_automation_result_reason,
+        prp.first_automation_result_error_code,
+        prp.last_automation_result_error_code,
+        prp.first_automation_result,
+        prp.last_automation_result,
 
         -- Numerics
         prs.amount,
@@ -228,6 +274,8 @@ final as (
         dc.is_debit_confirmed,
         prp.is_automation_triggered,
         (ewa.payment_request_id is not null) as is_earned_wage_access,
+        prp.all_automations_succeeded,
+        prp.all_payments_via_api,
 
         -- Dates
         pp.payroll_cycle_start,
@@ -244,7 +292,6 @@ final as (
         cf.request_completed_at,
         prr.request_first_retried_at,
         prr.request_last_retried_at,
-        prp.execution_date,
         prp.first_execution_date,
         prp.last_execution_date,
         dc.debit_confirmed_at,

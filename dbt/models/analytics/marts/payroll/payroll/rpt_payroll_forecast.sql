@@ -85,7 +85,7 @@ salary_change_log as (
 last_payment_currency as (
     select
         beneficiary_id as contract_oid,
-        execution_date,
+        last_execution_date as execution_date,
         currency
     from {{ ref('fact_payment_requests') }}
     where status = 'COMPLETED'
