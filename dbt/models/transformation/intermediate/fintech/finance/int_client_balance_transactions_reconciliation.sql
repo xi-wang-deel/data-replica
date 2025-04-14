@@ -108,7 +108,10 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         cb.created_at,
         ftt.financial_transaction_id,
         fw.settlement_currency as withdrawal_settlement_currency,
-        fw.settlement_amount as withdrawal_settlement_amount,
+        case
+            when fw.settlement_amount is not null then fw.settlement_amount
+            when withdrawal_settlement_currency = cb.currency then cb.amount /* there are many cases when settlement_amount is null, if this is the case and the currencies are the same, the code will use the amount_lc */
+        end as withdrawal_settlement_amount,
         case
             when cb.adjusted_type = 'BALANCE_TRANSFER' then 'payments_transaction_allocations'
             when cb.adjusted_type in ('OVERPAYMENT', 'PAYMENT', 'EOR_FUNDING_PAY_OUT') then 'fintech__margin_payin'

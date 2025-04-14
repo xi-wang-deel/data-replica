@@ -122,7 +122,6 @@ fact_invoice_line_item as (/* child invoice line item amount explanation */
                 else 0
             end
         ) as peo_payroll_cost_lc
-    --         sum(iff(li.type != 'ENTITY_SETUP_FEE', li.total, 0)) as not_entity_setup_fee_lc
 
     from {{ ref('stg_deel_public__invoice_line_item') }} as li
         left join int_child_invoices as ci
@@ -154,9 +153,9 @@ base_revenue as (/* child invoice IC and EOR revenue */
         sum(iff(revenue_stream_id = 57, revenue_in_local_currency, 0)) as eor_offboarding_fee_lc,
         sum(iff(revenue_stream_id = 57, revenue_in_usd, 0)) as eor_offboarding_fee_usd,
         sum(iff(revenue_category = 'EOR', revenue_in_local_currency, 0))
-        - sum(iff(revenue_stream_id in (9, 10, 41, 57), revenue_in_local_currency, 0)) as other_eor_revenue_lc,
+        - sum(iff(revenue_stream_id in (9, 41, 57), revenue_in_local_currency, 0)) as other_eor_revenue_lc,
         sum(iff(revenue_category = 'EOR', revenue_in_usd, 0))
-        - sum(iff(revenue_stream_id in (9, 10, 41, 57), revenue_in_usd, 0)) as other_eor_revenue_usd,
+        - sum(iff(revenue_stream_id in (9, 41, 57), revenue_in_usd, 0)) as other_eor_revenue_usd,
 
         sum(iff(revenue_stream_id = 38, revenue_in_local_currency, 0)) as eor_immigration_services_lc, /* revenue_category = 'EOR immigration fees'*/
         sum(iff(revenue_stream_id = 38, revenue_in_usd, 0)) as eor_immigration_services_usd,

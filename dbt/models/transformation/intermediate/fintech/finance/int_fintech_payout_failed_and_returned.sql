@@ -18,6 +18,16 @@ int_treasury_reconciliations as (
     from {{ ref('int_treasury_reconciliations') }}
 ),
 
+int_payslip_enriched as (
+    select *
+    from {{ ref('int_payslip_enriched') }}
+),
+
+int_refund_statements as (
+    select *
+    from {{ ref('int_refund_statements') }}
+),
+
 int_treasury_reconciliations_returned_payouts as (
     /* Distinct is needed because there are aggregated reconciliations (1 rec, many transactions), but all should have the same direction */
     select distinct r.*
@@ -51,7 +61,7 @@ final as ( /*join the payout financial transaction with return_id with the retur
         rr2.reconciliation_id as reconciliation_id_return,
         -- Strings
         rr.deel_platform_type as document_type,
-        w.status as document_status,
+        coalesce(w.status, pe.payslip_status, rs.status) as document_status,
 
         acc.name as bank_account_payout,
         tt.direction as direction_payout,
@@ -96,10 +106,22 @@ final as ( /*join the payout financial transaction with return_id with the retur
             on rr.return_id = rr2.reconciliation_id
         left join int_treasury_transactions as tt2
             on rr2.reconciliation_id = tt2.reconciliation_id
-        left join fact_withdrawals as w
-            on rr.deel_platform_id = w.withdrawal_id
         left join int_treasury_account as acc
             on tt.financial_account_id = acc.financial_account_id
+
+        /*capture the document status*/
+        left join fact_withdrawals as w
+            on
+                rr.deel_platform_type in ('Withdrawal')
+                and rr.deel_platform_id = w.withdrawal_id
+        left join int_payslip_enriched as pe
+            on
+                rr.deel_platform_type in ('Payslip')
+                and rr.deel_platform_id = pe.payslip_id
+        left join int_refund_statements as rs
+            on
+                rr.deel_platform_type in ('ClientRefund')
+                and rr.deel_platform_id = rs.invoice_id
 )
 
 select *
