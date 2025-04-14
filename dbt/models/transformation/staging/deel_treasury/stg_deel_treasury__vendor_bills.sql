@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'deel_treasury',
-    tags = ['daily']
+    tags = ['hourly']
   )
 }}
 
@@ -16,6 +16,8 @@ with final as (
         vendor_id,
         vendor_payment_id,
         deel_legal_entity_id,
+        creator_id,
+        reviewer_id,
         -- Strings
         status,
         currency,
@@ -27,16 +29,18 @@ with final as (
         -- Booleans
         -- Dates
         due_date,
+        posting_period,
         -- Timestamps
         issued_at,
         created_at,
+        reviewed_at,
         updated_at,
         _fivetran_synced
         -- Semi-structured data
 
     from
         {{ source('deel_treasury', 'vendor_bills') }}
-    where not _fivetran_deleted
+    where _fivetran_deleted = false
 )
 
 select *

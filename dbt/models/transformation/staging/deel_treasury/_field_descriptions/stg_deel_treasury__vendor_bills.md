@@ -63,3 +63,19 @@ The timestamp when the row was updated.
 {% docs stg_deel_treasury__vendor_bills___fivetran_synced %}
 The UTC timestamp when Fivetran last successfully synced the row.
 {% enddocs %}
+
+{% docs stg_deel_treasury__vendor_bills__creator_id %}
+Id of the creator of the bill
+{% enddocs %}
+
+{% docs stg_deel_treasury__vendor_bills__reviewer_id %}
+Id of the reviewer of the bill
+{% enddocs %}
+
+{% docs stg_deel_treasury__vendor_bills__posting_period %}
+Posting period
+{% enddocs %}
+
+{% docs stg_deel_treasury__vendor_bills__reviewed_at %}
+Timestamp of the review
+{% enddocs %}

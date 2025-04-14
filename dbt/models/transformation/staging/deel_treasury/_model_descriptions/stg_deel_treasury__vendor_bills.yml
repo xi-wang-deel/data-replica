@@ -75,3 +75,19 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("stg_deel_treasury__vendor_bills___fivetran_synced") }}
+
+      - name: creator_id
+        description: |
+          {{ doc("stg_deel_treasury__vendor_bills__creator_id") }}
+
+      - name: reviewer_id
+        description: |
+          {{ doc("stg_deel_treasury__vendor_bills__reviewer_id") }}
+
+      - name: posting_period
+        description: |
+          {{ doc("stg_deel_treasury__vendor_bills__posting_period") }}
+
+      - name: reviewed_at
+        description: |
+          {{ doc("stg_deel_treasury__vendor_bills__reviewed_at") }}
