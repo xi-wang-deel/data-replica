@@ -27,6 +27,7 @@ with final as (
         -- Booleans
         accepted_electronic_consent_fill as has_accepted_electronic_consent_fill,
         is_waiting_for_ssn,
+        is_payment_in_checks,
 
         -- Dates
 

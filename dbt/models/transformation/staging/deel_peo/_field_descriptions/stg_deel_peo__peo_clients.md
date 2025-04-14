@@ -83,3 +83,7 @@ Timestamp when PEO client was deactivated
 {% docs deel_peo_clients__is_active %}
 Flag (T/F) indicating if PEO client is currently active
 {% enddocs %}
+
+{% docs deel_peo_clients__is_new_instance %}
+Flag to know if the client is a new prism instance
+{% enddocs %}

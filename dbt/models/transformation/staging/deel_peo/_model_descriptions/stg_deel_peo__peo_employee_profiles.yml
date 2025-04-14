@@ -76,3 +76,7 @@ models:
       - name: acknowledged_wse_notice_at
         description: |
           {{ doc("deel_peo_employee_profiles__acknowledged_wse_notice_at") }}
+
+      - name: is_payment_in_checks
+        description: |
+          {{ doc("deel_peo_employee_profiles__is_payment_in_checks") }}

@@ -61,3 +61,7 @@ Timestamp in which the acceptedElectronicConsentFill was accepted or rejected
 {% docs deel_peo_employee_profiles__acknowledged_wse_notice_at %}
 Timestamp in which the WSE notice was acknowledged
 {% enddocs %}
+
+{% docs deel_peo_employee_profiles__is_payment_in_checks %}
+Flag to allow the employee to receive the payment in check and to not sync the bank info
+{% enddocs %}

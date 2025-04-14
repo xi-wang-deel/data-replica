@@ -644,6 +644,20 @@ view: peo_contracts {
     description: "Flag (T/F) if one of PEO documents - communication consent is completed. Data comes from table peo_agreements"
   }
 
+  dimension: is_client_new_instance {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.is_client_new_instance ;;
+    description: "Flag to know if the client is a new prism instance"
+  }
+
+  dimension: is_payment_in_checks {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.is_payment_in_checks ;;
+    description: "Flag to allow the employee to receive the payment in check and to not sync the bank info"
+  }
+
   dimension: birth_date {
     type: date
     group_label: "Employee details"

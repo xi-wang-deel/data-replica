@@ -20,7 +20,8 @@ peo_clients as (
         c.deactivated_at,
         c.is_active,
         c.deel_entity_id,
-        c.fed_id_number
+        c.fed_id_number,
+        c.is_new_instance
     from {{ ref('stg_deel_peo__peo_clients') }} as c
     qualify row_number() over (partition by c.deel_entity_id order by c.updated_at desc) = 1
 
@@ -109,6 +110,7 @@ base_contracts as (
         peo_clients.activated_at as client_activated_at,
         peo_clients.deactivated_at as client_deactivated_at,
         peo_clients.is_active as is_client_active,
+        peo_clients.is_new_instance as is_client_new_instance,
 
         le.created_at as client_legal_entity_created_at,
 
@@ -145,7 +147,8 @@ peo_employees as (
         coalesce(has_accepted_electronic_consent_fill, false) as has_accepted_electronic_consent_fill,
         coalesce(is_waiting_for_ssn, false) as is_waiting_for_ssn,
         accepted_electronic_consent_fill_at as employee_accepted_electronic_consent_fill_at,
-        acknowledged_wse_notice_at as employee_acknowledged_wse_notice_at
+        acknowledged_wse_notice_at as employee_acknowledged_wse_notice_at,
+        is_payment_in_checks
 
     from {{ ref('stg_deel_peo__peo_employee_profiles') }}
 ),
@@ -359,6 +362,7 @@ final as (
         peo_employees.employee_disability,
         peo_employees.employee_veteran_status,
         peo_employees.employee_union_status,
+        peo_employees.is_payment_in_checks,
 
         i9sec1.i9_section1_status,
         i9sec2.i9_section2_status,

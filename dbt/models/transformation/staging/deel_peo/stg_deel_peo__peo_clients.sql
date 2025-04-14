@@ -29,6 +29,7 @@ with final as (
 
         -- Booleans
         is_active,
+        is_new_instance,
         -- Dates
 
         -- Timestamps
