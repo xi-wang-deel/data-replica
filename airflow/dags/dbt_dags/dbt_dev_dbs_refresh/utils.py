@@ -2,27 +2,41 @@ import os
 import logging
 from airflow.models import Variable
 from airflow.exceptions import AirflowException
-from dbt.cli.main import dbtRunner, dbtRunnerResult, Manifest
 from deel_custom_packages.utils.aws_utils import S3Interface
 from deel_custom_packages.utils.os_utils import create_directory
+from deel_custom_packages.utils.dbt_utils import add_dbt_to_path
 
 log = logging.getLogger(__name__)
 
 DEST_DIR = "/tmp/dbt_prod_manifest/"
 
 
-def run_dbt(dbt_command: list[str], manifest: Manifest = None) -> None:
+def run_dbt(dbt_command: list[str], manifest=None):
+    """Executes a dbt command using the dbtRunner interface.
+    Args:
+        dbt_command (list[str]): A list of strings representing the dbt command to execute.
+        manifest (Optional[Manifest]): An optional dbt Manifest object to provide context for the command.
+    Returns:
+        Any: The result of the dbt command execution. This may include the Manifest object if applicable.
+    Raises:
+        AirflowException: If the dbt command fails, an exception is raised with the error details.
     """
-    Run dbt command
-    """
-    res: dbtRunnerResult = dbtRunner(manifest=manifest).invoke(dbt_command)
+
+    add_dbt_to_path()
+
+    from dbt.cli.main import dbtRunner, dbtRunnerResult
+
+    log.info(f"Running dbt command: {dbt_command}")
+
+    runner = dbtRunner(manifest=manifest)
+    res: dbtRunnerResult = runner.invoke(dbt_command)
+
     if res.success:
-        return res.result
-    if not res.success:
-        if res.result:
-            raise AirflowException(res.result)
-        else:
-            raise AirflowException(res.exception)
+        return res.result  # This will include the Manifest object if applicable
+    else:
+        raise AirflowException(
+            res.exception or "Unknown error occurred while running dbt."
+        )
 
 
 def set_environment_variables():
@@ -118,7 +132,9 @@ def run_comparison():
             seeds.append(node.name)
         elif node.resource_type == "snapshot":
             snaphots.append(node.name)
-    log.info(f"Found {len(models)} models, {len(seeds)} seeds, and {len(snaphots)} snapshots")
+    log.info(
+        f"Found {len(models)} models, {len(seeds)} seeds, and {len(snaphots)} snapshots"
+    )
     return {
         "run": models,
         "seed": seeds,

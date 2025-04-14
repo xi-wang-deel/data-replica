@@ -11,6 +11,7 @@ from airflow.models.dag import DagContext
 from airflow.utils.task_group import TaskGroup
 from airflow.models.taskmixin import TaskMixin
 from airflow.models.baseoperator import BaseOperator
+from airflow.exceptions import AirflowException
 from deel_custom_packages.utils.airflow_utils import log
 from deel_custom_packages.utils.dbt_log_parser import DBTLogParser
 from deel_custom_packages.utils.aws_utils import S3Interface, download_file_from_s3
@@ -19,6 +20,37 @@ from deel_custom_packages.utils.os_utils import OSUtils
 
 DBT_HOME = Variable.get("dbt_home", None)
 DBT_CONFIG = f"--profiles-dir {DBT_HOME} --project-dir {DBT_HOME}"
+
+
+def add_dbt_to_path():
+    """
+    Adds the dbt virtual environment's site-packages directory to the Python path.
+
+    This function ensures that dbt commands can be executed by modifying the
+    `sys.path` to include the site-packages directory of the virtual environment
+    where dbt is installed. It retrieves the virtual environment path from the
+    `DBT_VENV_PATH` environment variable.
+
+    Raises:
+        AirflowException: If the `DBT_VENV_PATH` environment variable is not set.
+
+    Logs:
+        Logs the addition of the virtual environment's site-packages directory
+        to the Python path.
+    """
+
+    import sys
+
+    venv_path = os.getenv("DBT_VENV_PATH")
+    if not venv_path:
+        raise AirflowException("DBT_VENV_PATH environment variable is not set.")
+
+    # Add the virtual environment's site-packages to sys.path
+    venv_site_packages = f"{venv_path}/lib/python{sys.version_info.major}.{sys.version_info.minor}/site-packages"
+    log.info(f"Inserting {venv_site_packages} to sys.path")
+
+    if venv_site_packages not in sys.path:
+        sys.path.insert(0, venv_site_packages)
 
 
 def get_manifest():
@@ -59,21 +91,21 @@ def dbt_post_execution_callback(
     context,
     send_failure_alerts: bool = True,
     wipe_target_path: bool = True,
-    dbt_target_path: str = None
+    dbt_target_path: str = None,
 ):
     """
-        A callback function which is invoked after DbtCore Operator executions
-        this method will call the send_dbt_failures method from Slack utils package
-        as well as remove the dbt target path assets.
+    A callback function which is invoked after DbtCore Operator executions
+    this method will call the send_dbt_failures method from Slack utils package
+    as well as remove the dbt target path assets.
 
-        Args:
-            send_failure_alerts (bool): When true invoke the send_dbt_failures method.
-            wipe_target_path (bool): When true clean the assets generated in the dbt target folder.
-            dbt_target_path (str): The custom dbt target path, when not set it will be replaced by
-                                   {os.getenv("DBT_TARGET_PATH")}/{ti.dag_id}.
+    Args:
+        send_failure_alerts (bool): When true invoke the send_dbt_failures method.
+        wipe_target_path (bool): When true clean the assets generated in the dbt target folder.
+        dbt_target_path (str): The custom dbt target path, when not set it will be replaced by
+                               {os.getenv("DBT_TARGET_PATH")}/{ti.dag_id}.
 
-        Returns:
-            None
+    Returns:
+        None
     """
     # Imported inner method due to circular references, these classes must be reviewed
     from deel_custom_packages.utils.slack_utils import slack
@@ -81,23 +113,27 @@ def dbt_post_execution_callback(
     log.info("Executing dbt post execution callback.")
 
     ti: TaskInstance = context["task_instance"]
-    dbt_target_path = dbt_target_path if dbt_target_path else f'{os.getenv("DBT_TARGET_PATH")}/{ti.dag_id}/{ti.task_id}'
+    dbt_target_path = (
+        dbt_target_path
+        if dbt_target_path
+        else f'{os.getenv("DBT_TARGET_PATH")}/{ti.dag_id}/{ti.task_id}'
+    )
 
     if send_failure_alerts:
-        log.info("Calling dbt post execution send_dbt_failure_alert function form slack utils.")
+        log.info(
+            "Calling dbt post execution send_dbt_failure_alert function form slack utils."
+        )
 
         slack.send_dbt_failure_alert(
             context=context,
             use_custom_dbt_target_path=True,
-            custom_dbt_target_path=dbt_target_path
+            custom_dbt_target_path=dbt_target_path,
         )
 
     if wipe_target_path:
         log.info(f"Cleaning dbt outputs after execution from {dbt_target_path}.")
 
-        OSUtils.remove_directory(
-            path=dbt_target_path
-        )
+        OSUtils.remove_directory(path=dbt_target_path)
 
 
 class DbtTaskGenerator(TaskMixin):
@@ -127,7 +163,9 @@ class DbtTaskGenerator(TaskMixin):
         super().__init__()
         self.dag = dag or DagContext.get_current_dag()
         self.tag = (
-            tag if isinstance(tag, Iterable) and not isinstance(tag, str) else tag.split()
+            tag
+            if isinstance(tag, Iterable) and not isinstance(tag, str)
+            else tag.split()
         )
         self.kwargs = kwargs
 
@@ -270,7 +308,7 @@ def get_manifest_generated_timestamp(manifest_path):
     if os.path.exists(manifest_path):
         log.info("manifest exists, opening the file...")
         try:
-            with open(manifest_path, 'r') as file:
+            with open(manifest_path, "r") as file:
                 manifest = json.load(file)
         except json.JSONDecodeError as e:
             log.info(f"Error decoding JSON: {e}")
@@ -279,7 +317,9 @@ def get_manifest_generated_timestamp(manifest_path):
             log.info(f"An error occurred: {e}")
             return None
 
-        log.info(f"The {manifest_path} file was generated at: {manifest.get('metadata', {}).get('generated_at')}")
+        log.info(
+            f"The {manifest_path} file was generated at: {manifest.get('metadata', {}).get('generated_at')}"
+        )
 
     else:
         log.info(f"manifest.json was not found in {manifest_path}")

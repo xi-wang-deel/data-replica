@@ -1,27 +1,26 @@
 --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.10.3/constraints-3.11.txt"
 
+# Let the airflow providers be installed by the constraints file
 apache-airflow-providers-slack
 apache-airflow-providers-snowflake
 apache-airflow-providers-amazon
 apache-airflow-providers-cncf-kubernetes
 apache-airflow-providers-google
-python-dotenv
-beautifulsoup4
-cron-descriptor
-looker-sdk
-networkx
-paramiko
-pydantic
-PyGithub
-# sentry-sdk==1.39.2
-sentry-sdk
-snowflake-connector-python
-snowflake-connector-python[pandas]
-# From the startup
 airflow-provider-fivetran-async==2.1.1
-# slack_bolt#==1.22.0
-slack_bolt
+python-dotenv==1.0.1
+beautifulsoup4==4.12.3
+cron-descriptor==1.4.5
+looker-sdk==24.18.1
+networkx==3.4.2
+paramiko==3.5.0
+pydantic==2.9.2
+PyGithub==2.4.0
+sentry-sdk==2.18.0
+snowflake-connector-python==3.12.3
+snowflake-connector-python[pandas]==3.12.3
+# From the startup
+slack_bolt==1.21.2
 nltk==3.9.1
 #remove for prod
-virtualenv
+virtualenv==20.27.1
 pgpy==0.6.0

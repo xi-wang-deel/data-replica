@@ -40,7 +40,7 @@
         "message": ":red_circle: <https://6927c014-c98b-4293-b4e8-90de349e0ea6-vpce.c4.eu-west-1.airflow.amazonaws.com/tree?dag_id=deel_databases|deel_databases> job have encountered an issue.\nPlease look into the issue on priority basis.",
         "threshold": 2
     },
-    "dbt_home": "/usr/local/airflow/dbt/",
+    "dbt_home": "/usr/local/airflow/dags/dbt/",
     "dbt_hourly_tags": "snapshot,transform,fintech,product,eor,business_control,revenue,vitally",
     "dbt_snapshot_key": {
        

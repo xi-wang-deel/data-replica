@@ -29,17 +29,17 @@ services:
                 max-file: "3"
         volumes:
             - "../../airflow/dags:/usr/local/airflow/dags"
-            - "../../dbt:/usr/local/airflow/dbt"
+            - "../../dbt:/usr/local/airflow/dags/dbt"
             - "../../airflow/plugins:/usr/local/airflow/plugins"
             - type: bind
-              source: "../../airflow/dev_requirements.txt"
+              source: "../../airflow/requirements.txt"
               target: "/usr/local/airflow/requirements/requirements.txt"
             - type: bind
-              source: "../../airflow/dev_startup.sh"
+              source: "../../airflow/startup.sh"
               target: "/usr/local/airflow/startup/startup.sh"
             - type: bind
               source: "~/.dbt/profiles_docker.yml"
-              target: "/usr/local/airflow/dbt/profiles.yml"
+              target: "/usr/local/airflow/dags/dbt/profiles.yml"
             - type: bind
               source: "~/rsa_snowflake_key.p8"
               target: "/usr/local/deel_user_files/rsa_snowflake_key.p8"

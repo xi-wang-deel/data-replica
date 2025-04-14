@@ -520,7 +520,13 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
       - uses: ./.github/actions/install-uv
-      - name: run unit tests
+      - name: Install system dependencies for xmlsec
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc pkg-config libxml2-dev libxmlsec1-dev libxmlsec1-openssl zlib1g-dev libssl-dev      
+      - name: Install python dependencies
         run: |
           uv pip install -r orchestration/python_unit_tests/requirements.txt
+      - name: run unit tests
+        run: |          
           pytest airflow/dags/tests/
