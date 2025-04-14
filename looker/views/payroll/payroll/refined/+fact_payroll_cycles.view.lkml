@@ -514,9 +514,17 @@ view: +fact_payroll_cycles {
     sql: ${payroll_legal_entity_id} ;;
     filters: [is_gl_report_uploaded: "Yes"]
     drill_fields: [payroll_legal_entity_id, dim_legal_entity.legal_entity_name, dim_legal_entity.organization_id]
-
   }
 
-
+  dimension: payroll_submission_timeliness {
+    type: string
+    sql: case
+    when ${first_payroll_submitted_date} is null then 'not_submitted'
+    when ${payroll_submission_status} = 'late' then 'late'
+    when ${payroll_submission_status} = 'missing_calendar' then 'missing_calendar'
+    else 'on_time'
+    end;;
+    description: "Payroll submission timeliness status"
+  }
 
 }
