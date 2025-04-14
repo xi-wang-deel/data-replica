@@ -924,6 +924,13 @@ explore: dim_gp_entities {
     fields: [dim_gp_employments.count_contracts]
   }
 
+  join: rpt_payroll_okrs_time_to_value {
+    view_label: "Entity Time to Value"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${rpt_payroll_okrs_time_to_value.payroll_legal_entity_id};;
+  }
+
 }
 
 explore: fact_gp_employments_activity {
