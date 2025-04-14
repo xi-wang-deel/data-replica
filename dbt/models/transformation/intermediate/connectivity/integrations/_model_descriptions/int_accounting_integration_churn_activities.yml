@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: int_accounting_integration_churn_activities
+    config:
+      group: connectivity
+    description: |
+      Tracks monthly accounting integrations built by Deel, flagging churn after 3 inactive months and the first reactivation after each churn.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__pk") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: integration_id
+        description: |
+          {{ doc("stg_deel_integrations__integrations__integration_uuid") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: integration_name
+        description: |
+          {{ doc("stg_deel_integrations__integration_schemas__integration_name") }}
+
+      - name: is_active
+        description: |
+          {{ doc("int_integration_sync_activities__is_active") }}
+
+      - name: activity_month
+        description: |
+          {{ doc("common_fields__activity_month") }}
+
+      - name: first_active_month
+        description: |
+          {{ doc("common_fields__first_active_month") }}
+
+      - name: last_active_month
+        description: |
+          {{ doc("common_fields__last_active_month") }}
+
+      - name: deleted_month
+        description: |
+          {{ doc("int_integration_sync_activities__deleted_month") }}
+
+      - name: accounting_integration_churned_month
+        description: |
+          {{ doc("int_accounting_integration_churn_activities__accounting_integration_churned_month") }}
+
+      - name: is_accounting_integration_churned
+        description: |
+          {{ doc("int_accounting_integration_churn_activities__is_accounting_integration_churned") }}
+
+      - name: is_accounting_integration_reactivated
+        description: |
+          {{ doc("int_accounting_integration_churn_activities__is_accounting_integration_reactivated") }}

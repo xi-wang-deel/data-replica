@@ -27,6 +27,18 @@ integration_activity as (
 
 ),
 
+accounting_churned_activity as (
+
+    select
+        integration_id,
+        activity_month,
+        is_accounting_integration_churned,
+        is_accounting_integration_reactivated,
+        accounting_integration_churned_month
+    from {{ ref('int_accounting_integration_churn_activities') }}
+
+),
+
 final as (
 
     select
@@ -35,6 +47,7 @@ final as (
             'active_orgs_monthly.organization_id', 
             'integration_activity.integration_id'
         ]) }} as unique_key,
+        active_orgs_monthly.activity_month,
         integration_activity.integration_id,
         active_orgs_monthly.organization_id,
         integration_activity.integration_name,
@@ -43,18 +56,22 @@ final as (
         integration_activity.integration_managed_by,
         integration_activity.build_method,
         integration_activity.is_active,
-        active_orgs_monthly.activity_month,
+        accounting_churned_activity.is_accounting_integration_churned,
+        accounting_churned_activity.is_accounting_integration_reactivated,
         integration_activity.first_active_month,
         integration_activity.last_active_month,
-        integration_activity.deleted_month
+        integration_activity.deleted_month,
+        accounting_churned_activity.accounting_integration_churned_month
 
     from active_orgs_monthly
         left join integration_activity
-            on  /* left joining to get all orgs with active contract as the denominator of adoption metric,
-                   will be changed when required upstream models are created */
+            on
                 active_orgs_monthly.organization_id = integration_activity.organization_id
                 and active_orgs_monthly.activity_month = integration_activity.activity_month
-
+        left join accounting_churned_activity
+            on
+                integration_activity.integration_id = accounting_churned_activity.integration_id
+                and integration_activity.activity_month = accounting_churned_activity.activity_month
 )
 
 select *

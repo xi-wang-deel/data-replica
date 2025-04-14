@@ -41,9 +41,12 @@ final as (
         integration_activity.integration_managed_by,
         integration_activity.build_method,
         integration_activity.is_active,
+        integration_activity.is_accounting_integration_churned,
+        integration_activity.is_accounting_integration_reactivated,
         integration_activity.activity_month,
         integration_activity.first_active_month,
         integration_activity.last_active_month,
+        integration_activity.accounting_integration_churned_month,
         integration_activity.deleted_month,
         integration_won_arr_monthly.enabled_closed_won_arr
 
