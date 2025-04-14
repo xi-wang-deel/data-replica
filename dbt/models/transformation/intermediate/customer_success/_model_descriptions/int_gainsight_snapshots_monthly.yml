@@ -22,6 +22,10 @@ models:
         description: |
           {{ doc("int_gainsight_snapshots_monthly__csm_client_segment") }}
 
+      - name: csm_journey
+        description: |
+          {{ doc("int_gainsight_snapshots_monthly__csm_journey") }}
+
       - name: reporting_month
         description: |
           {{ doc("int_gainsight_snapshots_monthly__reporting_month") }}

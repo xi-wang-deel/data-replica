@@ -12,6 +12,10 @@ Unique organization identifier (internal).
 Organization CSM segment.
 {% enddocs %}
 
+{% docs int_gainsight_snapshots_monthly__csm_journey %}
+Organization CSM journey.
+{% enddocs %}
+
 {% docs int_gainsight_snapshots_monthly__reporting_month %}
 Month of the snapshot (taken on the last available day).
 {% enddocs %}

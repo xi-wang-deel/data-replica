@@ -45,14 +45,14 @@ with int_retention_organization_monthly as (
         mrr_cross_sell_yoy,
         mrr_churned_yoy,
         mrr_contracted_yoy,
-        orgs_at_risk_mom as is_at_risk,
-        orgs_churn_mom as is_churn,
-        orgs_flat_mom as is_flat,
-        orgs_price_down_mom as is_price_down,
-        orgs_price_up_mom as is_price_up,
-        orgs_new_business_mom as is_new_business,
-        orgs_return_mom as is_return,
-        orgs_win_back_mom as is_win_back
+        coalesce(orgs_at_risk_mom = 1, false) as is_at_risk,
+        coalesce(orgs_churn_mom = 1, false) as is_churn,
+        coalesce(orgs_flat_mom = 1, false) as is_flat,
+        coalesce(orgs_price_down_mom = 1, false) as is_price_down,
+        coalesce(orgs_price_up_mom = 1, false) as is_price_up,
+        coalesce(orgs_new_business_mom = 1, false) as is_new_business,
+        coalesce(orgs_return_mom = 1, false) as is_return,
+        coalesce(orgs_win_back_mom = 1, false) as is_win_back
 
     from
         {{ ref('int_retention_organization_monthly') }}
@@ -166,7 +166,12 @@ int_gainsight_snapshots_monthly as (
             partition by organization_id
             order by reporting_month desc
             rows between unbounded preceding and unbounded following
-        ) as csm_client_segment_current
+        ) as csm_client_segment_current,
+        first_value(csm_journey) over (
+            partition by organization_id
+            order by reporting_month desc
+            rows between unbounded preceding and unbounded following
+        ) as csm_journey_current
 
     from
         {{ ref('int_gainsight_snapshots_monthly') }}
@@ -285,6 +290,8 @@ irom_enriched as (
         -- Preparing to avoid conflict with DR-23359
         igsm.csm_client_segment,
         igsm.csm_client_segment_current,
+        igsm.csm_journey,
+        igsm.csm_journey_current,
         isad.account_id,
         isad.csm_id,
         isad.csm_id_current,
@@ -397,6 +404,8 @@ final as (
         iromel.csm_client_segment,
         iromel.csm_client_segment_current,
         iromel.csm_client_segment_12m,
+        iromel.csm_journey,
+        iromel.csm_journey_current,
         iromel.csm_name,
         iromel.csm_name_current,
         iromel.csm_manager_name,

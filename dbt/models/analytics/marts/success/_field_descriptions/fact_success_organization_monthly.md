@@ -80,6 +80,14 @@ Organization CSM segment at the current date.
 Organization CSM segment 12 months prior to the Reporting Month.
 {% enddocs %}
 
+{% docs fact_success_organization_monthly__csm_journey %}
+Organization CSM journey at the reporting date.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__csm_journey_current %}
+Organization CSM journey at the current date.
+{% enddocs %}
+
 {% docs fact_success_organization_monthly__csm_name %}
 Name of the CSM assigned to the organization at the reporting date.
 {% enddocs %}

@@ -17,7 +17,8 @@ with monthly_snapshots as (
             lower(csm_client_segment_gc) in ('smb - scale', 'smb - pooled scale'),
             'smb - pooled scale',
             lower(csm_client_segment_gc)
-        ) as csm_client_segment
+        ) as csm_client_segment,
+        lower(csm_journey_gc) as csm_journey
 
     from
         {{ ref('stg_gainsight_deel__company_history') }}
@@ -34,6 +35,7 @@ final as (
 
         -- Strings --
         csm_client_segment,
+        csm_journey,
 
         -- Dates / Timestamps --
         reporting_month

@@ -170,6 +170,14 @@ models:
         description: |
           {{ doc("fact_success_organization_monthly__csm_client_segment_12m") }}
 
+      - name: csm_journey
+        description: |
+          {{ doc("fact_success_organization_monthly__csm_journey") }}
+
+      - name: csm_journey_current
+        description: |
+          {{ doc("fact_success_organization_monthly__csm_journey_current") }}
+
       - name: csm_name
         description: |
           {{ doc("fact_success_organization_monthly__csm_name") }}
