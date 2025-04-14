@@ -331,7 +331,7 @@ view: salesforce_prospects {
     type: string
     group_label: "Prospect Details"
     description: "Indicates whether the prospect is classified as `new` or `existing`. A prospect is considered `existing` if their account generated revenue within the 6 months preceding the prospect's creation; otherwise, they are classified as `new`."
-    sql: ${TABLE}.prospect_type ;;
+    sql: ${TABLE}.prospect_lifecycle_status ;;
   }
 
 

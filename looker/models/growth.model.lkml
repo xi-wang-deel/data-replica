@@ -767,6 +767,15 @@ explore: rpt_paid_marketing_abm_performance {
   }
 }
 
+explore: account_users {
+  view_label: "Account Users"
+
+  join: account_user_event_history {
+    sql: , lateral flatten(input => parse_json(concat('[', account_users.account_user_event_history, ']'))) account_user_event_history ;;
+    relationship: one_to_one
+  }
+}
+
 explore: paid_channels_subregion_sqo_targets {
 }
 
