@@ -90,6 +90,18 @@ view: fact_integration_monthly_activity {
     For ATS integrations 3-month rolling activity is applied. For other integrations, monthly activity is applied."
   }
 
+  dimension: is_accounting_integration_churned {
+    type: yesno
+    sql: ${TABLE}.is_accounting_integration_churned ;;
+    description: "True if the accounting integration churned after 3 consecutive inactive months."
+  }
+
+  dimension: is_accounting_integration_reactivated {
+    type: yesno
+    sql: ${TABLE}.is_accounting_integration_reactivated ;;
+    description: "True only on the first active month after a churn."
+  }
+
   dimension_group: activity_month {
     type: time
     sql: ${TABLE}.activity_month ;;
@@ -137,6 +149,12 @@ view: fact_integration_monthly_activity {
       year
     ]
     description: "The month when integration was deleted."
+  }
+
+  dimension: accounting_integration_churned_month {
+    type: date
+    sql: ${TABLE}.accounting_integration_churned_month ;;
+    description: "Month when the accounting integration was flagged as churned."
   }
 
   dimension: enabled_closed_won_arr {

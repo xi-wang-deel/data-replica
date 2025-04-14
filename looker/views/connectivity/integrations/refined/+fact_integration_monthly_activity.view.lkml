@@ -258,6 +258,59 @@ view: +fact_integration_monthly_activity {
     description: "Count unique organizations with active partner-built sso integrations."
   }
 
+  # churn & reactivation orgs
+
+  measure: count_organizations_with_churned_accounting_integrations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [is_accounting_integration_churned: "yes"]
+    drill_fields: [detail*]
+    group_label: "Integration Churn and Reactivation"
+    description: "Count unique organizations with churned accounting integration event; an accounting churn event is flagged after 3 months of inactivity."
+  }
+
+  measure: count_churned_accounting_integrations {
+    type: count_distinct
+    sql: ${integration_id} ;;
+    filters: [is_accounting_integration_churned: "yes"]
+    drill_fields: [detail*]
+    group_label: "Integration Churn and Reactivation"
+    description: "Count churned accounting integrations; an accounting churn event is flagged after 3 months of inactivity."
+  }
+
+  measure: count_organizations_with_reactivated_accounting_integrations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [is_accounting_integration_reactivated: "yes"]
+    drill_fields: [detail*]
+    group_label: "Integration Churn and Reactivation"
+    description: "Count unique organizations with reactivated accounting integration event; a reactivate accounting churn event is flagged with activity after churn."
+  }
+
+  measure: count_churned_accounting_integrations {
+    type: count_distinct
+    sql: ${integration_id} ;;
+    filters: [is_accounting_integration_churned: "yes"]
+    drill_fields: [detail*]
+    group_label: "Integration Churn and Reactivation"
+    description: "Count churned accounting integrations; a reactivate accounting churn event is flagged with activity after churn."
+  }
+
+  measure: first_accounting_integration_churned_month {
+    type: min
+    sql: ${TABLE}.accounting_integration_churned_month ;;
+    group_label: "Integration Churn and Reactivation"
+    description: "First time (in month) when the accounting integration was flagged as churned."
+  }
+
+  measure: last_accounting_integration_churned_month {
+    type: max
+    sql: ${TABLE}.accounting_integration_churned_month ;;
+    group_label: "Integration Churn and Reactivation"
+    description: "Last time (in month) when the accounting integration was flagged as churned."
+  }
+
+
 #}
 
 #########################################
