@@ -10,6 +10,8 @@ with base as (
     select * from {{ ref('int_standard_line_item_revenues') }}
     union all
     select * from {{ ref('int_deferred_line_item_revenues') }}
+    union all
+    select * from {{ ref('int_rev_eor_monthly_fee') }}
 )
     select * from base
 
