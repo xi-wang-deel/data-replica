@@ -51,8 +51,11 @@
 /dbt/models/transformation/intermediate/core/golden_deel @letsdeel/data-platform-analytics-engineering @maciej-szturo-deel
 /dbt/models/analytics/marts/core/product_usage @letsdeel/data-platform-analytics-engineering @maciej-szturo-deel @isin-pesch-deel
 /dbt/models/analytics/marts/core/golden_deel @letsdeel/data-platform-analytics-engineering @maciej-szturo-deel
-/looker/views/core/base/fact_organization_product_usage_daily.view.lkml @letsdeel/data-platform-analytics-engineering @maciej-szturo-deel
-/looker/views/core/refined/+fact_organization_product_usage_daily.view.lkml @letsdeel/data-platform-analytics-engineering @maciej-szturo-deel
+/looker/views/core/product_usage/ @maciej-szturo-deel @isin-pesch-deel
+/looker/views/core/golden_deel/ @maciej-szturo-deel @isin-pesch-deel
+/looker/views/machine_learning/base/organization_product_recommendations.view.lkml @maciej-szturo-deel @isin-pesch-deel @nadine-amersi-deel
+/looker/views/machine_learning/refined/+organization_product_recommendations.view.lkml @maciej-szturo-deel @isin-pesch-deel @nadine-amersi-deel
+/looker/views/machine_learning/base/prospects_product_recommendations.view.lkml @maciej-szturo-deel @isin-pesch-deel @nadine-amersi-deel
 
 # Amplitude
 /dbt/models/transformation/intermediate/marketing/amplitude/ @letsdeel/data-platform-analytics-engineering @petter-premberg-deel
