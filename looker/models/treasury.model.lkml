@@ -422,6 +422,19 @@ explore: treasury_vendor_payments {
   }
 }
 
+explore: treasury_vendor_bills {
+  description: "Vendors Bills that are synced from NetSuite"
+  label: "Treasury Vendor Bills"
+  view_label: "» Treasury Vendor Bills"
+  join: legal_entity {
+    from:  dim_treasury_deel_entity
+    view_label: "01. Treasury Legal Entity"
+    relationship: many_to_one
+    type: left_outer
+    sql_on: ${treasury_vendor_bills.deel_legal_entity_id} = ${legal_entity.treasury_legal_entity_id} ;;
+  }
+}
+
 explore: dim_treasury_transfers {
   description: "Contains the information about the funding transfers between financial accounts"
   label: "Treasury Transfers"
