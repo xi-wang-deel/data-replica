@@ -62,7 +62,7 @@ view: +fact_contracts_activity {
             when {% parameter breakdown_dimension_selector %} = 'worker_employment_type' then ${worker_employment_type}
             when {% parameter breakdown_dimension_selector %} = 'worker_contract_duration' then ${months_contract_duration_bucket}
             when {% parameter breakdown_dimension_selector %} = 'worker_age_bucket' then ${worker_age_bucket}
-            when {% parameter breakdown_dimension_selector %} = 'org_country' then ${client_legal_entity_country}
+            when {% parameter breakdown_dimension_selector %} = 'org_country' then ${organization_country_code}
             when {% parameter breakdown_dimension_selector %} = 'org_region' then 'WIP' -- not present in contracts activity - to be added
             when {% parameter breakdown_dimension_selector %} = 'org_industry' then ${industry}
             when {% parameter breakdown_dimension_selector %} = 'org_segment_size' then ${company_size_segment}
