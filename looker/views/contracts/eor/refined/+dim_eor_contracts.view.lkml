@@ -998,7 +998,7 @@ view: +dim_eor_contracts {
     type: number
     label: "% Contracts with healthcare offered"
     group_label: "Benefit"
-    sql: ${count_healthcare_benefit_offered} / ${count};;
+    sql: ${count_healthcare_benefit_offered} / nullif(${count}, 0);;
     drill_fields: [details_benefits_healthcare*]
     value_format_name: percent_2
     description: "% of EOR contracts with healthcare benefit offered out of all EOR contracts"
@@ -1008,7 +1008,7 @@ view: +dim_eor_contracts {
     type: number
     label: "% Contracts with pension offered"
     group_label: "Benefit"
-    sql: ${count_pension_benefit_offered} / ${count};;
+    sql: ${count_pension_benefit_offered} / nullif(${count}, 0);;
     drill_fields: [details_benefits_pension*]
     value_format_name: percent_2
     description: "% of EOR contracts with pension benefit offered out of all EOR contracts"
@@ -1018,7 +1018,7 @@ view: +dim_eor_contracts {
     type: number
     label: "% Contracts with life insurance offered"
     group_label: "Benefit"
-    sql: ${count_life_benefit_offered} / ${count};;
+    sql: ${count_life_benefit_offered} / nullif(${count}, 0);;
     drill_fields: [details_benefits_life*]
     value_format_name: percent_2
     description: "% of EOR contracts with life insurance benefit offered out of all EOR contracts"
@@ -1028,7 +1028,7 @@ view: +dim_eor_contracts {
     type: number
     label: "% Contracts with meal voucher offered"
     group_label: "Benefit"
-    sql: ${count_meal_voucher_benefit_offered} / ${count};;
+    sql: ${count_meal_voucher_benefit_offered} / nullif(${count}, 0);;
     drill_fields: [details_benefits_meal_voucher*]
     value_format_name: percent_2
     description: "% of EOR contracts with meal voucher benefit offered out of all EOR contracts"
@@ -1038,7 +1038,7 @@ view: +dim_eor_contracts {
     type: number
     label: "% Contracts with fertility offered"
     group_label: "Benefit"
-    sql: ${count_fertility_benefit_offered} / ${count};;
+    sql: ${count_fertility_benefit_offered} / nullif(${count}, 0);;
     drill_fields: [details_benefits_fertility*]
     value_format_name: percent_2
     description: "% of EOR contracts with fertility benefit offered out of all EOR contracts"
@@ -1048,7 +1048,7 @@ view: +dim_eor_contracts {
     type: number
     label: "% Contracts with mental health offered"
     group_label: "Benefit"
-    sql: ${count_mental_health_benefit_offered} / ${count};;
+    sql: ${count_mental_health_benefit_offered} / nullif(${count}, 0);;
     drill_fields: [details_benefits_mental_health*]
     value_format_name: percent_2
     description: "% of EOR contracts with mental health benefit offered out of all EOR contracts"
@@ -1058,7 +1058,7 @@ view: +dim_eor_contracts {
     type: number
     label: "% Contracts enrolled to healthcare"
     group_label: "Benefit"
-    sql: ${count_healthcare_benefit_enrolled} / ${count};;
+    sql: ${count_healthcare_benefit_enrolled} / nullif(${count}, 0);;
     drill_fields: [details_benefits_healthcare*]
     value_format_name: percent_2
     description: "% of EOR contracts enrolled to healthcare benefit out of all EOR contracts"
@@ -1068,7 +1068,7 @@ view: +dim_eor_contracts {
     type: number
     label: "% Contracts enrolled to pension"
     group_label: "Benefit"
-    sql: ${count_pension_benefit_enrolled} / ${count};;
+    sql: ${count_pension_benefit_enrolled} / nullif(${count}, 0);;
     drill_fields: [details_benefits_pension*]
     value_format_name: percent_2
     description: "% of EOR contracts enrolled to pension benefit out of all EOR contracts"
@@ -1078,7 +1078,7 @@ view: +dim_eor_contracts {
     type: number
     label: "% Contracts enrolled to life insurance"
     group_label: "Benefit"
-    sql: ${count_life_benefit_enrolled} / ${count};;
+    sql: ${count_life_benefit_enrolled} / nullif(${count}, 0);;
     drill_fields: [details_benefits_life*]
     value_format_name: percent_2
     description: "% of EOR contracts enrolled to life insurance benefit out of all EOR contracts"
@@ -1088,7 +1088,7 @@ view: +dim_eor_contracts {
     type: number
     label: "% Contracts enrolled to meal voucher"
     group_label: "Benefit"
-    sql: ${count_meal_voucher_benefit_enrolled} / ${count};;
+    sql: ${count_meal_voucher_benefit_enrolled} / nullif(${count}, 0);;
     drill_fields: [details_benefits_meal_voucher*]
     value_format_name: percent_2
     description: "% of EOR contracts enrolled to meal voucher benefit out of all EOR contracts"
@@ -1098,7 +1098,7 @@ view: +dim_eor_contracts {
     type: number
     label: "% Contracts enrolled to fertility"
     group_label: "Benefit"
-    sql: ${count_fertility_benefit_enrolled} / ${count};;
+    sql: ${count_fertility_benefit_enrolled} / nullif(${count}, 0);;
     drill_fields: [details_benefits_fertility*]
     value_format_name: percent_2
     description: "% of EOR contracts enrolled to fertility benefit out of all EOR contracts"
@@ -1108,7 +1108,7 @@ view: +dim_eor_contracts {
     type: number
     label: "% Contracts enrolled to mental health"
     group_label: "Benefit"
-    sql: ${count_mental_health_benefit_enrolled} / ${count};;
+    sql: ${count_mental_health_benefit_enrolled} / nullif(${count}, 0);;
     drill_fields: [details_benefits_mental_health*]
     value_format_name: percent_2
     description: "% of EOR contracts enrolled to mental health benefit out of all EOR contracts"
