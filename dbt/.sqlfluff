@@ -26,7 +26,8 @@ rules = all
 # L031 is the rule that dictates keywords
 # AL09 is the rule that dictates self aliasing
 # ST05 is the rule of Join/From clauses should not contain subqueries, use CTEs instead
-exclude_rules = L034, L029, L031, CV11, AL09, ST05
+# LT14 is the rule that dictates that standard keyword clauses should be on a new line
+exclude_rules = L034, L029, L031, CV11, AL09, ST05, LT14
 
 # Below controls SQLFluff output, see max_line_length for SQL output
 output_line_length = 80
