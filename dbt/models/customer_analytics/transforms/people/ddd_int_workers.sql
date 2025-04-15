@@ -144,8 +144,23 @@ work_location as (
             on hpl.hris_label_id = hl.hris_label_id
         left join {{ ref('stg_deel_public__hris_label_groups') }} as hlg
             on
-                hlg.hris_label_group_id = hl.hris_label_group_id
+                hl.hris_label_group_id = hlg.hris_label_group_id
                 and hlg.name = 'Work Location'
+),
+
+worker_department as (
+    select
+        hpos.hris_profile_id,
+        ht.hris_team_name as department
+    from {{ ref('stg_deel_public__hris_org_structures') }} as hos
+        inner join {{ ref('stg_deel_public__hris_teams') }} as ht
+            on
+                hos.hris_org_structure_id = ht.hris_org_structure_id
+        inner join {{ ref('stg_deel_public__hris_positions') }} as hpos
+            on
+                ht.hris_team_id = hpos.hris_team_id
+                and hpos.is_supportive = false
+    where hos.org_structure_type = 'DEPARTMENT'
 ),
 
 final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional attributes
@@ -217,6 +232,7 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
         hp.start_date,
         hp.created_at,
         wl.work_location,
+        wd.department,
 
         p.phone_number,
         p.timezone,
@@ -281,6 +297,8 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
             on hp.hris_profile_id = hcp.hris_profile_id
         left join work_location as wl
             on hp.hris_profile_id = wl.hris_profile_id
+        left join worker_department as wd
+            on hp.hris_profile_oid = wd.hris_profile_id
     qualify row_number() over (partition by hp.hris_profile_id order by c.is_primary_employment desc nulls last, c.created_at desc) = 1
 )
 

@@ -120,7 +120,6 @@ final as (
             when c.contract_oid is not null and c.contract_id > 0 then c.contract_oid
             when c.contract_oid is null then li.contract_id
             when c.contract_id < 0 then li.contract_id
-            else null
         end as contract_id,
         c.deel_people_id as worker_deel_people_id,
         coalesce(orgs.organization_uuid, le.organization_uuid) as organization_id,
@@ -164,7 +163,9 @@ final as (
         i.deleted_at::date as deleted_date,
 
         -- Timestamps
-        i._fivetran_synced as synced_at
+        i._fivetran_synced as synced_at,
+
+        i.user_rates
 
     from child_invoices as i
         left join organizations as orgs
@@ -191,5 +192,7 @@ select *
 from final
 where
     organization_id is not null
-    and invoice_id not in ('45se7Kbs7mRuHVoyyyFGT', '6fUMYWtLGdvu0SQBUVhow', 'A9M1x9HlPGs6VkLYsxNSx',
-                         'Z0VFn7TaE8cUl66vWue50', 'bI9GHCKMHpTLoyyGCOPc7', 'mmcXcAvoWSg-EMHlAfcpi')
+    and invoice_id not in (
+        '45se7Kbs7mRuHVoyyyFGT', '6fUMYWtLGdvu0SQBUVhow', 'A9M1x9HlPGs6VkLYsxNSx',
+        'Z0VFn7TaE8cUl66vWue50', 'bI9GHCKMHpTLoyyGCOPc7', 'mmcXcAvoWSg-EMHlAfcpi'
+    )

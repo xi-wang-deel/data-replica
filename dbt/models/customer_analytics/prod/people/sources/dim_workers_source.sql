@@ -68,6 +68,7 @@ final as (
         he.country as residence_country_code,
         he.contract_country_code,
         he.work_location,
+        he.department,
 
         -- Demographics
         he.gender,

@@ -19,6 +19,14 @@ timeoff_policies as (
     from {{ ref('stg_deel_time_off__policies') }}
 ),
 
+timeoff_employments as (
+    select
+        time_off_employment_id,
+        contract_id,
+        accrual_start_date,
+    from {{ ref('stg_deel_time_off__employments') }}
+),
+
 time_off_profiles as (
     select
         time_off_profile_id,
@@ -104,10 +112,19 @@ final as (
         timeoffs.start_date,
         timeoffs.end_date,
         tp.name as policy_name,
+        tp.accrual_type,
+        toe.accrual_start_date,
         tp.entitlement_unit,
         tp.balance_tracking_type,
         tp.tracking_cadence,
         tp.tracking_unit,
+        tp.tracking_unit_amount,
+        timeoffs.is_paid,
+        tp.tracking_start_date,
+        timeoffs.half_start_date,
+        timeoffs.half_end_date,
+        timeoffs.time_off_percentage,
+        timeoffs.is_end_date_estimated,
         case
             when eor.deel_people_id is not null then null
             else timeoffs.status
@@ -147,6 +164,8 @@ final as (
             on coalesce(requestor_hris.organization_id, recipient_hris.organization_id) = orgs.organization_id
         left join eor_contracts as eor
             on requestor_hris.hris_profile_oid = eor.deel_people_id
+        left join timeoff_employments as toe
+            on timeoffs.original_employment_id = toe.time_off_employment_id
 )
 
 select *

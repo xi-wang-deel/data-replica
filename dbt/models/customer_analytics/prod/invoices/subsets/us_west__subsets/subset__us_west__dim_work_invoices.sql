@@ -10,4 +10,4 @@
 }}
 
 
-{{ dynamic_table_secure_filter('dim_work_invoices_source', 'us-west', ['invoice_id_internal']) }}
+{{ dynamic_table_secure_filter('dim_work_invoices_source', 'us-west', ['invoice_id_internal', 'user_rates']) }}

@@ -15,6 +15,7 @@ with final as (
         recipient_profile_id,
         contract_oid,
         uid,
+        original_employment_id,
 
         -- Strings
         description,
@@ -24,9 +25,11 @@ with final as (
 
         -- Numerics
         amount,
+        time_off_percentage,
 
         -- Booleans
         is_paid,
+        is_end_date_estimated,
 
         -- Dates
         start_date,

@@ -28,6 +28,7 @@ with final as (
         entitlement_start_unit,
         rollover_expiration_unit,
         accrual_unit,
+        accrual_type,
 
         -- Numerics
         rollover_limit_unit_amount,
