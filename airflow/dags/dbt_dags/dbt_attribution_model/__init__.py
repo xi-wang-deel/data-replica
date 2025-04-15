@@ -47,7 +47,7 @@ dag = DAG(
     dag_id=get_current_folder_name(),  # dbt_attribution_model
     default_args=default_args,
     # to ensure Salesforce models run before the midnight DAG
-    schedule_interval="30 2,8,14,20 * * *",
+    schedule_interval="30 2,5,8,11,14,17,20 * * *",
     tags=["sales", "fivetran", "dbt"],
     description="Load and transform sales data",
     sla_miss_callback=slack.send_miss_sla,
