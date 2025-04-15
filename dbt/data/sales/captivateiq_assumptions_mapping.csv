@@ -74,3 +74,33 @@ SMB/MM REV (Quarter M3 Ramp),Percentage of ramping for SMB/MM Revenue metric of 
 SMB/MM REV (Quarterly Quota),SMB/MM Revenue quota (amount of the entire quarter),SMB/MM,AE,Quarter,Quarter,3,Quota,ARR,Revenue
 SMB/MM REV (Weight),Weight of the metric SMB/MM revenue (we multiply this by the annual commission target) - this is only applicable for Country Leaders plans,SMB/MM,All,Annual,Annual,12,Weight,ARR,Revenue
 TCV Quota,Total Contract Value quota (amount of the entire semester) - this is only applicable for Enterprise Manager Plan,ENT,Manager,Semi-Annual,Semi-Annual,6,Quota,Bookings,TCV
+BKG CS (Q. M3 Ramp),Percentage of ramping for cross-sell new_logo ARR ARR metric of the third month in a quarter (this metric is only used in GWC plans),SMB/MM,GWC,Month,Quarter,1,Ramping,Bookings,cross_sell
+NLP (Q. M3 Quota),New Logo Points Quota - amount of the third month in a quarter - this is only applicable for ESMB plans,ESMB,AE,Month,Quarter,1,Quota,Logo Points,new_logo
+EXP ARR (Q. M1 Ramp),Percentage of ramping for expansion ARR metric of the first month in a quarter,SMB/MM,AE,Month,Quarter,3,Ramping,ARR,expansion
+NB ARR (Q. M2 Ramp),Percentage of ramping for new_logo ARR metric of the second month in a quarter,SMB/MM,AE,Month,Quarter,2,Ramping,ARR,new_logo
+NLP (Q. M1 Ramp),Percentage of ramping for New Logo Points metric of the first month in a quarter - this is only applicable for ESMB plans,ESMB,AE,Month,Quarter,3,Ramping,Logo Points,new_logo
+LP (Q. M2 Quota),Logo Points Quota - amount of the second month in a quarter - this is only applicable for PEO Specialists plans,Specialist,PEO,Month,Quarter,2,Quota,Logo Points,new_logo
+BKG (Q. M2 Ramp),Percentage of ramping for new_logo ARR metric of the second month in a quarter,SMB/MM,AE,Month,Quarter,2,Ramping,Bookings,new_logo
+EXP ARR (Q. M3 Ramp),Percentage of ramping for expansion ARR metric of the third month in a quarter,SMB/MM,AE,Month,Quarter,1,Ramping,ARR,expansion
+BKG (Q. M1 Ramp),Percentage of ramping for new_logo ARR metric of the first month in a quarter,SMB/MM,AE,Month,Quarter,3,Ramping,Bookings,new_logo
+BKG (Q. M3 Ramp),Percentage of ramping for new_logo ARR metric of the third month in a quarter,SMB/MM,AE,Month,Quarter,1,Ramping,Bookings,new_logo
+NB ARR (Q. M3 Ramp),Percentage of ramping for new_logo ARR metric of the third month in a quarter,SMB/MM,AE,Month,Quarter,1,Ramping,ARR,new_logo
+EXP ARR (Q. M2 Quota),Total quota for expansion ARR metric of the second month in a quarter,SMB/MM,GWC,Month,Quarter,2,Quota,ARR,expansion
+NB ARR (Q. M2 Quota),Total quota for new_logo ARR metric of the second month in a quarter,SMB/MM,AE,Month,Quarter,2,Quota,ARR,new_logo
+NLP (Q. M1 Quota),New Logo Points Quota - amount of the 1st month in a quarter - this is only applicable for ESMB plans,ESMB,AE,Month,Quarter,3,Quota,Logo Points,new_logo
+NLP (Q. M2 Quota),New Logo Points Quota - amount of the second month in a quarter - this is only applicable for ESMB plans,ESMB,AE,Month,Quarter,2,Quota,Logo Points,new_logo
+NLP (Q. M2 Ramp),Percentage of ramping for New Logo Points metric of the second month in a quarter - this is only applicable for ESMB plans,ESMB,AE,Month,Quarter,2,Ramping,Logo Points,new_logo
+EXP ARR (Q. M1 Quota),Total quota for expansion ARR metric of the first month in a quarter,SMB/MM,GWC,Month,Quarter,3,Quota,ARR,expansion
+NB ARR (Q. M1 Quota),Total quota for new_logo ARR metric of the first month in a quarter,SMB/MM,AE,Month,Quarter,3,Quota,ARR,new_logo
+NB ARR (Q. M3 Quota),Total quota for new_logo ARR metric of the third month in a quarter,SMB/MM,AE,Month,Quarter,1,Quota,ARR,new_logo
+BKG CS (Q. M1 Ramp),Percentage of ramping for cross-sell new_logo ARR ARR metric of the first month in a quarter (this metric is only used in GWC plans),SMB/MM,GWC,Month,Quarter,3,Ramping,Bookings,cross_sell
+BKG CS (Q. M2 Ramp),Percentage of ramping for cross-sell new_logo ARR ARR metric of the second month in a quarter (this metric is only used in GWC plans),SMB/MM,GWC,Month,Quarter,2,Ramping,Bookings,cross_sell
+LP (Q. M1 Quota),Logo Points Quota - amount of the 1st month in a quarter - this is only applicable for PEO Specialists plans,Specialist,PEO,Month,Quarter,3,Quota,Logo Points,new_logo
+LP (Q. M2 Ramp),Percentage of ramping for Logo Points metric of the second month in a quarter - this is only applicable for PEO Specialists plans,Specialist,PEO,Month,Quarter,2,Ramping,Logo Points,new_logo
+LP (Q. M3 Ramp),Percentage of ramping for Logo Points metric of the third month in a quarter - this is only applicable for PEO Specialists plans,Specialist,PEO,Month,Quarter,1,Ramping,Logo Points,new_logo
+EXP ARR (Q. M2 Ramp),Percentage of ramping for expansion ARR metric of the second month in a quarter,SMB/MM,AE,Month,Quarter,2,Ramping,ARR,expansion
+NB ARR (Q. M1 Ramp),Percentage of ramping for new_logo ARR metric of the first month in a quarter,SMB/MM,AE,Month,Quarter,3,Ramping,ARR,new_logo
+EXP ARR (Q. M3 Quota),Total quota for expansion ARR metric of the third month in a quarter,SMB/MM,GWC,Month,Quarter,1,Quota,ARR,expansion
+NLP (Q. M3 Ramp),Percentage of ramping for New Logo Points metric of the third month in a quarter - this is only applicable for ESMB plans,ESMB,AE,Month,Quarter,1,Ramping,Logo Points,new_logo
+LP (Q. M3 Quota),Logo Points Quota - amount of the third month in a quarter - this is only applicable for PEO Specialists plans,Specialist,PEO,Month,Quarter,1,Quota,Logo Points,new_logo
+LP (Q. M1 Ramp),Percentage of ramping for Logo Points metric of the first month in a quarter - this is only applicable for PEO Specialists plans,Specialist,PEO,Month,Quarter,3,Ramping,Logo Points,new_logo
