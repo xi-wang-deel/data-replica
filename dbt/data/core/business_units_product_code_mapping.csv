@@ -99,7 +99,7 @@ AUS-O-C-Payroll Tax lodgement,gp,payroll,,FALSE,FALSE
 URY-M-C-Process and payslips for Mandatory,gp,payroll,,FALSE,FALSE
 UK Payroll,gp,payroll,GP,TRUE,TRUE
 PTF,gp,payroll,GP,FALSE,TRUE
-IC-P,ic,contractor,PREMIUM,FALSE,TRUE
+IC-P,ic,contractor,CONTRACTOR,FALSE,TRUE
 Managed HR,gp,payroll,GP,FALSE,TRUE
 PAY-OB,gp,payroll,GP,TRUE,TRUE
 NLD-O-C-Taxation split payroll,gp,payroll,,FALSE,FALSE

@@ -199,6 +199,15 @@ union_deel_core as (
         *
     from credit_working
     where product_category_comp in ('GP', 'US_PAYROLL', 'ENGAGE', 'DEEL_ATS')
+
+    union all
+
+    select
+        'SPECIALIST' as crediting_owner_type,
+        'SOLUTIONS_ENGINEER' as crediting_owner_subtype,
+        *
+    from credit_working
+    where product_category_comp in ('GP', 'US_PAYROLL')
 ),
 
 union_deel_it as (
