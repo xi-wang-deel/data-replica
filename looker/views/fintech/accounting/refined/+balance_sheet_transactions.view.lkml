@@ -58,14 +58,14 @@ view: +balance_sheet_transactions {
     type: date
     label: "PnL From date (>=)"
     group_label: "Date Filter Parameters"
-    description: "Use this field to select the balance sheet as of date"
+    description: "Use this field to select the PnL from date"
   }
 
   parameter: pnl_to_date {
     type: date
     label: "PnL to date (<)"
     group_label: "Date Filter Parameters"
-    description: "Use this field to select the balance sheet as of date"
+    description: "Use this field to select the PnL to date"
   }
 
   dimension: is_balance_as_of {
@@ -93,7 +93,7 @@ view: +balance_sheet_transactions {
       ${posting_raw} >= {% parameter pnl_from_date %}
       and ${posting_raw} < {% parameter pnl_to_date %}
     ;;
-    description: "Use this field to select the balance sheet as of date"
+    description: "Use this field to select the PnL date"
   }
 
   dimension: first_account_number {

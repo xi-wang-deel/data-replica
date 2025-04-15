@@ -58,6 +58,32 @@ view: +fintech__margin_payin {
 
     END ;;
   }
+
+  ## NS PnL ##
+
+  parameter: pnl_from_date {
+    type: date
+    group_label: " PnL Filter"
+    label: "PnL From date (>=)"
+    description: "Use this field to select the PnL from date"
+  }
+
+  parameter: pnl_to_date {
+    type: date
+    group_label: " PnL Filter"
+    label: "PnL to date (<)"
+    description: "Use this field to select the PnL to date"
+  }
+
+  dimension: is_pnl {
+    type: yesno
+    group_label: " PnL Filter"
+    sql:
+      ${paid_date} >= {% parameter pnl_from_date %}
+      and ${paid_date} < {% parameter pnl_to_date %}
+    ;;
+    description: "Use this field to select the PnL as of date"
+  }
 #}
 
 ############

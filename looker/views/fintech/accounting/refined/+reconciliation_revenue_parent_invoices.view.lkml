@@ -66,15 +66,28 @@ view: +reconciliation_revenue_parent_invoices {
     description: "If either deposit date or NS Date are within the Min/Max Date Parameters."
   }
 
-
   dimension: date_category {
     type: string
     group_label: "Date Filter Field"
     sql:
       case
-        when ${is_ns_date_within_parameters} = true and ${is_date_within_parameters} = true then 'both_dates_within_range'
+        when ${is_ns_date_within_parameters} = true and ${is_date_within_parameters} = true then 'ns_within_date_range'
         when ${is_ns_date_within_parameters} = true and ${is_date_within_parameters} = false then 'ns_within_date_range'
-        when ${is_ns_date_within_parameters} = false and ${is_date_within_parameters} = true then 'platform_within_date_range'
+        when ${is_ns_date_within_parameters} = false and ${is_date_within_parameters} = true then 'only_platform_within_date_range'
+        when ${is_ns_date_within_parameters} = false and ${is_date_within_parameters} = false then 'outside_date_range'
+      end
+      ;;
+    description: "If platform date is and NS Date are within the Min/Max Date Parameters."
+  }
+
+  dimension: date_subcategory {
+    type: string
+    group_label: "Date Filter Field"
+    sql:
+      case
+        when ${is_ns_date_within_parameters} = true and ${is_date_within_parameters} = true then 'both_dates_within_range'
+        when ${is_ns_date_within_parameters} = true and ${is_date_within_parameters} = false then 'only_ns_within_date_range'
+        when ${is_ns_date_within_parameters} = false and ${is_date_within_parameters} = true then 'only_platform_within_date_range'
         when ${is_ns_date_within_parameters} = false and ${is_date_within_parameters} = false then 'outside_date_range'
       end
       ;;

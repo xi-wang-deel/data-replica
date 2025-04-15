@@ -37,6 +37,12 @@ view: +deposit_reconciliations {
     group_label: "Date Filter Parameters"
     description: "Use this field to select the minimum date to include."
   }
+
+  parameter: balance_as_of_date {
+    type: date
+    group_label: "Date Filter Parameters"
+    description: "Use this field to select the max date to balance sheet"
+  }
 #}
 
 ############
@@ -100,14 +106,38 @@ view: +deposit_reconciliations {
     description: "If either deposit date or NS Date are within the Min/Max Date Parameters."
   }
 
+  dimension: is_balance_as_of_date {
+    type: yesno
+    group_label: "Date Filter Field"
+    label: "Balance as of Date (< max date)"
+    sql:
+      ${ns_posting_date} < {% parameter balance_as_of_date %}
+      and ${ns_reversal_date} is null ;;
+    description: "If either deposit date or NS Date are within the Min/Max Date Parameters."
+  }
+
   dimension: date_category {
     type: string
     group_label: "Date Filter Field"
     sql:
       case
-        when ${is_ns_date_within_parameters} = true and ${is_deposit_date_within_parameters} = true then 'both_dates_within_range'
+        when ${is_ns_date_within_parameters} = true and ${is_deposit_date_within_parameters} = true then 'ns_within_date_range'
         when ${is_ns_date_within_parameters} = true and ${is_deposit_date_within_parameters} = false then 'ns_within_date_range'
-        when ${is_ns_date_within_parameters} = false and ${is_deposit_date_within_parameters} = true then 'platform_within_date_range'
+        when ${is_ns_date_within_parameters} = false and ${is_deposit_date_within_parameters} = true then 'only_platform_within_date_range'
+        when ${is_ns_date_within_parameters} = false and ${is_deposit_date_within_parameters} = false then 'outside_date_range'
+      end
+      ;;
+    description: "If platform date is and NS Date are within the Min/Max Date Parameters."
+  }
+
+  dimension: date_subcategory {
+    type: string
+    group_label: "Date Filter Field"
+    sql:
+      case
+        when ${is_ns_date_within_parameters} = true and ${is_deposit_date_within_parameters} = true then 'both_dates_within_range'
+        when ${is_ns_date_within_parameters} = true and ${is_deposit_date_within_parameters} = false then 'only_ns_within_date_range'
+        when ${is_ns_date_within_parameters} = false and ${is_deposit_date_within_parameters} = true then 'only_platform_within_date_range'
         when ${is_ns_date_within_parameters} = false and ${is_deposit_date_within_parameters} = false then 'outside_date_range'
       end
       ;;

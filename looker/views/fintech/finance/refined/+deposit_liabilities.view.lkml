@@ -31,6 +31,46 @@ view: +deposit_liabilities {
     allowed_value: { value: "2024-09 - Amount USD" }
     allowed_value: { value: "2024-12 - Amount USD" }
   }
+
+  parameter: balance_sheet_from_date {
+    type: date
+    group_label: " Balance Sheet Filter"
+    label: "[Date Range] Balance Sheet from date (>=)"
+    description: "Use this field to select the Balance Sheet from date"
+  }
+
+  parameter: balance_sheet_to_date {
+    type: date
+    group_label: " Balance Sheet Filter"
+    label: "[Date Range] Balance Sheet to date (<)"
+    description: "Use this field to select the Balance Sheet to date"
+  }
+
+  parameter: balance_sheet_as_of_date {
+    type: date
+    group_label: " Balance Sheet Filter"
+    label: "[As of] Balance Sheet as of date (<)"
+    description: "Use this field to select the Balance Sheet as of date"
+  }
+
+  dimension: is_balance_sheet_date_range {
+    type: yesno
+    group_label: " Balance Sheet Filter"
+    sql:
+      ${transacted_date} >= {% parameter balance_sheet_from_date %}
+      and ${transacted_date} < {% parameter balance_sheet_to_date %}
+    ;;
+    description: "Use this field to select the Balance Sheet date range (min - max)"
+  }
+
+  dimension: is_balance_sheet_as_of_date {
+    type: yesno
+    group_label: " Balance Sheet Filter"
+    sql:
+      ${transacted_date} < {% parameter balance_sheet_as_of_date %}
+    ;;
+    description: "Use this field to select the Balance Sheet as of date"
+  }
 #}
 
 ##################
