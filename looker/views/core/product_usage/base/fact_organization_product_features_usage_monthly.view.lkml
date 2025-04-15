@@ -58,18 +58,10 @@ view: fact_organization_product_features_usage_monthly {
     description: "This is the official name for each feature."
   }
 
-  dimension: input_metric_1_name {
+  dimension: metric_category {
     type: string
-    group_label: "Input metric dimensions"
-    sql: ${TABLE}.input_metric_1_name ;;
-    description: "Name of the first input metric. This is the name of the numerator."
-  }
-
-  dimension: input_metric_2_name {
-    type: string
-    group_label: "Input metric dimensions"
-    sql: ${TABLE}.input_metric_2_name ;;
-    description: "Name of the second input metric. This is the name of the denominator."
+    sql: ${TABLE}.metric_category ;;
+    description: "Matric category that you want to see per product / feature (adoption, enablement, usage etc.)"
   }
 
   dimension: output_metric_name {
@@ -77,20 +69,6 @@ view: fact_organization_product_features_usage_monthly {
     group_label: "Output metric dimensions"
     sql: ${TABLE}.output_metric_name ;;
     description: "In most cases, this the name of the output metric which is input 1 divided by input 2. It is typically represented as a percent."
-  }
-
-  dimension: input_metric_1 {
-    type: number
-    group_label: "Input metric dimensions"
-    sql: ${TABLE}.input_metric_1 ;;
-    description: "Numerator metric value."
-  }
-
-  dimension: input_metric_2 {
-    type: number
-    group_label: "Input metric dimensions"
-    sql: ${TABLE}.input_metric_2 ;;
-    description: "Denominator metric value."
   }
 
   dimension: output_metric {

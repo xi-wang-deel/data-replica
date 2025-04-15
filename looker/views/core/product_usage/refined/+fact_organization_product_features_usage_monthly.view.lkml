@@ -143,10 +143,6 @@ view: +fact_organization_product_features_usage_monthly {
       organization_id,
       feature_name,
       feature_category,
-      input_metric_1,
-      input_metric_1_name,
-      input_metric_2,
-      input_metric_2_name,
       output_metric,
       output_metric_name_clean
     ]
@@ -372,7 +368,7 @@ view: +fact_organization_product_features_usage_monthly {
           when ${output_metric_name} = 'count_deel_engage_assignments_last_90_days' then 'Count deel engage assignments last 90 days'
           when ${output_metric_name} = 'pct_active_ic_contracts_with_health_insurance' then '% Active IC contracts with health insurance'
           when ${output_metric_name} = 'count_time_tracking_shifts_submitted_30d' then 'Count of time tracking shifts submitted last 30 days'
-          when ${output_metric_name} = 'count_dates_offboarding_features_used_30d' then 'Count of organizations that used offboarding tools' 
+          when ${output_metric_name} = 'count_dates_offboarding_features_used_30d' then 'Count of organizations that used offboarding tools'
           else ${output_metric_name}
         end ;;
     description: "Clean version of an output metric name."
