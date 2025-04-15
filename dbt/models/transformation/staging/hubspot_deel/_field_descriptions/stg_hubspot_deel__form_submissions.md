@@ -75,3 +75,7 @@ Unique identifier assigned to a specific API request or action within the Hubspo
 {% docs stg_hubspot_deel__form_submissions_products_of_interest %}
 The products of interest selected in the form submission.
 {% enddocs %}
+
+{% docs stg_hubspot_deel__form_submissions_lead_source_detail_v2 %}
+Updated lead source detail field used by Engineering for improved tagging.
+{% enddocs %}

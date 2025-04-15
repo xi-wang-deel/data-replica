@@ -25,7 +25,8 @@ content_funnel_product_mapping as (
         funnel_type,
         primary_product_code
     from {{ ref('stg_hubspot_deel__content_downloads') }}
-    where content_name is not null
+    where
+        content_name is not null
         and funnel_type is not null
         and primary_product_code is not null
 ),
@@ -52,6 +53,7 @@ final as (
         fs.page_host,
         fs.form_name,
         fs.lead_source_detail,
+        fs.lead_source_detail_v2,
         fs.content_name,
         -- for gated content pieces, the funnel type is not available in the form submission data as not set in CMS
         coalesce(fs.funnel_type, cfpm.funnel_type, ftmf.funnel_type) as content_funnel_type,

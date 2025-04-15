@@ -39,8 +39,9 @@ cleaned as (
         inner join form_submissions_to_contacts as foc
             on fs.form_submission_id = foc.form_submission_id
     -- flag genuine form submissions from the updates on submitted forms- not applied to content downlaads
-    qualify 
-        iff(fs.lead_source_detail = 'gated content',
+    qualify
+        iff(
+            fs.lead_source_detail = 'gated content',
             1,
             row_number() over (partition by foc.hubspot_id, fs.form_id, fs.form_submitted_at::date, fs.cq_req_id order by fs.form_submitted_at)
         ) = 1
@@ -62,6 +63,7 @@ products_mapped as (
         c.utm_place,
         c.funnel_type,
         c.lead_source_detail,
+        c.lead_source_detail_v2,
         c.email,
         c.page_url,
         c.page_url_struct,
@@ -81,19 +83,19 @@ products_mapped as (
 
     from cleaned as c
         -- decompose products_of_interest into elements to map to primary product code
-        left join lateral flatten(input=>split(coalesce(c.products_of_interest, ''), ';')) as poi
+        left join lateral flatten(input => split(coalesce(c.products_of_interest, ''), ';')) as poi
 ),
 
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['pm.hubspot_id', 'pm.form_id', 'pm.form_submitted_at']) }} as unique_key,
-        pm.* exclude(primary_product_code_of_interest),
+        pm.* exclude (primary_product_code_of_interest),
         f.form_name,
         case
             when f.form_name like any ('%demo%', '%deel immigration%') then 'Demo Request'
             when f.form_name = 'partners form' then 'Partner Demo Request'
             when f.form_name like '%download%' then 'Marketing Content'
-            when f.form_name like any ('universal webinar form%' , 'event registration form%') then 'Event'
+            when f.form_name like any ('universal webinar form%', 'event registration form%') then 'Event'
         end as campaign_type,
         -- re-compose products of interest with primary product codes
         nullif(listagg(pm.primary_product_code_of_interest, ';'), '') as primary_products_of_interest

@@ -27,6 +27,14 @@ models:
         description: |
           {{ doc("fact_growth_leads__lead_source_detail") }}
 
+      - name: lead_source_detail_v2
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_lead_source_detail_v2") }}
+
+      - name: lead_source_detail_filled
+        description: |
+          {{ doc("fact_growth_leads__lead_source_detail_filled") }}
+
       - name: lead_source
         description: |
           {{ doc("fact_growth_leads__lead_source") }}

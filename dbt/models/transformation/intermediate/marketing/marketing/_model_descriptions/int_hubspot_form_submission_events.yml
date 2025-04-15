@@ -60,6 +60,10 @@ models:
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_lead_source_detail") }}
 
+      - name: lead_source_detail_v2
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_lead_source_detail_v2") }}
+
       - name: content_name
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_content_name") }}

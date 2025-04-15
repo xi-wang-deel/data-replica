@@ -24,9 +24,10 @@ with final as (
         lower(property_field_utm_place_0_1_2d5f4b6b) as utm_place,
         lower(property_field_funnel_type_0_1_23d89ffe) as funnel_type,
         lower(property_field_lead_source_detail_0_1_e6375deb) as lead_source_detail,
+        lower(property_field_lead_source_detail_v2_0_1_f245c266) as lead_source_detail_v2,
         lower(property_field_email_0_1_877e70ef) as email,
         lower(coalesce(
-            property_field_inbound_product_s__intere_0_1_a53eC0ff,
+            property_field_inbound_product_s__intere_0_1_a53ec0ff,
             nullif(property_field_what_product_are_you_inte_0_1_ed759f1d, 'I''m not sure')
         )) as products_of_interest,
         lower(property_hs_page_url) as page_url,
