@@ -57,7 +57,8 @@ view: employee_tax_documents {
       week,
       month,
       quarter,
-      year
+      year,
+      time
     ]
     description: "Timestamp of the employee tax document first approval"
     sql: ${TABLE}."FIRST_APPROVAL_AT" ;;
@@ -71,7 +72,8 @@ view: employee_tax_documents {
       week,
       month,
       quarter,
-      year
+      year,
+      time
     ]
     description: "Timestamp of the employee tax document last approval"
     sql: ${TABLE}."LAST_APPROVAL_AT" ;;
@@ -121,7 +123,8 @@ view: employee_tax_documents {
       week,
       month,
       quarter,
-      year
+      year,
+      time
     ]
     description: "Date when the tax document was uploaded"
     sql: ${TABLE}."CREATED_AT" ;;
@@ -185,7 +188,8 @@ view: employee_tax_documents {
       week,
       month,
       quarter,
-      year
+      year,
+      time
     ]
     description: "Date when the employee tax document was published"
     sql: ${TABLE}."PUBLISHED_AT" ;;
