@@ -168,7 +168,7 @@ base_invoices_refunds_joined as (
         coalesce(tms_withdrawal.name, tms_client_refund.name) as name,
         coalesce(tms_withdrawal.provider, tms_client_refund.provider) as provider,
         case
-            when i.payment_method = 'client_balance' then i.refund_client_balance_currency
+            when i.payment_method = 'client_balance' or i.is_client_balance_transaction then i.refund_client_balance_currency
             else coalesce(tms_withdrawal.currency_code, tms_client_refund.currency_code)
         end as account_currency,
         rf.transaction_type,

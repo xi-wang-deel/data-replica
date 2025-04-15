@@ -50,7 +50,10 @@ base_tms as ( /* select tms provider per invoice */
     /* filter only one provider per invoice.
      it's prioritizing the most recent INCOMING transaction */
     qualify
-        row_number() over (partition by invoice_id order by direction asc, transaction_created_at desc) = 1
+        row_number() over (
+            partition by invoice_id
+            order by direction asc, transaction_created_at desc
+        ) = 1
 ),
 
 manual_revenue_legal_consulting as ( /* invoices that were uploaded manually in fact revenues, without the invoice_id */
@@ -274,7 +277,7 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
         end as is_hr_employer_cost_pension,
         case
             when bc.is_contract_ic then false /*if contractor, amount will to go contractor balance*/
-            when ihr.type in ('employer_cost') then true /*the code should consider it as an employer cost, no matter the ihr.status*/
+            when ihr.type in ('employer_cost', 'signing_bonus_employer_cost') then true /*the code should consider it as an employer cost, no matter the ihr.status*/
             when ihr.status = 'not_payable' then false
             when ihr.type in ('pension') then true
             when is_hr_employer_cost_pension then true
@@ -478,8 +481,8 @@ int_child_invoices_filtered_union as ( /* filter and union all allowed invoices 
 
     /*2.2 Invoices without payment statements: Pending invoices
         2.2.1 child invoices with revenue
-        2.2.2 Invoices with that are 100% fee, type in ('EOR_MANAGEMENT_FEE', 'LATE_PAYMENT_FEE')
-        2.2.3 Outstanding balance invoices payment; this is needed to show the the outstanding amount from a underpayment
+        2.2.2 Invoices that are 100% fee, type in ('EOR_MANAGEMENT_FEE', 'LATE_PAYMENT_FEE', 'ENGAGE_PLUGINS')
+        2.2.3 Outstanding balance invoices payment; this is needed to show the outstanding amount from a underpayment
     */
     select ci.*
     from int_child_invoices_filtered as ci
@@ -501,7 +504,7 @@ int_child_invoices_filtered_union as ( /* filter and union all allowed invoices 
                         and rev.total_revenue_lc > 0
                 )
             )
-            or (ci.type in ('EOR_MANAGEMENT_FEE', 'LATE_PAYMENT_FEE'))
+            or (ci.type in ('EOR_MANAGEMENT_FEE', 'LATE_PAYMENT_FEE', 'ENGAGE_PLUGINS'))
             or (ci.contract_id = -217)
         )
 
