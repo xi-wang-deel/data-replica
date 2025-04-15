@@ -4,7 +4,7 @@
     materialized = 'incremental',
     schema = 'core',
     unique_key = 'unique_key',
-    tags = ['core', 'product_data_hub_new'],
+    tags = ['core', 'product_data_hub'],
     incremental_strategy='delete+insert',
     on_schema_change = 'fail',
     transient = false,
@@ -19,10 +19,26 @@ with spine as (
     {% endif %} --noqa
 ),
 
+orgs_enabled as (
+    select
+        org.reporting_date,
+        org.organization_id,
+        boolor_agg(org.is_deel_engage_enabled) as is_deel_engage_enabled
+    from {{ ref('int_organization_engage_daily') }} as org
+    group by all
+),
+
 joined as (
-    select *
+    select
+        spine.reporting_date,
+        spine.organization_id,
+        iff(orgs_enabled.is_deel_engage_enabled, 1, 0) as is_org_deel_engage_enabled
     from spine
-    where false -- to be removed when implementing the feature
+        left join orgs_enabled
+            on
+                spine.organization_id = orgs_enabled.organization_id
+                and spine.reporting_date = orgs_enabled.reporting_date
+    where spine.total_contracts_active > 0
 ),
 
 adoption_metric as (
@@ -31,14 +47,14 @@ adoption_metric as (
         joined.organization_id,
         pf.category as feature_category,
         pf.feature_name,
-        'adoption' as metric_category,
-        '' as metric_name,
-        null::numeric(38, 6) as metric_value,
+        'enablement' as metric_category,
+        'is_org_deel_engage_enabled' as metric_name,
+        coalesce(joined.is_org_deel_engage_enabled, 0) as metric_value,
         case
-            when metric_value = 1 then 'adopted'
-            else 'no_adoption'
+            when metric_value = 1 then 'enabled'
+            else 'no_enablement'
         end as feature_metric_status,
-        coalesce(feature_metric_status = 'adopted', false) as is_observed
+        coalesce(feature_metric_status = 'enabled', false) as is_observed
     from joined
         inner join {{ ref('int_product_features') }} as pf
             on pf.feature_name = 'deel_engage_enabled'

@@ -25,18 +25,18 @@ joined as (
         org.organization_id,
         count(distinct assignments.unique_key) as metric_result
     from spine as org
-        left join {{ ref('stg_deel_engage__companies') }} as companies
+        inner join {{ ref('stg_deel_engage__companies') }} as companies
             on org.organization_id = companies.deel_organization_id
         left join {{ ref('int_deel_engage_assignments') }} as assignments
             on
                 companies.deel_organization_id = assignments.organization_id
-                and assignments.created_at::date = org.reporting_date::date
+                and assignments.created_at::date between org.reporting_date::date - interval '90 days' and org.reporting_date::date
         left join {{ ref('int_organization_engage_daily') }} as engage_daily
             on
                 org.organization_id = engage_daily.organization_id
                 and org.reporting_date = engage_daily.reporting_date
     where engage_daily.organization_id is not null
-    group by 1, 2
+    group by all
 ),
 
 adoption_metric as (
@@ -50,7 +50,7 @@ adoption_metric as (
         joined.metric_result::numeric(38, 6) as metric_value,
         case
             when metric_value between 0 and 2 then 'no adoption'
-            when metric_value between 3 and 9 then 'early adopters'
+            when metric_value between 3 and 9 then 'early adoption'
             when metric_value >= 10 then 'adopted'
         end as feature_metric_status,
         coalesce(feature_metric_status = 'adopted', false) as is_observed
