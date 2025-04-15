@@ -7,7 +7,7 @@ models:
     description:  |
         Dev Owner: None
         
-        Table containing draft data from EOR quote creation flow
+        Table containing draft data from quote creation flow
 
     columns:
 
