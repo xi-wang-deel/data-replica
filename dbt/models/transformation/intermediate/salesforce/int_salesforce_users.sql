@@ -1,4 +1,4 @@
--- int_salesforce_users.sql
+-- int_salesforce_users
 
 {{ config(
     materialized = 'table',

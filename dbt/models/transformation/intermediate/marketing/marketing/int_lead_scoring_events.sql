@@ -117,6 +117,7 @@ final as (
         event_engagement_level,
         event_products_of_interest,
         marketing_qualified_reason,
+        event_lifecycle_status,
 
         -- Numerics
         event_score,

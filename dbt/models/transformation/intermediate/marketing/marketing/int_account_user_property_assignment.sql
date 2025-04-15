@@ -22,7 +22,8 @@ account_users as (
 
 open_opportunities as (
     select * from {{ ref('stg_salesforce_deel__opportunities_daily') }}
-    where partition_date >= '2025-03-10' -- scoring starts only from March 2025
+    where
+        partition_date >= '2025-03-10' -- scoring starts only from March 2025
         and stage_name not in ('Closed Won', 'Closed Lost', 'Pre-Qualification')
 ),
 
@@ -133,7 +134,10 @@ final as (
     select
         {{ dbt_utils.generate_surrogate_key(['account_user_id', 'event_at', 'property']) }} as unique_key,
         account_user_id,
+        event_lifecycle_status,
+        event_products_of_interest as products_of_interest,
         property,
+        event_category,
         event_at as property_assigned_at,
         -- if the last event doesn't have a direct associated marketing_qualified reason, fallback to the last of the reset group
         coalesce(marketing_qualified_reason, reset_group_last_marketing_qualified_reason) as property_value,

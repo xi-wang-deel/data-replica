@@ -35,12 +35,13 @@ with final as (
         no_show_cp_c as is_no_show,
 
         -- Dates
-        created_date::date as activity_date,
+        created_date::date as created_date,
+        activity_date,
 
         --Timestamps
         created_date as created_at,
-        end_date_time as completed_at,
         activity_date_time as activity_at,
+        end_date_time as completed_at,
         last_modified_date as last_modified_at
     from
         {{ source('salesforce','event') }}

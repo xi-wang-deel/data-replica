@@ -54,6 +54,8 @@ contact_users as (  -- One row for each lead + contact combination. Note that th
         nullif(contacts.amplitude_session_id, '') as amplitude_session_id,
         profile_users.deel_user_id,
         profile_users.deel_client_profile_id,
+        contacts.contact_sdr_owner_id as sdr_owner_id,
+        contacts.owner_id as ae_owner_id,
 
         -- Strings
         contacts.email as account_user_email,
@@ -88,6 +90,8 @@ lead_users as ( -- Extract only leads with no converted contact - these will not
         nullif(leads.amplitude_session_id, '') as amplitude_session_id,
         null as deel_user_id,
         null as deel_client_profile_id,
+        leads.lead_sdr_owner_id as sdr_owner_id,
+        contacts.owner_id as ae_owner_id,
 
         -- Strings
         leads.email as account_user_email,
@@ -113,12 +117,13 @@ unioned as (
 flagged as (
     select
         u.*,
-        iff(amplitude_device_id is not null and amplitude_session_id is not null,
-            amplitude_session_id || ' | ' || amplitude_device_id,
+        iff(
+            u.amplitude_device_id is not null and u.amplitude_session_id is not null,
+            u.amplitude_session_id || ' | ' || u.amplitude_device_id,
             null
         ) as account_user_session_join_key,
-        least_ignore_nulls(contact_created_at, lead_created_at) as account_user_created_at,
-        coalesce(el.email_domain is not null, false) as has_excluded_email_domain,
+        least_ignore_nulls(u.contact_created_at, u.lead_created_at) as account_user_created_at,
+        coalesce(el.email_domain is not null, false) as has_excluded_email_domain
     from unioned as u
         left join email_domain_exclusion_list as el
             on u.account_user_email_domain = el.email_domain

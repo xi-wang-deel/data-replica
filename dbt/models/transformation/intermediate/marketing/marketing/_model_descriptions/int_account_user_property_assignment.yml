@@ -27,7 +27,7 @@ models:
 
       - name: property_value
         description: |
-          {{ doc("int_account_user_property_assignment__property") }}
+          {{ doc("int_account_user_property_assignment__property_value") }}
         data_tests:
           - not_null
 
@@ -40,3 +40,15 @@ models:
       - name: property_event_payload
         description: |
           {{ doc("int_account_user_property_assignment__property_event_payload") }}
+
+      - name: products_of_interest
+        description: |
+          {{ doc("int_account_user_property_assignment__products_of_interest") }}
+
+      - name: event_lifecycle_status
+        description: |
+          {{ doc("int_account_users__event_lifecycle_status") }}
+
+      - name: event_category
+        description: |
+          {{ doc("int_account_user_events__event_category") }}

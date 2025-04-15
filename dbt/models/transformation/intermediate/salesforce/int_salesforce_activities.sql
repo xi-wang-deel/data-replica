@@ -5,7 +5,8 @@
     tags = ['salesforce'],
     materialized = 'incremental',
     transient = false,
-    unique_key = 'activity_id'
+    unique_key = 'activity_id',
+    on_schema_change = 'sync_all_columns'
 ) }}
 
 with tasks as (
@@ -42,9 +43,14 @@ opportunities as (
     select * from {{ ref('stg_salesforce_deel__opportunities') }}
 ),
 
+users as (
+    select * from {{ ref('stg_salesforce_deel__users') }}
+),
+
 final as (
     select
         activities.*,
+        users.sales_role as activity_owner_role,
         contacts.contact_id,
         leads.lead_id,
         opportunities.opportunity_id,
@@ -58,6 +64,8 @@ final as (
             on activities.who_id = leads.lead_id
         left join opportunities
             on activities.what_id = opportunities.opportunity_id
+        left join users
+            on activities.activity_owner_id = users.user_id
 )
 
 select * from final
