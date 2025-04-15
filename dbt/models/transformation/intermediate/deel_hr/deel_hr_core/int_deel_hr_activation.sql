@@ -79,6 +79,7 @@ product_data_hub_features as (
             'temp_deel_hr_direct_employee_logins',
             'temp_deel_hr_workflows_engagement'
         )
+        and metric_category = 'adoption'
     group by
         reporting_date,
         organization_id

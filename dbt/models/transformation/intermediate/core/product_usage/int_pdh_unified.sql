@@ -16,6 +16,7 @@ with old_framework as (
         pdh.organization_id,
         pdh.feature_category,
         pdh.feature_name,
+        'adoption' as metric_category,
         pdh.input_metric_1_name,
         pdh.input_metric_2_name,
         pdh.output_metric_name,
@@ -36,6 +37,7 @@ new_framework as (
         pdh.organization_id,
         pdh.feature_category,
         pdh.feature_name,
+        pdh.metric_category,
         null::varchar as input_metric_1_name,
         null::varchar as input_metric_2_name,
         pdh.metric_name as output_metric_name,
@@ -48,7 +50,6 @@ new_framework as (
         inner join {{ ref('int_product_features') }} as pf on pdh.feature_name = pf.feature_name
     where
         pf.is_migrated
-        and pdh.metric_category = 'adoption'
 ),
 
 unioned as (

@@ -13,6 +13,7 @@ with recommendation_cycles as (
 
 adoptions as (
     select * from {{ ref('int_pdh_unified') }}
+    where metric_category = 'adoption'
 ),
 
 -- This part filters out the recommendation cycles that are "faulty" in the sense that the recommendation is made even though the organization

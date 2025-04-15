@@ -34,6 +34,7 @@ final as (
         organization_id,
         feature_category,
         feature_name,
+        metric_category,
         input_metric_1_name,
         input_metric_2_name,
         output_metric_name,
@@ -57,6 +58,6 @@ final as (
 
 select
     {{ dbt_utils.generate_surrogate_key(
-            ['reporting_month', 'organization_id', 'feature_category', 'feature_name']) }} as unique_key,
+            ['reporting_month', 'organization_id', 'feature_category', 'feature_name', 'metric_category']) }} as unique_key,
     *
 from final

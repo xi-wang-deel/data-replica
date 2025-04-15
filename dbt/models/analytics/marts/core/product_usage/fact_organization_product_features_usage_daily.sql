@@ -16,6 +16,7 @@ with final as (
         organization_id,
         feature_category,
         feature_name,
+        metric_category,
         input_metric_1_name,
         input_metric_2_name,
         output_metric_name,

@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: dim_organization_product_adoption
+  - name: dim_organization_product_metrics_utilization
     config:
       group: data_platform
     description: |
@@ -9,7 +9,7 @@ models:
     columns:
       - name: unique_key
         description: |
-          {{ doc("dim_organization_product_adoption__unique_key") }}
+          {{ doc("dim_organization_product_metrics_utilization__unique_key") }}
         data_tests:
           - unique
           - not_null
@@ -28,16 +28,16 @@ models:
 
       - name: platform_created_date
         description: |
-          {{ doc("dim_organization_product_adoption__platform_created_date") }}
+          {{ doc("dim_organization_product_metrics_utilization__platform_created_date") }}
 
       - name: platform_created_date
         description: |
-          {{ doc("dim_organization_product_adoption__feature_created_date") }}
+          {{ doc("dim_organization_product_metrics_utilization__feature_created_date") }}
 
       - name: first_adopted_date
         description: |
-          {{ doc("dim_organization_product_adoption__first_adopted_date") }}
+          {{ doc("dim_organization_product_metrics_utilization__first_adopted_date") }}
 
       - name: days_to_value
         description: |
-          {{ doc("dim_organization_product_adoption__days_to_value") }}
+          {{ doc("dim_organization_product_metrics_utilization__days_to_value") }}

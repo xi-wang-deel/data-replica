@@ -1,4 +1,4 @@
--- dim_organization_product_adoption.sql
+-- dim_organization_product_metrics_utilization.sql
 
 {{
   config(
@@ -12,6 +12,7 @@
 with adoption_data_per_feature as (
     select
         feature_name,
+        metric_category,
         min(reporting_date) as feature_created_date
     from {{ ref('int_pdh_unified') }}
     where
@@ -25,6 +26,7 @@ adoption_data_per_org as (
         organization_id,
         feature_category,
         feature_name,
+        metric_category,
         is_adopted,
         min(reporting_date) as first_adopted_date
     from {{ ref('int_pdh_unified') }}
@@ -34,16 +36,19 @@ adoption_data_per_org as (
 
 aggregation as (
     select
-        {{ dbt_utils.generate_surrogate_key(['adpo.organization_id', 'adpo.feature_name']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['adpo.organization_id', 'adpo.feature_name', 'adpo.metric_category']) }} as unique_key,
         adpo.organization_id,
         adpo.feature_category,
         adpo.feature_name,
+        adpo.metric_category,
         bo.platform_created_at::date as platform_created_date,
         adpf.feature_created_date,
         adpo.first_adopted_date
     from adoption_data_per_org as adpo
         left join adoption_data_per_feature as adpf
-            on adpo.feature_name = adpf.feature_name
+            on 
+                adpo.feature_name = adpf.feature_name
+                and adpo.metric_category = adpf.metric_category
         left join {{ ref('base_organization') }} as bo
             on adpo.organization_id = bo.organization_id
     group by all
@@ -62,6 +67,7 @@ select
     organization_id,
     feature_category,
     feature_name,
+    metric_category,
     platform_created_date,
     feature_created_date,
     first_adopted_date,

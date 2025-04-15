@@ -11,6 +11,7 @@
 with max_reporting_month as (
     select max(reporting_month) as max_month
     from {{ ref('int_organization_product_features_usage_monthly') }}
+    where metric_category = 'adoption'
 ),
 
 organizations_with_api_integration as (
@@ -33,6 +34,7 @@ organizations_with_total_contracts as (
         true
         and reporting_month = (select max_month from max_reporting_month)
         and feature_name = 'total_contracts'
+        and metric_category = 'adoption'
 ),
 
 organizations_base as (
@@ -72,6 +74,7 @@ organizations_engagement_stakeholder_seniority_finance as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'engagement_stakeholder_seniority_finance'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -90,6 +93,7 @@ organizations_engagement_stakeholder_seniority_hr as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'engagement_stakeholder_seniority_hr'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -109,6 +113,7 @@ organizations_documents_engagement as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'documents_engagement'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -127,6 +132,7 @@ organizations_background_check as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'background_checks'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -146,6 +152,7 @@ organizations_contracts_travel_insurance as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'contracts_travel_insurance'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -166,6 +173,7 @@ organizations_eor_expenses as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'eor_expenses'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -185,6 +193,7 @@ organizations_equity_grants as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'equity_grants'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -204,6 +213,7 @@ organizations_deel_hr_time_off as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'deel_hr_time_off'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -223,6 +233,7 @@ organizations_deel_hr_custom_fields as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'deel_hr_custom_fields'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -242,6 +253,7 @@ organizations_eor_benefits as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'eor_benefits'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -261,6 +273,7 @@ organizations_misclassification_assessment as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'misclassification_assessment'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -279,6 +292,7 @@ organizations_deel_ai as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'deel_ai'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -297,6 +311,7 @@ organizations_peo_autopayroll as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'peo_autopayroll'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -315,6 +330,7 @@ organizations_deel_hr_workflows as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'deel_hr_workflows_adoption'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -332,6 +348,7 @@ organizations_deel_hr_org_chart_relationships as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'deel_hr_org_chart_relationships'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -349,6 +366,7 @@ organizations_deel_hr_setup as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'deel_hr_setup'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -368,6 +386,7 @@ organizations_contracts_provided_equipment as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'contracts_provided_equipment'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -386,6 +405,7 @@ organizations_client_payment_autopay as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'client_payment_automated_payments'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -405,6 +425,7 @@ organizations_roles as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'roles'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -424,6 +445,7 @@ organizations_ic_contracts as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'ic_contracts'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -443,6 +465,7 @@ organizations_gp_contracts as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'gp_contracts'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -462,6 +485,7 @@ organizations_hris_contracts as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'hris_contracts'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -482,6 +506,7 @@ organizations_eor_contracts as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'eor_contracts'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -501,6 +526,7 @@ organizations_peo_contracts as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'peo_contracts'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -520,6 +546,7 @@ organizations_ic_shielded_contracts as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'ic_shielded_contracts'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -539,6 +566,7 @@ organizations_eor_mobility_contracts as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'eor_mobility_contracts'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -558,6 +586,7 @@ organizations_eor_hourly_contracts as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'eor_hourly_contracts'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -577,6 +606,7 @@ organizations_integrations_ats as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'integrations_ats'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -596,6 +626,7 @@ organizations_integrations_accounting as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'integrations_accounting'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -615,6 +646,7 @@ organizations_integrations_calendar as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'integrations_calendar'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -634,6 +666,7 @@ organizations_integrations_company_communications as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'integrations_company_communications'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -653,6 +686,7 @@ organizations_integrations_expense_management as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'integrations_expense_management'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -672,6 +706,7 @@ organizations_integrations_hris as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'integrations_hris'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -691,6 +726,7 @@ organizations_integrations_sso as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'integrations_sso'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -710,6 +746,7 @@ organizations_integrations_equity as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'integrations_equity'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -729,6 +766,7 @@ organizations_eor_equity_service as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'eor_equity_service'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -747,6 +785,7 @@ organizations_eor_cost_calculator as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'eor_cost_calculator'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -765,6 +804,7 @@ organizations_deel_advance as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'deel_advance'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -783,6 +823,7 @@ organizations_deel_hr_custom_reports as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'deel_hr_custom_reports'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -801,6 +842,7 @@ organizations_client_payment_automated_billing as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'client_payment_automated_billing'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -819,6 +861,7 @@ organizations_client_payment_prefunding as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'client_payment_prefunding'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
@@ -837,6 +880,7 @@ organizations_gp_expenses as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
+                and opud.metric_category = 'adoption'
                 and opud.feature_name = 'gp_expenses'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
