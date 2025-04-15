@@ -119,3 +119,15 @@ models:
       - name: segment_detailed
         description: |
           {{ doc("stg_salesforce_deel_users__segment_detailed") }}  
+
+      - name: manager_name
+        description: |
+          {{ doc("int_salesforce_users__manager_name") }}  
+
+      - name: manager_email
+        description: |
+          {{ doc("int_salesforce_users__manager_email") }}  
+
+      - name: access_email_chain
+        description: |
+          {{ doc("int_salesforce_users__access_email_chain") }}

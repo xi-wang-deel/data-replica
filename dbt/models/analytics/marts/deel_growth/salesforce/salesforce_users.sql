@@ -8,20 +8,8 @@
   )
 }}
 
-with users as (
-    select * from {{ ref('stg_salesforce_deel__users') }}
-),
-
-final as (
-    select
-        u.*,
-        m.name as manager_name,
-        m.email as manager_email
-    from
-        users as u
-        left join users as m
-            on
-                u.manager_id = m.user_id
+with final as (
+    select * from {{ ref('int_salesforce_users') }}
 )
 
 select * from final

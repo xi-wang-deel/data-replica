@@ -1,0 +1,134 @@
+version: 2
+
+models:
+  - name: int_salesforce_users
+    config:
+      group: marketing
+    description: |
+
+      Information about the current state of users on Salesforce (internal employees), plus a email addresses 
+      of their managerial chain based on HRIS
+
+    columns:
+      - name: user_id
+        description: |
+          {{ doc("stg_salesforce_deel_users__user_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: manager_id
+        description: |
+          {{ doc("stg_salesforce_deel_users__manager_id") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_salesforce_deel_users__name") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_salesforce_deel_users__email") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_salesforce_deel_users__title") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_salesforce_deel_users__country") }}
+
+      - name: region
+        description: |
+          {{ doc("stg_salesforce_deel_users__region") }}
+
+      - name: sub_region
+        description: |
+          {{ doc("stg_salesforce_deel_users__sub_region") }}
+
+      - name: region_tier
+        description: |
+          {{ doc("stg_salesforce_deel_users__region_tier") }}
+
+      - name: deel_department
+        description: |
+          {{ doc("stg_salesforce_deel_users__deel_department") }}
+
+      - name: sub_department
+        description: |
+          {{ doc("stg_salesforce_deel_users__sub_department") }}
+
+      - name: segment
+        description: |
+          {{ doc("stg_salesforce_deel_users__segment") }}
+
+      - name: sales_lead
+        description: |
+          {{ doc("stg_salesforce_deel_users__sales_lead") }}
+
+      - name: manager
+        description: |
+          {{ doc("stg_salesforce_deel_users__manager") }}
+
+      - name: role
+        description: |
+          {{ doc("stg_salesforce_deel_users__role") }}
+
+      - name: seniority_level
+        description: |
+          {{ doc("stg_salesforce_deel_users__seniority_level") }}
+
+      - name: products
+        description: |
+          {{ doc("stg_salesforce_deel_users__products") }}
+
+      - name: department
+        description: |
+          {{ doc("stg_salesforce_deel_users__department") }}
+
+      - name: user_timezone
+        description: |
+          {{ doc("stg_salesforce_deel_users__user_timezone") }}
+
+      - name: hours_to_utc
+        description: |
+          {{ doc("stg_salesforce_deel_users__hours_to_utc") }}
+
+      - name: is_manager
+        description: |
+          {{ doc("stg_salesforce_deel_users__is_manager") }}
+
+      - name: is_currently_active
+        description: |
+          {{ doc("stg_salesforce_deel_users__is_currently_active") }}
+
+      - name: user_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_users__user_created_at") }}
+
+      - name: user_last_modified_at
+        description: |
+          {{ doc("stg_salesforce_deel_users__user_last_modified_at") }}
+
+      - name: manager_name
+        description: |
+          {{ doc("salesforce_users__manager_name") }}
+
+      - name: sales_role
+        description: |
+          {{ doc("stg_salesforce_deel_users__sales_role") }}
+
+      - name: segment_detailed
+        description: |
+          {{ doc("stg_salesforce_deel_users__segment_detailed") }}  
+
+      - name: manager_name
+        description: |
+          {{ doc("int_salesforce_users__manager_name") }}  
+
+      - name: manager_email
+        description: |
+          {{ doc("int_salesforce_users__manager_email") }}  
+
+      - name: access_email_chain
+        description: |
+          {{ doc("int_salesforce_users__access_email_chain") }}

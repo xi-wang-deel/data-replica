@@ -38,6 +38,8 @@ models:
       - name: work_email
         description: |
           {{ doc('deel_public_hris_profiles__work_email') }}
+        data_tests:
+          - unique
 
       - name: start_date
         description: |

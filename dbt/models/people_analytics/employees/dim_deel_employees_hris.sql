@@ -130,10 +130,10 @@ org_structure_base as ( -- The base of org structure, regarding deparments and t
         max(case when ht.hris_team_id = p.hris_team_id and org.org_structure_name = 'Finance Department' then ht.hris_team_name end)
             as finance_department,
         max(case when ht.hris_team_id = p.hris_team_id then ht.hris_team_name_route end) as department_route,
-        trim(split_part(department_route, '/', 1)) as department_top_level,
-    {%- for i in range (2,10) %}
-        trim(split_part(department_route, '/', {{ i }})) as department_tier_{{ i }} {%- if not loop.last %}, {%- endif %}
-    {%- endfor %}
+        trim(split_part(department_route, '/', 1)) as department_top_level, --noqa
+        {%- for i in range (2,10) %}
+            trim(split_part(department_route, '/', {{ i }})) as department_tier_{{ i }} {%- if not loop.last %}, {%- endif %} --noqa
+        {%- endfor %}
     from {{ ref('stg_deel_public__hris_teams') }} as ht
         inner join {{ ref('stg_deel_public__hris_org_structures') }} as org
             on ht.hris_org_structure_id = org.hris_org_structure_id
@@ -398,7 +398,7 @@ salesforce as ( -- Get information regarding Salesforce users
         sub_region,
         'Sales ' || sub_region as sfdc_team,
         products as sfdc_products
-    from {{ ref('salesforce_users') }}
+    from {{ ref('stg_salesforce_deel__users') }}
     qualify row_number() over (partition by email order by user_last_modified_at desc) = 1
 ),
 

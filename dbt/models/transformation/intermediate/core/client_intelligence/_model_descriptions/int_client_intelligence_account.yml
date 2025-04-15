@@ -70,3 +70,7 @@ models:
       - name: region_enriched
         description: |
           {{ doc("int_account_enriched_country__region_enriched") }}
+
+      - name: access_email_list
+        description: |
+          {{ doc("int_client_intelligence_account__access_email_list") }}

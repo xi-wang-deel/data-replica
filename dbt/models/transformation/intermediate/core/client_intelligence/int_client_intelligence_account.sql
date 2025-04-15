@@ -10,6 +10,10 @@ with accounts as (
     select * from {{ ref('stg_salesforce_deel__accounts') }}
 ),
 
+account_team_members as (
+    select * from {{ ref('stg_salesforce_deel__account_team_members') }}
+),
+
 accounts_enriched as (
     select * from {{ ref('int_account_enriched') }}
 ),
@@ -19,7 +23,7 @@ activities as (
 ),
 
 users as (
-    select * from {{ ref('stg_salesforce_deel__users') }}
+    select * from {{ ref('int_salesforce_users') }}
 ),
 
 countries as (
@@ -48,6 +52,17 @@ last_activities as (
     group by 1
 ),
 
+access_chains as (
+    select
+        atm.account_id,
+        array_union_agg(split(u.access_email_route, ' / '))::varchar as account_access_email_chain
+    from account_team_members as atm
+        left join users as u
+            on atm.user_id = u.user_id
+    group by 1
+),
+
+
 final as (
     select
         -- IDs
@@ -71,6 +86,7 @@ final as (
         c.name as hq_country_name_enriched,
         ae.segment_enriched,
         ae.sub_segment_enriched,
+        ac.account_access_email_chain,
 
         -- Numerics
         ae.num_employees_enriched,
@@ -89,6 +105,8 @@ final as (
             on a.organization_id = gd.organization_id
         left join countries as c
             on ae.hq_country_iso_2_enriched = c.alpha_2
+        left join access_chains as ac
+            on a.account_id = ac.account_id
 )
 
 select * from final
