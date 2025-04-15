@@ -320,7 +320,7 @@ view: +reconciliation_account_receivable {
     type: number
     group_label: "Amounts"
     sql: iff(${source_platform_ar} != 'not_ar_at_date' and ${source_platform_and_netsuite} != 'child', ${platform_amount_lc}, null) ;;
-    value_format_name: decimal_0
+    value_format_name: decimal_2
     description: "Platform - Total local currency amount of AR."
     drill_fields: [detail*]
   }
@@ -329,7 +329,7 @@ view: +reconciliation_account_receivable {
     type: number
     group_label: "Amounts"
     sql: iff(${source_platform_ar} != 'not_ar_at_date' and ${source_platform_and_netsuite} != 'child', ${platform_amount_usd}, null) ;;
-    value_format_name: decimal_0
+    value_format_name: decimal_2
     description: "Platform - Total local currency amount of AR."
     drill_fields: [detail*]
   }
@@ -338,7 +338,7 @@ view: +reconciliation_account_receivable {
     type: number
     group_label: "Amounts"
     sql: ${platform_amount_lc} - ${netsuite_amount_max_date_lc} ;;
-    value_format_name: decimal_0
+    value_format_name: decimal_2
     description: "Difference between platform and netsuite at max date in LC."
     drill_fields: [detail*]
   }
@@ -346,8 +346,8 @@ view: +reconciliation_account_receivable {
   dimension: abs_diff_platform_minus_netsuite_max_date_lc {
     type: number
     group_label: "Amounts"
-    sql: abs(${platform_amount_lc}) - abs(${netsuite_amount_max_date_lc}) ;;
-    value_format_name: decimal_0
+    sql: abs(abs(${platform_amount_lc}) - abs(${netsuite_amount_max_date_lc})) ;;
+    value_format_name: decimal_2
     description: "Absolute difference between platform and netsuite at max date in LC."
     drill_fields: [detail*]
   }
@@ -356,7 +356,7 @@ view: +reconciliation_account_receivable {
     type: number
     group_label: "Amounts"
     sql: ${platform_amount_usd} - ${netsuite_amount_max_date_usd} ;;
-    value_format_name: currency_value_format
+    value_format_name: decimal_2
     description: "Difference between platform and netsuite at max date in USD."
     drill_fields: [detail*]
   }
@@ -364,8 +364,8 @@ view: +reconciliation_account_receivable {
   dimension: abs_diff_platform_minus_netsuite_max_date_usd {
     type: number
     group_label: "Amounts"
-    sql: abs(${platform_amount_usd}) - abs(${netsuite_amount_max_date_usd}) ;;
-    value_format_name: currency_value_format
+    sql: abs(abs(${platform_amount_usd}) - abs(${netsuite_amount_max_date_usd})) ;;
+    value_format_name: decimal_2
     description: "Absolute difference between platform and netsuite at max date in USD."
     drill_fields: [detail*]
   }
@@ -382,7 +382,7 @@ view: +reconciliation_account_receivable {
     type: yesno
     group_label: "Comparative metrics"
     description: "Boolean indicating if the invoice is platform AR or has any transaction in Netsuite before max date"
-    sql: abs(${diff_platform_minus_netsuite_max_date_usd}) < 5 ;;
+    sql: ${abs_diff_platform_minus_netsuite_max_date_usd} < 5 ;;
     drill_fields: [detail*]
   }
 
@@ -435,7 +435,7 @@ view: +reconciliation_account_receivable {
   dimension: not_explained_diff_amount_usd {
     type: number
     group_label: "Amounts"
-    value_format_name: currency_value_format
+    value_format_name: decimal_2
     sql: iff(${match_case_description} like '%Unexplained difference%', coalesce(${platform_amount_usd}, 0) + coalesce(${netsuite_amount_max_date_usd}, 0), null) ;;
     description: "Platform amount with unexplained difference in USD"
     drill_fields: [detail*]
@@ -444,7 +444,7 @@ view: +reconciliation_account_receivable {
   dimension: not_explained_diff_amount_lc {
     type: number
     group_label: "Amounts"
-    value_format_name: decimal_0
+    value_format_name: decimal_2
     sql: iff(${match_case_description} like '%Unexplained difference%', coalesce(${platform_amount_lc}, 0) + coalesce(${netsuite_amount_max_date_lc}, 0), null) ;;
     description: "Platform amount with unexplained difference in LC"
     drill_fields: [detail*]
@@ -460,7 +460,7 @@ view: +reconciliation_account_receivable {
     type: sum
     group_label: "Platform"
     sql: ${platform_amount_lc} ;;
-    value_format_name: decimal_0
+    value_format_name: decimal_2
     description: "Platform - Total local currency amount of the invoice."
     drill_fields: [detail*]
   }
@@ -469,7 +469,7 @@ view: +reconciliation_account_receivable {
     type: sum
     group_label: "Platform"
     sql: ${platform_amount_usd} ;;
-    value_format_name: currency_value_format
+    value_format_name: decimal_2
     description: "Platform - Total USD amount of the invoice."
     drill_fields: [detail*]
   }
@@ -478,7 +478,7 @@ view: +reconciliation_account_receivable {
     type: sum
     group_label: "Platform"
     sql: ${platform_ar_amount_lc} ;;
-    value_format_name: decimal_0
+    value_format_name: decimal_2
     description: "Platform - Total local currency amount of AR"
     drill_fields: [detail*]
   }
@@ -487,7 +487,7 @@ view: +reconciliation_account_receivable {
     type: sum
     group_label: "Platform"
     sql: ${platform_ar_amount_usd} ;;
-    value_format_name: currency_value_format
+    value_format_name: decimal_2
     description: "Platform - Total USD amount of AR"
     drill_fields: [detail*]
   }
@@ -496,7 +496,7 @@ view: +reconciliation_account_receivable {
     type: sum
     group_label: "Netsuite"
     sql: ${netsuite_amount_max_date_usd} ;;
-    value_format_name: currency_value_format
+    value_format_name: decimal_2
     description: "Netsuite - Total USD amount of the open invoice."
     drill_fields: [detail*]
   }
@@ -505,7 +505,7 @@ view: +reconciliation_account_receivable {
     type: sum
     group_label: "Netsuite"
     sql: ${netsuite_amount_max_date_lc} ;;
-    value_format_name: currency_value_format
+    value_format_name: decimal_2
     description: "Netsuite - Total USD amount of the open invoice."
     drill_fields: [detail*]
   }
@@ -514,7 +514,7 @@ view: +reconciliation_account_receivable {
     type: sum
     group_label: "Netsuite"
     sql: coalesce(${netsuite_amount_max_date_usd}, ${netsuite_fx_reevaluation_usd_amount}) ;;
-    value_format_name: currency_value_format
+    value_format_name: decimal_2
     description: "Netsuite - Total USD amount of netsuite balance (AR + Fx Reval)"
     drill_fields: [detail*]
   }
@@ -523,7 +523,7 @@ view: +reconciliation_account_receivable {
     type: sum
     group_label: "Differences"
     sql: ${diff_platform_minus_netsuite_max_date_usd} ;;
-    value_format_name: currency_value_format
+    value_format_name: decimal_2
     description: "Total Diff LC amount between platform and netsuite."
     drill_fields: [detail*]
   }
@@ -532,7 +532,7 @@ view: +reconciliation_account_receivable {
     type: sum
     group_label: "Differences"
     sql: ${diff_platform_minus_netsuite_max_date_lc} ;;
-    value_format_name: currency_value_format
+    value_format_name: decimal_2
     description: "Total Diff LC amount between platform and netsuite."
     drill_fields: [detail*]
   }
@@ -541,7 +541,7 @@ view: +reconciliation_account_receivable {
     type: sum
     group_label: "Differences"
     sql: ${abs_diff_platform_minus_netsuite_max_date_usd} ;;
-    value_format_name: currency_value_format
+    value_format_name: decimal_2
     description: "Total Absolute Diff USD amount between platform and netsuite."
     drill_fields: [detail*]
   }
@@ -550,7 +550,7 @@ view: +reconciliation_account_receivable {
     type: sum
     group_label: "Differences"
     sql: ${abs_diff_platform_minus_netsuite_max_date_lc} ;;
-    value_format_name: currency_value_format
+    value_format_name: decimal_2
     description: "Total Absolute Diff LC amount between platform and netsuite."
     drill_fields: [detail*]
   }
@@ -559,7 +559,7 @@ view: +reconciliation_account_receivable {
     type: sum
     group_label: "Platform"
     sql: ${not_explained_diff_amount_usd} ;;
-    value_format_name: currency_value_format
+    value_format_name: decimal_2
     description: "Total Platform amount in USD not explained."
     drill_fields: [detail*]
   }
@@ -568,7 +568,7 @@ view: +reconciliation_account_receivable {
     type: sum
     group_label: "Platform"
     sql: ${not_explained_diff_amount_lc} ;;
-    value_format_name: decimal_0
+    value_format_name: decimal_2
     description: "Total Platform amount in LC not explained."
     drill_fields: [detail*]
   }
