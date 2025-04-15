@@ -513,14 +513,14 @@ view: fact_payment_requests {
 
   dimension: is_executed_automatically {
     type: yesno
-    sql: automation_status = 'SUCCEEDED' and is_package_executed_via_api;;
+    sql: last_automation_status = 'SUCCEEDED' and is_package_executed_via_api;;
     description: "Boolean field indicates whether the payout package has been successfully executed automatically and via API"
   }
 
   dimension: is_true_automated {
     group_label: "Automation details"
     type: yesno
-    sql: automation_status = 'SUCCEEDED' and is_package_executed_via_api and ${is_automation_triggered};;
+    sql: last_automation_status = 'SUCCEEDED' and is_package_executed_via_api and ${is_automation_triggered};;
     description: "Boolean field indicates whether the payout package has been successfully executed automatically and via API"
   }
 
