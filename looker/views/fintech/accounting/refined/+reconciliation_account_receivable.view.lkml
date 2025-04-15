@@ -343,6 +343,15 @@ view: +reconciliation_account_receivable {
     drill_fields: [detail*]
   }
 
+  dimension: abs_diff_platform_minus_netsuite_max_date_lc {
+    type: number
+    group_label: "Amounts"
+    sql: abs(${platform_amount_lc}) - abs(${netsuite_amount_max_date_lc}) ;;
+    value_format_name: decimal_0
+    description: "Absolute difference between platform and netsuite at max date in LC."
+    drill_fields: [detail*]
+  }
+
   dimension: diff_platform_minus_netsuite_max_date_usd {
     type: number
     group_label: "Amounts"
@@ -352,11 +361,20 @@ view: +reconciliation_account_receivable {
     drill_fields: [detail*]
   }
 
+  dimension: abs_diff_platform_minus_netsuite_max_date_usd {
+    type: number
+    group_label: "Amounts"
+    sql: abs(${platform_amount_usd}) - abs(${netsuite_amount_max_date_usd}) ;;
+    value_format_name: currency_value_format
+    description: "Absolute difference between platform and netsuite at max date in USD."
+    drill_fields: [detail*]
+  }
+
   dimension: is_lc_amount_approximate_match {
     type: yesno
     group_label: "Comparative metrics"
     description: "Boolean indicating if the invoice is platform AR or has any transaction in Netsuite before max date"
-    sql: abs(${diff_platform_minus_netsuite_max_date_lc}) < 1 ;;
+    sql: ${abs_diff_platform_minus_netsuite_max_date_lc} < 1 ;;
     drill_fields: [detail*]
   }
 
@@ -522,7 +540,7 @@ view: +reconciliation_account_receivable {
   measure: total_abs_diff_platform_minus_netsuite_max_date_usd {
     type: sum
     group_label: "Differences"
-    sql: abs(${diff_platform_minus_netsuite_max_date_usd}) ;;
+    sql: ${abs_diff_platform_minus_netsuite_max_date_usd} ;;
     value_format_name: currency_value_format
     description: "Total Absolute Diff USD amount between platform and netsuite."
     drill_fields: [detail*]
@@ -531,7 +549,7 @@ view: +reconciliation_account_receivable {
   measure: total_abs_diff_platform_minus_netsuite_max_date_lc {
     type: sum
     group_label: "Differences"
-    sql: abs(${diff_platform_minus_netsuite_max_date_lc}) ;;
+    sql: ${abs_diff_platform_minus_netsuite_max_date_lc} ;;
     value_format_name: currency_value_format
     description: "Total Absolute Diff LC amount between platform and netsuite."
     drill_fields: [detail*]
