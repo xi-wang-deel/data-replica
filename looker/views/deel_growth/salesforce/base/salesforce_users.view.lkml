@@ -11,6 +11,18 @@ view: salesforce_users {
     sql: ${TABLE}."COUNTRY" ;;
   }
 
+  dimension: management_email_route {
+    group_label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %}"
+    type: string
+    sql: ${TABLE}.access_email_route ;;
+  }
+
+  dimension: is_in_current_user_management_route {
+    group_label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %}"
+    type: yesno
+    sql: contains(${management_email_route}, '{{ _user_attributes["email"] }}') ;;
+    }
+
   dimension: deel_department {
     group_label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %}"
     type: string

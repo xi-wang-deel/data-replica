@@ -541,6 +541,8 @@ explore: salesforce_opportunity_line_items {
 
 }
 
+explore: account_user_marketing_qualification {}
+
 explore: sales_activities_daily {
   hidden: yes
   join: salesforce_users_daily {

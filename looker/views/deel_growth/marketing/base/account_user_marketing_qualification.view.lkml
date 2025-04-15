@@ -1,0 +1,384 @@
+view: account_user_marketing_qualification {
+  sql_table_name:
+   -- if dev -- dev_analytics.marketing.account_user_marketing_qualification
+   -- if prod -- analytics.marketing.account_user_marketing_qualification
+   ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'PETTER_PREMBERG' ;;
+## Created date:04/14/25;;
+## Updated date:04/14/25;;
+## Description:'';;
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  parameter: dim_component {
+    group_label: "Parameters"
+    description: "Selection of dimension breakdown"
+    type: string
+    allowed_value: {label: "Lifecycle Status" value: "lifecycle_status"}
+    allowed_value: {label: "Products of Interest" value: "products_of_interest"}
+    allowed_value: {label: "MQL Reason" value: "marketing_qualified_reason"}
+    allowed_value: {label: "Qualifying Event Category" value: "qualifying_event_category"}
+    default_value: ""
+  }
+
+  dimension: dynamic_dim_component {
+    group_label: "Dynamic Dimension"
+    sql:
+      case
+        when {% parameter dim_component %} = 'lifecycle_status' then ${lifecycle_status}
+        when {% parameter dim_component %} = 'products_of_interest' then ${products_of_interest}
+        when {% parameter dim_component %} = 'marketing_qualified_reason' then ${marketing_qualified_reason}
+        when {% parameter dim_component %} = 'qualifying_event_category' then ${qualifying_event_category}
+        else null
+      end ;;
+  }
+
+  dimension: unique_key {
+    hidden: yes
+    type: string
+    sql: ${TABLE}.unique_key ;;
+    description: "Surrogate key based on account_user_id | property_assigned_at | property"
+  }
+
+  dimension: account_user_id {
+    type: string
+    sql: ${TABLE}.account_user_id ;;
+    description: "Surrogate key generated from lead_id if one exists, otherwise contact_id"
+  }
+
+  dimension: lifecycle_status {
+    type: string
+    sql: ${TABLE}.lifecycle_status ;;
+    description: "new/existing prospecting funnel based on whether the user's account had revenue in the last 6 months"
+  }
+
+  dimension: products_of_interest{
+    type: string
+    sql: ${TABLE}.products_of_interest ;;
+    description: "The product that qualified the user based on Product of Interest in Amplitude/Hubspot"
+  }
+
+  dimension: marketing_qualified_reason {
+    type: string
+    sql: ${TABLE}.marketing_qualified_reason ;;
+    description: "The property assignment of the account user e.g., marketing_qualified reason"
+  }
+
+  dimension: qualifying_event_category {
+    type: string
+    sql: ${TABLE}.qualifying_event_category ;;
+    description: "The category of the event that qualified the prospect"
+  }
+
+  dimension: marketing_qualified_reason_details {
+    type: string
+    sql: ${TABLE}.marketing_qualified_reason_details ;;
+    description: "The history of the each property assigments of the account user."
+  }
+
+  dimension: is_routed_to_system_user_sdr {
+    label: "Is Routed to System Owner - SDR"
+    type: yesno
+    sql: ${TABLE}.is_routed_to_system_user_sdr ;;
+    description: "True if the SDR owner for the account user is a system user."
+  }
+
+  dimension: is_routed_to_system_user_ae {
+    label: "Is Routed to System Owner - AE"
+    type: yesno
+    sql: ${TABLE}.is_routed_to_system_user_ae ;;
+    description: "True if the AE owner for the account user is a system user."
+  }
+
+  dimension_group: marketing_qualified {
+    view_label: "Pipeline Timing"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.marketing_qualified_at ;;
+    description: "The timestamp of when the account user stamped with the property assigned."
+  }
+
+  dimension_group: first_sdr_activity {
+    view_label: "Pipeline Timing"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_sdr_activity_at ;;
+    description: "The first date where the prospect had an activity owned by an SDR (only activities within 90 days of MQL date being considered)"
+  }
+
+  dimension_group: first_demo_booked {
+    view_label: "Pipeline Timing"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_demo_booked_at ;;
+    description: "The first date where the prospect had a demo with our sales team (only activities within 90 days of MQL date being considered)"
+  }
+
+  dimension_group: first_demo_occurred {
+    view_label: "Pipeline Timing"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_demo_occurred_at ;;
+    description: "The first date where the prospect had a demo with our sales team (only activities within 90 days of MQL date being considered)"
+  }
+
+  dimension_group: sales_qualified {
+    view_label: "Pipeline Timing"
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.sales_qualified_date ;;
+    description: "The first date when an opportunity connected to the prospect was sales qualified (only SQOs within 90 days of MQL date being considered)"
+  }
+
+  dimension_group: sales_qualified_marketing_direct {
+    view_label: "Pipeline Timing"
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.sales_qualified_marketing_direct_date ;;
+    description: "The first date when an opportunity connected to the prospect was sales qualified (only SQOs within 90 days of MQL date being considered)"
+  }
+
+
+  dimension_group: opportunity_won {
+    view_label: "Pipeline Timing"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.opportunity_won_date ;;
+    description: "The first date when an opportunity connected to the prospect was won (only opportunities SQO'd within 90 days of MQL date being considered)"
+  }
+
+  dimension_group: unqualified {
+    view_label: "Pipeline Timing"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.unqualified_date ;;
+    description: "The first date when an opportunity marked as Unqualified was closed (only opportunities SQO'd within 90 days of MQL date being considered)"
+  }
+
+  measure: num_marketing_qualified {
+    group_label: "Counts"
+    type: count_distinct
+    label: "# MQL"
+    sql: ${account_user_id} ;;
+  }
+
+  measure: num_sales_accepted {
+    group_label: "Counts"
+    type: count_distinct
+    label: "# SAL"
+    sql: ${account_user_id} ;;
+    filters: [first_sdr_activity_date: "-null"]
+  }
+
+  measure: num_demos_booked {
+    group_label: "Counts"
+    type: count_distinct
+    label: "# Demos Booked"
+    sql: ${account_user_id} ;;
+    filters: [first_demo_booked_date: "-null"]
+  }
+
+  measure: num_demos_occurred {
+    group_label: "Counts"
+    type: count_distinct
+    label: "# Demos Occurred"
+    sql: ${account_user_id} ;;
+    filters: [first_demo_occurred_date: "-null"]
+  }
+
+  measure: num_sales_qualified {
+    group_label: "Counts"
+    type: count_distinct
+    label: "# SQO"
+    sql: ${account_user_id} ;;
+    filters: [sales_qualified_date: "-null"]
+  }
+
+  measure: num_sales_qualified_marketing_direct {
+    group_label: "Counts"
+    type: count_distinct
+    label: "# SQO - Marketing Direct"
+    sql: ${account_user_id} ;;
+    filters: [sales_qualified_marketing_direct_date: "-null"]
+  }
+
+  measure: num_won {
+    group_label: "Counts"
+    type: count_distinct
+    label: "# Won"
+    sql: ${account_user_id} ;;
+    filters: [opportunity_won_date: "-null"]
+  }
+
+  measure: num_unqualified {
+    group_label: "Counts"
+    type: count_distinct
+    label: "# Unqualified"
+    sql: ${account_user_id} ;;
+    filters: [unqualified_date: "-null"]
+  }
+
+  measure: num_routed_to_system_user_sdr {
+    group_label: "Counts"
+    type: count_distinct
+    label: "# Routed to System Owner - SDR"
+    sql: ${account_user_id} ;;
+    filters: [is_routed_to_system_user_sdr: "Yes"]
+  }
+
+  measure: num_routed_to_system_user_ae {
+    group_label: "Counts"
+    type: count_distinct
+    label: "# Routed to System Owner - AE"
+    sql: ${account_user_id} ;;
+    filters: [is_routed_to_system_user_ae: "Yes"]
+  }
+
+  measure: perc_sales_accepted {
+    group_label: "Ratios"
+    type: number
+    label: "% Sales Accepted"
+    sql: ${num_sales_accepted} / nullif(${num_marketing_qualified}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: perc_demo_booked {
+    group_label: "Ratios"
+    type: number
+    label: "% Demo Booked"
+    sql: ${num_demos_booked} / nullif(${num_marketing_qualified}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: perc_demo_occurred {
+    group_label: "Ratios"
+    type: number
+    label: "% Demo Occurred"
+    sql: ${num_demos_occurred} / nullif(${num_marketing_qualified}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: perc_sales_qualified {
+    group_label: "Ratios"
+    type: number
+    label: "% Sales Qualified"
+    sql: ${num_sales_qualified} / nullif(${num_marketing_qualified}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: perc_sales_qualified_marketing_direct {
+    group_label: "Ratios"
+    type: number
+    label: "% Sales Qualified - Marketing Direct"
+    sql: ${num_sales_qualified_marketing_direct} / nullif(${num_marketing_qualified}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: perc_won {
+    group_label: "Ratios"
+    type: number
+    label: "% Opp Won"
+    sql: ${num_won} / nullif(${num_marketing_qualified}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: perc_unqualified {
+    group_label: "Ratios"
+    type: number
+    label: "% Unqualified"
+    sql: ${num_unqualified} / nullif(${num_marketing_qualified}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: perc_routed_to_system_user_sdr {
+    group_label: "Ratios"
+    type: number
+    label: "% Routed to System Owner - SDR"
+    sql: ${num_routed_to_system_user_sdr} / nullif(${num_marketing_qualified}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: perc_routed_to_system_user_ae {
+    group_label: "Ratios"
+    type: number
+    label: "% Routed to System Owner - AE"
+    sql: ${num_routed_to_system_user_ae} / nullif(${num_marketing_qualified}, 0) ;;
+    value_format_name: percent_1
+  }
+
+#}
+
+}
