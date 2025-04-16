@@ -114,6 +114,12 @@ view: reconciliation_contractor_withdrawals {
     description: "Currency of the transaction"
   }
 
+  dimension: ns_currency {
+    type: string
+    sql: ${TABLE}.ns_currency ;;
+    description: "Currency of the transaction in Netsuite"
+  }
+
   dimension: source {
     type: string
     sql: ${TABLE}.source ;;

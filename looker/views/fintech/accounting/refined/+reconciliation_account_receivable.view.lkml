@@ -378,11 +378,19 @@ view: +reconciliation_account_receivable {
     drill_fields: [detail*]
   }
 
-  dimension: is_usd_amount_approximate_match {
+  dimension: is_usd_amount_03_percent_match {
     type: yesno
     group_label: "Comparative metrics"
-    description: "Boolean indicating if the invoice is platform AR or has any transaction in Netsuite before max date"
-    sql: ${abs_diff_platform_minus_netsuite_max_date_usd} < 5 ;;
+    description: "Boolean indicating if both invoice and platform have a difference lower than 0.3%"
+    sql: (${abs_diff_platform_minus_netsuite_max_date_usd} / abs(${platform_amount_usd})) <= 0.003 ;;
+    drill_fields: [detail*]
+  }
+
+  dimension: is_usd_amount_3_percent_match {
+    type: yesno
+    group_label: "Comparative metrics"
+    description: "Boolean indicating if both invoice and platform have a difference lower than 3%"
+    sql: (${abs_diff_platform_minus_netsuite_max_date_usd} / abs(${platform_amount_usd})) <= 0.03 ;;
     drill_fields: [detail*]
   }
 
@@ -413,22 +421,31 @@ view: +reconciliation_account_receivable {
                         then 'Case 1: Platform Only | Difference explainable | Sender organization ID null'
                     else 'Case 1: Platform Only | Unexplained difference'
                 end
-            when ${is_lc_amount_approximate_match} = false then
+            when ${is_usd_amount_3_percent_match} = false then
                 case
-
                     when ${sender_organization_id} in (37295, 25271, 50552, 3677, 37294, 25267, 37307)
-                         then 'Case 2: LC amount not matching | Difference explainable | Partners'
+                         then 'Case 2: USD amount not matching (diff > 3%) | Difference explainable | Partners'
                     when ${is_written_off} = True  -- Write offs
-                        then 'Case 2: LC amount not matching | Difference explainable | Write Off'
+                        then 'Case 2: USD amount not matching (diff > 3%) | Difference explainable | Write Off'
                     when coalesce(${parent_transaction_created_raw}, ${adjusted_parent_transaction_created_raw}) <= {% parameter max_date_parameter %}
-                        then 'Case 2: LC amount not matching | Difference explainable | Reconciliation error, money max date'
+                        then 'Case 2: USD amount not matching (diff > 3%) | Difference explainable | Reconciliation error, money max date'
                     when ${sender_organization_id} is null
-                        then 'Case 2: LC amount not matching | Difference explainable | Sender organization ID null'
-                    else 'Case 2: LC amount not matching | Unexplained difference'
+                        then 'Case 2: USD amount not matching (diff > 3%) | Difference explainable | Sender organization ID null'
+                    else 'Case 2: USD amount not matching (diff > 3%) | Unexplained difference'
                 end
-            when ${is_usd_amount_approximate_match} = false
-                        then 'Case 3: USD amount not matching'
-            else 'Case 4: LC & USD amount matching'
+            when ${is_usd_amount_03_percent_match} = false then
+                case
+                    when ${sender_organization_id} in (37295, 25271, 50552, 3677, 37294, 25267, 37307)
+                         then 'Case 2: USD amount not matching (3% > diff > 0.3%) | Difference explainable | Partners'
+                    when ${is_written_off} = True  -- Write offs
+                        then 'Case 2: USD amount not matching (3% > diff > 0.3%) | Difference explainable | Write Off'
+                    when coalesce(${parent_transaction_created_raw}, ${adjusted_parent_transaction_created_raw}) <= {% parameter max_date_parameter %}
+                        then 'Case 2: USD amount not matching (3% > diff > 0.3%) | Difference explainable | Reconciliation error, money max date'
+                    when ${sender_organization_id} is null
+                        then 'Case 2: USD amount not matching (3% > diff > 0.3%) | Difference explainable | Sender organization ID null'
+                    else 'Case 2: USD amount not matching (3% > diff > 0.3%) | Unexplained difference'
+                end
+            else 'Case 4: USD amount matching'
         end ;;
   }
 

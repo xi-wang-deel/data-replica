@@ -79,6 +79,12 @@ view: reconciliation_contractor_payins {
     description: "Currency of the transaction"
   }
 
+  dimension: ns_currency {
+    type: string
+    sql: ${TABLE}.ns_currency ;;
+    description: "Currency of the transaction in Netsuite"
+  }
+
   dimension: match_case_description {
     type: string
     sql: ${TABLE}.match_case_description ;;
