@@ -519,6 +519,7 @@ final as (
         issues.embedded_payroll_tax_form,
         issues.embedded_payroll_area,
         issues.closed_disposition,
+        issues.customfield_19968_payroll_cycle_blocked,
         issues.customfield_10117_root_cause,
         issues.customfield_17673_sub_root_cause,
         issues.customfield_10905_legal_entity,

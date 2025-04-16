@@ -2009,6 +2009,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__closed_disposition") }}
 
+      - name: customfield_19968_payroll_cycle_blocked
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19968_payroll_cycle_blocked") }}
+
       - name: customfield_10117_root_cause
         description: |
           {{ doc("int_jira_deel_issues__customfield_10117_root_cause") }}

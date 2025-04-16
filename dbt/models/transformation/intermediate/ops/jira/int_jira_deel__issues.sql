@@ -902,6 +902,7 @@ final as ( -- final to combine all CTEs
         aifhf.embedded_payroll_tax_form,
         aifhf.embedded_payroll_area,
         aifhf.closed_disposition,
+        iff(aifhf.customfield_19968_payroll_cycle_blocked = 'Yes', true, null) as customfield_19968_payroll_cycle_blocked,
         --taxops
         aifhf.customfield_10117_root_cause,
         aifhf.customfield_17673_sub_root_cause,

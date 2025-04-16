@@ -2087,6 +2087,13 @@ Source: JIRA  -customfield_15035 -
 Business Owner: salome.schwarz@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_19968_payroll_cycle_blocked %}
+OSHD Service Desk: Payroll Cycle Blocked -
+label: Payroll Cycle Blocked - 
+Source: JIRA  -customfield_19968 - 
+Business Owner: tal.tuchman@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__customfield_10117_root_cause %}
 TaxOps: Root Cause -
 label: TaxOps - Root Cause  - 

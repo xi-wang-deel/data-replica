@@ -6413,6 +6413,16 @@ dimension_group: sla_starting_timer{
     Business Owner: salome.schwarz@deel.com."
   }
 
+  dimension: closed_disposition {
+    type: string
+    label: "Closed Disposition"
+    sql: ${TABLE}.closed_disposition ;;
+    description: "OSHD Service Desk: Closed Disposition -
+    label: Closed Disposition -
+    Source: JIRA  -customfield_15035 -
+    Business Owner: salome.schwarz@deel.com."
+  }
+
 #####################################
 #  TAXOPS DIMENSIONS  #
 #####################################
