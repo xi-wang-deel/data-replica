@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: int_deel_liability_report_items
+    config:
+      group: payroll
+    description:  |
+
+      Int table storing the data for items for every liability report created by Deel for EOR and GP payroll cycles
+
+    columns:
+      - name: deel_liability_report_item_id
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_report_items__deel_liability_report_item_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: deel_liability_report_id
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_report_items__deel_liability_report_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_reports__payroll_event_id") }}
+
+      - name: payroll_package_id
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_reports__payroll_package_id") }}
+
+      - name: third_party_id
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_report_items__third_party_id") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_report_items__amount") }}
+
+      - name: beneficiary_reference
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_report_items__beneficiary_reference") }}
+
+      - name: is_last_payroll_event_version
+        description: |
+          {{ doc("int_deel_liability_report_items__is_last_payroll_event_version") }}
+
+      - name: payroll_event_version
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_reports__payroll_event_version") }}
+
+      - name: reference1
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_report_items__reference1") }}
+
+      - name: reference2
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_report_items__reference2") }}
+
+      - name: third_party_name
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_report_items__third_party_name") }}
+
+      - name: third_party_payer
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_report_items__third_party_payer") }}
+
+      - name: liability_item_due_date
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_report_items__liability_item_due_date") }}
+
+      - name: liability_report_created_at
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_reports__liability_report_created_at") }}
