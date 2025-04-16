@@ -80,3 +80,9 @@ echo "------------------------------"
 echo "Installing lookml..."
 echo "------------------------------"
 pip3 install lookml==3.0.3 --no-deps
+
+echo "------------------------------"
+echo "Installing Estuary Flow CLI..."
+echo "------------------------------"
+
+sudo curl -o /usr/local/bin/flowctl -L 'https://github.com/estuary/flow/releases/latest/download/flowctl-x86_64-linux' && sudo chmod +x /usr/local/bin/flowctl

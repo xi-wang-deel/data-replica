@@ -48,6 +48,7 @@ class EnvVarPlugin(AirflowPlugin):
             "SNOWFLAKE_DBT_USER",
             "SNOWFLAKE_DBT_USER_PRIVATE_KEY",
             "SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE",
+            "FLOW_AUTH_TOKEN"
         ]
         for key in secret_keys:
             secret_value = os.getenv(key)
@@ -82,6 +83,7 @@ class EnvVarPlugin(AirflowPlugin):
             "SNOWFLAKE_DBT_USER",
             "SNOWFLAKE_DBT_USER_PRIVATE_KEY",
             "SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE",
+            "FLOW_AUTH_TOKEN"
         ]
         for var in mandatory_vars:
             if not os.getenv(var):
@@ -116,6 +118,9 @@ class EnvVarPlugin(AirflowPlugin):
             os.environ["AIRFLOW_PUBLIC_URL"] = os.getenv(
                 "AIRFLOW_DEV_PUBLIC_URL", "https://airflow-webserver-staging.prod.deel"
             )
+            os.environ["FLOW_AUTH_TOKEN"] = (
+                doppler_secrets.get("FLOW_AUTH_TOKEN")
+            )
 
         elif airflow_env == EnvironmentEnum.PROD:
             os.environ["SNOWFLAKE_DBT_USER"] = doppler_secrets.get("SNOWFLAKE_DBT_USER")
@@ -127,6 +132,9 @@ class EnvVarPlugin(AirflowPlugin):
             )
             os.environ["AIRFLOW_PUBLIC_URL"] = os.getenv(
                 "AIRFLOW_PROD_PUBLIC_URL", "https://airflow-webserver.prod.deel"
+            )
+            os.environ["FLOW_AUTH_TOKEN"] = (
+                doppler_secrets.get("FLOW_AUTH_TOKEN")
             )
 
     def _set_common_env_vars(self, airflow_env: EnvironmentEnum):
@@ -147,6 +155,7 @@ class EnvVarPlugin(AirflowPlugin):
             f"{db_prefix}OUTBOUND_INTEGRATIONS"
         )
         os.environ["SNOWFLAKE_RAW_DB"] = f"{db_prefix}RAW"
+        os.environ["SNOWFLAKE_LANDING_DB"] = f"{db_prefix}LANDING"
         os.environ["SNOWFLAKE_PEOPLE_ANALYTICS_DB"] = f"{db_prefix}PEOPLE_ANALYTICS"
         os.environ["SNOWFLAKE_DATA_SCIENCE_DB"] = f"{db_prefix}DATA_SCIENCE"
         os.environ["SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB"] = (

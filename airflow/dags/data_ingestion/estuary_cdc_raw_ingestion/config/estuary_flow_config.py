@@ -1,0 +1,36 @@
+import os
+
+from deel_custom_packages.utils.airflow_utils import is_prod
+
+
+def get_ingestion_config() -> dict:
+    """
+    This function returns a list of objects containing the data ingestion configurations
+    separated by source DB, all of these ingestinons are related to tables ingested by
+    Estuary Flow and initially stored in the Snowflake Landing layer.
+
+    Returns:
+        dict:
+            source_db (str): An alias for the source database of the target Estuary collections
+            snowflake_landing_database (str): The name of the landing database to where the Estuary's data lands
+            snowflake_raw_database (str): The name if the raw database to where Estuary's data will be moved
+            snowflake_schema_pattern (str): The name of the schemas to be moved from landing to raw, must be in
+                                            sql expressions like standard.
+            snowflake_role (str): The name of the Snowflake role to be used to execute the Raw operations
+            snowflake_warehouse (str): The name of the Snowflake warehouse to be used to execute the Raw opertions
+            estuary_collection_prefix (str): The prefix of Estuary's collections to search for Primary key references
+            estuary_materialization_prefix (str): The prefix of the Estuary's materilizations to search for DB reference
+    """
+
+    return [
+        {
+            "source_db": "deel",
+            "snowflake_landing_database": os.environ.get("SNOWFLAKE_LANDING_DB", "DEV_LANDING"),
+            "snowflake_raw_database": os.environ.get("SNOWFLAKE_RAW_DB", "DEV_RAW"),
+            "snowflake_schema_pattern": "DEEL_%_STREAM",
+            "snowflake_role": "ESTUARY_LOADER" if is_prod() else "DEVELOPER",
+            "snowflake_warehouse": "WH_ESTUARY_LOADING" if is_prod() else "DEV",
+            "estuary_collection_prefix": "deel/prod/source/aurora_postegres/data/deel_db/",
+            "estuary_materialization_prefix": "deel/prod/materialization/snowflake/landing/real-time-sync/"
+        }
+    ]

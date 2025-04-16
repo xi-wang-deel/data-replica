@@ -94,20 +94,6 @@ def snowflake_connection(
             "warehouse": warehouse,
         }
     elif airflow_env == "prod" and snowflake_config:
-        # if Variable.get("is_old_airflow", "false") != "true":
-        #     pk_content = Secrets.get_secret("SNOWFLAKE_AIRFLOW_USER_PRIVATE_KEY")
-        #     passphrase = Secrets.get_secret("SNOWFLAKE_AIRFLOW_USER_PRIVATE_KEY_PASSPHRASE")
-        #     pk = get_private_key(
-        #         key_path="", passphrase=passphrase, key_content=pk_content
-        #     )
-        #     config = {
-        #         "user": Secrets.get_secret("SNOWFLAKE_AIRFLOW_USER"),
-        #         "account": Secrets.get_secret("SNOWFLAKE_ACCOUNT"),
-        #         "private_key": pk,
-        #         "database": database,
-        #         "warehouse": warehouse,
-        #     }
-        # else:
         config = {
             "user": snowflake_config.login,
             "password": snowflake_config.password,
@@ -1057,3 +1043,61 @@ def get_ae_oncall() -> list:
     oncall_users = [user["SLACK_USER_ID"] for user in result]
 
     return oncall_users
+
+
+def create_snowflake_stream(
+    snowflake_role: str,
+    snowflake_warehouse: str,
+    snowflake_database: str,
+    snowflake_schema: str,
+    snowflake_table: str,
+    force_replace: bool = False
+) -> bool:
+    """
+    This function is responsible for creating the Snowflake stream associated to the given
+    table, the stream will be automatically created as STREAM_<TABLE_NAME>.
+
+    Args:
+        snowflake_role (str): The name of the Snowflake role to perform the stream creation.
+        snowflake_warehouse (str): The name of the Snowflake warehouse to be used to to process the creation command.
+        snowflake_database (str): Snowflake's target database.
+        snowflake_schema (str): Snowflake's target schema.
+        snowflake_table (str): Snowflake's target table.
+        force_replace (bool): A boolean flag which when it's true, the stream is recreated.
+    Returns:
+        bool: A boolean flag which is true when created successfully.
+    """
+
+    try:
+        full_snowflake_stream_name = (
+            f"{snowflake_database.upper()}.{snowflake_schema.upper()}.STREAM_{snowflake_table.upper()}"
+        )
+        full_snowflake_table_name = (
+            f"{snowflake_database.upper()}.{snowflake_schema.upper()}.{snowflake_table.upper()}"
+        )
+
+        logging.info(
+            f"SnowflakeUtils.create_snowflake_stream Creating the Snowflake stream {full_snowflake_stream_name} "
+            f"pointing to {full_snowflake_table_name}."
+        )
+
+        snowflake_create_stream_ddl = f"""
+            create {'or replace' if force_replace else ''}
+            stream {'if not exists' if not force_replace else ''} {full_snowflake_stream_name}
+            on table {full_snowflake_table_name}
+            show_initial_rows = true
+            comment = 'A Snowflake Stream to handle {full_snowflake_table_name} table changes.';
+        """
+
+        execute_query(
+            query=snowflake_create_stream_ddl,
+            role=snowflake_role,
+            warehouse=snowflake_warehouse
+        )
+
+        return True
+    except Exception as ex:
+        raise RuntimeError(
+            f"SnowflakeUtil.create_snowflake_stream Error on creation the Snowflake stream {full_snowflake_stream_name}"
+            f". Details: {ex}."
+        )
