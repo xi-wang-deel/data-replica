@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: int_deel_engage_engage_enabled
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This model contains the dates each module was enabled for an organization during the onboarding process
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("int_organization_engage_daily__organization_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: engage_enabled_date
+        description: |
+          {{ doc("int_deel_engage_engage_enabled__engage_enabled_date") }}
+      
+      - name: performance_reporting_date
+        description: |
+          {{ doc("int_deel_engage_engage_enabled__performance_reporting_date") }}
+  
+      - name: learning_reporting_date
+        description: |
+          {{ doc("int_deel_engage_engage_enabled__learning_reporting_date") }}
+      
+      - name: survey_reporting_date
+        description: |
+          {{ doc("int_deel_engage_engage_enabled__survey_reporting_date") }}
+
+      - name: career_reporting_date
+        description: |
+          {{ doc("int_deel_engage_engage_enabled__career_reporting_date") }}
+
+
+
+
+      

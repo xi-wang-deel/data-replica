@@ -83,3 +83,28 @@ The days between the day the organization was enabled and the first active worke
 {% docs dim_deel_engage_companies__days_worker_to_assignment %}
 The days between the first worker made active and the first assignment
 {% enddocs %}
+
+{% docs dim_deel_engage_companies__days_enabled_to_performance_module %}
+The days between the organization enabled date and the performance module enabled date
+{% enddocs %}
+
+{% docs dim_deel_engage_companies__days_enabled_to_career_module %}
+The days between the organization enabled date and the career module enabled date
+{% enddocs %}
+
+{% docs dim_deel_engage_companies__days_enabled_to_learning_module %}
+The days between the organization enabled date and the learning module enabled date
+{% enddocs %}
+
+{% docs dim_deel_engage_companies__days_enabled_to_survey_module %}
+The days between the organization enabled date and the survey module enabled date
+{% enddocs %}
+
+{% docs dim_deel_engage_companies__days_workers_to_success_handoff %}
+The days between the organization first worker activated date and the success handoff date
+{% enddocs %}
+
+{% docs dim_deel_engage_companies__days_enabled_to_success_handoff %}
+The days between the organization enabled date and the success handoff date
+{% enddocs %}
+

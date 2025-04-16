@@ -26,7 +26,10 @@ rank_assignments as (
     select
         organization_id,
         created_at,
-        row_number() over (partition by organization_id order by created_at asc) as order_rank_asc
+        row_number() over (
+            partition by organization_id
+            order by created_at asc
+        ) as order_rank_asc
     from {{ ref('int_deel_engage_assignments') }}
 ),
 
@@ -48,9 +51,13 @@ assignments_tenth as (
 engage_enabled as (
     select distinct
         organization_id,
-        onboarding_step_completed_date
-    from {{ ref('dim_deel_engage_cs_onboarding_organizations') }}
-    where onboarding_step = 'engage_enabled'
+        engage_enabled_date,
+        performance_reporting_date,
+        career_reporting_date,
+        learning_reporting_date,
+        survey_reporting_date
+    from {{ ref('int_deel_engage_engage_enabled') }}
+
 ),
 
 order_form as (
@@ -86,13 +93,30 @@ first_workers as ( --- get the first instance of a worker that is assigned
     group by 1
 ),
 
+success_handoff as (
+    select
+        organization_id,
+        onboarding_step_completed_date as success_handoff_date
+    from {{ ref('dim_deel_engage_cs_onboarding_organizations') }}
+    where onboarding_step = 'success_handoff'
+
+),
+
 final as (
     select
         orgs.organization_id,
-        engage_enabled.onboarding_step_completed_date as engage_enabled_date,
+        -- engage enabled dates
+        engage_enabled.engage_enabled_date,
+        engage_enabled.performance_reporting_date as performance_module_enabled_at,
+        engage_enabled.career_reporting_date as career_module_enabled_at,
+        engage_enabled.learning_reporting_date as learning_module_enabled_at,
+        engage_enabled.survey_reporting_date as survey_module_enabled_at,
+        -- order form dates
         order_form.signed_date,
         order_form.product_start_date,
+        -- first workers activated
         first_workers.first_worker_assigned_date,
+        -- first assignments created
         first_assignment.first_assignment_created_at,
         first_assignment.first_career_assignment_at,
         first_assignment.first_goal_assignment_at,
@@ -101,17 +125,25 @@ final as (
         first_assignment.first_review_assignment_at,
         assignments_fifty.fiftieth_assignment_at,
         assignments_tenth.tenth_assignment_at,
+        -- onboarding metrics
         datediff(days, order_form.signed_date, order_form.product_start_date) as days_signed_to_start,
-        datediff(days, order_form.product_start_date, engage_enabled.onboarding_step_completed_date) as days_start_to_enabled,
-        datediff(days, engage_enabled.onboarding_step_completed_date, first_workers.first_worker_assigned_date) as days_enabled_to_worker,
+        datediff(days, order_form.product_start_date, engage_enabled.engage_enabled_date) as days_start_to_enabled,
+        datediff(days, engage_enabled.engage_enabled_date, engage_enabled.performance_reporting_date) as days_enabled_to_performance_module,
+        datediff(days, engage_enabled.engage_enabled_date, engage_enabled.career_reporting_date) as days_enabled_to_career_module,
+        datediff(days, engage_enabled.engage_enabled_date, engage_enabled.learning_reporting_date) as days_enabled_to_learning_module,
+        datediff(days, engage_enabled.engage_enabled_date, engage_enabled.survey_reporting_date) as days_enabled_to_survey_module,
+        datediff(days, engage_enabled.engage_enabled_date, first_workers.first_worker_assigned_date) as days_enabled_to_worker,
+        datediff(days, first_workers.first_worker_assigned_date, success_handoff.success_handoff_date) as days_workers_to_success_handoff,
+        datediff(days, engage_enabled.engage_enabled_date, success_handoff.success_handoff_date) as days_enabled_to_success_handoff,
+        --- adoption metrics
         datediff(days, first_workers.first_worker_assigned_date, first_assignment.first_assignment_created_at) as days_worker_to_assignment,
-        datediff(days, engage_enabled.onboarding_step_completed_date, first_assignment.first_assignment_created_at) as days_to_first_assignment,
-        datediff(days, engage_enabled.onboarding_step_completed_date, first_assignment.first_career_assignment_at) as days_to_first_career_assignment,
-        datediff(days, engage_enabled.onboarding_step_completed_date, first_assignment.first_goal_assignment_at) as days_to_first_goal_assignment,
-        datediff(days, engage_enabled.onboarding_step_completed_date, first_assignment.first_journey_assignment_at)
+        datediff(days, engage_enabled.engage_enabled_date, first_assignment.first_assignment_created_at) as days_to_first_assignment,
+        datediff(days, engage_enabled.engage_enabled_date, first_assignment.first_career_assignment_at) as days_to_first_career_assignment,
+        datediff(days, engage_enabled.engage_enabled_date, first_assignment.first_goal_assignment_at) as days_to_first_goal_assignment,
+        datediff(days, engage_enabled.engage_enabled_date, first_assignment.first_journey_assignment_at)
             as days_to_first_journ_assignment,
-        datediff(days, engage_enabled.onboarding_step_completed_date, first_assignment.first_survey_assignment_at) as days_to_first_survey_assignment,
-        datediff(days, engage_enabled.onboarding_step_completed_date, first_assignment.first_review_assignment_at) as days_to_first_review_assignment
+        datediff(days, engage_enabled.engage_enabled_date, first_assignment.first_survey_assignment_at) as days_to_first_survey_assignment,
+        datediff(days, engage_enabled.engage_enabled_date, first_assignment.first_review_assignment_at) as days_to_first_review_assignment
     from {{ ref('base_organization') }} as orgs
         left join first_assignment
             on orgs.organization_id = first_assignment.organization_id
@@ -132,6 +164,8 @@ final as (
         left join first_workers
             on
                 orgs.organization_id = first_workers.organization_id
+        left join success_handoff
+            on orgs.organization_id = success_handoff.organization_id
 )
 
 select * from final

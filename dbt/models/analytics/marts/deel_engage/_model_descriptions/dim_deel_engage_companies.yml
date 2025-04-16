@@ -99,3 +99,42 @@ models:
         description: |
           {{ doc("dim_deel_engage_companies__days_worker_to_assignment") }}
 
+      - name: performance_module_enabled_at
+        description: |
+          {{ doc("int_deel_engage_engage_enabled__performance_reporting_date") }}
+
+      - name: career_module_enabled_at
+        description: |
+          {{ doc("int_deel_engage_engage_enabled__career_reporting_date") }}
+
+      - name: learning_module_enabled_at
+        description: |
+          {{ doc("int_deel_engage_engage_enabled__learning_reporting_date") }}
+
+      - name: survey_module_enabled_at
+        description: |
+          {{ doc("int_deel_engage_engage_enabled__survey_reporting_date") }}
+
+      - name: days_enabled_to_performance_module
+        description: |
+          {{ doc("dim_deel_engage_companies__days_enabled_to_performance_module") }}
+
+      - name: days_enabled_to_career_module
+        description: |
+          {{ doc("dim_deel_engage_companies__days_enabled_to_career_module") }}
+
+      - name: days_enabled_to_learning_module
+        description: |
+          {{ doc("dim_deel_engage_companies__days_enabled_to_learning_module") }}
+
+      - name: days_enabled_to_survey_module
+        description: |
+          {{ doc("dim_deel_engage_companies__days_enabled_to_survey_module") }}
+
+      - name: days_workers_to_success_handoff
+        description: |
+          {{ doc("dim_deel_engage_companies__days_workers_to_success_handoff") }}
+
+      - name: days_enabled_to_success_handoff
+        description: |
+          {{ doc("dim_deel_engage_companies__days_enabled_to_success_handoff") }}
