@@ -46,3 +46,5 @@ sources:
       - name: paid_channels_subregion_sqo_target
       - name: centralized_payroll_reporting_ops_control
       - name: search_keywords_product_code_mapping
+      - name: historic_safeguard_revenues
+      - name: rpt_safeguard_revenues

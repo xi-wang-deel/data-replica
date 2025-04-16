@@ -1,0 +1,11 @@
+line_item,deel_revenue_stream,revenue_stream_id
+Payroll Processing - Payroll 360,SG - P360 Monthly Fee,152
+Payroll Processing - Payroll Express,SG - PExpress Monthly Fee,153
+Implementation Fees,SG - Parallel Payroll Fees,154
+Project Management Fees,SG - Payroll Project Management Fees,155
+Setup Fees,SG - Implementation Fees,156
+Technical Build Fees,SG - Technology Build Fees,157
+Technology Fees,SG - Technology Fees,158
+Tax Year End Fees,SG - Payroll Year End Fees,159
+Ad Hoc,SG - Custom Projects,160
+FX Income,SG - FX Spread,162

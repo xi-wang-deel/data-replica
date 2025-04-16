@@ -122,6 +122,34 @@ with revenue_union as (
     select
         unique_key,
         null as report_id,
+        transaction_id,
+        invoice_id,
+        null as invoice_oid,
+        contract_id,
+        revenue_stream_id,
+        payment_method,
+        null as profile_id,
+        null as team_id,
+        organization_id,
+        false as is_card_transaction,
+        revenue_date,
+        sales_revenue_date,
+        'safeguard' as type,
+        currency,
+        revenue_in_usd,
+        amount_in_local_currency,
+        fx_rate,
+        invoice_status as status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_safeguard') }}
+    where revenue_date >= '2025-03-01'
+    --SG was acquired in March 2025, so the reporting on revenues starts here
+
+    union all
+
+    select
+        unique_key,
+        null as report_id,
         null as transaction_id,
         null as invoice_id,
         null as invoice_oid,
@@ -311,7 +339,7 @@ with revenue_union as (
 
     union all
 
-        select
+    select
         unique_key,
         report_id,
         transaction_id,
