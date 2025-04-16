@@ -439,7 +439,20 @@
     group_label: "Success Plan Booleans"
     type: yesno
     sql: ${TABLE}.is_completed_on_time ;;
-    description: "Boolean that describes the actual on-time completion status for the entity."
+    description: "Boolean that determines whether a success plan was completed on time. The evaluation is based on the type of success plan (core, ic, eor, cor, peo, gp, or embedded payroll) and associated milestone dates. The key conditions are:
+    * Core, IC, EOR & COR: On time if closed_date is within 35 days of expected_first_payroll_start_date.
+    * PEO: On time if the first PEO regular cycle starts in the same or earlier month as expected_first_payroll_start_date.
+    * GP/Embedded Payroll: On time if the first payroll cycle is generated in the same or earlier month as expected_first_payroll_start_date."
+  }
+
+  dimension: is_completed_on_time_excluding_delays {
+    group_label: "Success Plan Booleans"
+    type: yesno
+    sql: ${TABLE}.is_completed_on_time_excluding_delays ;;
+    description: "Boolean that determines whether a success plan was completed on time, excluding OBM preventable delays. If there is at least 1 JIRA ticket where aassociated with the organization, it defaults to TRUE. Otherwise, it follows the same logic as is_completed_on_time:
+    * Core, IC, EOR & COR: On time if closed_date is within 35 days of expected_first_payroll_start_date.
+    * PEO: On time if the first PEO regular cycle starts in the same or earlier month as expected_first_payroll_start_date.
+    * GP/Embedded Payroll: On time if the first payroll cycle is generated in the same or earlier month as expected_first_payroll_start_date."
   }
 
   dimension: is_commitment_delivery {
