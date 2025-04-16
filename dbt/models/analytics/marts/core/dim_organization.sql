@@ -501,6 +501,7 @@ final as (
         base_organization.is_opted_out_of_reference_participation,
         base_organization.has_mandatory_overdue_fee,
         base_organization.is_verification_letter_settings_enabled,
+        base_organization.key_client_tier_exception,
 
         -- Booleans - Product Activation
         base_organization.has_api_enabled,

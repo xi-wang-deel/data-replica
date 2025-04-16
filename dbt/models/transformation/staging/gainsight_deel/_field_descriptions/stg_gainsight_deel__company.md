@@ -58,3 +58,7 @@ If neither of these groups of arguments are true, the company's CSM journey is s
 {% docs stg_gainsight_deel__company__collections_handover_reason %}
 Reason of debt handover from CS team to Credit Control team
 {% enddocs %}
+
+{% docs stg_gainsight_deel__company__key_client_tier_exception %}
+Manual flag added in gainsight. If marked to true, the company's segment will be bumped out one level. For example, go from L2 defined by business rules to L1.
+{% enddocs %}

@@ -36,3 +36,8 @@ models:
       - name: collections_handover_reason
         description: |
           {{ doc("stg_gainsight_deel__company__collections_handover_reason") }}
+      
+      - name: key_client_tier_exception
+        description: |
+          {{ doc("stg_gainsight_deel__company__key_client_tier_exception") }}
+

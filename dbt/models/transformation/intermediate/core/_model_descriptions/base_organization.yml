@@ -870,3 +870,7 @@ models:
       - name: first_contract_created_at
         description: |
           {{ doc("base_organization__first_contract_created_at") }}
+
+      - name: key_client_tier_exception
+        description: |
+          {{ doc("stg_gainsight_deel__company__key_client_tier_exception") }}

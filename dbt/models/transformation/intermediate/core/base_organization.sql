@@ -565,7 +565,8 @@ csm_journey_gainsight as (
         organization_id,
         gs_company_id,
         csm_journey,
-        collections_handover_reason
+        collections_handover_reason,
+        key_client_tier_exception
     from {{ ref('stg_gainsight_deel__company') }}
 ),
 
@@ -790,6 +791,7 @@ final as (
         iff(aeo.organization_id is not null, true, false) as has_ats_enabled,
         coalesce(product_admin_tags.has_reseller_tag, false) as has_reseller_tag,
         coalesce(product_admin_tags.has_paygroup_tag, false) as has_paygroup_tag,
+        gs.key_client_tier_exception,
 
         -- Booleans - Product Activation Pane on Org
         pa.is_deel_hr_enabled,
