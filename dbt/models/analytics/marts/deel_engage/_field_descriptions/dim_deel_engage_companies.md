@@ -108,3 +108,6 @@ The days between the organization first worker activated date and the success ha
 The days between the organization enabled date and the success handoff date
 {% enddocs %}
 
+{% docs dim_deel_engage_companies__success_handoff_date %}
+The date of successful handoff in gainsight 
+{% enddocs %}

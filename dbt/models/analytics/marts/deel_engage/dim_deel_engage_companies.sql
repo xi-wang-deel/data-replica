@@ -111,6 +111,7 @@ final as (
         engage_enabled.career_reporting_date as career_module_enabled_at,
         engage_enabled.learning_reporting_date as learning_module_enabled_at,
         engage_enabled.survey_reporting_date as survey_module_enabled_at,
+        success_handoff.success_handoff_date,
         -- order form dates
         order_form.signed_date,
         order_form.product_start_date,

@@ -138,3 +138,7 @@ models:
       - name: days_enabled_to_success_handoff
         description: |
           {{ doc("dim_deel_engage_companies__days_enabled_to_success_handoff") }}
+
+      - name: success_handoff_date
+        description: |
+          {{ doc("dim_deel_engage_companies__success_handoff_date") }}
