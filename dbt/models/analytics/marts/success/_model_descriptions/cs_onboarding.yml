@@ -240,6 +240,10 @@ models:
         description: |
           {{ doc("cs_onboarding__is_completed_on_time") }}
 
+      - name: is_completed_on_time_excluding_delays
+        description: |
+          {{ doc("cs_onboarding__is_completed_on_time_excluding_delays") }}
+
       - name: is_commitment_delivery 
         description: |
           {{ doc("cs_onboarding__is_commitment_delivery") }}

@@ -14,9 +14,16 @@ Number of days between the actual start date and the go live date of an implemen
 
 {% docs cs_onboarding__is_completed_on_time %}
 Boolean that determines whether a success plan was completed on time. The evaluation is based on the type of success plan (core, ic, eor, cor, peo, gp, or embedded payroll) and associated milestone dates. The key conditions are:
-`Core, IC, EOR & COR`: On time if closed_date is within 35 days of expected_first_payroll_start_date.
-`PEO`: On time if the first PEO regular cycle starts in the same or earlier month as expected_first_payroll_start_date.
-`GP/Embedded Payroll`: On time if the first payroll cycle is generated in the same or earlier month as expected_first_payroll_start_date.
+* Core, IC, EOR & COR: On time if closed_date is within 35 days of expected_first_payroll_start_date.
+* PEO: On time if the first PEO regular cycle starts in the same or earlier month as expected_first_payroll_start_date.
+* GP/Embedded Payroll: On time if the first payroll cycle is generated in the same or earlier month as expected_first_payroll_start_date.
+{% enddocs %}
+
+{% docs cs_onboarding__is_completed_on_time_excluding_delays %}
+Boolean that determines whether a success plan was completed on time, excluding OBM preventable delays. If there is at least 1 JIRA ticket where is_delay_obm_preventable = 'Yes' associated with the organization, it defaults to TRUE. Otherwise, it follows the same logic as is_completed_on_time:
+* Core, IC, EOR & COR: On time if closed_date is within 35 days of expected_first_payroll_start_date.
+* PEO: On time if the first PEO regular cycle starts in the same or earlier month as expected_first_payroll_start_date.
+* GP/Embedded Payroll: On time if the first payroll cycle is generated in the same or earlier month as expected_first_payroll_start_date.
 {% enddocs %}
 
 {% docs cs_onboarding__is_commitment_delivery %}

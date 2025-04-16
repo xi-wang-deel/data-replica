@@ -100,7 +100,6 @@ success_plan_enriched_by_contract as (
 --------------------
 
 -- Entity specific CTEs
-
 dim_legal_entity as (
     select *
     from {{ ref('dim_legal_entity') }}
@@ -111,7 +110,7 @@ dim_gp_entities as (
     from {{ ref('dim_gp_entities') }}
 ),
 
-success_plan_enriched_by_entity as (
+spec_enriched_by_entity as (
     select
         spec.*,
         case
@@ -187,124 +186,140 @@ success_plan_enriched_by_entity as (
                 spec.entity_id = dge.payroll_legal_entity_id
 ),
 
+orgs_with_obm_preventable_delays as (
+    select
+        coalesce(ic.organization_id, ijdi.ea_redlining_organization_id, ijdi.opsf_org_id) as organization_id
+
+    from
+        {{ ref('int_jira_deel__issues') }} as ijdi
+        left join {{ ref('int_contracts') }} as ic
+            on ijdi.contract_oid = ic.contract_oid
+
+    where
+        lower(ijdi.customfield_16781_onboarding_is_delay_preventable_by_obm) = 'yes'
+),
+
 --------------------
 
 final as (
     select
         --IDs
-        success_plan.unique_key,
-        success_plan.success_plan_id,
-        success_plan.gs_creator_id,
-        success_plan.sf_owner_id,
-        success_plan.gs_owner_id,
-        success_plan.pim_id,
-        success_plan.gs_manager_id,
-        success_plan.success_plan_type_id,
-        success_plan.gs_company_id,
-        success_plan.organization_id,
-        success_plan.sf_account_id,
-        success_plan.entity_id,
-        success_plan.status_id,
-        success_plan.sf_opportunity_id,
+        specee.unique_key,
+        specee.success_plan_id,
+        specee.gs_creator_id,
+        specee.sf_owner_id,
+        specee.gs_owner_id,
+        specee.pim_id,
+        specee.gs_manager_id,
+        specee.success_plan_type_id,
+        specee.gs_company_id,
+        specee.organization_id,
+        specee.sf_account_id,
+        specee.entity_id,
+        specee.status_id,
+        specee.sf_opportunity_id,
 
         -- Strings
-        success_plan.success_plan_name,
-        success_plan.success_plan_country,
-        success_plan.country_code,
-        success_plan.success_plan_location,
-        success_plan.location_code,
-        success_plan.success_plan_type,
-        success_plan.success_plan_status,
-        success_plan.current_status,
-        success_plan.entity_name,
-        success_plan.success_plan_url,
-        success_plan.prmpim_email,
-        success_plan.prm_1_email,
-        success_plan.prm_2_email,
-        success_plan.pim_1_email,
-        success_plan.pim_2_email,
-        success_plan.onboarding_journey,
-        success_plan.obm_pulse,
-        success_plan.owner_email,
-        success_plan.owner_name,
-        success_plan.manager_email,
-        success_plan.manager_name,
-        success_plan.pim_email,
-        success_plan.pim_name,
-        success_plan.pim_manager_email,
-        success_plan.pim_manager_name,
-        success_plan.product,
-        success_plan.onboarding_project_name,
-        success_plan.kickoff_status,
-        success_plan.payroll_activation_status,
-        success_plan.payroll_discovery_call_status,
-        success_plan.onboarding_status,
-        success_plan.document_submission_status,
-        success_plan.deposit_payment_status,
-        success_plan.pay_pro_setup,
-        success_plan.review_benefits_requirements,
-        success_plan.future_benefits_deduction_alignment,
-        success_plan.benefits_deduction_setup_status,
-        success_plan.ytdparallel_data_review_status,
-        success_plan.state_and_local_registration_status,
-        success_plan.deel_training_status,
-        success_plan.pim_first_payroll_status,
-        success_plan.onboarding_internal_handover_status,
-        success_plan.employees_onboarding_status,
-        gainsight.current_notes_plain_text,
-        gainsight.current_onboarding_delay_reason,
-        gainsight.current_onboarding_timeline_update_type,
-        success_plan.monday_com_board,
+        specee.success_plan_name,
+        specee.success_plan_country,
+        specee.country_code,
+        specee.success_plan_location,
+        specee.location_code,
+        specee.success_plan_type,
+        specee.success_plan_status,
+        specee.current_status,
+        specee.entity_name,
+        specee.success_plan_url,
+        specee.prmpim_email,
+        specee.prm_1_email,
+        specee.prm_2_email,
+        specee.pim_1_email,
+        specee.pim_2_email,
+        specee.onboarding_journey,
+        specee.obm_pulse,
+        specee.owner_email,
+        specee.owner_name,
+        specee.manager_email,
+        specee.manager_name,
+        specee.pim_email,
+        specee.pim_name,
+        specee.pim_manager_email,
+        specee.pim_manager_name,
+        specee.product,
+        specee.onboarding_project_name,
+        specee.kickoff_status,
+        specee.payroll_activation_status,
+        specee.payroll_discovery_call_status,
+        specee.onboarding_status,
+        specee.document_submission_status,
+        specee.deposit_payment_status,
+        specee.pay_pro_setup,
+        specee.review_benefits_requirements,
+        specee.future_benefits_deduction_alignment,
+        specee.benefits_deduction_setup_status,
+        specee.ytdparallel_data_review_status,
+        specee.state_and_local_registration_status,
+        specee.deel_training_status,
+        specee.pim_first_payroll_status,
+        specee.onboarding_internal_handover_status,
+        specee.employees_onboarding_status,
+        gat.current_notes_plain_text,
+        gat.current_onboarding_delay_reason,
+        gat.current_onboarding_timeline_update_type,
+        specee.monday_com_board,
 
         -- Numbers
-        success_plan.sales_expected_total_quantity,
-        success_plan.sales_expected_first_pay_cycle_quantity,
-        success_plan.employees_onboarded,
-        success_plan.sales_price_cpq,
-        success_plan.activated_contracts,
-        success_plan.initial_mrr_sales,
-        success_plan.initial_mrr_obm,
-        success_plan.activated_contracts * success_plan.sales_price_cpq as realized_mrr,
-        success_plan.days_onboarding_completion,
-        success_plan.onboarding_complexity_score,
-        success_plan.percent_complete,
-        success_plan.days_implementation_completion,
+        specee.sales_expected_total_quantity,
+        specee.sales_expected_first_pay_cycle_quantity,
+        specee.employees_onboarded,
+        specee.sales_price_cpq,
+        specee.activated_contracts,
+        specee.initial_mrr_sales,
+        specee.initial_mrr_obm,
+        specee.activated_contracts * specee.sales_price_cpq as realized_mrr,
+        specee.days_onboarding_completion,
+        specee.onboarding_complexity_score,
+        specee.percent_complete,
+        specee.days_implementation_completion,
 
         -- Booleans
-        success_plan.is_created,
-        success_plan.is_open,
-        success_plan.is_due,
-        success_plan.is_overdue,
-        success_plan.is_cancelled,
-        success_plan.is_closed,
-        success_plan.is_onboarding_delayed,
-        success_plan.is_high_potential_account,
-        success_plan.is_completed_on_time,
-        success_plan.is_commitment_delivery,
+        specee.is_created,
+        specee.is_open,
+        specee.is_due,
+        specee.is_overdue,
+        specee.is_cancelled,
+        specee.is_closed,
+        specee.is_onboarding_delayed,
+        specee.is_high_potential_account,
+        specee.is_completed_on_time,
+        coalesce(owopd.organization_id is not null, specee.is_completed_on_time) as is_completed_on_time_excluding_delays,
+        specee.is_commitment_delivery,
 
         -- Dates
-        success_plan.start_date,
-        success_plan.actual_start_date,
-        success_plan.due_date,
-        success_plan.created_date,
-        success_plan.active_date,
-        success_plan.cancelled_date,
-        success_plan.closed_date,
-        success_plan.current_expected_go_live_date,
-        success_plan.target_first_payment_date,
-        success_plan.expected_first_payroll_start_date,
-        success_plan.sales_expected_go_live_date,
-        success_plan.latest_commitment_month,
-        success_plan.actual_go_live_date_corrected,
-        gainsight.gainsight_latest_activity_date,
+        specee.start_date,
+        specee.actual_start_date,
+        specee.due_date,
+        specee.created_date,
+        specee.active_date,
+        specee.cancelled_date,
+        specee.closed_date,
+        specee.current_expected_go_live_date,
+        specee.target_first_payment_date,
+        specee.expected_first_payroll_start_date,
+        specee.sales_expected_go_live_date,
+        specee.latest_commitment_month,
+        specee.actual_go_live_date_corrected,
+        gat.gainsight_latest_activity_date,
 
         -- Timestamps
-        success_plan.created_at,
-        success_plan.updated_at
+        specee.created_at,
+        specee.updated_at
 
-    from success_plan_enriched_by_entity as success_plan
-        left join gainsight_activity_timeline as gainsight
-            on success_plan.success_plan_id = gainsight.success_plan_id
+    from spec_enriched_by_entity as specee
+        left join gainsight_activity_timeline as gat
+            on specee.success_plan_id = gat.success_plan_id
+        left join orgs_with_obm_preventable_delays as owopd
+            on specee.organization_id = owopd.organization_id
 )
 
 select *
