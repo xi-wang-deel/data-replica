@@ -35,8 +35,9 @@ mql_enriched as (
         mq.*,
         au.lead_id,
         au.contact_id,
-        sus.user_id is not null as is_routed_to_system_user_sdr,
-        sua.user_id is not null as is_routed_to_system_user_ae
+        sus.user_id is not null or au.sdr_owner_id is null as is_unrouted_sdr,
+        sua.user_id is not null or au.ae_owner_id is null as is_unrouted_ae
+
     from
         account_users_marketing_qualified as mq
         left join account_users as au
@@ -55,8 +56,8 @@ activities_deduped as (
     select
         me.account_user_id,
         min(case
-            when al.activity_owner_role in ('SDR', 'GWC SDR') then al.created_at
-            when ac.activity_owner_role in ('SDR', 'GWC SDR') then ac.created_at
+            when al.activity_owner_role in ('SDR', 'GWC SDR', 'AE') then al.created_at
+            when ac.activity_owner_role in ('SDR', 'GWC SDR', 'AE') then ac.created_at
         end) as first_sdr_activity_at,
         min(case
             when al.meeting_type = 'Inbound Demo' then al.created_at
@@ -69,7 +70,11 @@ activities_deduped as (
             when
                 ac.meeting_type = 'Inbound Demo' and ac.is_no_show = false
                 and ac.activity_date <= current_date then ac.activity_at
-        end) as first_demo_occurred_at
+        end) as first_demo_occurred_at,
+        min_by(
+            coalesce(al.activity_owner_id, ac.activity_owner_id),
+            coalesce(al.created_at, ac.created_at)
+        ) as first_activity_owner_id
     from mql_enriched as me
         left join activities as al
             on
@@ -86,6 +91,10 @@ opportunities_deduped as (
     select
         me.account_user_id,
         min(o.sales_qualified_date) as sales_qualified_date,
+        min(case
+            when o.qualifying_source_category = 'Marketing Influenced'
+                then o.sales_qualified_date
+        end) as sales_qualified_marketing_influenced_date,
         min(case when o.qualifying_horseman = 'Marketing' then o.sales_qualified_date end) as sales_qualified_marketing_direct_date,
         min(o.opportunity_won_date) as opportunity_won_date,
         min(case when o.stage_name = 'Unqualified' then o.opportunity_close_date end) as unqualified_date
@@ -106,6 +115,7 @@ final as (
         -- IDs
         me.unique_key,
         me.account_user_id,
+        ad.first_activity_owner_id,
 
         -- Strings
         me.event_lifecycle_status as lifecycle_status,
@@ -115,12 +125,13 @@ final as (
         me.event_category as qualifying_event_category,
 
         -- Booleans
-        me.is_routed_to_system_user_sdr,
-        me.is_routed_to_system_user_ae,
+        me.is_unrouted_sdr,
+        me.is_unrouted_ae,
 
         -- Dates
         od.sales_qualified_date,
         od.sales_qualified_marketing_direct_date,
+        od.sales_qualified_marketing_influenced_date,
         od.opportunity_won_date,
         od.unqualified_date,
 

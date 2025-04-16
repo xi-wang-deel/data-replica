@@ -541,7 +541,14 @@ explore: salesforce_opportunity_line_items {
 
 }
 
-explore: account_user_marketing_qualification {}
+explore: account_user_marketing_qualification {
+  join: first_activity_owner {
+    from: salesforce_users
+    view_label: "Users"
+    relationship: many_to_one
+    sql_on: ${account_user_marketing_qualification.first_activity_owner_id} = ${first_activity_owner.user_id} ;;
+  }
+}
 
 explore: sales_activities_daily {
   hidden: yes

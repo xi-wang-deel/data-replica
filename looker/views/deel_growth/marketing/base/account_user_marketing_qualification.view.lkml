@@ -59,6 +59,12 @@ view: account_user_marketing_qualification {
     description: "Surrogate key generated from lead_id if one exists, otherwise contact_id"
   }
 
+  dimension: first_activity_owner_id {
+    type: string
+    sql: ${TABLE}.first_activity_owner_id ;;
+    description: "Owner of the user's first activity after MQL"
+  }
+
   dimension: lifecycle_status {
     type: string
     sql: ${TABLE}.lifecycle_status ;;
@@ -89,18 +95,18 @@ view: account_user_marketing_qualification {
     description: "The history of the each property assigments of the account user."
   }
 
-  dimension: is_routed_to_system_user_sdr {
-    label: "Is Routed to System Owner - SDR"
+  dimension: is_unrouted_sdr {
+    label: "Is Unrouted - SDR"
     type: yesno
-    sql: ${TABLE}.is_routed_to_system_user_sdr ;;
-    description: "True if the SDR owner for the account user is a system user."
+    sql: ${TABLE}.is_unrouted_sdr ;;
+    description: "True if the SDR owner for the account user is a system user or null."
   }
 
-  dimension: is_routed_to_system_user_ae {
-    label: "Is Routed to System Owner - AE"
+  dimension: is_unrouted_ae {
+    label: "Is Unrouted - AE"
     type: yesno
-    sql: ${TABLE}.is_routed_to_system_user_ae ;;
-    description: "True if the AE owner for the account user is a system user."
+    sql: ${TABLE}.is_unrouted_ae ;;
+    description: "True if the AE owner for the account user is a system user or null."
   }
 
   dimension_group: marketing_qualified {
@@ -195,6 +201,21 @@ view: account_user_marketing_qualification {
     description: "The first date when an opportunity connected to the prospect was sales qualified (only SQOs within 90 days of MQL date being considered)"
   }
 
+  dimension_group: sales_qualified_marketing_influenced {
+    view_label: "Pipeline Timing"
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.sales_qualified_marketing_influenced_date ;;
+    description: "The first date when an opportunity connected to the prospect was sales qualified (only SQOs within 90 days of MQL date being considered)"
+  }
+
+
 
   dimension_group: opportunity_won {
     view_label: "Pipeline Timing"
@@ -275,6 +296,14 @@ view: account_user_marketing_qualification {
     filters: [sales_qualified_marketing_direct_date: "-null"]
   }
 
+  measure: num_sales_qualified_marketing_influenced {
+    group_label: "Counts"
+    type: count_distinct
+    label: "# SQO - Marketing Influenced"
+    sql: ${account_user_id} ;;
+    filters: [sales_qualified_marketing_influenced_date: "-null"]
+  }
+
   measure: num_won {
     group_label: "Counts"
     type: count_distinct
@@ -291,20 +320,20 @@ view: account_user_marketing_qualification {
     filters: [unqualified_date: "-null"]
   }
 
-  measure: num_routed_to_system_user_sdr {
+  measure: num_unrouted_sdr {
     group_label: "Counts"
     type: count_distinct
-    label: "# Routed to System Owner - SDR"
+    label: "# Unrouted - SDR"
     sql: ${account_user_id} ;;
-    filters: [is_routed_to_system_user_sdr: "Yes"]
+    filters: [is_unrouted_sdr: "Yes"]
   }
 
-  measure: num_routed_to_system_user_ae {
+  measure: num_unrouted_ae {
     group_label: "Counts"
     type: count_distinct
-    label: "# Routed to System Owner - AE"
+    label: "# Unrouted - AE"
     sql: ${account_user_id} ;;
-    filters: [is_routed_to_system_user_ae: "Yes"]
+    filters: [is_unrouted_ae: "Yes"]
   }
 
   measure: perc_sales_accepted {
@@ -347,6 +376,14 @@ view: account_user_marketing_qualification {
     value_format_name: percent_1
   }
 
+  measure: perc_sales_qualified_marketing_influenced {
+    group_label: "Ratios"
+    type: number
+    label: "% Sales Qualified - Marketing Influenced"
+    sql: ${num_sales_qualified_marketing_influenced} / nullif(${num_marketing_qualified}, 0) ;;
+    value_format_name: percent_1
+  }
+
   measure: perc_won {
     group_label: "Ratios"
     type: number
@@ -363,19 +400,19 @@ view: account_user_marketing_qualification {
     value_format_name: percent_1
   }
 
-  measure: perc_routed_to_system_user_sdr {
+  measure: perc_unrouted_sdr {
     group_label: "Ratios"
     type: number
-    label: "% Routed to System Owner - SDR"
-    sql: ${num_routed_to_system_user_sdr} / nullif(${num_marketing_qualified}, 0) ;;
+    label: "% Unrouted - SDR"
+    sql: ${num_unrouted_sdr} / nullif(${num_marketing_qualified}, 0) ;;
     value_format_name: percent_1
   }
 
-  measure: perc_routed_to_system_user_ae {
+  measure: perc_unrouted_ae {
     group_label: "Ratios"
     type: number
-    label: "% Routed to System Owner - AE"
-    sql: ${num_routed_to_system_user_ae} / nullif(${num_marketing_qualified}, 0) ;;
+    label: "% Unrouted - AE"
+    sql: ${num_unrouted_ae} / nullif(${num_marketing_qualified}, 0) ;;
     value_format_name: percent_1
   }
 
