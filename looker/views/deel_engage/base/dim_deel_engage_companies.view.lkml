@@ -109,6 +109,19 @@ view: dim_deel_engage_companies {
     description: "The date the survey module was first enabled for the organization"
   }
 
+  dimension_group: success_handoff {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.success_handoff_date ;;
+    description: "The date of successful handoff in gainsight"
+  }
+
  dimension_group: first_assignment_created {
   group_label: "First Assignment Timestamp"
   type: time
