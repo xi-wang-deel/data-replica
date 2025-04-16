@@ -24,7 +24,8 @@ netsuite_by_reconciliation as ( /* ns group by reconcilation and transaction */
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
         array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
-        array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id
+        array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id,
+        array_to_string(array_agg(currency), ',') as ns_currency
 
     from load_netsuite
     where reconciliation_id is not null
@@ -41,7 +42,8 @@ netsuite_by_repayment as ( /* ns group by repayment and transaction */
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
         array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
-        array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id
+        array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id,
+        array_to_string(array_agg(currency), ',') as ns_currency
 
     from load_netsuite
     where external_id like 'CLIENT_BALANCE_REFUND:%'
@@ -58,7 +60,8 @@ netsuite_by_payout_fee as ( /* ns group by early payout fee id and transaction *
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
         array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
-        array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id
+        array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id,
+        array_to_string(array_agg(currency), ',') as ns_currency
 
     from load_netsuite
     where external_id like 'EARLY_PAYOUT_FEE:%'
@@ -74,7 +77,8 @@ netsuite_by_advance_repayment as ( /* ns group by early payout fee id and transa
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
         array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
-        array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id
+        array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id,
+        array_to_string(array_agg(currency), ',') as ns_currency
 
     from load_netsuite
     where external_id like 'ADVANCE_REPAYMENT:%'
@@ -143,6 +147,7 @@ payout_withdrawals as (  /* source: payout_withdrawals -  contractor withdrawals
         -- Strings
         'payout_withdrawals' as source,
         b.transaction_currency,
+        ns.ns_currency,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -194,6 +199,7 @@ payout_client_refund as ( /* source: payout_client_refund - refunds joined with 
         -- Strings
         'payout_client_refund' as source,
         b.transaction_currency,
+        ns.ns_currency,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -244,6 +250,7 @@ early_payout_revenue as ( /* source: early_payout_revenues -  */
         -- Strings
         'early_payout_revenue' as source,
         b.transaction_currency,
+        ns.ns_currency,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -294,6 +301,7 @@ deel_advance_payout_and_fee as ( /* source: deel_advance_payout_and_fee -  */
         -- Strings
         'deel_advance_payout_and_fee' as source,
         b.transaction_currency,
+        ns.ns_currency,
 
         -- Numerics
         b.deel_advance_payout_and_fee_amount as amount_lc,
@@ -343,6 +351,7 @@ payout_null_subtype as ( /* source: payout_null_subtype  */
         -- Strings
         'payout_null_subtype' as source,
         b.transaction_currency,
+        null as ns_currency,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -410,6 +419,7 @@ payout_transaction_not_implemented as (
         -- Strings
         'payout_transaction_not_implemented' as source,
         b.transaction_currency,
+        null as ns_currency,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -488,6 +498,7 @@ transaction_netsuite_only as (
         -- Strings
         'netsuite_only' as source,
         null as transaction_currency,
+        ns.currency as ns_currency,
 
         -- Numerics
         null as amount_lc,
@@ -571,19 +582,49 @@ final as ( /* final table */
         -- Strings
         source,
         transaction_currency,
+        ns_currency,
         case
             when source = 'payout_withdrawals' and is_tms_reconciled = false then 'Case 01: Not TMS Reconciled'
             when source = 'payout_withdrawals' and is_withdrawal_with_many_reconciliations = true then 'Case 01: Withdrawal with many reconciliation'
             when ns_journal_entry_id is null then 'Case 02: Missing in NS'
-            -- LC Amount not matching
-            when abs(diff_lc) > 1 and has_same_profile_id = true then 'Case 03: LC Amount Not Matching | Same profile'
-            when abs(diff_lc) > 1 and has_same_profile_id = false then 'Case 04: LC Amount Not Matching | Not matching profile'
-            -- LC Amount Matching - USD Amount Not Matching
-            when abs(diff_usd) > 1 and has_same_profile_id = true then 'Case 05: LC Amount Matching & USD Amount Not Matching | Same profile'
-            when abs(diff_usd) > 1 and has_same_profile_id = false then 'Case 06: LC Amount Matching & USD Amount Not Matching | Not matching profile'
-            -- LC Amount Matching - USD Matching
-            when has_same_profile_id = true then 'Case 07: LC Amount Matching & USD Amount Matching | Same profile'
-            when has_same_profile_id = false then 'Case 08: LC Amount Matching & USD Amount Matching | Not matching profile'
+            when transaction_currency = ns_currency
+                then -- Compares USD & LC amount
+                    case
+                    -- LC Amount not matching
+                        when abs(diff_lc) > 1 and has_same_profile_id = true then 'Case 03: LC Amount Not Matching | Currency matching | Same profile'
+                        when
+                            abs(diff_lc) > 1 and has_same_profile_id = false
+                            then 'Case 04: LC Amount Not Matching | Currency matching | Not matching profile'
+                        -- LC Amount Matching - USD Amount Not Matching
+                        when
+                            abs(diff_usd) > 1 and has_same_profile_id = true
+                            then 'Case 05: LC Amount Matching & USD Amount Not Matching | Currency matching | Same profile'
+                        when
+                            abs(diff_usd) > 1 and has_same_profile_id = false
+                            then 'Case 06: LC Amount Matching & USD Amount Not Matching | Currency matching | Not matching profile'
+                        -- LC Amount Matching - USD Matching
+                        when has_same_profile_id = true then 'Case 07: LC Amount Matching & USD Amount Matching | Currency matching | Same profile'
+                        when
+                            has_same_profile_id = false
+                            then 'Case 08: LC Amount Matching & USD Amount Matching | Currency matching | Not matching profile'
+                    end
+            when transaction_currency != ns_currency
+                then -- Compares only USD amount
+                    case
+                    -- USD Amount Not Matching
+                        when
+                            abs(diff_usd) > 1 and has_same_profile_id = true
+                            then 'Case 09: USD Amount Not Matching | Currency not matching | Same profile'
+                        when
+                            abs(diff_usd) > 1 and has_same_profile_id = false
+                            then 'Case 10: USD Amount Not Matching | Currency not matching | Not matching profile'
+                        -- USD Amount matching
+                        when has_same_profile_id = true then 'Case 11: USD Amount Matching | Currency not matching | Same profile'
+                        when has_same_profile_id = false then 'Case 12: USD Amount Matching | Currency not matching | Not matching profile'
+                    end
+            when
+                ns_external_id like 'CONTRACTOR_WITHDRAWAL_FEES_RECOGNITION:%' or ns_external_id like 'CONTRACTOR_WITHDRAWAL:%'
+                then 'Case 13: Possible failed withdrawal un-matched'
             else 'Case 99: other'
         end as match_case_description,
 

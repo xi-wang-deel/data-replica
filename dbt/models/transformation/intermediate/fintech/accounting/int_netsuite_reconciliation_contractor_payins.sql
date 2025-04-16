@@ -24,7 +24,8 @@ netsuite_by_invoice as ( /* ns group by invoice_id */
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
         array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
-        array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id
+        array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id,
+        array_to_string(array_agg(currency), ',') as ns_currency
 
     from load_netsuite
     where invoice_id is not null
@@ -40,7 +41,8 @@ netsuite_payin_invoice_by_transaction_before_2023 as ( /* ns group by transactio
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
         array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
-        array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id
+        array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id,
+        array_to_string(array_agg(currency), ',') as ns_currency
 
     from load_netsuite
     where
@@ -57,7 +59,8 @@ netsuite_by_reconciliation as ( /* ns group by reconcilation and transaction */
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
         array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
-        array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id
+        array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id,
+        array_to_string(array_agg(currency), ',') as ns_currency
 
     from load_netsuite
     where reconciliation_id is not null
@@ -73,7 +76,8 @@ netsuite_by_advance as ( /* ns group by transaction id */
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
         array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
-        array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id
+        array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id,
+        array_to_string(array_agg(currency), ',') as ns_currency
 
     from load_netsuite
     where external_id like 'ADVANCE:%'
@@ -89,7 +93,8 @@ netsuite_by_commision_microserve_transaction as ( /* ns group by transaction id 
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
         array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
-        array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id
+        array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id,
+        array_to_string(array_agg(currency), ',') as ns_currency
 
     from load_netsuite
     where
@@ -149,6 +154,7 @@ payin_invoice as (
         -- Strings
         'payin_invoice' as source,
         b.transaction_currency,
+        ns.ns_currency,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -203,6 +209,7 @@ payin_invoice_reconciled_by_transaction as (
         -- Strings
         'payin_invoice_reconciled_by_transaction' as source,
         b.transaction_currency,
+        ns.ns_currency,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -258,6 +265,7 @@ pay_in_commission_microverse as (
         -- Strings
         'pay_in_commission_microverse' as source,
         b.transaction_currency,
+        ns.ns_currency,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -311,6 +319,7 @@ payin_deel_advance as (
         -- Strings
         'payin_deel_advance' as source,
         b.transaction_currency,
+        ns.ns_currency,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -363,6 +372,7 @@ payin_funding_transaction as (
         -- Strings
         'payin_funding_transaction' as source,
         b.transaction_currency,
+        ns.ns_currency,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -413,6 +423,7 @@ payin_deel_advance as (
 
         'payin_deel_advance' as source,
         b.transaction_currency,
+        ns.ns_currency,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -466,6 +477,7 @@ payin_null_subtype as (
 
         'payin_null_subtype' as source,
         b.transaction_currency,
+        null as ns_currency,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -517,6 +529,7 @@ pay_in_refund_to_contractor as (
 
         'pay_in_refund_to_contractor' as source,
         b.transaction_currency,
+        null as ns_currency,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -591,6 +604,7 @@ payin_transaction_not_implemented as (
 
         'payin_transaction_not_implemented' as source,
         b.transaction_currency,
+        null as ns_currency,
 
         -- Numerics
         b.amount_local_currency as amount_lc,
@@ -670,6 +684,7 @@ transaction_netsuite_only as (
         -- Strings
         'netsuite_only' as source,
         null as transaction_currency,
+        ns.currency as ns_currency,
 
         -- Numerics
         null as amount_lc,
@@ -751,18 +766,48 @@ final as (
         -- Strings
         source,
         transaction_currency,
+        ns_currency,
         case
             when source = 'payin_funding_transaction' and is_tms_reconciled = false then 'Case 01: Not TMS Reconciled'
             when ns_journal_entry_id is null then 'Case 02: Missing in NS'
-            -- LC Amount not matching
-            when abs(diff_lc) > 1 and has_same_profile_id = true then 'Case 03: LC Amount Not Matching | Same profile'
-            when abs(diff_lc) > 1 and has_same_profile_id = false then 'Case 04: LC Amount Not Matching | Not matching profile'
-            -- LC Amount Matching - USD Amount Not Matching
-            when abs(diff_usd) > 1 and has_same_profile_id = true then 'Case 05: LC Amount Matching & USD Amount Not Matching | Same profile'
-            when abs(diff_usd) > 1 and has_same_profile_id = false then 'Case 06: LC Amount Matching & USD Amount Not Matching | Not matching profile'
-            -- LC Amount Matching - USD Matching
-            when has_same_profile_id = true then 'Case 07: LC Amount Matching & USD Amount Matching | Same profile'
-            when has_same_profile_id = false then 'Case 08: LC Amount Matching & USD Amount Matching | Not matching profile'
+            when transaction_currency = ns_currency
+                then -- Compares USD & LC amount
+                    case
+                    -- LC Amount not matching
+                        when abs(diff_lc) > 1 and has_same_profile_id = true then 'Case 03: LC Amount Not Matching | Currency matching | Same profile'
+                        when
+                            abs(diff_lc) > 1 and has_same_profile_id = false
+                            then 'Case 04: LC Amount Not Matching | Currency matching | Not matching profile'
+                        -- LC Amount Matching - USD Amount Not Matching
+                        when
+                            abs(diff_usd) > 1 and has_same_profile_id = true
+                            then 'Case 05: LC Amount Matching & USD Amount Not Matching | Currency matching | Same profile'
+                        when
+                            abs(diff_usd) > 1 and has_same_profile_id = false
+                            then 'Case 06: LC Amount Matching & USD Amount Not Matching | Currency matching | Not matching profile'
+                        -- LC Amount Matching - USD Matching
+                        when has_same_profile_id = true then 'Case 07: LC Amount Matching & USD Amount Matching | Currency matching | Same profile'
+                        when
+                            has_same_profile_id = false
+                            then 'Case 08: LC Amount Matching & USD Amount Matching | Currency matching | Not matching profile'
+                    end
+            when transaction_currency != ns_currency
+                then -- Compares only USD amount
+                    case
+                    -- USD Amount Not Matching
+                        when
+                            abs(diff_usd) > 1 and has_same_profile_id = true
+                            then 'Case 09: USD Amount Not Matching | Currency not matching | Same profile'
+                        when
+                            abs(diff_usd) > 1 and has_same_profile_id = false
+                            then 'Case 10: USD Amount Not Matching | Currency not matching | Not matching profile'
+                        -- USD Amount matching
+                        when has_same_profile_id = true then 'Case 11: USD Amount Matching | Currency not matching | Same profile'
+                        when has_same_profile_id = false then 'Case 12: USD Amount Matching | Currency not matching | Not matching profile'
+                    end
+            when
+                ns_external_id like 'CONTRACTOR_WITHDRAWAL_FEES_RECOGNITION:%' or ns_external_id like 'CONTRACTOR_WITHDRAWAL:%'
+                then 'Case 13: Possible failed withdrawal un-matched'
             else 'Case 99: other'
         end as match_case_description,
 

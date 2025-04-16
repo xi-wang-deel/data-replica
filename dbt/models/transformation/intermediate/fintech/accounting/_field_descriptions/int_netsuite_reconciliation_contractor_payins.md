@@ -89,6 +89,10 @@ NS journal entry amount in USD
 Currency of the transaction
 {% enddocs %}
 
+{% docs int_netsuite_reconciliation_contractor_payins__ns_currency %}
+Currency of the transactions in Netsuite
+{% enddocs %}
+
 {% docs int_netsuite_reconciliation_contractor_payins__unique_key %}
 Unique key generated from transaction_id, invoice_id, ns_journal_entry_id, paid_date, ns_transaction_date.
 {% enddocs %}

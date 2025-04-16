@@ -109,6 +109,10 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_payins__transaction_currency") }}
 
+      - name: ns_currency
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_currency") }}
+
       - name: ns_transaction_date
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_payins__ns_transaction_date") }}

@@ -49,7 +49,12 @@ load_last_balance_per_day as (
             when acc.account_type = 'Global Bank' and acc.account_use like 'Pay In%' then 'global_bank_payin_accounts'
             when
                 acc.account_type = 'Global Bank'
-                and (acc.account_use like 'Pay Out%' or acc.account_use like 'Client Money%' or acc.account_use like 'EOR Refunds%')
+                and (
+                    acc.account_use like 'Pay Out%'
+                    or acc.account_use like 'Client Money%'
+                    or acc.account_use like 'EOR Refunds%'
+                    or acc.account_use = 'FBO'
+                )
                 then 'global_bank_payout_accounts'
             when acc.account_type = 'PSP' and acc.account_use != 'FBO' then 'psp_accounts'
             when acc.account_type = 'PSP' and acc.account_use = 'FBO' then 'fbo_accounts'

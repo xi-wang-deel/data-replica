@@ -69,6 +69,10 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__transaction_id") }}
 
+      - name: ns_currency
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_currency") }}
+
       - name: amount_lc
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__amount_lc") }}

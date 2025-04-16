@@ -24,6 +24,7 @@ with final as (
         -- Strings
         source,
         transaction_currency,
+        ns_currency,
         match_case_description,
 
         -- Numerics

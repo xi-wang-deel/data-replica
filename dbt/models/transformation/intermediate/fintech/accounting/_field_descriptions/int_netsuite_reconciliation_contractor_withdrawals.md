@@ -101,6 +101,10 @@ NS journal entry amount in USD
 Currency of the transaction
 {% enddocs %}
 
+{% docs int_netsuite_reconciliation_contractor_withdrawals__ns_currency %}
+Currency of the transactions on netsuite
+{% enddocs %}
+
 {% docs int_netsuite_reconciliation_contractor_withdrawals__unique_key %}
 Unique key generated from transaction_id, tms_reconciliation_id, ns_journal_entry_id, tms_transaction_date, ns_repayment_id, ns_payout_fee_id, ns_advance_repayment_id, ns_transaction_id.
 {% enddocs %}
