@@ -1,0 +1,127 @@
+version: 2
+
+models:
+  - name: reconciliation_contractor_withdrawals_snapshot
+    config:
+      group: finance
+    description:  |
+
+      This table reconciles contractor withdrawals data with NetSuite transaction lines, providing transaction details, currency, 
+      and amount comparisons to identify discrepancies and ensure data consistency.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__unique_key") }}
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: has_same_profile_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__has_same_profile_id") }}
+
+      - name: ns_internal_org_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_internal_org_id") }}
+
+      - name: ns_transaction_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_transaction_id") }}
+
+      - name: ns_external_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_external_id") }}
+
+      - name: ns_list_transaction_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_list_transaction_id") }}
+
+      - name: ns_journal_entry_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_journal_entry_id") }}
+
+      - name: ns_repayment_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_repayment_id") }}
+
+      - name: ns_payout_fee_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_payout_fee_id") }}
+
+      - name: ns_advance_repayment_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_advance_repayment_id") }}
+
+      - name: source
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__source") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__profile_id") }}
+
+      - name: tms_reconciliation_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__tms_reconciliation_id") }}
+
+      - name: transaction_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__transaction_id") }}
+
+      - name: amount_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__amount_lc") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__amount_usd") }}
+
+      - name: diff_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__diff_lc") }}
+
+      - name: diff_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__diff_usd") }}
+
+      - name: is_amount_consistent
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__is_amount_consistent") }}
+
+      - name: is_tms_reconciled
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__is_tms_reconciled") }}
+
+      - name: is_withdrawal_with_many_reconciliations
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__is_withdrawal_with_many_reconciliations") }}
+
+      - name: match_case_description
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__match_case_description") }}
+
+      - name: ns_amount_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_amount_lc") }}
+
+      - name: ns_amount_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_amount_usd") }}
+
+      - name: transaction_currency
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__transaction_currency") }}
+
+      - name: ns_transaction_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_transaction_date") }}
+
+      - name: paid_at
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__paid_at") }}
+
+      - name: tms_transaction_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__tms_transaction_date") }}

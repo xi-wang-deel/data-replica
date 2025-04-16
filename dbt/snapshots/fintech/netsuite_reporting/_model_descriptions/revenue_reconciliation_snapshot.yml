@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: revenue_reconciliation_snapshot
+    config:
+      group: revenue
+    description: |
+      
+      Reconciliation model between Fact Revenues and NetSuite Transaction Lines.
+
+    columns:
+      - name: primary_key
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null

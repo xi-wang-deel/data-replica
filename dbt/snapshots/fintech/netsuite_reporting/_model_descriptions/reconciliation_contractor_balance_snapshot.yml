@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: reconciliation_contractor_balance_snapshot
+    config:
+      group: finance
+    description:  |
+
+      This table reconciles contractor balance data with NetSuite transaction lines, providing comparison of daily contractor balance.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_balance__unique_key") }}
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_balance__profile_id") }}
+
+      - name: platform_balance_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_balance__platform_balance_usd") }}
+
+      - name: ns_balance_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_balance__ns_balance_usd") }}
+
+      - name: balance_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_balance__balance_date") }}
+
+      - name: is_amount_consistent
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_balance__is_amount_consistent") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_balance__is_month_last_day_or_now") }}
+
+      - name: diff_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_balance__diff_usd") }}
+
+      - name: ns_daily_transaction_amount_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_balance__ns_daily_transaction_amount_usd") }}
+
+      - name: platform_daily_transaction_amount_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_balance__platform_daily_transaction_amount_usd") }}
+
+      - name: abs_diff_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_balance__abs_diff_usd") }}
+
+      - name: source
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_balance__source") }}

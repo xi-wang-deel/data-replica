@@ -1,0 +1,150 @@
+version: 2
+
+models:
+  - name: reconciliation_deposits_snapshot
+    config:
+      group: finance
+    description: |
+      
+      This table reconciles deposit data with NetSuite transaction lines, providing transaction details, currency, 
+      and amount comparisons to identify discrepancies and ensure data consistency.
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: ns_transaction_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__transaction_id") }} 
+
+      - name: invoice_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__invoice_id") }}          
+
+      - name: ns_journal_entry_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__ns_journal_entry_id") }}
+
+      - name: ns_created_by_email
+        description: |
+          {{ doc("int_netsuite_transaction_lines__created_by_email") }}          
+
+      - name: close_match
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__close_match") }}
+
+      - name: deposit_currency
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__deposit_currency") }}
+
+      - name: payment_currency
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__payment_currency") }}          
+
+      - name: diff_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__diff_lc") }}
+
+      - name: diff_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__diff_usd") }}
+
+      - name: rn_invoice_filter
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__rn_invoice_filter") }}
+
+      - name: is_currency_match
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__is_currency_match") }}
+
+      - name: is_deposit_date_match
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__is_deposit_date_match") }}
+
+      - name: is_deposit_year_month_match
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__is_deposit_year_month_match") }}
+
+      - name: is_lc_amount_approximate_match
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__is_lc_amount_approximate_match") }}
+
+      - name: is_usd_amount_approximate_match
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__is_usd_amount_approximate_match") }}
+
+      - name: lc_amount
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__lc_amount") }}
+
+      - name: match_case_description
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__match_case_description") }}
+
+      - name: ns_account_number
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__ns_account_number") }}
+
+      - name: ns_currency
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__ns_currency") }}
+
+      - name: ns_lc_amount
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__ns_lc_amount") }}
+
+      - name: ns_usd_amount
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__ns_usd_amount") }}
+
+      - name: source
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__source") }}
+
+      - name: transaction_type
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__transaction_type") }}
+
+      - name: type
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__type") }}
+
+      - name: usd_amount
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__usd_amount") }}
+
+      - name: is_dup_invoice
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__is_dup_invoice") }}
+
+      - name: is_dup_ns_je
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__is_dup_ns_je") }}          
+
+      - name: ns_transaction_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__ns_transaction_date") }}
+
+      - name: ns_reversal_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__ns_reversal_date") }}          
+
+      - name: transacted_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__transacted_date") }}
+
+      - name: money_received_at
+        description: |
+          {{ doc("dim_child_invoices__money_received_at") }}          
+
+      - name: ns_posting_date
+        description: |
+          {{ doc("stg_netsuite_deel__accounting_period__posting_date") }}
+
+      - name: ns_transaction_lines
+        description: |
+          {{ doc("stg_netsuite_deel__accounting_period__posting_date") }}
+

@@ -1,0 +1,151 @@
+version: 2
+
+models:
+  - name: reconciliation_revenue_parent_invoices_snapshot
+    config:
+      group: finance
+    description: |
+      This table reconciles Client Pay-ins revenue data with NetSuite transaction lines, providing transaction details, currency, 
+      and amount comparisons to identify discrepancies and ensure data consistency.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__unique_key") }}
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: reconciliation_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__reconciliation_id") }}
+
+      - name: ns_journal_entry_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__ns_journal_entry_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__invoice_id") }}          
+
+      - name: ns_account_number
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__ns_account_number") }}
+
+      - name: external_id_prefix
+        description: |
+          {{ doc("int_netsuite_transaction_lines__external_id_prefix") }}
+        data_type: varchar
+
+      - name: source
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__source") }}
+
+      - name: match_case_description
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__match_case_description") }}
+
+      - name: ns_account_name
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__ns_account_name") }}
+
+      - name: ns_account_description
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__ns_account_description") }}
+
+      - name: fintech_invoice_payment_status
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__fintech_invoice_payment_status") }}
+
+      - name: client_payment_invoice_type
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__client_payment_invoice_type") }}
+
+      - name: payin_rev_stream
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__payin_rev_stream") }}
+
+      - name: payin_rev_amount_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__payin_rev_amount_lc") }}
+
+      - name: ns_lc_amount
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__ns_lc_amount") }}
+
+      - name: diff_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__diff_lc") }}
+
+      - name: payin_rev_amount_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__payin_rev_amount_usd") }}
+
+      - name: ns_usd_amount
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__ns_usd_amount") }}
+
+      - name: diff_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__diff_usd") }}
+
+      - name: fintech_revenue_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__fintech_revenue_usd") }}
+
+      - name: parent_child_amount_diff
+        description: |
+          {{ doc("int_fintech_parent_invoices__parent_child_amount_diff") }}          
+
+      - name: reconciliation_exists_in_tms
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__reconciliation_exists_in_tms") }}
+
+      - name: is_amount_consistent_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__is_amount_consistent_lc") }}
+
+      - name: is_amount_consistent_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__is_amount_consistent_usd") }}
+
+      - name: is_amount_close_match_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__is_amount_close_match_lc") }}
+
+      - name: is_amount_close_match_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__is_amount_close_match_usd") }}
+
+      - name: has_multiple_invoice_type
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__has_multiple_invoice_type") }}
+
+      - name: tms_transaction_created_at
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__tms_transaction_created_at") }}
+
+      - name: invoice_paid_at
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__invoice_paid_at") }}
+
+      - name: ns_posting_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__ns_posting_date") }}
+
+      - name: ns_transaction_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__ns_transaction_date") }}
+
+      - name: invoice_id_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__invoice_id_array") }}
+
+      - name: reconciliation_id_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__reconciliation_id_array") }}          
+
+      - name: invoice_status
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_parent_invoices__invoice_status") }}

@@ -1,0 +1,192 @@
+version: 2
+
+models:
+  - name: reconciliation_revenue_contractor_withdrawals_snapshot
+    config:
+      group: finance
+    description:  |
+
+      This table reconciles contractor withdrawals revenue data with NetSuite transaction lines, providing transaction details, currency, 
+      and amount comparisons to identify discrepancies and ensure data consistency.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__unique_key") }}
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: journal_entry_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__journal_entry_id") }}
+
+      - name: reconciliation_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__reconciliation_id") }}
+
+      - name: withdrawal_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__withdrawal_id") }}
+
+      - name: deel_platform_type
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__deel_platform_type") }}
+
+      - name: diff_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__diff_lc") }}
+
+      - name: diff_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__diff_usd") }}
+
+      - name: fintech_revenue_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__fintech_revenue_lc") }}
+
+      - name: fintech_revenue_reconciliation_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__fintech_revenue_reconciliation_usd") }}
+
+      - name: fintech_revenue_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__fintech_revenue_usd") }}
+
+      - name: payout_variable_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__payout_variable_lc") }}
+
+      - name: payout_variable_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__payout_variable_usd") }}
+
+      - name: payout_fixed_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__payout_fixed_lc") }}
+
+      - name: payout_fixed_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__payout_fixed_usd") }}
+
+      - name: payout_fx_spread_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__payout_fx_spread_lc") }}
+
+      - name: payout_fx_spread_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__payout_fx_spread_usd") }}
+
+      - name: payout_cross_border_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__payout_cross_border_lc") }}
+
+      - name: payout_cross_border_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__payout_cross_border_usd") }}
+
+      - name: ns_payout_variable_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__ns_payout_variable_lc") }}
+
+      - name: ns_payout_variable_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__ns_payout_variable_usd") }}
+
+      - name: ns_payout_fixed_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__ns_payout_fixed_lc") }}
+
+      - name: ns_payout_fixed_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__ns_payout_fixed_usd") }}
+
+      - name: ns_payout_fx_spread_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__ns_payout_fx_spread_lc") }}
+
+      - name: ns_payout_fx_spread_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__ns_payout_fx_spread_usd") }}
+
+      - name: ns_payout_cross_border_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__ns_payout_cross_border_lc") }}
+
+      - name: ns_payout_cross_border_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__ns_payout_cross_border_usd") }}
+
+      - name: diff_payout_variable_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__diff_payout_variable_usd") }}
+
+      - name: diff_payout_fixed_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__diff_payout_fixed_usd") }}
+
+      - name: diff_payout_fx_spread_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__diff_payout_fx_spread_usd") }}
+
+      - name: diff_payout_cross_border_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__diff_payout_cross_border_usd") }}
+
+      - name: is_variable_amount_consistent
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__is_variable_amount_consistent") }}
+
+      - name: is_fixed_amount_consistent
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__is_fixed_amount_consistent") }}
+
+      - name: is_fx_spread_amount_consistent
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__is_fx_spread_amount_consistent") }}
+
+      - name: is_cross_border_amount_consistent
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__is_cross_border_amount_consistent") }}
+
+      - name: is_all_gl_amount_consistent
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__is_all_gl_amount_consistent") }}
+
+      - name: is_match_amount_consistent
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__is_match_amount_consistent") }}
+
+      - name: is_amount_consistent
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__is_amount_consistent") }}
+
+      - name: match_case_description
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__match_case_description") }}
+
+      - name: ns_amount_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__ns_amount_lc") }}
+
+      - name: ns_amount_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__ns_amount_usd") }}
+
+      - name: source
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__source") }}
+
+      - name: ns_transaction_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__ns_transaction_date") }}
+
+      - name: tms_transaction_created_at
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__tms_transaction_created_at") }}
+
+      - name: withdrawal_created_at
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__withdrawal_created_at") }}
+
