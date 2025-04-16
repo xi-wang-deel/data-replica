@@ -187,8 +187,7 @@ spec_enriched_by_entity as (
 ),
 
 orgs_with_obm_preventable_delays as (
-    select
-        coalesce(ic.organization_id, ijdi.ea_redlining_organization_id, ijdi.opsf_org_id) as organization_id
+    select coalesce(ic.organization_id, ijdi.ea_redlining_organization_id, ijdi.opsf_org_id) as organization_id
 
     from
         {{ ref('int_jira_deel__issues') }} as ijdi
@@ -292,7 +291,7 @@ final as (
         specee.is_onboarding_delayed,
         specee.is_high_potential_account,
         specee.is_completed_on_time,
-        coalesce(owopd.organization_id is not null, specee.is_completed_on_time) as is_completed_on_time_excluding_delays,
+        iff(owopd.organization_id is not null, true, specee.is_completed_on_time) as is_completed_on_time_excluding_delays,
         specee.is_commitment_delivery,
 
         -- Dates
