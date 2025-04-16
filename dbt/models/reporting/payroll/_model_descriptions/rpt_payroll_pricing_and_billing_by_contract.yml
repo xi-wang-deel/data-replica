@@ -24,9 +24,9 @@ models:
         description: |
           {{ doc("rpt_payroll_pricing_and_billing_by_contract__invoice_oid") }}
 
-      - name: payroll_legal_entity_id
+      - name: payroll_event_id
         description: |
-          {{ doc("rpt_payroll_pricing_and_billing_by_contract__payroll_legal_entity_id") }}
+          {{ doc("rpt_payroll_pricing_and_billing_by_contract__payroll_event_id") }}
 
       - name: amount_usd_per_cycle
         description: |
@@ -52,6 +52,22 @@ models:
         description: |
           {{ doc("rpt_payroll_pricing_and_billing_by_contract__cycle_state") }}
 
+      - name: expected_total_fee_per_cycle
+        description: |
+          {{ doc("rpt_payroll_pricing_and_billing_by_contract__expected_total_fee_per_cycle") }}
+
+      - name: fee
+        description: |
+          {{ doc("rpt_payroll_pricing_and_billing_by_contract__fee") }}
+
+      - name: fee_leaver
+        description: |
+          {{ doc("rpt_payroll_pricing_and_billing_by_contract__fee_leaver") }}
+
+      - name: fee_starter
+        description: |
+          {{ doc("rpt_payroll_pricing_and_billing_by_contract__fee_starter") }}
+
       - name: invoice_line_item_description
         description: |
           {{ doc("rpt_payroll_pricing_and_billing_by_contract__invoice_line_item_description") }}
@@ -64,9 +80,25 @@ models:
         description: |
           {{ doc("rpt_payroll_pricing_and_billing_by_contract__invoice_type") }}
 
+      - name: is_minimum_monthly_fee
+        description: |
+          {{ doc("rpt_payroll_pricing_and_billing_by_contract__is_minimum_monthly_fee") }}
+
+      - name: leavers
+        description: |
+          {{ doc("rpt_payroll_pricing_and_billing_by_contract__leavers") }}
+
+      - name: minimum_monthly_fee
+        description: |
+          {{ doc("rpt_payroll_pricing_and_billing_by_contract__minimum_monthly_fee") }}
+
       - name: payroll_event_type
         description: |
           {{ doc("rpt_payroll_pricing_and_billing_by_contract__payroll_event_type") }}
+
+      - name: starters
+        description: |
+          {{ doc("rpt_payroll_pricing_and_billing_by_contract__starters") }}
 
       - name: total_employees
         description: |

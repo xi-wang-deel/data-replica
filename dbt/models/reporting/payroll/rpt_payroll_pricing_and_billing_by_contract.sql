@@ -26,14 +26,16 @@ with all_invoices as (
         i.description as invoice_line_item_description,
         i.invoice_currency,
         i.total_usd,
-        inp.total_employees
+        inp.total_employees,
+        inp.starters,
+        inp.leavers
     from
         {{ ref('stg_deel_billing__fee_billing_inputs') }} as finput
-        -- invoice's sequence id is the fee billing invoice id in the billing input
-        left join {{ ref('stg_deel_billing__fee_billing_invoices') }} as fbi on finput.fee_billing_invoice_id = fbi.sequence_id
-        left join {{ ref('stg_deel_public__gp_invoice_inputs') }} as inp on finput.fee_billing_input_id = inp.gp_invoice_inputs_id
         -- idempotency_key is the payroll event id when the billing input is for GP regular cycle
         left join {{ ref('fact_payroll_cycles') }} as pe on finput.idempotency_key = pe.payroll_event_id
+        left join {{ ref('stg_deel_public__gp_invoice_inputs') }} as inp on pe.payroll_event_id = inp.payroll_event_id
+        -- invoice's sequence id is the fee billing invoice id in the billing input
+        left join {{ ref('stg_deel_billing__fee_billing_invoices') }} as fbi on finput.fee_billing_invoice_id = fbi.sequence_id
         left join {{ ref('fact_invoice_line_items_source') }} as i
             on
                 fbi.invoice_oid = i.invoice_id
@@ -67,51 +69,51 @@ invoice_per_cycle as (
             on a.invoice_id = c.invoice_id
 ),
 
-prep_pricing as (
+his_pricing as (
     select
-        p.*,
-        ((p.upper_bound_contracts_count - p.lower_bound_contracts_count) + 1) as range_number_contracts
-
-    from {{ ref('dim_gp_pricing') }} as p
-),
-
-gp_pricing as ( -- 1 entity : N rows
-    select
-        pricing_id,
-        is_new_pricing,
-        legal_entity_id,
-        breakpoint_sequence,
-        currency,
-        minimum_monthly_fee,
-        platform_fee_discount,
-        fee_starter,
-        fee_leaver,
-        platform_fee,
-        employee_service_fee,
-        lower_bound_contracts_count,
-        upper_bound_contracts_count,
-        range_number_contracts,
-        lag(upper_bound_contracts_count) over (partition by legal_entity_id order by breakpoint_sequence asc)
-            as lag_upper_limit_contract_count
-    from prep_pricing
+        pc.legal_entity_id,
+        pc.currency,
+        pc.pricing_order,
+        pc.effective_from,
+        pc.effective_to,
+        p.is_new_pricing,
+        pc.employee_service_fee, --fees for new pricing
+        pc.software_fee, --fees for new pricing
+        pc.minimum_monthly_fee,
+        bc.breakpoint_sequence,
+        bc.platform_fee,
+        bc.fee_starter,
+        bc.fee_leaver,
+        case when p.is_new_pricing = false then bc.platform_fee else (pc.employee_service_fee + pc.software_fee) end as fee,
+        bc.lower_bound_contracts_count,
+        bc.upper_bound_contracts_count
+    from {{ ref('int_gp_pricing_changelogs') }} as pc
+        left join {{ ref('int_gp_pricing_breakpoint_changelogs') }} as bc
+            on pc.unique_key = bc.int_gp_pricing_changelog_unique_key
+        left join {{ ref('dim_gp_pricing') }} as p
+            on pc.legal_entity_id = p.legal_entity_id
 ),
 
 agg_contracts as (
     select
-        payroll_event_id,
-        payroll_legal_entity_id,
-        payroll_event_type,
-        cycle_start_date,
-        cycle_end_date,
-        cycle_state,
-        count(distinct contract_oid) as contracts_in_cycle
-    from {{ ref('fact_payroll_processing') }}
+        pp.payroll_event_id,
+        pp.payroll_legal_entity_id,
+        pp.payroll_event_type,
+        pp.cycle_start_date,
+        pp.cycle_end_date,
+        pp.cycle_state,
+        count(distinct pp.contract_oid) as contracts_in_cycle
+    from {{ ref('fact_payroll_processing') }} as pp
+        left join {{ ref('fact_admin_tags') }} as t
+            on pp.payroll_organization_id = t.organization_id
     where
-        experience_type = 'GP'
-        and net_pay is not null
-        and last_payslip_published_at is not null
-        and cycle_start_date >= '2024-01-01'
-        and payroll_event_type = 'REGULAR'
+        pp.experience_type = 'GP'
+        and pp.has_embedded_payroll_enabled = false
+        and pp.net_pay is not null
+        and pp.last_payslip_published_at is not null
+        and pp.cycle_start_date >= '2024-01-01'
+        and pp.payroll_event_type = 'REGULAR'
+        and (t.is_pay_group is null or t.is_pay_group = false)
     group by all
 ),
 
@@ -134,14 +136,16 @@ contracts_number as (
 
 prep_forecast_total_contract as (
     select
+        distinct
         report.*,
         pricing.is_new_pricing,
-        case when pricing.is_new_pricing = false then pricing.platform_fee else pricing.employee_service_fee end as fee
+        pricing.fee
 
     from contracts_number as report
-        left join gp_pricing as pricing
+        left join his_pricing as pricing
             on
                 report.payroll_legal_entity_id = pricing.legal_entity_id
+                and report.cycle_start_date between pricing.effective_from and pricing.effective_to
                 and report.contract_number between pricing.lower_bound_contracts_count and pricing.upper_bound_contracts_count
 ),
 
@@ -178,10 +182,19 @@ select distinct
     b.invoice_line_item_description,
     b.total_usd,
     b.count_cycles_in_invoice,
-    b.amount_usd_per_cycle,
     ac.contracts_in_cycle,
     b.total_employees,
-    b.amount_usd_per_cycle / coalesce(ac.contracts_in_cycle, nullif(b.total_employees, 0)) as avg_per_emp_invoice,
+    p.fee,
+    b.starters,
+    p.fee_starter,
+    b.leavers,
+    p.fee_leaver,
+    (b.starters * p.fee_starter) + (b.leavers * p.fee_leaver) + (b.total_employees * p.fee) as expected_total_fee_per_cycle,
+    p.minimum_monthly_fee,
+    coalesce(((b.starters * p.fee_starter) + (b.leavers * p.fee_leaver) + (b.total_employees * p.fee)) < p.minimum_monthly_fee, false)
+        as is_minimum_monthly_fee,
+    b.amount_usd_per_cycle,
+    b.amount_usd_per_cycle / coalesce(nullif(b.total_employees, 0), ac.contracts_in_cycle) as avg_per_emp_invoice,
     pc.avg_fee_per_employee
 
 from agg_contracts as ac
@@ -189,3 +202,8 @@ from agg_contracts as ac
         on ac.payroll_event_id = b.payroll_event_id
     left join pricing_per_contract as pc
         on b.payroll_event_id = pc.payroll_event_id
+    left join his_pricing as p
+        on
+            ac.payroll_legal_entity_id = p.legal_entity_id
+            and ac.cycle_start_date between p.effective_from and p.effective_to
+            and ac.contracts_in_cycle between p.lower_bound_contracts_count and p.upper_bound_contracts_count
