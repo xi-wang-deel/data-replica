@@ -6413,14 +6413,14 @@ dimension_group: sla_starting_timer{
     Business Owner: salome.schwarz@deel.com."
   }
 
-  dimension: closed_disposition {
-    type: string
-    label: "Closed Disposition"
-    sql: ${TABLE}.closed_disposition ;;
-    description: "OSHD Service Desk: Closed Disposition -
-    label: Closed Disposition -
-    Source: JIRA  -customfield_15035 -
-    Business Owner: salome.schwarz@deel.com."
+  dimension: customfield_19968_payroll_cycle_blocked {
+    type: yesno
+    label: "Payroll Cycle Blocked?"
+    sql: ${TABLE}.customfield_19968_payroll_cycle_blocked ;;
+    description: "OSHD Service Desk: Payroll Cycle Blocked -
+    label: Payroll Cycle Blocked -
+    Source: JIRA  -customfield_19968 -
+    Business Owner: tal.tuchman@deel.com."
   }
 
 #####################################
