@@ -93,7 +93,7 @@ def download_manifest():
     return latest_version
 
 
-def run_comparison():
+def run_comparison(context):
     """
     Runs a comparison between current vs a previous manifest state.
     Returns a dictionary with the following keys:
@@ -126,7 +126,7 @@ def run_comparison():
         "resource_type",
     ]
 
-    changed_nodes = DbtCoreHook().run_dbt_command(" ".join(comparison_command))
+    changed_nodes = DbtCoreHook().run_dbt_command(" ".join(comparison_command), context=context)
     changed_nodes = [
         json.loads(line)
         for line in changed_nodes["dbt_command_output"].splitlines()

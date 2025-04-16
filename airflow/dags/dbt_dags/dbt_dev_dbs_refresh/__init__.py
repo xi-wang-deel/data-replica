@@ -46,11 +46,11 @@ def main():
         log.info("Finishing DAG execution.")
 
     @task
-    def get_changed_nodes_on_prod():
+    def get_changed_nodes_on_prod(**context):
         """
         Compares manifest states on prod.
         """
-        comparison_results = run_comparison() or {}
+        comparison_results = run_comparison(context) or {}
 
         return comparison_results
 

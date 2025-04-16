@@ -99,6 +99,7 @@ class DbtCoreHook(BaseHook):
                                              if not provided it will assume the default path.
             context: The DAG execution context, when received will be used to compose the
                      dbt target path including the DAG and task id.
+                     MUST be passed, otherwise it will add --target None.
         """
 
         dbt_run_output = {
