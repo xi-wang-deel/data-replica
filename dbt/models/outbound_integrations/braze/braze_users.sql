@@ -25,7 +25,7 @@
     'count_invoices_usp_outstanding', 'total_amount_usd_invoices_usp_outstanding', 'has_ic_invoice_outstanding_5d_plus', 'has_gp_invoice_outstanding_3d_plus',
     'has_gp_invoice_pending_2d_plus', 'has_ic_invoice_pending_2d_plus', 'has_peo_invoice_outstanding_3d_plus', 'has_usp_invoice_outstanding_3d_plus','kyc','tax_residence_country',
     'onboarding_completed_at', 'legal_entity_country_list', 'is_whitelabel_enabled', 'is_deel_it_enabled', 'recommended_product_list_3',
-    'recommended_product_list_2', 'recommended_product_list_1', 'has_active_integration'] %}
+    'recommended_product_list_2', 'recommended_product_list_1', 'has_active_integration', 'account_owner_region'] %}
 
 {% set organization_time_properties = ['first_contract_start_date', 'first_shield_contractor_start_date'] %}
 
@@ -185,9 +185,9 @@ new_orgs_aggregated as (
 
 unioned as (
     select * from new_users_aggregated
-    union
+    union distinct
     select * from changed_orgs_aggregated
-    union
+    union distinct
     select * from new_orgs_aggregated
 ),
 

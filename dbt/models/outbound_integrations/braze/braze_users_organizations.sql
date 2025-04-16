@@ -26,7 +26,7 @@
     'has_hourly_compensated_worker', 'count_invoices_usp_outstanding', 'total_amount_usd_invoices_usp_outstanding', 'has_ic_invoice_outstanding_5d_plus', 'has_gp_invoice_outstanding_3d_plus',
      'has_gp_invoice_pending_2d_plus', 'has_ic_invoice_pending_2d_plus', 'has_peo_invoice_outstanding_3d_plus', 'has_usp_invoice_outstanding_3d_plus','kyc','tax_residence_country',
      'onboarding_completed_at', 'legal_entity_country_list', 'is_whitelabel_enabled', 'is_deel_it_enabled', 'recommended_product_list_3',
-     'recommended_product_list_1', 'recommended_product_list_2', 'has_active_integration'] %}
+     'recommended_product_list_1', 'recommended_product_list_2', 'has_active_integration', 'account_owner_region'] %}
 
 {% set old_column_names = get_column_names_in_table(this) %}
 
@@ -87,6 +87,7 @@ organization_properties as (
         organizations.onboarding_completed_at,
         organizations.is_whitelabel_enabled,
         organizations.is_deel_it_enabled,
+        organizations.account_owner_region,
         salesforce_gainsight.salesforce_account_name,
         salesforce_gainsight.account_company_hq_country_name,
         split_part(organizations.company_size_segment, ': ', 2) as company_size,
@@ -202,6 +203,7 @@ users_all_orgs as (
         coalesce(organization_properties.csm_calendar_link, '') as csm_calendar_link,
         coalesce(organization_properties.account_owner_name, '') as account_owner_name,
         coalesce(organization_properties.account_owner_email_alias, '') as account_owner_email_alias,
+        coalesce(organization_properties.account_owner_region, '') as account_owner_region,
         coalesce(organization_properties.count_invoices_gp_outstanding, 0) as count_invoices_gp_outstanding,
         coalesce(organization_properties.count_invoices_gp_pending, 0) as count_invoices_gp_pending,
         coalesce(organization_properties.count_invoices_eor_outstanding, 0) as count_invoices_eor_outstanding,
