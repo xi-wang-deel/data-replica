@@ -5,6 +5,7 @@ from airflow.exceptions import AirflowException
 from deel_custom_packages.utils.aws_utils import S3Interface
 from deel_custom_packages.utils.os_utils import create_directory
 from deel_custom_packages.utils.dbt_utils import add_dbt_to_path
+from deel_custom_packages.hooks.dbt import DbtCoreHook
 
 log = logging.getLogger(__name__)
 
@@ -101,37 +102,50 @@ def run_comparison():
         - snapshot: list of snapshots that need to be run
         - s3_manifest_version_id: the latest version id of the manifest on s3
     """
+    import json
+
     s3_manifest_version_id = download_manifest()
     comparison_command = [
+        "dbt",
         "ls",
         "--resource-types",
         "model",
         "snapshot",
         "seed",
+        "-q",
         "--select",
         "state:modified",
         "--state",
         DEST_DIR,
         "--target",
         "dev_refresh",
-        "--no-write-json",
+        "--output",
+        "json",
+        "--output-keys",
+        "name",
+        "resource_type",
     ]
-    manifest = run_dbt(["parse"])
-    changed_nodes = run_dbt(comparison_command, manifest=manifest)
+
+    changed_nodes = DbtCoreHook().run_dbt_command(" ".join(comparison_command))
+    changed_nodes = [
+        json.loads(line)
+        for line in changed_nodes["dbt_command_output"].splitlines()
+        if line
+    ]
 
     snaphots = []
     seeds = []
     models = []
 
-    for node in manifest.nodes.values():
-        if ".".join(node.fqn) not in changed_nodes:
-            continue
-        if node.resource_type == "model":
-            models.append(node.name)
-        elif node.resource_type == "seed":
-            seeds.append(node.name)
-        elif node.resource_type == "snapshot":
-            snaphots.append(node.name)
+    for node in changed_nodes:
+        if node["resource_type"] == "model":
+            models.append(node["name"])
+        elif node["resource_type"] == "seed":
+            seeds.append(node["name"])
+        elif node["resource_type"] == "snapshot":
+            snaphots.append(node["name"])
+        else:
+            log.warning(f"Unknown resource type: {node['resource_type']}")
     log.info(
         f"Found {len(models)} models, {len(seeds)} seeds, and {len(snaphots)} snapshots"
     )
