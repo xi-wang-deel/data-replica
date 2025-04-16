@@ -151,7 +151,7 @@ view: +cs_tech_stack {
     label: "# Clients w/ Full Tech Stack Known"
     description: "Number of clients that have had all their tech stack fields filled in."
     sql: ${organization_id};;
-    filters: [is_active_in_month : "yes", data_score: "= 5"]
+    filters: [is_active_in_month : "yes", data_score_: "= 5"]
     type: count_distinct
     drill_fields: [detail_clients_with_full_tech_stack_known*]
     value_format_name: decimal_0
@@ -185,40 +185,50 @@ view: +cs_tech_stack {
     value_format_name: percent_0
   }
 
-  measure: avg_tech_stack_completion {
-    label: "Average Tech Stack Completion"
-    description: "Average Tech Stack Completion."
-    sql: ${tech_stack_completion};;
+  measure: tech_stack_completion {
+    label: "Tech Stack Completion"
+    description: "Percentage of known tech stack."
+    sql: ${tech_stack_completion_};;
     filters: [is_active_in_month : "yes"]
     type: average
     drill_fields: [detail_clients*]
     value_format_name: percent_0
   }
 
-  measure: avg_data_score {
-    label: "Average Data Score"
-    description: "Average of all Data Scores."
-    sql: ${data_score};;
+  measure: data_score {
+    label: "Data Score"
+    description: "Score for tech stack data availability and accuracy (1 point for each of the 5 tech stack fields, if correctly filled in)."
+    sql: ${data_score_};;
     filters: [is_active_in_month : "yes"]
     type: average
     drill_fields: [detail_clients*]
     value_format_name: decimal_1
   }
 
-  measure: avg_risk_score {
-    label: "Average Risk Score"
-    description: "Average of all Risk Scores."
-    sql: ${risk_score};;
+  measure: risk_score {
+    label: "Risk Score"
+    description: "Score for (lack of) churn risk (1 point for each of the 4 tech stack fields (ATS field is not included in the Risk Score), if they are not one of the main competitors)."
+    sql: ${risk_score_};;
     filters: [is_active_in_month : "yes"]
     type: average
     drill_fields: [detail_clients*]
     value_format_name: decimal_1
   }
 
-  measure: avg_tech_stack_score {
-    label: "Average Tech Stack Score"
-    description: "Average of all Tech Stack Scores."
-    sql: ${tech_stack_score};;
+  measure: consolidation_score {
+    label: "Consolidation Score"
+    description: "Score for the CSM's tech stack consolidation efforts. 1 point is attributed if there are no high risk competitors (consolidation is not critical) or if there are 1 or more products with a high risk competitor, with an existing opportunity to consolidate (even if the opportunity has already been closed). Otherwise, 0 points are attributed."
+    sql: ${consolidation_score_};;
+    filters: [is_active_in_month : "yes"]
+    type: average
+    drill_fields: [detail_clients*]
+    value_format_name: decimal_1
+  }
+
+  measure: tech_stack_score {
+    label: "Tech Stack Score"
+    description: "Final tech stack score, consisting of the sum of the data_score, risk_score and consolidation_score."
+    sql: ${tech_stack_score_};;
     filters: [is_active_in_month : "yes"]
     type: average
     drill_fields: [detail_clients*]

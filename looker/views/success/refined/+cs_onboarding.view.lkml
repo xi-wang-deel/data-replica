@@ -140,6 +140,24 @@ view:  +cs_onboarding {
     value_format_name: percent_0
   }
 
+  measure: count_success_plan_completed_on_time_excluding_delays {
+    group_label: "SP Measures"
+    type: count_distinct
+    sql: ${TABLE}.success_plan_id ;;
+    description: "Count distinct success plans completed on time."
+    filters: [is_completed_on_time_excluding_delays: "yes"]
+    drill_fields: [success_plan_detail_v2*]
+    value_format_name: decimal_0
+  }
+
+  measure: perc_success_plan_completed_on_time_excluding_delays {
+    group_label: "SP Measures"
+    sql: ${count_success_plan_completed_on_time_excluding_delays} / nullif(${count_success_plan},0) ;;
+    description: "Percentage of success plans completed on time."
+    drill_fields: [success_plan_detail_v2*]
+    value_format_name: percent_0
+  }
+
   measure: count_success_plan_commitment_delivery {
     group_label: "SP Measures"
     type: count_distinct
@@ -229,6 +247,7 @@ view:  +cs_onboarding {
         latest_commitment_month,
         actual_go_live_corrected_date,
         is_completed_on_time,
+        is_completed_on_time_excluding_delays,
         is_commitment_delivery,
         avg_days_onboarding_completion,
         sum_initial_mrr_obm,

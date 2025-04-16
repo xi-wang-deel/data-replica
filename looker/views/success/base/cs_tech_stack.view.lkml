@@ -867,14 +867,14 @@ view: cs_tech_stack {
     description: "Number of days between the date of the last change to the Applicant Tracking tech stack field and the reporting date."
   }
 
-  dimension: tech_stack_completion {
+  dimension: tech_stack_completion_ {
     group_label: "Tech Stack Dimensions"
     type: number
     sql: ${TABLE}.tech_stack_completion ;;
     description: "Percentage of known tech stack."
   }
 
-  dimension: data_score {
+  dimension: data_score_ {
     group_label: "Tech Stack Dimensions"
     type: number
     sql: ${TABLE}.data_score ;;
@@ -888,20 +888,26 @@ view: cs_tech_stack {
     description: "Count of tech stack fields where a high risk competitor is identified."
   }
 
-  dimension: risk_score {
+  dimension: risk_score_ {
     group_label: "Tech Stack Dimensions"
     type: number
     sql: ${TABLE}.risk_score ;;
     description: "Score for (lack of) churn risk (1 point for each of the 4 tech stack fields - ATS field is not included in the Risk Score - if they are not one of the main competitors)."
   }
 
-  dimension: tech_stack_score {
+  dimension: consolidation_score_ {
+    group_label: "Tech Stack Dimensions"
+    type: number
+    sql: ${TABLE}.consolidation_score ;;
+    description: "Score for the CSM's tech stack consolidation efforts. 1 point is attributed if there are no high risk competitors (consolidation is not critical) or if there are 1 or more products with a high risk competitor, with an existing opportunity to consolidate (even if the opportunity has already been closed). Otherwise, 0 points are attributed."
+  }
+
+  dimension: tech_stack_score_ {
     group_label: "Tech Stack Dimensions"
     type: number
     sql: ${TABLE}.tech_stack_score ;;
-    description: "Final tech stack score, consisting of the sum of the data_score and risk_score."
+    description: "Final tech stack score, consisting of the sum of the data_score, risk_score and consolidation_score."
   }
-
 #}
 
 }
