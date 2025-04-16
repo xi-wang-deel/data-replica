@@ -104,3 +104,21 @@ EXP ARR (Q. M3 Quota),Total quota for expansion ARR metric of the third month in
 NLP (Q. M3 Ramp),Percentage of ramping for New Logo Points metric of the third month in a quarter - this is only applicable for ESMB plans,ESMB,AE,Month,Quarter,1,Ramping,Logo Points,new_logo
 LP (Q. M3 Quota),Logo Points Quota - amount of the third month in a quarter - this is only applicable for PEO Specialists plans,Specialist,PEO,Month,Quarter,1,Quota,Logo Points,new_logo
 LP (Q. M1 Ramp),Percentage of ramping for Logo Points metric of the first month in a quarter - this is only applicable for PEO Specialists plans,Specialist,PEO,Month,Quarter,3,Ramping,Logo Points,new_logo
+BKG (Q. Quota),new_logo ARR quota (amount of the entire quarter),SMB/MM,AE,Quarter,Quarter,3,Quota,Bookings,new_logo
+NB ARR (Q. Quota),new_logo ARR quota (amount of the entire quarter),ENT,AE,Quarter,Quarter,3,Quota,ARR,new_logo
+EXP ARR (Q. Quota),Expansion ARR quota (amount of the entire quarter),SMB/MM,GWC,Quarter,Quarter,3,Quota,ARR,expansion
+BKG CS (Q. Quota),Cross-sell new_logo ARR quota (amount of the entire quarter) - this metric is only used in GWC plans,SMB/MM,GWC,Quarter,Quarter,3,Quota,Bookings,cross_sell
+BKG (H. M2 Ramp),Percentage of ramping for new_logo ARR metric of the 2nd month in a semester - this is only applicable for Enterprise plans.,ENT,AE,Month,Semi-Annual,5,Ramping,Bookings,new_logo
+NB ARR (H. M5 Ramp),Percentage of ramping for new_logo ARR metric of the 5th month in a semester - this is only applicable for Enterprise plans.,ENT,AE,Month,Semi-Annual,2,Ramping,ARR,new_logo
+BKG (H. M6 Ramp),Percentage of ramping for new_logo ARR metric of the 6th month in a semester - this is only applicable for Enterprise plans.,ENT,AE,Month,Semi-Annual,1,Ramping,Bookings,new_logo
+BKG (H. M1 Ramp),Percentage of ramping for new_logo ARR metric of the first month in a semester - this is only applicable for Enterprise plans.,ENT,AE,Month,Semi-Annual,6,Ramping,Bookings,new_logo
+NB ARR (H. M1 Ramp),Percentage of ramping for new_logo ARR metric of the first month in a semester - this is only applicable for Enterprise plans.,ENT,AE,Month,Semi-Annual,6,Ramping,ARR,new_logo
+NB ARR (H. M6 Ramp),Percentage of ramping for new_logo ARR metric of the 6th month in a semester - this is only applicable for Enterprise plans.,ENT,AE,Month,Semi-Annual,1,Ramping,ARR,new_logo
+BKG (H. M3 Ramp),Percentage of ramping for new_logo ARR metric of the 3rd month in a semester - this is only applicable for Enterprise plans.,ENT,AE,Month,Semi-Annual,4,Ramping,Bookings,new_logo
+BKG (H. M5 Ramp),Percentage of ramping for new_logo ARR metric of the 5th month in a semester - this is only applicable for Enterprise plans.,ENT,AE,Month,Semi-Annual,2,Ramping,Bookings,new_logo
+NB ARR (H. M2 Ramp),Percentage of ramping for new_logo ARR metric of the 2nd month in a semester - this is only applicable for Enterprise plans.,ENT,AE,Month,Semi-Annual,5,Ramping,ARR,new_logo
+NB ARR (H. Quota),new_logo ARR quota (amount of the entire semester),ENT,AE,Semi-Annual,Semi-Annual,6,Quota,ARR,new_logo
+BKG (H. M4 Ramp),Percentage of ramping for new_logo ARR metric of the 4th month in a semester - this is only applicable for Enterprise plans.,ENT,AE,Month,Semi-Annual,3,Ramping,Bookings,new_logo
+BKG (H. Quota),new_logo ARR quota (amount of the entire semester),ENT,AE,Semi-Annual,Semi-Annual,6,Quota,Bookings,new_logo
+NB ARR (H. M4 Ramp),Percentage of ramping for new_logo ARR metric of the 4th month in a semester - this is only applicable for Enterprise plans.,ENT,AE,Month,Semi-Annual,3,Ramping,ARR,new_logo
+NB ARR (H. M3 Ramp),Percentage of ramping for new_logo ARR metric of the 3rd month in a semester - this is only applicable for Enterprise plans.,ENT,AE,Month,Semi-Annual,4,Ramping,ARR,new_logo
