@@ -60,6 +60,18 @@ view: fact_growth_leads {
     description: "The lead_source_detail field from hubspot"
   }
 
+  dimension: lead_source_detail_v2 {
+    type: string
+    sql: ${TABLE}.lead_source_detail_v2 ;;
+    description: "The lead_source_detail_v2 field from hubspot"
+  }
+
+  dimension: lead_source_detail_filled {
+    type: string
+    sql: ${TABLE}.lead_source_detail_filled ;;
+    description: "Combined lead source detail using lead_source_detail with fallback to lead_source_details_v2 when needed"
+  }
+
   dimension: lead_source {
     type: string
     sql: ${TABLE}.lead_source_detail ;;
