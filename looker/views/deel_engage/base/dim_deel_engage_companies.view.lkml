@@ -44,22 +44,69 @@ view: dim_deel_engage_companies {
     description: "The id of each organization in the Deel platform"
   }
 
-  dimension: engage_enabled_date {
-    type: date
+  dimension_group: engage_enabled_date {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.engage_enabled_date ;;
-    description: ""
+    description: "The date when the Engage was enabled in the product"
   }
 
-  dimension: signed_date {
-    type: date
-    sql: ${TABLE}.signed_date ;;
-    description: "The date the Order Form was signed for the Deel Engage product"
+  dimension_group: performance_module_enabled_at {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.performance_module_enabled_at ;;
+    description: "The date the performance module was first enabled for the organization"
   }
 
-  dimension: product_start_date {
-    type: date
-    sql: ${TABLE}.product_start_date ;;
-    description: "The date the Deel Engage is set to start based on the Order Form date"
+  dimension_group: career_module_enabled_at {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.career_module_enabled_at ;;
+    description: "The date the careers module was first enabled for the organization"
+  }
+
+  dimension_group: learning_module_enabled_at {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.learning_module_enabled_at ;;
+    description: "The date the learning module was first enabled for the organization"
+  }
+
+  dimension_group: survey_module_enabled_at {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.survey_module_enabled_at ;;
+    description: "The date the survey module was first enabled for the organization"
   }
 
  dimension_group: first_assignment_created {
@@ -76,12 +123,6 @@ view: dim_deel_engage_companies {
   ]
   sql: ${TABLE}.first_assignment_created_at ;;
   description: "The timestamp when the company first created an assignment"
-}
-
-dimension: is_paying {
-  type: yesno
-  sql: ${TABLE}.is_paying ;;
-  description: "A boolean flag indicating whether the company is currently paying for services"
 }
 
 dimension_group: first_career_assignment_at {
@@ -264,6 +305,30 @@ dimension: days_start_to_enabled {
   description: "The days between the order form product start date and the engage enabled date"
 }
 
+  dimension: days_enabled_to_performance_module {
+    type: number
+    sql: ${TABLE}.days_enabled_to_performance_module ;;
+    description: "The days between the organization enabled date and the performance module enabled date"
+  }
+
+  dimension: days_enabled_to_career_module {
+    type: number
+    sql: ${TABLE}.days_enabled_to_career_module ;;
+    description: "The days between the organization enabled date and the career module enabled date"
+  }
+
+  dimension: days_enabled_to_learning_module {
+    type: number
+    sql: ${TABLE}.days_enabled_to_learning_module ;;
+    description: "The days between the organization enabled date and the learning module enabled date"
+  }
+
+  dimension: days_enabled_to_survey_module {
+    type: number
+    sql: ${TABLE}.days_enabled_to_survey_module ;;
+    description: "The days between the organization enabled date and the survey module enabled date"
+  }
+
 dimension: days_enabled_to_worker {
   type: number
   sql: ${TABLE}.days_enabled_to_worker ;;
@@ -274,6 +339,18 @@ dimension: days_worker_to_assignment {
   type: number
   sql: ${TABLE}.days_worker_to_assignment ;;
   description: "The days between the first worker made active and the first assignment"
+}
+
+dimension: days_workers_to_success_handoff {
+  type: number
+  sql: ${TABLE}.days_workers_to_success_handoff ;;
+  description: "The days between the organization first worker activated date and the success handoff date"
+}
+
+dimension: days_enabled_to_success_handoff {
+  type: number
+  sql: ${TABLE}.days_enabled_to_success_handoff ;;
+  description: "The days between the organization enabled date and the success handoff date"
 }
 
 dimension_group: signed_date {
