@@ -1,7 +1,7 @@
 version: 2
 
 seeds:
-  - name: cs_tech_stack__competitor_mapping_v2
+  - name: cs_tech_stack__competitor_mapping
     config:
       group: customer_success
     description: |
@@ -9,16 +9,16 @@ seeds:
     columns:
       - name: region
         description: |
-          {{ doc("cs_tech_stack__competitor_mapping_v2__region") }}
+          {{ doc("cs_tech_stack__competitor_mapping__region") }}
 
       - name: competitor
         description: |
-          {{ doc("cs_tech_stack__competitor_mapping_v2__competitor") }}
+          {{ doc("cs_tech_stack__competitor_mapping__competitor") }}
 
       - name: mapping
         description: |
-          {{ doc("cs_tech_stack__competitor_mapping_v2__mapping") }}
+          {{ doc("cs_tech_stack__competitor_mapping__mapping") }}
 
       - name: risk_points
         description: |
-          {{ doc("cs_tech_stack__competitor_mapping_v2__risk_points") }}
+          {{ doc("cs_tech_stack__competitor_mapping__risk_points") }}

@@ -316,7 +316,11 @@ Count of tech stack fields where a high risk competitor is identified.
 Score for (lack of) churn risk (1 point for each of the 4 tech stack fields (ATS field is not included in the Risk Score), if they are not one of the main competitors).
 {% enddocs %}
 
+{% docs cs_tech_stack__consolidation_score %}
+Score for the CSM's tech stack consolidation efforts. 1 point is attributed if there are no high risk competitors (consolidation is not critical) or if there are 1 or more products with a high risk competitor, with an existing opportunity to consolidate (even if the opportunity has already been closed). Otherwise, 0 points are attributed.
+{% enddocs %}
+
 {% docs cs_tech_stack__tech_stack_score %}
-Final tech stack score, consisting of the sum of the data_score and risk_score.
+Final tech stack score, consisting of the sum of the data_score, risk_score and consolidation_score.
 {% enddocs %}
 

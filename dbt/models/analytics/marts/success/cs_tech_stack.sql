@@ -78,7 +78,34 @@
     'will confirm on upcoming call',
     'will update once i check the recording',
     'not discussed for this opp',
-    "client couldn't remember, but has 1 ee on it and no benefits."
+    "client couldn't remember, but has 1 ee on it and no benefits.",
+    '---------',
+    "tbd (cfo didn't know)",
+    'unknown, just implemented a new tool (likely hailey)',
+    'will check with client',
+    'plan to move to sap successfactors at end of 2025-beg 2026',
+    'first time contractor eor / no previous provider',
+    'many',
+    'use an outsourcing company',
+    'our payroll process is managed by a third-party provider',
+    'third-party provider.',
+    'did not disclose',
+    'third parties, different for different locations',
+    'multiple providers',
+    'varies by entity',
+    'use an outsourcing company',
+    'currently use external consultants',
+    'our payroll process is managed by a third-party provider',
+    "unknown - i don't kno",
+    'use different software for each country',
+    'uses a cpa',
+    'idk',
+    'i dont know',
+    'unkonw',
+    'payroll',
+    'n/d',
+    'unk',
+    'wd'
     ]
 %}
 
@@ -239,12 +266,12 @@ tech_stack_updates as (
 
 input_mapping as (
     select *
-    from {{ ref('cs_tech_stack__input_mapping_v4') }}
+    from {{ ref('cs_tech_stack__input_mapping') }}
 ),
 
 competitor_mapping as (
     select *
-    from {{ ref('cs_tech_stack__competitor_mapping_v2') }}
+    from {{ ref('cs_tech_stack__competitor_mapping') }}
 ),
 
 tech_stack_enriched as (
@@ -452,7 +479,33 @@ calculation as (
             + global_payroll_provider_risk_points
             + domestic_payroll_provider_risk_points
         ) as risk_score,
-        data_score + risk_score as tech_stack_score,
+        iff(
+            (
+                not is_hris_provider_high_risk_competitor
+                and not is_contractor_eor_provider_high_risk_competitor
+                and not is_global_payroll_provider_high_risk_competitor
+                and not is_domestic_payroll_provider_high_risk_competitor
+            )
+            or (
+                is_hris_provider_high_risk_competitor
+                and hris_opportunities > 0
+            )
+            or (
+                is_contractor_eor_provider_high_risk_competitor
+                and contractor_eor_opportunities > 0
+            )
+            or (
+                is_global_payroll_provider_high_risk_competitor
+                and global_payroll_opportunities > 0
+            )
+            or (
+                is_domestic_payroll_provider_high_risk_competitor
+                and domestic_payroll_opportunities > 0
+            ),
+            1,
+            0
+        ) as consolidation_score,
+        data_score + risk_score + consolidation_score as tech_stack_score,
         (
             (
                 risk_score >= 3
@@ -588,6 +641,7 @@ final as (
         c.data_score,
         c.fields_with_high_risk_competitor,
         c.risk_score,
+        c.consolidation_score,
         c.tech_stack_score
     from calculation as c
         left join aux

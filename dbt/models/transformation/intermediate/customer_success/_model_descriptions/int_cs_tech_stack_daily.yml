@@ -90,3 +90,19 @@ models:
       - name: open_opportunities
         description: |
           {{ doc("int_cs_tech_stack_daily__open_opportunities") }}
+
+      - name: hris_opportunities
+        description: |
+          {{ doc("int_cs_tech_stack_daily__hris_opportunities") }}
+
+      - name: contractor_eor_opportunities
+        description: |
+          {{ doc("int_cs_tech_stack_daily__contractor_eor_opportunities") }}
+
+      - name: global_payroll_opportunities
+        description: |
+          {{ doc("int_cs_tech_stack_daily__global_payroll_opportunities") }}
+
+      - name: domestic_payroll_opportunities
+        description: |
+          {{ doc("int_cs_tech_stack_daily__domestic_payroll_opportunities") }}

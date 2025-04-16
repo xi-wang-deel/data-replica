@@ -371,6 +371,22 @@ models:
         description: |
           {{ doc("int_cs_tech_stack_daily__open_opportunities") }}
 
+      - name: hris_opportunities
+        description: |
+          {{ doc("int_cs_tech_stack_daily__hris_opportunities") }}
+
+      - name: contractor_eor_opportunities
+        description: |
+          {{ doc("int_cs_tech_stack_daily__contractor_eor_opportunities") }}
+
+      - name: global_payroll_opportunities
+        description: |
+          {{ doc("int_cs_tech_stack_daily__global_payroll_opportunities") }}
+
+      - name: domestic_payroll_opportunities
+        description: |
+          {{ doc("int_cs_tech_stack_daily__domestic_payroll_opportunities") }}
+
       - name: days_since_last_hris_provider_update
         description: |
           {{ doc("cs_tech_stack__days_since_last_hris_provider_update") }}
@@ -406,6 +422,10 @@ models:
       - name: risk_score
         description: |
           {{ doc("cs_tech_stack__risk_score") }}
+
+      - name: consolidation_score
+        description: |
+          {{ doc("cs_tech_stack__consolidation_score") }}
       
       - name: tech_stack_score
         description: |

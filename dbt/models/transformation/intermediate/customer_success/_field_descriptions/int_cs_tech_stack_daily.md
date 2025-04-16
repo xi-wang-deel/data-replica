@@ -39,3 +39,19 @@ Date when the organization completed the onboarding process.
 {% docs int_cs_tech_stack_daily__open_opportunities %}
 Number of open opportunities for the organization as of the Reporting Date.
 {% enddocs %}
+
+{% docs int_cs_tech_stack_daily__hris_opportunities %}
+Number of total HRIS opportunities for the organization as of the Reporting Date.
+{% enddocs %}
+
+{% docs int_cs_tech_stack_daily__contractor_eor_opportunities %}
+Number of total Contractor / EOR opportunities for the organization as of the Reporting Date.
+{% enddocs %}
+
+{% docs int_cs_tech_stack_daily__global_payroll_opportunities %}
+Number of total GP opportunities for the organization as of the Reporting Date.
+{% enddocs %}
+
+{% docs int_cs_tech_stack_daily__domestic_payroll_opportunities %}
+Number of total DP opportunities for the organization as of the Reporting Date.
+{% enddocs %}

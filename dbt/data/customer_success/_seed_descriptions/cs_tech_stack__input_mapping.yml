@@ -1,7 +1,7 @@
 version: 2
 
 seeds:
-  - name: cs_tech_stack__input_mapping_v4
+  - name: cs_tech_stack__input_mapping
     config:
       group: customer_success
     description: |
@@ -9,20 +9,20 @@ seeds:
     columns:
       - name: field
         description: |
-          {{ doc("cs_tech_stack__input_mapping_v4__field") }}
+          {{ doc("cs_tech_stack__input_mapping__field") }}
 
       - name: input
         description: |
-          {{ doc("cs_tech_stack__input_mapping_v4__input") }}
+          {{ doc("cs_tech_stack__input_mapping__input") }}
 
       - name: mapping
         description: |
-          {{ doc("cs_tech_stack__input_mapping_v4__mapping") }}
+          {{ doc("cs_tech_stack__input_mapping__mapping") }}
 
       - name: mapping_simplified
         description: |
-          {{ doc("cs_tech_stack__input_mapping_v4__mapping_simplified") }}
+          {{ doc("cs_tech_stack__input_mapping__mapping_simplified") }}
 
       - name: mapping_aggregated
         description: |
-          {{ doc("cs_tech_stack__input_mapping_v4__mapping_aggregated") }}
+          {{ doc("cs_tech_stack__input_mapping__mapping_aggregated") }}

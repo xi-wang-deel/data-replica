@@ -46,7 +46,42 @@ opportunities as (
     select
         isod.partition_date as reporting_date,
         iso.account_id,
-        count(distinct isod.opportunity_id) as open_opportunities
+        count(distinct
+            case
+                when lower(isod.stage_name) not in ('closed lost', 'closed won', 'unqualified', 'won')
+                then isod.opportunity_id
+            end
+        ) as open_opportunities,
+        count(distinct
+            case
+                when lower(iso.product_code_list) like '%dhr%'
+                then isod.opportunity_id
+            end
+        ) as hris_opportunities,
+        count(distinct
+            case
+                when
+                    lower(iso.product_code_list) like '%ic%'
+                    or lower(iso.product_code_list) like '%eor%'
+                    or lower(iso.product_code_list) like '%shd%'
+                then isod.opportunity_id
+            end
+        ) as contractor_eor_opportunities,
+        count(distinct
+            case
+                when
+                    lower(iso.product_code_list) like '%gp%'
+                then isod.opportunity_id
+            end
+        ) as global_payroll_opportunities,
+        count(distinct
+            case
+                when
+                    lower(iso.product_code_list) like '%usp%'
+                then isod.opportunity_id
+            end
+        ) as domestic_payroll_opportunities
+
     from {{ ref('int_salesforce_opportunities_daily') }} as isod
         inner join {{ ref('int_salesforce_opportunities') }} as iso
             on
@@ -54,6 +89,7 @@ opportunities as (
                 and iso.opportunity_created_at::date <= isod.partition_date
     where
         lower(isod.stage_name) not in ('closed lost', 'closed won', 'unqualified', 'won')
+
     group by 1, 2
 ),
 
@@ -90,7 +126,12 @@ organization_enriched as (
                 and id.date < current_date
             )
         ) as is_month_last_day_or_yesterday,
-        o.open_opportunities
+        o.open_opportunities,
+        o.hris_opportunities,
+        o.contractor_eor_opportunities,
+        o.global_payroll_opportunities,
+        o.domestic_payroll_opportunities
+
     from {{ ref('int_salesforce_accounts_daily') }} as isad
         inner join {{ ref('base_organization') }} as bo
             on
