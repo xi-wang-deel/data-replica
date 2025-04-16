@@ -19,6 +19,7 @@ with typeform_api_data as (
             'dkXv5BrB',
             'mChFUBrz',
             'Stclo3y1',
+            'forms/Stclo3y1/responses',
             'pagiY5uG',
             'Ku4xnuGR'
         ) -- filter to only include intended surveys
