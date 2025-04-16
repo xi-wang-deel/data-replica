@@ -243,6 +243,8 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
                 'gp_payroll_employee_fee', 'gp_payroll_funding_fee', 'gp_payroll_onboarding_fee',
                 'gp_offcycle_modifications_or_rerun_fee', 'gp_payroll_offboarding_fee', 'gp_add_on_fee',
                 'gp_payroll_entity_setup_fee', 'gp_parallel_run_fee', 'gp_yearly_closing_fee',
+                /* eor */
+                'tax_ruling',
                 /* hofy */
                 'hofy_equipment_termination_fee', 'hofy_equipment_semiannual_subscription_fee', 'hofy_equipment_monthly_subscription_fee',
                 /* mobility */

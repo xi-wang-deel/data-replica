@@ -15,7 +15,7 @@ with final as (
         reconciliation_id_payin,
         document_id,
         financial_transaction_id_return,
-        financial_reconciliation_id_return,
+        reconciliation_id_return,
         -- Strings
         document_type,
         document_status,

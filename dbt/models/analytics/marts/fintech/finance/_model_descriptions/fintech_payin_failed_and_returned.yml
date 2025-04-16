@@ -33,9 +33,9 @@ models:
         description: |
           {{ doc("int_fintech_payin_failed_and_returned__financial_transaction_id_return") }}
 
-      - name: financial_reconciliation_id_return
+      - name: reconciliation_id_return
         description: |
-          {{ doc("int_fintech_payin_failed_and_returned__financial_reconciliation_id_return") }}
+          {{ doc("int_fintech_payin_failed_and_returned__reconciliation_id_return") }}
 
       - name: document_type
         description: |

@@ -48,7 +48,7 @@ final as ( /*join the payin financial transaction with receiver_id with the retu
         rr.reconciliation_id as reconciliation_id_payin,
         rr.deel_platform_id as document_id,
         tt2.financial_transaction_id as financial_transaction_id_return,
-        rr2.reconciliation_id as financial_reconciliation_id_return,
+        rr2.reconciliation_id as reconciliation_id_return,
         -- Strings
         rr.deel_platform_type as document_type,
         p.status as document_status,
@@ -93,7 +93,7 @@ final as ( /*join the payin financial transaction with receiver_id with the retu
         left join int_treasury_transactions as tt
             on rr.reconciliation_id = tt.reconciliation_id
         left join int_treasury_reconciliations as rr2
-            on rr.receiver_id = rr2.reconciliation_id
+            on rr.return_id = rr2.reconciliation_id
         left join int_treasury_transactions as tt2
             on rr2.reconciliation_id = tt2.reconciliation_id
         left join fact_payment_statements as p

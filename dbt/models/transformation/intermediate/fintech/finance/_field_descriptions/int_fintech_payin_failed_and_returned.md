@@ -20,7 +20,7 @@ Identifier of the document associated with the payin financial transaction
 Unique identifier for the return financial transaction
 {% enddocs %}
 
-{% docs int_fintech_payin_failed_and_returned__financial_reconciliation_id_return %}
+{% docs int_fintech_payin_failed_and_returned__reconciliation_id_return %}
 Identifier used to reconcile the return financial transaction in TMS
 {% enddocs %}
 
