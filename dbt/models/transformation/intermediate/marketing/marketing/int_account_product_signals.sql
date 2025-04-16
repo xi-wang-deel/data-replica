@@ -21,10 +21,11 @@ account_users as (
     select
         contact_id,
         deel_client_profile_id,
+        account_id,
         max_by(account_user_id, account_user_created_at) as account_user_id
     from {{ ref('int_account_users') }}
     where has_excluded_email_domain = false -- only include users with accepted email domains
-    group by 1, 2
+    group by 1, 2, 3
 ),
 
 accounts as (
@@ -188,21 +189,23 @@ employee_cost_calculator as (
                 and aee.hris_profile_id = cc.hris_profile_id
                 and aee.event_action = 'contract_created'
                 and datediff('day', aee.event_at, cc.created_at) <= 2
-    where aee.event_type in ('EOR Cost Calculator - Calculate costs', 'EOR Cost Calculator - Employee Cost Calculated')
+    where
+        aee.event_type in ('EOR Cost Calculator - Calculate costs', 'EOR Cost Calculator - Employee Cost Calculated')
+        and cc.hris_profile_id is null
     group by all
 ),
 
 unioned as (
     select * from misclassification_assessment_submitted
-    union
+    union distinct
     select * from temp_eor_quote_requested
-    union
+    union distinct
     select * from eor_quote_requested
-    union
+    union distinct
     select * from employee_cost_calculator
-    union
+    union distinct
     select * from active_ic_contract_created_18m
-    union
+    union distinct
     select * from active_ic_contract_created_24m
 ),
 
@@ -223,13 +226,17 @@ account_product_signal_contact as (
         left join accounts as a
             on u.organization_id = a.organization_id
         left join account_users as aue
-            on u.client_profile_id = aue.deel_client_profile_id
+            on
+                u.client_profile_id = aue.deel_client_profile_id
+                and a.sf_account_id = aue.account_id
         left join accounts_daily as ad
             on
                 a.sf_account_id = ad.account_id
                 and u.event_at::date - interval '1 day' = ad.partition_date
         left join account_users as aua
-            on ad.account_main_poc_contact_id = aua.contact_id
+            on
+                ad.account_main_poc_contact_id = aua.contact_id
+                and a.sf_account_id = aua.account_id
 ),
 
 final as (
