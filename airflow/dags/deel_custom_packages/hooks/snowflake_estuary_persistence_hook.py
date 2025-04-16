@@ -22,6 +22,7 @@ class SnowflakeEstuaryPersistenceHook():
         estuary_collection_prefix (str): The prefix of estuary collections through which data is being ingested.
         estuary_materialization_prefix (str): The prefix of estuary materialization responsible for storing
                                               landing data to Snowflake.
+        max_parallelism (int): Maximum parallel tasks in the Snowflake operations execution.
         estuary_flow_hook (EstuaryFlowHook): An instance of EstuaryFlowHook. Default: EstuaryFlowHook()
 
     Returns:
@@ -36,6 +37,7 @@ class SnowflakeEstuaryPersistenceHook():
         snowflake_warehouse: str,
         estuary_collection_prefix: str,
         estuary_materialization_prefix: str,
+        max_parallelism: int = 15,
         estuary_flow_hook: EstuaryFlowHook = EstuaryFlowHook()
     ):
         self.logger = logging.getLogger("airflow.task")
@@ -49,6 +51,8 @@ class SnowflakeEstuaryPersistenceHook():
 
         self.estuary_materialization_prefix = estuary_materialization_prefix
         self.estuary_collection_prefix = estuary_collection_prefix
+
+        self.max_parallelism = max_parallelism
 
     def __get_streams_to_rebuild(self, snowflake_schema_pattern: str) -> list[dict]:
         """
@@ -432,7 +436,10 @@ class SnowflakeEstuaryPersistenceHook():
                 )
                 return True
 
-            with ThreadPoolExecutor(max_workers=3, thread_name_prefix="snowflake-create-stream") as executor:
+            with ThreadPoolExecutor(
+                max_workers=self.max_parallelism,
+                thread_name_prefix="snowflake-create-stream"
+            ) as executor:
 
                 failed_tasks = []
                 executor_tasks = []
@@ -504,7 +511,10 @@ class SnowflakeEstuaryPersistenceHook():
                 )
                 return True
 
-            with ThreadPoolExecutor(max_workers=3, thread_name_prefix="snowflake-create-raw-table") as executor:
+            with ThreadPoolExecutor(
+                max_workers=self.max_parallelism,
+                thread_name_prefix="snowflake-create-raw-table"
+            ) as executor:
 
                 failed_tasks = []
                 executor_tasks = []
@@ -594,7 +604,10 @@ class SnowflakeEstuaryPersistenceHook():
                 )
                 return True
 
-            with ThreadPoolExecutor(max_workers=3, thread_name_prefix="snowflake-add-raw-columns") as executor:
+            with ThreadPoolExecutor(
+                max_workers=self.max_parallelism,
+                thread_name_prefix="snowflake-add-raw-columns"
+            ) as executor:
 
                 failed_tasks = []
                 executor_tasks = []
@@ -683,7 +696,10 @@ class SnowflakeEstuaryPersistenceHook():
                 )
                 return True
 
-            with ThreadPoolExecutor(max_workers=3, thread_name_prefix="snowflake-merge-raw-data") as executor:
+            with ThreadPoolExecutor(
+                max_workers=self.max_parallelism,
+                thread_name_prefix="snowflake-merge-raw-data"
+            ) as executor:
 
                 failed_tasks = []
                 executor_tasks = []

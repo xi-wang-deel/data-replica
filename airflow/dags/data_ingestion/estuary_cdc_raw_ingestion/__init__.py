@@ -34,7 +34,8 @@ from deel_custom_packages.hooks.snowflake_estuary_persistence_hook import Snowfl
     default_args={
         "owner": get_owner("data_platform")
     },
-    on_failure_callback=dag_failure_callback
+    on_failure_callback=dag_failure_callback,
+    doc_md=__doc__
 )
 def main():
 
@@ -58,7 +59,8 @@ def main():
                 snowflake_role=ingestion_config.get("snowflake_role"),
                 snowflake_warehouse=ingestion_config.get("snowflake_warehouse"),
                 estuary_collection_prefix=ingestion_config.get("estuary_collection_prefix"),
-                estuary_materialization_prefix=ingestion_config.get("estuary_materialization_prefix")
+                estuary_materialization_prefix=ingestion_config.get("estuary_materialization_prefix"),
+                max_parallelism=ingestion_config.get("max_query_parallelism")
             )
 
             ingestion_schema_pattern = ingestion_config.get('snowflake_schema_pattern')
