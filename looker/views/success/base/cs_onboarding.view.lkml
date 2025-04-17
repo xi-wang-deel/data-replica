@@ -1,4 +1,4 @@
- view: cs_onboarding {
+view: cs_onboarding {
   sql_table_name:
    -- if dev -- dev_analytics.customer_success.cs_onboarding
    -- if prod -- analytics.customer_success.cs_onboarding
@@ -55,98 +55,98 @@
   }
 
   dimension: success_plan_id {
-    group_label: "Success Plan Dimensions."
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.success_plan_id ;;
     description: "GS unique ID for the success plan object."
   }
 
   dimension: gs_creator_id {
-    group_label: "Success Plan FK"
+    group_label: "SP FKs"
     type: string
     sql: ${TABLE}.gs_creator_id ;;
     description: "GS User ID for the user that created the success plan."
   }
 
   dimension: sf_owner_id {
-    group_label: "Success Plan FK"
+    group_label: "SP FKs"
     type: string
     sql: ${TABLE}.sf_owner_id ;;
     description: "Identifier for a user (Deel employee) in Salesforce."
   }
 
   dimension: gs_owner_id {
-    group_label: "Success Plan FK"
+    group_label: "SP FKs"
     type: string
     sql: ${TABLE}.gs_owner_id ;;
     description: "Identifier for the owner of the success plan, usually the OBM."
   }
 
   dimension: pim_id {
-    group_label: "Success Plan FK"
+    group_label: "SP FKs"
     type: string
     sql: ${TABLE}.pim_id ;;
     description: "Payroll Implementation Manager ID."
   }
 
   dimension: gs_manager_id {
-    group_label: "Success Plan FK"
+    group_label: "SP FKs"
     type: string
     sql: ${TABLE}.gs_manager_id ;;
     description: "Identifier for the manager of the success plan owner."
   }
 
   dimension: success_plan_type_id {
-    group_label: "Success Plan FK"
+    group_label: "SP FKs"
     type: string
     sql: ${TABLE}.success_plan_type_id ;;
     description: "GS type ID for the success plan."
   }
 
   dimension: gs_company_id {
-    group_label: "Success Plan FK"
+    group_label: "SP FKs"
     type: string
     sql: ${TABLE}.gs_company_id ;;
     description: "GS company ID associated with the success plan."
   }
 
   dimension: organization_id {
-    group_label: "Success Plan FK"
+    group_label: "SP FKs"
     type: string
     sql: ${TABLE}.organization_id ;;
     description: "The ID of each organization in the Deel platform."
   }
 
   dimension: sf_account_id {
-    group_label: "Success Plan FK"
+    group_label: "SP FKs"
     type: string
     sql: ${TABLE}.sf_account_id ;;
     description: "Salesforce Account ID associated with the GS company."
   }
 
   dimension: entity_id {
-    group_label: "Success Plan FK"
+    group_label: "SP FKs"
     type: string
     sql: ${TABLE}.entity_id ;;
     description: "Entity number - this is sourced from the GS field: vitaly_entity_id_gc."
   }
 
   dimension: status_id {
-    group_label: "Success Plan FK"
+    group_label: "SP FKs"
     type: string
     sql: ${TABLE}.status_id ;;
     description: "GS status ID associated with the success plan."
   }
 
   dimension: sf_opportunity_id {
-    group_label: "Success Plan FK"
+    group_label: "SP FKs"
     type: string
     sql: ${TABLE}.sf_opportunity_id ;;
     description: "Salesforce id - used for mapping between sales opportunities and gainsight success plans"
   }
 
   dimension: success_plan_name {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.success_plan_name ;;
     link: {
@@ -158,63 +158,63 @@
   }
 
   dimension: success_plan_country {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.success_plan_country ;;
     description: "Country of onboarding project for the success plan."
   }
 
   dimension: country_code {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.country_code ;;
     description: "Country code of onboarding project for the success plan."
   }
 
   dimension: success_plan_location {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.success_plan_location ;;
     description: "Location of onboarding project for the success plan."
   }
 
   dimension: location_code {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.location_code ;;
     description: "Location code of onboarding project for the success plan."
   }
 
   dimension: success_plan_type {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.success_plan_type ;;
     description: "Value selected for the Success Plan type."
   }
 
   dimension: success_plan_status {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.success_plan_status ;;
     description: "Value selected for the Success Plan status."
   }
 
   dimension: current_status {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.current_status ;;
     description: "Name of the CTA record."
   }
 
   dimension: entity_name {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.entity_name ;;
     description: "Entity name"
   }
 
   dimension: success_plan_url {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.success_plan_url ;;
     description: "Link to Success Plan"
@@ -256,49 +256,49 @@
   }
 
   dimension: onboarding_journey {
-    group_label: "SP Onboarding Dimensions"
+    group_label: "Onboarding Dimensions"
     type: string
     sql: ${TABLE}.onboarding_journey ;;
     description: "Name of the onboarding journey"
   }
 
   dimension: obm_pulse {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.obm_pulse ;;
     description: "OBM's most recent Pulse on how the onboarding is progressing"
   }
 
   dimension: obm_email {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.owner_email ;;
     description: "Success plan owner email"
   }
 
   dimension: obm {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.owner_name ;;
     description: "Success plan owner name"
   }
 
   dimension: manager_email {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.manager_email ;;
     description: "Email of the manager of a success plan owner"
   }
 
   dimension: manager_name {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.manager_name ;;
     description: "Name of the manager of a success plan owner"
   }
 
   dimension: pim_email {
-    group_label: "PRM/PIM Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.pim_email ;;
     description: "Payroll Implementation Manager email"
@@ -326,154 +326,154 @@
   }
 
   dimension: product {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.product ;;
     description: "Success plan product"
   }
 
   dimension: onboarding_project_name {
-    group_label: "SP Onboarding Dimensions"
+    group_label: "Onboarding Dimensions"
     type: string
     sql: ${TABLE}.onboarding_project_name ;;
     description: "The name of the onboarding project. It contains values such as “OB Proj-15020”."
   }
 
   dimension: kickoff_status {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.kickoff_status ;;
     description: "Indicates the status of the onboarding kick-off call."
   }
 
   dimension: payroll_activation_status {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.payroll_activation_status ;;
     description: "Tracking CDD2/Alviere confirmation and Payroll Product Activation."
   }
 
   dimension: payroll_discovery_call_status {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.payroll_discovery_call_status ;;
     description: "Payroll Discovery call completion status."
   }
 
   dimension: onboarding_status {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.onboarding_status ;;
     description: "Status of Client's Employee set-up on Admin."
   }
 
   dimension: document_submission_status {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.document_submission_status ;;
     description: "Are all required documents uploaded and signed off by Payroll."
   }
 
   dimension: deposit_payment_status {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.deposit_payment_status ;;
     description: "Status of the deposit payment."
   }
 
   dimension: pay_pro_setup {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.pay_pro_setup ;;
     description: "PayPro Setup for US Payroll."
   }
 
   dimension: review_benefits_requirements {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.review_benefits_requirements ;;
     description: "If Action Required - Confirm requirements for Benefits deduction set-up."
   }
 
   dimension: future_benefits_deduction_alignment {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.future_benefits_deduction_alignment ;;
     description: "If Action Required - Align on expected actions on Client side."
   }
 
   dimension: benefits_deduction_setup_status {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.benefits_deduction_setup_status ;;
     description: "If Action Required - Track progress with Benefits deduction set-up."
   }
 
   dimension: ytdparallel_data_review_status {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.ytdparallel_data_review_status ;;
     description: "Tracking Data review status for signing-off on YTD or Parallel run start."
   }
 
   dimension: state_and_local_registration_status {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.state_and_local_registration_status ;;
     description: "Has Client provided all Registration docs and are they signed-off."
   }
 
   dimension: deel_training_status {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.deel_training_status ;;
     description: "Has OBM completed client trainings."
   }
 
   dimension: pim_first_payroll_status {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.pim_first_payroll_status ;;
     description: "PIM: First Payroll Status."
   }
 
   dimension: onboarding_internal_handover_status {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.onboarding_internal_handover_status ;;
     description: "Confirming all internal handovers are completed."
   }
 
   dimension: employees_onboarding_status {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.employees_onboarding_status ;;
     description: "Onboarding status for the employees included in the success plan."
   }
 
   dimension: current_notes_plain_text {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.current_notes_plain_text ;;
     description: "Current plain text field to remove special characters from the Activity Notes field."
   }
 
   dimension: current_onboarding_delay_reason {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.current_onboarding_delay_reason ;;
     description: "Reason behind the onboarding delay."
   }
 
   dimension: current_onboarding_timeline_update_type {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.current_onboarding_timeline_update_type ;;
     description: "Type of onboarding timeline update, which can either be Delayed or Planned."
   }
 
   dimension: monday_com_board {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.monday_com_board ;;
     description: "Link to the Monday platform"
@@ -484,70 +484,70 @@
   }
 
   dimension: sales_expected_total_quantity {
-    group_label: "SP Sales Dimensions"
+    group_label: "Revenue Dimensions"
     type: number
     sql: ${TABLE}.sales_expected_total_quantity ;;
     description: "Total expected sales quantity"
   }
 
   dimension: sales_expected_first_pay_cycle_quantity {
-    group_label: "SP Sales Dimensions"
+    group_label: "Revenue Dimensions"
     type: number
     sql: ${TABLE}.sales_expected_first_pay_cycle_quantity ;;
     description: "First pay-cycle expected sales quantity"
   }
 
   dimension: employees_onboarded {
-    group_label: "SP Onboarding Dimensions"
+    group_label: "Onboarding Dimensions"
     type: number
     sql: ${TABLE}.employees_onboarded ;;
     description: "Number of employees onboarded"
   }
 
   dimension: sales_price_cpq {
-    group_label: "SP Sales Dimensions"
+    group_label: "Revenue Dimensions"
     type: number
     sql: ${TABLE}.sales_price_cpq ;;
     description: "Sales price"
   }
 
   dimension: activated_contracts {
-    group_label: "SP Contract Dimensions"
+    group_label: "Contract Dimensions"
     type: number
     sql: ${TABLE}.activated_contracts ;;
     description: "Number of activated contracts within the success plan scope"
   }
 
   dimension: initial_mrr_sales {
-    group_label: "SP Sales Dimensions"
+    group_label: "Revenue Dimensions"
     type: number
     sql: ${TABLE}.initial_mrr_sales ;;
     description: "Calculated field by product for the expected MRR from a sales perspective"
   }
 
   dimension: initial_mrr_obm {
-    group_label: "SP Onboarding Dimensions"
+    group_label: "Revenue Dimensions"
     type: number
     sql: ${TABLE}.initial_mrr_obm ;;
     description: "Calculated field by product for the expected MRR from a OBM perspective"
   }
 
   dimension: realized_mrr {
-    group_label: "SP Contract Dimensions"
+    group_label: "Revenue Dimensions"
     type: number
     sql: ${TABLE}.realized_mrr ;;
     description: "Calculated field by product for the realized MRR. It is determined by multiplying the activated contracts by the sales price."
   }
 
   dimension: onboarding_complexity_score {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: number
     sql: ${TABLE}.onboarding_complexity_score ;;
     description: "Complexity Score of the OB Project (pulled from SFDC)."
   }
 
   dimension: percent_complete {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: number
     value_format_name: percent_0
     sql: ${TABLE}.percent_complete ;;
@@ -555,105 +555,105 @@
   }
 
   dimension: days_onboarding_extended {
-    group_label: "SP Onboarding Dimensions"
+    group_label: "SP Dimensions"
     type: number
     sql: ${TABLE}.days_onboarding_extended ;;
     description: "Number of days between the Sales Expected Go-Live Date and Current Expected Go-Live Date for a CS Success Plan Onboarding."
   }
 
   dimension: days_onboarding_closure {
-    group_label: "SP Onboarding Dimensions"
+    group_label: "SP Dimensions"
     type: number
     sql: ${TABLE}.days_onboarding_closure ;;
     description: "Number of days between Active Date and Closed Date for a CS Success Plan Onboarding."
   }
 
   dimension: days_onboarding_completion {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: number
     sql: ${TABLE}.days_onboarding_completion ;;
     description: "Number of days between Active Date and Actual Go-Live Date Corrected."
   }
 
   dimension: days_onboarding_delay_sales {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: number
     sql: ${TABLE}.days_onboarding_delay_sales ;;
-    description: "Number of days between Sales Expected Go-Live Date and Actual Go-Live Date Corrected (or Current Date, if it hasn't gone live yet)."
+    description: "Number of delayed days (based on Sales Expected Go-Live Date)."
   }
 
   dimension: days_onboarding_delay_current {
-    group_label: "Success Plan Dimensions"
+    group_label: "SP Dimensions"
     type: number
     sql: ${TABLE}.days_onboarding_delay_current ;;
-    description: "Number of days between Current Expected Go-Live Date and Actual Go-Live Date Corrected (or Current Date, if it hasn't gone live yet)."
+    description: "Number of delayed days (based on Current Expected Go-Live Date)."
   }
 
   dimension: is_created {
-    group_label: "Success Plan Booleans"
+    group_label: "SP Flags"
     type: yesno
     sql: ${TABLE}.is_created ;;
     description: "Returns TRUE if the Success Plan was created on the current date."
   }
 
   dimension: is_open {
-    group_label: "Success Plan Booleans"
+    group_label: "SP Flags"
     type: yesno
     sql: ${TABLE}.is_open ;;
     description: "Returns TRUE if the Success Plan is still open on the current date."
   }
 
   dimension: is_due {
-    group_label: "Success Plan Booleans"
+    group_label: "SP Flags"
     type: yesno
     sql: ${TABLE}.is_due ;;
     description: "Returns TRUE if the Success Plan is due on the current date."
   }
 
   dimension: is_overdue {
-    group_label: "Success Plan Booleans"
+    group_label: "SP Flags"
     type: yesno
     sql: ${TABLE}.is_overdue ;;
     description: "Returns TRUE if the Success Plan is past its due date on the current date."
   }
 
   dimension: is_cancelled {
-    group_label: "Success Plan Booleans"
+    group_label: "SP Flags"
     type: yesno
     sql: ${TABLE}.is_cancelled ;;
     description: "Returns TRUE if the Success Plan is cancelled as of the current date."
   }
 
   dimension: is_closed {
-    group_label: "Success Plan Booleans"
+    group_label: "SP Flags"
     type: yesno
     sql: ${TABLE}.is_closed ;;
     description: "Returns TRUE if the Success Plan is closed as of the current date."
   }
 
   dimension: is_high_potential_account {
-    group_label: "Success Plan Booleans"
+    group_label: "SP Flags"
     type: yesno
     sql: ${TABLE}.is_high_potential_account ;;
     description: "A High Potential Account is an account that has been identified as having significant potential for growth and is therefore given special attention during onboarding and CS processes."
   }
 
   dimension: is_onboarding_extended {
-    group_label: "Success Plan Booleans"
+    group_label: "SP Flags"
     type: yesno
     sql: ${TABLE}.is_onboarding_extended ;;
     description: "Returns TRUE when Current Expected Go-Live Date is greater than Sales Expected Go-Live Date."
   }
 
   dimension: is_onboarding_completed {
-    group_label: "Success Plan Booleans"
+    group_label: "SP Flags"
     type: yesno
     sql: ${TABLE}.is_onboarding_completed ;;
     description: "Returns TRUE if Actual Go-Live Date Corrected exists."
   }
 
   dimension: is_completed_on_time {
-    group_label: "Success Plan Booleans"
+    group_label: "SP Flags"
     type: yesno
     sql: ${TABLE}.is_completed_on_time ;;
     description: "Boolean that determines whether a success plan was completed on time. The evaluation is based on the type of success plan (core, ic, eor, cor, peo, gp, or embedded payroll) and associated milestone dates. The key conditions are:
@@ -663,7 +663,7 @@
   }
 
   dimension: is_completed_on_time_excluding_delays {
-    group_label: "Success Plan Booleans"
+    group_label: "SP Flags"
     type: yesno
     sql: ${TABLE}.is_completed_on_time_excluding_delays ;;
     description: "Boolean that determines whether a success plan was completed on time, excluding OBM preventable delays. If there is at least 1 JIRA ticket where is_delay_obm_preventable = 'Yes' associated with the organization, it defaults to TRUE. Otherwise, it follows the same logic as is_completed_on_time:
@@ -673,7 +673,7 @@
   }
 
   dimension: is_commitment_delivery {
-    group_label: "Success Plan Booleans"
+    group_label: "SP Flags"
     type: yesno
     sql: ${TABLE}.is_commitment_delivery ;;
     description: "Boolean that determines whether a success plan counted towards the monthly commitment delivery. The evaluation is based on the type of success plan (core, ic, eor, cor, peo, gp, or embedded payroll) and associated milestone dates. The key conditions are:
@@ -683,7 +683,7 @@
   }
 
   dimension: is_commitment_delivery_excluding_delays {
-    group_label: "Success Plan Booleans"
+    group_label: "SP Flags"
     type: yesno
     sql: ${TABLE}.is_commitment_delivery_excluding_delays ;;
     description: "Boolean that determines whether a success plan counted towards the monthly commitment delivery, excluding OBM preventable delays. If there is at least 1 JIRA ticket where is_delay_obm_preventable = 'Yes' associated with the organization, it defaults to TRUE. Otherwise, it follows the same logic as is_commitment_delivery:
@@ -693,17 +693,21 @@
   }
 
   dimension: is_onboarding_delayed_sales {
-    group_label: "Success Plan Booleans"
+    group_label: "SP Flags"
     type: yesno
     sql: ${TABLE}.is_onboarding_delayed_sales ;;
-    description: "Returns TRUE if Actual Go-Live Date Corrected (or Current Date, if it hasn't gone live yet) is greater than Sales Expected Go-Live Date."
+    description: "Depends on the success plan type, and returns TRUE if:
+    * Core, IC, EOR & COR: Actual Go-Live Date Corrected (or Current Date, if it hasn't gone live yet) is more than 35 days beyond Sales Expected Go-Live Date
+    * PEO, GP, Embedded Payroll: Actual Go-Live Month Corrected (or Current Month, if it hasn't gone live yet) is later than Sales Expected Go-Live Month"
   }
 
   dimension: is_onboarding_delayed_current {
-    group_label: "Success Plan Booleans"
+    group_label: "SP Flags"
     type: yesno
     sql: ${TABLE}.is_onboarding_delayed_current ;;
-    description: "Returns TRUE if Actual Go-Live Date Corrected (or Current Date, if it hasn't gone live yet) is greater than Current Expected Go-Live Date."
+    description: "Depends on the success plan type, and returns TRUE if:
+    * Core, IC, EOR & COR: Actual Go-Live Date Corrected (or Current Date, if it hasn't gone live yet) is more than 35 days beyond Current Expected Go-Live Date
+    * PEO, GP, Embedded Payroll: Actual Go-Live Month Corrected (or Current Month, if it hasn't gone live yet) is later than Current Expected Go-Live Month"
   }
 
   dimension_group: start {
