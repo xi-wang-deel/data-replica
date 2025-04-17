@@ -7,6 +7,7 @@ sources:
       - name: project
       - name: project_feature
       - name: project_user
+      - name: project_user_deprecated_20250326_000000
       - name: project_dynamic_sampling_bias
       - name: project_team
       - name: project_error_event_tag

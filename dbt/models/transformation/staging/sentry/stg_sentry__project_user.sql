@@ -40,7 +40,7 @@ with final as (
 
         -- Other
 
-    from {{ source('sentry', 'project_user') }}
+    from {{ source('sentry', 'project_user_deprecated_20250326_000000') }} -- Using a temporary deprecated table to work around a Fivetran issue until we get it sorted.
     where _fivetran_deleted = false
 )
 
