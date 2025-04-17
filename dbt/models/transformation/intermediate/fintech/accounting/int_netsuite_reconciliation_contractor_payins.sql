@@ -19,7 +19,7 @@ with load_netsuite as ( /* ns transactions */
 netsuite_by_invoice as ( /* ns group by invoice_id */
     select
         invoice_id as ns_invoice_id,
-        internal_org_id as ns_internal_org_id,
+        profile_id as ns_profile_id,
         transaction_date as ns_transaction_date,
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
@@ -36,7 +36,7 @@ netsuite_payin_invoice_by_transaction_before_2023 as ( /* ns group by transactio
     select
         iff(external_id like 'INVOICE_PAID_TO_CONTRACTOR:%', regexp_substr(external_id, '[0-9]+')::int, null) as ns_transaction_id,
         external_id as ns_external_id,
-        internal_org_id as ns_internal_org_id,
+        profile_id as ns_profile_id,
         transaction_date as ns_transaction_date,
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
@@ -53,7 +53,7 @@ netsuite_payin_invoice_by_transaction_before_2023 as ( /* ns group by transactio
 
 netsuite_by_reconciliation as ( /* ns group by reconcilation and transaction */
     select
-        internal_org_id as ns_internal_org_id,
+        profile_id as ns_profile_id,
         reconciliation_id as ns_reconciliation_id,
         transaction_date as ns_transaction_date,
         sum(lc_amount) as ns_amount_lc,
@@ -71,7 +71,7 @@ netsuite_by_advance as ( /* ns group by transaction id */
     select
         iff(external_id like 'ADVANCE:%', regexp_substr(external_id, '[0-9]+')::int, null) as ns_transaction_id,
         external_id as ns_external_id,
-        internal_org_id as ns_internal_org_id,
+        profile_id as ns_profile_id,
         transaction_date as ns_transaction_date,
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
@@ -88,7 +88,7 @@ netsuite_by_commision_microserve_transaction as ( /* ns group by transaction id 
     select
         iff(external_id like 'INVOICE_PAID_TO_CONTRACTOR:%', regexp_substr(external_id, '[0-9]+')::int, null) as ns_transaction_id,
         external_id as ns_external_id,
-        internal_org_id as ns_internal_org_id,
+        profile_id as ns_profile_id,
         transaction_date as ns_transaction_date,
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
@@ -123,6 +123,12 @@ load_contractor_balances as (
     where cb.transaction_type = 'pay_in'
 ),
 
+unique_contractor_profile as (
+    select distinct
+        profile_id
+    from load_contractor_balances
+),
+
 contractor_balances_funding_transaction as (
     select
         b.*,
@@ -143,7 +149,7 @@ payin_invoice as (
         b.invoice_id,
         null as tms_reconciliation_id,
         ns.ns_journal_entry_id,
-        ns.ns_internal_org_id,
+        ns.ns_profile_id,
         null as ns_transaction_id,
         null as ns_transaction_line_id,
         null as ns_external_id,
@@ -161,11 +167,11 @@ payin_invoice as (
         b.amount_usd,
         ns.ns_amount_lc,
         ns.ns_amount_usd,
-        abs(round(b.amount_local_currency - coalesce(ns.ns_amount_lc, 0), 2)) as diff_lc,
+        abs(round(coalesce(b.amount_local_currency, 0) - coalesce(ns.ns_amount_lc, 0), 2)) as diff_lc,
         diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
 
         -- Booleans
-        coalesce(b.profile_id = ns.ns_internal_org_id, false) as has_same_profile_id,
+        coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         null as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
         coalesce(ns.ns_transaction_date::date = b.paid_at::date, false) as is_date_match,
@@ -198,7 +204,7 @@ payin_invoice_reconciled_by_transaction as (
         b.invoice_id,
         null as tms_reconciliation_id,
         ns.ns_journal_entry_id,
-        ns.ns_internal_org_id,
+        ns.ns_profile_id,
         null as ns_transaction_id,
         null as ns_transaction_line_id,
         null as ns_external_id,
@@ -216,11 +222,11 @@ payin_invoice_reconciled_by_transaction as (
         b.amount_usd,
         ns.ns_amount_lc,
         ns.ns_amount_usd,
-        abs(round(b.amount_local_currency - coalesce(ns.ns_amount_lc, 0), 2)) as diff_lc,
+        abs(round(coalesce(b.amount_local_currency, 0) - coalesce(ns.ns_amount_lc, 0), 2)) as diff_lc,
         diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
 
         -- Booleans
-        coalesce(b.profile_id = ns.ns_internal_org_id, false) as has_same_profile_id,
+        coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         null as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
         coalesce(ns.ns_transaction_date::date = b.paid_at::date, false) as is_date_match,
@@ -254,7 +260,7 @@ pay_in_commission_microverse as (
         b.invoice_id,
         null as tms_reconciliation_id,
         ns.ns_journal_entry_id,
-        ns.ns_internal_org_id,
+        ns.ns_profile_id,
         ns.ns_transaction_id,
         null as ns_transaction_line_id,
         null as ns_external_id,
@@ -272,11 +278,11 @@ pay_in_commission_microverse as (
         b.amount_usd,
         ns.ns_amount_lc,
         ns.ns_amount_usd,
-        abs(round(b.amount_local_currency - coalesce(ns.ns_amount_lc, 0), 2)) as diff_lc,
+        abs(round(coalesce(b.amount_local_currency, 0) - coalesce(ns.ns_amount_lc, 0), 2)) as diff_lc,
         diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
 
         -- Booleans
-        coalesce(b.profile_id = ns.ns_internal_org_id, false) as has_same_profile_id,
+        coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         null as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
         coalesce(ns.ns_transaction_date::date = b.paid_date::date, false) as is_date_match,
@@ -308,7 +314,7 @@ payin_deel_advance as (
         b.invoice_id,
         null as tms_reconciliation_id,
         ns.ns_journal_entry_id,
-        ns.ns_internal_org_id,
+        ns.ns_profile_id,
         null as ns_transaction_id,
         null as ns_transaction_line_id,
         null as ns_external_id,
@@ -326,11 +332,11 @@ payin_deel_advance as (
         b.amount_usd,
         ns.ns_amount_lc,
         ns.ns_amount_usd,
-        abs(round(b.amount_local_currency - coalesce(ns.ns_amount_lc, 0), 2)) as diff_lc,
+        abs(round(coalesce(b.amount_local_currency, 0) - coalesce(ns.ns_amount_lc, 0), 2)) as diff_lc,
         diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
 
         -- Booleans
-        coalesce(b.profile_id = ns.ns_internal_org_id, false) as has_same_profile_id,
+        coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         null as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
         coalesce(ns.ns_transaction_date::date = b.paid_date::date, false) as is_date_match,
@@ -361,7 +367,7 @@ payin_funding_transaction as (
         b.invoice_id,
         b.tms_reconciliation_id,
         ns.ns_journal_entry_id,
-        ns.ns_internal_org_id,
+        ns.ns_profile_id,
         null as ns_transaction_id,
         null as ns_transaction_line_id,
         null as ns_external_id,
@@ -379,11 +385,11 @@ payin_funding_transaction as (
         b.amount_usd,
         ns.ns_amount_lc,
         ns.ns_amount_usd,
-        abs(round(b.amount_local_currency - coalesce(ns.ns_amount_lc, 0), 2)) as diff_lc,
+        abs(round(coalesce(b.amount_local_currency, 0) - coalesce(ns.ns_amount_lc, 0), 2)) as diff_lc,
         diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
 
         -- Booleans
-        coalesce(b.profile_id = ns.ns_internal_org_id, false) as has_same_profile_id,
+        coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         coalesce(b.tms_reconciliation_id is not null, false) as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
         coalesce(ns.ns_transaction_date::date = b.tms_transaction_date::date, false) as is_date_match,
@@ -411,7 +417,7 @@ payin_deel_advance as (
         b.invoice_id,
         null as tms_reconciliation_id,
         ns.ns_journal_entry_id,
-        ns.ns_internal_org_id,
+        ns.ns_profile_id,
         null as ns_transaction_id,
         null as ns_transaction_line_id,
         null as ns_external_id,
@@ -430,11 +436,11 @@ payin_deel_advance as (
         b.amount_usd,
         ns.ns_amount_lc,
         ns.ns_amount_usd,
-        abs(round(b.amount_local_currency - coalesce(ns.ns_amount_lc, 0), 2)) as diff_lc,
+        abs(round(coalesce(b.amount_local_currency, 0) - coalesce(ns.ns_amount_lc, 0), 2)) as diff_lc,
         diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
 
         -- Booleans
-        coalesce(b.profile_id = ns.ns_internal_org_id, false) as has_same_profile_id,
+        coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         null as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
         coalesce(ns.ns_transaction_date::date = b.paid_date::date, false) as is_date_match,
@@ -465,7 +471,7 @@ payin_null_subtype as (
         b.invoice_id,
         null as tms_reconciliation_id,
         null as ns_journal_entry_id,
-        null as ns_internal_org_id,
+        null as ns_profile_id,
         null as ns_transaction_id,
         null as ns_transaction_line_id,
         null as ns_external_id,
@@ -517,7 +523,7 @@ pay_in_refund_to_contractor as (
         b.invoice_id,
         null as tms_reconciliation_id,
         null as ns_journal_entry_id,
-        null as ns_internal_org_id,
+        null as ns_profile_id,
         null as ns_transaction_id,
         null as ns_transaction_line_id,
         null as ns_external_id,
@@ -592,7 +598,7 @@ payin_transaction_not_implemented as (
         b.invoice_id,
         null as tms_reconciliation_id,
         null as ns_journal_entry_id,
-        null as ns_internal_org_id,
+        null as ns_profile_id,
         null as ns_transaction_id,
         null as ns_transaction_line_id,
         null as ns_external_id,
@@ -672,7 +678,7 @@ transaction_netsuite_only as (
         null as invoice_id,
         ns.reconciliation_id as tms_reconciliation_id,
         ns.journal_entry_id as ns_journal_entry_id,
-        ns.internal_org_id as ns_internal_org_id,
+        ns.profile_id as ns_profile_id,
         ns.transaction_id as ns_transaction_id,
         ns.unique_key as ns_transaction_line_id,
         ns.external_id as ns_external_id,
@@ -691,8 +697,8 @@ transaction_netsuite_only as (
         null as amount_usd,
         ns.lc_amount as ns_amount_lc,
         ns.usd_amount as ns_amount_usd,
-        null as diff_lc,
-        null as diff_usd,
+        ns.lc_amount as diff_lc,
+        ns.usd_amount as diff_usd,
 
         -- Booleans
         null as has_same_profile_id,
@@ -740,6 +746,15 @@ unioned_platform_and_netsuite as (
     from transaction_netsuite_only
 ),
 
+joined_platform_profile_id as (
+    select
+        u.*,
+        iff(p.profile_id is not null, true, false) as is_netsuite_profile_in_contractor_balance
+
+    from unioned_platform_and_netsuite as u
+    left join unique_contractor_profile as p on p.profile_id=u.ns_profile_id
+),
+
 final as (
     select
         -- IDs
@@ -755,7 +770,7 @@ final as (
         invoice_id,
         tms_reconciliation_id,
         ns_journal_entry_id,
-        ns_internal_org_id,
+        ns_profile_id,
         ns_transaction_id,
         ns_transaction_line_id,
         ns_external_id,
@@ -808,6 +823,7 @@ final as (
             when
                 ns_external_id like 'CONTRACTOR_WITHDRAWAL_FEES_RECOGNITION:%' or ns_external_id like 'CONTRACTOR_WITHDRAWAL:%'
                 then 'Case 13: Possible failed withdrawal un-matched'
+            when is_netsuite_profile_in_contractor_balance = false then 'Case 14: Netsuite profile_id not in contractor balance'
             else 'Case 99: other'
         end as match_case_description,
 
@@ -837,7 +853,7 @@ final as (
 
         -- Semi-structured data
 
-    from unioned_platform_and_netsuite
+    from joined_platform_profile_id
 )
 
 select *

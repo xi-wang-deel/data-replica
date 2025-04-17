@@ -4,7 +4,7 @@
 Flag if NS and platform profile_id are the same
 {% enddocs %}
 
-{% docs int_netsuite_reconciliation_contractor_payins__ns_internal_org_id %}
+{% docs int_netsuite_reconciliation_contractor_payins__ns_profile_id %}
 Profile_id from netsuite
 {% enddocs %}
 

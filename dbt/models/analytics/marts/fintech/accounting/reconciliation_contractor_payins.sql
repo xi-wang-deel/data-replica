@@ -16,7 +16,7 @@ with final as (
         invoice_id,
         tms_reconciliation_id,
         ns_journal_entry_id,
-        ns_internal_org_id,
+        ns_profile_id,
         ns_transaction_id,
         ns_transaction_line_id,
         ns_external_id,

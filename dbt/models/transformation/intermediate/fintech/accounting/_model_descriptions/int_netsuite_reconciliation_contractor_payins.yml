@@ -21,9 +21,9 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_payins__has_same_profile_id") }}
 
-      - name: ns_internal_org_id
+      - name: ns_profile_id
         description: |
-          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_internal_org_id") }}
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_profile_id") }}
 
       - name: ns_journal_entry_id
         description: |
