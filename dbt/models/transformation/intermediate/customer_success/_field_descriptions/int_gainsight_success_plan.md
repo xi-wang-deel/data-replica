@@ -17,11 +17,11 @@ Gainsight user name of the manager of the success plan owner.
 {% enddocs %}
 
 {% docs int_gainsight_success_plan__is_cancelled %}
-Returns TRUE if the Success Plan has a status of 'Cancelled'
+Returns TRUE if the Success Plan is cancelled as of the current date.'
 {% enddocs %}
 
 {% docs int_gainsight_success_plan__cancelled_date %}
-Date that the success plan status was changed to Cancelled - this is created through an activity timeline triggered on the status change for a given SP. Please note we backfill some data using the closed_date, this is due to the cancellation event being created after Gainsight implementation.
+Date when the success plan status was changed to Cancelled - this is created through an activity timeline triggered on the status change for a given SP. Please note we backfill some data using the closed_date, this is due to the cancellation event being created after Gainsight implementation.
 {% enddocs %}
 
 {% docs int_gainsight_success_plan__latest_commitment_month %}

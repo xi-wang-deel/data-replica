@@ -24,6 +24,10 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__gs_creator_id") }}
 
+      - name: sf_owner_id
+        description: |
+          {{ doc("stg_gainsight_deel__user__sf_user_id") }}
+
       - name: gs_owner_id
         description: |
           {{ doc("stg_gainsight_deel__success_plan__gs_owner_id") }}
@@ -31,10 +35,6 @@ models:
       - name: pim_id
         description: |
           {{ doc("stg_gainsight_deel__success_plan__pim_id") }}
-
-      - name: sf_owner_id
-        description: |
-          {{ doc("stg_gainsight_deel__user__sf_user_id") }}
 
       - name: gs_manager_id
         description: |
@@ -112,14 +112,6 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__prmpim_email") }}
 
-      - name: pim_1_email
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__pim_1_email") }}
-
-      - name: pim_2_email
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__pim_2_email") }}
-
       - name: prm_1_email
         description: |
           {{ doc("stg_gainsight_deel__success_plan__prm_1_email") }}
@@ -127,6 +119,14 @@ models:
       - name: prm_2_email
         description: |
           {{ doc("stg_gainsight_deel__success_plan__prm_2_email") }}
+
+      - name: pim_1_email
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__pim_1_email") }}
+
+      - name: pim_2_email
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__pim_2_email") }}
 
       - name: onboarding_journey
         description: |
@@ -152,162 +152,6 @@ models:
         description: |
           {{ doc("int_gainsight_success_plan__manager_name") }}
 
-      - name: product
-        description: |
-          {{ doc("int_gainsight_success_plan_by_product__product") }}
-
-      - name: percent_complete
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__percent_complete") }}
-
-      - name: days_implementation_completion
-        description: |
-          {{ doc("cs_onboarding__days_implementation_completion") }}
-
-      - name: days_onboarding_completion
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__days_onboarding_completion") }}
-
-      - name: onboarding_complexity_score
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__onboarding_complexity_score") }}
-
-      - name: sales_expected_total_quantity
-        description: |
-          {{ doc("int_gainsight_success_plan_by_product__sales_expected_total_quantity") }}
-
-      - name: employees_onboarded
-        description: |
-          {{ doc("int_gainsight_success_plan_by_product__employees_onboarded") }}
-
-      - name: sales_price_cpq
-        description: |
-          {{ doc("int_gainsight_success_plan_by_product__sales_price_cpq") }}
-
-      - name: sales_expected_first_pay_cycle_quantity
-        description: |
-          {{ doc("int_gainsight_success_plan_by_product__sales_expected_first_pay_cycle_quantity") }}
-
-      - name: initial_mrr_sales
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__initial_mrr_sales") }}
-
-      - name: initial_mrr_obm
-        description: |
-          {{ doc("int_gainsight_success_plan_by_product__initial_mrr_obm") }}
-
-      - name: activated_contracts
-        description: |
-           {{ doc("cs_onboarding__activated_contracts") }}
-
-      - name: activated_contracts
-        description: |
-           {{ doc("cs_onboarding__realized_mrr") }}
-
-      - name: is_created
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__is_created") }}
-
-      - name: is_open
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__is_open") }}
-
-      - name: is_due
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__is_due") }}
-
-      - name: is_overdue
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__is_overdue") }}
-
-      - name: is_cancelled
-        description: |
-          {{ doc("int_gainsight_success_plan__is_cancelled") }}
-
-      - name: is_closed
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__is_closed") }}
-
-      - name: is_onboarding_delayed
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__is_onboarding_delayed") }}
-
-      - name: is_high_potential_account 
-        description: |
-          {{ doc("stg_salesforce_deel_accounts__is_high_potential_account") }}
-
-      - name: is_completed_on_time 
-        description: |
-          {{ doc("cs_onboarding__is_completed_on_time") }}
-
-      - name: is_completed_on_time_excluding_delays
-        description: |
-          {{ doc("cs_onboarding__is_completed_on_time_excluding_delays") }}
-
-      - name: is_commitment_delivery 
-        description: |
-          {{ doc("cs_onboarding__is_commitment_delivery") }}
-
-      - name: start_date
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__start_date") }}
-
-      - name: actual_start_date 
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__actual_start_date") }}
-
-      - name: due_date
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__due_date") }}
-
-      - name: created_date
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__created_date") }}
-
-      - name: active_date
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__active_date") }}
-
-      - name: cancelled_date
-        description: |
-          {{ doc("int_gainsight_success_plan__cancelled_date") }}
-
-      - name: closed_date
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__closed_date") }}
-
-      - name: current_expected_go_live_date
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__current_expected_go_live_date") }}
-
-      - name: target_first_payment_date 
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__target_first_payment_date") }}
-
-      - name: expected_first_payroll_start_date 
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__expected_first_payroll_start_date") }}
-
-      - name: sales_expected_go_live_date 
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__sales_expected_go_live_date") }}
-
-      - name: latest_commitment_month
-        description: |
-          {{ doc("int_gainsight_success_plan__latest_commitment_month") }}
-
-      - name: actual_go_live_date_corrected
-        description: |
-          {{ doc("cs_onboarding__actual_go_live_date_corrected") }}
-
-      - name: created_at
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__updated_at") }}
-
-      - name: updated_at
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__created_at") }}
-
       - name: pim_email
         description: |
           {{ doc("int_gainsight_success_plan__pim_email") }}
@@ -323,6 +167,10 @@ models:
       - name: pim_manager_name
         description: |
           {{ doc("int_gainsight_success_plan__pim_manager_name") }}
+
+      - name: product
+        description: |
+          {{ doc("int_gainsight_success_plan_by_product__product") }}
 
       - name: onboarding_project_name
         description: |
@@ -392,6 +240,10 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__employees_onboarding_status") }}
 
+      - name: current_notes_plain_text
+        description: |
+          {{ doc("int_gainsight_activity_timeline__current_notes_plain_text") }}
+
       - name: current_onboarding_delay_reason
         description: |
           {{ doc("int_gainsight_activity_timeline__current_onboarding_delay_reason") }}
@@ -400,14 +252,190 @@ models:
         description: |
           {{ doc("int_gainsight_activity_timeline__current_onboarding_timeline_update_type") }}
 
-      - name: current_notes_plain_text
+      - name: monday_com_board
         description: |
-          {{ doc("int_gainsight_activity_timeline__current_notes_plain_text") }}
+          {{ doc("stg_gainsight_deel__success_plan__monday_com_board") }}
+
+      - name: sales_expected_total_quantity
+        description: |
+          {{ doc("int_gainsight_success_plan_by_product__sales_expected_total_quantity") }}
+
+      - name: sales_expected_first_pay_cycle_quantity
+        description: |
+          {{ doc("int_gainsight_success_plan_by_product__sales_expected_first_pay_cycle_quantity") }}
+
+      - name: employees_onboarded
+        description: |
+          {{ doc("int_gainsight_success_plan_by_product__employees_onboarded") }}
+
+      - name: sales_price_cpq
+        description: |
+          {{ doc("int_gainsight_success_plan_by_product__sales_price_cpq") }}
+
+      - name: activated_contracts
+        description: |
+           {{ doc("cs_onboarding__activated_contracts") }}
+
+      - name: initial_mrr_sales
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__initial_mrr_sales") }}
+
+      - name: initial_mrr_obm
+        description: |
+          {{ doc("int_gainsight_success_plan_by_product__initial_mrr_obm") }}
+
+      - name: realized_mrr
+        description: |
+           {{ doc("cs_onboarding__realized_mrr") }}
+
+      - name: onboarding_complexity_score
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__onboarding_complexity_score") }}
+
+      - name: percent_complete
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__percent_complete") }}
+
+      - name: days_onboarding_extended
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__days_onboarding_extended") }}
+
+      - name: days_onboarding_closure
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__days_onboarding_closure") }}
+
+      - name: days_onboarding_completion
+        description: |
+          {{ doc("cs_onboarding__days_onboarding_completion") }}
+
+      - name: days_onboarding_delay_sales
+        description: |
+          {{ doc("cs_onboarding__days_onboarding_delay_sales") }}
+
+      - name: days_onboarding_delay_current
+        description: |
+          {{ doc("cs_onboarding__days_onboarding_delay_current") }}
+
+      - name: is_created
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__is_created") }}
+
+      - name: is_open
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__is_open") }}
+
+      - name: is_due
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__is_due") }}
+
+      - name: is_overdue
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__is_overdue") }}
+
+      - name: is_cancelled
+        description: |
+          {{ doc("int_gainsight_success_plan__is_cancelled") }}
+
+      - name: is_closed
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__is_closed") }}
+
+      - name: is_high_potential_account 
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__is_high_potential_account") }}
+
+      - name: is_onboarding_extended
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__is_onboarding_extended") }}
+
+      - name: is_onboarding_completed
+        description: |
+          {{ doc("cs_onboarding__is_onboarding_completed") }}
+
+      - name: is_completed_on_time 
+        description: |
+          {{ doc("cs_onboarding__is_completed_on_time") }}
+
+      - name: is_completed_on_time_excluding_delays
+        description: |
+          {{ doc("cs_onboarding__is_completed_on_time_excluding_delays") }}
+
+      - name: is_commitment_delivery 
+        description: |
+          {{ doc("cs_onboarding__is_commitment_delivery") }}
+
+      - name: is_commitment_delivery_excluding_delays
+        description: |
+          {{ doc("cs_onboarding__is_commitment_delivery_excluding_delays") }}
+
+      - name: is_onboarding_delayed_sales 
+        description: |
+          {{ doc("cs_onboarding__is_onboarding_delayed_sales") }}
+
+      - name: is_onboarding_delayed_current 
+        description: |
+          {{ doc("cs_onboarding__is_onboarding_delayed_current") }}
+
+      - name: start_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__start_date") }}
+
+      - name: actual_start_date 
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__actual_start_date") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__due_date") }}
+
+      - name: created_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__created_date") }}
+
+      - name: active_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__active_date") }}
+
+      - name: cancelled_date
+        description: |
+          {{ doc("int_gainsight_success_plan__cancelled_date") }}
+
+      - name: closed_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__closed_date") }}
+
+      - name: current_expected_go_live_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__current_expected_go_live_date") }}
+
+      - name: target_first_payment_date 
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__target_first_payment_date") }}
+
+      - name: expected_first_payroll_start_date 
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__expected_first_payroll_start_date") }}
+
+      - name: sales_expected_go_live_date 
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__sales_expected_go_live_date") }}
+
+      - name: latest_commitment_month
+        description: |
+          {{ doc("int_gainsight_success_plan__latest_commitment_month") }}
+
+      - name: actual_go_live_date_corrected
+        description: |
+          {{ doc("cs_onboarding__actual_go_live_date_corrected") }}
 
       - name: gainsight_latest_activity_date
         description: |
           {{ doc("int_gainsight_activity_timeline__gainsight_latest_activity_date") }}
 
-      - name: monday_com_board
+      - name: created_at
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__monday_com_board") }}
+          {{ doc("stg_gainsight_deel__success_plan__updated_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__created_at") }}

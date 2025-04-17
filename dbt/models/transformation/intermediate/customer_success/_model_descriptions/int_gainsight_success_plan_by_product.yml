@@ -185,13 +185,13 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__percent_complete") }}
 
-      - name: days_onboarding_delay
+      - name: days_onboarding_extended
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__days_onboarding_delay") }}
+          {{ doc("stg_gainsight_deel__success_plan__days_onboarding_extended") }}
 
-      - name: days_onboarding_completion
+      - name: days_onboarding_closure
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__days_onboarding_completion") }}
+          {{ doc("stg_gainsight_deel__success_plan__days_onboarding_closure") }}
 
       - name: onboarding_complexity_score
         description: |
@@ -245,13 +245,13 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__is_closed") }}
 
-      - name: is_onboarding_delayed
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__is_onboarding_delayed") }}
-
       - name: is_high_potential_account 
         description: |
           {{ doc("stg_salesforce_deel_accounts__is_high_potential_account") }}
+
+      - name: is_onboarding_extended
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__is_onboarding_extended") }}
 
       - name: start_date
         description: |

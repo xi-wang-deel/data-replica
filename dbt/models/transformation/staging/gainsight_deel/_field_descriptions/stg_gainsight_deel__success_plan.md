@@ -1,15 +1,15 @@
 # stg_gainsight_deel__success_plan
 
 {% docs stg_gainsight_deel__success_plan__gs_company_id %}
-GS company ID associated with the success plan
+GS company ID associated with the success plan.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__gs_creator_id %}
-GS User ID for the user that created the success plan
+GS User ID for the user that created the success plan.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__gs_owner_id %}
-GS User ID for the user that owns the success plan
+GS User ID for the user that owns the success plan.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__pim_id %}
@@ -17,7 +17,7 @@ Payroll Implementation Manager id.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__status_id %}
-GS status ID associated with the success plan
+GS status ID associated with the success plan.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__sf_opportunity_id %}
@@ -25,39 +25,39 @@ Salesforce id - used for mapping between sales opportunities and gainsight succe
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__entity_id %}
-Entity number - this is sourced from the gainsight field: vitaly_entity_id_gc
+Entity number - this is sourced from the gainsight field: vitaly_entity_id_gc.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__success_plan_id %}
-GS unique ID for the success plan object
+GS unique ID for the success plan object.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__success_plan_type_id %}
-GS type ID for the success plan
+GS type ID for the success plan.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__success_plan_url %}
-Link to Success Plan
+Link to Success Plan.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__prmpim_email %}
-Email for the Payroll Manager or Payroll Implementation Manager who was involved in the GP/USP project
+Email for the Payroll Manager or Payroll Implementation Manager who was involved in the GP/USP project.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__pim_1_email %}
-Email for the first Payroll Implementation Manager who was involved in the GP/USP project
+Email for the first Payroll Implementation Manager who was involved in the GP/USP project.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__pim_2_email %}
-Email for the second Payroll Implementation Manager who was involved in the GP/USP project
+Email for the second Payroll Implementation Manager who was involved in the GP/USP project.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__prm_1_email %}
-Email for the first Payroll Manager who was involved in the GP/USP project
+Email for the first Payroll Manager who was involved in the GP/USP project.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__prm_2_email %}
-Email for the second Payroll Manager who was involved in the GP/USP project
+Email for the second Payroll Manager who was involved in the GP/USP project.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__onboarding_journey %}
@@ -70,55 +70,55 @@ OBM's most up to date "Pulse" of how the onboarding is progressing.
 
 
 {% docs stg_gainsight_deel__success_plan__objective_total %}
-The total number of objectives in a success plan
+The total number of objectives in a success plan.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__objective_closed_won %}
-The number of objectives of status Closed Won in a success plan
+The number of objectives of status Closed Won in a success plan.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__objective_open %}
-The number of objectives of status Open in a success plan
+The number of objectives of status Open in a success plan.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__objective_closed_lost %}
-The number of objectives of status Closed Lost in a success plan
+The number of objectives of status Closed Lost in a success plan.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__task_closed %}
-The number of Tasks that are closed in a success plan (Closed tasks from all objectives in a success plan)
+The number of Tasks that are closed in a success plan (Closed tasks from all objectives in a success plan).
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__task_open %}
-The number of Tasks that are open in a success plan
+The number of Tasks that are open in a success plan.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__employees_onboarded_gp %}
-Number of GP employees onboarded
+Number of GP employees onboarded.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__employees_onboarded_eor %}
-Number of EOR employees onboarded
+Number of EOR employees onboarded.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__employees_onboarded_hris %}
-Number of HRIS direct workers onboarded
+Number of HRIS direct workers onboarded.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__employees_onboarded_ic %}
-Number of ICs onboarded
+Number of ICs onboarded.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__employees_onboarded_shield %}
-Number of Shields onboarded
+Number of Shields onboarded.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__employees_onboarded_peo %}
-Number of PEOs onboarded
+Number of PEOs onboarded.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__employees_onboarded_usp %}
-Number of USPs onboarded
+Number of USPs onboarded.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__sales_expected_total_quantity_gp %}
@@ -206,15 +206,15 @@ USP sales price in the first year from CPQ. Auto-populated from Salesforce.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__percent_complete %}
-Percentage of project completion
+Percentage of project completion.
 {% enddocs %}
 
-{% docs stg_gainsight_deel__success_plan__days_onboarding_delay %}
-Number of days between the planned and actual go-live date for a CS Success Plan Onboarding
+{% docs stg_gainsight_deel__success_plan__days_onboarding_extended %}
+Number of days between the Sales Expected Go-Live Date and Current Expected Go-Live Date for a CS Success Plan Onboarding.
 {% enddocs %}
 
-{% docs stg_gainsight_deel__success_plan__days_onboarding_completion %}
-Number of days between the active date and closed date for a CS Success Plan Onboarding
+{% docs stg_gainsight_deel__success_plan__days_onboarding_closure %}
+Number of days between Active Date and Closed Date for a CS Success Plan Onboarding.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__onboarding_complexity_score %}
@@ -222,51 +222,51 @@ Complexity Score of the OB Project (pulled from SFDC).
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__is_overdue %}
-Returns TRUE if the Success Plan was past its due date on the current day
+Returns TRUE if the Success Plan is past its due date on the current date.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__is_due %}
-Returns TRUE if the Success Plan was due on the current day
+Returns TRUE if the Success Plan is due on the current date.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__is_closed %}
-Returns TRUE if the Success Plan was closed on the current day or prior
+Returns TRUE if the Success Plan is closed as of the current date.
 {% enddocs %}
 
-{% docs stg_gainsight_deel__success_plan__is_onboarding_delayed %}
-Returns TRUE when actual_go_live_date is after planned_go_live_date
+{% docs stg_gainsight_deel__success_plan__is_onboarding_extended %}
+Returns TRUE when Current Expected Go-Live Date is greater than Sales Expected Go-Live Date.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__is_open %}
-Returns TRUE if the Success Plan not closed on the current day
+Returns TRUE if the Success Plan is still open on the current date.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__is_created %}
-Returns TRUE if the Success Plan was created on the current day
+Returns TRUE if the Success Plan was created on the current date.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__success_plan_name %}
-Name of the success plan in Gainsight
+Name of the success plan in Gainsight.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__success_plan_country %}
-Country of onboarding project for the success plan
+Country of onboarding project for the success plan.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__success_plan_location %}
-Location of onboarding project for the success plan
+Location of onboarding project for the success plan.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__entity_name %}
-Entity name
+Entity name.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__created_at %}
-Timestamp of creation for the success plan
+Timestamp of creation for the success plan.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__created_date %}
-Creation date of the success plan
+Creation date of the success plan.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__active_date %}
@@ -282,11 +282,11 @@ Current expected go-live date of the success plan.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__due_date %}
-The due date of a success plan
+The due date of a success plan.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__start_date %}
-The date that the success plan started. 
+The date when the success plan started. 
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__actual_start_date %}

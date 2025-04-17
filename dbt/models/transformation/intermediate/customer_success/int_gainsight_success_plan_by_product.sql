@@ -121,8 +121,8 @@ final as (
         success_plan.task_open,
         success_plan.task_closed,
         success_plan.percent_complete,
-        success_plan.days_onboarding_delay,
-        success_plan.days_onboarding_completion,
+        success_plan.days_onboarding_extended,
+        success_plan.days_onboarding_closure,
         success_plan.onboarding_complexity_score,
         products.sales_expected_total_quantity,
         products.employees_onboarded,
@@ -139,8 +139,8 @@ final as (
         success_plan.is_overdue,
         success_plan.is_cancelled,
         success_plan.is_closed,
-        success_plan.is_onboarding_delayed,
         success_plan.is_high_potential_account,
+        success_plan.is_onboarding_extended,
 
         -- Timestamps
         success_plan.start_date,

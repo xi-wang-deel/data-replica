@@ -203,8 +203,8 @@ final as (
 
         {% endfor %}
 
-        success_plan.days_onboarding_delay,
-        success_plan.days_onboarding_completion,
+        success_plan.days_onboarding_extended,
+        success_plan.days_onboarding_closure,
         success_plan.onboarding_complexity_score,
         success_plan.expected_total_mass_termination_contracts,
 
@@ -215,7 +215,7 @@ final as (
         success_plan.is_overdue,
         success_plan_status = 'Cancelled' as is_cancelled,
         success_plan.is_closed,
-        success_plan.is_onboarding_delayed,
+        success_plan.is_onboarding_extended,
         sf_account.is_high_potential_account,
         success_plan.has_payroll_parallel_run,
         success_plan.has_payroll_gl_configurations,

@@ -93,8 +93,8 @@ with success_plan_history as (
             expected_first_payroll_start_date_gc::date <= actual_go_live_date_gc::date,
             datediff(days, expected_first_payroll_start_date_gc::date, actual_go_live_date_gc::date),
             null
-        ) as days_onboarding_delay,
-        datediff(days, actual_start_date_gc::date, closed_date::date) as days_onboarding_completion,
+        ) as days_onboarding_extended,
+        datediff(days, actual_start_date_gc::date, closed_date::date) as days_onboarding_closure,
         onboarding_complexity_score_gc as onboarding_complexity_score,
         datediff(days, created_date::date, partition_date) as days_since_success_plan_creation,
 
@@ -104,7 +104,7 @@ with success_plan_history as (
         due_date::date = partition_date and closed_date is null as is_due,
         due_date::date < partition_date and closed_date is null as is_overdue,
         closed_date <= partition_date as is_closed,
-        actual_go_live_date_gc::date > planned_go_live_date_gc::date as is_onboarding_delayed,
+        actual_go_live_date_gc::date > expected_first_payroll_start_date_gc::date as is_onboarding_extended,
         payroll_parallel_run_gc as has_payroll_parallel_run,
         payroll_gl_configurations_gc as has_payroll_gl_configurations,
         benefits_included_gc as is_benefit_included,
@@ -239,8 +239,8 @@ final as (
 
         {% endfor %}
 
-        success_plan.days_onboarding_delay,
-        success_plan.days_onboarding_completion,
+        success_plan.days_onboarding_extended,
+        success_plan.days_onboarding_closure,
         success_plan.onboarding_complexity_score,
         success_plan.days_since_success_plan_creation,
         success_plan.expected_total_mass_termination_contracts,
@@ -252,7 +252,7 @@ final as (
         success_plan.is_overdue,
         success_plan_status = 'Cancelled' as is_cancelled,
         success_plan.is_closed,
-        success_plan.is_onboarding_delayed,
+        success_plan.is_onboarding_extended,
         sf_account.is_high_potential_account,
         success_plan.has_payroll_parallel_run,
         success_plan.has_payroll_gl_configurations,

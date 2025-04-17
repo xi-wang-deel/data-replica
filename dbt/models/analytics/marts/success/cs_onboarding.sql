@@ -118,6 +118,7 @@ spec_enriched_by_entity as (
             when lower(spec.success_plan_type) = 'peo' then dle.first_peo_regular_cycle_start_date::date
             else spec.closed_date
         end as actual_go_live_date_corrected,
+        actual_go_live_date_corrected is not null as is_onboarding_completed,
         -- Compares Initial Expected Go-live to Actual Go-live
         -- For Payroll: Both should be in the same month 
         -- For Core: Actual should be max 35 days after Initial Expected
@@ -174,7 +175,20 @@ spec_enriched_by_entity as (
                 then true
             else false
         end as is_commitment_delivery,
-        datediff(day, spec.active_date, actual_go_live_date_corrected) as days_implementation_completion
+        spec.sales_expected_go_live_date <= coalesce(actual_go_live_date_corrected, current_date) as is_onboarding_delayed_sales,
+        spec.current_expected_go_live_date <= coalesce(actual_go_live_date_corrected, current_date) as is_onboarding_delayed_current,
+        datediff(day, spec.active_date, actual_go_live_date_corrected) as days_onboarding_completion,
+        iff(
+            spec.sales_expected_go_live_date <= coalesce(actual_go_live_date_corrected, current_date),
+            datediff(day, spec.sales_expected_go_live_date, coalesce(actual_go_live_date_corrected, current_date)),
+            null
+        ) as days_onboarding_delay_sales,
+        iff(
+            spec.current_expected_go_live_date <= coalesce(actual_go_live_date_corrected, current_date),
+            datediff(day, spec.current_expected_go_live_date, coalesce(actual_go_live_date_corrected, current_date)),
+            null
+        ) as days_onboarding_delay_current
+        
 
     from
         success_plan_enriched_by_contract as spec
@@ -276,10 +290,13 @@ final as (
         specee.initial_mrr_sales,
         specee.initial_mrr_obm,
         specee.activated_contracts * specee.sales_price_cpq as realized_mrr,
-        specee.days_onboarding_completion,
         specee.onboarding_complexity_score,
         specee.percent_complete,
-        specee.days_implementation_completion,
+        specee.days_onboarding_extended,
+        specee.days_onboarding_closure,
+        specee.days_onboarding_completion,
+        specee.days_onboarding_delay_sales,
+        specee.days_onboarding_delay_current,
 
         -- Booleans
         specee.is_created,
@@ -288,11 +305,15 @@ final as (
         specee.is_overdue,
         specee.is_cancelled,
         specee.is_closed,
-        specee.is_onboarding_delayed,
         specee.is_high_potential_account,
+        specee.is_onboarding_extended,
+        specee.is_onboarding_completed,
         specee.is_completed_on_time,
         iff(owopd.organization_id is not null, true, specee.is_completed_on_time) as is_completed_on_time_excluding_delays,
         specee.is_commitment_delivery,
+        iff(owopd.organization_id is not null, true, specee.is_commitment_delivery) as is_commitment_delivery_excluding_delays,
+        specee.is_onboarding_delayed_sales,
+        specee.is_onboarding_delayed_current,
 
         -- Dates
         specee.start_date,

@@ -108,11 +108,11 @@ with final as (
         usp_sales_price_cpq_gc as sales_price_cpq_usp,
         percent_complete / 100.0 as percent_complete,
         iff(
-            planned_go_live_date_gc::date <= actual_go_live_date_gc::date,
-            datediff(days, planned_go_live_date_gc::date, actual_go_live_date_gc::date),
+            expected_first_payroll_start_date_gc::date <= actual_go_live_date_gc::date,
+            datediff(days, expected_first_payroll_start_date_gc::date, actual_go_live_date_gc::date),
             null
-        ) as days_onboarding_delay,
-        datediff(days, active_date::date, closed_date::date) as days_onboarding_completion,
+        ) as days_onboarding_extended,
+        datediff(days, active_date::date, closed_date::date) as days_onboarding_closure,
         onboarding_complexity_score_gc as onboarding_complexity_score,
 
         -- Booleans
@@ -121,7 +121,7 @@ with final as (
         due_date::date = current_date() and closed_date is null as is_due,
         due_date::date < current_date() and closed_date is null as is_overdue,
         closed_date <= current_date() as is_closed,
-        actual_go_live_date_gc::date > expected_first_payroll_start_date_gc::date as is_onboarding_delayed,
+        actual_go_live_date_gc::date > expected_first_payroll_start_date_gc::date as is_onboarding_extended,
         payroll_parallel_run_gc as has_payroll_parallel_run,
         payroll_gl_configurations_gc as has_payroll_gl_configurations,
         benefits_included_gc as is_benefit_included,
