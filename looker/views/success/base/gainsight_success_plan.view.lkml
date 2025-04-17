@@ -225,21 +225,21 @@ view: gainsight_success_plan {
     group_label: "SP Onboarding Dimensions"
     type: number
     sql: ${TABLE}.employees_onboarded_gp ;;
-    description: "Number of GP employees onboarded "
+    description: "Number of GP employees onboarded"
   }
 
   dimension: employees_onboarded_eor {
     group_label: "SP Onboarding Dimensions"
     type: number
     sql: ${TABLE}.employees_onboarded_eor ;;
-    description: "Number of EOR employees onboarded   "
+    description: "Number of EOR employees onboarded"
   }
 
   dimension: employees_onboarded_hris {
     group_label: "SP Onboarding Dimensions"
     type: number
     sql: ${TABLE}.employees_onboarded_hris ;;
-    description: "Number of HRIS direct workers onboarded   "
+    description: "Number of HRIS direct workers onboarded"
   }
 
   dimension: employees_onboarded_ics {
@@ -247,42 +247,42 @@ view: gainsight_success_plan {
     label: "Employees Onboarded Ic"
     type: number
     sql: ${TABLE}.employees_onboarded_ic ;;
-    description: "Number of ICs onboarded   "
+    description: "Number of ICs onboarded"
   }
 
   dimension: employees_onboarded_shield {
     group_label: "SP Onboarding Dimensions"
     type: number
     sql: ${TABLE}.employees_onboarded_shield ;;
-    description: "Number of Shields onboarded   "
+    description: "Number of Shields onboarded"
   }
 
   dimension: employees_onboarded_peo {
     group_label: "SP Onboarding Dimensions"
     type: number
     sql: ${TABLE}.employees_onboarded_peo ;;
-    description: "Number of PEOs onboarded   "
+    description: "Number of PEOs onboarded"
   }
 
   dimension: employees_onboarded_usp {
     group_label: "SP Onboarding Dimensions"
     type: number
     sql: ${TABLE}.employees_onboarded_usp ;;
-    description: "Number of USPs onboarded   "
+    description: "Number of USPs onboarded"
   }
 
-  dimension: days_onboarding_delay {
+  dimension: days_onboarding_extended {
     group_label: "SP Onboarding Dimensions"
     type: number
-    sql: ${TABLE}.days_onboarding_delay ;;
-    description: "Number of days between the planned and actual go-live date for a CS Success Plan Onboarding"
+    sql: ${TABLE}.days_onboarding_extended ;;
+    description: "Number of days between the Sales Expected Go-Live Date and Current Expected Go-Live Date for a CS Success Plan Onboarding."
   }
 
-  dimension: days_onboarding_completion {
+  dimension: days_onboarding_closure {
     group_label: "SP Onboarding Dimensions"
     type: number
-    sql: ${TABLE}.days_onboarding_completion ;;
-    description: "Number of days between the actual start date and closed date of a success plan"
+    sql: ${TABLE}.days_onboarding_closure ;;
+    description: "Number of days between Active Date and Closed Date for a CS Success Plan Onboarding."
   }
 
   dimension: is_high_potential_account {
@@ -474,11 +474,11 @@ view: gainsight_success_plan {
     description: "Returns TRUE if the Success Plan was closed on the current day or prior"
   }
 
-  dimension: is_onboarding_delayed {
+  dimension: is_onboarding_extended {
     group_label: "SP Onboarding Dimensions"
     type: yesno
-    sql: ${TABLE}.is_onboarding_delayed ;;
-    description: "Returns TRUE when actual_go_live_date is after planned_go_live_date"
+    sql: ${TABLE}.is_onboarding_extended ;;
+    description: "Returns TRUE when Current Expected Go-Live Date is greater than Sales Expected Go-Live Date."
   }
 
   dimension: start_date {

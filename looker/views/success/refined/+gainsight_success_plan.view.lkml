@@ -8,11 +8,11 @@ view: +gainsight_success_plan {
 
 #{
 
-  measure: sum_days_onboarding_delay {
+  measure: sum_days_onboarding_extended {
     group_label: "SP Onboarding Measures"
     type: sum
-    sql: ${TABLE}.days_onboarding_delay ;;
-    description: "Sum of the number of days between the planned and actual go-live date for a CS Success Plan Onboarding"
+    sql: ${TABLE}.days_onboarding_extended ;;
+    description: "Sum of the number of days between the Sales Expected Go-Live Date and Current Expected Go-Live Date for a CS Success Plan Onboarding."
   }
 
   measure: sum_objective_closed_won {
@@ -167,11 +167,11 @@ view: +gainsight_success_plan {
     description: "The percent of success plans that were cancelled out of the total count of success plans"
   }
 
-  measure: avg_days_onboarding_completion {
+  measure: avg_days_onboarding_closure {
     group_label: "SP Onboarding Measures"
     type: average
-    sql: ${days_onboarding_completion} ;;
-    description: "AVG of the number of days between the actual start date and closed date of a success plan"
+    sql: ${days_onboarding_closure} ;;
+    description: "AVG number of days between Active Date and Closed Date for a CS Success Plan Onboarding."
   }
 
   parameter: gp_onboarding_kpi_param {

@@ -2,68 +2,38 @@ include: "../base/cs_onboarding.view.lkml"
 
 view:  +cs_onboarding {
 
-# #####################
-# MEASURES
-# #####################
+######################
+#####  MEASURES  #####
+######################
 
 #{
-
+  ### Revenue ###
   measure: sum_sales_expected_total_quantity {
-    group_label: "SP Sales Measures"
+    group_label: "Revenue Metrics"
     type: sum
     sql: ${TABLE}.sales_expected_total_quantity ;;
     description: "Sum of the total expected sales quantity"
     drill_fields: [detail*]
   }
 
-  measure: sum_sales_price_cpq {
-    group_label: "SP Sales Measures"
-    type: sum
-    sql: ${TABLE}.sales_price_cpq ;;
-    description: "Sum of sales price"
-    drill_fields: [detail*]
-  }
-
-  measure: sum_obm_expected_first_paycycle_quantity {
-    group_label: "SP Onboarding Measures"
-    type: sum
-    sql: ${TABLE}.employees_onboarded ;;
-    description: "Sum of employees onboarded"
-    drill_fields: [detail*]
-    link: {
-      label: "Total Contracts Onboarded by Product"
-      url: "
-      {% assign vis_config = '{\"type\": \"looker_column\", \"show_value_labels\" : true}' %}
-      {{ obm_expected_first_paycycle_quantity_product_detail._link }}&vis_config={{ vis_config | encode_uri }}&sorts=sum_obm_expected_first_paycycle_quantity+desc"
-    }
-  }
-
-  measure: sum_activated_contracts {
-    group_label: "SP Contract Measures"
-    type: sum
-    sql: ${TABLE}.activated_contracts ;;
-    description: "Sum of activated contracts within the success plan scope"
-    drill_fields: [detail*]
-  }
-
-  measure: avg_days_onboarding_completion {
-    group_label: "SP Onboarding Measures"
-    type: average
-    sql: ${TABLE}.days_onboarding_completion ;;
-    description: "AVG of the number of days between the actual start date and closed date of a success plan"
-    drill_fields: [success_plan_detail*]
-  }
-
   measure: sum_sales_expected_first_pay_cycle_quantity {
-    group_label: "SP Sales Measures"
+    group_label: "Revenue Metrics"
     type: sum
     sql: ${TABLE}.sales_expected_first_pay_cycle_quantity ;;
     description: "Sum of the first pay-cycle expected sales quantity"
     drill_fields: [detail*]
   }
 
+  measure: sum_sales_price_cpq {
+    group_label: "Revenue Metrics"
+    type: sum
+    sql: ${TABLE}.sales_price_cpq ;;
+    description: "Sum of sales price"
+    drill_fields: [detail*]
+  }
+
   measure: sum_initial_mrr_sales {
-    group_label: "SP Sales Measures"
+    group_label: "Revenue Metrics"
     type: sum
     sql: ${TABLE}.initial_mrr_sales ;;
     description: "Sum of the intitial MRR from sales perspective"
@@ -72,7 +42,7 @@ view:  +cs_onboarding {
   }
 
   measure: sum_initial_mrr_obm {
-    group_label: "SP Onboarding Measures"
+    group_label: "Revenue Metrics"
     type: sum
     sql: ${TABLE}.initial_mrr_obm ;;
     description: "Sum of the intitial MRR from OBM perspective"
@@ -87,7 +57,7 @@ view:  +cs_onboarding {
   }
 
   measure: sum_realized_mrr {
-    group_label: "SP Contract Measures"
+    group_label: "Revenue Metrics"
     type: sum
     sql: ${TABLE}.realized_mrr ;;
     description: "Sum of the realized MRR"
@@ -95,35 +65,82 @@ view:  +cs_onboarding {
     value_format_name: currency_value_format_2dec
   }
 
-  measure: count_success_plan {
-    group_label: "SP Measures"
-    type: count_distinct
-    sql: ${TABLE}.success_plan_id ;;
-    description: "Count distinct success plans"
-    value_format_name: decimal_0
+  ### Onboarding ###
+  measure: avg_days_onboarding_extended {
+    group_label: "Onboarding Metrics"
+    label: "AVG Days Onboarding Extended"
+    type: average
+    sql: ${TABLE}.days_onboarding_extended ;;
+    description: "AVG of the number of days between Sales Expected Go-Live Date and Current Expected Go-Live Date for a CS Success Plan Onboarding."
     drill_fields: [success_plan_detail*]
+    value_format_name: decimal_2
   }
 
-  measure: count_organizations {
-    group_label: "SP Organization Measures"
-    type: count_distinct
-    sql: ${TABLE}.organization_id ;;
-    description: "Count distinct organizations"
-    value_format_name: decimal_0
-    drill_fields: [organization_detail*]
+  measure: avg_days_onboarding_closure {
+    group_label: "Onboarding Metrics"
+    label: "AVG Days Onboarding Closure"
+    type: average
+    sql: ${TABLE}.days_onboarding_closure ;;
+    description: "AVG of the number of days between Active Date and Closed Date for a CS Success Plan Onboarding."
+    drill_fields: [success_plan_detail*]
+    value_format_name: decimal_2
   }
 
-  measure: count_extended_success_plan {
-    group_label: "SP Measures"
+  measure: avg_days_onboarding_completion {
+    group_label: "Onboarding Metrics"
+    label: "AVG Days Onboarding Completion"
+    type: average
+    sql: ${TABLE}.days_onboarding_completion ;;
+    description: "AVG of the number of days between Active Date and Actual Go-Live Date Corrected for a CS Success Plan Onboarding."
+    drill_fields: [success_plan_detail*]
+    value_format_name: decimal_2
+  }
+
+  measure: avg_days_onboarding_delay_sales {
+    group_label: "Onboarding Metrics"
+    label: "AVG Days Onboarding Delay (Sales)"
+    type: average
+    sql: ${TABLE}.days_onboarding_delay_sales ;;
+    description: "AVG of the number of days between Sales Expected Go-Live Date and Actual Go-Live Date Corrected (or Current Date, if it hasn't gone live yet)."
+    drill_fields: [success_plan_detail*]
+    value_format_name: decimal_2
+  }
+
+  measure: avg_days_onboarding_delay_current {
+    group_label: "Onboarding Metrics"
+    label: "AVG Days Onboarding Delay (Current)"
+    type: average
+    sql: ${TABLE}.days_onboarding_delay_current ;;
+    description: "AVG of the number of days between Current Expected Go-Live Date and Actual Go-Live Date Corrected (or Current Date, if it hasn't gone live yet)."
+    drill_fields: [success_plan_detail*]
+    value_format_name: decimal_2
+  }
+
+  measure: count_success_plan_extended {
+    group_label: "Onboarding Metrics"
+    label: "Count SPs Extended"
     type: count_distinct
     sql: ${TABLE}.success_plan_id ;;
-    description: "Count distinct extended success plans"
-    filters: [is_onboarding_delayed: "yes"]
+    description: "Count of distinct success plans where Current Expected Go-Live Date is greater than Sales Expected Go-Live Date."
+    filters: [is_onboarding_extended: "yes"]
     drill_fields: [extended_success_plan_detail*]
+    value_format_name: decimal_0
+  }
+
+  measure: count_success_plan_completed {
+    group_label: "Onboarding Metrics"
+    label: "Count SPs Completed"
+    type: count_distinct
+    sql: ${TABLE}.success_plan_id ;;
+    description: "Count of distinct success plans where an Actual Go-Live Date Corrected exists."
+    filters: [is_onboarding_completed: "yes"]
+    drill_fields: [extended_success_plan_detail*]
+    value_format_name: decimal_0
   }
 
   measure: count_success_plan_completed_on_time {
-    group_label: "SP Measures"
+    group_label: "Onboarding Metrics"
+    label: "Count SPs Completed On Time"
     type: count_distinct
     sql: ${TABLE}.success_plan_id ;;
     description: "Count distinct success plans completed on time."
@@ -133,7 +150,8 @@ view:  +cs_onboarding {
   }
 
   measure: perc_success_plan_completed_on_time {
-    group_label: "SP Measures"
+    group_label: "Onboarding Metrics"
+    label: "% SPs Completed On Time"
     sql: ${count_success_plan_completed_on_time} / nullif(${count_success_plan},0) ;;
     description: "Percentage of success plans completed on time."
     drill_fields: [success_plan_detail_v2*]
@@ -141,25 +159,28 @@ view:  +cs_onboarding {
   }
 
   measure: count_success_plan_completed_on_time_excluding_delays {
-    group_label: "SP Measures"
+    group_label: "Onboarding Metrics"
+    label: "Count SPs Completed On Time (exc. delays)"
     type: count_distinct
     sql: ${TABLE}.success_plan_id ;;
-    description: "Count distinct success plans completed on time."
+    description: "Count distinct success plans completed on time, excluding OBM preventable delays."
     filters: [is_completed_on_time_excluding_delays: "yes"]
     drill_fields: [success_plan_detail_v2*]
     value_format_name: decimal_0
   }
 
   measure: perc_success_plan_completed_on_time_excluding_delays {
-    group_label: "SP Measures"
+    group_label: "Onboarding Metrics"
+    label: "% SPs Completed On Time (exc. delays)"
     sql: ${count_success_plan_completed_on_time_excluding_delays} / nullif(${count_success_plan},0) ;;
-    description: "Percentage of success plans completed on time."
+    description: "Percentage of success plans completed on time, excluding OBM preventable delays."
     drill_fields: [success_plan_detail_v2*]
     value_format_name: percent_0
   }
 
   measure: count_success_plan_commitment_delivery {
-    group_label: "SP Measures"
+    group_label: "Onboarding Metrics"
+    label: "Count SPs Commitment Delivery"
     type: count_distinct
     sql: ${TABLE}.success_plan_id ;;
     description: "Count distinct success plans counting towards the commitment delivery."
@@ -169,11 +190,131 @@ view:  +cs_onboarding {
   }
 
   measure: perc_success_plan_commitment_delivery {
-    group_label: "SP Measures"
+    group_label: "Onboarding Metrics"
+    label: "% SPs Commitment Delivery"
     sql: ${count_success_plan_commitment_delivery} / nullif(${count_success_plan},0) ;;
     description: "Percentage of success plans counting towards the commitment delivery."
     drill_fields: [success_plan_detail_v2*]
     value_format_name: percent_0
+  }
+
+  measure: count_success_plan_commitment_delivery_excluding_delays {
+    group_label: "Onboarding Metrics"
+    label: "Count SPs Commitment Delivery (exc. delays)"
+    type: count_distinct
+    sql: ${TABLE}.success_plan_id ;;
+    description: "Count distinct success plans counting towards the commitment delivery, excluding OBM preventable delays."
+    filters: [is_commitment_delivery_excluding_delays: "yes"]
+    drill_fields: [success_plan_detail_v2*]
+    value_format_name: decimal_0
+  }
+
+  measure: perc_success_plan_commitment_delivery_excluding_delays {
+    group_label: "Onboarding Metrics"
+    label: "% SPs Commitment Delivery (exc. delays)"
+    sql: ${count_success_plan_commitment_delivery_excluding_delays} / nullif(${count_success_plan},0) ;;
+    description: "Percentage of success plans counting towards the commitment delivery, excluding OBM preventable delays."
+    drill_fields: [success_plan_detail_v2*]
+    value_format_name: percent_0
+  }
+
+  measure: count_success_plan_delayed_sales {
+    group_label: "Onboarding Metrics"
+    label: "Count SPs Delayed (Sales)"
+    type: count_distinct
+    sql: ${TABLE}.success_plan_id ;;
+    description: "Count of distinct success plans where Actual Go-Live Date Corrected (or Current Date, if it hasn't gone live yet) is greater than Sales Expected Go-Live Date."
+    filters: [is_onboarding_delayed_sales: "yes"]
+    drill_fields: [success_plan_detail_v2*]
+    value_format_name: decimal_0
+  }
+
+  measure: perc_success_plan_delayed_sales {
+    group_label: "Onboarding Metrics"
+    label: "% SPs Delayed (Sales)"
+    sql: ${count_success_plan_delayed_sales} / nullif(${count_success_plan},0) ;;
+    description: "Percentage of success plans where Actual Go-Live Date Corrected (or Current Date, if it hasn't gone live yet) is greater than Sales Expected Go-Live Date"
+    drill_fields: [success_plan_detail_v2*]
+    value_format_name: percent_0
+  }
+
+  measure: count_success_plan_delayed_current {
+    group_label: "Onboarding Metrics"
+    label: "Count SPs Delayed (Current)"
+    type: count_distinct
+    sql: ${TABLE}.success_plan_id ;;
+    description: "Count of distinct success plans where Actual Go-Live Date Corrected (or Current Date, if it hasn't gone live yet) is greater than Current Expected Go-Live Date."
+    filters: [is_onboarding_delayed_current: "yes"]
+    drill_fields: [success_plan_detail_v2*]
+    value_format_name: decimal_0
+  }
+
+  measure: perc_success_plan_delayed_current {
+    group_label: "Onboarding Metrics"
+    label: "% SPs Delayed (Current)"
+    sql: ${count_success_plan_delayed_current} / nullif(${count_success_plan},0) ;;
+    description: "Percentage of success plans where Actual Go-Live Date Corrected (or Current Date, if it hasn't gone live yet) is greater than Sales Expected Go-Live Date"
+    drill_fields: [success_plan_detail_v2*]
+    value_format_name: percent_0
+  }
+
+  measure: count_in_progress_success_plan {
+    group_label: "Onboarding Metrics"
+    type: count_distinct
+    sql: ${TABLE}.success_plan_id ;;
+    description: "Count distinct in progress success plans"
+    filters: [success_plan_status: "In Progress"]
+    drill_fields: [success_plan_detail*]
+  }
+
+  measure: count_in_progress_success_plan_closing_in_2months {
+    group_label: "Onboarding Metrics"
+    type: count_distinct
+    sql: case when ${success_plan_status} = 'In Progress' and ${current_expected_go_live_date} between date_trunc(month, current_date()) and (date_trunc(month, current_date()) +  INTERVAL '2 MONTH') then ${success_plan_id} end ;;
+    description: "Count distinct in progress success plans with expected go-live in 2 months"
+    drill_fields: [success_plan_detail*]
+  }
+
+  ### Contract ###
+  measure: sum_obm_expected_first_paycycle_quantity {
+    group_label: "Contract Metrics"
+    type: sum
+    sql: ${TABLE}.employees_onboarded ;;
+    description: "Sum of employees onboarded"
+    drill_fields: [detail*]
+    link: {
+      label: "Total Contracts Onboarded by Product"
+      url: "
+      {% assign vis_config = '{\"type\": \"looker_column\", \"show_value_labels\" : true}' %}
+      {{ obm_expected_first_paycycle_quantity_product_detail._link }}&vis_config={{ vis_config | encode_uri }}&sorts=sum_obm_expected_first_paycycle_quantity+desc"
+    }
+  }
+
+  measure: sum_activated_contracts {
+    group_label: "Contract Metrics"
+    type: sum
+    sql: ${TABLE}.activated_contracts ;;
+    description: "Sum of activated contracts within the success plan scope"
+    drill_fields: [detail*]
+  }
+
+  ### General ###
+  measure: count_success_plan {
+    group_label: "General Metrics"
+    type: count_distinct
+    sql: ${TABLE}.success_plan_id ;;
+    description: "Count distinct success plans"
+    value_format_name: decimal_0
+    drill_fields: [success_plan_detail*]
+  }
+
+  measure: count_organizations {
+    group_label: "General Metrics"
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "Count distinct organizations"
+    value_format_name: decimal_0
+    drill_fields: [organization_detail*]
   }
 
   measure: obm_expected_first_paycycle_quantity_product_detail {
@@ -186,23 +327,6 @@ view:  +cs_onboarding {
     drill_fields: [product, sum_initial_mrr_obm]
     hidden:yes
     sql: 1=1 ;;
-  }
-
-  measure: count_in_progress_success_plan {
-    group_label: "SP Measures"
-    type: count_distinct
-    sql: ${TABLE}.success_plan_id ;;
-    description: "Count distinct in progress success plans"
-    filters: [success_plan_status: "In Progress"]
-    drill_fields: [success_plan_detail*]
-  }
-
-  measure: count_inprogress_success_plan_closing_in_2months {
-    group_label: "SP Measures"
-    type: count_distinct
-    sql: case when ${success_plan_status} = 'In Progress' and ${current_expected_go_live_date} between date_trunc(month, current_date()) and (date_trunc(month, current_date()) +  INTERVAL '2 MONTH') then ${success_plan_id} end ;;
-    description: "Count distinct in progress success plans with expected go-live in 2 months"
-    drill_fields: [success_plan_detail*]
   }
 
 # ---------------- Drill Sets ----------------
@@ -228,7 +352,7 @@ view:  +cs_onboarding {
       dim_organization.account_name,
       is_high_potential_account,
       closed_month,
-      avg_days_onboarding_completion,
+      avg_days_onboarding_closure,
       sum_initial_mrr_obm,
       sum_obm_expected_first_paycycle_quantity
     ]
@@ -249,7 +373,7 @@ view:  +cs_onboarding {
         is_completed_on_time,
         is_completed_on_time_excluding_delays,
         is_commitment_delivery,
-        avg_days_onboarding_completion,
+        avg_days_onboarding_closure,
         sum_initial_mrr_obm,
         sum_obm_expected_first_paycycle_quantity
       ]
@@ -265,7 +389,7 @@ view:  +cs_onboarding {
         current_expected_go_live_date,
         organization_id,
         dim_organization.company_name,
-        avg_days_onboarding_completion,
+        avg_days_onboarding_closure,
         sum_initial_mrr_obm,
         sum_obm_expected_first_paycycle_quantity
       ]

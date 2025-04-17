@@ -295,18 +295,18 @@ view: gainsight_success_plan_history {
     description: "Percentage of project completion"
   }
 
-  dimension: days_onboarding_delay {
+  dimension: days_onboarding_extended {
     group_label: "SP Onboarding Dimensions"
     type: number
-    sql: ${TABLE}.days_onboarding_delay ;;
-    description: "Number of days between the planned and actual go-live date for a CS Success Plan Onboarding"
+    sql: ${TABLE}.days_onboarding_extended ;;
+    description: "Number of days between the Sales Expected Go-Live Date and Current Expected Go-Live Date for a CS Success Plan Onboarding."
   }
 
-  dimension: days_onboarding_completion {
+  dimension: days_onboarding_closure {
     group_label: "SP Onboarding Dimensions"
     type: number
-    sql: ${TABLE}.days_onboarding_completion ;;
-    description: "Number of days between the actual start date and closed date for a CS Success Plan Onboarding"
+    sql: ${TABLE}.days_onboarding_closure ;;
+    description: "Number of days between Active Date and Closed Date for a CS Success Plan Onboarding."
   }
 
   dimension: onboarding_complexity_score {
@@ -561,11 +561,11 @@ view: gainsight_success_plan_history {
     description: "Returns TRUE if the Success Plan was closed on the current day or prior"
   }
 
-  dimension: is_onboarding_delayed {
+  dimension: is_onboarding_extended {
     group_label: "Success Plan Booleans"
     type: yesno
-    sql: ${TABLE}.is_onboarding_delayed ;;
-    description: "Returns TRUE when actual_go_live_date is after planned_go_live_date"
+    sql: ${TABLE}.is_onboarding_extended ;;
+    description: "Returns TRUE when Current Expected Go-Live Date is greater than Sales Expected Go-Live Date."
   }
 
   dimension: has_payroll_parallel_run {
