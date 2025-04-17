@@ -42,8 +42,9 @@ invoice as (--handling small transformation to get contract_oid by description a
             )
             or (processed_at is not null)
         )
-        and contract_id in (-230, -243)
-        and status != 'refunded'
+        and contract_id in (-230, -243, -233)
+        and type in ('PAYMENT', 'BACKGROUND_CHECK_FEE_ONE_OFF')
+        and status not in ('refunded', 'credited')
 ),
 
 invoice_contracts as (--joining together invoices + contracts to complement data we don't have in the source
