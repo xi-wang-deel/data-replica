@@ -81,6 +81,7 @@ final as (
             on fs.content_name = cfpm.content_name
         left join funnel_type_mapping_fallback as ftmf
             on fs.content_name = ftmf.content_name
+    qualify row_number() over (partition by fs.unique_key order by fs.form_submitted_at desc) = 1
 )
 
 select * from final
