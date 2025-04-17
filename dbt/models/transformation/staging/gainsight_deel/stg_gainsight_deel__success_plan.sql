@@ -107,12 +107,8 @@ with final as (
         peo_sales_price_cpq_gc as sales_price_cpq_peo,
         usp_sales_price_cpq_gc as sales_price_cpq_usp,
         percent_complete / 100.0 as percent_complete,
-        iff(
-            expected_first_payroll_start_date_gc::date <= actual_go_live_date_gc::date,
-            datediff(days, expected_first_payroll_start_date_gc::date, actual_go_live_date_gc::date),
-            null
-        ) as days_onboarding_extended,
-        datediff(days, active_date::date, closed_date::date) as days_onboarding_closure,
+        datediff(day, expected_first_payroll_start_date_gc::date, actual_go_live_date_gc::date) as days_onboarding_extended,
+        datediff(day, active_date::date, closed_date::date) as days_onboarding_closure,
         onboarding_complexity_score_gc as onboarding_complexity_score,
 
         -- Booleans

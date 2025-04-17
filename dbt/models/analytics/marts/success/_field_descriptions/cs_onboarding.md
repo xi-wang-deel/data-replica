@@ -13,11 +13,11 @@ Number of days between Active Date and Actual Go-Live Date Corrected.
 {% enddocs %}
 
 {% docs cs_onboarding__days_onboarding_delay_sales %}
-Number of days between Sales Expected Go-Live Date and Actual Go-Live Date Corrected (or Current Date, in case it hasn't gone live yet).
+Number of delayed days (based on Sales Expected Go-Live Date).
 {% enddocs %}
 
 {% docs cs_onboarding__days_onboarding_delay_current %}
-Number of days between Current Expected Go-Live Date and Actual Go-Live Date Corrected (or Current Date, in case it hasn't gone live yet).
+Number of delayed days (based on Current Expected Go-Live Date).
 {% enddocs %}
 
 {% docs cs_onboarding__is_onboarding_completed %}
@@ -53,11 +53,15 @@ Boolean that determines whether a success plan counted towards the monthly commi
 {% enddocs %}
 
 {% docs cs_onboarding__is_onboarding_delayed_sales %}
-Returns TRUE if Actual Go-Live Date Corrected (or Current Date, if it hasn't gone live yet) is greater than Sales Expected Go-Live Date.
+Depends on the success plan type, and returns TRUE if:
+* Core, IC, EOR & COR: Actual Go-Live Date Corrected (or Current Date, if it hasn't gone live yet) is more than 35 days beyond Sales Expected Go-Live Date
+* PEO, GP, Embedded Payroll: Actual Go-Live Month Corrected (or Current Month, if it hasn't gone live yet) is later than Sales Expected Go-Live Month
 {% enddocs %}
 
 {% docs cs_onboarding__is_onboarding_delayed_current %}
-Returns TRUE if Actual Go-Live Date Corrected (or Current Date, if it hasn't gone live yet) is greater than Sales Expected Go-Live Date.
+Depends on the success plan type, and returns TRUE if:
+* Core, IC, EOR & COR: Actual Go-Live Date Corrected (or Current Date, if it hasn't gone live yet) is more than 35 days beyond Current Expected Go-Live Date
+* PEO, GP, Embedded Payroll: Actual Go-Live Month Corrected (or Current Month, if it hasn't gone live yet) is later than Current Expected Go-Live Month
 {% enddocs %}
 
 {% docs cs_onboarding__actual_go_live_date_corrected %}
