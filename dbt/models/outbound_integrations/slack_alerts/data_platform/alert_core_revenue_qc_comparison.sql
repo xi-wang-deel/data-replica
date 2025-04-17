@@ -9,12 +9,14 @@
 
 with incremental_metrics as (
     select
-        business_unit,
-        reporting_month,
-        business_unit || reporting_month as unique_key,
-        round(sum(revenue_usd), 0) as rev_analytics,
-        round(sum(existing_business_revenue_usd), 0) as existing_business_rev_analytics
-    from {{ ref('fact_organization_product_monthly') }}
+        opm.business_unit,
+        opm.reporting_month,
+        opm.business_unit || opm.reporting_month as unique_key,
+        round(sum(opm.revenue_usd), 0) as rev_analytics,
+        round(sum(opm.existing_business_revenue_usd), 0) as existing_business_rev_analytics
+    from {{ ref('fact_organization_product_monthly') }} as opm
+    -- exclude organizations that are deleted cf https://docs.google.com/document/d/10zVCW5gA9XNgvWIYZ1Yxt7N2OWSOWd6KXBkPyLFkdX4/edit?tab=t.0
+        inner join {{ ref('base_organization') }} as o on opm.organization_id::varchar = o.organization_id::varchar
     group by all
 ),
 
@@ -27,6 +29,8 @@ source_metrics as (
         round(sum(orm.existing_business_revenue_usd), 0) as existing_business_rev_intermediate
     from
         {{ ref('int_organization_revenue_monthly') }} as orm
+        -- exclude organizations that are deleted cf https://docs.google.com/document/d/10zVCW5gA9XNgvWIYZ1Yxt7N2OWSOWd6KXBkPyLFkdX4/edit?tab=t.0
+        inner join {{ ref('base_organization') }} as o on orm.organization_id::varchar = o.organization_id::varchar
     group by all
 ),
 
