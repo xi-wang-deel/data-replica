@@ -29,8 +29,13 @@ with submissions as ( -- first form submission per email and lead source
             when lead_source_detail_filled = 'benefits tool' then 'Global Benefits Tool'
             when lead_source_detail_filled = 'salary insights' then 'Salary Insights Tool'
             when lead_source_detail_filled = 'eor comparison' then 'Global Employment Comparison'
+            when lead_source_detail_filled in ('ai_chatbot_v1', 'ai_chatbot_v2') then 'AI Chatbot'
+            else lead_source_detail_filled
         end as lead_source,
-        'Growth Tools' as lead_category,
+        case
+            when lead_source_detail_filled in ('ai_chatbot_v1', 'ai_chatbot_v2') then 'AI Lead Gen Chatbots'
+            else 'Growth Tools'
+        end as lead_category,
         event_label,
         page_path,
         page_url,
@@ -42,7 +47,7 @@ with submissions as ( -- first form submission per email and lead source
             'take home calculator', 'leadsourcedetails',
             'benefits tool', 'hris calculator',
             'eor vs entity', 'salary insights',
-            'eor comparison'
+            'eor comparison', 'ai_chatbot_v1', 'ai_chatbot_v2'
         )
         and email is not null
         and not page_url like any ('%localhost%', '%growth.deel.training%') -- exclude internal and test URLs
