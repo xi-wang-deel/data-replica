@@ -15,10 +15,21 @@
     )
 %}
 
+{% set task_sources = dbt_utils.get_column_values(
+        table=ref('int_ops_workload_tasks'),
+        column='tool'
+    )
+%}
+
 {% set active_support_roles =
-    ('Customer Support Specialist',
-    'Customer Support Country Specialist',
-    'Customer Support Client Specialist')
+    {
+     'Customer Support & Services': 'Customer Support Specialist',
+     'Customer Support & Services': 'Customer Support Country Specialist',
+     'Customer Support & Services': 'Customer Support Client Specialist',
+     'FinCrime': 'Fincrime Operations Specialist',
+     'FinTech Support': 'Fintech Support Specialist',
+     'Payment Operations': 'Payment Operations Specialist'
+    }
 %}
 
 with internal_department_costs as (
@@ -42,8 +53,17 @@ with internal_department_costs as (
             else replace(simplified_job_title, 'Payment Operations Associate', 'Payment Operations Specialist') -- hotfix from this https://letsdeel.slack.com/archives/C08E2N8656V/p1744307361589599?thread_ts=1743766318.902079&cid=C08E2N8656V
         end as role_type,
         case
-            when department = 'Customer Support & Services' and role_type not in {{ active_support_roles }}
-                then false
+        -- this creates a boolean to indicate whether a role type is actively contributing to workload.
+        -- For most teams, this defaults to yes, but for some teams, only a subset of roles are actively contributing
+        -- We determine that list in the set variable above.
+            {% for dept, role in active_support_roles.items() %}
+                when department = '{{ dept }}' and role_type = '{{ role }}' then true
+            {% endfor %}
+            when department in (
+                {% for dept in active_support_roles.keys() %}
+                    '{{ dept }}'{% if not loop.last %}, {% endif %}
+                {% endfor %}
+            ) then false
             else true
         end as is_active_role_type -- TODO: eventually get seed to check what kind of cases each role type works on
     from {{ ref('fact_internal_department_costs') }}
@@ -52,11 +72,12 @@ with internal_department_costs as (
 support_cases as (
     select *
     from {{ ref('fact_ops_support_cases') }}
+    where is_outbound = false
 ),
 
-int_admin_tasks as (
+int_workload_tasks as (
     select *
-    from {{ ref('int_ops_workload_admin_tasks') }}
+    from {{ ref('int_ops_workload_tasks') }}
 ),
 
 monthly_support_cases as (
@@ -88,13 +109,15 @@ monthly_ai_cases as (
     group by all
 ),
 
-monthly_admin_tasks as (
+monthly_workload_tasks as (
     select
         date_trunc(month, completed_at) as completed_month,
-        admin_task_team,
-        count(admin_task_id) as admin_tasks
+        team,
+        {% for tool in task_sources %} --noqa
+            count(case when tool = '{{ tool }}' then task_id end) as {{ tool }}_tasks, --noqa
+        {% endfor %} --noqa
     from
-        int_admin_tasks
+        int_workload_tasks
     where completed_at is not null
     group by all
 ),
@@ -138,9 +161,15 @@ joined as (
         coalesce(sc.wechat_support_cases, 0) as wechat_support_cases,
         coalesce(sc.google_rcs_support_cases, 0) as google_rcs_support_cases,
         coalesce(tasks.admin_tasks, 0) as admin_tasks,
+        coalesce(tasks.zendesk_tasks, 0) as zendesk_tasks,
+        coalesce(tasks.jira_tasks, 0) as jira_tasks,
+        coalesce(tasks.workbench_tasks, 0) as workbench_tasks,
 
         -- Dates
-        hc.base_month as month
+        hc.base_month as month,
+
+        -- Booleans
+        hc.is_active_role_type
 
     from
         monthly_headcount as hc
@@ -149,10 +178,10 @@ joined as (
                 hc.base_month = sc.closed_month
                 and hc.department = sc.case_type
                 and hc.is_active_role_type = true -- only want support cases for active role types
-        left join monthly_admin_tasks as tasks
+        left join monthly_workload_tasks as tasks
             on
                 hc.base_month = tasks.completed_month
-                and hc.department = tasks.admin_task_team
+                and hc.department = tasks.team
 
     where
         hc.department is not null
@@ -181,9 +210,15 @@ joined as (
         0 as wechat_support_cases,
         0 as google_rcs_support_cases,
         0 as admin_tasks,
+        0 as zendesk_tasks,
+        0 as jira_tasks,
+        0 as workbench_tasks,
 
         -- Dates
-        ai.closed_month as month
+        ai.closed_month as month,
+
+        -- Booleans
+        true as is_active_role_type
 
     from monthly_ai_cases as ai
 ),
@@ -214,9 +249,13 @@ final as (
         round(div0(wechat_support_cases, monthly_active_roles_per_department), 2) as wechat_support_cases,
         round(div0(google_rcs_support_cases, monthly_active_roles_per_department), 2) as google_rcs_support_cases,
         round(div0(admin_tasks, monthly_active_roles_per_department), 2) as admin_tasks,
+        round(div0(zendesk_tasks, monthly_active_roles_per_department), 2) as zendesk_tasks,
+        round(div0(jira_tasks, monthly_active_roles_per_department), 2) as jira_tasks,
+        round(div0(workbench_tasks, monthly_active_roles_per_department), 2) as workbench_tasks,
 
         -- Booleans
         (role_type = 'AI Chat') as is_ai_role,
+        is_active_role_type,
 
         -- Dates
         month

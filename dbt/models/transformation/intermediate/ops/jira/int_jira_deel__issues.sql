@@ -515,7 +515,7 @@ final as ( -- final to combine all CTEs
         ilspr.issue_description,
         ilspr.resolution,
         ilspr.resolved_at as jira_display_resolved_at,
-        coalesce(resolved.resolved_at, ilspr.resolved_at) as resolved_at,
+        coalesce(resolved.resolved_at, ilspr.resolved_at) as resolved_at_coalesce,
         ilspr.due_date,
         ilspr.project_key,
         ilspr.project_name,
@@ -539,9 +539,9 @@ final as ( -- final to combine all CTEs
         ilspr.form_name,
         ilspr.is_reporter_employee_experience,
         iff(datediff('day', ilspr.created_at, current_date()) > 30, ' 30 days +', to_char(ilspr.created_at, 'yyyy-mm-dd')) as created_date_category,
-        iff(ilspr.resolved_at is null, timestampdiff(day, ilspr.created_at, current_date()), null) as days_open,
-        datediff('hours', ilspr.created_at, ilspr.resolved_at) as hours_to_resolution,
-        datediff('day', ilspr.created_at, ilspr.resolved_at) as days_to_resolution,--to be deleted
+        iff(resolved_at_coalesce is null, timestampdiff(day, ilspr.created_at, current_date()), null) as days_open,
+        datediff('hours', ilspr.created_at, resolved_at_coalesce) as hours_to_resolution,
+        datediff('day', ilspr.created_at, resolved_at_coalesce) as days_to_resolution,--to be deleted
 
         ---OSHD_subcategory & SOP fields
         aifhf.oshd_level,
@@ -1300,7 +1300,6 @@ final as ( -- final to combine all CTEs
             when
                 ilspr.issue_type = 'Vendor Approval'
                 and ilspr.project_key = 'FNCRM' then 'Vendor Approval - Due Diligence'
-            else 'Other'
         end as custom_fincrime_ops_case_category,
         linked_if.caused_by_issue_financial_implications,
         iff(linked_if.caused_by_issue_ids = [], null, linked_if.caused_by_issue_ids) as caused_by_issue_ids,
@@ -1489,5 +1488,5 @@ final as ( -- final to combine all CTEs
             on ilspr.issue_id = csat.issue_id
 )
 
-select *
+select final.* rename resolved_at_coalesce as resolved_at
 from final

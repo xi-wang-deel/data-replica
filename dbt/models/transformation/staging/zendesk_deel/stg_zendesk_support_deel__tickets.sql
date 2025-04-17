@@ -158,7 +158,7 @@ with final as (
         nullif(tic.custom_what_was_the_reason_provided_, '') as g2n_what_was_the_reason_provided,
         nullif(tic.custom_have_you_been_overpaid_or_underpaid_, '') as g2n_have_you_been_overpaid_or_underpaid,
         tic.custom_decline_reason as escalation_decline_reason,
-        tic.custom_outbound_inbound as outbound_inbound,
+        nullif(tic.custom_outbound_inbound, '') as outbound_inbound,
 
         -- Numerics
         tic.custom_ai_sentiment_comment_count as ai_sentiment_comment_count,

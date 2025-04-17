@@ -284,7 +284,7 @@ final as (
         coalesce(
             t.outbound_inbound, -- field directly from ZD
             case -- for tickets both this field was created, we replicate the logic of the field
-                when t.organization_name != 'Deel' and submitter.role = 'agent' and t.first_comment_is_public
+                when coalesce(t.organization_name, '') != 'Deel' and submitter.role = 'agent' and t.first_comment_is_public
                     then 'outbound_ticket'
                 when contains(t.all_tags_aggregated, 'eor_welcome_email')
                     then 'outbound_ticket'
@@ -426,7 +426,6 @@ final as (
                 or t.all_tags_aggregated ilike '%fincrime__proof_of_location%'
                 or t.all_tags_aggregated ilike '%proof_of_location%'
                 then 'POA'
-            else 'Other'
         end as custom_fincrime_ops_case_category,
 
 

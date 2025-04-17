@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: int_ops_workload_zendesk_tasks
+    config:
+      group: ops
+    description:  |
+
+      Intermediate model that tracks ops workload tasks that exist in Zendesk
+      These are mainly tickets; inboundd, outbound, escalations
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_ops_workload_tasks__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: task_id
+        description: |
+          {{ doc("int_ops_workload_tasks__task_id") }}
+
+      - name: duration_hours
+        description: |
+          {{ doc("int_ops_workload_tasks__duration_hours") }}
+
+      - name: task_id_type
+        description: |
+          {{ doc("int_ops_workload_tasks__task_id_type") }}
+
+      - name: task_subtype
+        description: |
+          {{ doc("int_ops_workload_tasks__task_subtype") }}
+
+      - name: task_type
+        description: |
+          {{ doc("int_ops_workload_tasks__task_type") }}
+
+      - name: team
+        description: |
+          {{ doc("int_ops_workload_tasks__team") }}
+
+      - name: tool
+        description: |
+          {{ doc("int_ops_workload_tasks__tool") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("int_ops_workload_tasks__completed_at") }}
+
+      - name: started_at
+        description: |
+          {{ doc("int_ops_workload_tasks__started_at") }}
+

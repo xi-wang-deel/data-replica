@@ -9,14 +9,19 @@
 with int_eor_contracts as (
     select *
     from {{ ref('int_eor_contracts') }}
+    where
+        is_probable_fake_quote = false
+        and is_duplicate = false
+        and eor_type in ('deel', 'affiliate')
 ),
 
 mobility_tasks as (
     select
-        case_id::string as admin_task_id,
-        'Immigration & Mobility' as admin_task_team,
-        iff(is_application_case, 'visa', 'non-visa') as admin_task_type,
-        null as admin_task_subtype,
+        case_id::string as task_id,
+        'case_id' as task_id_type,
+        'Immigration & Mobility' as team,
+        iff(is_application_case, 'visa', 'non-visa') as task_type,
+        null as task_subtype,
         created_at as started_at,
         completed_at,
         datediff(hour, created_at, completed_at) as duration_hours
@@ -28,10 +33,11 @@ mobility_tasks as (
 
 hrx_onboarding_tasks as (
     select
-        eor_contract_id::string as admin_task_id,
-        'HR Experience' as admin_task_team,
-        'onboarding' as admin_task_type,
-        null as admin_task_subtype,
+        eor_contract_id::string as task_id,
+        'eor_contract_id' as task_id_type,
+        'HR Experience' as team,
+        'onboarding' as task_type,
+        null as task_subtype,
         client_signed_at as started_at,
         eor_signed_ea_at as completed_at,
         datediff(hour, client_signed_at, eor_signed_ea_at) as duration_hours
@@ -41,42 +47,58 @@ hrx_onboarding_tasks as (
 
 hrx_offboarding_tasks as (
     select
-        termination_id::string as admin_task_id,
-        'HR Experience' as admin_task_team,
-        'offboarding' as admin_task_type,
-        type as admin_task_subtype,
-        created_at as started_at,
-        end_date as completed_at,
-        iff(end_date is null, null, employee_experience_processing_time_hours) as duration_hours
-    from {{ ref('int_eor_termination_flows') }}
+        t.termination_id::string as task_id,
+        'termination_id' as task_id_type,
+        'HR Experience' as team,
+        'offboarding' as task_type,
+        t.type as task_subtype,
+        t.created_at as started_at,
+        t.end_date as completed_at,
+        iff(t.end_date is null, null, t.employee_experience_processing_time_hours) as duration_hours
+    from {{ ref('int_eor_termination_flows') }} as t
+        inner join int_eor_contracts as e -- inner join to filter out fake quotes and duplicates
+            on t.eor_contract_id = e.eor_contract_id
 ),
 
 hrx_amendment_tasks as (
     select
-        eor_sow_id::string as admin_task_id,
-        'HR Experience' as admin_task_team,
-        'amendment' as admin_task_type,
-        null as admin_task_subtype,
-        created_at as started_at,
-        eor_client_signed_at as completed_at,
-        iff(eor_client_signed_at is null, null, total_processing_time_hours) as duration_hours
-    from {{ ref('int_eor_sow') }}
-    where is_initial = false
+        s.eor_sow_id::string as task_id,
+        'eor_sow_id' as task_id_type,
+        'HR Experience' as team,
+        'amendment' as task_type,
+        null as task_subtype,
+        s.created_at as started_at,
+        s.eor_client_signed_at as completed_at,
+        iff(s.eor_client_signed_at is null, null, s.total_processing_time_hours) as duration_hours
+    from {{ ref('int_eor_sow') }} as s
+        inner join int_eor_contracts as e -- inner join to filter out fake quotes and duplicates
+            on s.eor_contract_id = e.eor_contract_id
+    where s.is_initial = false
 ),
 
-hrx_redline_requests as (
+payment_ops_events as (
     select
-        issue_id::string as admin_task_id,
-        'HR Experience' as admin_task_team,
-        'redline_request' as admin_task_type,
-        null as admin_task_subtype,
+        profile_event_id::string as task_id,
+        'profile_event_id' as task_id_type,
+        'Payment Operations' as team,
+        type as task_type,
+        null as task_subtype,
         created_at as started_at,
-        resolved_at as completed_at,
-        hours_to_resolution as duration_hours
-    from {{ ref('int_jira_deel__issues') }}
+        updated_at as completed_at,
+        datediff(hour, created_at, completed_at) as duration_hours
+    from {{ ref('stg_deel_public__profile_events') }}
     where
-        (issue_type = 'Legal - EA/Redline' or oshd_request_type2 in ('EA Redlines', 'EA Redlines - HRX'))
-        and sop_team = 'HR Experience'
+        type in (
+            'invoices.payment_approved',
+            'invoices.processed',
+            'invoices.refunded',
+            'withdrawal_notification.updated',
+            'withdrawals.cancelled',
+            'withdrawals.paid',
+            'payments.transaction.review_status_changed'
+        )
+        and actor_type = 'AdminAgent'
+        and coalesce(actor_id, '-100') not in ('-100', '430') -- exclude system and alex@deel.com
 ),
 
 unioned_tasks as (
@@ -101,25 +123,30 @@ unioned_tasks as (
     union all
 
     select *
-    from hrx_redline_requests
+    from payment_ops_events
 ),
 
 final as (
     select
         -- IDs
-        admin_task_id,
+        task_id,
 
         -- Strings
-        admin_task_team,
-        admin_task_type,
-        admin_task_subtype,
+        'admin' as tool,
+        task_id_type,
+        team,
+        task_type,
+        task_subtype,
 
         -- Numerics
-        duration_hours
+        duration_hours,
 
         -- Timestamps
-            as started_at,
-        completed_at
+        started_at,
+        completed_at,
+
+        -- Primary key
+        {{ dbt_utils.generate_surrogate_key(['task_id', 'task_id_type', 'task_type']) }} as unique_key
 
     from unioned_tasks
 )
