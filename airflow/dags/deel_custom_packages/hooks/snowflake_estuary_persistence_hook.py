@@ -380,15 +380,19 @@ class SnowflakeEstuaryPersistenceHook():
                     or ((flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz is null and last_record_merged is null)
                 ),
                 full_content as (
-                    select {landing_columns_statement}
+                    select
+                        {landing_columns_statement},
+                        (flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz as _source_ts_ms
                     from {self.snowflake_raw_database}.{snowflake_schema}.{snowflake_table}
                     union all
-                    select {landing_columns_statement}
+                    select
+                        {landing_columns_statement},
+                        (flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz as _source_ts_ms
                     from landing_content
                 )
-                select *
+                select * exclude (_source_ts_ms)
                 from full_content
-                qualify row_number() over (partition by {primary_keys_statement} order by (flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz desc) = 1; -- Keep only the latest version of the given record.
+                qualify row_number() over (partition by {primary_keys_statement} order by coalesce(_source_ts_ms, flow_published_at) desc) = 1; -- Keep only the latest version of the given record.
             """  # noqa: E501
 
             snu.execute_query(
@@ -749,10 +753,14 @@ class SnowflakeEstuaryPersistenceHook():
                             select
                                 {table_columns_statement}
                             from {self.snowflake_landing_database}.{table_schema}.stream_{table_name}
-                            qualify row_number() over (partition by {primary_keys_statement} order by (flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz desc) = 1
+                            qualify row_number() over (partition by {primary_keys_statement} order by coalesce((flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz, flow_published_at) desc) = 1
                         ) as source
                         on {primary_keys_filter_statement}
-                        when matched and ((source.flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz) >= ((target.flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz)
+                        when matched
+                            and (
+                                    ((source.flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz) >= ((target.flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz)
+                                or ((source.flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz is not null and (target.flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz is null)
+                            )
                         then update set {update_table_columns_statement}, target._record_merged_at = current_timestamp()
                         when not matched then insert ({table_columns_statement}, _record_merged_at) values ({insert_value_columns_statement}, current_timestamp())
                     """  # noqa: E501
