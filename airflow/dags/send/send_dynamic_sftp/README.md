@@ -32,7 +32,7 @@ This DAG is particularly useful for automated data exports where data needs to b
 Before using the DAG, ensure the following:
 
 1. **SFTP Setup**: Ensure an SFTP server is set up to receive files.
-2. **AWS Secrets Manager**: Store your SFTP credentials in AWS Secrets Manager for secure access.
+2. **AWS Secrets Manager**: Store your SFTP credentials in AWS Secrets Manager for secure access. The secrets need to be stored as a single json object with the expected keys being `hostname`, `username`, `private_key_content`, `password` and `port`. Search for `VERZUIMMAKELAAR_SFTP_AUTH` in our secrets to see an example.
 
 ## Setting Up the Configuration File
 
@@ -43,14 +43,29 @@ The core of this DAG’s dynamic functionality lies in the `config.yaml` file. E
 - `owner`: The owner of the DAG. This should come from `dbt/models/groups.yml`
 - `schedule_interval`: The frequency at which the DAG should run (cron format).
 - `description`: A brief description of the DAG's purpose.
-- `query_path`: The relative path to the SQL query file that fetches data from Snowflake.
-- `secret`: The name of the AWS secret containing the SFTP credentials.
+- `schema`: The **Outbound Integration** DB schema with your table to be exported.
+- `table`: The table in the schema above to be exported.
+- `secret`: The key of the AWS secret containing the SFTP credentials. This should be stored as a dictionary with the keys `hostname`, `username`, `password`, `private_key_content`, `port`, and `pub_encrypt_key` if the data should be encrypted.
+
+### Optional Fields
+- `client_type`: A string, `sftp` or `ftp`, defaults to `sftp`.
+- `append_date`: A boolean, used to check whether we should append the current date/timestamp at the end of the sent file. Defaults to `True`
+- `date_format`: A string, Date format to be appended at the end of the file name, defaults to `%Y-%m-%d-%H-%M-%S`
+- `data_filters`: A list of string of all the where clauses to be applied while quering the data. Defaults to `None`.
+- `file_delimeter`: A string, separator for the file contents, defaults to `,`
+- `encrypt_data`: A boolean, used to check whether data should be encrypted. Defaults to `False`. If set to true, there must be a `pub_encrypt_key` in the secret
 
 ### Example `config.yaml`:
 ```yaml
-- name: "data_sync"
-  owner: "data_team"
+- name: data_sync
+  owner: data_team
   schedule_interval: "0 6 * * *"
   description: "Run data sync tasks and export results to SFTP."
-  query_path: "queries/data_sync.sql"
-  secret: "sftp_credentials"
+  schema: test_schema
+  table: test_table
+  sftp_folder_name: "some_sftp_folder/"
+  file_prefix: employee_file
+  secret: sftp_credentials_key_in_secrets
+  data_filters: 
+    - name='customer'
+    - date_trunc('month', created_at) = date_trunc('month', current_timestamp)

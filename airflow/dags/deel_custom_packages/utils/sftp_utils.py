@@ -39,7 +39,10 @@ class SFTPClient:
         try:
             if self.private_key_content:
                 private_key_file = StringIO(self.private_key_content)
-                private_key = paramiko.RSAKey.from_private_key(private_key_file, password=self.password)
+                if self.password:
+                    private_key = paramiko.RSAKey.from_private_key(private_key_file, password=self.password)
+                else:
+                    private_key = paramiko.RSAKey.from_private_key(private_key_file)
                 login_credentials["pkey"] = private_key
             else:
                 login_credentials["password"] = self.password

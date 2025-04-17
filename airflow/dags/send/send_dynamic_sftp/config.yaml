@@ -2,16 +2,71 @@
   owner: eor
   schedule_interval: '@daily'
   secret: VERZUIMMAKELAAR_SFTP_AUTH
-  table_name: outbound_integrations.dbt_time_offs.eor_time_off_requests_nl
+  schema: dbt_time_offs
+  table: eor_time_off_requests_nl
   sftp_folder_name: "volledige verzuim historie/"
   file_prefix: deel_eor_timeoff_requests
+  file_delimeter: ";"
   description: send Verzuimmakelaar report via sftp
 
 - name: verzuimmakelaar_employees
   owner: eor
   schedule_interval: '@daily'
   secret: VERZUIMMAKELAAR_SFTP_AUTH
-  table_name: outbound_integrations.dbt_eor.eor_joiners_and_leavers_nl
+  schema: dbt_eor
+  table: eor_joiners_and_leavers_nl
   sftp_folder_name: "Werknemers/"
   file_prefix: employee_file
+  file_delimeter: ";"
   description: send Verzuimmakelaar employees report via sftp
+
+- name: amazon_dsp_deel_be_payroll_report
+  description: Send Deel Belgium DSP payroll report to Amazon SFTP bucket
+  owner: data_platform
+  schedule_interval: '0 0 3 * *' # 3rd day of month
+  secret: AMAZON_DEEL_BE_SFTP
+  schema: dbt_customer_analytics
+  table: deel_payroll_report_test
+  sftp_folder_name: "deel_be_dsp/"
+  file_prefix: test_deel_be_payroll
+  date_format: "%Y%m%d"
+  encrypt_data: true
+
+
+- name: amazon_dsp_deel_it_payroll_report
+  description: Send Deel Italy DSP payroll report to Amazon SFTP bucket
+  owner: data_platform
+  schedule_interval: '0 0 3 * *' # 3rd day of month
+  secret: AMAZON_DEEL_IT_SFTP
+  schema: dbt_customer_analytics
+  table: deel_payroll_report_test
+  sftp_folder_name: "deel_it_dsp/"
+  file_prefix: test_deel_it_payroll
+  date_format: "%Y%m%d"
+  encrypt_data: true
+
+
+- name: amazon_dsp_deel_au_payroll_report
+  description: Send Deel Australia DSP payroll report to Amazon SFTP bucket
+  owner: data_platform
+  schedule_interval: '0 0 3 * *' # 3rd day of month
+  secret: AMAZON_DEEL_AU_SFTP
+  schema: dbt_customer_analytics
+  table: deel_payroll_report_test
+  sftp_folder_name: "deel_au_dsp/"
+  file_prefix: test_deel_au_payroll
+  date_format: "%Y%m%d"
+  encrypt_data: true
+
+
+- name: amazon_dsp_deel_nl_payroll_report
+  description: Send Deel Netherlands DSP payroll report to Amazon SFTP bucket
+  owner: data_platform
+  schedule_interval: '0 0 3 * *' # 3rd day of month
+  secret: AMAZON_DEEL_NL_SFTP
+  schema: dbt_customer_analytics
+  table: deel_payroll_report_test
+  sftp_folder_name: "deel_nl_dsp/"
+  file_prefix: test_deel_nl_payroll
+  date_format: "%Y%m%d"
+  encrypt_data: true

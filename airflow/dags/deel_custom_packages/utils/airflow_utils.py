@@ -219,3 +219,32 @@ def write_generator_object(filename: str, data_generator: iter) -> str:
         "rows": rows,
         "headers": headers,
     }
+
+
+def encrypt_file(file_path: str, public_key_str: str) -> str:
+    """
+    Encrypt a file using a PGP public key string.
+
+    Args:
+        file_path (str): Path to the file to encrypt.
+        public_key_str (str): ASCII-armored PGP public key string.
+
+    Returns:
+        str: Path to the encrypted file (.pgp).
+    """
+    import pgpy
+    public_key, _ = pgpy.PGPKey.from_blob(public_key_str)
+
+    with open(file_path, "rb") as f:
+        file_data = f.read()
+
+    message = pgpy.PGPMessage.new(file_data, file=True)
+    encrypted_message = public_key.encrypt(message)
+
+    encrypted_path = file_path + ".pgp"
+    with open(encrypted_path, "w", encoding="utf-8") as f:
+        f.write(str(encrypted_message))
+
+    log.info(f"File {file_path} encrypted successfully, saved as {encrypted_path}.")
+
+    return encrypted_path
