@@ -410,13 +410,6 @@ view: fact_deel_it_organizations {
     description: "If the customer was brought to us by a referral, what was that referrers name"
   }
 
-  dimension: saas_fee_currency {
-    type: string
-    group_label: "Financial"
-    sql: ${TABLE}.saas_fee_currency ;;
-    description: "Currency for saas_fee_amount"
-  }
-
   dimension: salesforce_account_classification {
     type: string
     group_label: "Legacy Salesforce"
@@ -779,13 +772,6 @@ view: fact_deel_it_organizations {
     group_label: "Financial"
     sql: ${TABLE}.rental_cancellation_discount ;;
     description: "Pre agreed discount for this customer when they want to cancel a rental"
-  }
-
-  dimension: saas_fee_amount {
-    type: number
-    group_label: "Financial"
-    sql: ${TABLE}.saas_fee_amount ;;
-    description: "Monthly SaaS fee per user"
   }
 
   dimension: tcv_gbp_per_user_equipped {

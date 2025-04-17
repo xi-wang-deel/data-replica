@@ -89,13 +89,6 @@ view: fact_deel_it_orders {
     description: "Price for express delivery for this order"
   }
 
-  dimension: issue_count {
-    type: number
-    group_label: "Happy Order"
-    sql: ${TABLE}.issue_count ;;
-    description: "Count of issues with the order e.g. custom items or back orders"
-  }
-
   dimension: is_manager_order {
     type: yesno
     group_label: "User"
@@ -108,27 +101,6 @@ view: fact_deel_it_orders {
     group_label: "User"
     sql: ${TABLE}.to_country_is_core ;;
     description: "Whether the delivery address is in a core country"
-  }
-
-  dimension: was_happy_order {
-    type: yesno
-    group_label: "Happy Order"
-    sql: ${TABLE}.was_happy_order ;;
-    description: "Whether this was a happy order i.e. no issues with the delivery and no further support needed by the customer from CS"
-  }
-
-  dimension: was_nenc {
-    type: yesno
-    group_label: "Happy Order"
-    sql: ${TABLE}.was_nenc ;;
-    description: "Whether there was No Extra Needed Communications. This order is only happy is was_nenc is false."
-  }
-
-  dimension: was_otif {
-    type: yesno
-    group_label: "Happy Order"
-    sql: ${TABLE}.was_otif ;;
-    description: "Whether this order was delivered On Time In full. This order is only happy if was_otif is true."
   }
 
   dimension: was_request_fully_approved {
