@@ -98,13 +98,6 @@ recursive_scoring as (
 property_flagged as (
     select
         *,
-        -- get the last valid marketing_qualified reason of the reset group
-        last_value(marketing_qualified_reason ignore nulls)
-            over (
-                partition by account_user_id, reset_group
-                order by event_at
-            )
-            as reset_group_last_marketing_qualified_reason,
         datediff(
             'day',
             lag(last_reset_at) over (
@@ -130,23 +123,40 @@ property_flagged as (
     from recursive_scoring
 ),
 
+-- Get the last event that qualified the user
+-- if the last event doesn't have a direct associated marketing_qualified reason, fallback to the last of the reset group
+last_main_event_attributes as (
+    select
+        account_user_id,
+        reset_group,
+        max_by(marketing_qualified_reason, event_at) as reset_group_last_marketing_qualified_reason,
+        max_by(event_category, event_at) as reset_group_last_event_category,
+        max_by(event_payload, event_at) as reset_group_last_event_payload
+    from property_flagged
+    where marketing_qualified_reason is not null
+    group by 1, 2
+),
+
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['account_user_id', 'event_at', 'property']) }} as unique_key,
-        account_user_id,
-        event_lifecycle_status,
-        event_products_of_interest as products_of_interest,
-        property,
-        event_category,
-        event_at as property_assigned_at,
+        {{ dbt_utils.generate_surrogate_key(['pf.account_user_id', 'pf.event_at', 'pf.property']) }} as unique_key,
+        pf.account_user_id,
+        pf.event_lifecycle_status,
+        pf.event_products_of_interest as products_of_interest, -- for funnel view
+        pf.property,
+        pf.event_at as property_assigned_at,
         -- if the last event doesn't have a direct associated marketing_qualified reason, fallback to the last of the reset group
-        coalesce(marketing_qualified_reason, reset_group_last_marketing_qualified_reason) as property_value,
+        coalesce(pf.marketing_qualified_reason, lmea.reset_group_last_marketing_qualified_reason) as property_value,
+        iff(pf.marketing_qualified_reason is null, lmea.reset_group_last_event_category, pf.event_category) as event_category,
         -- latest event that qualified the user
-        event_payload as property_event_payload
-    from property_flagged
+        iff(pf.marketing_qualified_reason is null, lmea.reset_group_last_event_payload, pf.event_payload) as property_event_payload
+    from property_flagged as pf
+        left join last_main_event_attributes as lmea
+            on pf.account_user_id = lmea.account_user_id
+            and pf.reset_group = lmea.reset_group
     -- only records with property assignments
     where
-        property is not null
+        pf.property is not null
         and property_value is not null
 )
 

@@ -3,7 +3,7 @@ ad_clicked,,,25,25,
 ad_clicked,conversion,,35,35,
 event_attended,webinar,,100,100,Deel Hosted Webinar
 event_registered,webinar,,10,10,Deel Hosted Webinar
-content_syndication_engaged,,,100,100,Content Syndication
+content_syndication_engaged,,,5,5,Content Syndication
 list_uploaded,leadbuy,,100,100,Lead Purchase
 page_viewed,pricing,,30,30,
 form_submitted,demo,,100,100,Website Direct Demo
