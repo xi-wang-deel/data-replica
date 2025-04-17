@@ -163,6 +163,7 @@ view: fact_legal_entity_document_requests {
   }
 
   dimension_group: created_at {
+    label: "Requested At"
     type: time
     timeframes: [
       raw,
@@ -174,7 +175,7 @@ view: fact_legal_entity_document_requests {
       year
     ]
     sql: ${TABLE}.created_at ;;
-    description: "Indicates when the entry was created"
+    description: "Indicates when the entry was created (requested)"
   }
 
   dimension_group: updated_at {
