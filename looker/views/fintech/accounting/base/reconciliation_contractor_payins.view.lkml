@@ -61,9 +61,9 @@ view: reconciliation_contractor_payins {
     description: "NetSuite journal entry id"
   }
 
-  dimension: ns_internal_org_id {
+  dimension: ns_profile_id {
     type: string
-    sql: ${TABLE}.ns_internal_org_id ;;
+    sql: ${TABLE}.ns_profile_id ;;
     description: "Profile_id from netsuite"
   }
 

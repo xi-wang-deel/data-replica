@@ -52,7 +52,7 @@ view: +reconciliation_contractor_withdrawals {
         tms_reconciliation_id,
         ns_repayment_id,
         ns_journal_entry_id,
-        ns_internal_org_id,
+        ns_profile_id,
         ns_external_id,
         ns_transaction_id,
         ns_list_transaction_id,

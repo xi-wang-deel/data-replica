@@ -80,10 +80,10 @@ view: reconciliation_contractor_withdrawals {
     description: "NetSuite transaction id"
   }
 
-  dimension: ns_internal_org_id {
+  dimension: ns_profile_id {
     type: string
     group_label: " IDs"
-    sql: ${TABLE}.ns_internal_org_id ;;
+    sql: ${TABLE}.ns_profile_id ;;
     description: "Profile_id from netsuite"
   }
 
