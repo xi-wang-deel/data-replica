@@ -17,7 +17,7 @@
             "refresh_strategy": "incremental",
             "on_configuration_change": "apply",
             "target_lag": target_lag_value,
-            "snowflake_warehouse": "DEV",
+            "snowflake_warehouse": "TRANSFORMING",
         }) -%}
     {%- endif -%}
 
