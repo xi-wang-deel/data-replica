@@ -36,6 +36,7 @@ with changed as (
         ooo,
         account_information,
         org_structures,
+        _changed as changed_array,
         'update' as action_type
     from landing.ddd_l2.worker_profile_v2_changed
 ),
@@ -61,13 +62,14 @@ created as (
         cast(null as string) as preferred_first_name,
         _id,
         cast(id as string) as id,
-        cast(null as variant) as org_structures,
         cast(null as variant) as eligibilities,
         cast(null as variant) as kyc,
         cast(null as variant) as app_experience,
         cast(null as variant) as worker_relations,
         cast(null as variant) as ooo,
         cast(null as variant) as account_information,
+        cast(null as variant) as org_structures,
+        cast(null as variant) as changed_array,
         'create' as action_type
     from landing.ddd_l2.worker_profile_v2_created
 ),
@@ -93,13 +95,14 @@ destroyed as (
         cast(null as string) as preferred_first_name,
         _id,
         cast(id as string) as id,
-        cast(null as variant) as org_structures,
         cast(null as variant) as eligibilities,
         cast(null as variant) as kyc,
         cast(null as variant) as app_experience,
         cast(null as variant) as worker_relations,
         cast(null as variant) as ooo,
         cast(null as variant) as account_information,
+        cast(null as variant) as org_structures,
+        cast(null as variant) as changed_array,
         'delete' as action_type
     from landing.ddd_l2.worker_profile_v2_destroyed
 ),
@@ -172,7 +175,8 @@ final as (
         personal,
         org_structures,
         worker_relations,
-        account_information
+        account_information,
+        changed_array
 
     from unioned
 )
