@@ -59,6 +59,15 @@ view: account_user_marketing_qualification {
     description: "Surrogate key generated from lead_id if one exists, otherwise contact_id"
   }
 
+  dimension: owner_id {
+    type: string
+    hidden: yes
+    sql: ${TABLE}.owner_id ;;
+    description: "Surrogate key generated from lead_id if one exists, otherwise contact_id"
+  }
+
+
+
   dimension: first_activity_owner_id {
     type: string
     sql: ${TABLE}.first_activity_owner_id ;;
@@ -95,18 +104,11 @@ view: account_user_marketing_qualification {
     description: "The history of the each property assigments of the account user."
   }
 
-  dimension: is_unrouted_sdr {
-    label: "Is Unrouted - SDR"
+  dimension: is_unrouted {
+    label: "Is Unrouted"
     type: yesno
-    sql: ${TABLE}.is_unrouted_sdr ;;
+    sql: ${TABLE}.is_unrouted ;;
     description: "True if the SDR owner for the account user is a system user or null."
-  }
-
-  dimension: is_unrouted_ae {
-    label: "Is Unrouted - AE"
-    type: yesno
-    sql: ${TABLE}.is_unrouted_ae ;;
-    description: "True if the AE owner for the account user is a system user or null."
   }
 
   dimension_group: marketing_qualified {
@@ -320,20 +322,12 @@ view: account_user_marketing_qualification {
     filters: [unqualified_date: "-null"]
   }
 
-  measure: num_unrouted_sdr {
+  measure: num_unrouted {
     group_label: "Counts"
     type: count_distinct
-    label: "# Unrouted - SDR"
+    label: "# Unrouted"
     sql: ${account_user_id} ;;
-    filters: [is_unrouted_sdr: "Yes"]
-  }
-
-  measure: num_unrouted_ae {
-    group_label: "Counts"
-    type: count_distinct
-    label: "# Unrouted - AE"
-    sql: ${account_user_id} ;;
-    filters: [is_unrouted_ae: "Yes"]
+    filters: [is_unrouted: "Yes"]
   }
 
   measure: perc_sales_accepted {
@@ -400,19 +394,11 @@ view: account_user_marketing_qualification {
     value_format_name: percent_1
   }
 
-  measure: perc_unrouted_sdr {
+  measure: perc_unrouted {
     group_label: "Ratios"
     type: number
-    label: "% Unrouted - SDR"
-    sql: ${num_unrouted_sdr} / nullif(${num_marketing_qualified}, 0) ;;
-    value_format_name: percent_1
-  }
-
-  measure: perc_unrouted_ae {
-    group_label: "Ratios"
-    type: number
-    label: "% Unrouted - AE"
-    sql: ${num_unrouted_ae} / nullif(${num_marketing_qualified}, 0) ;;
+    label: "% Unrouted"
+    sql: ${num_unrouted} / nullif(${num_marketing_qualified}, 0) ;;
     value_format_name: percent_1
   }
 

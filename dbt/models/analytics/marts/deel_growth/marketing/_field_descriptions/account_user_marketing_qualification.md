@@ -28,10 +28,10 @@ The first date when an opportunity marked as Unqualified was closed (only opport
 The first date when an opportunity connected to the prospect was sales qualified by the Marketing Horseman (only SQOs within 90 days of MQL date being considered)
 {% enddocs %}
 
-{% docs account_user_marketing_qualification__is_routed_to_system_user_sdr %}
-True if the current SDR owner of the Contact/Lead is SFDC Admin or Frank Owner 
+{% docs account_user_marketing_qualification__is_unrouted %}
+True if the Contact/Lead is not currently owned by anyone or by a system user (SFDC Admin or Frank Owner )
 {% enddocs %}
 
-{% docs account_user_marketing_qualification__is_routed_to_system_user_ae %}
-True if the current AE owner of the Contact/Lead is SFDC Admin or Frank Owner 
+{% docs account_user_marketing_qualification__first_activity_owner_id %}
+User ID of the Deel employee who owns the first activity after MQL
 {% enddocs %}

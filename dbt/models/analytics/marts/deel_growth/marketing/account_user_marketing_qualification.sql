@@ -35,21 +35,15 @@ mql_enriched as (
         mq.*,
         au.lead_id,
         au.contact_id,
-        sus.user_id is not null or au.sdr_owner_id is null as is_unrouted_sdr,
-        sua.user_id is not null or au.ae_owner_id is null as is_unrouted_ae
+        au.owner_id,
+        sus.name in ('Frank Owner', 'SFDC Admin') or au.owner_id is null as is_unrouted
 
     from
         account_users_marketing_qualified as mq
         left join account_users as au
             on mq.account_user_id = au.account_user_id
         left join salesforce_users as sus
-            on
-                au.sdr_owner_id = sus.user_id
-                and sus.name in ('Frank Owner', 'SFDC Admin')
-        left join salesforce_users as sua
-            on
-                au.ae_owner_id = sua.user_id
-                and sua.name in ('Frank Owner', 'SFDC Admin')
+            on au.owner_id = sus.user_id
 ),
 
 activities_deduped as (
@@ -115,6 +109,7 @@ final as (
         -- IDs
         me.unique_key,
         me.account_user_id,
+        me.owner_id,
         ad.first_activity_owner_id,
 
         -- Strings
@@ -125,8 +120,7 @@ final as (
         me.event_category as qualifying_event_category,
 
         -- Booleans
-        me.is_unrouted_sdr,
-        me.is_unrouted_ae,
+        me.is_unrouted,
 
         -- Dates
         od.sales_qualified_date,

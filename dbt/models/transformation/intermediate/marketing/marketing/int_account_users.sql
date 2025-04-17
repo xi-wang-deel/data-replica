@@ -54,8 +54,7 @@ contact_users as (  -- One row for each lead + contact combination. Note that th
         nullif(contacts.amplitude_session_id, '') as amplitude_session_id,
         profile_users.deel_user_id,
         profile_users.deel_client_profile_id,
-        contacts.contact_sdr_owner_id as sdr_owner_id,
-        contacts.owner_id as ae_owner_id,
+        contacts.owner_id,
 
         -- Strings
         contacts.email as account_user_email,
@@ -90,8 +89,7 @@ lead_users as ( -- Extract only leads with no converted contact - these will not
         nullif(leads.amplitude_session_id, '') as amplitude_session_id,
         null as deel_user_id,
         null as deel_client_profile_id,
-        leads.lead_sdr_owner_id as sdr_owner_id,
-        contacts.owner_id as ae_owner_id,
+        leads.owner_id,
 
         -- Strings
         leads.email as account_user_email,

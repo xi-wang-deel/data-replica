@@ -77,10 +77,14 @@ models:
         description: |
           {{ doc("account_user_marketing_qualification__sales_qualified_marketing_direct_date") }}
 
-      - name: is_routed_to_system_user_sdr
+      - name: is_unrouted
         description: |
-          {{ doc("account_user_marketing_qualification__is_routed_to_system_user_sdr") }}
+          {{ doc("account_user_marketing_qualification__is_unrouted") }}
 
-      - name: is_routed_to_system_user_ae
+      - name: first_activity_owner_id
         description: |
-          {{ doc("account_user_marketing_qualification__is_routed_to_system_user_ae") }}
+          {{ doc("account_user_marketing_qualification__first_activity_owner_id") }}
+
+      - name: owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__owner_id") }}
