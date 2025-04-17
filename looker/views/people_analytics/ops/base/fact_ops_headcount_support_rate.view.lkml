@@ -104,21 +104,21 @@ view: fact_ops_headcount_support_rate {
       label: " 0 - Zendesk Tasks Total"
       group_label: "3 -  Workload"
       type: number
-      sql: ${TABLE}.admin_tasks ;;
+      sql: ${TABLE}.zendesk_tasks ;;
       description: "Number of zendesk workload tasks that are completed by this department in this month"
     }
     dimension: jira_tasks {
       label: " 0 - Jira Tasks Total"
       group_label: "3 -  Workload"
       type: number
-      sql: ${TABLE}.admin_tasks ;;
+      sql: ${TABLE}.jira_tasks ;;
       description: "Number of jira workload tasks that are completed by this department in this month"
     }
     dimension: workbench_tasks {
       label: " 0 - Workbench Tasks Total"
       group_label: "3 -  Workload"
       type: number
-      sql: ${TABLE}.admin_tasks ;;
+      sql: ${TABLE}.workbench_tasks ;;
       description: "Number of workbench workload tasks that are completed by this department in this month"
     }
     dimension: support_cases {
