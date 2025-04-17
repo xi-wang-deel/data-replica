@@ -26,6 +26,7 @@ conversation_trackers as (
 
         left join {{ ref('stg_gong_data_cloud__trackers') }} as tr
             on ct.tracker_id = tr.tracker_id
+    where tr.tracker_name is not null
 ),
 
 call_recordings as (
