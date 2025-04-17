@@ -33,7 +33,7 @@ techops_requests as (
         issue_id::string as issue_id,
         'TechOps' as team,
         'internal_escalation' as task_type,
-        lower(replace(oshd_request_type2, '_')) as task_subtype,
+        lower(replace(oshd_request_type2, ' ', '_')) as task_subtype,
         created_at as started_at,
         resolved_at as completed_at,
         hours_to_resolution as duration_hours

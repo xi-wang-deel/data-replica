@@ -84,7 +84,7 @@ payment_ops_events as (
         type as task_type,
         null as task_subtype,
         created_at as started_at,
-        updated_at as completed_at,
+        created_at as completed_at, --using this as a proxy until we configure out an actual completed timestamp
         datediff(hour, created_at, completed_at) as duration_hours
     from {{ ref('stg_deel_public__profile_events') }}
     where
