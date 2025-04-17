@@ -382,17 +382,19 @@ class SnowflakeEstuaryPersistenceHook():
                 full_content as (
                     select
                         {landing_columns_statement},
-                        (flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz as _source_ts_ms
+                        (flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz as _source_ts_ms,
+                        coalesce(flow_document:_meta:source:loc[1], 1) as _wal_position
                     from {self.snowflake_raw_database}.{snowflake_schema}.{snowflake_table}
                     union all
                     select
                         {landing_columns_statement},
-                        (flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz as _source_ts_ms
+                        (flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz as _source_ts_ms,
+                        coalesce(flow_document:_meta:source:loc[1], 1) as _wal_position
                     from landing_content
                 )
-                select * exclude (_source_ts_ms)
+                select * exclude (_source_ts_ms, _wal_position)
                 from full_content
-                qualify row_number() over (partition by {primary_keys_statement} order by coalesce(_source_ts_ms, flow_published_at) desc) = 1; -- Keep only the latest version of the given record.
+                qualify row_number() over (partition by {primary_keys_statement} order by coalesce(_source_ts_ms, flow_published_at) desc, _wal_position desc) = 1; -- Keep only the latest version of the given record.
             """  # noqa: E501
 
             snu.execute_query(
@@ -753,7 +755,7 @@ class SnowflakeEstuaryPersistenceHook():
                             select
                                 {table_columns_statement}
                             from {self.snowflake_landing_database}.{table_schema}.stream_{table_name}
-                            qualify row_number() over (partition by {primary_keys_statement} order by coalesce((flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz, flow_published_at) desc) = 1
+                            qualify row_number() over (partition by {primary_keys_statement} order by coalesce((flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz, flow_published_at) desc, coalesce(flow_document:_meta:source:loc[1], 1) desc) = 1
                         ) as source
                         on {primary_keys_filter_statement}
                         when matched
