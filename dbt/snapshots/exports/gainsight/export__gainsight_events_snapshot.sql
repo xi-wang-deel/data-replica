@@ -1224,5 +1224,5 @@
         events_count,
         meta_data
     from final
-
+    qualify row_number() over (partition by unique_key order by timestamp asc) = 1
 {% endsnapshot %}
