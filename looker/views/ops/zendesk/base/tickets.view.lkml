@@ -95,6 +95,13 @@ view: tickets{
       description: "The group a ticket is assigned to"
     }
 
+    dimension: root_ticket_id {
+      group_label: "IDs"
+      type: string
+      sql: ${TABLE}.root_ticket_id  ;;
+      html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico" height=16 width=16> {{ value }}</a> ;;
+      description: "Hyperlink to Zendesk Ticket UI"
+    }
 
     dimension: allow_channelback {
       hidden: yes
@@ -208,78 +215,6 @@ view: tickets{
       }
       description: "Indicates the Ticket ID for the original escalated ticket"
     }
-
-    # dimension: ticket_escalated_from_priority {
-    #   group_label: "Escalated From"
-    #   type: string
-    #   sql: ${TABLE}.ticket_escalated_from_priority ;;
-    #   description: "Indicates the Priority for the original escalated ticket"
-    # }
-
-    # dimension_group: ticket_escalated_from_created {
-    #   group_label: "Escalated From"
-    #   type: time
-    #   datatype: timestamp
-    #   timeframes: [
-    #     raw,
-    #     time,
-    #     minute30,
-    #     date,
-    #     week,
-    #     week_of_year,
-    #     month,
-    #     quarter,
-    #     year,
-    #     hour_of_day,
-    #     day_of_week,
-    #     day_of_month,
-    #     month_name
-    #   ]
-    #   sql: ${TABLE}.ticket_escalated_from_created_at ;;
-    #   description: "Indicates the creation timestamp for the original escalated ticket"
-    # }
-
-    # dimension: ex_escalated_ticket {
-    #   group_label: "Escalated Ticket"
-    #   type: string
-    #   sql: ${TABLE}.ex_escalated_ticket_id ;;
-    #   description: "Indicates the Ticket ID for the HRX escalation"
-    # }
-
-    # dimension: fin_crime_escalated_ticket {
-    #   group_label: "Escalated Ticket"
-    #   type: string
-    #   sql: ${TABLE}.fin_crime_escalated_ticket_id ;;
-    #   description: "Indicates the Ticket ID for the Fincrime escalation"
-    # }
-
-    # dimension: payroll_escalated_ticket {
-    #   group_label: "Escalated Ticket"
-    #   type: string
-    #   sql: ${TABLE}.payroll_escalated_ticket_id ;;
-    #   description: "Indicates the Ticket ID for the Payroll escalation"
-    # }
-
-    # dimension: legal_escalated_ticket {
-    #   group_label: "Escalated Ticket"
-    #   type: string
-    #   sql: ${TABLE}.legal_escalated_ticket_id ;;
-    #   description: "Indicates the Ticket ID for the Legal escalation"
-    # }
-
-    # dimension: mobility_escalated_ticket {
-    #   group_label: "Escalated Ticket"
-    #   type: string
-    #   sql: ${TABLE}.mobility_escalated_ticket_id ;;
-    #   description: "Indicates the Ticket ID for the Mobility escalation"
-    # }
-
-    # dimension: global_payroll_escalated_ticket {
-    #   group_label: "Escalated Ticket"
-    #   type: string
-    #   sql: ${TABLE}.global_payroll_escalated_ticket_id ;;
-    #   description: "Indicates the Ticket ID for the GP escalation"
-    # }
 
     dimension: deel_ai_conversation_id {
       label: "Deel AI Conversation ID"

@@ -1555,6 +1555,14 @@ view: +tickets {
     link: {label: "Side Escalated Ticket Detail"  url: "{{ side_escalated_tickets._link }}&sorts=tickets.time_from_created_to_now_business_hours+desc"}
   }
 
+  measure: count_root_tickets {
+    label: "Count Support Cases"
+    group_label: "Count"
+    type: count_distinct
+    sql: ${root_ticket_id} ;;
+    drill_fields: [ticket_detail*]
+  }
+
   measure: count_percent {
     label: "Count & %"
     group_label: "Count"

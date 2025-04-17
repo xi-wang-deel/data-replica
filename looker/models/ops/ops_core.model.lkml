@@ -44,6 +44,11 @@ explore: fact_ops_support_cases {
   }
 }
 
+explore: fact_ops_workload_tasks {
+  label: "Ops Workload Tasks"
+  view_label: "» Ops Workload Tasks"
+}
+
 
 
 # VALUE FORMATS

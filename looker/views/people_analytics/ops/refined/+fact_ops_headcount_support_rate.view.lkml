@@ -42,6 +42,14 @@ view: +fact_ops_headcount_support_rate {
 ##################
 #{
 
+  dimension: tasks {
+    label: " 0 - All Tasks Total"
+    group_label: "3 -  Workload"
+    type: number
+    sql: ${admin_tasks} + ${zendesk_tasks} + ${jira_tasks} + ${workbench_tasks} ;;
+    description: "Number of all workload tasks that are completed by this department in this month"
+  }
+
 #}
 
 ##################
@@ -126,6 +134,42 @@ view: +fact_ops_headcount_support_rate {
     value_format_name: decimal_0
   }
 
+  measure: total_zendesk_tasks {
+    label: "0 - Zendesk Tasks Total"
+    group_label: "3 - Workload"
+    type: sum
+    sql: ${zendesk_tasks} ;;
+    description: "Total number of zendesk tasks solved by this department in this month. This is not reliable for any granularity higher than department x month."
+    value_format_name: decimal_0
+  }
+
+  measure: total_jira_tasks {
+    label: "0 - Jira Tasks Total"
+    group_label: "3 - Workload"
+    type: sum
+    sql: ${jira_tasks} ;;
+    description: "Total number of jira tasks solved by this department in this month. This is not reliable for any granularity higher than department x month."
+    value_format_name: decimal_0
+  }
+
+  measure: total_workbench_tasks {
+    label: "0 - Workbench Tasks Total"
+    group_label: "3 - Workload"
+    type: sum
+    sql: ${workbench_tasks} ;;
+    description: "Total number of workbench tasks solved by this department in this month. This is not reliable for any granularity higher than department x month."
+    value_format_name: decimal_0
+  }
+
+  measure: total_tasks {
+    label: "0 - All Tasks Total"
+    group_label: "3 - Workload"
+    type: sum
+    sql: ${tasks} ;;
+    description: "Total number of all tasks solved by this department in this month. This is not reliable for any granularity higher than department x month."
+    value_format_name: decimal_0
+  }
+
   measure: total_email_support_cases {
     label: "1 - Support Cases Email Total"
     group_label: "2 - Support"
@@ -169,22 +213,62 @@ view: +fact_ops_headcount_support_rate {
     sql: ${total_cost} / NULLIF(${total_support_cases}, 0) ;;
     description: "Average cost per support ticket."
     drill_fields: [details*]
-    value_format: "#,##0.00"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
   }
 
-  measure: cost_per_task {
+  measure: cost_per_admin_task {
     label: "Cost Per Admin Task"
     group_label: "4 - Efficiency"
     type: number
     sql: ${total_worker_cost} / NULLIF(${total_admin_tasks}, 0) ;;
+    description: "Average cost per admin task."
+    drill_fields: [details*]
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+  }
+
+  measure: cost_per_zendesk_task {
+    label: "Cost Per Zendesk Task"
+    group_label: "4 - Efficiency"
+    type: number
+    sql: ${total_worker_cost} / NULLIF(${total_zendesk_tasks}, 0) ;;
+    description: "Average cost per zendesk support ticket."
+    drill_fields: [details*]
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+  }
+
+  measure: cost_per_jira_task {
+    label: "Cost Per Jira Task"
+    group_label: "4 - Efficiency"
+    type: number
+    sql: ${total_worker_cost} / NULLIF(${total_jira_tasks}, 0) ;;
+    description: "Average cost per jira issue."
+    drill_fields: [details*]
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+  }
+
+  measure: cost_per_workbench_task {
+    label: "Cost Per Workbench Task"
+    group_label: "4 - Efficiency"
+    type: number
+    sql: ${total_worker_cost} / NULLIF(${total_workbench_tasks}, 0) ;;
     description: "Average cost per support ticket."
     drill_fields: [details*]
-    value_format: "#,##0.00"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+  }
+
+  measure: cost_per_task {
+    label: "Cost Per Task"
+    group_label: "4 - Efficiency"
+    type: number
+    sql: ${total_worker_cost} / NULLIF(${total_tasks}, 0) ;;
+    description: "Average cost per support ticket."
+    drill_fields: [details*]
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
   }
 
   measure: avg_cost_per_headcount {
     label: "Cost Per HC"
-    group_label: "4 - Department"
+    group_label: "1 - Department"
     type: number
     sql: ${total_worker_cost} / NULLIF(${total_headcount}, 0) ;;
     description: "Average cost per headcount"
@@ -202,16 +286,55 @@ view: +fact_ops_headcount_support_rate {
     value_format: "#,##0.00"
   }
 
-  measure: tasks_per_head {
+  measure: admin_tasks_per_head {
     label: " 0 - Admin Tasks Per HC"
     group_label: "4 - Efficiency"
     type: number
     sql: ${total_admin_tasks} / NULLIF(${total_headcount}, 0) ;;
-    description: "Number of support cases resolved per headcount."
+    description: "Number of admin tasks resolved per headcount."
     drill_fields: [details*]
     value_format: "#,##0.00"
   }
 
+  measure: zendesk_tasks_per_head {
+    label: " 0 - Zendesk Tasks Per HC"
+    group_label: "4 - Efficiency"
+    type: number
+    sql: ${total_zendesk_tasks} / NULLIF(${total_headcount}, 0) ;;
+    description: "Number of zendesk tasks resolved per headcount."
+    drill_fields: [details*]
+    value_format: "#,##0.00"
+  }
+
+  measure: jira_tasks_per_head {
+    label: " 0 - Jira Tasks Per HC"
+    group_label: "4 - Efficiency"
+    type: number
+    sql: ${total_jira_tasks} / NULLIF(${total_headcount}, 0) ;;
+    description: "Number of jira tasks resolved per headcount."
+    drill_fields: [details*]
+    value_format: "#,##0.00"
+  }
+
+  measure: workbench_tasks_per_head {
+    label: " 0 - Workbench Tasks Per HC"
+    group_label: "4 - Efficiency"
+    type: number
+    sql: ${total_workbench_tasks} / NULLIF(${total_headcount}, 0) ;;
+    description: "Number of workbench tasks resolved per headcount."
+    drill_fields: [details*]
+    value_format: "#,##0.00"
+  }
+
+  measure: tasks_per_head {
+    label: " 0 - Tasks Per HC"
+    group_label: "4 - Efficiency"
+    type: number
+    sql: ${total_tasks} / NULLIF(${total_headcount}, 0) ;;
+    description: "Number of tasks resolved per headcount."
+    drill_fields: [details*]
+    value_format: "#,##0.00"
+  }
 
   measure: email_cases_per_head {
     label: "1 - Email Cases Per HC"
