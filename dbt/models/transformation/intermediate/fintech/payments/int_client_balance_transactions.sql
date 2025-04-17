@@ -28,6 +28,11 @@ with client_balance_transactions as (
     from {{ ref('stg_deel_public__client_balance_transactions') }}
 ),
 
+int_credit_notes as (
+    select *
+    from {{ ref('int_credit_notes') }}
+),
+
 payments_transaction_from_client_balance as (/* payments allocation from client balance */
     select distinct
         pta.invoice_id as client_balance_transaction_id,
@@ -70,9 +75,11 @@ final as (
                 The client_balance_transactions table defines the client balance transactions for overpayments as "OVERPAYMENT"
                 In the finance layer, these need to be reclassified as BALANCE_TRANSFER to maintain internal consistency across all payment statements within our finance data models
                 The adjusted fields will resolve the inconsistencies between the definitions.
-                The 'BALANCE_TRANSFER' use the payment_transaction_id as the item_id
+                - 'BALANCE_TRANSFER' use the payment_transaction_id as the item_id
+                - 'REFUND' use the refund_statement as the item_id
             */
             when pcb.is_client_balance_transaction and cbt.type = 'OVERPAYMENT' then pcb.payments_transaction_id
+            when cbt.type = 'REFUND' then coalesce(cn.parent_invoice_id, cbt.item_id)
             else cbt.item_id
         end as adjusted_item_id,
         pcb.payments_transaction_id,
@@ -117,6 +124,10 @@ final as (
                 cbt.currency = nidrm.currency
                 and cbt.created_at::date > nidrm.date
                 and nidrm.is_last_rate = true
+        left join int_credit_notes as cn
+            on
+                cbt.item_id = cn.invoice_id
+                and cbt.type = 'REFUND'
 )
 
 select * from final
