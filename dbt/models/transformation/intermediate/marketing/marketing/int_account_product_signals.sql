@@ -149,7 +149,7 @@ active_ic_contract_created_18m as (
         organization_id,
         null as client_profile_id,
         'ic_contract_18m' as event_category,
-        left(listagg(hris_profile_id::varchar, ', '), 200) as event_label,
+        null as event_label,
         'eor' as primary_product_code,
         created_at::date + interval '18 months' as event_at
     from ic_contracts
@@ -164,7 +164,7 @@ active_ic_contract_created_24m as (
         organization_id,
         null as client_profile_id,
         'ic_contract_24m' as event_category,
-        left(listagg(hris_profile_id::varchar, ', '), 200) as event_label,
+        null as event_label,
         'eor' as primary_product_code,
         created_at::date + interval '24 months' as event_at
     from ic_contracts
