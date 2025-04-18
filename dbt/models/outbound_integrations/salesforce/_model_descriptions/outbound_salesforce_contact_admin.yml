@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: outbound_salesforce_contact_admin
+    config:
+      group: marketing
+    description: |
+      Outbound integration model to send enriched contact data to Salesforce
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("outbound_salesforce_contact_admin__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
+      - name: first_name
+        description: |
+          {{ doc("stg_deel_public__profile__first_name") }}
+          
+      - name: last_name
+        description: |
+          {{ doc("stg_deel_public__profile__last_name") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_deel_public__profile__email") }}
+
+      - name: phone_number
+        description: |
+          {{ doc("stg_deel_public__profile__phone_number") }}
+
+      - name: job_title
+        description: |
+          {{ doc("stg_deel_public__profile__job_title") }}
+
+      - name: account_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}
+
+      - name: contact_source
+        description: |
+          {{ doc("outbound_salesforce_contact_admin__contact_source") }}
+
+      - name: status
+        description: |
+          {{ doc("outbound_salesforce_contact_admin__status") }}
+
+      - name: lead_source
+        description: |
+          {{ doc("outbound_salesforce_contact_admin__lead_source") }}
