@@ -214,6 +214,41 @@ view: rpt_payroll_processing_time_spent_per_cycle {
     drill_fields: [detail*]
   }
 
+  measure: 10th_percentile_hours_complete_tasks {
+    type: percentile
+    percentile: 10
+    sql: ${time_to_complete_hours} ;;
+    description: "10th percentile in the range of hours to complete tasks"
+    value_format: "0 \" h\""
+    drill_fields: [detail*]
+  }
+
+  measure: 25th_percentile_hours_complete_tasks {
+    type: percentile
+    percentile: 25
+    sql: ${time_to_complete_hours} ;;
+    description: "25th percentile in the range of hours to complete tasks"
+    value_format: "0 \" h\""
+    drill_fields: [detail*]
+  }
+
+  measure: 75th_percentile_hours_complete_tasks {
+    type: percentile
+    percentile: 75
+    sql: ${time_to_complete_hours} ;;
+    description: "75th percentile in the range of hours to complete tasks"
+    value_format: "0 \" h\""
+    drill_fields: [detail*]
+  }
+
+  measure: 90th_percentile_hours_complete_tasks {
+    type: percentile
+    percentile: 90
+    sql: ${time_to_complete_hours} ;;
+    description: "90th percentile in the range of hours to complete tasks"
+    value_format: "0 \" h\""
+    drill_fields: [detail*]
+  }
 
   measure: total_hours_to_complete_tasks {
     type: sum

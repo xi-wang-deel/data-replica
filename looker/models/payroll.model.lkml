@@ -2325,11 +2325,11 @@ explore: rpt_payroll_processing_time_spent_per_cycle {
     sql_on: ${rpt_payroll_processing_time_spent_per_cycle.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
   }
 
-  join: dim_legal_entity {
+  join: dim_payroll_entities {
     view_label: "All Entities"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${rpt_payroll_processing_time_spent_per_cycle.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+    sql_on: ${rpt_payroll_processing_time_spent_per_cycle.payroll_legal_entity_id} = ${dim_payroll_entities.payroll_legal_entity_id} ;;
   }
 
   join: dim_gp_entities {
