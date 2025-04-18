@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: rpt_ic_payouts_forecast
+    config:
+      group: payroll
+    description: |
+
+      This model forecasts the payouts we will have to do to ICs. It will be used downstream to forecast the payins we will limit customers to
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: payment_cycle_id
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__payment_cycle_id") }}
+
+      - name: admin_dash_link
+        description: |
+          {{ doc("stg_deel_public__contract__admin_dash_link") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type") }}
+
+      - name: payment_cycle_scale
+        description: |
+          {{ doc("int_contracts__payment_cycle_scale") }}
+
+      - name: payment_due_date
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__due_at") }}
+
+      - name: compensation_scale
+        description: |
+          {{ doc("int_contracts__compensation_scale") }}
+
+      - name: daily_compensation_rate_usd
+        description: |
+          {{ doc("rpt_ic_payouts_forecas__daily_compensation_rate_usd") }}
+
+      - name: compensation_rate_usd
+        description: |
+          {{ doc("rpt_ic_payouts_forecas__compensation_rate_usd") }}

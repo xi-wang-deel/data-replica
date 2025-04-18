@@ -1,0 +1,79 @@
+version: 2
+
+models:
+  - name: rpt_client_payment_prefunding_limit_forecast
+    description: |
+
+      This model forecasts the total payouts each org will have to do next month, so that prefunding can be limited based on this amount to prevent fraud.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: forecasted_month
+        description: |
+          {{ doc("rpt_client_payment_prefunding_limit_forecast__forecasted_month") }}
+
+      - name: org_id
+        description: |
+          {{ doc("rpt_client_payment_prefunding_limit_forecast__org_id") }}
+
+      - name: company_name
+        description: |
+          {{ doc("rpt_client_payment_prefunding_limit_forecast__company_name") }}
+
+      - name: admin_dash_link
+        description: |
+          {{ doc("rpt_client_payment_prefunding_limit_forecast__admin_dash_link") }}
+
+      - name: count_payable_ic_contracts
+        description: |
+          {{ doc("rpt_client_payment_prefunding_limit_forecast__count_payable_ic_contracts") }}
+
+      - name: count_payable_eor_contracts
+        description: |
+          {{ doc("rpt_client_payment_prefunding_limit_forecast__count_payable_eor_contracts") }}
+
+      - name: count_payable_gp_contracts
+        description: |
+          {{ doc("rpt_client_payment_prefunding_limit_forecast__count_payable_gp_contracts") }}
+
+      - name: count_payable_peo_contracts
+        description: |
+          {{ doc("rpt_client_payment_prefunding_limit_forecast__count_payable_peo_contracts") }}
+
+      - name: sum_ic_gross_pay_next_month_predict_usd
+        description: |
+          {{ doc("rpt_client_payment_prefunding_limit_forecast__sum_ic_gross_pay_next_month_predict_usd") }}
+
+      - name: sum_eor_gross_pay_next_month_predict_usd
+        description: |
+          {{ doc("rpt_client_payment_prefunding_limit_forecast__sum_eor_gross_pay_next_month_predict_usd") }}
+
+      - name: sum_gp_gross_pay_next_month_predict_usd
+        description: |
+          {{ doc("rpt_client_payment_prefunding_limit_forecast__sum_gp_gross_pay_next_month_predict_usd") }}
+
+      - name: sum_peo_gross_pay_next_month_predict_usd
+        description: |
+          {{ doc("rpt_client_payment_prefunding_limit_forecast__sum_peo_gross_pay_next_month_predict_usd") }}
+
+      - name: sum_gross_pay_next_month_predict_usd
+        description: |
+          {{ doc("rpt_client_payment_prefunding_limit_forecast__sum_gross_pay_next_month_predict_usd") }}
+
+      - name: last_month_pay_in_usd
+        description: |
+          {{ doc("rpt_client_payment_prefunding_limit_forecast__last_month_pay_in_usd") }}
+
+      - name: l6m_max_monthly_pay_in_usd
+        description: |
+          {{ doc("rpt_client_payment_prefunding_limit_forecast__l6m_max_monthly_pay_in_usd") }}
+
+      - name: diff_pct
+        description: |
+          {{ doc("rpt_client_payment_prefunding_limit_forecast__diff_pct") }}

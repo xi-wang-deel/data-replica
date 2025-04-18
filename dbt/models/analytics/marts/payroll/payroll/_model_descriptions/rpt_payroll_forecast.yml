@@ -6,7 +6,7 @@ models:
       group: payroll
     description: |
         
-        Table to record the predicted and actual payroll amounts for EOR and GP contracts. This table is used by the Treasury team to determine how much money to withdraw before each payment cycle. 
+        Table to record the predicted and actual payroll amounts for PEO, EOR and GP contracts. This table is used by the Treasury team to determine how much money to withdraw before each payment cycle. 
 
     columns:
       - name: unique_key

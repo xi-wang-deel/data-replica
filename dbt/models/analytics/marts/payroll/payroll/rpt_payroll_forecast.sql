@@ -19,7 +19,7 @@ with contracts as (
         et.annualized_compensation_estimated as salary,
         et.compensation_currency as salary_currency,
         c.contract_type_main,
-        case when c.contract_type_main = 'eor' then 'DEEL' else gpe.payment_method end as payment_method,
+        case when c.contract_type_main in ('eor', 'peo') then 'DEEL' else gpe.payment_method end as payment_method,
         ee.payroll_settings_id
     from {{ ref('int_contracts') }} as c
         left join {{ ref('int_employment_terms') }} as et
@@ -28,12 +28,16 @@ with contracts as (
             on c.client_legal_entity_id = gpe.payroll_legal_entity_id
         left join {{ ref('int_deel_employment_enriched') }} as ee
             on c.contract_oid = ee.contract_oid
+        left join {{ ref('int_peo_contracts') }} as peo
+            on c.contract_oid = peo.contract_oid
     where
-        c.contract_type_main in ('eor', 'gp')
+        c.contract_type_main in ('peo', 'eor', 'gp')
         and c.is_hourly_compensation = false
         and c.activated_at is not null
         and ((c.start_date <= c.end_date) or c.end_date is null)
         and et.is_active_employment_term = true
+        -- we assume clients that show as null in peo clients are not processed by us
+        and coalesce(peo.is_client_new_instance, false) = true
 ),
 
 dim_date as (
@@ -78,7 +82,7 @@ salary_change_log as (
         annualized_compensation_estimated as cl_annual_salary,
         compensation_rate
     from {{ ref('int_employment_terms') }}
-    where contract_type_main in ('eor', 'gp')
+    where contract_type_main in ('eor', 'gp', 'peo')
     qualify employment_term_effective_date_end != employment_term_effective_date
 ),
 
@@ -207,7 +211,7 @@ payroll_processing as (
         left join last_payment_currency as lp
             on pp.contract_oid = lp.contract_oid
     where
-        pp.contract_type_main in ('gp', 'eor')
+        pp.contract_type_main in ('gp', 'eor', 'peo')
         and pp.payroll_event_type = 'REGULAR'
 ),
 
