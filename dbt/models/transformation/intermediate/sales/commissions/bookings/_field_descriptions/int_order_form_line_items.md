@@ -5,7 +5,11 @@ Unique key looking at reporting month, opportunity id, product name
 {% enddocs %}
 
 {% docs int_order_form_line_items__primary_product_code %}
-Primary product code mapped via the seed for product and business units
+Primary product code mapped to the product code via the seed for product and business units
+{% enddocs %}
+
+{% docs int_order_form_line_items__business_unit %}
+Business unit mapped to the product code via the seed for product and business units
 {% enddocs %}
 
 {% docs int_order_form_line_items__product_category_comp %}

@@ -276,3 +276,23 @@ Profiles are not eligible if any of the below is met:
 {% docs dim_organization__count_hris_not_lw_contracts_active %}
 Total number of active contracts, only for HRIS workers whose app experience is not lightweight
 {% enddocs %}
+
+{% docs dim_organization__has_active_order_form %}
+Organization has an active order form today (current_date is between the start and end date one of the org's order form)
+{% enddocs %}
+
+{% docs dim_organization__has_active_or_signed_order_form %}
+Organization either has an active order form today, or the order form is already signed and the start date is in the future
+{% enddocs %}
+
+{% docs dim_organization__first_order_form_signed_date %}
+Earliest date that an order form was signed
+{% enddocs %}
+
+{% docs dim_organization__first_order_form_start_date %}
+First start date across all order forms in the org
+{% enddocs %}
+
+{% docs dim_organization__last_order_form_end_date %}
+Last end date across all order forms in the org
+{% enddocs %}

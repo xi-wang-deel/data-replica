@@ -12,6 +12,7 @@ with final as (
         pr.product_code,
         pr.product_name as product_name_sfdc,
         pcm.primary_product_code,
+        pcm.business_unit,
         pcm.product_category_comp,
         pcm.is_product_sor,
         pcm.is_product_credit_eligible,

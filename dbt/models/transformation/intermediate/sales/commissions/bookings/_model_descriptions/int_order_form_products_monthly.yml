@@ -27,6 +27,15 @@ models:
       - name: account_id
         description: |
           {{ doc("stg_salesforce_deel_opportunities__account_id") }}
+      - name: organization_ids_array
+        description: |
+          {{ doc("int_order_forms__organization_ids_array") }}
+      - name: organization_ids
+        description: |
+          {{ doc("int_order_forms__organization_ids") }}
+      - name: organization_id
+        description: |
+          {{ doc("int_order_forms__organization_id") }}
       - name: is_superseding
         description: |
           {{ doc("int_salesforce_opportunities__is_superseding_quote") }}
@@ -45,13 +54,18 @@ models:
       - name: product_name_sfdc
         description: |
           {{ doc("stg_salesforce_deel_product_info__product_name") }}
+      - name: primary_product_code
+        description: |
+          {{ doc("int_order_form_line_items__primary_product_code") }}
+      - name: business_unit
+        description: |
+          {{ doc("int_order_form_line_items__business_unit") }}
       - name: product_first_start_date
         description: |
           {{ doc("int_order_form_products_monthly__product_first_start_date") }}
       - name: past_usd
         description: |
           {{ doc("int_order_form_products_monthly__past_usd") }}
-        
       - name: current_usd
         description: |
           {{ doc("int_order_form_products_monthly__current_usd") }}

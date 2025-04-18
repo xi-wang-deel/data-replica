@@ -1,4 +1,4 @@
--- rpt_order_form_revenue_comparison_monthly
+-- rpt_order_form_revenue_comparison_monthly.sql
 
 {{ config(
     materialized = 'table',

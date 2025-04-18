@@ -273,6 +273,20 @@ organization_payable_metric as (
         and organization_id != 'no_organization_attributed'
 ),
 
+--------- Order Forms -------------
+order_forms as (
+    select
+        organization_id,
+        min(signed_date) as first_order_form_signed_date,
+        min(order_form_start_date) as first_order_form_start_date,
+        max(order_form_end_date) as last_order_form_end_date,
+        boolor_agg(is_active_order_form) as has_active_order_form,
+        boolor_agg(is_active_or_signed_order_form) as has_active_or_signed_order_form,
+    from {{ ref('int_order_forms') }}
+    group by 1
+),
+
+
 final as (
     select distinct
 
@@ -501,6 +515,8 @@ final as (
         base_organization.is_opted_out_of_reference_participation,
         base_organization.has_mandatory_overdue_fee,
         base_organization.is_verification_letter_settings_enabled,
+        order_forms.has_active_order_form,
+        order_forms.has_active_or_signed_order_form,
         base_organization.key_client_tier_exception,
 
         -- Booleans - Product Activation
@@ -592,6 +608,9 @@ final as (
         base_organization.last_saas_revenue_date,
         base_organization.max_churn_month,
         base_organization.mandatory_overdue_fee_setting_created_at,
+        order_forms.first_order_form_signed_date,
+        order_forms.first_order_form_start_date,
+        order_forms.last_order_form_end_date,
 
 
         -- Timestamps
@@ -689,7 +708,8 @@ final as (
             on base_organization.organization_id = gp_entities.organization_id
         left join organization_payable_metric as org_payable_metric
             on base_organization.organization_id = org_payable_metric.organization_id
-----
+        left join order_forms
+            on base_organization.organization_id = order_forms.organization_id
 )
 
 select *

@@ -44,6 +44,18 @@ An array of all organization ids associated with the contract
 List of all organization ids associated with the contract
 {% enddocs %}
 
+{% docs int_order_forms__organization_id %}
+Singular organization_id picked based on the contract with the greatest total_order_cost, prioritizing contracts that are not cancelled or terminated
+{% enddocs %}
+
 {% docs int_order_forms__is_paid %}
 Boolean to say if there is a first payment date
+{% enddocs %}
+
+{% docs int_order_forms__is_active_order_form %}
+current_date is between the order form start and end date
+{% enddocs %}
+
+{% docs int_order_forms__is_active_or_signed_order_form %}
+Order form is active, or is between the signature date and start date
 {% enddocs %}

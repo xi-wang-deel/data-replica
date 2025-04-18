@@ -48,6 +48,10 @@ models:
         description: |
           {{ doc("int_prepaid_billing_invoices__contract_id_with_status") }}
 
+      - name: total_order_cost
+        description: |
+          {{ doc("int_prepaid_billing_invoices__total_order_cost") }}
+
       - name: contract_created_at
         description: |
           {{ doc("stg_deel_public__prepaid_billing_client_contracts__created_at") }}

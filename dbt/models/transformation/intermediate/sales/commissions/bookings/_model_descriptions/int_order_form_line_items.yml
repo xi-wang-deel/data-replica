@@ -79,6 +79,9 @@ models:
       - name: organization_ids
         description: |
           {{ doc("int_order_forms__organization_ids") }}
+      - name: organization_id
+        description: |
+          {{ doc("int_order_forms__organization_id") }}
       - name: is_paid
         description: |
           {{ doc("int_order_forms__is_paid") }}
@@ -91,6 +94,9 @@ models:
       - name: primary_product_code
         description: |
           {{ doc("int_order_form_line_items__primary_product_code") }}
+      - name: business_unit
+        description: |
+          {{ doc("int_order_form_line_items__business_unit") }}
       - name: product_category_comp
         description: |
           {{ doc("int_order_form_line_items__product_category_comp") }}

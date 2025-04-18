@@ -30,6 +30,9 @@ final as (
             cc.prepaid_billing_client_contract_id,
             '(' || left(cc.status, 1) || ')'
         ) as contract_id_with_status,
+
+        cc.prepaid_amount_total + cc.amount_granted + cc.loyalty_credits + cc.partner_credits as total_order_cost,
+
         cc.created_at::date as contract_created_at,
         cc.start_date::date as contract_start_at,
         cc.end_date::date as contract_end_at,

@@ -15,8 +15,17 @@ aggregated_admin_inv as (
         boolor_agg(is_superseding) as is_superseding, -- One Opp cannot create superseding and non-superseding contracts
         not booland_agg(contract_status in ('CANCELLED', 'TERMINATED')) as has_valid_contract,
         listagg(distinct contract_id_with_status, ', ') within group (order by contract_id_with_status) as prepaid_contract_ids,
+
         array_agg(distinct organization_id) as organization_ids_array,
         listagg(distinct organization_id, ', ') within group (order by organization_id) as organization_ids,
+        max_by(
+            organization_id,
+            case
+                when contract_status not in ('CANCELLED', 'TERMINATED') then total_order_cost + 100000000 -- prioritize valid contracts
+                else total_order_cost
+            end
+        ) as organization_id, -- singular organization_id
+
         max(superseding_sync_reference) as superseded_opportunity_id, -- For now we assume each Opp supersedes over only 1 Opp. TO BE CHANGED
 
         min(contract_created_at)::date as first_contract_created_date,
@@ -119,7 +128,12 @@ final as (
         a.has_valid_contract,
         a.organization_ids_array,
         a.organization_ids,
-        a.first_payment_date_local is not null as is_paid
+        a.organization_id,
+        a.first_payment_date_local is not null as is_paid,
+
+        current_date between order_form_start_date and order_form_end_date as is_active_order_form,
+        current_date between least_ignore_nulls(signed_date::date, order_form_start_date) and order_form_end_date as is_active_or_signed_order_form,
+
     from salesforce_order_forms as s
 
         left join aggregated_admin_inv as a

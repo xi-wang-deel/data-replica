@@ -1170,7 +1170,26 @@ models:
       - name: first_contract_created_at
         description: |
           {{ doc("base_organization__first_contract_created_at") }}
-      
+      - name: has_active_order_form
+        description: |
+          {{ doc("dim_organization__has_active_order_form") }}
+
+      - name: has_active_or_signed_order_form
+        description: |
+          {{ doc("dim_organization__has_active_or_signed_order_form") }}
+
+      - name: first_order_form_signed_date
+        description: |
+          {{ doc("dim_organization__first_order_form_signed_date") }}
+
+      - name: first_order_form_start_date
+        description: |
+          {{ doc("dim_organization__first_order_form_start_date") }}
+
+      - name: last_order_form_end_date
+        description: |
+          {{ doc("dim_organization__last_order_form_end_date") }}
+          
       - name: key_client_tier_exception
         description: |
           {{ doc("stg_gainsight_deel__company__key_client_tier_exception") }}

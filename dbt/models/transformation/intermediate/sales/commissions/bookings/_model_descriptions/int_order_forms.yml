@@ -79,7 +79,15 @@ models:
       - name: organization_ids
         description: |
           {{ doc("int_order_forms__organization_ids") }}
+      - name: organization_id
+        description: |
+          {{ doc("int_order_forms__organization_id") }}
       - name: is_paid
         description: |
           {{ doc("int_order_forms__is_paid") }}
-          
+      - name: is_active_order_form
+        description: |
+          {{ doc("int_order_forms__is_active_order_form") }}
+      - name: is_active_or_signed_order_form
+        description: |
+          {{ doc("int_order_forms__is_active_or_signed_order_form") }}

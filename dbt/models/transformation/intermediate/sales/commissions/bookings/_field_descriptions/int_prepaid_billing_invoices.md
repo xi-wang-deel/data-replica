@@ -27,3 +27,7 @@ Difference between start and end dates for the contract
 {% docs int_prepaid_billing_invoices__contract_id_with_status %}
 The contract ID concatenated with the status as a single capital e.g. A for active, C for cancelled
 {% enddocs %}
+
+{% docs int_prepaid_billing_invoices__total_order_cost %}
+Sum of all amounts in the client contract (prepaid amount, granted amount, loyalty credits, partner credits)
+{% enddocs %}
