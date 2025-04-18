@@ -6423,6 +6423,16 @@ dimension_group: sla_starting_timer{
     Business Owner: tal.tuchman@deel.com."
   }
 
+  dimension: customfield_16664_deel_payroll_cycle_id {
+    type: string
+    label: "Deel Payroll - Cycle ID"
+    sql: ${TABLE}.customfield_16664_deel_payroll_cycle_id ;;
+    description: "OSHD Service Desk: Payroll Cycle ID -
+    label: Deel Payroll - Cycle ID -
+    Source: JIRA  -customfield_16664 -
+    Business Owner: tal.tuchman@deel.com."
+  }
+
 #####################################
 #  TAXOPS DIMENSIONS  #
 #####################################

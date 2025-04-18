@@ -2013,6 +2013,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_19968_payroll_cycle_blocked") }}
 
+      - name: customfield_16664_deel_payroll_cycle_id
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_16664_deel_payroll_cycle_id") }}
+
       - name: customfield_10117_root_cause
         description: |
           {{ doc("int_jira_deel_issues__customfield_10117_root_cause") }}

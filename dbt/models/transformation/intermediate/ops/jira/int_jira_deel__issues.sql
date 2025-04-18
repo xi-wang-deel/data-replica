@@ -903,6 +903,7 @@ final as ( -- final to combine all CTEs
         aifhf.embedded_payroll_area,
         aifhf.closed_disposition,
         iff(aifhf.customfield_19968_payroll_cycle_blocked = 'Yes', true, null) as customfield_19968_payroll_cycle_blocked,
+        regexp_like(aifhf.customfield_16664_deel_payroll_cycle_id, '^[a-z0-9]{25,30}$') as customfield_16664_deel_payroll_cycle_id,
         --taxops
         aifhf.customfield_10117_root_cause,
         aifhf.customfield_17673_sub_root_cause,
