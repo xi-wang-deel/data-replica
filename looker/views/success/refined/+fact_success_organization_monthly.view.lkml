@@ -56,6 +56,14 @@ view: +fact_success_organization_monthly {
       value: "risk_score_2m"
     }
     allowed_value: {
+      label: "Consolidation Score"
+      value: "consolidation_score"
+    }
+    allowed_value: {
+      label: "Consolidation Score 2M Before"
+      value: "consolidation_score_2m"
+    }
+    allowed_value: {
       label: "Tech Stack Score"
       value: "tech_stack_score"
     }
@@ -315,9 +323,11 @@ view: +fact_success_organization_monthly {
       case
         when '{% parameter tech_stack_charts_dimension_parameter %}' = 'data_score' then ${data_score_group}
         when '{% parameter tech_stack_charts_dimension_parameter %}' = 'risk_score' then ${risk_score_group}
+        when '{% parameter tech_stack_charts_dimension_parameter %}' = 'consolidation_score' then ${consolidation_score}
         when '{% parameter tech_stack_charts_dimension_parameter %}' = 'tech_stack_score' then ${tech_stack_score_group}
         when '{% parameter tech_stack_charts_dimension_parameter %}' = 'data_score_2m' then ${data_score_2m_group}
         when '{% parameter tech_stack_charts_dimension_parameter %}' = 'risk_score_2m' then ${risk_score_2m_group}
+        when '{% parameter tech_stack_charts_dimension_parameter %}' = 'consolidation_score_2m' then ${consolidation_score_2m}
         when '{% parameter tech_stack_charts_dimension_parameter %}' = 'tech_stack_score_2m' then ${tech_stack_score_2m_group}
       end
     ;;
@@ -462,6 +472,26 @@ view: +fact_success_organization_monthly {
     value_format_name: decimal_0
   }
 
+  measure: count_organizations_missing_churn_main_reason {
+    group_label: "Churn Metrics"
+    label: "Count Organizations Missing Churn Main Reason"
+    description: "Number of churned organizations (active at the start of the month) for which we haven't captured the Churn Main Reason."
+    sql: ${organization_id};;
+    filters: [is_active_start_of_month: "Yes", is_churning_end_of_month: "Yes", is_missing_churn_main_reason: "Yes"]
+    type: count_distinct
+    value_format_name: decimal_0
+  }
+
+  measure: count_organizations_missing_churn_sub_reason {
+    group_label: "Churn Metrics"
+    label: "Count Organizations Missing Churn Sub Reason"
+    description: "Number of churned organizations (active at the start of the month) for which we haven't captured the Churn Sub-Reason."
+    sql: ${organization_id};;
+    filters: [is_active_start_of_month: "Yes", is_churning_end_of_month: "Yes", is_missing_churn_sub_reason: "Yes"]
+    type: count_distinct
+    value_format_name: decimal_0
+  }
+
   measure: count_workers_churned {
     group_label: "Churn Metrics"
     label: "Count Workers Churned"
@@ -476,6 +506,24 @@ view: +fact_success_organization_monthly {
     label: "% Organizations Churned"
     description: "Percentage of churned organizations (active at the start of the month)."
     sql: ${count_organizations_churned} / nullif(${count_organizations_active_start_of_month},0) ;;
+    type: number
+    value_format_name: percent_2
+  }
+
+  measure: perc_organizations_missing_churn_main_reason {
+    group_label: "Churn Metrics"
+    label: "% Organizations Missing Churn Main Reason"
+    description: "Percentage of churned organizations (active at the start of the month) for which we haven't captured the Churn Main Reason."
+    sql: ${count_organizations_missing_churn_main_reason} / nullif(${count_organizations_churned},0) ;;
+    type: number
+    value_format_name: percent_2
+  }
+
+  measure: perc_organizations_missing_churn_sub_reason {
+    group_label: "Churn Metrics"
+    label: "% Organizations Missing Churn Sub-Reason"
+    description: "Percentage of churned organizations (active at the start of the month) for which we haven't captured the Churn Sub-Reason."
+    sql: ${count_organizations_missing_churn_sub_reason} / nullif(${count_organizations_churned},0) ;;
     type: number
     value_format_name: percent_2
   }
@@ -726,6 +774,25 @@ view: +fact_success_organization_monthly {
   }
 
   ### CS ###
+  measure: count_active_organizations_high_risk_competitor {
+    group_label: "CS Metrics"
+    label: "Count Active Organizations w/ High Risk Competitor"
+    description: "Count of organizations that are active in the Reporting Month and have at least one High Risk Competitor across their Tech Stack."
+    sql: ${organization_id} ;;
+    filters: [is_active_start_of_month: "Yes", has_high_risk_competitor: "Yes"]
+    type: count_distinct
+    value_format_name: decimal_0
+  }
+
+  measure: perc_active_organizations_high_risk_competitor {
+    group_label: "CS Metrics"
+    label: "% Active Organizations w/ High Risk Competitor"
+    description: "Percentage of organizations that are active in the Reporting Month and have at least one High Risk Competitor across their Tech Stack."
+    sql: ${count_active_organizations_high_risk_competitor} / nullif(${count_organizations_active_start_of_month}, 0) ;;
+    type: number
+    value_format_name: percent_2
+  }
+
   measure: count_overdue_invoices {
     group_label: "CS Metrics"
     label: "Count Overdue Invoices"
@@ -813,6 +880,15 @@ view: +fact_success_organization_monthly {
     label: "AVG Risk Score"
     description: "Average Risk Score."
     sql: ${risk_score} ;;
+    type: average
+    value_format_name: decimal_1
+  }
+
+  measure: avg_consolidation_score {
+    group_label: "CS Metrics"
+    label: "AVG Consolidation Score"
+    description: "Average Consolidation Score."
+    sql: ${consolidation_score} ;;
     type: average
     value_format_name: decimal_1
   }

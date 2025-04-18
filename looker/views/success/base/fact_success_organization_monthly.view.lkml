@@ -127,11 +127,10 @@ view: fact_success_organization_monthly {
     description: "A flag for organizations which are already churned in the reporting month (have spent more than 2 months without SaaS revenue)."
   }
 
-  ### THESE NEED TO BE CONVERTED TO BOOLEANS ###
   dimension: is_at_risk {
     group_label: "Organization Flags"
     label: "Is At Risk"
-    type: number
+    type: yesno
     sql: ${TABLE}.is_at_risk ;;
     description: "Flag that indicates whether or not the organization is considered 'at risk' (1 month without SaaS revenue)."
   }
@@ -139,7 +138,7 @@ view: fact_success_organization_monthly {
   dimension: is_churn {
     group_label: "Organization Flags"
     label: "Is Churn"
-    type: number
+    type: yesno
     sql: ${TABLE}.is_churn ;;
     description: "Flag that indicates whether or not the organization has churned (2 months without SaaS revenue)."
   }
@@ -147,7 +146,7 @@ view: fact_success_organization_monthly {
   dimension: is_flat {
     group_label: "Organization Flags"
     label: "Is Flat"
-    type: number
+    type: yesno
     sql: ${TABLE}.is_flat ;;
     description: "Flag that indicates whether or not the organization is considered 'flat' (stable SaaS revenue this month, indicating no growth or decline in revenue)."
   }
@@ -155,7 +154,7 @@ view: fact_success_organization_monthly {
   dimension: is_price_down {
     group_label: "Organization Flags"
     label: "Is Price Down"
-    type: number
+    type: yesno
     sql: ${TABLE}.is_price_down ;;
     description: "Flag that indicates whether or not the organization decreased SaaS revenue this month."
   }
@@ -163,7 +162,7 @@ view: fact_success_organization_monthly {
   dimension: is_price_up {
     group_label: "Organization Flags"
     label: "Is Price Up"
-    type: number
+    type: yesno
     sql: ${TABLE}.is_price_up ;;
     description: "Flag that indicates whether or not the organization increased SaaS revenue this month."
   }
@@ -171,7 +170,7 @@ view: fact_success_organization_monthly {
   dimension: is_new_business {
     group_label: "Organization Flags"
     label: "Is New Business"
-    type: number
+    type: yesno
     sql: ${TABLE}.is_new_business ;;
     description: "Flag that indicates whether or not the organization is flagged as 'new' (having SaaS revenue for the first time)."
   }
@@ -179,7 +178,7 @@ view: fact_success_organization_monthly {
   dimension: is_return {
     group_label: "Organization Flags"
     label: "Is Return"
-    type: number
+    type: yesno
     sql: ${TABLE}.is_return ;;
     description: "Flag that indicates whether or not the organization is flagged as 'returning' (returned to active SaaS this month after previously being 'at risk')."
   }
@@ -187,18 +186,65 @@ view: fact_success_organization_monthly {
   dimension: is_win_back {
     group_label: "Organization Flags"
     label: "Is Win Back"
-    type: number
+    type: yesno
     sql: ${TABLE}.is_win_back ;;
     description: "Flag that indicates whether or not the organization is flagged as 'won back' (won back this month after having previously churned)."
   }
-  ### ###
 
   dimension: has_slack_channel {
-    group_label: "Organization Flags"
+    group_label: "CS Flags"
     label: "Has Slack Channel"
     type: yesno
     sql: ${TABLE}.has_slack_channel ;;
     description: "Defines if organization has a Slack channel in the reporting date."
+  }
+
+  dimension: has_high_risk_competitor {
+    group_label: "CS Flags"
+    label: "Has High Risk Competitor"
+    type: yesno
+    sql: ${TABLE}.has_high_risk_competitor ;;
+    description: "Flag to determine whether or not the organization uses any high risk competitor across their tech stack."
+  }
+
+  dimension: has_high_risk_competitor_2m {
+    group_label: "CS Flags"
+    label: "Has High Risk Competitor"
+    type: yesno
+    sql: ${TABLE}.has_high_risk_competitor ;;
+    description: "Flag to determine whether or not the organization uses any high risk competitor across their tech stack, 2 months prior to the Reporting Month."
+  }
+
+  dimension: is_protected_client {
+    group_label: "CS Flags"
+    label: "Has High Risk Competitor"
+    type: yesno
+    sql: ${TABLE}.is_protected_client ;;
+    description: "Flag to determine whether or not the organization is protected (no / low risk of churning), based on the Risk score (existence of high / medium risk competitors in the tech stack) and Engagement score."
+  }
+
+  dimension: is_protected_client_2m {
+    group_label: "CS Flags"
+    label: "Has High Risk Competitor"
+    type: yesno
+    sql: ${TABLE}.is_protected_client_2m ;;
+    description: "Flag to determine whether or not the organization is protected (no / low risk of churning), based on the Risk score (existence of high / medium risk competitors in the tech stack) and Engagement score, 2 months prior to the Reporting Month."
+  }
+
+  dimension: is_missing_churn_main_reason {
+    group_label: "CS Flags"
+    label: "Is Missing Churn Main Reason"
+    type: yesno
+    sql: ${TABLE}.is_missing_churn_main_reason ;;
+    description: "Flag that indicates whether or not the organization is missing the CSM's churn main reason. Only returns TRUE if the organization Is Churned End of Month and Churn Main Reason is null."
+  }
+
+  dimension: is_missing_churn_sub_reason {
+    group_label: "CS Flags"
+    label: "Is Missing Churn Sub-Reason"
+    type: yesno
+    sql: ${TABLE}.is_missing_churn_sub_reason ;;
+    description: "Flag that indicates whether or not the organization is missing the CSM's churn sub-reason. Only returns TRUE if the organization Is Churned End of Month and Churn Sub Reason is null."
   }
 
   dimension: has_order_form {
@@ -299,7 +345,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: client_engagement_status {
-    group_label: "Organization Dimensions"
+    group_label: "CS Dimensions"
     label: "Client Engagement Status"
     type: string
     sql: ${TABLE}.client_engagement_status ;;
@@ -308,7 +354,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: client_engagement_status_2m {
-    group_label: "Organization Dimensions"
+    group_label: "CS Dimensions"
     label: "Client Engagement Status 2M"
     type: string
     sql: ${TABLE}.client_engagement_status_2m ;;
@@ -317,7 +363,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: csm_engagement_framework_status {
-    group_label: "Organization Dimensions"
+    group_label: "CS Dimensions"
     label: "CSM Engagement Framework Status"
     type: string
     sql: ${TABLE}.csm_engagement_framework_status ;;
@@ -325,7 +371,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: csm_engagement_framework_status_2m {
-    group_label: "Organization Dimensions"
+    group_label: "CS Dimensions"
     label: "CSM Engagement Framework Status 2M"
     type: string
     sql: ${TABLE}.csm_engagement_framework_status_2m ;;
@@ -333,7 +379,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: engagement_strength {
-    group_label: "Organization Dimensions"
+    group_label: "CS Dimensions"
     label: "Engagement Strength"
     type: string
     sql: ${TABLE}.engagement_strength ;;
@@ -342,7 +388,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: engagement_strength_2m {
-    group_label: "Organization Dimensions"
+    group_label: "CS Dimensions"
     label: "Engagement Strength 2M"
     type: string
     sql: ${TABLE}.engagement_strength_2m ;;
@@ -375,7 +421,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: csm_journey {
-    group_label: "Organization Dimensions"
+    group_label: "CS Dimensions"
     label: "CSM Journey"
     type: string
     sql: ${TABLE}.csm_journey ;;
@@ -383,11 +429,27 @@ view: fact_success_organization_monthly {
   }
 
   dimension: csm_journey_current {
-    group_label: "Organization Dimensions"
+    group_label: "CS Dimensions"
     label: "CSM Journey Current"
     type: string
     sql: ${TABLE}.csm_journey_current ;;
     description: "Organization CSM journey at the current date."
+  }
+
+  dimension: churn_main_reason {
+    group_label: "Organization Dimensions"
+    label: "Churn Main Reason"
+    type: string
+    sql: ${TABLE}.churn_main_reason ;;
+    description: "Organization's churn main reason, identified by the CSM."
+  }
+
+  dimension: churn_sub_reason {
+    group_label: "Organization Dimensions"
+    label: "Churn Sub-Reason"
+    type: string
+    sql: ${TABLE}.churn_sub_reason ;;
+    description: "Organization's churn sub reason, identified by the CSM."
   }
 
   dimension: csm_name {
@@ -463,7 +525,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: revenue_usd_ {
-    group_label: "Organization Metrics"
+    group_label: "Organization Dimensions"
     label: "Revenue USD"
     type: number
     sql: ${TABLE}.revenue_usd ;;
@@ -473,7 +535,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: revenue_usd_0m_ {
-    group_label: "Organization Metrics"
+    group_label: "Organization Dimensions"
     label: "Revenue USD 0M"
     type: number
     sql: ${TABLE}.revenue_usd_0m ;;
@@ -483,7 +545,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: revenue_usd_1m_ {
-    group_label: "Organization Metrics"
+    group_label: "Organization Dimensions"
     label: "Revenue USD 1M"
     type: number
     sql: ${TABLE}.revenue_usd_1m ;;
@@ -493,7 +555,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: revenue_usd_12m_ {
-    group_label: "Organization Metrics"
+    group_label: "Organization Dimensions"
     label: "Revenue USD 12M"
     type: number
     sql: ${TABLE}.revenue_usd_12m ;;
@@ -503,7 +565,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: saas_revenue_usd_ {
-    group_label: "Organization Metrics"
+    group_label: "Organization Dimensions"
     label: "SaaS Revenue USD"
     type: number
     sql: ${TABLE}.saas_revenue_usd ;;
@@ -513,7 +575,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: saas_revenue_usd_0m_ {
-    group_label: "Organization Metrics"
+    group_label: "Organization Dimensions"
     label: "SaaS Revenue USD 0M"
     type: number
     sql: ${TABLE}.saas_revenue_usd_0m ;;
@@ -523,7 +585,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: saas_revenue_usd_1m_ {
-    group_label: "Organization Metrics"
+    group_label: "Organization Dimensions"
     label: "SaaS Revenue USD 1M"
     type: number
     sql: ${TABLE}.saas_revenue_usd_1m ;;
@@ -533,7 +595,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: saas_revenue_usd_12m_ {
-    group_label: "Organization Metrics"
+    group_label: "Organization Dimensions"
     label: "SaaS Revenue USD 12M"
     type: number
     sql: ${TABLE}.saas_revenue_usd_12m ;;
@@ -543,7 +605,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: mrr_at_risk_mom_ {
-    group_label: "Organization Metrics"
+    group_label: "Organization Dimensions"
     label: "MRR At Risk MoM"
     type: number
     sql: ${TABLE}.mrr_at_risk_mom ;;
@@ -553,7 +615,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: mrr_churned_mom_ {
-    group_label: "Organization Metrics"
+    group_label: "Organization Dimensions"
     label: "MRR Churned MoM"
     type: number
     sql: ${TABLE}.mrr_churned_mom ;;
@@ -563,7 +625,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: mrr_contracted_mom_ {
-    group_label: "Organization Metrics"
+    group_label: "Organization Dimensions"
     label: "MRR Contracted MoM"
     type: string
     sql: ${TABLE}.mrr_contracted_mom ;;
@@ -573,7 +635,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: mrr_expanded_mom_ {
-    group_label: "Organization Metrics"
+    group_label: "Organization Dimensions"
     label: "MRR Expanded MoM"
     type: number
     sql: ${TABLE}.mrr_expanded_mom ;;
@@ -583,7 +645,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: mrr_new_mom_ {
-    group_label: "Organization Metrics"
+    group_label: "Organization Dimensions"
     label: "MRR New MoM"
     type: number
     sql: ${TABLE}.mrr_new_mom ;;
@@ -593,7 +655,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: mrr_returned_mom_ {
-    group_label: "Organization Metrics"
+    group_label: "Organization Dimensions"
     label: "MRR Returned MoM"
     type: number
     sql: ${TABLE}.mrr_returned_mom ;;
@@ -603,7 +665,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: mrr_won_back_mom_ {
-    group_label: "Organization Metrics"
+    group_label: "Organization Dimensions"
     label: "MRR Won Back MoM"
     type: number
     sql: ${TABLE}.mrr_won_back_mom ;;
@@ -613,7 +675,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: mrr_expanded_yoy_ {
-    group_label: "Organization Metrics"
+    group_label: "Organization Dimensions"
     label: "MRR Expanded YoY"
     type: number
     sql: ${TABLE}.mrr_expanded_yoy ;;
@@ -623,7 +685,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: mrr_cross_sell_yoy_ {
-    group_label: "Revenue Metrics"
+    group_label: "Organization Dimensions"
     label: "MRR Cross-Sell YoY"
     type: number
     sql: ${TABLE}.mrr_cross_sell_yoy ;;
@@ -633,7 +695,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: mrr_churned_yoy_ {
-    group_label: "Revenue Metrics"
+    group_label: "Organization Dimensions"
     label: "MRR Churned YoY"
     type: number
     sql: ${TABLE}.mrr_churned_yoy ;;
@@ -643,7 +705,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: mrr_contracted_yoy_ {
-    group_label: "Revenue Metrics"
+    group_label: "Organization Dimensions"
     label: "MRR Contracted YoY"
     type: number
     sql: ${TABLE}.mrr_contracted_yoy ;;
@@ -653,7 +715,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: engagement_window_length {
-    group_label: "Organization Dimensions"
+    group_label: "CS Dimensions"
     label: "Engagement Window Length"
     type: number
     sql: ${TABLE}.engagement_window_length ;;
@@ -661,7 +723,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: csm_engagement_framework_score {
-    group_label: "CS Metrics"
+    group_label: "CS Dimensions"
     label: "CSM Engagement Framework Score"
     type: number
     sql: ${TABLE}.csm_engagement_framework_score ;;
@@ -670,7 +732,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: csm_engagement_framework_score_2m {
-    group_label: "CS Metrics"
+    group_label: "CS Dimensions"
     label: "CSM Engagement Framework Score 2M"
     type: number
     sql: ${TABLE}.csm_engagement_framework_score_2m ;;
@@ -679,7 +741,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: days_since_last_activity {
-    group_label: "CS Metrics"
+    group_label: "CS Dimensions"
     label: "Days Since Last Activity"
     type: number
     sql: ${TABLE}.days_since_last_activity ;;
@@ -687,7 +749,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: days_since_last_non_email_activity {
-    group_label: "CS Metrics"
+    group_label: "CS Dimensions"
     label: "Days Since Last Non-Email Activity"
     type: number
     sql: ${TABLE}.days_since_last_non_email_activity ;;
@@ -695,7 +757,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: data_score {
-    group_label: "CS Metrics"
+    group_label: "CS Dimensions"
     label: "Data Score"
     type: number
     sql: ${TABLE}.data_score ;;
@@ -704,7 +766,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: data_score_2m {
-    group_label: "CS Metrics"
+    group_label: "CS Dimensions"
     label: "Data Score 2M"
     type: number
     sql: ${TABLE}.data_score_2m ;;
@@ -713,7 +775,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: risk_score {
-    group_label: "CS Metrics"
+    group_label: "CS Dimensions"
     label: "Risk Score"
     type: number
     sql: ${TABLE}.risk_score ;;
@@ -722,7 +784,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: risk_score_2m {
-    group_label: "CS Metrics"
+    group_label: "CS Dimensions"
     label: "Risk Score 2M"
     type: number
     sql: ${TABLE}.risk_score_2m ;;
@@ -730,8 +792,26 @@ view: fact_success_organization_monthly {
     hidden: yes
   }
 
+  dimension: consolidation_score {
+    group_label: "CS Dimensions"
+    label: "Consolidation Score"
+    type: number
+    sql: ${TABLE}.consolidation_score ;;
+    description: "Score for the CSM's tech stack consolidation efforts. 1 point is attributed if there are no high risk competitors (consolidation is not critical) or if there are 1 or more products with a high risk competitor, with an existing opportunity to consolidate (even if the opportunity has already been closed). Otherwise, 0 points are attributed."
+    hidden: yes
+  }
+
+  dimension: consolidation_score_2m {
+    group_label: "CS Dimensions"
+    label: "Consolidation Score 2M"
+    type: number
+    sql: ${TABLE}.consolidation_score_2m ;;
+    description: "Score for the CSM's tech stack consolidation efforts. 1 point is attributed if there are no high risk competitors (consolidation is not critical) or if there are 1 or more products with a high risk competitor, with an existing opportunity to consolidate (even if the opportunity has already been closed). Otherwise, 0 points are attributed. Reflecting the information for 2 months prior to the Reporting Month."
+    hidden: yes
+  }
+
   dimension: tech_stack_score {
-    group_label: "CS Metrics"
+    group_label: "CS Dimensions"
     label: "Tech Stack Score"
     type: number
     sql: ${TABLE}.tech_stack_score ;;
@@ -740,7 +820,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: tech_stack_score_2m {
-    group_label: "CS Metrics"
+    group_label: "CS Dimensions"
     label: "Tech Stack Score 2M"
     type: number
     sql: ${TABLE}.tech_stack_score_2m ;;
@@ -749,7 +829,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: total_golden_points {
-    group_label: "Organization Metrics"
+    group_label: "Organization Dimensions"
     label: "Total Golden Points"
     type: number
     sql: ${TABLE}.total_golden_points ;;
@@ -765,7 +845,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: num_saas_generating_primary_products {
-    group_label: "Organization Metrics"
+    group_label: "Organization Dimensions"
     label: "Num SaaS Generating Primary Products"
     type: number
     sql: ${TABLE}.num_saas_generating_primary_products ;;
@@ -773,7 +853,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: overdue_invoices_count {
-    group_label: "CS Metrics"
+    group_label: "CS Dimensions"
     label: "Count Overdue Invoices"
     type: number
     sql: ${TABLE}.overdue_invoices_count ;;
@@ -782,7 +862,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: overdue_invoices_amount {
-    group_label: "CS Metrics"
+    group_label: "CS Dimensions"
     label: "Amount Overdue Invoices"
     type: number
     sql: ${TABLE}.overdue_invoices_amount ;;
@@ -792,7 +872,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: total_escalations {
-    group_label: "CS Metrics"
+    group_label: "CS Dimensions"
     label: "Total Escalations"
     type: number
     sql: ${TABLE}.total_escalations ;;
@@ -801,7 +881,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: open_escalations {
-    group_label: "CS Metrics"
+    group_label: "CS Dimensions"
     label: "Open Escalations"
     type: number
     sql: ${TABLE}.open_escalations ;;
@@ -810,7 +890,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: closed_escalations {
-    group_label: "CS Metrics"
+    group_label: "CS Dimensions"
     label: "Closed Escalations"
     type: number
     sql: ${TABLE}.closed_escalations ;;
@@ -819,7 +899,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: total_days_to_close {
-    group_label: "CS Metrics"
+    group_label: "CS Dimensions"
     label: "Total Days to Close"
     type: number
     sql: ${TABLE}.total_days_to_close ;;
@@ -828,7 +908,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: avg_days_to_close {
-    group_label: "CS Metrics"
+    group_label: "CS Dimensions"
     label: "AVG Days to Close"
     type: number
     sql: ${TABLE}.avg_days_to_close ;;
@@ -837,7 +917,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: workers_active_start_of_month {
-    group_label: "General Metrics"
+    group_label: "Organization Dimensions"
     label: "Workers Active Start of Month"
     type: number
     sql: ${TABLE}.workers_active_start_of_month ;;
@@ -845,7 +925,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: workers_at_risk_mom {
-    group_label: "General Metrics"
+    group_label: "Organization Dimensions"
     label: "Workers At Risk MoM"
     type: number
     sql: ${TABLE}.workers_at_risk_mom ;;
@@ -853,7 +933,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: workers_churn_mom {
-    group_label: "General Metrics"
+    group_label: "Organization Dimensions"
     label: "Workers Churn MoM"
     type: number
     sql: ${TABLE}.workers_churn_mom ;;
@@ -861,7 +941,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: workers_flat_mom {
-    group_label: "General Metrics"
+    group_label: "Organization Dimensions"
     label: "Workers Flat MoM"
     type: number
     sql: ${TABLE}.workers_flat_mom ;;
@@ -869,7 +949,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: workers_upgrade_mom {
-    group_label: "General Metrics"
+    group_label: "Organization Dimensions"
     label: "Workers Upgrade MoM"
     type: number
     sql: ${TABLE}.workers_upgrade_mom ;;
@@ -877,7 +957,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: workers_downgrade_mom {
-    group_label: "General Metrics"
+    group_label: "Organization Dimensions"
     label: "Workers Downgrade MoM"
     type: number
     sql: ${TABLE}.workers_downgrade_mom ;;
@@ -885,7 +965,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: workers_new_business_mom {
-    group_label: "General Metrics"
+    group_label: "Organization Dimensions"
     label: "Workers New Business MoM"
     type: number
     sql: ${TABLE}.workers_new_business_mom ;;
@@ -893,7 +973,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: workers_return_mom {
-    group_label: "General Metrics"
+    group_label: "Organization Dimensions"
     label: "Workers Return MoM"
     type: number
     sql: ${TABLE}.workers_return_mom ;;
@@ -901,7 +981,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: workers_win_back_mom {
-    group_label: "General Metrics"
+    group_label: "Organization Dimensions"
     label: "Workers Win Back MoM"
     type: number
     sql: ${TABLE}.workers_win_back_mom ;;
@@ -909,7 +989,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: mrr_at_risk_workers_mom {
-    group_label: "Revenue Metrics"
+    group_label: "Organization Dimensions"
     label: "MRR At Risk Workers MoM"
     type: number
     sql: ${TABLE}.mrr_at_risk_workers_mom ;;
@@ -918,7 +998,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: mrr_churned_workers_mom {
-    group_label: "Revenue Metrics"
+    group_label: "Organization Dimensions"
     label: "MRR Churned Workers MoM"
     type: number
     sql: ${TABLE}.mrr_churned_workers_mom ;;
@@ -927,7 +1007,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: mrr_contracted_workers_mom {
-    group_label: "Revenue Metrics"
+    group_label: "Organization Dimensions"
     label: "MRR Contracted Workers MoM"
     type: number
     sql: ${TABLE}.mrr_contracted_workers_mom ;;
@@ -936,7 +1016,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: mrr_expanded_workers_mom {
-    group_label: "Revenue Metrics"
+    group_label: "Organization Dimensions"
     label: "MRR Expanded Workers MoM"
     type: number
     sql: ${TABLE}.mrr_expanded_workers_mom ;;
@@ -945,7 +1025,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: mrr_new_workers_mom {
-    group_label: "Revenue Metrics"
+    group_label: "Organization Dimensions"
     label: "MRR New Workers MoM"
     type: number
     sql: ${TABLE}.mrr_new_workers_mom ;;
@@ -954,7 +1034,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: mrr_returned_workers_mom {
-    group_label: "Revenue Metrics"
+    group_label: "Organization Dimensions"
     label: "MRR Returned Workers MoM"
     type: number
     sql: ${TABLE}.mrr_returned_workers_mom ;;
@@ -963,7 +1043,7 @@ view: fact_success_organization_monthly {
   }
 
   dimension: mrr_won_back_workers_mom {
-    group_label: "Revenue Metrics"
+    group_label: "Organization Dimensions"
     label: "MRR Won Back Workers MoM"
     type: number
     sql: ${TABLE}.mrr_won_back_workers_mom ;;
