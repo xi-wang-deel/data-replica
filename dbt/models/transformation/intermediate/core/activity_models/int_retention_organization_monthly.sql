@@ -17,7 +17,7 @@ with date_base as ( -- import month values for date spine
 revenues as ( -- get all revenues records
     select
         date_trunc(month, revenue_date) as date,
-        organization_id::text as organization_id,
+        round(organization_id,0)::text as organization_id,
         new_revenue_type,
         iff(new_revenue_type = 'SaaS Subscription', revenue_in_usd, null) as saas_revenue_usd,
         revenue_in_usd

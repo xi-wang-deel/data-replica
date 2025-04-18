@@ -52,6 +52,22 @@ Flag that indicates whether or not the organization is flagged as 'returning' (r
 Flag that indicates whether or not the organization is flagged as 'won back' (won back this month after having previously churned).
 {% enddocs %}
 
+{% docs fact_success_organization_monthly__has_high_risk_competitor_2m %}
+Flag to determine whether or not the organization uses any high risk competitor across their tech stack, 2 months prior to the Reporting Month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__is_protected_client_2m %}
+Flag to determine whether or not the organization is protected (no / low risk of churning), based on the Risk score (existence of high / medium risk competitors in the tech stack) and Engagement score, 2 months prior to the Reporting Month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__is_missing_churn_main_reason %}
+Flag that indicates whether or not the organization is missing the CSM's churn main reason. Only returns TRUE if the organization Is Churned End of Month and Churn Main Reason is null.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__is_missing_churn_sub_reason %}
+Flag that indicates whether or not the organization is missing the CSM's churn sub-reason. Only returns TRUE if the organization Is Churned End of Month and Churn Sub Reason is null.
+{% enddocs %}
+
 {% docs fact_success_organization_monthly__has_order_form %}
 Defines if organization had an active Order Form in admin in the reporting month.
 {% enddocs %}
@@ -142,6 +158,10 @@ Score for tech stack data availability and accuracy (1 point for each of the 5 t
 
 {% docs fact_success_organization_monthly__risk_score_2m %}
 Score for (lack of) churn risk (1 point for each of the 4 tech stack fields (ATS field is not included in the Risk Score), if they are not one of the main competitors), 2 months prior to the Reporting Month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__consolidation_score_2m %}
+Score for the CSM's tech stack consolidation efforts. 1 point is attributed if there are no high risk competitors (consolidation is not critical) or if there are 1 or more products with a high risk competitor, with an existing opportunity to consolidate (even if the opportunity has already been closed). Otherwise, 0 points are attributed. Reflecting the information for 2 months prior to the Reporting Month.
 {% enddocs %}
 
 {% docs fact_success_organization_monthly__tech_stack_score_2m %}

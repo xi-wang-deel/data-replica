@@ -18,7 +18,9 @@ with monthly_snapshots as (
             'smb - pooled scale',
             lower(csm_client_segment_gc)
         ) as csm_client_segment,
-        lower(csm_journey_gc) as csm_journey
+        lower(csm_journey_gc) as csm_journey,
+        lower(churn_main_reason_gc) as churn_main_reason,
+        lower(churn_subreason_gc) as churn_sub_reason
 
     from
         {{ ref('stg_gainsight_deel__company_history') }}
@@ -36,6 +38,8 @@ final as (
         -- Strings --
         csm_client_segment,
         csm_journey,
+        churn_main_reason,
+        churn_sub_reason,
 
         -- Dates / Timestamps --
         reporting_month

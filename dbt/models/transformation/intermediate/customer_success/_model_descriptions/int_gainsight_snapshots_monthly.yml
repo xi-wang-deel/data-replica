@@ -26,6 +26,14 @@ models:
         description: |
           {{ doc("int_gainsight_snapshots_monthly__csm_journey") }}
 
+      - name: churn_main_reason
+        description: |
+          {{ doc("int_gainsight_snapshots_monthly__churn_main_reason") }}
+
+      - name: churn_sub_reason
+        description: |
+          {{ doc("int_gainsight_snapshots_monthly__churn_sub_reason") }}
+
       - name: reporting_month
         description: |
           {{ doc("int_gainsight_snapshots_monthly__reporting_month") }}

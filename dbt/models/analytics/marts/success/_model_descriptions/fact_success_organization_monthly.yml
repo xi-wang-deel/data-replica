@@ -98,6 +98,30 @@ models:
         description: |
           {{ doc("int_organization_engagement_daily__has_slack_channel") }}
 
+      - name: has_high_risk_competitor
+        description: |
+          {{ doc("cs_tech_stack__has_high_risk_competitor") }}
+
+      - name: has_high_risk_competitor_2m
+        description: |
+          {{ doc("fact_success_organization_monthly__has_high_risk_competitor_2m") }}
+
+      - name: is_protected_client
+        description: |
+          {{ doc("cs_tech_stack__is_protected_client") }}
+
+      - name: is_protected_client_2m
+        description: |
+          {{ doc("fact_success_organization_monthly__is_protected_client_2m") }}
+
+      - name: is_missing_churn_main_reason
+        description: |
+          {{ doc("fact_success_organization_monthly__is_missing_churn_main_reason") }}
+
+      - name: is_missing_churn_sub_reason
+        description: |
+          {{ doc("fact_success_organization_monthly__is_missing_churn_sub_reason") }}
+
       - name: has_order_form
         description: |
           {{ doc("fact_success_organization_monthly__has_order_form") }}
@@ -325,6 +349,14 @@ models:
       - name: risk_score_2m
         description: |
           {{ doc("fact_success_organization_monthly__risk_score_2m") }}
+
+      - name: consolidation_score
+        description: |
+          {{ doc("cs_tech_stack__consolidation_score") }}
+
+      - name: consolidation_score_2m
+        description: |
+          {{ doc("fact_success_organization_monthly__consolidation_score_2m") }}
 
       - name: tech_stack_score
         description: |
