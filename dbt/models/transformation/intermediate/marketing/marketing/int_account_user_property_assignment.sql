@@ -147,17 +147,20 @@ final as (
         pf.event_at as property_assigned_at,
         -- if the last event doesn't have a direct associated marketing_qualified reason, fallback to the last of the reset group
         coalesce(pf.marketing_qualified_reason, lmea.reset_group_last_marketing_qualified_reason) as property_value,
-        iff(pf.marketing_qualified_reason is null, lmea.reset_group_last_event_category, pf.event_category) as event_category,
+        min(iff(pf.marketing_qualified_reason is null, lmea.reset_group_last_event_category, pf.event_category)) as event_category,
         -- latest event that qualified the user
         iff(pf.marketing_qualified_reason is null, lmea.reset_group_last_event_payload, pf.event_payload) as property_event_payload
     from property_flagged as pf
         left join last_main_event_attributes as lmea
-            on pf.account_user_id = lmea.account_user_id
-            and pf.reset_group = lmea.reset_group
+            on
+                pf.account_user_id = lmea.account_user_id
+                and pf.reset_group = lmea.reset_group
     -- only records with property assignments
     where
         pf.property is not null
         and property_value is not null
+    group by all
 )
 
 select * from final
+qualify row_number() over (partition by unique_key order by event_category asc) = 1
