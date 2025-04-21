@@ -294,9 +294,11 @@ csoe_transformed as (
 
     union all
 
-    -- Core SPs only have 3 product per success_plan_id
+    -- Core SPs have 3 products per success_plan_id
 
-    -- If there is a match for an opportunity line item, we take that product
+    -- If there is a match for more than 1 opportunity line item, we exclude the success plan altogether
+
+    -- If there is a match for 1 opportunity line item, we take that product
     select csoe.*
     from
         cso_enriched as csoe

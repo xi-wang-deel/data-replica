@@ -182,14 +182,15 @@ spec_enriched_by_entity as (
                         coalesce(actual_go_live_date_corrected, current_date) > dateadd(day, 35, spec.sales_expected_go_live_date),
                         true,
                         false
-                    ) 
+                    )
             when lower(spec.success_plan_type) in ('peo', 'gp', 'embedded payroll')
                 then
                     iff(
-                        date_trunc(month, coalesce(actual_go_live_date_corrected, current_date)) > date_trunc(month, spec.sales_expected_go_live_date),
+                        date_trunc(month, coalesce(actual_go_live_date_corrected, current_date))
+                        > date_trunc(month, spec.sales_expected_go_live_date),
                         true,
                         false
-                    ) 
+                    )
         end as is_onboarding_delayed_sales,
         case
             when lower(spec.success_plan_type) in ('core', 'ic', 'eor', 'cor')
@@ -198,27 +199,36 @@ spec_enriched_by_entity as (
                         coalesce(actual_go_live_date_corrected, current_date) > dateadd(day, 35, spec.current_expected_go_live_date),
                         true,
                         false
-                    ) 
+                    )
             when lower(spec.success_plan_type) in ('peo', 'gp', 'embedded payroll')
                 then
                     iff(
-                        date_trunc(month, coalesce(actual_go_live_date_corrected, current_date)) > date_trunc(month, spec.current_expected_go_live_date),
+                        date_trunc(month, coalesce(actual_go_live_date_corrected, current_date))
+                        > date_trunc(month, spec.current_expected_go_live_date),
                         true,
                         false
-                    ) 
+                    )
         end as is_onboarding_delayed_current,
         datediff(day, spec.active_date, actual_go_live_date_corrected) as days_onboarding_completion,
         case
             when lower(spec.success_plan_type) in ('core', 'ic', 'eor', 'cor')
-                then datediff(day, dateadd(day, 35, spec.sales_expected_go_live_date), coalesce(actual_go_live_date_corrected, current_date))
+                then datediff(day, dateadd(day, 34, spec.sales_expected_go_live_date), coalesce(actual_go_live_date_corrected, current_date))
             when lower(spec.success_plan_type) in ('peo', 'gp', 'embedded payroll')
-                then datediff(day, dateadd(month, 1, date_trunc(month, spec.sales_expected_go_live_date)), coalesce(actual_go_live_date_corrected, current_date))
+                then datediff(
+                    day,
+                    dateadd(day, -1, dateadd(month, 1, date_trunc(month, spec.sales_expected_go_live_date))),
+                    coalesce(actual_go_live_date_corrected, current_date)
+                )
         end as days_onboarding_delay_sales,
         case
             when lower(spec.success_plan_type) in ('core', 'ic', 'eor', 'cor')
-                then datediff(day, dateadd(day, 35, spec.current_expected_go_live_date), coalesce(actual_go_live_date_corrected, current_date))
+                then datediff(day, dateadd(day, 34, spec.current_expected_go_live_date), coalesce(actual_go_live_date_corrected, current_date))
             when lower(spec.success_plan_type) in ('peo', 'gp', 'embedded payroll')
-                then datediff(day, dateadd(month, 1, date_trunc(month, spec.current_expected_go_live_date)), coalesce(actual_go_live_date_corrected, current_date))
+                then datediff(
+                    day,
+                    dateadd(day, -1, dateadd(month, 1, date_trunc(month, spec.current_expected_go_live_date))),
+                    coalesce(actual_go_live_date_corrected, current_date)
+                )
         end as days_onboarding_delay_current
 
     from
