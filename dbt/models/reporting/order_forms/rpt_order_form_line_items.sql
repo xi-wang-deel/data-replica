@@ -1,4 +1,4 @@
--- rpt_order_form_line_items
+-- rpt_order_form_line_items.sql
 
 {{ config(
     materialized = 'table',
@@ -122,7 +122,7 @@ admin_contracts_unpivot as ( -- Unpivot admin products
         'admin' as source,
         lower(primary_product_code) as primary_product_code,
         case
-            when opportunity_id in (select opportunity_id from salesforce_opportunity where quote_id is null) then 'Synced'
+            when opportunity_id in (select so.opportunity_id from salesforce_opportunity as so where so.quote_id is null) then 'Synced'
             when primary_product_code = 'missing_product' then 'Admin only - no products'
             else 'Admin only'
         end as sync_status,
@@ -418,7 +418,7 @@ sfdc_of_line_items as (
 
 union_sources as (
     select * exclude (count_opportunity_id_used_min_1, primary_product_percentage) from sfdc_of_line_items
-    union
+    union all
     -- avoid double counting: exclude admin contracts if it's already synced,
     -- and exclude if the org has a Salesforce-only OFs
     -- and exclude synced line items
