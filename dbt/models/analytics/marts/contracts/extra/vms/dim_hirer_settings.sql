@@ -1,4 +1,4 @@
--- dim_partner_settings.sql
+-- dim_hirer_settings.sql
 
 {{ config(
     materialized = 'view',
@@ -10,7 +10,7 @@
 with final as (
     select
         -- IDs
-        partner_setting_id,
+        hirer_setting_id,
         organization_id,
 
         -- Strings
@@ -20,7 +20,7 @@ with final as (
         created_at,
         updated_at
 
-    from {{ ref('stg_deel_vms__partner_settings') }}
+    from {{ ref('stg_deel_vms__hirer_settings') }}
 )
 
 select *

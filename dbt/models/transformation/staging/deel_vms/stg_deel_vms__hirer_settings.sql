@@ -1,4 +1,4 @@
--- stg_deel_vms__partner_settings.sql
+-- stg_deel_vms__hirer_settings.sql
 
 {{
   config(
@@ -11,7 +11,7 @@
 with final as (
     select
         -- IDs
-        id as partner_setting_id,
+        id as hirer_setting_id,
         organization_id,
 
         -- Strings
@@ -22,7 +22,7 @@ with final as (
         updated_at
 
     from
-        {{ source('deel_vms', 'partner_settings') }}
+        {{ source('deel_vms', 'hirer_settings') }}
     where
         _fivetran_deleted = false
 )

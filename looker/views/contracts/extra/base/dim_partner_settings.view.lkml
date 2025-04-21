@@ -1,7 +1,7 @@
 view: dim_partner_settings {
   sql_table_name:
-   -- if dev -- dev_analytics.extras.dim_partner_settings
-   -- if prod -- analytics.extras.dim_partner_settings
+   -- if dev -- dev_analytics.extras.dim_hirer_settings
+   -- if prod -- analytics.extras.dim_hirer_settings
    ;;
 
 ##################
@@ -27,7 +27,7 @@ view: dim_partner_settings {
     group_label: "IDs"
     primary_key: yes
     type: string
-    sql: ${TABLE}.partner_setting_id ;;
+    sql: ${TABLE}.hirer_setting_id ;;
     description: "PK of the table"
   }
 

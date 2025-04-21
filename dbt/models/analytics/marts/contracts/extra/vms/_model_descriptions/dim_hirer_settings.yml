@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: dim_hirer_settings
+    config:
+      group: contractors
+    description: |
+
+      Final model for the deel_vsm.hirer_settings source to store partner settings information.
+
+    columns:
+      - name: hirer_setting_id
+        description: |
+          {{ doc("stg_deel_vms__hirer_settings__hirer_setting_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_vms__hirer_settings__organization_id") }}
+
+      - name: app_experience
+        description: |
+          {{ doc("stg_deel_vms__hirer_settings__app_experience") }}
+  
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_vms__hirer_settings__updated_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_vms__hirer_settings__created_at") }}
