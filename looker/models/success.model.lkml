@@ -209,6 +209,12 @@ explore: cs_onboarding {
     sql_on: ${fact_jira_issues.issue_id} = ${jira_slas.issue_id};;
     relationship: one_to_many
   }
+  join: rpt_cs_onboarding_readiness {
+    view_label: "1.12. CS Onboarding Readiness"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${cs_onboarding.success_plan_id} = ${rpt_cs_onboarding_readiness.success_plan_id};;
+  }
 }
 
 explore: cs_tech_stack {
