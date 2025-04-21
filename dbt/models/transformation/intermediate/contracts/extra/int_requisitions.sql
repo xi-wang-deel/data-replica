@@ -47,7 +47,6 @@ with final as (
         r.start_date,
         r.end_date,
         r.status_updated_at,
-        iff(r.requisition_status = 'CLOSED', r.status_updated_at, null) as closed_at,
         r.activated_at,
         r.deactivated_at,
         r.created_at,

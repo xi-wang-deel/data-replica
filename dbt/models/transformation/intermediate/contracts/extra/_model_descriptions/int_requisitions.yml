@@ -126,10 +126,6 @@ models:
         description: |
           {{ doc("stg_deel_vms__requisitions__updated_at") }}
 
-      - name: closed_at
-        description: |
-          {{ doc("int_requisitions__closed_at") }}
-
       - name: has_any_candidate
         description: |
           {{ doc("int_requisitions__has_any_candidate") }}

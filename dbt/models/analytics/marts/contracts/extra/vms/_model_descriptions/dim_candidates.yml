@@ -140,7 +140,7 @@ models:
 
       - name: candidate_approved_by_both_parties_at
         description: |
-          {{ doc("dim_candidates__candidate_approved_by_both_parties_at") }}
+          {{ doc("int_candidates__candidate_approved_by_both_parties_at") }}
 
       - name: contract_type_main
         description: |

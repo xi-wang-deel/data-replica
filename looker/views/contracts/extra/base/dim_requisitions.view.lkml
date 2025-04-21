@@ -252,7 +252,7 @@ view: dim_requisitions {
       quarter,
       year
     ]
-    sql: ${TABLE}.closed_at ;;
+    sql: ${TABLE}.deactivated_at ;;
     description: "Timestamp when the requisition status truns Closed."
   }
 

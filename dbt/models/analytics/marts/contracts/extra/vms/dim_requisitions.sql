@@ -47,7 +47,6 @@ with final as (
         start_date,
         end_date,
         status_updated_at,
-        closed_at,
         activated_at,
         deactivated_at,
         created_at,
