@@ -527,4 +527,15 @@ view: +fact_payroll_cycles {
     description: "Payroll submission timeliness status"
   }
 
+  dimension: country_maturity {
+    type: string
+    sql: case
+          when ${total_employees} > 600 then 'Mature'
+          when  ${total_employees} >= 120 then 'Growing'
+          else 'Not mature'
+          end;;
+    description: "Interim country maturity level based on the number of employees in the cycle"
+  }
+
+
 }

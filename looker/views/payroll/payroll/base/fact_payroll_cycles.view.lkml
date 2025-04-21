@@ -563,7 +563,7 @@ view: fact_payroll_cycles {
   dimension: total_employees {
     type: number
     group_label: "Payroll Contracts"
-    hidden: yes
+    hidden: no
     sql: ${TABLE}.g2n_total_employees ;;
     description: "G2N total employee per G2N report"
   }
