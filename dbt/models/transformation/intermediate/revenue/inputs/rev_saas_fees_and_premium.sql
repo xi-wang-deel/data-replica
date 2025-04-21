@@ -32,6 +32,7 @@ invoices as (
         atts.transformed_contract_oid,
         atts.saas_fees_contract_id,
         i.currency,
+        i.type,
         i.status,
         i.payment_method,
         i.amount,
@@ -78,7 +79,8 @@ fees as (
             (invoice_status = 'processing' and fees.paid_at is not null)
             or fees.is_paid = true
         )
-        and fees.contract_id in (-207, -208, -221, -232)
+        and fees.contract_id in (-207, -208, -221, -232, -233)
+        and fees.type in ('PAYMENT', 'MISSING_SAAS_FEE', 'STANDALONE_SAAS_FEE')
 ),
 
 final as (
