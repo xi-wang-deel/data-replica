@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: fact_mobility_process_stages
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+        Analytics table that contains data for how long a process stay in each status
+
+    columns:
+      - name: process_stage_id
+        description: |
+          {{ doc("fact_mobility_process_stages__process_stage_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: process_id
+        description: |
+          {{ doc("stg_deel_mobility__processes__process_id") }}
+
+      - name: process_status_name
+        description: |
+          {{ doc("stg_deel_mobility__process_statuses__process_status_name") }}
+
+      - name: stage_start_date
+        description: |
+          {{ doc("fact_mobility_process_stages__stage_start_date") }}
+
+      - name: stage_completion_date
+        description: |
+          {{ doc("fact_mobility_process_stages__stage_completion_date") }}
+
+      - name: stage_completed
+        description: |
+          {{ doc("fact_mobility_process_stages__stage_completed") }}
+
+      - name: minutes_in_status
+        description: |
+          {{ doc("int_deel_mobility__process_stage_duration__minutes_in_status") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_deel_mobility__process_status_updates__due_date") }}
+
+      - name: sla_days
+        description: |
+          {{ doc("stg_deel_mobility__process_status_updates__sla_days") }}
+
+      - name: is_sla_breached
+        description: |
+          {{ doc("int_deel_mobility__process_stage_duration__is_sla_breached") }}
