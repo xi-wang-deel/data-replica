@@ -284,9 +284,15 @@ final as (
         coalesce(
             t.outbound_inbound, -- field directly from ZD
             case -- for tickets both this field was created, we replicate the logic of the field
+                when
+                    t.all_tags_aggregated ilike any (
+                        '%inhouse_email_flow%', '%in-app-message%', '%client_node_slack_ticket%', '%formcrafts_support_form%'
+                    )
+                    and t.via_channel = 'api'
+                    then 'inbound_ticket'
                 when coalesce(t.organization_name, '') != 'Deel' and submitter.role = 'agent' and t.first_comment_is_public
                     then 'outbound_ticket'
-                when contains(t.all_tags_aggregated, 'eor_welcome_email')
+                when contains(t.all_tags_aggregated, 'eor_welcome_email') and t.via_channel = 'api'
                     then 'outbound_ticket'
                 else 'inbound_ticket'
             end

@@ -72,6 +72,8 @@ jira_escalations as (
     from {{ ref('int_zendesk_support_deel__jira_links') }} as jira
         left join {{ ref('int_deel_employees') }} as users
             on jira.first_incorrectly_escalated_jira_user_id = users.jira_user_id
+--     where
+--         jira.jira_project_key != 'PF' -- remove Product Feedback jira issues as these aren't linked to the customer support
 ),
 
 users as (
@@ -221,7 +223,6 @@ movements as (
         c.chain_depth = 0
         or (
             not (moved_to_group = 'reviews' and l.is_reviews_dsat_ticket) -- remove tickets created for the review team due to DSATs
-            and not (moved_from_level = 'L1' and moved_to_level = 'L1')-- remove transfers between CX and CX
         )
 ),
 
@@ -344,7 +345,8 @@ final as (
 
         -- Timestamps
         joined.moved_at,
-        ending.movement_ended_at
+        ending.movement_ended_at,
+        joined.linked_movement_solved_at
 
     from
         joined_movements as joined

@@ -72,20 +72,9 @@ ticket_movements as (
 
 root_ticket_mapping as (
     select distinct
-        ticket_id as root_ticket_id,
-        event_ending_value_raw as ticket_id
-    from ticket_movements
-    where
-        movement_event_moved_to_tool = 'zendesk' or event_category = 'original'
-
-    union
-
-    select distinct
-        ticket_id as root_ticket_id,
-        event_starting_value_raw as ticket_id
-    from ticket_movements
-    where
-        movement_event_moved_from_tool = 'zendesk'
+        root_ticket_id,
+        ticket_id
+    from {{ ref('int_zendesk_support_deel__root_ticket_mapping') }}
 ),
 
 embedded_slas as (

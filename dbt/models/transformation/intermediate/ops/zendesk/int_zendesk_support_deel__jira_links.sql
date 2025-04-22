@@ -25,6 +25,7 @@ incorrectly_requested as (
 jira_datapoints as (
     select
         ji.issue_id,
+        ji.project_key,
         iff(ji.corresponding_type_of_this_request = 'Incorrectly Requested', true, false) as was_incorrectly_escalated,
         ji.status_category,
         coalesce(ji.team_owning_the_request, ji.sop_team) as team_owning_the_request,
@@ -50,6 +51,7 @@ final as (
 
         -- Strings
         jl.issue_key as jira_issue_key,
+        ji.project_key as jira_project_key,
         ji.status_category,
         ji.team_owning_the_request,
         ji.issue_type,

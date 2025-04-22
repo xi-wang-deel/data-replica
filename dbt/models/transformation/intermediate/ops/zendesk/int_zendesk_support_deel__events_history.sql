@@ -49,13 +49,18 @@ root_ticket_mapping as (
         root_ticket_id,
         linked_ticket_id as ticket_id
     from ticket_movements
+),
 
-    union
-
-    select distinct
-        root_ticket_id,
-        original_ticket_id as ticket_id
-    from ticket_movements
+ticket_closed_timestamp as (
+    select
+        ticket_id,
+        max(field_updated_at) as closed_at
+    from
+        ticket_field_history_base
+    where
+        field_name = 'status'
+        and field_value_raw = 'closed'
+    group by all
 ),
 
 tickets_field_history_window_functions as (
@@ -120,6 +125,7 @@ ticket_field_events as (
         -- Timestamps
         field_updated_at as event_started_at,
         lead(event_started_at) over (partition by ticket_id, event_category order by event_started_at) as event_ended_at,
+        null as movement_event_solved_at,
 
         -- Booleans
         is_updated_by_automation_user as is_automation_author,
@@ -173,6 +179,7 @@ custom_events as (
         -- Timestamps
         event_started_at,
         lead(event_started_at) over (partition by ticket_id order by event_started_at) as event_ended_at,
+        movement_event_solved_at,
 
         -- Booleans
         is_automation_author,
@@ -218,6 +225,7 @@ movement_events as (
         -- Timestamps
         movement.moved_at as event_started_at,
         movement.movement_ended_at as event_ended_at,
+        movement.linked_movement_solved_at as movement_event_solved_at,
 
         -- Booleans
         null as is_automation_author,
@@ -269,6 +277,7 @@ deel_ai_chat_events as (
         -- Timestamps
         conversation_initiated_at as event_started_at,
         first_ticket_created_at as event_ended_at,
+        null as movement_event_solved_at,
 
         -- Booleans
         null as is_automation_author,
@@ -362,8 +371,9 @@ final as (
 
         ranked_activity.event_started_at,
         ranked_activity.event_ended_at,
+        ranked_activity.movement_event_solved_at,
 
-        timestampdiff('seconds', ranked_activity.event_started_at, coalesce(ranked_activity.event_ended_at, current_timestamp))
+        timestampdiff('seconds', ranked_activity.event_started_at, coalesce(ranked_activity.event_ended_at, closed.closed_at, current_timestamp()))
             as event_duration_in_seconds,
 
         min(iff(conversation.role = 'agent', conversation.created, null)) as agent_response_at,
@@ -434,6 +444,9 @@ final as (
 
         left join root_ticket_mapping as root
             on ranked_activity.ticket_id = root.ticket_id
+
+        left join ticket_closed_timestamp as closed
+            on ranked_activity.ticket_id = closed.ticket_id
 
         left join base_conversation as conversation
             on

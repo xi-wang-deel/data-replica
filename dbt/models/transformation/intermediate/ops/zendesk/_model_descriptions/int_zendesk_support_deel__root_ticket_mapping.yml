@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: int_zendesk_support_deel__root_ticket_mapping
+    config:
+      group: ops
+    description:  |
+
+      This model is the source of truth for each zendesk ticket or Jira issue root ticket mapping. This can be used downstream to ensure that root ticket aligns across all models.
+
+    columns:
+      - name: root_ticket_id
+        description: |
+          {{ doc("int_zendesk_support_deel__root_ticket_mapping__root_ticket_id") }}
+
+      - name: ticket_id
+        description: |
+          {{ doc("int_zendesk_support_deel__root_ticket_mapping__ticket_id") }}
+        data_tests:
+          - not_null
+          - unique

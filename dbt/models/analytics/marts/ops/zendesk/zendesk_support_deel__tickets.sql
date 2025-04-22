@@ -71,6 +71,11 @@ ticket_movements as ( -- CTE to get the movement events and rename them for read
         event_category in ('escalation', 'deescalation')
 ),
 
+root_ticket as (
+    select *
+    from {{ ref('int_zendesk_support_deel__root_ticket_mapping') }}
+),
+
 successful_calls as (
     select ticket_id
     from {{ ref('int_zendesk_support_deel__calls_metrics') }}
@@ -224,7 +229,7 @@ select
     t.csat_owner_agent_id,
     ine.intryc_ticket_id,
     rpt.requester_previous_ticket_id,
-    coalesce(movements_from_orig.orig_root_ticket_id, movements_to_linked.linked_root_ticket_id, t.ticket_id) as root_ticket_id,
+    coalesce(root.root_ticket_id, t.ticket_id) as root_ticket_id,
     coalesce(req.profile_organization_id, t.ticket_linked_organization_id) as deel_organization_id,
 
     -- Strings
@@ -651,5 +656,7 @@ from
         on t.ticket_id::string = movements_from_orig.original_ticket_id::string
     left join movements_to_linked
         on t.ticket_id::string = movements_to_linked.linked_ticket_id::string
+    left join root_ticket as root
+        on t.ticket_id::string = root.ticket_id::string
     left join intryc_evaluations as ine
         on t.ticket_id::string = ine.zendesk_ticket_id::string
