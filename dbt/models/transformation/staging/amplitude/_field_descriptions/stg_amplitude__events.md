@@ -196,3 +196,23 @@ Mapping of organic referrer channel to source.
 {% docs stg_amplitude_events__page_product %}
 The code of primary products associated with the page.
 {% enddocs %}
+
+{% docs stg_amplitude_events__organization_id %}
+Organization ID associated with the event.
+{% enddocs %}
+
+{% docs stg_amplitude_events__event_product %}
+Product name associated with the event.
+{% enddocs %}
+
+{% docs stg_amplitude_events__contract_type %}
+Contract type associated with the event.
+{% enddocs %}
+
+{% docs stg_amplitude_events__feature %}
+Feature associated with the event.
+{% enddocs %}
+
+{% docs stg_amplitude_events__product %}
+Product associated with the event.
+{% enddocs %}

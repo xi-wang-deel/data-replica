@@ -1,0 +1,128 @@
+version: 2
+
+models:
+  - name: int_amplitude_events_internal
+    config:
+      group: marketing
+    description: |
+      Internal event data from Amplitude.
+
+    columns:
+      - name: event_uuid
+        description: |
+          {{ doc("stg_amplitude_events__event_uuid") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: amplitude_id
+        description: |
+          {{ doc("stg_amplitude_events__amplitude_id") }}
+
+      - name: device_id
+        description: |
+          {{ doc("stg_amplitude_events__device_id") }}
+
+      - name: session_id
+        description: |
+          {{ doc("stg_amplitude_events__session_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_amplitude_events__profile_id") }}
+
+      - name: profile_uuid
+        description: |
+          {{ doc("stg_amplitude_events__profile_uuid") }}
+
+      - name: user_id
+        description: |
+          {{ doc("stg_amplitude_events__user_id") }}
+
+      - name: user_uuid
+        description: |
+          {{ doc("stg_amplitude_events__user_uuid") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("stg_amplitude_events__contract_oid") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_amplitude_events__organization_id") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_amplitude_events__country") }}
+
+      - name: region
+        description: |
+          {{ doc("stg_amplitude_events__region") }}
+
+      - name: city
+        description: |
+          {{ doc("stg_amplitude_events__city") }}
+
+      - name: event_type
+        description: |
+          {{ doc("stg_amplitude_events__event_type") }}
+
+      - name: event_category
+        description: |
+          {{ doc("stg_amplitude_events__event_category") }}
+
+      - name: event_area
+        description: |
+          {{ doc("stg_amplitude_events__event_area") }}
+
+      - name: event_action
+        description: |
+          {{ doc("stg_amplitude_events__event_action") }}
+
+      - name: event_product
+        description: |
+          {{ doc("stg_amplitude_events__event_product") }}
+
+      - name: page_domain
+        description: |
+          {{ doc("stg_amplitude_events__page_domain") }}
+
+      - name: page_path
+        description: |
+          {{ doc("stg_amplitude_events__page_path") }}
+
+      - name: page_url
+        description: |
+          {{ doc("stg_amplitude_events__page_url") }}
+
+      - name: page_title
+        description: |
+          {{ doc("stg_amplitude_events__page_title") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("stg_amplitude_events__contract_type") }}
+
+      - name: product
+        description: |
+          {{ doc("stg_amplitude_events__product") }}
+
+      - name: article_name
+        description: |
+          {{ doc("stg_amplitude_events__article_name") }}
+
+      - name: feature
+        description: |
+          {{ doc("stg_amplitude_events__feature") }}
+
+      - name: referrer
+        description: |
+          {{ doc("stg_amplitude_events__referrer") }}
+
+      - name: event_at
+        description: |
+          {{ doc("stg_amplitude_events__event_at") }}
+
+      - name: client_event_at
+        description: |
+          {{ doc("stg_amplitude_events__client_event_at") }}

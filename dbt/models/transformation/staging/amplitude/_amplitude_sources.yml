@@ -5,6 +5,7 @@ sources:
     database: RAW
     tables:
       - name: events_100002313
+      - name: events_100003294
 
     freshness:
       warn_after: { count: 24, period: hour }
