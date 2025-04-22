@@ -1307,6 +1307,20 @@ view: dim_organization {
     description: "Boolean to check if the organization has an entity in Canada or the US"
   }
 
+  dimension: has_active_order_form {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."HAS_ACTIVE_ORDER_FORM" ;;
+    description: "Organization has an active order form today (current_date is between the start and end date one of the org's order form)"
+  }
+
+  dimension: has_active_or_signed_order_form {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."HAS_ACTIVE_OR_SIGNED_ORDER_FORM" ;;
+    description: "Organization either has an active order form today, or the order form is already signed and the start date is in the future"
+  }
+
 ## Product Activation Booleans
   dimension: has_api_enabled {
     group_label: "2) Organization Booleans"
@@ -1993,6 +2007,44 @@ view: dim_organization {
     sql: CAST(${TABLE}.max_churn_month AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: first_order_form_signed {
+    description: "Earliest date that an order form was signed"
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.first_order_form_signed_date AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: first_order_form_start {
+    description: "First start date across all order forms in the org"
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.first_order_form_start_date AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: last_order_form_end {
+    description: "Last end date across all order forms in the org"
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.last_order_form_end_date AS TIMESTAMP_NTZ) ;;
+  }
 
 #}
 
