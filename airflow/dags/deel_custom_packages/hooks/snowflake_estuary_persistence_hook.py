@@ -364,7 +364,7 @@ class SnowflakeEstuaryPersistenceHook():
                     f"No landing columns found for table {snowflake_schema}.{snowflake_table}."
                 )
 
-            landing_column_types: dict = eval(landing_columns[0]["COLUMN_TYPES"]).items()
+            landing_column_types: dict = eval(landing_columns[0]["COLUMN_TYPES"])
 
             landing_column_types.pop("_meta/op", None)
             landing_column_types.pop("FLOW_PUBLISHED_AT", None)
@@ -372,7 +372,7 @@ class SnowflakeEstuaryPersistenceHook():
 
             landing_columns_statement = map(
                 lambda column: f'flow_document:"{str(column[0]).lower()}"::{column[1]} as "{column[0]}"',
-                landing_column_types
+                landing_column_types.items()
             )
 
             landing_columns_statement = ", ".join(landing_columns_statement)
