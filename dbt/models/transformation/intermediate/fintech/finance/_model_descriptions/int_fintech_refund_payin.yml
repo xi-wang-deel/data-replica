@@ -264,6 +264,10 @@ models:
         description: |
           {{ doc("int_fintech_refund_payin__has_incoming_transaction") }}
 
+      - name: unique_invoice_filter
+        description: |
+          {{ doc("int_fintech_refund_payin__unique_invoice_filter") }}          
+
       - name: issued_at
         description: |
           {{ doc("stg_deel_public__invoice__issued_at") }}

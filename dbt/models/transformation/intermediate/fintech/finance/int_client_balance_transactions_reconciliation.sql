@@ -65,8 +65,12 @@ int_treasury_transactions_reconciliations as (
 ),
 
 int_fintech_refund_payin as (
-    select distinct invoice_id
+    select
+        invoice_id,
+        reconciliation_id
     from {{ ref('int_fintech_refund_payin') }}
+    where
+        unique_invoice_filter = true
 ),
 
 int_client_balance_transactions_cumulative as ( /*calculate cumulative sum and flags (is_current_balance and is_eod_balance) */
@@ -131,7 +135,8 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
             when join_type = 'fintech_child_invoices' then abs(cb.amount) - abs(ci.amount)
             when join_type = 'tms_withdrawls' then abs(ftt.amount) - abs(fw.settlement_amount)
         end as amount_diff_lc,
-        coalesce(abs(amount_diff_lc) < 1, false) as is_amount_consistent_lc
+        coalesce(abs(amount_diff_lc) < 1, false) as is_amount_consistent_lc,
+        coalesce(fmr.reconciliation_id is not null, false) as is_possible_double_refund /*if the invoice was both (i) refunded through TMS and (ii) sent to the client balance - it's a ceneraio where deel could have double paid the same refund statement*/
 
     from int_client_balance_transactions_cumulative as cb
         left join int_invoice_payments_allocation as pa
@@ -198,6 +203,7 @@ final as (
         is_eod_balance,
         is_paired,
         is_amount_consistent_lc,
+        is_possible_double_refund,
         -- Dates
 
         -- Timestamps

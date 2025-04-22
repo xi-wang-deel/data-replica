@@ -38,7 +38,7 @@ payin_revenues as (
 
 base_refund as (
     select
-        ft.item_id as invoice_id,
+        ft.invoice_id,
         ft.transaction_type,
         ft.transaction_id,
         w.payment_method,
@@ -120,10 +120,11 @@ base_invoices_refunds as (
         i.amount_usd,
         i.payment_amount,
         i.payment_amount_usd,
+        div0(i.payment_amount_usd, i.payment_amount) as invoice_fx_ratio,
         i.deel_fee,
-        i.deel_fee * (i.payment_amount_usd / i.payment_amount) as deel_fee_usd,
+        i.deel_fee * invoice_fx_ratio as deel_fee_usd,
         i.fee,
-        i.fee * (i.payment_amount_usd / i.payment_amount) as fee_usd,
+        i.fee * invoice_fx_ratio as fee_usd,
         i.is_parent_invoice,
         i.issued_at,
         i.paid_at,
@@ -136,8 +137,7 @@ base_invoices_refunds as (
         coalesce(bc.invoice_adjustment_from_client_balance, 0) as adjustment_from_client_balance,
         i.payment_amount
         + (deposit_refund_from_client_balance + refund_from_client_balance + adjustment_from_client_balance) as net_payment_amount,
-        i.payment_amount_usd
-        + (deposit_refund_from_client_balance_usd + refund_from_client_balance_usd + adjustment_from_client_balance_usd) as net_payment_amount_usd,
+        net_payment_amount * invoice_fx_ratio as net_payment_amount_usd,
         bc.invoice_id is not null as is_client_balance_transaction,
         bc.refund_client_balance_currency
     from base_invoices as i
@@ -152,7 +152,7 @@ base_invoices_refunds_joined as (
         i.invoice_oid,
         i.client_profile_id,
         i.organization_id,
-        coalesce(tms_withdrawal.financial_transaction_id, tms_client_refund.financial_transaction_id) as financial_account_id,
+        coalesce(tms_withdrawal.financial_account_id, tms_client_refund.financial_account_id) as financial_account_id,
         coalesce(tms_withdrawal.financial_transaction_id, tms_client_refund.financial_transaction_id) as financial_transaction_id,
         coalesce(tms_withdrawal.netsuite_journal_entry_id, tms_client_refund.netsuite_journal_entry_id) as netsuite_journal_entry_id,
         coalesce(tms_withdrawal.reconciliation_id, tms_client_refund.reconciliation_id) as reconciliation_id,
@@ -324,7 +324,7 @@ final as (
         is_currency_consistent,
         abs(fintech_cost_reconciliation_usd) < 1 as is_amount_consistent,
         has_incoming_transaction,
-
+        row_number() over (partition by invoice_id order by paid_at desc) = 1 as unique_invoice_filter, /* filter unique invoice_ids. Duplications may happen due process issues (less than 1% of invoices) */
         -- Dates
         issued_at,
         paid_at,

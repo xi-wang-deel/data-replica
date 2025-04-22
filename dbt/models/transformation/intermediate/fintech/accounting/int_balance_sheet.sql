@@ -56,7 +56,7 @@ cumulative as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['account_number', 'account_id', 'balance_date', 'account_name']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['account_number', 'account_id', 'balance_date']) }} as unique_key,
         account_number,
 
         -- Strings

@@ -76,7 +76,7 @@ select
     is_currency_consistent,
     is_amount_consistent,
     has_incoming_transaction,
-
+    unique_invoice_filter,
     -- Dates
     issued_at,
     paid_at,
