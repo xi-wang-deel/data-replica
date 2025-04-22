@@ -8,13 +8,32 @@
     tags = ['bi_daily']
 ) }}
 
-with ms_task as (
+with
+active_contracts as (
+    select
+        date_trunc(month, cycle_start_date) as activity_month,
+        experience_type,
+        payroll_legal_entity_country_code,
+        count(distinct contract_oid) as country_active_contracts
+    from {{ ref('fact_payroll_processing') }}
+    where
+        experience_type in ('GP', 'EOR')
+    group by all
+),
+
+ms_task as (
     select
         pt.payroll_event_id,
         pc.payroll_event_type,
         en.legal_entity_name,
         pc.payroll_legal_entity_id,
         pc.payroll_legal_entity_country_code,
+        ac.country_active_contracts,
+        case
+            when ac.country_active_contracts > 600 then 'Mature'
+            when ac.country_active_contracts >= 120 then 'Growing'
+            else 'Not mature'
+        end as country_maturity,
         pc.experience_type,
         pc.cycle_start_date,
         pc.cycle_end_date,
@@ -35,6 +54,11 @@ with ms_task as (
             on pt.payroll_event_id = pc.payroll_event_id
         left join {{ ref('dim_legal_entity') }} as en
             on pc.payroll_legal_entity_id = en.legal_entity_id
+        left join active_contracts as ac
+            on
+                pc.payroll_legal_entity_country_code = ac.payroll_legal_entity_country_code
+                and date_trunc(month, pc.cycle_start_date) = ac.activity_month
+                and pc.experience_type = ac.experience_type
     where
         pc.experience_type in ('GP')
         and pc.first_payroll_submitted_at is not null
@@ -87,6 +111,12 @@ eor_ms_task as (
         en.legal_entity_name,
         pc.payroll_legal_entity_id,
         pc.payroll_legal_entity_country_code,
+        ac.country_active_contracts,
+        case
+            when ac.country_active_contracts > 600 then 'Mature'
+            when ac.country_active_contracts >= 120 then 'Growing'
+            else 'Not mature'
+        end as country_maturity,
         pc.experience_type,
         pc.cycle_start_date,
         pc.cycle_end_date,
@@ -108,6 +138,11 @@ eor_ms_task as (
             on pt.payroll_event_id = pc.payroll_event_id
         left join {{ ref('dim_legal_entity') }} as en
             on pc.payroll_legal_entity_id = en.legal_entity_id
+        left join active_contracts as ac
+            on
+                pc.payroll_legal_entity_country_code = ac.payroll_legal_entity_country_code
+                and date_trunc(month, pc.cycle_start_date) = ac.activity_month
+                and pc.experience_type = ac.experience_type
     where
         1 = 1
         and pc.experience_type in ('EOR')

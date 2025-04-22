@@ -71,3 +71,11 @@ Timestamp the task was completed at
 {% docs rpt_payroll_processing_time_spent_per_cycle__unique_key %}
 Primary key
 {% enddocs %}
+
+{% docs rpt_payroll_processing_time_spent_per_cycle__country_active_contracts %}
+The number of active countracts aggregated by country, by cycle month and experience type
+{% enddocs %}
+
+{% docs rpt_payroll_processing_time_spent_per_cycle__country_maturity %}
+The country maturity level defined by the country active contracts. E.g, 'Mature'.
+{% enddocs %}

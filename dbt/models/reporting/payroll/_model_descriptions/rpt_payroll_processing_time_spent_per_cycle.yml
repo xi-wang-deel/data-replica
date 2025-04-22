@@ -83,3 +83,11 @@ models:
       - name: task_completed_at
         description: |
           {{ doc("rpt_payroll_processing_time_spent_per_cycle__task_completed_at") }}
+
+      - name: country_active_contracts
+        description: |
+          {{ doc("rpt_payroll_processing_time_spent_per_cycle__country_active_contracts") }}
+      
+      - name: country_active_contracts
+        description: |
+          {{ doc("rpt_payroll_processing_time_spent_per_cycle__country_maturity") }}
