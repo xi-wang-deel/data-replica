@@ -278,7 +278,7 @@ Date when the success plan was closed.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__current_expected_go_live_date %}
-Current expected go-live date of the success plan.
+Current expected go-live date of the success plan.D efaults to Sales Expected Go-Live Date if it doesn't exist.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__due_date %}

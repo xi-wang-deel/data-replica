@@ -129,7 +129,7 @@ with final as (
         created_date::date as created_date,
         active_date::date as active_date,
         closed_date::date as closed_date,
-        actual_go_live_date_gc::date as current_expected_go_live_date,
+        coalesce(actual_go_live_date_gc::date, expected_first_payroll_start_date_gc::date) as current_expected_go_live_date,
         target_first_payment_date_gc::date as target_first_payment_date,
         expected_first_payroll_start_date_gc::date as expected_first_payroll_start_date,
         expected_first_payroll_start_date_gc::date as sales_expected_go_live_date,

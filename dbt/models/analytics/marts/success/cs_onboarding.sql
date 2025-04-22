@@ -14,7 +14,32 @@ with success_plan as (
         *,
         date_trunc(month, actual_start_date) as actual_start_month,
         date_trunc(month, start_date) as start_month,
-        date_trunc(month, closed_date) as closed_month
+        date_trunc(month, closed_date) as closed_month,
+        case
+            when lower(success_plan_type) in ('core', 'ic', 'eor', 'cor') 
+                then dateadd(day, 35, sales_expected_go_live_date)
+            when lower(success_plan_type) in ('gp', 'embedded payroll', 'managed usp', 'peo')
+                then dateadd(day, -1, dateadd(month, 1, date_trunc(month, sales_expected_go_live_date)))
+            else null
+        end as delay_cutoff_date_sales,
+        case
+            when lower(success_plan_type) in ('core', 'ic', 'eor', 'cor') 
+                then dateadd(day, 35, current_expected_go_live_date)
+            when lower(success_plan_type) in ('gp', 'embedded payroll', 'managed usp', 'peo')
+                then dateadd(day, -1, dateadd(month, 1, date_trunc(month, current_expected_go_live_date)))
+            else null
+        end as delay_cutoff_date_current,
+        coalesce(
+            delay_cutoff_date_sales is not null
+            and current_date > delay_cutoff_date_sales,
+            false
+        ) as is_included_in_delay_analysis_sales,
+        coalesce(
+            delay_cutoff_date_sales is not null
+            and current_date > delay_cutoff_date_current,
+            false
+        ) as is_included_in_delay_analysis_current
+
     from {{ ref('int_gainsight_success_plan_by_product') }}
 ),
 
@@ -114,122 +139,145 @@ spec_enriched_by_entity as (
     select
         spec.*,
         case
-            when lower(spec.success_plan_type) in ('gp', 'embedded payroll') then dge.first_regular_payroll_cycle_generated_at::date
+            when lower(spec.success_plan_type) in ('gp', 'embedded payroll', 'managed usp') then dge.first_regular_payroll_cycle_generated_at::date
             when lower(spec.success_plan_type) = 'peo' then dle.first_peo_regular_cycle_start_date::date
             else spec.closed_date
         end as actual_go_live_date_corrected,
+
         actual_go_live_date_corrected is not null as is_onboarding_completed,
-        -- Compares Initial Expected Go-live to Actual Go-live
+
+        -- Compares Sales Expected Go-live to Actual Go-live
         -- For Payroll: Both should be in the same month 
         -- For Core: Actual should be max 35 days after Initial Expected
         case
             when
-                lower(spec.success_plan_type) in ('core', 'ic', 'eor', 'cor')
-                and spec.expected_first_payroll_start_date is not null
+                lower(spec.success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+                then null
+            when
+                lower(spec.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo')
+                and spec.sales_expected_go_live_date is not null
                 and actual_go_live_date_corrected is not null
-                and actual_go_live_date_corrected <= dateadd(day, 35, spec.expected_first_payroll_start_date)
+                and actual_go_live_date_corrected <= spec.delay_cutoff_date_sales
                 then true
             when
-                lower(spec.success_plan_type) = 'peo'
-                and spec.expected_first_payroll_start_date is not null
-                and actual_go_live_date_corrected is not null
-                and date_trunc(month, actual_go_live_date_corrected) <= date_trunc(month, spec.expected_first_payroll_start_date)
-                then true
-            when
-                (
-                    lower(spec.success_plan_type) = 'gp'
-                    or lower(spec.success_plan_type) = 'embedded payroll'
-                )
-                and spec.expected_first_payroll_start_date is not null
+                lower(spec.success_plan_type) in ('gp', 'embedded payroll', 'managed usp')
+                and spec.sales_expected_go_live_date is not null
                 and actual_go_live_date_corrected is not null
                 and dge.first_regular_payroll_cycle_completed_at is not null
-                and date_trunc(month, actual_go_live_date_corrected) <= date_trunc(month, spec.expected_first_payroll_start_date)
+                and actual_go_live_date_corrected <= spec.delay_cutoff_date_sales
                 then true
             else false
         end as is_completed_on_time,
+
         -- Compares Current Expected Go-live to Actual Go-live
         -- For Payroll: Both should be in the same month 
-        -- For Core: Actual should be max 35 days after Initial Expected
+        -- For Core: Actual should be max 35 days after Current Expected
         case
             when
-                lower(spec.success_plan_type) in ('core', 'ic', 'eor', 'cor')
+                lower(spec.success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+                then null
+            when
+                lower(spec.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo')
                 and spec.current_expected_go_live_date is not null
                 and actual_go_live_date_corrected is not null
-                and actual_go_live_date_corrected <= dateadd(day, 35, spec.current_expected_go_live_date)
+                and actual_go_live_date_corrected <= spec.delay_cutoff_date_current
                 then true
             when
-                lower(spec.success_plan_type) = 'peo'
-                and spec.current_expected_go_live_date is not null
-                and actual_go_live_date_corrected is not null
-                and date_trunc(month, actual_go_live_date_corrected) <= date_trunc(month, spec.current_expected_go_live_date)
-                then true
-            when
-                (
-                    lower(spec.success_plan_type) = 'gp'
-                    or lower(spec.success_plan_type) = 'embedded payroll'
-                )
+                lower(spec.success_plan_type) in ('gp', 'embedded payroll', 'managed usp')
                 and spec.current_expected_go_live_date is not null
                 and actual_go_live_date_corrected is not null
                 and dge.first_regular_payroll_cycle_completed_at is not null
-                and date_trunc(month, actual_go_live_date_corrected) <= date_trunc(month, spec.current_expected_go_live_date)
+                and actual_go_live_date_corrected <= spec.delay_cutoff_date_current
                 then true
             else false
         end as is_commitment_delivery,
+
         case
-            when lower(spec.success_plan_type) in ('core', 'ic', 'eor', 'cor')
-                then
-                    iff(
-                        coalesce(actual_go_live_date_corrected, current_date) > dateadd(day, 35, spec.sales_expected_go_live_date),
-                        true,
-                        false
+            when
+                lower(spec.success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+                then null
+            when 
+                lower(spec.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo')
+                and coalesce(actual_go_live_date_corrected, current_date) > spec.delay_cutoff_date_sales
+                then true
+            when 
+                lower(spec.success_plan_type) in ('gp', 'embedded payroll', 'managed usp')
+                and (
+                    coalesce(actual_go_live_date_corrected, current_date) > spec.delay_cutoff_date_sales
+                    or (
+                        actual_go_live_date_corrected is not null
+                        and dge.first_regular_payroll_cycle_completed_at is null
+                        and current_date > spec.delay_cutoff_date_sales
                     )
-            when lower(spec.success_plan_type) in ('peo', 'gp', 'embedded payroll')
-                then
-                    iff(
-                        date_trunc(month, coalesce(actual_go_live_date_corrected, current_date))
-                        > date_trunc(month, spec.sales_expected_go_live_date),
-                        true,
-                        false
-                    )
+                )
+                then true
+            else false
         end as is_onboarding_delayed_sales,
         case
-            when lower(spec.success_plan_type) in ('core', 'ic', 'eor', 'cor')
-                then
-                    iff(
-                        coalesce(actual_go_live_date_corrected, current_date) > dateadd(day, 35, spec.current_expected_go_live_date),
-                        true,
-                        false
+            when
+                lower(spec.success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+                then null
+            when 
+                lower(spec.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo')
+                and coalesce(actual_go_live_date_corrected, current_date) > spec.delay_cutoff_date_current
+                then true
+            when 
+                lower(spec.success_plan_type) in ('gp', 'embedded payroll', 'managed usp')
+                and (
+                    coalesce(actual_go_live_date_corrected, current_date) > spec.delay_cutoff_date_current
+                    or (
+                        actual_go_live_date_corrected is not null
+                        and dge.first_regular_payroll_cycle_completed_at is null
+                        and current_date > spec.delay_cutoff_date_current
                     )
-            when lower(spec.success_plan_type) in ('peo', 'gp', 'embedded payroll')
-                then
-                    iff(
-                        date_trunc(month, coalesce(actual_go_live_date_corrected, current_date))
-                        > date_trunc(month, spec.current_expected_go_live_date),
-                        true,
-                        false
-                    )
-        end as is_onboarding_delayed_current,
-        datediff(day, spec.active_date, actual_go_live_date_corrected) as days_onboarding_completion,
-        case
-            when lower(spec.success_plan_type) in ('core', 'ic', 'eor', 'cor')
-                then datediff(day, dateadd(day, 34, spec.sales_expected_go_live_date), coalesce(actual_go_live_date_corrected, current_date))
-            when lower(spec.success_plan_type) in ('peo', 'gp', 'embedded payroll')
-                then datediff(
-                    day,
-                    dateadd(day, -1, dateadd(month, 1, date_trunc(month, spec.sales_expected_go_live_date))),
-                    coalesce(actual_go_live_date_corrected, current_date)
                 )
+                then true
+            else false
+        end as is_onboarding_delayed_current,
+
+        case
+            when
+                lower(spec.success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+                then null
+            when lower(spec.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo')
+                then datediff(day, spec.active_date, actual_go_live_date_corrected)
+            when 
+                lower(spec.success_plan_type) in ('gp', 'embedded payroll', 'managed usp')
+                and dge.first_regular_payroll_cycle_completed_at is not null
+                then datediff(day, spec.active_date, actual_go_live_date_corrected)
+            else null
+        end as days_onboarding_completion,
+
+        case
+            when
+                lower(spec.success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+                or not is_onboarding_delayed_sales
+                then null
+            when lower(spec.success_plan_type) in ('core', 'ic', 'eor', 'cor')
+                then datediff(day, spec.delay_cutoff_date_sales, coalesce(actual_go_live_date_corrected, current_date))
+            when lower(spec.success_plan_type) in ('gp', 'embedded payroll', 'managed usp') then
+                case
+                    when dge.first_regular_payroll_cycle_completed_at is not null
+                        then datediff(day, spec.delay_cutoff_date_sales, coalesce(actual_go_live_date_corrected, current_date))
+                    when dge.first_regular_payroll_cycle_completed_at is null
+                        then datediff(day, spec.delay_cutoff_date_sales, current_date)
+                end
         end as days_onboarding_delay_sales,
         case
+            when
+                lower(spec.success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+                or not is_onboarding_delayed_current
+                then null
             when lower(spec.success_plan_type) in ('core', 'ic', 'eor', 'cor')
-                then datediff(day, dateadd(day, 34, spec.current_expected_go_live_date), coalesce(actual_go_live_date_corrected, current_date))
-            when lower(spec.success_plan_type) in ('peo', 'gp', 'embedded payroll')
-                then datediff(
-                    day,
-                    dateadd(day, -1, dateadd(month, 1, date_trunc(month, spec.current_expected_go_live_date))),
-                    coalesce(actual_go_live_date_corrected, current_date)
-                )
-        end as days_onboarding_delay_current
+                then datediff(day, spec.delay_cutoff_date_current, coalesce(actual_go_live_date_corrected, current_date))
+            when lower(spec.success_plan_type) in ('gp', 'embedded payroll', 'managed usp') then
+                case
+                    when dge.first_regular_payroll_cycle_completed_at is not null
+                        then datediff(day, spec.delay_cutoff_date_current, coalesce(actual_go_live_date_corrected, current_date))
+                    when dge.first_regular_payroll_cycle_completed_at is null
+                        then datediff(day, spec.delay_cutoff_date_current, current_date)
+                end
+        end as days_onboarding_delay_current,
 
     from
         success_plan_enriched_by_contract as spec
@@ -348,6 +396,8 @@ final as (
         specee.is_closed,
         specee.is_high_potential_account,
         specee.is_onboarding_extended,
+        specee.is_included_in_delay_analysis_sales,
+        specee.is_included_in_delay_analysis_current,
         specee.is_onboarding_completed,
         specee.is_completed_on_time,
         iff(owopd.organization_id is not null, true, specee.is_completed_on_time) as is_completed_on_time_excluding_delays,
@@ -369,6 +419,8 @@ final as (
         specee.expected_first_payroll_start_date,
         specee.sales_expected_go_live_date,
         specee.latest_commitment_month,
+        specee.delay_cutoff_date_sales,
+        specee.delay_cutoff_date_current,
         specee.actual_go_live_date_corrected,
         gat.gainsight_latest_activity_date,
 
