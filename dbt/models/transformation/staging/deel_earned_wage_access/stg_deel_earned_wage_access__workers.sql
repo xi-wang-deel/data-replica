@@ -9,7 +9,7 @@
 with final as (
     select
         -- IDs
-        id as ewa_workers_id,
+        id as ewa_worker_id,
         organization_id,
         profile_id,
         granted_access_by_profile_id,

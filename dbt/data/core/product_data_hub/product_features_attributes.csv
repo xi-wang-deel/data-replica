@@ -117,3 +117,4 @@ deel_hr_org_chart_adoption,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,
 deel_hr_time_tracking,hr,feature,"Deel HR, Engage & Onboarding",TRUE,TRUE,FALSE,FALSE,,no_adoption: no usage; adopted:  >=1 uses
 contracts_invoicing_policies,contracts,feature,IC Data Analytics,TRUE,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more
 deel_advocate,customer_success,feature,Customer Success,TRUE,FALSE,TRUE,FALSE,,no_adoption: 0 adopted: 1
+earned_wage_access,fintech,feature,Data Payments Analytics,TRUE,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 20% of profiles; adopted: 20% of profiles or more

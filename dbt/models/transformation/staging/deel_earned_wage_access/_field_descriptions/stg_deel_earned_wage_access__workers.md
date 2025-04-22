@@ -1,6 +1,6 @@
 # stg_deel_earned_wage_access__workers
 
-{% docs stg_deel_earned_wage_access__workers__ewa_workers_id %}
+{% docs stg_deel_earned_wage_access__workers__ewa_worker_id %}
 PK of EWA workers table
 {% enddocs %}
 

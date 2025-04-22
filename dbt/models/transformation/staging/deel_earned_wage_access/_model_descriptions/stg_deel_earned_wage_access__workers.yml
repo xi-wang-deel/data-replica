@@ -9,9 +9,9 @@ models:
       Workers in which are using EWA service to advance salary payment
 
     columns:
-      - name: ewa_workers_id
+      - name: ewa_worker_id
         description: |
-          {{ doc("stg_deel_earned_wage_access__workers__ewa_workers_id") }}
+          {{ doc("stg_deel_earned_wage_access__workers__ewa_worker_id") }}
         data_tests:
           - unique
           - not_null
