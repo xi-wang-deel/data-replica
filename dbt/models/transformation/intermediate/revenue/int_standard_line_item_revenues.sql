@@ -20,7 +20,7 @@ with reports as (
 ),
 
 line_item_revenue_mapping as (
-    select * from {{ ref('line_item_revenue_mapping') }} where line_item_revenue_source in ('deferred')
+    select * from {{ ref('line_item_revenue_mapping') }} where line_item_revenue_source in ('standard')
 ),
 
 line_item as (
