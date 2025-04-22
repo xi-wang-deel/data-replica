@@ -370,12 +370,15 @@ class SnowflakeEstuaryPersistenceHook():
             landing_column_types.pop("FLOW_PUBLISHED_AT", None)
             landing_column_types.pop("FLOW_DOCUMENT", None)
 
-            landing_columns_statement = map(
-                lambda column: f'flow_document:"{str(column[0]).lower()}"::{column[1]} as "{column[0]}"',
-                landing_column_types.items()
+            landing_columns = landing_column_types.keys()
+
+            landing_columns_typed = map(
+                lambda column: f'get_ignore_case(flow_document, \'{column}\')::{landing_column_types[column]} as "{column}"',  # noqa: E501
+                landing_columns
             )
 
-            landing_columns_statement = ", ".join(landing_columns_statement)
+            raw_columns_statement = ", ".join(landing_columns)
+            landing_columns_statement = ", ".join(landing_columns_typed)
 
             snowflake_live_view_statement = f"""
                 create or replace view {self.snowflake_raw_database}.{snowflake_schema}.{snowflake_table}_LIVE as
@@ -393,7 +396,7 @@ class SnowflakeEstuaryPersistenceHook():
                 ),
                 full_content as (
                     select
-                        {landing_columns_statement},
+                        {raw_columns_statement},
                         "_meta/op",
                         "FLOW_PUBLISHED_AT",
                         (flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz as _source_ts_ms,
@@ -761,17 +764,17 @@ class SnowflakeEstuaryPersistenceHook():
                     table_column_type_items = table_columns_type.items()
 
                     update_values_statement = map(
-                        lambda column: f'target."{column[0]}" = source.flow_document:"{str(column[0]).lower()}"::{column[1]}',  # noqa: E501
+                        lambda column: f'target."{column[0]}" = get_ignore_case(source.flow_document, \'{column[0]}\')::{column[1]}',  # noqa: E501
                         table_column_type_items
                     )
 
                     insert_values_statement = map(
-                        lambda column: f'source.flow_document:"{str(column[0]).lower()}"::{column[1]}',
+                        lambda column: f'get_ignore_case(source.flow_document, \'{column[0]}\')::{column[1]}',
                         table_column_type_items
                     )
 
                     source_columns_statement = map(
-                        lambda column: f'flow_document:"{str(column[0]).lower()}"::{column[1]} as "{column[0]}"',
+                        lambda column: f'get_ignore_case(source.flow_document, \'{column[0]}\')::{column[1]} as "{column[0]}"',  # noqa: E501
                         table_column_type_items
                     )
 
