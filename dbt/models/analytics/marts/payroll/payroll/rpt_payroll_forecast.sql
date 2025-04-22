@@ -37,7 +37,7 @@ with contracts as (
         and ((c.start_date <= c.end_date) or c.end_date is null)
         and et.is_active_employment_term = true
         -- we assume clients that show as null in peo clients are not processed by us
-        and coalesce(peo.is_client_new_instance, false) = true
+        and iff(c.contract_type_main = 'peo', coalesce(peo.is_client_new_instance, false), true) = true
 ),
 
 dim_date as (
