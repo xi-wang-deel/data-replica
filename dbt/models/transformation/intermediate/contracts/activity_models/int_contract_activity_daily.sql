@@ -215,6 +215,7 @@ final as (
         contracts.is_contract_created_via_api,
         contracts.is_initiating_contract_of_transition_flow,
         contracts.is_created_through_contract_transition_flow,
+        contracts.is_contract_created_via_deel_talent,
         contracts.is_likely_fake_contract,
         contracts.rank_of_contract,
 

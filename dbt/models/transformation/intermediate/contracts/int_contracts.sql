@@ -461,6 +461,20 @@ person_identification as (
         and worker_first_name != 'Auto' -- these are some kind of auto generated test contracts made in 2021
 ),
 
+-- Contracts created via Deel Talent
+deel_talent_candidates as (
+    select
+        candidates.email,
+        candidates.created_at,
+        requisitions.organization_id
+    from {{ ref('stg_deel_vms__candidates') }} as candidates
+        left join {{ ref('stg_deel_vms__vendor_requisitions') }} as vendor_requisitions
+            on candidates.vendor_requisition_id = vendor_requisitions.vendor_requisition_id
+        left join {{ ref('stg_deel_vms__requisitions') }} as requisitions
+            on vendor_requisitions.requisition_id = requisitions.requisition_id
+    qualify row_number() over (partition by candidates.email order by candidates.created_at desc) = 1
+),
+
 final as (
     select
         -- Grouping is made according to context except IDs.
@@ -594,7 +608,7 @@ final as (
         api.is_contract_created_via_api,
         iff(ctr_old.old_contract_oid is not null, true, false) as is_initiating_contract_of_transition_flow,
         iff(ctr_new.new_contract_oid is not null, true, false) as is_created_through_contract_transition_flow,
-        iff(vms.contract_id is not null, true, false) as is_created_through_vms,
+        coalesce(deel_talent_candidates.email is not null, false) as is_contract_created_via_deel_talent,
         coalesce(fake.is_manually_reviewed_fake_contract or fake.is_probable_fake_contract, false) as is_likely_fake_contract,
         rank() over (partition by pi.worker_name_birthdate_id order by milestones.activated_at asc) as rank_of_contract,
 
@@ -1024,8 +1038,6 @@ final as (
             on contracts.contract_id = hie.contract_id
         left join {{ ref('stg_deel_public__cor_mutual_termination_agreements') }} as cormta
             on contracts.contract_id = cormta.contract_id
-        left join {{ ref('stg_deel_vms__candidates') }} as vms
-            on contracts.contract_id = vms.contract_id
 
 
         -- Joins on Intermediate Models
@@ -1113,6 +1125,11 @@ final as (
             on contracts.contract_id = approval_framework.contract_id
         left join person_identification as pi
             on contracts.contract_id = pi.contract_id
+        left join deel_talent_candidates
+            on
+                coalesce(worker_profiles.email, eor_sow.employee_email) = deel_talent_candidates.email
+                and coalesce(base_team.organization_id, employee_org.organization_id) = deel_talent_candidates.organization_id
+                and contracts.created_at > deel_talent_candidates.created_at
 
         -- Joins on Seeds
         left join {{ ref('stg_seeds_countries') }} as org_country

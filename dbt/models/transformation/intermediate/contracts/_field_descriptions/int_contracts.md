@@ -533,8 +533,8 @@ or
 based on whether the contract has been flagged as fake upon manual review.
 {% enddocs %}
 
-{% docs int_contracts__is_created_through_vms %}
-Flag indicating if the given contract is created through the vms flow (vendor management system).
+{% docs int_contracts__is_contract_created_via_deel_talent %}
+Flag indicating if the given contract is created for the candidate sourced through the Deel Talent (vms) flow.
 {% enddocs %}
 
 {% docs int_contracts__worker_name_birthdate_id %}

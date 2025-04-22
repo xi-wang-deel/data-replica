@@ -1320,9 +1320,9 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__signature_request_id") }}
 
-      - name: is_created_through_vms
+      - name: is_contract_created_via_deel_talent,
         description: |
-          {{ doc("int_contracts__is_created_through_vms") }}
+          {{ doc("int_contracts__is_contract_created_via_deel_talent") }}
       
       - name: worker_name_birthdate_id
         description: |

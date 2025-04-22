@@ -96,7 +96,7 @@ with final as (
         contracts.contract_fields_skip_reasons,
         contracts.is_contract_created_via_api,
         contracts.is_created_through_contract_transition_flow,
-        contracts.is_created_through_vms,
+        contracts.is_contract_created_via_deel_talent,
         contracts.is_likely_fake_contract,
         contracts.rank_of_contract,
 

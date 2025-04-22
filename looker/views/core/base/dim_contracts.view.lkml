@@ -584,8 +584,8 @@ view: dim_contracts {
     dimension: is_created_through_vms {
       group_label: "Contract Core Info"
       type: yesno
-      sql: ${TABLE}.is_created_through_vms ;;
-      description: "Flag indicating if the given contract is created through the vms flow (vendor management system)."
+      sql: ${TABLE}.is_contract_created_via_deel_talent ;;
+      description: "Flag indicating if the given contract is created for the candidate sourced through the Deel Talent (vms) flow."
     }
 
     dimension: is_initiating_contract_of_transition_flow {

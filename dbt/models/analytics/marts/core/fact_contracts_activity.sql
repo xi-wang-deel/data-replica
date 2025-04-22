@@ -92,6 +92,7 @@ final as (
         contracts_activity.is_usp_embedded_contract,
         contracts_activity.is_contract_created_via_api,
         contracts_activity.is_likely_fake_contract,
+        contracts_activity.is_contract_created_via_deel_talent,
         contracts_activity.rank_of_contract,
 
         -- Contract Main Milestones

@@ -582,3 +582,7 @@ models:
         description: |
           {{ doc("deel_public_shield_agreements__is_deel_assign") }}
 
+      - name: is_contract_created_via_deel_talent,
+        description: |
+          {{ doc("int_contracts__is_contract_created_via_deel_talent") }}
+
