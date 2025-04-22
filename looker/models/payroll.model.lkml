@@ -2075,6 +2075,13 @@ explore: rpt_payroll_quality_by_contract {
     sql_on: ${rpt_payroll_quality_by_contract.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 
+  join: dim_payroll_entities{
+    view_label: "Payroll Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_payroll_quality_by_contract.payroll_legal_entity_id} = ${dim_payroll_entities.payroll_legal_entity_id} ;;
+  }
+
   join:  fact_payroll_cycles{
     view_label: "Payroll Cycles"
     type: left_outer
@@ -2095,6 +2102,15 @@ explore: rpt_payroll_quality_by_contract {
     relationship: many_to_many
     sql_on: ${fact_payroll_cycles.payroll_legal_entity_id} = ${dim_entity_assignments.legal_entity_id} ;;
     sql_where:  ${dim_entity_assignments.assigned_role} = 'PRM' ;;
+  }
+
+  join: dim_country_assignments {
+    view_label: "Current Payroll Regional Lead"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${rpt_payroll_quality_by_contract.payroll_legal_entity_country_code} = ${dim_country_assignments.country_code} ;;
+    sql_where:  ${dim_country_assignments.assigned_role} = 'Payroll Regional Lead' ;;
+    fields: [dim_country_assignments.assigned_user_id, dim_country_assignments.assigned_email, dim_country_assignments.assigned_full_name]
   }
 
   join: fact_admin_tags {
