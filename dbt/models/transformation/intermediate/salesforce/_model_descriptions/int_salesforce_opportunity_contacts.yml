@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: int_salesforce_opportunity_contacts
+    config:
+      group: marketing
+    description: |
+      This reconciles all the contacts associated with an opportunity in Salesforce.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_salesforce_opportunity_contacts__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
+
+      - name: contact_id
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__contact_id") }}

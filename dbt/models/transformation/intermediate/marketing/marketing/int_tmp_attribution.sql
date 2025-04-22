@@ -39,11 +39,11 @@ accounts as (
 ),
 
 -- Contact Roles is used to identify all contacts linked to an opportunity
-opportunity_contact_roles as (
-    select distinct
+opportunity_contacts as (
+    select
         opportunity_id,
         contact_id
-    from {{ ref('stg_salesforce_deel__opportunity_contact_roles') }}
+    from {{ ref('int_salesforce_opportunity_contacts') }}
 ),
 
 touchpoints as (
@@ -54,11 +54,11 @@ touchpoints as (
 touchpoints_with_opportunity_id as (
     select
         t.*,
-        ocr.opportunity_id
+        oc.opportunity_id
     from
         touchpoints as t
-        left join opportunity_contact_roles as ocr
-            on t.contact_id = ocr.contact_id
+        left join opportunity_contacts as oc
+            on t.contact_id = oc.contact_id
 ),
 
 -- Join touchpoints to opportunities
