@@ -8,35 +8,12 @@
 ) }}
 
 with final as (
-    select
-        -- IDs
-        unique_key,
-        profile_id,
-
-        -- Strings
-        source,
-
-        -- Numerics
-        platform_balance_usd,
-        ns_balance_usd,
-        diff_usd,
-        abs_diff_usd,
-        platform_daily_transaction_amount_usd,
-        ns_daily_transaction_amount_usd,
-
-        -- Booleans
-        is_amount_consistent,
-        is_month_last_day_or_now,
-
-        -- Dates
-        balance_date
-
-        -- Timestamps
-
-        -- Semi-structured data
-
-    from {{ ref('int_netsuite_reconciliation_contractor_balance') }}
+     {{ dbt_utils.union_relations([ref('int_netsuite_reconciliation_contractor_balance'),ref('reconciliation_contractor_balance_snapshot')]) }} --noqa
 )
 
-select *
+select
+    {{ dbt_utils.generate_surrogate_key(['unique_key','_dbt_source_relation','dbt_valid_from']) }} as surrogate_key,
+    iff(_dbt_source_relation like '%snapshot%', 'snapshot', 'live') as report_type,
+    * exclude (_dbt_source_relation, unique_key)
 from final
+where report_type = 'live'

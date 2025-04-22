@@ -9,9 +9,7 @@ models:
       This table reconciles contractor balance data with NetSuite transaction lines, providing comparison of daily contractor balance.
 
     columns:
-      - name: unique_key
-        description: |
-          {{ doc("int_netsuite_reconciliation_contractor_balance__unique_key") }}
+      - name: surrogate_key
         data_tests:
           - unique
           - not_null
@@ -59,3 +57,19 @@ models:
       - name: source
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_balance__source") }}
+
+      - name: dbt_valid_to
+        description: |
+          {{ doc("common_fields__dbt_valid_to") }}
+
+      - name: dbt_valid_from
+        description: |
+          {{ doc("common_fields__dbt_valid_from") }}
+
+      - name: common_fields__dbt_updated_at
+        description: |
+          {{ doc("common_fields__dbt_updated_at") }}
+
+      - name: report_type
+        description: |
+          {{ doc("reconciliation_account_receivable__report_type") }}      
