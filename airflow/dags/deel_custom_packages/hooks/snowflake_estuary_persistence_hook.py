@@ -364,11 +364,15 @@ class SnowflakeEstuaryPersistenceHook():
                     f"No landing columns found for table {snowflake_schema}.{snowflake_table}."
                 )
 
-            landing_column_types: dict = eval(landing_columns[0]["COLUMN_TYPES"])
+            landing_column_types: dict = eval(landing_columns[0]["COLUMN_TYPES"]).items()
+
+            landing_column_types.pop("_meta/op", None)
+            landing_column_types.pop("FLOW_PUBLISHED_AT", None)
+            landing_column_types.pop("FLOW_DOCUMENT", None)
 
             landing_columns_statement = map(
                 lambda column: f'flow_document:"{str(column[0]).lower()}"::{column[1]} as "{column[0]}"',
-                landing_column_types.items()
+                landing_column_types
             )
 
             landing_columns_statement = ", ".join(landing_columns_statement)
@@ -390,12 +394,16 @@ class SnowflakeEstuaryPersistenceHook():
                 full_content as (
                     select
                         {landing_columns_statement},
+                        "_meta/op",
+                        "FLOW_PUBLISHED_AT",
                         (flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz as _source_ts_ms,
                         coalesce(flow_document:_meta:source:loc[1], 1) as _wal_position
                     from {self.snowflake_raw_database}.{snowflake_schema}.{snowflake_table}
                     union all
                     select
                         {landing_columns_statement},
+                        "_meta/op",
+                        "FLOW_PUBLISHED_AT",
                         (flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz as _source_ts_ms,
                         coalesce(flow_document:_meta:source:loc[1], 1) as _wal_position
                     from landing_content
@@ -725,6 +733,8 @@ class SnowflakeEstuaryPersistenceHook():
 
                     table_columns_type: dict = eval(landing_table.get("COLUMN_TYPES", "{}"))
                     table_columns_type.pop("FLOW_DOCUMENT", None)
+                    table_columns_type.pop("FLOW_PUBLISHED_AT", None)
+                    table_columns_type.pop("_meta/op", None)
 
                     table_primary_keys = (
                         estuary_collection_primary_keys.get(table_schema, {}).get(table_name, [])
@@ -778,7 +788,7 @@ class SnowflakeEstuaryPersistenceHook():
                         merge into {self.snowflake_raw_database}.{table_schema}.{table_name} as target
                         using (
                             select
-                                {primary_keys_statement}, flow_document
+                                {primary_keys_statement}, flow_document, flow_published_at, "_meta/op"
                             from {self.snowflake_landing_database}.{table_schema}.stream_{table_name}
                             qualify row_number() over (partition by {primary_keys_statement} order by coalesce((flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz, flow_published_at) desc, coalesce(flow_document:_meta:source:loc[1], 1) desc) = 1
                         ) as source
@@ -788,8 +798,8 @@ class SnowflakeEstuaryPersistenceHook():
                                     ((source.flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz) >= ((target.flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz)
                                 or ((source.flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz is not null and (target.flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz is null)
                             )
-                        then update set {update_values_statement}, target.flow_document = source.flow_document, target._record_merged_at = current_timestamp()
-                        when not matched then insert ({table_columns_statement}, flow_document, _record_merged_at) values ({insert_values_statement}, source.flow_document, current_timestamp())
+                        then update set {update_values_statement}, target.flow_document = source.flow_document, target._record_merged_at = current_timestamp(), target.flow_published_at = source.flow_published_at, target."_meta/op" = source."_meta/op"
+                        when not matched then insert ({table_columns_statement}, flow_document, flow_published_at, "_meta/op", _record_merged_at) values ({insert_values_statement}, source.flow_document, source.flow_published_at, source."_meta/op", current_timestamp())
                     """  # noqa: E501
 
                     executor_tasks.append(
