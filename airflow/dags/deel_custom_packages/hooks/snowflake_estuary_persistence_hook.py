@@ -197,10 +197,11 @@ class SnowflakeEstuaryPersistenceHook():
                 landing_tables.table_database,
                 landing_tables.table_schema,
                 landing_tables.table_name,
-                array_agg(concat('"',landing_tables.column_name,'"')) as landing_columns
+                array_agg(concat('"', landing_tables.column_name, '"')) as landing_columns,
+                object_agg(landing_tables.column_name::varchar, landing_tables.table_column_data_type::variant) as column_types
             from landing_tables
             group by landing_tables.table_database, landing_tables.table_schema, landing_tables.table_name
-        """
+        """  # noqa: E501
 
         try:
             query_results = snu.execute_query(
@@ -235,7 +236,8 @@ class SnowflakeEstuaryPersistenceHook():
                 table_catalog as table_database,
                 table_schema,
                 table_name,
-                array_agg(concat('"', column_name, '"')) as table_columns
+                array_agg(concat('"', column_name, '"')) as table_columns,
+                object_agg(column_name::varchar, data_type::variant) as column_types
             from {self.snowflake_landing_database}.information_schema.columns
             where table_schema like '{snowflake_schema_pattern}'
             group by table_database, table_schema, table_name
@@ -350,7 +352,7 @@ class SnowflakeEstuaryPersistenceHook():
                 estuary_collection_primary_keys.get(snowflake_schema.upper(), {}).get(snowflake_table.upper(), [])
             )
 
-            primary_keys_statement: str = ",".join(primary_keys).removeprefix("/").replace("/", "::")
+            primary_keys_statement: str = ",".join(primary_keys).removeprefix("/").replace("/", ":")
 
             if primary_keys_statement == "":
                 raise RuntimeError(
@@ -362,8 +364,14 @@ class SnowflakeEstuaryPersistenceHook():
                     f"No landing columns found for table {snowflake_schema}.{snowflake_table}."
                 )
 
-            landing_columns = eval(landing_columns[0]["LANDING_COLUMNS"])
-            landing_columns_statement = ",".join(landing_columns)
+            landing_column_types: dict = eval(landing_columns[0]["COLUMN_TYPES"])
+
+            landing_columns_statement = map(
+                lambda column: f'flow_document:"{column[0]}"::{column[1]} as "{column[0]}"',
+                landing_column_types.items()
+            )
+
+            landing_columns_statement = ", ".join(landing_columns_statement)
 
             snowflake_live_view_statement = f"""
                 create or replace view {self.snowflake_raw_database}.{snowflake_schema}.{snowflake_table}_LIVE as
@@ -711,9 +719,12 @@ class SnowflakeEstuaryPersistenceHook():
                 executor_tasks = []
 
                 for landing_table in landing_tables:
+
                     table_schema = landing_table.get("TABLE_SCHEMA", "").upper()
                     table_name = landing_table.get("TABLE_NAME", "").upper()
-                    table_columns = eval(landing_table.get("TABLE_COLUMNS", "[]"))
+
+                    table_columns_type: dict = eval(landing_table.get("COLUMN_TYPES", "{}"))
+                    table_columns_type.pop("FLOW_DOCUMENT", None)
 
                     table_primary_keys = (
                         estuary_collection_primary_keys.get(table_schema, {}).get(table_name, [])
@@ -721,7 +732,7 @@ class SnowflakeEstuaryPersistenceHook():
 
                     primary_keys: str = list(
                         map(
-                            lambda primary_key: str(primary_key).removeprefix("/").replace("/", "::").upper(),
+                            lambda primary_key: str(primary_key).removeprefix("/").replace("/", ":").upper(),
                             table_primary_keys
                         )
                     )
@@ -734,15 +745,29 @@ class SnowflakeEstuaryPersistenceHook():
                         )
                     )
 
-                    table_columns_statement = ",".join(table_columns)
+                    table_columns_statement = map(lambda column: f'"{column[0]}"', table_columns_type.items())
+                    table_columns_statement = ",".join(table_columns_statement)
 
-                    update_table_columns_statement = (
-                        ",".join(map(lambda column: f'target.{column} = source.{column}', table_columns))
+                    table_column_type_items = table_columns_type.items()
+
+                    update_values_statement = map(
+                        lambda column: f'target."{column[0]}" = source.flow_document:"{column[0]}"::{column[1]}',
+                        table_column_type_items
                     )
 
-                    insert_value_columns_statement = (
-                        ",".join(map(lambda column: f"source.{column}", table_columns))
+                    insert_values_statement = map(
+                        lambda column: f'source.flow_document:"{column[0]}"::{column[1]}',
+                        table_column_type_items
                     )
+
+                    source_columns_statement = map(
+                        lambda column: f'flow_document:"{column[0]}"::{column[1]} as "{column[0]}"',
+                        table_column_type_items
+                    )
+
+                    update_values_statement = ",".join(update_values_statement)
+                    insert_values_statement = ",".join(insert_values_statement)
+                    source_columns_statement = ",".join(source_columns_statement)
 
                     if primary_keys_statement == "":
                         raise RuntimeError(
@@ -753,7 +778,7 @@ class SnowflakeEstuaryPersistenceHook():
                         merge into {self.snowflake_raw_database}.{table_schema}.{table_name} as target
                         using (
                             select
-                                {table_columns_statement}
+                                {primary_keys_statement}, flow_document
                             from {self.snowflake_landing_database}.{table_schema}.stream_{table_name}
                             qualify row_number() over (partition by {primary_keys_statement} order by coalesce((flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz, flow_published_at) desc, coalesce(flow_document:_meta:source:loc[1], 1) desc) = 1
                         ) as source
@@ -763,8 +788,8 @@ class SnowflakeEstuaryPersistenceHook():
                                     ((source.flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz) >= ((target.flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz)
                                 or ((source.flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz is not null and (target.flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz is null)
                             )
-                        then update set {update_table_columns_statement}, target._record_merged_at = current_timestamp()
-                        when not matched then insert ({table_columns_statement}, _record_merged_at) values ({insert_value_columns_statement}, current_timestamp())
+                        then update set {update_values_statement}, target.flow_document = source.flow_document, target._record_merged_at = current_timestamp()
+                        when not matched then insert ({table_columns_statement}, flow_document, _record_merged_at) values ({insert_values_statement}, source.flow_document, current_timestamp())
                     """  # noqa: E501
 
                     executor_tasks.append(
