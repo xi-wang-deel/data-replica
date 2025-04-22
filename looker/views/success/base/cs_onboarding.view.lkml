@@ -645,6 +645,20 @@ view: cs_onboarding {
     description: "Returns TRUE when Current Expected Go-Live Date is greater than Sales Expected Go-Live Date."
   }
 
+  dimension: is_included_in_delay_analysis_sales {
+    group_label: "SP Flags"
+    type: yesno
+    sql: ${TABLE}.is_included_in_delay_analysis_sales ;;
+    description: "Flag determining whether the success plan should be included in any analysis regarding onboarding delays (based on Sales Expected Go-Live Date). Returns TRUE if the Delay Cutoff Date (Sales GLD) has already been reached, and if the Success Plan Type is in ('Core', 'COR', 'EOR', 'IC', 'PEO', 'Embedded Payroll', 'Managed USP')."
+  }
+
+  dimension: is_included_in_delay_analysis_current {
+    group_label: "SP Flags"
+    type: yesno
+    sql: ${TABLE}.is_included_in_delay_analysis_current ;;
+    description: "Flag determining whether the success plan should be included in any analysis regarding onboarding delays (based on Current Expected Go-Live Date). Returns TRUE if the Delay Cutoff Date (Current GLD) has already been reached, and if the Success Plan Type is in ('Core', 'COR', 'EOR', 'IC', 'PEO', 'Embedded Payroll', 'Managed USP')."
+  }
+
   dimension: is_onboarding_completed {
     group_label: "SP Flags"
     type: yesno
@@ -862,6 +876,36 @@ view: cs_onboarding {
     ]
     sql: ${TABLE}.latest_commitment_month ;;
     description: "Latest planned go-live month for the success plan, as established on the last available 1st day of the month (if status is 'in progress', 'not started yet' or 'planned')."
+  }
+
+  dimension_group: delay_cutoff_sales {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.delay_cutoff_date_sales ;;
+    description: "This date represents the cutoff point from which a success plan is considered delayed (based on Sales Expected Go-Live Date):
+    * Core, IC, EOR & COR: 35+ days after Sales Expected Go-Live Date
+    * PEO, GP, USP: After Sales Expected Go-Live Month."
+  }
+
+  dimension_group: delay_cutoff_current {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.delay_cutoff_date_current ;;
+    description: "This date represents the cutoff point from which a success plan is considered delayed (based on Current Expected Go-Live Date):
+    * Core, IC, EOR & COR: 35+ days after Current Expected Go-Live Date
+    * PEO, GP, USP: After Current Expected Go-Live Month."
   }
 
   dimension_group: actual_go_live_corrected {
