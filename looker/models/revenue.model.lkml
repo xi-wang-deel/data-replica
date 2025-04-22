@@ -226,7 +226,8 @@ explore: revenues {
       revenue_contracts.created_at_date,
       revenue_contracts.created_at_month,
       revenue_contracts.created_at_time,
-      revenue_contracts.created_at_year
+      revenue_contracts.created_at_year,
+      revenue_contracts.is_contract_created_via_deel_talent
       ]
     type: left_outer
     relationship: many_to_one

@@ -581,7 +581,7 @@ view: dim_contracts {
       description: "Shows true if the given contract was initiated using the contract transition feature."
     }
 
-    dimension: is_created_through_vms {
+    dimension: is_contract_created_via_deel_talent {
       group_label: "Contract Core Info"
       type: yesno
       sql: ${TABLE}.is_contract_created_via_deel_talent ;;
