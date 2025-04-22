@@ -359,6 +359,8 @@ sources:
       - name: equity_grant_profiles
       - name: cor_mutual_termination_agreements
       - name: white_label_settings
+      - name: white_label_features
+      - name: white_label_feature_names
       - name: admin_profile_skills
       - name: skills
       - name: skill_groups

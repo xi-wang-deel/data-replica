@@ -62,3 +62,19 @@ models:
       - name: reseller_tagged_at
         description: |
           {{ doc("dim_whitelabel_resellers__reseller_tagged_at") }}
+
+      - name: is_ai_enabled
+        description: |
+          {{ doc("int_whitelabel_ai_feature_settings__is_ai_enabled") }}
+      
+      - name: profile_types_ai_enabled
+        description: |
+          {{ doc("int_whitelabel_ai_feature_settings__profile_types_ai_enabled") }}
+
+      - name: profile_types_ai_disabled
+        description: |
+          {{ doc("int_whitelabel_ai_feature_settings__profile_types_ai_disabled") }}
+
+      - name: deel_ai_settings
+        description: |
+          {{ doc("int_whitelabel_ai_feature_settings__deel_ai_settings") }}

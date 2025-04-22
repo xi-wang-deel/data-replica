@@ -30,6 +30,18 @@ orgs_enabled_wl as (
 
 ),
 
+ai_settings as (
+
+    select
+        organization_id,
+        is_ai_enabled,
+        profile_types_ai_enabled,
+        profile_types_ai_disabled,
+        deel_ai_settings
+    from {{ ref('int_whitelabel_ai_feature_settings') }}
+
+),
+
 combined as (
 
     select
@@ -53,13 +65,22 @@ final as (
     select
         {{ dbt_utils.generate_surrogate_key(['combined.organization_id', 'org.created_at']) }} as pk,
         combined.organization_id,
+
         org.name as organization_name,
         combined.client_category,
         org.legal_entity_country_code,
         org.company_segment,
         org.company_size_segment,
         org.industry,
+
         combined.is_whitelabel_enabled,
+
+        -- AI settings
+        ai_settings.is_ai_enabled,
+        ai_settings.profile_types_ai_enabled,
+        ai_settings.profile_types_ai_disabled,
+        ai_settings.deel_ai_settings,
+
         org.created_at as organization_created_at,
         combined.whitelabel_enabled_at,
         combined.reseller_tagged_at
@@ -67,6 +88,8 @@ final as (
     from combined
         inner join {{ ref('base_organization') }} as org
             on combined.organization_id = org.organization_id
+        left join ai_settings
+            on combined.organization_id = ai_settings.organization_id
 
 )
 

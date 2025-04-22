@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: int_whitelabel_ai_feature_settings
+    config:
+      group: connectivity
+    description: |
+      This model shows Deel AI feature settings per Whitelabel organization.
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: whitelabel_setting_id
+        description: |
+          {{ doc("stg_deel_public__whitelabel_settings__whitelabel_setting_id") }}
+
+      - name: is_ai_enabled
+        description: |
+          {{ doc("int_whitelabel_ai_feature_settings__is_ai_enabled") }}
+      
+      - name: profile_types_ai_enabled
+        description: |
+          {{ doc("int_whitelabel_ai_feature_settings__profile_types_ai_enabled") }}
+
+      - name: profile_types_ai_disabled
+        description: |
+          {{ doc("int_whitelabel_ai_feature_settings__profile_types_ai_disabled") }}
+
+      - name: deel_ai_settings
+        description: |
+          {{ doc("int_whitelabel_ai_feature_settings__deel_ai_settings") }}
