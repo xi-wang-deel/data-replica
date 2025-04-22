@@ -10,9 +10,9 @@ view: dim_requisitions {
 
 #{
 
-## Owner:'JONNY_DRODGE' ;;
+## Owner:'JAVIER_GISMERO' ;;
 ## Created date:08/23/24;;
-## Updated date:10/29/24;;
+## Updated date:04/21/25;;
 ## Description:'This view contains requisitions data for the VMS product';;
 
 #}
@@ -238,22 +238,6 @@ view: dim_requisitions {
     ]
     sql: ${TABLE}.status_updated_at ;;
     description: "Date when status was updated"
-  }
-
-  dimension_group: closed_at {
-    group_label: "Requisition dates"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.deactivated_at ;;
-    description: "Timestamp when the requisition status truns Closed."
   }
 
   dimension_group: created_at {

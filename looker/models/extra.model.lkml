@@ -5,8 +5,9 @@ connection: "snowflake_analytics"
 include: "/looker/views/contracts/extra/base/dim_candidates.view.lkml"
 include: "/looker/views/contracts/extra/base/dim_partner_settings.view.lkml"
 include: "/looker/views/contracts/extra/base/dim_requisitions.view.lkml"
-include: "/looker/views/contracts/extra/base/fact_talent_partners.view.lkml"
 include: "/looker/views/contracts/extra/base/dim_vendor_requisitions.view.lkml"
+include: "/looker/views/contracts/extra/*/*fact_requisition_activity.view.lkml"
+include: "/looker/views/contracts/extra/base/fact_talent_partners.view.lkml"
 include: "/looker/views/contracts/extra/base/ic_health_insurance.view.lkml"
 
 # Specific other schemas includes, order alphabetically
@@ -118,6 +119,12 @@ explore: fact_talent_partners {
     sql_on: ${dim_vendor_requisitions.vendor_requisition_id} = ${dim_candidates.vendor_requisition_id} ;;
     view_label: "Candidates"
   }
+}
+
+explore: fact_requisition_activity {
+  label: "Deel Talent - Activity"
+  from: fact_requisition_activity
+  view_label: "» Requisitions activity"
 }
 
 explore: ic_health_insurance {
