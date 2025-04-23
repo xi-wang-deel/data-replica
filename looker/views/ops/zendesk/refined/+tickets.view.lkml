@@ -3792,6 +3792,23 @@ view: +tickets {
 #                         CX MEASURES                        #
 ##############################################################
 
+  dimension: od_article_linked {
+    label: "OD Article Linked"
+    group_label: "CX DTS"
+    type: yesno
+    description: "Returns 'Yes' if the article efficiency field contains any of the values considered linked."
+    sql:
+    CASE
+      WHEN ${od_article_efficiency} IN (
+        'od_article_information_complete',
+        'od_article_information_incomplete/outdated',
+        'od_article_information_not_found_in_opendeel',
+        'od_article_l2_process___escalation_required'
+      ) THEN TRUE
+      ELSE FALSE
+    END ;;
+  }
+
 
   dimension: is_dts_difficult {
     group_label: "CX DTS"

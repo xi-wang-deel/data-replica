@@ -178,6 +178,42 @@ view: fact_ops_agent_activity_daily {
     description: "Number of Zendesk tickets with negative CSAT scores on this day (1 or 2)"
   }
 
+  dimension: zd_tickets_with_aisat {
+    hidden: yes
+    label: "# Tickets with AISAT"
+    group_label: "ZD AISAT"
+    type: number
+    sql: ${TABLE}.zd_tickets_with_aisat ;;
+    description: "Number of Zendesk tickets with AISAT scores on this day"
+  }
+
+  dimension: zd_tickets_with_positive_aisat {
+    hidden: yes
+    label: "# Positive AISAT Tickets"
+    group_label: "ZD AISAT"
+    type: number
+    sql: ${TABLE}.zd_tickets_with_positive_aisat ;;
+    description: "Number of Zendesk tickets with positive AISAT scores on this day (4 or 5)"
+  }
+
+  dimension: zd_tickets_with_neutral_aisat {
+    hidden: yes
+    label: "# Neutral AISAT Tickets"
+    group_label: "ZD AISAT"
+    type: number
+    sql: ${TABLE}.zd_tickets_with_neutral_aisat ;;
+    description: "Number of Zendesk tickets with neutral AISAT scores on this day (3)"
+  }
+
+  dimension: zd_tickets_with_negative_aisat {
+    hidden: yes
+    label: "# Negative AISAT Tickets"
+    group_label: "ZD AISAT"
+    type: number
+    sql: ${TABLE}.zd_tickets_with_negative_aisat ;;
+    description: "Number of Zendesk tickets with negative AISAT scores on this day (1 or 2)"
+  }
+
   dimension: zd_tickets_with_qa {
     hidden: yes
     label: "# Tickets with QA"
@@ -229,6 +265,32 @@ view: fact_ops_agent_activity_daily {
     type: number
     sql: ${TABLE}.zd_avg_csat_score_sma28 ;;
     description: "Average CSAT score of Zendesk tickets for this agent over the past 28 days"
+  }
+
+  dimension: zd_aisat_total {
+    group_label: "ZD AISAT"
+    hidden: yes
+    type: number
+    sql: ${TABLE}.zd_aisat_total ;;
+    description: "Total of AISAT score for this agent on this day"
+  }
+
+  dimension: zd_avg_aisat_score {
+    hidden: yes
+    label: "Avg Daily AISAT Score"
+    group_label: "ZD AISAT"
+    type: number
+    sql: ${TABLE}.zd_avg_aisat_score ;;
+    description: "Average AISAT score of Zendesk tickets for this agent on this day"
+  }
+
+  dimension: zd_avg_aisat_score_sma28 {
+    hidden: yes
+    label: "Avg Daily AISAT Score SMA28"
+    group_label: "ZD AISAT"
+    type: number
+    sql: ${TABLE}.zd_avg_aisat_score_sma28 ;;
+    description: "Average AISAT score of Zendesk tickets for this agent over the past 28 days"
   }
 
   dimension: zd_qa_score_total {

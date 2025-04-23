@@ -240,28 +240,56 @@ view: fact_ops_support_cases {
     description: "Total score of all CSATS submitted for tickets in the support case chain"
   }
 
-  dimension: zd_aisats_submitted {
-    label: "ZD AISATs Submitted"
+  dimension: agent_aisats_submitted {
+    label: "Agent AISATs Submitted"
     group_label: "AISAT"
     type: number
-    sql: ${TABLE}.zd_aisats_submitted ;;
+    sql: ${TABLE}.agent_aisats_submitted ;;
     description: "Total number of AISATs submitted for tickets in the support case chain"
   }
 
-  dimension: negative_zd_aisats_submitted {
-    label: "ZD Negative AISATs Submitted"
+  dimension: negative_agent_aisats_submitted {
+    label: "Agent Negative AISATs Submitted"
     group_label: "AISAT"
     type: number
-    sql: ${TABLE}.negative_zd_aisats_submitted ;;
+    sql: ${TABLE}.negative_agent_aisats_submitted ;;
     description: "Number of negative AISATs submitted for Zendesk tickets across the support case"
   }
 
-  dimension: zd_aisat_total_score {
-    hidden: yes # hiding until we figure out CSAT comparison
+  dimension: agent_aisat_total_score {
+    label: "Agent AISAT Score"
+    #hidden: yes # hiding until we figure out CSAT comparison
     group_label: "AISAT"
     type: number
-    sql: ${TABLE}.zd_aisat_total_score ;;
+    sql: ${TABLE}.agent_aisat_total_score ;;
+    value_format: "0.00"
     description: "Total score of all AISATs submitted for tickets in the support case chain"
+  }
+
+  dimension: ai_aisats_submitted {
+    label: "AI AISATs Submitted"
+    group_label: "AISAT"
+    type: number
+    sql: ${TABLE}.ai_aisats_submitted ;;
+    description: "Total number of AISATs submitted for AI conversations in the support case chain"
+  }
+
+  dimension: negative_ai_aisats_submitted {
+    label: "AI Negative AISATs Submitted"
+    group_label: "AISAT"
+    type: number
+    sql: ${TABLE}.negative_ai_aisats_submitted ;;
+    description: "Number of negative AISATs submitted for AI conversations across the support case"
+  }
+
+  dimension: ai_aisat_total_score {
+    label: "AI AISAT Score"
+    #hidden: yes # hiding until we figure out CSAT comparison
+    group_label: "AISAT"
+    type: number
+    sql: ${TABLE}.ai_aisat_total_score ;;
+    value_format: "0.00"
+    description: "Total score of all AISATs submitted for AI conversations in the support case chain"
   }
 
   dimension: deel_ai_csats_submitted {

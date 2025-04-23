@@ -167,7 +167,7 @@ view: +satisfaction_rating {
     group_label: "0 - CSAT Details"
     type: number
     sql: ${count_csat_responses} / nullif(${count}, 0) ;;
-    value_format_name: percent_1
+    value_format: "0.00%"
     drill_fields: [csat_detail*]
   }
 
@@ -227,8 +227,8 @@ view: +satisfaction_rating {
     label: "% w/Csat 1 or 2"
     group_label: "0 - CSAT Details"
     type: number
-    sql: ${count_csat_score_1_or_2}/nullif(${count_csat_responses},0) *100;;
-    value_format_name: decimal_1
+    sql: ${count_csat_score_1_or_2}/nullif(${count_csat_responses},0);;
+    value_format: "0.00%"
     drill_fields: [csat_detail*]
     description: "Percentage total tickets with CSAT score of 1 or 2"
   }
@@ -237,8 +237,8 @@ view: +satisfaction_rating {
     label: "% w/Csat 3"
     group_label: "0 - CSAT Details"
     type: number
-    sql: ${count_csat_score_3}/nullif(${count_csat_responses},0) *100;;
-    value_format_name: decimal_1
+    sql: ${count_csat_score_3}/nullif(${count_csat_responses},0);;
+    value_format: "0.00%"
     drill_fields: [csat_detail*]
     description: "Percentage total tickets with CSAT score of 3"
   }
@@ -247,8 +247,8 @@ view: +satisfaction_rating {
     label: "% w/Csat 4 or 5"
     group_label: "0 - CSAT Details"
     type: number
-    sql: ${count_csat_score_4_or_5}/nullif(${count_csat_responses},0) *100;;
-    value_format_name: decimal_1
+    sql: ${count_csat_score_4_or_5}/nullif(${count_csat_responses},0);;
+    value_format: "0.00%"
     drill_fields: [csat_detail*]
     description: "Percentage total tickets with CSAT score of 4 or 5"
   }
@@ -257,8 +257,8 @@ view: +satisfaction_rating {
     label: "% w/Csat Non-Positive (1,2,3)"
     group_label: "0 - CSAT Details"
     type: number
-    sql:${count_csat_score_1_2_or_3}/nullif(${count_csat_responses},0) *100;;
-    value_format_name: decimal_1
+    sql:${count_csat_score_1_2_or_3}/nullif(${count_csat_responses},0);;
+    value_format: "0.00%"
     drill_fields: [csat_detail*]
     description: "Percentage total tickets with CSAT score of 1, 2 or 3"
   }

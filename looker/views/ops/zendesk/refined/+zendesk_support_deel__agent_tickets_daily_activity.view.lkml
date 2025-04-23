@@ -24,6 +24,17 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     ]
   }
 
+  set: aisat_details {
+    fields: [
+      agent.email,
+      ticket_id,
+      sum_tickets_with_aisat,
+      sum_tickets_with_positive_aisat,
+      sum_tickets_with_negative_aisat,
+      avg_aisat_score
+    ]
+  }
+
   set: sla_details {
     fields: [
       agent.email,
@@ -176,6 +187,45 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     drill_fields: [csat_details*]
   }
 
+  measure: sum_tickets_with_aisat {
+    label: "Total # Tickets with AISAT"
+    group_label: "ZD AISAT"
+    type: count_distinct
+    sql: ${ticket_id} ;;
+    filters: [has_aisat: "yes"]
+    description: "Number of tickets with aiSAT evaluations"
+    drill_fields: [aisat_details*]
+  }
+
+  measure: sum_tickets_with_positive_aisat {
+    label: "Total # Positive AISAT Tickets"
+    type: count_distinct
+    sql: ${ticket_id} ;;
+    filters: [has_positive_aisat: "yes"]
+    description: "Number of tickets with positive AISAT evaluations"
+    group_label: "ZD AISAT"
+    drill_fields: [aisat_details*]
+  }
+
+  measure: sum_tickets_with_neutral_aisat {
+    label: "Total # Neutral AISAT Tickets"
+    group_label: "ZD AISAT"
+    type: count_distinct
+    sql: ${ticket_id} ;;
+    filters: [has_neutral_aisat: "yes"]
+    description: "Number of tickets with neutral AISAT evaluations"
+    drill_fields: [aisat_details*]
+  }
+
+  measure: sum_tickets_with_negative_aisat {
+    label: "Total # Negative AISAT Tickets"
+    group_label: "ZD CSAT"
+    type: count_distinct
+    sql: ${ticket_id} ;;
+    filters: [has_negative_aisat: "yes"]
+    description: "Number of tickets with negative AISAT evaluations"
+    drill_fields: [aisat_details*]
+  }
   measure: sum_tickets_with_qa {
     label: "Total # Tickets with QA"
     group_label: "ZD QA"
@@ -205,6 +255,15 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     drill_fields: [csat_details*]
   }
 
+  measure: sum_ticket_aisat_score {
+    type: sum
+    hidden: yes
+    sql: ${ticket_aisat_score_for_agent} ;;
+    description: "Total of AISAT score for this agent"
+    group_label: "ZD AISAT"
+    drill_fields: [aisat_details*]
+  }
+
   measure: sum_agent_qa_score {
     type: sum
     sql: ${agent_qa_score} ;;
@@ -222,6 +281,16 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     description: "Average Zendesk CSAT score"
     value_format_name: decimal_2
     drill_fields: [csat_details*]
+  }
+
+  measure: avg_aisat_score {
+    label: "Avg AISAT Score"
+    group_label: "ZD AISAT"
+    type: number
+    sql: ${sum_ticket_aisat_score}/nullif(${sum_tickets_with_aisat}, 0) ;;
+    description: "Average Zendesk AISAT score"
+    value_format_name: decimal_2
+    drill_fields: [aisat_details*]
   }
 
   measure: avg_qa_score {
@@ -424,6 +493,26 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     description: "Percentage of ZD tickets with CSAT that were negative (scored 1 or 2)"
     group_label: "ZD CSAT"
     drill_fields: [csat_details*]
+  }
+
+  measure: pct_tickets_with_positive_aisat {
+    label: "% ZD Tickets with Positive AISAT"
+    type: number
+    value_format_name: percent_2
+    sql: ${sum_tickets_with_positive_aisat}/nullif(${sum_tickets_with_aisat}, 0) ;;
+    description: "Percentage of ZD tickets with AISAT that were positive (scored 4 or 5)"
+    group_label: "ZD AISAT"
+    drill_fields: [aisat_details*]
+  }
+
+  measure: pct_tickets_with_negative_aisat {
+    label: "% ZD Tickets with Negative AISAT"
+    type: number
+    value_format_name: percent_2
+    sql: ${sum_tickets_with_negative_aisat}/nullif(${sum_tickets_with_aisat}, 0) ;;
+    description: "Percentage of ZD tickets with AISAT that were negative (scored 1 or 2)"
+    group_label: "ZD AISAT"
+    drill_fields: [aisat_details*]
   }
 
   measure: pct_frt_breached_instances {

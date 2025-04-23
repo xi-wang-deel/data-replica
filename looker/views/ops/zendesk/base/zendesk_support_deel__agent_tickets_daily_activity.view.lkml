@@ -358,6 +358,13 @@ view: zendesk_support_deel__agent_tickets_daily_activity {
     hidden: yes
   }
 
+  dimension: ticket_aisat_score_for_agent {
+    type: number
+    sql: ${TABLE}.ticket_aisat_score_for_agent ;;
+    description: ""
+    hidden: yes
+  }
+
   dimension: agent_qa_score {
     type: string
     sql: ${TABLE}.agent_qa_score ;;
@@ -460,6 +467,34 @@ view: zendesk_support_deel__agent_tickets_daily_activity {
   dimension: has_negative_csat {
     type: yesno
     sql: ${TABLE}.has_positive_csat ;;
+    description: ""
+    hidden: yes
+  }
+
+  dimension: has_aisat {
+    type: yesno
+    sql: ${TABLE}.has_aisat ;;
+    description: ""
+    hidden: yes
+  }
+
+  dimension: has_positive_aisat {
+    type: yesno
+    sql: ${TABLE}.has_positive_aisat ;;
+    description: ""
+    hidden: yes
+  }
+
+  dimension: has_neutral_aisat {
+    type: yesno
+    sql: ${TABLE}.has_neutral_aisat ;;
+    description: ""
+    hidden: yes
+  }
+
+  dimension: has_negative_aisat {
+    type: yesno
+    sql: ${TABLE}.has_negative_aisat ;;
     description: ""
     hidden: yes
   }

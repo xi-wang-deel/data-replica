@@ -70,6 +70,17 @@ view: +fact_ops_support_cases {
     ]
   }
 
+  set: aisats {
+    fields: [
+      root_ticket_id,
+      deel_ai_conversation_id,
+      created_at_date,
+      avg_agents_aisat_score,
+      avg_ai_aisat_score,
+      avg_combined_aisat_score,
+    ]
+  }
+
   set: slas {
     fields: [
       root_ticket_id,
@@ -579,41 +590,117 @@ view: +fact_ops_support_cases {
     drill_fields: [csats*]
   }
 
-  measure: sum_zd_aisats_submitted {
+  measure: sum_agent_aisats_submitted {
     hidden: yes
-    label: "Sum ZD AISAT Score"
+    label: "Sum Agent AISAT Score"
     type: sum
-    sql: ${zd_aisat_total_score} ;;
+    sql: ${agent_aisat_total_score} ;;
     group_label: "AISAT"
-    description: "Total AISAT score"
-    drill_fields: [csats*]
+    description: "Total Agent AISAT score for cases handled by an agent"
+    drill_fields: [aisats*]
   }
 
-  measure: count_zd_aisats_submitted {
-    label: "Count ZD AISATs"
+  measure: count_agent_aisats_submitted {
+    hidden: yes
+    label: "Count Agents AISATs "
     type: sum
-    sql: ${zd_aisats_submitted} ;;
+    sql: ${agent_aisats_submitted} ;;
     group_label: "AISAT"
-    description: "Number of ZD AISATs submitted"
-    drill_fields: [csats*]
+    description: "Number of Agent ZD AISATs submitted for cases handled by an agent"
+    drill_fields: [aisats*]
   }
 
-  measure: count_negative_zd_aisats_submitted {
-    label: "Count Negative ZD AISATs"
+  measure: count_negative_ai_aisats_submitted {
+    hidden: yes
+    label: "Count Negative AI AISATs"
     type: sum
-    sql: ${negative_zd_aisats_submitted} ;;
+    sql: ${negative_agent_aisats_submitted} ;;
     group_label: "AISAT"
-    description: "Number of negative ZD AISATs submitted"
-    drill_fields: [csats*]
+    description: "Number of negative AISATs submitted"
+    drill_fields: [aisats*]
   }
 
-  measure: avg_zd_aisat_score {
-    label: "Avg AISAT Score"
+
+  measure: sum_ai_aisats_submitted {
+    hidden: yes
+    label: "Sum AI AISAT Scores"
+    type: sum
+    sql: ${ai_aisat_total_score} ;;
+    value_format: "0.00"
+    group_label: "AISAT"
+    description: "Total AISAT score for cases handled by AI"
+    drill_fields: [aisats*]
+  }
+
+  measure: count_ai_aisats_submitted {
+    hidden: yes
+    label: "Count AI AISATs"
+    type: sum
+    sql: ${ai_aisats_submitted} ;;
+    group_label: "AISAT"
+    description: "Number of AISATs submitted for cases handled by AI"
+    drill_fields: [aisats*]
+  }
+
+  measure: count_negative_ai_aisats_submitted {
+    hidden: yes
+    label: "Count Negative AI AISATs"
+    type: sum
+    sql: ${negative_ai_aisats_submitted} ;;
+    group_label: "AISAT"
+    description: "Number of negative AISATs submitted"
+    drill_fields: [aisats*]
+  }
+
+  measure: avg_agents_aisat_score {
     type: number
-    sql: ${sum_zd_aisats_submitted}/${count_zd_aisats_submitted} ;;
+    sql: ${sum_agent_aisats_submitted} / NULLIF(${count_agent_aisats_submitted}, 0) ;;
+    value_format: "0.00"
     group_label: "AISAT"
-    description: "Number of negative ZD AISATs submitted"
-    drill_fields: [csats*]
+    label: "Agents AISAT Score Avg"
+    description: "Average ZD AISATs submitted for cases that were handled by an agent"
+    drill_fields: [aisats*]
+  }
+
+  measure: avg_ai_aisat_score {
+    type: number
+    sql: ${sum_ai_aisats_submitted} / NULLIF(${count_ai_aisats_submitted}, 0) ;;
+    value_format: "0.00"
+    group_label: "AISAT"
+    label: "AI AISAT Score Avg"
+    description: "Average AI AISATs submitted for cases that were handled by an AI"
+    drill_fields: [aisats*]
+  }
+
+  measure: sum_combined_aisats_submitted {
+    hidden: yes
+    label: "Combined(AI+Agent) AISAT Score Sum"
+    type: number
+    sql: ${sum_agent_aisats_submitted} + ${sum_ai_aisats_submitted} ;;
+    group_label: "AISAT"
+    description: "Total AISAT score for both Agent and AI-handled cases"
+    value_format: "0.00"
+    drill_fields: [aisats*]
+  }
+
+  measure: count_combined_aisats_submitted {
+    hidden: yes
+    label: "Combined(AI+Agent) AISAT Count"
+    type: number
+    sql: ${count_agent_aisats_submitted} + ${count_ai_aisats_submitted} ;;
+    group_label: "AISAT"
+    description: "Number of AISATs submitted for both Agent and AI-handled cases"
+    drill_fields: [aisats*]
+  }
+
+  measure: avg_combined_aisat_score {
+    label: "Combined(AI+Agent) AISAT Score Avg"
+    type: number
+    sql: ${sum_combined_aisats_submitted} / NULLIF(${count_combined_aisats_submitted}, 0) ;;
+    value_format: "0.00"
+    group_label: "AISAT"
+    description: "Average AISAT score across all Agent and AI-handled cases"
+    drill_fields: [aisats*]
   }
 
   measure: count_deel_ai_csats_submitted {
