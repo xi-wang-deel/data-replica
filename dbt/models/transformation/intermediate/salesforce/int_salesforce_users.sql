@@ -18,6 +18,7 @@ hris_users as (
 final as (
     select
         usr.*,
+        hris.hris_profile_id,
         mgr.name as manager_name,
         mgr.email as manager_email,
         usr.email || ' / ' || hris.manager_email_route as access_email_route
