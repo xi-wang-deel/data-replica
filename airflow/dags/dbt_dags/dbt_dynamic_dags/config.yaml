@@ -150,3 +150,17 @@
   description: "DAG for fivetran log tables"
   dbt_models_tags: fivetran
   connector_id: standstill_excepting
+
+- name: accounting_snapshot_end_month
+  owner: Finance Analytics
+  schedule_interval: "40 10 L * *"
+  dbt_models_tags: netsuite_accounts
+  description: "DAG for snapshotting netsuite accounts models"
+  custom_dbt_command: "dbt --use-experimental-parser snapshot -s tag:netsuite_accounts"
+
+- name: accounting_snapshot_start_month
+  owner: Finance Analytics
+  schedule_interval: "10 0 1 * *"
+  dbt_models_tags: netsuite_accounts
+  description: "DAG for snapshotting netsuite accounts models"
+  custom_dbt_command: "dbt --use-experimental-parser snapshot -s tag:netsuite_accounts"
