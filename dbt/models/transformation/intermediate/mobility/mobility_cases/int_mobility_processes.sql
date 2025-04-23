@@ -61,6 +61,7 @@ final as (
         process.csm_agent_id,
         hrx_prof.signature as hrx_agent,
         gm_prof.signature as gm_agent,
+        deel_empl.manager_name as gm_agent_manager_name,
         csm_prof.signature as csm_agent,
         process.document_type_id,
         process.legal_entity_id,
@@ -118,6 +119,8 @@ final as (
             on process.process_id = fss.process_id
         left join last_public_note as lpn
             on process.process_id = lpn.process_id
+        left join {{ ref('int_deel_employees') }} as deel_empl
+            on gm_prof.user_id = deel_empl.deel_user_id
 )
 
 select * from final

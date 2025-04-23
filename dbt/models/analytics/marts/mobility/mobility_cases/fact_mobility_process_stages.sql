@@ -36,12 +36,25 @@ aggregated as (
 
 ),
 
+add_agent_info as (
+
+    select
+        aggregated.*,
+        process.gm_agent,
+        process.gm_agent_manager_name
+
+    from aggregated
+        left join {{ ref('int_mobility_processes') }} as process
+            on process.process_id = aggregated.process_id
+
+),
+
 final as (
 
     select
         {{ dbt_utils.generate_surrogate_key(['process_id', 'process_status_name']) }} as process_stage_id,
         *
-    from aggregated
+    from add_agent_info
 )
 
 select * from final
