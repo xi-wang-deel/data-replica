@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: monday
+    database: RAW
+    tables:
+      - name: item
+      - name: column_value

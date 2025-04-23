@@ -1,0 +1,20 @@
+version: 2
+
+seeds:
+  - name: monday_status_mapping
+    config:
+      group: customer_success
+    description: |
+      This seed contains the mapping between the values of milestone tracking in Monday.com in the tool and in Gainsight.
+    columns:
+      - name: monday_value
+        description: |
+          {{ doc("monday_status_mapping__monday_value") }}
+
+      - name: gainsight_value
+        description: |
+          {{ doc("monday_status_mapping__gainsight_value") }}
+
+      - name: milestone_tracking
+        description: |
+          {{ doc("monday_status_mapping__milestone_tracking") }}

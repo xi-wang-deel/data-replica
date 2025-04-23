@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_monday__item
+    config:
+      group: customer_success
+    description: |
+      Staging model for items in Monday.com. Items are core objects in the monday.com platform that hold the actual data within the board.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_monday__item__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: board_id
+        description: |
+          {{ doc("stg_monday__item__board_id") }}
+
+      - name: item_id
+        description: |
+          {{ doc("stg_monday__item__item_id") }}
+
+      - name: parent_item_id
+        description: |
+          {{ doc("stg_monday__item__parent_item_id") }}
+
+      - name: group_id
+        description: |
+          {{ doc("stg_monday__item__group_id") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_monday__item__email") }}
+
+      - name: item_name
+        description: |
+          {{ doc("stg_monday__item__item_name") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_monday__item__updated_at") }}
+
+      - name: state
+        description: |
+          {{ doc("stg_monday__item__state") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_monday__item__created_at") }}
+
+      - name: creator_id
+        description: |
+          {{ doc("stg_monday__item__creator_id") }}

@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_monday__column_value
+    config:
+      group: customer_success
+    description: |
+      Staging model for items in Monday.com. Items are core objects in the monday.com platform that hold the actual data within the board.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_monday__column_value__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: board_id
+        description: |
+          {{ doc("stg_monday__column_value__board_id") }}
+
+      - name: item_id
+        description: |
+          {{ doc("stg_monday__column_value__item_id") }}
+
+      - name: column_id
+        description: |
+          {{ doc("stg_monday__column_value__column_id") }}
+
+      - name: column_value
+        description: |
+          {{ doc("stg_monday__column_value__column_value") }}
+
+      - name: column_text
+        description: |
+          {{ doc("stg_monday__column_value__column_text") }}
+
+      - name: column_title
+        description: |
+          {{ doc("stg_monday__column_value__column_title") }}
+
+      - name: column_type
+        description: |
+          {{ doc("stg_monday__column_value__column_type") }}

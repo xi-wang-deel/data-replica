@@ -1,0 +1,58 @@
+monday_value,gainsight_value,milestone_tracking	
+Not Started,Action Required,Set Up Initial Recurring Benefit Deductions
+In Progress,In Progress,Set Up Initial Recurring Benefit Deductions
+Completed,Complete,Set Up Initial Recurring Benefit Deductions
+Not Started,Not Started,Deel Training Status
+Completed,Training Sessions Completed,Deel Training Status
+In Progress,Trainings In Progress/Scheduled,Deel Training Status
+Blocked,Not Started,Deel Training Status
+PLANNED,Not Started,Deel Training Status
+Not Started,1 - Not Paid,Deposit payment status
+In Progress,2 - Deposit Processing,Deposit payment status
+Completed,3 - Deposit Paid,Deposit payment status
+Blocked,Blocked,Deposit payment status
+Not Started,Not Scheduled,Discovery Call Status
+Completed,Completed and Signed Off,Discovery Call Status
+In Progress,Scheduled,Discovery Call Status
+PLANNED,Not Scheduled,Discovery Call Status
+Not Started,Upload Not Started,Document Submission Status
+In Progress,Upload In Progress,Document Submission Status
+Completed,All Documents uploaded and approved,Document Submission Status
+Blocked,Client missing documents,Document Submission Status
+PLANNED,Upload Not Started,Document Submission Status
+Not Started,Not started,EE Onboarding Status
+In Progress,In Progress,EE Onboarding Status
+Completed,Completed,EE Onboarding Status
+Blocked,Blocked,EE Onboarding Status
+PLANNED,Not started,EE Onboarding Status
+Not Started,Not Started,Internal Handover Status
+Completed,Wrap-up call with client completed,Internal Handover Status
+In Progress,Handovers In Progress / Scheduled,Internal Handover Status
+Blocked	Not,Started,Internal Handover Status
+Not Started,Kick Off Call Not Scheduled,Kick-off Status
+Completed,Kick Off Call Completed,Kick-off Status
+In Progress,Kick Off Call Scheduled,Kick-off Status
+PLANNED,Kick Off Call Not Scheduled,Kick-off Status
+Not Started,Pending CDD2/Alviere checks,Payroll Activation Status
+In Progress,CDD2 confirmed,Payroll Activation Status
+Completed,Payroll Activated,Payroll Activation Status
+Blocked,Activation Blocked,Payroll Activation Status
+Not Started,Not ready to submit First Payroll,PIM: First Payroll Status
+Completed,First Payroll Completed,PIM: First Payroll Status
+In Progress,Ready to Submit First Payroll,PIM: First Payroll Status
+Blocked	Not,ready to submit First Payroll,PIM: First Payroll Status
+PLANNED	Not,ready to submit First Payroll,PIM: First Payroll Status
+Not Started,Not Started,YTD / Parellel run Data Status / CHECK / YES / DUPLICATIVE WITH Client sign-off on Deel YTD
+In Progress,Data gathered and in review,YTD / Parellel run Data Status / CHECK / YES / DUPLICATIVE WITH Client sign-off on Deel YTD
+Completed,Signed-off by client,YTD / Parellel run Data Status / CHECK / YES / DUPLICATIVE WITH Client sign-off on Deel YTD
+Blocked,Issue with Data,YTD / Parellel run Data Status / CHECK / YES / DUPLICATIVE WITH Client sign-off on Deel YTD
+PLANNED,PLANNED,YTD / Parellel run Data Status / CHECK / YES / DUPLICATIVE WITH Client sign-off on Deel YTD
+Not applicable,N/A,YTD / Parellel run Data Status / CHECK / YES / DUPLICATIVE WITH Client sign-off on Deel YTD
+Risk Indicator / Blocked,Problem/Blocked,Discovery Call Status
+Not Started,Yet	Not Started,Internal Handover Status
+N/A,Not Started,Internal Handover Status
+N/A,Not ready to submit First Payroll,PIM: First Payroll Status
+Not Started,Yet	Not ready to submit First Payroll,PIM: First Payroll Status
+N/A,N/A,YTD / Parellel run Data Status / CHECK / YES / DUPLICATIVE WITH Client sign-off on Deel YTD
+Not Needed,N/A,YTD / Parellel run Data Status / CHECK / YES / DUPLICATIVE WITH Client sign-off on Deel YTD
+Not Required,N/A,YTD / Parellel run Data Status / CHECK / YES / DUPLICATIVE WITH Client sign-off on Deel YTD
