@@ -12,7 +12,12 @@
 
 with base as (
 
-    select *
+    select
+        *,
+        row_number() over (
+            partition by process_id, process_status_name
+            order by updated_at desc
+        ) as rn
     from {{ ref('int_mobility_process_stage_duration') }}
 
 ),
@@ -24,28 +29,29 @@ aggregated as (
         process_status_name,
 
         min(updated_at) as stage_start_date,
-        max(next_status_updated_at) as stage_completion_date,
-        max(case when next_status_updated_at is not null then 1 else 0 end) = 1 as stage_completed,
+        max(case when rn = 1 then next_status_updated_at end) as stage_completion_date,
+        max(case when rn = 1 and next_status_updated_at is not null then 1 else 0 end) = 1 as stage_completed,
         sum(minutes_in_status) as minutes_in_status,
-        max(due_date) as due_date,
-        max(sla_days) as sla_days,
-        max(is_sla_breached) as is_sla_breached
+        max(case when rn = 1 then due_date end) as due_date,
+        max(case when rn = 1 then sla_days end) as sla_days,
+        max(case when rn = 1 then is_sla_breached end) as is_sla_breached
 
     from base
     group by process_id, process_status_name
 
 ),
 
-add_agent_info as (
+add_agent_process_info as (
 
     select
         aggregated.*,
         process.gm_agent,
-        process.gm_agent_manager_name
+        process.gm_agent_manager_name,
+        (coalesce(process.process_status_name = aggregated.process_status_name, false)) as is_current_stage
 
     from aggregated
         left join {{ ref('int_mobility_processes') }} as process
-            on process.process_id = aggregated.process_id
+            on aggregated.process_id = process.process_id
 
 ),
 
@@ -54,7 +60,7 @@ final as (
     select
         {{ dbt_utils.generate_surrogate_key(['process_id', 'process_status_name']) }} as process_stage_id,
         *
-    from add_agent_info
+    from add_agent_process_info
 )
 
 select * from final
