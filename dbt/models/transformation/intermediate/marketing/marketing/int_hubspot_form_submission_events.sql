@@ -20,15 +20,15 @@ funnel_type_mapping_fallback as (
    but as a lookup table for content to funnel type and product code
 */
 content_funnel_product_mapping as (
-    select distinct
+    select
         content_name,
         funnel_type,
-        primary_product_code
+        nullif(listagg(distinct products_of_interest, ';'), '') as products_of_interest
     from {{ ref('stg_hubspot_deel__content_downloads') }}
     where
         content_name is not null
         and funnel_type is not null
-        and primary_product_code is not null
+    group by 1, 2
 ),
 
 final as (
@@ -71,7 +71,7 @@ final as (
         iff(event_category in ('bofu', 'mofu', 'tofu'), fs.content_name, fs.form_name) as event_label,
         case
             when event_action = 'form_submitted' then fs.primary_products_of_interest
-            when event_action = 'content_downloaded' then cfpm.primary_product_code
+            when event_action = 'content_downloaded' then cfpm.products_of_interest
         end as products_of_interest,
 
         -- Timestamps
@@ -81,7 +81,6 @@ final as (
             on fs.content_name = cfpm.content_name
         left join funnel_type_mapping_fallback as ftmf
             on fs.content_name = ftmf.content_name
-    qualify row_number() over (partition by fs.unique_key order by fs.form_submitted_at desc) = 1
 )
 
 select * from final

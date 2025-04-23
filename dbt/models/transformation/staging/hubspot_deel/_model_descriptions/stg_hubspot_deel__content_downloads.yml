@@ -67,6 +67,6 @@ models:
         description: |
           {{ doc("stg_hubspot_deel__content_downloads_content_name") }}
 
-      - name: primary_product_code
+      - name: products_of_interest
         description: |
-          {{ doc("stg_hubspot_deel__content_downloads_primary_product_code") }}
+          {{ doc("stg_hubspot_deel__content_downloads_products_of_interest") }}

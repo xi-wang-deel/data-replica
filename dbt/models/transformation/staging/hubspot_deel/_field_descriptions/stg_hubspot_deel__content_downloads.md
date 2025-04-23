@@ -52,6 +52,6 @@ The UTM Term sent for form submission, from Hubspot
 The name of the campaign associated with the form submission.
 {% enddocs %}
 
-{% docs stg_hubspot_deel__content_downloads_primary_product_code %}
+{% docs stg_hubspot_deel__content_downloads_products_of_interest %}
 Primary product codes mapped from the event.
 {% enddocs %}
