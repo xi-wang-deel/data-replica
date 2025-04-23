@@ -179,7 +179,8 @@ base_tms as (/* join TMS transaction & reconciliation */
         t.fee,
         t.fee * div0(t.usd_amount, t.amount) as usd_fee,
         t.created_at,
-        r.created_at as reconciled_at
+        r.created_at as reconciled_at,
+        coalesce(year(r.created_at) = 2024, false) or year(t.created_at) = 2024 as is_transaction_or_reconciliation_in_2024
 
     from
         {{ ref('int_treasury_reconciliations') }} as r
@@ -191,11 +192,12 @@ base_tms as (/* join TMS transaction & reconciliation */
         t.direction = 'INCOMING'
 ),
 
-base_tms_grouped_rec as (
+base_tms_grouped_rec_2024 as (
     select *
     from base_tms
     where
         is_grouped_reconciliation = true
+        and is_transaction_or_reconciliation_in_2024
 ),
 
 base_ipt_unioned_tms as (/* join IPT (InvoicePaymentTransaction) with TMS */
@@ -258,10 +260,8 @@ base_ipt_unioned_tms as (/* join IPT (InvoicePaymentTransaction) with TMS */
         2.2. bt_i: for a 1:1 join, using the TMS deel_platform_id as the key.
             The bt_ip format (2.1) was introduced in 2024 and is more reliable, taking priority over the bt_i format (2.2).
             There may be some overlap between 2.1 and 2.2 for certain transactions, which is why null checks for bt_ip.payments_transaction_id were included. */
-        left join base_tms_grouped_rec as bt_2024
-            on
-                bi.payments_transaction_id = bt_2024.transaction_payments_transaction_id
-                and year(bi.created_at) = 2024
+        left join base_tms_grouped_rec_2024 as bt_2024
+            on bi.payments_transaction_id = bt_2024.transaction_payments_transaction_id
 
         left join base_tms as bt_p
             on

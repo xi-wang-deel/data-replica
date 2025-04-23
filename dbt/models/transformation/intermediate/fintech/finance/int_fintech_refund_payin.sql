@@ -89,7 +89,7 @@ tms_base as (
 
 base_client_balance_transactions as (
     select
-        item_id as invoice_id,
+        adjusted_item_id as invoice_id,
         currency as refund_client_balance_currency,
         sum(iff(type = 'DEPOSIT_REFUND', amount_usd, 0)) as invoice_deposit_refund_from_client_balance_usd,
         sum(iff(type = 'DEPOSIT_REFUND', amount, 0)) as invoice_deposit_refund_from_client_balance,
@@ -163,13 +163,14 @@ base_invoices_refunds_joined as (
         i.payment_method,
         i.status,
         i.type,
-        i.currency,
-        i.payment_currency,
         coalesce(tms_withdrawal.name, tms_client_refund.name) as name,
         coalesce(tms_withdrawal.provider, tms_client_refund.provider) as provider,
+        i.currency,
+        i.payment_currency,
+        coalesce(tms_withdrawal.currency_code, tms_client_refund.currency_code) as tms_currency,
         case
             when i.payment_method = 'client_balance' or i.is_client_balance_transaction then i.refund_client_balance_currency
-            else coalesce(tms_withdrawal.currency_code, tms_client_refund.currency_code)
+            else tms_currency
         end as account_currency,
         rf.transaction_type,
         case
@@ -223,7 +224,7 @@ base_invoices_refunds_joined as (
             as is_paired_tms_transaction,
         coalesce(i.is_client_balance_transaction, false) as is_paired_client_balance,
         is_paired_tms_transaction or is_paired_client_balance as is_paired,
-        coalesce(account_currency = i.payment_currency, false) as is_currency_consistent,
+        coalesce(account_currency = i.payment_currency and tms_currency = i.payment_currency, false) as is_currency_consistent,
         coalesce(tms_withdrawal.has_incoming_transaction or tms_client_refund.has_incoming_transaction, false) as has_incoming_transaction,
 
         -- Dates
@@ -270,10 +271,11 @@ final as (
         payment_method,
         status,
         type,
-        currency,
-        payment_currency,
         name,
         provider,
+        currency,
+        payment_currency,
+        tms_currency,
         account_currency,
         transaction_type,
         refund_source,
@@ -297,8 +299,8 @@ final as (
         deposit_refund_from_client_balance,
         refund_from_client_balance_usd,
         refund_from_client_balance,
-        adjustment_from_client_balance_usd,
         adjustment_from_client_balance,
+        adjustment_from_client_balance_usd,
         net_payment_amount,
         net_payment_amount_usd,
         total_fees,
@@ -311,7 +313,10 @@ final as (
         net_tms_cashout_usd,
         fintech_margin,
         fintech_margin_usd,
-        round(net_payment_amount - coalesce(net_tms_cashout, 0) - coalesce(total_fees, 0), 2) as fintech_cost_reconciliation,
+        case
+            when is_currency_consistent = true then round(net_payment_amount - coalesce(net_tms_cashout, 0) - coalesce(total_fees, 0), 2)
+            else round(net_payment_amount_usd - coalesce(net_tms_cashout_usd, 0) - coalesce(total_fees_usd, 0), 2)
+        end as fintech_cost_reconciliation,
         case
             when is_currency_consistent = true then fintech_cost_reconciliation * tms_fx_rate
             else round(net_payment_amount_usd - coalesce(net_tms_cashout_usd, 0) - coalesce(total_fees_usd, 0), 2)

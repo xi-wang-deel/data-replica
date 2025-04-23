@@ -92,6 +92,10 @@ models:
         description: |
           {{ doc("int_treasury_account__currency_code") }}
 
+      - name: tms_currency
+        description: |
+          {{ doc("int_fintech_refund_payin__tms_currency") }}
+
       - name: transaction_type
         description: |
           {{ doc("stg_deel_public__transactions__transaction_type") }}

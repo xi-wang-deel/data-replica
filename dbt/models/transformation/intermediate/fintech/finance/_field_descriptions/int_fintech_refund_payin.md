@@ -7,6 +7,10 @@
 client_balance, direct_refund or direct_refund_no_withdrawal
 {% enddocs %}
 
+{% docs int_fintech_refund_payin__tms_currency %}
+Currency from TMS account
+{% enddocs %}
+
 {% docs int_fintech_refund_payin__tms_fx_rate %}
 TBD
 {% enddocs %}

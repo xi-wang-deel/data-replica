@@ -239,6 +239,7 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
                 'management_fee', 'foreign_currency_contract_fee', 'anytime_payroll_fee', 'off_boarding_fee',
                 'wework_access', 'health_insurance_fee', 'local_collection_fee', 'life_insurance_fee',
                 'travel_insurance_monthly_subscription_fee', 'pension_fee', 'gp_legal_control_assistance_hours',
+                'travel_insurance_annual_subscription_fee', 'wet_ink_fee',
                 /* gp */
                 'gp_payroll_employee_fee', 'gp_payroll_funding_fee', 'gp_payroll_onboarding_fee',
                 'gp_offcycle_modifications_or_rerun_fee', 'gp_payroll_offboarding_fee', 'gp_add_on_fee',
@@ -462,7 +463,9 @@ int_child_invoices_filtered_union as ( /* filter and union all allowed invoices 
 
     union all
 
-    /*2.1 Invoices without payment statements: Internal (shield) child in the new flow, where the child invoices don't have a parent invoice*/
+    /* 2.1 Invoices without payment statements:
+        2.1.1 Internal (shield) child invoices in the new flow without a parent invoice
+        2.1.2 Child invoices where Deel waived client fees; these should have invoice.type = 'IMPLEMENTATION_DELAY' */
     select ci.*
     from int_child_invoices_filtered as ci
     where
@@ -471,19 +474,23 @@ int_child_invoices_filtered_union as ( /* filter and union all allowed invoices 
             from payment_statements as ps
             where ci.parent_invoice_id = ps.invoice_id
         )
-        and exists (
-            select 1
-            from fintech_child_invoices_shield as sd
-            where
-                ci.invoice_id = sd.invoice_id
-                and sd.type = 'shield_without_parent_invoice_id'
+        and
+        (
+            exists (
+                select 1
+                from fintech_child_invoices_shield as sd
+                where
+                    ci.invoice_id = sd.invoice_id
+                    and sd.type = 'shield_without_parent_invoice_id'
+            )
+            or payment_method = 'dbc_credits'
         )
 
     union all
 
     /*2.2 Invoices without payment statements: Pending invoices
         2.2.1 child invoices with revenue
-        2.2.2 Invoices that are 100% fee, type in ('EOR_MANAGEMENT_FEE', 'LATE_PAYMENT_FEE', 'ENGAGE_PLUGINS')
+        2.2.2 Invoices that are 100% fee
         2.2.3 Outstanding balance invoices payment; this is needed to show the outstanding amount from a underpayment
     */
     select ci.*
@@ -497,16 +504,26 @@ int_child_invoices_filtered_union as ( /* filter and union all allowed invoices 
         )
         and
         (
-            (
-                ci.type = 'PAYMENT' and exists (
-                    select 1
-                    from base_revenue as rev
-                    where
-                        ci.invoice_id = rev.invoice_id
-                        and rev.total_revenue_lc > 0
+            ci.type = 'PAYMENT' and exists (
+                select 1
+                from base_revenue as rev
+                where
+                    ci.invoice_id = rev.invoice_id
+                    and rev.total_revenue_lc > 0
+            )
+            or (
+                ci.type in (
+                    'EOR_MANAGEMENT_FEE',
+                    'LATE_PAYMENT_FEE',
+                    'ENGAGE_PLUGINS',
+                    'IMPLEMENTATION_DELAY',
+                    'US_PAYROLL_FEE',
+                    'GLOBAL_PAYROLL_FEES',
+                    'LEGAL_EQUITY',
+                    'ENTITY_SETUP_SERVICE',
+                    'LEGAL_CONSULTING'
                 )
             )
-            or (ci.type in ('EOR_MANAGEMENT_FEE', 'LATE_PAYMENT_FEE', 'ENGAGE_PLUGINS'))
             or (ci.contract_id = -217)
         )
 

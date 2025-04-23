@@ -37,6 +37,13 @@ int_fintech_child_invoices as (
     from {{ ref('int_fintech_child_invoices') }}
 ),
 
+credit_notes__credit_statement as (
+    select *
+    from {{ ref('int_credit_notes') }}
+    where
+        type = 'CREDIT_STATEMENT'
+),
+
 int_treasury_transactions as (
     select *
     from {{ ref('int_treasury_transactions') }}
@@ -101,7 +108,10 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         cb.idempotency_key,
         cb.currency,
         cb.type,
-        cb.adjusted_type,
+        case
+            when cb.adjusted_type in ('EOR_FUNDING_PAY_OUT') and cs.invoice_id is not null then 'EOR_FUNDING_PAY_OUT_REFUND'
+            else cb.adjusted_type
+        end as adjusted_type,
         cb.amount,
         cb.amount_usd,
         cb.cumulative_sum_amount_local_currency,
@@ -118,6 +128,7 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         end as withdrawal_settlement_amount,
         case
             when cb.adjusted_type = 'BALANCE_TRANSFER' then 'payments_transaction_allocations'
+            when cb.adjusted_type in ('EOR_FUNDING_PAY_OUT') and cs.invoice_id is not null then 'dim_credit_notes'
             when cb.adjusted_type in ('OVERPAYMENT', 'PAYMENT', 'EOR_FUNDING_PAY_OUT') then 'fintech__margin_payin'
             when cb.adjusted_type in ('WITHDRAWAL') then 'tms_withdrawls'
             when cb.adjusted_type in ('REFUND', 'DEPOSIT_REFUND', 'MANUAL_ADJUSTMENT') then 'fintech_margin_refund_payin'
@@ -128,12 +139,14 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         coalesce(ci.type = 'EOR_FUNDING_STATEMENT', false) as is_child_invoice,
         ftr.deel_platform_id is not null as is_tms_withdrawal,
         fmr.invoice_id is not null as is_refund_invoice,
-        is_payments_transaction_allocations or is_payin or is_tms_withdrawal or is_refund_invoice or is_child_invoice as is_paired,
+        cs.invoice_id is not null as is_credit_note,
+        is_payments_transaction_allocations or is_payin or is_tms_withdrawal or is_refund_invoice or is_child_invoice or is_credit_note as is_paired,
         case
         /* only calculate the amount_diff for TMS. the other models already have a formula to calculate the amount diff */
             when is_paired and join_type in ('payments_transaction_allocations', 'fintech__margin_payin', 'fintech_margin_refund_payin') then 0
             when join_type = 'fintech_child_invoices' then abs(cb.amount) - abs(ci.amount)
             when join_type = 'tms_withdrawls' then abs(ftt.amount) - abs(fw.settlement_amount)
+            when join_type = 'dim_credit_notes' then abs(cb.amount) - abs(cs.amount)
         end as amount_diff_lc,
         coalesce(abs(amount_diff_lc) < 1, false) as is_amount_consistent_lc,
         coalesce(fmr.reconciliation_id is not null, false) as is_possible_double_refund /*if the invoice was both (i) refunded through TMS and (ii) sent to the client balance - it's a ceneraio where deel could have double paid the same refund statement*/
@@ -148,6 +161,12 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
             on
                 cb.adjusted_item_id = fi.invoice_id
                 and cb.adjusted_type in ('OVERPAYMENT', 'PAYMENT', 'EOR_FUNDING_PAY_OUT')
+
+        left join credit_notes__credit_statement as cs
+            on
+                cb.adjusted_item_id = cs.invoice_id
+                and cb.adjusted_type in ('EOR_FUNDING_PAY_OUT')
+                and fi.invoice_id is null /* will try to join with credit notes if the join with the payment statement didn't work */
 
         left join int_fintech_child_invoices as ci
             on
