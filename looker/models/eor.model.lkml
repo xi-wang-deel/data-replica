@@ -11,6 +11,8 @@ include: "/looker/views/contracts/benefits/*/*.view.lkml"
 
 include: "/looker/views/data/*/*master_country_teams.view.lkml"
 
+include: "/looker/views/connectivity/ops_connect/*/*dim_admin_profile_eor_contracts.view.lkml"
+
 include: "/looker/views/core/*/*fact_profile_notes.view.lkml"
 include: "/looker/views/core/*/*contract_personal_information.view.lkml"
 include: "/looker/views/core/*/*dim_contracts.view.lkml"
@@ -828,6 +830,13 @@ explore: eor_contracts {
     type: left_outer
     relationship: one_to_many
     sql_on: ${eor_contracts_base.eor_contract_id} = ${fact_eor_offboarding_cost_calculations.eor_contract_id} ;;
+  }
+  join: dim_admin_profile_eor_contracts {
+    from: dim_admin_profile_eor_contracts
+    view_label: "EOR Admin Profiles Contracts"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${eor_contracts_base.eor_contract_id} = ${dim_admin_profile_eor_contracts.eor_contract_id} ;;
   }
 }
 
