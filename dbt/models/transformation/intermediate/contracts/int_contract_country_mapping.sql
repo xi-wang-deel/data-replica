@@ -20,7 +20,8 @@ with worker_profiles as (
             when length(worker_profile.citizen_country) = 2 then worker_profile.citizen_country
             else citizen_country.alpha_2
         end as citizen_country,
-        worker_profile.tax_residence_country
+        worker_profile.tax_residence_country,
+        worker_profile.company_data
     from {{ ref('int_worker_profile_to_contract_mapping') }} as worker_profile
         left join {{ ref('stg_seeds_countries') }} as res_country
             on worker_profile.residential_country = res_country.name
@@ -94,8 +95,20 @@ country_fields as (
         c.contract_id,
         c.contract_oid,
         c.contract_type_main,
-        eor_contracts.employment_country as contract_country,
-        eor_contracts.employment_state as contract_state,
+        coalesce(et.country, eor_contracts.employment_country) as contract_country,
+        case
+            when
+                employment_country in ('US', 'CA')
+                then
+                    coalesce(
+                        eor_contracts.employment_state,
+                        worker_profiles.company_data['personal']['province']::varchar,
+                        worker_profiles.company_data['province']::varchar,
+                        worker_profiles.company_data['state']::varchar,
+                        worker_profiles.company_data['personal']['state']::varchar
+                    )
+            else eor_contracts.employment_state
+        end as contract_state,
         worker_profiles.residential_country as worker_residential_country,
         worker_profiles.tax_residence_country as worker_tax_residence_country,
         coalesce(
@@ -130,6 +143,10 @@ country_fields as (
             on c.hris_profile_id = hris.hris_profile_id
         left join {{ ref('stg_deel_public__legal_entities') }} as lg
             on c.client_legal_entity_id = lg.legal_entity_id
+        left join {{ ref('int_employment_terms') }} as et
+            on
+                c.contract_id = et.contract_id
+                and et.is_active_employment_term
     where c.contract_type_main = 'eor'
 
     union all

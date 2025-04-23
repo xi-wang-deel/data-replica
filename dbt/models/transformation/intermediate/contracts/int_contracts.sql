@@ -491,11 +491,11 @@ final as (
         contracts.creator_profile_id,
         coalesce(worker_profiles.profile_id, eor_contracts.employee_profile_id) as worker_profile_id,
         worker_profiles.user_id as worker_user_id,
-        worker_country.country_id as worker_country_id,
+        worker_country.country_id as worker_country_id, -- TODO: rename to worker_residential_country_id
         client_profiles.profile_id as client_profile_id,
         client_profiles.legal_client_profile_id,
         client_profiles.user_id as client_user_id,
-        client_country.country_id as client_country_id,
+        client_country.country_id as client_country_id,  -- TODO: remove, it is redundant with client_legal_entity_id
         coalesce(ccm.client_legal_entity_id, contracts.client_legal_entity_id) as client_legal_entity_id,  --use the old source if missing in ccm model
         ccm.contract_owning_legal_entity_id,
         coalesce(base_team.organization_id, employee_org.organization_id) as organization_id,
@@ -523,25 +523,13 @@ final as (
         pi.worker_name_birthdate_id,
 
         -- Employment Country Data
-        coalesce(et.country, eor_contracts.employment_country) as employment_country,
-        case
-            when
-                employment_country in ('US', 'CA')
-                then
-                    coalesce(
-                        eor_contracts.employment_state,
-                        emp.company_data['personal']['province']::varchar,
-                        emp.company_data['province']::varchar,
-                        emp.company_data['state']::varchar,
-                        emp.company_data['personal']['state']::varchar
-                    )
-            else eor_contracts.employment_state
-        end as employment_state_final,
-        employment_country.name as employment_country_full_name,
-        employment_country.common_name as employment_country_common_name,
-        employment_country.official_name as employment_country_official_name,
-        employment_country.deel_region as employment_country_deel_region,
-        employment_country.sub_region as employment_country_sub_region,
+        ccm.contract_country as employment_country, -- TODO: remove as it is redundant with contract_country
+        ccm.contract_state as employment_state_final, -- TODO: remove as it is redundant with contract_state
+        employment_country.name as employment_country_full_name, -- TODO: rename to contract_country_[]
+        employment_country.common_name as employment_country_common_name, -- TODO: rename to contract_country_[]
+        employment_country.official_name as employment_country_official_name, -- TODO: rename to contract_country_[]
+        employment_country.deel_region as employment_country_deel_region, -- TODO: rename to contract_country_[]
+        employment_country.sub_region as employment_country_sub_region, -- TODO: rename to contract_country_[]
 
         -- Contract Core Info
         -- This group collects info mainly from the source contract table and for mainly fields that are common to all contract types.
@@ -576,7 +564,7 @@ final as (
             else bucm.primary_product_code
         end as primary_product_code,
         case
-            when contracts.contract_type_main = 'eor' then employment_state_final
+            when contracts.contract_type_main = 'eor' then employment_state_final -- TODO: remove as this is precomputed in ccm
             when contracts.contract_type_main is not null then ccm.contract_state
             else contracts.state
         end as contract_state,
@@ -779,17 +767,17 @@ final as (
         worker_profiles.middle_name as worker_middle_name,
         coalesce(worker_profiles.last_name, peo_contracts.last_name, hris_profiles.last_name) as worker_last_name,
         coalesce(worker_profiles.email, eor_sow.employee_email) as worker_email,
-        worker_country.alpha_2 as worker_country,
-        worker_country.name as worker_country_full_name,
-        worker_country.common_name as worker_country_common_name,
-        worker_country.official_name as worker_country_official_name,
-        worker_country.deel_region as worker_country_deel_region,
-        worker_country.sub_region as worker_country_sub_region,
+        worker_country.alpha_2 as worker_country, -- TODO: remove as it is redundant with worker_residential_country
+        worker_country.name as worker_country_full_name, -- TODO: rename to worker_residential_country_full_name
+        worker_country.common_name as worker_country_common_name, -- TODO: rename to worker_residential_country_common_name
+        worker_country.official_name as worker_country_official_name, -- TODO: rename to worker_residential_country_official_name
+        worker_country.deel_region as worker_country_deel_region, -- TODO: rename to worker_residential_country_deel_region
+        worker_country.sub_region as worker_country_sub_region, -- TODO: rename to worker_residential_country_sub_region
         ccm.worker_citizen_country,
         ccm.worker_residential_country,
         ccm.worker_tax_residence_country,
         worker_profiles.legal_company_name as worker_legal_company_name,
-        worker_profiles.company_country as worker_company_country,
+        worker_profiles.company_country as worker_company_country, -- TODO: remove
         worker_profiles.domain as worker_domain,
         worker_profiles.job_title as worker_job_title,
         worker_profiles.kyc as worker_kyc,
@@ -811,12 +799,12 @@ final as (
         client_profiles.profile_type as client_profile_type,
         coalesce(client_profiles.name, peo_clients.client_name) as client_name,
         client_profiles.email as client_email,
-        client_country.alpha_2 as client_country,
-        client_country.name as client_country_full_name,
-        client_country.deel_region as client_deel_region,
-        client_country.sub_region as client_sub_region,
+        client_country.alpha_2 as client_country, -- TODO: remove as it is redundant with client_legal_entity_country
+        client_country.name as client_country_full_name, -- TODO: rename to client_legal_entity_country_full_name
+        client_country.deel_region as client_deel_region, -- TODO: rename to client_legal_entity_deel_region
+        client_country.sub_region as client_sub_region, -- TODO: rename to client_legal_entity_sub_region
         client_profiles.legal_company_name as client_legal_company_name,
-        client_profiles.company_country as client_company_country,
+        client_profiles.company_country as client_company_country, -- TODO: remove
         client_profiles.domain as client_domain,
         client_profiles.job_title as client_job_title,
         client_profiles.kyc as client_kyc,
@@ -837,7 +825,7 @@ final as (
         org.company_segment,
         org.industry,
         org.billing_country_code,
-        org.legal_entity_country_code,
+        org.legal_entity_country_code, -- TODO: remove as it is redundant with client_legal_entity_country
         org_country.alpha_2 as organization_country_code,
         org_country.name as org_country_full_name,
         org_country.common_name as org_country_common_name,
@@ -925,7 +913,7 @@ final as (
         c_visas.document_type_id,
 
         -- Contract Revenue
-        -- Fields for revenue gerneated by the contract
+        -- Fields for revenue generated by the contract
         cr.unique_months_generating_revenue,
         cr.avg_monthly_revenue,
         cr.avg_monthly_saas_revenue_last_6_months,
@@ -933,6 +921,7 @@ final as (
             as eor_has_mobility_management_fee_revenue,
         cr.total_revenue,
         cr.first_revenue_date,
+        iff(cpm.contract_id is not null, true, false) as is_contract_payable_current_month,
 
         -- Contract Movements
         -- These fields are only filled if there is a following contract started after the original
@@ -944,11 +933,8 @@ final as (
         movements.reactivation_is_within_abs90_days,
         movements.is_activated_before_reactivation,
         movements.deactivated_at_next,
-        movements.activated_at_next,
-
-        -- Is Contract Payable on the Current Month
-        iff(cpm.contract_id is not null, true, false) as is_contract_payable_current_month
-
+        movements.activated_at_next
+    
     from
         -- Main Table
         contracts as contracts
@@ -1135,11 +1121,11 @@ final as (
         left join {{ ref('stg_seeds_countries') }} as org_country
             on org.billing_country_code = org_country.alpha_2
         left join {{ ref('stg_seeds_countries') }} as client_country
-            on client_profiles.country = client_country.alpha_2
+            on ccm.client_legal_entity_country = client_country.alpha_2
         left join {{ ref('stg_seeds_countries') }} as worker_country
-            on worker_profiles.residential_country = worker_country.alpha_2
+            on ccm.worker_residential_country = worker_country.alpha_2
         left join {{ ref('stg_seeds_countries') }} as employment_country
-            on coalesce(et.country, eor_contracts.employment_country) = employment_country.alpha_2
+            on ccm.contract_country = employment_country.alpha_2
 )
 
 select *
