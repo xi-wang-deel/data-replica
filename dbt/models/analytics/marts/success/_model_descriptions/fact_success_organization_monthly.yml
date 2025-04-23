@@ -202,6 +202,14 @@ models:
         description: |
           {{ doc("fact_success_organization_monthly__csm_journey_current") }}
 
+      - name: churn_main_reason_current
+        description: |
+          {{ doc("fact_success_organization_monthly__churn_main_reason_current") }}
+
+      - name: churn_sub_reason_current
+        description: |
+          {{ doc("fact_success_organization_monthly__churn_sub_reason_current") }}
+
       - name: csm_name
         description: |
           {{ doc("fact_success_organization_monthly__csm_name") }}

@@ -222,6 +222,10 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__percent_complete") }}
 
+      - name: days_obm_assigned_to_in_progress
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__days_obm_assigned_to_in_progress") }}
+
       - name: days_onboarding_extended
         description: |
           {{ doc("stg_gainsight_deel__success_plan__days_onboarding_extended") }}

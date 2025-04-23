@@ -59,6 +59,7 @@ final as (
         task_open,
         task_closed,
         percent_complete,
+        days_obm_assigned_to_in_progress,
         days_onboarding_extended,
         days_onboarding_closure,
         onboarding_complexity_score,

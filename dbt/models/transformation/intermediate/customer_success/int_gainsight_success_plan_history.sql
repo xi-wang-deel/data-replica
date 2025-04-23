@@ -89,11 +89,8 @@ with success_plan_history as (
         peo_sales_price_cpq_gc as sales_price_cpq_peo,
         usp_sales_price_cpq_gc as sales_price_cpq_usp,
         percent_complete / 100.0 as percent_complete,
-        iff(
-            expected_first_payroll_start_date_gc::date <= actual_go_live_date_gc::date,
-            datediff(days, expected_first_payroll_start_date_gc::date, actual_go_live_date_gc::date),
-            null
-        ) as days_onboarding_extended,
+        datediff(day, created_date::date, actual_start_date_gc::date) as days_obm_assigned_to_in_progress,
+        datediff(day, expected_first_payroll_start_date_gc::date, actual_go_live_date_gc::date) as days_onboarding_extended,
         datediff(days, actual_start_date_gc::date, closed_date::date) as days_onboarding_closure,
         onboarding_complexity_score_gc as onboarding_complexity_score,
         datediff(days, created_date::date, partition_date) as days_since_success_plan_creation,
@@ -239,6 +236,7 @@ final as (
 
         {% endfor %}
 
+        success_plan.days_obm_assigned_to_in_progress,
         success_plan.days_onboarding_extended,
         success_plan.days_onboarding_closure,
         success_plan.onboarding_complexity_score,

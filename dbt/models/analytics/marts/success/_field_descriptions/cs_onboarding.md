@@ -9,7 +9,7 @@ Calculated field by product for the realized MRR. It is determined by multiplyin
 {% enddocs %}
 
 {% docs cs_onboarding__days_onboarding_completion %}
-Number of days between Active Date and Actual Go-Live Date Corrected. For GP, Embedded Payroll and Managed USP this calculation will only happen if First Regular Payroll Cycle Completed is not null.
+Number of days between Active Date and Actual Go-Live Date Corrected.
 {% enddocs %}
 
 {% docs cs_onboarding__days_onboarding_delay_sales %}
@@ -29,7 +29,7 @@ Flag determining whether the success plan should be included in any analysis reg
 {% enddocs %}
 
 {% docs cs_onboarding__is_onboarding_completed %}
-Returns TRUE if Actual Go-Live Date Corrected exists. For GP, Embedded Payroll and Managed USP, First Regular Payroll Cycle Completed must also exist.
+Returns TRUE if Actual Go-Live Date Corrected exists.
 {% enddocs %}
 
 {% docs cs_onboarding__is_completed_on_time %}
@@ -58,31 +58,31 @@ Boolean that determines whether a success plan counted towards the monthly commi
 
 {% docs cs_onboarding__is_onboarding_delayed_sales %}
 Depends on the success plan type, and returns TRUE if:
-* Core, IC, EOR & COR: Actual Go-Live Date Corrected (or Current Date, if it hasn't gone live yet) is more than 35 days beyond Sales Expected Go-Live Date
-* PEO, GP, Embedded Payroll, Managed USP: Actual Go-Live Month Corrected (or Current Month, if it hasn't gone live yet) is later than Sales Expected Go-Live Month
+* Core, IC, EOR & COR: Actual Go-Live Date Corrected (or Current Date, if it hasn't gone live yet) is more than 35 days beyond Sales Expected Go-Live Date.
+* PEO, GP, Embedded Payroll, Managed USP: Actual Go-Live Month Corrected (or Current Month, if it hasn't gone live yet) is later than Sales Expected Go-Live Month.
 {% enddocs %}
 
 {% docs cs_onboarding__is_onboarding_delayed_current %}
 Depends on the success plan type, and returns TRUE if:
-* Core, IC, EOR & COR: Actual Go-Live Date Corrected (or Current Date, if it hasn't gone live yet) is more than 35 days beyond Current Expected Go-Live Date
-* PEO, GP, Embedded Payroll, Managed USP: Actual Go-Live Month Corrected (or Current Month, if it hasn't gone live yet) is later than Current Expected Go-Live Month
+* Core, IC, EOR & COR: Actual Go-Live Date Corrected (or Current Date, if it hasn't gone live yet) is more than 35 days beyond Current Expected Go-Live Date.
+* PEO, GP, Embedded Payroll, Managed USP: Actual Go-Live Month Corrected (or Current Month, if it hasn't gone live yet) is later than Current Expected Go-Live Month.
 {% enddocs %}
 
 {% docs cs_onboarding__delay_cutoff_date_sales %}
 This date represents the cutoff point from which a success plan is considered delayed (based on Sales Expected Go-Live Date):
-* Core, IC, EOR & COR: 35+ days after Sales Expected Go-Live Date
-* PEO, GP, Embedded Payroll, Managed USP: After Sales Expected Go-Live Month
+* Core, IC, EOR & COR: 35+ days after Sales Expected Go-Live Date.
+* PEO, GP, Embedded Payroll, Managed USP: After Sales Expected Go-Live Month.
 {% enddocs %}
 
 {% docs cs_onboarding__delay_cutoff_date_current %}
 This date represents the cutoff point from which a success plan is considered delayed (based on Current Expected Go-Live Date):
-* Core, IC, EOR & COR: 35+ days after Current Expected Go-Live Date
-* PEO, GP, Embedded Payroll, Managed USP: After Current Expected Go-Live Month
+* Core, IC, EOR & COR: 35+ days after Current Expected Go-Live Date.
+* PEO, GP, Embedded Payroll, Managed USP: After Current Expected Go-Live Month.
 {% enddocs %}
 
 {% docs cs_onboarding__actual_go_live_date_corrected %}
 This date represents the end of the implementation and depends on the project type:
 * Core, IC, EOR & COR: Closed Date.
 * PEO: First PEO Regular Cycle Start Date.
-* GP, Embedded Payroll, Managed USP: First Regular Payroll Cycle Generation Date.
+* GP, Embedded Payroll, Managed USP: First Regular Approved Cycle Start Date.
 {% enddocs %}

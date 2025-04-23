@@ -121,6 +121,7 @@ final as (
         success_plan.task_open,
         success_plan.task_closed,
         success_plan.percent_complete,
+        success_plan.days_obm_assigned_to_in_progress,
         success_plan.days_onboarding_extended,
         success_plan.days_onboarding_closure,
         success_plan.onboarding_complexity_score,

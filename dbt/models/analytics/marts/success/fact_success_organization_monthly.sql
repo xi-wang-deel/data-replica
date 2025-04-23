@@ -171,7 +171,17 @@ int_gainsight_snapshots_monthly as (
             partition by organization_id
             order by reporting_month desc
             rows between unbounded preceding and unbounded following
-        ) as csm_journey_current
+        ) as csm_journey_current,
+        first_value(churn_main_reason) over (
+            partition by organization_id
+            order by reporting_month desc
+            rows between unbounded preceding and unbounded following
+        ) as churn_main_reason_current,
+        first_value(churn_sub_reason) over (
+            partition by organization_id
+            order by reporting_month desc
+            rows between unbounded preceding and unbounded following
+        ) as churn_sub_reason_current
 
     from
         {{ ref('int_gainsight_snapshots_monthly') }}
@@ -295,10 +305,10 @@ irom_enriched as (
         igsm.csm_client_segment_current,
         igsm.csm_journey,
         igsm.csm_journey_current,
-        igsm.churn_main_reason,
-        igsm.churn_sub_reason,
-        coalesce(irom.is_churned_end_of_month and igsm.churn_main_reason is null, false) as is_missing_churn_main_reason,
-        coalesce(irom.is_churned_end_of_month and igsm.churn_sub_reason is null, false) as is_missing_churn_sub_reason,
+        coalesce(igsm.churn_main_reason_current, igsm.churn_sub_reason_current) as churn_main_reason_current,
+        igsm.churn_sub_reason_current,
+        coalesce(irom.is_churned_end_of_month and coalesce(igsm.churn_main_reason_current, igsm.churn_sub_reason_current) is null, false) as is_missing_churn_main_reason,
+        coalesce(irom.is_churned_end_of_month and igsm.churn_sub_reason_current is null, false) as is_missing_churn_sub_reason,
         isad.account_id,
         isad.csm_id,
         isad.csm_id_current,
@@ -422,8 +432,8 @@ final as (
         iromel.csm_client_segment_12m,
         iromel.csm_journey,
         iromel.csm_journey_current,
-        iromel.churn_main_reason,
-        iromel.churn_sub_reason,
+        iromel.churn_main_reason_current,
+        iromel.churn_sub_reason_current,
         iromel.csm_name,
         iromel.csm_name_current,
         iromel.csm_manager_name,

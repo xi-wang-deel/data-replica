@@ -104,6 +104,14 @@ Organization CSM journey at the reporting date.
 Organization CSM journey at the current date.
 {% enddocs %}
 
+{% docs fact_success_organization_monthly__churn_main_reason_current %}
+Latest Churn Main Reason attributed by the CSM to the organization.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__churn_sub_reason_current %}
+Latest Churn Sub-Reason attributed by the CSM to the organization.
+{% enddocs %}
+
 {% docs fact_success_organization_monthly__csm_name %}
 Name of the CSM assigned to the organization at the reporting date.
 {% enddocs %}

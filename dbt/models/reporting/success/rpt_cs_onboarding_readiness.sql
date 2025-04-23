@@ -229,7 +229,7 @@ cso_enriched as (
                 cso.organization_id = c1.organization_id
                 and cso.product in ('cor', 'shield', 'core', 'shd')
                 and c1.primary_product_code in ('shd')
-                and date_trunc(month, c1.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date)
+                and date_trunc(month, c1.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
         left join contracts as c2
             on
                 cso.organization_id = c2.organization_id
@@ -431,7 +431,9 @@ csoet_enhanced as (
             -- The reference field for PEO should be the OBM Assignment Date in Salesforce Onboarding Project - to be replaced whenever possible
             when success_plan_product = 'peo'
                 then actual_start_date
-        -- Pending reference field for USP
+            -- USP reference field to be updated
+            when success_plan_product = 'usp'
+                then actual_start_date
         end as client_ready_date,
         case
             when success_plan_product in ('cor', 'core', 'eor', 'ic', 'shield')

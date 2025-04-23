@@ -203,6 +203,7 @@ final as (
 
         {% endfor %}
 
+        success_plan.days_obm_assigned_to_in_progress,
         success_plan.days_onboarding_extended,
         success_plan.days_onboarding_closure,
         success_plan.onboarding_complexity_score,

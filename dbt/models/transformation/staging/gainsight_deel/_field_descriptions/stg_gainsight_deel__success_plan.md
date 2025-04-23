@@ -209,6 +209,10 @@ USP sales price in the first year from CPQ. Auto-populated from Salesforce.
 Percentage of project completion.
 {% enddocs %}
 
+{% docs stg_gainsight_deel__success_plan__days_obm_assigned_to_in_progress %}
+Number of days between Created Date and Active Date.
+{% enddocs %}
+
 {% docs stg_gainsight_deel__success_plan__days_onboarding_extended %}
 Number of days between the Sales Expected Go-Live Date and Current Expected Go-Live Date for a CS Success Plan Onboarding.
 {% enddocs %}
