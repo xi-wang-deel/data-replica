@@ -25,6 +25,7 @@ final as (
         coalesce(ps.marketing_team, c.marketing_team) as marketing_team,
         coalesce(ps.traffic_source, c.traffic_source) as traffic_source,
         coalesce(ps.campaign_join_key, c.campaign_join_key) as campaign_join_key,
+        coalesce(ps.opportunity_type_gtm, c.opportunity_type_gtm) as opportunity_type_gtm,
         coalesce(ps.country_code, c.country_code) as country_code,
         coalesce(ps.region, c.region) as region,
         coalesce(ps.sub_region, c.sub_region) as sub_region,
