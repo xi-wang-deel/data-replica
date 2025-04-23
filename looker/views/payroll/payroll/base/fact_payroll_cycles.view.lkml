@@ -47,7 +47,7 @@ view: fact_payroll_cycles {
 
   dimension: payroll_event_id {
     primary_key: yes
-    group_label: "ID"
+    group_label: "Payroll IDs"
     type: string
     sql: ${TABLE}.payroll_event_id ;;
     link: {
@@ -59,56 +59,56 @@ view: fact_payroll_cycles {
 
   dimension: payroll_settings_id {
     type: string
-    group_label: "ID"
+    group_label: "Payroll IDs"
     sql: ${TABLE}.payroll_settings_id ;;
     description: "Identify the configuration of the payroll event"
   }
 
   dimension: payroll_schedule_id {
     type: string
-    group_label: "ID"
+    group_label: "Payroll IDs"
     sql: ${TABLE}.payroll_schedule_id ;;
     description: "FK for payroll schedule database"
   }
 
   dimension: payroll_legal_entity_id {
     type: string
-    group_label: "ID"
+    group_label: "Payroll IDs"
     sql: ${TABLE}.payroll_legal_entity_id ;;
     description: "Identify the entity running the payroll event"
   }
 
   dimension: organization_id {
     type: string
-    group_label: "ID"
+    group_label: "Payroll IDs"
     sql: ${TABLE}.organization_id ;;
     description: "Client (organization) identification"
   }
 
   dimension: icp_id {
     type: string
-    group_label: "ID"
+    group_label: "Payroll IDs"
     sql: ${TABLE}.icp_id ;;
     description: "FK for ICP database"
   }
 
   dimension: payroll_calendar_id {
     type: string
-    group_label: "ID"
+    group_label: "Payroll IDs"
     sql: ${TABLE}.payroll_calendar_id ;;
     description: "FK for calendar database. Identify the payroll calendar configuration"
   }
 
   dimension: gl_report_id_list {
     type: string
-    group_label: "ID"
+    group_label: "Payroll IDs"
     sql: ${TABLE}.gl_report_id_list ;;
     description: "List of all general ledger report created for a specific cycle"
   }
 
   dimension: global_ledger_log_id {
     type: string
-    group_label: "ID"
+    group_label: "Payroll IDs"
     sql: ${TABLE}.global_ledger_log_id ;;
     description: "Global Ledger log ID"
   }
@@ -702,6 +702,7 @@ view: fact_payroll_cycles {
       year
     ]
     convert_tz: no
+    group_label: "Payroll Dates"
     datatype: datetime
     sql: ${TABLE}.cycle_start_date ;;
     description: "Start date of payroll cycle"
@@ -719,6 +720,7 @@ view: fact_payroll_cycles {
       year
     ]
     convert_tz: no
+    group_label: "Payroll Dates"
     sql: ${TABLE}.cycle_end_date ;;
     description: "End date of payroll cycle"
   }
@@ -1419,7 +1421,7 @@ view: fact_payroll_cycles {
 
   dimension: last_status_changed_by_id {
     type: string
-    group_label: "ID"
+    group_label: "Payroll ID"
     sql: ${TABLE}.last_status_changed_by_id ;;
     description: "The user_id of the PRM who took action on the cycle in PCC"
   }

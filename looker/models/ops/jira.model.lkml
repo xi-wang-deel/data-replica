@@ -32,6 +32,8 @@ include: "/looker/views/ops/zendesk/*/*zendesk_support_deel__tickets_support_rat
 
 include: "/looker/views/deel_growth/salesforce/*/salesforce_users.view.lkml"
 
+include: "/looker/views/payroll/payroll/*/*.view.lkml"
+
 
 
 ################
@@ -299,6 +301,15 @@ explore: fact_jira_issues {
     relationship: many_to_one
     sql_on: ${organization.csm_id} = ${customer_success_manager.user_id} ;;
   }
+
+  join: fact_payroll_cycles {
+    view_label: "» Fact Jira Issues"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_jira_issues.customfield_16664_deel_payroll_cycle_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+    fields: [fact_payroll_cycles.experience_type, fact_payroll_cycles.cycle_start_date, fact_payroll_cycles.cycle_end_date, fact_payroll_cycles.payroll_legal_entity_id]
+  }
+
 }
 
 

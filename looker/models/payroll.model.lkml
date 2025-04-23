@@ -1258,6 +1258,7 @@ explore: fact_payroll_cycles {
     relationship: one_to_many
     sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_gp_reruns.payroll_event_id} ;;
   }
+
 }
 
 explore: dim_gp_countries {
@@ -1298,6 +1299,8 @@ explore: dim_gp_general_ledger {
     relationship: many_to_many
     sql_on: ${dim_gp_entities.organization_id} = ${fact_admin_tags.organization_id}  ;;
   }
+
+
 }
 
 explore: gp_zendesk_tickets_per_gp_contract_in_onboarding {
