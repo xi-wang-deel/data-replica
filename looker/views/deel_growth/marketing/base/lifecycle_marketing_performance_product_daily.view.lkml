@@ -74,6 +74,12 @@ view: lifecycle_marketing_performance_product_daily {
     description: "Join key to Marketing Campaigns"
   }
 
+  dimension: opportunity_type_gtm {
+    type: string
+    sql: ${TABLE}.opportunity_type_gtm ;;
+    description: "Opportunity type e.g cross-sell, expansion etc"
+  }
+
   dimension: country_code {
     type: string
     sql: ${TABLE}.country_code ;;
