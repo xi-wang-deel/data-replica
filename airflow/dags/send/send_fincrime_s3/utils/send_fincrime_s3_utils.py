@@ -72,8 +72,8 @@ TABLES_TO_EXPORT = {
         "compression": "None",
         "single_file": True,
     },
-    "rpt_client_payment_prefunding_limit_forecast": {
-        "s3_path": "external_data/client_payment_prefunding_limit_forecast",
+    "rpt_client_payment_prefunding_limit_forecast_full": {
+        "s3_path": "external_data/client_payment_prefunding_limit_forecast_full",
         "is_delta": False,
         "add_date_folder": True,  # adds a date folder to the s3 path (YYYYMMDD)
         "file_format": "json_format",
