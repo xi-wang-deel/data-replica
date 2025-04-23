@@ -30,6 +30,64 @@ view: +dim_whitelabel_resellers {
 
 #{
 
+  dimension: is_client_ai_enabled {
+    type: yesno
+    sql: contains(${profile_types_ai_enabled},'client') ;;
+    group_label: "AI enablement info"
+    description: "Yes if client user type is enabled with Deel AI."
+  }
+
+  dimension: is_contractor_ai_enabled {
+    type: yesno
+    sql: contains(profile_types_ai_enabled,'contractor') ;;
+    group_label: "AI enablement info"
+    description: "Yes if contractor user type is enabled with Deel AI"
+  }
+
+  dimension: is_eor_ai_enabled {
+    type: yesno
+    sql: contains(${profile_types_ai_enabled},'eor') ;;
+    group_label: "AI enablement info"
+    description: "Yes if eor user type is enabled with Deel AI"
+  }
+
+  dimension: is_ic_ai_enabled {
+    type: yesno
+    sql: contains(profile_types_ai_enabled,'ic') ;;
+    group_label: "AI enablement info"
+    description: "Yes if IC user type is enabled with Deel AI"
+  }
+
+  dimension: is_gp_ai_enabled {
+    type: yesno
+    sql: contains(${profile_types_ai_enabled},'gp') ;;
+    group_label: "AI enablement info"
+    description: "Yes if GP user type is enabled with Deel AI"
+  }
+
+  dimension: is_peo_ai_enabled {
+    type: yesno
+    sql: contains(profile_types_ai_enabled,'peo') ;;
+    group_label: "AI enablement info"
+    description: "Yes if PEO user type is enabled with Deel AI"
+  }
+
+  dimension: is_all_user_type_ai_enabled {
+    type: yesno
+    sql: ${is_client_ai_enabled} AND
+    ${is_contractor_ai_enabled} AND
+    ${is_eor_ai_enabled} AND
+    ${is_ic_ai_enabled} AND
+    ${is_gp_ai_enabled} AND
+    ${is_peo_ai_enabled} AND
+    ${profile_types_ai_disabled} IS NULL
+    ;;
+    group_label: "AI enablement info"
+    description: "Yes if all user types are enabled with Deel AI"
+  }
+
+
+
 #}
 
 #################
@@ -78,7 +136,21 @@ view: +dim_whitelabel_resellers {
     description: "Count distinct number of organizations that are white label only"
   }
 
+  measure: count_organizations_with_all_user_types_enabled_with_AI {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    group_label: "AI enablement info"
+    filters: [is_all_user_type_ai_enabled: "yes"]
+    description: "Count distinct number of organizations enabled AI for all user types"
+  }
 
+  measure: count_organizations_with_at_least_1_user_type_enabled_with_AI {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    group_label: "AI enablement info"
+    filters: [is_ai_enabled: "yes"]
+    description: "Count distinct number of organizations enabled AI for at least 1 user type"
+  }
 
 #}
 

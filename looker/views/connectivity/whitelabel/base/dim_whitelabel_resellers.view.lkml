@@ -83,6 +83,34 @@ view: dim_whitelabel_resellers {
     Whitelabel is about offering aspects of the Deel platform whitelabelled, enabling staffing agencies, talent marketplaces, and enterprises to quickly offer global employment capabilities to their clients."
   }
 
+  dimension: is_ai_enabled {
+    type: yesno
+    sql: ${TABLE}.is_ai_enabled ;;
+    group_label: "AI enablement info"
+    description: "Indicates whether Deel AI is enabled for at least one profile type."
+  }
+
+  dimension: profile_types_ai_enabled {
+    type: string
+    sql: ${TABLE}.profile_types_ai_enabled ;;
+    group_label: "AI enablement info"
+    description: "List of profile types for which Deel AI is enabled."
+  }
+
+  dimension: profile_types_ai_disabled {
+    type: string
+    sql: ${TABLE}.profile_types_ai_disabled ;;
+    group_label: "AI enablement info"
+    description: "List of profile types for which Deel AI is disabled."
+  }
+
+  dimension: deel_ai_settings {
+    type: string
+    sql: ${TABLE}.deel_ai_settings ;;
+    group_label: "AI enablement info"
+    description: "Deel AI settings per profile type."
+  }
+
   dimension_group: organization_created_at {
     type: time
     timeframes: [
