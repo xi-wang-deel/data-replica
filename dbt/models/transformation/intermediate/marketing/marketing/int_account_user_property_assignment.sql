@@ -1,4 +1,4 @@
--- int_account_user_property_assignment
+-- int_account_user_property_assignment.sql
 
 {{ config(
    materialized = 'table',

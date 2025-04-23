@@ -49,10 +49,7 @@ mql_enriched as (
 activities_deduped as (
     select
         me.account_user_id,
-        min(case
-            when al.activity_owner_role in ('SDR', 'GWC SDR', 'AE') then al.created_at
-            when ac.activity_owner_role in ('SDR', 'GWC SDR', 'AE') then ac.created_at
-        end) as first_sdr_activity_at,
+        min(coalesce(al.created_at, ac.created_at)) as first_sales_activity_at,
         min(case
             when al.meeting_type = 'Inbound Demo' then al.created_at
             when ac.meeting_type = 'Inbound Demo' then ac.created_at
@@ -74,10 +71,12 @@ activities_deduped as (
             on
                 me.lead_id = al.who_id
                 and datediff(days, me.property_assigned_at, al.created_at) between 0 and 90
+                and al.activity_owner_role in ('SDR', 'GWC SDR', 'AE', 'GWC')
         left join activities as ac
             on
                 me.contact_id = ac.who_id
                 and datediff(days, me.property_assigned_at, ac.created_at) between 0 and 90
+                and ac.activity_owner_role in ('SDR', 'GWC SDR', 'AE', 'GWC')
     group by 1
 ),
 
@@ -132,7 +131,7 @@ final as (
 
         -- Timestamps
         me.property_assigned_at as marketing_qualified_at,
-        ad.first_sdr_activity_at,
+        ad.first_sales_activity_at,
         ad.first_demo_booked_at,
         ad.first_demo_occurred_at
     from

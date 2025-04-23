@@ -31,6 +31,7 @@ view: account_user_marketing_qualification {
     allowed_value: {label: "Products of Interest" value: "products_of_interest"}
     allowed_value: {label: "MQL Reason" value: "marketing_qualified_reason"}
     allowed_value: {label: "Qualifying Event Category" value: "qualifying_event_category"}
+    allowed_value: {label: "Qualifying Event Label" value: "qualifying_event_label"}
     default_value: ""
   }
 
@@ -42,6 +43,7 @@ view: account_user_marketing_qualification {
         when {% parameter dim_component %} = 'products_of_interest' then ${products_of_interest}
         when {% parameter dim_component %} = 'marketing_qualified_reason' then ${marketing_qualified_reason}
         when {% parameter dim_component %} = 'qualifying_event_category' then ${qualifying_event_category}
+        when {% parameter dim_component %} = 'qualifying_event_label' then ${qualifying_event_label}
         else null
       end ;;
   }
@@ -98,6 +100,12 @@ view: account_user_marketing_qualification {
     description: "The category of the event that qualified the prospect"
   }
 
+  dimension: qualifying_event_label {
+    type: string
+    sql: ${TABLE}.qualifying_event_label ;;
+    description: "The label of the event that qualified the prospect"
+  }
+
   dimension: marketing_qualified_reason_details {
     type: string
     sql: ${TABLE}.marketing_qualified_reason_details ;;
@@ -127,7 +135,7 @@ view: account_user_marketing_qualification {
     description: "The timestamp of when the account user stamped with the property assigned."
   }
 
-  dimension_group: first_sdr_activity {
+  dimension_group: first_sales_activity {
     view_label: "Pipeline Timing"
     type: time
     timeframes: [
@@ -139,7 +147,7 @@ view: account_user_marketing_qualification {
       quarter,
       year
     ]
-    sql: ${TABLE}.first_sdr_activity_at ;;
+    sql: ${TABLE}.first_sales_activity_at ;;
     description: "The first date where the prospect had an activity owned by an SDR (only activities within 90 days of MQL date being considered)"
   }
 
@@ -263,7 +271,7 @@ view: account_user_marketing_qualification {
     type: count_distinct
     label: "# SAL"
     sql: ${account_user_id} ;;
-    filters: [first_sdr_activity_date: "-null"]
+    filters: [first_sales_activity_date: "-null"]
   }
 
   measure: num_demos_booked {
