@@ -449,7 +449,13 @@ class LookerIngestionOperator(BaseOperator):
                 None
         """
 
+        # List of dashboards manually removed due to structural problems, this list must have temporary values,
+        # to solve problems like Dashboard performance issues
+        dashboards_blacklist = [3202]
+
         dashboards = eval(str(dashboards))
+        dashboards = [dasboard_id for dasboard_id in dashboards if dasboard_id not in dashboards_blacklist]
+
         ready_files = []
 
         dashboard_batches = [
