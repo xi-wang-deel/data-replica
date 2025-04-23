@@ -173,6 +173,18 @@ view: rpt_payroll_processing_time_spent_per_cycle {
     description: "Time to complete the task in days"
   }
 
+  dimension: country_active_contracts {
+    type: number
+    sql: ${TABLE}.country_active_contracts ;;
+    description: "The number of active countracts aggregated by country, by cycle month and experience type"
+  }
+
+  dimension: country_maturity {
+    type: string
+    sql: ${TABLE}.country_maturity ;;
+    description: "The country maturity level defined by the country active contracts. E.g, 'Mature'."
+  }
+
 #}
 
 ##################
