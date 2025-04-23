@@ -39,4 +39,5 @@ with final as (
 
     from {{ ref('stg_deel_treasury__vendor_bills') }}
 )
+
 select * from final

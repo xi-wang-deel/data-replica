@@ -79,7 +79,7 @@ contractor_withdrawals_fintech_margin as (
         provider_cross_border_revenue_usd,
         withdrawal_paid_at
     from {{ ref('int_contractor_withdrawals_fintech_margin') }}
-     /* qualify to remove duplicates. duplicates are due to issues in operations (e.g. 1 withdrawals reconciled with 2 financial transactions */
+    /* qualify to remove duplicates. duplicates are due to issues in operations (e.g. 1 withdrawals reconciled with 2 financial transactions */
     qualify row_number() over (partition by transaction_id order by withdrawal_created_at asc) = 1
 ),
 
@@ -90,7 +90,7 @@ transaction_history as ( /*base fact_transaction table excluding amount = 0 and 
         t.transaction_type,
         t.currency as transaction_currency,
 
-        iff(t.transaction_type = 'pay_out', -1 * abs(t.amount), abs(t.amount)) amount_local_currency,
+        iff(t.transaction_type = 'pay_out', -1 * abs(t.amount), abs(t.amount)) as amount_local_currency,
         iff(t.transaction_type = 'pay_out', -1 * t.amount_usd, t.amount_usd) as amount_usd,
 
         case

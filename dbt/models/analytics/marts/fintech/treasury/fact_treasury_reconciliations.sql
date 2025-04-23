@@ -17,6 +17,7 @@ with final as (
         sender_id,
         return_id,
         deel_platform_id,
+        deel_platform_oid,
         netsuite_journal_entry_id,
         -- Strings
         reconciled_by,

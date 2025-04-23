@@ -1,0 +1,82 @@
+version: 2
+
+models:
+  - name: int_reconciliation_liabilities
+    config:
+      group: finance
+    description:  |
+
+      Reconciliation model for liabilities
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_reconciliation_liabilities__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: deel_liability_report_item_id
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_report_items__deel_liability_report_item_id") }}
+
+      - name: deel_platform_id
+        description: |
+          {{ doc("int_treasury_reconciliations__deel_platform_id") }}
+
+      - name: deel_platform_oid
+        description: |
+          {{ doc("deel_treasury__deel_platform_oid__deel_platform_oid") }}
+
+      - name: financial_account_id
+        description: |
+          {{ doc("int_treasury_transactions__financial_account_id") }}
+
+      - name: financial_transaction_id
+        description: |
+          {{ doc("int_treasury_transactions__financial_transaction_id") }}
+
+      - name: tms_reconciliation_id
+        description: |
+          {{ doc("int_treasury_transactions__reconciliation_id") }}
+
+      - name: creator_type
+        description: |
+          {{ doc("int_treasury_transactions__creator_type") }}
+
+      - name: deel_platform_type
+        description: |
+          {{ doc("int_treasury_reconciliations__deel_platform_type") }}
+
+      - name: direction
+        description: |
+          {{ doc("int_treasury_transactions__direction") }}
+
+      - name: fee
+        description: |
+          {{ doc("int_treasury_transactions__fee") }}
+
+      - name: is_reconciled
+        description: |
+          {{ doc("int_treasury_reconciliations__is_reconciled") }}
+
+      - name: transaction_amount_lc
+        description: |
+          {{ doc("int_treasury_transactions__amount") }}
+
+      - name: transaction_amount_usd
+        description: |
+          {{ doc("int_treasury_transactions__usd_amount") }}
+
+      - name: transaction_currency
+        description: |
+          {{ doc("int_treasury_transactions__currency") }}
+
+      - name: transaction_created_at
+        description: |
+          {{ doc("int_treasury_transactions__created_at") }}
+
+      - name: transaction_created_date
+        description: |
+          {{ doc("int_treasury_transactions__created_at") }}
+

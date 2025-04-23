@@ -1,0 +1,157 @@
+version: 2
+
+models:
+  - name: int_fintech_payout_liabilities
+    config:
+      group: finance
+    description:  |
+
+      Model performing reconciliation between TMS and Platform for LiabilityReportItem reconciliations
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_fintech_payout_liabilities__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: deel_liability_report_id
+        description: |
+          {{ doc("int_fintech_payout_liabilities__deel_liability_report_id") }}
+
+      - name: deel_liability_report_item_id
+        description: |
+          {{ doc("int_fintech_payout_liabilities__deel_liability_report_item_id") }}
+
+      - name: deel_platform_oid
+        description: |
+          {{ doc("int_fintech_payout_liabilities__deel_platform_oid") }}
+
+      - name: financial_transaction_id
+        description: |
+          {{ doc("int_fintech_payout_liabilities__financial_transaction_id") }}
+
+      - name: is_liability_paid
+        description: |
+          {{ doc("int_fintech_payout_liabilities__is_liability_paid") }}
+
+      - name: payout_package_id
+        description: |
+          {{ doc("int_fintech_payout_liabilities__payout_package_id") }}
+
+      - name: payout_request_id
+        description: |
+          {{ doc("int_fintech_payout_liabilities__payout_request_id") }}
+
+      - name: payout_request_invoice_id
+        description: |
+          {{ doc("int_fintech_payout_liabilities__payout_request_invoice_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("int_fintech_payout_liabilities__payroll_event_id") }}
+
+      - name: payroll_package_id
+        description: |
+          {{ doc("int_fintech_payout_liabilities__payroll_package_id") }}
+
+      - name: third_party_id
+        description: |
+          {{ doc("int_fintech_payout_liabilities__third_party_id") }}
+
+      - name: tms_reconciliation_id
+        description: |
+          {{ doc("int_fintech_payout_liabilities__tms_reconciliation_id") }}
+
+      - name: count_duplicated_liaibility_report_item
+        description: |
+          {{ doc("int_fintech_payout_liabilities__count_duplicated_liaibility_report_item") }}
+
+      - name: deel_platform_type
+        description: |
+          {{ doc("int_fintech_payout_liabilities__deel_platform_type") }}
+
+      - name: is_duplicated_liability_report_item
+        description: |
+          {{ doc("int_fintech_payout_liabilities__is_duplicated_liability_report_item") }}
+
+      - name: is_reconciliation_without_liability
+        description: |
+          {{ doc("int_fintech_payout_liabilities__is_reconciliation_without_liability") }}
+
+      - name: is_tms_reconciled
+        description: |
+          {{ doc("int_fintech_payout_liabilities__is_tms_reconciled") }}
+
+      - name: liability_report_amount_lc
+        description: |
+          {{ doc("int_fintech_payout_liabilities__liability_report_amount_lc") }}
+
+      - name: liability_report_third_party_name
+        description: |
+          {{ doc("int_fintech_payout_liabilities__liability_report_third_party_name") }}
+
+      - name: payout_package_amount_lc
+        description: |
+          {{ doc("int_fintech_payout_liabilities__payout_package_amount_lc") }}
+
+      - name: payout_package_amount_usd
+        description: |
+          {{ doc("int_fintech_payout_liabilities__payout_package_amount_usd") }}
+
+      - name: payout_package_country
+        description: |
+          {{ doc("int_fintech_payout_liabilities__payout_package_country") }}
+
+      - name: payout_package_currency
+        description: |
+          {{ doc("int_fintech_payout_liabilities__payout_package_currency") }}
+
+      - name: payout_package_informational_status
+        description: |
+          {{ doc("int_fintech_payout_liabilities__payout_package_informational_status") }}
+
+      - name: payout_package_payout_type
+        description: |
+          {{ doc("int_fintech_payout_liabilities__payout_package_payout_type") }}
+
+      - name: payout_package_status
+        description: |
+          {{ doc("int_fintech_payout_liabilities__payout_package_status") }}
+
+      - name: payout_request_amount_lc
+        description: |
+          {{ doc("int_fintech_payout_liabilities__payout_request_amount_lc") }}
+
+      - name: transaction_amount_lc
+        description: |
+          {{ doc("int_fintech_payout_liabilities__transaction_amount_lc") }}
+
+      - name: transaction_amount_usd
+        description: |
+          {{ doc("int_fintech_payout_liabilities__transaction_amount_usd") }}
+
+      - name: liability_report_created_at
+        description: |
+          {{ doc("int_fintech_payout_liabilities__liability_report_created_at") }}
+
+      - name: payout_package_created_at
+        description: |
+          {{ doc("int_fintech_payout_liabilities__payout_package_created_at") }}
+
+      - name: payout_request_last_request_approved_at
+        description: |
+          {{ doc("int_fintech_payout_liabilities__payout_request_last_request_approved_at") }}
+
+      - name: payout_request_last_request_created_at
+        description: |
+          {{ doc("int_fintech_payout_liabilities__payout_request_last_request_created_at") }}
+
+      - name: payout_request_last_request_payment_done_at
+        description: |
+          {{ doc("int_fintech_payout_liabilities__payout_request_last_request_payment_done_at") }}
+
+      - name: transaction_created_at
+        description: |
+          {{ doc("int_fintech_payout_liabilities__transaction_created_at") }}

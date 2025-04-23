@@ -104,6 +104,10 @@ models:
         description: |
           {{ doc("int_treasury_reconciliations__created_at") }}
 
+      - name: deel_platform_oid
+        description: |
+          {{ doc("deel_treasury__deel_platform_oid__deel_platform_oid") }}
+
       - name: reconciled_at
         description: |
           {{ doc("int_treasury_reconciliations__reconciled_at") }}

@@ -33,6 +33,7 @@ sources:
       - name: ap_mappings
       - name: sweep_contractor_automation_rules
       - name: sweep_payroll_automation_rules
+      - name: deel_platform_oid
   - name: deelquicksync_treasury
     database: RAW
     tables:

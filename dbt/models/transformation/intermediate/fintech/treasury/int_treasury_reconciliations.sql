@@ -17,6 +17,11 @@ treasury_users as (
     from {{ ref('stg_deel_treasury__users') }}
 ),
 
+deel_platform_oid as (
+    select *
+    from {{ ref('stg_deel_treasury__deel_platform_oid') }}
+),
+
 final as (
     select
         -- IDs
@@ -26,6 +31,7 @@ final as (
         receiver.reconciliation_id as sender_id, /*this field exist in the treasury page, but not in the raw data*/
         coalesce(r.receiver_id, sender_id) as return_id,
         r.deel_platform_id,
+        dpo.deel_platform_oid,
         r.netsuite_journal_entry_id,
         r.payments_transaction_id,
         -- Strings
@@ -60,6 +66,8 @@ final as (
             on r.reconciled_by_id = u.user_id
         left join treasury_reconciliations as receiver
             on r.reconciliation_id = receiver.receiver_id
+        left join deel_platform_oid as dpo
+            on r.deel_platform_id = dpo.deel_platform_id
 )
 
 select *
