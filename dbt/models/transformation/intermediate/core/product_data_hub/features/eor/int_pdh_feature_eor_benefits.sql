@@ -22,18 +22,20 @@ with spine as (
 contracts_benefits as ( -- CTE for the is_enrolled_in_benefits metric
     select
         b.contract_id,
-        min(b.start_at::date) as start_date,
+        greatest_ignore_nulls(min(b.start_at::date), min(snap.start_at::date)) as start_date,
         -- b.ended_at refers to opt-out date. Naming to be re-factored
         max(coalesce(b.end_at::date, b.ended_at, current_date)) as end_date
     from {{ ref('int_ba_benefits') }} as b
         inner join ( -- Check if the benefit has ever had status = 'ENROLLED'
-            select distinct contract_id
+            select
+                contract_id,
+                min(greatest_ignore_nulls(effective_from, dbt_valid_from)) as start_at
             from {{ ref('deel_public__ba_contract_benefits_snapshot') }}
             where
                 _fivetran_deleted = false
-                and asserted_from <= current_timestamp
                 and (asserted_to > current_timestamp or asserted_to is null)
                 and status = 'ENROLLED'
+            group by 1
         ) as snap
             on b.contract_id = snap.contract_id
     where b.contract_type = 'EOR' -- this metric is only for EOR benefits

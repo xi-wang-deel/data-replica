@@ -4,7 +4,7 @@
     materialized = 'incremental',
     schema = 'core',
     unique_key = 'unique_key',
-    tags = ['core', 'product_data_hub_new'],
+    tags = ['core', 'product_data_hub'],
     incremental_strategy='delete+insert',
     on_schema_change = 'fail',
     transient = false,
@@ -20,9 +20,15 @@ with spine as (
 ),
 
 joined as (
-    select *
+    select
+        spine.reporting_date,
+        spine.organization_id,
+        -- contracts
+        spine.total_contracts_active,
+        spine.eor_contracts_active
     from spine
-    where false -- to be removed when implementing the feature
+    where spine.total_contracts_active > 0
+    group by all
 ),
 
 adoption_metric as (
@@ -32,10 +38,10 @@ adoption_metric as (
         pf.category as feature_category,
         pf.feature_name,
         'adoption' as metric_category,
-        '' as metric_name,
-        null::numeric(38, 6) as metric_value,
+        'pct_active_eor_contracts' as metric_name,
+        round(joined.eor_contracts_active / nullif(joined.total_contracts_active, 0), 4) as metric_value,
         case
-            when metric_value = 1 then 'adopted'
+            when metric_value > 0 then 'adopted'
             else 'no_adoption'
         end as feature_metric_status,
         coalesce(feature_metric_status = 'adopted', false) as is_observed

@@ -19,24 +19,35 @@ with spine as (
     {% endif %} --noqa
 ),
 
-adoption_metric as (
+joined as (
     select
         spine.reporting_date,
         spine.organization_id,
+        -- contracts
+        spine.eor_contracts_active,
+        spine.eor_hourly_contracts_active
+    from spine
+    where spine.eor_contracts_active > 0
+    group by all
+),
+
+adoption_metric as (
+    select
+        joined.reporting_date,
+        joined.organization_id,
         pf.category as feature_category,
         pf.feature_name,
         'adoption' as metric_category,
-        '' as metric_name,
-        round(spine.eor_hourly_contracts_active / nullif(spine.eor_contracts_active, 0), 2)::numeric(38, 6) as metric_value,
+        'pct_active_eor_hourly_contracts' as metric_name,
+        round(joined.eor_hourly_contracts_active / nullif(joined.eor_contracts_active, 0), 4) as metric_value,
         case
             when metric_value > 0 then 'adopted'
             else 'no_adoption'
         end as feature_metric_status,
         coalesce(feature_metric_status = 'adopted', false) as is_observed
-    from spine
+    from joined
         inner join {{ ref('int_product_features') }} as pf
             on pf.feature_name = 'eor_hourly_contracts'
-    where spine.eor_contracts_active > 0
 ),
 
 final as (

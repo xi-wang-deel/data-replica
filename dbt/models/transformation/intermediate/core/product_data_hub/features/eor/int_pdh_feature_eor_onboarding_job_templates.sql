@@ -4,7 +4,7 @@
     materialized = 'incremental',
     schema = 'core',
     unique_key = 'unique_key',
-    tags = ['core', 'product_data_hub_new'],
+    tags = ['core', 'product_data_hub'],
     incremental_strategy='delete+insert',
     on_schema_change = 'fail',
     transient = false,
@@ -20,9 +20,16 @@ with spine as (
 ),
 
 joined as (
-    select *
-    from spine
-    where false -- to be removed when implementing the feature
+    select
+        org.reporting_date::date as reporting_date,
+        org.organization_id,
+        count(distinct eor.contract_id) as metric_result
+    from spine as org
+        left join {{ ref('int_eor_contracts') }} as eor
+            on org.organization_id = eor.organization_id
+            and eor.created_at::date between org.reporting_date::date - 90 and org.reporting_date::date
+            and eor.is_job_scope_and_title_from_template
+    group by 1, 2
 ),
 
 adoption_metric as (
@@ -32,16 +39,22 @@ adoption_metric as (
         pf.category as feature_category,
         pf.feature_name,
         'adoption' as metric_category,
-        '' as metric_name,
-        null::numeric(38, 6) as metric_value,
+        'count_quotes_used_template_90d' as metric_name,
+        round(coalesce(joined.metric_result, 0) / nullif(ec.total_eor_contracts_90d, 0), 2) as metric_value,
         case
-            when metric_value = 1 then 'adopted'
+            when metric_value >= .2 then 'adopted'
+            when metric_value >= .1 then 'early_adoption'
             else 'no_adoption'
         end as feature_metric_status,
         coalesce(feature_metric_status = 'adopted', false) as is_observed
+
     from joined
+        inner join
+            {{ ref('int_pdh_organization_eor_contracts_daily') }} as ec
+            on joined.reporting_date = ec.reporting_date and joined.organization_id = ec.organization_id
         inner join {{ ref('int_product_features') }} as pf
             on pf.feature_name = 'eor_onboarding_job_templates'
+    where ec.total_eor_contracts_90d > 0
 ),
 
 final as (

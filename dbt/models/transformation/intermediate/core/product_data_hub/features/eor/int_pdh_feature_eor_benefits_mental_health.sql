@@ -4,7 +4,7 @@
     materialized = 'incremental',
     schema = 'core',
     unique_key = 'unique_key',
-    tags = ['core', 'product_data_hub_new'],
+    tags = ['core', 'product_data_hub'],
     incremental_strategy='delete+insert',
     on_schema_change = 'fail',
     transient = false,
@@ -19,10 +19,59 @@ with spine as (
     {% endif %} --noqa
 ),
 
+contracts_benefits as (
+
+    select
+        b.contract_id,
+        greatest_ignore_nulls(min(b.start_at::date), min(snap_grouped.start_at::date)) as start_date,
+        -- b.ended_at refers to opt-out date. Naming to be re-factored
+        max(coalesce(b.end_at::date, b.ended_at, current_date)) as end_date
+    from {{ ref('int_ba_benefits') }} as b
+        inner join (
+            select
+                snap.contract_id,
+                min(greatest_ignore_nulls(snap.effective_from, snap.dbt_valid_from)) as start_at
+            from {{ ref('deel_public__ba_contract_benefits_snapshot') }} as snap
+            where
+                snap._fivetran_deleted = false
+                and (snap.asserted_to > current_timestamp or snap.asserted_to is null)
+                and snap.status = 'ENROLLED'
+                and snap.benefit_id = 245 -- Mental Health. This field was only available starting May 2024
+            group by 1
+        ) as snap_grouped
+            on b.contract_id = snap_grouped.contract_id
+    where
+        b.contract_type = 'EOR' -- this metric is only for EOR benefits
+        and b.benefit_type = 'MENTAL_HEALTH'
+    group by all
+
+),
+
+aggregated_on_orga as ( -- initial aggregation for EOR Benefits Feature metrics
+    select
+        cfd.date as reporting_date,
+        cfd.organization_id,
+        count(icfd.contract_id) as count_eor_contracts_w_benefits
+    from {{ ref('int_contract_activity_daily') }} as cfd
+        left join contracts_benefits as icfd
+            on
+                cfd.contract_id = icfd.contract_id
+                and cfd.date between icfd.start_date and icfd.end_date
+    group by 1, 2
+),
+
 joined as (
-    select *
+    select
+        spine.reporting_date,
+        spine.organization_id::string as organization_id,
+        spine.eor_contracts_active,
+        aoo.count_eor_contracts_w_benefits
     from spine
-    where false -- to be removed when implementing the feature
+        left join aggregated_on_orga as aoo
+            on
+                spine.reporting_date = aoo.reporting_date
+                and spine.organization_id = aoo.organization_id
+    where spine.eor_contracts_active > 0
 ),
 
 adoption_metric as (
@@ -32,10 +81,11 @@ adoption_metric as (
         pf.category as feature_category,
         pf.feature_name,
         'adoption' as metric_category,
-        '' as metric_name,
-        null::numeric(38, 6) as metric_value,
+        'pct_active_eor_contracts_w_benefits' as metric_name,
+        round(joined.count_eor_contracts_w_benefits / nullif(joined.eor_contracts_active, 0), 2) as metric_value,
         case
-            when metric_value = 1 then 'adopted'
+            when metric_value != 0 and metric_value < .30 then 'early_adoption'
+            when metric_value >= .30 then 'adopted'
             else 'no_adoption'
         end as feature_metric_status,
         coalesce(feature_metric_status = 'adopted', false) as is_observed
