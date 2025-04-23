@@ -382,7 +382,7 @@ view: +reconciliation_account_receivable {
     type: yesno
     group_label: "Comparative metrics"
     description: "Boolean indicating if both invoice and platform have a difference lower than 0.3%"
-    sql: (${abs_diff_platform_minus_netsuite_max_date_usd} / abs(${platform_amount_usd})) <= 0.003 ;;
+    sql: div0(${abs_diff_platform_minus_netsuite_max_date_usd}, abs(${platform_amount_usd})) <= 0.003 ;;
     drill_fields: [detail*]
   }
 
@@ -390,7 +390,7 @@ view: +reconciliation_account_receivable {
     type: yesno
     group_label: "Comparative metrics"
     description: "Boolean indicating if both invoice and platform have a difference lower than 3%"
-    sql: (${abs_diff_platform_minus_netsuite_max_date_usd} / abs(${platform_amount_usd})) <= 0.03 ;;
+    sql: div0(${abs_diff_platform_minus_netsuite_max_date_usd}, abs(${platform_amount_usd})) <= 0.03 ;;
     drill_fields: [detail*]
   }
 
