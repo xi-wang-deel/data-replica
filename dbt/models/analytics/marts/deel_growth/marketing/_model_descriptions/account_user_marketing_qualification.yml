@@ -33,6 +33,10 @@ models:
         description: |
           {{ doc("int_account_user_events__event_category") }}
 
+      - name: qualifying_event_label
+        description: |
+          {{ doc("int_account_user_events__event_label") }}
+
       - name: marketing_qualified_reason
         description: |
           {{ doc("int_account_user_property_assignment__property") }}

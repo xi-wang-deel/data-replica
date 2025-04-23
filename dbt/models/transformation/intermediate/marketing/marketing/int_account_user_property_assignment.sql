@@ -145,6 +145,7 @@ final as (
         pf.event_products_of_interest as products_of_interest, -- for funnel view
         pf.property,
         pf.event_at as property_assigned_at,
+        pf.event_label,
         -- if the last event doesn't have a direct associated marketing_qualified reason, fallback to the last of the reset group
         coalesce(pf.marketing_qualified_reason, lmea.reset_group_last_marketing_qualified_reason) as property_value,
         min(iff(pf.marketing_qualified_reason is null, lmea.reset_group_last_event_category, pf.event_category)) as event_category,

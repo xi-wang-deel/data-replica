@@ -118,6 +118,7 @@ final as (
         me.property_value as marketing_qualified_reason,
         me.property_event_payload as marketing_qualified_reason_details,
         me.event_category as qualifying_event_category,
+        me.event_label as qualifying_event_label,
 
         -- Booleans
         me.is_unrouted,

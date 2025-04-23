@@ -48,6 +48,10 @@ models:
       - name: event_lifecycle_status
         description: |
           {{ doc("int_account_users__event_lifecycle_status") }}
+          
+      - name: event_label
+        description: |
+          {{ doc("int_account_user_events__event_label") }}
 
       - name: event_category
         description: |
