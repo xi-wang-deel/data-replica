@@ -30,6 +30,9 @@ with final as (
         hash_email_id_c as hashed_email_id,
 
         -- Strings
+        first_name,
+        last_name,
+        linked_in_url_c as linkedin_url,
         name,
         email,
         split_part(email, '@', 2) as email_domain,

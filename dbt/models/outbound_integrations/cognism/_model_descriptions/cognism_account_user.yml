@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: cognism_account_user
+    config:
+      group: marketing
+    description:  |
+      This outbound model provides inputs for our third party enrichment tool Cognism, to tell it which leads and contacts 
+      to extract enrichment info for 
+
+    columns:
+
+      - name: unique_key
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__contact_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: first_name
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__first_name") }}
+
+      - name: last_name
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__last_name") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__email") }}
+
+      - name: linkedin_url
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__linkedin_url") }}
+
+      - name: account_website
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_website") }}

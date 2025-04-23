@@ -256,3 +256,14 @@ Hashed email address, for use with outbound providers
 Booking status of demo
 {% enddocs %}
 
+{% docs stg_salesforce_deel_contacts__first_name %}
+First name of the user
+{% enddocs %}
+
+{% docs stg_salesforce_deel_contacts__last_name %}
+Last name of the user
+{% enddocs %}
+
+{% docs stg_salesforce_deel_contacts__linkedin_url %}
+URL to the user's LinkedIn profile
+{% enddocs %}

@@ -254,4 +254,15 @@ models:
       - name: demo_booking_status
         description: |
           {{ doc("stg_salesforce_deel_contacts__demo_booking_status") }}
-          
+
+      - name: first_name
+        description: |
+          {{ doc("stg_salesforce_deel_leads__first_name") }}
+
+      - name: last_name
+        description: |
+          {{ doc("stg_salesforce_deel_leads__last_name") }}
+
+      - name: linkedin_url
+        description: |
+          {{ doc("stg_salesforce_deel_leads__linkedin_url") }}
