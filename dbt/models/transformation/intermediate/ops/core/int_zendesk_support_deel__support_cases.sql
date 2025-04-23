@@ -79,9 +79,15 @@ ticket_movement_and_linked_ticket_metrics as (
         count(t.agent_csat_score) as csats_submitted,
         count(case when t.agent_csat_score < 3 then t.ticket_id end) as negative_csats_submitted,
         sum(t.agent_csat_score) as csat_total_score,
-        count(t.aisat_score) as aisats_submitted,
-        count(case when t.aisat_score < 3 then t.ticket_id end) as negative_aisats_submitted,
-        sum(t.aisat_score) as aisat_total_score
+        count(t.agent_aisat_score) as agent_aisats_submitted,
+        count(case when t.agent_aisat_score < 3 then t.ticket_id end) as negative_agent_aisats_submitted,
+        sum(t.agent_aisat_score) as agent_aisat_total_score,
+        count(t.ai_aisat_score) as ai_aisats_submitted,
+        count(case when t.ai_aisat_score < 3 then t.ticket_id end) as negative_ai_aisats_submitted,
+        sum(t.ai_aisat_score) as ai_aisat_total_score,
+        sum(t.ticket_aisat_count) as aisats_submitted,
+        negative_agent_aisats_submitted + negative_ai_aisats_submitted as negative_aisats_submitted,
+        sum(t.total_final_aisat_score) as aisat_total_score
 
     from
         int_events_history as e
@@ -163,6 +169,12 @@ final as (
         tm.csats_submitted,
         tm.negative_csats_submitted,
         tm.csat_total_score::int as csat_total_score,
+        tm.agent_aisats_submitted,
+        tm.negative_agent_aisats_submitted,
+        tm.agent_aisat_total_score,
+        tm.ai_aisats_submitted,
+        tm.negative_ai_aisats_submitted,
+        tm.ai_aisat_total_score,
         tm.aisats_submitted,
         tm.negative_aisats_submitted,
         tm.aisat_total_score,

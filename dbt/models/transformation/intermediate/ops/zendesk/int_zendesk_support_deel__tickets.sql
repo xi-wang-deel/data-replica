@@ -35,9 +35,9 @@ tickets_field_history_aggregated as (
     from {{ ref('int_zendesk_support_deel__tickets_field_history_aggregated') }}
 ),
 
-stg_aisat_scores as (
+int_aisat_scores as (
     select *
-    from {{ ref('stg_data_science_deel__ai_sat_score') }}
+    from {{ ref('int_aisat_scores') }}
 ),
 
 satisfaction_ratings as (
@@ -218,7 +218,12 @@ final as (
         csat.csat_group_name,
 
         -- AISAT details
-        aisat.final_sat_score as aisat_score,
+        aisat.zd_final_sat_score as agent_aisat_score,
+        aisat.zd_aisat_created_at as agent_aisat_created_at,
+        aisat.ai_final_sat_score as ai_aisat_score,
+        aisat.ai_aisat_created_at,
+        aisat.total_final_aisat_score,
+        aisat.ticket_aisat_count,
 
         -- Custom fields
         t.custom_domain, --will update name later
@@ -472,7 +477,7 @@ final as (
             on t.submitter_id = submitter.user_id
         left join int_users as requester
             on t.requester_id = requester.user_id
-        left join stg_aisat_scores as aisat
+        left join int_aisat_scores as aisat
             on t.ticket_id = aisat.ticket_id
 )
 

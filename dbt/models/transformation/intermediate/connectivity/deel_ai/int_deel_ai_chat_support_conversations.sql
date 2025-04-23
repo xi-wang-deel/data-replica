@@ -18,6 +18,11 @@ root_cause_mapping as (
     from {{ ref('stg_zendesk_support_deel__root_causes_custom_object_mapping') }}
 ),
 
+stg_deel_ai_aisats as (
+    select *
+    from {{ ref('stg_data_science_deel__ai_sat_score_deel_ai') }}
+),
+
 field_option as ( -- TODO: remove this mapping from here and create an int model instead
     select fo.*
     from {{ ref('stg_zendesk_support_deel__tickets_field_option') }} as fo
@@ -103,6 +108,7 @@ final as (
         a.chat_length_calendar_seconds,
         a.conversation_ai_cost_usd,
         a.messages,
+        aisat.final_sat_score as aisat_score,
 
         -- Booleans
         a.is_escalated_without_ticket,
@@ -114,6 +120,7 @@ final as (
         a.first_ticket_created_at,
         a.conversation_initiated_at,
         a.last_message_at,
+        aisat.sat_score_created_at as aisat_created_at,
 
         -- Semi structured
         a.ticket_ids
@@ -122,6 +129,9 @@ final as (
 
         left join domain_product_team_matching as rc
             on a.zd_mapped_root_cause = rc.root_cause_raw_name
+
+        left join stg_deel_ai_aisats as aisat
+            on a.conversation_id = aisat.deel_ai_conversation_id
 )
 
 select *

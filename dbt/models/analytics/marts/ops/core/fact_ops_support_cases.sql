@@ -15,8 +15,19 @@ with int_zendesk_support_cases as (
 ),
 
 int_deel_ai_conversations as (
-    select *
+    select
+        *
     from {{ ref('int_deel_ai_chat_support_conversations') }}
+),
+
+stg_deel_ai_aisats as (
+    select
+        deel_ai_conversation_id,
+        count(final_sat_score) as zd_aisats_submitted,
+        count(case when final_sat_score < 3 then deel_ai_conversation_id end) as negative_zd_aisats_submitted,
+        sum(final_sat_score) as zd_aisat_total_score
+    from {{ ref('stg_data_science_deel__ai_sat_score') }}
+    group by deel_ai_conversation_id
 ),
 
 joined as (
@@ -53,9 +64,15 @@ joined as (
         zd.csats_submitted as zd_csats_submitted,
         zd.negative_csats_submitted as negative_zd_csats_submitted,
         zd.csat_total_score as zd_csat_total_score,
-        zd.aisats_submitted as zd_aisats_submitted,
-        zd.negative_aisats_submitted as negative_zd_aisats_submitted,
-        zd.aisat_total_score as zd_aisat_total_score,
+        zd.agent_aisats_submitted as agent_aisats_submitted,
+        zd.negative_agent_aisats_submitted as negative_agent_aisats_submitted,
+        zd.agent_aisat_total_score as agent_aisat_total_score,
+        zd.ai_aisats_submitted as ai_aisats_submitted,
+        zd.negative_ai_aisats_submitted as negative_ai_aisats_submitted,
+        zd.ai_aisat_total_score as ai_aisat_total_score,
+        zd.aisats_submitted,
+        zd.negative_aisats_submitted,
+        zd.aisat_total_score,
         deel_ai.feedbacks_submitted as deel_ai_csats_submitted,
         deel_ai.negative_feedbacks_submitted as negative_deel_ai_csats_submitted,
         deel_ai.feedback_total_score as deel_ai_csat_total_score,
@@ -113,9 +130,15 @@ joined as (
         0 as zd_csats_submitted,
         0 as negative_zd_csats_submitted,
         null as zd_csat_total_score,
-        0 as zd_aisats_submitted,
-        0 as negative_zd_aisats_submitted,
-        null as zd_aisat_total_score,
+        0 as agent_aisats_submitted,
+        0 as negative_agent_aisats_submitted,
+        null as agent_aisat_total_score,
+        iff(aisat_score is not null, 1, 0) as ai_aisats_submitted,
+        iff(aisat_score < 3, 1, 0) as negative_ai_aisats_submitted,
+        aisat_score as ai_aisat_total_score,
+        ai_aisats_submitted as aisats_submitted,
+        negative_ai_aisats_submitted as negative_aisats_submitted,
+        aisat_score as aisat_total_score,
         feedbacks_submitted as deel_ai_csats_submitted,
         negative_feedbacks_submitted as negative_deel_ai_csats_submitted,
         feedback_total_score as deel_ai_csat_total_score,
@@ -187,9 +210,15 @@ final as (
         joined.zd_csats_submitted,
         joined.negative_zd_csats_submitted,
         joined.zd_csat_total_score,
-        joined.zd_aisats_submitted,
-        joined.negative_zd_aisats_submitted,
-        joined.zd_aisat_total_score,
+        joined.agent_aisats_submitted,
+        joined.negative_agent_aisats_submitted,
+        joined.agent_aisat_total_score,
+        joined.ai_aisats_submitted,
+        joined.negative_ai_aisats_submitted,
+        joined.ai_aisat_total_score,
+        joined.aisats_submitted,
+        joined.negative_aisats_submitted,
+        joined.aisat_total_score,
         coalesce(joined.deel_ai_csats_submitted, 0) as deel_ai_csats_submitted,
         coalesce(joined.negative_deel_ai_csats_submitted, 0) as negative_deel_ai_csats_submitted,
         joined.deel_ai_csat_total_score,

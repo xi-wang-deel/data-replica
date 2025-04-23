@@ -40,16 +40,25 @@ with final as (
         a.zd_tickets_with_positive_csat,
         a.zd_tickets_with_neutral_csat,
         a.zd_tickets_with_negative_csat,
+        a.zd_tickets_with_aisat,
+        a.zd_tickets_with_positive_aisat,
+        a.zd_tickets_with_neutral_aisat,
+        a.zd_tickets_with_negative_aisat,
         a.zd_tickets_with_qa,
         a.zd_tickets_with_passed_qa,
         a.zd_handlings,
         a.zd_csat_total,
         a.zd_avg_csat_score,
+        a.zd_aisat_total,
+        a.zd_avg_aisat_score,
         a.zd_qa_score_total,
         a.zd_avg_qa_score,
         sum(a.zd_csat_total) over (partition by a.zendesk_user_id order by a.reporting_date rows between 27 preceding and current row)
         / sum(a.zd_tickets_with_csat) over (partition by a.zendesk_user_id order by a.reporting_date rows between 27 preceding and current row)
             as zd_avg_csat_score_sma28,
+        sum(a.zd_aisat_total) over (partition by a.zendesk_user_id order by a.reporting_date rows between 27 preceding and current row)
+        / sum(a.zd_tickets_with_aisat) over (partition by a.zendesk_user_id order by a.reporting_date rows between 27 preceding and current row)
+            as zd_avg_aisat_score_sma28,
         a.zd_total_business_seconds_used_to_fulfill_frt,
         a.zd_total_business_seconds_used_to_fulfill_nrt,
         a.zd_total_business_seconds_used_to_fulfill_tpt,

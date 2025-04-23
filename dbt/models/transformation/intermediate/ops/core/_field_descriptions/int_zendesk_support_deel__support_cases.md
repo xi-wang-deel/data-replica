@@ -131,3 +131,27 @@ Total number of AISATs submitted for tickets in the support case chain
 {% docs int_zendesk_support_deel__support_cases__negative_aisats_submitted %}
 Total number of AISATs submitted for tickets in the support case chain that were less than 3
 {% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__agent_aisat_total_score %}
+Total score of all agent AISATs submitted for tickets in the support case chain. Agent AISATs assess the zendesk ticket.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__agent_aisats_submitted %}
+Total number of agent AISATs submitted for tickets in the support case chain. Agent AISATs assess the zendesk ticket.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__negative_agent_aisats_submitted %}
+Total number of agent AISATs submitted for tickets in the support case chain that were less than 3. Agent AISATs assess the zendesk ticket.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__ai_aisat_total_score %}
+Total score of all AI AISATs submitted for tickets in the support case chain. AI AISATs assess the Deel AI conversation.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__ai_aisats_submitted %}
+Total number of AI AISATs submitted for tickets in the support case chain. AI AISATs assess the Deel AI conversation.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__negative_ai_aisats_submitted %}
+Total number of AI AISATs submitted for tickets in the support case chain that were less than 3. AI AISATs assess the Deel AI conversation.
+{% enddocs %}

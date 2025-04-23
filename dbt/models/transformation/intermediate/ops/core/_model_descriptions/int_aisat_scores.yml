@@ -1,0 +1,143 @@
+version: 2
+
+models:
+  - name: int_aisat_scores
+    config:
+      group: ops
+    description:  |
+
+      Combines ZD and AI AISAT scores
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: deel_ai_conversation_id
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__deel_ai_conversation_id") }}
+
+      - name: ticket_id
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__ticket_id") }}
+
+      - name: ai_agent_communication_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_communication_reasoning") }}
+
+      - name: ai_agent_communication_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_communication_score") }}
+
+      - name: ai_agent_communication_suggestions
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_communication_suggestions") }}
+
+      - name: ai_customer_sentiment_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__customer_sentiment_reasoning") }}
+
+      - name: ai_customer_sentiment_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__customer_sentiment_score") }}
+
+      - name: ai_customer_sentiment_suggestions
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__customer_sentiment_suggestions") }}
+
+      - name: ai_final_sat_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__final_score") }}
+
+      - name: ai_resolution_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__resolution_reasoning") }}
+
+      - name: ai_resolution_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__resolution_score") }}
+
+      - name: ai_resolution_suggestions
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__resolution_suggestions") }}
+
+      - name: ai_total_cost_usd
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__total_cost") }}
+
+      - name: zd_agent_communication_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_communication_reasoning") }}
+
+      - name: zd_agent_communication_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_communication_score") }}
+
+      - name: zd_agent_communication_suggestions
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_communication_suggestions") }}
+
+      - name: zd_customer_sentiment_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__customer_sentiment_reasoning") }}
+
+      - name: zd_customer_sentiment_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__customer_sentiment_score") }}
+
+      - name: zd_customer_sentiment_suggestions
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__customer_sentiment_suggestions") }}
+
+      - name: zd_final_sat_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__final_score") }}
+
+      - name: zd_operational_metrics_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__operational_metrics_reasoning") }}
+
+      - name: zd_operational_metrics_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__operational_metrics_score") }}
+
+      - name: zd_operational_metrics_suggestions
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__operational_metrics_suggestions") }}
+
+      - name: zd_resolution_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__resolution_reasoning") }}
+
+      - name: zd_resolution_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__resolution_score") }}
+
+      - name: zd_resolution_suggestions
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__resolution_suggestions") }}
+
+      - name: zd_total_cost_usd
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__total_cost") }}
+
+      - name: ai_aisat_created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: ticket_updated_at
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__ticket_updated_at") }}
+
+      - name: zd_aisat_created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: total_final_aisat_score
+        description: |
+          {{ doc("int_aisat_scores__total_final_aisat_score") }}
+
+      - name: ticket_aisat_count
+        description: |
+          {{ doc("int_aisat_scores__ticket_aisat_count") }}

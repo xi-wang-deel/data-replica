@@ -95,3 +95,11 @@ models:
       - name: zd_mapped_root_cause
         description: |
           {{ doc("stg_data_science_deel__deel_ai_root_cause__root_cause") }}
+
+      - name: aisat_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__final_score") }}
+
+      - name: aisat_created_at
+        description: |
+          {{ doc("common_fields__created_at") }}

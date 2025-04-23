@@ -120,13 +120,16 @@ tickets as ( -- gets some basic information about the ticket, including the star
         date_trunc('day', tickets_base.created_at) as created_date,
         date_trunc('day', first_escalated.first_escalated_at) as first_escalated_date,
         date_trunc('day', tickets_base.csat_inserted_at) as csat_inserted_date,
+        date_trunc('day', tickets_base.agent_aisat_created_at) as aisat_created_date,
         created_date as custom_start_date,
+        end_date.ticket_closed_date,
         coalesce(end_date.ticket_closed_date, current_date) as custom_end_date,
         tickets_base.status,
         tickets_base.business_unit,
         tickets_base.primary_product_code,
         tickets_base.custom_product_team,
         tickets_base.agent_csat_score,
+        tickets_base.agent_aisat_score as agent_aisat_score,
         tickets_base.exclude_from_analytics,
         contains(tickets_base.all_tags_aggregated, 'long_process') as is_long_process
     from
@@ -227,6 +230,21 @@ ticket_qa_scores as ( -- gets ticket QA evaluation scores for agent
         intryc_qa_evaluations
 ),
 
+ticket_aisat_scores as (
+    select
+        t.ticket_id,
+        t.agent_aisat_score,
+        coalesce(t.csat_user_id::string, s.assigned_user_id::string) as aisat_user_id,
+        least_ignore_nulls(t.aisat_created_date, s.solved_date) as aisat_created_date
+    from
+        tickets as t
+        left join solved_tickets as s
+            on
+                t.ticket_id = s.ticket_id
+                and s.was_finally_solved_by_agent
+    where t.agent_aisat_score is not null
+),
+
 last_daily_updates as ( -- gets the state of the ticket at the end of the day including status, group and assignee
     select
         ticket_id,
@@ -271,6 +289,15 @@ ticket_activity_joined as ( -- creates a ticket x user x date spine for the days
     from
         tickets -- to be migrated to int_tickets_daily
     where agent_csat_score is not null
+    union
+    select
+        ticket_id,
+        aisat_user_id::string as user_id,
+        aisat_created_date as date,
+        'aisat' as type
+    from
+        ticket_aisat_scores -- to be migrated to int_tickets_daily
+    where agent_aisat_score is not null
     union
     select
         ticket_id,
@@ -393,11 +420,12 @@ final as (
         coalesce(comments.count_public_comments, 0) as public_comment_count_by_agent,
         coalesce(comments.count_internal_comments, 0) as internal_comment_count_by_agent,
 
-        -- e. CSAT and QA
+        -- e. CSAT, AISAT and QA
         iff(
             t.csat_inserted_date = date_spine.date and t.csat_user_id = ta.user_id,
             t.agent_csat_score, null
         ) as ticket_csat_score_for_agent,
+        aisat.agent_aisat_score as ticket_aisat_score_for_agent, --assigned to same as csat or agent who solved
         qa.qa_score as agent_qa_score,
 
         -- f. escalations
@@ -487,6 +515,12 @@ final as (
                 t.ticket_id = escalations.ticket_id
                 and date_spine.date = escalations.escalation_date
                 and ta.user_id = escalations.escalation_user_id
+        -- joins aisat tickets count for each ticket x user on the day that it happened
+        left join ticket_aisat_scores as aisat
+            on
+                t.ticket_id = aisat.ticket_id
+                and date_spine.date = aisat.aisat_created_date
+                and ta.user_id = aisat.aisat_user_id
         -- joins the ticket state EOD for each day that its active (between the valid from and valid to dates)
         left join last_daily_updates as daily_update
             on

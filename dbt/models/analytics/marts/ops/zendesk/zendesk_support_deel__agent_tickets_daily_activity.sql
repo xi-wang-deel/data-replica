@@ -88,6 +88,7 @@ final as (
 
         -- e. CSAT and QA
         ticket_csat_score_for_agent,
+        ticket_aisat_score_for_agent,
         agent_qa_score,
 
         -- f. escalations
@@ -103,11 +104,15 @@ final as (
         was_finally_solved_by_agent,
         was_first_escalated_by_agent,
         (ticket_csat_score_for_agent is not null) as has_csat,
+        (ticket_aisat_score_for_agent is not null) as has_aisat,
         has_qa,
         is_qa_passed,
         (ticket_csat_score_for_agent >= 4) as has_positive_csat,
         (ticket_csat_score_for_agent = 3) as has_neutral_csat,
         (ticket_csat_score_for_agent <= 2) as has_negative_csat,
+        (ticket_aisat_score_for_agent >= 4) as has_positive_aisat,
+        (ticket_aisat_score_for_agent = 3) as has_neutral_aisat,
+        (ticket_aisat_score_for_agent <= 2) as has_negative_aisat,
         is_agent_assigned
 
 

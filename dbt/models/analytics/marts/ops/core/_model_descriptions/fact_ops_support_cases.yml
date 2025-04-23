@@ -156,14 +156,26 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__is_outbound") }}
 
-      - name: zd_aisat_total_score
+      - name: agent_aisat_total_score
         description: |
-          {{ doc("int_zendesk_support_deel__support_cases__aisat_total_score") }}
+          {{ doc("int_zendesk_support_deel__support_cases__agent_aisat_total_score") }}
 
-      - name: zd_aisats_submitted
+      - name: agent_aisats_submitted
         description: |
-          {{ doc("int_zendesk_support_deel__support_cases__aisats_submitted") }}
+          {{ doc("int_zendesk_support_deel__support_cases__agent_aisats_submitted") }}
 
-      - name: zd_negative_aisats_submitted
+      - name: negative_agent_aisats_submitted
         description: |
-          {{ doc("int_zendesk_support_deel__support_cases__negative_aisats_submitted") }}
+          {{ doc("int_zendesk_support_deel__support_cases__negative_agent_aisats_submitted") }}
+
+      - name: ai_aisat_total_score
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__ai_aisat_total_score") }}
+
+      - name: ai_aisats_submitted
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__ai_aisats_submitted") }}
+
+      - name: negative_ai_aisats_submitted
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__negative_ai_aisats_submitted") }}

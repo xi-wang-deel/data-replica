@@ -72,6 +72,22 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_inserted_at") }}
 
+      - name: agent_aisat_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__final_score") }}
+
+      - name: ai_aisat_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__final_score") }}
+
+      - name: total_final_aisat_score
+        description: |
+          {{ doc("int_aisat_scores__total_final_aisat_score") }}
+
+      - name: ticket_aisat_count
+        description: |
+          {{ doc("int_aisat_scores__ticket_aisat_count") }}
+
       - name: escalated_from_ticket_id
         description: |
           {{ doc("zendesk_support_deel_tickets__escalated_from_ticket_id") }}
