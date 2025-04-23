@@ -72,6 +72,13 @@ TABLES_TO_EXPORT = {
         "compression": "None",
         "single_file": True,
     },
+    "rpt_client_payment_prefunding_limit_forecast": {
+        "s3_path": "external_data/client_payment_prefunding_limit_forecast",
+        "is_delta": False,
+        "add_date_folder": True,  # adds a date folder to the s3 path (YYYYMMDD)
+        "file_format": "json_format",
+        "compression": "None"
+    },
 }
 
 # TODO: Check possibility of sending file compressed. if so, create a new SF Stage.
@@ -139,7 +146,7 @@ def extract_delta(
     file_format = TABLES_TO_EXPORT[table_name].get("file_format", "csv_pipe_separated")
     schema = TABLES_TO_EXPORT[table_name].get("schema", "dbt_s3_unload")
     raw_db = os.getenv("SNOWFLAKE_RAW_DB", "DEV_RAW")
-    outbound_integrations_db = os.getenv("SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB")
+    outbound_integrations_db = os.getenv("SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB", "DEV_OUTBOUND_INTEGRATIONS")
     add_date_folder = TABLES_TO_EXPORT[table_name].get("add_date_folder", False)
     compression = TABLES_TO_EXPORT[table_name].get("compression", "NONE")
     logging.info(f"Extracting: {table_name}")
