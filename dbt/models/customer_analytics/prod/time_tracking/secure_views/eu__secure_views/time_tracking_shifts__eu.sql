@@ -11,4 +11,5 @@
     )
 }}
 
-{{ ddd_secure_view_by_organization('subset__eu__dim_time_tracking_shifts') }}
+{{ ddd_secure_view_by_organization('subset__eu__dim_time_tracking_shifts',
+                                   filter_eor_columns = ['employee_type']) }}

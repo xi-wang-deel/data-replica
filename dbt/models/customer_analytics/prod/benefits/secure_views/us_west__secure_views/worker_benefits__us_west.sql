@@ -11,4 +11,5 @@
     )
 }}
 
-{{ ddd_secure_view_by_organization('subset__us_west__fact_worker_benefits') }}
+{{ ddd_secure_view_by_organization('subset__us_west__fact_worker_benefits',
+                                   filter_eor_columns = ['is_hourly_compensation', 'compensation_scale', 'compensation_rate', 'annualized_compensation_estimated']) }}

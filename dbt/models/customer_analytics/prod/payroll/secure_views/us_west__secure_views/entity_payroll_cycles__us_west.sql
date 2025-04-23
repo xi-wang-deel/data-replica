@@ -11,4 +11,5 @@
     )
 }}
 
-{{ ddd_secure_view_by_organization('subset__us_west__fact_entity_payroll_cycles') }}
+{{ ddd_secure_view_by_organization('subset__us_west__fact_entity_payroll_cycles',
+                                   global_filter = "not (src.experience_type = 'EOR' and src.organization_id != 'a791b0d2-a87a-4e81-89c8-36908f7bd193')") }}

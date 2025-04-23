@@ -91,23 +91,14 @@ organizations as (
     from {{ ref('stg_deel_public__organizations') }}
 ),
 
-eor_contracts as ( -- Used to filter out EOR fields where applicable
-    select distinct deel_people_id
-    from {{ ref('ddd_int_worker_contracts') }}
-    where contract_category = 'eor'
-    and organization_id != 3536
-),
-
 final as (
     select
         timeoffs.time_off_id,
         types.policy_id,
         orgs.organization_uuid as organization_id,
         requestor_hris.hris_profile_oid as requestor_deel_people_id,
-        case
-            when eor.deel_people_id is not null then null
-            else recipient_hris.hris_profile_oid
-        end as recipient_deel_people_id,
+        recipient_hris.hris_profile_oid as recipient_deel_people_id,
+        c.contract_type,
         types.time_off_type,
         timeoffs.start_date,
         timeoffs.end_date,
@@ -125,24 +116,12 @@ final as (
         timeoffs.half_end_date,
         timeoffs.time_off_percentage,
         timeoffs.is_end_date_estimated,
-        case
-            when eor.deel_people_id is not null then null
-            else timeoffs.status
-        end as status,
+        timeoffs.status,
         timeoffs.reason,
         timeoffs.amount,
-        case
-            when eor.deel_people_id is not null then null
-            else timeoffs.requested_at
-        end as requested_at,
-        case
-            when eor.deel_people_id is not null then null
-            else iff(timeoffs.status in ('APPROVED', 'USED'), approved_at.last_approved_at, null)
-        end as last_approved_at,
-        case
-            when eor.deel_people_id is not null then null
-            else approvals.approval_details
-        end as approval_details
+        timeoffs.requested_at,
+        iff(timeoffs.status in ('APPROVED', 'USED'), approved_at.last_approved_at, null) as last_approved_at,
+        approvals.approval_details
     from timeoffs
         left join time_off_profiles as requestor
             on timeoffs.requester_profile_id = requestor.time_off_profile_id
@@ -162,10 +141,10 @@ final as (
             on recipient.hris_profile_id = recipient_hris.hris_profile_oid
         left join organizations as orgs
             on coalesce(requestor_hris.organization_id, recipient_hris.organization_id) = orgs.organization_id
-        left join eor_contracts as eor
-            on requestor_hris.hris_profile_oid = eor.deel_people_id
         left join timeoff_employments as toe
             on timeoffs.original_employment_id = toe.time_off_employment_id
+        left join {{ ref('stg_deel_public__contract') }} as c
+            on timeoffs.contract_oid = c.contract_oid
 )
 
 select *

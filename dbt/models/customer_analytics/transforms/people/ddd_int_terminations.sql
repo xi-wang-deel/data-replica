@@ -116,24 +116,23 @@ terminations as (
         t.termination_id,
         null as termination_reason_id,
         t.custom_termination_reason_id,
-        iff(c.organization_id != 3536, null, t.termination_impact_id) as termination_impact_id,
+        t.termination_impact_id,
         ec.contract_id,
         null as termination_executed_by_deel_people_id,
         c.contract_type,
         c.contract_type_main,
-        iff(c.organization_id != 3536, null, initcap(replace(t.request_step__reason, '_', ' '))) as termination_reason,
+        initcap(replace(t.request_step__reason, '_', ' ')) as termination_reason,
         null as termination_executed_by_name,
-        iff(c.organization_id != 3536, null,
         case
             when t.type = 'TERMINATION' then 'CLIENT'
             when t.type = 'RESIGNATION' then 'WORKER'
-        end) as termination_initiated_by,
+        end as termination_initiated_by,
         t.type as termination_type,
-        iff(c.organization_id != 3536, null, t.request_step__reason_detail) as termination_description,
+        t.request_step__reason_detail as termination_description,
         null as contractor_termination_letter_status,
         null as hris_confirmed_vacation_days_used,
         t.severance_amount,
-        iff(c.organization_id != 3536, null, t.deposit_refund_data['amount']::float) as deposit_refund_amount,
+        t.deposit_refund_data['amount']::float as deposit_refund_amount,
         eor_sow.probation_period as eor_probation_period,
         t.request_data['timeOffUsedDaysByYear'][(year(current_date) - 1)::string]::int as eor_time_off_used_last_year,
         t.request_data['timeOffUsedDaysByYear'][year(current_date)::string]::int as eor_time_off_used_current_year,
@@ -143,15 +142,14 @@ terminations as (
 
         c.status in ('completed', 'cancelled', 'user_cancelled')
         and (t.status = 'COMPLETED' or c.completed_at < current_date) as is_termination_executed,
-        iff(c.organization_id != 3536, null,
         case
             when lower(t.is_eligible_for_rehire) in ('true', 'yes') then 'YES'
             when lower(t.is_eligible_for_rehire) in ('false', 'no') then 'NO'
             else t.is_eligible_for_rehire
-        end) as is_eligible_for_rehire,
+        end as is_eligible_for_rehire,
         -- Before the termination is completed, employees cannot see the termination request date
         iff(is_termination_executed = true, t.created_at, null) as termination_created_at,
-        iff(c.organization_id != 3536, null, t.updated_at) as termination_updated_at,
+        t.updated_at as termination_updated_at,
         coalesce(t.end_date::date, iff(is_termination_executed = true, c.completed_at::date, null)) as termination_end_date,
         t.desired_end_date as eor_desired_end_date
 
