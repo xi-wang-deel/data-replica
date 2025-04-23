@@ -473,6 +473,12 @@ explore: rpt_cs_onboarding_readiness {
     relationship: many_to_one
     sql_on: ${rpt_cs_onboarding_readiness.entity_id} = ${dim_signup_and_onboarding_entities.legal_entity_id} ;;
   }
+  join: gainsight_activity_timeline {
+    view_label: "1.6. GS Activity Timeline (⚠️ warning: changes granularity - check explore description ⚠️)"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${rpt_cs_onboarding_readiness.success_plan_id} = ${gainsight_activity_timeline.success_plan_id};;
+  }
 }
 
 explore: rpt_cs_reporting_tool_usage {

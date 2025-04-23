@@ -2,9 +2,30 @@ include: "../base/gainsight_activity_timeline.view.lkml"
 
 view:  +gainsight_activity_timeline {
 
-# #####################
+########################
+#------DIMENSIONS------#
+########################
+
+#{
+
+  dimension: is_client_readiness_delay {
+    group_label: "Activity Timeline Booleans"
+    label: "Is Client Readiness Delay"
+    type: yesno
+    sql:
+      case
+        when ${onboarding_delay_reason} like '%Client%'
+          then true
+        else false
+      end
+    ;;
+  }
+
+#}
+
+#######################
 # MEASURES
-# #####################
+#######################
 
   measure: count_onboarding_activity_delayed {
     group_label: "SP Measures"

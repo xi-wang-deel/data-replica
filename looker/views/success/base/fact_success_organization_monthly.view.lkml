@@ -436,20 +436,20 @@ view: fact_success_organization_monthly {
     description: "Organization CSM journey at the current date."
   }
 
-  dimension: churn_main_reason {
+  dimension: churn_main_reason_current {
     group_label: "Organization Dimensions"
-    label: "Churn Main Reason"
+    label: "Churn Main Reason Current"
     type: string
-    sql: ${TABLE}.churn_main_reason ;;
-    description: "Organization's churn main reason, identified by the CSM."
+    sql: ${TABLE}.churn_main_reason_current ;;
+    description: "Latest Churn Main Reason attributed by the CSM to the organization."
   }
 
-  dimension: churn_sub_reason {
+  dimension: churn_sub_reason_current {
     group_label: "Organization Dimensions"
-    label: "Churn Sub-Reason"
+    label: "Churn Sub-Reason Current"
     type: string
-    sql: ${TABLE}.churn_sub_reason ;;
-    description: "Organization's churn sub reason, identified by the CSM."
+    sql: ${TABLE}.churn_sub_reason_current ;;
+    description: "Latest Churn Sub-Reason attributed by the CSM to the organization."
   }
 
   dimension: csm_name {

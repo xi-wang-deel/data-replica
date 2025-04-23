@@ -462,6 +462,15 @@ view: +fact_success_organization_monthly {
     value_format_name: decimal_0
   }
 
+  measure: perc_organizations_churned {
+    group_label: "Churn Metrics"
+    label: "% Organizations Churned"
+    description: "Percentage of churned organizations (active at the start of the month)."
+    sql: ${count_organizations_churned} / nullif(${count_organizations_active_start_of_month},0) ;;
+    type: number
+    value_format_name: percent_2
+  }
+
   measure: count_organizations_500_churned {
     group_label: "Churn Metrics"
     label: "Count Organizations >$500 Churned"
@@ -470,6 +479,15 @@ view: +fact_success_organization_monthly {
     filters: [is_active_start_of_month: "Yes", is_under_500_usd: "No", is_churning_end_of_month: "Yes"]
     type: count_distinct
     value_format_name: decimal_0
+  }
+
+  measure: perc_organizations_500_churned {
+    group_label: "Churn Metrics"
+    label: "% Organizations >$500 Churned"
+    description: "Percentage of churned organizations (active at the start of the month, with revenue higher than $500)."
+    sql: ${count_organizations_500_churned} / nullif(${count_organizations_500_active_start_of_month},0) ;;
+    type: number
+    value_format_name: percent_2
   }
 
   measure: count_organizations_missing_churn_main_reason {
@@ -482,6 +500,15 @@ view: +fact_success_organization_monthly {
     value_format_name: decimal_0
   }
 
+  measure: perc_organizations_missing_churn_main_reason {
+    group_label: "Churn Metrics"
+    label: "% Organizations Missing Churn Main Reason"
+    description: "Percentage of churned organizations (active at the start of the month) for which we haven't captured the Churn Main Reason."
+    sql: ${count_organizations_missing_churn_main_reason} / nullif(${count_organizations_churned},0) ;;
+    type: number
+    value_format_name: percent_2
+  }
+
   measure: count_organizations_missing_churn_sub_reason {
     group_label: "Churn Metrics"
     label: "Count Organizations Missing Churn Sub Reason"
@@ -490,33 +517,6 @@ view: +fact_success_organization_monthly {
     filters: [is_active_start_of_month: "Yes", is_churning_end_of_month: "Yes", is_missing_churn_sub_reason: "Yes"]
     type: count_distinct
     value_format_name: decimal_0
-  }
-
-  measure: count_workers_churned {
-    group_label: "Churn Metrics"
-    label: "Count Workers Churned"
-    description: "Number of churned workers on the Reporting Month."
-    sql: ${workers_churn_mom};;
-    type: sum
-    value_format_name: decimal_0
-  }
-
-  measure: perc_organizations_churned {
-    group_label: "Churn Metrics"
-    label: "% Organizations Churned"
-    description: "Percentage of churned organizations (active at the start of the month)."
-    sql: ${count_organizations_churned} / nullif(${count_organizations_active_start_of_month},0) ;;
-    type: number
-    value_format_name: percent_2
-  }
-
-  measure: perc_organizations_missing_churn_main_reason {
-    group_label: "Churn Metrics"
-    label: "% Organizations Missing Churn Main Reason"
-    description: "Percentage of churned organizations (active at the start of the month) for which we haven't captured the Churn Main Reason."
-    sql: ${count_organizations_missing_churn_main_reason} / nullif(${count_organizations_churned},0) ;;
-    type: number
-    value_format_name: percent_2
   }
 
   measure: perc_organizations_missing_churn_sub_reason {
@@ -528,13 +528,13 @@ view: +fact_success_organization_monthly {
     value_format_name: percent_2
   }
 
-  measure: perc_organizations_500_churned {
+  measure: count_workers_churned {
     group_label: "Churn Metrics"
-    label: "% Organizations >$500 Churned"
-    description: "Percentage of churned organizations (active at the start of the month, with revenue higher than $500)."
-    sql: ${count_organizations_500_churned} / nullif(${count_organizations_500_active_start_of_month},0) ;;
-    type: number
-    value_format_name: percent_2
+    label: "Count Workers Churned"
+    description: "Number of churned workers on the Reporting Month."
+    sql: ${workers_churn_mom};;
+    type: sum
+    value_format_name: decimal_0
   }
 
   measure: perc_workers_churned {

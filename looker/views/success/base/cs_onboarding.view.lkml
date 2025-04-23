@@ -554,6 +554,13 @@ view: cs_onboarding {
     description: "Percentage of project completion"
   }
 
+  dimension: days_obm_assigned_to_in_progress {
+    group_label: "SP Dimensions"
+    type: number
+    sql: ${TABLE}.days_obm_assigned_to_in_progress ;;
+    description: "Number of days between Created Date and Active Date."
+  }
+
   dimension: days_onboarding_extended {
     group_label: "SP Dimensions"
     type: number

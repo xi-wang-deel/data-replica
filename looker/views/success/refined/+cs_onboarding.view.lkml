@@ -139,13 +139,23 @@ view:  +cs_onboarding {
     label: "Count SPs exc. Client Delays"
     type: count_distinct
     sql: ${TABLE}.success_plan_id ;;
-    filters: [rpt_cs_onboarding_readiness.is_client_readiness_delay_sales_gld: "No"]
+    filters: [gainsight_activity_timeline.is_client_readiness_delay: "No"]
     description: "Count distinct success plans that are not affected by client delays."
     value_format_name: decimal_0
     drill_fields: [success_plan_detail*]
   }
 
   ### Onboarding ###
+  measure: avg_days_obm_assigned_to_in_progress {
+    group_label: "Onboarding Metrics"
+    label: "AVG Days OBM Assigned to In Progress"
+    type: average
+    sql: ${TABLE}.days_obm_assigned_to_in_progress ;;
+    description: "Average number of days between Created Date and Active Date."
+    drill_fields: [success_plan_detail_v3*]
+    value_format_name: decimal_2
+  }
+
   measure: avg_days_onboarding_extended {
     group_label: "Onboarding Metrics"
     label: "AVG Days Onboarding Extended"
@@ -372,7 +382,7 @@ view:  +cs_onboarding {
     type: count_distinct
     sql: ${TABLE}.success_plan_id ;;
     description: "Count of distinct delayed success plans (based on Sales Expected Go-Live Date), excluding those affected by client delays."
-    filters: [is_onboarding_delayed_sales: "yes", rpt_cs_onboarding_readiness.is_client_readiness_delay_sales_gld: "No"]
+    filters: [is_onboarding_delayed_sales: "yes", gainsight_activity_timeline.is_client_readiness_delay: "No"]
     drill_fields: [success_plan_detail_v3*]
     value_format_name: decimal_0
   }
