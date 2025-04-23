@@ -61,13 +61,10 @@ product_data_hub_features as (
         max(case when feature_name = 'temp_deel_hr_custom_fields_usage' then output_metric end) as count_custom_fields_used,
         max(case when feature_name = 'deel_hr_setup' then is_adopted end) as deel_hr_setup
     from
-        {{ ref('int_pdh_unified') }}
+        {{ ref('int_deel_hr_features') }}
     where
         feature_name in (
-            'deel_hr_time_off',
             'deel_hr_setup',
-            'deel_hr_custom_fields',
-            'deel_hr_workflows_adoption',
             'temp_deel_hr_time_off_usage',
             'temp_deel_hr_mass_editing',
             'temp_deel_hr_direct_employee_onboarding',
@@ -79,7 +76,6 @@ product_data_hub_features as (
             'temp_deel_hr_direct_employee_logins',
             'temp_deel_hr_workflows_engagement'
         )
-        and metric_category = 'adoption'
     group by
         reporting_date,
         organization_id

@@ -96,16 +96,6 @@ deel_hr_direct_employee_offboarding,hr,feature,"Deel HR, Engage & Onboarding",TR
 deel_hr_direct_employee_logins,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,FALSE,,no_adoption: 0 workers logged in; adoption: >= 1 workers logged in
 deel_hr_workflows_engagement,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,FALSE,,active workflows per org; no_adoption =0; adopted >=1
 contracts_ai_sow,contracts,feature,IC Data Analytics,TRUE,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more
-temp_deel_hr_time_off_usage,temp_hr_habit_calculation,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
-temp_deel_hr_mass_editing,temp_hr_habit_calculation,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
-temp_deel_hr_direct_employee_onboarding,temp_hr_habit_calculation,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
-temp_deel_hr_dashboards,temp_hr_habit_calculation,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
-temp_deel_hr_custom_reports,temp_hr_habit_calculation,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,no_adoption: no usage; adoption:  >=1 uses
-temp_deel_hr_org_chart_relationships,temp_hr_habit_calculation,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
-temp_deel_hr_direct_employee_offboarding,temp_hr_habit_calculation,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
-temp_deel_hr_direct_employee_logins,temp_hr_habit_calculation,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
-temp_deel_hr_workflows_engagement,temp_hr_habit_calculation,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
-temp_deel_hr_custom_fields_usage,temp_hr_habit_calculation,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,,
 deel_hr_org_chart_usage,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,FALSE,,no_adoption: no usage; adoption:  >=1 uses
 deel_hr_org_structure_usage,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,FALSE,,no_adoption: no usage; adoption:  >=1 uses
 deel_hr_org_structure_adoption,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: 10-50%; adopted:  >=50%

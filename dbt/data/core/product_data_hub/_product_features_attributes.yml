@@ -74,4 +74,4 @@ seeds:
           - not_null
           - accepted_values:
               values: ["connectivity", "contract_type", "contracts", "deel_engage", "eor", "equity", "fintech",
-                               "hr", "onboarding", "peo", "platform", "temp_hr_habit_calculation", "customer_success"]
+                               "hr", "onboarding", "peo", "platform", "customer_success"]

@@ -26,8 +26,6 @@ with final as (
         adoption_status,
         is_adopted
     from {{ ref('int_pdh_unified') }}
-
-    where feature_category != 'temp_hr_habit_calculation'
 )
 
 select *
