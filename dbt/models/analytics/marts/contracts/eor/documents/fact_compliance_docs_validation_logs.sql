@@ -21,6 +21,7 @@ final as (
 
         --Strings
         document_type,
+        ai_service,
 
         --Booleans
         is_validation_passed,

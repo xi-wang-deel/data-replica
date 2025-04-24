@@ -78,3 +78,7 @@ models:
       - name: validation_created_at
         description: |
           {{ doc("stg_deel_public__compliance_docs_validation_logs__validation_created_at") }}
+
+      - name: ai_service
+        description: |
+          {{ doc("stg_deel_public__compliance_docs_validation_logs__ai_service") }}

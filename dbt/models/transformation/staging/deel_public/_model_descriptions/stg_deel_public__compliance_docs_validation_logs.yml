@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_public__compliance_docs_validation_logs
+    config:
+      group: eor
     description: |
       Data Owner: Hannah Webb
       
@@ -94,3 +96,8 @@ models:
       - name: verification_response
         description: |
           {{ doc("stg_deel_public__compliance_docs_validation_logs__verification_response") }}
+
+      - name: ai_service
+        description: |
+          {{ doc("stg_deel_public__compliance_docs_validation_logs__ai_service") }}
+

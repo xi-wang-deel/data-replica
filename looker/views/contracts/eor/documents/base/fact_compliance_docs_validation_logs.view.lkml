@@ -62,6 +62,12 @@ dimension: document_type {
   description: "Type of document that has been submitted for validation eg. passport"
 }
 
+dimension: ai_service {
+  type: string
+  sql: ${TABLE}.ai_service ;;
+  description: "Source of the AI validation; either FIRSTWORK (external provider) or INTERNAL"
+}
+
 dimension: is_validation_passed {
   type: yesno
   sql: ${TABLE}.is_validation_passed ;;

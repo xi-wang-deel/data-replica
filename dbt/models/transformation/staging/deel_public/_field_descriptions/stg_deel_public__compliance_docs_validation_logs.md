@@ -79,3 +79,7 @@ Raw JSON field that lists the rejection reasons linked to the document validatio
 {% docs stg_deel_public__compliance_docs_validation_logs__verification_response %}
 Raw variant field that contains all details of the validation
 {% enddocs %}
+
+{% docs stg_deel_public__compliance_docs_validation_logs__ai_service %}
+Source of the AI validation; either FIRSTWORK (external provider) or INTERNAL
+{% enddocs %}

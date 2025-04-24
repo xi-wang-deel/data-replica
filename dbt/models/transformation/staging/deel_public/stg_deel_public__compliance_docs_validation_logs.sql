@@ -18,6 +18,7 @@ with final as (
         -- Strings
         s3_key,
         trim(verification_response['document_type'], '"')::string as document_type,
+        ai_service,
 
         -- Booleans
         submitted_with_failure as is_submitted_with_failure,
