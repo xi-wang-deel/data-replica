@@ -10,8 +10,8 @@ models:
       For more info [here](https://developer.deel.com/docs/webhooks).
     data_tests:
       - dbt_expectations.expect_table_row_count_to_be_between:
-          min_value: 4000
-          max_value: 85000
+          min_value: 7000
+          max_value: 175000
           row_condition: "event_created_at::date = current_date - interval '1 day'"
           severity: warn
           meta: {'slack_channel_id': 'C089V7M657X'}
