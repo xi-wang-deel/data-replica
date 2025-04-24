@@ -91,3 +91,63 @@ models:
       - name: created_at
         description: |
           {{ doc("deel_wiki_conversation_content__created_at") }}
+
+      - name: customer_sentiment_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__customer_sentiment_score") }}
+
+      - name: agent_communication_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_communication_score") }}
+
+      - name: resolution_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__resolution_score") }}
+
+      - name: final_sat_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__final_score") }}
+
+      - name: customer_sentiment_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__customer_sentiment_reasoning") }}
+
+      - name: agent_communication_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_communication_reasoning") }}
+
+      - name: resolution_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__resolution_reasoning") }}
+
+      - name: count_of_zendesk_tickets
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__count_of_zendesk_tickets") }}
+
+      - name: is_escalated_without_ticket
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__is_escalated_without_ticket") }}
+
+      - name: is_escalated_immediately
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__is_escalated_immediately") }}
+
+      - name: is_support_suggested_by_ai
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__is_support_suggested_by_ai") }}
+
+      - name: is_support_suggestion_accepted
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__is_support_suggestion_accepted") }}
+
+      - name: is_user_requested_agent_directly
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__is_user_requested_agent_directly") }}
+
+      - name: chat_support_conversation_status
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__chat_support_conversation_status") }}
+
+      - name: ticket_ids
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__ticket_ids") }}
