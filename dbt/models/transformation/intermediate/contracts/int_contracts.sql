@@ -475,6 +475,16 @@ deel_talent_candidates as (
     qualify row_number() over (partition by candidates.email order by candidates.created_at desc) = 1
 ),
 
+health_insurance_enrollments as (
+    select
+        contract_id,
+        start_date,
+        status,
+        cancelled_at
+    from {{ ref('stg_deel_public__health_insurance_enrollments') }}
+    qualify row_number() over (partition by contract_id order by updated_at desc) = 1 -- there were duplicate entries for the contract 1972383
+),
+
 final as (
     select
         -- Grouping is made according to context except IDs.
@@ -934,7 +944,7 @@ final as (
         movements.is_activated_before_reactivation,
         movements.deactivated_at_next,
         movements.activated_at_next
-    
+
     from
         -- Main Table
         contracts as contracts
@@ -1020,7 +1030,7 @@ final as (
             on
                 contracts.contract_oid = ctr_old.old_contract_oid
                 and ctr_old.transition_status != 'CANCELLED'
-        left join {{ ref('stg_deel_public__health_insurance_enrollments') }} as hie
+        left join health_insurance_enrollments as hie
             on contracts.contract_id = hie.contract_id
         left join {{ ref('stg_deel_public__cor_mutual_termination_agreements') }} as cormta
             on contracts.contract_id = cormta.contract_id
