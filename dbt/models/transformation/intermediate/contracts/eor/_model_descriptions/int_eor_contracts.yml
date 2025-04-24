@@ -2038,3 +2038,11 @@ models:
       - name: employee_agreement_sent_at
         description: |
           {{ doc("stg_deel_public__eor_contracts__employee_agreement_sent_at") }}
+
+      - name: job_category
+        description: |
+            {{ doc("stg_deel_public_eor__eor_sow__job_category") }}
+
+      - name: job_categorisation_validated_by_ai_at
+        description: |
+            {{ doc("stg_deel_public_eor__eor_sow__job_categorisation_validated_by_ai_at") }}

@@ -42,6 +42,7 @@ with final as (
         document_type,
         timeofftype as time_off_type,
         currency,
+        job_category,
 
         -- Numerics
         employercost as employer_cost,
@@ -79,6 +80,7 @@ with final as (
         eoremployeesignedat as eor_employee_signed_at,
         clientsignedat as client_signed_at,
         employeesignedat as employee_signed_at,
+        job_categorisation_validated_by_ai_at,
 
         -- Variants
         amendeditems::string as amended_items,

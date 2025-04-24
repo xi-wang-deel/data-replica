@@ -1,3 +1,5 @@
+# stg_deel_public_eor__eor_sow
+
 {% docs stg_deel_public_eor__eor_sow__eor_sow_id %}
 Unique id for each row
 {% enddocs %}
@@ -244,4 +246,12 @@ Timestamp when the SOW was last updated
 
 {% docs stg_deel_public_eor__eor_sow__currency %}
 Currency indicated on the SOW
+{% enddocs %}
+
+{% docs stg_deel_public_eor__eor_sow__job_category %}
+Standardized job category classification based on job title and/or description (e.g., “Information Technology”, “Finance”). Not available for all contracts.
+{% enddocs %}
+
+{% docs stg_deel_public_eor__eor_sow__job_categorisation_validated_by_ai_at %}
+Timestamp of AI job classification validation. Null means either manual classification or not validated by AI system.
 {% enddocs %}

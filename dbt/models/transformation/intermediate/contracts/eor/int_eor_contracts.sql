@@ -567,6 +567,8 @@ final as (
             when es.amended_items ilike '%startdate%'
                 then convert_timezone(c.timezone, es.start_date)
         end as amended_start_timezone,
+        es.job_category,
+        es.job_categorisation_validated_by_ai_at,
 
         -- Employment Terms
         replace(replace(to_decimal(round(iff(
