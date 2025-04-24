@@ -95,6 +95,7 @@ due_dates as (
         root_invoice_id as parent_invoice_id,
         min(due_date) as due_date
     from child_invoices
+    where type != 'PAYMENT_PROCESSING_FEE'
     group by all
 ),
 
@@ -118,7 +119,10 @@ child_netx as (
     from child_invoices as ci
         inner join netx_payment_terms as netx
             on ci.organization_payment_terms_id = netx.organization_payment_terms_id
-    where ci.issued_at::date >= '2024-12-19'
+    where
+        ci.issued_at::date >= '2024-12-19'
+        and ci.type != 'PAYMENT_PROCESSING_FEE'
+
     -- choose one child invoice as they all have identical payment_terms_id
     qualify row_number() over (partition by parent_invoice_id order by netx.dbt_valid_to desc) = 1
 ),
