@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_anon_report__anon_report_organizations
+    config:
+      group: eor
+    description:  |
+
+      Table to store organizations for Anon Report
+
+    columns:
+      - name: anon_report_organization_id
+        description: |
+          {{ doc("stg_anon_report__anon_report_organizations__anon_report_organization_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: deel_organization_id
+        description: |
+          {{ doc("stg_anon_report__anon_report_organizations__deel_organization_id") }}
+
+      - name: is_anonymous_report_enabled
+        description: |
+          {{ doc("stg_anon_report__anon_report_organizations__is_anonymous_report_enabled") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_anon_report__anon_report_organizations__name") }}
+
+      - name: organization_url
+        description: |
+          {{ doc("stg_anon_report__anon_report_organizations__organization_url") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_anon_report__anon_report_organizations__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_anon_report__anon_report_organizations__updated_at") }}

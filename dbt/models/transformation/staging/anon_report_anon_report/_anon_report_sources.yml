@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: anon_report_anon_report
+    database: raw
+    tables:
+      - name: anon_report_organizations
+      - name: anon_report_report_replies
+      - name: anon_report_reports
