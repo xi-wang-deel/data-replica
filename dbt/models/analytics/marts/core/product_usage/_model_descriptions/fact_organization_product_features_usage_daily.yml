@@ -11,8 +11,12 @@ models:
         description: |
           {{ doc("int_organization_product_features_usage_daily__unique_key") }}
         data_tests:
-          - unique
           - not_null
+          - unique:
+              # since table is very large we only check for uniqueness in the last 30 days,
+              # otherwise the test takes more than 2000s to run
+              config:
+                where: "reporting_date >= current_date - interval '30 days'"
 
       - name: reporting_date
         description: |
