@@ -685,8 +685,8 @@ with revenue_union as (
         'eor_offboarding_fee' as type,
         contract_currency,
         off_boarding_fee_usd,
-        off_boarding_fee_usd as amount_in_local_currency,
-        1 as fx_rate,
+        off_boarding_fee as amount_in_local_currency,
+        forex_fx_rate as fx_rate,
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_revenues_service_report') }}

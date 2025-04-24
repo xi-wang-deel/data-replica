@@ -96,6 +96,7 @@ eor_invoices as (
             and inv.currency like 'USD%', 1,
             inv.currency_rates['rates'][inv.currency]::numeric(38, 8)
         ) as rate,
+        cfia.fx_rate as forex_fx_rate,
         inv.currency_rates['risks'][inv.currency]::numeric(38, 8) as fx_risks,
         inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate_from_invoice,
@@ -218,6 +219,8 @@ eor_invoices as (
             on eor_c.eor_contract_id = erev.eor_contract_id
         left join conversion_for_pricing_amount as cfpa
             on c.currency = cfpa.to_currency
+        left join conversion_for_pricing_amount as cfia
+            on inv.currency = cfia.to_currency
         left join {{ ref('int_eors') }} as eor
             on eor_c.eor_id = eor.eor_id
         left join platform_fees as eor_pf
@@ -269,6 +272,7 @@ eor_comission as (
         e.eor_name,
         e.fx_rate_from_invoice,
         1 as fx_rate,
+        e.forex_fx_rate,
         e.has_management_line_item,
         e.has_local_collection_line_item,
         e.management_fee as management_fee_usd,
@@ -280,7 +284,8 @@ eor_comission as (
         -- coalesce(e.standalone_fees, 0) as standalone_fees,
         -- coalesce(e.standalone_fees / fx_rate, 0) as standalone_fees_usd,
         coalesce(e.local_collection_fee, 0) as local_collection_fee_usd,
-        coalesce(e.off_boarding_fee, 0) as off_boarding_fee_usd,
+        coalesce(e.off_boarding_fee, 0) as off_boarding_fee,
+        coalesce(div0null(e.off_boarding_fee, coalesce(e.fx_rate_from_invoice, e.forex_fx_rate)), 0) as off_boarding_fee_usd,
         coalesce(e.anytime_payroll_fee, 0) as anytime_payroll_fee_usd,
         coalesce(e.setup_fee, 0) as setup_fee_usd,
         coalesce(e.wet_ink_fee, 0) as wet_ink_fee_usd,
@@ -344,6 +349,7 @@ select
     eor_name,
     fx_rate_from_invoice,
     fx_rate,
+    forex_fx_rate,
     has_management_line_item,
     has_local_collection_line_item,
     management_fee_usd,
@@ -369,6 +375,7 @@ select
     immigration_fees_usd + expense_fees_usd + documentation_fee_usd as mobility_revenue_usd,
 
     -- revenue stream id 57
+    off_boarding_fee,
     off_boarding_fee_usd,
 
     -- revenue stream id 58
