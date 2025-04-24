@@ -4,7 +4,7 @@ import time
 from airflow.exceptions import AirflowException, AirflowSkipException
 from airflow.models.baseoperator import BaseOperator
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, date
 from deel_custom_packages.hooks.calcom import CalcomHook
 from deel_custom_packages.utils.airflow_utils import write_dict_csv, is_prod
 from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file
@@ -53,7 +53,13 @@ class CalComV2(BaseOperator):
             data = self._get_users()
 
         elif self.dataset == "cal_bookings_v2":
-            data = self._get_bookings()
+            data = self._get_generic_endpoint(endpoint="v2/bookings")
+
+        elif self.dataset == "cal_routing_forms":
+            data = self._get_generic_endpoint(endpoint="v2/organizations/14555/routing-forms")
+
+        elif self.dataset == "cal_routing_form_responses":
+            data = self._get_routing_form_responses()
 
         else:
             raise AirflowException(f"Dataset {self.dataset} is not supported")
@@ -82,6 +88,34 @@ class CalComV2(BaseOperator):
             timestamp_dt = datetime.strptime(timestamp_str, "%Y%m%dT%H%M%S%z")
 
         return timestamp_dt.isoformat()
+
+    def _to_yyyy_mm_dd(self, input_date):
+        """
+        Convert a date or string to the format YYYY-MM-DDTHH:MM:SSZ, but always with the time set to 00:00:00Z.
+        """
+        if isinstance(input_date, (datetime, date)):
+            return f"{input_date.strftime('%Y-%m-%d')}T00:00:00Z"
+
+        elif isinstance(input_date, str):
+            formats = [
+                "%Y-%m-%d",
+                "%Y-%d-%m",
+                "%d-%m-%Y",
+                "%d/%m/%Y",
+                "%Y/%m/%d",
+                "%Y-%m-%d %H:%M:%S",
+                "%Y-%m-%dT%H:%M:%S",
+            ]
+            for fmt in formats:
+                try:
+                    parsed = datetime.strptime(input_date, fmt)
+                    return f"{parsed.strftime('%Y-%m-%d')}T00:00:00Z"
+                except ValueError:
+                    continue
+            raise ValueError(f"Unrecognized date format: {input_date}")
+
+        else:
+            raise TypeError("Input must be a string, datetime, or date")
 
     def _get_endpoint_data(self, endpoint: str, params: dict = {}, headers: dict = {}, **kwargs) -> str:
         """
@@ -271,26 +305,29 @@ class CalComV2(BaseOperator):
 
         return events
 
-    def _get_bookings(self):
+    def _get_generic_endpoint(self, endpoint: str):
+        """
+        Get data from a generic endpoint with pagination.
+        """
         params = {
             "take": 250,
             "skip": 0,
         }
         if self.backfill:
             params.update({
-                "afterCreatedAt": self.start_date,
-                "beforeCreatedAt": self.end_date,
+                "afterCreatedAt": self._to_yyyy_mm_dd(self.start_date),
+                "beforeCreatedAt": self._to_yyyy_mm_dd(self.end_date),
             })
         else:
             params.update({
-                "afterUpdatedAt": self.start_date,
-                "beforeUpdatedAt": self.end_date,
+                "afterUpdatedAt": self._to_yyyy_mm_dd(self.start_date),
+                "beforeUpdatedAt": self._to_yyyy_mm_dd(self.end_date),
             })
         has_more = True
         data = []
         while has_more:
             page_data = self._get_endpoint_data(
-                endpoint="v2/bookings",
+                endpoint=endpoint,
                 params=params,
                 data_keypath="data",
                 headers={"cal-api-version": "2024-08-13"}
@@ -300,3 +337,39 @@ class CalComV2(BaseOperator):
             params["skip"] += 250
 
         return data
+
+    def _get_single_routing_form_responses(self, form):
+        endpoint = f"/v2/organizations/14555/routing-forms/{form}/responses"
+        self.backfill = True  # setting to true to enforce it to use CreatedAt since it doesn't have updatedAt
+        return self._get_generic_endpoint(endpoint=endpoint)
+
+    def _get_routing_form_responses(self):
+        forms_query = f"select distinct id from {raw_db}.api.cal_routing_forms where id is not null"
+        forms = [
+            form["ID"] for form in
+            execute_query(query=forms_query, role=role, warehouse=warehouse, returns_results=True)
+        ]
+        responses = []
+        total_batches = (len(forms) + max_workers - 1) // max_workers
+
+        with ThreadPoolExecutor(max_workers=max_workers) as executor:
+            futures = []
+
+            for idx, form in enumerate(forms):
+                futures.append(executor.submit(self._get_single_routing_form_responses, form))
+
+                if (idx + 1) % max_workers == 0 or idx == len(forms) - 1:
+                    batch_number = (idx // max_workers) + 1
+                    batch_results = []
+
+                    for future in as_completed(futures[-max_workers:]):
+                        if future.result():
+                            batch_results.extend(future.result())
+                        else:
+                            log.warning("No data found for form")
+
+                    responses.extend(batch_results)
+                    log.info(f"Processed batch {batch_number} of {total_batches}.Pausing for 2 seconds")
+                    time.sleep(2)
+
+        return responses
