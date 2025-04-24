@@ -372,12 +372,14 @@ class SnowflakeEstuaryPersistenceHook():
 
             landing_columns = landing_column_types.keys()
 
+            raw_columns = map(lambda column: f'"{column}"', landing_columns)
+
             landing_columns_typed = map(
                 lambda column: f'get_ignore_case(flow_document, \'{column}\')::{landing_column_types[column]} as "{column}"',  # noqa: E501
                 landing_columns
             )
 
-            raw_columns_statement = ", ".join(landing_columns)
+            raw_columns_statement = ", ".join(raw_columns)
             landing_columns_statement = ", ".join(landing_columns_typed)
 
             snowflake_live_view_statement = f"""
