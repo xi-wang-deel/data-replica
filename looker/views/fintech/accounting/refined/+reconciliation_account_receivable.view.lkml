@@ -419,6 +419,8 @@ view: +reconciliation_account_receivable {
                         then 'Case 1: Platform Only | Difference explainable | Reconciliation error, money received before max date'
                     when ${sender_organization_id} is null
                         then 'Case 1: Platform Only | Difference explainable | Sender organization ID null'
+                    when ${sender_legal_entity_id} in (59434, 59435, 59449, 59441, 59571)
+                        then 'Case 1: Platform Only | Difference explainable | Sender legal entity PayG'
                     else 'Case 1: Platform Only | Unexplained difference'
                 end
             when ${is_usd_amount_3_percent_match} = false then

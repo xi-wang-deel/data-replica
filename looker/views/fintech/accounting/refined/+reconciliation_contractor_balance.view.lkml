@@ -27,6 +27,7 @@ view: +reconciliation_contractor_balance {
     group_label: "Date Filter Parameters"
     description: "Use this field to select the maximum date to include."
   }
+
 #}
 
 ############
@@ -51,6 +52,7 @@ view: +reconciliation_contractor_balance {
 #########################
 
 #{
+
   dimension: is_date_within_parameters {
     type: yesno
     sql: (${balance_date} is not null
