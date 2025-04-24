@@ -18,7 +18,7 @@
     'Created Date': 'created_at',
     'Description': 'description',
     'GSID': 'gsid',
-    'Last updated': 'last_updated',
+    'Last updated': 'last_updated_at',
     'Lead PIM': 'lead_pim',
     'Manager Name': 'manager_name',
     'Migration Batch': 'migration_batch',
@@ -178,5 +178,5 @@ select
     deposit_payment_status,
     -- timestamps
     created_at,
-    last_updated
+    last_updated_at
 from final

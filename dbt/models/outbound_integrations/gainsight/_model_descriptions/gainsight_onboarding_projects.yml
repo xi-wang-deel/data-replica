@@ -1,0 +1,167 @@
+version: 2
+
+models:
+  - name: gainsight_onboarding_projects
+    config:
+      group: customer_success
+    description: |
+      This table provides information of monday.com boards.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_monday__item__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: board_plan_id
+        description: |
+          {{ doc("int_monday_onboarding_board__board_plan_id") }}
+      
+      - name: workspace_id
+        description: |
+          {{ doc("int_monday_onboarding_board__workspace_id") }}
+      
+      - name: plan_name
+        description: |
+          {{ doc("stg_monday__item__item_name") }}
+
+      - name: company_admin_link
+        description: |
+          {{ doc("int_monday_onboarding_board__company_admin_link") }}
+
+      - name: company_client_csm_segment
+        description: |
+          {{ doc("int_monday_onboarding_board__company_client_csm_segment") }}
+      
+      - name: company_name
+        description: |
+          {{ doc("int_monday_onboarding_board__company_name") }}
+      
+      - name: company_region
+        description: |
+          {{ doc("int_monday_onboarding_board__company_region") }}
+
+      - name: description
+        description: |
+          {{ doc("int_monday_onboarding_board__description") }}
+      
+      - name: lead_pim
+        description: |
+          {{ doc("int_monday_onboarding_board__lead_pim") }}
+      
+      - name: manager_name
+        description: |
+          {{ doc("int_monday_onboarding_board__manager_name") }}
+      
+      - name: obm
+        description: |
+          {{ doc("int_monday_onboarding_board__obm") }}
+      
+      - name: obm_manager
+        description: |
+          {{ doc("int_monday_onboarding_board__obm_manager") }}
+
+      - name: pim
+        description: |
+          {{ doc("int_monday_onboarding_board__pim") }}
+      
+      - name: pim_manager
+        description: |
+          {{ doc("int_monday_onboarding_board__pim_manager") }}
+      
+      - name: prm
+        description: |
+          {{ doc("int_monday_onboarding_board__prm") }}
+      
+      - name: payroll_implementation_manager_name
+        description: |
+          {{ doc("int_monday_onboarding_board__payroll_implementation_manager_name") }}
+      
+      - name: segment
+        description: |
+          {{ doc("int_monday_onboarding_board__segment") }}
+      
+      - name: status_name
+        description: |
+          {{ doc("int_monday_onboarding_board__status_name") }}
+
+      - name: subitems
+        description: |
+          {{ doc("int_monday_onboarding_board__subitems") }}
+      
+      - name: monday_com_board
+        description: |
+          {{ doc("int_monday_onboarding_board__monday_com_board") }}
+      
+      - name: kick_off_status
+        description: |
+          {{ doc("int_monday_onboarding_board__kick_off_status") }}
+      
+      - name: payroll_activation_status
+        description: |
+          {{ doc("int_monday_onboarding_board__payroll_activation_status") }}
+      
+      - name: discovery_call_status
+        description: |
+          {{ doc("int_monday_onboarding_board__discovery_call_status") }}
+      
+      - name: ee_onboarding_status
+        description: |
+          {{ doc("int_monday_onboarding_board__ee_onboarding_status") }}
+      
+      - name: document_submission_status
+        description: |
+          {{ doc("int_monday_onboarding_board__document_submission_status") }}
+      
+      - name: deel_training_status
+        description: |
+          {{ doc("int_monday_onboarding_board__deel_training_status") }}
+      
+      - name: internal_handover_status
+        description: |
+          {{ doc("int_monday_onboarding_board__internal_handover_status") }}
+      
+      - name: pim_first_payroll_status
+        description: |
+          {{ doc("int_monday_onboarding_board__pim_first_payroll_status") }}
+      
+      - name: benefit_deductions_status
+        description: |
+          {{ doc("int_monday_onboarding_board__benefit_deductions_status") }}
+
+      - name: ytd_parallel_status
+        description: |
+          {{ doc("int_monday_onboarding_board__ytd_parallel_status") }}
+      
+      - name: poa_tpas_employer_set_up_status
+        description: |
+          {{ doc("int_monday_onboarding_board__poa_tpas_employer_set_up_status") }}
+      
+      - name: deposit_payment_status
+        description: |
+          {{ doc("int_monday_onboarding_board__deposit_payment_status") }}
+      
+      - name: migration_batch
+        description: |
+          {{ doc("int_monday_onboarding_board__migration_batch") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("int_monday_onboarding_board__created_at") }}
+      
+      - name: last_updated_at
+        description: |
+          {{ doc("int_monday_onboarding_board__last_updated_at") }}
+      
+      - name: owner
+        description: |
+          {{ doc("int_monday_onboarding_board__owner") }}
+      
+      - name: owner_manager_name
+        description: |
+          {{ doc("int_monday_onboarding_board__owner_manager_name") }}
+      
+      - name: owner_manager
+        description: |
+          {{ doc("int_monday_onboarding_board__owner_manager") }}

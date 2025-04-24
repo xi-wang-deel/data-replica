@@ -36,7 +36,7 @@ General description or notes related to the onboarding.
 Gainsight system identifier (GSID) for the customer.
 {% enddocs %}
 
-{% docs int_monday_onboarding_board__last_updated %}
+{% docs int_monday_onboarding_board__last_updated_at %}
 Date the onboarding record was last updated.
 {% enddocs %}
 
