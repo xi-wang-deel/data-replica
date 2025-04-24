@@ -193,9 +193,10 @@ select distinct
     p.minimum_monthly_fee,
     coalesce(((b.starters * p.fee_starter) + (b.leavers * p.fee_leaver) + (b.total_employees * p.fee)) < p.minimum_monthly_fee, false)
         as is_minimum_monthly_fee,
-    b.amount_usd_per_cycle,
-    b.amount_usd_per_cycle / coalesce(nullif(b.total_employees, 0), ac.contracts_in_cycle) as avg_per_emp_invoice,
+    -- b.amount_usd_per_cycle / coalesce(nullif(b.total_employees, 0), ac.contracts_in_cycle) as avg_per_emp_invoice,
+    b.total_usd / coalesce(nullif(b.total_employees, 0), ac.contracts_in_cycle) as avg_per_emp_invoice,
     pc.avg_fee_per_employee
+
 
 from agg_contracts as ac
     left join invoice_per_cycle as b

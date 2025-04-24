@@ -16,10 +16,6 @@ Reference to payroll event database
 Reference to entity database
 {% enddocs %}
 
-{% docs rpt_payroll_pricing_and_billing_by_contract__amount_usd_per_cycle %}
-The amount in USD on the invoice per each cycle
-{% enddocs %}
-
 {% docs rpt_payroll_pricing_and_billing_by_contract__avg_fee_per_employee %}
 The average amount of fee per employee in pricing
 {% enddocs %}

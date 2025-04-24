@@ -28,10 +28,6 @@ models:
         description: |
           {{ doc("rpt_payroll_pricing_and_billing_by_contract__payroll_event_id") }}
 
-      - name: amount_usd_per_cycle
-        description: |
-          {{ doc("rpt_payroll_pricing_and_billing_by_contract__amount_usd_per_cycle") }}
-
       - name: avg_fee_per_employee
         description: |
           {{ doc("rpt_payroll_pricing_and_billing_by_contract__avg_fee_per_employee") }}
