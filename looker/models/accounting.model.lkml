@@ -68,6 +68,12 @@ explore: reconciliation_contractor_balance {
   view_label: "» Contractor Balance Reconciliation"
 }
 
+explore: reconciliation_prepaid_billing_liability {
+  description: "This table reconciles prepaid billing liabilities data with NetSuite transaction lines."
+  label: "NetSuite | Prepaid Billing Liability"
+  view_label: "» Prepaid Billing Liability"
+}
+
 explore: balance_sheet {
   description: "Consolidates cumulative account balances in USD for each balance date (end of month)
       Segmented by transaction type: standard je, reversal je and FX revaluations"
