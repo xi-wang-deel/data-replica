@@ -78,6 +78,14 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_contacts__contact_created_at") }}
 
+      - name: account_user_first_name
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__first_name") }}
+
+      - name: account_user_last_name
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__last_name") }}
+
       - name: lead_created_at
         description: |
           {{ doc("stg_salesforce_deel_leads__lead_created_at") }}

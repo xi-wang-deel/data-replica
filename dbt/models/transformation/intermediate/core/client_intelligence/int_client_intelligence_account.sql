@@ -26,14 +26,10 @@ users as (
     select * from {{ ref('int_salesforce_users') }}
 ),
 
-countries as (
-    select * from {{ ref('stg_seeds_countries') }}
-),
-
 golden_deel as (
     select *
     from {{ ref('int_organization_golden_deel_monthly') }}
-    where reporting_month = (select max(reporting_month) from {{ ref('int_organization_golden_deel_monthly') }})
+    where reporting_month = (select max(a.reporting_month) from {{ ref('int_organization_golden_deel_monthly') }} as a)
 ),
 
 last_activities as (
@@ -83,7 +79,7 @@ final as (
         ae.region_enriched,
         ae.sub_region_enriched,
         ae.hq_country_iso_2_enriched,
-        c.name as hq_country_name_enriched,
+        ae.hq_country_name_enriched,
         ae.segment_enriched,
         ae.sub_segment_enriched,
         ac.account_access_email_chain,
@@ -103,8 +99,6 @@ final as (
             on a.account_id = la.account_id
         left join golden_deel as gd
             on a.organization_id = gd.organization_id
-        left join countries as c
-            on ae.hq_country_iso_2_enriched = c.alpha_2
         left join access_chains as ac
             on a.account_id = ac.account_id
 )

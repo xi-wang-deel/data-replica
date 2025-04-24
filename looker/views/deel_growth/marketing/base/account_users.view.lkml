@@ -23,6 +23,7 @@ view: account_users {
 
 
   dimension: account_user_id {
+    group_label: "IDs"
     type: string
     primary_key: yes
     sql: ${TABLE}.account_user_id ;;
@@ -30,24 +31,35 @@ view: account_users {
   }
 
   dimension: contact_id {
+    group_label: "IDs"
     type: string
     sql: ${TABLE}.contact_id ;;
     description: "Identifier for a contact in Salesforce"
   }
 
+  dimension: management_level_enriched {
+    group_label: "Enrichment"
+    type: string
+    sql: ${TABLE}.management_level_enriched ;;
+    description: "Management level of the account user"
+  }
+
   dimension: lead_id {
+    group_label: "IDs"
     type: string
     sql: ${TABLE}.lead_id ;;
     description: "Identifier for a lead in Salesforce"
   }
 
   dimension: account_id {
+    group_label: "IDs"
     type: string
     sql: ${TABLE}.account_id ;;
     description: "Account ID tied to the user's Contact on Salesforce"
   }
 
   dimension: prospect_id {
+    group_label: "IDs"
     type: string
     sql: ${TABLE}.prospect_id ;;
     description: "Surrogate key composed of contact ID | lead ID."
@@ -66,12 +78,14 @@ view: account_users {
   }
 
   dimension: last_marketing_qualified_reason {
+    hidden: yes
     type: string
     sql: ${TABLE}.account_user_last_marketing_qualified_reason ;;
     description: "The most recent marketing qualified reason assigned to account user."
   }
 
   dimension: last_product_of_interest {
+    hidden: yes
     type: string
     sql: ${TABLE}.account_user_last_product_of_interest ;;
     description: "The product from the most recent property assignment of user, used for efficient routing."
@@ -84,18 +98,65 @@ view: account_users {
   }
 
   dimension: account_user_event_history {
+    hidden: yes
     type: string
     sql: ${TABLE}.account_user_event_history ;;
     description: "A record of the account user's interactions over time."
   }
 
   dimension_group: last_marketing_qualified {
+    hidden: yes
     type: time
     timeframes: [date, day_of_month, week, month, quarter, year, raw]
     convert_tz: no
     datatype: date
     sql: ${TABLE}.account_user_last_marketing_qualified_at ;;
     description: "The most recent marketing qualified time stamped to account user."
+  }
+
+
+  dimension: job_title_enriched {
+    group_label: "Enrichment"
+    type: string
+    sql: ${TABLE}.job_title_enriched ;;
+    description: "Job title the account user."
+  }
+
+
+  dimension: department_enriched {
+    group_label: "Enrichment"
+    type: string
+    sql: ${TABLE}.department_enriched ;;
+    description: "Department of the account user."
+  }
+
+
+  dimension: city_enriched {
+    group_label: "Enrichment"
+    type: string
+    sql: ${TABLE}.city_enriched ;;
+    description: "City where the account user is based."
+  }
+
+  dimension: country_enriched {
+    group_label: "Enrichment"
+    type: string
+    sql: ${TABLE}.country_enriched ;;
+    description: "City where the account user is based."
+  }
+
+  dimension: admin_role_enriched {
+    group_label: "Enrichment"
+    type: string
+    sql: ${TABLE}.admin_role_enriched ;;
+    description: "Role of the account user in Deel admin."
+  }
+
+  dimension: account_user_status {
+    group_label: "Enrichment"
+    type: string
+    sql: ${TABLE}.account_user_status ;;
+    description: "Status of the account user's contact in Salesforce"
   }
 
 }

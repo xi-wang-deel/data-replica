@@ -68,3 +68,75 @@ models:
       - name: account_user_products_of_interest
         description: |
           {{ doc("int_client_intelligence_account_users__account_user_products_of_interest") }}
+
+      - name: account_user_email
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_email") }}
+
+      - name: first_name_enriched
+        description: |
+          {{ doc("int_account_user_enriched__first_name_enriched") }}
+
+      - name: last_name_enriched
+        description: |
+          {{ doc("int_account_user_enriched__last_name_enriched") }}
+
+      - name: job_title_enriched
+        description: |
+          {{ doc("int_account_user_enriched__job_title_enriched") }}
+
+      - name: management_level_enriched
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_management_level") }}
+
+      - name: direct_phone_number_enriched
+        description: |
+          {{ doc("int_account_user_enriched__zoominfo_direct_phone_number") }}
+
+      - name: mobile_phone_number_enriched
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_mobile_phone_number") }}
+
+      - name: department_enriched
+        description: |
+          {{ doc("int_account_user_enriched__department_enriched") }}
+
+      - name: street_enriched
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_street") }}
+
+      - name: city_enriched
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_city") }}
+
+      - name: contact_state_enriched
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_state") }}
+
+      - name: zip_code_enriched
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_zip_code") }}
+
+      - name: country_enriched
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_country") }}
+
+      - name: linkedin_profile_url_enriched
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_linkedin_profile_url") }}
+
+      - name: hq_country_name_enriched
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_linkedin_profile_url") }}
+
+      - name: account_website_enriched
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_account_website") }}
+
+      - name: admin_role_enriched
+        description: |
+          {{ doc("stg_deel_public__team_profiles__role") }}
+
+      - name: account_user_status
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__status") }}  

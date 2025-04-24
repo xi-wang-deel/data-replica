@@ -7,6 +7,10 @@ Salesforce 18 digit ID for the account.
 Consolidated third-party country ISO code from all available sources (ZoomInfo, Duns & Bradstreet, Cognism, Crunchbase, RevOps, Salesforce).
 {% enddocs %}
 
+{% docs int_account_enriched_country__hq_country_name_enriched %}
+Consolidated third-party country name from all available sources (ZoomInfo, Duns & Bradstreet, Cognism, Crunchbase, RevOps, Salesforce).
+{% enddocs %}
+
 {% docs int_account_enriched_country__sub_region_enriched %}
 Sub-region corresponding to the third-party country.
 {% enddocs %}

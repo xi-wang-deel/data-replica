@@ -542,6 +542,8 @@ explore: salesforce_opportunity_line_items {
 }
 
 explore: account_user_marketing_qualification {
+  label: "Account User"
+  view_label: "MQL Detail"
   join: first_activity_owner {
     from: salesforce_users
     view_label: "Users"
@@ -553,6 +555,17 @@ explore: account_user_marketing_qualification {
     view_label: "Users"
     relationship: many_to_one
     sql_on: ${account_user_marketing_qualification.owner_id} = ${prospect_owner.user_id} ;;
+  }
+  join: account_users {
+    view_label: "Enrichment: Account Users"
+    relationship: many_to_one
+    type: full_outer
+    sql_on: ${account_user_marketing_qualification.account_user_id} = ${account_users.account_user_id} ;;
+  }
+  join: account_enriched {
+    view_label: "Enrichment: Account"
+    relationship: many_to_one
+    sql_on: ${account_users.account_id} = ${account_enriched.account_id} ;;
   }
 }
 

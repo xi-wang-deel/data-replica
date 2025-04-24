@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: zoominfo
+    database: zoominfo_share
+    schema: deel
+    tables:
+      - name: contacts_under_management
+

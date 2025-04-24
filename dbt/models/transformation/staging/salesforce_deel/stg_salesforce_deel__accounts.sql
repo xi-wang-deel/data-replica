@@ -124,7 +124,7 @@ with final as (
 
         --Enrichment Fields from Third Party tools
         --IDs
-        enriched_account_id_c as zoominfo_id,
+        try_to_numeric(enriched_account_id_c) as zoominfo_id,
         crunchbase_uuid_c as crunchbase_id,
         enr_cognism_id_c as cognism_id,
         duns_c as duns_and_bradstreet_id,

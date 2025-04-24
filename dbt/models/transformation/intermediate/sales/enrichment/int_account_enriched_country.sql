@@ -42,9 +42,6 @@ with dim_country as (
             when webflow_name = 'Russia' then name
             else webflow_name
         end as cg_country_match
-
-
-
     from {{ ref('stg_seeds_countries') }}
 ),
 
@@ -119,11 +116,12 @@ region_selector as (
 
         concat(
             {% for tp_source in tp_sources %}
-                case when {{ tp_source }}_country_iso_2 is null then '' else concat('{{ tp_source }}: ',{{ tp_source }}_country_iso_2,'; ') end
+                case when {{ tp_source }}_country_iso_2 is null then '' else concat('{{ tp_source }}: ', {{ tp_source }}_country_iso_2, '; ') end
                 {% if not loop.last %}, {% endif %}
             {% endfor %}
         ) as hq_country_iso_2_enriched_sources_list,
 
+        tpc.name as hq_country_name_enriched,
         tpc.sub_region as sub_region_enriched,
         tpc.deel_region as region_enriched
 

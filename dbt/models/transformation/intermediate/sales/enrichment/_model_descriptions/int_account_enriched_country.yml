@@ -15,6 +15,10 @@ models:
         description: |
           {{ doc("int_account_enriched_country__hq_country_iso_2_enriched") }}
 
+      - name: hq_country_name_enriched
+        description: |
+          {{ doc("int_account_enriched_country__hq_country_name_enriched") }}
+
       - name: sub_region_enriched
         description: |
           {{ doc("int_account_enriched_country__sub_region_enriched") }}

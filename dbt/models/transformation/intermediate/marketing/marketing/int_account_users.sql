@@ -59,6 +59,10 @@ contact_users as (  -- One row for each lead + contact combination. Note that th
         -- Strings
         contacts.email as account_user_email,
         contacts.email_domain as account_user_email_domain,
+        contacts.first_name as account_user_first_name,
+        contacts.last_name as account_user_last_name,
+        contacts.phone as account_user_phone_number,
+        contacts.status as account_user_status,
 
         -- Timestamps
         leads.lead_created_at,
@@ -94,6 +98,10 @@ lead_users as ( -- Extract only leads with no converted contact - these will not
         -- Strings
         leads.email as account_user_email,
         leads.email_domain as account_user_email_domain,
+        leads.first_name as account_user_first_name,
+        leads.last_name as account_user_last_name,
+        leads.phone as account_user_phone_number,
+        leads.status as account_user_status,
 
         -- Timestamps
         leads.lead_created_at,
@@ -112,8 +120,9 @@ unioned as (
     select * from lead_users
 ),
 
-flagged as (
+final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['lead_contact_id']) }} as account_user_id,
         u.*,
         iff(
             u.amplitude_device_id is not null and u.amplitude_session_id is not null,
@@ -125,13 +134,6 @@ flagged as (
     from unioned as u
         left join email_domain_exclusion_list as el
             on u.account_user_email_domain = el.email_domain
-),
-
-final as (
-    select
-        {{ dbt_utils.generate_surrogate_key(['lead_contact_id']) }} as account_user_id,
-        *
-    from flagged
 )
 
 select * from final

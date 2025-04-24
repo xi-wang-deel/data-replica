@@ -11,6 +11,10 @@ with account_users as (
     select * from {{ ref('int_account_users') }}
 ),
 
+account_users_enriched as (
+    select * from {{ ref('int_account_user_enriched') }}
+),
+
 property_assignments as (
     select * from {{ ref('int_account_user_property_assignment') }}
     where property = 'marketing_qualified_reason'
@@ -103,6 +107,23 @@ final as (
         -- product from last event that triggered MQL, to be pushed to SF
         lpr.account_user_last_product_of_interest,
         poi.account_user_products_of_interest,
+        aue.account_user_email,
+        aue.first_name_enriched,
+        aue.last_name_enriched,
+        aue.job_title_enriched,
+        aue.management_level_enriched,
+        aue.direct_phone_number_enriched,
+        aue.mobile_phone_number_enriched,
+        aue.department_enriched,
+        aue.street_enriched,
+        aue.city_enriched,
+        aue.state_enriched,
+        aue.zip_code_enriched,
+        aue.country_enriched,
+        aue.linkedin_profile_url_enriched,
+        aue.account_website_enriched,
+        aue.admin_role_enriched,
+        aue.account_user_status,
 
         -- Timestamps
         lpr.account_user_last_marketing_qualified_at
@@ -114,6 +135,8 @@ final as (
             on lrd.account_user_id = eh.account_user_id
         left join products_of_interest as poi
             on lrd.account_user_id = poi.account_user_id
+        left join account_users_enriched aue
+            on lrd.account_user_id = aue.account_user_id
 )
 
 select * from final
