@@ -405,3 +405,4 @@ sources:
       - name: task_call_to_actions
       - name: task_resources
       - name: task_types
+      - name: partner_portal_organizations
