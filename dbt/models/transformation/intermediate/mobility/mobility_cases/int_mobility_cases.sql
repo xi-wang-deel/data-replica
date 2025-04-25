@@ -181,6 +181,15 @@ processes_purpose as (
     group by 1
 ),
 
+process_status_awaiting_documents as (
+    select
+        process_id,
+        count(process_status_id) as number_of_awaiting_documents_statuses
+    from {{ ref('stg_deel_mobility__process_status_updates') }}
+    where process_status_id in ('3446d62b-969a-4bde-b980-c216bee749d1') --awaiting_documents
+    group by 1
+),
+
 final as (
     select
         -- ids
@@ -244,6 +253,7 @@ final as (
         coalesce(ctag.is_fast_track, false) as is_fast_track,
         lpn.created_at is not null as has_external_note,
         purpose.case_purposes,
+        psad.number_of_awaiting_documents_statuses,
 
         -- slas data
         cases.expected_completion_date,
@@ -340,6 +350,8 @@ final as (
             on cases.case_id = lpn.case_id
         left join processes_purpose as purpose
             on cases.case_id = purpose.case_id
+        left join process_status_awaiting_documents as psad
+            on cases.current_process_id = psad.process_id
 )
 
 select *
