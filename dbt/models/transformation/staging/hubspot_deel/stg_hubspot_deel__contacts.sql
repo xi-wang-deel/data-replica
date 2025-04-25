@@ -10,6 +10,7 @@
 
 {% set optout_flag_columns = get_column_names_in_table_by_prefix(source('hubspot_deel_data_share', 'objects_contacts'), 'PROPERTY_HS_EMAIL_OPTOUT') %}
 
+
 with final as (
     select
         -- IDs

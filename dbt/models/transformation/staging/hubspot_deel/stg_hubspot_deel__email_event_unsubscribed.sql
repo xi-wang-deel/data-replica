@@ -8,6 +8,7 @@
   )
 }}
 
+
 select
     -- IDs
     id as email_event_id,
