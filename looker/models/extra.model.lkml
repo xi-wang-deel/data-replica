@@ -2,10 +2,13 @@ connection: "snowflake_analytics"
 
 # Source schema includes
 
+include: "/looker/views/contracts/extra/base/dim_anon_report_organizations.view.lkml"
 include: "/looker/views/contracts/extra/base/dim_candidates.view.lkml"
 include: "/looker/views/contracts/extra/base/dim_partner_settings.view.lkml"
 include: "/looker/views/contracts/extra/base/dim_requisitions.view.lkml"
 include: "/looker/views/contracts/extra/base/dim_vendor_requisitions.view.lkml"
+include: "/looker/views/contracts/extra/base/fact_anon_reports.view.lkml"
+include: "/looker/views/contracts/extra/base/fact_anon_report_replies.view.lkml"
 include: "/looker/views/contracts/extra/*/*fact_requisition_activity.view.lkml"
 include: "/looker/views/contracts/extra/base/fact_talent_partners.view.lkml"
 include: "/looker/views/contracts/extra/base/ic_health_insurance.view.lkml"
@@ -148,4 +151,33 @@ explore: ic_health_insurance {
     relationship: many_to_one
     sql_on: ${dim_contracts.worker_residential_country} = ${dim_country.alpha_2} ;;
   }
+}
+
+explore: dim_anon_report_organizations {
+  label: "Anonymous Reporting"
+  from: dim_anon_report_organizations
+  view_label: "» Organizations with AR"
+
+  join: fact_anon_reports {
+    view_label: "Reports"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_anon_reports.organization_id} = ${dim_anon_report_organizations.organization_id} ;;
+  }
+
+  join: fact_anon_report_replies {
+    view_label: "Replies"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_anon_report_replies.anon_report_id} = ${fact_anon_reports.anon_report_id} ;;
+  }
+
+  join: organization {
+    view_label: "Organization details"
+    from: dim_organization
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_anon_report_organizations.organization_id} = ${organization.id} ;;
+  }
+
 }
