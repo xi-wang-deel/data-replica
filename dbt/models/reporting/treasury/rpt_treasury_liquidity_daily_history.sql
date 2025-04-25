@@ -9,6 +9,7 @@
     schema = 'treasury',
     tags = ['daily'],
     full_refresh = false,
+    on_schema_change = 'sync_all_columns',
     post_hook = ['delete from {{this}} where saved_at < dateadd(month, -3, current_date)']
   )
 }}
@@ -40,7 +41,7 @@ with final as (
         -- Timestamps
         -- Semi-structured data
 
-    from {{ ref('rpt_treasury_liquidity_daily_unpivot')}}
+    from {{ ref('rpt_treasury_liquidity_daily_unpivot') }}
     where date between dateadd('month', -3, current_date) and current_date
 )
 
@@ -48,5 +49,5 @@ select *
 from final
 
 {% if is_incremental() %}
-    where saved_at > (select coalesce(max(saved_at), '1900-01-01') from {{ this }} )
+    where saved_at > (select coalesce(max(saved_at), '1900-01-01') from {{ this }})
 {% endif %}
