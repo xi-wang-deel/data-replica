@@ -89,7 +89,7 @@ final as (
                 then global_payroll_solution_engineer_user_id
             when crediting_owner_type = 'SPECIALIST' and product_category_comp = 'PEO'
                 then peo_solutions_consultant_id
-            when crediting_owner_type = 'SPECIALIST' and product_category_comp in ('ENGAGE', 'DEEL_ATS')
+            when crediting_owner_type = 'SPECIALIST' and product_category_comp in ('ENGAGE', 'DEEL_ATS', 'DEEL_WFP', 'DEEL_COMP')
                 then opportunity_hr_solutions_consultant_id
         end as crediting_owner_id,
 

@@ -198,7 +198,7 @@ union_deel_core as (
         'ACCOUNT_OWNER' as crediting_owner_subtype,
         *
     from credit_working
-    where product_category_comp in ('GP', 'US_PAYROLL', 'ENGAGE', 'DEEL_ATS', 'PEO')
+    where product_category_comp in ('GP', 'US_PAYROLL', 'PEO', 'ENGAGE', 'DEEL_ATS', 'DEEL_WFP', 'DEEL_COMP')
 
     union all
 
