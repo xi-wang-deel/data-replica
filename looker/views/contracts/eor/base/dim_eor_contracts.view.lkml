@@ -499,6 +499,22 @@ view: dim_eor_contracts {
 
   }
 
+  dimension: job_category {
+    type: string
+    group_label: "Onboarding Info"
+    description: "Job category"
+    sql: ${TABLE}.job_category ;;
+
+  }
+
+  dimension: is_job_category_validated_by_ai {
+    type: yesno
+    group_label: "Onboarding Info"
+    description: "Job category Validated by AI"
+    sql: case when ${TABLE}.job_categorisation_validated_by_ai_at is not null then true else false end ;;
+
+  }
+
   dimension_group: compensation_rate_effective_timezone {
     type: time
     timeframes: [
