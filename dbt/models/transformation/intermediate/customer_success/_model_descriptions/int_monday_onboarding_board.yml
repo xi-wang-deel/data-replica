@@ -22,6 +22,10 @@ models:
         description: |
           {{ doc("int_monday_onboarding_board__workspace_id") }}
       
+      - name: company_organization_id
+        description: |
+          {{ doc("int_monday_onboarding_board__company_organization_id") }}
+      
       - name: plan_name
         description: |
           {{ doc("stg_monday__item__item_name") }}

@@ -140,6 +140,7 @@ select
     {{ dbt_utils.generate_surrogate_key(['board_plan_id', 'plan_name']) }} as unique_key,
     board_plan_id,
     workspace_id,
+    company_organization_id,
     -- strings
     plan_name,
     company_admin_link,
@@ -178,5 +179,5 @@ select
     deposit_payment_status,
     -- timestamps
     created_at,
-    last_updated_at
+    to_timestamp(replace(last_updated_at, 'UTC', '+00:00')) as last_updated_at
 from final

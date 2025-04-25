@@ -14,6 +14,7 @@ with final as (
         unique_key,
         board_plan_id,
         workspace_id,
+        company_organization_id,
         -- strings
         plan_name,
         company_admin_link,
