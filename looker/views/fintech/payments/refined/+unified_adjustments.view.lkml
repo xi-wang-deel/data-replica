@@ -18,6 +18,12 @@ view: +unified_adjustments {
 
 #{
 
+  parameter: time_grain {
+    type: string
+    allowed_value: { value: "Week"}
+    allowed_value: { value: "Month" }
+  }
+
 #}
 
 ############
@@ -33,6 +39,17 @@ view: +unified_adjustments {
 #########################
 
 #{
+
+  dimension: dynamic_date {
+    type: date_time
+    sql:
+    case
+      when {% parameter time_grain %} = 'Week' then date_trunc('week', ${created_date}::date)::date
+      when {% parameter time_grain %} = 'Month' then date_trunc('month', ${created_date}::date)::date
+    end
+  ;;
+    description: "Dimension to dynamically display charts weekly or monthly"
+  }
 
   dimension: ai_review_result_group {
     group_label: "Review Details"
