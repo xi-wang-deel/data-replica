@@ -15,7 +15,7 @@ with final as (
 
         -- Strings
         lower(property_hs_contact_attendance_state) as event_attendance_status,
-        replace(lower(property_hs_marketing_event_name_with_state), concat(' - ', event_attendance_status) , '') as event_label,
+        replace(lower(property_hs_marketing_event_name_with_state), concat(' - ', event_attendance_status), '') as event_label,
 
        -- Timestamps
        property_hs_occurred_at as event_attended_at

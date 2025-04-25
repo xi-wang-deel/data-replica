@@ -20,8 +20,8 @@ with final as (
         lower(replace(property_conversion, '-', '_')) as conversion_type,
 
        -- Timestamps
-       property_occurred_at::timestamp as event_at,
-       property_hs_createdate as created_at
+       property_hs_createdate as created_at,
+       property_occurred_at::timestamp as event_at
    from {{ source('hubspot_deel_data_share', 'objects_marketing_event_list_uploads') }}
 )
 

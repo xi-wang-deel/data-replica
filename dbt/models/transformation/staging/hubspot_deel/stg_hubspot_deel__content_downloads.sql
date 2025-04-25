@@ -8,7 +8,6 @@
   )
 }}
 
-
 with raw as (
     select
         -- IDs
