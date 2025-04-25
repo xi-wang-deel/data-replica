@@ -3964,6 +3964,13 @@ view: dim_eor_contracts {
 
   }
 
+  dimension: count_cancelled_terminations {
+    type: number
+    group_label: "Termination details"
+    description: "Number of cancelled terminations of the EOR contract"
+    sql: ${TABLE}.count_cancelled_terminations ;;
+  }
+
   dimension: termination_type {
     group_label: "Termination Info"
     type: string

@@ -5160,3 +5160,7 @@ models:
       - name: job_categorisation_validated_by_ai_at
         description: |
             {{ doc("stg_deel_public_eor__eor_sow__job_categorisation_validated_by_ai_at") }}
+
+      - name: count_cancelled_terminations
+        description: | 
+            {{ doc("int_eor_contracts__count_cancelled_terminations") }}

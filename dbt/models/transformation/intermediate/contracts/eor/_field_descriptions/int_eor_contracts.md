@@ -666,3 +666,7 @@ This is null if the contract does not have a corresponding termination.
 Flag indicating if client used an offboarding tool before terminating this contract. This can be the cost calculator or the offboarding assistant.
 This is null if the contract does not have a corresponding termination.
 {% enddocs %}
+
+{% docs int_eor_contracts__count_cancelled_terminations %}
+Number of cancelled terminations of the EOR contract
+{% enddocs %}

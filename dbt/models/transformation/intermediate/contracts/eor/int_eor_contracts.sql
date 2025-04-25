@@ -115,6 +115,17 @@ employee_cost_country as (
     qualify row_number() over (partition by country_code order by updated_at desc) = 1 -- workaround for a bug where there can be two active country_codes
 ),
 
+cancelled_terminations as (
+
+    select
+        eor_contract_id,
+        count(*) as count_cancelled_terminations
+    from {{ ref('stg_deel_eor_experience__termination_flows') }}
+    where status = 'CANCELLED'
+    group by 1
+
+),
+
 termination_end_date as (
     select
         eor_contract_id,
@@ -622,6 +633,9 @@ final as (
         )
             as is_tenure_shorter_than_6_months,
 
+        -- Count Cancelled Terminations
+        ct.count_cancelled_terminations,
+
         -- Final Payments
         iff(efp.eor_contract_id is null, false, true) as is_final_invoice_paid, --Note: This column has not been used. Consider deprecating
 
@@ -825,6 +839,8 @@ final as (
             on ec.eor_contract_id = sa.eor_contract_id
         left join termination_end_date as ted
             on ec.eor_contract_id = ted.eor_contract_id
+        left join cancelled_terminations as ct
+            on ec.eor_contract_id = ct.eor_contract_id
         left join {{ ref('int_contract_onboarding_steps') }} as onb
             on ec.eor_contract_id = onb.eor_contract_id
         left join eor_adjustments as eoradj
