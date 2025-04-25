@@ -94,6 +94,20 @@ view: +fact_mobility_cases {
     description: "How many days it took the Sales team to close the deal"
   }
 
+  dimension: awaiting_documents_friction {
+    type: string
+    sql: case when ${number_of_awaiting_documents_statuses} = 1 then 'No' when ${number_of_awaiting_documents_statuses} > 1 then 'Yes' end;;
+    description: "If the case was closed with with the documents being approved the first time or they took mutliple times to be approved"
+  }
+
+  dimension: case_link_admin {
+    label: "Case Link Admin"
+    type: string
+    sql: ${TABLE}.case_id;;
+    html: <a href="https://admin.deel.network/mobility/case-management/cases/{{ value }}" target="https://admin.deel.network/mobility/case-management/cases/{{ value }}"><img src="https://cdn1.iconfinder.com/data/icons/user-interface-simple-1/24/-_external_link-512.png" height=16 width=16> {{ value }}</a> ;;
+    description: "The Admin link of the Case"
+  }
+
 #}
 
 #######################
@@ -239,5 +253,11 @@ view: +fact_mobility_cases {
     description: "Percentile 95 number of days it took for our agents to complete the case"
   }
 
+  measure: number_cases_with_awaiting_documents_friction {
+    type: count_distinct
+    sql: case when ${awaiting_documents_friction} = 'Yes' and ${is_completed} = 'Yes' then ${case_id} end ;;
+    drill_fields: [detail*]
+    description: "How many Right to work cases were completed with friction, meaning, they were not approved the first time"
+  }
 
 }

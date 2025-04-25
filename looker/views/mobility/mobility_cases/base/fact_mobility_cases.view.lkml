@@ -659,6 +659,12 @@ view: fact_mobility_cases {
     description: "The name of the immigration applicant"
   }
 
+  dimension: number_of_awaiting_documents_statuses {
+    type: number
+    sql: ${TABLE}.number_of_awaiting_documents_statuses ;;
+    description: "The number of times a case was in the awaiting_documents status. Currently used for the EOR Right to work cases only"
+  }
+
 #}
 
 ##################
