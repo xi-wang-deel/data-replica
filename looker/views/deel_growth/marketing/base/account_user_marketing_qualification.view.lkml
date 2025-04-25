@@ -68,8 +68,6 @@ view: account_user_marketing_qualification {
     description: "Surrogate key generated from lead_id if one exists, otherwise contact_id"
   }
 
-
-
   dimension: first_activity_owner_id {
     type: string
     sql: ${TABLE}.first_activity_owner_id ;;
@@ -259,11 +257,16 @@ view: account_user_marketing_qualification {
     description: "The first date when an opportunity marked as Unqualified was closed (only opportunities SQO'd within 90 days of MQL date being considered)"
   }
 
+  set: drill_set {
+    fields: [account_user_id, account_users.contact_id, account_users.lead_id, lifecycle_status, marketing_qualified_reason, marketing_qualified_date, num_sales_accepted, num_demos_booked, num_demos_occurred, num_sales_qualified]
+  }
+
   measure: num_marketing_qualified {
     group_label: "Counts"
     type: count_distinct
     label: "# MQL"
     sql: ${account_user_id} ;;
+    drill_fields: [drill_set*]
   }
 
   measure: num_sales_accepted {
@@ -272,6 +275,7 @@ view: account_user_marketing_qualification {
     label: "# SAL"
     sql: ${account_user_id} ;;
     filters: [first_sales_activity_date: "-null"]
+    drill_fields: [drill_set*]
   }
 
   measure: num_demos_booked {
@@ -280,6 +284,7 @@ view: account_user_marketing_qualification {
     label: "# Demos Booked"
     sql: ${account_user_id} ;;
     filters: [first_demo_booked_date: "-null"]
+    drill_fields: [drill_set*]
   }
 
   measure: num_demos_occurred {
@@ -288,6 +293,7 @@ view: account_user_marketing_qualification {
     label: "# Demos Occurred"
     sql: ${account_user_id} ;;
     filters: [first_demo_occurred_date: "-null"]
+    drill_fields: [drill_set*]
   }
 
   measure: num_sales_qualified {
@@ -296,6 +302,7 @@ view: account_user_marketing_qualification {
     label: "# SQO"
     sql: ${account_user_id} ;;
     filters: [sales_qualified_date: "-null"]
+    drill_fields: [drill_set*]
   }
 
   measure: num_sales_qualified_marketing_direct {
@@ -304,6 +311,7 @@ view: account_user_marketing_qualification {
     label: "# SQO - Marketing Direct"
     sql: ${account_user_id} ;;
     filters: [sales_qualified_marketing_direct_date: "-null"]
+    drill_fields: [drill_set*]
   }
 
   measure: num_sales_qualified_marketing_influenced {
@@ -312,6 +320,7 @@ view: account_user_marketing_qualification {
     label: "# SQO - Marketing Influenced"
     sql: ${account_user_id} ;;
     filters: [sales_qualified_marketing_influenced_date: "-null"]
+    drill_fields: [drill_set*]
   }
 
   measure: num_won {
@@ -320,6 +329,7 @@ view: account_user_marketing_qualification {
     label: "# Won"
     sql: ${account_user_id} ;;
     filters: [opportunity_won_date: "-null"]
+    drill_fields: [drill_set*]
   }
 
   measure: num_unqualified {
@@ -328,6 +338,7 @@ view: account_user_marketing_qualification {
     label: "# Unqualified"
     sql: ${account_user_id} ;;
     filters: [unqualified_date: "-null"]
+    drill_fields: [drill_set*]
   }
 
   measure: num_unrouted {
@@ -336,6 +347,7 @@ view: account_user_marketing_qualification {
     label: "# Unrouted"
     sql: ${account_user_id} ;;
     filters: [is_unrouted: "Yes"]
+    drill_fields: [drill_set*]
   }
 
   measure: perc_sales_accepted {

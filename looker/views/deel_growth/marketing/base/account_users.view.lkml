@@ -35,6 +35,10 @@ view: account_users {
     type: string
     sql: ${TABLE}.contact_id ;;
     description: "Identifier for a contact in Salesforce"
+    link: {
+      label: "View Contact in Salesforce"
+      url: "https://deel.lightning.force.com/lightning/r/Contact/{{ value }}/view"
+    }
   }
 
   dimension: management_level_enriched {
@@ -49,6 +53,10 @@ view: account_users {
     type: string
     sql: ${TABLE}.lead_id ;;
     description: "Identifier for a lead in Salesforce"
+    link: {
+      label: "View Lead in Salesforce"
+      url: "https://deel.lightning.force.com/lightning/r/Lead/{{ value }}/view"
+    }
   }
 
   dimension: account_id {
@@ -56,6 +64,10 @@ view: account_users {
     type: string
     sql: ${TABLE}.account_id ;;
     description: "Account ID tied to the user's Contact on Salesforce"
+    link: {
+      label: "View Account in Salesforce"
+      url: "https://deel.lightning.force.com/lightning/r/Account/{{ value }}/view"
+    }
   }
 
   dimension: prospect_id {
