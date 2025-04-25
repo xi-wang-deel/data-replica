@@ -14,9 +14,10 @@ with final as (
         id as partner_relationship_id,
         opportunity_c as opportunity_id,
         account_c as account_id,
-        partner_account_owner_manager_c as partner_account_owner_manager_id,
-        partner_account_owner_c as partner_account_owner_id,
         partner_account_c as partner_account_id,
+        partner_account_owner_manager_c as original_partner_account_owner_manager_id,
+        partner_account_owner_c as original_partner_account_owner_id,
+        credited_partner_account_owner_c as credited_partner_account_owner_id,
 
         -- Strings
         name as partner_relationship_name,

@@ -14,6 +14,10 @@ accounts as (
     select * from {{ ref('stg_salesforce_deel__accounts') }}
 ),
 
+users as (
+    select * from {{ ref('stg_salesforce_deel__users') }}
+),
+
 opportunities as (
     select * from {{ ref('stg_salesforce_deel__opportunities') }}
 ),
@@ -23,8 +27,11 @@ final as (
         pr.partner_relationship_id,
         pr.opportunity_id,
         pr.account_id,
-        pr.partner_account_owner_manager_id,
-        pr.partner_account_owner_id,
+        pr.original_partner_account_owner_manager_id,
+        pr.original_partner_account_owner_id,
+        pr.credited_partner_account_owner_id,
+        u.user_id as partner_account_owner_id,
+        u.manager_id as partner_account_owner_manager_id,
         pr.partner_account_id,
         o.opportunity_owner_id as opportunity_partner_owner_id,
 
@@ -48,6 +55,7 @@ final as (
             when pr.type = 'Partner - Re-attribution' then 2
             when pr.type = 'Partner - Expansion' then 3
             when pr.type = 'Partner - Opportunity Support' then 4
+            when pr.type = 'Partner - Support - Expansion' then 5
         end as partner_type_order,
 
         -- Booleans
@@ -60,6 +68,8 @@ final as (
         partner_relationship as pr
         left join accounts as a
             on pr.partner_account_id = a.account_id
+        left join users as u
+            on a.account_owner_id = u.user_id
         left join opportunities as o
             on pr.opportunity_id = o.opportunity_id
 )

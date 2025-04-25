@@ -20,12 +20,16 @@ Account ID linked to this partner relationship
 Opportunity ID linked to this partner relationship
 {% enddocs %}
 
-{% docs stg_salesforce_deel_partner_relationship__partner_account_owner_manager_id %}
+{% docs stg_salesforce_deel_partner_relationship__original_partner_account_owner_manager_id %}
 Partnership manager defined by the ownership of the partner account
 {% enddocs %}
 
-{% docs stg_salesforce_deel_partner_relationship__partner_account_owner_id %}
-Partnership manager defined for this partner relationship
+{% docs stg_salesforce_deel_partner_relationship__original_partner_account_owner_id %}
+Original partnership manager defined for this partner relationship. Used for SQO crediting
+{% enddocs %}
+
+{% docs stg_salesforce_deel_partner_relationship__credited_partner_account_owner_id %}
+Credited partnership manager defined for this partner relationship. Used for ARR crediting
 {% enddocs %}
 
 {% docs stg_salesforce_deel_partner_relationship__partner_account_id %}

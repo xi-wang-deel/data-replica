@@ -1,4 +1,4 @@
--- int_sales_crediting_arr_revenue_based.sql
+-- int_sales_crediting_arr_revenue_based
 -- used for eor_benefits, entity_setup, background_checks, legal_equity, legal_consulting
 {{ config(
     materialized = 'table',

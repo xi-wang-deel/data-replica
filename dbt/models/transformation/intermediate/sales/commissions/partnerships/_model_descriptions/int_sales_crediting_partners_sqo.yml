@@ -26,19 +26,19 @@ models:
 
       - name: partner_account_owner_id
         description: |
-          {{ doc("stg_salesforce_deel_partner_relationship__partner_account_owner_id") }}
+          {{ doc("stg_salesforce_deel_partner_relationship__original_partner_account_owner_id") }}
 
       - name: partner_account_owner_email
         description: |
-          {{ doc("int_sales_crediting_resellers_pros__partner_account_owner_email") }}
+          {{ doc("int_sales_crediting_resellers_pros__original_partner_account_owner_email") }}
 
       - name: partner_account_owner_name
         description: |
-          {{ doc("int_sales_crediting_resellers_pros__partner_account_owner_name") }}
+          {{ doc("int_sales_crediting_resellers_pros__original_partner_account_owner_name") }}
 
       - name: partner_account_owner_manager_name
         description: |
-          {{ doc("int_sales_crediting_resellers_pros__partner_account_owner_manager_name") }}
+          {{ doc("int_sales_crediting_resellers_pros__original_partner_account_owner_manager_name") }}
 
       - name: sales_qualified_date
         description: |

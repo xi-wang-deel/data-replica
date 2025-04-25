@@ -28,29 +28,41 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_partner_relationship__partner_account_id") }}
 
-      - name: partner_account_owner_id
+      - name: original_partner_account_owner_id
         description: |
-          {{ doc("stg_salesforce_deel_partner_relationship__partner_account_owner_id") }}
+          {{ doc("stg_salesforce_deel_partner_relationship__original_partner_account_owner_id") }}
 
-      - name: partner_account_owner_manager_id
+      - name: original_partner_account_owner_name
         description: |
-          {{ doc("stg_salesforce_deel_partner_relationship__partner_account_owner_manager_id") }}
+          {{ doc("int_sales_crediting_resellers_pros__original_partner_account_owner_name") }}
+
+      - name: original_partner_account_owner_email
+        description: |
+          {{ doc("int_sales_crediting_resellers_pros__original_partner_account_owner_email") }}
+
+      - name: original_partner_account_owner_manager_name
+        description: |
+          {{ doc("int_sales_crediting_resellers_pros__original_partner_account_owner_manager_name") }}
+          
+      - name: credited_partner_account_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__credited_partner_account_owner_id") }}
+
+      - name: credited_partner_account_owner_name
+        description: |
+          {{ doc("int_sales_crediting_resellers_pros__credited_partner_account_owner_name") }}
+
+      - name: credited_partner_account_owner_email
+        description: |
+          {{ doc("int_sales_crediting_resellers_pros__credited_partner_account_owner_email") }}
+
+      - name: credited_partner_account_owner_manager_name
+        description: |
+          {{ doc("int_sales_crediting_resellers_pros__credited_partner_account_owner_manager_name") }}
 
       - name: partner_relationship_name
         description: |
           {{ doc("stg_salesforce_deel_partner_relationship__partner_relationship_name") }}
-
-      - name: partner_account_owner_name
-        description: |
-          {{ doc("int_sales_crediting_resellers_pros__partner_account_owner_name") }}
-
-      - name: partner_account_owner_email
-        description: |
-          {{ doc("int_sales_crediting_resellers_pros__partner_account_owner_email") }}
-
-      - name: partner_account_owner_manager_name
-        description: |
-          {{ doc("int_sales_crediting_resellers_pros__partner_account_owner_manager_name") }}
 
       - name: partner_account_name
         description: |
