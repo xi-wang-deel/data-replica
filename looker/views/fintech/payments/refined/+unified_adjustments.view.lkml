@@ -9,7 +9,7 @@ view: +unified_adjustments {
 
 ## Owner: Bohdan Karasov
 ## Created date: 05/21/24
-## Updated date: 12/10/24
+## Updated date: 04/24/25
 ## Description: Table surfacing expense adjustments made on an invoice along with organization and team information
 
 ##################
@@ -37,14 +37,21 @@ view: +unified_adjustments {
   dimension: ai_review_result_group {
     group_label: "Review Details"
     type: string
-    sql: case
-        when ${ai_reviewed_raw} < '2025-01-22 17:00:00' -- Deprecated logic before ai_category_regulation and ai_server_response were not deprecated
-            then case when ${ai_category_regulation_bopt_action} is null then 'Not attempted to review by AI because of lacking category rule'
-                 when ${ai_category_regulation_bopt_action} is not null then 'Attempted to be reviewed by AI' end
-        when ${ai_reviewed_raw} >= '2025-01-22 17:00:00'
-            then case when ${adjustments_ai_verify_adjustment_histories.review_failure_reason} != 'MISSING_ADJUSTMENT_COMPLIANCE_CHECK' then 'Attempted to be reviewed by AI'
-                      when ${adjustments_ai_verify_adjustment_histories.review_failure_reason} = 'MISSING_ADJUSTMENT_COMPLIANCE_CHECK' then 'Not attempted to review by AI because of lacking category rule' end
-        end;;
+    sql:
+    -- Deprecated logic before ai_category_regulation and ai_server_response were not deprecated
+      case
+        when ${ai_reviewed_raw} < '2025-01-22 17:00:00' then
+        case
+          when ${ai_category_regulation_bopt_action} is null then 'Not attempted to review by AI because of lacking category rule'
+          else 'Attempted to be reviewed by AI'
+      end
+    else
+    -- Change in logic: if result is not null it means the AI tried to review the adjustment. If adjustment is not in adjustments_ai_verify_adjustment_histories it did not try to review it
+      case
+        when ${adjustments_ai_verify_adjustment_histories.result} is not null then 'Attempted to be reviewed by AI'
+        else 'Not attempted to review by AI'
+      end
+  end ;;
     description: "AI review results groupped"
   }
 
