@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_deel_wiki__deel_country_product_availability
+    config:
+      group: contractors
+    description: |
+      This table shows the content of Wiki Page: Deel Services by Country that explains the deel product availability in different countries.
+
+    columns:
+      - name: country
+        description: |
+          {{ doc("stg_deel_wiki__deel_country_product_availability__country") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: is_eor_available
+        description: |
+          {{ doc("stg_deel_wiki__deel_country_product_availability__is_eor_available") }}
+
+      - name: is_ic_available
+        description: |
+          {{ doc("stg_deel_wiki__deel_country_product_availability__is_ic_available") }}
+
+      - name: is_cor_available
+        description: |
+          {{ doc("stg_deel_wiki__deel_country_product_availability__is_cor_available") }}
+
+      - name: is_gp_avaliable
+        description: |
+          {{ doc("stg_deel_wiki__deel_country_product_availability__is_gp_avaliable") }}
+
+      - name: can_deel_make_payments_behalf_of_gp_clients
+        description: |
+          {{ doc("stg_deel_wiki__deel_country_product_availability__can_deel_make_payments_behalf_of_gp_clients") }}
+
+      - name: is_payroll_connect_available
+        description: |
+          {{ doc("stg_deel_wiki__deel_country_product_availability__is_payroll_connect_available") }}
+
+      - name: is_deel_immigration_supported
+        description: |
+          {{ doc("stg_deel_wiki__deel_country_product_availability__is_deel_immigration_supported") }}
+
+      - name: count_of_deel_entities
+        description: |
+          {{ doc("stg_deel_wiki__deel_country_product_availability__count_of_deel_entities") }}
+
+      - name: time_when_deel_eor_will_be_available
+        description: |
+          {{ doc("stg_deel_wiki__deel_country_product_availability__time_when_deel_eor_will_be_available") }}

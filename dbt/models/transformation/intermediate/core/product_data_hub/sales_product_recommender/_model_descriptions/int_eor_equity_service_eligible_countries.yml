@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: int_eor_equity_service_eligible_countries
+    config:
+      group: contractors
+    description: |
+      This table shows the content of Wiki Page: Equity: Country Restrictions that list the countries that Deel eor equity service is available.
+
+    columns:
+      - name: country_full_name
+        description: |
+          {{ doc("stg_deel_wiki__eor_equity_service_eligible_countries__country") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: region
+        description: |
+          {{ doc("stg_deel_wiki__eor_equity_service_eligible_countries__region") }}
+
+      - name: country_code
+        description: |
+          {{ doc("stg_seeds_countries__alpha_2") }}
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+
+      - name: extracted_at
+        description: |
+          {{ doc("stg_deel_wiki__eor_equity_service_eligible_countries__extracted_at") }}
