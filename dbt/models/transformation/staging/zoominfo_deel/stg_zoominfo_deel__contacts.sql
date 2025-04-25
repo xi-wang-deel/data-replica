@@ -35,7 +35,6 @@ with final as (
 
     from {{ ref('zoominfo_contacts_under_management') }}
     where dbt_valid_to is null
-    qualify row_number() over (partition by unique_key order by "Latest Exported Date" desc) = 1 -- noqa
 )
 
 select * from final
