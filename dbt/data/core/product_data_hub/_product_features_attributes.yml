@@ -37,12 +37,6 @@ seeds:
               to: ref('feature_metric_types')
               field: feature_type
 
-      - name: is_migrated
-        description: |
-          {{ doc("product_features_attributes__is_migrated") }}
-        data_tests:
-          - not_null
-
       - name: is_recommendable
         description: |
           {{ doc("product_features_attributes__is_recommendable") }}

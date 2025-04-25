@@ -44,10 +44,6 @@ models:
         description: |
           {{ doc("product_features_attributes__is_revenue_generating") }}
 
-      - name: is_migrated
-        description: |
-          {{ doc("product_features_attributes__is_migrated") }}
-
       - name: adoption_threshold_definition
         description: |
           {{ doc("product_features_attributes__adoption_threshold_definition") }}

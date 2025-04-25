@@ -13,7 +13,6 @@ select
     att.category,
     att.type,
     att.data_team_ownership,
-    att.is_migrated,
     att.is_recommendable,
     att.is_golden_deel_feature,
     att.is_revenue_generating,

@@ -4,7 +4,8 @@
   config(
     materialized = 'table',
     schema = 'core',
-    tags = ['core', 'product_data_hub']
+    tags = ['core', 'product_data_hub'],
+    enabled = false,
   )
 }}
 

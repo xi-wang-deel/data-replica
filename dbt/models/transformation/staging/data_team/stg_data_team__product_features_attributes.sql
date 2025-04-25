@@ -12,7 +12,6 @@ with final as (
         category,
         type,
         data_team_ownership,
-        is_migrated,
         is_recommendable,
         is_golden_deel_feature,
         is_revenue_generating,

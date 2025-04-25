@@ -63,3 +63,8 @@ Please rely on the [generate_pdh_files.py](../../../../../../orchestration/gener
 This model incrementally unions all selected features in a single model. <br>
 If you want a feature to be included in it, you need to add it in the list variable inside `int_pdh_daily`. <br>
 This model aims to replace the old `int_organization_product_features_usage_daily` model.
+
+
+## Incremental reload of `int_organization_product_features_usage_monthly`
+[See this documentation
+](https://docs.google.com/document/d/1J2fnCwGdRB7nyBZwhB2Fcpx56M32oEAuDwX8CrJcagw/edit?tab=t.0)

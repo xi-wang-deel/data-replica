@@ -39,16 +39,18 @@ These tables are crucial for modeling metrics over time, tracking feature usage,
 * `int_organization_revenue_daily`
 * `int_organization_contracts_monthly`
 
-### 4. Intermediate Feature Usage Activity Tables
-**Purpose:** These tables create a single source of truth for all product usage at the organization level. The goal is to standardize product usage reporting across several grains (entity, contract, profile, etc.) that all roll up to the organization. These tables are designed in a long format, meaning each row represents one metric for one day for one organization.
+### 4. Intermediate Product Data Hub Tables
+**Purpose:** These tables create a single source of truth for all product usage at the organization level. 
+The goal is to standardize product usage reporting for every organization at the feature grain. 
+These tables are designed in a long format, meaning each row represents one metric for one day for one organization.
 
 **Examples:**
-* `int_organization_product_features_usage_daily`
-* `int_organization_product_features_usage_monthly`
-* `int_contract_features_daily` 
-* `int_profile_features_daily` 
+* `int_product_features` 
+* `int_pdh_daily`
+* `int_organization_product_features_usage_monthly` (to be renamed to int_pdh_monthly)
+* `int_pdh_feature_api_requests` 
 * `int_entity_features_daily` 
-* `int_organization_features_daily`
+* `int_pdh_feature_eor_benefits`
 
 ## Entity-Relationship Diagram (ERD)
 The Entity-Relationship Diagram (ERD) for the Core Schema visually represents the relationships between the core objects and the various activity and metric tables. This diagram is essential for understanding how different data objects interact within the schema and how they relate to the broader data architecture at Deel.

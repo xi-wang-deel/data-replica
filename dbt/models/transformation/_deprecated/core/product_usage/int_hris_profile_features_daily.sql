@@ -5,6 +5,7 @@
     materialized = 'table',
     schema = 'core',
     tags = ['core', 'product_data_hub'],
+    enabled = false,
   )
 }}
 
@@ -122,7 +123,7 @@ hr__workers_w_org_structure as (
                     hris_relationship_id::varchar as event_id
                 from {{ ref('stg_deel_public__hris_relationships') }}
 
-                union
+                union all
 
                 -- assignment of relationships - child
                 select

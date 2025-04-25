@@ -4,7 +4,8 @@
   config(
     materialized = 'table',
     schema = 'core',
-    tags = ['core', 'product_data_hub']
+    tags = ['core', 'product_data_hub'],
+    enabled = false,
   )
 }}
 
@@ -80,15 +81,15 @@ eor_benefits__is_enrolled_in_benefit_healthcare as ( -- CTE for the is_enrolled_
                 snap.contract_id,
                 min(greatest_ignore_nulls(snap.effective_from, snap.dbt_valid_from)) as start_at
             from {{ ref('deel_public__ba_contract_benefits_snapshot') }} as snap
-            inner join (
-                select distinct id
-                from {{ ref('deel_public__ba_contract_benefits_snapshot') }}
-                where
-                    benefit_id = 1 -- Healthcare. This field was only available starting May 2024
-                    and _fivetran_deleted = false
-                    and (asserted_to > current_timestamp or asserted_to is null)
-            ) as type_filter
-                on snap.id = type_filter.id
+                inner join (
+                    select distinct id
+                    from {{ ref('deel_public__ba_contract_benefits_snapshot') }}
+                    where
+                        benefit_id = 1 -- Healthcare. This field was only available starting May 2024
+                        and _fivetran_deleted = false
+                        and (asserted_to > current_timestamp or asserted_to is null)
+                ) as type_filter
+                    on snap.id = type_filter.id
             where
                 snap._fivetran_deleted = false
                 and (snap.asserted_to > current_timestamp or snap.asserted_to is null)
@@ -117,15 +118,15 @@ eor_benefits__is_enrolled_in_benefit_life_insurance as ( -- CTE for the is_enrol
                 snap.contract_id,
                 min(greatest_ignore_nulls(snap.effective_from, snap.dbt_valid_from)) as start_at
             from {{ ref('deel_public__ba_contract_benefits_snapshot') }} as snap
-            inner join (
-                select distinct id
-                from {{ ref('deel_public__ba_contract_benefits_snapshot') }}
-                where
-                    benefit_id = 35 -- Life Insurance. This field was only available starting May 2024
-                    and _fivetran_deleted = false
-                    and (asserted_to > current_timestamp or asserted_to is null)
-            ) as type_filter
-                on snap.id = type_filter.id
+                inner join (
+                    select distinct id
+                    from {{ ref('deel_public__ba_contract_benefits_snapshot') }}
+                    where
+                        benefit_id = 35 -- Life Insurance. This field was only available starting May 2024
+                        and _fivetran_deleted = false
+                        and (asserted_to > current_timestamp or asserted_to is null)
+                ) as type_filter
+                    on snap.id = type_filter.id
             where
                 snap._fivetran_deleted = false
                 and (snap.asserted_to > current_timestamp or snap.asserted_to is null)
@@ -154,15 +155,15 @@ eor_benefits__is_enrolled_in_benefit_pension as ( -- CTE for the is_enrolled_in_
                 snap.contract_id,
                 min(greatest_ignore_nulls(snap.effective_from, snap.dbt_valid_from)) as start_at
             from {{ ref('deel_public__ba_contract_benefits_snapshot') }} as snap
-            inner join (
-                select distinct id
-                from {{ ref('deel_public__ba_contract_benefits_snapshot') }}
-                where
-                    benefit_id = 2 -- Pension. This field was only available starting May 2024
-                    and _fivetran_deleted = false
-                    and (asserted_to > current_timestamp or asserted_to is null)
-            ) as type_filter
-                on snap.id = type_filter.id
+                inner join (
+                    select distinct id
+                    from {{ ref('deel_public__ba_contract_benefits_snapshot') }}
+                    where
+                        benefit_id = 2 -- Pension. This field was only available starting May 2024
+                        and _fivetran_deleted = false
+                        and (asserted_to > current_timestamp or asserted_to is null)
+                ) as type_filter
+                    on snap.id = type_filter.id
             where
                 snap._fivetran_deleted = false
                 and (snap.asserted_to > current_timestamp or snap.asserted_to is null)
@@ -191,15 +192,15 @@ eor_benefits__is_enrolled_in_benefit_meal_voucher as ( -- CTE for the is_enrolle
                 snap.contract_id,
                 min(greatest_ignore_nulls(snap.effective_from, snap.dbt_valid_from)) as start_at
             from {{ ref('deel_public__ba_contract_benefits_snapshot') }} as snap
-            inner join (
-                select distinct id
-                from {{ ref('deel_public__ba_contract_benefits_snapshot') }}
-                where
-                    benefit_id = 109 -- Meal Voucher. This field was only available starting May 2024
-                    and _fivetran_deleted = false
-                    and (asserted_to > current_timestamp or asserted_to is null)
-            ) as type_filter
-                on snap.id = type_filter.id
+                inner join (
+                    select distinct id
+                    from {{ ref('deel_public__ba_contract_benefits_snapshot') }}
+                    where
+                        benefit_id = 109 -- Meal Voucher. This field was only available starting May 2024
+                        and _fivetran_deleted = false
+                        and (asserted_to > current_timestamp or asserted_to is null)
+                ) as type_filter
+                    on snap.id = type_filter.id
             where
                 snap._fivetran_deleted = false
                 and (snap.asserted_to > current_timestamp or snap.asserted_to is null)
@@ -229,15 +230,15 @@ eor_benefits__is_enrolled_in_benefit_mental_health as ( -- CTE for the is_enroll
                 snap.contract_id,
                 min(greatest_ignore_nulls(snap.effective_from, snap.dbt_valid_from)) as start_at
             from {{ ref('deel_public__ba_contract_benefits_snapshot') }} as snap
-            inner join (
-                select distinct id
-                from {{ ref('deel_public__ba_contract_benefits_snapshot') }}
-                where
-                    benefit_id = 245 -- Mental Health. This field was only available starting May 2024
-                    and _fivetran_deleted = false
-                    and (asserted_to > current_timestamp or asserted_to is null)
-            ) as type_filter
-                on snap.id = type_filter.id
+                inner join (
+                    select distinct id
+                    from {{ ref('deel_public__ba_contract_benefits_snapshot') }}
+                    where
+                        benefit_id = 245 -- Mental Health. This field was only available starting May 2024
+                        and _fivetran_deleted = false
+                        and (asserted_to > current_timestamp or asserted_to is null)
+                ) as type_filter
+                    on snap.id = type_filter.id
             where
                 snap._fivetran_deleted = false
                 and (snap.asserted_to > current_timestamp or snap.asserted_to is null)

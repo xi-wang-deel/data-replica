@@ -12,15 +12,12 @@
 with bgc_adoption as (
 -- last record per contract for each bgc type (including bgc as an overall feature)
     select
-        contract_id,
-        feature_name
-    from {{ ref('int_contract_features_daily') }}
-    where
-        (
-            feature_name = 'background_checks'
-            or contains(feature_name, 'bgc_')
-        )
-    qualify row_number() over (partition by contract_id, feature_name order by date desc) = 1
+        c.contract_id,
+        bgcda.bgc_name as feature_name,
+        bgcda.has_background_check
+    from {{ ref('int_background_checks_daily_adoption') }} as bgcda
+        inner join {{ ref('int_contracts') }} as c on bgcda.contract_oid = c.contract_oid
+    qualify row_number() over (partition by c.contract_id, bgcda.bgc_name order by bgcda.date desc) = 1
 ),
 
 final as (
@@ -29,7 +26,7 @@ final as (
         bgc_spine.contract_oid,
         bgc_spine.bgc_type,
         bgc_spine.bgc_name,
-        bgc_adoption.contract_id is not null as is_feature_adopted,
+        coalesce(bgc_adoption.has_background_check, false) as is_feature_adopted,
         contracts.organization_id,
         contracts.is_active_now as is_contract_active_now,
         contracts.activated_at as contract_activated_at,

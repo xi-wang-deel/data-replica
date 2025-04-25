@@ -21,6 +21,8 @@ models:
 
       - name: organization_id
         data_type: string
+        description: | 
+          {{ doc("int_pdh_daily__organization_id") }}
 
       - name: feature_category
         data_type: string

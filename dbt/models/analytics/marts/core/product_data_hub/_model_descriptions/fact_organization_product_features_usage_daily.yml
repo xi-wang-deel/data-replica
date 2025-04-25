@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: fact_organization_product_features_usage_daily
+    config:
+      group: data_platform
+    description: |
+      This model is a long table of final metrics at the organization / feature / day granularity.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_pdh_daily__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_pdh_daily__reporting_date") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_pdh_daily__organization_id") }}
+
+      - name: feature_category
+        description: |
+          {{ doc("int_pdh_daily__feature_category") }}
+
+      - name: feature_name
+        description: |
+          {{ doc("int_pdh_daily__feature_name") }}
+
+      - name: input_metric_1_name
+        description: |
+          {{ doc("int_pdh_daily__input_metric_1_name") }}
+
+      - name: input_metric_2_name
+        description: |
+          {{ doc("int_pdh_daily__input_metric_2_name") }}
+
+      - name: output_metric_name
+        description: |
+          {{ doc("int_pdh_daily__output_metric_name") }}
+
+      - name: input_metric_1
+        description: |
+          {{ doc("int_pdh_daily__input_metric_1") }}
+
+      - name: input_metric_2
+        description: |
+          {{ doc("int_pdh_daily__input_metric_2") }}
+
+      - name: output_metric
+        description: |
+          {{ doc("int_pdh_daily__output_metric") }}
+
+      - name: adoption_status
+        description: |
+          {{ doc("int_pdh_daily__adoption_status") }}
+
+      - name: is_adopted
+        description: |
+          {{ doc("int_pdh_daily__is_adopted") }}

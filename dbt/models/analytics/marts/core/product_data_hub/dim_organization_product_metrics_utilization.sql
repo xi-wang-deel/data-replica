@@ -46,7 +46,7 @@ aggregation as (
         adpo.first_adopted_date
     from adoption_data_per_org as adpo
         left join adoption_data_per_feature as adpf
-            on 
+            on
                 adpo.feature_name = adpf.feature_name
                 and adpo.metric_category = adpf.metric_category
         left join {{ ref('base_organization') }} as bo

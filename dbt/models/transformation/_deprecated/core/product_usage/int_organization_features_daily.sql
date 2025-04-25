@@ -6,6 +6,7 @@
     schema = 'core',
     snowflake_warehouse = 'TRANSFORMING_S',
     tags = ['core', 'product_data_hub'],
+    enabled = false,
   )
 }}
 

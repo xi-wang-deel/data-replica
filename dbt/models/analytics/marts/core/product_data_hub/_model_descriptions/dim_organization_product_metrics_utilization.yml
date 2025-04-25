@@ -16,15 +16,15 @@ models:
 
       - name: organization_id
         description: |
-          {{ doc("int_organization_product_features_usage_daily__organization_id") }}
+          {{ doc("int_pdh_daily__organization_id") }}
 
       - name: feature_category
         description: |
-          {{ doc("int_organization_product_features_usage_daily__feature_category") }}
+          {{ doc("int_pdh_daily__feature_category") }}
 
       - name: feature_name
         description: |
-          {{ doc("int_organization_product_features_usage_daily__feature_name") }}
+          {{ doc("int_pdh_daily__feature_name") }}
 
       - name: platform_created_date
         description: |
