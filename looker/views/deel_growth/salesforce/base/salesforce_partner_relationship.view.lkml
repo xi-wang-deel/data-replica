@@ -48,11 +48,11 @@ view: salesforce_partner_relationship {
     description: "ID of the account"
   }
 
-  dimension: partner_account_owner_manager_id {
+  dimension: original_partner_account_owner_manager_id {
     type: string
     group_label: "IDs"
-    sql: ${TABLE}.partner_account_owner_manager_id ;;
-    description: "ID of the user who is the partner manager that owns the partner account"
+    sql: ${TABLE}.original_partner_account_owner_manager_id ;;
+    description: "ID of the original manager of the original partner account owner of a given account/opportunity"
   }
 
   dimension: opportunity_partner_owner_id {
@@ -62,11 +62,32 @@ view: salesforce_partner_relationship {
     description: "ID of the owner of the opportunity listed on the partnership relationship account"
   }
 
+  dimension: original_partner_account_owner_id {
+    type: string
+    group_label: "IDs"
+    sql: ${TABLE}.original_partner_account_owner_id ;;
+    description: "ID of the original user who was the partner manager of a given account/opportunity"
+  }
+
+  dimension: credited_partner_account_owner_id {
+    type: string
+    group_label: "IDs"
+    sql: ${TABLE}.credited_partner_account_owner_id ;;
+    description: "ID of the credited user who is the partner manager of a given account/opportunity"
+  }
+
+  dimension: partner_account_owner_manager_id {
+    type: string
+    group_label: "IDs"
+    sql: ${TABLE}.partner_account_owner_manager_id ;;
+    description: "ID of the manager of the current owner of the partner account"
+  }
+
   dimension: partner_account_owner_id {
     type: string
     group_label: "IDs"
     sql: ${TABLE}.partner_account_owner_id ;;
-    description: "ID of the user who is the partner manager of a given account/opportunity"
+    description: "ID of the current owner of the partner account"
   }
 
   dimension: partner_account_id {

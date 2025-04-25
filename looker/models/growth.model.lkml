@@ -281,12 +281,13 @@ explore: salesforce_opportunities {
     sql_on: ${account_partner_relationship.opportunity_id} = ${salesforce_opportunities.opportunity_id};;
   }
 
-  # join: partner_account {
-  #   view_label: "Partner Account Name - Partner Relationship"
-  #   from: salesforce_accounts
-  #   relationship: many_to_one
-  #   sql_on: ${account_partner_relationship.partner_account_id} = ${partner_account.account_id};;
-  # }
+  join: account_partner_owner{
+    fields: [name]
+    view_label: "Users"
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${account_partner_relationship.partner_account_owner_id} = ${account_partner_owner.user_id};;
+  }
 
   join: account_partner_owner_manager{
     fields: [name]
@@ -294,14 +295,6 @@ explore: salesforce_opportunities {
     from: salesforce_users
     relationship: many_to_one
     sql_on: ${account_partner_relationship.partner_account_owner_manager_id} = ${account_partner_owner_manager.user_id};;
-  }
-
-  join: account_partner_owner{
-    fields: [name]
-    view_label: "Users"
-    from: salesforce_users
-    relationship: many_to_one
-    sql_on: ${account_partner_relationship.partner_account_owner_id} = ${account_partner_owner.user_id};;
   }
 
   join: account_sdr_owner{
@@ -477,6 +470,14 @@ explore: salesforce_opportunity_line_items {
     sql_on: ${account_partner_relationship.opportunity_id} = ${salesforce_opportunities.opportunity_id};;
   }
 
+  join: account_partner_owner{
+    fields: [name]
+    view_label: "Users"
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${account_partner_relationship.partner_account_owner_id} = ${account_partner_owner.user_id};;
+  }
+
   join: account_partner_owner_manager{
     fields: [name]
     view_label: "Users"
@@ -485,13 +486,6 @@ explore: salesforce_opportunity_line_items {
     sql_on: ${account_partner_relationship.partner_account_owner_manager_id} = ${account_partner_owner_manager.user_id};;
   }
 
-  join: account_partner_owner{
-    fields: [name]
-    view_label: "Users"
-    from: salesforce_users
-    relationship: many_to_one
-    sql_on: ${account_partner_relationship.partner_account_owner_id} = ${account_partner_owner.user_id};;
-  }
   join: account_owner_current {
     view_label: "Users"
     from: salesforce_users
