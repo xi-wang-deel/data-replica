@@ -40,7 +40,7 @@ echo "Installing libraries..."
 echo "------------------------------"
 
 # do not use sudo, as it will install outside the venv
-pip3 install  dbt-core==1.9.4 dbt-adapters==1.14.5 dbt-bigquery==1.9.1 dbt-snowflake==1.9.0 certifi==2024.8.30
+pip3 install  dbt-core==1.9.4 dbt-adapters==1.14.5 dbt-bigquery==1.9.1 dbt-snowflake==1.9.0 certifi==2025.1.31
 
 echo "------------------------------"
 echo "Venv libraries..."
