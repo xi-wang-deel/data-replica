@@ -15,6 +15,7 @@ with final as (
         v.public_id,
         v.organization_id as talent_partner_organization_id,
         ov.organization_id,
+        v.acknowledged_by_profile_id,
 
         -- Strings
         v.vendor_name,
@@ -39,7 +40,8 @@ with final as (
         -- Timestamps
         v.created_at,
         v.updated_at,
-        ov.status_updated_at as organization_vendor_status_updated_at
+        ov.status_updated_at as organization_vendor_status_updated_at,
+        v.acknowledged_at
 
     from {{ ref('stg_deel_vms__vendors') }} as v
         left join {{ ref('stg_deel_vms__organization_vendors') }} as ov

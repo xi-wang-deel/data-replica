@@ -14,6 +14,7 @@ with final as (
         id as vendor_id,
         public_id,
         organization_id,
+        acknowledged_by as acknowledged_by_profile_id,
 
         -- Strings
         name as vendor_name,
@@ -24,10 +25,12 @@ with final as (
         public_email,
         notification_email,
         description as vendor_description,
+        
 
         -- Timestamps
         created_at,
-        updated_at
+        updated_at,
+        acknowledged_at
 
     from
         {{ source('deel_vms', 'vendors') }}

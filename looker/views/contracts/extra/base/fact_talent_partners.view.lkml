@@ -52,6 +52,13 @@ view: fact_talent_partners {
     description: "Id of organization with whom this talent partner working with"
   }
 
+  dimension: acknowledged_by_profile_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}.acknowledged_by_profile_id ;;
+    description: "Profile id of the user who accepted Deel Talent T&Cs"
+  }
+
   dimension: vendor_name {
     group_label: "Vendor data"
     type: string
@@ -180,6 +187,22 @@ view: fact_talent_partners {
     ]
     sql: ${TABLE}.updated_at ;;
     description: "Timestamp of update"
+  }
+
+  dimension_group: acknowledged_at {
+    group_label: "Vendor dates"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.acknowledged_at ;;
+    description: "Timestamp when vendor accepted Deel Talent T&Cs"
   }
 
   dimension_group: organization_vendor_status_updated_at {

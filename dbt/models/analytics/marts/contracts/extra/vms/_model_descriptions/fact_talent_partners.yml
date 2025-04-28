@@ -101,3 +101,11 @@ models:
       - name: is_vendor_visible
         description: |
           {{ doc("stg_deel_vms__organization_vendors__is_visible") }}
+
+      - name: acknowledged_by_profile_id
+        description: |
+          {{ doc("stg_deel_vms__vendors__acknowledged_by_profile_id") }}
+
+      - name: acknowledged_at
+        description: |
+          {{ doc("stg_deel_vms__vendors__acknowledged_at") }}

@@ -50,3 +50,11 @@ Timestamp of vendor creation
 {% docs stg_deel_vms__vendors__updated_at %}
 Timestamp of update
 {% enddocs %}
+
+{% docs stg_deel_vms__vendors__acknowledged_by_profile_id %}
+Profile id of the user who accepted Deel Talent T&Cs
+{% enddocs %}
+
+{% docs stg_deel_vms__vendors__acknowledged_at %}
+Timestamp when vendor accepted Deel Talent T&Cs
+{% enddocs %}
