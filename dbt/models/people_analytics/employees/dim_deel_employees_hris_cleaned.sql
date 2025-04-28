@@ -136,9 +136,18 @@ terminations as (
     select
         t.contract_id,
         t.termination_end_date,
-        t.termination_impact,
-        t.custom_termination_reason,
-        coalesce(tm.new_reason, t.custom_termination_reason, t.termination_reason) as termination_reason, -- replacing the old termination reasons to the new ones
+        case
+            when not t.is_termination_executed then null
+            else t.termination_impact
+        end as termination_impact,
+        case
+            when not t.is_termination_executed then null
+            else t.custom_termination_reason
+        end as custom_termination_reason,
+        case
+            when not t.is_termination_executed then null
+            else coalesce(tm.new_reason, t.custom_termination_reason, t.termination_reason)
+        end as termination_reason, -- replacing the old termination reasons to the new ones
         case
             when not t.is_termination_executed then null
             when t.termination_type = 'TERMINATION' then 'Involuntary'
@@ -161,9 +170,9 @@ org_structure_base as ( -- The base of org structure, regarding deparments and t
             as finance_department,
         max(case when ht.hris_team_id = p.hris_team_id then ht.hris_team_name_route end) as department_route,
         trim(split_part(department_route, '/', 1)) as department_top_level,
-    {%- for i in range (2,10) %}
-        trim(split_part(department_route, '/', {{ i }})) as department_tier_{{ i }} {%- if not loop.last %}, {%- endif %}
-    {%- endfor %}
+        {%- for i in range (2,10) %}
+            trim(split_part(department_route, '/', {{ i }})) as department_tier_{{ i }} {%- if not loop.last %}, {%- endif %}
+        {%- endfor %}
     from {{ ref('stg_deel_public__hris_teams') }} as ht
         inner join {{ ref('stg_deel_public__hris_org_structures') }} as org
             on ht.hris_org_structure_id = org.hris_org_structure_id
@@ -336,7 +345,7 @@ countries as ( -- Get informations about country codes and their region and tier
         alpha_2 as country_code,
         case
             when webflow_name = 'The United States of America' then 'United States'
-            else webflow_name
+            else trim(webflow_name)
         end
             as country_name,
         deel_region,
@@ -403,7 +412,7 @@ managers_multilayers as ( -- CTE to get information about the 1st manager all th
         {%- for i in range(2,11) %}
             left join managers_base as m{{ i }}
                 on m{{ i-1 }}.manager_worker_id = m{{ i }}.worker_id
-            {%- endfor %}
+        {%- endfor %}
 ),
 
 costs_rates as (
