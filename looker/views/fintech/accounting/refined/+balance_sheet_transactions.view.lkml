@@ -101,6 +101,14 @@ view: +balance_sheet_transactions {
     sql: left(${account_number}, 1) ;;
     description: "First number of the financial account"
   }
+
+
+  dimension: amount_usd_negative {
+    type: number
+    hidden: yes
+    sql: ${usd_amount} * -1 ;;
+    description: "amount_usd * -1 "
+  }
 #}
 #################
 #--- MEASURES ---#
@@ -121,7 +129,7 @@ view: +balance_sheet_transactions {
     type: sum
     group_label: " Intercompany Elimitation Report"
     value_format_name: decimal_0
-    sql: iff(${transaction_subsidiary_name} = 'Deel Inc' and ${parent_account_number} = '130300',${usd_amount}, 0) ;;
+    sql: iff(${transaction_subsidiary_name} = 'Deel Inc' and ${parent_account_number} = '130300',${amount_usd_negative}, 0) ;;
     description: "ACCOUNTS RECEIVABLE- I/C"
     drill_fields: [detail*]
   }
@@ -130,7 +138,7 @@ view: +balance_sheet_transactions {
     type: sum
     group_label: " Intercompany Elimitation Report"
     value_format_name: decimal_0
-    sql: iff(${transaction_subsidiary_name} = 'Deel Inc' and ${parent_account_number} = '200200',${usd_amount}, 0) ;;
+    sql: iff(${transaction_subsidiary_name} = 'Deel Inc' and ${parent_account_number} = '200200',${amount_usd_negative}, 0) ;;
     description: "ACCOUNTS PAYABLES I/C"
     drill_fields: [detail*]
   }
@@ -139,7 +147,7 @@ view: +balance_sheet_transactions {
     type: sum
     group_label: " Intercompany Elimitation Report"
     value_format_name: decimal_0
-    sql: iff(${transaction_subsidiary_name} = 'Deel Inc' and ${parent_account_number} = '160100',${usd_amount}, 0) ;;
+    sql: iff(${transaction_subsidiary_name} = 'Deel Inc' and ${parent_account_number} = '160100',${amount_usd_negative}, 0) ;;
     description: "IC Receivable VENDOR CLIENT"
     drill_fields: [detail*]
   }
@@ -148,7 +156,7 @@ view: +balance_sheet_transactions {
     type: sum
     group_label: " Intercompany Elimitation Report"
     value_format_name: decimal_0
-    sql: iff(${transaction_subsidiary_name} = 'Deel Inc' and ${parent_account_number} = '200500',${usd_amount}, 0) ;;
+    sql: iff(${transaction_subsidiary_name} = 'Deel Inc' and ${parent_account_number} = '200500',${amount_usd_negative}, 0) ;;
     description: "Related Parties Payables"
     drill_fields: [detail*]
   }
@@ -157,7 +165,7 @@ view: +balance_sheet_transactions {
     type: sum
     group_label: " Intercompany Elimitation Report"
     value_format_name: decimal_0
-    sql: iff(${transaction_subsidiary_name} = 'Deel Inc' and ${parent_account_number} = '135000',${usd_amount}, 0) ;;
+    sql: iff(${transaction_subsidiary_name} = 'Deel Inc' and ${parent_account_number} = '135000',${amount_usd_negative}, 0) ;;
     description: "Related Parties Receivable  "
     drill_fields: [detail*]
   }
@@ -186,7 +194,7 @@ view: +balance_sheet_transactions {
     type: sum
     group_label: " Intercompany Elimitation Report"
     value_format_name: decimal_0
-    sql: iff(${account_number} = '130360',${usd_amount}, 0) ;;
+    sql: iff(${account_number} = '130360',${amount_usd_negative}, 0) ;;
     description: "ACCOUNTS RECEIVABLE- I/C : Deel US - Inc"
     drill_fields: [detail*]
   }
@@ -195,7 +203,7 @@ view: +balance_sheet_transactions {
     type: sum
     group_label: " Intercompany Elimitation Report"
     value_format_name: decimal_0
-    sql: iff(${account_number} = '200260',${usd_amount}, 0) ;;
+    sql: iff(${account_number} = '200260',${amount_usd_negative}, 0) ;;
     description: "ACCOUNTS PAYABLES I/C : Deel US - Inc"
     drill_fields: [detail*]
   }
@@ -204,7 +212,7 @@ view: +balance_sheet_transactions {
     type: sum
     group_label: " Intercompany Elimitation Report"
     value_format_name: decimal_0
-    sql: iff(${account_number} = '135003',${usd_amount}, 0) ;;
+    sql: iff(${account_number} = '135003',${amount_usd_negative}, 0) ;;
     description: "Related Parties Receivable : Deel Inc"
     drill_fields: [detail*]
   }
@@ -213,7 +221,7 @@ view: +balance_sheet_transactions {
     type: sum
     group_label: " Intercompany Elimitation Report"
     value_format_name: decimal_0
-    sql: iff(${account_number} = '200503',${usd_amount}, 0) ;;
+    sql: iff(${account_number} = '200503',${amount_usd_negative}, 0) ;;
     description: "Related Parties Payables : Deel Inc"
     drill_fields: [detail*]
   }
