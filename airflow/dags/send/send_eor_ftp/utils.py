@@ -52,11 +52,7 @@ def load_provider_ftp(**kwargs) -> str:
     looker_id = providers[provider]["looker_id"]
     path = providers[provider]["filepath"]
 
-    # TODO: REMOVE THIS IF ONCE THANKS BEN ISSUES ARE SORTED
-    if provider == "Ben":
-        get_thanks_ben_data(target_file)
-    else:
-        create_looker_csv(looker_id, target_file)
+    create_looker_csv(looker_id, target_file)
     s3.archive(target_file, "ftp_files")
 
     # Need to add these to doppler
@@ -135,32 +131,6 @@ def sftp_file(
     # Close
     sftp.close()
     transport.close()
-    return
-
-
-# TODO: Remove this method after thanks ben issues are sorted.
-def get_thanks_ben_data(target_file):
-    """Get Thanks Ben data."""
-    import csv
-    from deel_custom_packages.utils.snowflake_utils import execute_query
-    import logging
-    import os
-
-    log = logging.getLogger("airflow.task")
-    base_path = os.path.dirname(os.path.abspath(__file__))
-    sql_file = os.path.join(base_path, "temp_thanks_ben.sql")
-    with open(sql_file, "r") as file:
-        sql = file.read()
-    data = execute_query(sql, returns_results=True)
-
-    if not data:
-        return
-    keys = data[0].keys()
-    with open(target_file, "w", newline="") as output_file:
-        dict_writer = csv.DictWriter(output_file, fieldnames=keys)
-        dict_writer.writeheader()
-        dict_writer.writerows(data)
-    log.info(f"Thanks Ben data written to {target_file}")
     return
 
 
