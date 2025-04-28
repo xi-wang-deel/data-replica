@@ -1748,3 +1748,11 @@ models:
     - name: outbound_inbound
       description: |
         {{ doc("int_zendesk_support_deel_tickets__outbound_inbound") }}
+
+    - name: escalation_macro_type
+      description: |
+        {{ doc("zendesk_support_deel_tickets__escalation_macro_type") }}
+
+    - name: fintech_escalation_type
+      description: |
+        {{ doc("zendesk_support_deel_tickets__fintech_escalation_type") }}

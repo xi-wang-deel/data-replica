@@ -2939,3 +2939,7 @@ models:
       - name: customfield_18153_time_required_after_automation
         description: |
           {{ doc("int_jira_deel_issues__customfield_18153_time_required_after_automation") }}
+
+      - name: customfield_15120_original_due_date
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15120_original_due_date") }}

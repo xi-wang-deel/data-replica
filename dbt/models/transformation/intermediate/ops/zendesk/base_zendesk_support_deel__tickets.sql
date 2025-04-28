@@ -321,6 +321,8 @@ final as (
         tickets.g2n_have_you_been_overpaid_or_underpaid,
         tickets.escalation_decline_reason,
         tickets.outbound_inbound,
+        tickets.escalation_macro_type,
+        tickets.fintech_escalation_type,
 
         airc.ai_root_cause,
         cm2.domain_label as ai_domain,

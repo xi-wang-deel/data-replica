@@ -312,6 +312,8 @@ final as (
         t.sf_team_size,
         t.zd_profile_type,
         t.admin_tag,
+        t.escalation_macro_type,
+        t.fintech_escalation_type,
 
         substring(t.description, position('Amount: **', t.description) + 10, position('USD', t.description) + -11) as advance_amount,
         substring(t.description, position('Contract ID', t.description) + 15, 7) as quote_contract_id,

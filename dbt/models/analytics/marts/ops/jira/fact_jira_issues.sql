@@ -918,6 +918,7 @@ final as (
         issues.resolved_at,
         issues.jira_display_resolved_at,
         issues.due_date,
+        issues.customfield_15120_original_due_date,
         issues.ticket_start_date,
         issues.first_assigned_at,
         issues.sla_starting_timer,

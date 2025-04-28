@@ -2510,6 +2510,13 @@ Source: JIRA  - customfield_19023 -
 Business Owner: susan.mbogo@deel.com
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_15120_original_due_date %}
+GSC Service Desk: Original Due Date - 
+label: Original Due Date - 
+Source: JIRA  - customfield_15120 - 
+Business Owner: susan.mbogo@deel.com
+{% enddocs %}
+
 {% docs int_jira_deel_issues__customfield_15061_deal_desk_order_form_creation %}
 COHD Project: Deal Desk - Order Form Creation -
 Source: JIRA customfield_15061 -

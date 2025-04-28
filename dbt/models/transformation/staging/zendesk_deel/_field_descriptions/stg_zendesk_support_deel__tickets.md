@@ -578,3 +578,13 @@ Organization name is not Deel
 submitter is an agent (or is it requester?)
 first comment is public
 {% enddocs %}
+
+{% docs zendesk_support_deel_tickets__escalation_macro_type %} 
+Categorizes the type of escalation macros used in Zendesk tickets.
+Represents predefined escalation flows triggered during support interactions.
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__fintech_escalation_type %} 
+Classifies escalations related to fintech issues in Zendesk tickets.
+This field helps differentiate specific types of fintech-related escalations.
+{% enddocs %}

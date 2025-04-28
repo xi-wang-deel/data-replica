@@ -2777,3 +2777,7 @@ models:
       - name: satisfaction_rating_agent_user_id
         description: |
           {{ doc("int_jira_deel_issues__satisfaction_rating_agent_user_id") }}
+
+      - name: customfield_15120_original_due_date
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15120_original_due_date") }}

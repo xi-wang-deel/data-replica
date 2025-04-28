@@ -487,6 +487,24 @@ view: tickets{
       description: "Number of incorrect Jira escalations from this ticket"
     }
 
+    dimension: escalation_macro_type {
+    group_item_label: "Escalation Macro Type"
+    group_label: "Escalations from this ticket"
+    type: string
+    sql: ${TABLE}.escalation_macro_type ;;
+    description: "Categorizes the type of escalation macros used in Zendesk tickets.
+    Represents predefined escalation flows triggered during support interactions."
+    }
+
+    dimension: fintech_escalation_type {
+      group_item_label: "FinTech Escalation Type"
+      group_label: "Escalations from this ticket"
+      type: string
+      sql: ${TABLE}.fintech_escalation_type ;;
+      description: "Classifies escalations related to fintech issues in Zendesk tickets.
+      This field helps differentiate specific types of fintech-related escalations."
+    }
+
     dimension: is_l1_customer_support_ticket {
       group_item_label: "Is L1 Support Ticket?"
       group_label: "» Tickets"

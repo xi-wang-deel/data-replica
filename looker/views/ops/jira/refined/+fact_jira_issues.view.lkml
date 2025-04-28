@@ -814,7 +814,9 @@ view: +fact_jira_issues {
   }
 
 
-  dimension: is_resolved_before_due_date  {
+ dimension: is_resolved_before_due_date  {
+    label: "Is Resolved Before Due Date?"
+    group_label: "Due Date"
     type: yesno
     sql:  case
       when ${resolved_at_raw} < ${due_date_raw} then true end;;
@@ -823,6 +825,8 @@ view: +fact_jira_issues {
 
 
   dimension: is_resolved_before_or_on_due_date  {
+    label: "Is Resolved Before or On Due Date?"
+    group_label: "Due Date"
     type: yesno
     sql:  case
             when ${created_at_date} = ${due_date_date} and ${resolved_at_date} = ${due_date_date}
@@ -831,6 +835,51 @@ view: +fact_jira_issues {
               then true
           end;;
     description: "Custom definition for PSD. True if resolved before due date, or resolved on due date when created on due date"
+  }
+
+  dimension: is_resolved_before_original_due_date  {
+    label: "Is Resolved Before Original Due Date?"
+    group_label: "Due Date"
+    type: yesno
+    sql: case
+      when ${resolved_at_raw} < ${customfield_15120_original_due_date_raw} then true
+    end ;;
+    description: "True if resolution date is before the original due date"
+  }
+
+  dimension: is_resolved_before_or_on_original_due_date  {
+    label: "Is Resolved Before or On Original Due Date?"
+    group_label: "Due Date"
+    type: yesno
+    sql: case
+      when ${created_at_date} = ${customfield_15120_original_due_date_date} and ${resolved_at_date} = ${customfield_15120_original_due_date_date}
+        then true
+      when ${resolved_at_date} < ${customfield_15120_original_due_date_date}
+        then true
+    end ;;
+    description: "True if resolved before the original due date, or resolved on original due date when created on original due date"
+  }
+
+  dimension: is_resolved_48h_before_due_date {
+    label: "Is Resolved 48h Before Due Date?"
+    group_label: "Due Date"
+    type: yesno
+    sql: CASE
+          WHEN ${resolved_at_raw} <= DATEADD(hour, -48, ${due_date_raw})
+            THEN TRUE
+        END ;;
+    description: "True if resolution date is 48 hours or more before due date"
+  }
+
+  dimension: is_resolved_48h_before_original_due_date {
+    label: "Is Resolved 48h Before Original Due Date?"
+    group_label: "Due Date"
+    type: yesno
+    sql: CASE
+          WHEN ${resolved_at_raw} <= DATEADD(hour, -48, ${customfield_15120_original_due_date_raw})
+            THEN TRUE
+        END ;;
+    description: "True if resolution date is 48 hours or more before original due date"
   }
 
   dimension: hrx_daily_tasks_category {

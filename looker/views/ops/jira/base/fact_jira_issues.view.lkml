@@ -1243,9 +1243,10 @@ dimension_group: sla_starting_timer{
     description: "Issue Resolution Timestamp"
   }
 
-  dimension_group: due_date{
+    dimension_group: due_date{
     type: time
-    group_label: "Due Date at"
+    label: "0 - Due Date"
+    group_label: "Due Date"
     timeframes: [
       raw,
       time,
@@ -1260,6 +1261,30 @@ dimension_group: sla_starting_timer{
     sql: ${TABLE}.due_date ;;
     description: "Issue Due Date Timestamp"
   }
+
+  dimension_group: customfield_15120_original_due_date{
+    type: time
+    label: "1 - Original Due Date"
+    group_label: "Due Date"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    #convert_tz: no
+    #datatype: date
+    sql: ${TABLE}.customfield_15120_original_due_date ;;
+    description: "Issue Original Due Date Timestamp
+    RSD Service Desk: Original Due Date -
+    label: Original Due Date -
+    Source: JIRA  - customfield_15120 -
+    Business Owner: susan.mbogo@deel.com"
+  }
+
 
   dimension_group: was_escalated_at{
     label: "Escalated At"

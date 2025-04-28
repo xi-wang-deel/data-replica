@@ -959,6 +959,7 @@ final as ( -- final to combine all CTEs
         try_to_date(aifhf.gsc_peo_preferred_go_live_date) as gsc_peo_preferred_go_live_date,
         try_to_date(aifhf.gsc_peo_prospect_confirmation_date) as gsc_peo_prospect_confirmation_date,
         aifhf.customfield_19023_gsc_rfp_escalation_team,
+        try_to_date(aifhf.customfield_15120_original_due_date) as customfield_15120_original_due_date,
         --GOISD_project
         trim(aifhf.goisd_additional_score_1, '%') as goisd_additional_score_1,
         trim(aifhf.goisd_additional_score_2, '%') as goisd_additional_score_2,
