@@ -56,13 +56,16 @@ base_tms as ( /* select tms provider per invoice */
         ) = 1
 ),
 
-manual_revenue_legal_consulting as ( /* invoices that were uploaded manually in fact revenues, without the invoice_id */
+service_reports as (
     select
         invoice_id,
+        /* invoices that were uploaded manually in fact revenues, without the invoice_id */
         max(iff(type in ('global_hr_consulting_project_fee'), true, false)) as is_hr_consulting_fee,
-        max(iff(type in ('global_hr_consulting_annual_subscription_fee'), true, false)) as is_annual_hr_consulting_fee
+        max(iff(type in ('global_hr_consulting_annual_subscription_fee'), true, false)) as is_annual_hr_consulting_fee,
+
+        sum(iff(type in ('peo_payroll_cost'), amount, 0)) as peo_payroll_cost_lc
     from {{ ref('stg_deel_public__service_reports') }}
-    where type in ('global_hr_consulting_project_fee', 'global_hr_consulting_annual_subscription_fee')
+    where type in ('global_hr_consulting_project_fee', 'global_hr_consulting_annual_subscription_fee', 'peo_payroll_cost', 'peo_fee')
     group by all
 ),
 
@@ -338,8 +341,8 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
     select
         invoice_id,
         sum(iff(is_revenue, total, 0)) as revenue_lc,
-        sum(iff(is_revenue, total_usd, 0)) as revenue_usd,
         sum(iff(is_employee_funding and is_not_payable_gp_funding = false, total, 0)) as employee_funding_lc,
+        sum(iff(is_revenue, total_usd, 0)) as revenue_usd,
         sum(iff(is_employee_funding and is_not_payable_gp_funding = false, total_usd, 0)) as employee_funding_usd,
         sum(iff(is_gp_liability, total, 0)) as gp_liability_lc,
         sum(iff(is_gp_liability, total_usd, 0)) as gp_liability_usd,
@@ -607,8 +610,8 @@ child_invoices as ( /* select child invoices */
         /*invoice line item*/
         li.local_tax_reimbursement_fee_lc,
         li.local_tax_reimbursement_fee_lc / i.conversion_rate as local_tax_reimbursement_fee_usd,
-        li.peo_payroll_cost_lc as peo_payroll_cost_lc,
-        peo_payroll_cost_lc / i.conversion_rate as peo_payroll_cost_usd,
+        coalesce(li.peo_payroll_cost_lc, sr.peo_payroll_cost_lc) as peo_payroll_cost_lc,
+        coalesce(li.peo_payroll_cost_lc, sr.peo_payroll_cost_lc) / i.conversion_rate as peo_payroll_cost_usd,
 
         /*shield*/
         coalesce(sd.shield_parent_invoice_id, i.parent_invoice_id) as adjusted_parent_invoice_id,
@@ -697,9 +700,9 @@ child_invoices as ( /* select child invoices */
         /* invoices that were uploaded manually in fact revenues, without the invoice_id. for these invoices we'll allocate the full invoice amount to manual_invoices_revenue_lc */
         case
             when i.status = 'refunded' then 0
-            when i.type = 'LEGAL_CONSULTING' and i.issued_at < '2024-02-01' and lc.is_hr_consulting_fee then i.amount
+            when i.type = 'LEGAL_CONSULTING' and i.issued_at < '2024-02-01' and sr.is_hr_consulting_fee then i.amount
             when
-                i.type = 'LEGAL_CONSULTING' and i.issued_at < '2024-02-01' and lc.is_annual_hr_consulting_fee
+                i.type = 'LEGAL_CONSULTING' and i.issued_at < '2024-02-01' and sr.is_annual_hr_consulting_fee
                 then -1 * i.amount * datediff(month, '2024-02-01', i.issued_at) / 12
             when i.type = 'LEGAL_EQUITY' and i.issued_at < '2024-02-01' then i.amount
             else 0
@@ -727,8 +730,8 @@ child_invoices as ( /* select child invoices */
             on i.contract_id = bc.contract_id
         left join fact_invoice_line_item as li
             on i.invoice_id = li.invoice_id
-        left join manual_revenue_legal_consulting as lc
-            on i.invoice_id = lc.invoice_id
+        left join service_reports as sr
+            on i.invoice_id = sr.invoice_id
 ),
 
 final as (
@@ -933,7 +936,7 @@ final as (
             + coalesce(r.total_gp_revenue_lc, 0)
             + coalesce(r.us_payroll_fee_lc, 0)
             + coalesce(r.mobility_fee_lc, 0)
-            + coalesce(r.peo_fee_usd, 0)
+            + coalesce(r.peo_fee_lc, 0)
             + coalesce(r.travel_insurance_revenue_lc, 0)
             + coalesce(r.wework_access_fee_revenue_lc, 0)
             + coalesce(r.hofy_equipment_revenue_lc, 0)
@@ -994,7 +997,7 @@ final as (
             + coalesce(r.total_gp_revenue_usd, 0)
             + coalesce(r.us_payroll_fee_usd, 0)
             + coalesce(r.mobility_fee_usd, 0)
-            + coalesce(r.peo_fee_lc, 0)
+            + coalesce(r.peo_fee_usd, 0)
             + coalesce(r.travel_insurance_revenue_usd, 0)
             + coalesce(r.wework_access_fee_revenue_usd, 0)
             + coalesce(r.hofy_equipment_revenue_usd, 0)

@@ -40,6 +40,7 @@ with final as (
         allocated_amount,
         allocated_amount_usd,
         total_allocated_to_invoices_amount,
+        reserved_funds_for_invoice,
         tms_amount,
         tms_fee,
         tms_usd_amount,

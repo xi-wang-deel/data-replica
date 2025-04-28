@@ -45,6 +45,16 @@ base_ipt_refunded as (/* amount from manual refunds */
     group by all
 ),
 
+payments_transaction_allocations__reserved_funds as (
+    select
+        payments_transaction_id,
+        sum(amount) as reserved_funds_for_invoice
+    from payments_transaction_allocations
+    where
+        resource_type = 'RESERVED_FUNDS'
+    group by all
+),
+
 payments_transaction_allocations__payments_statements as (/*payment statements from allocation tool*/
     select
         i.*,
@@ -86,6 +96,7 @@ base_ipt as (/* payment_transaction and invoice allocated amount */
         i.allocated_amount,
         i.allocated_amount_usd,
         i.total_allocated_to_invoices_amount,
+        rf.reserved_funds_for_invoice,
 
         ar.invoice_id is not null as is_automatically_reconciled,
 
@@ -95,6 +106,8 @@ base_ipt as (/* payment_transaction and invoice allocated amount */
             on i.payments_transaction_id = tr.payment_transaction_id
         left join int_client_balance_transactions as cb
             on i.payments_transaction_id = cb.payments_transaction_id
+        left join payments_transaction_allocations__reserved_funds as rf
+            on i.payments_transaction_id = rf.payments_transaction_id
         left join base_ipt_refunded as ir
             on i.payments_transaction_id = ir.payments_transaction_id
         left join {{ ref('stg_deel_admin__payments_transaction_info') }} as pt
@@ -124,6 +137,7 @@ payments_transaction_allocations__client_balance_exclude_ps as (/*keep only clie
         0 as allocated_amount,
         0 as allocated_amount_usd,
         0 as total_allocated_to_invoices_amount,
+        0 as reserved_funds_for_invoice,
 
         false as is_automatically_reconciled,
 
@@ -236,6 +250,7 @@ base_ipt_unioned_tms as (/* join IPT (InvoicePaymentTransaction) with TMS */
         bi.allocated_amount,
         bi.allocated_amount_usd,
         bi.total_allocated_to_invoices_amount,
+        bi.reserved_funds_for_invoice,
         coalesce(bt_2024.amount, bt_p.amount, bt_ip.amount, bt_i.amount) as tms_amount,
         coalesce(bt_2024.fee, bt_p.fee, bt_ip.fee, bt_i.fee) as tms_fee,
         coalesce(bt_2024.usd_amount, bt_p.usd_amount, bt_ip.usd_amount, bt_i.usd_amount) as tms_usd_amount,
@@ -327,13 +342,14 @@ with_status as ( /* calculated fields */
         bt.allocated_amount,
         bt.allocated_amount_usd,
         bt.total_allocated_to_invoices_amount,
+        bt.reserved_funds_for_invoice,
         bt.tms_amount,
         bt.tms_fee,
         bt.tms_usd_amount,
         bt.tms_usd_fee,
 
         bt.total_allocated_to_invoices_amount + bt.allocated_to_balance as total_allocated_amount,
-        round(bt.tms_amount - total_allocated_amount + bt.refunded_amount, 2) as to_be_allocated_amount,
+        round(bt.tms_amount - total_allocated_amount + bt.refunded_amount - bt.reserved_funds_for_invoice, 2) as to_be_allocated_amount,
         case
             when bt.tms_amount is null then 'missing_treasury_amount'
             when to_be_allocated_amount >= -1 then 'no_issues_allocation_amount'
@@ -385,6 +401,7 @@ final as (
         allocated_amount,
         allocated_amount_usd,
         total_allocated_to_invoices_amount,
+        reserved_funds_for_invoice,
         tms_amount,
         tms_fee,
         tms_usd_amount,

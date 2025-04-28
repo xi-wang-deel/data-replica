@@ -130,7 +130,11 @@ models:
 
       - name: total_allocated_to_invoices_amount
         description: |
-          {{ doc("int_invoice_payments_allocation__total_allocated_to_invoices_amount") }}          
+          {{ doc("int_invoice_payments_allocation__total_allocated_to_invoices_amount") }}
+
+      - name: reserved_funds_for_invoice
+        description: |
+          {{ doc("int_invoice_payments_allocation__reserved_funds_for_invoice") }}          
 
       - name: is_duplicated_ipt
         description: |

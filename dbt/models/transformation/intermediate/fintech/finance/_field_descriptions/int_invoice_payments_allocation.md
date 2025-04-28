@@ -107,6 +107,10 @@ Financial Transaction amount in USD
 Financial Transaction fee in USD
 {% enddocs %}
 
+{% docs int_invoice_payments_allocation__reserved_funds_for_invoice %}
+Amount from allocation tool when resource_type = 'RESERVED_FUNDS'
+{% enddocs %}
+
 {% docs int_invoice_payments_allocation__to_be_allocated_amount %}
 Difference between (TMS Amount + TMS fee) - total_allocated_amount
 {% enddocs %}

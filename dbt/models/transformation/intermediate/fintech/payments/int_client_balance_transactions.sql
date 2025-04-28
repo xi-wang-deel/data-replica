@@ -90,6 +90,9 @@ final as (
         cbt.type,
         case
             when pcb.is_client_balance_transaction and cbt.type = 'OVERPAYMENT' then 'BALANCE_TRANSFER'
+            when
+                cbt.idempotency_key like '%FutureEORBalance%' and cbt.type in ('EOR_FUNDING_PAY_OUT', 'EOR_FUNDING_PAY_IN')
+                then concat(cbt.type, '_NETTING')
             else cbt.type
         end as adjusted_type,
         -- Numerics
