@@ -436,12 +436,19 @@ view: fact_emails {
     sql: case when ${has_rendered_failure} = 'Yes' then ${email_id} end;;
   }
 
-  measure: emails_with_action_completed {
+  measure: emails_with_action_completed_60_mins {
     type: count_distinct
     sql: ${email_id} ;;
     filters: [has_action_completed_60_mins: "Yes"]
     description: "An email is considered action completed if a matching Amplitude event_type was fired by the same profile within 60 minutes after the email was sent"
   }
+
+measure: emails_with_action_completed_no_time_filter {
+  type: count_distinct
+  sql: ${email_id} ;;
+  filters: [action_completed_date: "-NULL"]
+  description: "Counts distinct emails where action_completed_date is present, regardless of the time window"
+}
 
   measure: open_rate {
     type: number
@@ -475,10 +482,17 @@ view: fact_emails {
     sql: ${emails_clicked}/NULLIF(${emails_opened},0);;
   }
 
+  measure: task_completion_rate_60_mins {
+    type: number
+    value_format: "0.0%"
+    sql: ${emails_with_action_completed_60_mins}/NULLIF(${emails_delivered},0);;
+    description: "Number of actionable emails that led to an Amplitude event within 60 minutes / Total number of actionable emails delivered"
+  }
+
   measure: task_completion_rate {
     type: number
     value_format: "0.0%"
-    sql: ${emails_with_action_completed}/NULLIF(${emails_delivered},0);;
+    sql: ${emails_with_action_completed_no_time_filter}/NULLIF(${emails_delivered},0);;
     description: "Number of actionable emails that led to an Amplitude event within 60 minutes / Total number of actionable emails delivered"
   }
 
