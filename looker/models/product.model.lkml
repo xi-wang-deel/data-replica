@@ -250,6 +250,36 @@ explore: fact_organization_whitelabel_monthly  {
   }
 }
 
+explore: fact_partner_portal_relationships {
+  label: "Partner Portal Relationships"
+  group_label: "Connectivity - Partner Portals"
+  from: fact_partner_portal_relationships
+  view_label: "» Partner Portal Relationships"
+
+  join: partner_organization {
+    from: dim_organization
+    relationship: one_to_many
+    view_label: "Partner Organization Details"
+    type: left_outer
+    sql_on: ${partner_organization.organization_id} = ${fact_partner_portal_relationships.partner_organization_id} ;;
+  }
+  join: client_organization {
+    from: dim_organization
+    relationship: one_to_many
+    view_label: "Client Organization Details"
+    type: left_outer
+    sql_on: ${client_organization.organization_id} = ${fact_partner_portal_relationships.client_organization_id} ;;
+  }
+
+  join: dim_whitelabel_resellers {
+    from: dim_whitelabel_resellers
+    view_label: "Partner White Label Details"
+    relationship: one_to_one
+    type: full_outer
+    sql_on: ${dim_whitelabel_resellers.organization_id} = ${fact_partner_portal_relationships.partner_organization_id} ;;
+  }
+}
+
 explore: fact_api_requests {
   label: "API Activity"
   group_label: "Connectivity - API"
