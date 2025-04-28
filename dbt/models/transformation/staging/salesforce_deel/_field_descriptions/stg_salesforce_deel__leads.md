@@ -20,6 +20,14 @@ The email domain of the email address of the contact
 Full name
 {% enddocs %}
 
+{% docs stg_salesforce_deel_leads__first_name %}
+First name of the lead
+{% enddocs %}
+
+{% docs stg_salesforce_deel_leads__last_name %}
+Last name of the lead
+{% enddocs %}
+
 {% docs stg_salesforce_deel_leads__title %}
 The lead's title
 {% enddocs %}
@@ -250,14 +258,6 @@ True if the user has opted out of being contacted by email
 
 {% docs stg_salesforce_deel_leads__meeting_type_booked %}
 Meeting type that prospect booked on our website - it is stamped by Chilipiper/Cal.com widgets - 75% populated as inbound demo
-{% enddocs %}
-
-{% docs stg_salesforce_deel_leads__first_name %}
-First name of the user
-{% enddocs %}
-
-{% docs stg_salesforce_deel_leads__last_name %}
-Last name of the user
 {% enddocs %}
 
 {% docs stg_salesforce_deel_leads__linkedin_url %}

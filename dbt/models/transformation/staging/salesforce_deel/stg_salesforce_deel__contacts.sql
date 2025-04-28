@@ -29,10 +29,10 @@ with final as (
         hash_email_id_c as hashed_email_id,
 
         -- Strings
-        first_name,
-        last_name,
+        nullif(first_name, '[not provided]') as first_name,
+        nullif(last_name, '[not provided]') as last_name,
+        nullif(name, '[not provided]') as name,
         linkedin_url_c as linkedin_url,
-        name,
         email,
         split_part(email, '@', 2) as email_domain,
         title,
@@ -118,7 +118,12 @@ with final as (
     from {{ source('salesforce', 'contact') }}
     where
         name not ilike '%test%'
+        -- both first and last name shouldn't be 1 char at the same time
+        and (len(first_name) > 1 or len(last_name) > 1)
+        and first_name != last_name
         and not email ilike any ('%test%', '%deel%')
+        -- include NULL status_details
+        and coalesce(status_details, '') not in ('Inaccurate Data', 'Do Not Contact', 'No Longer at Company', 'Job Candidate', 'Competitor', 'Spam')
         and is_deleted = false
 )
 

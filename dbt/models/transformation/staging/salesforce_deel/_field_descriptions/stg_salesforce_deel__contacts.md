@@ -29,6 +29,14 @@ The email domain of the email address of the contact
 Full name
 {% enddocs %}
 
+{% docs stg_salesforce_deel_contacts__first_name %}
+First name of the contact
+{% enddocs %}
+
+{% docs stg_salesforce_deel_contacts__last_name %}
+Last name of the contact
+{% enddocs %}
+
 {% docs stg_salesforce_deel_contacts__title %}
 The lead's title
 {% enddocs %}
@@ -254,14 +262,6 @@ Hashed email address, for use with outbound providers
 
 {% docs stg_salesforce_deel_contacts__demo_booking_status %}
 Booking status of demo
-{% enddocs %}
-
-{% docs stg_salesforce_deel_contacts__first_name %}
-First name of the user
-{% enddocs %}
-
-{% docs stg_salesforce_deel_contacts__last_name %}
-Last name of the user
 {% enddocs %}
 
 {% docs stg_salesforce_deel_contacts__linkedin_url %}

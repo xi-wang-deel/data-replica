@@ -55,6 +55,14 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_contacts__name") }}
 
+      - name: first_name
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__first_name") }}
+
+      - name: last_name
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__last_name") }}
+
       - name: email
         description: |
           {{ doc("stg_salesforce_deel_contacts__email") }}
