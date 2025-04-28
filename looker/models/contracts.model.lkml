@@ -9,6 +9,7 @@ connection: "snowflake_analytics"
 include: "/looker/views/contracts/base/contract_movements_monthly.view.lkml"
 include: "/looker/views/contracts/refined/+contract_movements_monthly.view.lkml"
 include: "/looker/views/contracts/base/deel_service_reports.view.lkml"
+include: "/looker/views/contracts/base/dim_contract_draft_quotes.view.lkml"
 include: "/looker/views/contracts/base/dim_contract_transitions.view.lkml"
 include: "/looker/views/contracts/contractors/base/dim_ai_sow_generation.view.lkml"
 include: "/looker/views/contracts/contractors/base/dim_ic_contracts.view.lkml"
@@ -107,6 +108,10 @@ explore: deel_service_reports {
 
 explore: dim_contract_transitions {
   view_label: "» Contract Transitions"
+}
+
+explore: dim_contract_draft_quotes {
+  view_label: "» Draft Quotes"
 }
 
 explore: dim_ic_contracts {
