@@ -28,11 +28,6 @@ icp as (
     from {{ ref('stg_deel_public__icps') }}
 ),
 
-count_entities as (
-    select count(distinct payroll_legal_entity_id) as total_entities
-    from gp_entity_settings
-),
-
 gp_enabled_date as (
     select
         payroll_legal_entity_id,
@@ -260,17 +255,15 @@ alivere_screening as (
 /* int_entity_assignments is the model to identify the PRMs and PIMs at entity level for GP entities */
 entity_assignments as (
     select distinct
-        ea.legal_entity_id,
-        ea.assigned_role,
-        listagg(distinct u.email, ' | ') within group (order by u.email) over (partition by ea.legal_entity_id, ea.assigned_role) as list_emails
-    from {{ ref('int_entity_assignments_activity') }} as ea
-        left join {{ ref('stg_deel_public__admin_profile') }} as ap -- to get user IDs
-            on ea.admin_profile_id = ap.admin_profile_id
-        left join {{ ref('stg_deel_public__users') }} as u
-            on ap.user_id = u.user_id
+        legal_entity_id,
+        assigned_role,
+        listagg(distinct assigned_email, ' | ') within group (order by assigned_email)
+            over (partition by legal_entity_id, assigned_role)
+            as list_emails
+    from {{ ref('int_entity_assignments_activity') }}
     where
-        ea.is_most_recent_non_deleted = true
-    qualify row_number() over (partition by ea.legal_entity_id order by ea.calendar_activity_date desc) = 1
+        is_most_recent_non_deleted = true
+        and is_month_last_day_or_now = 1
 ),
 
 /* getting the CFM assigned to each country. The CFM for an specific entity will be the CFM of the entity's country  */
@@ -456,11 +449,7 @@ final as (
         end as gp_hard_churn_date,
         mrc.most_recent_approved_cycle_start_date,
 
-        fr.funding_request_g2n_feature_enabled_at,
-
-        -- p90 calculation
-        row_number() over (order by time_to_onboard_entity_days) as row_num,
-        coalesce(row_num >= round(0.9 * entity_count.total_entities, 0), false) as is_p90
+        fr.funding_request_g2n_feature_enabled_at
 
     from gp_entity_settings as settings
         inner join entities
@@ -477,7 +466,6 @@ final as (
             on settings.payroll_legal_entity_id = first_cycle.payroll_legal_entity_id
         left join entities_w_active_payroll_event as active_payroll_event
             on settings.payroll_legal_entity_id = active_payroll_event.payroll_legal_entity_id
-        left join count_entities as entity_count
         left join chart_accounts
             on settings.payroll_legal_entity_id = chart_accounts.payroll_legal_entity_id
         left join first_parallel_cycle_date_by_entity as fpce
@@ -531,5 +519,5 @@ final as (
             on settings.payroll_legal_entity_id = regular_approved.payroll_legal_entity_id
 )
 
-select * exclude row_num
+select *
 from final

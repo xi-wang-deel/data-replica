@@ -122,12 +122,12 @@ Date when the cycle was closed
 {% enddocs %}
 
 {% docs int_payroll_events__payroll_cycle_prm %}
-List of PRMs that executed at least ony action (payroll step) for each payroll cycle.
+List of PRM user emails that executed at least ony action (payroll step) for each payroll cycle.
 The roles considered as PRM are: PRM, PRM Backup, PRM PEO, PYG PRM
 {% enddocs %}
 
 {% docs int_payroll_events__payroll_cycle_pim %}
-List of PIMs that executed at least ony action (payroll step) for each payroll cycle.
+List of PIM user emails that executed at least ony action (payroll step) for each payroll cycle.
 The roles considered as PIM are: PIM, PIM Backup and PIM Team Lead
 {% enddocs %}
 

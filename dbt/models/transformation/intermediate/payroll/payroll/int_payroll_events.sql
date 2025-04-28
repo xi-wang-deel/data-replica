@@ -36,15 +36,10 @@ stg_users as (
 /* int_country_assignments is the model to identify all PRMs and PIMs for EOR, GP and PEO */
 country_assignments as (
     select
-        ca.assigned_role,
-        ca.country_code,
-        ap.user_id
-    from {{ ref('int_country_assignments_activity') }} as ca
-        left join {{ ref('stg_deel_public__admin_profile') }} as ap -- to get user IDs
-            on ca.admin_profile_id = ap.admin_profile_id
-    where
-        ca.is_most_recent_non_deleted = true
-    qualify row_number() over (partition by ca.country_assignment_id order by ca.calendar_activity_date desc) = 1
+        assigned_role,
+        country_code,
+        assigned_user_id as user_id
+    from {{ ref('int_country_assignments_activity') }}
 ),
 
 /* getting the full list of PRMs */

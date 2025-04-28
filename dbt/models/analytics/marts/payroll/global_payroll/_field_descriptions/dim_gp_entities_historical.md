@@ -1,11 +1,11 @@
 # dim_gp_entities_historical
 
 {% docs dim_gp_entities_historical__entity_prm %}
-List of assigned PRMs at entity level
+Profile email list of assigned PRMs at entity level
 {% enddocs %}
 
 {% docs dim_gp_entities_historical__entity_pim %}
-List of assigned PIMs at entity level
+Profile email list of assigned PIMs at entity level
 {% enddocs %}
 
 {% docs dim_gp_entities_historical__country_cfm %}
@@ -202,10 +202,6 @@ Entity first payroll submission timestamp for PARALLEL cycles
 
 {% docs dim_gp_entities_historical__gp_soft_churn_date %}
 Date of when the entity soft churned
-{% enddocs %}
-
-{% docs dim_gp_entities_historical__is_p90 %}
-TRUE if the entity is among the 10% of entities with the longest integration time
 {% enddocs %}
 
 {% docs dim_gp_entities_historical__updated_at %}

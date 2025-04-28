@@ -225,10 +225,6 @@ models:
         description: |
           {{ doc("dim_gp_entities_historical__gp_soft_churn_date") }}                    
 
-      - name: is_p90
-        description: |
-          {{ doc("dim_gp_entities_historical__is_p90") }}
-
       - name: updated_at
         description: |
           {{ doc("dim_gp_entities_historical__updated_at") }}
