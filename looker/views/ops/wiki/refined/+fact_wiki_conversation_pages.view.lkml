@@ -298,6 +298,116 @@ view: +fact_wiki_conversation_pages {
     description: "Median feedback score for unanswered questions, considering only the top-ranked record for each conversation content ID."
   }
 
+  #########################
+  # 4 - AISAT Metrics
+  #########################
+
+  measure: avg_AISAT_score {
+    label: "Avg AISAT Score"
+    group_label: "4 - AISAT Metrics"
+    group_item_label: "Avg AISAT Score"
+    type: average_distinct
+    value_format: "0.00"
+    sql: ${final_sat_score} ;;
+    sql_distinct_key: ${conversation_id} ;;
+    drill_fields: [conversation_chat_details*]
+    description: "The average overall final AI-SAT score (1-5), distinct by each conversation id , considering only the top-ranked record for each conversation content ID"
+  }
+
+  measure: avg_agent_communication_score {
+    label: "Avg Agent Communication Score"
+    group_label: "4 - AISAT Metrics"
+    group_item_label: "Avg Agent Communication Score"
+    type: average_distinct
+    value_format: "0.00"
+    sql: ${agent_communication_score} ;;
+    sql_distinct_key: ${conversation_id} ;;
+    drill_fields: [conversation_chat_details*]
+    description: "The average Agent Communication AI-SAT score (1-5), distinct by each conversation id , considering only the top-ranked record for each conversation content ID"
+  }
+
+  measure: avg_customer_sentiment_score {
+    label: "Avg Customer Sentiment Score"
+    group_label: "4 - AISAT Metrics"
+    group_item_label: "Avg Customer Sentiment Score"
+    type: average_distinct
+    value_format: "0.00"
+    sql: ${customer_sentiment_score} ;;
+    sql_distinct_key: ${conversation_id} ;;
+    drill_fields: [conversation_chat_details*]
+    description: "The average Customer Sentiment AI-SAT score (1-5), distinct by each conversation id , considering only the top-ranked record for each conversation content ID"
+  }
+
+  measure: avg_resolution_score {
+    label: "Avg Resolution Score"
+    group_label: "4 - AISAT Metrics"
+    group_item_label: "Avg Resolution Score"
+    type: average_distinct
+    value_format: "0.00"
+    sql: ${resolution_score} ;;
+    sql_distinct_key: ${conversation_id} ;;
+    drill_fields: [conversation_chat_details*]
+    description: "The average resolution AI-SAT score (1-5), distinct by each conversation id, considering only the top-ranked record for each conversation content ID"
+  }
+
+  #########################
+  # 5 - Deflection Metrics
+  #########################
+
+  measure: count_chat_support_conversations {
+    type: count_distinct
+    sql: ${conversation_id} ;;
+    group_label: "5 - Deflection Metrics"
+    filters: [user_category: "chat_support_client, chat_support_worker, deel_everywhere"]
+    description: "Count of chat support conversations"
+    drill_fields: [conversation_chat_details*]
+  }
+
+  measure: count_abandoned_conversations {
+    type: count_distinct
+    sql: ${conversation_id} ;;
+    group_label: "5 - Deflection Metrics"
+    filters: [chat_support_conversation_status: "abandoned"]
+    description: "Count of conversations abandoned by users when AI is asking clarification questions"
+    drill_fields: [conversation_chat_details*]
+  }
+
+  measure: count_escalated_conversations {
+    type: count_distinct
+    sql: ${conversation_id} ;;
+    group_label: "5 - Deflection Metrics"
+    filters: [chat_support_conversation_status: "escalated"]
+    description: "Count of conversations requested for escalations"
+    drill_fields: [conversation_chat_details*]
+  }
+
+  measure: count_escalated_conversations_with_tickets {
+    type: count_distinct
+    sql: ${conversation_id} ;;
+    group_label: "5 - Deflection Metrics"
+    filters: [ticket_ids: "-NULL"]
+    description: "Count of conversations failed to deflect and resulted in Zendesk tickets"
+    drill_fields: [conversation_chat_details*]
+  }
+
+  measure: deflection_rate {
+    type: number
+    label: "» Deflection rate"
+    sql: case when ${count_chat_support_conversations} - ${count_abandoned_conversations} > 0 then 1 - ${count_escalated_conversations_with_tickets}/(${count_chat_support_conversations} - ${count_abandoned_conversations}) else 0 end ;;
+    group_label: "5 - Deflection Metrics"
+    value_format_name: percent_1
+    description: "The percentage of chat support conversations (excluding abandoned conversations) have not resulted in a Zendesk ticket"
+  }
+
+  measure: AI_resolve_rate {
+    type: number
+    label: "» AI Resolve Rate"
+    sql: case when ${count_chat_support_conversations} - ${count_abandoned_conversations} > 0 then 1 - ${count_escalated_conversations}/(${count_chat_support_conversations} - ${count_abandoned_conversations}) else 0 end ;;
+    group_label: "5 - Deflection Metrics"
+    value_format_name: percent_1
+    description: "The percentage of chat support conversations (excluding abandoned conversations) have been resolved by AI with no tickets and no escalations request"
+  }
+
 #}
 
 }

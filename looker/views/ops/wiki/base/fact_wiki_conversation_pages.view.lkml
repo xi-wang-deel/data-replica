@@ -174,9 +174,118 @@ view: fact_wiki_conversation_pages {
     description: "Rank of page_id within each conversation content ID group."
   }
 
+  dimension: customer_sentiment_score {
+    type: number
+    group_label: "4 - AI SAT Details"
+    sql: ${TABLE}.customer_sentiment_score ;;
+    description: "A score representing the sentiment of the customer during the interaction."
+  }
+
+  dimension: agent_communication_score {
+    type: number
+    group_label: "4 - AI SAT Details"
+    sql: ${TABLE}.agent_communication_score ;;
+    description: "A score evaluating the quality of the agent's communication with the customer."
+  }
+
+  dimension: resolution_score {
+    type: number
+    group_label: "4 - AI SAT Details"
+    sql: ${TABLE}.resolution_score ;;
+    description: "A score evaluating the effectiveness of the resolution provided to the user."
+  }
+
+  dimension: customer_sentiment_reasoning {
+    type: string
+    group_label: "4 - AI SAT Details"
+    sql: ${TABLE}.customer_sentiment_reasoning ;;
+    description: "A detailed explanation of the customer sentiment score."
+  }
+
+  dimension: agent_communication_reasoning {
+    type: string
+    group_label: "4 - AI SAT Details"
+    sql: ${TABLE}.agent_communication_reasoning ;;
+    description: "A brief explanation or rationale behind the agent communication score, providing insights into why the score was assigned."
+  }
+
+  dimension: resolution_reasoning {
+    type: string
+    group_label: "4 - AI SAT Details"
+    sql: ${TABLE}.resolution_reasoning ;;
+    description: "A detailed explanation of the resolution score."
+  }
+
+  dimension: final_sat_score {
+    type: string
+    group_label: "4 - AI SAT Details"
+    sql: ${TABLE}.final_sat_score ;;
+    description: "The overall final AI-SAT score (1-5)."
+  }
+
+  dimension: ticket_ids {
+    type: string
+    group_label: "5 - AI Deflection Details"
+    sql: ${TABLE}.ticket_ids ;;
+    description: "Lists the IDs of Zendesk tickets associated with the conversation."
+  }
+
+  dimension: chat_support_conversation_status {
+    type: string
+    group_label: "5 - AI Deflection Details"
+    sql: ${TABLE}.chat_support_conversation_status ;;
+    description: "The status of chat support conversation. Can be one of:
+    - `escalated`: conversation was escalated to a support agent
+    - `abandoned`: conversation was marked as abandoned after a support clarification request
+    - `resolved`: conversation was resolved without escalation or abandonment
+    - `unknown`: non-mapped conversations"
+  }
+
+  dimension: count_of_zendesk_tickets {
+    type: number
+    group_label: "5 - AI Deflection Details"
+    sql: ${TABLE}.count_of_zendesk_tickets ;;
+    description: "The total number of Zendesk tickets associated with the conversation."
+  }
+
+  dimension: is_escalated_without_ticket {
+    type: yesno
+    group_label: "5 - AI Deflection Details"
+    sql: ${TABLE}.is_escalated_without_ticket ;;
+    description: "Flags if the conversation was escalated to a support agent but no Zendesk ticket was created."
+  }
+
+  dimension: is_escalated_immediately {
+    type: yesno
+    group_label: "5 - AI Deflection Details"
+    sql: ${TABLE}.is_escalated_immediately ;;
+    description: "Flags if the first message in the conversation was an escalation request to a support agent."
+  }
+
+  dimension: is_support_suggested_by_ai {
+    type: yesno
+    group_label: "5 - AI Deflection Details"
+    sql: ${TABLE}.is_support_suggested_by_ai ;;
+    description: "Flags if the conversation was suggested by AI to escalate."
+  }
+
+  dimension: is_support_suggestion_accepted {
+    type: yesno
+    group_label: "5 - AI Deflection Details"
+    sql: ${TABLE}.is_support_suggestion_accepted ;;
+    description: "Flags if user accepts the suggestion to escalate to a support agent."
+  }
+
+  dimension: is_user_requested_agent_directly {
+    type: yesno
+    group_label: "5 - AI Deflection Details"
+    sql: ${TABLE}.is_user_requested_agent_directly ;;
+    description: "True if the user directly requested an agent instead of asking a question"
+  }
+
   dimension_group: message_created_at {
     label: "Created At"
-    group_label: "4 - Timeframes"
+    group_label: "6 - Timeframes"
     type: time
     timeframes: [
       raw,
