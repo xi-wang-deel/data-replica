@@ -104,6 +104,16 @@ other_ticket_metrics as (
         zd_events.root_ticket_id,
         min(zd_events.event_started_at) as created_at,
         count(distinct case when zd_events.event_category = 'assign' then zd_events.event_starting_value_raw end) as distinct_zd_agents,
+        count(
+            distinct case
+                when zd_events.event_category = 'assign' and zd_events.root_ticket_id = zd_events.ticket_id then zd_events.event_starting_value_raw
+            end
+        ) as distinct_zd_agents_root_ticket,
+        count(
+            distinct case
+                when zd_events.event_category = 'assign' and zd_events.root_ticket_id <> zd_events.ticket_id then zd_events.event_starting_value_raw
+            end
+        ) as distinct_zd_agents_escalated_tickets,
         count(distinct j.jira_assignee_id) as distinct_jira_agents
     from
         int_events_history as zd_events
@@ -150,7 +160,7 @@ final as (
             end
         ) as support_case_status,
         case
-            when tm.last_group_category = 'Mobility' and root_ticket.custom_domain != 'Mobility'
+            when tm.last_group_category = 'Mobility' and root_ticket.custom_domain <> 'Mobility'
                 then 'Other Mobility'
             {% for group_category, case_type in case_type_mapping.items() %}
                 when tm.last_group_category = '{{ group_category }}'
@@ -191,6 +201,9 @@ final as (
         om.distinct_jira_agents,
         -- TODO: update the below to take a distinct count of all agents. Not worried about this at the moment as agents rarely work across both Jira and ZD
         coalesce(om.distinct_zd_agents, 0) + coalesce(om.distinct_jira_agents, 0) as distinct_agents,
+        coalesce(om.distinct_zd_agents_root_ticket, 0) as distinct_agents_root_ticket,
+        coalesce(om.distinct_zd_agents_escalated_tickets, 0) + coalesce(om.distinct_jira_agents, 0) as distinct_agents_escalated_tickets,
+
         deel_ai.conversation_ai_cost_usd,
 
         -- Booleans
@@ -237,7 +250,7 @@ final as (
 
     where
         root_ticket.exclude_from_analytics = false
-        and root_ticket.via_channel_category != 'internal'
+        and root_ticket.via_channel_category <> 'internal'
 )
 
 select *

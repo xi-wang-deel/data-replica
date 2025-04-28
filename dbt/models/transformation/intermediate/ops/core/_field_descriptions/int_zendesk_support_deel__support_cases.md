@@ -25,6 +25,14 @@ Root cause of the root ticket
 Number of distinct agents assigned to the support case, across all tickets
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__support_cases__distinct_agents_root_ticket %}
+Number of distinct agents assigned to the root ticket of the support case
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__distinct_agents_escalated_tickets %}
+Number of distinct agents assigned to all escalated tickets from the support case (excluding the root ticket)
+{% enddocs %}
+
 {% docs int_zendesk_support_deel__support_cases__distinct_issues_involved %}
 Number of distinct Jira issues linked to the support case
 {% enddocs %}

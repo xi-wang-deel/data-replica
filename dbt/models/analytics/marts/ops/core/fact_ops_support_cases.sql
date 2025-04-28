@@ -84,6 +84,8 @@ joined as (
         zd.total_next_reply_time_calendar_seconds as total_nrt_calendar_seconds,
         zd.next_reply_time_instances as nrt_instances,
         zd.distinct_agents,
+        zd.distinct_agents_root_ticket,
+        zd.distinct_agents_escalated_tickets,
         zd.support_case_status,
         zd.case_type,
         zd.escalated_to_zd_at,
@@ -150,6 +152,8 @@ joined as (
         null as total_nrt_calendar_seconds,
         0 as nrt_instances,
         0 as distinct_agents,
+        0 as distinct_agents_root_ticket,
+        0 as distinct_agents_escalated_tickets,
         case
             when chat_support_conversation_status = 'escalated' then 'escalated_no_zd_ticket'
             when chat_support_conversation_status = 'resolved' then 'closed_by_ai'
@@ -232,6 +236,8 @@ final as (
         datediff(second, joined.created_at, joined.closed_at) as time_to_close_calendar_seconds,
         {{ datediff_seconds_excluding_weekends('joined.created_at', 'joined.closed_at') }} as time_to_close_business_seconds,
         joined.distinct_agents,
+        joined.distinct_agents_root_ticket,
+        joined.distinct_agents_escalated_tickets,
         joined.conversation_ai_cost_usd,
 
         -- Timestamps

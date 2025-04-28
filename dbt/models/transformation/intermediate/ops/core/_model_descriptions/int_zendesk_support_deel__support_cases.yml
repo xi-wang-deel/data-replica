@@ -80,6 +80,14 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__distinct_agents") }}
 
+      - name: distinct_agents_root_ticket
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__distinct_agents_root_ticket") }}
+
+      - name: distinct_agents_escalated_tickets
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__distinct_agents_escalated_tickets") }}
+
       - name: distinct_issues_involved
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__distinct_issues_involved") }}
