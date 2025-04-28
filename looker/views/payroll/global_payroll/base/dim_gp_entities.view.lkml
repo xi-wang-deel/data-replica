@@ -134,13 +134,6 @@ view: dim_gp_entities {
     sql: ${TABLE}."ICP_NAME" ;;
   }
 
-  dimension: is_p90_onboarding {
-    group_label: "Entity Information"
-    description: "Indicates if the onboarding_time for this entity is in the 90th percentile"
-    type: yesno
-    sql: ${TABLE}."IS_P90" ;;
-  }
-
   dimension: is_first_onboarded_entity {
     group_label: "Entity Information"
     description: "Indicates if this was the first entity onboarded for the organization"
@@ -230,7 +223,7 @@ view: dim_gp_entities {
   dimension: entity_prm {
     label: "List Entity PRM"
     group_label: "Assigned roles"
-    description: "List of PRMs assigned to the entity. Assigned roles considered: PRM"
+    description: "Profile email list of assigned PRMs at entity level. Assigned roles considered: PRM"
     type: string
     sql: ${TABLE}.entity_prm ;;
   }
@@ -238,7 +231,7 @@ view: dim_gp_entities {
   dimension: entity_pim {
     label: "List Entity PIM"
     group_label: "Assigned roles"
-    description: "List of PIMs assigned to the entity. Assigned roles considered: PIM"
+    description: "Profile email list of assigned PIMs at entity level. Assigned roles considered: PIM"
     type: string
     sql: ${TABLE}.entity_pim ;;
   }

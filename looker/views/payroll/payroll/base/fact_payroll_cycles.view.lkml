@@ -189,7 +189,8 @@ view: fact_payroll_cycles {
     type: string
     group_label: "Payroll Information"
     sql: ${TABLE}.payroll_cycle_prm ;;
-    description: "List of PRMs that executed at least ony action (payroll step) for each payroll cycle.The roles considered as PRM are: PRM, PRM Backup, PRM PEO, PYG PRM"
+    description: "List of PRM user emails that executed at least ony action (payroll step) for each payroll cycle.
+The roles considered as PRM are: PRM, PRM Backup, PRM PEO, PYG PRM"
   }
 
   dimension: payroll_cycle_pim {
@@ -197,7 +198,8 @@ view: fact_payroll_cycles {
     type: string
     group_label: "Payroll Information"
     sql: ${TABLE}.payroll_cycle_pim ;;
-    description: "List of PIMs that executed at least ony action (payroll step) for each payroll cycle. The roles considered as PIM are: PIM, PIM Backup and PIM Team Lead"
+    description: "List of PIM user emails that executed at least ony action (payroll step) for each payroll cycle.
+The roles considered as PIM are: PIM, PIM Backup and PIM Team Lead"
   }
 
   dimension: payroll_payment_method {
