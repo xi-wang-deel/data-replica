@@ -23,8 +23,10 @@ with final as (
         global_payroll_solution_engineer_user_c as global_payroll_solution_engineer_user_id,
         deel_hr_account_owner_c as opportunity_hr_solutions_consultant_id,
         peo_solutions_consultant_c as peo_solutions_consultant_id,
-        original_of_opp_id_c as original_order_form_opportunity_ids,
         mobility_solutions_consultant_c as opportunity_mobility_solutions_consultant_id,
+        original_of_opp_id_c as original_order_form_opportunity_ids,
+        related_associated_opportunity_c as related_associated_opportunity_id,
+        renewal_opportunity_c as renewal_opportunity_id,
 
         -- Strings
         billing_term_c as billing_term,
@@ -119,7 +121,10 @@ with final as (
         no_show_c as is_no_show,
         order_form_c as order_form,
         lp_opportunity_id_c is not null as is_from_legal_pad_migration,
-        iff(type = 'Sales Led Renewal', true, false) as is_sales_led_renewal_quote,
+        iff(type in ('Sales Led Renewal', 'Auto-Renewal'), true, false) as is_renewal,
+        iff(type = 'Sales Led Renewal', true, false) as is_sales_led_renewal,
+        autorenew_c as has_auto_renewal,
+        opted_out_of_auto_renewal_c as has_opted_out_of_auto_renewal,
         credit_roll_over_enabled_c as is_credit_rollover_enabled,
         client_want_open_market_or_ichra_c as benefit_referrals_client_want_open_market_or_ichra,
         client_want_to_transfer_existing_benefit_c as benefit_referrals_client_want_to_transfer_existing_benefit,
@@ -134,6 +139,8 @@ with final as (
         loyalty_credits_c as loyalty_credits,
         partner_credits_c as partner_credits,
         credit_rollover_allowed_c / 100 as credit_rollover_percent_allowed,
+        late_renewal_dd_exception_c as late_renewal_dd_exception_days,
+        autorenew_days_c as auto_renewal_opt_out_days,
         eligible_ee_for_benefits_number_c as benefit_referrals_eligible_ee_for_benefits_number,
         eligible_employees_c as benefit_referrals_eligible_employees,
 
@@ -150,7 +157,9 @@ with final as (
         onboarding_date_c as onboarding_date,
         go_live_date_c as opportunity_go_live_date,
         start_date_c as order_form_start_date,
-        end_date_c as order_form_end_date,        
+        end_date_c as order_form_end_date,
+        auto_renewal_opt_out_date_n_c as previous_auto_renewal_opt_out_date,
+        date_of_opt_out_c as opted_out_of_auto_renewal_date,
 
         -- Timestamps
         created_date as opportunity_created_at,

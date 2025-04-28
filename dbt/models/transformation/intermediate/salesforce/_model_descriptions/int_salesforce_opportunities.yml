@@ -127,13 +127,29 @@ models:
         description: |
           {{ doc("int_salesforce_opportunities__is_superseding_quote") }}
 
+      - name: is_renewal
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_renewal") }}
+
+      - name: is_sales_led_renewal
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_sales_led_renewal") }}
+
       - name: is_credit_rollover_enabled
         description: |
           {{ doc("stg_salesforce_deel_opportunities__is_credit_rollover_enabled") }}
 
       - name: has_quote
         description: |
-          {{ doc("int_salesforce_opportunities__has_quote") }}          
+          {{ doc("int_salesforce_opportunities__has_quote") }}
+
+      - name: has_auto_renewal
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__has_auto_renewal") }}
+
+      - name: has_opted_out_of_auto_renewal
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__has_opted_out_of_auto_renewal") }}
 
       - name: order_form_signed_date
         description: |
@@ -146,6 +162,14 @@ models:
       - name: peo_solutions_consultant_id
         description: |
           {{ doc("stg_salesforce_deel_opportunities__peo_solutions_consultant_id") }}  
+
+      - name: related_associated_opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__related_associated_opportunity_id") }}
+
+      - name: renewal_opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__renewal_opportunity_id") }}      
 
       - name: num_products
         description: |
@@ -315,6 +339,14 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_opportunities__credit_rollover_percent_allowed") }}
 
+      - name: auto_renewal_opt_out_days
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__auto_renewal_opt_out_days") }}
+
+      - name: late_renewal_dd_exception_days
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__late_renewal_dd_exception_days") }}
+
       - name: method_of_booking
         description: |
           {{ doc("stg_salesforce_deel_opportunities__method_of_booking") }}
@@ -326,6 +358,14 @@ models:
       - name: quote_end_date
         description: |
           {{ doc("stg_salesforce_deel_quotes__quote_end_date") }}
+
+      - name: previous_auto_renewal_opt_out_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__previous_auto_renewal_opt_out_date") }}
+
+      - name: opted_out_of_auto_renewal_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opted_out_of_auto_renewal_date") }}
 
       - name: partnership_sub_type
         description: |

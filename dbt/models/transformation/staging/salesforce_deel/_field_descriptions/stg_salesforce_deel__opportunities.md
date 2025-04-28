@@ -87,6 +87,14 @@ True if there has ever been a no show status on a meeting related to the opportu
 on opportunity level in Salesforce)
 {% enddocs %}
 
+{% docs stg_salesforce_deel_opportunities__has_auto_renewal %}
+True if the order form automatically renews after the end date.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__has_opted_out_of_auto_renewal %}
+True if the client has opted out of auto renewing this renewal opportunity
+{% enddocs %}
+
 {% docs stg_salesforce_deel_opportunities__num_expected_ic %}
 The number of ICs expected for the opportunity
 {% enddocs %}
@@ -263,6 +271,17 @@ User ID of the GP Solution Engineer for the opportunity; global_payroll_solution
 User ID of the PEO Solution Consultant for the opportunity; peo_solutions_consultant_c in Salesforce
 {% enddocs %}
 
+{% docs stg_salesforce_deel_opportunities__related_associated_opportunity_id %}
+Opportunity ID of the original opportunity depending on the situation.
+For a renewal opportunity, this would be the main opportunity that is being renewed.
+For a superseding opportunity, this would be the opportunity that is being superseded.
+For a co-term opportunity, this would be the opportunity that is being co-termed.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__renewal_opportunity_id %}
+Opportunity ID of the Renewal Opportunity for this Opp
+{% enddocs %}
+
 {% docs stg_salesforce_deel_opportunities__discovery_sheet %}
 Link to the Pre-Sale: Global Payroll Discovery Sheet
 {% enddocs %}
@@ -335,6 +354,14 @@ The date when the opportunity was converted to Onboarding Stage
 True if the opportunity in Salesforce came from the Legal Pad migration on Oct 5th 2024.
 {% enddocs %}
 
+{% docs stg_salesforce_deel_opportunities__is_renewal %}
+Opportunity Type is Sales Led Renewal or Auto-Renewal
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__is_sales_led_renewal %}
+Opportunity Type is Sales Led Renewal
+{% enddocs %}
+
 {% docs stg_salesforce_deel_opportunities__is_credit_rollover_enabled %}
 True if the order form includes the year-over-year credit rollover term, which allows unused credits to be rolled over into next year.
 {% enddocs %}
@@ -363,6 +390,14 @@ Discounted amount in USD for partner credits, tracked on the Opportunity object 
 Specifies the percentage of the yearly order form cost than can be rolled over into the next year.
 {% enddocs %}
 
+{% docs stg_salesforce_deel_opportunities__auto_renewal_opt_out_days %}
+Number of days of notice that the client must give to opt out of auto-renewing this contract. 
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__late_renewal_dd_exception_days %}
+Number of days that Deal Desk is allowing an opportunity to be renewed after its deadline.
+{% enddocs %}
+
 {% docs stg_salesforce_deel_opportunities__method_of_booking %}
 The field allows tracking which method was used to book the demo that generated the opportunity, in order to be able to check and measure success across each channel, enabling sequence optimizations.
 Mandatory since October 2024.
@@ -389,4 +424,13 @@ The creator of the opportunity.
 
 {% docs stg_salesforce_deel_opportunities__opportunity_go_live_date %}
 Estimated time the client will go live with the opportunity's products
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__previous_auto_renewal_opt_out_date %}
+For a renewal opportunity, this is auto renewal opt out date of the original opportunity.
+This represents the latest date the client that the client can give Deel notice for not renewing their existing order form.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opted_out_of_auto_renewal_date %}
+The date that the client gave notice to Deel for not auto-renewing their order form.
 {% enddocs %}

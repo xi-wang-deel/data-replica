@@ -192,6 +192,8 @@ final as (
         opportunities.global_payroll_solution_engineer_user_id,
         opportunities.peo_solutions_consultant_id,
         opportunities.opportunity_mobility_solutions_consultant_id,
+        opportunities.related_associated_opportunity_id,
+        opportunities.renewal_opportunity_id,
 
         -- Strings
         opportunities.opportunity_name,
@@ -298,6 +300,8 @@ final as (
         opportunities.loyalty_credits,
         opportunities.partner_credits,
         opportunities.credit_rollover_percent_allowed,
+        opportunities.late_renewal_dd_exception_days,
+        opportunities.auto_renewal_opt_out_days,
 
         -- Booleans
         opportunities.is_won,
@@ -305,7 +309,10 @@ final as (
         opportunities.order_form,
         opportunity_contact_roles.opportunity_id is not null as is_created_from_prospect,
         opportunities.superseding_quote = 'Yes' as is_superseding_quote,
-        opportunities.is_sales_led_renewal_quote,
+        opportunities.is_renewal,
+        opportunities.is_sales_led_renewal,
+        opportunities.has_auto_renewal,
+        opportunities.has_opted_out_of_auto_renewal,
         opportunities.is_from_legal_pad_migration,
         opportunities.is_credit_rollover_enabled,
         opportunity_line_items.num_products > 1 as is_multi_product,
@@ -339,6 +346,8 @@ final as (
         opportunities.opportunity_go_live_date,
         opportunities.order_form_start_date,
         opportunities.order_form_end_date,
+        opportunities.previous_auto_renewal_opt_out_date,
+        opportunities.opted_out_of_auto_renewal_date,
         quotes.quote_start_date,
         quotes.quote_end_date,
 

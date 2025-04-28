@@ -233,7 +233,7 @@ original_order_forms as ( -- CTE that lists all the renewed OFs
         true as is_renewed
     from salesforce_opportunity as o,
         lateral flatten(input => split(o.original_order_form_opportunity_ids, ',')) as s
-    where o.is_sales_led_renewal_quote
+    where o.is_sales_led_renewal
 ),
 
 sfdc_order_forms as ( -- Joins SFDC and Admin on Order form level
@@ -259,7 +259,7 @@ sfdc_order_forms as ( -- Joins SFDC and Admin on Order form level
         so.closed_won_date,
         sd.signed_at,
         coalesce(admin.is_superseding, false) as is_superseding,
-        coalesce(so.is_sales_led_renewal_quote, false) as is_renewal,
+        coalesce(so.is_sales_led_renewal, false) as is_renewal,
         ro_.original_opportunity_id,
         ro.is_renewed,
         admin.prepaid_contract_ids,

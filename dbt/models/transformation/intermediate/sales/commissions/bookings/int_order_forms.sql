@@ -56,7 +56,7 @@ original_order_forms as ( -- CTE that lists all the renewed OFs
         true as is_renewed
     from salesforce_opps as o,
         lateral flatten(input => split(o.original_order_form_opportunity_ids, ',')) as s
-    where o.is_sales_led_renewal_quote
+    where o.is_sales_led_renewal
 ),
 
 salesforce_order_forms as (
@@ -78,7 +78,7 @@ salesforce_order_forms as (
         q.quote_status,
         o.deal_room_status,
         o.quote_agreement_term,
-        coalesce(o.is_sales_led_renewal_quote, false) as is_renewal,
+        coalesce(o.is_sales_led_renewal, false) as is_renewal,
         ro_.renewed_opportunity_id,
         ro.is_renewed,
         ss.is_superseded,
@@ -131,8 +131,8 @@ final as (
         a.organization_id,
         a.first_payment_date_local is not null as is_paid,
 
-        current_date between order_form_start_date and order_form_end_date as is_active_order_form,
-        current_date between least_ignore_nulls(signed_date::date, order_form_start_date) and order_form_end_date as is_active_or_signed_order_form,
+        current_date between s.order_form_start_date and s.order_form_end_date as is_active_order_form,
+        current_date between least_ignore_nulls(s.signed_date::date, s.order_form_start_date) and s.order_form_end_date as is_active_or_signed_order_form
 
     from salesforce_order_forms as s
 
