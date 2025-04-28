@@ -7,3 +7,4 @@ pandas==2.2.3
 python-dotenv==1.0.1
 apache-airflow-providers-amazon==9.0.0
 pydantic==2.9.2
+certifi==2025.1.31  # Added due to a certificate validity problem of newer versions
