@@ -405,7 +405,7 @@ dimension: d_touched_date {
     label: "# SQO"
     sql: ${TABLE}.sales_qualified * ${opportunity_multiplier} * ${product_multiplier} ;;
     description: "The number of opportunities stamped with sales qualified date."
-    value_format_name: decimal_0
+    value_format_name: decimal_1
     drill_fields: [drill_set*]
   }
 
@@ -415,7 +415,7 @@ dimension: d_touched_date {
     label: "# SQO - Marketing Direct"
     sql: ${TABLE}.sales_qualified * ${TABLE}.marketing_direct * ${opportunity_multiplier} * ${product_multiplier} ;;
     description: "The number of opportunities qualified through direct marketing and stamped with sales qualified date."
-    value_format_name: decimal_0
+    value_format_name: decimal_1
     drill_fields: [drill_set*]
   }
 
@@ -425,7 +425,7 @@ dimension: d_touched_date {
     label: "# SQO - Marketing Influenced"
     sql: ${TABLE}.sales_qualified * ${TABLE}.marketing_influenced * ${opportunity_multiplier} * ${product_multiplier} ;;
     description: "The number of opportunities qualified through marketing influence and stamped with sales qualified date."
-    value_format_name: decimal_0
+    value_format_name: decimal_1
     drill_fields: [drill_set*]
   }
 
@@ -435,7 +435,7 @@ dimension: d_touched_date {
     label: "# SQO - Nonmarketing Horsemen"
     sql: ${opportunities_sales_qualified} - ${opportunities_sales_qualified_marketing_direct} - ${opportunities_sales_qualified_marketing_influenced} ;;
     description: "The number of opportunities qualified through nonmarketing horsemen and stamped with sales qualified date."
-    value_format_name: decimal_0
+    value_format_name: decimal_1
     drill_fields: [drill_set*]
   }
 
@@ -445,7 +445,7 @@ dimension: d_touched_date {
     label: "# Opportunities Closed Won"
     sql: ${TABLE}.closed_won * ${opportunity_multiplier} * ${product_multiplier} ;;
     description: "The number of opportunities that have closed as won."
-    value_format_name: decimal_0
+    value_format_name: decimal_1
     drill_fields: [drill_set*]
   }
 
@@ -455,7 +455,7 @@ dimension: d_touched_date {
     label: "# Opportunities Closed Won - Marketing Direct"
     sql: ${TABLE}.closed_won * ${TABLE}.marketing_direct * ${opportunity_multiplier} * ${product_multiplier} ;;
     description: "The number of opportunities qualified through direct marketing and stamped with sales qualified date."
-    value_format_name: decimal_0
+    value_format_name: decimal_1
     drill_fields: [drill_set*]
   }
 
@@ -465,7 +465,7 @@ dimension: d_touched_date {
     label: "# Opportunities Closed Won - Marketing Influenced"
     sql: ${TABLE}.closed_won * ${TABLE}.marketing_influenced * ${opportunity_multiplier} * ${product_multiplier} ;;
     description: "The number of opportunities qualified through marketing influence and stamped with sales qualified date."
-    value_format_name: decimal_0
+    value_format_name: decimal_1
     drill_fields: [drill_set*]
   }
 
