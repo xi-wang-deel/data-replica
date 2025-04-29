@@ -235,7 +235,7 @@ view: peo_contracts {
 
   dimension: work_location_code {
     type: string
-    group_label: "Contract details"
+    group_label: "Work Location"
     sql: ${TABLE}.work_location_code ;;
     description: "The employee workLocationCode on PrismHR"
   }
@@ -1567,6 +1567,21 @@ view: peo_contracts {
     type: string
     sql: ${TABLE}.termination_termination_reason ;;
     description: "Voluntary / Involuntary reason"
+  }
+
+  dimension: work_location_name {
+    type: string
+    group_label: "Work Location"
+    description: "Name of the work location."
+    sql: ${TABLE}.work_location_name ;;
+  }
+
+  dimension_group: work_location_created_at {
+    type: time
+    timeframes: [time, date, week, month, quarter, year]
+    group_label: "Work Location"
+    description: "Timestamp when the work location was created."
+    sql: ${TABLE}.work_location_created_at ;;
   }
 
 }
