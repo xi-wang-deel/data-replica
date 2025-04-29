@@ -129,6 +129,13 @@ view: gainsight_activity_timeline {
     description: ""
   }
 
+  dimension: current_onboarding_delay_reason {
+    group_label: "Activity Timeline Dimensions"
+    type: string
+    sql: ${TABLE}.current_onboarding_delay_reason ;;
+    description: ""
+  }
+
   dimension: onboarding_timeline_update_type {
     group_label: "Activity Timeline Dimensions"
     type: string

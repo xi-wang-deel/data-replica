@@ -252,7 +252,7 @@ view: fact_success_organization_monthly {
     label: "Has Order Form"
     type: yesno
     sql: ${TABLE}.has_order_form ;;
-    description: "Defines if organization had an active Order Form in admin in the reporting month."
+    description: "Defines if organization had an active Order Form in admin in the Reporting Month."
   }
 
   dimension: is_golden_organization {
@@ -261,6 +261,14 @@ view: fact_success_organization_monthly {
     type: yesno
     sql: ${TABLE}.is_golden_organization ;;
     description: "Boolean field displaying TRUE when an organization is 'Golden' on the final day of the month."
+  }
+
+  dimension: is_golden_organization_12m {
+    group_label: "Organization Flags"
+    label: "Is Golden Organization 12M"
+    type: yesno
+    sql: ${TABLE}.is_golden_organization_12m ;;
+    description: "Defines if organization had Golden status, 12 months prior to the Reporting Month."
   }
 
   dimension: is_high_growth_client_3m_based_on_initial_segment {
