@@ -269,7 +269,7 @@ view: +reconciliation_account_receivable {
     drill_fields: [detail*]
   }
 
-  dimension: source_platform_ar{
+  dimension: source_platform_ar {
     type:  string
     group_label: "AR Definition"
     description: "Category of the platform ar if it's part of AR."
@@ -449,6 +449,34 @@ view: +reconciliation_account_receivable {
                 end
             else 'Case 4: USD amount matching'
         end ;;
+  }
+
+  dimension: days_due_to_paid {
+    type: number
+    group_label: "Aging metrics"
+    sql: case
+            when ${source_platform_ar} = 'platform_unpaid' then datediff('day', ${due_date}, coalesce(${paid_raw}, current_timestamp))
+            when ${source_platform_ar} = 'tms_paid_after_date' then datediff('day', ${due_date}, coalesce(${parent_transaction_created_raw}, current_timestamp))
+            when ${source_platform_ar} = 'tms_unpaid' then datediff('day', ${due_date}, coalesce(${adjusted_parent_paid_raw}, current_timestamp))
+            when ${source_platform_ar} = 'tms_unpaid_shield' then datediff('day', ${due_date}, coalesce(${parent_paid_raw}, current_timestamp))
+         end ;;
+    description: "Number of days between due date and payment."
+    drill_fields: [detail*]
+  }
+
+  dimension: aging_category {
+    type: string
+    group_label: "Aging metrics"
+    sql: case
+            when ${days_due_to_paid} < 0 then '01. < 0'
+            when ${days_due_to_paid} <= 30 then '02. 0-30'
+            when ${days_due_to_paid} <= 60 then '03. 31-60'
+            when ${days_due_to_paid} <= 90 then '04. 61-90'
+            when ${days_due_to_paid} > 90 then '05. 90+'
+            else '06. Others'
+         end ;;
+    description: "Agging categories based on days due to paid."
+    drill_fields: [detail*]
   }
 
   dimension: not_explained_diff_amount_usd {

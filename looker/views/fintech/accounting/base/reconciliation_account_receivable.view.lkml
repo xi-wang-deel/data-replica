@@ -276,6 +276,20 @@ view: reconciliation_account_receivable {
       description: "Issuance timestamp"
     }
 
+    dimension_group: due {
+      type: time
+      group_label: "Platform - Invoice timestamps"
+      timeframes: [
+          date,
+          week,
+          month,
+          quarter,
+          year
+      ]
+      sql: ${TABLE}.due_date ;;
+      description: "Invoice due date"
+    }
+
     dimension_group: paid {
       type: time
       group_label: "Platform - Invoice timestamps"
