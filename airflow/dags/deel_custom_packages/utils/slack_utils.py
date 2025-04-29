@@ -203,7 +203,8 @@ class SlackMessages:
             self.send_message(message=slack_msg, context=context)
 
         if dag_id.startswith("ds_project_"):
-            self.send_message(message=slack_msg, context=context, channel="C06AAUXM2E5")  # ai-project-alerts
+            channel = "C06AAUXM2E5" if self.is_prod else TEST_SLACK_CHANNEL  # ai-project-alerts
+            self.send_message(message=slack_msg, context=context, channel=channel)
         return
 
     def send_miss_sla(
