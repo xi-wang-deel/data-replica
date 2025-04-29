@@ -8,13 +8,14 @@
 
 with sales_crediting_arr_frozen as ( -- Get the snapshot of each month on the 3 business day of the following month
     select
-        * exclude (partition_date, unique_key),
+        * exclude (partition_date, unique_key, crediting_owner_type),
         partition_date as snapshot_date,
         false as is_live
     from {{ ref('int_sales_crediting_arr_daily') }}
     where
         dayofweekiso(partition_date) not in (6, 7) -- Remove weekend snapshots
         and date_trunc(month, crediting_date) = date_trunc(month, partition_date) - interval '1 month' -- Take only prior month to the snapshot date
+        and crediting_owner_type = 'CORE' -- This model still runs the legacy infra where we didn't have specialist credits
     qualify dense_rank() over (partition by date_trunc(month, partition_date) order by partition_date) = 3 -- Takes 3rd business day
 ),
 
@@ -26,13 +27,14 @@ sales_crediting_arr as (
     union all
 
     select
-        *,
+        * exclude (crediting_owner_type),
         current_date as snapshot_date,
         true as is_live
     from {{ ref('int_sales_crediting_arr_live') }}
     where
         crediting_month not in (select distinct crediting_month from sales_crediting_arr_frozen)
         and uid not in (select distinct uid from sales_crediting_arr_frozen)
+        and crediting_owner_type = 'CORE' -- This model still runs the legacy infra where we didn't have specialist credits
 ),
 
 owner_meta as (

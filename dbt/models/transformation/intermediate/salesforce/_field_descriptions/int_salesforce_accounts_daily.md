@@ -1,5 +1,5 @@
-
 # int_salesforce_accounts_daily
+
 {% docs int_salesforce_accounts_daily__account_date_id %}
 Surrogate key for a combo of date + account ID
 {% enddocs %}
@@ -31,4 +31,12 @@ User ID of the account owner on the day in question
 {% docs int_salesforce_accounts_daily__account_onboarding_manager_id %}
 User ID of the onboarding manager for the account on the day in question (partition_date = account_created_at::date 
 for when the onboarding took place
+{% enddocs %}
+
+{% docs int_salesforce_accounts_daily__global_payroll_solutions_consultant_id %}
+User ID of the GP Solutions Consultant for the account on the partition date
+{% enddocs %}
+
+{% docs int_salesforce_accounts_daily__hris_solutions_consultant_id %}
+User ID of the HRIS Solutions Consultant for the account on the partition date
 {% enddocs %}

@@ -14,6 +14,7 @@ with final as (
         account_id,
         organization_id,
         contract_id,
+        'CORE' as crediting_owner_type,
         credited_owner_id as crediting_owner_id,
         revenue_stream_id,
 

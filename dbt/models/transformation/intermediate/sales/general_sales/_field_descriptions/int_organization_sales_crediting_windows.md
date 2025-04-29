@@ -59,3 +59,19 @@ Logic to calculate the crediting window to use in downstream tables. If the date
 {% docs int_organization_sales_crediting_windows__crediting_window_end_original %}
 This field is used by revops for their case flows within Salesforce. They want the crediting window end without the SF exception days added
 {% enddocs %}
+
+{% docs int_organization_sales_crediting_windows__gp_crediting_window_start_date %}
+The start of the GP-specific crediting window that is used for SCs ARR crediting. Starts at the first GLOABL_PAYROLL_FEE invoice type payment
+{% enddocs %}
+
+{% docs int_organization_sales_crediting_windows__gp_crediting_window_end_date %}
+The end of the GP-specific crediting window, its length is determined by RevOps (currently 365 days)
+{% enddocs %}
+
+{% docs int_organization_sales_crediting_windows__eng_crediting_window_start_date %}
+The start of the Engage-specific crediting window that is used for SCs ARR crediting. Starts at the first ENGAGE_PLUGINS invoice type payment
+{% enddocs %}
+
+{% docs int_organization_sales_crediting_windows__eng_crediting_window_end_date %}
+The end of the Engage-specific crediting window, its length is determined by RevOps (currently 365 days)
+{% enddocs %}

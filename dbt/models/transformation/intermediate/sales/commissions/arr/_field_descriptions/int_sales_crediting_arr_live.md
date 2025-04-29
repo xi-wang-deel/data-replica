@@ -19,3 +19,7 @@ Field used for joining onto salesforce_users_daily to give owner information for
 {% docs int_sales_crediting_arr_live__crediting_month %}
 Date trunc month of the crediting date
 {% enddocs %}
+
+{% docs int_sales_crediting_arr_live__crediting_owner_type %}
+The type for the crediting owner, either `CORE` or `SPECIALIST`
+{% enddocs %}

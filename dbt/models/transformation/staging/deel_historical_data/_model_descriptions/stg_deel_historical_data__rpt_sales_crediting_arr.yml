@@ -112,3 +112,7 @@ models:
       - name: is_primary_territory
         description: |
             {{ doc("stg_deel_historical_data_rpt_sales_crediting_arr__is_primary_territory") }}
+
+      - name: crediting_owner_type
+        description: |
+          {{ doc("int_sales_crediting_arr_live__crediting_owner_type") }}

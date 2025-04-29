@@ -79,3 +79,7 @@ models:
       - name: current_date_crediting_date
         description: |
           {{ doc("int_sales_crediting_arr_live__current_date_crediting_date") }}
+
+      - name: crediting_owner_type
+        description: |
+          {{ doc("int_sales_crediting_arr_live__crediting_owner_type") }}

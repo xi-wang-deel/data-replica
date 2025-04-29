@@ -66,3 +66,20 @@ models:
       - name: crediting_window_end_original
         description: |
           {{ doc("int_organization_sales_crediting_windows__crediting_window_end_original") }}
+
+
+      - name: gp_crediting_window_start_date
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__gp_crediting_window_start_date") }}
+
+      - name: gp_crediting_window_end_date
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__gp_crediting_window_end_date") }}
+
+      - name: eng_crediting_window_start_date
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__eng_crediting_window_start_date") }}
+
+      - name: eng_crediting_window_end_date
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__eng_crediting_window_end_date") }}

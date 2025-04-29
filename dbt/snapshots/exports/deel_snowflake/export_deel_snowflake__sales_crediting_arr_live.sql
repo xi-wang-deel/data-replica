@@ -23,6 +23,7 @@
         contract_category,
         crediting_value_rule,
         revenue_stream_id,
+        crediting_owner_type,
         crediting_owner_name,
         crediting_owner_email,
         crediting_owner_manager,

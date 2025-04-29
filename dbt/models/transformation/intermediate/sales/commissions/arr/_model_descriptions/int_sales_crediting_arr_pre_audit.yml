@@ -147,3 +147,7 @@ models:
       - name: crediting_month
         description: |
           {{ doc("int_sales_crediting_arr_live__crediting_month") }}
+
+      - name: crediting_owner_type
+        description: |
+          {{ doc("int_sales_crediting_arr_live__crediting_owner_type") }}

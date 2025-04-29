@@ -92,3 +92,7 @@ snapshots:
       - name: is_credited
         description: |
           {{ doc("int_sales_crediting_arr_pre_audit__is_credited") }}
+
+      - name: crediting_owner_type
+        description: |
+          {{ doc("int_sales_crediting_arr_live__crediting_owner_type") }}

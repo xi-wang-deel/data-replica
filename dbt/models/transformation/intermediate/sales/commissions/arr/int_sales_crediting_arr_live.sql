@@ -23,6 +23,37 @@ latest_attribution_date as (
     from account_attribution
 ),
 
+credits_core_sc as (
+    select
+        'CORE' as crediting_owner_type,
+        null as crediting_owner_subtype,
+        uid,
+        * exclude (uid)
+    from credits
+
+    union all
+
+    select
+        'SPECIALIST' as crediting_owner_type,
+        'GP' as crediting_owner_subtype,
+        {{ dbt_utils.generate_surrogate_key(['uid', 'crediting_owner_type', 'crediting_owner_subtype']) }} as uid,
+        * exclude (uid)
+    from credits
+    where contract_category = 'gp'
+    and t_crediting_date >= '2025-04-01' -- Policy only started on April 2025
+
+    union all
+
+    select
+        'SPECIALIST' as crediting_owner_type,
+        'ENGAGE' as crediting_owner_subtype,
+        {{ dbt_utils.generate_surrogate_key(['uid', 'crediting_owner_type', 'crediting_owner_subtype']) }} as uid,
+        * exclude (uid)
+    from credits
+    where crediting_value_rule = 'engage'
+    and t_crediting_date >= '2025-04-01' -- Policy only started on April 2025
+),
+
 final as (
     select
         -- ids
@@ -30,7 +61,12 @@ final as (
         c.organization_id,
         a.account_id,
         c.contract_id,
-        a.account_owner_id as crediting_owner_user_id,
+        c.crediting_owner_type,
+        case
+            when c.crediting_owner_type = 'CORE' then a.account_owner_id
+            when c.crediting_owner_type = 'SPECIALIST' and c.crediting_owner_subtype = 'GP' then a.global_payroll_solutions_consultant_id
+            when c.crediting_owner_type = 'SPECIALIST' and c.crediting_owner_subtype = 'ENGAGE' then a.hris_solutions_consultant_id
+        end as crediting_owner_user_id,
 
         -- credit info
         c.contract_category,
@@ -42,8 +78,17 @@ final as (
         c.crediting_mrr * 12 as crediting_arr,
 
         -- account info
-        bo.crediting_window_start,
-        bo.crediting_window_end,
+        case
+            when c.crediting_owner_type = 'CORE' then bo.crediting_window_start
+            when c.crediting_owner_type = 'SPECIALIST' and c.crediting_owner_subtype = 'GP' then cw.gp_crediting_window_start_date
+            when c.crediting_owner_type = 'SPECIALIST' and c.crediting_owner_subtype = 'ENGAGE' then cw.eng_crediting_window_start_date
+        end as crediting_window_start,
+        case
+            when c.crediting_owner_type = 'CORE' then bo.crediting_window_end
+            when c.crediting_owner_type = 'SPECIALIST' and c.crediting_owner_subtype = 'GP' then cw.gp_crediting_window_end_date
+            when c.crediting_owner_type = 'SPECIALIST' and c.crediting_owner_subtype = 'ENGAGE' then cw.eng_crediting_window_end_date
+        end as crediting_window_end,
+
         coalesce((a.ae_territory_designation is null or a.ae_territory_designation = 'Primary Territory'), false) as is_primary_territory,
         (bo.account_id is not null) as is_admin_synced,
         coalesce(bo.account_name, bo.name) as company_name,
@@ -53,10 +98,13 @@ final as (
         end as current_date_crediting_date, -- this is needed to make sure we have data for the current day. We need the data at the end of each day but for the current day we take the latest snapshot in daily
         c.contract_id_str
 
-    from credits as c
+    from credits_core_sc as c
 
         left join {{ ref('base_organization') }} as bo
             on c.organization_id = bo.organization_id
+
+        left join {{ ref('int_organization_sales_crediting_windows') }} as cw
+            on c.organization_id = cw.organization_id
 
         left join latest_attribution_date as la
             on true

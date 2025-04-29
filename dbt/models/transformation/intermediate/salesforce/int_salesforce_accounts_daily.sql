@@ -39,7 +39,9 @@ final as (
         a.type as account_type,
         a.ae_territory_designation_c as ae_territory_designation,
         a.sdr_territory_designation_c as sdr_territory_designation,
-        main_poc_c as account_main_poc_contact_id
+        main_poc_c as account_main_poc_contact_id,
+        a.global_payroll_solutions_consultant_c as global_payroll_solutions_consultant_id,
+        a.hris_solutions_consultant_c as hris_solutions_consultant_id
     from
         accounts as a
         left join deel_public_mapping as dpm

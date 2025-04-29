@@ -29,6 +29,7 @@ outbound_arr as ( -- This CTE selects the required columns and only the latest r
         crediting_date,
         crediting_month,
         company_name,
+        crediting_owner_type,
         crediting_owner_id,
         organization_id,
         contract_id,

@@ -12,7 +12,7 @@
     'LEGAL_CONSULTING', 'LEGAL_EQUITY', 'MISSING_SAAS_FEE',
     'MOBILITY_OFFCYCLE', 'OFFICE_SOLUTION_SERVICE', 'PAYMENT', 'PEO', 'SHIELD_DEPOSIT',
     'SHIELD_PERCENTAGE_MANAGEMENT_FEE', 'SHIELD_STANDALONE_MANAGEMENT_FEE', 'US_PAYROLL',
-    'US_PAYROLL_FEE')
+    'US_PAYROLL_FEE', 'ENGAGE_PLUGINS')
     %}
 
 with payments as (
@@ -21,7 +21,9 @@ with payments as (
         i.*,
         iff(i.contract_id in (-208, -207) or i.contract_type_main = 'ic', true, false) as ic_flag,
         iff(i.contract_id in (-230, -243), true, false) as bc_flag, -- picking out ic & background check invoices to be used in the window logic
-        iff(i.status = 'processing', datediff(day, i.paid_at, current_date), null) as time_in_processing
+        iff(i.status = 'processing', datediff(day, i.paid_at, current_date), null) as time_in_processing,
+        (i.type = 'GLOBAL_PAYROLL_FEES') as gp_flag,
+        (i.type = 'ENGAGE_PLUGINS') as eng_flag
     from
         {{ ref('int_child_invoices') }} as i
 
@@ -76,7 +78,9 @@ first_prod_payments as ( -- used to identify the first invoice payments for IC a
         nbw.first_payment_or_deposit,
         min(iff(p.ic_flag, p.paid_at, null)) as ic_first_payment_or_deposit,
         min(iff(not p.ic_flag and not p.bc_flag, p.paid_at, null)) as non_ic_bc_first_payment_or_deposit, -- background checks are skewing the crediting window start as they are often bought at the same time as IC
-        min(iff(not p.ic_flag, p.paid_at, null)) as non_ic_first_payment_or_deposit
+        min(iff(not p.ic_flag, p.paid_at, null)) as non_ic_first_payment_or_deposit,
+        min(iff(p.gp_flag, p.paid_at, null)) as gp_first_payment,
+        min(iff(p.eng_flag, p.paid_at, null)) as eng_first_payment
     from org_new_biz_window as nbw
 
         inner join payments as p
@@ -122,6 +126,14 @@ salesforce_enrichment as (
                 then 90 -- only extending the IC crediting window for smb & mm
             else 0
         end as ic_crediting_window_length_days,
+        case
+            when account_owner_segment in ('ENT', 'STRATEGIC', 'ENT;MM;SMB', 'ALL')
+                then 3600 -- Evergreen window for ENT, proxying with 10 years
+            when account_owner_segment in ('MM', 'MM;SMB')
+                then 360 -- 12 months window for MM
+            when account_owner_segment in ('SMB', 'Scale')
+                then 270 -- 9 months window for SMB
+        end as gp_eng_crediting_window_length_days,
         coalesce(crediting_window_exception_days, 0) as sf_crediting_window_exception_days
     from
         {{ ref('int_organization_salesforce') }}
@@ -150,11 +162,19 @@ window_working as (
         first_value(non_ic_or_bc_first_payment_or_deposit)
             over (partition by fpp.organization_id order by non_ic_or_bc_first_payment_or_deposit asc)
             as first_non_ic_or_bc_payment_date,
+        first_value(fpp.gp_first_payment)
+            over (partition by fpp.organization_id order by fpp.gp_first_payment asc)
+            as first_gp_payment_date,
+        first_value(fpp.eng_first_payment)
+            over (partition by fpp.organization_id order by fpp.eng_first_payment asc)
+            as first_eng_payment_date,
 
         -- if the account is not assigned to a gwc then we restart the crediting window when an org hasnt paid for >6 months
         iff(is_gwc, first_payment_date, fpp.first_payment_or_deposit)::date as all_crediting_window_start_date,
         iff(is_gwc, first_ic_payment_date, fpp.ic_first_payment_or_deposit)::date as ic_crediting_window_start_date,
         iff(is_gwc, first_non_ic_or_bc_payment_date, non_ic_or_bc_first_payment_or_deposit)::date as non_ic_bc_crediting_window_start_date,
+        first_gp_payment_date::date as gp_crediting_window_start_date,
+        first_eng_payment_date::date as eng_crediting_window_start_date,
 
         (se.standard_crediting_window_length_days + se.sf_crediting_window_exception_days) as st_window_length_days,
         (se.ic_crediting_window_length_days + se.sf_crediting_window_exception_days) as ic_window_length_days,
@@ -175,7 +195,19 @@ window_working as (
             day,
             st_window_length_days,
             non_ic_bc_crediting_window_start_date
-        ) as non_ic_bc_crediting_window_end_date
+        ) as non_ic_bc_crediting_window_end_date,
+
+        dateadd(
+            day,
+            se.gp_eng_crediting_window_length_days,
+            gp_crediting_window_start_date
+        ) as gp_crediting_window_end_date,
+
+        dateadd(
+            day,
+            se.gp_eng_crediting_window_length_days,
+            eng_crediting_window_start_date
+        ) as eng_crediting_window_end_date
     from first_prod_payments as fpp
 
         left join salesforce_enrichment as se
@@ -221,7 +253,12 @@ final as (
                 then ic_crediting_window_end_date
             else non_ic_bc_crediting_window_end_date
         end as crediting_window_end,
-        dateadd(day, -sf_crediting_window_exception_days, crediting_window_end) as crediting_window_end_original -- this is needed for revops flows
+        dateadd(day, -sf_crediting_window_exception_days, crediting_window_end) as crediting_window_end_original, -- this is needed for revops flows
+
+        gp_crediting_window_start_date,
+        gp_crediting_window_end_date,
+        eng_crediting_window_start_date,
+        eng_crediting_window_end_date
 
     from window_working
 )

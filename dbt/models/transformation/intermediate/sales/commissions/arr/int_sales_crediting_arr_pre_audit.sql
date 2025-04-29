@@ -32,6 +32,7 @@ new_infra_pre_audit as (
         c.account_id,
         c.company_name,
         c.organization_id,
+        c.crediting_owner_type,
         c.crediting_owner_user_id as crediting_owner_id,
 
         -- credit info 
@@ -51,10 +52,14 @@ new_infra_pre_audit as (
         -- owner info
         u.crediting_owner_email,
         u.crediting_owner_name,
-        u.crediting_role,
+        case
+            when c.crediting_owner_type = 'SPECIALIST' then 'Solutions Consultant'
+            else u.crediting_role
+        end as crediting_role,
         u.crediting_owner_job_title,
         u.crediting_owner_manager,
         case
+            when c.crediting_owner_type = 'SPECIALIST' then 'specialist'
             when u.crediting_role = 'Expansion' then 'expansion'
             when crediting_owner_id is not null and c.crediting_window_start is null
                 then 'new' -- When crediting window haven't started yet - applicable for HRIS
@@ -73,6 +78,7 @@ new_infra_pre_audit as (
         false as is_audit_override,
         null as audit_file_row,
         case
+            when crediting_status = 'specialist' and c.crediting_date <= c.crediting_window_end then true
             when u.crediting_role = 'Expansion' then true
             when u.crediting_role = 'New Business' and crediting_status = 'new' then true
             when u.crediting_role = 'Both' then true
@@ -80,6 +86,7 @@ new_infra_pre_audit as (
         end as is_credit_status_due,
         case
             when not is_credit_status_due then false
+            when crediting_status = 'specialist' and is_credit_status_due then true
             when u.crediting_role != 'Expansion' then true -- NB AEs get credits for any territory
             when c.is_primary_territory then true
             else false
@@ -107,6 +114,7 @@ historical_data as ( -- adding historical data in here to give full history in o
         account_id,
         company_name,
         organization_id,
+        crediting_owner_type,
         crediting_owner_id,
         contract_id,
         crediting_date,
