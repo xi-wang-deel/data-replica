@@ -64,6 +64,10 @@ Onboarding Manager assigned to the account.
 Manager of the Onboarding Manager (OBM).
 {% enddocs %}
 
+{% docs int_monday_onboarding_board__obm_pulse %}
+OBM's most up to date "Pulse" of how the onboarding is progressing.
+{% enddocs %}
+
 {% docs int_monday_onboarding_board__owner %}
 Primary owner or responsible party for onboarding.
 {% enddocs %}

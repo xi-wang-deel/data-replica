@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'view',
     schema = 'monday',
-    tags = ['monday']
+    tags = ['bi_daily']
   )
 }}
 

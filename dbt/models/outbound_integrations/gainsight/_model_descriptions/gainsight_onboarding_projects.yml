@@ -50,6 +50,10 @@ models:
         description: |
           {{ doc("int_monday_onboarding_board__description") }}
       
+      - name: gsid
+        description: |
+          {{ doc("int_monday_onboarding_board__gsid") }}
+      
       - name: lead_pim
         description: |
           {{ doc("int_monday_onboarding_board__lead_pim") }}
@@ -65,6 +69,10 @@ models:
       - name: obm_manager
         description: |
           {{ doc("int_monday_onboarding_board__obm_manager") }}
+      
+      - name: obm_pulse
+        description: |
+          {{ doc("int_monday_onboarding_board__obm_pulse") }}
 
       - name: pim
         description: |

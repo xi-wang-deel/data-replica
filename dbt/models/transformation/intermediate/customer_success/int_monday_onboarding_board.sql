@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     schema = 'customer_success',
-    tags = ['monday']
+    tags = ['bi_daily']
   )
 }}
 
@@ -24,6 +24,7 @@
     'Migration Batch': 'migration_batch',
     'Monday.Com Board': 'monday_com_board',
     'OBM': 'obm',
+    'OBM Pulse' : 'obm_pulse',
     "OBM's Manager": 'obm_manager',
     'Owner': 'owner',
     'Owner Manager Name': 'owner_manager_name',
@@ -147,12 +148,14 @@ select
     company_client_csm_segment,
     company_name,
     company_region,
+    gsid,
     description,
     lead_pim,
     pim_manager,
     pim,
     manager_name,
     obm,
+    obm_pulse,
     obm_manager,
     owner,
     owner_manager_name,
