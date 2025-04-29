@@ -488,18 +488,30 @@ calculation as (
             )
             or (
                 is_hris_provider_high_risk_competitor
+                -- consolidation score is only relevant when there's an actual high risk competitor
+                -- since missing fields are treated as high risk, they must be excluded
+                and is_hris_provider_known
                 and hris_opportunities > 0
             )
             or (
                 is_contractor_eor_provider_high_risk_competitor
+                -- consolidation score is only relevant when there's an actual high risk competitor
+                -- since missing fields are treated as high risk, they must be excluded
+                and is_contractor_eor_provider_known
                 and contractor_eor_opportunities > 0
             )
             or (
                 is_global_payroll_provider_high_risk_competitor
+                -- consolidation score is only relevant when there's an actual high risk competitor
+                -- since missing fields are treated as high risk, they must be excluded
+                and is_global_payroll_provider_known
                 and global_payroll_opportunities > 0
             )
             or (
                 is_domestic_payroll_provider_high_risk_competitor
+                -- consolidation score is only relevant when there's an actual high risk competitor
+                -- since missing fields are treated as high risk, they must be excluded
+                and is_domestic_payroll_provider_known
                 and domestic_payroll_opportunities > 0
             ),
             1,

@@ -130,6 +130,10 @@ models:
         description: |
           {{ doc("int_organization_golden_deel_monthly__is_organization_golden") }}
 
+      - name: is_golden_organization_12m
+        description: |
+          {{ doc("fact_success_organization_monthly__is_golden_organization_12m") }}
+
       - name: is_high_growth_client_3m_based_on_initial_segment
         description: |
           {{ doc("int_high_growth_monthly_activity__is_high_growth_client_3m_based_on_initial_segment") }}

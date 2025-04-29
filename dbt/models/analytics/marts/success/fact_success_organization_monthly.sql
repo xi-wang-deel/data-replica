@@ -322,6 +322,9 @@ irom_enriched as (
         su4.name as account_owner_name_current,
         lower(su3.sales_role) as sales_role_account_owner,
         lower(su4.sales_role) as sales_role_account_owner_current,
+        gd.is_golden_organization,
+        gd.total_golden_points,
+        gd.golden_threshold,
 
     from
         int_retention_organization_monthly as irom
@@ -350,6 +353,10 @@ irom_enriched as (
             on isad.account_owner_id = su3.user_id
         left join salesforce_users as su4
             on isad.account_owner_id_current = su4.user_id
+        left join golden_deel as gd
+            on
+                irom.organization_id = gd.organization_id
+                and irom.reporting_month = gd.reporting_month
 ),
 
 -- Retrieve revenue for previous months
@@ -368,7 +375,8 @@ irome_lagged as (
         lag(risk_score, 2, null) over (partition by organization_id order by reporting_month asc) as risk_score_2m,
         lag(consolidation_score, 2, null) over (partition by organization_id order by reporting_month asc) as consolidation_score_2m,
         lag(tech_stack_score, 2, null) over (partition by organization_id order by reporting_month asc) as tech_stack_score_2m,
-        lag(csm_client_segment, 12, null) over (partition by organization_id order by reporting_month asc) as csm_client_segment_12m
+        lag(csm_client_segment, 12, null) over (partition by organization_id order by reporting_month asc) as csm_client_segment_12m,
+        lag(is_golden_organization, 12, null) over (partition by organization_id order by reporting_month asc) as is_golden_organization_12m
 
     from
         irom_enriched
@@ -411,7 +419,8 @@ final as (
         iromel.is_missing_churn_main_reason,
         iromel.is_missing_churn_sub_reason,
         ofs.organization_id is not null as has_order_form,
-        gd.is_golden_organization,
+        iromel.is_golden_organization,
+        iromel.is_golden_organization_12m,
         ihgma.is_high_growth_client_3m_based_on_initial_segment,
         ihgma.is_high_growth_client_3m_based_on_final_segment,
         ihgma.is_high_growth_client_6m_based_on_initial_segment,
@@ -477,8 +486,8 @@ final as (
         iromel.consolidation_score_2m,
         iromel.tech_stack_score,
         iromel.tech_stack_score_2m,
-        gd.total_golden_points,
-        gd.golden_threshold,
+        iromel.total_golden_points,
+        iromel.golden_threshold,
         mp.num_saas_generating_primary_products,
         icoi.overdue_invoices_count,
         icoi.overdue_invoices_amount,
@@ -509,10 +518,6 @@ final as (
             on
                 iromel.organization_id = ofs.organization_id
                 and iromel.reporting_month = ofs.reporting_month
-        left join golden_deel as gd
-            on
-                iromel.organization_id = gd.organization_id
-                and iromel.reporting_month = gd.reporting_month
         left join monthly_products as mp
             on
                 iromel.organization_id = mp.organization_id

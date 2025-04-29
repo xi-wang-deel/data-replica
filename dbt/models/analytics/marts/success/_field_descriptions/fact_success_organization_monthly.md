@@ -72,6 +72,10 @@ Flag that indicates whether or not the organization is missing the CSM's churn s
 Defines if organization had an active Order Form in admin in the reporting month.
 {% enddocs %}
 
+{% docs fact_success_organization_monthly__is_golden_organization_12m %}
+Defines if organization had Golden status, 12 months prior to the Reporting Month.
+{% enddocs %}
+
 {% docs fact_success_organization_monthly__client_engagement_status_2m %}
 The engagement status of the organization 2 months prior to the Reporting Month.
 {% enddocs %}
