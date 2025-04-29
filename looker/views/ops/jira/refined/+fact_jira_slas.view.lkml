@@ -168,6 +168,7 @@ view: +fact_jira_slas {
             when ${is_sla_breached} = 'Yes' then ${issue_id}
          end ;;
     description: "Count distinct SLAs breached"
+    filters: [is_sla_breached: "Yes"]
     drill_fields: [sla_detail*]
   }
 
