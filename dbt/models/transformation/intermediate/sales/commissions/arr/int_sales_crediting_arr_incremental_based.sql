@@ -15,7 +15,7 @@ distinct_crediting_seed as (
         min(is_payment_credit_date) as is_payment_credit_date
     from crediting_seed
     group by 1
-), -- needed as we have mutliple crediting value rules for one rev stream
+), -- needed as we have multiple crediting value rules for one rev stream
 
 frb as (
     select
@@ -49,19 +49,16 @@ monthly_revenue as (
         -- gp looks at the largest fee payment per month
         max(
             case
-                when frb.revenue_stream_id = 36 then frb.revenue_in_usd
+                when frb.revenue_stream_id in (36, 137, 138, 145) then frb.revenue_in_usd
                 when frb.revenue_stream_id = 46 then (frb.revenue_in_usd * 2) --invoiced 2x per month
             end
         ) as max_monthly_revenue_in_usd,
-        -- peo uses the sum of revenue amount per month whilst the others use sum of invoice amount
-        sum(case when frb.revenue_stream_id in (5) then frb.revenue_in_usd else frb.invoice_amount_usd end) as monthly_revenue_in_usd
+        sum(frb.revenue_in_usd) as monthly_revenue_in_usd
     from frb
-
         left join {{ ref('int_sales_crediting_arr_contracts') }} as c
             on frb.contract_id = c.contract_id
-
     where
-        frb.revenue_stream_id in (5, 115, 63, 36, 46)
+        frb.revenue_stream_id in (5, 115, 63, 36, 46, 137, 138, 145)
         and (c.contract_type_group is null or c.contract_type_group != 'fixed')
         and frb.crediting_sales_revenue_date is not null
 
@@ -98,53 +95,57 @@ unioned_revenue as (
     union all
 
     select * from agg_peo
-
 ),
 
 incremental_mrr as ( -- Gets the incremental MRR upon each payment in reference to the MRR month
     select
-        *,
-        coalesce(max_monthly_revenue_in_usd, monthly_revenue_in_usd) as monthly_revenue_usd,
+        u.*,
+        c.comparison_revenue_stream_id,
+        c.contract_category,
+        c.crediting_value_rule,
+
+        coalesce(u.max_monthly_revenue_in_usd, u.monthly_revenue_in_usd) as monthly_revenue_usd,
         coalesce(
             case
-                when revenue_stream_id = 73
+                when u.revenue_stream_id = 73
                     then -- peo uses just org_id for aggregation
-                        max(monthly_revenue_in_usd)
+                        max(u.monthly_revenue_in_usd)
                             over (
-                                partition by organization_id, revenue_stream_id
-                                order by mrr_month rows between unbounded preceding and 1 preceding
+                                partition by u.organization_id, c.comparison_revenue_stream_id
+                                order by u.mrr_month rows between unbounded preceding and 1 preceding
                             )
                 else max(monthly_revenue_usd)
                     over (
-                        partition by organization_id, contract_id, revenue_stream_id
-                        order by mrr_month rows between unbounded preceding and 1 preceding
+                        partition by u.organization_id, u.contract_id, c.comparison_revenue_stream_id
+                        order by u.mrr_month rows between unbounded preceding and 1 preceding
                     )
             end, 0
         )
             as credited_mrr_to_date,
         iff(monthly_revenue_usd > credited_mrr_to_date, monthly_revenue_usd - credited_mrr_to_date, 0) as incremental_mrr
-    from unioned_revenue
+    from unioned_revenue as u
+        left join crediting_seed as c
+            on u.revenue_stream_id = c.revenue_stream_id
+
+    where
+        c.crediting_value_rule != 'shield_fixed'  --both shield_payg and fixed have the same rev_stream_id
 ),
 
 incremental_mrr_crediting as (
     select
         {{ dbt_utils.generate_surrogate_key([
-            'im.organization_id', 'im.contract_id', 'cv.crediting_value_rule', 'im.monthly_sales_rev_date', 'im.mrr_month']) }}
+            'organization_id', 'contract_id', 'crediting_value_rule', 'monthly_sales_rev_date', 'mrr_month']) }}
             as uid,
-        im.organization_id,
-        im.contract_id,
-        cv.contract_category,
-        im.revenue_stream_id,
-        cv.crediting_value_rule,
-        im.monthly_sales_rev_date as crediting_date,
-        im.incremental_mrr as crediting_mrr
-    from incremental_mrr as im
-
-        left join crediting_seed as cv
-            on im.revenue_stream_id = cv.revenue_stream_id
+        organization_id,
+        contract_id,
+        contract_category,
+        revenue_stream_id,
+        crediting_value_rule,
+        monthly_sales_rev_date as crediting_date,
+        incremental_mrr as crediting_mrr
+    from incremental_mrr
     where
         crediting_mrr > 0
-        and cv.crediting_value_rule != 'shield_fixed'  --both shield_payg and fixed have the same rev_stream_id
 ),
 
 -- the below is used for HRIS incremental crediting
@@ -180,6 +181,7 @@ hris_crediting as ( -- Gets the crediting value for HRIS per organization based 
         hu.organization_id,
         null as contract_id,
         cv.contract_category,
+        cv.comparison_revenue_stream_id,
         -1 as revenue_stream_id,
         cv.crediting_value_rule,
         hu.reporting_date as crediting_date,
