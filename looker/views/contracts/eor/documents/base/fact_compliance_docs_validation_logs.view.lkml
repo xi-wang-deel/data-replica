@@ -57,7 +57,7 @@ dimension: public_id {
 }
 
 dimension: contract_requirement_id {
-  type: string
+  type: number
   sql: ${TABLE}.contract_requirement_id ;;
   description: "Identifier of the contract requirement that this document is linked to"
 }
