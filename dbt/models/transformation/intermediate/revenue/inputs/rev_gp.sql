@@ -179,7 +179,7 @@ final as (
         left join conversion as fxt
             on
                 si.invoice_item_currency = fxt.to_currency
-                and fxt.conversion_date = si.paid_at::date
+                and si.revenue_date = fxt.conversion_date
 )
 
 select *
