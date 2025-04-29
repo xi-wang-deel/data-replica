@@ -257,8 +257,34 @@ view: account_user_marketing_qualification {
     description: "The first date when an opportunity marked as Unqualified was closed (only opportunities SQO'd within 90 days of MQL date being considered)"
   }
 
+  dimension_group: opportunity_cross_sell_sales_qualified {
+    view_label: "Pipeline Timing"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.opportunity_cross_sell_sales_qualified_date ;;
+    description: "The first date when a cross-sell opportunity was sales qualified (only opportunities SQO'd within 90 days of MQL date being considered)"
+  }
+
+
+
   set: drill_set {
     fields: [account_user_id, account_users.contact_id, account_users.lead_id, lifecycle_status, marketing_qualified_reason, marketing_qualified_date, num_sales_accepted, num_demos_booked, num_demos_occurred, num_sales_qualified]
+  }
+
+  measure: num_account_users {
+    group_label: "Counts"
+    type: count_distinct
+    label: "# Account Users"
+    sql: ${account_user_id} ;;
+    drill_fields: [drill_set*]
   }
 
   measure: num_marketing_qualified {
@@ -266,6 +292,7 @@ view: account_user_marketing_qualification {
     type: count_distinct
     label: "# MQL"
     sql: ${account_user_id} ;;
+    filters: [marketing_qualified_date: "-null"]
     drill_fields: [drill_set*]
   }
 
@@ -304,6 +331,16 @@ view: account_user_marketing_qualification {
     filters: [sales_qualified_date: "-null"]
     drill_fields: [drill_set*]
   }
+
+  measure: num_cross_sell_sales_qualified {
+    group_label: "Counts"
+    type: count_distinct
+    label: "# SQO - Cross-Sell"
+    sql: ${account_user_id} ;;
+    filters: [opportunity_cross_sell_sales_qualified_date: "-null"]
+    drill_fields: [drill_set*]
+  }
+
 
   measure: num_sales_qualified_marketing_direct {
     group_label: "Counts"
@@ -421,6 +458,16 @@ view: account_user_marketing_qualification {
     sql: ${num_unrouted} / nullif(${num_marketing_qualified}, 0) ;;
     value_format_name: percent_1
   }
+
+  measure: perc_cross_sell_sales_qualified {
+    group_label: "Ratios"
+    type: number
+    label: "% Sales Qualified - Cross-Sell"
+    sql: ${num_cross_sell_sales_qualified} / nullif(${num_marketing_qualified}, 0) ;;
+    value_format_name: percent_1
+  }
+
+
 
 #}
 

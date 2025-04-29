@@ -27,7 +27,7 @@ events as (
 
 activities as (
     select * from tasks
-    union
+    union distinct
     select * from events
 ),
 
@@ -44,7 +44,24 @@ opportunities as (
 ),
 
 users as (
-    select * from {{ ref('stg_salesforce_deel__users') }}
+    select * from {{ ref('int_salesforce_users_daily') }}
+),
+
+account_users as (
+    select * from {{ ref('int_account_users') }}
+),
+
+account_users_activities as (
+    select
+        a.activity_id,
+        max(case
+            when auc.contact_id is not null then auc.account_user_id
+            when aul.lead_id is not null then aul.account_user_id
+        end) as account_user_id
+    from activities as a
+        left join account_users as aul on a.who_id = aul.lead_id
+        left join account_users as auc on a.who_id = auc.contact_id
+    group by 1
 ),
 
 final as (
@@ -55,7 +72,8 @@ final as (
         leads.lead_id,
         opportunities.opportunity_id,
         contacts.contact_id is not null as has_contact,
-        activities.completed_at < current_timestamp as is_past
+        activities.completed_at < current_timestamp as is_past,
+        account_users_activities.account_user_id
     from
         activities
         left join contacts
@@ -65,7 +83,11 @@ final as (
         left join opportunities
             on activities.what_id = opportunities.opportunity_id
         left join users
-            on activities.activity_owner_id = users.user_id
+            on
+                activities.activity_owner_id = users.user_id
+                and activities.created_at::date = users.partition_date - interval '1 day'
+        left join account_users_activities
+            on activities.activity_id = account_users_activities.activity_id
 )
 
 select * from final

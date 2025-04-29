@@ -40,14 +40,10 @@ models:
       - name: marketing_qualified_reason
         description: |
           {{ doc("int_account_user_property_assignment__property") }}
-        data_tests:
-          - not_null
 
       - name: marketing_qualified_at
         description: |
           {{ doc("int_account_user_property_assignment__property_assigned_at") }}
-        data_tests:
-          - not_null
 
       - name: marketing_qualified_reason_details
         description: |

@@ -32,7 +32,7 @@ revenue_streams as (
     select * from {{ ref('stg_deel_revenue__revenue_streams') }}
 ),
 
- -- Extract dates where each account had revenue
+-- Extract dates where each account had revenue
 revenue_by_date as (
     select
         r.account_id,
@@ -55,11 +55,11 @@ events_history as (
 
 -- all products that users had events for
 products_of_interest as (
-    SELECT
+    select
         e.account_user_id,
-        array_unique_agg(products.value) AS account_user_products_of_interest
+        array_unique_agg(products.value) as account_user_products_of_interest
     from events as e
-    left join lateral flatten(input => split(e.event_products_of_interest, ';')) products
+        cross join lateral flatten(input => split(e.event_products_of_interest, ';')) as products
     group by 1
 ),
 
@@ -81,8 +81,9 @@ last_revenue_date as (
         max(rbd.revenue_date) as max_account_revenue_date
     from account_users as au
         left join revenue_by_date as rbd
-            on au.account_id = rbd.account_id
-            and rbd.revenue_date < au.account_user_created_at::date
+            on
+                au.account_id = rbd.account_id
+                and rbd.revenue_date < au.account_user_created_at::date
     group by all
 ),
 
@@ -126,8 +127,9 @@ final as (
         aue.account_user_status,
 
         -- Timestamps
-        lpr.account_user_last_marketing_qualified_at
-        
+        lpr.account_user_last_marketing_qualified_at,
+        lrd.account_user_created_at
+
     from last_revenue_date as lrd
         left join last_propery_record as lpr
             on lrd.account_user_id = lpr.account_user_id
@@ -135,7 +137,7 @@ final as (
             on lrd.account_user_id = eh.account_user_id
         left join products_of_interest as poi
             on lrd.account_user_id = poi.account_user_id
-        left join account_users_enriched aue
+        left join account_users_enriched as aue
             on lrd.account_user_id = aue.account_user_id
 )
 

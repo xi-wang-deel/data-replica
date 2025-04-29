@@ -553,7 +553,6 @@ explore: account_user_marketing_qualification {
   join: account_users {
     view_label: "Enrichment: Account Users"
     relationship: many_to_one
-    type: full_outer
     sql_on: ${account_user_marketing_qualification.account_user_id} = ${account_users.account_user_id} ;;
   }
   join: account_enriched {

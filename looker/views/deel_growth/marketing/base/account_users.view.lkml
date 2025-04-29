@@ -142,6 +142,22 @@ view: account_users {
     description: "Department of the account user."
   }
 
+  dimension_group: account_user_created {
+    view_label: "Pipeline Timing"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.account_user_created_at ;;
+    description: "The timestamp of when the account user was created (first of the creation time of the associated contact/lead)."
+  }
+
 
   dimension: city_enriched {
     group_label: "Enrichment"
