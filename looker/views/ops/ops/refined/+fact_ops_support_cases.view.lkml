@@ -182,6 +182,20 @@ view: +fact_ops_support_cases {
     description: "Boolean to indicate if the support case was handled by an agent at some point"
   }
 
+  dimension: single_poc_resolution {
+    type: yesno
+    group_label: "Case Handled By"
+    label: "Single POC Resolution"
+    sql: case
+          when ${escalations} = 0 and ${distinct_agents_root_ticket} = 1 then true
+          when ${escalations} > 0 and ${distinct_agents_escalated_tickets} = 1 then true
+          else false
+        end ;;
+    description: "Indicates whether a support case was resolved by a single agent.
+    If there were no Zendesk escalations and exactly one agent handled the root ticket, or
+    if there were escalations and exactly one agent handled all escalated tickets, this field is TRUE. Otherwise, it is FALSE."
+  }
+
   dimension: avg_support_case_nrt_business_seconds {
     group_label: "SLAs - NRT"
     label: "Avg NRT Business Seconds"
@@ -465,6 +479,16 @@ view: +fact_ops_support_cases {
     drill_fields: [ai_case_overview*]
   }
 
+  measure: count_support_cases_single_poc {
+    type: count_distinct
+    sql: ${support_case_id} ;;
+    filters: [single_poc_resolution: "Yes"]
+    group_label: "Count Support Cases"
+    group_item_label: "Single POC Resolved"
+    description: "Unique count of support cases that were resolved with a single point of contact (POC)."
+    drill_fields: [support_case_overview*]
+  }
+
   measure: pct_support_cases_closed_by_agent {
     label: "% Support Cases Closed by Agent"
     type: number
@@ -484,6 +508,17 @@ view: +fact_ops_support_cases {
     group_item_label: "% Closed by AI"
     description: "% of support cases that were closed by AI."
     drill_fields: [ai_case_overview*]
+    value_format_name: percent_2
+  }
+
+  measure: pct_support_cases_single_poc {
+    type: number
+    label: "% Support Cases Single POC"
+    sql: ${count_support_cases_single_poc} / nullif(${count_support_cases}, 0) ;;
+    group_label: "Count Support Cases"
+    group_item_label: "% Single POC Resolved"
+    description: "% of total support cases that were resolved with a single point of contact (POC)."
+    drill_fields: [support_case_overview*]
     value_format_name: percent_2
   }
 

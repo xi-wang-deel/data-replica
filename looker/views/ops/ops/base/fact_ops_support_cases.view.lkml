@@ -389,8 +389,26 @@ view: fact_ops_support_cases {
 
   dimension: distinct_agents {
     type: number
+    group_label: "Case Handled By"
+    label: "Distinct Agents"
     sql: ${TABLE}.distinct_agents ;;
     description: "Number of distinct agents assigned to the support case, across all tickets"
+  }
+
+  dimension: distinct_agents_root_ticket {
+    type: number
+    group_label: "Case Handled By"
+    label: "Distinct Agents - Root Ticket"
+    sql: ${TABLE}.distinct_agents ;;
+    description: "Number of distinct agents assigned to the root ticket of the support case"
+  }
+
+  dimension: distinct_agents_escalated_tickets {
+    type: number
+    group_label: "Case Handled By"
+    label: "Distinct Agents - Escalated Tickets"
+    sql: ${TABLE}.distinct_agents ;;
+    description: "Number of distinct agents assigned to all escalated tickets from the support case (excluding the root ticket)"
   }
 
   dimension: time_to_close_calendar_seconds {
