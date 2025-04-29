@@ -70,7 +70,7 @@
 /airflow/dags/notifications/slack_alerts_config.yaml # data platform review is not needed for this specific file
 /.github @leonardo-henriques-deel @letsdeel/data-engineering-team
 /orchestration @letsdeel/data-engineering-team
-/schema_change @letsdeel/data-platform-analytics-engineering
+/schema_change @letsdeel/data-engineering-team
 /aws-mwaa-local-runner @letsdeel/data-engineering-team
 /Makefile @letsdeel/data-engineering-team
 /scripts @letsdeel/data-engineering-team

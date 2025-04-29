@@ -1,0 +1,1 @@
+DROP SCHEMA IF EXISTS RAW.schema_change_testing;
