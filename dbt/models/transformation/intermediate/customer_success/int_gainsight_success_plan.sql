@@ -128,6 +128,13 @@ final as (
         success_plan.relationship_id,
         success_plan.status_id,
         success_plan.sf_opportunity_id,
+        success_plan.cor_opportunity_line_item_id,
+        success_plan.eor_opportunity_line_item_id,
+        success_plan.gp_opportunity_line_item_id,
+        success_plan.ic_opportunity_line_item_id,
+        success_plan.peo_opportunity_line_item_id,
+        success_plan.usp_opportunity_line_item_id,
+        success_plan.onboarding_project_id,
 
         -- Strings
         success_plan.success_plan_name,

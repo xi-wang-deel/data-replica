@@ -54,34 +54,34 @@ cso_enriched as (
             false
         ) as is_specialized_gp,
         lower(cso.success_plan_status) as success_plan_status,
-        bgdsp.shield_opportunity_line_item_id_gc as cor_opportunity_line_item_id,
-        bgdsp.eor_opportunity_line_item_id_gc as eor_opportunity_line_item_id,
-        bgdsp.gp_opportunity_line_item_id_gc as gp_opportunity_line_item_id,
-        bgdsp.ic_opportunity_line_item_id_gc as ic_opportunity_line_item_id,
-        bgdsp.peo_opportunity_line_item_id_gc as peo_opportunity_line_item_id,
-        bgdsp.usp_opportunity_line_item_id_gc as usp_opportunity_line_item_id,
+        cso.cor_opportunity_line_item_id,
+        cso.eor_opportunity_line_item_id,
+        cso.gp_opportunity_line_item_id,
+        cso.ic_opportunity_line_item_id,
+        cso.peo_opportunity_line_item_id,
+        cso.usp_opportunity_line_item_id,
         case
             when lower(cso.product) in ('cor', 'shield')
-                then bgdsp.shield_opportunity_line_item_id_gc
+                then cso.cor_opportunity_line_item_id
             when lower(cso.product) = 'core'
                 then coalesce(
-                    bgdsp.shield_opportunity_line_item_id_gc,
-                    bgdsp.eor_opportunity_line_item_id_gc,
-                    bgdsp.ic_opportunity_line_item_id_gc
+                    cso.cor_opportunity_line_item_id,
+                    cso.eor_opportunity_line_item_id,
+                    cso.ic_opportunity_line_item_id
                 )
             when lower(cso.product) = 'eor'
-                then bgdsp.eor_opportunity_line_item_id_gc
+                then cso.eor_opportunity_line_item_id
             when lower(cso.product) = 'gp'
-                then bgdsp.gp_opportunity_line_item_id_gc
+                then cso.gp_opportunity_line_item_id
             when lower(cso.product) = 'ic'
-                then bgdsp.ic_opportunity_line_item_id_gc
+                then cso.ic_opportunity_line_item_id
             when lower(cso.product) = 'peo'
-                then bgdsp.peo_opportunity_line_item_id_gc
+                then cso.peo_opportunity_line_item_id
             when lower(cso.product) = 'usp'
-                then bgdsp.usp_opportunity_line_item_id_gc
+                then cso.usp_opportunity_line_item_id
         end as opportunity_line_item_id,
         coalesce(soli.opportunity_id, cso.sf_opportunity_id) as opportunity_id,
-        bgdsp.onboarding_project_id_gc as onboarding_project_id,
+        cso.onboarding_project_id,
         so.onboarding_date,
         cso.created_date as success_plan_created_date,
         cso.actual_start_date,
@@ -213,8 +213,6 @@ cso_enriched as (
         {{ ref('cs_onboarding') }} as cso
         inner join {{ ref('base_organization') }} as bo
             on cso.organization_id = bo.organization_id
-        inner join {{ ref('base_gainsight_deel__success_plan') }} as bgdsp
-            on cso.success_plan_id = bgdsp.gsid
         left join {{ ref('salesforce_opportunity_line_items') }} as soli
             on opportunity_line_item_id = soli.line_item_id
         left join {{ ref('salesforce_opportunities') }} as so

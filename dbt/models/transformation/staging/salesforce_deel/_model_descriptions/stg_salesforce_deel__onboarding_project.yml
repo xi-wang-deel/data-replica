@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_salesforce_deel__onboarding_project
+    config:
+      group: customer_success
+    description: |
+      This model is for staging the salesforce.onboarding_project source.
+
+    columns:
+      - name: onboarding_project_id
+        description: |
+          {{ doc("stg_salesforce_deel__onboarding_project__onboarding_project_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel__onboarding_project__account_id") }}
+
+      - name: opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel__onboarding_project__opportunity_id") }}
+
+      - name: success_plan_id
+        description: |
+          {{ doc("stg_salesforce_deel__onboarding_project__success_plan_id") }}
+
+      - name: assignment_delay_reason
+        description: |
+          {{ doc("stg_salesforce_deel__onboarding_project__assignment_delay_reason") }}
+
+      - name: onboarding_journey
+        description: |
+          {{ doc("stg_salesforce_deel__onboarding_project__onboarding_journey") }}
+
+      - name: onboarding_status
+        description: |
+          {{ doc("stg_salesforce_deel__onboarding_project__onboarding_status") }}
+
+      - name: skill_record
+        description: |
+          {{ doc("stg_salesforce_deel__onboarding_project__skill_record") }}
+
+      - name: created_date
+        description: |
+          {{ doc("stg_salesforce_deel__onboarding_project__created_date") }}
+
+      - name: onboarding_assignment_date
+        description: |
+          {{ doc("stg_salesforce_deel__onboarding_project__onboarding_assignment_date") }}

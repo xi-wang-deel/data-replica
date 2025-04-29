@@ -69,6 +69,34 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__sf_opportunity_id") }}
 
+      - name: cor_opportunity_line_item_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__cor_opportunity_line_item_id") }}
+
+      - name: eor_opportunity_line_item_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__eor_opportunity_line_item_id") }}
+
+      - name: gp_opportunity_line_item_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__gp_opportunity_line_item_id") }}
+
+      - name: ic_opportunity_line_item_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__ic_opportunity_line_item_id") }}
+
+      - name: peo_opportunity_line_item_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__peo_opportunity_line_item_id") }}
+
+      - name: usp_opportunity_line_item_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__usp_opportunity_line_item_id") }}
+
+      - name: onboarding_project_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__onboarding_project_id") }}
+
       - name: success_plan_name
         description: |
           {{ doc("stg_gainsight_deel__success_plan__success_plan_name") }}

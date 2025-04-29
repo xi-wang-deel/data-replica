@@ -1,0 +1,25 @@
+# rpt_onboarding_project
+
+{% docs rpt_onboarding_project__opportunity_owner_region %}
+Region of the opportunity owner.
+{% enddocs %}
+
+{% docs rpt_onboarding_project__opportunity_owner_sub_region %}
+Sub-region of the opportunity owner.
+{% enddocs %}
+
+{% docs rpt_onboarding_project__opportunity_owner_segment %}
+Segment of the opportunity owner.
+{% enddocs %}
+
+{% docs rpt_onboarding_project__days_to_assign %}
+Number of days between Created Date and Onboarding Assignment Date.
+{% enddocs %}
+
+{% docs rpt_onboarding_project__is_unassigned %}
+Flag determining whether or not the onboarding project is still unassigned (no Onboarding Assignment Date).
+{% enddocs %}
+
+{% docs rpt_onboarding_project__has_assignment_delay_reason%}
+Flag determining whether or not the onboarding project has a reason for an assignment delay.
+{% enddocs %}

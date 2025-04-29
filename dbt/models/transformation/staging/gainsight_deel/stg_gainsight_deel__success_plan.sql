@@ -24,6 +24,13 @@ with final as (
                 then coalesce(nullif(entity_id_gc::text, 0), nullif(vitaly_entity_id_gc, ''))
         end as entity_id,
         sfdc_opportunity_id_gc as sf_opportunity_id,
+        shield_opportunity_line_item_id_gc as cor_opportunity_line_item_id,
+        eor_opportunity_line_item_id_gc as eor_opportunity_line_item_id,
+        gp_opportunity_line_item_id_gc as gp_opportunity_line_item_id,
+        ic_opportunity_line_item_id_gc as ic_opportunity_line_item_id,
+        peo_opportunity_line_item_id_gc as peo_opportunity_line_item_id,
+        usp_opportunity_line_item_id_gc as usp_opportunity_line_item_id,
+        onboarding_project_id_gc as onboarding_project_id,
 
         -- Strings
         name as success_plan_name,

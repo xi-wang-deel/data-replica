@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: rpt_onboarding_project
+    description: |
+      Data Owner: Gonçalo Rebelo, GTM Analytics
+
+      This report is ingested into looker as an explore. 
+      It is used to provide data on onboarding projects.
+
+    columns:
+      - name: onboarding_project_id
+        description: |
+          {{ doc("stg_salesforce_deel__onboarding_project__onboarding_project_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel__onboarding_project__account_id") }}
+
+      - name: opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel__onboarding_project__opportunity_id") }}
+
+      - name: success_plan_id
+        description: |
+          {{ doc("stg_salesforce_deel__onboarding_project__success_plan_id") }}
+
+      - name: assignment_delay_reason
+        description: |
+          {{ doc("stg_salesforce_deel__onboarding_project__assignment_delay_reason") }}
+
+      - name: onboarding_journey
+        description: |
+          {{ doc("stg_salesforce_deel__onboarding_project__onboarding_journey") }}
+
+      - name: onboarding_status
+        description: |
+          {{ doc("stg_salesforce_deel__onboarding_project__onboarding_status") }}
+
+      - name: skill_record
+        description: |
+          {{ doc("stg_salesforce_deel__onboarding_project__skill_record") }}
+
+      - name: opportunity_owner_region
+        description: |
+          {{ doc("rpt_onboarding_project__opportunity_owner_region") }}
+
+      - name: opportunity_owner_sub_region
+        description: |
+          {{ doc("rpt_onboarding_project__opportunity_owner_sub_region") }}
+      
+      - name: opportunity_owner_segment
+        description: |
+          {{ doc("rpt_onboarding_project__opportunity_owner_segment") }}
+
+      - name: days_to_assign
+        description: |
+          {{ doc("rpt_onboarding_project__days_to_assign") }}
+
+      - name: is_unassigned
+        description: |
+          {{ doc("rpt_onboarding_project__is_unassigned") }}
+
+      - name: has_assignment_delay_reason
+        description: |
+          {{ doc("rpt_onboarding_project__has_assignment_delay_reason") }}
+
+      - name: created_date
+        description: |
+          {{ doc("stg_salesforce_deel__onboarding_project__created_date") }}
+
+      - name: onboarding_assignment_date
+        description: |
+          {{ doc("stg_salesforce_deel__onboarding_project__onboarding_assignment_date") }}

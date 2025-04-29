@@ -25,6 +25,7 @@ sources:
       - name: quote
       - name: quote_line_item
       - name: deal_hub_deal_hub_quote_workflow_c
+      - name: onboarding_project_c
 
     freshness:
       warn_after: { count: 24, period: hour }

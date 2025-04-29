@@ -9,26 +9,52 @@
   )
 }}
 
-with success_plan as (
+with 
+
+success_plan_history as (
     select
-        *,
-        date_trunc(month, actual_start_date) as actual_start_month,
-        date_trunc(month, start_date) as start_month,
-        date_trunc(month, closed_date) as closed_month,
+        success_plan_id,
+        partition_date as status_movement_date
+
+    from {{ ref('int_gainsight_success_plan_history') }}
+
+    qualify
+        success_plan_status in ('Planned', 'Planned OLD', 'In Progress')
+        and lag(success_plan_status) over (partition by success_plan_id order by partition_date asc) in ('Not Started Yet', 'Not Started Yet OLD')
+),
+
+first_status_movement as (
+    select
+        success_plan_id,
+        min(status_movement_date) as first_status_movement_date
+
+    from success_plan_history
+
+    group by 1
+),
+
+success_plan as (
+    select
+        sp.*,
+        date_trunc(month, sp.actual_start_date) as actual_start_month,
+        date_trunc(month, sp.start_date) as start_month,
+        date_trunc(month, sp.closed_date) as closed_month,
+
         case
-            when lower(success_plan_type) in ('core', 'ic', 'eor', 'cor') 
-                then dateadd(day, 35, sales_expected_go_live_date)
-            when lower(success_plan_type) in ('gp', 'embedded payroll', 'managed usp', 'peo')
-                then dateadd(day, -1, dateadd(month, 1, date_trunc(month, sales_expected_go_live_date)))
+            when lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor') 
+                then dateadd(day, 35, sp.sales_expected_go_live_date)
+            when lower(sp.success_plan_type) in ('gp', 'embedded payroll', 'managed usp', 'peo')
+                then dateadd(day, -1, dateadd(month, 1, date_trunc(month, sp.sales_expected_go_live_date)))
             else null
         end as delay_cutoff_date_sales,
         case
-            when lower(success_plan_type) in ('core', 'ic', 'eor', 'cor') 
-                then dateadd(day, 35, current_expected_go_live_date)
-            when lower(success_plan_type) in ('gp', 'embedded payroll', 'managed usp', 'peo')
-                then dateadd(day, -1, dateadd(month, 1, date_trunc(month, current_expected_go_live_date)))
+            when lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor') 
+                then dateadd(day, 35, sp.current_expected_go_live_date)
+            when lower(sp.success_plan_type) in ('gp', 'embedded payroll', 'managed usp', 'peo')
+                then dateadd(day, -1, dateadd(month, 1, date_trunc(month, sp.current_expected_go_live_date)))
             else null
         end as delay_cutoff_date_current,
+
         coalesce(
             delay_cutoff_date_sales is not null
             and current_date > delay_cutoff_date_sales,
@@ -38,9 +64,15 @@ with success_plan as (
             delay_cutoff_date_sales is not null
             and current_date > delay_cutoff_date_current,
             false
-        ) as is_included_in_delay_analysis_current
+        ) as is_included_in_delay_analysis_current,
 
-    from {{ ref('int_gainsight_success_plan_by_product') }}
+        fsm.first_status_movement_date,
+        datediff(day, sp.created_date, fsm.first_status_movement_date) as days_obm_assigned_to_first_status_movement,
+
+    from 
+        {{ ref('int_gainsight_success_plan_by_product') }} as sp
+        left join first_status_movement as fsm
+            on sp.success_plan_id = fsm.success_plan_id
 ),
 
 gainsight_activity_timeline as (
@@ -210,7 +242,7 @@ spec_enriched_by_entity as (
             when
                 lower(spec.success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
                 or not is_onboarding_delayed_sales
-                then null
+                then 0
             when lower(spec.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
                 then datediff(day, spec.delay_cutoff_date_sales, coalesce(actual_go_live_date_corrected, current_date))
         end as days_onboarding_delay_sales,
@@ -218,7 +250,7 @@ spec_enriched_by_entity as (
             when
                 lower(spec.success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
                 or not is_onboarding_delayed_current
-                then null
+                then 0
             when lower(spec.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
                 then datediff(day, spec.delay_cutoff_date_current, coalesce(actual_go_live_date_corrected, current_date))
         end as days_onboarding_delay_current,
@@ -264,6 +296,13 @@ final as (
         specee.entity_id,
         specee.status_id,
         specee.sf_opportunity_id,
+        specee.cor_opportunity_line_item_id,
+        specee.eor_opportunity_line_item_id,
+        specee.gp_opportunity_line_item_id,
+        specee.ic_opportunity_line_item_id,
+        specee.peo_opportunity_line_item_id,
+        specee.usp_opportunity_line_item_id,
+        specee.onboarding_project_id,
 
         -- Strings
         specee.success_plan_name,
@@ -325,6 +364,7 @@ final as (
         specee.activated_contracts * specee.sales_price_cpq as realized_mrr,
         specee.onboarding_complexity_score,
         specee.percent_complete,
+        specee.days_obm_assigned_to_first_status_movement,
         specee.days_obm_assigned_to_in_progress,
         specee.days_onboarding_extended,
         specee.days_onboarding_closure,
@@ -356,6 +396,7 @@ final as (
         specee.actual_start_date,
         specee.due_date,
         specee.created_date,
+        specee.first_status_movement_date,
         specee.active_date,
         specee.cancelled_date,
         specee.closed_date,

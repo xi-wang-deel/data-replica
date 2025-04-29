@@ -8,6 +8,10 @@ Number of activated contracts within the success plan scope - by product.
 Calculated field by product for the realized MRR. It is determined by multiplying the activated contracts by the sales price.
 {% enddocs %}
 
+{% docs cs_onboarding__days_obm_assigned_to_first_status_movement %}
+Number of days between Created Date and First Status Movement Date.
+{% enddocs %}
+
 {% docs cs_onboarding__days_onboarding_completion %}
 Number of days between Active Date and Actual Go-Live Date Corrected.
 {% enddocs %}
@@ -66,6 +70,10 @@ Depends on the success plan type, and returns TRUE if:
 Depends on the success plan type, and returns TRUE if:
 * Core, IC, EOR & COR: Actual Go-Live Date Corrected (or Current Date, if it hasn't gone live yet) is more than 35 days beyond Current Expected Go-Live Date.
 * PEO, GP, Embedded Payroll, Managed USP: Actual Go-Live Month Corrected (or Current Month, if it hasn't gone live yet) is later than Current Expected Go-Live Month.
+{% enddocs %}
+
+{% docs cs_onboarding__first_status_movement_date %}
+Date when the success plan first moved status in 'Not Started Yet' / 'Not Started Yet OLD' to 'Planned' / 'Planned OLD' / 'In Progress'.
 {% enddocs %}
 
 {% docs cs_onboarding__delay_cutoff_date_sales %}

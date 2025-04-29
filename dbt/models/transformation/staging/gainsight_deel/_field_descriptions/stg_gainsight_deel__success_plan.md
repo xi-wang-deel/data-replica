@@ -24,6 +24,34 @@ GS status ID associated with the success plan.
 Salesforce id - used for mapping between sales opportunities and gainsight success plans.
 {% enddocs %}
 
+{% docs stg_gainsight_deel__success_plan__cor_opportunity_line_item_id %}
+Salesforce Opportunity Line Item ID for a COR product.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__eor_opportunity_line_item_id %}
+Salesforce Opportunity Line Item ID for an EOR product.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__gp_opportunity_line_item_id %}
+Salesforce Opportunity Line Item ID for a GP product.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__ic_opportunity_line_item_id %}
+Salesforce Opportunity Line Item ID for an IC product.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__peo_opportunity_line_item_id %}
+Salesforce Opportunity Line Item ID for a PEO product.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__usp_opportunity_line_item_id %}
+Salesforce Opportunity Line Item ID for a USP product.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__onboarding_project_id %}
+Salesforce Onboarding Project ID for the success plan.
+{% enddocs %}
+
 {% docs stg_gainsight_deel__success_plan__entity_id %}
 Entity number - this is sourced from the gainsight field: vitaly_entity_id_gc.
 {% enddocs %}
