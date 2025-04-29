@@ -19,8 +19,8 @@ with base_accounts as (
         lower(ta.name) like '%paygroup%' and de.country != 'CN' as is_account_paygroup, /*deel uses the chinese accounts as normal entities, not just as paygroup*/
         ta.financial_account_id = 10 as is_account_deposit_refund,
         ta.financial_account_id = 12 as is_account_taxes_exp,
-        ta.financial_account_id = 4902 as is_account_mobility,
-        ta.financial_account_id in (1806, 1035, 1876, 3172, 7082) as is_account_deel_emp_internal,
+        ta.financial_account_id = 3768 as is_account_mobility,
+        ta.financial_account_id in (4902, 1806, 1035, 1876, 3172, 7082) as is_account_deel_emp_internal,
         ta.account_use = 'Pay Out - Payroll Software Serv' as is_account_payroll_software_serv,
         ta.is_subledger_account,
 
