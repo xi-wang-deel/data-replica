@@ -150,6 +150,14 @@ jobs:
           AWS_BUCKET: deel-data
           AWS_BUCKET_KEY_PATH: archives/adhoc_sql
       
+      - name: run schema changes
+        env:
+          SF_DATABASE: RAW
+        run: |
+          uv pip install --no-build-isolation -r orchestration/schema_change/requirements.txt
+          echo "Step 1: Creating connection file"
+          python orchestration/schema_change/run_schema_changes.py
+      
       - name: sync modified DAGs and models
         env:
           CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}

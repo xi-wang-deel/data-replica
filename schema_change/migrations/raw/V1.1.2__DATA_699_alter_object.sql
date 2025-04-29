@@ -1,0 +1,1 @@
+ALTER TABLE RAW.schema_change_testing.init_test ADD COLUMN dob2 VARCHAR;

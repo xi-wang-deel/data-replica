@@ -197,7 +197,6 @@ jobs:
           echo "Airflow restart needed? ${restart_airflow}"
           echo "restart_airflow=${restart_airflow}" >> $GITHUB_OUTPUT
 
-
   dbt_tests:
     runs-on: [global-general]
     needs: get_changed_files
