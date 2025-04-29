@@ -1,4 +1,4 @@
--- int_reconciliation_invoices.sql
+-- int_reconciliation_invoices
 
 {{
   config(
@@ -61,7 +61,7 @@ financial_transactions as (
         iff(is_outgoing, transactions.counter_party_amount, transactions.amount) * direction_multiplier as transaction_amount,
         transactions.provider,
         reconciliations.reconciled_at,
-
+        reconciliations.is_processed,
         iff(payments_allocation.financial_transaction_id is not null, 'platform_allocation', 'tms_only') as reconciliation_approach
 
     from {{ ref('int_treasury_transactions') }} as transactions
@@ -113,6 +113,7 @@ final as (
         ft.reconciled_at,
         bi.currency as invoice_currency,
         coalesce(ft.transaction_currency = bi.currency, false) as is_currency_consistent,
+        ft.is_processed,
         ft.reconciliation_approach
     from financial_transactions as ft
         left join base_invoices as bi
@@ -145,6 +146,7 @@ select
     invoice_payment_amount_usd,
     -- Booleans
     is_currency_consistent,
+    is_processed,
     -- Dates
     -- Timestamps
     transaction_created_at,

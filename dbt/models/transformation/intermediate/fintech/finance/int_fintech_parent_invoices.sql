@@ -31,6 +31,8 @@ base_child_invoices as (
 int_reconciliation_invoices as (/* Link between TMS Financial transactions and invoices */
     select *
     from {{ ref('int_reconciliation_invoices') }}
+    where
+        is_processed = true
 ),
 
 int_treasury_account as (/* TMS financial accounts */

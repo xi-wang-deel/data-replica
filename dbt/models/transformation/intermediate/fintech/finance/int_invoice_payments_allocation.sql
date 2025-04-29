@@ -204,6 +204,7 @@ base_tms as (/* join TMS transaction & reconciliation */
             on t.financial_account_id = ta.financial_account_id
     where
         t.direction = 'INCOMING'
+        and r.is_processed = true
 ),
 
 base_tms_grouped_rec_2024 as (
