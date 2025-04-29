@@ -116,6 +116,10 @@ Flags whether the invoice is a shield invoic.
 Issuance timestamp
 {% enddocs %}
 
+{% docs int_platform_invoice_enriched_account_receivable__due_date %}
+Invoice due date
+{% enddocs %}
+
 {% docs int_platform_invoice_enriched_account_receivable__paid_at %}
 Payment timestamp from child
 {% enddocs %}

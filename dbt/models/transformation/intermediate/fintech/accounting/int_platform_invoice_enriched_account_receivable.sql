@@ -105,6 +105,7 @@ child_invoices_joined as (
          child_invoices.payment_method,
          child_invoices.issued_at,
          child_invoices.paid_at,
+         child_invoices.due_date,
          child_invoices.is_written_off,
          child_invoices.contract_owning_legal_entity_country,
          child_invoices.organization_name,
@@ -195,6 +196,7 @@ final as (
         is_shield_invoice,
 
         -- Dates
+        due_date,
 
         -- Timestamps
         issued_at,
