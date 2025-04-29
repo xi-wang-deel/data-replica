@@ -101,7 +101,24 @@
 'engagement_stakeholder_seniority_finance',
 'engagement_stakeholder_seniority_hr',
 'deel_advocate',
-'earned_wage_access'
+'earned_wage_access',
+'verification_certn',
+'verifications_i9',
+'offboarding_custom_terminations',
+'offboarding_termination_letters',
+'onboarding_mass_onboarding',
+'onboarding_custom_onboarding',
+'compliance_cdd',
+'documents_custom_documents',
+'documents_dpa',
+'documents_nda',
+'documents_secure_vault',
+'documents_client_secure_vault',
+'documents_worker_secure_vault',
+'documents_entity_documents',
+'mobile_app',
+'mobile_app_workers',
+'mobile_app_clients'
 ] %}
 
 with unioned as (

@@ -108,3 +108,20 @@ deel_hr_time_tracking,hr,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE
 contracts_invoicing_policies,contracts,feature,IC Data Analytics,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 5% of contracts; adopted: 5% of contracts or more
 deel_advocate,customer_success,feature,Customer Success,FALSE,TRUE,FALSE,,no_adoption: 0 adopted: 1
 earned_wage_access,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,,no_adoption: 0%; early_adoption: less than 20% of profiles; adopted: 20% of profiles or more
+verification_certn,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: 1
+verifications_i9,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
+offboarding_custom_terminations,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
+offboarding_termination_letters,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
+onboarding_mass_onboarding,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
+onboarding_custom_onboarding,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
+compliance_cdd,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
+documents_custom_documents,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0-1; adopted: 2 or more custom documents
+documents_dpa,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
+documents_nda,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
+documents_secure_vault,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
+documents_client_secure_vault,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
+documents_worker_secure_vault,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
+documents_entity_documents,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
+mobile_app,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
+mobile_app_workers,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
+mobile_app_clients,onboarding,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,FALSE,no_adoption: 0 adopted: >=1
