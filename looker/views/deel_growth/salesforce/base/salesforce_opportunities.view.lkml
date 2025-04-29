@@ -28,6 +28,23 @@ view: salesforce_opportunities {
     sql: ${TABLE}.opportunity_mobility_solutions_consultant_id ;;
   }
 
+  dimension: related_associated_opportunity_id {
+    group_label: "IDs"
+    type: string
+    description: "Opportunity ID of the original opportunity depending on the situation.
+For a renewal opportunity, this would be the main opportunity that is being renewed.
+For a superseding opportunity, this would be the opportunity that is being superseded.
+For a co-term opportunity, this would be the opportunity that is being co-termed."
+    sql: ${TABLE}.related_associated_opportunity_id ;;
+  }
+
+  dimension: renewal_opportunity_id {
+    group_label: "IDs"
+    type: string
+    description: "Opportunity ID of the Renewal Opportunity for this Opp."
+    sql: ${TABLE}.renewal_opportunity_id ;;
+  }
+
   dimension: method_of_booking {
     description: "The field allows tracking which method was used to book the demo that generated the opportunity, in order to be able to check and measure success across each channel, enabling sequence optimizations.
     Mandatory since October 2024.
@@ -77,6 +94,34 @@ view: salesforce_opportunities {
     type: yesno
     sql: ${TABLE}."ORDER_FORM";;
     description: "True if the prospect is willing to make an upfront commitment to pay for for up to 7 years. Based on the Opportunity tickbox in Salesforce, which is a manual field"
+  }
+
+  dimension: is_renewal {
+    group_label: "Boolean Filters"
+    type: yesno
+    sql: ${TABLE}.is_renewal;;
+    description: "Opportunity Type is Sales Led Renewal or Auto-Renewal"
+  }
+
+  dimension: is_sales_led_renewal {
+    group_label: "Boolean Filters"
+    type: yesno
+    sql: ${TABLE}.is_sales_led_renewal;;
+    description: "Opportunity Type is Sales Led Renewal"
+  }
+
+  dimension: has_auto_renewal {
+    group_label: "Boolean Filters"
+    type: yesno
+    sql: ${TABLE}.has_auto_renewal;;
+    description: "True if the order form automatically renews after the end date."
+  }
+
+  dimension: has_opted_out_of_auto_renewal {
+    group_label: "Boolean Filters"
+    type: yesno
+    sql: ${TABLE}.has_opted_out_of_auto_renewal;;
+    description: "True if the client has opted out of auto renewing this renewal opportunity"
   }
 
   dimension: sales_cycle_days {
@@ -273,6 +318,67 @@ view: salesforce_opportunities {
       year
     ]
     sql: ${TABLE}.order_form_signed_date ;;
+  }
+
+  dimension_group: order_form_start {
+    view_label: "Quotes/Order Forms"
+    type: time
+    description: "Start Date on the Order Form."
+    timeframes: [
+      date,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.order_form_start_date ;;
+  }
+
+  dimension_group: order_form_end {
+    view_label: "Quotes/Order Forms"
+    type: time
+    description: "End Date on the Order Form."
+    timeframes: [
+      date,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.order_form_end_date ;;
+  }
+
+  dimension_group: previous_auto_renewal_opt_out {
+    view_label: "Quotes/Order Forms"
+    type: time
+    description: "For a renewal opportunity, this is auto renewal opt out date of the original opportunity.
+This represents the latest date the client that the client can give Deel notice for not renewing their existing order form."
+    timeframes: [
+      date,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.previous_auto_renewal_opt_out_date ;;
+  }
+
+  dimension_group: opted_out_of_auto_renewal {
+    view_label: "Quotes/Order Forms"
+    type: time
+    description: "The date that the client gave notice to Deel for not auto-renewing their order form."
+    timeframes: [
+      date,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.opted_out_of_auto_renewal_date ;;
   }
 
   dimension_group: opportunity_won {
@@ -710,6 +816,23 @@ view: salesforce_opportunities {
     description: "Specifies the percentage of the yearly order form cost than can be rolled over into the next year"
     sql: ${TABLE}.credit_rollover_percent_allowed;;
     value_format_name: percent_0
+  }
+
+  dimension: late_renewal_dd_exception_days {
+    view_label: "Quotes/Order Forms"
+    label: "Late Renewal DD Exception Days"
+    type: number
+    description: "Number of days that Deal Desk is allowing an opportunity to be renewed after its deadline."
+    sql: ${TABLE}.late_renewal_dd_exception_days;;
+    value_format_name: decimal_0
+  }
+
+  dimension: auto_renewal_opt_out_days {
+    view_label: "Quotes/Order Forms"
+    type: number
+    description: "Number of days of notice that the client must give to opt out of auto-renewing this contract."
+    sql: ${TABLE}.auto_renewal_opt_out_days;;
+    value_format_name: decimal_0
   }
 
   dimension: eor_quantity {
