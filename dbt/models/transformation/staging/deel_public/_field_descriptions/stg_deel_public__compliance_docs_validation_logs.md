@@ -83,3 +83,7 @@ Raw variant field that contains all details of the validation
 {% docs stg_deel_public__compliance_docs_validation_logs__ai_service %}
 Source of the AI validation; either FIRSTWORK (external provider) or INTERNAL
 {% enddocs %}
+
+{% docs stg_deel_public__compliance_docs_validation_logs__firstwork_rejection_reason %}
+Valid only for records where ai_service = 'FIRSTWORK', free text field containing the rejection reason
+{% enddocs %}

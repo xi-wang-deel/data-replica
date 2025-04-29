@@ -27,6 +27,10 @@ models:
         description: |
           {{ doc("stg_deel_public__compliance_docs_validation_logs__public_id") }}
 
+      - name: contract_requirement_id
+        description: |
+          {{ doc("deel_public_contract_requirements__contract_requirement_id") }}
+
       - name: document_type
         description: |
           {{ doc("stg_deel_public__compliance_docs_validation_logs__document_type") }}
@@ -82,3 +86,7 @@ models:
       - name: ai_service
         description: |
           {{ doc("stg_deel_public__compliance_docs_validation_logs__ai_service") }}
+
+      - name: firstwork_rejection_reason
+        description: |
+          {{ doc("stg_deel_public__compliance_docs_validation_logs__firstwork_rejection_reason") }}

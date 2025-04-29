@@ -14,11 +14,13 @@ with final as (
         id as compliance_doc_validation_id,
         contract_id,
         public_id,
+        contract_requirement_id,
 
         -- Strings
         s3_key,
         trim(verification_response['document_type'], '"')::string as document_type,
         ai_service,
+        iff(ai_service = 'FIRSTWORK', replace(rejection_reasons[0]:rejection_reason::string, 'Failed: '), null) as firstwork_rejection_reason,
 
         -- Booleans
         submitted_with_failure as is_submitted_with_failure,

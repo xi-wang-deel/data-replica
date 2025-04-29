@@ -56,6 +56,12 @@ dimension: public_id {
   description: "Public identifier of the document validation"
 }
 
+dimension: contract_requirement_id {
+  type: string
+  sql: ${TABLE}.contract_requirement_id ;;
+  description: "Identifier of the contract requirement that this document is linked to"
+}
+
 dimension: document_type {
   type: string
   sql: ${TABLE}.document_type ;;
@@ -66,6 +72,13 @@ dimension: ai_service {
   type: string
   sql: ${TABLE}.ai_service ;;
   description: "Source of the AI validation; either FIRSTWORK (external provider) or INTERNAL"
+}
+
+dimension: firstwork_rejection_reason {
+  group_label: "Rejection Reasons"
+  type: string
+  sql: ${TABLE}.firstwork_rejection_reason ;;
+  description: "Valid only for records where ai_service = 'FIRSTWORK', free text field containing the rejection reason"
 }
 
 dimension: is_validation_passed {

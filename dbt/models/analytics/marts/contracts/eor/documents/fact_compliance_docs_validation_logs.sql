@@ -18,10 +18,12 @@ final as (
         compliance_doc_validation_id,
         contract_id,
         public_id,
+        contract_requirement_id,
 
         --Strings
         document_type,
         ai_service,
+        firstwork_rejection_reason,
 
         --Booleans
         is_validation_passed,
