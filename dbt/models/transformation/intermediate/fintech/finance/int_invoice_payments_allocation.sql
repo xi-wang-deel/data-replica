@@ -78,7 +78,7 @@ payments_transaction_allocations__client_balance as (/*client balances from allo
         left join {{ ref('stg_deel_public__client_balance_transactions') }} as b
             on p.invoice_id = b.client_balance_transaction_id
     where
-        resource_type = 'CLIENT_BALANCE'
+        p.resource_type = 'CLIENT_BALANCE'
 ),
 
 base_ipt as (/* payment_transaction and invoice allocated amount */
@@ -343,14 +343,15 @@ with_status as ( /* calculated fields */
         bt.allocated_amount,
         bt.allocated_amount_usd,
         bt.total_allocated_to_invoices_amount,
-        bt.reserved_funds_for_invoice,
+        coalesce(bt.reserved_funds_for_invoice, 0) as reserved_funds_for_invoice,
         bt.tms_amount,
         bt.tms_fee,
         bt.tms_usd_amount,
         bt.tms_usd_fee,
 
         bt.total_allocated_to_invoices_amount + bt.allocated_to_balance as total_allocated_amount,
-        round(bt.tms_amount - total_allocated_amount + bt.refunded_amount - bt.reserved_funds_for_invoice, 2) as to_be_allocated_amount,
+        round(bt.tms_amount - total_allocated_amount + bt.refunded_amount - coalesce(bt.reserved_funds_for_invoice, 0), 2)
+            as to_be_allocated_amount,
         case
             when bt.tms_amount is null then 'missing_treasury_amount'
             when to_be_allocated_amount >= -1 then 'no_issues_allocation_amount'
@@ -373,7 +374,11 @@ with_status as ( /* calculated fields */
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['payments_transaction_allocations_id' , 'payments_transaction_id', 'financial_transaction_id', 'reconciliation_id']) }}
+        {{ dbt_utils.generate_surrogate_key([
+            'payments_transaction_allocations_id',
+            'payments_transaction_id',
+            'financial_transaction_id',
+            'reconciliation_id']) }}
             as unique_key,
         -- IDs
         payments_transaction_allocations_id,
