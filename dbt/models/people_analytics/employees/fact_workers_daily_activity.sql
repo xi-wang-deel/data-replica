@@ -185,9 +185,14 @@ final as (
             on
                 (
                     (
-                        d.base_date between date(dd.contract_start_date) and least(
-                            coalesce(dd.completion_date, dd.termination_end_date, current_date), current_date
-                        )
+                        d.base_date between date(dd.contract_start_date) and
+                        case
+                            when dd.contract_type_main = 'cmod' then '2025-01-23' -- Date when workers' contracts were converted from CMOD. Informed by Neal Duggleby
+                            else
+                                least(
+                                    coalesce(dd.completion_date, dd.termination_end_date, current_date), current_date
+                                )
+                        end
                     )
                     and (
                         coalesce(dd.et_effective_to, current_date) >= d.base_date and dd.is_first_amendment = true
