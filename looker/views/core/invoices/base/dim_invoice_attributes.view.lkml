@@ -192,6 +192,12 @@ view: dim_invoice_attributes {
     sql: ${TABLE}."IS_MANAGEMENT_FEE" ;;
   }
 
+  dimension: has_payment_adjustment {
+    type: yesno
+    description: "Boolean for if an invoice has a payment adjustment"
+    sql: ${TABLE}."HAS_PAYMENT_ADJUSTMENT" ;;
+  }
+
   dimension: is_contract_shielded {
     type: yesno
     sql: ${TABLE}.is_contract_shielded;;

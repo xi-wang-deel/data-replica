@@ -148,3 +148,7 @@ Reporting period for SaaS fee service report associated with the invoice
 {% docs int_invoice_attributes__one_off_tool_invoice_service_period_date %}
 Service period for invoices created using the one off invoice tool. `null` otherwise.
 {% enddocs %}
+
+{% docs int_invoice_attributes__has_payment_adjustment %}
+This boolean identifies invoices which have had payment adjustments
+{% enddocs %}

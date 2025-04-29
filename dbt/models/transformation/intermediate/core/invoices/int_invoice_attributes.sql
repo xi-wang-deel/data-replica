@@ -513,7 +513,8 @@ invoice_contract_type_attributes as (
         billing_service.billing_type,
         billing_service.cycle_identifier as billing_service_cycle_identifier,
         billing_service.scope as billing_service_scope,
-        billing_service.invoice_oid is not null as is_issued_via_billing_service
+        billing_service.invoice_oid is not null as is_issued_via_billing_service,
+        pa.settlement_invoice_id is not null as has_payment_adjustment
 
     from invoices as i
         left join deel_fees_related_contract_id as dfrci
@@ -566,6 +567,8 @@ invoice_contract_type_attributes as (
             on i.invoice_id = ootisp.invoice_id
         left join billing_service
             on i.invoice_oid = billing_service.invoice_oid
+        left join {{ ref('stg_deel_public__payment_adjustment') }} as pa
+            on i.invoice_id = pa.settlement_invoice_id
 ),
 
 final as (
@@ -618,7 +621,7 @@ final as (
         is_one_off_invoice,
         is_gp_one_off_invoice,
         is_issued_via_billing_service,
-
+        has_payment_adjustment,
 
         -- Dates
         days_since_due_date,
