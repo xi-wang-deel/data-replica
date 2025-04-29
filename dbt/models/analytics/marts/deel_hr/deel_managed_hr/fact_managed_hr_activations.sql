@@ -4,10 +4,11 @@
     materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_hr',
-    tags = ['hourly']
+    tags = ['daily']
 ) }}
 
-with final as (
+with
+final as (
     select
         -- IDs
         unique_key,
@@ -27,7 +28,8 @@ with final as (
         product_start_at,
         product_end_at,
         country_created_at,
-        country_updated_at
+        country_updated_at,
+        first_organization_managed_hr_revenue_date
 
     from
         {{ ref('int_managed_hr_activations') }}

@@ -380,6 +380,13 @@ explore: fact_managed_hr_activations {
     sql_on: ${fact_managed_hr_activations.country_code} = ${dim_contracts.country} and ${fact_managed_hr_activations.organization_id} = ${dim_contracts.organization_id} ;;
     fields: [dim_contracts.admin_dash_link, dim_contracts.country, dim_contracts.contract_type_main, dim_contracts.count, dim_contracts.is_active_now, dim_contracts.contract_type, dim_contracts.count_active_contracts]
   }
+
+  join: fact_managed_hr_support_tickets {
+    view_label: "Managed HR Support Tickets"
+    relationship: one_to_many
+    sql_on: ${fact_managed_hr_activations.country_code} = ${fact_managed_hr_support_tickets.country_code} and ${fact_managed_hr_activations.product_activation_id} = ${fact_managed_hr_support_tickets.product_activation_id} ;;
+  }
+
 }
 
 explore: fact_hiring_salary_insight_reports {
@@ -590,13 +597,6 @@ explore: deel_hr {
     sql_on: ${dim_hris_data_change_policies.organization_id} = ${deel_hr.organization_id} ;;
   }
 
-  join: fact_managed_hr_activations {
-
-    view_label: "Managed HR - Activations"
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${fact_managed_hr_activations.organization_id} = ${deel_hr.organization_id} ;;
-  }
 
   join: modification_reasons {
 
@@ -782,14 +782,7 @@ explore: deel_hr {
     fields: [time_off_request_dim_contract.contract_oid, time_off_request_dim_contract.contract_type, time_off_request_dim_contract.admin_dash_link, time_off_request_dim_contract.client_profile_id, time_off_request_dim_contract.contract_type_group, time_off_request_dim_contract.contract_type_main, time_off_request_dim_contract.country, time_off_request_dim_contract.effective_date, time_off_request_dim_contract.worker_name]
     sql_on: ${time_off_requests.contract_oid} = ${dim_contracts.contract_oid} ;;
   }
-  # Managed HR Activation
-  join: managed_hr_activation_contract {
-    from: dim_contracts
-    view_label: "Managed HR - Activation by Contract"
-    relationship: one_to_many
-    sql_on: ${fact_managed_hr_activations.country_code} = ${dim_contracts.country} and ${fact_managed_hr_activations.organization_id} = ${dim_contracts.organization_id} ;;
-    fields: [managed_hr_activation_contract.admin_dash_link, managed_hr_activation_contract.country, managed_hr_activation_contract.contract_type_main, managed_hr_activation_contract.count, managed_hr_activation_contract.is_active_now, managed_hr_activation_contract.contract_type, managed_hr_activation_contract.count_active_contracts]
-  }
+
 }
 
 
