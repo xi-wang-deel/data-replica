@@ -344,6 +344,20 @@ qle_docs as (
 
 ),
 
+work_locations as (
+
+    select
+        pwl.client_id,
+        pwl.prism_client_work_location_id,
+        ewl.name as work_location_name,
+        ewl.created_at as work_location_created_at
+    from {{ ref('stg_deel_peo__peo_work_locations') }} as pwl
+        left join {{ ref('stg_deel_public__entity_work_locations') }} as ewl
+            on pwl.deel_entity_work_location_id = ewl.public_id
+    qualify row_number() over (partition by pwl.client_id, pwl.prism_client_work_location_id order by ewl.created_at desc) = 1
+
+),
+
 final as (
     select
 
@@ -474,7 +488,10 @@ final as (
             when sow.peo_contract_id is not null and (scopes.team_id is not null or scopes.profile_id is not null) then 'custom_template'
             when sow.peo_contract_id is not null then 'deel_template'
             else 'no_template'
-        end as job_scope_type
+        end as job_scope_type,
+
+        wl.work_location_name,
+        wl.work_location_created_at
 
     from
         base_contracts
@@ -516,6 +533,10 @@ final as (
             on base_contracts.contract_id = st.contract_id
         left join sf_opportunities as sfo
             on base_contracts.organization_id = sfo.organization_id
+        left join work_locations as wl
+            on
+                base_contracts.peo_client_id = wl.client_id
+                and base_contracts.work_location_code = wl.prism_client_work_location_id
         left join {{ ref('int_legal_entity') }} as le
             on base_contracts.client_legal_entity_id = le.legal_entity_id
         left join {{ ref('stg_deel_peo__peo_scope_of_works') }} as sow

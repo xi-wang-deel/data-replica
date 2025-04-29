@@ -24,5 +24,6 @@ sources:
       - name: peo_risk_underwritings
       - name: peo_scope_of_works
       - name: peo_user_events
+      - name: peo_work_locations
       - name: prism_resource_requests
       - name: peo_variable_compensations

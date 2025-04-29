@@ -1789,3 +1789,11 @@ models:
       - name: is_client_new_instance
         description: |
           {{ doc("deel_peo_clients__is_new_instance") }}
+
+      - name: work_location_name
+        description: |
+          {{ doc("stg_deel_public__entity_work_locations__name") }}
+
+      - name: work_location_created_at
+        description: |
+          {{ doc("stg_deel_public__entity_work_locations__created_at") }}

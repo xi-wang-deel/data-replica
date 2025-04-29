@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: stg_deel_public__entity_work_locations
+    config:
+      group: eor
+    description:  |
+
+      Table containing data on Entity work locations
+
+    columns:
+      - name: entity_work_location_id
+        description: |
+          {{ doc("stg_deel_public__entity_work_locations__entity_work_location_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__entity_work_locations__legal_entity_id") }}
+
+      - name: local_registration_id
+        description: |
+          {{ doc("stg_deel_public__entity_work_locations__local_registration_id") }}
+
+      - name: mailing_address_id
+        description: |
+          {{ doc("stg_deel_public__entity_work_locations__mailing_address_id") }}
+
+      - name: physical_address_id
+        description: |
+          {{ doc("stg_deel_public__entity_work_locations__physical_address_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__entity_work_locations__public_id") }}
+
+      - name: state_registration_id
+        description: |
+          {{ doc("stg_deel_public__entity_work_locations__state_registration_id") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_public__entity_work_locations__country") }}
+
+      - name: is_wfh
+        description: |
+          {{ doc("stg_deel_public__entity_work_locations__is_wfh") }}
+
+      - name: local_jurisdiction
+        description: |
+          {{ doc("stg_deel_public__entity_work_locations__local_jurisdiction") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_public__entity_work_locations__name") }}
+
+      - name: state_jurisdiction
+        description: |
+          {{ doc("stg_deel_public__entity_work_locations__state_jurisdiction") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__entity_work_locations__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__entity_work_locations__updated_at") }}

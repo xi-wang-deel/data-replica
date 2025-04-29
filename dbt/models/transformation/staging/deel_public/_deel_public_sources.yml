@@ -34,6 +34,7 @@ sources:
       - name: document_signatures
       - name: draft_contracts
       - name: draft_quotes
+      - name: entity_work_locations
       - name: eorcontracts
       - name: eors
       - name: eorsow
