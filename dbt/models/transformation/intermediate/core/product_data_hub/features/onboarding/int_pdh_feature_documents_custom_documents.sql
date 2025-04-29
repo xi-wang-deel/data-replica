@@ -48,7 +48,7 @@ adoption_metric as (
         joined.organization_id,
         pf.category as feature_category,
         pf.feature_name,
-        'adopted' as metric_category, -- replace here metric category
+        'adoption' as metric_category, -- replace here metric category
         'number_custom_documents' as metric_name, -- replace here metric name
         joined.metric_value::numeric(38, 6) as metric_value, -- implement here metric value (coming from feature_specific_logic_cte)
         case
