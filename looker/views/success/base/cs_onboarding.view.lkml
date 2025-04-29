@@ -142,7 +142,49 @@ view: cs_onboarding {
     group_label: "SP FKs"
     type: string
     sql: ${TABLE}.sf_opportunity_id ;;
-    description: "Salesforce id - used for mapping between sales opportunities and gainsight success plans"
+    description: "Salesforce id - used for mapping between sales opportunities and gainsight success plans."
+  }
+
+  dimension: cor_opportunity_line_item_id {
+    group_label: "SP FKs"
+    type: string
+    sql: ${TABLE}.cor_opportunity_line_item_id ;;
+    description: "Salesforce Opportunity Line Item ID for a COR product."
+  }
+
+  dimension: eor_opportunity_line_item_id {
+    group_label: "SP FKs"
+    type: string
+    sql: ${TABLE}.eor_opportunity_line_item_id ;;
+    description: "Salesforce Opportunity Line Item ID for a EOR product."
+  }
+
+  dimension: gp_opportunity_line_item_id {
+    group_label: "SP FKs"
+    type: string
+    sql: ${TABLE}.gp_opportunity_line_item_id ;;
+    description: "Salesforce Opportunity Line Item ID for a GP product."
+  }
+
+  dimension: ic_opportunity_line_item_id {
+    group_label: "SP FKs"
+    type: string
+    sql: ${TABLE}.ic_opportunity_line_item_id ;;
+    description: "Salesforce Opportunity Line Item ID for an IC product."
+  }
+
+  dimension: usp_opportunity_line_item_id {
+    group_label: "SP FKs"
+    type: string
+    sql: ${TABLE}.usp_opportunity_line_item_id ;;
+    description: "Salesforce Opportunity Line Item ID for a USP product."
+  }
+
+  dimension: onboarding_project_id {
+    group_label: "SP FKs"
+    type: string
+    sql: ${TABLE}.onboarding_project_id ;;
+    description: "Salesforce Onboarding Project ID for the success plan."
   }
 
   dimension: success_plan_name {
@@ -554,6 +596,13 @@ view: cs_onboarding {
     description: "Percentage of project completion"
   }
 
+  dimension: days_obm_assigned_to_first_status_movement {
+    group_label: "SP Dimensions"
+    type: number
+    sql: ${TABLE}.days_obm_assigned_to_first_status_movement ;;
+    description: "Number of days between Created Date and First Status Movement Date."
+  }
+
   dimension: days_obm_assigned_to_in_progress {
     group_label: "SP Dimensions"
     type: number
@@ -781,6 +830,19 @@ view: cs_onboarding {
     ]
     sql: ${TABLE}.created_date ;;
     description: "Creation date of the success plan."
+  }
+
+  dimension_group: first_status_movement {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_status_movement_date ;;
+    description: "Date when the success plan first moved status in 'Not Started Yet' / 'Not Started Yet OLD' to 'Planned' / 'Planned OLD' / 'In Progress'."
   }
 
   dimension_group: active {

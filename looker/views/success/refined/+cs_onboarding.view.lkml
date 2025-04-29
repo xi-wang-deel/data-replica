@@ -76,6 +76,7 @@ view:  +cs_onboarding {
       cs_onboarding.success_plan_name,
       cs_onboarding.success_plan_type,
       cs_onboarding.product,
+      cs_onboarding.days_obm_assigned_to_first_status_movement,
       cs_onboarding.sales_expected_go_live_date,
       cs_onboarding.current_expected_go_live_date,
       cs_onboarding.days_onboarding_extended,
@@ -84,7 +85,6 @@ view:  +cs_onboarding {
       cs_onboarding.days_onboarding_delay_current,
       rpt_cs_onboarding_readiness.is_client_readiness_delay_sales_gld,
       rpt_cs_onboarding_readiness.client_ready_deadline_date_sales_gld,
-      rpt_cs_onboarding_readiness.client_ready_deadline_date_current_gld,
       rpt_cs_onboarding_readiness.client_ready_date
     ]
   }
@@ -146,6 +146,16 @@ view:  +cs_onboarding {
   }
 
   ### Onboarding ###
+  measure: avg_days_obm_assigned_to_first_status_movement {
+    group_label: "Onboarding Metrics"
+    label: "AVG Days OBM Assigned to First Status Movement"
+    type: average
+    sql: ${TABLE}.days_obm_assigned_to_first_status_movement ;;
+    description: "Average number of days between Created Date and First Status Movement Date."
+    drill_fields: [success_plan_detail_v3*]
+    value_format_name: decimal_2
+  }
+
   measure: avg_days_obm_assigned_to_in_progress {
     group_label: "Onboarding Metrics"
     label: "AVG Days OBM Assigned to In Progress"

@@ -812,17 +812,19 @@ explore: eor_contracts {
     relationship: one_to_many
     sql_on: ${dim_ba_benefit_providers_per_country.legal_entity_id} = ${eor_contracts_base.eor_legal_entity_id} ;;
   }
-  join: customer_success_manager {
+  join: csm {
+    view_label: "CSM"
     from: salesforce_users
     type: left_outer
     relationship: many_to_one
-    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id} ;;
+    sql_on: ${organization.csm_id} = ${csm.user_id} ;;
   }
   join: csm_manager {
+    view_label: "CSM Manager"
     from: salesforce_users
     type: left_outer
     relationship: many_to_one
-    sql_on: ${customer_success_manager.manager_id} = ${csm_manager.user_id} ;;
+    sql_on: ${csm.manager_id} = ${csm_manager.user_id} ;;
   }
   join: fact_eor_offboarding_cost_calculations {
     from: fact_eor_offboarding_cost_calculations

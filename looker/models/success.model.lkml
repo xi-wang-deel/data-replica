@@ -40,6 +40,7 @@ include: "/looker/views/reporting/success/*/*rpt_cs_reporting_tool_usage.view.lk
 include: "/looker/views/reporting/success/*/*rpt_eor_termination_fact_jira.view.lkml"
 include: "/looker/views/reporting/success/*/*rpt_ic_eor_offboardings.view.lkml"
 include: "/looker/views/reporting/success/*/*rpt_gainsight_disengaged_clients.view.lkml"
+include: "/looker/views/reporting/success/*/*rpt_onboarding_project.view.lkml"
 
 
 ################
@@ -113,12 +114,19 @@ explore: cs_engagement {
     relationship: many_to_one
     sql_on: ${cs_engagement.organization_id} = ${dim_organization.organization_id} ;;
   }
-  join: dim_salesforce_user {
+  join: csm {
+    view_label: "CSM"
     from: salesforce_users
-    view_label: "Assigned CSM Owner"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${cs_engagement.assigned_csm_owner_id} = ${dim_salesforce_user.user_id} ;;
+    sql_on: ${cs_engagement.assigned_csm_owner_id} = ${csm.user_id} ;;
+  }
+  join: csm_manager {
+    view_label: "CSM Manager"
+    from: salesforce_users
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${csm.manager_id} = ${csm_manager.user_id} ;;
   }
 }
 
@@ -520,6 +528,41 @@ explore: rpt_ic_eor_offboardings {
     type: left_outer
     relationship: many_to_one
     sql_on: ${rpt_ic_eor_offboardings.organization_id} = ${dim_organization.organization_id}::text ;;
+  }
+}
+
+explore: rpt_onboarding_project {
+  label: "Onboarding Project"
+  view_label: ">> 1.0. Onboarding Project"
+  join: dim_organization {
+    view_label: "1.1. Dim Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_onboarding_project.account_id} = ${dim_organization.account_id} ;;
+  }
+  join: cs_onboarding {
+    view_label: "1.2. CS Onboarding"
+    type: left_outer
+    relationship: many_to_one
+    sql_on:
+      ${rpt_onboarding_project.success_plan_id} = ${cs_onboarding.success_plan_id} or ${rpt_onboarding_project.onboarding_project_id} = ${cs_onboarding.onboarding_project_id}
+    ;;
+  }
+  join: rpt_cs_onboarding_readiness {
+    view_label: "1.3. CS Onboarding Readiness"
+    type: left_outer
+    relationship: many_to_one
+    sql_on:
+      ${rpt_onboarding_project.success_plan_id} = ${rpt_cs_onboarding_readiness.success_plan_id}
+    ;;
+  }
+  join: gainsight_activity_timeline {
+    view_label: "1.4. Gainsight Activity Timeline (⚠️ warning: changes granularity ⚠️)"
+    type: left_outer
+    relationship: many_to_many
+    sql_on:
+      ${rpt_onboarding_project.success_plan_id} = ${gainsight_activity_timeline.success_plan_id}
+    ;;
   }
 }
 
