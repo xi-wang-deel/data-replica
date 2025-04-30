@@ -211,3 +211,7 @@ Category of the industry selection. 'industry not listed' means the industry was
 {% docs stg_deel_public__legal_entities__is_eor_local_payments_enabled %}
 Indicates if extra management fee is applied for local payments in eor or shield contracts in this entity.
 {% enddocs %}
+
+{% docs stg_deel_public__legal_entities__has_embedded_managed_experience_enabled %}
+Indicates if the legal entity is a managed embedded payroll entity (not self served).
+{% enddocs %}

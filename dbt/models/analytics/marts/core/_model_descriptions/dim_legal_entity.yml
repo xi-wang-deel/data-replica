@@ -312,3 +312,7 @@ models:
       - name: is_expense_card_enabled
         description: |
           {{ doc("int_legal_entity__is_expense_card_enabled") }}
+      
+      - name: has_embedded_managed_experience_enabled
+        description: |
+          {{ doc("stg_deel_public__legal_entities__has_embedded_managed_experience_enabled") }}

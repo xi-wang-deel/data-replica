@@ -80,6 +80,7 @@ with final as (
         has_org_opted_in_ghq_for_peo,
         is_registration_action_required,
         is_expense_card_enabled,
+        has_embedded_managed_experience_enabled,
         -- Timestamps
         gp_plugin_enabled_at,
         created_at,

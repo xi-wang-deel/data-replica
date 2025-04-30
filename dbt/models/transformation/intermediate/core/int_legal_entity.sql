@@ -272,6 +272,7 @@ final as (
         pp.has_org_opted_in_ghq as has_org_opted_in_ghq_for_peo,
         le.is_registration_action_required,
         dec.is_expense_card_enabled,
+        le.has_embedded_managed_experience_enabled,
         -- Timestamps
         gi.gp_plugin_enabled_at,
         le.created_at,

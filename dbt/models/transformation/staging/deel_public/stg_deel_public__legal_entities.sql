@@ -77,6 +77,7 @@ with final as (
         le.onboarded_with_existing_payroll_provider as was_onboarded_with_existing_payroll_provider,
         le.registration_status = 'DRAFT' as is_registration_action_required,
         le.is_eor_local_payments_enabled,
+        le.embedded_managed_experience_enabled as has_embedded_managed_experience_enabled,
 
         -- Dates
         -- Timestamps

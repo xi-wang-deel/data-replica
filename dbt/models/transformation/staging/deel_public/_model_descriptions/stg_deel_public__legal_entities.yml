@@ -219,3 +219,7 @@ models:
       - name: is_eor_local_payments_enabled
         description: |
           {{ doc("stg_deel_public__legal_entities__is_eor_local_payments_enabled") }}
+      
+      - name: has_embedded_managed_experience_enabled
+        description: |
+          {{ doc("stg_deel_public__legal_entities__has_embedded_managed_experience_enabled") }}
