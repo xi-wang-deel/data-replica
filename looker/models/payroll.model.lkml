@@ -1688,7 +1688,8 @@ explore: fact_payroll_features_adoption {
       fact_jira_issues.gtm_release_friendly_name, fact_jira_issues.release_tier,
       fact_jira_issues.current_release_date, fact_jira_issues.issue_summary,
       fact_jira_issues.status_name, fact_jira_issues.current_release_quarter,
-      fact_jira_issues.days_since_release]
+      fact_jira_issues.days_since_release, fact_jira_issues.customfield_20409_feature_adoption_baseline,
+      fact_jira_issues.customfield_20410_feature_adoption_target]
   }
 }
 
