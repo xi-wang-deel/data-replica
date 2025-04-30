@@ -36,7 +36,6 @@ raw as (
         on orgs.public_id = ddd_orgs.organization_id
     where payslips.deletedat is null
     and payslips._fivetran_deleted = false
-    and not (contracts.contract_type = 'eor' and orgs.id != 3536)
 
 ),
 
