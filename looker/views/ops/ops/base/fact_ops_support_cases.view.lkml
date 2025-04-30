@@ -441,7 +441,8 @@ view: fact_ops_support_cases {
       time,
       date,
       week,
-      month
+      month,
+      quarter
     ]
     sql: ${TABLE}.created_at ;;
     description: "Timestamp when the support case was created (Deel AI chat created or first ticket)"
@@ -456,7 +457,8 @@ view: fact_ops_support_cases {
       time,
       date,
       week,
-      month
+      month,
+      quarter
     ]
     sql: ${TABLE}.closed_at ;;
     description: "Timestamp when the support case was solved.
