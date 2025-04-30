@@ -125,6 +125,7 @@ view: +fact_organization_product_features_usage_monthly {
     allowed_value: {label: "Feature: Deel Engage Enablement" value: "deel_engage_enabled"}
     allowed_value: {label: "Feature: Deel Engage Adoption" value: "deel_engage_adoption"}
     allowed_value: {label: "Feature: IC Health Insurance" value: "contracts_ic_health_insurance"}
+    allowed_value: {label: "Feature: Earned Wage Access" value: "earned_wage_access"}
     allowed_value: {label: "All features" value: "all"}
     description: "Use this parameter to select a product item to track."
   }
@@ -258,6 +259,7 @@ view: +fact_organization_product_features_usage_monthly {
           when ${feature_name} = 'deel_engage_enabled' then 'Feature: Deel Engage Enablement'
           when ${feature_name} = 'deel_engage_adoption' then 'Feature: Deel Engage Adoption'
           when ${feature_name} = 'contracts_ic_health_insurance' then 'Feature: IC Health Insurance'
+          when ${feature_name} = 'earned_wage_access' then 'Feature: Earned Wage Access'
           else ${feature_name}
         end ;;
     description: "Clean version of an feature name with indication whether it is feature, product or integration."
@@ -369,6 +371,7 @@ view: +fact_organization_product_features_usage_monthly {
           when ${output_metric_name} = 'pct_active_ic_contracts_with_health_insurance' then '% Active IC contracts with health insurance'
           when ${output_metric_name} = 'count_time_tracking_shifts_submitted_30d' then 'Count of time tracking shifts submitted last 30 days'
           when ${output_metric_name} = 'count_dates_offboarding_features_used_30d' then 'Count of organizations that used offboarding tools'
+          when ${output_metric_name} = 'pct_count_employees_used_earned_wage_access' then '% employees that used Earned Wage Access'
           else ${output_metric_name}
         end ;;
     description: "Clean version of an output metric name."
