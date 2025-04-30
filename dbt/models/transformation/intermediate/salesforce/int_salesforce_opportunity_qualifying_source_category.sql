@@ -6,17 +6,50 @@
     tags = ['salesforce']
 ) }}
 
+{% set join_keys = [
+    'marketing_qualified_reason_at_sqo',
+    'has_marketing_qualified_to_sqo_within_90d',
+    'has_opportunity_sdr_owner_id_at_sqo',
+    'opportunity_created_by_role_group',
+    'has_mql_reason_null_or_pql_or_over_90d',
+    'has_sdr_meaningful_connection',
+    'has_meeting_booked_at_sqo',
+    'has_account_csm_manager_at_sqo'
+] %}
+
 with opportunities as (
-    select * from {{ ref('stg_salesforce_deel__opportunities') }}
-    where sales_qualified_date is not null
+    select
+       *,
+       opportunity_created_at::date as opportunity_created_date
+    from {{ ref('stg_salesforce_deel__opportunities') }}
+    where opportunity_created_at >= '2025-01-01'
+        and sales_qualified_date is not null
 ),
 
 opportunity_history as (
     select * from {{ ref('stg_salesforce_deel__opportunities_daily') }}
+    where created_date >= '2025-01-01'
+        and sales_qualified_date_c is not null
 ),
 
-users as (
-    select * from {{ ref('stg_salesforce_deel__users') }}
+-- All contacts linked to an opportunity
+opportunity_contacts as (
+    select * from {{ ref('int_salesforce_opportunity_contacts') }}
+),
+
+users_history as (
+    select * from {{ ref('int_salesforce_users_daily') }}
+),
+
+activities as (
+    select * from {{ ref('int_salesforce_activities') }}
+    where
+        (
+        (call_disposition like any ('%Meeting Scheduled%', '%Answered%') and call_disposition not in ('Answered - No Longer with Company', 'Answered- Hang Up'))
+        or startswith(subject, 'Message sent from Sales Navigator')
+        or startswith(subject, '[Outreach] [Email] [In]')
+        )
+        and activity_owner_role_group = 'SDR' -- by the time of activity should have sales role
 ),
 
 account_users as (
@@ -27,16 +60,12 @@ property_assignments as (
     select * from {{ ref('int_account_user_property_assignment') }}
 ),
 
-opportunity_type as (
-    select
-        opportunity_id,
-        min(opportunity_type_gtm) as opportunity_type_gtm
-    from {{ ref('int_salesforce_opportunity_type_gtm') }}
-    group by 1
+qsc_conditions_mapping as (
+    select * from {{ ref('qualifying_source_category_mapping') }}
 ),
 
--- Marketing Qualified Date & Reason of the contact gets overwritten, we need history to get the last one before sales qualification
-mql_record as (
+-- Marketing Qualified Date & Reason of the contact gets overwritten, we need history to get the at the time of qualification
+mql_history as (
     select
         au.contact_id,
         pa.property_assigned_at as marketing_qualified_at,
@@ -49,114 +78,64 @@ mql_record as (
         and au.contact_id is not null
 ),
 
--- currently only new logo opportunity logic is defined
-new_logo_opportunities as (
-    select
-        o.opportunity_id,
-        o.opportunity_sdr_owner_id,
-        o.opportunity_created_by_id,
-        o.sales_qualified_date,
-        ot.opportunity_type_gtm
-    from opportunities as o
-        inner join opportunity_type as ot
-            on o.opportunity_id = ot.opportunity_id
-    where ot.opportunity_type_gtm = 'new_logo'
-),
-
 base as (
     select
-        nlo.opportunity_id,
-        nlo.opportunity_sdr_owner_id,
-        nlo.sales_qualified_date,
-        oh.main_poc_c as opportunity_main_poc_contact_id,
-        oh.method_of_booking_c as method_of_booking,
-        u.role_group as opportunity_created_by_role_group,
-        max(mqr.marketing_qualified_date) as last_marketing_qualified_date, -- before qualification
-        max_by(mqr.marketing_qualified_reason, mqr.marketing_qualified_at) as last_marketing_qualified_reason, -- before qualification
-        coalesce(datediff(day, last_marketing_qualified_date, nlo.sales_qualified_date) between 0 and 90, false) as is_marketing_qualified_to_sqo_within_90d,
+        o.opportunity_id,
+        o.sales_qualified_date,
+        oh.main_poc_c as opportunity_main_poc_contact_id_at_sqo,
+        coalesce(o.booking_status_at_sqo = 'Booked', false) as has_meeting_booked_at_sqo,
+        coalesce(oh.sdr_owner_user_c is not null, false) as has_opportunity_sdr_owner_id_at_sqo,
+        coalesce(oh.account_csm_manager_c is not null, false) as has_account_csm_manager_at_sqo,
+        max_by(uh.role_group, uh.partition_date) as opportunity_created_by_role_group,
+        coalesce(max(ac.activity_date) is not null, false)as has_sdr_meaningful_connection,
+        max(mqlh.marketing_qualified_date) as marketing_qualified_date_at_sqo,
+        max_by(mqlh.marketing_qualified_reason, mqlh.marketing_qualified_at) as marketing_qualified_reason_at_sqo,
+        coalesce(
+            datediff(day, marketing_qualified_date_at_sqo, o.sales_qualified_date) between 0 and 90,
+            false
+        ) as has_marketing_qualified_to_sqo_within_90d,
+        coalesce(
+            (marketing_qualified_reason_at_sqo is null or marketing_qualified_reason_at_sqo = 'PQL' or has_marketing_qualified_to_sqo_within_90d = false),
+            false
+        ) as has_mql_reason_null_or_pql_or_over_90d
     from
-        new_logo_opportunities as nlo
-            -- main POC and the method of booking of the opportunity gets overwritten, take them at the time of sales qualification
+        opportunities as o
+            -- attributes of the opportunity at the time of qualification
             left join opportunity_history as oh
-                on nlo.opportunity_id = oh.id
-                and nlo.sales_qualified_date = oh.partition_date
-            left join users as u
-                on nlo.opportunity_created_by_id = u.user_id
-            -- get the last Marketing Qualified date& reason before qualification
-            left join mql_record as mqr
-                on opportunity_main_poc_contact_id = mqr.contact_id
-                and nlo.sales_qualified_date > mqr.marketing_qualified_date
+                on o.opportunity_id = oh.id
+                and o.sales_qualified_date = oh.partition_date
+            -- created role by the time of opportunity creation
+            left join users_history as uh
+                on o.opportunity_created_by_id = uh.user_id
+                and o.opportunity_created_date >= uh.partition_date
+            -- the last Marketing Qualified date& reason of POC at the time ofqualification
+            left join mql_history as mqlh
+                on oh.main_poc_c = mqlh.contact_id
+                and o.sales_qualified_date >= mqlh.marketing_qualified_date
+            -- all contacts linked to the opportunity
+            left join opportunity_contacts as oc
+                on o.opportunity_id = oc.opportunity_id
+            -- activities of all contacts linked to the opportunity
+            left join activities as ac
+                on oc.contact_id = ac.who_id
+                and ac.activity_date between dateadd('days', -60, o.opportunity_created_date) and o.opportunity_created_date
     group by all
 ),
 
+
 final as (
     select
-        opportunity_id,
-        opportunity_main_poc_contact_id,
-        sales_qualified_date,
-        last_marketing_qualified_date,
-        -- Determine qualifying source category
-        case
-            -- Partner Influenced
-            when
-                opportunity_sdr_owner_id is not null
-                and (opportunity_created_by_role_group = 'Partner Manager'
-                    or (is_marketing_qualified_to_sqo_within_90d = true
-                        and last_marketing_qualified_reason in ('Partner Tradeshow', 'Partner Hosted Webinar', 'Partner Hosted Event', 'Partner Sponsored Event')
-                        )
-                    )
-                    then 'Partner Influenced'
-
-            -- Partner Demo
-            when
-                is_marketing_qualified_to_sqo_within_90d = true and last_marketing_qualified_reason = 'Partner Demo'
-                    then 'Partner Demo'
-
-            -- Partner Referral
-            when
-                opportunity_created_by_role_group = 'Partner Manager'
-                    then 'Partner Referral'
-
-            -- In-App Demo
-            when
-                is_marketing_qualified_to_sqo_within_90d = true and last_marketing_qualified_reason = 'In App Demo'
-                    then 'In-App Demo'
-
-            -- Self Signup
-            when
-                is_marketing_qualified_to_sqo_within_90d = true and last_marketing_qualified_reason = 'Free Account Sign Up'
-                    then 'Self Sign Up'
-
-            -- Direct Website Demo
-            when
-                (is_marketing_qualified_to_sqo_within_90d = true and last_marketing_qualified_reason = 'Website Direct Demo')
-                or method_of_booking = 'Inbound'
-                    then 'Direct Website Demo'
-
-            -- Marketing Influence
-            when
-                is_marketing_qualified_to_sqo_within_90d = true
-                and last_marketing_qualified_reason is not null
-                and (opportunity_created_by_role_group = 'SDR' or opportunity_sdr_owner_id is not null)
-                    then 'Marketing Influenced'
-
-            -- SDR Outbound
-            when
-                opportunity_created_by_role_group = 'SDR'
-                or opportunity_sdr_owner_id is not null
-                or (is_marketing_qualified_to_sqo_within_90d = true and last_marketing_qualified_reason = 'SDR Outbound Demo')
-                    then 'SDR Outbound'
-
-            -- AE Outbound
-            when
-                opportunity_created_by_role_group = 'AE'
-                then 'AE Outbound'
-
-            -- 'CS Influenced' and 'CS Referral' TBD
-
-            else 'Other'
-        end as qualifying_source_category_gtm
-    from base
+        o.*,
+        min_by(c.qualifying_source_category_gtm, c.priority) as qualifying_source_category_gtm
+    from base as o
+        left join qsc_conditions_mapping as c
+            -- for each rule, null means “don't care”
+            on
+            {% for key in join_keys %}
+                {% if not loop.first -%} and {% endif -%}
+                (o.{{key}} = c.{{key}} or c.{{key}} is null)
+            {% endfor %}
+    group by all
 )
 
 select * from final

@@ -1,0 +1,29 @@
+horseman,qualifying_source_category_gtm,priority,marketing_qualified_reason_at_sqo,has_mql_reason_null_or_pql_or_over_90d,has_marketing_qualified_to_sqo_within_90d,has_sdr_meaningful_connection,has_opportunity_sdr_owner_id_at_sqo,has_account_csm_manager_at_sqo,has_meeting_booked_at_sqo,opportunity_created_by_role_group
+SDR,Marketing Influenced,1,Website Direct Demo,FALSE,TRUE,TRUE,TRUE,,,
+SDR,Marketing Influenced,1,LinkedIn Direct Demo,FALSE,TRUE,TRUE,TRUE,,,
+SDR,Marketing Influenced,1,In App Demo,FALSE,TRUE,TRUE,TRUE,,,
+SDR,Partner Influenced,2,Partner Demo,FALSE,TRUE,TRUE,TRUE,,,
+SDR,Marketing Influenced,3,Website Direct Demo,FALSE,TRUE,FALSE,TRUE,,FALSE,
+SDR,Marketing Influenced,3,LinkedIn Direct Demo,FALSE,TRUE,FALSE,TRUE,,FALSE,
+SDR,Marketing Influenced,3,In App Demo,FALSE,TRUE,FALSE,TRUE,,FALSE,
+SDR,Partner Influenced,4,Partner Demo,FALSE,TRUE,FALSE,TRUE,,FALSE,
+SDR,Partner Influenced,5,Partner Tradeshow,FALSE,TRUE,,TRUE,,,
+SDR,Partner Influenced,6,Partner Sponsored Event,FALSE,TRUE,,TRUE,,,
+SDR,Partner Influenced,7,Partner Hosted Event,FALSE,TRUE,,TRUE,,,
+SDR,Partner Influenced,8,Partner Hosted Webinar,FALSE,TRUE,,TRUE,,,
+SDR,Partner Influenced,9,Partner Content Download,FALSE,TRUE,,TRUE,,,
+SDR,Partner Influenced,10,,TRUE,,,TRUE,,,Partner Manager
+Partner,Partner Demo,11,Partner Demo,FALSE,TRUE,,,,TRUE,
+Partner,Partner Referal,12,,TRUE,,,,,,Partner Manager
+Marketing,In-App Demo,13,In App Demo,FALSE,TRUE,,,,TRUE,
+Marketing,Direct Website Demo,14,LinkedIn Direct Demo,FALSE,TRUE,,,,TRUE,
+Marketing,Direct Website Demo,15,Website Direct Demo,FALSE,TRUE,,,,TRUE,
+SDR,Marketing Influenced,16,,FALSE,TRUE,,TRUE,,,
+SDR,SDR Outbound,17,,TRUE,,,TRUE,,,
+SDR,SDR Outbound,18,,TRUE,,,,,,SDR
+SDR,SDR Outbound,19,SDR Outbound Demo ,FALSE,,,,,,
+SDR,CS Influenced,20,,TRUE,,,TRUE,,,CS
+SDR,CS Influenced,21,,TRUE,,,TRUE,TRUE,,
+CS,CS Direct,22,,TRUE,,,FALSE,,,CS
+CS,CS Direct,23,,TRUE,,,FALSE,TRUE,,
+AE,AE Outbound,24,,TRUE,,,,,,AE

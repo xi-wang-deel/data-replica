@@ -6,6 +6,45 @@
     tags = ['salesforce']
 ) }}
 
+{% set sdr_related_roles = (
+    'Sales Development Representative (Outbound)',
+    'Manager, Sales Development Outbound',
+    'Director, Sales Development',
+    'Manager, Sales Development',
+    'Team Lead, Sales Development',
+    'HR Sales Development Rep',
+    'Deel IT Sales Development Rep',
+    'Mobility Sales Development Rep',
+    'GWC Sales Development Representative'
+ ) %}
+
+{% set ae_related_roles = (
+    'Account Executive (New Business)',
+    'Account Executive (Hybrid)',
+    'Account Executive (Strategic Accounts)',
+    'GP Solutions Consultant',
+    'PEO Solutions Consultant',
+    'Account Executive',
+    'Manager, Sales',
+    'Director, Sales',
+    'Head of Sales',
+    'Engage Solutions Consultant',
+    'Legal Pad Solutions Consultant',
+    'Country Leader',
+    'Deel IT Solutions Consultant',
+    'Global Workforce Consultant'
+) %}
+
+{% set cs_related_roles = (
+    'Gainsight',
+    'Customer Success Manager',
+    'Team Lead, Customer Success Manager',
+    'Manager, CS',
+    'Director, CS',
+    'Head of CS'
+    )
+%}
+
 with users as (
     select * from {{ ref('stg_salesforce_deel__users_daily') }}
 ),
@@ -43,6 +82,12 @@ final as (
             when u.role_c in ('Account Executive (Client Development)', 'Global Workforce Consultant') then 'GWC'
             when u.role_c in ('Sales Development Representative (Outbound)', 'Sales Development Representative (Inbound)') then 'SDR'
         end as sales_role,
+        case
+            when role_c in {{ sdr_related_roles }} then 'SDR'
+            when role_c in {{ ae_related_roles }} then 'AE'
+            when role_c in {{ cs_related_roles }} then 'CS'
+            when role_c in ('Partner Manager', 'Partnership Manager') then 'Partner Manager'
+        end as role_group,
         case
             when u.role_c = 'Global Workforce Consultant' then 'Expansion'
             when u.role_c = 'Account Executive' then 'New Business'

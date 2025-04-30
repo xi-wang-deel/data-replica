@@ -6,6 +6,7 @@ models:
       group: marketing
     description: |
       This model determines and holds info about the qualifying source category of opportunities based on the logic defined in https://docs.google.com/spreadsheets/d/1ZYJLrw-bWM0AoZVK3jx6F1_TTetMmJPTeb_P-VsGOW4/edit?gid=1699595931#gid=1699595931
+      Mapping seed: https://docs.google.com/spreadsheets/d/17-EPFKK8ykPso4E1oHP24jMyCysKuvSlZJgvqGIPSG4/edit?gid=1648655285#gid=1648655285
       It provides insights into the origin of opportunities and helps in analyzing the effectiveness of different efforts.
 
     columns:
@@ -17,12 +18,10 @@ models:
           {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
 
       - name: qualifying_source_category_gtm
-        data_tests:
-          - not_null
         description: |
           {{ doc("int_salesforce_opportunity_qualifying_source_category__qualifying_source_category_gtm") }}
 
-      - name: opportunity_main_poc_contact_id
+      - name: opportunity_main_poc_contact_id_at_sqo
         description: |
           {{ doc("stg_salesforce_deel_opportunities__opportunity_main_poc_contact_id") }}
 
@@ -30,6 +29,38 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_opportunities__sales_qualified_date") }}
 
-      - name: last_srl_date
+      - name: marketing_qualified_date_at_sqo
         description: |
-          {{ doc("int_salesforce_opportunity_qualifying_source_category__last_srl_date") }}
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__marketing_qualified_date_at_sqo") }}
+
+      - name: marketing_qualified_reason_at_sqo
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__marketing_qualified_reason_at_sqo") }}
+
+      - name: has_sdr_meaningful_connection
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_sdr_meaningful_connection") }}
+
+      - name: has_meeting_booked_at_sqo
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_meeting_booked_at_sqo") }}
+
+      - name: has_opportunity_sdr_owner_id_at_sqo
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_opportunity_sdr_owner_id_at_sqo") }}
+
+      - name: has_account_csm_manager_at_sqo
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_account_csm_manager_at_sqo") }}
+
+      - name: has_marketing_qualified_to_sqo_within_90d
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_marketing_qualified_to_sqo_within_90d") }}
+
+      - name: has_srl_reason_null_or_pql_or_over_90d
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_srl_reason_null_or_pql_or_over_90d") }}
+
+      - name: opportunity_created_by_role_group
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__opportunity_created_by_role_group") }}

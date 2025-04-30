@@ -68,6 +68,7 @@ final as (
     select
         activities.*,
         users.sales_role as activity_owner_role,
+        users.role_group as activity_owner_role_group,
         contacts.contact_id,
         leads.lead_id,
         opportunities.opportunity_id,

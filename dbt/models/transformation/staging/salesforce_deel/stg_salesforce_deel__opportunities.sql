@@ -115,6 +115,7 @@ with final as (
         vendor_name_c as benefit_referrals_vendor_name,
         opportunity_progress_c as benefit_referrals_opportunity_progress,
         partnership_sub_type_c as partnership_sub_type,
+        booking_status_at_sqo_c as booking_status_at_sqo,
 
         -- Booleans
         is_won,
