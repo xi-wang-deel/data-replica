@@ -55,7 +55,11 @@ models:
 
       - name: assigned_full_name
         description: |
-          {{ doc("stg_deel_public__admin_profile__admin_profile_full_name") }}   
+          {{ doc("stg_deel_public__admin_profile__admin_profile_full_name") }} 
+
+      - name: assigned_slack_user_id
+        description: |
+          {{ doc("stg_slack_deel__users__slack_user_id") }} 
 
       - name: country_code
         description: |

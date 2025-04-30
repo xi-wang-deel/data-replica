@@ -59,6 +59,7 @@ final as (
         a.assigned_role_team,
         a.assigned_email,
         a.assigned_full_name,
+        a.assigned_slack_user_id,
 
         -- Numerics
         coalesce(c.gp_active_contracts, 0) as gp_active_contracts,

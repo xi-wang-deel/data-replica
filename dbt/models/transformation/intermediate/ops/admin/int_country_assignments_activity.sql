@@ -30,6 +30,11 @@ admin_profiles as (
     from {{ ref('stg_deel_public__admin_profile') }}
 ),
 
+slack_profiles as (
+    select *
+    from {{ ref('stg_slack_deel__users') }}
+),
+
 final as (
     select
 
@@ -51,6 +56,7 @@ final as (
         a.assignment_team as assigned_role_team,
         p.admin_profile_email as assigned_email,
         p.admin_profile_full_name as assigned_full_name,
+        sp.slack_user_id as assigned_slack_user_id,
 
         -- Numerics
 
@@ -80,6 +86,8 @@ final as (
             on c.admin_profile_id = p.admin_profile_id
         left join assignment_definitions as a
             on c.assignment_id = a.assignment_id
+        left join slack_profiles as sp
+            on p.admin_profile_email =  sp.profile_email
 )
 
 select *
