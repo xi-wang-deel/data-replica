@@ -18,11 +18,11 @@ prepaid_billing_client_contracts as (
         and status in ('ACTIVE', 'NOT_STARTED', 'COMPLETED')
 ),
 
-terminated_prepaid_billing_client_contracts as (
+invalid_prepaid_billing_client_contracts as (
     select * from {{ ref('stg_deel_public__prepaid_billing_client_contracts') }}
     where
         organization_id is not null
-        and status = 'TERMINATED'
+        and status in ('TERMINATED', 'CANCELLED')
 ),
 
 prepaid_billing_order_cost as (
@@ -412,7 +412,7 @@ sfdc_of_line_items as (
         and iff(
             cc.opportunity_id is not null, -- synced
             true,
-            not exists (select 1 from terminated_prepaid_billing_client_contracts as t where t.sync_reference = oli.opportunity_id)
+            not exists (select 1 from invalid_prepaid_billing_client_contracts as i where i.sync_reference = oli.opportunity_id)
         )
 ),
 
