@@ -32,7 +32,8 @@ with data_union as ( /* union JE and FX revaluations */
 
         transaction_date,
         reversal_date,
-        posting_date
+        posting_date,
+        _fivetran_synced
 
     from {{ ref('int_netsuite_transaction_lines') }}
     where
@@ -63,7 +64,8 @@ with data_union as ( /* union JE and FX revaluations */
 
         transaction_date,
         reversal_date,
-        posting_date
+        posting_date,
+        _fivetran_synced
 
     from {{ ref('int_netsuite_fx_reevaluation') }}
     where
@@ -98,7 +100,8 @@ final as (
         -- Timestamps
         transaction_date,
         reversal_date,
-        posting_date
+        posting_date,
+        _fivetran_synced
 
         -- Semi-structured data
     from data_union

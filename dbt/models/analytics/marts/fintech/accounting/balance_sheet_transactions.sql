@@ -34,7 +34,8 @@ with final as (
         -- Timestamps
         transaction_date,
         reversal_date,
-        posting_date
+        posting_date,
+        _fivetran_synced
 
         -- Semi-structured data
     from {{ ref('int_netsuite_balance_sheet_transactions') }}

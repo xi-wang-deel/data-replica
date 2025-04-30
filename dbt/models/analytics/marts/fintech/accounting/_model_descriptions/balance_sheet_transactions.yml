@@ -82,3 +82,7 @@ models:
       - name: transaction_date
         description: |
           {{ doc("stg_netsuite_deel__transactions__transaction_date") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_netsuite_deel__transaction_lines___fivetran_synced") }}          
