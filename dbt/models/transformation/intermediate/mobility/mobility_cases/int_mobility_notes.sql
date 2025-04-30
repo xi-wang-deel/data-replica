@@ -36,3 +36,4 @@ with final as (
 
 select *
 from final
+qualify row_number() over (partition by note_id order by updated_at desc) = 1
