@@ -524,7 +524,8 @@ int_child_invoices_filtered_union as ( /* filter and union all allowed invoices 
                     'GLOBAL_PAYROLL_FEES',
                     'LEGAL_EQUITY',
                     'ENTITY_SETUP_SERVICE',
-                    'LEGAL_CONSULTING'
+                    'LEGAL_CONSULTING',
+                    'US_PAYROLL'
                 )
             )
             or (ci.contract_id = -217)
