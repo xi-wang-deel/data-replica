@@ -1488,7 +1488,19 @@ For SELF payment cycles the right order is: cycle start date > publishing/proces
     description: "TRUE if the entity has Real Time Payroll (RTP) enabled"
   }
 
+  dimension: invoice_id {
+    type: string
+    group_label: "ID"
+    sql: ${TABLE}.invoice_id ;;
+    description: "The invoice ID of the cycle"
+  }
 
+  dimension: invoice_oid {
+    type: string
+    group_label: "ID"
+    sql: ${TABLE}.invoice_oid ;;
+    description: "The invoice OID of the cycle"
+  }
 
 #}
 

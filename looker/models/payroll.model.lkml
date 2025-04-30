@@ -1215,6 +1215,20 @@ explore: fact_payroll_cycles {
     ]
   }
 
+  join:  fact_invoices {
+    view_label: "Payroll Invoices"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_cycles.invoice_id} = ${fact_invoices.invoice_id}  ;;
+    fields: [
+      fact_invoices.issued_date,
+      fact_invoices.status,
+      fact_invoices.receivable_status,
+      fact_invoices.payment_amount_usd
+    ]
+  }
+
+
   join: gainsight_success_plan {
     view_label: "Payroll Entities Onboarding"
     type: left_outer
