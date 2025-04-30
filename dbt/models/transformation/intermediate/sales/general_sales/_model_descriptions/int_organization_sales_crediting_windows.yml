@@ -31,30 +31,6 @@ models:
         description: |
           {{ doc("int_organization_sales_crediting_windows__sf_crediting_window_exception_days") }}
 
-      - name: all_crediting_window_start
-        description: |
-          {{ doc("int_organization_sales_crediting_windows__all_crediting_window_start") }}
-
-      - name: ic_crediting_window_start
-        description: |
-          {{ doc("int_organization_sales_crediting_windows__ic_crediting_window_start") }}
-
-      - name: non_ic_crediting_window_start
-        description: |
-          {{ doc("int_organization_sales_crediting_windows__non_ic_crediting_window_start") }}
-
-      - name: all_crediting_window_end
-        description: |
-          {{ doc("int_organization_sales_crediting_windows__all_crediting_window_end") }}
-
-      - name: ic_crediting_window_end
-        description: |
-          {{ doc("int_organization_sales_crediting_windows__ic_crediting_window_end") }}
-
-      - name: non_ic_crediting_window_end
-        description: |
-          {{ doc("int_organization_sales_crediting_windows__non_ic_crediting_window_end") }}
-
       - name: crediting_window_start
         description: |
           {{ doc("int_organization_sales_crediting_windows__crediting_window_start") }}
@@ -83,3 +59,15 @@ models:
       - name: eng_crediting_window_end_date
         description: |
           {{ doc("int_organization_sales_crediting_windows__eng_crediting_window_end_date") }}
+
+      - name: ic_crediting_window_start_date
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__ic_crediting_window_start_date") }}
+
+      - name: non_ic_bc_crediting_window_start_date
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__non_ic_bc_crediting_window_start_date") }}
+
+      - name: all_crediting_window_start_date
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__all_crediting_window_start_date") }}

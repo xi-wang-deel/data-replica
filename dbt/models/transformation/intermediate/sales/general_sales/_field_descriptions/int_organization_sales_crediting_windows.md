@@ -24,11 +24,11 @@ The IC specific crediting window length as determined by the account owner team 
 The number of exception days added to the account in Salesforce. This is handled by revops
 {% enddocs %}
 
-{% docs int_organization_sales_crediting_windows__all_crediting_window_start %}
+{% docs int_organization_sales_crediting_windows__all_crediting_window_start_date %}
 The crediting window start for all products before the new logic for IC was brought in (1st August 2024)
 {% enddocs %}
 
-{% docs int_organization_sales_crediting_windows__ic_crediting_window_start %}
+{% docs int_organization_sales_crediting_windows__ic_crediting_window_start_date %}
 The start of the crediting window when IC is the first product purhcased by an organization, after 1st August 2024
 {% enddocs %}
 
@@ -74,4 +74,9 @@ The start of the Engage-specific crediting window that is used for SCs ARR credi
 
 {% docs int_organization_sales_crediting_windows__eng_crediting_window_end_date %}
 The end of the Engage-specific crediting window, its length is determined by RevOps (currently 365 days)
+{% enddocs %}
+
+
+{% docs int_organization_sales_crediting_windows__non_ic_bc_crediting_window_start_date %}
+The end of the crediting window when IC is NOT the first product purhcased by an organization, after 1st August 2024.
 {% enddocs %}
