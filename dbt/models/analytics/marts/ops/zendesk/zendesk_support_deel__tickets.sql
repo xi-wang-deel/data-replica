@@ -363,6 +363,7 @@ select
     t.ai_domain,
     t.ai_product_team,
     t.ai_product_vertical,
+    t.ai_rca_summary,
     escalated_ticket.status as escalated_side_ticket_status,
     escalated_ticket.priority as escalated_side_ticket_priority,
     escalated_assignee.name as escalated_ticket_assignee,

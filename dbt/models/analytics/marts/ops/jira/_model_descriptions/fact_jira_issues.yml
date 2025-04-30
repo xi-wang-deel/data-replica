@@ -541,6 +541,14 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_19190_additional_pmm_poc") }}
 
+      - name: customfield_20409_feature_adoption_baseline
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_20409_feature_adoption_baseline") }}
+
+      - name: customfield_20410_feature_adoption_target
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_20410_feature_adoption_target") }}
+
       - name: gm_contract_id
         description: |
           {{ doc("int_jira_deel_issues__gm_contract_id") }}
@@ -888,6 +896,10 @@ models:
       - name: customfield_14117_voters_departments
         description: |
           {{ doc("fact_jira_issues__customfield_14117_voters_departments") }}
+
+      - name: customfield_12811_supporting_link
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_12811_supporting_link") }}
 
       - name: customfield_15921_is_revenue_at_risk
         description: |
@@ -2854,6 +2866,10 @@ models:
       - name: is_any_coreops_sla_breached
         description: |
           {{ doc("fact_jira_issues__is_any_coreops_sla_breached") }}
+
+      - name: department_resolution_time_stop_time
+        description: |
+          {{ doc("fact_jira_issues__department_resolution_time_stop_time") }}
 
       - name: has_embedded_payroll_enabled
         description: |

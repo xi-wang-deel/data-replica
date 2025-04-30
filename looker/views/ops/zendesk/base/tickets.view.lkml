@@ -180,6 +180,22 @@ view: tickets{
     description: "Product Vertical mapped to the Root Cause assigned by the AI prompt. The RC is taken from the official enablement Master List"
   }
 
+  dimension: ai_rca_summary {
+    label: "RCA Summary AI"
+    group_label: "Root Cause AI"
+    type: string
+    sql: ${TABLE}.ai_rca_summary ;;
+    description: "Monthly-generated label summarising the contextual root cause group of the support ticket. This label is derived using an AI processor that applies topic modelling to identify recurring themes. Tickets not assigned to any group are labeled as 'The tickets in this group are those that have been left out'.
+
+    This field represents a **new category** used to assign a **root cause group** to **end-user, customer-facing tickets**.
+    It is part of an updated classification approach aimed at improving issue tracking and support analysis by summarizing tickets into actionable thematic groups.
+
+    Use this field to:
+    - Identify patterns in support requests.
+    - Segment tickets by high-level root causes.
+    - Facilitate reporting and prioritization for product and support teams."
+  }
+
   dimension: absorbed_by_level {
     label: " Absorbed by level"
     group_label: "Absorption"

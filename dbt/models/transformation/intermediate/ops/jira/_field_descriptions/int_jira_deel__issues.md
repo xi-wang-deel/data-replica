@@ -632,11 +632,24 @@ Source: JIRA customfield_19189
 Business Owner: Ivan Ivanko.
 {% enddocs %}
 
-
 {% docs int_jira_deel_issues__customfield_19190_additional_pmm_poc %}
 GTM Project: Additional PMM POC
 label: GTM - Additional PMM POC
 Source: JIRA customfield_19190
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_20409_feature_adoption_baseline %}
+GTM Project: Feature adoption baseline
+label: GTM - Feature adoption baseline
+Source: JIRA customfield_20409
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_20410_feature_adoption_target %}
+GTM Project: Feature adoption target
+label: GTM - Feature adoption target
+Source: JIRA customfield_20410
 Business Owner: Ivan Ivanko.
 {% enddocs %}
 
@@ -1210,6 +1223,13 @@ Business Owner: mihir.vibhu@deel.com.
 Product Feedback Project: List of Voters -
 label: List of Voters - 
 Source: JIRA  -customfield_14117 - 
+Business Owner: mihir.vibhu@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_12811_supporting_link %}
+Product Feedback Project: Supporting Link-
+label: Supporting Link - 
+Source: JIRA  -customfield_12811 - 
 Business Owner: mihir.vibhu@deel.com.
 {% enddocs %}
 
@@ -2511,7 +2531,7 @@ Business Owner: susan.mbogo@deel.com
 {% enddocs %}
 
 {% docs int_jira_deel_issues__customfield_15120_original_due_date %}
-GSC Service Desk: Original Due Date - 
+GSC Service Desk: Original Due Date  - 
 label: Original Due Date - 
 Source: JIRA  - customfield_15120 - 
 Business Owner: susan.mbogo@deel.com

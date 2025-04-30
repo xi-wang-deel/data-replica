@@ -1844,6 +1844,15 @@ dimension_group: sla_starting_timer{
     description: "Calculate if any CoreOps SLA is breached."
   }
 
+  dimension: department_resolution_time_stop_time {
+    hidden: yes
+    type: date_time
+    label: "Department Resolution Time Stop Timestamp"
+    group_label: "SLAs - Core OPS"
+    sql: ${TABLE}.department_resolution_time_stop_time;;
+    description: "Department Resolution Time Stop Timestamp to do calculations in jira_issues view on a ticket level for GSC."
+  }
+
   dimension: has_embedded_payroll_enabled {
     type: yesno
     label: "Has Embedded Payroll Enabled?"
@@ -3948,6 +3957,30 @@ dimension_group: sla_starting_timer{
     description: "GTM Project: Additional PMM POC\nSource: JIRA customfield_19190\nBusiness Owner: Ivan Ivanko."
   }
 
+  dimension: customfield_20409_feature_adoption_baseline {
+    label: "Feature adoption baseline"
+    group_label: "GTM"
+    type: number
+    sql: ${TABLE}.customfield_20409_feature_adoption_baseline / 100.0;;
+    value_format: "0.0%"
+    description: "GTM Project: Feature adoption baseline
+    label: GTM - Feature adoption baseline
+    Source: JIRA customfield_20409
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: customfield_20410_feature_adoption_target {
+    label: "Feature adoption target"
+    group_label: "GTM"
+    type: number
+    sql: ${TABLE}.customfield_20410_feature_adoption_target / 100.0;;
+    value_format: "0.0%"
+    description: "GTM Project: Feature adoption target
+    label: GTM - Feature adoption target
+    Source: JIRA customfield_20410
+    Business Owner: Ivan Ivanko."
+  }
+
 
   dimension: number_of_questions_processed {
     label: "Number of Questions Processed "
@@ -5018,6 +5051,17 @@ dimension_group: sla_starting_timer{
     description: "Product Feedback Project: List of Voters Departments -
         label: List of Voters Departments -
         Source: JIRA  -customfield_14117 users Departments -
+        Business Owner: mihir.vibhu@deel.com."
+  }
+
+  dimension: customfield_12811_supporting_link {
+    type: string
+    label: "Supporting Link"
+    group_label: "Product Feedback"
+    sql: ${TABLE}.customfield_12811_supporting_link ;;
+    description: "Product Feedback Project: Supporting Link-
+        label: Supporting Link -
+        Source: JIRA  -customfield_12811 -
         Business Owner: mihir.vibhu@deel.com."
   }
 

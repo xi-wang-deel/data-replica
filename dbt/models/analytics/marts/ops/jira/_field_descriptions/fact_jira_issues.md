@@ -68,6 +68,10 @@ Custom logic to flag if an OPS Resolution SLA was breached
 Custom logic to flag if an OPS SLA was breached
 {% enddocs %}
 
+{% docs fact_jira_issues__department_resolution_time_stop_time %}
+Department Resolution Time Stop Timestamp to do calculations in jira_issues view on a ticket level for GSC
+{% enddocs %}
+
 {% docs fact_jira_issues__verification_oshd_tier %}
 {% enddocs %}
 

@@ -647,6 +647,8 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_19188_product_mkt_risk_score_tech,
         aifhf.customfield_19189_pmm_poc,
         aifhf.customfield_19190_additional_pmm_poc,
+        try_to_number(replace(aifhf.customfield_20409_feature_adoption_baseline, '%', '')) as customfield_20409_feature_adoption_baseline,
+        try_to_number(replace(aifhf.customfield_20410_feature_adoption_target, '%', '')) as customfield_20410_feature_adoption_target,
 
         --global_mobility_project
         aifhf.gm_contract_id,
@@ -754,6 +756,7 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_15127_count_votes,
         aifhf.customfield_15690_cumulative_count_of_votes,
         aifhf.customfield_14117_voters,
+        aifhf.customfield_12811_supporting_link,
         iff(aifhf.customfield_15921_is_revenue_at_risk = 'Yes', true, null) as customfield_15921_is_revenue_at_risk,
         iff(aifhf.customfield_15922_is_the_order_form_signed = 'Yes', true, null) as customfield_15922_is_the_order_form_signed,
         try_to_number(aifhf.customfield_15923_of_revenue_at_risk_amount) as customfield_15923_of_revenue_at_risk_amount,

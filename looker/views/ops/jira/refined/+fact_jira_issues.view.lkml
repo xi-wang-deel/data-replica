@@ -882,6 +882,28 @@ view: +fact_jira_issues {
     description: "True if resolution date is 48 hours or more before original due date"
   }
 
+  dimension: is_department_resolved_48h_before_due_date {
+    label: "Department Resolved 48h Before Due Date?"
+    group_label: "Due Date"
+    type: yesno
+    sql: CASE
+         WHEN ${department_resolution_time_stop_time} <= DATEADD(hour, -48, ${due_date_raw})
+           THEN TRUE
+       END ;;
+    description: "True if department resolution time stop is 48 hours or more before due date"
+  }
+
+  dimension: is_department_resolved_48h_before_original_due_date {
+    label: "Department Resolved 48h Before Original Due Date?"
+    group_label: "Due Date"
+    type: yesno
+    sql: CASE
+         WHEN ${department_resolution_time_stop_time} <= DATEADD(hour, -48, ${customfield_15120_original_due_date_raw})
+           THEN TRUE
+       END ;;
+    description: "True if department resolution time stop is 48 hours or more before original due date"
+  }
+
   dimension: hrx_daily_tasks_category {
     type: string
     description: "Custom Categorization for HRX daily tasks"

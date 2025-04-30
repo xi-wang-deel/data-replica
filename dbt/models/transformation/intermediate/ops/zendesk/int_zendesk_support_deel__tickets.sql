@@ -40,6 +40,13 @@ int_aisat_scores as (
     from {{ ref('int_aisat_scores') }}
 ),
 
+ai_rca_grouping as (
+    select
+        ticket_id,
+        ai_rca_summary
+    from {{ ref('stg_data_science_deel__zd_l1_rca_groups') }}
+),
+
 satisfaction_ratings as (
     select
         csat.*,
@@ -235,6 +242,7 @@ final as (
         t.ai_domain,
         t.ai_product_team,
         t.ai_product_vertical,
+        airca.ai_rca_summary,
         t.internal_help_reason,
         t.why_sla_missed,
         t.how_easy_difficult_was_this_to_handle,
@@ -481,6 +489,8 @@ final as (
             on t.requester_id = requester.user_id
         left join int_aisat_scores as aisat
             on t.ticket_id = aisat.ticket_id
+        left join ai_rca_grouping as airca
+            on t.ticket_id = airca.ticket_id
 )
 
 select

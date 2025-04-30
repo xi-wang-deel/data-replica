@@ -302,6 +302,10 @@ models:
       description: |
         {{ doc("int_zendesk_support_deel_tickets__product_vertical") }}
 
+    - name: ai_rca_summary
+      description: |
+        {{ doc("stg_data_science_deel__zd_l1_rca_groups__ai_rca_summary") }}
+
     - name: deel_advance_decision
       description: |
         {{ doc("zendesk_support_deel_tickets__deel_advance_decision") }}

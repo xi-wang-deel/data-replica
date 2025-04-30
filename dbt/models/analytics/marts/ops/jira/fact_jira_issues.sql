@@ -26,7 +26,8 @@ int_jira_slas as (
     select
         issue_id,
         sla_name,
-        is_sla_breached
+        is_sla_breached,
+        sla_stop_time
     from {{ ref('int_jira_deel__slas') }}
 ),
 
@@ -114,6 +115,7 @@ aggregated_child_epics_info as (
 core_ops_slas as (
     select
         issue_id,
+        max(iff(sla_name = 'Department Resolution Time', sla_stop_time, null)) as department_resolution_time_stop_time,
         boolor_agg(case
             when sla_name in (
                 'Core Operations - First Response Time',
@@ -420,6 +422,7 @@ final as (
         issues.customfield_15127_count_votes,
         issues.customfield_15690_cumulative_count_of_votes,
         issues.customfield_14117_voters,
+        issues.customfield_12811_supporting_link,
         vld.customfield_14117_voters_departments,
         issues.customfield_15921_is_revenue_at_risk,
         issues.customfield_15922_is_the_order_form_signed,
@@ -833,6 +836,8 @@ final as (
         issues.customfield_18152_time_required_before_automation,
         issues.customfield_18153_time_required_after_automation,
         issues.customfield_19978_deduction_claim_in_mins,
+        issues.customfield_20409_feature_adoption_baseline,
+        issues.customfield_20410_feature_adoption_target,
 
         -- Booleans
         issues.is_assignee_account_deactivated,
@@ -889,9 +894,12 @@ final as (
         issues.customfield_19168_adds_new_earnings_information,
         issues.customfield_19169_add_items_for_you_today,
         issues.customfield_19170_adopting_a_product_framework,
-        core_ops_slas.is_coreops_sla_response_breached,
-        core_ops_slas.is_coreops_sla_resolution_breached,
-        core_ops_slas.is_any_coreops_sla_breached,
+        iff(ops_service_help_desk_subgroup = 'Core Operations Service Desk', core_ops_slas.is_coreops_sla_response_breached, null)
+            as is_coreops_sla_response_breached,
+        iff(ops_service_help_desk_subgroup = 'Core Operations Service Desk', core_ops_slas.is_coreops_sla_resolution_breached, null)
+            as is_coreops_sla_resolution_breached,
+        iff(ops_service_help_desk_subgroup = 'Core Operations Service Desk', core_ops_slas.is_any_coreops_sla_breached, null)
+            as is_any_coreops_sla_breached,
         gpe.has_embedded_payroll_enabled,
 
         -- Dates
@@ -950,6 +958,7 @@ final as (
         issues.ec_effective_date,
         issues.opsf_company_trust_customer_joined_date,
         issues.customfield_10090_satisfaction_rating_date,
+        core_ops_slas.department_resolution_time_stop_time,
 
         -- Semi-structured data
         issues.stakeholders,
@@ -976,7 +985,7 @@ final as (
         left join zd_escalated_domain as zd_domain
             on issues.issue_id = zd_domain.jira_issue_id
         left join core_ops_slas as core_ops_slas
-            on issues.issue_id = core_ops_slas.issue_id and ops_service_help_desk_subgroup = 'Core Operations Service Desk'
+            on issues.issue_id = core_ops_slas.issue_id
         left join oshd_epics_child_info as epics_childs
             on issues.issue_id = epics_childs.issue_id
         left join aggregated_oshd_epics_child_escalations as epics_child_esca

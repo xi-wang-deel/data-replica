@@ -549,6 +549,14 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_19190_additional_pmm_poc") }}
 
+      - name: customfield_20409_feature_adoption_baseline
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_20409_feature_adoption_baseline") }}
+
+      - name: customfield_20410_feature_adoption_target
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_20410_feature_adoption_target") }}
+
       - name: gm_contract_id
         description: |
           {{ doc("int_jira_deel_issues__gm_contract_id") }}
@@ -896,6 +904,10 @@ models:
       - name: customfield_14117_voters
         description: |
           {{ doc("int_jira_deel_issues__customfield_14117_voters") }}
+
+      - name: customfield_12811_supporting_link
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_12811_supporting_link") }}
 
       - name: customfield_15921_is_revenue_at_risk
         description: |
