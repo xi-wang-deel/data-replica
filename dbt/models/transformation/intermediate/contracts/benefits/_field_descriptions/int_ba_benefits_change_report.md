@@ -1,5 +1,3 @@
-
-
 # int_ba_benefits_change_report
 
 {% docs int_ba_benefits_change_report__contract_id %}
@@ -164,3 +162,8 @@ The periodic contribution cost the Client has to pay for the benefit. Client and
 {% docs int_ba_benefits_change_report__total_period_contribution %}
 Client period contribution + employee period contribution
 {% enddocs %}
+
+{% docs int_ba_benefits_change_report__unique_key %}
+Unique key made of benefit_contract_id, contract_id, social_security_number, relation_type
+{% enddocs %}
+

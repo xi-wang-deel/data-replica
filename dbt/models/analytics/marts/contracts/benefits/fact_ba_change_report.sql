@@ -15,6 +15,7 @@ with final as (
     select
 
         -- IDs
+        ben.unique_key,
         ben.ba_contract_benefit_id,
         ben.contract_id,
         ben.contract_oid,

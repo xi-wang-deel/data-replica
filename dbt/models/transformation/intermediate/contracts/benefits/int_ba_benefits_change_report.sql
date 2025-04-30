@@ -21,7 +21,7 @@ with benefit_base as (
         start_at,
         end_at,
         status as enrollment_status,
-        employee_selected_benefit_type as benefit_type,
+        benefit_type as benefit_type,
         employee_selected_provider_id,
         employee_selected_provider_name,
         employee_selected_provider_currency,
@@ -294,6 +294,7 @@ ba_benefit_dependent_base as (
         contract_dependent.enrolled_date as enrolled_at,
         contract_dependent.coverage_start_date as coverage_start_at,
         contract_dependent.dependent_benefit_amount,
+        contract_dependent.ba_contract_benefit_dependent_id,
         null as billing_ended_at
 
     from {{ ref('stg_deel_public__ba_contract_benefit_dependents') }} as contract_dependent
@@ -309,6 +310,8 @@ final as (
     select
 
         -- IDs
+        {{ dbt_utils.generate_surrogate_key(['ba_contract_benefit_id', 'employee_id']) }}
+            as unique_key,
         ba_contract_benefit_id,
         contract_id,
         contract_oid,
@@ -390,6 +393,8 @@ final as (
     select
 
         -- IDs
+        {{ dbt_utils.generate_surrogate_key(['ba_contract_benefit_id', 'ba_contract_benefit_dependent_id']) }}
+            as unique_key,
         ba_contract_benefit_id,
         contract_id,
         contract_oid,
@@ -467,5 +472,6 @@ final as (
 
 )
 
-select *
+select
+    *
 from final

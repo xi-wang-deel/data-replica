@@ -9,6 +9,13 @@ models:
       This model model for Looker usage based on int_ba_benefits_change_report model
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_ba_benefits_change_report__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
       - name: ba_contract_benefit_id
         description: |
           {{ doc("stg_deel_public__ba_contract_benefits__ba_contract_benefit_id") }}
