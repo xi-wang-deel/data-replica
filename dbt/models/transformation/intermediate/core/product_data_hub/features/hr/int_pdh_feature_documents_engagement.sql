@@ -19,79 +19,80 @@ with spine as (
     {% endif %} --noqa
 ),
 
-daily_profile_spine as (
+feature_specific_logic_cte as (
+
     select
-        iac.date::date as date,
-        iac.worker_profile_id as profile_id,
-        iac.organization_id
-    from {{ ref('int_contract_activity_daily') }} as iac
-    where
-        iac.worker_profile_id is not null
-        and iac.organization_id is not null
-    group by all
-),
+        organization_id,
+        reporting_date,
+        1 as metric_value
+    from {{ ref('int_pdh_feature_documents_custom_documents') }}
+    where is_observed
 
-profiles_w_documents_engagement as (
+    union all
+
     select
-        de.last_engagement_date::date as start_date,
-        dateadd('day', 180, de.last_engagement_date)::date as end_date, -- measuring occurrence as instance in time
-        de.profile_id as profile_id,
-        c.organization_id
-    from
-        (
-            -- submissions
-            select
-                profile_id,
-                updated_at::date as last_engagement_date
-            from {{ ref('stg_deel_public__worker_document_submissions') }}
+        organization_id,
+        reporting_date,
+        1 as metric_value
+    from {{ ref('int_pdh_feature_documents_entity_documents') }}
+    where is_observed
 
-            union all
-            -- signatures
-            select
-                profile_id,
-                sign_date_time::date as last_engagement_date
-            from {{ ref('stg_deel_public__worker_document_signatures') }}
+    union all
 
-            union all
-            -- acknowledgements
-            select
-                profile_id,
-                acknowledgement_date_time::date as last_engagement_date
-            from {{ ref('stg_deel_public__worker_document_acknowledgements') }}
-        ) as de
-        inner join {{ ref('int_contracts') }} as c
-            on
-                de.profile_id = c.worker_profile_id
-),
-
-daily_profiles_w_documents_engagement as (
     select
-        daily_profile_spine.date as reporting_date,
-        daily_profile_spine.organization_id,
-        daily_profile_spine.profile_id
-    from daily_profile_spine
-        inner join profiles_w_documents_engagement as pwde
-            on
-                daily_profile_spine.date between pwde.start_date and pwde.end_date
-                and daily_profile_spine.organization_id = pwde.organization_id
-                and daily_profile_spine.profile_id = pwde.profile_id
-    group by all
-),
+        organization_id,
+        reporting_date,
+        1 as metric_value
+    from {{ ref('int_pdh_feature_documents_client_secure_vault') }}
+    where is_observed
 
+    union all
+
+    select
+        organization_id,
+        reporting_date,
+        1 as metric_value
+    from {{ ref('int_pdh_feature_documents_worker_secure_vault') }}
+    where is_observed
+
+    union all
+
+    select
+        organization_id,
+        reporting_date,
+        1 as metric_value
+    from {{ ref('int_pdh_feature_documents_secure_vault') }}
+    where is_observed
+
+    union all
+
+    select
+        organization_id,
+        reporting_date,
+        1 as metric_value
+    from {{ ref('int_pdh_feature_documents_nda') }}
+    where is_observed
+
+    union all
+
+    select
+        organization_id,
+        reporting_date,
+        1 as metric_value
+    from {{ ref('int_pdh_feature_documents_dpa') }}
+    where is_observed
+),
 
 joined as (
-    -- Aggregate document engagement per org
     select
         spine.reporting_date,
         spine.organization_id,
-        count(distinct dpwde.profile_id) as count_profiles_w_documents_engagements_last_180d,
-        spine.profiles_with_contract_active
+        count(fs.metric_value) as metric_value
     from spine
-        left join daily_profiles_w_documents_engagement as dpwde
+        left join feature_specific_logic_cte as fs
             on
-                spine.organization_id = dpwde.organization_id
-                and spine.reporting_date = dpwde.reporting_date
-    where spine.total_contracts_active > 0
+                spine.organization_id = fs.organization_id
+                and spine.reporting_date = fs.reporting_date
     group by all
 ),
 
@@ -102,12 +103,10 @@ adoption_metric as (
         pf.category as feature_category,
         pf.feature_name,
         'adoption' as metric_category,
-        'pct_profiles_w_documents_engagements_last_180d' as metric_name,
-        round(coalesce(joined.count_profiles_w_documents_engagements_last_180d, 0) / nullif(joined.profiles_with_contract_active, 0), 2)
-            as metric_value,
+        'count_documents_features_adopted' as metric_name,
+        joined.metric_value::numeric(38, 6) as metric_value,
         case
-            when metric_value != 0 and metric_value < .02 then 'early_adoption'
-            when metric_value >= .02 then 'adopted'
+            when metric_value > 0 then 'adopted'
             else 'no_adoption'
         end as feature_metric_status,
         coalesce(feature_metric_status = 'adopted', false) as is_observed
