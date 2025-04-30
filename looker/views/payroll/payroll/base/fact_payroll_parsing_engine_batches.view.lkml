@@ -36,6 +36,18 @@ view: fact_payroll_parsing_engine_batches {
     type: string
     sql: ${TABLE}."CREATOR_EMAIL" ;;
   }
+  dimension: creator_name {
+    type: string
+    sql: ${TABLE}."CREATOR_NAME" ;;
+  }
+  dimension: creator_manager_email {
+    type: string
+    sql: ${TABLE}."CREATOR_MANAGER_DEEL_WORK_EMAIL" ;;
+  }
+  dimension: creator_manager_name {
+    type: string
+    sql: ${TABLE}."CREATOR_MANAGER_NAME" ;;
+  }
   dimension: description {
     type: string
     sql: ${TABLE}."DESCRIPTION" ;;
@@ -73,6 +85,18 @@ view: fact_payroll_parsing_engine_batches {
     type: string
     sql: ${TABLE}."TEMPLATE_CREATOR_EMAIL" ;;
   }
+  dimension: template_creator_name {
+    type: string
+    sql: ${TABLE}."TEMPLATE_CREATOR_NAME" ;;
+  }
+  dimension: template_creator_manager_email {
+    type: string
+    sql: ${TABLE}."TEMPLATE_CREATOR_MANAGER_DEEL_WORK_EMAIL" ;;
+  }
+  dimension: template_creator_manager_name {
+    type: string
+    sql: ${TABLE}."TEMPLATE_CREATOR_MANAGER_NAME" ;;
+  }
   dimension: template_description {
     type: string
     sql: ${TABLE}."TEMPLATE_DESCRIPTION" ;;
@@ -84,6 +108,14 @@ view: fact_payroll_parsing_engine_batches {
   dimension: template_name {
     type: string
     sql: ${TABLE}."TEMPLATE_NAME" ;;
+  }
+  dimension: deel_region {
+    type: string
+    sql: ${TABLE}."DEEL_REGION" ;;
+  }
+  dimension: sub_region {
+    type: string
+    sql: ${TABLE}."SUB_REGION" ;;
   }
   dimension_group: template_updated {
     type: time
