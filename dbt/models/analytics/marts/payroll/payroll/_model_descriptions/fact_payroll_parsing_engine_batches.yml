@@ -100,6 +100,38 @@ models:
       - name: template_updated_at
         description: |
           {{ doc("fact_payroll_parsing_engine_batches__template_updated_at") }}
+
+      - name: creator_name
+        description: |
+          {{ doc("fact_payroll_parsing_engine_batches__creator_name") }}
+
+      - name: creator_manager_deel_work_email
+        description: |
+          {{ doc("fact_payroll_parsing_engine_batches__creator_manager_deel_work_email") }}
+
+      - name: creator_manager_name
+        description: |
+          {{ doc("fact_payroll_parsing_engine_batches__creator_manager_name") }}
+
+      - name: template_creator_name
+        description: |
+          {{ doc("fact_payroll_parsing_engine_batches__template_creator_name") }}
+
+      - name: template_creator_manager_deel_work_email
+        description: |
+          {{ doc("fact_payroll_parsing_engine_batches__template_creator_manager_deel_work_email") }}
+
+      - name: template_creator_manager_name
+        description: |
+          {{ doc("fact_payroll_parsing_engine_batches__template_creator_manager_name") }}
+
+      - name: deel_region
+        description: |
+          {{ doc("fact_payroll_parsing_engine_batches__deel_region") }}
+
+      - name: sub_region
+        description: |
+          {{ doc("fact_payroll_parsing_engine_batches__sub_region") }}
           
           
 

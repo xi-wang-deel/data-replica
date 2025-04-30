@@ -87,3 +87,35 @@ Created date for the template
 {% docs fact_payroll_parsing_engine_batches__template_updated_at %}
 Updated date for the template
 {% enddocs %}
+
+{% docs fact_payroll_parsing_engine_batches__creator_name %}
+Name of the user who created parsing run
+{% enddocs %}
+
+{% docs fact_payroll_parsing_engine_batches__creator_manager_deel_work_email %}
+Manager email of the user who created parsing run
+{% enddocs %}
+
+{% docs fact_payroll_parsing_engine_batches__creator_manager_name %}
+Manager name of the user who created parsing run
+{% enddocs %}
+
+{% docs fact_payroll_parsing_engine_batches__template_creator_name %}
+Name of the user who created parsing template
+{% enddocs %}
+
+{% docs fact_payroll_parsing_engine_batches__template_creator_manager_deel_work_email %}
+Manager email of the user who created parsing template
+{% enddocs %}
+
+{% docs fact_payroll_parsing_engine_batches__template_creator_manager_name %}
+Manager name of the user who created parsing template
+{% enddocs %}
+
+{% docs fact_payroll_parsing_engine_batches__deel_region %}
+Deel sales region name
+{% enddocs %}
+
+{% docs fact_payroll_parsing_engine_batches__sub_region %}
+Deel sales sub region name
+{% enddocs %}

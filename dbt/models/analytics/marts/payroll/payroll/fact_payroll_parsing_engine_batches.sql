@@ -45,9 +45,17 @@ final as (
         templ.template_name,
         templ.template_description,
         u.email as creator_email,
+        oc.name as creator_name,
+        oc.manager_deel_work_email as creator_manager_deel_work_email,
+        oc.manager_name as creator_manager_name,
         u2.email as template_creator_email,
+        oc2.name as template_creator_name,
+        oc2.manager_deel_work_email as template_creator_manager_deel_work_email,
+        oc2.manager_name as template_creator_manager_name,
         org.name as organization_name,
         le.legal_entity_name,
+        c.deel_region,
+        c.sub_region,
 
 
         -- Numerics
@@ -75,7 +83,13 @@ final as (
             on bat.organization_id = org.organization_id
         left join {{ ref('dim_legal_entity') }} as le
             on bat.entity_id = le.legal_entity_id
-)
+        left join {{ ref('dim_deel_org_chart_relationships')}} oc
+            on oc.deel_work_email = u.email
+        left join {{ ref('dim_deel_org_chart_relationships')}} oc2
+            on oc2.deel_work_email = u2.email
+        left join {{ ref('dim_country')}} c
+            on c.alpha_2 = bat.country
+    )
 
 select *
 from final
