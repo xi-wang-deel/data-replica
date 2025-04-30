@@ -122,7 +122,7 @@ deel_it_credits as (
         prior_commitment_usd,
         incremental_commitment_usd,
         is_superseding,
-        is_renewal,
+        is_sales_led_renewal,
         is_superseded,
         is_renewed,
         has_valid_contract,

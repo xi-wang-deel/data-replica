@@ -154,7 +154,7 @@ final as (
 
         -- BOOLEANS
         false as is_superseding,
-        false as is_renewal,
+        false as is_sales_led_renewal,
         false as is_superseded,
         false as is_renewed,
         is_signed as has_valid_contract,

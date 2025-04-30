@@ -9,6 +9,7 @@ with final as (
     select
         {{ dbt_utils.generate_surrogate_key(['o.opportunity_id', 'ol.line_item_id']) }} as unique_key,
         o.*, -- at the moment this is at opp level but for reporting we can look at split on org level downstream
+        ol.line_item_id,
         pr.product_code,
         pr.product_name as product_name_sfdc,
         pcm.primary_product_code,
@@ -48,7 +49,7 @@ with final as (
         ) as line_item_end_month,
         datediff(month, line_item_start_month, line_item_end_month) + 1 as calculated_duration,
         ol.total_price / nullifzero(ceil(calculated_duration)) as committed_usd,
-        last_value(line_item_end_month) over (partition by o.opportunity_id, pr.product_code order by line_item_end_month desc) as final_month -- used for renewal calculations
+        max(line_item_end_month) over (partition by o.opportunity_id, pr.product_code) as final_month -- used for renewal calculations
 
 
     from {{ ref('int_order_forms') }} as o

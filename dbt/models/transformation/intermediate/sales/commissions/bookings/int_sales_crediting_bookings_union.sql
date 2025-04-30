@@ -13,13 +13,13 @@ with order_form_yearly as (
         account_id,
         opportunity_id,
         is_superseding,
-        is_renewal,
+        is_sales_led_renewal,
         product_code,
         product_name_sfdc,
         max(product_credit_type) as product_credit_type,
         min(product_first_start_date) as product_first_start_date,
         iff(
-            is_superseding or is_renewal,
+            is_superseding or is_sales_led_renewal,
             sum(iff(product_year = 1, total_incremental_usd, 0)),
             sum(iff(product_year = 1, total_current_usd, 0))
         ) as year_1,
@@ -32,7 +32,7 @@ with order_form_yearly as (
         {% endfor %}
         sum(total_current_usd) as total_commitment_usd,
         sum(total_past_usd) as prior_commitment_usd,
-        iff(is_superseding or is_renewal, sum(total_incremental_usd), 0) as incremental_commitment_usd
+        iff(is_superseding or is_sales_led_renewal, sum(total_incremental_usd), 0) as incremental_commitment_usd
     from {{ ref('int_order_form_products_monthly') }}
     group by all
 ),
@@ -135,7 +135,7 @@ credit_working as (
 
         --BOOLEANS
         ofy.is_superseding,
-        ofy.is_renewal,
+        ofy.is_sales_led_renewal,
         ofd.is_superseded,
         ofd.is_renewed,
         ofd.has_valid_contract,
@@ -280,7 +280,7 @@ union_data as (
 
         --BOOLEANS
         is_superseding,
-        is_renewal,
+        is_sales_led_renewal,
         is_superseded,
         is_renewed,
         has_valid_contract,
@@ -347,7 +347,7 @@ union_data as (
 
         --BOOLEANS
         is_superseding,
-        is_renewal,
+        is_sales_led_renewal,
         is_superseded,
         is_renewed,
         has_valid_contract,

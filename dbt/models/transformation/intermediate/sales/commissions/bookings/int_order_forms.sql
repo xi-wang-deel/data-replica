@@ -49,16 +49,6 @@ superseded_order_forms as (
         and opportunity_id != superseding_sync_reference
 ),
 
-original_order_forms as ( -- CTE that lists all the renewed OFs
-    select distinct
-        o.opportunity_id,
-        s.value::string as renewed_opportunity_id,
-        true as is_renewed
-    from salesforce_opps as o,
-        lateral flatten(input => split(o.original_order_form_opportunity_ids, ',')) as s
-    where o.is_sales_led_renewal
-),
-
 salesforce_order_forms as (
     select
         o.account_id,
@@ -78,9 +68,11 @@ salesforce_order_forms as (
         q.quote_status,
         o.deal_room_status,
         o.quote_agreement_term,
-        coalesce(o.is_sales_led_renewal, false) as is_renewal,
-        ro_.renewed_opportunity_id,
-        ro.is_renewed,
+        o.is_sales_led_renewal as is_sales_led_renewal,
+        case
+            when o.is_renewal then o.related_associated_opportunity_id
+        end as renewed_opportunity_id,
+        o.renewal_opportunity_id,
         ss.is_superseded,
         regexp_replace(o.quote_agreement_term, '[^0-9]') as quote_agreement_term_years,
         o.quote_payment_frequency,
@@ -99,12 +91,6 @@ salesforce_order_forms as (
         left join superseded_order_forms as ss
             on o.opportunity_id = ss.superseded_opportunity_id
 
-        left join original_order_forms as ro
-            on o.opportunity_id = ro.renewed_opportunity_id
-
-        left join original_order_forms as ro_
-            on o.opportunity_id = ro_.opportunity_id
-
         left join {{ ref('stg_salesforce_deel__accounts') }} as a
             on o.account_id = a.account_id
 
@@ -114,7 +100,7 @@ salesforce_order_forms as (
     qualify (row_number() over (partition by o.opportunity_id order by opportunity_stage) = 1) -- removing opportunities that have 2 superseding opps
 ),
 
-final as (
+order_forms as (
     select
         s.*,
         coalesce(a.superseded_opportunity_id, s.renewed_opportunity_id) as original_opportunity_id,
@@ -132,15 +118,29 @@ final as (
         a.first_payment_date_local is not null as is_paid,
 
         current_date between s.order_form_start_date and s.order_form_end_date as is_active_order_form,
-        current_date between least_ignore_nulls(s.signed_date::date, s.order_form_start_date) and s.order_form_end_date as is_active_or_signed_order_form
+        current_date between least_ignore_nulls(s.signed_date::date, s.order_form_start_date) and s.order_form_end_date
+            as is_active_or_signed_order_form,
+
+        s.deal_room_status = 'WON' or a.first_contract_created_date_local is not null as is_won_or_contract_created
 
     from salesforce_order_forms as s
 
         left join aggregated_admin_inv as a
             on s.opportunity_id = a.opportunity_id
+),
 
-    where (s.deal_room_status = 'WON' or a.first_contract_created_date_local is not null or s.is_renewed)
-
+final as (
+    select
+        base.* exclude (is_won_or_contract_created),
+        -- is_renewed is if a valid order form references this opportunity_id as its renewed_opportunity_id
+        base.opportunity_id in (
+            select renewals.renewed_opportunity_id from order_forms as renewals
+            where
+                renewals.is_won_or_contract_created
+                and renewals.renewed_opportunity_id is not null
+        ) as is_renewed
+    from order_forms as base
+    where base.is_won_or_contract_created or is_renewed
 )
 
 select * from final
