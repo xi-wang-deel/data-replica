@@ -7,7 +7,8 @@
 
 {% set standard_recognition_without_open_invoices = ('payroll_year_end_closing', 'payroll_parallel_run_fee', 'payroll_onboarding_offboarding',
     'payroll_new_report_and_modifications', 'payroll_funding', 'payroll_entity_setup_fee', 'payroll_add-ons', 'gp_software_fee', 'gp_employee_service_fee',
-    'global_payroll_monthly_fee', 'benefits_premium_markup', 'benefits_premium_employer_contribution')
+    'global_payroll_monthly_fee', 'benefits_premium_markup', 'benefits_premium_employer_contribution', 'gp_software_fee'
+    'gp_payroll_fee_per_country', 'gp_employee_service_fee')
     %}
 --all global payroll + benefits contribution revenue streams
 
@@ -59,7 +60,14 @@ final as (
         --Determining the different recognition dates
         case
             when mp.revenue_stream_code in ('background_checks') then ci.paid_at::date
-            when mp.revenue_stream_code in ('deel_shield_monthly_fee') then coalesce(rp.service_period, ci.issued_at)::date
+            when
+                mp.revenue_stream_code in (
+                    'deel_shield_monthly_fee',
+                    'shield_unrealized_commitment_fee',
+                    'contractor_unrealized_commitment_fee',
+                    'eor_unrealized_commitment_fee'
+                )
+                then coalesce(rp.service_period, ci.issued_at)::date
             else coalesce(gpi.inv_cycle_end_date, ci.issued_at)::date
         end as revenue_date,
         ci.paid_at::date as sales_revenue_date,
@@ -82,8 +90,8 @@ final as (
 
         --Numbers
         ci.conversion_rate,
-        li.total - li.amount_refunded as amount_in_local_currency,
-        div0null(li.total - li.amount_refunded, ci.conversion_rate) as revenue_in_usd
+        li.total as amount_in_local_currency,
+        div0null(li.total, ci.conversion_rate) as revenue_in_usd
 
     from line_item as li
         left join child_invoices as ci
