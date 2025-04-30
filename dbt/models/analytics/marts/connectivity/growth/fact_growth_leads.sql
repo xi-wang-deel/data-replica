@@ -30,6 +30,7 @@ with submissions as ( -- first form submission per email and lead source
             when lead_source_detail_filled = 'salary insights' then 'Salary Insights Tool'
             when lead_source_detail_filled = 'eor comparison' then 'Global Employment Comparison'
             when lead_source_detail_filled in ('ai_chatbot_v1', 'ai_chatbot_v2') then 'AI Chatbot'
+            when lead_source_detail_filled in ('employee cost calculator') then 'Employee Cost Calculator'
             else lead_source_detail_filled
         end as lead_source,
         case
@@ -47,7 +48,8 @@ with submissions as ( -- first form submission per email and lead source
             'take home calculator', 'leadsourcedetails',
             'benefits tool', 'hris calculator',
             'eor vs entity', 'salary insights',
-            'eor comparison', 'ai_chatbot_v1', 'ai_chatbot_v2'
+            'eor comparison', 'ai_chatbot_v1', 'ai_chatbot_v2',
+            'employee cost calculator'
         )
         and email is not null
         and not page_url like any ('%localhost%', '%growth.deel.training%') -- exclude internal and test URLs
