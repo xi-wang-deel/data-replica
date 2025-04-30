@@ -26,12 +26,13 @@ source_with_date_transform as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['r.revenue_stream_id', 'i.month', 'i.total_usd', 'i.client', 'i.country']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key([
+            'r.revenue_stream_id', 'i.month', 'i.total_usd', 'i.client', 'i.country', 'i.billing_country']) }} as unique_key,
         null as line_item_id,
         null as transaction_id,
         null as invoice_id,
         null as contract_id,
-        null as organization_id,
+        mod(abs(hash(i.client)), 100000) + 1 as organization_id, --logic to create a generic organization id. useful to generate reports and analyse churn and etc
         r.revenue_stream_id,
 
         -- Strings
@@ -40,7 +41,8 @@ final as (
         null as invoice_status,
         null as payment_method,
         i.client,
-        i.country,
+        i.country as payroll_country,
+        i.billing_country,
 
         -- Numbers
         1 as fx_rate,
