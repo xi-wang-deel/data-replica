@@ -854,6 +854,48 @@ adoption_mass_edit_termination as (
     from cum_mass_edit_terminations
 ),
 
+/* Parallel Run Comparison */
+
+payroll_cycles_created_after_release as (
+    select
+        pc.payroll_event_created_at::date as payroll_event_created_date,
+        pc.payroll_event_id,
+        prc.payroll_event_id is not null as is_pararell_run_used
+    from {{ ref('fact_payroll_cycles') }} as pc
+        left join {{ ref('fact_parallel_run') }} as prc
+            on pc.payroll_event_id = prc.payroll_event_id
+    where
+        pc.experience_type = 'GP'
+        and pc.payroll_event_type = 'PARALLEL'
+        -- Feature release date
+        and pc.payroll_event_created_at::date >= '2025-04-10'
+),
+
+agg_parallel_run_comparison as (
+    select
+        d.date,
+        count(distinct prc.payroll_event_id) as count_payroll_cycles,
+        count(distinct case when prc.is_pararell_run_used = true then prc.payroll_event_id end) as count_payroll_cycles_parallel_run_used
+    from dim_date as d
+        left join payroll_cycles_created_after_release as prc
+            on d.date = prc.payroll_event_created_date
+    group by 1
+),
+
+adoption_parallel_run_comparison as (
+    select
+        date,
+        round(count_payroll_cycles_parallel_run_used / nullif(count_payroll_cycles, 0), 4) as adoption_rate,
+        count_payroll_cycles_parallel_run_used as adoption_rate_numerator,
+        count_payroll_cycles as adoption_rate_denominator,
+        'Parallel Run Validations' as feature_name,
+        'Parallel Run Validations Adoption Rate' as adoption_metric_name,
+        'prm' as feature_users,
+        'GTM-73806' as gtm_epic,
+        'GTM-74191' as gtm_data_task
+    from agg_parallel_run_comparison
+),
+
 /* UNION ALL FEATURES
     Right now, table only have one feature.
     So the union all will be created with next feature data
@@ -923,6 +965,9 @@ union_all_features as (
     union all
     select *
     from adoption_mass_edit_termination
+    union all
+    select *
+    from adoption_parallel_run_comparison
 ),
 
 final as (

@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: fact_parallel_run_comparison_details
+    config:
+      group: payroll
+    description:  |
+      This table stores detailed information about the results of the comparison between source and target fields, including the absolute difference, variance status
+
+    columns:
+      - name: comparison_run_id
+        description: |
+          {{ doc("fact_parallel_run_comparison_details__comparison_run_id") }}
+
+      - name: comparison_rule_id
+        description: |
+          {{ doc("fact_parallel_run_comparison_details__comparison_rule_id") }}
+
+      - name: comparison_variance_id
+        description: |
+          {{ doc("fact_parallel_run_comparison_details__comparison_variance_id") }}
+
+      - name: unique_key
+        description: |
+          {{ doc("fact_parallel_run_comparison_details__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: source_field
+        description: |
+          {{ doc("fact_parallel_run_comparison_details__source_field") }}
+
+      - name: target_field
+        description: |
+          {{ doc("fact_parallel_run_comparison_details__target_field") }}
+
+      - name: is_matcher
+        description: |
+          {{ doc("fact_parallel_run_comparison_details__is_matcher") }}
+
+      - name: source_value
+        description: |
+          {{ doc("fact_parallel_run_comparison_details__source_value") }}
+
+      - name: target_value
+        description: |
+          {{ doc("fact_parallel_run_comparison_details__target_value") }}
+
+      - name: difference_absolute
+        description: |
+          {{ doc("fact_parallel_run_comparison_details__difference_absolute") }}
+
+      - name: variance_status
+        description: |
+          {{ doc("fact_parallel_run_comparison_details__variance_status") }}
+
+      - name: variance_created_at
+        description: |
+          {{ doc("fact_parallel_run_comparison_details__variance_created_at") }}

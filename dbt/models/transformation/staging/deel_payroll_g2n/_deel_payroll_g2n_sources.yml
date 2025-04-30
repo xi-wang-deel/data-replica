@@ -9,3 +9,7 @@ sources:
       - name: g2n_report_items_variance_reasons
       - name: g2n_report_items_variance_explanations
       - name: g2n_report_items_variance_automated_explanations
+      - name: comparison_run
+      - name: comparison_data_source
+      - name: comparison_rule
+      - name: comparison_variance

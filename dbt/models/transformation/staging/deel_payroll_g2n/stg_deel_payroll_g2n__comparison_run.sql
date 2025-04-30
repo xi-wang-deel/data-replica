@@ -1,0 +1,43 @@
+-- stg_deel_payroll_g2n__comparison_run.sql
+
+{{ config(
+    materialized = 'view',
+    schema = 'deel_payroll_g2n',
+    unique_key = 'comparison_run_id',
+    tags = ['hourly']
+) }}
+
+
+with final as (
+    select
+
+        -- IDs
+        id as comparison_run_id,
+        legal_entity_id,
+        comparison_id,
+        comparison_data_source_one_id,
+        comparison_data_source_two_id,
+
+        -- Strings
+        output:errors[0]::string as errors,
+
+        -- Numerics
+        threshold_value,
+
+        -- Booleans
+        is_successful,
+        is_finished,
+
+        -- Timestamps
+        created_at,
+        updated_at,
+
+        -- Semi-structured data
+        output
+
+    from {{ source('deel_payroll_g2n', 'comparison_run') }}
+    where _fivetran_deleted = false
+)
+
+select *
+from final

@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_deel_payroll_g2n__comparison_run
+    config:
+      group: payroll
+    description:  |
+      This table stores G2N comparison run information for legal entities
+
+    columns:
+      - name: comparison_run_id
+        description: |
+          {{ doc("stg_deel_payroll_g2n__comparison_run__comparison_run_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_payroll_g2n__comparison_run__legal_entity_id") }}
+
+      - name: comparison_id
+        description: |
+          {{ doc("stg_deel_payroll_g2n__comparison_run__comparison_id") }}
+
+      - name: comparison_data_source_one_id
+        description: |
+          {{ doc("stg_deel_payroll_g2n__comparison_run__comparison_data_source_one_id") }}
+
+      - name: comparison_data_source_two_id
+        description: |
+          {{ doc("stg_deel_payroll_g2n__comparison_run__comparison_data_source_two_id") }}
+
+      - name: threshold_value
+        description: |
+          {{ doc("stg_deel_payroll_g2n__comparison_run__threshold_value") }}
+          
+      - name: is_successful
+        description: |
+          {{ doc("stg_deel_payroll_g2n__comparison_run__is_successful") }}
+
+      - name: is_finished
+        description: |
+          {{ doc("stg_deel_payroll_g2n__comparison_run__is_finished") }}
+
+      - name: output
+        description: |
+          {{ doc("stg_deel_payroll_g2n__comparison_run__output") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payroll_g2n__comparison_run__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payroll_g2n__comparison_run__updated_at") }}

@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: int_g2n_parallel_run_comparison_details
+    config:
+      group: payroll
+    description: |
+      This model joins comparison rule and variance data of each parallel run comparison
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_g2n_parallel_run_comparison_details__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: comparison_run_id
+        description: |
+          {{ doc("int_g2n_parallel_run_comparison_details__comparison_run_id") }}
+
+      - name: comparison_rule_id
+        description: |
+          {{ doc("int_g2n_parallel_run_comparison_details__comparison_rule_id") }}
+
+      - name: comparison_variance_id
+        description: |
+          {{ doc("int_g2n_parallel_run_comparison_details__comparison_variance_id") }}
+
+      - name: source_field
+        description: |
+          {{ doc("int_g2n_parallel_run_comparison_details__source_field") }}
+
+      - name: target_field
+        description: |
+          {{ doc("int_g2n_parallel_run_comparison_details__target_field") }}
+
+      - name: is_matcher
+        description: |
+          {{ doc("int_g2n_parallel_run_comparison_details__is_matcher") }}
+
+      - name: variance_status
+        description: |
+          {{ doc("int_g2n_parallel_run_comparison_details__variance_status") }}
+
+      - name: source_value
+        description: |
+          {{ doc("int_g2n_parallel_run_comparison_details__source_value") }}
+
+      - name: target_value
+        description: |
+          {{ doc("int_g2n_parallel_run_comparison_details__target_value") }}
+
+      - name: difference_absolute
+        description: |
+          {{ doc("int_g2n_parallel_run_comparison_details__difference_absolute") }}
+
+      - name: variance_created_at
+        description: |
+          {{ doc("int_g2n_parallel_run_comparison_details__variance_created_at") }}

@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_deel_payroll_g2n__comparison_rule
+    config:
+      group: payroll
+    description: |
+      This model has the representation of a rule used in a G2N comparison
+
+    columns:
+      - name: comparison_rule_id
+        description: |
+          {{ doc("stg_deel_payroll_g2n__comparison_rule__comparison_rule_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: comparison_id
+        description: |
+          {{ doc("stg_deel_payroll_g2n__comparison_rule__comparison_id") }}
+
+      - name: source_field
+        description: |
+          {{ doc("stg_deel_payroll_g2n__comparison_rule__source_field") }}
+
+      - name: target_field
+        description: |
+          {{ doc("stg_deel_payroll_g2n__comparison_rule__target_field") }}
+
+      - name: is_matcher
+        description: |
+          {{ doc("stg_deel_payroll_g2n__comparison_rule__is_matcher") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payroll_g2n__comparison_rule__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payroll_g2n__comparison_rule__updated_at") }}

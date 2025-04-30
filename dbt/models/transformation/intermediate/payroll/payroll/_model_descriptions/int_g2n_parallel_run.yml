@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: int_g2n_parallel_run
+    config:
+      group: payroll
+    description:  |
+      This table contains the details of each comparison run, such as if it is completed successfully and relevant timestamps
+    
+    columns:
+      - name: comparison_run_id
+        description: |
+          {{ doc("int_g2n_parallel_run__comparison_run_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: comparison_id
+        description: |
+          {{ doc("int_g2n_parallel_run__comparison_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("int_g2n_parallel_run__legal_entity_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("int_g2n_parallel_run__payroll_event_id") }}
+
+      - name: errors
+        description: |
+          {{ doc("int_g2n_parallel_run__errors") }}
+
+      - name: is_comparison_run_finished
+        description: |
+          {{ doc("int_g2n_parallel_run__is_comparison_run_finished") }}
+
+      - name: is_comparison_run_successful
+        description: |
+          {{ doc("int_g2n_parallel_run__is_comparison_run_successful") }}
+
+      - name: threshold_value
+        description: |
+          {{ doc("int_g2n_parallel_run__threshold_value") }}
+
+      - name: comparison_run_completed_at
+        description: |
+          {{ doc("int_g2n_parallel_run__comparison_run_completed_at") }}
+
+      - name: icp_g2n_uploaded_at
+        description: |
+          {{ doc("int_g2n_parallel_run__icp_g2n_uploaded_at") }}

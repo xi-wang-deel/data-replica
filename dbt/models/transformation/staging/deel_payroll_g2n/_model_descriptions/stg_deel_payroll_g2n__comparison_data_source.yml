@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_deel_payroll_g2n__comparison_data_source
+    config:
+      group: payroll
+    description: |
+      This model extracts fields such as the comparison type, payroll event ID, and timestamps
+
+    columns:
+      - name: comparison_data_source_id
+        description: |
+          {{ doc("stg_deel_payroll_g2n__comparison_data_source__comparison_data_source_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: comparison_data_group_id
+        description: |
+          {{ doc("stg_deel_payroll_g2n__comparison_data_source__comparison_data_group_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_deel_payroll_g2n__comparison_data_source__payroll_event_id") }}
+
+      - name: comparison_type
+        description: |
+          {{ doc("stg_deel_payroll_g2n__comparison_data_source__comparison_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payroll_g2n__comparison_data_source__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payroll_g2n__comparison_data_source__updated_at") }}
+
+      - name: metadata
+        description: |
+          {{ doc("stg_deel_payroll_g2n__comparison_data_source__metadata") }}
