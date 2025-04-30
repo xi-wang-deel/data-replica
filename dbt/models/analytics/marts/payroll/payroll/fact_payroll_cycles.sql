@@ -519,6 +519,27 @@ real_time_payroll_integrations as (
     from {{ ref('int_rtp_integration') }}
 ),
 
+invoices as (
+    select
+        finput.idempotency_key as payroll_event_id,
+        pe.payroll_event_type,
+        inp.invoice_id as invoice_oid,
+        inv.invoice_id,
+        inv.status as invoice_status
+    from
+        {{ ref('stg_deel_billing__fee_billing_inputs') }} as finput
+        -- idempotency_key is the payroll event id when the billing input is for GP regular cycle
+        left join int_payroll_events as pe on finput.idempotency_key = pe.payroll_event_id
+        left join {{ ref('stg_deel_public__gp_invoice_inputs') }} as inp on pe.payroll_event_id = inp.payroll_event_id
+        -- invoice's sequence id is the fee billing invoice id in the billing input
+        left join {{ ref('stg_deel_billing__fee_billing_invoices') }} as fbi on finput.fee_billing_invoice_id = fbi.sequence_id
+        left join {{ ref('looker_dim_invoices') }} as inv
+            on inp.invoice_id = inv.invoice_oid
+    where
+        -- Only looking at regular cycle fee and funding statement fee for GP
+        finput.input_type in ('GP_REGULAR_CYCLE', 'GP_OFF_CYCLE')
+),
+
 final as (
     select
         -- IDs
@@ -532,6 +553,8 @@ final as (
         pe.global_ledger_log_id,
         ca.last_status_changed_by_id,
         funding.funding_invoice_id,
+        iv.invoice_oid,
+        iv.invoice_id,
 
         -- Strings
         pe.gl_report_id_list,
@@ -760,6 +783,8 @@ final as (
             on pe.payroll_event_id = frac.payroll_event_id
         left join real_time_payroll_integrations as rtp
             on pe.payroll_legal_entity_id = rtp.legal_entity_id
+        left join invoices as iv
+            on pe.payroll_event_id = iv.payroll_event_id
 )
 
 select *

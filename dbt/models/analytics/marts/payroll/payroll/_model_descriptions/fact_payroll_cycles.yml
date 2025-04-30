@@ -601,3 +601,12 @@ models:
       - name: rtp_integration_created_at
         description: |
           {{ doc("int_rtp_integration__rtp_integration_created_at") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__invoice__invoice_id") }}
+
+      - name: invoice_oid
+        description: |
+          {{ doc("stg_deel_public__invoice__invoice_oid") }}
+
