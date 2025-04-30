@@ -9,7 +9,55 @@
     )
 }}
 
-with base as (
+with monthly_base as (
+    select
+        base_month,
+        legal_entity_name,
+        contract_type_main,
+        contract_country_code,
+        contract_country,
+        nationality,
+        is_manager,
+        job_title,
+        department_top_level,
+        business_control,
+        parent_department,
+        department,
+        finance_department,
+        department_tier_2,
+        department_tier_3,
+        department_tier_4,
+        department_tier_5,
+        department_tier_6,
+        hr_business_partner,
+        dept_head,
+        acquired_org,
+        -- we will consider the last day of the month for past months and the previous day for the current month 
+        round(
+            sum(
+                case
+                    when base_month < date_trunc(month, current_date) and base_date = last_day(base_month) and was_active_last_day_of_month then worker_cost_usd_estimated -- if it is some previous month, we only consider the workers active on the last day of the month
+                    when base_month = date_trunc(month, current_date) and base_date = dateadd(day, -1, current_date) and not (was_terminated_this_day) then worker_cost_usd_estimated -- if it is the current month, we get the previous day data
+                    else 0
+                end
+            ), 2)
+            as total_worker_cost_usd_estimated,
+        count(
+            distinct
+            case
+                when base_month < date_trunc(month, current_date) and base_date = last_day(base_month) and was_active_last_day_of_month then worker_id
+                when
+                    base_month = date_trunc(month, current_date) and base_date = dateadd(day, -1, current_date) and not (was_terminated_this_day)
+                    then worker_id
+            end
+        ) as total_active_workers,
+        count(distinct case when was_hired_this_day then worker_id end) as total_hired_workers,
+        count(distinct case when was_terminated_this_day then worker_id end) as total_terminated_workers
+    from {{ ref('fact_workers_daily_activity') }}
+    group by all
+),
+
+base as (
     select
         base_month,
         department_top_level,
@@ -47,7 +95,7 @@ with base as (
         sum(total_worker_cost_usd_estimated) as worker_cost_usd,
         sum(total_hired_workers) as starters,
         sum(total_terminated_workers) as terminated_workers
-    from {{ ref('fact_workers_monthly_activity') }}
+    from monthly_base
     where base_month <= date_trunc(month, current_date)
     group by
         all
@@ -70,6 +118,7 @@ final as (
         terminated_workers,
         worker_cost_usd
     from base
+    where headcount + starters + terminated_workers > 0 -- eliminate entries without useful info for the context
 )
 
 select * from final
