@@ -72,3 +72,11 @@ True if the worker has ic health insurance feature
 True if the worker has master equity grants manually approved by deel team. This is different than having a standard added equity grant as those
 do not need Deel approval to be added.
 {% enddocs %}
+
+{% docs int_hris_profiles__active_direct_reports %}
+Count of the worker's child hris_profile_ids with active contracts. Derived from hris_relationships table.
+{% enddocs %}
+
+{% docs int_hris_profiles__has_active_direct_reports %}
+True if the worker has any child hris_profile_id with active contracts (active_direct_reports > 0)
+{% enddocs %}

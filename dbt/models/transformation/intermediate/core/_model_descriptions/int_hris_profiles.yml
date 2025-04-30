@@ -150,3 +150,11 @@ models:
       - name: has_approved_master_equity_grant
         description: |
           {{ doc("int_hris_profiles__has_approved_master_equity_grant") }}
+
+      - name: active_direct_reports
+        description: |
+          {{ doc("int_hris_profiles__active_direct_reports") }}
+
+      - name: has_active_direct_reports
+        description: |
+          {{ doc("int_hris_profiles__has_active_direct_reports") }}

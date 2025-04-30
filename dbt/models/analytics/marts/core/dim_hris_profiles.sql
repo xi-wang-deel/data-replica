@@ -33,6 +33,7 @@ with final as (
         missclassification_status,
         misclassification_assessment_result,
         app_experience,
+        active_direct_reports,
 
         -- Booleans
         is_hris_profile_active,
@@ -47,6 +48,7 @@ with final as (
         has_misclassification_assessment,
         is_app_experience_lightweight,
         has_ic_health_insurance,
+        has_active_direct_reports,
 
         -- Dates
         date_of_birth,

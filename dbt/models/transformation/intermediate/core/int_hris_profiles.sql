@@ -60,6 +60,24 @@ ic_health_insurance as (
 -- TODO: Qualify will be removed once devs implement a db constraint for hris profile id
 ),
 
+active_direct_reports as (
+    select
+        parent_profile.hris_profile_id,
+        count(distinct child_profile.hris_profile_id) as active_direct_reports
+    from enriched_hris_profiles as child_profile
+        inner join {{ ref('stg_deel_public__hris_relationships') }} as rel
+            on child_profile.hris_profile_id = rel.child_hris_profile_id
+        inner join enriched_hris_profiles as parent_profile
+            on rel.parent_hris_profile_id = parent_profile.hris_profile_id
+        inner join {{ ref('stg_deel_public__hris_relationship_types') }} as rel_type
+            on rel.hris_relationship_type_id = rel_type.hris_relationship_type_id
+    where
+        rel_type.is_default
+        and child_profile.total_active_contracts > 0
+    group by all
+),
+
+
 final as (
     select
         -- IDs
@@ -83,6 +101,7 @@ final as (
         ma.assessment_status as missclassification_status,
         ma.misclassification_assessment_result,
         hp.app_experience,
+        coalesce(adr.active_direct_reports, 0) as active_direct_reports,
 
         -- Booleans
         iff(ehp.total_active_contracts > 0, true, false) as is_hris_profile_active,
@@ -105,6 +124,7 @@ final as (
         iff(ma.hris_profile_id is not null, true, false) as has_misclassification_assessment,
         iff(hp.app_experience = 'LIGHTWEIGHT', true, false) as is_app_experience_lightweight,
         hie.has_ic_health_insurance,
+        iff(coalesce(adr.active_direct_reports, 0) > 0, true, false) as has_active_direct_reports,
 
         -- Dates
         hp.date_of_birth,
@@ -128,6 +148,8 @@ final as (
             on hp.hris_profile_id = hie.hris_profile_id
         left join manually_approved_equity_grants as maeg
             on hp.hris_profile_id = maeg.hris_profile_id
+        left join active_direct_reports as adr
+            on hp.hris_profile_id = adr.hris_profile_id
 )
 
 select *

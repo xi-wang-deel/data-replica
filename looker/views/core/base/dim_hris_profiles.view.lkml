@@ -295,6 +295,20 @@ Profiles are not eligible if any of the below is met:
 
 #}
 
+  dimension: active_direct_reports {
+    type: number
+    sql: ${TABLE}.active_direct_reports ;;
+    description: "Count of the worker's child hris_profile_ids with active contracts"
+    group_label: "HRIS Profile info"
+  }
+
+  dimension: has_active_direct_reports {
+    type: yesno
+    sql: ${TABLE}.has_active_direct_reports ;;
+    description: "Boolean returns true if hris profile has at least 1 child hris_profile_id with active contracts (Active Direct Reports > 0)"
+    group_label: "HRIS Profile info"
+  }
+
   measure: count {
     hidden: no
     type: count_distinct
