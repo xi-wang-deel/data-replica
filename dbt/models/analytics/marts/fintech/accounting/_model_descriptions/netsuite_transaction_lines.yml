@@ -160,3 +160,7 @@ models:
       - name: posting_period
         description: |
           {{ doc("stg_netsuite_deel__accounting_period__posting_date") }}
+
+      - name: is_ns_automated_creation
+        description: |
+          {{ doc("int_netsuite_transaction_lines__is_ns_automated_creation") }}

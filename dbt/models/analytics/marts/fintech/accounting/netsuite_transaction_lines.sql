@@ -44,7 +44,7 @@ with final as (
         external_id_suffix,
         link_to_inv,
         -- Booleans
-
+        is_ns_automated_creation,
         -- Dates
 
         -- Timestamps

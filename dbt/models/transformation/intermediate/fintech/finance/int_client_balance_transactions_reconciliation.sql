@@ -83,7 +83,7 @@ int_fintech_refund_payin as (
 int_client_balance_transactions_netting as ( /* these are pay-in and pay-out transactions that will net = 0; used in the product to show that it's a payment advance to the client */
     select
         adjusted_item_id,
-        sum(amount) as amount_diff_lc,
+        sum(amount) as transactions_netting_amount_diff_lc,
         count(distinct adjusted_type) as count_adjusted_type
     from {{ ref('int_client_balance_transactions') }}
     where
@@ -143,12 +143,12 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
             when cb.adjusted_type in ('OVERPAYMENT', 'PAYMENT', 'EOR_FUNDING_PAY_OUT') then 'fintech__margin_payin'
             when cb.adjusted_type in ('WITHDRAWAL') then 'tms_withdrawls'
             when cb.adjusted_type in ('REFUND', 'DEPOSIT_REFUND', 'MANUAL_ADJUSTMENT') then 'fintech_margin_refund_payin'
-            when cb.adjusted_type in ('EOR_FUNDING_PAY_IN') then 'fintech_child_invoices'
+            when cb.adjusted_type in ('EOR_FUNDING_PAY_IN', 'ONE_OFF_FUNDING') then 'fintech_child_invoices'
             when cb.adjusted_type in ('EOR_FUNDING_PAY_IN_NETTING', 'EOR_FUNDING_PAY_OUT_NETTING') then 'client_balance_netting'
         end as join_type,
         pa.payments_transaction_id is not null as is_payments_transaction_allocations,
         fi.invoice_id is not null as is_payin,
-        coalesce(ci.type = 'EOR_FUNDING_STATEMENT', false) as is_child_invoice,
+        ci.invoice_id is not null or coalesce(ci.type = 'EOR_FUNDING_STATEMENT', false) as is_child_invoice,
         ftr.deel_platform_id is not null as is_tms_withdrawal,
         fmr.invoice_id is not null as is_refund_invoice,
         cs.invoice_id is not null as is_credit_note,
@@ -166,7 +166,7 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
             when join_type = 'fintech_child_invoices' then abs(cb.amount) - abs(ci.amount)
             when join_type = 'tms_withdrawls' then abs(ftt.amount) - abs(fw.settlement_amount)
             when join_type = 'dim_credit_notes' then abs(cb.amount) - abs(cs.amount)
-            when join_type = 'client_balance_netting' then tr.amount_diff_lc
+            when join_type = 'client_balance_netting' then tr.transactions_netting_amount_diff_lc
         end as amount_diff_lc,
         coalesce(abs(amount_diff_lc) < 1, false) as is_amount_consistent_lc,
         coalesce(fmr.reconciliation_id is not null, false) as is_possible_double_refund, /*if the invoice was both (i) refunded through TMS and (ii) sent to the client balance - it's a ceneraio where deel could have double paid the same refund statement*/
@@ -194,7 +194,7 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         left join int_fintech_child_invoices as ci
             on
                 cb.adjusted_item_id = ci.invoice_id
-                and cb.adjusted_type in ('EOR_FUNDING_PAY_IN')
+                and cb.adjusted_type in ('EOR_FUNDING_PAY_IN', 'ONE_OFF_FUNDING')
 
         left join int_treasury_reconciliations_withdrawals as ftr
             on

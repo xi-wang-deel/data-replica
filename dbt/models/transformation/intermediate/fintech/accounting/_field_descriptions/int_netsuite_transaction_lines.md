@@ -67,3 +67,7 @@ When the external_id type is in organization , then the external id otherwise nu
 {% docs int_netsuite_transaction_lines__profile_id %}
 When the external_id type is in contractor, internal_contractor or vendor, then we format external id
 {% enddocs %}
+
+{% docs int_netsuite_transaction_lines__is_ns_automated_creation %}
+Boolean, checks if transaction line was automated or manual
+{% enddocs %}

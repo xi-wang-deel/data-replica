@@ -123,8 +123,7 @@ base_refunds as (
         sum(coalesce(cn.payment_amount, rs.payment_amount)) as lc_amount,
         sum(coalesce(cn.payment_amount_usd, rs.payment_amount_usd)) as usd_amount
     from deposit_liabilities as l
-        left join child_invoices as ci
-            on l.invoice_id = ci.invoice_id
+
         left join int_fintech_child_invoices_shield as cis
             on l.invoice_id = cis.invoice_id
 
@@ -324,7 +323,7 @@ final as ( /* add categorical fields and booleans descriptions */
         ns_usd_amount,
         coalesce(lc_amount, 0) - coalesce(ns_lc_amount, 0) as diff_lc,
         coalesce(usd_amount, 0) - coalesce(ns_usd_amount, 0) as diff_usd,
-        row_number() over (partition by invoice_id order by rn_order_by asc, abs(diff_usd) asc, issued_at asc) as rn_invoice_filter,
+        row_number() over (partition by invoice_id, transaction_type order by rn_order_by asc, abs(diff_usd) asc, issued_at asc) as rn_invoice_filter,
         -- Booleans
         coalesce(abs(lc_amount - ns_lc_amount) < 5, false) as close_match,
         coalesce(issued_at::date = ns_transaction_date::date, false) as is_deposit_date_match,

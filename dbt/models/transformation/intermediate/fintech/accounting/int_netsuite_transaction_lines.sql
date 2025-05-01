@@ -67,6 +67,7 @@ final as (
         iff(t.external_id like '%:%', split_part(t.external_id, ':', 2), null) as external_id_suffix,
         t.link_to_inv,
         -- Booleans
+        iff(created_by_email = 'felix@deel.com', true, false) as is_ns_automated_creation,
 
         -- Dates
 
