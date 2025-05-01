@@ -555,10 +555,10 @@ explore: account_user_marketing_qualification {
     relationship: many_to_one
     sql_on: ${account_user_marketing_qualification.account_user_id} = ${account_users.account_user_id} ;;
   }
-  join: account_enriched {
+  join: dim_account_enriched {
     view_label: "Enrichment: Account"
     relationship: many_to_one
-    sql_on: ${account_users.account_id} = ${account_enriched.account_id} ;;
+    sql_on: ${account_users.account_id} = ${dim_account_enriched.account_id} ;;
   }
 }
 

@@ -7,7 +7,6 @@
 }}
 
 with linkedin_account as (
-
     select *
     from {{ ref('stg_linkedin_scraper_account') }}
 ),
@@ -26,7 +25,8 @@ final as (
         max(ap.headquarters) as headquarters,
         max(ap.website) as website,
         max(ap.industry) as industry,
-        max(ap.year_founded) as year_founded
+        max(ap.year_founded) as year_founded,
+        max(ap.job_openings_count) as job_openings_count
     from {{ ref('stg_linkedin_scraper_accounts_properties') }} as ap
         inner join linkedin_account as a
             on ap.profile_id = a.profile_id

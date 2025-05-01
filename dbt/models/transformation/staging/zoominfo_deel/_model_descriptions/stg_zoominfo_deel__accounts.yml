@@ -1,0 +1,182 @@
+version: 2
+
+models:
+  - name: stg_zoominfo_deel__accounts
+    config:
+      group: sales
+    description: |
+      
+      Staging model for enrichment info on accounts (company) level, from third party provider ZoomInfo
+
+    columns:
+      - name: zoominfo_company_id
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_company_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: zoominfo_ultimate_parent_company_id
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_ultimate_parent_company_id") }}
+
+      - name: zoominfo_immediate_parent_company_id
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_immediate_parent_company_id") }}
+
+      - name: zoominfo_api_website
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_api_website") }}
+
+      - name: zoominfo_linkedin_url
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_linkedin_url") }}
+
+      - name: zoominfo_company_name
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_company_name") }}
+
+      - name: zoominfo_ownership_type
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_ownership_type") }}
+
+      - name: zoominfo_business_model
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_business_model") }}
+
+      - name: zoominfo_company_street
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_company_street") }}
+
+      - name: zoominfo_company_city
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_company_city") }}
+
+      - name: zoominfo_company_country
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_company_country") }}
+
+      - name: zoominfo_company_state
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_company_state") }}
+
+      - name: zoominfo_company_zip_code
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_company_zip_code") }}
+
+      - name: is_acquired
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__is_acquired") }}
+
+      - name: zoominfo_sic_code
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_sic_code") }}
+
+      - name: zoominfo_naics_code
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_naics_code") }}
+
+      - name: zoominfo_industry
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_industry") }}
+
+      - name: zoominfo_sub_industry
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_sub_industry") }}
+
+      - name: zoominfo_all_industries
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_all_industries") }}
+
+      - name: zoominfo_all_sub_industries
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_all_sub_industries") }}
+
+      - name: zoominfo_main_industry
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_main_industry") }}
+
+      - name: zoominfo_main_sub_industry
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_main_sub_industry") }}
+
+      - name: zoominfo_recent_funding_round
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_recent_funding_round") }}
+
+      - name: zoominfo_recent_investors
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_recent_investors") }}
+
+      - name: zoominfo_all_investors
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_all_investors") }}
+
+      - name: is_certified_active_company
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__is_certified_active_company") }}
+
+      - name: zoominfo_relationship_to_parent
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_relationship_to_parent") }}
+
+      - name: zoominfo_founded_year
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_founded_year") }}
+
+      - name: zoominfo_company_annual_revenue
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_company_annual_revenue") }}
+
+      - name: zoominfo_marketing_budget
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_marketing_budget") }}
+
+      - name: zoominfo_finance_budget
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_finance_budget") }}
+
+      - name: zoominfo_it_budget
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_it_budget") }}
+
+      - name: zoominfo_hr_budget
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_hr_budget") }}
+
+      - name: zoominfo_employee_number
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_employee_number") }}
+
+      - name: zoominfo_1_year_employee_growth
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_1_year_employee_growth") }}
+
+      - name: zoominfo_2_year_employee_growth
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_2_year_employee_growth") }}
+
+      - name: zoominfo_total_funding_amount
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_total_funding_amount") }}
+
+      - name: zoominfo_latest_funding_amount
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_latest_funding_amount") }}
+
+      - name: zoominfo_number_of_location
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_number_of_location") }}
+
+      - name: zoominfo_latest_exported_at
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_latest_exported_at") }}
+
+      - name: zoominfo_latest_funding_date
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_latest_funding_date") }}
+
+      - name: zoominfo_certification_date
+        description: |
+          {{ doc("stg_zoominfo_deel_accounts__zoominfo_certification_date") }}
+

@@ -1,6 +1,6 @@
 --int_account_enriched_website.sql
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'sales',
     tags = ['salesforce']
   )
@@ -8,10 +8,18 @@
 
 {% set vendors = ['zoominfo', 'account','duns_and_bradstreet','crunchbase','cognism','revops'] %}
 
-with website_clean_up as (
+with sfdc_accounts as (
+    select
+        a.*,
+        coalesce(zi.zoominfo_api_website, a.zoominfo_sfdc_website) as zoominfo_website
+    from {{ ref('stg_salesforce_deel__accounts') }} as a
+        left join {{ ref('int_zoominfo_account') }} as zi
+            on a.account_id = zi.account_id
+),
+
+website_clean_up as (
     select
         account_id,
-
         {% for vendor in vendors %} -- cleans website from https://www.deel.com/hire-employees/ to deel.com
             split_part(
                 case
@@ -36,7 +44,7 @@ with website_clean_up as (
         {% if not loop.last %},{% endif %}
         {% endfor %}
 
-    from {{ ref('stg_salesforce_deel__accounts') }}
+    from sfdc_accounts
 )
 
 select * from website_clean_up

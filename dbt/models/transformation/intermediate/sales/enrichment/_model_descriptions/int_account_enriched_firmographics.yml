@@ -1,0 +1,84 @@
+version: 2
+models:
+  - name: int_account_enriched_firmographics
+    config:
+      group: sales
+    columns:
+      - name: account_id
+        description: |
+          {{ doc("int_account_enriched_firmographics__account_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: zoominfo_id
+        description: |
+          {{ doc("int_account_enriched_firmographics__zoominfo_id") }}
+
+      - name: region_enriched
+        description: |
+          {{ doc("int_account_enriched_firmographics__region_enriched") }}
+
+      - name: industry_enriched
+        description: |
+          {{ doc("int_account_enriched_firmographics__industry_enriched") }}
+
+      - name: total_funding_amount_enriched
+        description: |
+          {{ doc("int_account_enriched_firmographics__total_funding_amount_enriched") }}
+
+      - name: latest_funding_amount_enriched
+        description: |
+          {{ doc("int_account_enriched_firmographics__latest_funding_amount_enriched") }}
+
+      - name: latest_funding_date_enriched
+        description: |
+          {{ doc("int_account_enriched_firmographics__latest_funding_date_enriched") }}
+
+      - name: latest_funding_round_enriched
+        description: |
+          {{ doc("int_account_enriched_firmographics__latest_funding_round_enriched") }}
+
+      - name: year_founded_enriched
+        description: |
+          {{ doc("int_account_enriched_firmographics__year_founded_enriched") }}
+
+      - name: annual_revenue_enriched
+        description: |
+          {{ doc("int_account_enriched_firmographics__annual_revenue_enriched") }}
+
+      - name: ownership_type_enriched
+        description: |
+          {{ doc("int_account_enriched_firmographics__ownership_type_enriched") }}
+
+      - name: job_openings_enriched
+        description: |
+          {{ doc("int_account_enriched_firmographics__job_openings_enriched") }}
+
+      - name: employee_growth_1_year_enriched
+        description: |
+          {{ doc("int_account_enriched_firmographics__employee_growth_1_year_enriched") }}
+
+      - name: employee_growth_2_year_enriched
+        description: |
+          {{ doc("int_account_enriched_firmographics__employee_growth_2_year_enriched") }}
+
+      - name: number_of_locations_enriched
+        description: |
+          {{ doc("int_account_enriched_firmographics__number_of_locations_enriched") }}
+
+      - name: marketing_budget_enriched
+        description: |
+          {{ doc("int_account_enriched_firmographics__marketing_budget_enriched") }}
+
+      - name: finance_budget_enriched
+        description: |
+          {{ doc("int_account_enriched_firmographics__finance_budget_enriched") }}
+
+      - name: it_budget_enriched
+        description: |
+          {{ doc("int_account_enriched_firmographics__it_budget_enriched") }}
+
+      - name: hr_budget_enriched
+        description: |
+          {{ doc("int_account_enriched_firmographics__hr_budget_enriched") }}

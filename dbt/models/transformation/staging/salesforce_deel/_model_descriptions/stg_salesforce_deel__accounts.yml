@@ -394,6 +394,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__main_poc_territory") }}
 
+      - name: revops_account_territory
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__revops_account_territory") }}
+
       - name: ae_territory_designation
         description: |
           {{ doc("stg_salesforce_deel_accounts__ae_territory_designation") }}

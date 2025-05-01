@@ -1,6 +1,6 @@
 version: 2
 models:
-  - name: account_enriched
+  - name: dim_account_enriched
     config:
       group: sales
     columns:
@@ -15,6 +15,41 @@ models:
         description: |
           {{ doc("int_account_enriched_website__account_website_clean") }}
 
+      - name: organization_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__organization_id") }}
+
+      - name: account_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}
+
+      - name: sdr_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__sdr_owner_id") }}
+
+      - name: account_onboarding_manager_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_onboarding_manager_id") }}
+
+      - name: account_alliance_manager_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_alliance_manager_id") }}
+
+      - name: account_record_type_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__record_type_id") }}
+
+      - name: partner_account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__partner_account_id") }}
+
+      - name: account_name
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_name") }}
+
+      - name: revops_account_territory
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__revops_account_territory") }}
       - name: num_employees_enriched
         description: |
           {{ doc("int_account_enriched_num_employees__num_employees_enriched") }}

@@ -58,6 +58,7 @@ with final as (
         owned_entities_c as owned_entities,
         account_source,
         main_poc_territory_c as main_poc_territory,
+        rev_ops_territory_name_c as revops_account_territory,
         ae_territory_designation_c as ae_territory_designation,
         sdr_territory_designation_c as sdr_territory_designation,
         vitally_onboarding_status_c as vitally_onboarding_status,
@@ -99,13 +100,13 @@ with final as (
         crediting_window_exception_integer_c as crediting_window_exception_days,
         potential_ics_c as potential_ics,
         total_overdue_eor_work_invoices_usd_c as total_overdue_eor_work_invoices_usd,
+        annual_revenue,
 
         -- Booleans
         is_reseller_c as is_reseller,
         high_potential_account_c as is_high_potential_account,
         opted_out_of_reference_participation_c as is_opted_out_of_reference_participation,
         has_active_reference_c as has_active_reference,
-
         --Dates
         crediting_window_start_date_c as crediting_window_start_date,
         crediting_window_end_date_c as crediting_window_end_date,
@@ -113,15 +114,12 @@ with final as (
         bda_account_status_date_c as bda_account_status_date,
         crunchbase_latest_round_date_c as crunchbase_latest_round_date,
         overdue_eor_invoice_expected_payment_c as overdue_eor_invoice_expected_payment_date,
-
         -- Timestamps
         created_date as account_created_at,
-
         -- Demandbase Fields
         engagio_status_c as demandbase_journey_stage_status,
         engagio_pipeline_predict_score_c as demandbase_pipeline_prediction_score,
         engagio_qualification_score_c as demandbase_qualification_score,
-
         --Enrichment Fields from Third Party tools
         --IDs
         try_to_numeric(enriched_account_id_c) as zoominfo_id,
@@ -130,19 +128,17 @@ with final as (
         duns_c as duns_and_bradstreet_id,
 
         --website
-        lower(enriched_account_website_c) as zoominfo_website,
+        lower(enriched_account_website_c) as zoominfo_sfdc_website,
         lower(d_b_domain_c) as duns_and_bradstreet_website,
         lower(crunchbase_website_c) as crunchbase_website,
         null as cognism_website,
         null as revops_website,
-
         --country
         enriched_account_country_c as zoominfo_country,
         d_b_primary_address_c as duns_and_bradstreet_country,
         enr_company_hq_country_c as cognism_country,
         country_rev_ops_picklist_c as revops_country,
         country_data_vendor_c as vendor_country,
-
         --employees
         employee_count_c as sfdc_employees,
         number_of_employees as sfdc_2_employees,
@@ -151,14 +147,20 @@ with final as (
         crunchbase_number_of_employees_crunchbase_c as crunchbase_employees,
         employee_count_rev_ops_c as revops_employees,
         employee_count_data_vendor_c as vendor_employees,
-
         --industry
         sic_code_c as sfdc_sic,
         industry_data_vendor_c as vendor_industry,
         d_b_industry_c as duns_and_bradstreet_industry,
         null as crunchbase_industry,
         null as cognism_industry,
-        industry_rev_ops_c as revops_industry
+        industry_rev_ops_c as revops_industry,
+
+        -- funding
+        recent_funding_amount_c as pitchbook_latest_funding_amount,
+        recent_funding_date_c as pitchbook_latest_funding_date,
+        recent_funding_round_c as pitchbook_latest_funding_round,
+        total_funding_c as pitchbook_total_funding_amount,
+        total_funding_amount_c as pitchbook_total_funding_amount
 
     from {{ source('salesforce', 'account') }}
     where

@@ -18,22 +18,20 @@ This logic comes from RevOps knowledge in territory carving and can be adjust ev
 */
 
 {% set region_source_order = {
-    'APAC': ['cognism', 'duns_and_bradstreet','zoominfo','crunchbase','revops','sfdc'],
-    'EMEA': ['duns_and_bradstreet','cognism','zoominfo','crunchbase','revops','sfdc'],
-    'LATAM': ['duns_and_bradstreet','zoominfo','cognism','crunchbase','revops','sfdc'],
-    'NAM': ['duns_and_bradstreet','zoominfo','cognism','crunchbase','revops','sfdc']
+       'APAC': ['cognism', 'duns_and_bradstreet','zoominfo','crunchbase','revops','sfdc'],
+       'EMEA': ['duns_and_bradstreet','cognism','zoominfo','crunchbase','revops','sfdc'],
+       'LATAM': ['duns_and_bradstreet','zoominfo','cognism','crunchbase','revops','sfdc'],
+       'NAM': ['duns_and_bradstreet','zoominfo','cognism','crunchbase','revops','sfdc']
 } %}
 {% set tp_sources = ['zoominfo', 'cognism', 'duns_and_bradstreet','crunchbase','revops','sfdc'] %}
 
 with dim_country as (
-
     select
         *,
         case
             when name = 'United States' then name
             when name = 'Czechia' then official_name else webflow_name
         end as zi_country_match,
-
         case
             when name = 'United States' then name
             when name = 'Czechia' then official_name
@@ -45,6 +43,13 @@ with dim_country as (
     from {{ ref('stg_seeds_countries') }}
 ),
 
+zoominfo_under_management as (
+    select
+        account_id,
+        zoominfo_company_country
+    from {{ ref('int_zoominfo_account') }}
+),
+
 country_clean_up as (
     select
         sfdc.account_id,
@@ -53,7 +58,7 @@ country_clean_up as (
         sfdc.account_billing_country_name as sfdc_country,
         rc.alpha_2 as revops_country_iso_2,
         sfdc.account_country_iso_code as sfdc_country_iso_2,
-        case when w.sfdc_zoominfo_domain_match then zic.alpha_2 end as zoominfo_country_iso_2,            --1500 accounts not mapped to a country
+        case when w.sfdc_zoominfo_domain_match then coalesce(zic_2.alpha_2, zic.alpha_2) end as zoominfo_country_iso_2,            --1500 accounts not mapped to a country
         case when w.sfdc_duns_and_bradstreet_domain_match then dbc.alpha_2 end as duns_and_bradstreet_country_iso_2, --2500 accounts not mapped to a country
         case when w.sfdc_crunchbase_domain_match then cbc.alpha_2 end as crunchbase_country_iso_2,          --1200 accounts not mapped to a country
         cgc.alpha_2 as cognism_country_iso_2,             --2500 accounts not mapped to a country
@@ -69,10 +74,12 @@ country_clean_up as (
         case when w.sfdc_crunchbase_domain_match then cbc.deel_region end as crunchbase_region,                 --1200 accounts not mapped to a country
         cgc.deel_region as cognism_region                    --2500 accounts not mapped to a country
 
-
     from {{ ref('stg_salesforce_deel__accounts') }} as sfdc
         left join {{ ref('int_account_enriched_website') }} as w
             on sfdc.account_id = w.account_id
+
+        left join zoominfo_under_management as zi
+            on sfdc.account_id = zi.account_id
 
         left join dim_country as rc
             on sfdc.revops_country = rc.name
@@ -91,10 +98,12 @@ country_clean_up as (
 
         left join dim_country as sfc
             on sfdc.account_country_iso_code = sfc.alpha_2
+
+        left join dim_country as zic_2
+            on lower(zi.zoominfo_company_country) = lower(zic_2.zi_country_match)
 ),
 
 region_selector as (
-
     select
         cc.account_id,
         case
@@ -125,11 +134,9 @@ region_selector as (
         tpc.sub_region as sub_region_enriched,
         tpc.deel_region as region_enriched
 
-
     from country_clean_up as cc
         left join dim_country as tpc
             on hq_country_iso_2_enriched = tpc.alpha_2
-
 )
 
 select * from region_selector

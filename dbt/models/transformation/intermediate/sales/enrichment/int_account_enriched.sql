@@ -26,25 +26,70 @@ country as (
     from {{ ref('int_account_enriched_country') }}
 ),
 
+firmographics as (
+    select *
+    from {{ ref('int_account_enriched_firmographics') }}
+),
+
 final as (
     select
+        --ids
         a.account_id,
+        a.organization_id,
+        a.account_owner_id,
+        a.sdr_owner_id,
+        a.account_onboarding_manager_id,
+        a.account_alliance_manager_id,
+        a.record_type_id as account_record_type_id,
+        a.partner_account_id,
+        a.alliance_source_account_id,
+        a.csm_id,
+        a.account_main_poc_contact_id,
+        a.bdr_account_owner_id,
+        a.peo_obm_id,
+        a.parent_account_id,
+        a.hofy_organization_id,
+        a.deel_it_sdr_account_owner_id,
+        a.deel_it_solutions_consultant_id,
+        a.mobility_sdr_account_owner_id,
+        a.account_mobility_solutions_consultant_id,
+
+        --strings
+        a.account_name,
+        a.revops_account_territory,
         w.account_website_clean as website,
 
-        --employees
-        e.num_employees_enriched,
         e.segment_enriched,
         e.sub_segment_enriched,
         e.num_employees_enriched_source,
         e.num_employees_sources_list,
-
-        --hq country
         c.hq_country_iso_2_enriched,
         c.hq_country_name_enriched,
         c.sub_region_enriched,
         c.region_enriched,
         c.hq_country_iso_2_enriched_source,
-        c.hq_country_iso_2_enriched_sources_list
+        c.hq_country_iso_2_enriched_sources_list,
+        f.industry_enriched,
+        f.ownership_type_enriched,
+
+        --numeric
+        e.num_employees_enriched,
+        f.total_funding_amount_enriched,
+        f.latest_funding_amount_enriched,
+        f.year_founded_enriched,
+        f.annual_revenue_enriched,
+        f.job_openings_enriched,
+        f.employee_growth_1_year_enriched,
+        f.employee_growth_2_year_enriched,
+        f.number_of_locations_enriched,
+        f.marketing_budget_enriched,
+        f.finance_budget_enriched,
+        f.it_budget_enriched,
+        f.hr_budget_enriched,
+
+        --timestamps
+        f.latest_funding_date_enriched,
+        f.latest_funding_round_enriched
 
     from accounts as a
         left join websites as w
@@ -55,6 +100,9 @@ final as (
 
         left join country as c
             on a.account_id = c.account_id
+
+        left join firmographics as f
+            on a.account_id = f.account_id
 )
 
 select * from final

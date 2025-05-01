@@ -1,4 +1,4 @@
--- account_enriched.sql
+-- dim_account_enriched.sql
 
 {{ config(
     materialized = 'view',

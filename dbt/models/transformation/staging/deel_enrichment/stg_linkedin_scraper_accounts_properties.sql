@@ -27,7 +27,7 @@ with final as (
         case when linkedin_page_name = 'about' then regexp_substr(full_text, 'Headquarters[:]? (.+?) Founded', 1, 1, 'i', 1) end as headquarters,
         case when linkedin_page_name = 'about' then regexp_substr(regexp_substr(full_text, 'Website? (.+?) Industry', 1, 1, 'i', 1), '^[^ ]+') end
             as website,
-        case when linkedin_page_name = 'about' then regexp_substr(full_text, 'Industry? (.+?) Company', 1, 1, 'e', 1) end as industry,
+        case when linkedin_page_name = 'about' then regexp_substr(full_text, 'Industry? (.+?) Company size', 1, 1, 'e', 1) end as industry,
         case when linkedin_page_name = 'about' then regexp_substr(full_text, '(\\d{1,3},*\\d*) Specialties', 1, 1, 'i', 1) end as year_founded,
         case when linkedin_page_name = 'isHiring' then regexp_substr(full_text, '\\b(\\d+)\\s+job opening', 1, 1, 'i', 1) end as job_openings_count,
         case when linkedin_page_name = 'totalHeadcount' then try_cast(replace(regexp_substr(full_text, '\\d[,\\d]*'), ',', '') as int) end

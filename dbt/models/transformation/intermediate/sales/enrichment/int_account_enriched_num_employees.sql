@@ -15,7 +15,9 @@ with employee_clean_up as (
         replace(split_part(replace(a.crunchbase_employees, '+', ''), '-', 1), 'Nov', 11) as crunchbase_employees_clean,
         coalesce(l.associated_members, 0) as linkedin_employee_match,
         greatest(coalesce(sfdc_employees_clean, 0), coalesce(a.sfdc_2_employees, 0)) as sfdc_admin_employee_match,
-        case when w.sfdc_zoominfo_domain_match then greatest(coalesce(a.zoominfo_employees, 0), coalesce(a.vendor_employees, 0)) else 0 end
+        case
+            when w.sfdc_zoominfo_domain_match then greatest_ignore_nulls(zi.zoominfo_employee_number, a.zoominfo_employees, a.vendor_employees) else 0
+        end
             as zoominfo_employee_match,
         case when w.sfdc_duns_and_bradstreet_domain_match then a.duns_and_bradstreet_employees else 0 end as duns_and_bradstreet_employee_match,
         case when w.sfdc_crunchbase_domain_match then crunchbase_employees_clean else 0 end as crunchbase_employee_match,
@@ -60,12 +62,13 @@ with employee_clean_up as (
             {% endfor %}
         ) as num_employees_sources_list
 
-
     from {{ ref('stg_salesforce_deel__accounts') }} as a
         left join {{ ref('int_account_enriched_website') }} as w
             on a.account_id = w.account_id
         left join {{ ref('int_linkedin_account') }} as l
             on a.account_id = l.account_id
+        left join {{ ref('int_zoominfo_account') }} as zi
+            on a.account_id = zi.account_id
 ),
 
 final as (

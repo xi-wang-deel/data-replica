@@ -6,4 +6,5 @@ sources:
     schema: deel
     tables:
       - name: contacts_under_management
+      - name: companies_under_management
 

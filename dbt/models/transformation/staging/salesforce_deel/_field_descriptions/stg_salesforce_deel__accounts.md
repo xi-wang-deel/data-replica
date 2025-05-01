@@ -401,6 +401,10 @@ Territory of the account’s main point of contact.
 Useful for slicing accounts by who is responsible for them at the regional or territory level.
 {% enddocs %}
 
+{% docs stg_salesforce_deel_accounts__revops_account_territory %}
+Territory of the account’s defined by RevOps
+{% enddocs %}
+
 {% docs stg_salesforce_deel_accounts__ae_territory_designation %}
 Territory assigned to the account’s Account Executive.
 {% enddocs %}
