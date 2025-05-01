@@ -71,3 +71,7 @@ Boolean to indicate whether the brand is the default
 {% docs base_zendesk_support_deel__tickets__is_spam_root_cause %}
 Boolean to indicate if the root cause on the ticket is considered spam
 {% enddocs %}
+
+{% docs base_zendesk_support_deel__tickets__via_channel_raw %}
+raw value of the via_channel field fromZD without additional logic applied
+{% enddocs %}

@@ -243,6 +243,7 @@ final as (
         tickets.type,
         tickets.url,
         channel.via_channel,
+        tickets.via_channel as via_channel_raw,
         channel.via_channel_category,
         tickets.via_source_from_title,
         tickets.relationship_to_source,

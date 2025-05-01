@@ -573,10 +573,10 @@ Field to provide an explanation about the techops issue reported to give more co
 
 {% docs zendesk_support_deel_tickets__outbound_inbound %} 
 Custom field from Zendesk which tags the ticket as inbound or outbound.
-Logic is 
-Organization name is not Deel
-submitter is an agent (or is it requester?)
-first comment is public
+Logic is inbound by default
+
+If Ticket is opened in Zendesk UI by agent and doesnt include internal_form tag - outbound
+If Ticket is EOR 2.0 or termination - outbound
 {% enddocs %}
 
 {% docs zendesk_support_deel_tickets__escalation_macro_type %} 

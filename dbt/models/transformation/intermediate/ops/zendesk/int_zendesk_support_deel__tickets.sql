@@ -297,19 +297,31 @@ final as (
         coalesce(
             t.outbound_inbound, -- field directly from ZD
             case -- for tickets both this field was created, we replicate the logic of the field
+                when t.subject in ('Welcome to Deel, let''s get you signed up', 'Get started on your new role at Deel')
+                and t.via_channel_raw = 'api'
+                    then 'outbound_ticket' -- EOR 2.0 outbound bulk emails
+                when t.all_tags_aggregated ilike any (
+                    '%auto_comms_termination_client%'
+                )
+                and t.via_channel_raw = 'api'
+                    then 'outbound_ticket' -- termination outbound bulk emails
+                when t.subject ilike any (
+                    '%Your NOC document is available now%', '%Follow up: Your outstanding Deel invoices%'
+                )
+                and t.via_channel_raw = 'api'
+                    then 'outbound_ticket' -- outbound emails
                 when
-                    t.all_tags_aggregated ilike any (
-                        '%inhouse_email_flow%', '%in-app-message%', '%client_node_slack_ticket%', '%formcrafts_support_form%'
-                    )
-                    and t.via_channel = 'api'
-                    then 'inbound_ticket'
-                when coalesce(t.organization_name, '') != 'Deel' and submitter.role = 'agent' and t.first_comment_is_public
-                    then 'outbound_ticket'
-                when contains(t.all_tags_aggregated, 'eor_welcome_email') and t.via_channel = 'api'
-                    then 'outbound_ticket'
-                else 'inbound_ticket'
+                    coalesce(t.organization_name, '') != 'Deel'
+                    and submitter.role in ('agent', 'admin')
+                    and t.first_comment_is_public
+                    and t.via_channel_raw = 'web' -- webform
+                    and not contains(t.all_tags_aggregated, 'internal_form,')
+                        then 'outbound_ticket' -- outbound tickets created in UI
+                else 'inbound_ticket' -- default is inbound
             end
         ) as outbound_inbound,
+        t.outbound_inbound as outbound_inbound_raw, -- added for debugging
+        t.via_channel_raw, -- added for debugging
         field_history.deel_advance_decision,
         field_history.poa_decision,
         field_history.eor_quote_decision,
