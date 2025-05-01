@@ -11,11 +11,11 @@
 with final as (
     select
         -- Primary Key
+        id as activity_event_id,
 
         -- IDs
         process_id,
         external_profile_id,
-        id as activity_event_id,
         profile_id,
 
         -- Strings

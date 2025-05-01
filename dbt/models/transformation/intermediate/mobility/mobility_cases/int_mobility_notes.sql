@@ -20,7 +20,7 @@ with final as (
         updated_at
     from {{ ref('stg_deel_mobility__notes') }}
 
-    union all
+    union distinct
 
     select
         activity_event_id,
@@ -36,4 +36,3 @@ with final as (
 
 select *
 from final
-qualify row_number() over (partition by note_id order by updated_at desc) = 1
