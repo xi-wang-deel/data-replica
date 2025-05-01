@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'incremental',
     transient = false,
-    unique_key = 'unique_key',
+    unique_key = 'email',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'outbound_salesforce',
     on_schema_change = 'sync_all_columns',
@@ -11,16 +11,32 @@
 ) }}
 
 with salesforce_contacts as (
-    select {{ dbt_utils.generate_surrogate_key(['account_id', 'email']) }} as unique_key
-    from {{ ref('stg_salesforce_deel__contacts') }}
+    select * from {{ ref('stg_salesforce_deel__contacts') }}
 ),
 
-admin_profiles as (
+salesforce_accounts as (
+    select * from {{ ref('stg_salesforce_deel__accounts') }}
+),
+
+admin_org_account_mapping as (
+    select * from {{ ref('stg_deel_public__salesforce_accounts') }}
+),
+
+profiles as (
     select
-        -- hashed ID for email + account_id
-        {{ dbt_utils.generate_surrogate_key(['sa.sf_account_id', 'ip.email']) }} as unique_key,
-        sa.sf_account_id as account_id,
-        sda.account_owner_id,
+        *,
+        case when org_role_latest = 'ORGANIZATION_ADMIN' or poc_type is not null then 1 else 0 end as profile_priority
+    from {{ ref('int_profile') }}
+    where
+        profile_type = 'client'
+        and name ilike '%test%' = false
+        and email ilike any ('%test%', '%deel%', '%archived', '%archived') = false
+),
+
+profiles_deduped as (
+    select
+        aoam.sf_account_id as account_id,
+        sa.account_owner_id,
         ip.profile_id,
         ip.first_name,
         ip.last_name,
@@ -35,25 +51,22 @@ admin_profiles as (
         'Customer' as status,
         'Deel-Admin' as lead_source,
         current_timestamp as updated_at
-    from {{ ref('int_profile') }} as ip
-        inner join {{ ref('stg_deel_public__salesforce_accounts') }} as sa
-            on ip.last_organization_id = sa.organization_id
-        inner join {{ ref('stg_salesforce_deel__accounts') }} as sda
-            on sa.sf_account_id = sda.account_id
-    where
-        ip.profile_type = 'client'
-        and sa.sf_account_id is not null
-        and ip.email not like '%archived'
-    qualify row_number() over (partition by sa.sf_account_id, ip.email order by ip.created_at asc) = 1
+    from profiles as ip
+        inner join admin_org_account_mapping as aoam
+            on ip.last_organization_id = aoam.organization_id
+        inner join salesforce_accounts as sa
+            on aoam.sf_account_id = sa.account_id
+    where aoam.sf_account_id is not null
+    qualify row_number() over (partition by ip.email order by ip.profile_priority desc, ip.created_at asc) = 1
 ),
 
 final as (
-    select ap.*
+    select pd.*
     from
-        admin_profiles as ap
+        profiles_deduped as pd
         left join salesforce_contacts as sc
-            on ap.unique_key = sc.unique_key
-    where sc.unique_key is null
+            on pd.email = sc.email
+    where sc.email is null
 )
 
 select * from final

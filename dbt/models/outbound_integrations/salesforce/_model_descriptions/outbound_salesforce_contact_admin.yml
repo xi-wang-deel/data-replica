@@ -7,14 +7,6 @@ models:
     description: |
       Outbound integration model to send enriched contact data to Salesforce
 
-    columns:
-      - name: unique_key
-        description: |
-          {{ doc("outbound_salesforce_contact_admin__unique_key") }}
-        data_tests:
-          - unique
-          - not_null
-
       - name: account_id
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_id") }}
@@ -29,7 +21,10 @@ models:
 
       - name: email
         description: |
-          {{ doc("stg_deel_public__profile__email") }}
+          {{ doc("stg_deel_public__profile__email") }}        
+        data_tests:
+          - unique
+          - not_null
 
       - name: phone_number
         description: |

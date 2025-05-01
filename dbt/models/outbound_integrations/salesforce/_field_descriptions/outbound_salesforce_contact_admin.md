@@ -1,9 +1,5 @@
 # outbound_salesforce_contact_admin
 
-{% docs outbound_salesforce_contact_admin__unique_key %}
-Unique key for a new contact to be added, surrogate of account_id + email address
-{% enddocs %}
-
 {% docs outbound_salesforce_contact_admin__contact_source %}
 Source of the Contact created on Salesforce, 'Deel Admin - Organization Admin' if the user has role = 'ORGANIZATION_ADMIN';
 'Deel Admin - Other' if not
