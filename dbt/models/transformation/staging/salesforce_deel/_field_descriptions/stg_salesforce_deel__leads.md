@@ -263,3 +263,7 @@ Meeting type that prospect booked on our website - it is stamped by Chilipiper/C
 {% docs stg_salesforce_deel_leads__linkedin_url %}
 URL to the user's LinkedIn profile
 {% enddocs %}
+
+{% docs stg_salesforce_deel_leads__cognism_id %}
+Cognism Id of the lead
+{% enddocs %}

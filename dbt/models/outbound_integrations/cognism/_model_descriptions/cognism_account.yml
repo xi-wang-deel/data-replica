@@ -17,6 +17,10 @@ models:
           - unique
           - not_null
 
+      - name: cognism_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__cognism_id") }}
+
       - name: account_website
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_website") }}

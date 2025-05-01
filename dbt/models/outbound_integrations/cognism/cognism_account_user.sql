@@ -13,6 +13,7 @@
 with leads as (
     select
         lead_id as unique_key,
+        cognism_id,
         first_name,
         last_name,
         email,
@@ -38,6 +39,7 @@ accounts as (
 contacts_accounts as (
     select
         c.contact_id as unique_key,
+        c.cognism_id,
         c.first_name,
         c.last_name,
         c.email,

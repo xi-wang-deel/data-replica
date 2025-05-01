@@ -17,6 +17,10 @@ models:
           - unique
           - not_null
 
+      - name: cognism_id
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__cognism_id") }}
+
       - name: first_name
         description: |
           {{ doc("stg_salesforce_deel_contacts__first_name") }}

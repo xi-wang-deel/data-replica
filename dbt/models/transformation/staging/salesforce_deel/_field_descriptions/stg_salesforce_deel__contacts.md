@@ -267,3 +267,7 @@ Booking status of demo
 {% docs stg_salesforce_deel_contacts__linkedin_url %}
 URL to the user's LinkedIn profile
 {% enddocs %}
+
+{% docs stg_salesforce_deel_contacts__cognism_id %}
+Cognism Id of the lead
+{% enddocs %}

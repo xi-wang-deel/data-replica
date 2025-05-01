@@ -230,4 +230,7 @@ models:
       - name: demo_booking_status
         description: |
           {{ doc("stg_salesforce_deel_contacts__demo_booking_status") }}
-          
+
+      - name: cognism_id
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__cognism_id") }}    

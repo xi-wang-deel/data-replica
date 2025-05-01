@@ -28,6 +28,7 @@ with final as (
             else split_part(amp_sessions_id_c, '%20%7C%20', 2)
         end as amplitude_device_id,
         hash_email_id_c as hashed_email_id,
+        enr_cognism_id_c as cognism_id,
 
         -- Strings
         nullif(first_name, '[not provided]') as first_name,

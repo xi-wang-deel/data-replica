@@ -21,6 +21,7 @@ with accounts as (
 final as (
     select
         account_id,
+        cognism_id,
         linkedin_url,
         account_website,
         case
