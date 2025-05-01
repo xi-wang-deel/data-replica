@@ -64,6 +64,7 @@ products_mapped as (
         c.funnel_type,
         c.lead_source_detail,
         c.lead_source_detail_v2,
+        coalesce(nullif(c.lead_source_detail, 'standard'), c.lead_source_detail_v2) as lead_source_detail_enriched,
         c.email,
         c.page_url,
         c.page_url_struct,

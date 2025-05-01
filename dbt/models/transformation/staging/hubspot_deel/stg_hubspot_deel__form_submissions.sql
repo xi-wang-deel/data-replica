@@ -16,12 +16,6 @@ with final as (
         property_field_cq_req_id_0_1_1874fc11 as cq_req_id,
 
         -- Strings
-        lower(property_field_utm_campaign_0_1_9ab7d40d) as utm_campaign,
-        lower(property_field_utm_medium_0_1_84d6d71b) as utm_medium,
-        lower(property_field_utm_source_0_1_58ee4c81) as utm_source,
-        lower(property_field_utm_content_0_1_05f1c7e2) as utm_content,
-        lower(property_field_utm_term_0_1_963561d6) as utm_term,
-        lower(property_field_utm_place_0_1_2d5f4b6b) as utm_place,
         lower(property_field_funnel_type_0_1_23d89ffe) as funnel_type,
         lower(property_field_lead_source_detail_0_1_e6375deb) as lead_source_detail,
         lower(property_field_lead_source_detail_v2_0_1_f245c266) as lead_source_detail_v2,
@@ -34,6 +28,12 @@ with final as (
         parse_url(page_url, 1) as page_url_struct,
         page_url_struct:host::string as page_host,
         page_url_struct:path::string as page_path,
+        page_url_struct:parameters:utm_campaign::varchar as utm_campaign,
+        page_url_struct:parameters:utm_medium::varchar as utm_medium,
+        page_url_struct:parameters:utm_source::varchar as utm_source,
+        page_url_struct:parameters:utm_content::varchar as utm_content,
+        page_url_struct:parameters:utm_term::varchar as utm_term,
+        page_url_struct:parameters:utm_place::varchar as utm_place,
         page_url_struct:parameters:campaign_name::varchar as campaign_name,
         regexp_substr(page_path, '/([^/]+)/?$', 1, 1, '', 1) as content_name,
 

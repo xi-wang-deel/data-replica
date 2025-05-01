@@ -18,6 +18,12 @@ with final as (
         lower(replace(property_engagement_level, ' ', '_')) as event_engagement_level,
         lower(replace(property_event_type, ' ', '_')) as event_type,
         lower(replace(property_conversion, '-', '_')) as conversion_type,
+        lower(property_utm_campaign) as utm_campaign,
+        lower(property_utm_medium) as utm_medium,
+        lower(property_utm_source) as utm_source,
+        lower(property_utm_content) as utm_content,
+        lower(property_utm_term) as utm_term,
+        lower(property_product_s__of_interest) as products_of_interest,
 
        -- Timestamps
        property_hs_createdate as created_at,

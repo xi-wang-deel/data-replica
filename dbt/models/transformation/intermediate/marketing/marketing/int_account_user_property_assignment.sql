@@ -8,8 +8,6 @@
 }}
 
 {% set marketing_qualified_score_threshold = 100 %}
--- a cooldown period during which a prospect cannot re-MQLed
-{% set marketing_qualified_cooldown_days = 90 %}
 
 with events as (
     select * from {{ ref('int_lead_scoring_events') }}
@@ -45,6 +43,8 @@ events_with_opportunities as (
 events_ordered as (
     select
         *,
+        -- cooldown period during which a prospect cannot re-MQLed, except for demos
+        iff(marketing_qualified_reason like ('% Demo') and event_has_open_opportunity = false, 0, 90) as marketing_qualified_cooldown_days,
         row_number() over (partition by account_user_id order by event_at) as row_num
     from events_with_opportunities
 ),
@@ -55,8 +55,8 @@ recursive_scoring as (
         *,
         -- if the first row >= threshold, display the threshold and mark as reset; otherwise simply accumulate
         iff(event_score >= {{ marketing_qualified_score_threshold }}, {{ marketing_qualified_score_threshold }}, event_score) as score_since_reset,
-        -- score_reset_flag indicates that this row triggered a reset
-        iff(event_score >= {{ marketing_qualified_score_threshold }}, 1, 0) as score_reset_flag,
+        -- reset_flag indicates that this row triggered a reset
+        iff(event_score >= {{ marketing_qualified_score_threshold }}, 1, 0) as reset_flag,
         -- if we did reset on this row, record last_reset_at as event_at, else null
         iff(event_score >= {{ marketing_qualified_score_threshold }}, event_at, null) as last_reset_at,
         -- initialize reset_group
@@ -71,23 +71,26 @@ recursive_scoring as (
         eo.*,
         -- if the previous row was a reset use 0 as the starting accumulator; otherwise continue with the previous row's accumulated score
         case
-            when (iff(rs.score_reset_flag = 1, 0, rs.score_since_reset) + eo.event_score) >= {{ marketing_qualified_score_threshold }}
-                then {{ marketing_qualified_score_threshold }}
-            else (iff(rs.score_reset_flag = 1, 0, rs.score_since_reset) + eo.event_score)
+            when (iff(rs.reset_flag = 1, 0, rs.score_since_reset) + eo.event_score) >= {{ marketing_qualified_score_threshold }}
+                and (rs.last_reset_at is null or datediff('day', rs.last_reset_at, eo.event_at) >= eo.marketing_qualified_cooldown_days)
+                    then {{ marketing_qualified_score_threshold }}
+            else (iff(rs.reset_flag = 1, 0, rs.score_since_reset) + eo.event_score)
         end as score_since_reset,
         case
-            when (iff(rs.score_reset_flag = 1, 0, rs.score_since_reset) + eo.event_score) >= {{ marketing_qualified_score_threshold }}
-                then 1
+            when (iff(rs.reset_flag = 1, 0, rs.score_since_reset) + eo.event_score) >= {{ marketing_qualified_score_threshold }}
+                and (rs.last_reset_at is null or datediff('day', rs.last_reset_at, eo.event_at) >= eo.marketing_qualified_cooldown_days)
+                    then 1
             else 0
-        end as score_reset_flag,
+        end as reset_flag,
         -- if a new reset is triggered, update last_reset_at to this event’s timestamp
         case
-            when (iff(rs.score_reset_flag = 1, 0, rs.score_since_reset) + eo.event_score) >= {{ marketing_qualified_score_threshold }}
-                then eo.event_at
+            when (iff(rs.reset_flag = 1, 0, rs.score_since_reset) + eo.event_score) >= {{ marketing_qualified_score_threshold }}
+                and (rs.last_reset_at is null or datediff('day', rs.last_reset_at, eo.event_at) >= eo.marketing_qualified_cooldown_days)
+                    then eo.event_at
             else rs.last_reset_at
         end as last_reset_at,
         -- if the parent row triggered a reset, *this* row starts a new group; otherwise stay in the parent's group
-        iff(rs.score_reset_flag = 1, rs.reset_group + 1, rs.reset_group) as reset_group
+        iff(rs.reset_flag = 1, rs.reset_group + 1, rs.reset_group) as reset_group
     from recursive_scoring as rs
         inner join events_ordered as eo
             on
@@ -98,28 +101,7 @@ recursive_scoring as (
 property_flagged as (
     select
         *,
-        datediff(
-            'day',
-            lag(last_reset_at) over (
-                partition by account_user_id
-                order by event_at
-            ),
-            last_reset_at
-        ) as days_since_last_reset,
-        /* MQL Conditions:
-        - Achieve threshold score (100) after last reset.
-        - Enforce 90-day cooldown before requalifying as MQL.
-        - Exception: Immediate MQL if reason includes 'Demo' and contact has no open opportunity.
-        */
-        iff(
-            score_reset_flag = 1
-            and (
-                (days_since_last_reset is null or days_since_last_reset >= {{ marketing_qualified_cooldown_days }})
-                or (marketing_qualified_reason like ('% Demo') and event_has_open_opportunity = false)
-            ),
-            'marketing_qualified_reason',
-            null
-        ) as property
+        iff(reset_flag = 1, 'marketing_qualified_reason', null) as property
     from recursive_scoring
 ),
 
@@ -131,6 +113,8 @@ last_main_event_attributes as (
         reset_group,
         max_by(marketing_qualified_reason, event_at) as reset_group_last_marketing_qualified_reason,
         max_by(event_category, event_at) as reset_group_last_event_category,
+        max_by(event_label, event_at) as reset_group_last_event_label,
+        max_by(event_products_of_interest, event_at) as reset_group_last_event_products_of_interest,
         max_by(event_payload, event_at) as reset_group_last_event_payload
     from property_flagged
     where marketing_qualified_reason is not null
@@ -142,13 +126,13 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['pf.account_user_id', 'pf.event_at', 'pf.property']) }} as unique_key,
         pf.account_user_id,
         pf.event_lifecycle_status,
-        pf.event_products_of_interest as products_of_interest, -- for funnel view
         pf.property,
         pf.event_at as property_assigned_at,
-        pf.event_label,
         -- if the last event doesn't have a direct associated marketing_qualified reason, fallback to the last of the reset group
         coalesce(pf.marketing_qualified_reason, lmea.reset_group_last_marketing_qualified_reason) as property_value,
-        min(iff(pf.marketing_qualified_reason is null, lmea.reset_group_last_event_category, pf.event_category)) as event_category,
+        iff(pf.marketing_qualified_reason is null, lmea.reset_group_last_event_category, pf.event_category) as event_category,
+        iff(pf.marketing_qualified_reason is null, lmea.reset_group_last_event_label, pf.event_label) as event_label,
+        iff(pf.marketing_qualified_reason is null, lmea.reset_group_last_event_products_of_interest, pf.event_products_of_interest) as products_of_interest, -- for funnel view
         -- latest event that qualified the user
         iff(pf.marketing_qualified_reason is null, lmea.reset_group_last_event_payload, pf.event_payload) as property_event_payload
     from property_flagged as pf
@@ -160,8 +144,6 @@ final as (
     where
         pf.property is not null
         and property_value is not null
-    group by all
 )
 
 select * from final
-qualify row_number() over (partition by unique_key order by event_category asc) = 1

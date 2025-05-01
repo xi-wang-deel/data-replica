@@ -40,6 +40,7 @@ campaign_product_category_mapping as (
 
 account_user_events_mapping as (
     select * from {{ ref('amplitude_account_user_events_mapping') }}
+    where amplitude_event_type is not null
 ),
 
 amplitude_events as (

@@ -47,6 +47,10 @@ models:
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_lead_source_detail_v2") }}
 
+      - name: lead_source_detail_enriched
+        description: |
+          {{ doc("base_hubspot_deel__form_submissions_lead_source_detail_enriched") }}
+
       - name: email
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_email") }}

@@ -192,6 +192,7 @@ employee_cost_calculator as (
     where
         aee.event_type in ('EOR Cost Calculator - Calculate costs', 'EOR Cost Calculator - Employee Cost Calculated')
         and cc.hris_profile_id is null
+        and aee.event_at + interval '2 days' <= current_date
     group by all
 ),
 

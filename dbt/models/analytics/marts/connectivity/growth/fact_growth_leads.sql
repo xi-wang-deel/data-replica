@@ -17,7 +17,7 @@ with submissions as ( -- first form submission per email and lead source
         lead_source_detail_v2,
 
         -- fallback to lead_source_detail_v2 if original is null or default
-        iff(lead_source_detail is null or lead_source_detail = 'standard', lead_source_detail_v2, lead_source_detail) as lead_source_detail_filled,
+        lead_source_detail_enriched as lead_source_detail_filled,
 
         -- map lead source detail to standardized lead source
         case

@@ -1,16 +1,20 @@
-amplitude_event_type,lead_scoring_event_category,lead_scoring_event_action,lead_scoring_page_to_product_mapping
-Eor Vs Entity Calculator - Calculate,eor_vs_entity_calculator,page_clicked,eor
-Hris Calculator - Calculate,hris_calculator,page_clicked,gp;dhr
-Benefits Tool - View Benefits,benefits_tool,page_clicked,gp
-Take Home Pay Calculator V2 - Calculate,take_home_pay_calculator,page_clicked,eor
-Salary Insights - Search,salary_insights,page_clicked,eor
-Deel IT - Contract Us,product_page,page_clicked,it
-Deel IT - Book a Call,product_page,page_clicked,it
-Deel IT - Try Out,product_page,page_clicked,it
-Deel Engage - Contract Us,product_page,page_clicked,eng
-Deel Engage - Book a Call,product_page,page_clicked,eng
-Deel Engage - Try Out,product_page,page_clicked,eng
-Global Payroll - Book a Call,product_page,page_clicked,gp
-Global Payroll - Book a Demo,product_page,page_clicked,gp
-Global Payroll - Speak to Sales,product_page,page_clicked,gp
-Page View,,page_viewed,
+amplitude_event_type,lead_scoring_event_category,lead_scoring_event_action,growth_tool_name,lead_scoring_page_to_product_mapping
+Eor Vs Entity Calculator - Calculate,eor_vs_entity_calculator,page_clicked,eor vs entity calculatory,eor
+Hris Calculator - Calculate,hris_calculator,page_clicked,hris calculator,gp;dhr
+Benefits Tool - View Benefits,benefits_tool,page_clicked,benefits tool,gp
+Take Home Pay Calculator V2 - Calculate,take_home_pay_calculator,page_clicked,take home calculator,eor
+Salary Insights - Search,salary_insights,page_clicked,salary insights,eor
+Deel IT - Contract Us,product_page,page_clicked,,it
+Deel IT - Book a Call,product_page,page_clicked,,it
+Deel IT - Try Out,product_page,page_clicked,,it
+Deel Engage - Contract Us,product_page,page_clicked,,eng
+Deel Engage - Book a Call,product_page,page_clicked,,eng
+Deel Engage - Try Out,product_page,page_clicked,,eng
+Global Payroll - Book a Call,product_page,page_clicked,,gp
+Global Payroll - Book a Demo,product_page,page_clicked,,gp
+Global Payroll - Speak to Sales,product_page,page_clicked,,gp
+Page View,,page_viewed,,
+,,,eor comparison,eor
+,,,employee cost calculator v2,eor
+,,,misclassification quiz,eor
+,,,mobility tool,mob

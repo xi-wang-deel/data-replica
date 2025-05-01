@@ -37,6 +37,12 @@ signups as (
         conversion_type as event_category,
         null as event_engagement_level,
         null as event_label,
+        utm_campaign,
+        utm_medium,
+        utm_source,
+        utm_content,
+        utm_term,
+        products_of_interest,
 
         -- Timestamps
         event_at,
@@ -64,6 +70,12 @@ attendances as (
         event_type as event_category,
         iff(event_type != 'partner_webinar', event_engagement_level, null) as event_engagement_level,
         event_name as event_label,
+        utm_campaign,
+        utm_medium,
+        utm_source,
+        utm_content,
+        utm_term,
+        products_of_interest,
 
         -- Timestamps
         event_at,
@@ -89,6 +101,12 @@ downloads as (
         event_type  as event_category,
         null as event_engagement_level,
         event_name as event_label,
+        utm_campaign,
+        utm_medium,
+        utm_source,
+        utm_content,
+        utm_term,
+        products_of_interest,
 
         -- Timestamps
         event_at,

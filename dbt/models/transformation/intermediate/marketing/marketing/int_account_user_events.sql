@@ -131,7 +131,7 @@ marketing_events as (
         event_action,
         event_label,
         event_engagement_level,
-        null as event_products_of_interest,
+        products_of_interest as event_products_of_interest,
         event_at
     from hubspot_marketing_events
 ),

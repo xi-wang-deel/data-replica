@@ -28,7 +28,17 @@ content_funnel_product_mapping as (
     where
         content_name is not null
         and funnel_type is not null
+        and products_of_interest is not null
     group by 1, 2
+),
+
+growth_tools_product_mapping as (
+    select
+        lower(growth_tool_name) as growth_tool,
+        lead_scoring_page_to_product_mapping as products_of_interest
+    from {{ ref('amplitude_account_user_events_mapping') }}
+    where growth_tool_name is not null
+        and lead_scoring_page_to_product_mapping is not null
 ),
 
 final as (
@@ -54,6 +64,7 @@ final as (
         fs.form_name,
         fs.lead_source_detail,
         fs.lead_source_detail_v2,
+        fs.lead_source_detail_enriched,
         fs.content_name,
         -- for gated content pieces, the funnel type is not available in the form submission data as not set in CMS
         coalesce(fs.funnel_type, cfpm.funnel_type, ftmf.funnel_type) as content_funnel_type,
@@ -70,7 +81,7 @@ final as (
         end as event_action,
         iff(event_category in ('bofu', 'mofu', 'tofu'), fs.content_name, fs.form_name) as event_label,
         case
-            when event_action = 'form_submitted' then fs.primary_products_of_interest
+            when event_action = 'form_submitted' then coalesce(fs.primary_products_of_interest, gtpm.products_of_interest)
             when event_action = 'content_downloaded' then cfpm.products_of_interest
         end as products_of_interest,
 
@@ -81,6 +92,8 @@ final as (
             on fs.content_name = cfpm.content_name
         left join funnel_type_mapping_fallback as ftmf
             on fs.content_name = ftmf.content_name
+        left join growth_tools_product_mapping as gtpm
+            on fs.lead_source_detail_enriched = gtpm.growth_tool
 )
 
 select * from final
