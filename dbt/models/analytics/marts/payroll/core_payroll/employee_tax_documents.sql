@@ -59,7 +59,7 @@ final as (
     select
         -- IDs
         d.employee_tax_document_id,
-        d.contract_oid,
+        coalesce(d.contract_oid, c.contract_oid) as contract_oid,
         d.eor_contract_id,
         d.gp_contract_id,
         d.hris_contract_id,
@@ -110,7 +110,7 @@ final as (
         left join {{ ref('stg_deel_public__eor_contracts') }} as ec
             on d.eor_contract_id = ec.eor_contract_id
         left join int_contracts as c
-            on d.contract_oid = c.contract_oid
+            on coalesce(ec.contract_id, d.gp_contract_id, d.hris_contract_id, d.peo_contract_id) = c.contract_id
         left join active_contracts as ac
             on dp.country = ac.country
 )
