@@ -13,3 +13,5 @@ sources:
       - name: comparison_data_source
       - name: comparison_rule
       - name: comparison_variance
+      - name: icp_g2n_report_consolidation
+      - name: g2n_settings
