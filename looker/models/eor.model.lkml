@@ -498,6 +498,9 @@ explore: eor_contracts {
     , -contract.worker_user_id
     , -employee_contract.worker_user_id
     , -eor_tax_reduction.eor_contract_id
+    , -client.poc_type
+    , -client.poc_level
+    , -client.poc_notes
   ]
 
   join: changes_in_employee_contract_additional_info {
@@ -619,6 +622,12 @@ explore: eor_contracts {
     from: fact_profile_notes
     type: left_outer
     sql_on: ${eor_contracts_base.employee_profile_id} = ${profile_notes.profile_id};;
+    relationship: one_to_many
+  }
+  join: profiles {
+    from: dim_profile
+    type: left_outer
+    sql_on: ${eor_contracts_base.organization_id} = ${profiles.last_organization_id};;
     relationship: one_to_many
   }
   join: resident_country {
