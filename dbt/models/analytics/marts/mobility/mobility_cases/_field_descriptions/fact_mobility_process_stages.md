@@ -6,7 +6,7 @@ Ensures one row per process + status combination.
 {% enddocs %}
 
 {% docs fact_mobility_process_stages__stage_start_date %}
-Timestamp of the first time the process entered this status, based on the earliest `updated_at`.
+Timestamp of the first time the process entered this status, based on the earliest of `created_at` or `updated_at`.
 {% enddocs %}
 
 {% docs fact_mobility_process_stages__stage_completion_date %}

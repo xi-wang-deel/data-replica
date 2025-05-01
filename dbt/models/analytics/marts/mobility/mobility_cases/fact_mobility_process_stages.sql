@@ -28,7 +28,7 @@ aggregated as (
         process_id,
         process_status_name,
 
-        min(updated_at) as stage_start_date,
+        min(least(updated_at, created_at)) as stage_start_date,
         max(case when rn = 1 then next_status_updated_at end) as stage_completion_date,
         max(case when rn = 1 and next_status_updated_at is not null then 1 else 0 end) = 1 as stage_completed,
         sum(minutes_in_status) as minutes_in_status,
