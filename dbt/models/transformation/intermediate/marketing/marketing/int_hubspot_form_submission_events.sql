@@ -22,14 +22,12 @@ funnel_type_mapping_fallback as (
 content_funnel_product_mapping as (
     select
         content_name,
-        funnel_type,
         nullif(listagg(distinct products_of_interest, ';'), '') as products_of_interest
     from {{ ref('stg_hubspot_deel__content_downloads') }}
     where
         content_name is not null
-        and funnel_type is not null
         and products_of_interest is not null
-    group by 1, 2
+    group by 1
 ),
 
 growth_tools_product_mapping as (
@@ -37,7 +35,8 @@ growth_tools_product_mapping as (
         lower(growth_tool_name) as growth_tool,
         lead_scoring_page_to_product_mapping as products_of_interest
     from {{ ref('amplitude_account_user_events_mapping') }}
-    where growth_tool_name is not null
+    where
+        growth_tool_name is not null
         and lead_scoring_page_to_product_mapping is not null
 ),
 
@@ -67,7 +66,7 @@ final as (
         fs.lead_source_detail_enriched,
         fs.content_name,
         -- for gated content pieces, the funnel type is not available in the form submission data as not set in CMS
-        coalesce(fs.funnel_type, cfpm.funnel_type, ftmf.funnel_type) as content_funnel_type,
+        coalesce(fs.funnel_type, ftmf.funnel_type) as content_funnel_type,
         case
             when fs.campaign_type = 'Demo Request' and fs.utm_medium = 'sdr' then 'sdr_demo'
             when fs.campaign_type = 'Demo Request' and fs.utm_source = 'linkedin' and fs.page_host = 'www.linkedin.com' then 'linkedin_demo'
