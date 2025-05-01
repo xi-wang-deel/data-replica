@@ -39,6 +39,8 @@ with snowflake_grants as (
         isg.is_active = true
         -- This condition removes cases of role owners to help us to track roles with no assignees
         and (isg.grantee_name != isg.granted_by or isg.granted_by is null)
+        -- This condition removes cases of roles that are managed by Snowflake
+        and coalesce(r.role_owner, '') != 'SNOWFLAKE'
 ),
 
 final as (
