@@ -68,6 +68,8 @@ select
     to_timestamp_ntz(created_at) as created_at,
     to_timestamp_ntz(updated_at) as updated_at,
     deleted_at,
+    to_timestamp_ntz(activated_at) as activated_at,
+    to_timestamp_ntz(deactivated_at) as deactivated_at,
     _fivetran_deleted,
     _fivetran_synced
 from
