@@ -54,3 +54,59 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_vms__vendor_requisitions__updated_at") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisitions__status") }}
+
+      - name: work_order_status
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisitions__work_order_status") }}
+
+      - name: work_order_hirer_signer_ip
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisitions__work_order_hirer_signer_ip") }}
+
+      - name: work_order_vendor_signer_ip
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisitions__work_order_vendor_signer_ip") }}
+
+      - name: work_order_vendor_signature
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisitions__work_order_vendor_signature") }}
+
+      - name: work_order_hirer_signature
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisitions__work_order_hirer_signature") }}
+
+      - name: work_order_status_updated_at
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisitions__work_order_status_updated_at") }}
+
+      - name: work_order_created_at
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisitions__work_order_created_at") }}
+
+      - name: work_order_vendor_signed_at
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisitions__work_order_vendor_signed_at") }}
+
+      - name: work_order_hirer_signed_at
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisitions__work_order_hirer_signed_at") }}
+
+      - name: status_updated_at
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisitions__status_updated_at") }}
+
+      - name: work_order_vendor_signed_by_profile_id
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisitions__work_order_vendor_signed_by_profile_id") }}
+
+      - name: work_order_hirer_signed_by_profile_id
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisitions__work_order_hirer_signed_by_profile_id") }}
+
+      - name: status_updated_by_profile_id
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisitions__status_updated_by_profile_id") }}

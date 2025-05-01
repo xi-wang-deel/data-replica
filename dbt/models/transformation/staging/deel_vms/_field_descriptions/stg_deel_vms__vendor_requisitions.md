@@ -43,3 +43,59 @@ Timestamp when the record is created
 {% docs stg_deel_vms__vendor_requisitions__updated_at %}
 Timestamp when the record is updated
 {% enddocs %}
+
+{% docs stg_deel_vms__vendor_requisitions__status %}
+Status of the vendor requisition
+{% enddocs %}
+
+{% docs stg_deel_vms__vendor_requisitions__work_order_status %}
+Status of the work order
+{% enddocs %}
+
+{% docs stg_deel_vms__vendor_requisitions__work_order_hirer_signer_ip %}
+IP address of hirer who signed the work order
+{% enddocs %}
+
+{% docs stg_deel_vms__vendor_requisitions__work_order_vendor_signer_ip %}
+IP address of vendor who signed the work order
+{% enddocs %}
+
+{% docs stg_deel_vms__vendor_requisitions__work_order_vendor_signature %}
+Vendor signature
+{% enddocs %}
+
+{% docs stg_deel_vms__vendor_requisitions__work_order_hirer_signature %}
+Hirer signature
+{% enddocs %}
+
+{% docs stg_deel_vms__vendor_requisitions__work_order_status_updated_at %}
+Date when work order status was updated
+{% enddocs %}
+
+{% docs stg_deel_vms__vendor_requisitions__work_order_created_at %}
+Date when work order was created
+{% enddocs %}
+
+{% docs stg_deel_vms__vendor_requisitions__work_order_vendor_signed_at %}
+Date when the work order is signed by vendor
+{% enddocs %}
+
+{% docs stg_deel_vms__vendor_requisitions__work_order_hirer_signed_at %}
+Date when the work order is signed by hirer
+{% enddocs %}
+
+{% docs stg_deel_vms__vendor_requisitions__status_updated_at %}
+Date when status was updated
+{% enddocs %}
+
+{% docs stg_deel_vms__vendor_requisitions__work_order_vendor_signed_by_profile_id %}
+Vendor Profile FK of the user who signed the work order
+{% enddocs %}
+
+{% docs stg_deel_vms__vendor_requisitions__work_order_hirer_signed_by_profile_id %}
+Hirer Profile FK of the user who signed the work order
+{% enddocs %}
+
+{% docs stg_deel_vms__vendor_requisitions__status_updated_by_profile_id %}
+References profile who updated the vendor requisition status
+{% enddocs %}

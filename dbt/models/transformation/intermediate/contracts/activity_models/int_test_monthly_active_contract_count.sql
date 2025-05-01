@@ -15,6 +15,7 @@ with count_int_model as (
         contract_type_main,
         count(distinct contract_id) as active_contract_count
     from {{ ref('int_contract_activity_daily') }}
+    where is_active_on_date = true
     group by all
 ),
 
@@ -25,6 +26,7 @@ count_mart_model as (
         contract_type_main,
         count(distinct contract_id) as active_contract_count
     from {{ ref('fact_contracts_activity') }}
+    where is_active_on_date = true
     group by all
 ),
 

@@ -18,12 +18,26 @@ with final as (
         requisition_id,
         created_by as created_by_id,
         updated_by as updated_by_id,
+        work_order_vendor_signed_by as work_order_vendor_signed_by_profile_id,
+        work_order_hirer_signed_by as work_order_hirer_signed_by_profile_id,
+        status_updated_by as status_updated_by_profile_id,
 
         -- Strings
+        status,
         fee_title,
         fee_description,
+        work_order_status,
+        work_order_hirer_signer_ip,
+        work_order_vendor_signer_ip,
+        work_order_vendor_signature,
+        work_order_hirer_signature,
 
         -- Timestamps
+        work_order_status_updated_at,
+        work_order_created_at,
+        work_order_vendor_signed_at,
+        work_order_hirer_signed_at,
+        status_updated_at,
         created_at,
         updated_at
 
