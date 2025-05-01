@@ -200,4 +200,7 @@ models:
       - name: combined_profile_id
         description: |
           {{ doc("int_amplitude_events__combined_profile_id") }}
-  
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_amplitude_events__payroll_event_id") }}
