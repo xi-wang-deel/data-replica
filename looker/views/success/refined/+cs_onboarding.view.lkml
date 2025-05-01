@@ -131,7 +131,7 @@ view:  +cs_onboarding {
     sql: ${TABLE}.success_plan_id ;;
     description: "Count distinct success plans"
     value_format_name: decimal_0
-    drill_fields: [success_plan_detail*]
+    drill_fields: [success_plan_detail_v3*]
   }
 
   measure: count_success_plan_excluding_client_delays {
@@ -142,7 +142,7 @@ view:  +cs_onboarding {
     filters: [gainsight_activity_timeline.is_client_readiness_delay: "No"]
     description: "Count distinct success plans that are not affected by client delays."
     value_format_name: decimal_0
-    drill_fields: [success_plan_detail*]
+    drill_fields: [success_plan_detail_v3*]
   }
 
   ### Onboarding ###
@@ -193,7 +193,7 @@ view:  +cs_onboarding {
     type: average
     sql: ${TABLE}.days_onboarding_closure ;;
     description: "Average number of days between Active Date and Closed Date for a CS Success Plan Onboarding."
-    drill_fields: [success_plan_detail*]
+    drill_fields: [success_plan_detail_v3*]
     value_format_name: decimal_2
   }
 
@@ -203,7 +203,7 @@ view:  +cs_onboarding {
     type: average
     sql: ${TABLE}.days_onboarding_completion ;;
     description: "Average number of days between Active Date and Actual Go-Live Date Corrected for a CS Success Plan Onboarding."
-    drill_fields: [success_plan_detail*]
+    drill_fields: [success_plan_detail_v3*]
     value_format_name: decimal_2
   }
 
@@ -424,7 +424,7 @@ view:  +cs_onboarding {
     type: number
     sql: ${count_success_plan_delayed_current} / nullif(${count_success_plan},0) ;;
     description: "Percentage of delayed success plans (based on Current Expected Go-Live Date)."
-#    drill_fields: [success_plan_detail_v3*]
+    drill_fields: [success_plan_detail_v3*]
 #    link: {
 #      label: "See delayed Success Plans"
 #      url:"/explore/success/cs_onboarding?fields=cs_onboarding.created_date,cs_onboarding.organization_id,cs_onboarding.success_plan_id,dim_organization.company_name,dim_organization.account_owner,cs_onboarding.obm,cs_onboarding.success_plan_name,cs_onboarding.success_plan_type,cs_onboarding.product,cs_onboarding.sales_expected_go_live_date,cs_onboarding.current_expected_go_live_date,cs_onboarding.days_onboarding_extended,cs_onboarding.actual_go_live_corrected,cs_onboarding.days_onboarding_delay_sales,cs_onboarding.days_onboarding_delay_current,rpt_cs_onboarding_readiness.is_client_readiness_delay_sales_gld,rpt_cs_onboarding_readiness.client_ready_deadline_date_sales_gld,rpt_cs_onboarding_readiness.client_ready_deadline_date_current_gld,rpt_cs_onboarding_readiness.client_ready_date&f[cs_onboarding.created_month]={{ created_month._value }}&f[cs_onboarding.is_onboarding_delayed_current]=Yes&f[cs_onboarding.success_plan_type]=COR,Core,EOR,IC,GP,PEO,Managed%20USP,Embedded%20Payroll&f[rpt_cs_onboarding_readiness.success_plan_id]=-NULL"
@@ -438,7 +438,7 @@ view:  +cs_onboarding {
     sql: ${TABLE}.success_plan_id ;;
     description: "Count distinct in progress success plans"
     filters: [success_plan_status: "In Progress"]
-    drill_fields: [success_plan_detail*]
+    drill_fields: [success_plan_detail_v3*]
   }
 
   measure: count_in_progress_success_plan_closing_in_2months {
@@ -446,7 +446,7 @@ view:  +cs_onboarding {
     type: count_distinct
     sql: case when ${success_plan_status} = 'In Progress' and ${current_expected_go_live_date} between date_trunc(month, current_date()) and (date_trunc(month, current_date()) +  INTERVAL '2 MONTH') then ${success_plan_id} end ;;
     description: "Count distinct in progress success plans with expected go-live in 2 months"
-    drill_fields: [success_plan_detail*]
+    drill_fields: [success_plan_detail_v3*]
   }
 
   ### Revenue ###
