@@ -79,3 +79,7 @@ models:
       - name: group_updated_at
         description: |
           {{ doc("fact_third_party_g2n_mapping_groups__group_updated_at") }}
+      
+      - name: legal_entity_id
+        description: |
+          {{ doc("fact_third_party_g2n_mapping_groups__legal_entity_id") }}

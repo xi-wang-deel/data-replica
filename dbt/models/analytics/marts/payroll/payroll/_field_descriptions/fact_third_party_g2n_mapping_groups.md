@@ -67,3 +67,7 @@ Group's reviewed at timestamp
 {% docs fact_third_party_g2n_mapping_groups__group_updated_at %}
 Group's updated at timestamp
 {% enddocs %}
+
+{% docs fact_third_party_g2n_mapping_groups__legal_entity_id %}
+Legal entity id of the entity that the third party is mapped to
+{% enddocs %}

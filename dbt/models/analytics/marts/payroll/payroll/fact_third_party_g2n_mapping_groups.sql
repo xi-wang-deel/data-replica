@@ -14,6 +14,7 @@ with final as (
         g.third_party_id,
         g.icp_id,
         g.icp_name,
+        g.legal_entity_id,
         g.third_party_g2n_mapping_group_id,
         g.g2n_mapping_group_name,
         g.mapping_scope as group_mapping_scope,
@@ -39,6 +40,7 @@ select
     icp_id,
     third_party_g2n_mapping_group_id,
     g2n_column_id,
+    legal_entity_id,
 
     -- Strings
     icp_name,
