@@ -28,6 +28,10 @@ Type of the task, specific to each tool
 The team that carries out the task
 {% enddocs %}
 
+{% docs int_ops_workload_tasks__operational_unit %}
+The Operational Unit linked to the task. This is normally the same as team, however it can differ for GSC.
+{% enddocs %}
+
 {% docs int_ops_workload_tasks__tool %}
 The tool where the task is sourced from; jira, zendesk, workbench or admin
 {% enddocs %}

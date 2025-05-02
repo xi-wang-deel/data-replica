@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__gsheet_ops_workbench_tasks
+    config:
+      group: ops
+    description: |
+      This staging file is for preparing the raw.google_sheets.gsheet_ops_workbench_tasks source for downstream data modeling.
+    columns:
+      - name: process_id
+        description: |
+          {{ doc("stg_google_sheets_deel__gsheet_ops_slas_targets__process_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: task_type_name
+        description: |
+          {{ doc("stg_google_sheets_deel__gsheet_ops_workbench_tasks__task_type_name") }}
+      
+      - name: cleaned_process_name
+        description: |
+          {{ doc("stg_google_sheets_deel__gsheet_ops_workbench_tasks__cleaned_process_name") }}
+      
+      - name: workbench_team_name
+        description: |
+          {{ doc("stg_google_sheets_deel__gsheet_ops_workbench_tasks__workbench_team_name") }}
+      
+      - name: task_type_comparison
+        description: |
+          {{ doc("stg_google_sheets_deel__gsheet_ops_workbench_tasks__task_type_comparison") }}
+      

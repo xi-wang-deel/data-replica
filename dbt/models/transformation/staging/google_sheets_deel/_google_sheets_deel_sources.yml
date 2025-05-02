@@ -48,3 +48,5 @@ sources:
       - name: search_keywords_product_code_mapping
       - name: historic_safeguard_revenues
       - name: rpt_safeguard_revenues
+      - name: gsheet_ops_workbench_tasks
+      - name: gsheet_ops_slas_targets

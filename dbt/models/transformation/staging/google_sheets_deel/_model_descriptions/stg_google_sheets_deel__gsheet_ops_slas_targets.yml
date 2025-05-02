@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__gsheet_ops_slas_targets
+    config:
+      group: ops
+    description: |
+      This staging file is for preparing the raw.google_sheets.gsheet_ops_slas_targets source for downstream data modeling.
+    columns:
+      - name: process_id
+        description: |
+          {{ doc("stg_google_sheets_deel__gsheet_ops_slas_targets__process_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: timestamp_target
+        description: |
+          {{ doc("stg_google_sheets_deel__gsheet_ops_slas_targets__timestamp_target") }}
+      
+      - name: team
+        description: |
+          {{ doc("stg_google_sheets_deel__gsheet_ops_slas_targets__team") }}
+      
+      - name: owner
+        description: |
+          {{ doc("stg_google_sheets_deel__gsheet_ops_slas_targets__owner") }}
+      
+      - name: platform
+        description: |
+          {{ doc("stg_google_sheets_deel__gsheet_ops_slas_targets__platform") }}
+      
+      - name: kpi
+        description: |
+          {{ doc("stg_google_sheets_deel__gsheet_ops_slas_targets__kpi") }}
+      
+      - name: process
+        description: |
+          {{ doc("stg_google_sheets_deel__gsheet_ops_slas_targets__process") }}
+      
+      - name: proposed_adherence_target
+        description: |
+          {{ doc("stg_google_sheets_deel__gsheet_ops_slas_targets__proposed_adherence_target") }}
+      

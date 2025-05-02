@@ -6,6 +6,23 @@
     tags = ['hourly']
 ) }}
 
+{% set get_wb_task_mapping %}
+     select
+        cleaned_process_name,
+        task_type_name,
+        workbench_team_name,
+        task_type_comparison,
+        operational_unit,
+     from {{ ref('stg_google_sheets_deel__gsheet_ops_workbench_tasks') }}
+{% endset %}
+
+{% set task_mapping_logic = run_query(get_wb_task_mapping) %}
+{% if execute %}
+    {% set task_mapping = task_mapping_logic.rows.values() %}
+{% else %}
+    {% set task_mapping = [] %}
+{% endif %}
+
 with int_workbench_tasks as (
     select
         *,
@@ -14,11 +31,54 @@ with int_workbench_tasks as (
     from {{ ref('int_ops_workbench_tasks') }}
 ),
 
+tasks_from_google_sheet as (
+    select
+        task_id::string as task_id,
+        'workbench_task_id' as task_id_type,
+        'Global Service Center' as team,
+        case
+            {% for row in task_mapping %}
+                {% if row[3] == 'equals' %}
+                    when team_name = '{{ row[2] }}' and task_type_name = '{{ row[1] }}'
+                        then '{{ row[4] }}'
+                {% elif row[3] == 'contains' %}
+                    when team_name = '{{ row[2] }}' and task_type_name ilike '%{{ row[1] }}%'
+                        then '{{ row[4] }}'
+                {% elif row[3] == 'list' %}
+                    when team_name = '{{ row[2] }}' and task_type_name in {{ row[1] }}
+                        then '{{ row[4] }}'
+                {% endif %}
+            {% endfor %}
+        end as operational_unit,
+        case
+            {% for row in task_mapping %}
+                {% if row[3] == 'equals' %}
+                    when team_name = '{{ row[2] }}' and task_type_name = '{{ row[1] }}'
+                        then '{{ row[0] }}'
+                {% elif row[3] == 'contains' %}
+                    when team_name = '{{ row[2] }}' and task_type_name ilike '%{{ row[1] }}%'
+                        then '{{ row[0] }}'
+                {% elif row[3] == 'list' %}
+                    when team_name = '{{ row[2] }}' and task_type_name in {{ row[1] }}
+                        then '{{ row[0] }}'
+                {% endif %}
+            {% endfor %}
+        end as task_type,
+        --         task_type_name_cleaned as task_type,
+        task_type_name as task_subtype,
+        created_at as started_at,
+        completed_at,
+        datediff(hour, created_at, completed_at) as duration_hours
+    from int_workbench_tasks
+    where task_type is not null
+),
+
 fincrime_tasks as (
     select
         task_id::string as task_id,
         'workbench_task_id' as task_id_type,
         'FinCrime' as team,
+        team as operational_unit,
         task_type_name_cleaned as task_type,
         null as task_subtype,
         created_at as started_at,
@@ -34,6 +94,7 @@ fincrime_transaction_monitoring as (
         task_id::string as task_id,
         'workbench_task_id' as task_id_type,
         'FinCrime' as team,
+        team as operational_unit,
         'transaction_monitoring' as task_type,
         case
             when name like '%Payments%' then 'payments'
@@ -53,6 +114,7 @@ fintech_operations as (
         task_id::string as task_id,
         'workbench_task_id' as task_id_type,
         team_name_cleaned as team,
+        team as operational_unit,
         task_type_name_cleaned as task_type,
         name as task_subtype,
         created_at as started_at,
@@ -77,6 +139,11 @@ unioned_tasks as (
 
     select *
     from fintech_operations
+
+    union all
+
+    select *
+    from tasks_from_google_sheet
 ),
 
 final as (
@@ -88,6 +155,7 @@ final as (
         'workbench' as tool,
         task_id_type,
         team,
+        operational_unit,
         task_type,
         task_subtype,
 

@@ -55,6 +55,7 @@ final as (
         task_id_type,
         tool,
         team,
+        operational_unit,
         task_type,
         task_subtype,
 

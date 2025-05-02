@@ -40,6 +40,10 @@ models:
         description: |
           {{ doc("int_ops_workload_tasks__team") }}
 
+      - name: operational_unit
+        description: |
+          {{ doc("int_ops_workload_tasks__operational_unit") }}
+
       - name: tool
         description: |
           {{ doc("int_ops_workload_tasks__tool") }}

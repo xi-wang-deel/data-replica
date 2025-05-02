@@ -19,6 +19,7 @@ with final as (
         gc.ops_department,
         gc.group_category,
         gc.group_subcategory,
+        gc.operational_unit,
         case
             when gc.level in ('1', '2')
                 then 'L' || gc.level

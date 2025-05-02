@@ -26,11 +26,12 @@ all_tasks as (
     select
         t.ticket_id::string as task_id,
         g.ops_department as team,
+        coalesce(g.operational_unit, team) as operational_unit,
         case
             when t.escalated_from_ticket_id_cleaned is not null or t.transferred_from_ticket_id_cleaned is not null
                 then 'internal_escalation'
             else replace(t.outbound_inbound, '_ticket')
-        end as task_type,
+        end || '_support' as task_type,
         lower(replace(t.custom_fincrime_ops_case_category, ' ', '_')) as task_subtype, -- null for non fincrime tickets
         t.created_at as started_at,
         t.solved_at as completed_at,
@@ -52,6 +53,7 @@ final as (
         'zendesk' as tool,
         'ticket_id' as task_id_type,
         team,
+        operational_unit,
         task_type,
         task_subtype,
 

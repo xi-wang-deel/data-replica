@@ -17,6 +17,7 @@ hrx_redline_requests as (
     select
         issue_id::string as issue_id,
         'HR Experience' as team,
+        team as operational_unit,
         'redline_request' as task_type,
         null as task_subtype,
         created_at as started_at,
@@ -32,6 +33,7 @@ techops_requests as (
     select
         issue_id::string as issue_id,
         'TechOps' as team,
+        team as operational_unit,
         'internal_escalation' as task_type,
         lower(replace(oshd_request_type2, ' ', '_')) as task_subtype,
         created_at as started_at,
@@ -48,6 +50,7 @@ fincrime_cases as (
     select
         issue_id::string as issue_id,
         'FinCrime' as team,
+        team as operational_unit,
         custom_fincrime_ops_case_category_cleaned as task_type,
         null as task_subtype,
         created_at as started_at,
@@ -63,6 +66,7 @@ fincrime_fti_accounts as (
     select
         i.issue_id::string || ' - ' || (seq.value + 1)::string as issue_id,
         'FinCrime' as team,
+        team as operational_unit,
         i.custom_fincrime_ops_case_category_cleaned as task_type,
         null as task_subtype,
         i.created_at as started_at,
@@ -80,6 +84,7 @@ fintech_operations_cases as (
             when sop_team = 'Fintech Support' then 'FinTech Support'
             when sop_team = 'Payments Operations' then 'Payment Operations'
         end as team, --reformatting the team name to match the standard (eventually this will be transitioned into a doc
+        team as operational_unit,
         'internal_escalation' as task_type,
         null as task_subtype,
         created_at as started_at,
@@ -93,6 +98,7 @@ hrx_verification_letters as (
     select
         issue_id::string as issue_id,
         'HR Experience' as team,
+        team as operational_unit,
         'verification_letter' as task_type,
         null as task_subtype,
         created_at as started_at,
@@ -141,6 +147,7 @@ final as (
         'jira' as tool,
         'issue_id' as task_id_type,
         team,
+        operational_unit,
         task_type,
         task_subtype,
 
