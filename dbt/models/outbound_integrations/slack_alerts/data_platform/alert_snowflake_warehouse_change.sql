@@ -76,6 +76,17 @@ unpivoted as (
         )
 ),
 
+last_changed_by as (
+    select
+        lower(warehouse_name) as warehouse_name,
+        max_by(user_name, timestamp) as last_changed_by,
+        max_by(query_id, timestamp) as query_id,
+        max(timestamp) as last_changed_at
+    from snowflake.account_usage.warehouse_events_history
+    where event_name = 'ALTER_WAREHOUSE'
+    group by warehouse_name
+),
+
 final as (
     select
         name,
@@ -87,6 +98,11 @@ final as (
     order by name, metric
 )
 
-select *
-from final
-where current_value != config_value
+select
+    f.*,
+    lcb.last_changed_by,
+    lcb.last_changed_at
+from final as f
+    left join last_changed_by as lcb
+        on f.name = lcb.warehouse_name
+where f.current_value != f.config_value
