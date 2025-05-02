@@ -1,7 +1,21 @@
 # cs_onboarding
 
 {% docs cs_onboarding__activated_contracts %}
-Number of activated contracts within the success plan scope - by product.
+Number of activated contracts within the success plan scope - by product:
+* GP, PEO, USP: Between Actual Go-Live Month Corrected (or Current Expected Go-Live Month) and Closed Month + 3 months.
+* Other: Between Sales Expected Go-Live Month and Closed Month + 3 months.
+{% enddocs %}
+
+{% docs cs_onboarding__activated_contracts_project_duration %}
+Number of activated contracts within the success plan scope - by product, during the duration of the project:
+* GP, PEO, USP: Between Actual Go-Live Date Corrected (or Current Expected Go-Live Date) and Closed Date.
+* Other: Between Sales Expected Go-Live Date and Closed Date.
+{% enddocs %}
+
+{% docs cs_onboarding__activated_contracts_first_cycle %}
+Number of activated contracts within the success plan scope - by product:
+* GP, PEO, USP: Within Actual Go-Live Month Corrected (or Current Expected Go-Live Month).
+* Other: Within Sales Expected Go-Live Month.
 {% enddocs %}
 
 {% docs cs_onboarding__realized_mrr %}

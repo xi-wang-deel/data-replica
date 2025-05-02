@@ -300,6 +300,14 @@ models:
         description: |
           {{ doc("int_gainsight_success_plan_by_product__sales_price_cpq") }}
 
+      - name: activated_contracts_project_duration
+        description: |
+           {{ doc("cs_onboarding__activated_contracts_project_duration") }}
+
+      - name: activated_contracts_first_cycle
+        description: |
+           {{ doc("cs_onboarding__activated_contracts_first_cycle") }}
+
       - name: activated_contracts
         description: |
            {{ doc("cs_onboarding__activated_contracts") }}

@@ -56,6 +56,10 @@ models:
         description: |
           {{ doc("rpt_onboarding_project__opportunity_owner_segment") }}
 
+      - name: onboarding_assignment_team
+        description: |
+          {{ doc("rpt_onboarding_project__onboarding_assignment_team") }}
+
       - name: days_to_assign
         description: |
           {{ doc("rpt_onboarding_project__days_to_assign") }}

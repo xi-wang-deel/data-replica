@@ -12,6 +12,10 @@ Sub-region of the opportunity owner.
 Segment of the opportunity owner.
 {% enddocs %}
 
+{% docs rpt_onboarding_project__onboarding_assignment_team %}
+Regional onboarding director.
+{% enddocs %}
+
 {% docs rpt_onboarding_project__days_to_assign %}
 Number of days between Created Date and Onboarding Assignment Date.
 {% enddocs %}

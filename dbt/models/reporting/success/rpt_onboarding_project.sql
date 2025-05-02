@@ -31,6 +31,15 @@ final as (
         lower(iso.opportunity_owner_region) as opportunity_owner_region,
         lower(iso.opportunity_owner_sub_region) as opportunity_owner_sub_region,
         lower(iso.opportunity_owner_segment) as opportunity_owner_segment,
+        case
+            when lower(iso.opportunity_owner_region) in ('ams', 'latam', 'nam')
+                then 'cedric byrd'
+            when lower(iso.opportunity_owner_region) in ('emea')
+                then 'james murphy'
+            when lower(iso.opportunity_owner_region) in ('apac')
+                then 'adam berry'
+        end as onboarding_assignment_team,
+
 
         -- Numbers --
         datediff(day, op.created_date, op.onboarding_assignment_date) as days_to_assign,
