@@ -169,6 +169,7 @@ final as (
         b.invoice_oid,
         b.contract_id,
         b.revenue_stream_id,
+        b.revenue_stream_type,
         b.profile_id,
         case
             when fad.profile_id is not null then 1

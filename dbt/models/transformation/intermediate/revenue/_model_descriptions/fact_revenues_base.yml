@@ -57,6 +57,10 @@ models:
         description: |
           {{ doc("rev_common_fields__revenue_stream_id") }}
 
+      - name: revenue_stream_type
+        description: |
+          {{ doc("stg_deel_revenue__new_revenue_type") }}
+
       - name: currency
         description: |
           {{ doc("rev_saas_fees_and_premium__currency") }}
