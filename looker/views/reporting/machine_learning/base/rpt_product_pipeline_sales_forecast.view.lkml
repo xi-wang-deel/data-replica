@@ -341,7 +341,7 @@ view: rpt_product_pipeline_sales_forecast {
     type: number
     value_format_name: decimal_2
     sql: ${TABLE}.adjusted_entity_quantity ;;
-    description: "1 * typical win rates for sales stage if opportunity_type = 'New Business'"
+    description: "1 * typical win rates for sales stage"
   }
 
   dimension: mrr {

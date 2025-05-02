@@ -345,10 +345,7 @@ final as (
                     end
         end as winrate,
         lisa.coalesced_line_item_quantity * winrate as adjusted_quantity,
-        case
-            when lisa.opportunity_type = 'New Business' then winrate
-            else 0
-        end as adjusted_entity_quantity,
+        winrate as adjusted_entity_quantity,
         adjusted_quantity * lisa.median_net_price as mrr,
 
         -- Onboarding estimation dynamic timing logic
@@ -403,10 +400,7 @@ final as (
 
         -- Onboarding estimation dynamic quantity logic
         lisa.coalesced_line_item_quantity * dynamic_avg_winrate_6_month as dynamic_adjusted_quantity,
-        case
-            when lisa.opportunity_type = 'New Business' then dynamic_avg_winrate_6_month
-            else 0
-        end as dynamic_adjusted_entity_quantity,
+        dynamic_avg_winrate_6_month as dynamic_adjusted_entity_quantity,
         dynamic_adjusted_quantity * lisa.median_net_price as dynamic_mrr
     from
         line_items_stage_analysis as lisa
