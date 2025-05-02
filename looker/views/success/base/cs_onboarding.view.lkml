@@ -557,7 +557,27 @@ view: cs_onboarding {
     group_label: "Contract Dimensions"
     type: number
     sql: ${TABLE}.activated_contracts ;;
-    description: "Number of activated contracts within the success plan scope"
+    description: "Number of activated contracts within the success plan scope - by product:
+    * GP, PEO, USP: Between Actual Go-Live Month Corrected and Closed Month + 3 months.
+    * Other: Between Sales Expected Go-Live Month and Closed Month + 3 months."
+  }
+
+  dimension: activated_contracts_project_duration {
+    group_label: "Contract Dimensions"
+    type: number
+    sql: ${TABLE}.activated_contracts_project_duration ;;
+    description: "Number of activated contracts within the success plan scope - by product, during the duration of the project:
+    * GP, PEO, USP: Between Actual Go-Live Date Corrected and Closed Date.
+    * Other: Between Sales Expected Go-Live Date and Closed Date."
+  }
+
+  dimension: activated_contracts_first_cycle {
+    group_label: "Contract Dimensions"
+    type: number
+    sql: ${TABLE}.activated_contracts_first_cycle ;;
+    description: "Number of activated contracts within the success plan scope - by product:
+    * GP, PEO, USP: Within Actual Go-Live Month Corrected.
+    * Other: Within Sales Expected Go-Live Month."
   }
 
   dimension: initial_mrr_sales {

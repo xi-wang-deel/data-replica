@@ -101,6 +101,14 @@ view: rpt_onboarding_project {
     description: "Segment of the opportunity owner."
   }
 
+  dimension: onboarding_assignment_team {
+    group_label: "String Dimensions"
+    label: "Opportunity Owner Segment"
+    type: string
+    sql: ${TABLE}.onboarding_assignment_team ;;
+    description: "Regional onboarding director."
+  }
+
   dimension: days_to_assign {
     group_label: "Numeric Dimensions"
     label: "Days to Assign"

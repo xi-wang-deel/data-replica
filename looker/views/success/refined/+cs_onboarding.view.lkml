@@ -450,22 +450,6 @@ view:  +cs_onboarding {
   }
 
   ### Revenue ###
-  measure: sum_sales_expected_total_quantity {
-    group_label: "Revenue Metrics"
-    type: sum
-    sql: ${TABLE}.sales_expected_total_quantity ;;
-    description: "Sum of the total expected sales quantity"
-    drill_fields: [detail*]
-  }
-
-  measure: sum_sales_expected_first_pay_cycle_quantity {
-    group_label: "Revenue Metrics"
-    type: sum
-    sql: ${TABLE}.sales_expected_first_pay_cycle_quantity ;;
-    description: "Sum of the first pay-cycle expected sales quantity"
-    drill_fields: [detail*]
-  }
-
   measure: sum_sales_price_cpq {
     group_label: "Revenue Metrics"
     type: sum
@@ -508,6 +492,22 @@ view:  +cs_onboarding {
   }
 
   ### Contract ###
+  measure: sum_sales_expected_total_quantity {
+    group_label: "Contract Metrics"
+    type: sum
+    sql: ${TABLE}.sales_expected_total_quantity ;;
+    description: "Sum of the total expected sales quantity"
+    drill_fields: [detail*]
+  }
+
+  measure: sum_sales_expected_first_pay_cycle_quantity {
+    group_label: "Contract Metrics"
+    type: sum
+    sql: ${TABLE}.sales_expected_first_pay_cycle_quantity ;;
+    description: "Sum of the first pay-cycle expected sales quantity"
+    drill_fields: [detail*]
+  }
+
   measure: sum_obm_expected_first_paycycle_quantity {
     group_label: "Contract Metrics"
     type: sum
@@ -526,7 +526,29 @@ view:  +cs_onboarding {
     group_label: "Contract Metrics"
     type: sum
     sql: ${TABLE}.activated_contracts ;;
-    description: "Sum of activated contracts within the success plan scope"
+    description: "Number of activated contracts within the success plan scope - by product:
+    * GP, PEO, USP: Between Actual Go-Live Month Corrected and Closed Month + 3 months.
+    * Other: Between Sales Expected Go-Live Month and Closed Month + 3 months."
+    drill_fields: [detail*]
+  }
+
+  measure: sum_activated_contracts_project_duration {
+    group_label: "Contract Metrics"
+    type: sum
+    sql: ${TABLE}.activated_contracts_project_duration ;;
+    description: "Number of activated contracts within the success plan scope - by product, during the duration of the project:
+    * GP, PEO, USP: Between Actual Go-Live Date Corrected and Closed Date.
+    * Other: Between Sales Expected Go-Live Date and Closed Date."
+    drill_fields: [detail*]
+  }
+
+  measure: sum_activated_contracts_first_cycle {
+    group_label: "Contract Metrics"
+    type: sum
+    sql: ${TABLE}.activated_contracts_first_cycle ;;
+    description: "SNumber of activated contracts within the success plan scope - by product:
+    * GP, PEO, USP: Within Actual Go-Live Month Corrected.
+    * Other: Within Sales Expected Go-Live Month."
     drill_fields: [detail*]
   }
 
