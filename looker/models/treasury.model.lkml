@@ -29,6 +29,7 @@ include: "/looker/views/reporting/treasury/*/*rpt_client_balance_prefunding_dail
 include: "/looker/views/reporting/treasury/*/*rpt_financial_account_missing_balances_backlog.view.lkml"
 include: "/looker/views/reporting/treasury/*/*rpt_treasury_liquidity_daily_unpivot.view.lkml"
 include: "/looker/views/reporting/treasury/*/*rpt_treasury_liquidity_daily_history.view.lkml"
+include: "/looker/views/reporting/treasury/*/*rpt_treasury_liquidity.view.lkml"
 include: "/looker/views/reporting/treasury/*/*rpt_fx_forecast_daily.view.lkml"
 include: "/looker/views/reporting/treasury/*/*rpt_fx_forecast_consolidated_history.view.lkml"
 
@@ -368,6 +369,12 @@ explore: rpt_treasury_liquidity_daily_history {
   label: "Treasury Liquidity Daily History"
   view_label: "» Treasury Liquidity Daily History"
   description: "History of the rpt_treasury_liquidity_daily_unpivot"
+}
+
+explore: rpt_treasury_liquidity {
+  label: "Treasury Liquidity"
+  view_label: "» Treasury Liquidity"
+  description: "Deel's liquidity reporting"
 }
 
 explore: rpt_fx_monthly_activity {
