@@ -2399,3 +2399,16 @@ explore: derived_payroll_payslips_per_prm {
     sql_on: ${derived_payroll_payslips_per_prm.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 }
+
+explore: fact_third_party_entity_mappings {
+  label: "Third Party Mapping to Entity and G2N"
+  view_label: "» Third Party Mapping to Entity"
+  description: "This fact table stores information on the mapping between third parties and entities, with each row representing a unique third party-to-entity relationship."
+
+  join: fact_third_party_g2n_mapping_groups {
+    view_label: "Third Party Mapping to G2N"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${fact_third_party_entity_mappings.third_party_id} = ${fact_third_party_g2n_mapping_groups.third_party_id} ;;
+  }
+}
