@@ -827,3 +827,12 @@
     
     cc: <@U04CF0AB5ST>, <@U03RFATB2JH>
   model: alert_payments_alviere_weekly_clients_usp
+
+- name: ddd_amazon_au_dsp_missing_data
+  owner: data_platform
+  type: send_query_results
+  schedule_interval: '0 2 * * 1' # Every Monday at 0200 UTC
+  channel: U07RTLV7D50 # User ID for Marietta Davis, ONB Manager for AU DSPs
+  message: |
+    Here is the weekly report on AU DSPs that are missing key datapoints
+  model: alert_amazon_au_dsp_missing_data
