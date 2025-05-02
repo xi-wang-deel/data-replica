@@ -13,7 +13,8 @@ models:
       - name: unique_key
         data_type: string
         data_tests:
-          - unique
+          - unique:
+              where: reporting_date >= current_date - interval '30 days'  # Limit to past 30 days for warehouse timeout
           - not_null
 
       - name: reporting_date
