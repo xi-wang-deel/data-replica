@@ -47,3 +47,11 @@ The email of CSM manager
 {% docs alert_calendar_health_checks__manager_slack_user_id %}
 The slack user ID of the CSM or OBM manager
 {% enddocs %}
+
+{% docs alert_calendar_health_checks__payroll_settings_id %}
+ID of payroll settings (payroll group)
+{% enddocs %}
+
+{% docs alert_calendar_health_checks__experience_type %}
+Payroll Type. Could be EOR, GP and PEO
+{% enddocs %}

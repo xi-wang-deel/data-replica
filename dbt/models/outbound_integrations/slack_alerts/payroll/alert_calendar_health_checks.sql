@@ -7,8 +7,173 @@
     tags = ['slack_alerts']
 ) }}
 
+{% set calendar_dates =
+    {
+        'expected_payroll_submission_date': 'submission',
+        'expected_payroll_publishing_date': 'processing',
+        'expected_payroll_approval_date': 'approval',
+        'expected_payroll_funding_date': 'funding',
+        'expected_payslips_published_date': 'payslip published',
+        'expected_pay_date': 'pay date'
+    } %}
+
+{% set eor_calendar_dates =
+    {
+        'expected_payroll_submission_date': 'submission',
+        'expected_payroll_publishing_date': 'processing',
+        'expected_payslips_published_date': 'payslip published',
+        'expected_pay_date': 'pay date'
+    }
+%}
+
 with fact_payroll_cycles as (
     select * from {{ ref('fact_payroll_cycles') }}
+),
+
+-- store the calendar dates that is missing
+missing_calendar as (
+    select
+        payroll_event_id,
+        case
+            when experience_type != 'EOR'
+                then array_to_string(
+                    array_construct(
+                        {% for col, value in calendar_dates.items() %}
+                            {% if not loop.first %}, {% endif %}
+                            case when {{ col }} is null then '{{ value }}' end
+                        {% endfor %}
+                    ), ', '
+                )
+            when experience_type = 'EOR'
+                then array_to_string(
+                    array_construct(
+                        {% for col, value in eor_calendar_dates.items() %}
+                            {% if not loop.first %}, {% endif %}
+                            case when {{ col }} is null then '{{ value }}' end
+                        {% endfor %}
+                    ), ', '
+                )
+        end as calendar_health_check
+
+    from fact_payroll_cycles
+    where is_missing_payroll_calendar = true
+),
+
+-- store the calendar dates that is 61 or more days ahead cycle start date
+calendar_above_threshold as (
+    select
+        payroll_event_id,
+        case
+            when experience_type != 'EOR'
+                then array_to_string(
+                    array_construct(
+                        {% for col, value in calendar_dates.items() %}
+                            {% if not loop.first %}, {% endif %}
+                            case when (datediff(day, cycle_start_date, {{ col }}) >= 61) then '{{ value }}' end
+                        {% endfor %}
+                    ), ', '
+                )
+            when experience_type = 'EOR'
+                then array_to_string(
+                    array_construct(
+                        {% for col, value in eor_calendar_dates.items() %}
+                            {% if not loop.first %}, {% endif %}
+                            case when (datediff(day, cycle_start_date, {{ col }}) >= 61) then '{{ value }}' end
+                        {% endfor %}
+                    ), ', '
+                )
+        end as calendar_health_check
+    from fact_payroll_cycles
+    where has_calendar_date_above_threshold = true
+),
+
+-- store the calendar dates that is 30 or more days before cycle start date
+calendar_before_cycle_start_date as (
+    select
+        payroll_event_id,
+        case
+            when experience_type != 'EOR'
+                then array_to_string(
+                    array_construct(
+                        {% for col, value in calendar_dates.items() %}
+                            {% if not loop.first %}, {% endif %}
+                            case when (datediff(day, cycle_start_date, {{ col }}) <= -30) then '{{ value }}' end
+                        {% endfor %}
+                    ), ', '
+                )
+            when experience_type = 'EOR'
+                then array_to_string(
+                    array_construct(
+                        {% for col, value in eor_calendar_dates.items() %}
+                            {% if not loop.first %}, {% endif %}
+                            case when (datediff(day, cycle_start_date, {{ col }}) <= -30) then '{{ value }}' end
+                        {% endfor %}
+                    ), ', '
+                )
+        end as calendar_health_check
+    from fact_payroll_cycles
+    where has_calendar_date_before_start_date = true
+),
+
+-- give more details about the order sequence of calendar dates
+calendar_date_order as (
+    select
+        payroll_event_id,
+        case
+            when experience_type = 'EOR'
+                then
+                    case
+                        when
+                            expected_payroll_publishing_date::date < expected_payroll_submission_date::date
+                            then 'Processing before submission'
+                        when
+                            expected_payslips_published_date::date < expected_payroll_publishing_date::date
+                            then 'Payslip published before processing'
+                        when expected_pay_date::date < expected_payslips_published_date::date then 'Pay date before payslip published'
+                    end
+            when experience_type != 'EOR' and coalesce(payroll_payment_method, 'DEEL') = 'DEEL'
+                then
+                    case
+                        when
+                            expected_payroll_publishing_date::date < expected_payroll_submission_date::date
+                            then 'Processing before submission'
+                        when expected_payroll_approval_date::date < expected_payroll_publishing_date::date then 'Approval before processing'
+                        when expected_payroll_funding_date::date < expected_payroll_approval_date::date then 'Funding before approval'
+                        when expected_payslips_published_date::date < expected_payroll_funding_date::date then 'Payslip published before funding'
+                        when expected_pay_date::date < expected_payslips_published_date::date then 'Pay date before payslip published'
+                    end
+            when experience_type != 'EOR' and coalesce(payroll_payment_method, 'DEEL') != 'DEEL' then
+                case
+                    when expected_payroll_publishing_date::date < expected_payroll_submission_date::date then 'Processing before submission'
+                    when expected_payroll_approval_date::date < expected_payroll_publishing_date::date then 'Approval before processing'
+                    when expected_payslips_published_date::date < expected_payroll_approval_date::date then 'Payslip published before approval'
+                    when expected_pay_date::date < expected_payslips_published_date::date then 'Pay date before payslip published'
+                end
+        end as calendar_health_check
+    from fact_payroll_cycles
+    where is_payroll_calendar_wrong_order = true
+),
+
+unioned_all_calendar_health_check as (
+    select
+        payroll_event_id,
+        'MISSING CALENDAR DATES: ' || calendar_health_check as calendar_health_check
+    from missing_calendar
+    union all
+    select
+        payroll_event_id,
+        'CALENDAR DATES 61 OR MORE AFTER CYCLE START DATE' || ': ' || calendar_health_check as calendar_health_check
+    from calendar_above_threshold
+    union all
+    select
+        payroll_event_id,
+        'CALENDAR DATES 30 OR MORE BEFORE CYCLE START DATE' || ': ' || calendar_health_check as calendar_health_check
+    from calendar_before_cycle_start_date
+    union all
+    select
+        payroll_event_id,
+        'CALENDAR DATES IN WRONG ORDER' || ': ' || calendar_health_check as calendar_health_check
+    from calendar_date_order
 ),
 
 -- cte to identify if it is the CSM or OBM responsible to fix calendar
@@ -24,6 +189,8 @@ cycle_owner as (
 -- cte to get cycle with calendar issues
 payroll_cycle_enriched as (
     select
+        pc.payroll_settings_id,
+        pc.experience_type,
         org.organization_id,
         org.csm_email,
         org.name as organization_name,
@@ -33,12 +200,7 @@ payroll_cycle_enriched as (
         pc.payroll_cycle_reference as cycle_reference,
         pc.cycle_start_date,
         pc.is_first_regular_cycle,
-        case
-            when pc.is_missing_payroll_calendar then 'Calendar is missing'
-            when pc.has_calendar_date_above_threshold then 'Calendar date 61+ days after cycle start date'
-            when pc.has_calendar_date_before_start_date then 'Calendar date 30+ days before cycle start date'
-            when pc.is_payroll_calendar_wrong_order then 'Calendar date in incorrect order'
-        end as calendar_health_check,
+        u.calendar_health_check,
         -- creating link to access calendar data in admin
         'https://admin.deel.network/organizations/'
         || le.organization_id
@@ -53,10 +215,11 @@ payroll_cycle_enriched as (
             on pc.payroll_legal_entity_id = le.legal_entity_id
         inner join {{ ref('dim_organization') }} as org
             on le.organization_id = org.organization_id
+        inner join unioned_all_calendar_health_check as u
+            on pc.payroll_event_id = u.payroll_event_id
     where
-        -- getting the cycle for the next three months as requested by stakeholder
-        -- and cycle with calendar issue
-        pc.cycle_start_date between current_date and current_date + interval '3 month'
+        year(pc.calendar_cycle_start_date) in ('2025', '2026') -- 2025 and 2026 calendar dates as requested by stakeholder
+        and pc.cycle_start_date >= current_date
         and pc.has_payroll_calendar_issue
 ),
 
@@ -140,6 +303,8 @@ final as (
         pc.entity_id,
         pc.entity_country_code,
         pc.entity_name,
+        pc.payroll_settings_id,
+        pc.experience_type,
         pc.organization_id,
         pc.organization_name,
         pc.cycle_reference,

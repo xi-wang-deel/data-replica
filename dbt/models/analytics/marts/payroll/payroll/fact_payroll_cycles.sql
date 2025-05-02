@@ -387,13 +387,20 @@ payroll_packages as (
 check_calendar_quality_exclude_eor as (
     select
         pe.payroll_event_id,
-        calendar.payroll_calendar_id is null as is_missing_payroll_calendar,
+        iff( --noqa
+            {% for dates in calendar_dates %}
+                calendar.{{ dates }} is null or --noqa
+            {% endfor %}
+            calendar.payroll_calendar_id is null,
+            true,
+            false
+        ) as is_missing_payroll_calendar,
 
         -- checking payroll cycle with calendar date 61 or more days after cycle start date.
         -- threshold defined by stakeholder
         case
             {% for dates in calendar_dates %}
-                when (datediff(day, calendar.cycle_start_date, calendar.{{ dates }}) >= 61) then true
+                when coalesce(datediff(day, calendar.cycle_start_date, calendar.{{ dates }}) >= 61, 0) then true
             {% endfor %}
             else false
         end as has_calendar_date_above_threshold,
@@ -401,7 +408,7 @@ check_calendar_quality_exclude_eor as (
         -- checking payroll cycle with calendar date before cycle start date
         case
             {% for dates in calendar_dates %}
-                when (datediff(day, calendar.cycle_start_date, calendar.{{ dates }}) <= -30) then true
+                when coalesce(datediff(day, calendar.cycle_start_date, calendar.{{ dates }}) <= -30, 0) then true
             {% endfor %}
             else false
         end as has_calendar_date_before_start_date,
@@ -416,21 +423,19 @@ check_calendar_quality_exclude_eor as (
                 then
                     -- need to coalesce because one or more calendar dates can be null, although they should have a value of
                     coalesce(
-                        calendar.expected_payroll_submission_date < pe.cycle_start_date
-                        or calendar.expected_payroll_publishing_date < calendar.expected_payroll_submission_date
-                        or calendar.expected_payroll_approval_date < calendar.expected_payroll_publishing_date
-                        or calendar.expected_payroll_funding_date < calendar.expected_payroll_approval_date
-                        or calendar.expected_payslips_published_date < calendar.expected_payroll_funding_date
-                        or calendar.expected_pay_date < calendar.expected_payslips_published_date, true
+                        calendar.expected_payroll_publishing_date::date < calendar.expected_payroll_submission_date::date
+                        or calendar.expected_payroll_approval_date::date < calendar.expected_payroll_publishing_date::date
+                        or calendar.expected_payroll_funding_date::date < calendar.expected_payroll_approval_date::date
+                        or calendar.expected_payslips_published_date::date < calendar.expected_payroll_funding_date::date
+                        or calendar.expected_pay_date::date < calendar.expected_payslips_published_date::date, false
                     )
             else
                 -- need to coalesce because one or more calendar dates can be null, although they should have a value of
                 coalesce(
-                    calendar.expected_payroll_submission_date < pe.cycle_start_date
-                    or calendar.expected_payroll_publishing_date < calendar.expected_payroll_submission_date
-                    or calendar.expected_payroll_approval_date < calendar.expected_payroll_publishing_date
-                    or calendar.expected_payslips_published_date < calendar.expected_payroll_approval_date
-                    or calendar.expected_pay_date < calendar.expected_payslips_published_date, true
+                    calendar.expected_payroll_publishing_date::date < calendar.expected_payroll_submission_date::date
+                    or calendar.expected_payroll_approval_date::date < calendar.expected_payroll_publishing_date::date
+                    or calendar.expected_payslips_published_date::date < calendar.expected_payroll_approval_date::date
+                    or calendar.expected_pay_date::date < calendar.expected_payslips_published_date::date, false
                 )
         end as is_payroll_calendar_wrong_order,
 
@@ -448,13 +453,20 @@ check_calendar_quality_exclude_eor as (
 check_calendar_quality_only_eor as (
     select
         pe.payroll_event_id,
-        calendar.payroll_calendar_id is null as is_missing_payroll_calendar,
+        iff( --noqa
+            {% for dates in eor_calendar_dates %}
+                calendar.{{ dates }} is null or --noqa
+            {% endfor %}
+            calendar.payroll_calendar_id is null,
+            true,
+            false
+        ) as is_missing_payroll_calendar,
 
         -- checking payroll cycle with calendar date 61 or more days after cycle start date.
         -- threshold defined by stakeholder
         case
             {% for dates in eor_calendar_dates %}
-                when (datediff(day, calendar.cycle_start_date, calendar.{{ dates }}) >= 61) then true
+                when coalesce(datediff(day, calendar.cycle_start_date, calendar.{{ dates }}) >= 61, 0) then true
             {% endfor %}
             else false
         end as has_calendar_date_above_threshold,
@@ -462,7 +474,7 @@ check_calendar_quality_only_eor as (
         -- checking payroll cycle with calendar date before cycle start date
         case
             {% for dates in eor_calendar_dates %}
-                when (datediff(day, calendar.cycle_start_date, calendar.{{ dates }}) <= -30) then true
+                when coalesce(datediff(day, calendar.cycle_start_date, calendar.{{ dates }}) <= -30, 0) then true
             {% endfor %}
             else false
         end as has_calendar_date_before_start_date,
@@ -474,10 +486,9 @@ check_calendar_quality_only_eor as (
 
         -- need to coalesce because one or more calendar dates can be null, although they should have a value of
         coalesce(
-            calendar.expected_payroll_submission_date < pe.cycle_start_date
-            or calendar.expected_payroll_publishing_date < calendar.expected_payroll_submission_date
-            or calendar.expected_payslips_published_date < calendar.expected_payroll_publishing_date
-            or calendar.expected_pay_date < calendar.expected_payslips_published_date, true
+            calendar.expected_payroll_publishing_date::date < calendar.expected_payroll_submission_date::date
+            or calendar.expected_payslips_published_date::date < calendar.expected_payroll_publishing_date::date
+            or calendar.expected_pay_date::date < calendar.expected_payslips_published_date::date, false
         ) as is_payroll_calendar_wrong_order,
 
         is_missing_payroll_calendar

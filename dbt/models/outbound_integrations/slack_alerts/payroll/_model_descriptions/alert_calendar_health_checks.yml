@@ -54,3 +54,11 @@ models:
       - name: manager_slack_user_id
         description: |
           {{ doc("alert_calendar_health_checks__manager_slack_user_id") }}
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("alert_calendar_health_checks__payroll_settings_id") }}
+
+      - name: experience_type
+        description: |
+          {{ doc("alert_calendar_health_checks__experience_type") }}
