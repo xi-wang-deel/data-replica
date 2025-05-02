@@ -21,10 +21,6 @@ models:
         description: |
           {{ doc("rpt_treasury_liquidity_daily_unpivot__is_month_last_day_or_now") }}
 
-      - name: is_entity_in_liquidity_equation
-        description: |
-          {{ doc("rpt_treasury_liquidity_daily_unpivot__is_entity_in_liquidity_equation") }}
-
       - name: entity_name
         description: |
           {{ doc("rpt_treasury_liquidity_daily_unpivot__entity_name") }}
@@ -35,4 +31,12 @@ models:
 
       - name: amount_with_sign_usd
         description: |
-          {{ doc("rpt_treasury_liquidity_daily_unpivot__amount_usd") }}
+          {{ doc("rpt_treasury_liquidity_daily_unpivot__amount_with_sign_usd") }}
+
+      - name: amount_eod_fx_usd
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily_unpivot__amount_eod_fx_usd") }}
+
+      - name: amount_eod_fx_with_sign_usd
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily_unpivot__amount_eod_fx_with_sign_usd") }}

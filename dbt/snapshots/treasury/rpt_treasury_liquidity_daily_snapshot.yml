@@ -17,10 +17,6 @@ models:
         description: |
           {{ doc("rpt_treasury_liquidity_daily_unpivot__is_month_last_day_or_now") }}
 
-      - name: is_entity_in_liquidity_equation
-        description: |
-          {{ doc("rpt_treasury_liquidity_daily_unpivot__is_entity_in_liquidity_equation") }}
-
       - name: entity_name
         description: |
           {{ doc("rpt_treasury_liquidity_daily_unpivot__entity_name") }}

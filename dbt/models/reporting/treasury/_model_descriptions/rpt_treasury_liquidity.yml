@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: rpt_treasury_liquidity
+    config:
+      group: finance
+    description:  |
+
+        Final output of liquidity reporting
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily_unpivot__unique_key") }}
+
+      - name: date
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily_unpivot__date") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily_unpivot__is_month_last_day_or_now") }}
+
+      - name: entity_name
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily_unpivot__entity_name") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily_unpivot__amount_usd") }}
+
+      - name: amount_with_sign_usd
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily_unpivot__amount_usd") }}
+
+      - name: amount_eod_fx_usd
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily_unpivot__amount_eod_fx_usd") }}
+
+      - name: amount_eod_fx_with_sign_usd
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily_unpivot__amount_eod_fx_with_sign_usd") }}
