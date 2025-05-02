@@ -113,6 +113,12 @@ view: dim_country_assignments {
     description: "Full name of the assigned profile."
   }
 
+  dimension: assigned_slack_user_id {
+    type: string
+    sql: ${TABLE}.assigned_slack_user_id ;;
+    description: "Slack id of the assigned profile"
+  }
+
   dimension: is_assignment_required {
     type: yesno
     sql: ${TABLE}.is_assignment_required ;;
