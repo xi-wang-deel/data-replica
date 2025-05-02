@@ -254,6 +254,8 @@ view: payroll_qa_flags {
     group_label: "Date Fields"
     datatype: datetime
     timeframes: [
+      raw,
+      time,
       date,
       week,
       month,
