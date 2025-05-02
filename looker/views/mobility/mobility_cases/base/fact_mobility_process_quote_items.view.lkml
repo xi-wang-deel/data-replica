@@ -97,6 +97,12 @@ view: fact_mobility_process_quote_items {
     description: "Quote Item type report type"
   }
 
+  dimension: government_fee_item {
+    type: number
+    sql: ${TABLE}.quote_item_total_government_fee_items ;;
+    description: "Quote Item flag whether the item is considered a government fee. Values are either 0 for false or 1 for true"
+  }
+
 #}
 
 ##################

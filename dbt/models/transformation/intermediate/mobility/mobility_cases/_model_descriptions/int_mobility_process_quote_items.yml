@@ -43,3 +43,9 @@ models:
       - name: quote_item_type_report_type
         description: |
           {{ doc("deel_mobility_quote_item_type__report_type") }}
+
+      - name: quote_item_total_government_fee_items
+        description: |
+          {{ doc("int_mobility_process_quote_items__quote_item_total_government_fee_items") }}
+
+
