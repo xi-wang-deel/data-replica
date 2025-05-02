@@ -176,6 +176,9 @@ class SnowflakeToSalesforceOperator(BaseOperator):
     def get_snowflake_data(self, last_updated_at):
         """Fetch data from Snowflake"""
         table_name = self.model_config["table_name"]
+        order_by = (
+            self.model_config["order_by"] if "order_by" in self.model_config else ""
+        )
         query = self.model_config["query"] if "query" in self.model_config else None
         where_clause = (
             "and " + self.model_config["where_clause"]
@@ -188,11 +191,12 @@ class SnowflakeToSalesforceOperator(BaseOperator):
         ]
 
         snowflake_query = f"""select {','.join(columns)} from {table_name}
-            where updated_at > '{last_updated_at}' {where_clause} order by updated_at asc;"""
+            where updated_at > '{last_updated_at}' {where_clause} order by updated_at asc {order_by};"""
         if query:
             snowflake_query = query
         last_update_query = f"select max(updated_at::timestamp_ntz) from {table_name}"
         log.info(snowflake_query)
+
         with snowflake_connection() as conn:
             cursor = conn.cursor()
             cursor.execute(snowflake_query)
@@ -583,10 +587,14 @@ class SnowflakeToSalesforceOperator(BaseOperator):
             or self.operation == "delete_insert"
             else False
         )
-
+        skip_old_failed = (
+            self.model_config["skip_old_failed"]
+            if "skip_old_failed" in self.model_config
+            else False
+        )
         # Fetch data from Snowflake and updated latest updated_at
         columns, rows, latest_updated_at = self.get_snowflake_data(last_updated_at)
-        if not is_full_resync:
+        if not is_full_resync and not skip_old_failed:
             rows_failed = self.get_previous_failed_records(columns)
             log.info(f"Previous Failed Records count: {len(rows_failed)}")
             rows = list(set(rows_failed + rows))
@@ -595,7 +603,9 @@ class SnowflakeToSalesforceOperator(BaseOperator):
             log.info("No new data to upload")
             raise AirflowSkipException("No new data to upload")
 
-        injest_action = "insert" if self.operation == "delete_insert" else "upsert"
+        injest_action = (
+            "insert" if self.operation == "delete_insert" else self.operation
+        )
 
         self.upload_bulk_data(columns, rows, context, injest_action)
 
