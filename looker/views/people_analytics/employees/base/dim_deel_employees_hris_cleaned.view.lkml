@@ -1024,6 +1024,30 @@ view: dim_deel_employees_hris_cleaned {
     description: "Segment the user is supporting, mapped to SMB / MM / ENT. In case of multiple segments specified no_business_unit_attributed will be used"
   }
 
+  dimension: contract_deel_region {
+    type: string
+    sql: ${TABLE}.contract_deel_region ;;
+    description: "The region of the contract country"
+  }
+
+  dimension: contract_deel_sub_region {
+    type: string
+    sql: ${TABLE}.contract_deel_sub_region ;;
+    description: "The sub region of the contract country"
+  }
+
+  dimension: residence_deel_region {
+    type: string
+    sql: ${TABLE}.residence_deel_region ;;
+    description: "The region of the residence country"
+  }
+  
+  dimension: residence_deel_sub_region {
+    type: string
+    sql: ${TABLE}.residence_deel_sub_region ;;
+    description: "The sub region of the residence country"
+  }
+
 #}
 
 }
