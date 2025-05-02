@@ -121,25 +121,47 @@
 'mobile_app_clients'
 ] %}
 
-with unioned as (
-    {% for feature in pdh_features %}
-        {% set model = 'int_pdh_feature_' ~ feature %}
+{% set pdh_products = [
+'sales_deel_eor'
+] %}
 
+with unioned as (
+    -- Include int_pdh_feature_ models
+    {% for feature in pdh_features %}
+        {% set model_feature = 'int_pdh_feature_' ~ feature %}
         select *
-        from {{ ref(model) }}
+        from {{ ref(model_feature) }}
 
         {% if is_incremental() %} --noqa
-            where reporting_date >= (
-                select coalesce(max(reporting_date), '2015-01-01')
+            where {{ this }}.reporting_date >= (
+                select coalesce(max({{ this }}.reporting_date), '2015-01-01')
                 from {{ this }}
-                where feature_name = '{{ feature }}'
+                where {{ this }}.feature_name = '{{ feature }}'
+            ) --noqa
+        {% endif %} --noqa
+
+        {% if not loop.last or pdh_products | length > 0 %}
+            union all
+        {% endif %}
+    {% endfor %}
+
+    -- Include int_pdh_product_ models
+    {% for product in pdh_products %}
+        {% set model_product = 'int_pdh_product_' ~ product %}
+        select *
+        from {{ ref(model_product) }}
+
+        {% if is_incremental() %} --noqa
+            where {{ this }}.reporting_date >= (
+                select coalesce(max({{ this }}.reporting_date), '2015-01-01')
+                from {{ this }}
+                where {{ this }}.feature_name = '{{ product }}'
             ) --noqa
         {% endif %} --noqa
 
         {% if not loop.last %}
             union all
         {% endif %}
-
     {% endfor %}
 )
 

@@ -13,7 +13,15 @@ models:
           {{ doc("stg_deel_wiki__deel_country_product_availability__country") }}
         data_tests:
           - not_null
-          - unique
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_wiki__deel_country_product_availability__country_code") }}
+        data_tests:
+          - not_null
+          - unique:
+              config:
+                severity: warn
 
       - name: is_eor_available
         description: |

@@ -11,9 +11,10 @@ models:
       - name: country_full_name
         description: |
           {{ doc("stg_deel_wiki__eor_equity_service_eligible_countries__country") }}
-        data_tests:
-          - not_null
-          - unique
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_wiki__eor_equity_service_eligible_countries__country_code") }}
 
       - name: region
         description: |

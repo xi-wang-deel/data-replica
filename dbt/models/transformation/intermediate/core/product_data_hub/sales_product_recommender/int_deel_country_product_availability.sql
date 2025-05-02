@@ -10,7 +10,7 @@
 with final as (
     select
         cpe.country as country_full_name,
-        {{ get_country_code('cpe.country') }} as country_code,
+        cpe.country_code,
         case
             when cpe.is_eor_available = 'N/A' or cpe.is_eor_available = '' then false
             when cpe.is_eor_available ilike 'no%' then false

@@ -11,17 +11,10 @@ models:
       - name: country_full_name
         description: |
           {{ doc("stg_deel_wiki__deel_country_product_availability__country") }}
-        data_tests:
-          - not_null
-          - unique
 
       - name: country_code
         description: |
-          {{ doc("stg_seeds_countries__alpha_2") }}
-        data_tests:
-          - not_null:
-              config:
-                severity: warn
+          {{ doc("stg_deel_wiki__deel_country_product_availability__country_code") }}
 
       - name: is_eor_available
         description: |

@@ -73,6 +73,7 @@ def model(dbt, session):
     headers = [
         "region",
         "country",
+        "country_code",
         "grant_through_deel",
         "direct_grant",
     ]
@@ -101,24 +102,25 @@ def model(dbt, session):
     # Combine the two DataFrames
     combined_df = pd.concat([df1, df2], ignore_index=True)
 
-    # Remove rows where the "country" column is null or empty
-    combined_df = combined_df[
-        combined_df["country"].notnull() & (combined_df["country"] != "")
-    ]
-
-    # Remove rows with non-unique "country" values
-    combined_df = combined_df.drop_duplicates(subset=["country"], keep="first")
-
     # Define Snowflake-compatible schema
     schema = StructType(
         [
             StructField("region", StringType()),
             StructField("country", StringType()),
+            StructField("country_code", StringType()),
             StructField("grant_through_deel", StringType()),
             StructField("direct_grant", StringType()),
             StructField("extracted_at", TimestampType()),
         ]
     )
+
+    # Remove rows where the "country" column is null or empty or country_code is empty
+    df = df[
+        df["country"].notnull()
+        & (df["country"] != "")
+        & (df["country_code"] != "-")
+        & (df["country_code"] != "")
+    ]
 
     # Create Snowpark DataFrame with explicit schema
     snowpark_df = session.create_dataframe(combined_df.values.tolist(), schema=schema)

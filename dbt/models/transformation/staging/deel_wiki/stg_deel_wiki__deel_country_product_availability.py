@@ -68,6 +68,7 @@ def model(dbt, session):
 
     headers = [
         "country",
+        "country_code",
         "is_eor_available",
         "is_ic_available",
         "is_cor_available",
@@ -101,6 +102,7 @@ def model(dbt, session):
     schema = StructType(
         [
             StructField("country", StringType()),
+            StructField("country_code", StringType()),
             StructField("is_eor_available", StringType()),
             StructField("is_ic_available", StringType()),
             StructField("is_cor_available", StringType()),
@@ -113,11 +115,13 @@ def model(dbt, session):
             StructField("extracted_at", TimestampType()),
         ]
     )
-    # Remove rows where the "country" column is null or empty
-    df = df[df["country"].notnull() & (df["country"] != "")]
-
-    # Remove rows with non-unique "country" values
-    df = df.drop_duplicates(subset=["country"], keep="first")
+    # Remove rows where the "country" column is null or empty or country_code is empty
+    df = df[
+        df["country"].notnull()
+        & (df["country"] != "")
+        & (df["country_code"] != "-")
+        & (df["country_code"] != "")
+    ]
 
     # Create Snowpark DataFrame with explicit schema
     snowpark_df = session.create_dataframe(df.values.tolist(), schema=schema)

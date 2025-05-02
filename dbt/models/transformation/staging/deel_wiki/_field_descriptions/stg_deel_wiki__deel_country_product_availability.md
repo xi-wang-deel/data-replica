@@ -4,6 +4,10 @@
 Given country
 {% enddocs %}
 
+{% docs stg_deel_wiki__deel_country_product_availability__country_code %}
+2 letter alpha code for the given country
+{% enddocs %}
+
 {% docs stg_deel_wiki__deel_country_product_availability__is_eor_available %}
 Is Deel EOR (Employer of Record) available in this country?
 {% enddocs %}

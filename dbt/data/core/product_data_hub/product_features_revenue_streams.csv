@@ -47,3 +47,4 @@ bgc_request_criminal_record_check,background_checks
 bgc_request_employment_verification,background_checks
 bgc_deel_basic,background_checks
 bgc_deel_international,background_checks
+sales_deel_eor,eor_monthly_fee

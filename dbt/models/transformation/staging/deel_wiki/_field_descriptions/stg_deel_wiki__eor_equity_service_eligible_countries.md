@@ -4,6 +4,10 @@
 Given country
 {% enddocs %}
 
+{% docs stg_deel_wiki__eor_equity_service_eligible_countries__country_code %}
+2 letter country code
+{% enddocs %}
+
 {% docs stg_deel_wiki__eor_equity_service_eligible_countries__region %}
 Given country region
 {% enddocs %}
