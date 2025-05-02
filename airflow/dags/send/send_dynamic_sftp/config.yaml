@@ -31,6 +31,8 @@
   file_prefix: test_deel_be_payroll
   date_format: "%Y%m%d"
   encrypt_data: true
+  data_filters:
+    - dsp_country='belgium'
 
 
 - name: amazon_dsp_deel_it_payroll_report
@@ -44,19 +46,55 @@
   file_prefix: test_deel_it_payroll
   date_format: "%Y%m%d"
   encrypt_data: true
+  data_filters:
+    - dsp_country='italy'
 
 
 - name: amazon_dsp_deel_au_payroll_report
-  description: Send Deel Australia DSP payroll report to Amazon SFTP bucket
+  description: Send Deel Australia DSP payroll report to Amazon SFTP bucket on weekly basis
   owner: data_platform
-  schedule_interval: '0 0 3 * *' # 3rd day of month
+  schedule_interval: '0 12 * * 4' # Every Thursday at 1200 UTC
   secret: AMAZON_DEEL_AU_SFTP
   schema: dbt_customer_analytics
-  table: deel_payroll_report_test
+  table: deel_dsp_payroll_report
   sftp_folder_name: "deel_au_dsp/"
-  file_prefix: test_deel_au_payroll
+  file_prefix: deel_au_payroll
   date_format: "%Y%m%d"
   encrypt_data: true
+  data_filters:
+    - dsp_country='australia'
+    - date_trunc('day', fep.cycle_start_date::date) = dateadd(day, -11, '2025-05-01'::date)
+    - date_trunc('day', fep.cycle_end_date::date) = dateadd(day, -5, '2025-05-01'::date)
+
+
+- name: amazon_dsp_deel_au_employee_profile_report
+  description: Send Deel Australia DSP employee profile report to Amazon SFTP bucket on weekly basis
+  owner: data_platform
+  schedule_interval: '0 12 * * 4' # Every Thursday at 1200 UTC
+  secret: AMAZON_DEEL_AU_SFTP
+  schema: dbt_customer_analytics
+  table: deel_dsp_employee_profile_report
+  sftp_folder_name: "deel_au_dsp/"
+  file_prefix: deel_au_employee_profile
+  date_format: "%Y%m%d"
+  encrypt_data: true
+  data_filters:
+    - dsp_country='australia'
+
+
+- name: amazon_dsp_deel_au_payroll_pto_report
+  description: Send Deel Australia DSP payroll pto report to Amazon SFTP bucket on weekly basis
+  owner: data_platform
+  schedule_interval: '0 12 * * 4' # Every Thursday at 1200 UTC
+  secret: AMAZON_DEEL_AU_SFTP
+  schema: dbt_customer_analytics
+  table: deel_dsp_payroll_pto_report
+  sftp_folder_name: "deel_au_dsp/"
+  file_prefix: deel_au_payroll_pto
+  date_format: "%Y%m%d"
+  encrypt_data: true
+  data_filters:
+    - dsp_country='australia'
 
 
 - name: amazon_dsp_deel_nl_payroll_report
@@ -70,3 +108,5 @@
   file_prefix: test_deel_nl_payroll
   date_format: "%Y%m%d"
   encrypt_data: true
+  data_filters:
+    - dsp_country='netherlands'

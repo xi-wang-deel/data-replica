@@ -28,7 +28,7 @@ def define_schema() -> Dict[str, Any]:
                 "client_type": {"type": "string"},
                 "append_date": {"type": "boolean"},
                 "date_format": {"type": "string"},
-                "data_filters": {"type": "list"},
+                "data_filters": {"type": "array"},
                 "file_delimeter": {"type": "string"},
                 "encrypt_data": {"type": "boolean"},
             },

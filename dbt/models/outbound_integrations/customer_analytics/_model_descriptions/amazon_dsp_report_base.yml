@@ -1,0 +1,118 @@
+version: 2
+
+models:
+  - name: amazon_dsp_report_base
+    config:
+      group: data_platform
+    description: |
+      Base model for Amazon DSP (Delivery Service Partners) reports that contains employee data for DSP organizations.
+      This model joins DSP organization data with worker information for reporting purposes.
+    columns:
+      - name: dsp_country
+        description: |
+          {{ doc("amazon_dsp_report_base__dsp_country") }}
+        data_tests:
+          - not_null
+        
+      - name: company_name
+        description: |
+          {{ doc("amazon_dsp_report_base__company_name") }}
+        
+      - name: business_unit_code
+        description: |
+          {{ doc("amazon_dsp_report_base__business_unit_code") }}
+        
+      - name: dsp_short_code
+        description: |
+          {{ doc("amazon_dsp_report_base__dsp_short_code") }}
+        
+      - name: delivery_station
+        description: |
+          {{ doc("amazon_dsp_report_base__delivery_station") }}
+        
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+        data_tests:
+          - unique
+          - not_null
+        
+      - name: transporter_id
+        description: |
+          {{ doc("amazon_dsp_report_base__transporter_id") }}
+        
+      - name: legal_last_name
+        description: |
+          {{ doc("stg_deel_public__profile__last_name") }}
+        
+      - name: legal_first_name
+        description: |
+          {{ doc("stg_deel_public__profile__first_name") }}
+        
+      - name: job_title
+        description: |
+          {{ doc("int_contracts__job_title") }}
+        
+      - name: city
+        description: |
+          {{ doc("amazon_dsp_report_base__city") }}
+        
+      - name: start_date
+        description: |
+          {{ doc("int_contract_milestone_dates__first_work_date") }}
+        
+      - name: years_of_service
+        description: |
+          {{ doc("amazon_dsp_report_base__years_of_service") }}
+        
+      - name: position_status
+        description: |
+          {{ doc("amazon_dsp_report_base__position_status") }}
+        
+      - name: date_of_birth
+        description: |
+          {{ doc("amazon_dsp_report_base__date_of_birth") }}
+        
+      - name: employee_age
+        description: |
+          {{ doc("amazon_dsp_report_base__employee_age") }}
+        
+      - name: national_id
+        description: |
+          {{ doc("amazon_dsp_report_base__national_id") }}
+        
+      - name: national_id_expiration_date
+        description: |
+          {{ doc("amazon_dsp_report_base__national_id_expiration_date") }}
+        
+      - name: license_certification_id
+        description: |
+          {{ doc("amazon_dsp_report_base__license_certification_id") }}
+        
+      - name: license_certification_expiration_date
+        description: |
+          {{ doc("amazon_dsp_report_base__license_certification_expiration_date") }}
+        
+      - name: compensation_rate
+        description: |
+          {{ doc("int_employment_terms__compensation_rate") }}
+        
+      - name: compensation_scale
+        description: |
+          {{ doc("int_employment_terms__compensation_scale") }}
+        
+      - name: termination_end_date
+        description: |
+          {{ doc("int_contract_terminations__termination_end_date") }}
+        
+      - name: termination_reason
+        description: |
+          {{ doc("int_contract_terminations__termination_reason") }}
+        
+      - name: first_work_date
+        description: |
+          {{ doc("int_contract_milestone_dates__first_work_date") }}
+        
+      - name: actual_end_date
+        description: |
+          {{ doc("int_contract_milestone_dates__actual_end_date") }}

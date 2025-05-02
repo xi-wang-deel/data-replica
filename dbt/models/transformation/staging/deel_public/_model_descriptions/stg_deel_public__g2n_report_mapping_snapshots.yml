@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: stg_deel_public__g2n_report_mapping_snapshots
+    config:
+      group: payroll
+    description: |
+      This staging file is for preparing the raw.deel_public.g2n_report_mapping_snapshots source for downstream data modeling.
+    columns:
+      - name: g2n_report_mapping_id
+        description: |
+          {{ doc("stg_deel_public__g2n_report_mapping_snapshots__g2n_report_mapping_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: payroll_report_column_id
+        description: |
+          {{ doc("stg_deel_public__g2n_report_mapping_snapshots__payroll_report_column_id") }}
+      
+      - name: g2n_report_id
+        description: |
+          {{ doc("stg_deel_public__g2n_report_mapping_snapshots__g2n_report_id") }}
+      
+      - name: invoice_line_item_type
+        description: |
+          {{ doc("stg_deel_public__g2n_report_mapping_snapshots__invoice_line_item_type") }}
+      
+      - name: label
+        description: |
+          {{ doc("stg_deel_public__g2n_report_mapping_snapshots__label") }}
+      
+      - name: unit_of_measure
+        description: |
+          {{ doc("stg_deel_public__g2n_report_mapping_snapshots__unit_of_measure") }}
+      
+      - name: sub_category_name
+        description: |
+          {{ doc("stg_deel_public__g2n_report_mapping_snapshots__sub_category_name") }}
+      
+      - name: category_name
+        description: |
+          {{ doc("stg_deel_public__g2n_report_mapping_snapshots__category_name") }}
+      
+      - name: item_order
+        description: |
+          {{ doc("stg_deel_public__g2n_report_mapping_snapshots__item_order") }}
+      
+      - name: sub_category_order
+        description: |
+          {{ doc("stg_deel_public__g2n_report_mapping_snapshots__sub_category_order") }}
+      
+      - name: category_order
+        description: |
+          {{ doc("stg_deel_public__g2n_report_mapping_snapshots__category_order") }}
+      
+      - name: appears_on_g2n
+        description: |
+          {{ doc("stg_deel_public__g2n_report_mapping_snapshots__appears_on_g2n") }}
+      
+      - name: included_in_g2n_report
+        description: |
+          {{ doc("stg_deel_public__g2n_report_mapping_snapshots__included_in_g2n_report") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__g2n_report_mapping_snapshots___fivetran_synced") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__g2n_report_mapping_snapshots__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__g2n_report_mapping_snapshots__created_at") }}
+      

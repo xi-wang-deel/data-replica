@@ -407,3 +407,4 @@ sources:
       - name: task_resources
       - name: task_types
       - name: partner_portal_organizations
+      - name: g2n_report_mapping_snapshots

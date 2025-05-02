@@ -50,7 +50,7 @@ g2n_amount as (
         sum(employer_contribution) as employer_contribution,
         sum(employer_other_liabilities) as employer_other_liabilities
     from {{ ref('ddd_int_g2n_report_items_flattened') }}
-    group by 1, 2
+    group by all
 ),
 
 payroll_events as (
@@ -90,6 +90,7 @@ final as (
     select
         -- IDs
         payslips.payslip_id,
+        payslips.payroll_event_external_id,
         payslips.contract_oid as contract_id,
         payslips.deel_people_id,
         orgs.organization_uuid as organization_id,
@@ -98,6 +99,7 @@ final as (
         payslips.contract_type,
         payslips.contract_category,
         payslips.payslip_status,
+        payroll_events.payroll_event_type,
         cc.compensation_currency,
 
         -- Numerics
