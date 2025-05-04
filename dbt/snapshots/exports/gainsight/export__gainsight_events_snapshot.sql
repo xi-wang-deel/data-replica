@@ -520,6 +520,36 @@
         group by 1, 2, 3, 4, 5
     ),
 
+    peo_state_registration_orgs as (
+        select *
+        from {{ ref('dim_organization') }}
+        where
+            total_contracts_ever > 0  -- in BI show only organizations with at least 1 contract or SF account
+            or account_id is not null
+            or is_deel_it_enabled  -- Historic Hofy customers won't have contracts but still have revenue
+    ),
+
+    peo_state_registration as (
+        select
+            fledr.organization_id,
+            org.name as organization_name,
+            fledr.legal_entity_document_requirements_name as document_required,
+            fledr.updated_at as timestamp,
+            fledr.status as status,
+            fledr.legal_entity_id,
+            (fledr.organization_id || fledr.legal_entity_document_requirement_id)::int as tech_id
+        from peo_state_registration_orgs as org
+            left join {{ ref('dim_legal_entity') }} as dle
+                on org.organization_id = dle.organization_id
+            left join {{ ref('fact_legal_entity_document_requests') }} as fledr
+                on dle.legal_entity_id = fledr.legal_entity_id
+        where
+            org.is_deel_peo_enabled
+            and fledr.legal_entity_document_requirements_product_type = 'PEO'
+            and fledr.organization_id is not null
+            and fledr.status in ('REJECTED', 'REQUESTED')
+    ),
+
     -----------------------
     -----------------------
 
@@ -1211,6 +1241,23 @@
                 'Field Completion Rate', cast(round(field_completion_rate * 100, 0) as int) || '%'
             ) as meta_data
         from us_tax_registrations
+
+        union all
+
+        select
+            'Missing PEO State Registration Documents' as event,
+            timestamp,
+            organization_id,
+            null as profile_id,
+            tech_id,
+            null as events_count,
+            'https://admin.deel.network/organizations/' || organization_id || '/entities/' || legal_entity_id as admin_link,
+            object_construct(
+                'Entity Name', organization_name,
+                'Status', status,
+                'Document required', document_required
+            ) as meta_data
+        from peo_state_registration
     )
 
     select
