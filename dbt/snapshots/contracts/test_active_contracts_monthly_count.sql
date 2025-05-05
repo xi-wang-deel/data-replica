@@ -8,7 +8,7 @@
         unique_key='unique_key',
         target_schema = 'contracts',
         strategy='check',
-        check_cols=['active_contracts'],
+        check_cols=['active_contract_count'],
         tags = ['daily'],
     )
 }}

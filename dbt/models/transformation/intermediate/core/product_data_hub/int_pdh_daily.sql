@@ -133,10 +133,10 @@ with unioned as (
         from {{ ref(model_feature) }}
 
         {% if is_incremental() %} --noqa
-            where {{ this }}.reporting_date >= (
-                select coalesce(max({{ this }}.reporting_date), '2015-01-01')
+            where reporting_date >= (
+                select coalesce(max(reporting_date), '2015-01-01')
                 from {{ this }}
-                where {{ this }}.feature_name = '{{ feature }}'
+                where feature_name = '{{ feature }}'
             ) --noqa
         {% endif %} --noqa
 
@@ -152,10 +152,10 @@ with unioned as (
         from {{ ref(model_product) }}
 
         {% if is_incremental() %} --noqa
-            where {{ this }}.reporting_date >= (
-                select coalesce(max({{ this }}.reporting_date), '2015-01-01')
+            where reporting_date >= (
+                select coalesce(max(reporting_date), '2015-01-01')
                 from {{ this }}
-                where {{ this }}.feature_name = '{{ product }}'
+                where feature_name = '{{ product }}'
             ) --noqa
         {% endif %} --noqa
 
