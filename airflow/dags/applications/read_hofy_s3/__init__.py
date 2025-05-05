@@ -1,13 +1,14 @@
 import os
 import logging
+
 from datetime import datetime
-from deel_custom_packages.utils.slack_utils import slack
 from airflow.decorators import dag, task
-from deel_custom_packages.utils.os_utils import get_current_folder_name
-from deel_custom_packages.utils.snowflake_utils import execute_query
 from deel_custom_packages.utils.airflow_utils import is_prod
-from deel_custom_packages.operators.dbt import DbtCoreOperator
 from deel_custom_packages.utils.dbt_utils import dbt_post_execution_callback
+from deel_custom_packages.utils.os_utils import get_current_folder_name
+from deel_custom_packages.utils.slack_utils import slack
+from deel_custom_packages.utils.snowflake_utils import execute_query
+from deel_custom_packages.operators.dbt import DbtCoreOperator
 from applications.read_hofy_s3.utils.utils import CONFIG, HISTORICAL_CONFIG
 
 log = logging.getLogger("airflow.task")
@@ -22,40 +23,44 @@ log = logging.getLogger("airflow.task")
     catchup=False,
     tags=["hofy", "s3", "ingestion"],
     params={
-        "load_historical": False  # set it to true when triggering the DAG manually to only historical snapshots.
+        "load_historical": False,  # set to True when triggering manually for historical snapshots
     },
 )
 def main():
+    """Main DAG: read HoFY S3 data and load into Snowflake, then run dbt."""
 
-    # task to get the context and return the appropriate config
     @task
     def get_config(params):
         """Get the config based on the params"""
         if params["load_historical"]:
             return HISTORICAL_CONFIG
-        else:
-            return CONFIG
+        return CONFIG
 
     @task
-    def load_data(table: str) -> None:
+    def discover_patterns(config: list[dict]) -> dict[str, str]:
+        """Generate filename regex patterns per table from the config."""
+        shard_patterns: dict[str, str] = {}
+        for entry in config:
+            base = entry["s3_key"].split("/")[-1].rsplit(".", 2)[0]
+            shard_patterns[entry["table_name"]] = fr"^{base}_[0-9]{{12}}\.json\.gz$"
+        return shard_patterns
+
+    @task
+    def load_data(table: dict, patterns: dict[str, str]) -> None:
         """
         Loads data from S3 into Snowflake.
 
         This function creates a temporary stage in Snowflake, creates a table using a template,
         and then copies data from the stage into the table.
 
-        Parameters:
-            None
-
-        Returns:
-            None
+        - Creates a temporary stage.
+        - Infers schema and creates table.
+        - Copies files matching the pattern into the table.
         """
-        log.info(f"LOADING TABLE {table['table_name']}")
+        table_name = table["table_name"]
+        log.info(f"LOADING TABLE {table_name}")
         db: str = os.getenv("SNOWFLAKE_RAW_DB")
         file_format = f"{db}.api.JSON_FORMAT_STRIP_ARRAY"
-        stage_name = f"{db}.api.s3_import_hofy_tmp"
-
-        # for csv files.
         if table["s3_key"].endswith(".csv"):
             file_format = f"{db}.api.csv_format_parse_header"
         log.info(f"file_format: {file_format}")
@@ -72,33 +77,38 @@ def main():
             role = "LOADER"
             warehouse = "LOADING"
 
+        stage_name = f"{db}.api.s3_import_hofy_tmp"
+        pattern = patterns[table_name]
+
         create_stage: str = f"""
-            CREATE OR REPLACE temp STAGE {stage_name}
-            URL='s3://{bucket_name}/hofy/'
+            CREATE OR REPLACE STAGE {stage_name}
+            URL='s3://{bucket_name}/hofy/load-testing/bigquery-results/'
             STORAGE_INTEGRATION = {storage_integration}
-            file_format = {file_format};
+            FILE_FORMAT = {file_format};
         """
 
         # Create table using template
         create_table: str = f"""
-            CREATE OR REPLACE TABLE {table['table_name']}
+            CREATE OR REPLACE TABLE {table_name}
             USING TEMPLATE (
-                SELECT ARRAY_AGG(object_construct(*))
-                FROM TABLE(
-                    INFER_SCHEMA(
-                    LOCATION=>'@{stage_name}/{table['s3_key']}',
-                    FILE_FORMAT=>'{file_format}'
-                    )
-                ));
+              SELECT ARRAY_AGG(OBJECT_CONSTRUCT(*))
+              FROM TABLE(
+                INFER_SCHEMA(
+                  LOCATION => '@{stage_name}',
+                  FILE_FORMAT => '{file_format}',
+                  PATTERN     => '{pattern}'
+                )
+              )
+            );
         """
-
-        # Copy data from stage into table
-        copy_into = f"""
-            copy into {table['table_name']}
-            from @{stage_name}/{table['s3_key']}
-            file_format= {file_format}
+        copy_into: str = f"""
+            COPY INTO {table_name}
+            FROM @{stage_name}
+            FILE_FORMAT = {file_format}
+            PATTERN     = '{pattern}'
             MATCH_BY_COLUMN_NAME = CASE_INSENSITIVE;
         """
+
         execute_query(
             [create_stage, create_table, copy_into],
             returns_results=False,
@@ -112,9 +122,10 @@ def main():
         on_failure_callback=dbt_post_execution_callback,
         on_success_callback=dbt_post_execution_callback,
     )
-    # load_data.expand(table=CONFIG) >> dbt_build
+
     config = get_config()
-    load_data.expand(table=config) >> dbt_build
+    patterns = discover_patterns(config=config)
+    load_data.expand(table=config, patterns=patterns) >> dbt_build
 
 
 main()
