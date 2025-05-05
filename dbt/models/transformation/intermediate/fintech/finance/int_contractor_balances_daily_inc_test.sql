@@ -230,7 +230,8 @@ final as (
         balance_date,
 
         -- Timestamps
-        last_synced
+        last_synced,
+        sysdate() as loaded_at
 
     from base_final
 )
