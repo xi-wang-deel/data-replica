@@ -26,6 +26,8 @@ with final as (
         payload['platform']::varchar as platform,
         payload['device']::varchar as device,
         payload['os']::varchar as operating_system,
+        payload['otpProvider']::varchar as otp_provider,
+        payload['grantType']::varchar as grant_type,
 
         get_path(parse_json(payload['deviceDimensions']::varchar), 'height')::number as device_screen_height,
         get_path(parse_json(payload['deviceDimensions']::varchar), 'width')::number as device_screen_width,

@@ -73,3 +73,11 @@ models:
       - name: is_using_2fa
         description: |
           {{ doc("stg_deel_public__profile_events__is_using_2fa") }}
+
+      - name: otp_provider
+        description: |
+          {{ doc("stg_deel_public__profile_events__otp_provider") }}
+
+      - name: grant_type
+        description: |
+          {{ doc("stg_deel_public__profile_events__grant_type") }}

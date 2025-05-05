@@ -34,6 +34,20 @@ view: +mobile_app_metrics_daily {
     description: "Measure for the total number of logins"
   }
 
+  measure: total_mobile_2fa_logins {
+    type: sum
+    sql: ${number_mobile_2fa_logins} ;;
+    drill_fields: [detail*]
+    description: "Measure for the total number of logins through 2FA"
+  }
+
+  measure: total_mobile_qr_logins {
+    type: sum
+    sql: ${number_mobile_qr_logins} ;;
+    drill_fields: [detail*]
+    description: "Measure for the total number of logins through QR scan code"
+  }
+
   measure: total_reviews {
     type: sum
     sql: ${number_reviews} ;;

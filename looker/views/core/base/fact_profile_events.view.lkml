@@ -25,6 +25,7 @@ view: fact_profile_events {
 
   dimension: profile_event_id {
     type: number
+    primary_key: yes
     sql: ${TABLE}.profile_event_id ;;
     description: "profile event id"
   }
@@ -51,6 +52,18 @@ view: fact_profile_events {
     type: string
     sql: ${TABLE}.type ;;
     description: "Type of the change"
+  }
+
+  dimension: otp_provider {
+    type: string
+    sql: ${TABLE}.otp_provider ;;
+    description: "Type of Provider for login"
+  }
+
+  dimension: grant_type {
+    type: string
+    sql: ${TABLE}.grant_type ;;
+    description: "Type of Grant for login"
   }
 
   dimension: payload {

@@ -30,6 +30,14 @@ models:
           description: |
             {{ doc("int_mobile_app__daily_metrics__number_logins") }}
 
+        - name: number_mobile_qr_logins
+          description: |
+            {{ doc("int_mobile_app__daily_metrics__number_mobile_qr_logins") }}
+
+        - name: number_mobile_2fa_logins
+          description: |
+            {{ doc("int_mobile_app__daily_metrics__number_mobile_2fa_logins") }}
+
         - name: number_reviews
           description: |
             {{ doc("int_mobile_app__daily_metrics__number_reviews") }}

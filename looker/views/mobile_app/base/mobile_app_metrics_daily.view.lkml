@@ -57,6 +57,18 @@ view: mobile_app_metrics_daily {
     description: "sum of all the logins from the mobile app"
   }
 
+  dimension: number_mobile_2fa_logins {
+    type: number
+    sql: ${TABLE}.number_mobile_2fa_logins ;;
+    description: "sum of all the logins through MFA"
+  }
+
+  dimension: number_mobile_qr_logins {
+    type: number
+    sql: ${TABLE}.number_mobile_qr_logins ;;
+    description: "sum of all the logins through QR scan code"
+  }
+
   dimension: number_reviews {
     type: number
     sql: ${TABLE}.number_reviews ;;

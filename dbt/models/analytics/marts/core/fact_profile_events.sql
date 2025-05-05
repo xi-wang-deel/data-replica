@@ -26,6 +26,16 @@ with final as (
         device,
         operating_system,
         case
+            when otp_provider = 'app' then 'authenticator_app'
+            when otp_provider = 'deel_app' then 'native_app'
+            else otp_provider
+        end as otp_provider,
+        case
+            when grant_type is null then null
+            when grant_type in ('google', 'password', 'mobileapp2FA', 'qr') then grant_type
+            else 'SSO'
+        end as grant_type,
+        case
             when actor_type = 'AdminAgent' and type = 'account.deletion' then 'Deleted by Admin'
             when actor_type = 'Profile' and type = 'account.deletion' then 'Deleted by User'
         end as deletion_type,

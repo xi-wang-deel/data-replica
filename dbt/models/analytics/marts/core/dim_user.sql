@@ -156,6 +156,11 @@ number_profiles as (
         1
 ),
 
+mfa as (
+    select distinct user_id
+    from {{ ref('stg_deel_public__mobile_mfa_devices') }}
+),
+
 final as (
     select
 
@@ -185,6 +190,8 @@ final as (
         u.preferred_language,
 
         -- Booleans
+        u.totp_secret is not null as has_2fa,
+        mfa.user_id is not null as has_mfa,
         u.can_fallback_to_email_otp,
         u.is_blocked,
         ud.totp_used_and_then_disabled,
@@ -226,6 +233,8 @@ final as (
             on u.user_id = top_nav_users.user_id
         left join amplitude_users
             on u.user_id = amplitude_users.user_id
+        left join mfa
+            on u.user_id = mfa.user_id
 ----
 )
 

@@ -138,7 +138,7 @@ view: dim_user {
   }
 
   dimension: is_blocked {
-    type: string
+    type: yesno
     label: "Is Blocked"
     sql: ${TABLE}."IS_BLOCKED" ;;
   }
@@ -228,6 +228,17 @@ view: dim_user {
     sql: ${TABLE}."WAS_AMPLITUDE_USER_USED_IN_SURVEY" ;;
   }
 
+  dimension: has_2fa {
+    type: yesno
+    description: "Boolean value to check if the user has activated 2 Factor Authentication"
+    sql: ${TABLE}.has_2fa ;;
+  }
+
+  dimension: has_mfa {
+    type: yesno
+    description: "Boolean value to check if the user has activated Mobile App 2 Factor Authentication"
+    sql: ${TABLE}.has_mfa ;;
+  }
 
   dimension_group: backup_email_verified_at {
     type: time

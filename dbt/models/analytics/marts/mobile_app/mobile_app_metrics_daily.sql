@@ -1,4 +1,4 @@
--- mobile_app_metrics_daily.md
+-- mobile_app_metrics_daily.sql
 
 {{
   config(
@@ -17,6 +17,8 @@ with final as (
         date,
         store,
         number_logins,
+        number_mobile_2fa_logins,
+        number_mobile_qr_logins,
         number_reviews,
         total_rating,
         number_downloads,

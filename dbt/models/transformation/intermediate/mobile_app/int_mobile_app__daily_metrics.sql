@@ -108,14 +108,16 @@ logins as (
     select
         iff(operating_system = 'android', 'google_play', 'app_store') as store,
         created_at::date as date,
-        count(distinct profile_event_id) as number_logins
+        count(distinct profile_event_id) as number_logins,
+        count(distinct iff(otp_provider = 'deel_app' and grant_type = 'mobileapp2FA', profile_event_id, null)) as number_mobile_2fa_logins,
+        count(distinct iff(otp_provider = 'deel_app' and grant_type = 'qr', profile_event_id, null)) as number_mobile_qr_logins
     from
         {{ ref('stg_deel_public__profile_events') }}
     where
         type = 'login'
         and platform = 'mobile'
     group by
-        1, 2
+        all
 ),
 
 final as (
@@ -124,6 +126,8 @@ final as (
         cross_join.date,
         cross_join.store,
         logins.number_logins,
+        logins.number_mobile_2fa_logins,
+        logins.number_mobile_qr_logins,
         ratings.number_reviews,
         ratings.total_rating,
         downloads.number_downloads,

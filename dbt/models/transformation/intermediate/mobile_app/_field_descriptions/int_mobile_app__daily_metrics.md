@@ -20,6 +20,14 @@ sum of all the downloads from the stores
 sum of all the logins from the mobile app
 {% enddocs %}
 
+{% docs int_mobile_app__daily_metrics__number_mobile_qr_logins %}
+sum of all the logins from the mobile app via QR code
+{% enddocs %}
+
+{% docs int_mobile_app__daily_metrics__number_mobile_2fa_logins %}
+sum of all the logins from the mobile app via 2FA authentication
+{% enddocs %}
+
 {% docs int_mobile_app__daily_metrics__number_reviews %}
 number of reviews in both stores
 {% enddocs %}

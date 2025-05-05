@@ -87,3 +87,11 @@ fivetran synced timestamp
 {% docs stg_deel_public__profile_events__is_using_2fa %}
 Indicates whether 2FA was used during login.
 {% enddocs %}
+
+{% docs stg_deel_public__profile_events__otp_provider %}
+Indicates method used to deliver the one-time password (OTP) for login verification.
+{% enddocs %}
+
+{% docs stg_deel_public__profile_events__grant_type %}
+Indicates method used to complete the login (Google, QR, Mobile App, etc.).
+{% enddocs %}
