@@ -57,10 +57,12 @@ with source_data as (
         where is_current = true
     ),
 {% else %}
-latest_target as (
-    select null as unique_key, null as hash_val
-    where false
-),
+    latest_target as (
+        select
+            null as unique_key,
+            null as hash_val
+        where false
+    ),
 {% endif %}
 
 new_changes as (
@@ -82,5 +84,5 @@ final as (
 
 select
     {{ dbt_utils.generate_surrogate_key(['unique_key', 'is_current']) }} as surrogate_key,
-    final.* exclude (unique_key),
+    *
 from final
