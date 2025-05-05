@@ -64,6 +64,8 @@ view: +reconciliation_account_receivable {
         adjusted_parent_deel_organization_type,
         adjusted_parent_status,
         adjusted_parent_fintech_invoice_payment_status,
+        days_due_to_paid,
+        aging_category,
         platform_amount_usd,
         platform_amount_lc,
         netsuite_amount_max_date_usd,
@@ -455,10 +457,10 @@ view: +reconciliation_account_receivable {
     type: number
     group_label: "Aging metrics"
     sql: case
-            when ${source_platform_ar} = 'platform_unpaid' then datediff('day', ${due_date}, coalesce(${paid_raw}, current_timestamp))
-            when ${source_platform_ar} = 'tms_paid_after_date' then datediff('day', ${due_date}, coalesce(${parent_transaction_created_raw}, current_timestamp))
-            when ${source_platform_ar} = 'tms_unpaid' then datediff('day', ${due_date}, coalesce(${adjusted_parent_paid_raw}, current_timestamp))
-            when ${source_platform_ar} = 'tms_unpaid_shield' then datediff('day', ${due_date}, coalesce(${parent_paid_raw}, current_timestamp))
+            when ${source_platform_ar} = 'platform_unpaid' then datediff('day', ${due_date}, coalesce(${paid_raw}, current_date()))
+            when ${source_platform_ar} = 'tms_paid_after_date' then datediff('day', ${due_date}, coalesce(${parent_transaction_created_raw}, current_date()))
+            when ${source_platform_ar} = 'tms_unpaid' then datediff('day', ${due_date}, coalesce(${adjusted_parent_paid_raw}, current_date()))
+            when ${source_platform_ar} = 'tms_unpaid_shield' then datediff('day', ${due_date}, coalesce(${parent_paid_raw}, current_date()))
          end ;;
     description: "Number of days between due date and payment."
     drill_fields: [detail*]
@@ -472,8 +474,13 @@ view: +reconciliation_account_receivable {
             when ${days_due_to_paid} <= 30 then '02. 0-30'
             when ${days_due_to_paid} <= 60 then '03. 31-60'
             when ${days_due_to_paid} <= 90 then '04. 61-90'
+            when ((${source_platform_ar} = 'platform_unpaid' and ${paid_raw} is null)
+                  or (${source_platform_ar} = 'tms_paid_after_date' and ${parent_transaction_created_raw} is null)
+                  or (${source_platform_ar} = 'tms_unpaid' and ${adjusted_parent_paid_raw} is null)
+                  or (${source_platform_ar} = 'tms_unpaid_shield' and ${parent_paid_raw} is null))
+              then '06. Unpaid as of today'
             when ${days_due_to_paid} > 90 then '05. 90+'
-            else '06. Others'
+            else '07. Others'
          end ;;
     description: "Agging categories based on days due to paid."
     drill_fields: [detail*]
