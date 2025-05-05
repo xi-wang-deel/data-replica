@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: fact_mysales_users_daily
+    config:
+      group: connectivity
+    description: |
+      This model shows the daily activity of account executives/managers based on MySales page views from Amplitude.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: reporting_date
+        description: |
+          {{ doc("common_fields__reporting_date") }}
+
+      - name: salesforce_user_id
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__user_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__profile__profile_id") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__email") }}
+
+      - name: sales_role
+        description: |
+          {{ doc("int_salesforce_users_daily__sales_role") }}
+
+      - name: region
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__region") }}
+
+      - name: segment
+        description: |
+          {{ doc("int_salesforce_users_daily__segment") }}
