@@ -119,7 +119,7 @@ view: rpt_onboarding_project {
 
   dimension: days_since_creation {
     group_label: "Numeric Dimensions"
-    label: "Days to Assign"
+    label: "Days Since Creation"
     type: number
     sql: ${TABLE}.days_since_creation ;;
     description: "Number of days between Created Date and Current Date."
@@ -143,7 +143,7 @@ view: rpt_onboarding_project {
 
   dimension: is_sla_breach {
     group_label: "Flags"
-    label: "Is Unassigned"
+    label: "Is SLA Breach"
     type: yesno
     sql: ${TABLE}.is_sla_breach ;;
     description: "Flag determining whether or not the onboarding project is in breach of the SLA (unassigned for more than 24h since creation)."
