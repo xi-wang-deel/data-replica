@@ -2,6 +2,8 @@ import os
 
 from deel_custom_packages.utils.airflow_utils import is_prod
 
+from deel_custom_packages.hooks.snowflake_estuary_persistence_hook import SnowflakeEstuaryPersistenceHook
+
 
 def get_ingestion_config() -> dict:
     """
@@ -46,3 +48,25 @@ def get_ingestion_config() -> dict:
             "default_parallelism": 15
         }
     ]
+
+
+def get_snowflake_persistence_hook(ingestion_config: dict) -> SnowflakeEstuaryPersistenceHook:
+    """
+    Returns Estuary's persistence hook instance
+
+    Args:
+        ingestion_config (dict): A dictionary containing the target ingestion configuration.
+
+    Returns:
+        SnowflakeEstuaryPersistenceHook: An instance of SnowflakeEstuaryPersistenceHook.
+    """
+
+    return SnowflakeEstuaryPersistenceHook(
+        snowflake_landing_database=ingestion_config.get("snowflake_landing_database"),
+        snowflake_raw_database=ingestion_config.get("snowflake_raw_database"),
+        snowflake_role=ingestion_config.get("snowflake_role"),
+        snowflake_warehouse=ingestion_config.get("snowflake_warehouse"),
+        estuary_collection_prefix=ingestion_config.get("estuary_collection_prefix"),
+        estuary_materialization_prefix=ingestion_config.get("estuary_materialization_prefix"),
+        max_parallelism=ingestion_config.get("max_query_parallelism")
+    )

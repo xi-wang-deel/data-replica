@@ -19,9 +19,10 @@ from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import dag_failure_callback
 
-from data_ingestion.estuary_cdc_raw_ingestion.config.estuary_flow_config import get_ingestion_config
-
-from deel_custom_packages.hooks.snowflake_estuary_persistence_hook import SnowflakeEstuaryPersistenceHook
+from data_ingestion.estuary_cdc_raw_ingestion.config.estuary_flow_config import (
+    get_ingestion_config,
+    get_snowflake_persistence_hook
+)
 
 
 @dag(
@@ -56,50 +57,41 @@ def main():
 
         with TaskGroup(group_id=f"{ingestion_config.get('source_db', '')}_ingestion") as ingestion_tasks:
 
-            snowflake_streaming_hook = SnowflakeEstuaryPersistenceHook(
-                snowflake_landing_database=ingestion_config.get("snowflake_landing_database"),
-                snowflake_raw_database=ingestion_config.get("snowflake_raw_database"),
-                snowflake_role=ingestion_config.get("snowflake_role"),
-                snowflake_warehouse=ingestion_config.get("snowflake_warehouse"),
-                estuary_collection_prefix=ingestion_config.get("estuary_collection_prefix"),
-                estuary_materialization_prefix=ingestion_config.get("estuary_materialization_prefix"),
-                max_parallelism=ingestion_config.get("max_query_parallelism")
-            )
-
+            snowflake_streaming_hook_instance = get_snowflake_persistence_hook(ingestion_config=ingestion_config)
             ingestion_schema_pattern = ingestion_config.get('snowflake_schema_pattern')
 
             @task
-            def create_snowflake_streams(snowflake_schema_pattern: str):
+            def create_snowflake_streams(snowflake_schema_pattern: str, snowflake_streaming_hook):
                 snowflake_streaming_hook.create_snowflake_streams(
                     snowflake_schema_pattern=snowflake_schema_pattern
                 )
 
             @task
-            def create_snowflake_raw_objects(snowflake_schema_pattern: str):
+            def create_snowflake_raw_objects(snowflake_schema_pattern: str, snowflake_streaming_hook):
                 snowflake_streaming_hook.create_snowflake_raw_tables(
                     snowflake_schema_pattern=snowflake_schema_pattern
                 )
 
             @task
-            def add_new_columns_to_raw_objects(snowflake_schema_pattern):
+            def add_new_columns_to_raw_objects(snowflake_schema_pattern, snowflake_streaming_hook):
                 snowflake_streaming_hook.add_new_columns_to_raw(
                     snowflake_schema_pattern=snowflake_schema_pattern
                 )
 
             @task
-            def merge_snowflake_raw_data(snowflake_schema_pattern):
+            def merge_snowflake_raw_data(snowflake_schema_pattern, snowflake_streaming_hook):
                 snowflake_streaming_hook.merge_raw_data(
                     snowflake_schema_pattern=snowflake_schema_pattern
                 )
 
             (
                 [
-                    create_snowflake_streams(ingestion_schema_pattern),
+                    create_snowflake_streams(ingestion_schema_pattern, snowflake_streaming_hook_instance),
                     (
-                        create_snowflake_raw_objects(ingestion_schema_pattern) >>
-                        add_new_columns_to_raw_objects(ingestion_schema_pattern)
+                        create_snowflake_raw_objects(ingestion_schema_pattern, snowflake_streaming_hook_instance) >>
+                        add_new_columns_to_raw_objects(ingestion_schema_pattern, snowflake_streaming_hook_instance)
                     )
-                ] >> merge_snowflake_raw_data(ingestion_schema_pattern)
+                ] >> merge_snowflake_raw_data(ingestion_schema_pattern, snowflake_streaming_hook_instance)
             )
 
         _start >> ingestion_tasks >> _end
