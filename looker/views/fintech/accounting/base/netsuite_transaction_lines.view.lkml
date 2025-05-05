@@ -172,6 +172,18 @@ view: netsuite_transaction_lines {
     description: "Entity id"
   }
 
+  dimension: transaction_entity_id {
+    type: string
+    sql: ${TABLE}.transaction_entity_id ;;
+    description: "Transaction Entity id"
+  }
+
+  dimension: transaction_entity_name {
+    type: string
+    sql: ${TABLE}.transaction_entity_name ;;
+    description: "Transaction Entity name"
+  }
+
   dimension: memo {
     type: string
     sql: ${TABLE}.memo ;;
