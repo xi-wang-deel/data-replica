@@ -1,4 +1,3 @@
-
 # dim_payroll_entities
 
 {% docs dim_payroll_entities__icp_id %}
@@ -63,4 +62,8 @@ TRUE when the entity has a payroll vendor integration
 
 {% docs dim_payroll_entities__is_payroll_vendor_integration_supported %}
 TRUE if the entity's country support vendor integration
+{% enddocs %}
+
+{% docs dim_payroll_entities__has_contract_oid_conversion_enabled %}
+TRUE if the entity's contract oid conversion feature is enabled
 {% enddocs %}

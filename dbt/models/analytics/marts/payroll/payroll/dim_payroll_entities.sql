@@ -63,6 +63,7 @@ final as (
         active_entities.payroll_legal_entity_id is not null as is_payroll_entity_active,
         entities.is_gp_expenses_enabled,
         vm.legal_entity_id is not null as has_payroll_vendor_integration,
+        coalesce(gs.is_enabled, false) as has_contract_oid_conversion_enabled,
         /*
            Don't exist information of countries with integration enabled
                Need to be hard-coded. Provided by @luis carreon
@@ -97,6 +98,9 @@ final as (
                 and vm.entity_vendor_order_desc = 1
         left join {{ ref('stg_seeds_countries') }} as countries
             on entities.country_code = countries.alpha_2
+        left join {{ ref('stg_deel_payroll_g2n__g2n_settings') }} as gs
+            on entities.legal_entity_id = gs.legal_entity_id
+            and gs.g2n_setting_key = 'EMPLOYEE_ID_CONTRACT_OID_CONVERSION'
 )
 
 select *

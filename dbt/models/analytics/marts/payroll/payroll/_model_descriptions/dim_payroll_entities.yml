@@ -99,3 +99,7 @@ models:
       - name: payroll_region_tier
         description: |
           {{ doc("int_country__payroll_region_tier") }}
+      
+      - name: has_contract_oid_conversion_enabled
+        description: |
+          {{ doc("dim_payroll_entities__has_contract_oid_conversion_enabled") }}
