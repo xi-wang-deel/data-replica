@@ -125,7 +125,7 @@ def main():
 
     config = get_config()
     patterns = discover_patterns(config=config)
-    load_data.expand(table=config, patterns=patterns) >> dbt_build
+    load_data.partial(patterns=patterns).expand(table=config) >> dbt_build
 
 
 main()
