@@ -438,6 +438,7 @@ final as (
         iff(owopd.organization_id is not null, true, speeec.is_commitment_delivery) as is_commitment_delivery_excluding_delays,
         speeec.is_onboarding_delayed_sales,
         speeec.is_onboarding_delayed_current,
+        coalesce(lower(gat.current_onboarding_delay_reason) like '%client%', false) as is_client_delay,
 
         -- Dates
         speeec.start_date,

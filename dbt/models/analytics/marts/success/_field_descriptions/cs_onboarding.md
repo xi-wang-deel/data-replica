@@ -86,6 +86,10 @@ Depends on the success plan type, and returns TRUE if:
 * PEO, GP, Embedded Payroll, Managed USP: Actual Go-Live Month Corrected (or Current Month, if it hasn't gone live yet) is later than Current Expected Go-Live Month.
 {% enddocs %}
 
+{% docs cs_onboarding__is_client_delay %}
+Flag indicating whether the success plan experienced any delays on the client's side.
+{% enddocs %}
+
 {% docs cs_onboarding__first_status_movement_date %}
 Date when the success plan first moved status in 'Not Started Yet' / 'Not Started Yet OLD' to 'Planned' / 'Planned OLD' / 'In Progress'.
 {% enddocs %}

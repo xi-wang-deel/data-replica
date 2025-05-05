@@ -428,6 +428,10 @@ models:
         description: |
           {{ doc("cs_onboarding__is_onboarding_delayed_current") }}
 
+      - name: is_client_delay 
+        description: |
+          {{ doc("cs_onboarding__is_client_delay") }}
+
       - name: start_date
         description: |
           {{ doc("stg_gainsight_deel__success_plan__start_date") }}
