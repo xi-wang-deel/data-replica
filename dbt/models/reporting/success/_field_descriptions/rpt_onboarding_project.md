@@ -20,10 +20,18 @@ Regional onboarding director.
 Number of days between Created Date and Onboarding Assignment Date.
 {% enddocs %}
 
+{% docs rpt_onboarding_project__days_since_creation %}
+Number of days between Created Date and Current Date.
+{% enddocs %}
+
 {% docs rpt_onboarding_project__is_unassigned %}
 Flag determining whether or not the onboarding project is still unassigned (no Onboarding Assignment Date).
 {% enddocs %}
 
 {% docs rpt_onboarding_project__has_assignment_delay_reason%}
 Flag determining whether or not the onboarding project has a reason for an assignment delay.
+{% enddocs %}
+
+{% docs rpt_onboarding_project__is_sla_breach %}
+Flag determining whether or not the onboarding project is in breach of the SLA (unassigned for more than 24h since creation).
 {% enddocs %}

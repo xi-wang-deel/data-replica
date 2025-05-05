@@ -43,6 +43,7 @@ final as (
 
         -- Numbers --
         datediff(day, op.created_date, op.onboarding_assignment_date) as days_to_assign,
+        datediff(day, op.created_date, current_date) as days_since_creation,
 
         -- Booleans --
         coalesce(
@@ -54,6 +55,11 @@ final as (
             op.assignment_delay_reason is not null,
             false
         ) as has_assignment_delay_reason,
+        coalesce(
+            days_since_creation >= 1
+            and is_unassigned,
+            false
+        ) as is_sla_breach,
 
         -- Dates --
         op.created_date,

@@ -64,6 +64,10 @@ models:
         description: |
           {{ doc("rpt_onboarding_project__days_to_assign") }}
 
+      - name: days_since_creation
+        description: |
+          {{ doc("rpt_onboarding_project__days_since_creation") }}
+
       - name: is_unassigned
         description: |
           {{ doc("rpt_onboarding_project__is_unassigned") }}
@@ -71,6 +75,10 @@ models:
       - name: has_assignment_delay_reason
         description: |
           {{ doc("rpt_onboarding_project__has_assignment_delay_reason") }}
+
+      - name: is_sla_breach
+        description: |
+          {{ doc("rpt_onboarding_project__is_sla_breach") }}
 
       - name: created_date
         description: |
