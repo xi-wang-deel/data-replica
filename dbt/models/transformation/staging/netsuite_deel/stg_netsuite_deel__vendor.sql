@@ -20,6 +20,7 @@ with final as (
         firstname as first_name,
         lastname as last_name,
         lower(split_part(externalid, ':', 1)) as external_id_type,
+        altname as entity_name,
 
         -- Numerics
 

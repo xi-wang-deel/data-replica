@@ -62,6 +62,10 @@ models:
         description: |
           {{ doc("int_netsuite_transaction_lines__internal_org_id") }}
 
+      - name: transaction_entity_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__entity_id") }}
+
       - name: transaction_line_invoice_id
         description: |
           {{ doc("stg_netsuite_deel__transaction_lines__invoice_id") }}
@@ -92,6 +96,10 @@ models:
           {{ doc("stg_netsuite_deel__accounts__account_description") }}
         data_type: varchar
 
+      - name: transaction_entity_name
+        description: |
+          {{ doc("stg_netsuite_deel__vendor__entity_name") }}
+          
       - name: account_name
         description: |
           {{ doc("stg_netsuite_deel__accounts__account_name") }}

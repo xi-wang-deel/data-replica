@@ -47,3 +47,7 @@ Transaction date
 {% docs stg_netsuite_deel__transactions__reversal_date %}
 TBD
 {% enddocs %}
+
+{% docs stg_netsuite_deel__transactions__entity_id %}
+NetSuite entity id
+{% enddocs %}

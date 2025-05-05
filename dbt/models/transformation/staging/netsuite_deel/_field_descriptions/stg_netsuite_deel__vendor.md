@@ -19,3 +19,7 @@ NS vendor last name
 {% docs stg_netsuite_deel__vendor__external_id_type %}
 NS type from external id
 {% enddocs %}
+
+{% docs stg_netsuite_deel__vendor__entity_name %}
+NS entity name
+{% enddocs %}

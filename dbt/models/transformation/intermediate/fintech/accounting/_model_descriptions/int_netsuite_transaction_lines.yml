@@ -181,3 +181,11 @@ models:
       - name: is_ns_automated_creation
         description: |
           {{ doc("int_netsuite_transaction_lines__is_ns_automated_creation") }}          
+
+      - name: transaction_entity_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__entity_id") }}
+
+      - name: transaction_entity_name
+        description: |
+          {{ doc("stg_netsuite_deel__vendor__entity_name") }}

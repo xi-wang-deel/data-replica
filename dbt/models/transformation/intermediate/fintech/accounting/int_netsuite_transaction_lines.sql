@@ -33,6 +33,8 @@ final as (
         tl.entity_id,
         tl.transaction_line_invoice_id,
         tl.subsidiary_id,
+        t.entity_id as transaction_entity_id,
+        ve_tr.entity_name as transaction_entity_name,
         case
             when cu.external_id_type in ('contractor') then cu.external_id
             when et.external_id_type in ('internal_contractor') then split_part(et.external_id, ':', 2)
@@ -100,6 +102,8 @@ final as (
             on tl.entity_id = cu.customer_id
         left join {{ ref('stg_netsuite_deel__vendor') }} as ve
             on tl.entity_id = ve.vendor_id
+        left join {{ ref('stg_netsuite_deel__vendor') }} as ve_tr
+            on t.entity_id = ve_tr.vendor_id
 )
 
 select *

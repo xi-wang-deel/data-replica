@@ -20,6 +20,7 @@ with final as (
         profile_id,
         organization_id,
         internal_org_id,
+        transaction_entity_id,
 
         -- Strings
         account_description,
@@ -33,6 +34,7 @@ with final as (
         account_subsidiary_full_name,
         transaction_subsidiary_name,
         transaction_subsidiary_full_name,
+        transaction_entity_name,
         -- Numerics
         lc_amount,
         usd_amount,

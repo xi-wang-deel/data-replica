@@ -30,3 +30,7 @@ models:
       - name: external_id_type
         description: |
           {{ doc("stg_netsuite_deel__vendor__external_id_type") }}
+
+      - name: entity_name
+        description: |
+          {{ doc("stg_netsuite_deel__vendor__entity_name") }}
