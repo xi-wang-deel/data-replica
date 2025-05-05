@@ -58,6 +58,12 @@ access_chains as (
     group by 1
 ),
 
+int_csm_segment as (
+    select
+        account_id,
+        csm_segment
+    from {{ ref('int_csm_segment') }}
+),
 
 final as (
     select
@@ -83,6 +89,7 @@ final as (
         ae.segment_enriched,
         ae.sub_segment_enriched,
         ac.account_access_email_chain,
+        ics.csm_segment,
 
         -- Numerics
         ae.num_employees_enriched,
@@ -101,6 +108,8 @@ final as (
             on a.organization_id = gd.organization_id
         left join access_chains as ac
             on a.account_id = ac.account_id
+        left join int_csm_segment as ics
+            on a.account_id = ics.account_id
 )
 
 select * from final

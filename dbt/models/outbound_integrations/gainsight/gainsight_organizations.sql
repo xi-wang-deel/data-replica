@@ -66,6 +66,8 @@ final as (
         active_gp_country_codes_list,
         slack_channel_name,
         enabled_integrations,
+        key_client_tier_exception,
+        csm_segment,
         -- Numbers
         -- Misc
         org_age_in_months,
@@ -218,7 +220,6 @@ final as (
 
         greatest(coalesce(deleted_at, '1999-9-1'), dbt_valid_from) as updated_at,
         deleted_at
-
     from unioned_organizations
 )
 

@@ -100,7 +100,8 @@
             slack_channel_name,
             slack_node,
             is_support_enabled,
-            enabled_integrations
+            enabled_integrations,
+            key_client_tier_exception
         from {{ ref('dim_organization') }}
     ),
 
@@ -139,36 +140,6 @@
             saas_revenue_in_usd as saas_revenue_previous_6months
         from revenue_monthly
         where month_date = date_trunc(month, current_date) - interval '6 Month'
-    ),
-
-    business_unit_revenue as (
-        select
-            base.organization_id,
-            -- Total ARR for the IT business unit, using the most recent reporting month from rev_deel_it.
-            sum(
-                case
-                    when
-                        lower(rev_stream.business_unit) = 'deel_it'
-                        and date_trunc('month', base.revenue_date) = date_trunc('month', dateadd(month, -1, current_date()))
-                        then base.arr_in_usd
-                    else 0
-                end
-            ) as deel_it_arr_saas,
-            -- Total ARR for the contractor business unit, using revenue from the prior reporting month.
-            sum(
-                case
-                    when
-                        lower(rev_stream.business_unit) = 'contractor'
-                        and date_trunc('month', base.revenue_date) = date_trunc('month', dateadd(month, -1, current_date()))
-                        then base.arr_in_usd
-                    else 0
-                end
-            ) as contractor_arr_saas
-        from {{ ref('fact_revenues_base') }} as base
-            inner join {{ ref('stg_deel_revenue__revenue_streams') }} as rev_stream
-                on base.revenue_stream_id = rev_stream.revenue_stream_id
-        where rev_stream.is_saas = true
-        group by 1
     ),
 
     deel_it_organizations as (
@@ -481,7 +452,6 @@
                 as p1 (
                     organization_id, csat_csm_score_last30d, csat_obm_score_last30d, csat_csm_num_responses_last30d, csat_obm_num_responses_last30d
                 )
-
     ),
 
     csat_support as ( -- pull in support csat 
@@ -612,6 +582,17 @@
         where reporting_month = date_trunc('month', current_date - interval '1 month')
         group by 1
     ),
+
+    csm_segment as (
+        select *
+        from {{ ref('int_client_intelligence_account') }}
+    ),
+
+    business_unit_metrics as (
+        select *
+        from {{ ref('int_csm_segment') }}
+    ),
+
     -----------------------
     -----------------------
 
@@ -637,6 +618,8 @@
             o.active_gp_country_codes_list,
             o.slack_channel_name,
             o.enabled_integrations,
+            o.key_client_tier_exception,
+            csm_segment.csm_segment,
 
             -- Numbers
             -- Misc
@@ -669,17 +652,18 @@
             otu.total_reporting_tool_usage,
 
             -- Contracts
-            o.count_total_contracts_active as count_contracts_active_total,
-            o.count_eor_contracts_active as count_contracts_active_eor,
             o.count_milestone_contracts_active as count_contracts_active_milestone,
             o.count_fixed_contracts_active as count_contracts_active_fixed,
             o.count_payg_contracts_active as count_contracts_active_payg,
-            o.count_shielded_contracts_active as count_contracts_active_shield,
-            o.count_gp_contracts_active as count_contracts_active_gp,
-            o.count_usp_contracts_active as count_contracts_active_usp,
-            o.count_peo_contracts_active as count_contracts_active_peo,
-            o.count_hris_contracts_active as count_contracts_active_hris,
+            o.count_hris_contracts_active as count_contracts_active_hris,      
             o.count_total_contracts_active_w_premium as count_contracts_active_w_premium,
+            business_unit_metrics.count_total_contracts_active as count_contracts_active_total,
+            business_unit_metrics.count_eor_contracts_active as count_contracts_active_eor,
+            business_unit_metrics.count_peo_contracts_active as count_contracts_active_peo,
+            business_unit_metrics.count_gp_contracts_active as count_contracts_active_gp,
+            business_unit_metrics.count_usp_contracts_active as count_contracts_active_usp,
+            business_unit_metrics.count_shielded_contracts_active as count_contracts_active_shield,
+
             coalesce(ret.count_terminations_eor_requested_last30d, 0) as count_terminations_eor_requested_last30d,
             coalesce(rit.count_terminations_ic_requested_last30d, 0) as count_terminations_ic_requested_last30d,
             coalesce(rit.count_terminations_shield_requested_last30d, 0) as count_terminations_shield_requested_last30d,
@@ -697,6 +681,7 @@
             mc.max_contracts_active_dhr_in_1m_over_lifetime,
             mc.max_contracts_active_peo_in_1m_over_lifetime,
             mc.max_contracts_active_usp_in_1m_over_lifetime,
+
             -- Revenues
             o.latest_revenue_saas_change,
             o.latest_revenue_change,
@@ -725,12 +710,13 @@
             ), 0) as mrr_contractor,
             coalesce(round(o.sum_shield_mrr, 2), 0) as mrr_shield,
             coalesce(round(o.sum_other_mrr, 2), 0) as mrr_other,
-            round(o.total_arr, 2) as total_arr,
-            round(o.total_arr_saas, 2) as total_arr_saas,
-            round(o.total_arr_non_saas, 2) as total_arr_non_saas,
-            round(bu_rev.deel_it_arr_saas, 2) as deel_it_arr_saas,
-            total_arr_saas - coalesce(deel_it_arr_saas, 0) as total_arr_saas_without_deel_it,
-            round(bu_rev.contractor_arr_saas, 2) as contractor_arr_saas,
+            -- ARR
+            business_unit_metrics.total_arr,
+            business_unit_metrics.total_arr_saas,
+            business_unit_metrics.total_arr_non_saas,
+            business_unit_metrics.total_deel_it_arr_saas as deel_it_arr_saas,
+            business_unit_metrics.total_saas_arr_without_deel_it as total_arr_saas_without_deel_it,
+            business_unit_metrics.total_contractor_saas_arr as contractor_arr_saas,
             /*
              * These are temporary fields required by Customer Success as they assign CSMs based on an ARR SaaS revenue threshold,
              * which has changed significantly since the Deel IT integration. They are still determining the best approach for handling
@@ -741,6 +727,7 @@
              */
             round(ma.max_arr_in_usd_in_1m_over_lifetime, 2) as max_arr_in_usd_in_1m_over_lifetime,
             round(ma.max_saas_arr_in_usd_in_1m_over_lifetime, 2) as max_saas_arr_in_usd_in_1m_over_lifetime,
+
             -- Invoices
             eor_overdue.count_days_eor_outstanding,
             eor_overdue.count_invoices_eor_outstanding,
@@ -805,7 +792,6 @@
             deel_engage.performance_enabled_at,
             deel_engage.learning_enabled_at,
             deel_engage.career_enabled_at
-
         from
             organizations as o
             left join previous_3_month_revenue_comparison as pmrc3
@@ -848,8 +834,6 @@
                 on o.organization_id = ic_pending.organization_id
             left join gp_soft_hard_churn as gp_churn
                 on o.organization_id = gp_churn.organization_id
-            left join business_unit_revenue as bu_rev
-                on o.organization_id = bu_rev.organization_id
             left join deel_it_organizations
                 on o.organization_id = deel_it_organizations.organization_id
             left join usp_overdue
@@ -862,6 +846,10 @@
                 on o.organization_id = pfrd.organization_id
             left join org_tool_usage as otu
                 on o.organization_id = otu.organization_id
+            left join business_unit_metrics
+                on o.organization_id = business_unit_metrics.organization_id
+            left join csm_segment
+                on o.organization_id = csm_segment.organization_id
     )
 
     select *

@@ -1,0 +1,94 @@
+version: 2
+
+models:
+  - name: int_csm_segment
+    config:
+      group: customer_success
+    description: |
+      This table contains the calculation of the csm segment. 
+      The client segmentation logic is based on their SaaS ARR without deel it, product usage and team size category.
+
+    columns:
+      - name: account_id
+        data_tests:
+          - unique
+          - not_null
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+        data_tests:
+          - unique
+
+      - name: csm_segment
+        description: |
+          {{ doc("int_csm_segment__csm_segment") }}
+
+      - name: count_total_contracts_active
+        description: |
+          {{ doc("int_csm_segment__count_total_contracts_active") }}
+
+      - name: count_peo_contracts_active
+        description: |
+          {{ doc("int_csm_segment__count_peo_contracts_active") }}
+      
+      - name: count_gp_contracts_active
+        description: |
+          {{ doc("int_csm_segment__count_gp_contracts_active") }}
+      
+      - name: count_eor_contracts_active
+        description: |
+          {{ doc("int_csm_segment__count_eor_contracts_active") }}
+      
+      - name: count_usp_contracts_active
+        description: |
+          {{ doc("int_csm_segment__count_usp_contracts_active") }}
+      
+      - name: count_shielded_contracts_active
+        description: |
+          {{ doc("int_csm_segment__count_shielded_contracts_active") }}
+
+      - name: total_arr
+        description: |
+          {{ doc("int_csm_segment__total_arr") }}
+
+      - name: total_arr_non_saas
+        description: |
+          {{ doc("int_csm_segment__total_arr_non_saas") }}
+
+      - name: total_arr_saas
+        description: |
+          {{ doc("int_csm_segment__total_arr_saas") }}
+      
+      - name: total_deel_it_arr_saas
+        description: |
+          {{ doc("int_csm_segment__total_deel_it_arr_saas") }}
+      
+      - name: total_contractor_saas_arr
+        description: |
+          {{ doc("int_csm_segment__total_contractor_saas_arr") }}
+
+      - name: total_saas_arr_without_deel_it
+        description: |
+          {{ doc("int_csm_segment__total_saas_arr_without_deel_it") }}
+      
+      - name: key_client_tier_exception
+        description: |
+          {{ doc("stg_gainsight_deel__company__key_client_tier_exception") }}
+      
+      - name: is_org_ic_only
+        description: |
+          {{ doc("int_csm_segment__is_org_ic_only") }}
+      
+      - name: is_org_it_only
+        description: |
+          {{ doc("int_csm_segment__is_org_it_only") }}
+      
+      - name: is_one_eor_only
+        description: |
+          {{ doc("int_csm_segment__is_one_eor_only") }}
+      
+       
+      

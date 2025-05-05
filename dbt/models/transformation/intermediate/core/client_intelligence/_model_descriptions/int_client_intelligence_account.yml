@@ -18,6 +18,8 @@ models:
       - name: organization_id
         description: |
           {{ doc("deel_public_organization__id") }}
+        data_tests:
+          - unique
 
       - name: account_owner_id
         description: |
@@ -74,3 +76,7 @@ models:
       - name: access_email_list
         description: |
           {{ doc("int_client_intelligence_account__access_email_list") }}
+      
+      - name: csm_segment
+        description: |
+          {{ doc("int_csm_segment__csm_segment") }}
