@@ -800,6 +800,13 @@ view: cs_onboarding {
     * PEO, GP, Embedded Payroll: Actual Go-Live Month Corrected (or Current Month, if it hasn't gone live yet) is later than Current Expected Go-Live Month"
   }
 
+  dimension: is_client_delay {
+    group_label: "SP Flags"
+    type: yesno
+    sql: ${TABLE}.is_client_delay ;;
+    description: "Flag indicating whether the success plan experienced any delays on the client's side."
+  }
+
   dimension_group: start {
     type: time
     timeframes: [
