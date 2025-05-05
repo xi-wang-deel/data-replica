@@ -90,6 +90,27 @@ view: +rpt_onboarding_project {
     drill_fields: [onboarding_project_detail*]
   }
 
+  measure: count_sla_breach_onboarding_projects {
+    group_label: "Assignment Metrics"
+    label: "Count SLA Breach Onboarding Projects"
+    description: "Count of Onboarding Projects in breach of SLA."
+    sql: ${onboarding_project_id} ;;
+    filters: [is_sla_breach: "Yes"]
+    type: count_distinct
+    value_format_name: decimal_0
+    drill_fields: [onboarding_project_detail*]
+  }
+
+  measure: perc_sla_breach_onboarding_projects {
+    group_label: "Assignment Metrics"
+    label: "% SLA Breach Onboarding Projects"
+    description: "Percentage of Onboarding Projects in breach of SLA."
+    sql: ${count_sla_breach_onboarding_projects} / nullif(${count_onboarding_projects}, 0) ;;
+    type: number
+    value_format_name: percent_2
+    drill_fields: [onboarding_project_detail*]
+  }
+
   measure: avg_days_to_assign {
     group_label: "Assignment Metrics"
     label: "AVG Days to Assign"

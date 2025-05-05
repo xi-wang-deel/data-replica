@@ -117,6 +117,14 @@ view: rpt_onboarding_project {
     description: "Number of days between Created Date and Onboarding Assignment Date."
   }
 
+  dimension: days_since_creation {
+    group_label: "Numeric Dimensions"
+    label: "Days to Assign"
+    type: number
+    sql: ${TABLE}.days_since_creation ;;
+    description: "Number of days between Created Date and Current Date."
+  }
+
   dimension: is_unassigned {
     group_label: "Flags"
     label: "Is Unassigned"
@@ -131,6 +139,14 @@ view: rpt_onboarding_project {
     type: yesno
     sql: ${TABLE}.has_assignment_delay_reason ;;
     description: "Flag determining whether or not the onboarding project has a reason for an assignment delay."
+  }
+
+  dimension: is_sla_breach {
+    group_label: "Flags"
+    label: "Is Unassigned"
+    type: yesno
+    sql: ${TABLE}.is_sla_breach ;;
+    description: "Flag determining whether or not the onboarding project is in breach of the SLA (unassigned for more than 24h since creation)."
   }
 
   dimension_group: created {
