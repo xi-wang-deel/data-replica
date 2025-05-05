@@ -49,6 +49,9 @@ def main():
     def end():
         logger.info("Finishing DAG Execution.")
 
+    _start = start()
+    _end = end()
+
     for ingestion_config in get_ingestion_config():
 
         with TaskGroup(group_id=f"{ingestion_config.get('source_db', '')}_ingestion") as ingestion_tasks:
@@ -99,7 +102,7 @@ def main():
                 ] >> merge_snowflake_raw_data(ingestion_schema_pattern)
             )
 
-        start() >> ingestion_tasks >> end()
+        _start >> ingestion_tasks >> _end
 
 
 main()
