@@ -21,6 +21,7 @@ jobs:
     runs-on: [global-general]
     env:
       RAW_DB: RAW
+      AIRFLOW_VERSION: 2.10.3
     steps:
     - uses: actions/checkout@v3
     - uses: actions/setup-python@v4
@@ -85,6 +86,9 @@ jobs:
       env:
         files_to_sync: ${{ github.event.inputs.files_to_sync }}
       run: |
+        echo "Airflow Version: ${AIRFLOW_VERSION}"
+        airflow_version_formatted=${AIRFLOW_VERSION//./_}
+        
         if [[ "${files_to_sync}" == "all" ]]; then
           echo "Syncing all files to ${S3_PATH}"
           aws s3 sync airflow/dags ${S3_PATH}/dags --delete --exclude "constraints.txt"
@@ -102,7 +106,7 @@ jobs:
           sed -i '1d' airflow/requirements.txt
           sed -i '1i--find-links /usr/local/airflow/plugins' airflow/requirements.txt
           sed -i '1i--no-index' airflow/requirements.txt
-          sed -i '1i--constraint "/usr/local/airflow/dags/constraints.txt"' airflow/requirements.txt
+          sed -i '1i--constraint \"/usr/local/airflow/dags/constraints_${airflow_version_formatted}.txt\"' airflow/requirements.txt
           sudo apt update -y
           sudo apt install zip -y
           cd airflow/plugins
@@ -110,7 +114,7 @@ jobs:
           zip -r plugins.zip .
           cd -
           aws s3 cp "airflow/plugins/plugins.zip" "${S3_PATH}/plugins.zip"
-          aws s3 cp "aws-mwaa-local-runner/docker/config/constraints.txt" "${S3_PATH}/dags/constraints.txt"
+          curl -sL "https://raw.githubusercontent.com/apache/airflow/constraints-${{ env.AIRFLOW_VERSION }}/constraints-3.11.txt" | aws s3 cp - "${S3_PATH}/dags/constraints_${airflow_version_formatted}.txt"
           aws s3 cp "airflow/requirements.txt" "${S3_PATH}/requirements.txt"
           aws s3 cp "airflow/startup.sh" "${S3_PATH}/startup.sh"
 
