@@ -17,6 +17,5 @@ with final as (
 select
     {{ dbt_utils.generate_surrogate_key(['unique_key','_dbt_source_relation','dbt_valid_from']) }} as surrogate_key,
     iff(_dbt_source_relation like '%snapshot%', 'snapshot', 'live') as report_type,
-    * exclude (_dbt_source_relation, unique_key)
+    * exclude (_dbt_source_relation)
 from final
-where report_type = 'live'
