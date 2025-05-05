@@ -369,56 +369,10 @@
     ),
 
     base_overdue_events as (
+        -- select only the payrolls from GP that have are payroll entity setting active
         select
-            pc.payroll_legal_entity_id as entity_id,
-            pc.organization_id,
-            ent.legal_entity_name,
-            pc.payroll_legal_entity_country_code as country,
-            pc.expected_payroll_submission_date::date as expected_date,
-            pc.has_submission_milestone_overdue as is_overdue,
-            abs(pc.payroll_submission_datediff) as days_late,
-            'GP Submission Milestone Overdue - ' as milestone_type,
-            1 as milestone_type_int
-        from
-            {{ ref('fact_payroll_cycles') }} as pc
-            left join {{ ref('dim_gp_entities') }} as ent
-                on pc.payroll_legal_entity_id = ent.payroll_legal_entity_id
-        where
-            pc.experience_type = 'GP'
-            and ent.is_payroll_entity_setting_active = true
-
-        union all
-
-        select
-            pc.payroll_legal_entity_id as entity_id,
-            pc.organization_id,
-            ent.legal_entity_name,
-            pc.payroll_legal_entity_country_code as country,
-            pc.expected_payroll_approval_date::date as expected_date,
-            pc.has_approval_milestone_overdue as is_overdue,
-            abs(pc.payroll_approval_datediff) as days_late,
-            'GP Approval Milestone Overdue - ' as milestone_type,
-            2 as milestone_type_int
-        from
-            {{ ref('fact_payroll_cycles') }} as pc
-            left join {{ ref('dim_gp_entities') }} as ent
-                on pc.payroll_legal_entity_id = ent.payroll_legal_entity_id
-        where
-            pc.experience_type = 'GP'
-            and ent.is_payroll_entity_setting_active = true
-
-        union all
-
-        select
-            pc.payroll_legal_entity_id as entity_id,
-            pc.organization_id,
-            ent.legal_entity_name,
-            pc.payroll_legal_entity_country_code as country,
-            pc.expected_payment_receipt_date::date as expected_date,
-            pc.has_payment_milestone_overdue as is_overdue,
-            abs(pc.payment_receipt_datediff) as days_late,
-            'GP Payment Receipt Milestone Overdue - ' as milestone_type,
-            3 as milestone_type_int
+            pc.*,
+            ent.legal_entity_name
         from
             {{ ref('fact_payroll_cycles') }} as pc
             left join {{ ref('dim_gp_entities') }} as ent
@@ -428,13 +382,67 @@
             and ent.is_payroll_entity_setting_active = true
     ),
 
+    split_overdue_events as (
+        select
+            -- submission event
+            payroll_legal_entity_id as entity_id,
+            organization_id,
+            legal_entity_name,
+            payroll_legal_entity_country_code as country,
+            expected_payroll_submission_date as timestamp,
+            expected_payroll_submission_date::date + interval '1 day' as expected_date,
+            has_submission_milestone_overdue as is_overdue,
+            abs(days_till_expected_payroll_submission) as days_till_event,
+            'GP Submission Milestone Overdue - ' as milestone_type,
+            1 as milestone_type_int
+        from base_overdue_events
+        -- removing future events
+        where expected_payroll_submission_date <= current_date
+
+        union all
+
+        select
+            -- approval event
+            payroll_legal_entity_id as entity_id,
+            organization_id,
+            legal_entity_name,
+            payroll_legal_entity_country_code as country,
+            expected_payroll_approval_date as timestamp,
+            expected_payroll_approval_date::date + interval '1 day' as expected_date,
+            has_approval_milestone_overdue as is_overdue,
+            abs(days_till_expected_payroll_approval) as days_till_event,
+            'GP Approval Milestone Overdue - ' as milestone_type,
+            2 as milestone_type_int
+        from base_overdue_events
+        -- removing future events
+        where expected_payroll_approval_date <= current_date
+
+        union all
+
+        select
+            -- payment receipt event
+            payroll_legal_entity_id as entity_id,
+            organization_id,
+            legal_entity_name,
+            payroll_legal_entity_country_code as country,
+            expected_payment_receipt_date as timestamp,
+            expected_payment_receipt_date::date + interval '1 day' as expected_date,
+            has_payment_milestone_overdue as is_overdue,
+            abs(days_till_expected_payment_receipt_date) as days_till_event,
+            'GP Payment Receipt Milestone Overdue - ' as milestone_type,
+            3 as milestone_type_int
+        from base_overdue_events
+        -- removing future events
+        where expected_payment_receipt_date <= current_date
+    ),
+
     ordered_events as (
         select
             *,
             lag(is_overdue) over (
-                partition by entity_id, milestone_type order by expected_date
+                partition by entity_id, organization_id, milestone_type order by expected_date asc
             ) as prev_is_overdue
-        from base_overdue_events
+        from split_overdue_events
     ),
 
     consecutive_events as (
@@ -443,31 +451,21 @@
             *,
             coalesce(
                 is_overdue = true and prev_is_overdue = true, false
-            ) as is_consecutive_overdue
+            ) as is_consecutive_overdue,
+            min(abs(days_till_event)) over (
+                partition by entity_id, organization_id, milestone_type
+            ) as days_late
         from ordered_events
-    ),
-
-    average_days as (
-        select
-            entity_id,
-            avg(days_late) as avg_days_late
-        from base_overdue_events
-        group by 1
     ),
 
     final_overdue_events as (
         select
-            consecutive_events.*,
-            average_days.avg_days_late,
-            max(consecutive_events.expected_date) + interval '1 day' as event_timestamp,
-            (replace(consecutive_events.expected_date, '-') || consecutive_events.entity_id || consecutive_events.milestone_type_int)::int as tech_id
+            *,
+            (replace(expected_date, '-') || entity_id || milestone_type_int)::int as tech_id
         from consecutive_events
-            left join average_days
-                on consecutive_events.entity_id = average_days.entity_id
         where
-            consecutive_events.is_consecutive_overdue = true
-            and average_days.avg_days_late > 3
-        group by all
+            is_consecutive_overdue = true
+            and days_late > 3
     ),
 
     zendesk_tickets as (
@@ -1186,7 +1184,7 @@
 
         select
             milestone_type || legal_entity_name || ' - ' || country as event,
-            event_timestamp::timestamp_ntz as timestamp,
+            timestamp,
             organization_id,
             null as profile_id,
             tech_id,
