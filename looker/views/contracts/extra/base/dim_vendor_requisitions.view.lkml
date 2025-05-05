@@ -1,5 +1,4 @@
 view: dim_vendor_requisitions {
-  fields_hidden_by_default: yes
   sql_table_name:
    -- if dev -- dev_analytics.extras.dim_vendor_requisitions
    -- if prod -- analytics.extras.dim_vendor_requisitions
@@ -22,10 +21,9 @@ view: dim_vendor_requisitions {
 #---DIMENSIONS---#
 ##################
 
-#{
-
   dimension: vendor_requisition_id {
     primary_key: yes
+    hidden: yes
     group_label: "IDs"
     type: number
     sql: ${TABLE}.vendor_requisition_id ;;
@@ -33,6 +31,7 @@ view: dim_vendor_requisitions {
   }
 
   dimension: public_id {
+    hidden: yes
     group_label: "IDs"
     type: string
     sql: ${TABLE}.public_id ;;
@@ -40,6 +39,7 @@ view: dim_vendor_requisitions {
   }
 
   dimension: organization_vendor_id {
+    hidden: yes
     group_label: "IDs"
     type: number
     sql: ${TABLE}.organization_vendor_id ;;
@@ -47,6 +47,7 @@ view: dim_vendor_requisitions {
   }
 
   dimension: vendor_id {
+    hidden: yes
     group_label: "IDs"
     type: number
     sql: ${TABLE}.vendor_id ;;
@@ -54,6 +55,7 @@ view: dim_vendor_requisitions {
   }
 
   dimension: requisition_id {
+    hidden: yes
     group_label: "IDs"
     type: number
     sql: ${TABLE}.requisition_id ;;
@@ -61,6 +63,7 @@ view: dim_vendor_requisitions {
   }
 
   dimension: created_by_id {
+    hidden: yes
     group_label: "IDs"
     type: number
     sql: ${TABLE}.created_by_id ;;
@@ -68,6 +71,7 @@ view: dim_vendor_requisitions {
   }
 
   dimension: updated_by_id {
+    hidden: yes
     group_label: "IDs"
     type: number
     sql: ${TABLE}.updated_by_id ;;
@@ -75,24 +79,23 @@ view: dim_vendor_requisitions {
   }
 
   dimension: fee_title {
-    group_label: "Vendor Requisition info"
+    group_label: "Vendor Requisition data"
     type: string
     sql: ${TABLE}.fee_title ;;
     description: "Copy of vendor fee title"
   }
 
   dimension: fee_description {
-    group_label: "Vendor Requisition info"
+    group_label: "Vendor Requisition data"
     type: string
     sql: ${TABLE}.fee_description ;;
     description: "Copy vendor fee description"
   }
 
   dimension_group: created_at {
-    group_label: "Vendor Requisition info"
+    group_label: "Vendor Requisition dates"
     type: time
     timeframes: [
-      raw,
       time,
       date,
       week,
@@ -105,10 +108,9 @@ view: dim_vendor_requisitions {
   }
 
   dimension_group: updated_at {
-    group_label: "Vendor Requisition info"
+    group_label: "Vendor Requisition dates"
     type: time
     timeframes: [
-      raw,
       time,
       date,
       week,
@@ -120,6 +122,142 @@ view: dim_vendor_requisitions {
     description: "Timestamp when the record is updated"
   }
 
-#}
+  dimension: status {
+    type: string
+    sql: ${TABLE}.status ;;
+    description: "Status of the vendor requisition"
+    group_label: "Vendor Requisition data"
+  }
+
+  dimension: work_order_status {
+    type: string
+    sql: ${TABLE}.work_order_status ;;
+    description: "Status of the work order"
+    group_label: "Vendor Requisition data"
+  }
+
+  dimension: work_order_hirer_signer_ip {
+    type: string
+    sql: ${TABLE}.work_order_hirer_signer_ip ;;
+    description: "IP address of hirer who signed the work order"
+    group_label: "Vendor Requisition data"
+  }
+
+  dimension: work_order_vendor_signer_ip {
+    type: string
+    sql: ${TABLE}.work_order_vendor_signer_ip ;;
+    description: "IP address of vendor who signed the work order"
+    group_label: "Vendor Requisition data"
+  }
+
+  dimension: work_order_vendor_signature {
+    type: string
+    sql: ${TABLE}.work_order_vendor_signature ;;
+    description: "Vendor signature"
+    group_label: "Vendor Requisition data"
+  }
+
+  dimension: work_order_hirer_signature {
+    type: string
+    sql: ${TABLE}.work_order_hirer_signature ;;
+    description: "Hirer signature"
+    group_label: "Vendor Requisition data"
+  }
+
+  dimension_group: work_order_status_updated_at {
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.work_order_status_updated_at ;;
+    description: "Date when work order status was updated"
+    group_label: "Work Order dates"
+  }
+
+  dimension_group: work_order_created_at {
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.work_order_created_at ;;
+    description: "Date when work order was created"
+    group_label: "Work Order dates"
+  }
+
+  dimension_group: work_order_vendor_signed_at {
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.work_order_vendor_signed_at ;;
+    description: "Date when the work order is signed by vendor"
+    group_label: "Work Order dates"
+  }
+
+  dimension_group: work_order_hirer_signed_at {
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.work_order_hirer_signed_at ;;
+    description: "Date when the work order is signed by hirer"
+    group_label: "Work Order dates"
+  }
+
+  dimension_group: status_updated_at {
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.status_updated_at ;;
+    description: "Date when status was updated"
+    group_label: "Vendor Requisition dates"
+  }
+
+  dimension: work_order_vendor_signed_by_profile_id {
+    type: string
+    sql: ${TABLE}.work_order_vendor_signed_by_profile_id ;;
+    description: "Vendor Profile FK of the user who signed the work order"
+    group_label: "IDs"
+  }
+
+  dimension: work_order_hirer_signed_by_profile_id {
+    type: string
+    sql: ${TABLE}.work_order_hirer_signed_by_profile_id ;;
+    description: "Hirer Profile FK of the user who signed the work order"
+    group_label: "IDs"
+  }
+
+  dimension: status_updated_by_profile_id {
+    type: string
+    sql: ${TABLE}.status_updated_by_profile_id ;;
+    description: "References profile who updated the vendor requisition status"
+    group_label: "IDs"
+  }
 
 }
