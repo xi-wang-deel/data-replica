@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: hubspot_deel_data_share
-    schema: v2_live
+    schema: v2_daily
     database: HUBSPOT_RAW_EVENTS_DATA_SHARE
     tables:
       - name: objects_contacts
