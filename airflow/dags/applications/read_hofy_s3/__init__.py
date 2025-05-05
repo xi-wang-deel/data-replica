@@ -29,18 +29,12 @@ log = logging.getLogger("airflow.task")
 def main():
     """Main DAG: read Hofy S3 data and load into Snowflake, then run dbt."""
 
-    # @task
-    # def get_config(params):
-    #     """Get the config based on the params"""
-    #     if params["load_historical"]:
-    #         return HISTORICAL_CONFIG
-    #     return CONFIG
-
     @task
-    def get_config(params) -> list[dict]:
-        """For testing: return only the first config entry."""
-        cfg = HISTORICAL_CONFIG if params["load_historical"] else CONFIG
-        return [cfg[0]] if cfg else []
+    def get_config(params):
+        """Get the config based on the params"""
+        if params["load_historical"]:
+            return HISTORICAL_CONFIG
+        return CONFIG
 
     @task
     def discover_patterns(config: list[dict]) -> dict[str, str]:
@@ -88,7 +82,7 @@ def main():
 
         create_stage: str = f"""
           CREATE OR REPLACE STAGE {stage_name}
-            URL='s3://{bucket_name}/hofy/load-testing/bigquery-results/'
+            URL='s3://{bucket_name}/hofy/load-testing/bigquery_results/'
             STORAGE_INTEGRATION = {storage_integration}
             FILE_FORMAT = {file_format};
         """
