@@ -262,7 +262,7 @@ view: payroll_qa_flags {
       quarter,
       year
     ]
-    sql: ${TABLE}.calendar_date ;;
+    sql: ${TABLE}.created_at ;;
     description: "The date when the flag was created"
   }
 
