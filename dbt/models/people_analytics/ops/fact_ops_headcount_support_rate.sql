@@ -5,7 +5,7 @@
     database = env_var('SNOWFLAKE_PEOPLE_ANALYTICS_DB'),
     materialized = 'table',
     schema = 'ops',
-    tags = ['daily']
+    tags = ['daily', 'people']
   )
 }}
 
