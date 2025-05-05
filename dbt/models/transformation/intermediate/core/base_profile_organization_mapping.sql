@@ -34,7 +34,7 @@ org_poc as (
         array_to_string(array_agg(flat_elem.product), '; ') as poc_products_list, --  add the type for differentiation between products
         max(pocs.poc_level) as poc_level -- keep the max seniority level in case there are multiple entries per profile
     from {{ ref('stg_deel_public__organization_main_pocs') }} as pocs,
-        lateral flatten(input => pocs.products) as f,
+        lateral flatten(input => pocs.products, outer => true) as f,
         lateral (
             select f.value::string as product
         ) as flat_elem
