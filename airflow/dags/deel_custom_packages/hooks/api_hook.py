@@ -50,6 +50,7 @@ class BaseApiHook(BaseHook):
         max_retries: int = 3,
         backoff_factor: int = 2,
         wait_time: int = None,
+        generate_api_logs: bool = True,
         **kwargs
     ):
         self.host = host
@@ -58,6 +59,7 @@ class BaseApiHook(BaseHook):
         self.max_retries = max_retries
         self.backoff_factor = backoff_factor
         self.wait_time = wait_time
+        self.generate_api_logs = generate_api_logs
         self.session = requests.Session()
         self.kwargs = kwargs
 
@@ -94,19 +96,20 @@ class BaseApiHook(BaseHook):
                 else:
                     raise AttributeError(f"Unsupported output type '{output_type}'")
 
-                log_api_metadata(
-                    dag_id=self.kwargs['dag'].dag_id,
-                    task_id=self.kwargs['task_instance'].task_id,
-                    request_method=method,
-                    operator=self.__class__.__name__,
-                    url=url,
-                    rows_retrieved=num_rows if response.status_code == 200 else 0,
-                    request_started_at=request_started_at,
-                    request_ended_at=request_ended_at,
-                    status_code=response.status_code,
-                    error_message=response.text if response.status_code != 200 else None,
-                    parameters=kwargs.get("params"),
-                )
+                if self.generate_api_logs:
+                    log_api_metadata(
+                        dag_id=self.kwargs['dag'].dag_id,
+                        task_id=self.kwargs['task_instance'].task_id,
+                        request_method=method,
+                        operator=self.__class__.__name__,
+                        url=url,
+                        rows_retrieved=num_rows if response.status_code == 200 else 0,
+                        request_started_at=request_started_at,
+                        request_ended_at=request_ended_at,
+                        status_code=response.status_code,
+                        error_message=response.text if response.status_code != 200 else None,
+                        parameters=kwargs.get("params"),
+                    )
 
                 if kwargs.get("skip_if_error") and response.status_code != 200:
                     log.warning(f"Skipping request due to error: {response.text}")
@@ -171,7 +174,6 @@ class BaseApiHook(BaseHook):
             data_keypath=data_keypath,
             output_type=output_type,
             is_full_url=is_full_url,
-
             **kwargs
         )
 

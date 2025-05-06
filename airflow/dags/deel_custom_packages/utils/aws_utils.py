@@ -5,6 +5,8 @@ import gzip as gz
 import shutil
 import logging
 
+from io import StringIO, BytesIO
+
 from airflow.models import Variable
 from airflow.providers.amazon.aws.hooks.s3 import S3Hook
 from airflow.providers.amazon.aws.hooks.base_aws import AwsBaseHook
@@ -197,6 +199,62 @@ class S3Interface(S3Hook):
         client = self.get_conn()
         client.upload_file(filename, self.bucket_name, key, ExtraArgs=extra_args)
         return
+
+    def write_from_buffer(
+        self,
+        content: StringIO,
+        key_folder: str,
+        file_name: str,
+        replace: bool = True,
+        extra_args: dict = None,
+        encrypt: bool = False,
+        compress: bool = True,
+        acl_policy: str = None
+    ) -> bool:
+        """
+        This function writes data to Amazon S3 from an in-memory string buffer, with no need
+        to create temporary files before sending data to S3. Be careful when using this function
+        for large content.
+
+        Args:
+            content (StringIO): A StringBuffer used to write data to Snowflake
+        """
+
+        extra_args = extra_args if extra_args else {}
+
+        full_file_path = f"{key_folder}/{file_name}"
+
+        if not replace and self.check_for_key(full_file_path, self.bucket_name):
+            raise ValueError(f"The file s3://{self.bucket_name}/{full_file_path} already exists.")
+
+        if compress:
+            content_bytes = content.getvalue().encode("utf-8")
+            compressed_buffer = BytesIO()
+
+            with gz.GzipFile(fileobj=compressed_buffer, mode="wb") as gz_file:
+                gz_file.write(content_bytes)
+
+            compressed_buffer.seek(0)
+
+            content = compressed_buffer
+            full_file_path = f"{full_file_path}.gz"
+
+        if encrypt:
+            extra_args["ServerSideEncryption"] = "AES256"
+
+        if acl_policy:
+            extra_args["ACL"] = acl_policy
+
+        log.info(f"Writing data to s3://{self.bucket_name}/{full_file_path}.")
+
+        s3_client = self.get_conn()
+
+        s3_client.put_object(
+            Bucket=self.bucket_name,
+            Key=full_file_path,
+            Body=content.getvalue(),
+            **extra_args
+        )
 
     def stage(self, file_path, replace=True):
         """

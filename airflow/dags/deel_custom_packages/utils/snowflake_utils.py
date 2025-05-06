@@ -2167,4 +2167,71 @@ def create_snowflake_stream(
         )
 
 
+def execute_lazy_query(
+    snowflake_query: str,
+    fetch_size: int = 1000,
+    snowflake_role: str = None,
+    snowflake_warehouse: str = None
+):
+    """
+    This function queries data from Snowflake and returns a cursor
+    to be fetched manually by the consumer, returning the cursor
+    as an yeild attribute which makes possible to use this function
+    with context mangement.
+
+    Args:
+        fetch_size (str): The number of records to be fetched from Snowflake on each evaluation.
+        snowflake_query (str): A string containg the query to be executed to Snowflake.
+        snowflake_role (str): The Snowflake role to be used to executed the
+                                given SQL operations. Default: None.
+        snowflake_warehouse (str): The Snowflake warehouse to be used to execute the
+                                    given SQL operations. Default: None.
+
+    Returns:
+        yield SnowflakeCursor
+    """
+
+    try:
+
+        with snowflake_connection() as connection:
+
+            snowflake_cursor = connection.cursor()
+
+            if "SELECT" not in snowflake_query.upper():
+                raise AttributeError(
+                    "Only SELECT statements are allowed when using the function execute_lazy_query."
+                    "Please, review your SQL instruction and try again."
+                )
+
+            if snowflake_role:
+                snowflake_cursor.execute(f"USE ROLE {snowflake_role};")
+
+            if snowflake_warehouse:
+                snowflake_cursor.execute(f"USE WAREHOUSE {snowflake_warehouse};")
+
+            snowflake_cursor.execute(snowflake_query)
+
+            if snowflake_cursor.rowcount == 0:
+                return None
+
+            query_results = snowflake_cursor.fetchmany(size=fetch_size)
+
+            result_columns = [
+                description[0] for description in snowflake_cursor.description
+            ]
+
+            while query_results:
+                query_results = [dict(zip(result_columns, record)) for record in query_results]
+
+                yield query_results
+
+                query_results = snowflake_cursor.fetchmany(size=fetch_size)
+
+    except Exception as ex:
+        raise RuntimeError(
+            f"There was an error when executing the Snowflake query. Details: {ex}"
+        )
+    finally:
+        snowflake_cursor.close()
+
 # ------------------------END OF LEGACY CODE, NEW CHANGES TO BE DONE BEFORE START OF LEGACY CODE-----------------------#
