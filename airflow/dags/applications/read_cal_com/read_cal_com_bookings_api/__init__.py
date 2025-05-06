@@ -10,14 +10,7 @@ from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.operators.calcom import CalComV2
-from deel_custom_packages.utils.snowflake_utils import (
-    create_table,
-    drop_table,
-    load_delta_table,
-    insert_delta_data,
-    add_new_api_cols,
-    dedup_table,
-)
+from deel_custom_packages.utils.snowflake_utils import sf_prod_conn
 import logging
 import os
 
@@ -77,7 +70,7 @@ def main():
 
     @task
     def create_main_table(ti):
-        create_table(
+        sf_prod_conn.create_table(
             db=raw_db,
             schema=schema,
             table_name=table_config["table_name"],
@@ -87,7 +80,7 @@ def main():
             special_cols=special_cols,
         )
 
-        add_new_api_cols(
+        sf_prod_conn.add_new_api_cols(
             ti=ti,
             database=raw_db,
             schema=schema,
@@ -99,7 +92,7 @@ def main():
 
     @task
     def create_delta_table(ti):
-        create_table(
+        sf_prod_conn.create_table(
             db=raw_db,
             schema=schema,
             table_name=f"{table_config['table_name']}_delta",
@@ -110,7 +103,7 @@ def main():
             special_cols=special_cols,
         )
 
-        add_new_api_cols(
+        sf_prod_conn.add_new_api_cols(
             ti=ti,
             database=raw_db,
             schema=schema,
@@ -122,13 +115,13 @@ def main():
 
     @task
     def load_delta(ti):
-        load_delta_table(
+        sf_prod_conn.load_delta_table(
             task_id="get_data", ti=ti, key="sql_copy", role=role, warehouse=warehouse
         )
 
     @task
     def dedup_delta():
-        dedup_table(
+        sf_prod_conn.dedup_table(
             db=raw_db,
             schema=schema,
             table_name=f"{table_config['table_name']}_delta",
@@ -140,7 +133,7 @@ def main():
 
     @task
     def merge_data():
-        insert_delta_data(
+        sf_prod_conn.insert_delta_data(
             db=raw_db,
             table_name=table_config["table_name"],
             unique_key=table_config["unique_keys"],
@@ -153,7 +146,7 @@ def main():
 
     @task
     def drop_delta():
-        drop_table(
+        sf_prod_conn.drop_table(
             db=raw_db, schema=schema,
             table_name=f"{table_config['table_name']}_delta",
             role=role,
