@@ -296,7 +296,7 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
             self.log.info("Querying Cognism Salesforce Accounts to Enrich from Snowflake.")
 
             salesforce_accounts_query: str = f"""
-                with base_content as (
+                with accounts_to_enrich as (
                     select
                         account_id as "account_id",
                         cognism_id as "cognism_id",
@@ -305,12 +305,22 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
                         linkedin_url as "linkedinUrl"
                     from {self.source_snowflake_database}.dbt_cognism.cognism_account
                 ),
+                enriched_accounts as (
+                    select
+                        $1:COGNISM_ID::varchar as cognism_id,
+                        $1:UNIQUE_KEY::varchar as unique_key
+                    from @{self.target_snowflake_database}.{self.target_snowflake_schema}.cognism_stage
+                    (pattern => '.*./enrichment/accounts/enriched/{self.execution_date}/.*.json.gz')
+                ),
                 content as (
                     select
-                        "account_id" as unique_key,
-                        "cognism_id" as cognism_id,
-                        object_delete(object_construct(*), 'account_id', 'cognism_id') as input_parameters
-                    from base_content
+                        ate."account_id" as unique_key,
+                        ate."cognism_id" as cognism_id,
+                        object_delete(object_construct(ate.*), 'account_id', 'cognism_id') as input_parameters
+                    from accounts_to_enrich as ate
+                    left join enriched_accounts as ea
+                    on ate."account_id" = ea.unique_key
+                    where ea.unique_key is null
                 )
                 select *
                 from content
@@ -345,7 +355,7 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
             self.log.info("Querying Cognism Salesforce Accounts to Enrich from Snowflake.")
 
             salesforce_contacts_query: str = f"""
-                with base_content as (
+                with contacts_to_enrich as (
                     select
                         unique_key as "contact_id",
                         cognism_id as "cognism_id",
@@ -356,12 +366,22 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
                         website as "website"
                     from {self.source_snowflake_database}.dbt_cognism.cognism_account_user
                 ),
+                enriched_contacts as (
+                    select
+                        $1:COGNISM_ID::varchar as cognism_id,
+                        $1:UNIQUE_KEY::varchar as unique_key
+                    from @{self.target_snowflake_database}.{self.target_snowflake_schema}.cognism_stage
+                    (pattern => '.*./enrichment/contacts/enriched/{self.execution_date}/.*.json.gz')
+                ),
                 content as (
                     select
-                        "contact_id" as unique_key,
-                        "cognism_id" as cognism_id,
-                        object_delete(object_construct(*), 'contact_id', 'cognism_id') as input_parameters
-                    from base_content
+                        cte."contact_id" as unique_key,
+                        cte."cognism_id" as cognism_id,
+                        object_delete(object_construct(cte.*), 'contact_id', 'cognism_id') as input_parameters
+                    from contacts_to_enrich cte
+                    left join enriched_contacts ec
+                    on cte."contact_id" = ec.unique_key
+                    where ec.unique_key is null
                 )
                 select *
                 from content
