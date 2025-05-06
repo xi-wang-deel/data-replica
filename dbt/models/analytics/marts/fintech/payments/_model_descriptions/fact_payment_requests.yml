@@ -160,10 +160,6 @@ models:
         description: |
           {{ doc("int_payment_requests__is_payment_executed_via_api") }}
 
-      - name: is_package_executed_via_api
-        description: |
-          {{ doc("int_payment_requests__is_package_executed_via_api") }}
-
       - name: payroll_cycle_start
         description: |
           {{ doc("stg_deel_payments__payment_packages__payroll_cycle_start") }}
