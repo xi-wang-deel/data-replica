@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: stg_deel_time_and_attendance__shifts
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.time_and_attendance_time_and_attendance_stream.shifts source for downstream data modeling.
+    columns:
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("stg_deel_time_and_attendance__shifts__client_legal_entity_id") }}
+      
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("stg_deel_time_and_attendance__shifts__payroll_legal_entity_id") }}
+      
+      - name: source_id
+        description: |
+          {{ doc("stg_deel_time_and_attendance__shifts__source_id") }}
+      
+      - name: shift_rate_id
+        description: |
+          {{ doc("stg_deel_time_and_attendance__shifts__shift_rate_id") }}
+      
+      - name: shift_id
+        description: |
+          {{ doc("stg_deel_time_and_attendance__shifts__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_time_and_attendance__shifts__contract_id") }}
+      
+      - name: external_id
+        description: |
+          {{ doc("stg_deel_time_and_attendance__shifts__external_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_time_and_attendance__shifts__organization_id") }}
+      
+      - name: source
+        description: |
+          {{ doc("stg_deel_time_and_attendance__shifts__source") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_time_and_attendance__shifts__description") }}
+      
+      - name: _record_merged_at
+        description: |
+          {{ doc("stg_deel_time_and_attendance__shifts___record_merged_at") }}
+      
+      - name: summary
+        description: |
+          {{ doc("stg_deel_time_and_attendance__shifts__summary") }}
+      
+      - name: meta
+        description: |
+          {{ doc("stg_deel_time_and_attendance__shifts__meta") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_time_and_attendance__shifts__flow_document") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_time_and_attendance__shifts__created_at") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_time_and_attendance__shifts__deleted_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_time_and_attendance__shifts__flow_published_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_time_and_attendance__shifts__updated_at") }}
+      
+      - name: effective_date
+        description: |
+          {{ doc("stg_deel_time_and_attendance__shifts__effective_date") }}
+      
+      - name: shift_date
+        description: |
+          {{ doc("stg_deel_time_and_attendance__shifts__shift_date") }}
+      
