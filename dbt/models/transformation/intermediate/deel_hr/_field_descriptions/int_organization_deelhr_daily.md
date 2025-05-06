@@ -210,3 +210,7 @@ Whether the Org Chart is enabled for the organization
 {% docs int_organization_deelhr_daily__is_org_chart_disabled_for_any_worker_type %}
 Whether the Org Chart visualization is disabled for any of the organization's worker types
 {% enddocs %}
+
+{% docs int_organization_deelhr_daily__sum_features_used_28d %}
+Total count of features used by an organization on a single day, summed over the previous 28 days.
+{% enddocs %}

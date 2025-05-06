@@ -2,7 +2,10 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'incremental',
+    unique_key = 'unique_key',
+    transient = false,
+    on_schema_change = 'sync_all_columns',
     snowflake_warehouse = 'TRANSFORMING_S',
     schema = 'deel_hr',
     tags = ['daily']
@@ -29,7 +32,11 @@ with date_base as ( -- import date values for date spine
         date,
         is_month_last_day_or_now
     from {{ ref('int_date') }}
-    where date between '2023-01-01' and current_date()
+    where
+        date between '2023-01-01' and current_date()
+        {% if is_incremental() %}
+            and date >= (select max(this.reporting_date) from {{ this }} as this)
+        {% endif %}
 ),
 
 direct_employees as (
@@ -55,14 +62,17 @@ daily_hris_profile_spine as ( -- import date / hris_profile_id values for date s
         and iac.hris_profile_id is not null
         and iac.organization_id is not null
         and iac.is_active_on_date = true
+        {% if is_incremental() %}
+            and iac.date >= (select max(this.reporting_date) from {{ this }} as this)
+        {% endif %}
     group by all
 ),
 
 
 active_workers as ( -- calculating the number of workers and hris direct employees active per organization by date (total)
     select
-        contracts_activity.organization_id as organization_id,
-        contracts_activity.date as date,
+        contracts_activity.organization_id,
+        contracts_activity.date,
         count(
             distinct contracts_activity.hris_profile_id
         ) as count_active_workers,
@@ -81,12 +91,15 @@ active_workers as ( -- calculating the number of workers and hris direct employe
     from daily_hris_profile_spine as contracts_activity
         left join direct_employees as hp
             on contracts_activity.hris_profile_id = hp.hris_profile_id
+    {% if is_incremental() %}
+        where contracts_activity.date >= (select max(this.reporting_date) from {{ this }} as this)
+    {% endif %}
     group by contracts_activity.organization_id, contracts_activity.date
 ),
 
 hris_direct_employees_offboarding as ( -- calculating the number of hris direct employees active per organization by date (offboarding)
     select
-        c.organization_id as organization_id,
+        c.organization_id,
         ad.deactivated_at::date as deactivated_date,
         count(ad.contract_id) as count_direct_employees,
         count(case when hp.is_app_experience_lightweight then ad.contract_id end)
@@ -104,7 +117,7 @@ hris_direct_employees_offboarding as ( -- calculating the number of hris direct 
 
 hris_direct_employees_onboarding as ( -- calculating the number of hris direct employees active per organization by date (onboarding)
     select
-        c.organization_id as organization_id,
+        c.organization_id,
         ad.activated_at::date as activated_date,
         count(ad.contract_id) as count_direct_employees,
         count(case when hp.is_app_experience_lightweight then ad.contract_id end)
@@ -117,6 +130,9 @@ hris_direct_employees_onboarding as ( -- calculating the number of hris direct e
     where
         ad.contract_type_group = 'hris'
         and (ad.activated_at is not null and ad.deactivated_at is null)
+        {% if is_incremental() %}
+            and ad.activated_at >= (select max(this.reporting_date) from {{ this }} as this)
+        {% endif %}
     group by c.organization_id, ad.activated_at::date
 ),
 
@@ -158,7 +174,7 @@ substitute_approver_configured as ( -- organizations with a policy that has a su
         created_at::date as date
     from {{ ref('stg_deel_public__approval_policies') }}
     where
-        approval_policy_id in (select approval_policy_id from approval_policy_substitutes)
+        approval_policy_id in (select approval_policy_id from approval_policy_substitutes) -- noqa: RF02
         and modified_by != -100
     group by all
 ),
@@ -175,7 +191,7 @@ levels_of_approval as ( -- organizations with policies that have multiple approv
         organization_id,
         created_at::date as date
     from {{ ref('stg_deel_public__approval_policies') }}
-    where approval_policy_id in (select approval_policy_id from approval_policy_levels)
+    where approval_policy_id in (select apl.approval_policy_id from approval_policy_levels as apl)
 ),
 
 sub_feature_adoption as ( -- organizations with substitute approver configured, reminder enabled, notification enabled, and multiple levels of approval
@@ -197,7 +213,11 @@ org_rev_daily as ( -- import organization revenue metrics on daily granularity
         sum(saas_revenue_usd) as saas_revenue_usd_daily,
         sum(service_revenue_usd) as service_revenue_usd_daily
     from {{ ref('int_organization_revenue_daily') }}
-    where organization_id != 'no_organization_attributed'
+    where
+        organization_id != 'no_organization_attributed'
+        {% if is_incremental() %}
+            and reporting_date >= (select max(this.reporting_date) from {{ this }} as this)
+        {% endif %}
     group by organization_id, reporting_date
 ),
 
@@ -207,7 +227,11 @@ organization_contracts_daily as ( -- import organization contracts metrics on da
         reporting_date,
         sum(contracts_active_daily) as contracts_active_daily
     from {{ ref('int_organization_contracts_daily') }}
-    where organization_id != 'no_organization_attributed'
+    where
+        organization_id != 'no_organization_attributed'
+        {% if is_incremental() %}
+            and reporting_date >= (select max(this.reporting_date) from {{ this }} as this)
+        {% endif %}
     group by organization_id, reporting_date
 ),
 
@@ -221,6 +245,9 @@ organization_contracts_daily as ( -- import organization contracts metrics on da
         where
             lower(event_type) = 'product_activation'
             and lower(payload:product::string) = '{{ product }}'
+            {% if is_incremental() %}
+                and created_at >= (select max(this.reporting_date) from {{ this }} as this)
+            {% endif %}
         qualify row_number() over (partition by organization_id, created_at::date order by created_at::date desc) = 1
     ),
 {% endfor %}
@@ -248,6 +275,9 @@ hris_demographic_fields as (
         count_ethnicity_fields_filled_to_date,
         count_workers_eligible_for_ethnicity_field
     from {{ ref('int_deel_hr__hris_organization_demographics_daily') }}
+    {% if is_incremental() %}
+        where date >= (select max(this.reporting_date) from {{ this }} as this)
+    {% endif %}
 ),
 
 organizations as ( -- import organization ids
@@ -261,7 +291,7 @@ organizations as ( -- import organization ids
 
 cross_join as ( -- cross join date_spine with organization ids
     select
-        date_base.date as date,
+        date_base.date,
         organizations.organization_id,
         organizations.company_segment,
         organizations.company_size_segment,
@@ -298,6 +328,9 @@ time_off_activity_base as (
     from {{ ref('int_contract_time_off_daily') }} as tod
         left join orgs_with_integrations as owi
             on tod.organization_id = owi.organization_id
+    {% if is_incremental() %}
+        where tod.reporting_date >= (select max(this.reporting_date) from {{ this }} as this)
+    {% endif %}
     group by
         tod.reporting_date,
         tod.contract_type_main,
@@ -373,50 +406,156 @@ time_off_policies_final as (
                 and cross_join.date = pa.policy_first_assigned_date
 ),
 
+
+legacy_product_data_hub_features as (
+    select
+        reporting_date,
+        organization_id,
+        max(case when feature_name = 'temp_deel_hr_time_off_usage' then is_adopted end) as deel_hr_time_off_usage,
+        max(case when feature_name = 'temp_deel_hr_time_off_usage' then output_metric end) as count_time_offs,
+        max(case when feature_name = 'temp_deel_hr_mass_editing' then is_adopted end) as deel_hr_mass_editing,
+        max(case when feature_name = 'temp_deel_hr_mass_editing' then output_metric end) as count_mass_edits,
+        max(case when feature_name = 'temp_deel_hr_direct_employee_onboarding' then is_adopted end) as deel_hr_direct_employee_onboarding,
+        max(case when feature_name = 'temp_deel_hr_direct_employee_onboarding' then output_metric end) as count_direct_employees_onboarded,
+        max(case when feature_name = 'temp_deel_hr_dashboards' then is_adopted end) as deel_hr_dashboards,
+        max(case when feature_name = 'temp_deel_hr_dashboards' then output_metric end) as count_dashboards,
+        max(case when feature_name = 'temp_deel_hr_custom_reports' then is_adopted end) as deel_hr_custom_reports,
+        max(case when feature_name = 'temp_deel_hr_custom_reports' then output_metric end) as count_custom_data_reports,
+        max(case when feature_name = 'temp_deel_hr_org_chart_relationships' then is_adopted end) as deel_hr_org_chart_relationships,
+        max(case when feature_name = 'temp_deel_hr_org_chart_relationships' then output_metric end) as count_org_chart,
+        max(case when feature_name = 'temp_deel_hr_direct_employee_offboarding' then is_adopted end) as deel_hr_direct_employee_offboarding,
+        max(case when feature_name = 'temp_deel_hr_direct_employee_offboarding' then output_metric end) as count_direct_employees_offboarded,
+        max(case when feature_name = 'temp_deel_hr_direct_employee_logins' then is_adopted end) as deel_hr_direct_employee_logins,
+        max(case when feature_name = 'temp_deel_hr_direct_employee_logins' then output_metric end) as count_direct_employees_logged_in,
+        max(case when feature_name = 'temp_deel_hr_workflows_engagement' then is_adopted end) as deel_hr_workflows_engagement,
+        max(case when feature_name = 'temp_deel_hr_workflows_engagement' then output_metric end) as count_workflows_used,
+        max(case when feature_name = 'temp_deel_hr_custom_fields_usage' then is_adopted end) as deel_hr_custom_fields_usage,
+        max(case when feature_name = 'temp_deel_hr_custom_fields_usage' then output_metric end) as count_custom_fields_used,
+        max(case when feature_name = 'deel_hr_setup' then is_adopted end) as deel_hr_setup
+    from
+        {{ ref('int_deel_hr_features') }}
+    where
+        feature_name in (
+            'deel_hr_setup',
+            'temp_deel_hr_time_off_usage',
+            'temp_deel_hr_mass_editing',
+            'temp_deel_hr_direct_employee_onboarding',
+            'temp_deel_hr_dashboards',
+            'temp_deel_hr_custom_reports',
+            'temp_deel_hr_org_chart_relationships',
+            'temp_deel_hr_custom_fields_usage',
+            'temp_deel_hr_direct_employee_offboarding',
+            'temp_deel_hr_direct_employee_logins',
+            'temp_deel_hr_workflows_engagement'
+        )
+
+        {% if is_incremental() %}
+            and reporting_date >= (select max(this.reporting_date) from {{ this }} as this)
+        {% endif %}
+    group by
+        reporting_date,
+        organization_id
+),
+
+legacy_activation_metrics as (
+    select
+        organization_id,
+        reporting_date,
+
+        -- hris direct employees offboarding
+        coalesce(count_direct_employees_offboarded, 0) as count_direct_employees_offboarded,
+        deel_hr_direct_employee_offboarding as are_direct_employees_offboarded_on_date,
+
+        -- hris direct employees onboarding
+        coalesce(count_direct_employees_onboarded, 0) as count_direct_employees_onboarded,
+        deel_hr_direct_employee_onboarding as are_direct_employees_onboarded_on_date,
+
+        -- custom fields
+        coalesce(count_custom_fields_used, 0) as count_custom_fields_used,
+        deel_hr_custom_fields_usage as is_custom_fields_used_on_date,
+
+        -- workflows created
+        coalesce(count_workflows_used, 0) as count_workflows_used,
+        deel_hr_workflows_engagement as is_workflow_used_on_date,
+
+        -- time offs
+        coalesce(count_time_offs, 0) as count_time_offs,
+        deel_hr_time_off_usage as is_time_offs_used_on_date,
+
+        -- mass edits
+        coalesce(count_mass_edits, 0) as count_mass_edits,
+        deel_hr_mass_editing as is_mass_edits_used_on_date,
+
+        -- custom data reports
+        coalesce(count_custom_data_reports, 0) as count_custom_data_reports,
+        deel_hr_custom_reports as is_custom_data_reports_used_on_date,
+
+        -- dashboards
+        coalesce(count_dashboards, 0) as count_dashboards,
+        deel_hr_dashboards as is_dashboards_used_on_date,
+
+        -- logins
+        coalesce(count_direct_employees_logged_in, 0) as count_direct_employees_logged_in,
+        deel_hr_direct_employee_logins as are_direct_employees_logged_in_on_date,
+
+        -- org chart
+        coalesce(count_org_chart, 0) as count_org_chart,
+        deel_hr_org_chart_relationships as is_org_chart_used_on_date,
+
+        iff(
+            is_custom_fields_used_on_date
+            or are_direct_employees_onboarded_on_date
+            or are_direct_employees_offboarded_on_date
+            or is_workflow_used_on_date
+            or is_custom_data_reports_used_on_date
+            or is_dashboards_used_on_date
+            or are_direct_employees_logged_in_on_date
+            or is_time_offs_used_on_date
+            or count_org_chart
+            or is_mass_edits_used_on_date,
+            true, false
+        ) as is_deel_hr_feature_active_on_date,
+
+        -- summing the number of features used on the date
+        case when is_custom_fields_used_on_date then 1 else 0 end
+        + case when are_direct_employees_onboarded_on_date then 1 else 0 end
+        + case when are_direct_employees_offboarded_on_date then 1 else 0 end
+        + case when is_workflow_used_on_date then 1 else 0 end
+        + case when is_custom_data_reports_used_on_date then 1 else 0 end
+        + case when is_dashboards_used_on_date then 1 else 0 end
+        + case when are_direct_employees_logged_in_on_date then 1 else 0 end
+        + case when is_time_offs_used_on_date then 1 else 0 end
+        + case when is_org_chart_used_on_date then 1 else 0 end
+        + case when is_mass_edits_used_on_date then 1 else 0 end as daily_sum_features_used
+
+    from legacy_product_data_hub_features
+),
+
 activation_metrics as (
     select
         organization_id,
         reporting_date,
-        count_direct_employees_offboarded,
-        are_direct_employees_offboarded_on_date,
-        count_direct_employees_onboarded,
-        are_direct_employees_onboarded_on_date,
-        count_custom_fields_used,
-        is_custom_fields_used_on_date,
-        count_workflows_used,
-        is_workflow_used_on_date,
-        count_time_offs,
-        is_time_offs_used_on_date,
-        count_mass_edits,
-        is_mass_edits_used_on_date,
-        count_custom_data_reports,
-        is_custom_data_reports_used_on_date,
-        count_dashboards,
-        is_dashboards_used_on_date,
-        count_direct_employees_logged_in,
-        are_direct_employees_logged_in_on_date,
-        count_org_chart,
-        is_org_chart_used_on_date,
+        earliest_time_off_approved_date,
+        has_workforce_data,
+        total_workforce,
+        active_count,
         is_deel_hr_active_on_date,
         cognism_workforce_size,
         user_workforce_size,
         csm_edited_workforce_size,
-        active_count,
-        earliest_time_off_approved_date,
-        has_workforce_data,
-        total_workforce,
-        is_deel_hr_feature_active_on_date,
-        sum_features_used_28d,
-        daily_sum_features_used,
+        sum_habit_features_adopted_30d,
         has_setup_moment_on_date,
         has_aha_moment_on_date,
         has_habit_moment_on_date
     from {{ ref('int_deel_hr_activation') }}
+    {% if is_incremental() %}
+        where reporting_date >= (select max(this.reporting_date) from {{ this }} as this)
+    {% endif %}
 ),
 
 mass_edit as ( -- calculating the number of mass edit requests for each organization by date
     select
-        organization_id as organization_id,
+        organization_id,
         created_at::date as created_date,
         sum(number_of_workers) as count_number_of_workers_mass_edited,
         count(mass_edit_request_id) as count_mass_edits
@@ -443,6 +582,9 @@ worker_relationships as ( -- calculating the number of worker relationships crea
     from {{ ref('stg_deel_public__hris_relationships') }} as relationships
         inner join {{ ref('stg_deel_public__hris_relationship_types') }} as type
             on relationships.hris_relationship_type_id = type.hris_relationship_type_id
+    {% if is_incremental() %}
+        where relationships.created_at >= (select max(this.reporting_date) from {{ this }} as this)
+    {% endif %}
     group by type.organization_id, relationships.created_at::date
 ),
 
@@ -488,7 +630,7 @@ hr__workers_w_org_structure as (
                     hris_relationship_id::varchar as event_id
                 from {{ ref('stg_deel_public__hris_relationships') }}
 
-                union
+                union distinct
 
                 -- assignment of relationships - child
                 select
@@ -511,7 +653,11 @@ hr__workers_w_org_structure as (
             on
                 spine.hris_profile_id = events.hris_profile_id
                 and spine.date >= events.date
-    where spine.count_active_contracts_on_date > 0
+    where
+        spine.count_active_contracts_on_date > 0
+        {% if is_incremental() %}
+            and spine.date >= (select max(this.reporting_date) from {{ this }} as this)
+        {% endif %}
     group by all
 ),
 
@@ -551,19 +697,19 @@ aggregated_results as (
         coalesce(active_workers.count_active_workers, 0) as count_active_workers,
 
         -- auto enabled
-        tfour_release.is_deel_hr_auto_enabled as is_deel_hr_auto_enabled,
+        tfour_release.is_deel_hr_auto_enabled,
 
         -- hris direct employees
         coalesce(active_workers.count_direct_employees, 0) as count_direct_employees,
 
         -- hris direct employees offboarding
-        activation_metrics.count_direct_employees_offboarded,
-        activation_metrics.are_direct_employees_offboarded_on_date,
+        legacy_activation_metrics.count_direct_employees_offboarded,
+        legacy_activation_metrics.are_direct_employees_offboarded_on_date,
 
 
         -- hris direct employees onboarding
-        activation_metrics.count_direct_employees_onboarded,
-        activation_metrics.are_direct_employees_onboarded_on_date,
+        legacy_activation_metrics.count_direct_employees_onboarded,
+        legacy_activation_metrics.are_direct_employees_onboarded_on_date,
 
         -- pwacs
         coalesce(active_workers.count_lightweight_profiles, 0) as count_lightweight_profiles,
@@ -577,33 +723,33 @@ aggregated_results as (
         (hris_direct_employees_onboarding.count_lightweight_profiles > 0) as are_lightweight_profiles_onboarded_on_date,
 
         -- custom fields
-        activation_metrics.count_custom_fields_used,
-        activation_metrics.is_custom_fields_used_on_date,
+        legacy_activation_metrics.count_custom_fields_used,
+        legacy_activation_metrics.is_custom_fields_used_on_date,
 
         -- workflows created
-        activation_metrics.count_workflows_used,
-        activation_metrics.is_workflow_used_on_date,
+        legacy_activation_metrics.count_workflows_used,
+        legacy_activation_metrics.is_workflow_used_on_date,
 
         -- time offs
-        activation_metrics.count_time_offs,
-        activation_metrics.is_time_offs_used_on_date,
+        legacy_activation_metrics.count_time_offs,
+        legacy_activation_metrics.is_time_offs_used_on_date,
 
         -- mass edits
-        activation_metrics.count_mass_edits,
-        activation_metrics.is_mass_edits_used_on_date,
+        legacy_activation_metrics.count_mass_edits,
+        legacy_activation_metrics.is_mass_edits_used_on_date,
         coalesce(mass_edit.count_number_of_workers_mass_edited, 0) as count_number_of_workers_mass_edited,
 
         -- custom data reports
-        activation_metrics.count_custom_data_reports,
-        activation_metrics.is_custom_data_reports_used_on_date,
+        legacy_activation_metrics.count_custom_data_reports,
+        legacy_activation_metrics.is_custom_data_reports_used_on_date,
 
         -- dashboards
-        activation_metrics.count_dashboards,
-        activation_metrics.is_dashboards_used_on_date,
+        legacy_activation_metrics.count_dashboards,
+        legacy_activation_metrics.is_dashboards_used_on_date,
 
         -- logins
-        activation_metrics.count_direct_employees_logged_in,
-        activation_metrics.are_direct_employees_logged_in_on_date,
+        legacy_activation_metrics.count_direct_employees_logged_in,
+        legacy_activation_metrics.are_direct_employees_logged_in_on_date,
 
         -- worker relationships
         coalesce(worker_relationships.count_all_relationships, 0) as count_relationships_assigned,
@@ -634,21 +780,20 @@ aggregated_results as (
 
 
         -- org chart
-        activation_metrics.count_org_chart,
-        activation_metrics.is_org_chart_used_on_date,
+        legacy_activation_metrics.count_org_chart,
+        legacy_activation_metrics.is_org_chart_used_on_date,
 
         -- deel_hr activation
         activation_metrics.is_deel_hr_active_on_date,
         activation_metrics.cognism_workforce_size,
         activation_metrics.user_workforce_size,
         activation_metrics.csm_edited_workforce_size,
-        activation_metrics.active_count,
         activation_metrics.earliest_time_off_approved_date,
         activation_metrics.has_workforce_data,
         activation_metrics.total_workforce,
-        activation_metrics.is_deel_hr_feature_active_on_date,
-        activation_metrics.sum_features_used_28d,
-        activation_metrics.daily_sum_features_used,
+        activation_metrics.active_count,
+        legacy_activation_metrics.daily_sum_features_used,
+        legacy_activation_metrics.is_deel_hr_feature_active_on_date,
         activation_metrics.has_setup_moment_on_date,
         activation_metrics.has_aha_moment_on_date,
         activation_metrics.has_habit_moment_on_date,
@@ -685,7 +830,7 @@ aggregated_results as (
         ) as is_deel_plugins_enabled,
 
         -- return true if there is at least one true in the set, and false only if all values are false
-        max(activation_metrics.is_custom_data_reports_used_on_date)
+        max(legacy_activation_metrics.is_custom_data_reports_used_on_date)
             over (partition by cross_join.organization_id order by cross_join.date rows between 29 preceding and current row)
             as has_retained_custom_report_last_30d,
 
@@ -714,7 +859,13 @@ aggregated_results as (
         (
             sum(coalesce(org_chart_settings.count_disabled_org_chart_for_any_worker_type, 0))
                 over (partition by cross_join.organization_id order by cross_join.date)
-        ) > 0 as is_org_chart_disabled_for_any_worker_type
+        ) > 0 as is_org_chart_disabled_for_any_worker_type,
+
+        sum(legacy_activation_metrics.daily_sum_features_used) over (
+            partition by legacy_activation_metrics.organization_id
+            order by legacy_activation_metrics.reporting_date
+            rows between 28 preceding and current row
+        ) as sum_features_used_28d
 
     from cross_join
         left join active_workers
@@ -797,6 +948,10 @@ aggregated_results as (
             on
                 cross_join.organization_id = time_off_policies_final.organization_id
                 and cross_join.date = time_off_policies_final.date
+        left join legacy_activation_metrics
+            on
+                cross_join.organization_id = legacy_activation_metrics.organization_id
+                and cross_join.date = legacy_activation_metrics.reporting_date
         left join activation_metrics
             on
                 cross_join.organization_id = activation_metrics.organization_id

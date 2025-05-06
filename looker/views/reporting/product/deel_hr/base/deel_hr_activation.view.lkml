@@ -162,11 +162,11 @@ view: deel_hr_activation {
     sql: ${TABLE}."RELATIONSHIPS_TO_ACTIVE_RATIO_ON_THRESHOLD_REACHED_DATE" ;;
   }
 
-  dimension: count_feature_actions_performed_last_28d {
+  dimension: sum_habit_features_adopted_30d {
     type: number
     group_label: "1) Feature usage"
-    description: "Number of feature actions the org performed in the last 4 weeks."
-    sql: ${TABLE}."COUNT_FEATURE_ACTIONS_PERFORMED_LAST_28D" ;;
+    description: "Number of defined Habit features that are considered adopted by the org in the last 30 days"
+    sql: ${TABLE}."SUM_HABIT_FEATURES_ADOPTED_30D" ;;
   }
 
   dimension_group: setup_date {

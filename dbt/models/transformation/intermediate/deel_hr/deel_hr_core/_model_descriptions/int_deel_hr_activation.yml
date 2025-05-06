@@ -36,9 +36,9 @@ models:
         description: |
           {{ doc("int_deel_hr_activation__daily_sum_features_used") }}
 
-      - name: sum_features_used_28d
+      - name: sum_habit_features_adopted_30d
         description: |
-          {{ doc("int_deel_hr_activation__sum_features_used_28d") }}
+          {{ doc("int_deel_hr_activation__sum_habit_features_adopted_30d") }}
 
       - name: count_custom_data_reports
         description: |

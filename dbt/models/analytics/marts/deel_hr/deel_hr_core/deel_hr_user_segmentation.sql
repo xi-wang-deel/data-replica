@@ -7,7 +7,17 @@
     tags = ['daily']
 ) }}
 
-with segmentation_data as (
+with activation_data as (
+
+    select
+        organization_id,
+        min(case when has_habit_moment_on_date then reporting_date end) as habit_date
+
+    from {{ ref('int_deel_hr_activation') }}
+    group by 1
+),
+
+segmentation_data as (
     select
         act.organization_id,
         org.company_size_segment,
@@ -32,7 +42,7 @@ with segmentation_data as (
             + met.count_workflows_used
         ) as sum_total_actions
     from {{ ref('int_organization_deelhr_daily') }} as met
-        inner join {{ ref('deel_hr_activation') }} as act
+        inner join activation_data as act
             on met.organization_id = act.organization_id
         inner join {{ ref('base_organization') }} as org
             on met.organization_id = org.organization_id

@@ -1,7 +1,10 @@
 -- int_deel_hr_activation.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'incremental',
+    unique_key = 'unique_key',
+    transient = false,
+    on_schema_change = 'sync_all_columns',
     schema = 'deel_hr',
     tags = ['daily']
 ) }}
@@ -11,7 +14,11 @@ with date_base as ( -- import date values for date spine
         date,
         is_month_last_day_or_now
     from {{ ref('int_date') }}
-    where date between '2023-01-01' and current_date()
+    where
+        date between '2023-01-01' and current_date()
+        {% if is_incremental() %}
+            and date >= (select max(this.reporting_date) from {{ this }} as this)
+        {% endif %}
 ),
 
 cross_join as ( -- cross join date_spine with organization ids
@@ -34,51 +41,56 @@ first_time_offs as ( -- calculating the first time off event for each organizati
     group by profiles.organization_id
 ),
 
+product_data_hub as (
 
-product_data_hub_features as (
     select
         reporting_date,
         organization_id,
-        max(case when feature_name = 'temp_deel_hr_time_off_usage' then is_adopted end) as deel_hr_time_off_usage,
-        max(case when feature_name = 'temp_deel_hr_time_off_usage' then output_metric end) as count_time_offs,
-        max(case when feature_name = 'temp_deel_hr_mass_editing' then is_adopted end) as deel_hr_mass_editing,
-        max(case when feature_name = 'temp_deel_hr_mass_editing' then output_metric end) as count_mass_edits,
-        max(case when feature_name = 'temp_deel_hr_direct_employee_onboarding' then is_adopted end) as deel_hr_direct_employee_onboarding,
-        max(case when feature_name = 'temp_deel_hr_direct_employee_onboarding' then output_metric end) as count_direct_employees_onboarded,
-        max(case when feature_name = 'temp_deel_hr_dashboards' then is_adopted end) as deel_hr_dashboards,
-        max(case when feature_name = 'temp_deel_hr_dashboards' then output_metric end) as count_dashboards,
-        max(case when feature_name = 'temp_deel_hr_custom_reports' then is_adopted end) as deel_hr_custom_reports,
-        max(case when feature_name = 'temp_deel_hr_custom_reports' then output_metric end) as count_custom_data_reports,
-        max(case when feature_name = 'temp_deel_hr_org_chart_relationships' then is_adopted end) as deel_hr_org_chart_relationships,
-        max(case when feature_name = 'temp_deel_hr_org_chart_relationships' then output_metric end) as count_org_chart,
-        max(case when feature_name = 'temp_deel_hr_direct_employee_offboarding' then is_adopted end) as deel_hr_direct_employee_offboarding,
-        max(case when feature_name = 'temp_deel_hr_direct_employee_offboarding' then output_metric end) as count_direct_employees_offboarded,
-        max(case when feature_name = 'temp_deel_hr_direct_employee_logins' then is_adopted end) as deel_hr_direct_employee_logins,
-        max(case when feature_name = 'temp_deel_hr_direct_employee_logins' then output_metric end) as count_direct_employees_logged_in,
-        max(case when feature_name = 'temp_deel_hr_workflows_engagement' then is_adopted end) as deel_hr_workflows_engagement,
-        max(case when feature_name = 'temp_deel_hr_workflows_engagement' then output_metric end) as count_workflows_used,
-        max(case when feature_name = 'temp_deel_hr_custom_fields_usage' then is_adopted end) as deel_hr_custom_fields_usage,
-        max(case when feature_name = 'temp_deel_hr_custom_fields_usage' then output_metric end) as count_custom_fields_used,
-        max(case when feature_name = 'deel_hr_setup' then is_adopted end) as deel_hr_setup
-    from
-        {{ ref('int_deel_hr_features') }}
+        max(case when feature_name = 'deel_hr_custom_fields' then is_observed end) as custom_fields_is_adopted,
+        max(case when feature_name = 'deel_hr_custom_reports' then is_observed end) as custom_reports_is_adopted,
+        max(case when feature_name = 'deel_hr_dashboards' then is_observed end) as dashboards_is_adopted,
+        max(case when feature_name = 'deel_hr_direct_employee_logins' then is_observed end) as direct_employee_logins_is_adopted,
+        max(case when feature_name = 'deel_hr_direct_employee_offboarding' then is_observed end) as direct_employee_offboarding_is_adopted,
+        max(case when feature_name = 'deel_hr_direct_employee_onboarding' then is_observed end) as direct_employee_onboarding_is_adopted,
+        max(case when feature_name = 'deel_hr_features_discovery' then is_observed end) as features_discovery_is_adopted,
+        max(case when feature_name = 'deel_hr_mass_editing' then is_observed end) as mass_editing_is_adopted,
+        max(case when feature_name = 'deel_hr_org_chart_adoption' then is_observed end) as org_chart_adoption_is_adopted,
+        max(case when feature_name = 'deel_hr_org_chart_relationships' then is_observed end) as org_chart_relationships_is_adopted,
+        max(case when feature_name = 'deel_hr_org_chart_usage' then is_observed end) as org_chart_usage_is_adopted,
+        max(case when feature_name = 'deel_hr_org_structure_adoption' then is_observed end) as org_structure_adoption_is_adopted,
+        max(case when feature_name = 'deel_hr_org_structure_usage' then is_observed end) as org_structure_usage_is_adopted,
+        max(case when feature_name = 'deel_hr_setup' then is_observed end) as setup_is_adopted,
+        max(case when feature_name = 'deel_hr_time_off' then is_observed end) as time_off_is_adopted,
+        max(case when feature_name = 'deel_hr_time_off_usage' then is_observed end) as time_off_usage_is_adopted,
+        max(case when feature_name = 'deel_hr_time_tracking' then is_observed end) as time_tracking_is_adopted,
+        max(case when feature_name = 'deel_hr_workflows_adoption' then is_observed end) as workflows_adoption_is_adopted,
+        max(case when feature_name = 'deel_hr_workflows_engagement' then is_observed end) as workflows_engagement_is_adopted,
+
+        -- Summing the number of Habit features used in the last 30 days
+        coalesce(
+            iff(coalesce(custom_fields_is_adopted, false), 1, 0)
+            + iff(coalesce(custom_reports_is_adopted, false), 1, 0)
+            + iff(coalesce(dashboards_is_adopted, false), 1, 0)
+            + iff(coalesce(direct_employee_logins_is_adopted, false), 1, 0)
+            + iff(coalesce(direct_employee_onboarding_is_adopted, false), 1, 0)
+            + iff(coalesce(org_chart_adoption_is_adopted, false), 1, 0)
+            + iff(coalesce(org_chart_usage_is_adopted, false), 1, 0)
+            + iff(coalesce(org_structure_usage_is_adopted, false), 1, 0)
+            + iff(coalesce(time_off_usage_is_adopted, false), 1, 0)
+            + iff(coalesce(time_tracking_is_adopted, false), 1, 0)
+            + iff(coalesce(workflows_engagement_is_adopted, false), 1, 0),
+            0
+        ) as sum_habit_features_adopted_30d
+
+    from {{ ref('int_pdh_daily') }}
     where
-        feature_name in (
-            'deel_hr_setup',
-            'temp_deel_hr_time_off_usage',
-            'temp_deel_hr_mass_editing',
-            'temp_deel_hr_direct_employee_onboarding',
-            'temp_deel_hr_dashboards',
-            'temp_deel_hr_custom_reports',
-            'temp_deel_hr_org_chart_relationships',
-            'temp_deel_hr_custom_fields_usage',
-            'temp_deel_hr_direct_employee_offboarding',
-            'temp_deel_hr_direct_employee_logins',
-            'temp_deel_hr_workflows_engagement'
-        )
-    group by
-        reporting_date,
-        organization_id
+        feature_category = 'hr'
+        and metric_category = 'adoption'
+        {% if is_incremental() %}
+            and reporting_date >= (select max(this.reporting_date) from {{ this }} as this)
+        {% endif %}
+    group by reporting_date, organization_id
+
 ),
 
 aggregated_results as (
@@ -87,6 +99,27 @@ aggregated_results as (
         cross_join.organization_id::varchar as organization_id,
         first_time_offs.earliest_time_off_approved_date,
 
+        -- product_data_hub
+        pdh.custom_fields_is_adopted,
+        pdh.custom_reports_is_adopted,
+        pdh.dashboards_is_adopted,
+        pdh.direct_employee_logins_is_adopted,
+        pdh.direct_employee_offboarding_is_adopted,
+        pdh.direct_employee_onboarding_is_adopted,
+        pdh.features_discovery_is_adopted,
+        pdh.mass_editing_is_adopted,
+        pdh.org_chart_adoption_is_adopted,
+        pdh.org_chart_relationships_is_adopted,
+        pdh.org_chart_usage_is_adopted,
+        pdh.org_structure_usage_is_adopted,
+        pdh.org_structure_adoption_is_adopted,
+        pdh.setup_is_adopted,
+        pdh.time_off_is_adopted,
+        pdh.time_off_usage_is_adopted,
+        pdh.time_tracking_is_adopted,
+        pdh.workflows_adoption_is_adopted,
+        pdh.workflows_engagement_is_adopted,
+        pdh.sum_habit_features_adopted_30d,
         --setup moment columns
         setup.is_deel_hr_active_on_date,
         setup.has_workforce_data,
@@ -96,88 +129,16 @@ aggregated_results as (
         setup.total_workforce,
         setup.active_count,
 
-        -- hris direct employees offboarding
-        coalesce(product_data_hub_features.count_direct_employees_offboarded, 0) as count_direct_employees_offboarded,
-        product_data_hub_features.deel_hr_direct_employee_offboarding as are_direct_employees_offboarded_on_date,
-
-        -- hris direct employees onboarding
-        coalesce(product_data_hub_features.count_direct_employees_onboarded, 0) as count_direct_employees_onboarded,
-        product_data_hub_features.deel_hr_direct_employee_onboarding as are_direct_employees_onboarded_on_date,
-
-        -- custom fields
-        coalesce(product_data_hub_features.count_custom_fields_used, 0) as count_custom_fields_used,
-        product_data_hub_features.deel_hr_custom_fields_usage as is_custom_fields_used_on_date,
-
-        -- workflows created
-        coalesce(product_data_hub_features.count_workflows_used, 0) as count_workflows_used,
-        product_data_hub_features.deel_hr_workflows_engagement as is_workflow_used_on_date,
-
-        -- time offs
-        coalesce(product_data_hub_features.count_time_offs, 0) as count_time_offs,
-        product_data_hub_features.deel_hr_time_off_usage as is_time_offs_used_on_date,
-
-        -- mass edits
-        coalesce(product_data_hub_features.count_mass_edits, 0) as count_mass_edits,
-        product_data_hub_features.deel_hr_mass_editing as is_mass_edits_used_on_date,
-
-        -- custom data reports
-        coalesce(product_data_hub_features.count_custom_data_reports, 0) as count_custom_data_reports,
-        product_data_hub_features.deel_hr_custom_reports as is_custom_data_reports_used_on_date,
-
-        -- dashboards
-        coalesce(product_data_hub_features.count_dashboards, 0) as count_dashboards,
-        product_data_hub_features.deel_hr_dashboards as is_dashboards_used_on_date,
-
-        -- logins
-        coalesce(product_data_hub_features.count_direct_employees_logged_in, 0) as count_direct_employees_logged_in,
-        product_data_hub_features.deel_hr_direct_employee_logins as are_direct_employees_logged_in_on_date,
-
-        -- org chart
-        coalesce(product_data_hub_features.count_org_chart, 0) as count_org_chart,
-        product_data_hub_features.deel_hr_org_chart_relationships as is_org_chart_used_on_date,
-
-        iff(
-            is_custom_fields_used_on_date
-            or are_direct_employees_onboarded_on_date
-            or are_direct_employees_offboarded_on_date
-            or is_workflow_used_on_date
-            or is_custom_data_reports_used_on_date
-            or is_dashboards_used_on_date
-            or are_direct_employees_logged_in_on_date
-            or is_time_offs_used_on_date
-            or count_org_chart
-            or is_mass_edits_used_on_date,
-            true, false
-        ) as is_deel_hr_feature_active_on_date,
-
-        -- summing the number of features used on the date
-        case when is_custom_fields_used_on_date then 1 else 0 end
-        + case when are_direct_employees_onboarded_on_date then 1 else 0 end
-        + case when are_direct_employees_offboarded_on_date then 1 else 0 end
-        + case when is_workflow_used_on_date then 1 else 0 end
-        + case when is_custom_data_reports_used_on_date then 1 else 0 end
-        + case when is_dashboards_used_on_date then 1 else 0 end
-        + case when are_direct_employees_logged_in_on_date then 1 else 0 end
-        + case when is_time_offs_used_on_date then 1 else 0 end
-        + case when is_org_chart_used_on_date then 1 else 0 end
-        + case when is_mass_edits_used_on_date then 1 else 0 end as daily_sum_features_used,
-
         -- moments (setup, aha, habit), once they are reached they are true going forward
-        sum(daily_sum_features_used) over (
-            partition by cross_join.organization_id
-            order by cross_join.date
-            rows between 28 preceding and current row
-        ) as sum_features_used_28d,
-
-        conditional_true_event(product_data_hub_features.deel_hr_setup) over (
+        conditional_true_event(pdh.setup_is_adopted = true) over (
             partition by cross_join.organization_id
             order by cross_join.date
         ) > 0 as has_setup_moment_on_date
     from cross_join
-        left join product_data_hub_features
+        left join product_data_hub as pdh
             on
-                cross_join.organization_id = product_data_hub_features.organization_id
-                and cross_join.date = product_data_hub_features.reporting_date
+                cross_join.organization_id = pdh.organization_id
+                and cross_join.date = pdh.reporting_date
         left join {{ ref('int_deel_hr_activation_setup') }} as setup
             on
                 cross_join.organization_id = setup.organization_id
@@ -186,9 +147,10 @@ aggregated_results as (
             on
                 cross_join.organization_id = first_time_offs.organization_id
                 and cross_join.date = first_time_offs.earliest_time_off_approved_date
+
 ),
 
-final as (
+aha_habit_moments as (
     select
         *,
         case
@@ -201,54 +163,23 @@ final as (
         case
             when has_aha_moment_on_date
                 then
-                    conditional_true_event(sum_features_used_28d > 5) over (
+                    conditional_true_event(
+                        sum_habit_features_adopted_30d >= 4) over (
                         partition by organization_id
                         order by reporting_date
                     ) > 0
             else false
         end as has_habit_moment_on_date
     from aggregated_results
+),
+
+final as (
+
+    select
+        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'organization_id']) }} as unique_key,
+        *
+
+    from aha_habit_moments
 )
 
-select
-    {{ dbt_utils.generate_surrogate_key(['reporting_date', 'organization_id']) }} as unique_key,
-    reporting_date,
-    organization_id,
-    is_deel_hr_active_on_date,
-    has_workforce_data,
-    cognism_workforce_size,
-    user_workforce_size,
-    csm_edited_workforce_size,
-    total_workforce,
-    active_count,
-    earliest_time_off_approved_date,
-    count_direct_employees_onboarded,
-    count_direct_employees_offboarded,
-    are_direct_employees_offboarded_on_date,
-    are_direct_employees_onboarded_on_date,
-    count_custom_fields_used,
-    is_custom_fields_used_on_date,
-    count_workflows_used,
-    is_workflow_used_on_date,
-    count_time_offs,
-    is_time_offs_used_on_date,
-    count_mass_edits,
-    is_mass_edits_used_on_date,
-    count_custom_data_reports,
-    is_custom_data_reports_used_on_date,
-    count_dashboards,
-    is_dashboards_used_on_date,
-    count_direct_employees_logged_in,
-    are_direct_employees_logged_in_on_date,
-    count_org_chart,
-    is_org_chart_used_on_date,
-    is_deel_hr_feature_active_on_date,
-    daily_sum_features_used,
-    sum_features_used_28d,
-
-    -- habit moments
-    has_setup_moment_on_date,
-    has_aha_moment_on_date,
-    has_habit_moment_on_date
-
-from final
+select * from final

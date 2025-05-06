@@ -96,6 +96,6 @@ Boolean flag indicating if workflow features were used by the organization on th
 Total count of features used by an organization on the date
 {% enddocs %}
 
-{% docs int_deel_hr_activation__sum_features_used_28d %}
-Total count of features used by an organization on a single day, summed over the previous 28 days.
+{% docs int_deel_hr_activation__sum_habit_features_adopted_30d %}
+Total count of qualifying Habit feature actions the organization performed in the last 30 days.
 {% enddocs %}

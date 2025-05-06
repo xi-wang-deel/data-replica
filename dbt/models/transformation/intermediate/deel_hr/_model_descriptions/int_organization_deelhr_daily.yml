@@ -21,7 +21,7 @@ models:
 
       - name: sum_features_used_28d
         description: |
-          {{ doc("int_deel_hr_activation__sum_features_used_28d") }}
+          {{ doc("int_organization_deelhr_daily__sum_features_used_28d") }}
 
       - name: count_custom_data_reports
         description: |

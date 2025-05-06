@@ -33,7 +33,7 @@ filtered_deel_hr as (
         and aha_date is null
         and setup_date is not null
         and setup_date >= dateadd(month, -6, date_trunc('month', current_date()))
-        and count_feature_actions_performed_last_28d >= 1
+        and sum_habit_features_adopted_30d >= 1
         and first_time_off_request_date = dateadd(day, -3, current_date())
         and has_created_timeoff_request = 1
 ),
