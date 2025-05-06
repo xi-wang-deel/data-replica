@@ -92,7 +92,6 @@ final as (
         "partner_organization_name" as partner_organization_name,
         "platform_tier" as platform_tier,
         "referral_partner_organization_name" as referral_partner_organization_name,
-        "saas_fee_currency" as saas_fee_currency,
         "salesforce_account_classification" as salesforce_account_classification,
         "status" as status,
         "user_email_domain" as user_email_domain,
@@ -147,7 +146,6 @@ final as (
         "org_tcv_first_90days_gbp" as org_tcv_first_90days_gbp,
         "pct_employees_on_hofy" as pct_employees_on_hofy,
         "rental_cancellation_discount" as rental_cancellation_discount,
-        "saas_fee_amount" as saas_fee_amount,
         "tcv_gbp_per_user_equipped" as tcv_gbp_per_user_equipped,
 
         -- booleans

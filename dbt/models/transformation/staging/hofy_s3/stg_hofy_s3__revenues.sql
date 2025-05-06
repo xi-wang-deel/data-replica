@@ -22,7 +22,7 @@ renamed as (
         "business_unit" as business_unit,
         "new_revenue_type" as new_revenue_type,
         "primary_product_code" as primary_product_code,
-        "reporting_date"::date as reporting_date,
+        split_part("reporting_date"::string, ' ', 1)::date as reporting_date,
         "revenue_usd" as revenue_usd
     from source
 
