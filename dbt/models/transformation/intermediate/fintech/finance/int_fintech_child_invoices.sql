@@ -494,7 +494,8 @@ int_child_invoices_filtered_union as ( /* filter and union all allowed invoices 
     /*2.2 Invoices without payment statements: Pending invoices
         2.2.1 child invoices with revenue
         2.2.2 Invoices that are 100% fee
-        2.2.3 Outstanding balance invoices payment; this is needed to show the outstanding amount from a underpayment
+        2.2.3 Invoices that the majority are 100% fee
+        2.2.4 Outstanding balance invoices payment; this is needed to show the outstanding amount from a underpayment
     */
     select ci.*
     from int_child_invoices_filtered as ci
@@ -528,6 +529,7 @@ int_child_invoices_filtered_union as ( /* filter and union all allowed invoices 
                     'US_PAYROLL'
                 )
             )
+            or (ci.type in ('PEO')) /* This is not 100% fees*/
             or (ci.contract_id = -217)
         )
 
