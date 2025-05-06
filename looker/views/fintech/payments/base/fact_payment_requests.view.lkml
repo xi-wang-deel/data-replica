@@ -4,6 +4,14 @@ view: fact_payment_requests {
     -- if prod -- analytics.payments.fact_payment_requests
     ;;
 
+
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
   dimension: amount {
     type: number
     sql: ${TABLE}."AMOUNT" ;;
@@ -51,12 +59,6 @@ view: fact_payment_requests {
     sql: ${TABLE}."DEBTOR_PROVIDER" ;;
   }
 
-  dimension: debtor_details_api {
-    type: string
-    description: "API name from the debtor details"
-    sql: ${TABLE}.debtor_details['api'][0]::string ;;
-  }
-
   dimension: employment_country {
     type: string
     sql: ${TABLE}."EMPLOYMENT_COUNTRY" ;;
@@ -79,12 +81,8 @@ view: fact_payment_requests {
 
   dimension: is_payment_executed_via_api {
     type: yesno
+    description: "Yes if the payment is executed via API, meaning manual_provider is informed "
     sql: ${TABLE}."IS_PAYMENT_EXECUTED_VIA_API" ;;
-  }
-
-  dimension: is_package_executed_via_api {
-    type: yesno
-    sql: ${TABLE}."IS_PACKAGE_EXECUTED_VIA_API" ;;
   }
 
   dimension: legal_entity_id {
@@ -431,16 +429,6 @@ view: fact_payment_requests {
     sql: ${TABLE}.last_automation_result ;;
   }
 
-  dimension: all_automations_succeeded {
-    type: yesno
-    sql: ${TABLE}.all_automations_succeeded ;;
-  }
-
-  dimension: all_payments_via_api {
-    type: yesno
-    sql: ${TABLE}.all_payments_via_api ;;
-  }
-
   dimension_group: last_execution {
     type: time
     timeframes: [
@@ -511,298 +499,5 @@ view: fact_payment_requests {
     description: "Timestamp when the debit was confirmed from debit_confirmation_data JSON"
   }
 
-  dimension: is_executed_automatically {
-    type: yesno
-    sql: last_automation_status = 'SUCCEEDED' and is_package_executed_via_api;;
-    description: "Boolean field indicates whether the payout package has been successfully executed automatically and via API"
-  }
-
-  dimension: is_true_automated {
-    group_label: "Automation details"
-    type: yesno
-    sql: last_automation_status = 'SUCCEEDED' and is_package_executed_via_api and ${is_automation_triggered};;
-    description: "Boolean field indicates whether the payout package has been successfully executed automatically and via API"
-  }
-
-  dimension: is_on_time {
-    type: yesno
-    sql: ${status}= 'SUCCEEDED' and ${request_updated_date} <= ${payout_package_due_date};;
-    description: "Boolean field indicates whether the payout package was completed on time. It compares the due date of the payout package against the last updated date of the request when status is SUCCEEDED. If status is not SUCCEEDED, it's always No"
-  }
-
-  dimension: is_initiated_on_time {
-    type: yesno
-    sql: not (${manual_psp} is null
-          and ${status} not in ('PENDING', 'CANCELLED')
-          and ${request_created_date} >= '2023-01-01'
-          and ${payout_type} in ('EOR_SALARY', 'GP_SALARY'))
-          or ${request_initiated_date} <= ${last_execution_date};;
-    description: "Boolean field indicates whether the payout package was initiated before the execution date. It can only be No for applies for EOR and GP SALARY and not manual request parts"
-  }
-
-  dimension: penny_test_flow {
-    type: string
-    sql: case when ${payout_type} in ('GP_PENNY_TEST', 'EOR_PENNY_TEST') and ${package_id} is null then 'Auto'
-              when ${payout_type} in ('GP_PENNY_TEST', 'EOR_PENNY_TEST') and ${package_id} is not null then 'Manual'
-              else 'Not penny test' end;;
-    description: "Indicates if the penny test is manual or automatized with the new flow, which means that the package id is null"
-  }
-
-  ##### SETS #####
-
-  set: detail {
-    fields: [
-      package_name,
-      package_id,
-      employment_country,
-      payroll_cycle_start_month,
-      currency,
-      is_package_executed_via_api,
-      product,
-      legal_entity_id,
-      legal_entity_name,
-      manual_psp
-    ]
-  }
-
-
-  ##### MEASURES #####
-
-  measure: count {
-    type: count
-    drill_fields: []
-  }
-
-  measure: count_request_ids {
-    type: count_distinct
-    sql: ${request_id}  ;;
-  }
-
-  measure: count_retried_requests {
-    type: count_distinct
-    sql: ${request_id}  ;;
-    filters: [is_payment_retried: "yes"]
-  }
-
-  measure: count_paid_via_api {
-    type: count_distinct
-    description: "Distinct count of request id where is_payment_executed_via_api is yes"
-    sql: ${request_id}  ;;
-    filters: [is_payment_executed_via_api: "yes"]
-  }
-
-  measure: count_paid_manually {
-    type: count_distinct
-    description: "Distinct count of request id where manual_psp is not null, marked as Paid by Ops"
-    sql: ${request_id}  ;;
-    filters: [external_id: "NULL"]
-    drill_fields: [detail*]
-  }
-
-  measure: count_packages_executed_via_api {
-    type: count_distinct
-    description: "Distinct count of package id where is_package_executed_via_api is yes"
-    sql: ${package_id}  ;;
-    filters: [is_package_executed_via_api: "yes"]
-  }
-
-  measure: count_packages_paid_manually {
-    type: count_distinct
-    description: "Distinct count of package id where manual_psp is not null, marked as Paid by Ops"
-    sql: ${package_id}  ;;
-    filters: [external_id: "NULL"]
-    drill_fields: [detail*]
-  }
-
-  measure: count_retried_packages {
-    type: count_distinct
-    description: "A package is considered retried if any of the payment requests in it was retried"
-    sql: ${package_id}  ;;
-    filters: [is_payment_retried: "yes"]
-  }
-
-  measure: count_succeeded {
-    type: count_distinct
-    sql: case when ${status} = 'SUCCEEDED' then ${request_id} end  ;;
-  }
-
-  measure: count_failed_or_cancelled {
-    type: count_distinct
-    sql: case when ${status} in ('REQUEST_FAILED', 'FAILED', 'CANCELLED') then ${request_id} end  ;;
-  }
-
-  measure: count_distinct_country {
-    type: count_distinct
-    sql: ${employment_country}  ;;
-  }
-
-  measure: count_packages {
-    type: count_distinct
-    sql: ${package_id}  ;;
-    description: "Distinct count of payout_package_id"
-  }
-
-  measure: amount_paid {
-    type: sum
-    sql: case when ${status} = 'SUCCEEDED' then ${amount} end ;;
-    description: "Total amount paid (where status was succeeded)"
-  }
-
-  measure: amount_usd_paid {
-    type: sum
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: case when ${status} = 'SUCCEEDED' then ${amount_usd} end ;;
-    description: "Total amount paid in USD (where status was succeeded)"
-  }
-
-  measure: sum_amount_usd {
-    type: sum
-    value_format_name: usd
-    sql: ${amount_usd} ;;
-    description: "Total amount in USD"
-  }
-
-  measure: sum_amount_lc {
-    type: sum
-    value_format_name: decimal_2
-    sql: ${amount} ;;
-    description: "Total amount in local currency"
-  }
-
-  measure: percentage_of_retried_requests {
-    type: number
-    description: "Percentage of requests that has been retried at least once"
-    value_format_name: "percent_4"
-    sql: DIV0(${count_retried_requests}, ${count_request_ids});;
-  }
-
-  measure: percentage_of_retried_packages {
-    type: number
-    description: "Percentage of packages that contained at least one retried payment request"
-    value_format_name: "percent_2"
-    sql: DIV0(${count_retried_packages}, ${count_packages});;
-  }
-
-  measure: percentage_of_paid_via_api {
-    type: number
-    description: "Percentage of requests that has been paid via API"
-    value_format_name: "percent_2"
-    sql: DIV0(${count_paid_via_api}, ${count_request_ids});;
-  }
-
-  measure: percentage_of_packages_executed_via_api {
-    type: number
-    description: "Percentage of packages that has been executed via API"
-    value_format_name: "percent_2"
-    sql: DIV0(${count_packages_executed_via_api}, ${count_packages});;
-  }
-
-  measure: count_packages_executed_automatically {
-    type: count_distinct
-    description: "The number of packages that has been successfully executed automatically and via API"
-    sql: ${package_id};;
-    filters: [is_executed_automatically: "yes"]
-  }
-
-  measure: percentage_of_packages_executed_automatically {
-    type: number
-    description: "Percentage of packages that has been successfully executed automatically"
-    value_format_name: "percent_2"
-    sql: DIV0(${count_packages_executed_automatically}, ${count_packages});;
-  }
-
-  measure: count_packages_on_time {
-    type: count_distinct
-    description: "The number of packages that have been completed on time, meaning the due date of the payout package is after the last updated date of the request when status is SUCCEEDED"
-    sql: ${package_id};;
-    filters: [is_on_time: "yes"]
-  }
-
-  measure: percentage_of_packages_on_time {
-    type: number
-    description: "Percentage of packages that have been completed on time"
-    value_format_name: "percent_2"
-    sql: DIV0(${count_packages_on_time}, ${count_packages});;
-  }
-
-  measure: count_packages_initiated_on_time {
-    type: count_distinct
-    description: "The number of packages that have been initiated before the execution date. It only applies for EOR and GP SALARY and not manual request parts, otherwise it's always Yes"
-    sql: ${package_id};;
-    filters: [is_initiated_on_time: "yes"]
-  }
-
-  measure: percentage_of_packages_initiated_on_time {
-    type: number
-    description: "Percentage of packages that has been initiated on time"
-    value_format_name: "percent_2"
-    sql: DIV0(${count_packages_initiated_on_time}, ${count_packages});;
-  }
-
-  measure: count_perfect_packages {
-    type: count_distinct
-    description: "The number of packages that has been successfully executed automatically and via API, completed and initiated on time"
-    sql: ${package_id};;
-    filters: [is_executed_automatically: "yes", is_on_time: "yes", is_initiated_on_time: "yes"]
-  }
-
-  measure: percentage_of_perfect_packages {
-    type: number
-    description: "Percentage of packages that has been successfully executed automatically and via API, completed and initiated on time"
-    value_format_name: "percent_2"
-    sql: DIV0(${count_perfect_packages}, ${count_packages});;
-  }
-
-  measure: count_third_party_packages {
-    type: count_distinct
-    sql: ${package_id}  ;;
-    filters: [is_third_party_package: "yes"]
-    description: "Distinct count of third party liabilities packages"
-  }
-
-  measure: count_debit_confirmed_requests {
-    type: count_distinct
-    sql: ${request_id} ;;
-    filters: [is_debit_confirmed: "yes"]
-    description: "Distinct count of payment requests where money has reached the beneficiary's account"
-  }
-
-  measure: count_automated_debit_confirmed_requests {
-    type: count_distinct
-    sql: ${request_id} ;;
-    filters: [treasury_id: "-NULL", is_debit_confirmed: "yes"]
-    description: "Distinct count of payment requests that has been successfully executed automatically and where money has reached the beneficiary's account"
-  }
-
-  measure: pct_debit_confirmed_requests {
-    type: number
-    description: "Percentage of requests where money has reached the beneficiary's account out of total number of requests"
-    value_format_name: "percent_2"
-    sql: DIV0(${count_debit_confirmed_requests}, ${count_request_ids});;
-  }
-
-  measure: pct_automated_debit_confirmed_requests {
-    type: number
-    description: "Percentage of requests that has been successfully executed automatically and where money has reached the beneficiary's account out of total number of requests"
-    value_format_name: "percent_2"
-    sql: DIV0(${count_automated_debit_confirmed_requests}, ${count_request_ids});;
-  }
-
-  measure: max_request_completed_date {
-    type: date
-    description: "Last date when the request was completed"
-    sql: max(${request_completed_date}) ;;
-  }
-
-  measure: max_request_approved_date {
-    type: date
-    description: "Last date when the request was approved"
-    sql: max(${request_approved_date}) ;;
-  }
-
-  measure: max_request_execution_date {
-    type: date
-    description: "Last date when the request was executed"
-    sql: max(${last_execution_date}) ;;
-  }
+  #}
 }
