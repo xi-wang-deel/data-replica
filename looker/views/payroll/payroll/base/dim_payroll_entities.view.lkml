@@ -209,6 +209,13 @@ view: dim_payroll_entities {
     description: "Timestamp when the entity's vendor was created"
   }
 
+  dimension: has_contract_oid_conversion_enabled {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.has_contract_oid_conversion_enabled ;;
+    description: "TRUE if the entity has employee id to contract oid conversion enabled"
+  }
+
 #}
 
 ##################
@@ -222,6 +229,14 @@ view: dim_payroll_entities {
     label: "# payroll entities"
     description: "Count of Entities with payroll settings active"
     type: count
+    drill_fields: [detail*]
+  }
+
+  measure: count_entities_contract_oid_conversion_enabled {
+    type: count_distinct
+    sql: ${payroll_legal_entity_id} ;;
+    filters: [has_contract_oid_conversion_enabled: "yes"]
+    description: "Count the distinct number of entities with contract oid conversion feature enabled"
     drill_fields: [detail*]
   }
 
