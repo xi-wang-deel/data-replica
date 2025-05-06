@@ -212,10 +212,10 @@ final as (
 
         -- current process data
         cases.current_process_id,
-        process.gm_agent_id as current_process_assignee_id,
+        process.agent_id as current_process_assignee_id,
         process.process_type_name as current_process_type_name,
         process.process_status_name as current_process_status,
-        process.gm_agent as current_process_assignee,
+        process.agent as current_process_assignee,
         process.last_status_change_at as current_process_last_status_change_at,
 
         -- other case data

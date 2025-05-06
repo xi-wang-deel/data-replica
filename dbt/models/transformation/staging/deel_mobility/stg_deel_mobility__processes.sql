@@ -14,6 +14,7 @@ with final as (
         -- IDs
         id as process_id,
         agent_id,
+        active_agent_id,
         case_id,
         process_type_id,
         case_process_config_id,

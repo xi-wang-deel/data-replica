@@ -1,5 +1,9 @@
 # int_mobility_processes
 
+{% docs int_mobility_processes__agent %}
+Name of the agent assigned to the case
+{% enddocs %}
+
 {% docs int_mobility_processes__agent_id %}
 ID of the agent assigned to the case
 {% enddocs %}

@@ -16,6 +16,10 @@ models:
           - unique
           - not_null
 
+      - name: agent
+        description: |
+          {{ doc("int_mobility_processes__agent") }}
+
       - name: agent_id
         description: |
           {{ doc("int_mobility_processes__agent_id") }}

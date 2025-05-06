@@ -59,7 +59,7 @@ view: fact_mobility_processes {
     type: string
     sql: ${TABLE}.hrx_agent_id ;;
     description: "Id of the HRX Agent supporting the process"
-    }
+  }
 
     dimension: gm_agent_id {
     type: string
@@ -72,6 +72,12 @@ view: fact_mobility_processes {
     sql: ${TABLE}.csm_agent_id ;;
     description: "Id of the CSM Agent supporting the process"
     }
+
+  dimension: agent {
+    type: string
+    sql: ${TABLE}.agent ;;
+    description: "Agent assigned to the case"
+  }
 
   dimension: hrx_agent {
     type: string

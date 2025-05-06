@@ -55,10 +55,11 @@ final as (
         -- ids
         process.process_id,
         process.case_id,
-        process.agent_id,
+        process.active_agent_id as agent_id,
         process.hrx_agent_id,
         process.gm_agent_id,
         process.csm_agent_id,
+        agent_prof.signature as agent,
         hrx_prof.signature as hrx_agent,
         gm_prof.signature as gm_agent,
         deel_empl.manager_name as gm_agent_manager_name,
@@ -113,6 +114,8 @@ final as (
             on process.hrx_agent_id = hrx_prof.profile_uuid
         left join {{ ref('stg_deel_public__profile') }} as gm_prof
             on process.gm_agent_id = gm_prof.profile_uuid
+        left join {{ ref('stg_deel_public__profile') }} as agent_prof
+            on process.agent_id = gm_prof.profile_uuid
         left join {{ ref('stg_deel_public__profile') }} as csm_prof
             on process.csm_agent_id = csm_prof.profile_uuid
         left join first_strategy_status as fss

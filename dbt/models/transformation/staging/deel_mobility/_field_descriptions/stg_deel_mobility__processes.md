@@ -4,6 +4,10 @@
 ID of the agent assigned to the case
 {% enddocs %}
 
+{% docs stg_deel_mobility__processes__active_agent_id %}
+ID of the active agent assigned to the process
+{% enddocs %}
+
 {% docs stg_deel_mobility__processes__process_id %}
 Unique ID for the record
 {% enddocs %}
