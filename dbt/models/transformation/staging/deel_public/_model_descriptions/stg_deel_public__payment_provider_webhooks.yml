@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: stg_deel_public__payment_provider_webhooks
+    config:
+      group: payments
+    description: |
+      Table for storing payment provider webhooks that will be picked up by a cronjob and sent to a processing queue
+    columns:
+      - name: payment_provider_webhook_id
+        description: |
+          {{ doc("stg_deel_public__payment_provider_webhooks__payment_provider_webhook_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: provider
+        description: |
+          {{ doc("stg_deel_public__payment_provider_webhooks__provider") }}
+      
+      - name: idempotency_key
+        description: |
+          {{ doc("stg_deel_public__payment_provider_webhooks__idempotency_key") }}
+      
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__payment_provider_webhooks__invoice_id") }}
+      
+      - name: rejection_reason
+        description: |
+          {{ doc("stg_deel_public__payment_provider_webhooks__rejection_reason") }}
+      
+      - name: processed_at
+        description: |
+          {{ doc("stg_deel_public__payment_provider_webhooks__processed_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}
+      
+      - name: payload
+        description: |
+          {{ doc("stg_deel_public__payment_provider_webhooks__payload") }}
+      

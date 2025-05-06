@@ -33,6 +33,10 @@ with final as (
         billing_type,
         billing_service_cycle_identifier,
         billing_service_scope,
+        payload_type,
+        payload_action,
+        failure_reason_code,
+        failure_description,
 
         -- Numerics
         pro_rata,

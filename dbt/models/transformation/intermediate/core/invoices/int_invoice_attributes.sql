@@ -327,6 +327,17 @@ billing_service as (
             on invoices.fee_billing_setting_id = settings.billing_setting_id
 ),
 
+payment_statement_failure_reason as (
+    select
+        invoice_id,
+        payload_type,
+        payload_action,
+        failure_reason_code,
+        failure_description
+    from {{ ref('stg_deel_public__payment_provider_webhooks') }}
+    where payload_action in ('failed', 'cancelled')
+),
+
 invoice_contract_type_attributes as (
     select
         i.invoice_id,
@@ -514,7 +525,11 @@ invoice_contract_type_attributes as (
         billing_service.cycle_identifier as billing_service_cycle_identifier,
         billing_service.scope as billing_service_scope,
         billing_service.invoice_oid is not null as is_issued_via_billing_service,
-        pa.settlement_invoice_id is not null as has_payment_adjustment
+        pa.settlement_invoice_id is not null as has_payment_adjustment,
+        psfr.payload_type,
+        psfr.payload_action,
+        psfr.failure_reason_code,
+        psfr.failure_description
 
     from invoices as i
         left join deel_fees_related_contract_id as dfrci
@@ -569,6 +584,8 @@ invoice_contract_type_attributes as (
             on i.invoice_oid = billing_service.invoice_oid
         left join {{ ref('stg_deel_public__payment_adjustment') }} as pa
             on i.invoice_id = pa.settlement_invoice_id
+        left join payment_statement_failure_reason as psfr
+            on i.invoice_oid = psfr.invoice_id
 ),
 
 final as (
@@ -602,6 +619,10 @@ final as (
         billing_type,
         billing_service_cycle_identifier,
         billing_service_scope,
+        payload_type,
+        payload_action,
+        failure_reason_code,
+        failure_description,
 
         -- Numerics
         pro_rata,
