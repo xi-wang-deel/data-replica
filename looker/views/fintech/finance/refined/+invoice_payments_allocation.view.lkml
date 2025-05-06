@@ -174,6 +174,12 @@ view: +invoice_payments_allocation {
     value_format_name: currency_value_format
     sql: ${tms_usd_fee};;
   }
+  measure: sum_reserved_funds_for_invoice {
+    type: sum
+    group_label: "USD Sum"
+    value_format_name: currency_value_format
+    sql: ${reserved_funds_for_invoice};;
+  }
 #}
 
 #########################################

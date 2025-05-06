@@ -265,6 +265,12 @@ Uses the client_balance_transactions to capture the amount"
     description: "Boolean, true if the payment transaction for that invoice was automatically reconciled (not manually by payment ops)"
   }
 
+  dimension: reserved_funds_for_invoice {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}.reserved_funds_for_invoice ;;
+    description: "Amount from allocation tool when resource_type = 'RESERVED_FUNDS'"
+  }
 
   dimension_group: created {
     type: time
