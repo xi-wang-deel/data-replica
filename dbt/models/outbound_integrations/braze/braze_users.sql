@@ -25,7 +25,10 @@
     'count_invoices_usp_outstanding', 'total_amount_usd_invoices_usp_outstanding', 'has_ic_invoice_outstanding_5d_plus', 'has_gp_invoice_outstanding_3d_plus',
     'has_gp_invoice_pending_2d_plus', 'has_ic_invoice_pending_2d_plus', 'has_peo_invoice_outstanding_3d_plus', 'has_usp_invoice_outstanding_3d_plus','kyc','tax_residence_country',
     'onboarding_completed_at', 'legal_entity_country_list', 'is_whitelabel_enabled', 'is_deel_it_enabled', 'recommended_product_list_3',
-    'recommended_product_list_2', 'recommended_product_list_1', 'has_active_integration', 'account_owner_region'] %}
+    'recommended_product_list_2', 'recommended_product_list_1', 'has_active_integration', 'account_owner_region', 'healthcare_benefit_available_country_list',
+    'life_insurance_benefit_available_country_list', 'pension_benefit_available_country_list', 'meal_voucher_benefit_available_country_list', 'fertility_benefit_available_country_list',
+    'mental_health_benefit_available_country_list', 'healthcare_benefit_mandatory_country_list', 'life_insurance_benefit_mandatory_country_list', 'pension_benefit_mandatory_country_list',
+    'meal_voucher_benefit_mandatory_country_list', 'fertility_benefit_mandatory_country_list', 'mental_health_benefit_mandatory_country_list'] %}
 
 {% set organization_time_properties = ['first_contract_start_date', 'first_shield_contractor_start_date'] %}
 

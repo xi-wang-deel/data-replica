@@ -327,6 +327,58 @@ models:
         description: |
           {{ doc("base_organization__is_deel_it_enabled") }}     
 
+      - name: healthcare_benefit_available_country_list
+        description: |
+          {{ doc("braze_users_organizations__healthcare_benefit_available_country_list") }}
+
+      - name: life_insurance_benefit_available_country_list
+        description: |
+          {{ doc("braze_users_organizations__life_insurance_benefit_available_country_list") }}
+
+      - name: pension_benefit_available_country_list
+        description: |
+          {{ doc("braze_users_organizations__pension_benefit_available_country_list") }}
+
+      - name: meal_voucher_benefit_available_country_list
+        description: |
+          {{ doc("braze_users_organizations__meal_voucher_benefit_available_country_list") }}
+
+      - name: fertility_benefit_available_country_list
+        description: |
+          {{ doc("braze_users_organizations__fertility_benefit_available_country_list") }}
+
+      - name: mental_health_benefit_available_country_list
+        description: |
+          {{ doc("braze_users_organizations__mental_health_benefit_available_country_list") }}
+
+      - name: healthcare_benefit_mandatory_country_list
+        description: |
+          {{ doc("braze_users_organizations__healthcare_benefit_mandatory_country_list") }}
+
+      - name: life_insurance_benefit_mandatory_country_list
+        description: |
+          {{ doc("braze_users_organizations__life_insurance_benefit_mandatory_country_list") }}
+
+      - name: pension_benefit_mandatory_country_list
+        description: |
+          {{ doc("braze_users_organizations__pension_benefit_mandatory_country_list") }}
+
+      - name: meal_voucher_benefit_mandatory_country_list
+        description: |
+          {{ doc("braze_users_organizations__meal_voucher_benefit_mandatory_country_list") }}
+
+      - name: fertility_benefit_mandatory_country_list
+        description: |
+          {{ doc("braze_users_organizations__fertility_benefit_mandatory_country_list") }}
+
+      - name: mental_health_benefit_mandatory_country_list
+        description: |
+          {{ doc("braze_users_organizations__mental_health_benefit_mandatory_country_list") }}
+
+      - name: top_recommended_product
+        description: |
+          {{ doc("braze_users_organizations__top_recommended_product") }}
+
       - name: top_recommended_product
         description: |
           {{ doc("braze_users_organizations__top_recommended_product") }}

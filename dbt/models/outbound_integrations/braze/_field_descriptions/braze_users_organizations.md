@@ -102,6 +102,54 @@ True if the highest number of days between the due date and current date, pulled
 Aggregated list of codes of the countries in which an org has legal entities in
 {% enddocs %}
 
+{% docs braze_users_organizations__healthcare_benefit_available_country_list %}
+Flag indicating if any of the org's active contracts have a healthcare benefit available.
+{% enddocs %}
+
+{% docs braze_users_organizations__life_insurance_benefit_available_country_list %}
+Flag indicating if any of the org's active contracts have a life insurance benefit available.
+{% enddocs %}
+
+{% docs braze_users_organizations__pension_benefit_available_country_list %}
+Flag indicating if any of the org's active contracts have a pension benefit available.
+{% enddocs %}
+
+{% docs braze_users_organizations__meal_voucher_benefit_available_country_list %}
+Flag indicating if any of the org's active contracts have a meal voucher benefit available.
+{% enddocs %}
+
+{% docs braze_users_organizations__fertility_benefit_available_country_list %}
+Flag indicating if any of the org's active contracts have a fertility benefit available.
+{% enddocs %}
+
+{% docs braze_users_organizations__mental_health_benefit_available_country_list %}
+Flag indicating if any of the org's active contracts have a mental health benefit available.
+{% enddocs %}
+
+{% docs braze_users_organizations__healthcare_benefit_mandatory_country_list %}
+Flag indicating if a healthcare benefit is mandatory for any of the org's active contracts.
+{% enddocs %}
+
+{% docs braze_users_organizations__life_insurance_benefit_mandatory_country_list %}
+Flag indicating if a life insurance benefit is mandatory for any of the org's active contracts.
+{% enddocs %}
+
+{% docs braze_users_organizations__pension_benefit_mandatory_country_list %}
+Flag indicating if a pension benefit is mandatory for any of the org's active contracts.
+{% enddocs %}
+
+{% docs braze_users_organizations__meal_voucher_benefit_mandatory_country_list %}
+Flag indicating if a meal voucher benefit is mandatory for any of the org's active contracts.
+{% enddocs %}
+
+{% docs braze_users_organizations__fertility_benefit_mandatory_country_list %}
+Flag indicating if a fertility benefit is mandatory for any of the org's active contracts.
+{% enddocs %}
+
+{% docs braze_users_organizations__mental_health_benefit_mandatory_country_list %}
+Flag indicating if a mental health benefit is mandatory for any of the org's active contracts.
+{% enddocs %}
+
 {% docs braze_users_organizations__top_recommended_product %}
 The highest recommended product for an organization, as determined by the product recommendation engine
 {% enddocs %}
