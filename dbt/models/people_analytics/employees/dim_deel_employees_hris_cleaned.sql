@@ -201,7 +201,7 @@ org_structure as ( -- Get Org Chart fields from HRIS for Deelers
         max(org_department) as org_department,
         max(finance_department) as finance_department,
         max(case when org_department is not null then department_route end) as department_route,
-        max(case when org_department is not null then department_top_level end) as department_top_level
+        trim(max(case when org_department is not null then department_top_level end)) as department_top_level
     from org_structure_base
     group by all
 ),
@@ -548,7 +548,8 @@ final as (
         ddl.parent_department,
         org.org_department as department,
         org.finance_department,
-        split_part(org.department_top_level, '-', 1) as department_top_level, -- workaround for faulty entries, like R&D - Engineering or S&M - Sales
+        org.department_top_level as raw_department_top_level,
+        trim(split_part(org.department_top_level, '-', 1)) as department_top_level, -- workaround for faulty entries, like R&D - Engineering or S&M - Sales
         org.department_route,
         {%- for i in range (2,10) %}
             org.department_tier_{{ i }},
@@ -559,7 +560,7 @@ final as (
         ddl.hrbp_email,
         ddl.dept_head as department_head,
         ddl.finance_department_mapping as sot_finance_department,
-        lower(ddl.finance_department_mapping) = lower(org.finance_department) as is_correct_finance_department,
+        equal_null (lower(ddl.finance_department_mapping), lower(org.finance_department)) as is_correct_finance_department,
         {%- for i in range(2,11) %}
             mm.manager_level_{{ i }},
         {% endfor %}

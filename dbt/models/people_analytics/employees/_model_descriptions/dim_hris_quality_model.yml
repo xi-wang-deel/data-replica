@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: dim_hris_quality_model
+    config:
+      group: people
+    description: |
+      Table containing data quality tests for the HRIS model.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("dim_hris_quality_model__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: worker_id
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_id') }}
+
+      - name: preferred_name
+        description: |
+          {{ doc('ddd_int_workers__full_name') }}
+
+      - name: acquired_org
+        description: |
+          {{ doc('dim_deel_employees_hris__acquired_org') }}
+
+      - name: worker_status
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_status') }}

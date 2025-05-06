@@ -1,0 +1,360 @@
+-- dim_hris_quality_model.sql
+
+{{
+  config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_PEOPLE_ANALYTICS_DB'),
+    schema = 'employees',
+    tags = ['people'],
+    )
+}}
+
+-- "source_ats",
+
+{%- set non_nullable_columns =
+    [
+        "annual_worker_cost_usd_estimated",
+        "ats_request_number",
+        "base_annual_compensation",
+        "base_pay_currency",
+        "business_control",
+        "contract_country",
+        "contract_id",
+        "contract_start_date",
+        "contract_status",
+        "contract_type",
+        "contract_type_main",
+        "country_tier",
+        "date_of_birth",
+        "deel_people_id",
+        "department",
+        "department_head",
+        "department_route",
+        "department_top_level",
+        "detailed_status",
+        "estimated_usd_base_annual_compensation",
+        "finance_department",
+        "full_address",
+        "hr_business_partner",
+        "hris_employment_id",
+        "job_title",
+        "legal_entity_name",
+        "legal_first_name",
+        "legal_last_name",
+        "manager_worker_id",
+        "nationality",
+        "ote_usd",
+        "personal_email",
+        "preferred_name",
+        "region",
+        "region_tier",
+        "residence_country",
+        "slack_user_id",
+        "tenure_days",
+        "timezone",
+        "type",
+        "work_email",
+        "worker_id",
+        "worker_start_date",
+        "worker_status"
+    ]
+    %}
+
+{%- set values_check = 
+    [
+        ("acquired_org", "acquired_org", "('Assemble', 'Atlantic Money', 'Capbase', 'Employ Africa Group', 'Hofy', 'Legalpad', 'Paygroup', 'Payspace', 'Roots', 'Safeguard Pay', 'Zavvy', 'Zeitgold')"),
+        ("department_top_level", "raw_department_top_level", "('COGS', 'G&A', 'S&M', 'Payspace', 'R&D', 'Hofy')" ),
+        ("work_email_domain", "split_part(work_email, '@',2)", "('letsdeel.com', 'deel.com', 'payspace.com')"),
+        ("contract_region", "contract_deel_region", "('APAC', 'EMEA', 'LATAM', 'NAM')"),
+        ("residence_region", "residence_deel_region", "('APAC', 'EMEA', 'LATAM', 'NAM')"),
+    ]
+%}
+
+{%- set termination_fields = 
+    [
+        "actual_end_date",
+        "termination_end_date",
+        "termination_impact",
+        "termination_type"
+    ]
+%}
+
+{%- set standalone_checks = 
+    [
+        "wrong_value_finance_department",
+        "is_manager_inactive",
+        "is_manager_diff_tier_2",
+        "is_outside_age_threshold",
+        "wrong_bonus_currency",
+        "wrong_commission_currency",
+        "has_different_countries",
+        "has_conflicting_status"
+    ]
+%}
+
+with inactive_workers as (
+    select worker_id
+    from {{ ref('dim_deel_employees_hris_cleaned') }}
+    where worker_status = 'terminated'
+),
+
+dep_tier_2_check as (
+    select
+        hc.worker_id,
+        hc.acquired_org,
+        hc.department_tier_2 as worker_department,
+        m_hc.department_tier_2 as manager_department,
+        hc.department_tier_2 = m_hc.department_tier_2 as is_equal_dept_tier_2
+    from {{ ref('dim_deel_employees_hris_cleaned') }} as hc
+        left join {{ ref('dim_deel_employees_hris_cleaned') }} as m_hc
+            on hc.manager_worker_id = m_hc.worker_id
+),
+
+{% for field in non_nullable_columns %}
+    is_missing_{{ field }} as (
+        select
+            worker_id,
+            preferred_name,
+            worker_status,
+            acquired_org,
+            'Missing {{ field }}' as error_type,
+            'The field {{ field }} does not have a value set' as error_description,
+            null::text as failing_value,
+            'N/A' as expected_value
+        from {{ ref('dim_deel_employees_hris_cleaned') }}
+        where {{ field }} is null
+    ),
+{% endfor %}
+
+{%- for field in termination_fields %}
+    is_missing_{{ field }} as (
+        select
+            worker_id,
+            preferred_name,
+            worker_status,
+            acquired_org,
+            'Field {{ field }} is null' as error_type,
+            'The worker was terminated and the field {{ field }} does not have a value set' as error_description,
+            null::text as failing_value,
+            'N/A' as expected_value
+        from {{ ref('dim_deel_employees_hris_cleaned') }}
+        where {{ field }} is null and worker_status = 'terminated'
+    ),
+{% endfor %}
+
+{%- for field_name, checked_column, check_condition in values_check %}
+    wrong_value_{{ field_name }} as (
+        select
+            worker_id,
+            preferred_name,
+            worker_status,
+            acquired_org,
+            'Wrong {{ field_name }} value' as error_type,
+            'The value of the field {{ field_name }} is not in the allowed list' as error_description,
+            {{ checked_column }}::text as failing_value,
+            {%- set allowed_values = check_condition.replace("'","") %}
+            'Allowed values: {{ allowed_values }}' as expected_value
+        from {{ ref('dim_deel_employees_hris_cleaned') }}
+        where {{ checked_column }} not in {{ check_condition }}
+    ),
+{% endfor %}
+
+wrong_value_finance_department as (
+    select
+        worker_id,
+        preferred_name,
+        worker_status,
+        acquired_org,
+        'Wrong Finance Department' as error_type,
+        'The Finance Department value differs from the Deel Org Hierarchy Structure' as error_description,
+        finance_department::text as failing_value,
+        sot_finance_department as expected_value
+    from {{ ref('dim_deel_employees_hris_cleaned') }}
+    where not (is_correct_finance_department) and finance_department is not null
+),
+
+is_manager_inactive as (
+    select
+        hc.worker_id,
+        hc.preferred_name,
+        hc.worker_status,
+        hc.acquired_org,
+        'Manager is inactive' as error_type,
+        'The assigned manager is inactive' as error_description,
+        hc.manager_preferred_name::text as failing_value,
+        'N/A' as expected_value
+    from {{ ref('dim_deel_employees_hris_cleaned') }} as hc
+        left join inactive_workers as iw
+            on hc.manager_worker_id = iw.worker_id
+    where iw.worker_id is not null
+),
+
+is_manager_diff_tier_2 as (
+    select
+        hc.worker_id,
+        hc.preferred_name,
+        hc.worker_status,
+        hc.acquired_org,
+        'Department Tier 2 Mismatch' as error_type,
+        'The Departments Tier 2 of the worker and their manager do not match. 
+        It is expected that the worker has the same Department Tier 2 as their manager'
+            as error_description,
+        d.worker_department::text as failing_value,
+        d.manager_department as expected_value
+
+    from {{ ref('dim_deel_employees_hris_cleaned') }} as hc
+        left join dep_tier_2_check as d
+            on hc.worker_id = d.worker_id
+    where not (d.is_equal_dept_tier_2)
+
+),
+
+is_outside_age_threshold as (
+    select
+        worker_id,
+        preferred_name,
+        worker_status,
+        acquired_org,
+        'Age outside threshold' as error_type,
+        'The person age is outside the range of 18 to 80. As this is not an error per se, 
+        it should be viewed as a warning. The range threshold can be changed'
+            as error_description,
+        datediff(year, date_of_birth, current_date)::text as failing_value,
+        '18 to 80' as expected_value
+
+    from {{ ref('dim_deel_employees_hris_cleaned') }}
+    where not (datediff(year, date_of_birth, current_date) between 18 and 80)
+),
+
+wrong_bonus_currency as (
+    select
+        worker_id,
+        preferred_name,
+        worker_status,
+        acquired_org,
+        'Mismatch Bonus Currency' as error_type,
+        'The bonus currency does not match the base pay currency. 
+        It is expected that the bonus currency is the same as the base pay currency'
+            as error_description,
+        bonus_currency::text as failing_value,
+        base_pay_currency as expected_value
+
+    from {{ ref('dim_deel_employees_hris_cleaned') }}
+    where base_pay_currency != bonus_currency
+),
+
+wrong_commission_currency as (
+    select
+        worker_id,
+        preferred_name,
+        worker_status,
+        acquired_org,
+        'Mismatch Commission Currency' as error_type,
+        'The commission currency does not match the base pay currency. 
+        It is expected that the commission currency is the same as the base pay currency'
+            as error_description,
+        commission_currency::text as failing_value,
+        commission_currency as expected_value
+
+    from {{ ref('dim_deel_employees_hris_cleaned') }}
+    where base_pay_currency != commission_currency
+),
+
+has_different_countries as (
+    select
+        worker_id,
+        preferred_name,
+        worker_status,
+        acquired_org,
+        'Mismatch Residence and Contract Countries' as error_type,
+        'The residence country does not match the contract country. It is expected that the residence and contract countries are the same'
+            as error_description,
+        residence_country::text as failing_value,
+        contract_country as expected_value
+
+    from {{ ref('dim_deel_employees_hris_cleaned') }}
+    where contract_country != residence_country
+),
+
+has_conflicting_status as (
+    select
+        worker_id,
+        preferred_name,
+        worker_status,
+        acquired_org,
+        'Conflicting Worker Status' as error_type,
+        'Worker status is "active" but the flag "Is worker Active" is false". If the worker is active, the flag should be True' as error_description,
+        worker_status::text as failing_value,
+        'N/A' as expected_value
+
+    from {{ ref('dim_deel_employees_hris_cleaned') }}
+    where worker_status = 'active' and not (is_worker_active)
+),
+
+unioned_ctes as (
+    {% for field in non_nullable_columns %}
+        select
+            worker_id,
+            preferred_name,
+            worker_status,
+            acquired_org,
+            error_type,
+            error_description,
+            failing_value,
+            expected_value
+        from is_missing_{{ field }}
+
+        union all
+    {% endfor %}
+
+    {%- for field in termination_fields %}
+        select
+            worker_id,
+            preferred_name,
+            worker_status,
+            acquired_org,
+            error_type,
+            error_description,
+            failing_value,
+            expected_value
+        from is_missing_{{ field }}
+
+        union all
+    {% endfor %}
+
+    {%- for field_name, checked_column, check_condition in values_check %}
+        select
+            worker_id,
+            preferred_name,
+            worker_status,
+            acquired_org,
+            error_type,
+            error_description,
+            failing_value,
+            expected_value
+        from wrong_value_{{ field_name }}
+
+        union all
+    {% endfor %}
+
+    {%- for cte in standalone_checks %}
+        select
+            worker_id,
+            preferred_name,
+            worker_status,
+            acquired_org,
+            error_type,
+            error_description,
+            failing_value,
+            expected_value
+        from {{ cte }}
+
+        {% if not loop.last %} union all {% endif %}
+    {% endfor %}
+)
+
+select
+    {{ dbt_utils.generate_surrogate_key (['worker_id', 'error_type']) }} as unique_key,
+
+    *
+from unioned_ctes
