@@ -1556,9 +1556,9 @@ explore: fact_user_daily {
   description: "Table that contains daily information about users."
 
   join: dim_profile {
-    view_label: "Profile Type"
+    view_label: "Dim profile"
+    type: left_outer
     relationship: many_to_one
-    fields: [dim_profile.profile_type,dim_profile.is_employee]
     sql_on: ${fact_user_daily.user_id} = ${dim_profile.users_id} ;;
   }
 }
