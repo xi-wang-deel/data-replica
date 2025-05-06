@@ -25,3 +25,5 @@ models:
       - name: added_at
         description: |
           {{ doc("stg_hubspot_deel__list_memberships_added_at") }}
+        data_tests:
+          - not_null

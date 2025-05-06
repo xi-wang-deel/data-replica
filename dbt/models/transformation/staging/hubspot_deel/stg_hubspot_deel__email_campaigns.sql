@@ -8,7 +8,6 @@
   )
 }}
 
-
 select
     property_unparsed_hs_origin_asset_id as email_content_id,
     property_hs_name as email_campaign_name,

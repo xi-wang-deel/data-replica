@@ -39,3 +39,5 @@ models:
      - name: created_at
        description: |
          {{ doc("stg_hubspot_deel__marketing_event_list_uploads_created_at") }}
+       data_tests:
+         - not_null
