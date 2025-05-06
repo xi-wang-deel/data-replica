@@ -218,6 +218,30 @@ view: dim_invoice_attributes {
     description: "True if invoice has corresponding pay in transaction(s)"
   }
 
+  dimension: payload_type {
+    type: string
+    sql: ${TABLE}."PAYLOAD_TYPE" ;;
+    description: "Payload type for failed/cancelled payment statements"
+  }
+
+  dimension: payload_action {
+    type: string
+    sql: ${TABLE}."PAYLOAD_ACTION" ;;
+    description: "Payload type for failed/cancelled payment statements"
+  }
+
+  dimension: failure_reason_code {
+    type: string
+    sql: ${TABLE}."FAILURE_REASON_CODE" ;;
+    description: "Failure reason code type for failed/cancelled payment statements"
+  }
+
+  dimension: failure_description {
+    type: string
+    sql: ${TABLE}."FAILURE_DESCRIPTION" ;;
+    description: "Failure description type for failed/cancelled payment statements"
+  }
+
   ##################
   #---MEASURES---#
   ##################
