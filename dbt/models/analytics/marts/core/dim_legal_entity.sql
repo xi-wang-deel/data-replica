@@ -7,6 +7,7 @@
     tags = ['postgres_rds_dimensions', 'hourly', 'transform']
 ) }}
 
+
 with final as (
 
     select
@@ -48,6 +49,7 @@ with final as (
         user_provided_industry,
         industry_category,
         division,
+        product_codes,
 
         -- Numerics
         sequence_number_of_entity_per_org,
@@ -81,6 +83,18 @@ with final as (
         is_registration_action_required,
         is_expense_card_enabled,
         has_embedded_managed_experience_enabled,
+        has_cor,
+        has_mob,
+        has_eor,
+        has_ic,
+        has_eng,
+        has_peo,
+        has_other,
+        has_gp,
+        has_it,
+        has_usp,
+        has_dhr,
+
         -- Timestamps
         gp_plugin_enabled_at,
         created_at,

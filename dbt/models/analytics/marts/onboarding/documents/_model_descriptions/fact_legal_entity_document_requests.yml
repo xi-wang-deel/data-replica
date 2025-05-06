@@ -96,6 +96,10 @@ models:
         description: |
           {{ doc("fact_legal_entity_document_requests__submitted_by_profile_email") }}
 
+      - name: submission_source
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submissions__source") }}
+
       - name: legal_entity_document_requirements_product_type
         description: |
           {{ doc("stg_deel_public__legal_entity_document_requirements__product_type") }}

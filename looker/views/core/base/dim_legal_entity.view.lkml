@@ -247,6 +247,91 @@ view: dim_legal_entity {
     AND ${TABLE}."ARCHIVED_AT" IS NULL ;;
   }
 
+  dimension: product_codes {
+    label: "Chosen Products"
+    group_label: "Onboarding Chosen Products"
+    description: "Array with all the chosen products while creating the entity"
+    type: string
+    sql: ${TABLE}.product_codes ;;
+  }
+
+  dimension: has_cor {
+    type: yesno
+    sql: ${TABLE}.has_cor ;;
+    group_label: "Onboarding Chosen Products"
+    description: "Boolean for chosen Contractor of Record Product while Onboarding"
+  }
+
+  dimension: has_mob {
+    type: yesno
+    sql: ${TABLE}.has_mob ;;
+    group_label: "Onboarding Chosen Products"
+    description: "Boolean for chosen Immigration Product while Onboarding"
+  }
+
+  dimension: has_eor {
+    type: yesno
+    sql: ${TABLE}.has_eor ;;
+    group_label: "Onboarding Chosen Products"
+    description: "Boolean for chosen EOR Product while Onboarding"
+  }
+
+  dimension: has_ic {
+    type: yesno
+    sql: ${TABLE}.has_ic ;;
+    group_label: "Onboarding Chosen Products"
+    description: "Boolean for chosen IC Product while Onboarding"
+  }
+
+  dimension: has_eng {
+    type: yesno
+    sql: ${TABLE}.has_eng ;;
+    group_label: "Onboarding Chosen Products"
+    description: "Boolean for chosen Engage Product while Onboarding"
+  }
+
+  dimension: has_peo {
+    type: yesno
+    sql: ${TABLE}.has_peo ;;
+    group_label: "Onboarding Chosen Products"
+    description: "Boolean for chosen PEO Product while Onboarding"
+  }
+
+  dimension: has_other {
+    type: yesno
+    sql: ${TABLE}.has_other ;;
+    group_label: "Onboarding Chosen Products"
+    description: "Boolean for chosen Other Product while Onboarding"
+  }
+
+  dimension: has_gp {
+    type: yesno
+    sql: ${TABLE}.has_gp ;;
+    group_label: "Onboarding Chosen Products"
+    description: "Boolean for chosen GP Product while Onboarding"
+  }
+
+  dimension: has_it {
+    type: yesno
+    sql: ${TABLE}.has_it ;;
+    group_label: "Onboarding Chosen Products"
+    description: "Boolean for chosen Deel IT Product while Onboarding"
+  }
+
+  dimension: has_usp {
+    type: yesno
+    sql: ${TABLE}.has_usp ;;
+    group_label: "Onboarding Chosen Products"
+    description: "Boolean for chosen USP Product while Onboarding"
+  }
+
+  dimension: has_dhr {
+    type: yesno
+    sql: ${TABLE}.has_dhr ;;
+    group_label: "Onboarding Chosen Products"
+    description: "Boolean for chosen Deel HR Product while Onboarding"
+  }
+
   dimension_group: archived_at {
     type: time
     timeframes: [

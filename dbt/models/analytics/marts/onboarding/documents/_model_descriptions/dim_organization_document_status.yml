@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: dim_organization_document_status
+    config:
+      group: deelhr_engage_onboarding
     description: |
       Data Owner: Orest Tokovenko, Deel HR, Engage & Onboarding
       Slack Channel ID: C05B5SLE8CX
@@ -132,6 +134,10 @@ models:
       - name: target_entities
         description: |
           {{ doc("dim_organization_document_status__target_entities") }}
+
+      - name: submission_source
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submissions__source") }}
 
       - name: was_uploaded_in_time
         description: |

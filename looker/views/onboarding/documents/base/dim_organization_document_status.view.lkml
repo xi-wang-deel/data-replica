@@ -267,6 +267,12 @@ view: dim_organization_document_status {
     description: ""
   }
 
+  dimension: submission_source {
+    type: string
+    sql: ${TABLE}.submission_source ;;
+    description: "Notes how the user submitted the file"
+  }
+
   dimension: rejection_reason {
     type: string
     sql: ${TABLE}.rejection_reason ;;

@@ -35,6 +35,10 @@ reason of rejected status
 indicates the status of the submission
 {% enddocs %}
 
+{% docs stg_deel_public__legal_entity_document_submissions__source %}
+indicates how the submission was uploaded to the platform
+{% enddocs %}
+
 {% docs stg_deel_public__legal_entity_document_submissions__submission_reason %}
 reason why documents were (re)submitted
 {% enddocs %}

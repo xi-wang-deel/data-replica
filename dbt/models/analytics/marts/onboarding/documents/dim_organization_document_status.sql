@@ -57,6 +57,7 @@ final as (
         leds.status,
         leds.submission_reason,
         leds.submitted_by_profile_id,
+        leds.source as submission_source,
         ledsc.check_type,
         ledsc.description as legal_entity_document_submission_checks_description,
         ledsc.is_checked,

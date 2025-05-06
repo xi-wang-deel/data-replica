@@ -92,7 +92,19 @@ with final as (
         -- Semi-structured data
         le.registrationaddress as registration_address,
         le.address,
-        le.postaladdress as postal_address
+        le.postaladdress as postal_address,
+        transform(
+            le.product_codes, x ->
+            case
+                when x = 'IMM' then 'mob'
+                when x = 'HCG' or x = 'HCUS' then 'ic'
+                when x = 'DENG' then 'eng'
+                when x = 'DIT' then 'it'
+                when x = 'DHR' then 'dhr'
+                when x = 'DSP' or x = 'OTHR' then 'other'
+                else lower(x)
+            end
+        ) as product_codes
 
     from {{ source('deel_public', 'legalentities') }} as le
         left join {{ ref('bad_entities_data') }} as be

@@ -16,6 +16,7 @@ with final as (
         oid as legal_entity_document_submissions_oid,
         legal_entity_document_requirement_id,
         legal_entity_id,
+        organization_id,
         reviewed_by_user_id,
         submitted_by_profile_id,
         parent_legal_entity_document_submission_id,
@@ -24,6 +25,7 @@ with final as (
         submission_reason,
         rejection_reason,
         status,
+        source,
 
         -- Numerics
 

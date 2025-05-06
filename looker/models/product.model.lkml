@@ -104,6 +104,7 @@ include: "/looker/views/onboarding/documents/*/*worker_document_requirements.vie
 
 
 include: "/looker/views/onboarding/verifications/*/*fact_screenings.view.lkml"
+include: "/looker/views/onboarding/verifications/*/*fact_aml_screenings.view.lkml"
 include: "/looker/views/onboarding/verifications/*/*fact_cdd1_screenings.view.lkml"
 include: "/looker/views/onboarding/verifications/*/*fact_cdd1_checks.view.lkml"
 include: "/looker/views/onboarding/verifications/*/*fact_cdd2_screenings.view.lkml"
@@ -1250,6 +1251,13 @@ explore: contract {
       view_label: "VER CDD Core"
       type: left_outer
       sql_on: ${dim_legal_entity.legal_entity_id} = ${fact_cdd_core.legal_entity_id};;
+      relationship: one_to_many
+    }
+
+    join: fact_aml_screenings {
+      view_label: "VER AML Screenings"
+      type: left_outer
+      sql_on: ${dim_legal_entity.legal_entity_id} = ${fact_aml_screenings.entity_id};;
       relationship: one_to_many
     }
 

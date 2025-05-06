@@ -192,7 +192,25 @@ deel_expense_cards as (
         legal_entity_id,
         iff(status = 'ACTIVE', true, false) as is_expense_card_enabled
     from {{ ref('stg_deel_expense_cards__legal_entities') }}
+),
 
+chosen_products as (
+    select
+        le.legal_entity_id,
+        boolor_agg(trim(lf.value::varchar) = 'cor') as has_cor,
+        boolor_agg(trim(lf.value::varchar) = 'mob') as has_mob,
+        boolor_agg(trim(lf.value::varchar) = 'eor') as has_eor,
+        boolor_agg(trim(lf.value::varchar) = 'ic') as has_ic,
+        boolor_agg(trim(lf.value::varchar) = 'eng') as has_eng,
+        boolor_agg(trim(lf.value::varchar) = 'peo') as has_peo,
+        boolor_agg(trim(lf.value::varchar) = 'other') as has_other,
+        boolor_agg(trim(lf.value::varchar) = 'gp') as has_gp,
+        boolor_agg(trim(lf.value::varchar) = 'it') as has_it,
+        boolor_agg(trim(lf.value::varchar) = 'usp') as has_usp,
+        boolor_agg(trim(lf.value::varchar) = 'dhr') as has_dhr
+    from {{ ref('stg_deel_public__legal_entities') }} as le,
+        lateral flatten(input => le.product_codes) as lf
+    group by 1
 ),
 
 final as (
@@ -236,6 +254,7 @@ final as (
         fin_accounts.status_reason as alviere_status_reason,
         iff(payroll_type.payroll_type is not null, payroll_type.payroll_type, 'NOT_AVAILABLE') as payroll_type,
 
+
         -- Numerics
         row_number() over (partition by le.organization_id order by le.created_at) as sequence_number_of_entity_per_org,
         cs.credit_limit,
@@ -273,6 +292,19 @@ final as (
         le.is_registration_action_required,
         dec.is_expense_card_enabled,
         le.has_embedded_managed_experience_enabled,
+        le.product_codes,
+        cpr.has_cor,
+        cpr.has_mob,
+        cpr.has_eor,
+        cpr.has_ic,
+        cpr.has_eng,
+        cpr.has_peo,
+        cpr.has_other,
+        cpr.has_gp,
+        cpr.has_it,
+        cpr.has_usp,
+        cpr.has_dhr,
+
         -- Timestamps
         gi.gp_plugin_enabled_at,
         le.created_at,
@@ -337,6 +369,8 @@ final as (
             on le.legal_entity_id = eac.legal_entity_id
         left join deel_expense_cards as dec
             on le.legal_entity_id = dec.legal_entity_id
+        left join chosen_products as cpr
+            on le.legal_entity_id = cpr.legal_entity_id
 )
 
 select *

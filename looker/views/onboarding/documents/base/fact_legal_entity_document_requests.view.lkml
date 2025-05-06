@@ -126,6 +126,12 @@ view: fact_legal_entity_document_requests {
     description: "Reason why document has been submitted"
   }
 
+  dimension: submission_source {
+    type: string
+    sql: ${TABLE}.submission_source ;;
+    description: "Notes how the user submitted the file"
+  }
+
   dimension: rejection_reason {
     type: string
     sql: ${TABLE}.rejection_reason ;;
