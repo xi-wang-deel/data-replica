@@ -56,7 +56,6 @@ with final as (
         -- Timestamps
         "created_at" as created_at,
         "completed_at" as completed_at,
-        "cancelled_at" as cancelled_at,
         "updated_at" as updated_at,
         "estimated_receive_on" as estimated_receive_on,
         "partially_received_at" as partially_received_at,

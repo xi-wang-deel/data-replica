@@ -19,7 +19,6 @@ final as (
     select
         "approved_at" as approved_at,
         "created_at" as created_at,
-        "declined_at" as declined_at,
         "delivery_time" as delivery_time,
         "estimated_receive_on" as estimated_receive_on,
         "handling_cost_amount" as handling_cost_amount,

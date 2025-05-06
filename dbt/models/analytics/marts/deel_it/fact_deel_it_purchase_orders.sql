@@ -53,7 +53,6 @@ with final as (
         -- dates
         approved_at,
         created_at,
-        declined_at,
         delivery_time,
         estimated_receive_on,
         ordered_on,

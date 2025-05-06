@@ -20,8 +20,7 @@ renamed as (
         "customer_acquisition_channel_l1" as customer_acquisition_channel_l1,
         "date_month" as date_month,
         "metric_name" as metric_name,
-        "metric_value" as metric_value,
-        "target_value" as target_value
+        "metric_value" as metric_value
 
     from source
 
@@ -40,8 +39,7 @@ final as (
         date_month,
         customer_acquisition_channel_l1,
         metric_name,
-        metric_value,
-        target_value
+        metric_value
     from renamed
 
 )

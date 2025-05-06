@@ -25,13 +25,10 @@ with final as (
         -- numerics
         delivery_fee_amount,
         express_delivery_fee_amount,
-        issue_count,
 
         -- booleans
         is_manager_order,
         to_country_is_core,
-        was_happy_order,
-        was_nenc,
         was_otif,
         was_request_fully_approved,
         was_request_partially_approved,
