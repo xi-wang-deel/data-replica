@@ -37,6 +37,12 @@ view: fact_third_party_g2n_mapping_groups {
     description: "Third party ID"
   }
 
+  dimension: legal_entity_id {
+    type: string
+    sql: ${TABLE}.legal_entity_id ;;
+    description: "Legal entity id"
+  }
+
   dimension: icp_id {
     type: number
     sql: ${TABLE}.icp_id ;;
@@ -170,6 +176,18 @@ view: fact_third_party_g2n_mapping_groups {
     ]
     sql: ${TABLE}.column_updated_at ;;
     description: "Column's updated at timestamp"
+  }
+
+#########################
+#---MEASURES---#
+#########################
+
+  measure: count_entities_g2n_mapped {
+    type: count_distinct
+    sql: ${legal_entity_id} ;;
+    label: "Count Entities with G2N mapping"
+    description: "Number of entities that are mapped to G2N through the third party"
+    drill_fields: [third_party_id, icp_name, icp_id, legal_entity_id, dim_legal_entity.legal_entity_name]
   }
 
 #}

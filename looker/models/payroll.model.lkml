@@ -2419,6 +2419,21 @@ explore: fact_third_party_entity_mappings {
     relationship: many_to_many
     sql_on: ${fact_third_party_entity_mappings.third_party_id} = ${fact_third_party_g2n_mapping_groups.third_party_id} ;;
   }
+
+  join: dim_third_parties {
+    view_label: "Third Parties"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_third_party_entity_mappings.third_party_id} = ${dim_third_parties.third_party_id} ;;
+  }
+
+  join: dim_legal_entity {
+    view_label: "Legal Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_third_party_g2n_mapping_groups.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
 }
 
 explore: fact_parallel_run {
