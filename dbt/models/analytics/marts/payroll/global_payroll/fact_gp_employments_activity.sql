@@ -54,16 +54,16 @@ final as (
         coalesce(pej.employee_status = 'starter', false) as is_starter,
         coalesce(pej.payroll_event_id is null, false) as is_missing_payroll_event,
         max(is_parallel_payroll)
-            over (partition by cad.contract_oid, date_trunc('month', cad.activity_date) order by cad.activity_date)
+            over (partition by cad.contract_oid, date_trunc('month', cad.activity_date))
             as has_parallel_payroll_in_month,
         max(is_starter)
-            over (partition by cad.contract_oid, date_trunc('month', cad.activity_date) order by cad.activity_date)
+            over (partition by cad.contract_oid, date_trunc('month', cad.activity_date))
             as is_starter_contract_in_month,
         max(is_missing_payroll_event)
-            over (partition by cad.contract_oid, date_trunc('month', cad.activity_date) order by cad.activity_date)
+            over (partition by cad.contract_oid, date_trunc('month', cad.activity_date))
             as is_missing_payroll_event_in_month,
         max(cad.is_pay_group)
-            over (partition by cad.contract_oid, date_trunc('month', cad.activity_date) order by cad.activity_date)
+            over (partition by cad.contract_oid, date_trunc('month', cad.activity_date))
             as is_pay_group_in_month,
 
         -- Dates
