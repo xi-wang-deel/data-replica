@@ -114,6 +114,13 @@ view: fact_gp_employments_activity {
     sql: ${TABLE}."IS_PARALLEL_PAYROLL" ;;
   }
 
+  dimension: monthly_contract_status {
+    group_label: "Activity information"
+    description: "Custom contract status for GP employee"
+    type: string
+    sql: ${TABLE}."MONTHLY_CONTRACT_STATUS" ;;
+  }
+
 
 #########################
 #---CUSTOM DIMENSIONS---#
