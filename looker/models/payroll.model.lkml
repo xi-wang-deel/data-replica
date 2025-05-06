@@ -1273,6 +1273,14 @@ explore: fact_payroll_cycles {
     sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_gp_reruns.payroll_event_id} ;;
   }
 
+  join: fact_parallel_run {
+    view_label: "Parallel Run Comparison"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_parallel_run.payroll_event_id} ;;
+    fields: [fact_parallel_run.is_parallel_run_comparison_used]
+  }
+
 }
 
 explore: dim_gp_countries {
@@ -2410,5 +2418,44 @@ explore: fact_third_party_entity_mappings {
     type: left_outer
     relationship: many_to_many
     sql_on: ${fact_third_party_entity_mappings.third_party_id} = ${fact_third_party_g2n_mapping_groups.third_party_id} ;;
+  }
+}
+
+explore: fact_parallel_run {
+  label: "Parallel Run Comparison"
+  view_label: "» Parallel Run Comparison"
+  description: "This table contains the details of a parallel comparison run, including information about the comparison mapping, legal entity, payroll events, success or failure status, threshold values, and timestamps for completion and data upload"
+
+  join: fact_parallel_run_comparison_details {
+    view_label: "Parallel Run Comparison Details"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_parallel_run.comparison_run_id} = ${fact_parallel_run_comparison_details.comparison_run_id} ;;
+  }
+
+  join: dim_legal_entity {
+    view_label: "Legal Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_parallel_run.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+    fields: [dim_legal_entity.legal_entity_id, dim_legal_entity.legal_entity_name, dim_legal_entity.organization_id, dim_legal_entity.payroll_type, dim_legal_entity.country_code]
+  }
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_parallel_run.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+    fields: [fact_payroll_cycles.payroll_event_id, fact_payroll_cycles.payroll_settings_id,
+      fact_payroll_cycles.cycle_type, fact_payroll_cycles.is_parallel_payroll,
+      fact_payroll_cycles.payroll_event_created_raw, fact_payroll_cycles.payroll_event_created_time, fact_payroll_cycles.payroll_event_created_date, fact_payroll_cycles.payroll_event_created_week, fact_payroll_cycles.payroll_event_created_month, fact_payroll_cycles.payroll_event_created_quarter,
+      fact_payroll_cycles.payroll_event_created_year, fact_payroll_cycles.cycle_start_raw,
+      fact_payroll_cycles.cycle_start_date, fact_payroll_cycles.cycle_start_week,
+      fact_payroll_cycles.cycle_start_month, fact_payroll_cycles.cycle_start_quarter,
+      fact_payroll_cycles.cycle_start_year, fact_payroll_cycles.cycle_end_raw,
+      fact_payroll_cycles.cycle_end_date, fact_payroll_cycles.cycle_end_week,
+      fact_payroll_cycles.cycle_end_month, fact_payroll_cycles.cycle_end_quarter,
+      fact_payroll_cycles.cycle_end_year, fact_payroll_cycles.payroll_event_type,
+      fact_payroll_cycles.experience_type, fact_payroll_cycles.count]
   }
 }
