@@ -26,7 +26,7 @@
 
 - name: gainsight
   owner: Customer Success Analytics
-  schedule_interval: "0 * * * *"
+  schedule_interval: "0 */3 * * *"
   dbt_models_tags: gainsight
   description: "DAG for Gainsight models, runs once a hour"
 

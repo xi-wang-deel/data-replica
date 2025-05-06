@@ -47,7 +47,6 @@ for dbt_run in dbt_configs:
         "owner": owner,
         "depends_on_past": False,
         "start_date": datetime.strptime(start_date, "%Y-%m-%d"),
-        "retries": 1,
         "on_failure_callback": slack.send_dag_failure_alert,
         "retry_delay": timedelta(minutes=1),
         "sla": sla_time_minutes,
