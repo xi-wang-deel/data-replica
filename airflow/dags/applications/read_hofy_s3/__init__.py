@@ -42,7 +42,7 @@ def main():
         shard_patterns: dict[str, str] = {}
         for entry in config:
             base = entry["s3_key"].split("/")[-1].rsplit(".", 2)[0]
-            shard_patterns[entry["table_name"]] = fr".*{base}_[0-9]{{12}}\.json\.gz$"
+            shard_patterns[entry["table_name"]] = fr"^{base}_[0-9]{{12}}\.json\.gz$"
         return shard_patterns
 
     @task
