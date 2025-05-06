@@ -4,7 +4,8 @@
   config(
     materialized = 'table',
     schema = 'fintech',
-    tags = ['daily']
+    tags = ['daily'],
+    enabled = false
   )
 }}
 

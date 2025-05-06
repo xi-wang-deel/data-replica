@@ -3,12 +3,21 @@
 {{
   config(
     materialized = 'table',
+    unique_key = 'primary_key',
     schema = 'external_tables',
-    tags = ['daily']
+    tags = ['daily'],
+    enabled = false
   )
 }}
 
-with summary_reports as (
+with summary_reports_source as (
+    select *
+    from {{ source('external_tables', 'invoice_summary_reports') }}
+    where
+        report = 'invoices'
+),
+
+summary_reports as (
     select
         invoice.value['invoiceId']['sourceValue']::text as invoice_oid,
         sr.data['requestContext']['organization']['id']::number as organization_id,
@@ -60,7 +69,7 @@ with summary_reports as (
         coalesce(invoice.value['work']['sourceValue']['value']::float, 0) as work_amount,
         coalesce(invoice.value['total']['sourceValue']['value']::float, 0) as total_amount,
         sr.created_at
-    from {{ source('external_tables', 'invoice_summary_reports') }} as sr,
+    from summary_reports_source as sr,
         lateral flatten(sr.data['output']['rows']) as invoice
     where sr.report = 'invoices'
 ),

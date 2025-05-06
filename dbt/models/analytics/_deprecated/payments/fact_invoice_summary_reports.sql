@@ -4,7 +4,8 @@
     materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payments',
-    tags = ['daily']
+    tags = ['daily'],
+    enabled = false
 ) }}
 
 select

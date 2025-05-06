@@ -3,8 +3,10 @@
 {{
   config(
     materialized = 'table',
+    unique_key = 'primary_key',
     schema = 'external_tables',
-    tags = ['daily']
+    tags = ['daily'],
+    enabled = false
   )
 }}
 
@@ -13,10 +15,12 @@ with
 summary_reports as (
     select
         file_name,
+        created_at,
         data['requestContext']['organization']['id']::number as organization_id,
         data
     from {{ source('external_tables', 'invoice_summary_reports') }}
-    where report = 'invoices'
+    where
+        report = 'invoices'
 ),
 
 -- data.output.parameters is an array of dictionaries with various key-value pairs.
@@ -63,6 +67,7 @@ final as (
         -- Dates
 
         -- Timestamps
+        sr.created_at as report_created_at,
         to_timestamp_ntz(pv.created_at) as created_at,
         to_timestamp_ntz(sr.data['input']['dueDateRange']['fromDate']::text) as input_due_date_range_from_at,
         to_timestamp_ntz(sr.data['input']['dueDateRange']['toDate']::text) as input_due_date_range_to_at,
