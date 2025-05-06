@@ -8,8 +8,9 @@
   )
 }}
 
-{%- set private_domains = "('gmail', 'letsdeel', 'yahoo', 'aol', 'googlemail', 'protonmail',
-            'outlook', 'hotmail', 'mail', 'heymail', 'qq')" -%}
+{%- set private_domains = "('gmail', 'letsdeel', 'yahoo', 'aol', 'googlemail', 'protonmail', 'proton',
+            'outlook', 'hotmail', 'msn', 'live', 'mail', 'heymail', 'qq', 'icloud', 'me', 'yandex', 't-online', 'gmx',
+            'fastmail', 'inbox', 'bk', 'rambler', 'seznam', 'freemail', 'mailfence', 'hushmail')" -%}
 
 with final as (
     select
