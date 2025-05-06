@@ -63,8 +63,6 @@
   encrypt_data: true
   data_filters:
     - dsp_country='australia'
-    - date_trunc('day', fep.cycle_start_date::date) = dateadd(day, -11, '2025-05-01'::date)
-    - date_trunc('day', fep.cycle_end_date::date) = dateadd(day, -5, '2025-05-01'::date)
 
 
 - name: amazon_dsp_deel_au_employee_profile_report
