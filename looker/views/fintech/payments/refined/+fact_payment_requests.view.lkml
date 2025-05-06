@@ -344,6 +344,14 @@ view: +fact_payment_requests {
     sql: DIV0(${count_perfect_packages}, ${count_packages});;
   }
 
+  measure: percentage_of_retried_packages {
+    type: number
+    group_label: "Pct Packages"
+    description: "Percentage of packages that contained at least one retried payment request"
+    value_format_name: "percent_2"
+    sql: DIV0(${count_retried_packages}, ${count_packages});;
+  }
+
   #### Amount LC ####
 
   measure: sum_amount_lc {
