@@ -61,8 +61,8 @@ models:
           {{ doc("fact_api_gmv__gmv_amount_usd") }}
         data_tests:
           - dbt_expectations.expect_column_sum_to_be_between:
-              min_value: 4400
-              max_value: 1899000
+              min_value: 13000
+              max_value: 3640000
               row_condition: "processed_at::date = current_date - interval '1 day'"
               severity: warn
               meta: {'slack_channel_id': 'C089V7M657X'}
