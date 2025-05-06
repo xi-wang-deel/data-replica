@@ -59,7 +59,8 @@ invoices as (
             'PARTNER',
             'IMPLEMENTATION_DELAY',
             'PAYMENT',
-            'PREPAID_BILLING_EXPIRED_CREDITS'
+            'PREPAID_BILLING_EXPIRED_CREDITS',
+            'GENERIC_ONE_OFF'
         )
         and status in ('pending', 'processing', 'paid', 'open')
 ),
