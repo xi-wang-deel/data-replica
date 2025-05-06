@@ -1,4 +1,4 @@
--- base_hofy_organizations
+-- base_hofy_organizations.sql
 
 {{
   config(

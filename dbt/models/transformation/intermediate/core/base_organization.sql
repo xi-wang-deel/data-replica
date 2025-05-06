@@ -662,6 +662,7 @@ final as (
         salesforce_accounts.deel_it_solutions_consultant_id,
         salesforce_accounts.mobility_sdr_account_owner,
         salesforce_accounts.mobility_sdr_account_owner_email,
+        salesforce_accounts.account_access_email_chain,
         gs.gs_company_id,
 
         -- Strings

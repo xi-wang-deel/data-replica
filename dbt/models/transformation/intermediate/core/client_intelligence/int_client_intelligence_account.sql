@@ -26,6 +26,7 @@ users as (
     select * from {{ ref('int_salesforce_users') }}
 ),
 
+
 golden_deel as (
     select *
     from {{ ref('int_organization_golden_deel_monthly') }}
@@ -110,6 +111,7 @@ final as (
             on a.account_id = ac.account_id
         left join int_csm_segment as ics
             on a.account_id = ics.account_id
+
 )
 
 select * from final

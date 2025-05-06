@@ -1,4 +1,4 @@
---int_account_enriched.sql
+--int_account_enriched
 {{ config(
     materialized = 'table',
     schema = 'sales',
@@ -26,6 +26,24 @@ country as (
     from {{ ref('int_account_enriched_country') }}
 ),
 
+users as (
+    select * from {{ ref('int_salesforce_users') }}
+),
+
+account_team_members as (
+    select * from {{ ref('stg_salesforce_deel__account_team_members') }}
+),
+
+access_chains as (
+    select
+        atm.account_id,
+        array_union_agg(split(u.access_email_route, ' / '))::varchar as account_access_email_chain
+    from account_team_members as atm
+        left join users as u
+            on atm.user_id = u.user_id
+    group by 1
+),
+
 firmographics as (
     select *
     from {{ ref('int_account_enriched_firmographics') }}
@@ -33,7 +51,7 @@ firmographics as (
 
 final as (
     select
-        --ids
+        --IDs
         a.account_id,
         a.organization_id,
         a.account_owner_id,
@@ -54,11 +72,10 @@ final as (
         a.mobility_sdr_account_owner_id,
         a.account_mobility_solutions_consultant_id,
 
-        --strings
+        --Strings
         a.account_name,
         a.revops_account_territory,
         w.account_website_clean as website,
-
         e.segment_enriched,
         e.sub_segment_enriched,
         e.num_employees_enriched_source,
@@ -69,6 +86,7 @@ final as (
         c.region_enriched,
         c.hq_country_iso_2_enriched_source,
         c.hq_country_iso_2_enriched_sources_list,
+        ac.account_access_email_chain,
         f.industry_enriched,
         f.ownership_type_enriched,
 
@@ -87,7 +105,8 @@ final as (
         f.it_budget_enriched,
         f.hr_budget_enriched,
 
-        --timestamps
+        --Timestamps
+        a.account_created_at,
         f.latest_funding_date_enriched,
         f.latest_funding_round_enriched
 
@@ -100,6 +119,9 @@ final as (
 
         left join country as c
             on a.account_id = c.account_id
+
+        left join access_chains as ac
+            on a.account_id = ac.account_id
 
         left join firmographics as f
             on a.account_id = f.account_id

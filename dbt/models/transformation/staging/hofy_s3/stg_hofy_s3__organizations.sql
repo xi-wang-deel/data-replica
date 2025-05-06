@@ -1,4 +1,4 @@
--- stg_hofy_s3__organizations.sql
+-- stg_hofy_s3__organizations
 
 /*
 

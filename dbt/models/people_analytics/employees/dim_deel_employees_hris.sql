@@ -1,4 +1,4 @@
--- dim_deel_employees_hris.sql
+-- dim_deel_employees_hris
 
 {{
   config(
@@ -48,6 +48,17 @@ with hris_profiles as ( -- Get spine of all HRIS profile related to Deel Org ID
         left join {{ ref('stg_deel_public__hris_profiles') }} as manager_information
             on hps.direct_manager_id = manager_information.hris_profile_id
     where hp.organization_id = 3536
+),
+
+int_contracts as (
+    select
+        c.contract_oid,
+        max(c.status) as status,
+        max(m.is_active_now) as is_active_now
+    from {{ ref('stg_deel_public__contract') }} as c
+        left join {{ ref('int_contract_milestone_dates') }} as m
+            on c.contract_oid = m.contract_oid
+    group by 1
 ),
 
 hris_employees as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional attributes
@@ -107,7 +118,7 @@ hris_employees as ( -- Get all HRIS employments for Deel HRIS Profiles + add add
             on he.hris_profile_id = hp.hris_profile_id
         left join {{ ref('stg_deel_public__contract') }} as c
             on he.contract_oid = c.contract_oid
-        left join {{ ref('int_contracts') }} as int_con
+        left join int_contracts as int_con
             on he.contract_oid = int_con.contract_oid
         left join {{ ref('stg_deel_public__profile') }} as p
             on c.contractor_profile_id = p.profile_id
@@ -297,8 +308,8 @@ variable_compensation_base as ( -- CTE to build variable compensation base for D
         vc.updated_at
     from
         {{ ref('stg_deel_eor_experience__variable_compensations') }} as vc
-        left join {{ ref('int_eor_sow') }} as e_sow on vc.eor_sow_id = e_sow.eor_sow_id
-        left join {{ ref('dim_eor_contracts') }} as e_con on e_sow.eor_contract_id = e_con.eor_contract_id
+        left join {{ ref('stg_deel_public_eor__eor_sow') }} as e_sow on vc.eor_sow_id = e_sow.eor_sow_id
+        left join {{ ref('stg_deel_public__eor_contracts') }} as e_con on e_sow.eor_contract_id = e_con.eor_contract_id
         left join {{ ref('stg_deel_public__contract') }} as c on e_con.contract_id = c.contract_id
         left join {{ ref('stg_deel_public__hris_profiles') }} as hp on c.hris_profile_id = hp.hris_profile_id
     where hp.organization_id = 3536 and lower(e_sow.status) = 'active'
@@ -446,11 +457,11 @@ managers_multilayers as ( -- CTE to get information about the 1st manager all th
         ) as manager_email_route
 
     from
-        managers_base as m1
-        {%- for i in range(2,11) %}
-            left join managers_base as m{{ i }}
-                on m{{ i-1 }}.manager_worker_id = m{{ i }}.worker_id
-            {%- endfor %}
+        managers_base as m1 --noqa
+        {%- for i in range(2,11) %} --noqa
+            left join managers_base as m{{ i }} --noqa
+                on m{{ i-1 }}.manager_worker_id = m{{ i }}.worker_id --noqa
+        {%- endfor %} --noqa
 ),
 
 employment_terms_base as ( -- Get information in amendment/work statement/employment terms level
@@ -552,8 +563,6 @@ employment_terms as ( -- CTE to bring all information about employment terms tog
     from employment_terms_base as base
         left join employment_terms_active_effective_from as aef
             on base.contract_id = aef.contract_id
-        left join hris_employees as he
-            on base.contract_oid = he.contract_oid
     where base.effective_from <= aef.max_effective_from
 ),
 
@@ -583,7 +592,7 @@ esg as ( -- CTE to bring all information about ESG
     from esg_base
     where
         hris_profile_id in (
-            select distinct hris_profile_id from hris_employees
+            select distinct a.hris_profile_id from hris_employees as a
         )
     group by all
 ),
@@ -596,7 +605,7 @@ nationalities as ( -- CTE to bring information about Deelers' nationalities
     from {{ ref('stg_deel_public__hris_profile_nationalities') }}
     where
         hris_profile_id in (
-            select distinct hris_profile_id from hris_employees
+            select distinct a.hris_profile_id from hris_employees as a
         )
     qualify row_number() over (partition by hris_profile_id order by created_at desc) = 1 -- gets the most recent nationality entry
 ),
@@ -617,7 +626,7 @@ hris_address as ( -- CTE to bring information about Deelers' addresses
             on hpa.address_id = a.address_id
     where
         hpa.hris_profile_id in (
-            select distinct hris_profile_id from hris_employees
+            select distinct h.hris_profile_id from hris_employees as h
         )
     qualify row_number() over (partition by hpa.hris_profile_id order by hpa.created_at desc) = 1 -- gets the most recent address entry
 ),
@@ -634,7 +643,7 @@ immigration_wallet as ( -- CTE to get additional visa data from immigration wall
             on cd.document_type_id = d.document_type_id
     where
         cd.contract_oid in (
-            select distinct contract_oid from hris_employees
+            select distinct a.contract_oid from hris_employees as a
         )
     qualify row_number() over (partition by cd.contract_oid order by cd.expiry_date desc) = 1
 

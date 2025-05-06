@@ -18,6 +18,10 @@ with salesforce_users as (
     from {{ ref('stg_salesforce_deel__users') }}
 ),
 
+account_enriched as (
+    select * from {{ ref('int_account_enriched') }}
+),
+
 partner_ref_codes as (
     select distinct
         accounts.account_id,
@@ -97,12 +101,15 @@ denormalized_accounts as (
         dits_consultant.email as deel_it_solution_consultant_email,
         mobility_sdr.name as mobility_sdr_account_owner,
         mobility_sdr.email as mobility_sdr_account_owner_email,
-        salesforce_accounts.linkedin_url
+        salesforce_accounts.linkedin_url,
+        account_enriched.account_access_email_chain
 
     from
         {{ ref('stg_deel_public__salesforce_accounts') }} as sa_platform
         left join {{ ref('base_salesforce_deel__accounts') }} as salesforce_accounts
             on sa_platform.sf_account_id = salesforce_accounts.account_id
+        left join account_enriched
+            on sa_platform.sf_account_id = account_enriched.account_id
         left join {{ ref('stg_salesforce_deel__accounts') }} as as_accounts
             on salesforce_accounts.alliance_source_account_id = as_accounts.account_id
         left join salesforce_users as alliance_managers
@@ -205,7 +212,8 @@ final as (
         account_initial_mrr,
         crediting_window_exception_days,
         is_opted_out_of_reference_participation,
-        linkedin_url
+        linkedin_url,
+        account_access_email_chain
     from denormalized_accounts
 
     union all
@@ -264,7 +272,8 @@ final as (
         null as account_initial_mrr,
         null as crediting_window_exception_days,
         null as is_opted_out_of_reference_participation,
-        null as linkedin_url
+        null as linkedin_url,
+        null as account_access_email_chain
     from hofy_accounts
 
 )
