@@ -33,6 +33,9 @@ int_reconciliation_invoices as (/* Link between TMS Financial transactions and i
     from {{ ref('int_reconciliation_invoices') }}
     where
         is_processed = true
+        /* finance analytics won't be able to fix old cases and it's impacting AR accounting dashboard; https://letsdeel.slack.com/archives/C07C8GBLCSG/p1746525594234909?thread_ts=1745859913.023199&cid=C07C8GBLCSG */
+        or (is_processed = false and transaction_created_at < '2024-01-01')
+
 ),
 
 int_treasury_account as (/* TMS financial accounts */

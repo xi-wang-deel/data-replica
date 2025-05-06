@@ -204,7 +204,11 @@ base_tms as (/* join TMS transaction & reconciliation */
             on t.financial_account_id = ta.financial_account_id
     where
         t.direction = 'INCOMING'
-        and r.is_processed = true
+        and (
+            r.is_processed = true
+            /* finance analytics won't be able to fix old cases and it's impacting AR accounting dashboard; https://letsdeel.slack.com/archives/C07C8GBLCSG/p1746525594234909?thread_ts=1745859913.023199&cid=C07C8GBLCSG */
+            or (r.is_processed = false and t.created_at < '2024-01-01')
+        )
 ),
 
 base_tms_grouped_rec_2024 as (
