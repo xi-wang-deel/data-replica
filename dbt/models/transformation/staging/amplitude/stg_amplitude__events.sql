@@ -89,13 +89,19 @@ final as (
         replace(parse_url(page_url, 1):parameters:utm_place::string, '%20', ' ') as utm_place,
         user_properties['referrer']::varchar as referrer,
         user_properties['account']::varchar as account_type,
-        iff(page_domain = 'www.deel.com' and event_type = 'Page View' and referrer ilike any {{ organic_referrer_channels }}, 'organic', null) as organic_medium,
+        iff(
+            page_domain = 'www.deel.com' and event_type = 'Page View'
+            and referrer ilike any {{ organic_referrer_channels }}, 'organic', null
+        ) as organic_medium,
         case
             {% for organic_referrer_channel in organic_referrer_channels %}
-            when page_domain = 'www.deel.com' and event_type = 'Page View' and referrer ilike '{{ organic_referrer_channel }}' then replace('{{ organic_referrer_channel }}', '%', '')
+                when
+                    page_domain = 'www.deel.com' and event_type = 'Page View' and referrer ilike '{{ organic_referrer_channel }}'
+                    then replace('{{ organic_referrer_channel }}', '%', '')
             {% endfor %}
             when referrer is null then 'direct'
         end as organic_source,
+        event_properties['payroll_product']::varchar as payroll_product,
 
         -- Booleans
         try_cast(event_properties['deel_internal']::varchar as boolean) as is_deel_internal,

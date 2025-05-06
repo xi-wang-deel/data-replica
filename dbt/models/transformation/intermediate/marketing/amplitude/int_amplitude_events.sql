@@ -81,6 +81,7 @@ final as (
         cta_name,
         details,
         page_product,
+        payroll_product,
 
         -- Booleans
         is_deel_internal,

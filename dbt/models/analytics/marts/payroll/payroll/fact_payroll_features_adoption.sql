@@ -763,37 +763,60 @@ adoption_pit_monday as (
 
 /* Self-service GP Activation */
 
-gp_activation_events as (
+-- All Product Types
+payroll_activation_events as (
     select
-        event_at::date as gp_activated_date,
+        event_at::date as activated_date,
+        payroll_product,
         -- If is_deel_internal = false it means the Client activated GP
         -- Entity ID was added after release date so we fallback to counting event_uuid instead
         count(distinct case when is_deel_internal = false then coalesce(entity_id::varchar, event_uuid) end)
-            as count_gp_entities_self_service_activated,
-        count(distinct coalesce(entity_id::varchar, event_uuid)) as count_gp_entities_activated
+            as count_entities_self_service_activated,
+        count(distinct coalesce(entity_id::varchar, event_uuid)) as count_entities_activated
     from {{ ref('int_amplitude_events') }}
     where
         event_type = 'Payroll Activation - Finish Payroll Activation'
-    group by 1
+    group by 1, 2
 ),
 
-adoption_self_service_gp_activation as (
+adoption_self_service_payroll_activation as (
     select
         d.date,
-        round(gpa.count_gp_entities_self_service_activated / nullif(gpa.count_gp_entities_activated, 0), 4) as adoption_rate,
-        gpa.count_gp_entities_self_service_activated as adoption_rate_numerator,
-        gpa.count_gp_entities_activated as adoption_rate_denominator,
-        'Self-service GP Activation' as feature_name,
-        'Self-service GP Activation Adoption Rate' as adoption_metric_name,
+        round(pa.count_entities_self_service_activated / nullif(pa.count_entities_activated, 0), 4) as adoption_rate,
+        pa.count_entities_self_service_activated as adoption_rate_numerator,
+        pa.count_entities_activated as adoption_rate_denominator,
+        'Self-service Payroll Activation' as feature_name,
+        'Self-service Payroll Activation Adoption Rate' as adoption_metric_name,
         'client' as feature_users,
         'GTM-48034' as gtm_epic,
         'GTM-59910' as gtm_data_task
     from dim_date as d
-        left join gp_activation_events as gpa
-            on d.date = gpa.gp_activated_date
+        left join payroll_activation_events as pa
+            on d.date = pa.activated_date
     where
         -- Feature release date
         d.date >= '2024-10-29'
+
+    union all
+
+    select
+        d.date,
+        round(pa.count_entities_self_service_activated / nullif(pa.count_entities_activated, 0), 4) as adoption_rate,
+        pa.count_entities_self_service_activated as adoption_rate_numerator,
+        pa.count_entities_activated as adoption_rate_denominator,
+        'Self-service Payroll Activation' as feature_name,
+        'Self-service ' || initcap(pa.payroll_product) || ' Activation Adoption Rate' as adoption_metric_name,
+        'client' as feature_users,
+        'GTM-48034' as gtm_epic,
+        'GTM-59910' as gtm_data_task
+    from dim_date as d
+        left join payroll_activation_events as pa
+            on d.date = pa.activated_date
+    where
+        -- Feature release date
+        d.date >= '2024-10-29'
+        and pa.payroll_product is not null
+
 ),
 
 /* Mass-Edit Termination */
@@ -961,7 +984,7 @@ union_all_features as (
     from adoption_pit_monday
     union all
     select *
-    from adoption_self_service_gp_activation
+    from adoption_self_service_payroll_activation
     union all
     select *
     from adoption_mass_edit_termination
