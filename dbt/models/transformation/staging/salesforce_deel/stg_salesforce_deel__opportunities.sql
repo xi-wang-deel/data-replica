@@ -1,5 +1,4 @@
--- stg_salesforce_deel__opportunities.sql
--- stg_salesforce_deel__opportunitites
+-- stg_salesforce_deel__opportunities
 
 {{ config(
     materialized = 'view',
@@ -116,6 +115,8 @@ with final as (
         opportunity_progress_c as benefit_referrals_opportunity_progress,
         partnership_sub_type_c as partnership_sub_type,
         booking_status_at_sqo_c as booking_status_at_sqo,
+        champion_c as winn_ai_champion,
+        economic_buyer_1_c as winn_ai_economic_buyer,
 
         -- Booleans
         is_won,

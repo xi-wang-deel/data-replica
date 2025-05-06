@@ -85,3 +85,7 @@ Number of days between the Mutual Agreement Date and the Next Stage Date.
 {% docs int_salesforce_opportunities__days_in_onboarding %}
 Number of days between the Onboarding Date and the Next Stage Date.
 {% enddocs %}
+
+{% docs int_salesforce_opportunities__is_winn_ai_opp %}
+Boolean Field to determine if the opp is being enriched by WINN.AI
+{% enddocs %}

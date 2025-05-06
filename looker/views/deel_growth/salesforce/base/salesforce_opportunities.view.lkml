@@ -682,6 +682,29 @@ This represents the latest date the client that the client can give Deel notice 
     sql: ${TABLE}."PARTNER_LEAD_SOURCE" ;;
   }
 
+    dimension: winn_ai_champion {
+    hidden: yes
+    group_label: "MEDDICC"
+    description: "Field enriched by WINN AI with the champion based on a call linked to the opportunity"
+    type: string
+    sql: ${TABLE}."WINN_AI_CHAMPION" ;;
+  }
+
+    dimension: winn_ai_economic_buyer {
+    hidden: yes
+    group_label: "MEDDICC"
+    description: "Field enriched by WINN AI with the economic buyer based on a call linked to the opportunity"
+    type: string
+    sql: ${TABLE}."WINN_AI_ECONOMIC_BUYER" ;;
+  }
+
+    dimension: is_winn_ai {
+    group_label: "MEDDICC"
+    description: "Boolean Field to determine if the opp is being enriched by WINN.AI"
+    type: yesno
+    sql: ${TABLE}."IS_WINN_AI_OPP" ;;
+  }
+
   dimension: deal_room_status {
     hidden: yes
     type: string
@@ -1130,6 +1153,27 @@ This represents the latest date the client that the client can give Deel notice 
     sql: ${TABLE}."NEXT_STEP_DATE" ;;
   }
 
+  dimension: is_meddic_1 {
+    type: yesno
+    sql:  ${winn_ai_champion} is not null
+       OR ${winn_ai_economic_buyer} is not null
+       OR ${identify_pain} is not null
+       OR ${decision_criteria} is not null
+       OR ${decision_process} is not null
+       OR ${metrics} is not null;;
+    description: "Check if at least one MEDDIC field is populated"
+  }
+
+  dimension: is_meddic_3 {
+    type: yesno
+    sql: (case when ${winn_ai_champion} is not null then 1 end +
+      case when ${winn_ai_economic_buyer} is not null then 1 end +
+      case when ${identify_pain} is not null then 1 end +
+      case when ${decision_criteria} is not null then 1 end +
+      case when ${decision_process} is not null then 1 end +
+      case when ${metrics} is not null then 1 end) >= 3;;
+    description: "Check if at least three MEDDIC field is populated"
+  }
 
   ##########################
   #---DYNAMIC DIMENSIONS---#

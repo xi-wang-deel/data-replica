@@ -434,3 +434,12 @@ This represents the latest date the client that the client can give Deel notice 
 {% docs stg_salesforce_deel_opportunities__opted_out_of_auto_renewal_date %}
 The date that the client gave notice to Deel for not auto-renewing their order form.
 {% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__winn_ai_champion %}
+Field enriched by WINN AI with the champion based on a call linked to the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__winn_ai_economic_buyer %}
+Field enriched by WINN AI with the economic buyer based on a call linked to the opportunity
+{% enddocs %}
+

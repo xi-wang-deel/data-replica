@@ -175,6 +175,15 @@ quote_approvals as (
     group by all
 ),
 
+winn_ai_opportunities as (
+    select distinct opp.crm_object_id as opportunity_id
+    from {{ ref('int_winn_ai_conversation_crm_objects') }} as opp
+        left join {{ ref('int_winn_ai_conversations') }} as c
+    where
+        opp.crm_object_type = 'opportunity'
+        and c.adoption > 0
+),
+
 final as (
     select
         -- IDs
@@ -264,6 +273,8 @@ final as (
         opportunities.original_order_form_opportunity_ids,
         opportunities.method_of_booking,
         opportunities.partnership_sub_type,
+        opportunities.winn_ai_champion,
+        opportunities.winn_ai_economic_buyer,
 
         -- Numeric
         opportunity_line_items.num_products,
@@ -320,6 +331,7 @@ final as (
         quote_approvals.final_quote_approval_status = 'APPROVED' as has_approved_quote,
         datediff(seconds, quote_approvals.first_quote_approval_at, quote_approvals.last_quote_approval_at) < 60 as has_auto_approved_quote,
         quotes.is_syncing as has_syncing_quote,
+        w.opportunity_id is not null as is_winn_ai_opp,
 
         -- Dates
         opportunities.first_demo_date,
@@ -436,6 +448,8 @@ final as (
             on quotes.quote_id = quote_approvals.quote_id
         left join signed_date_fallback
             on opportunities.opportunity_id = signed_date_fallback.opportunity_id
+        left join winn_ai_opportunities as w
+            on opportunities.opportunity_id = w.opportunity_id
 )
 
 select * from final

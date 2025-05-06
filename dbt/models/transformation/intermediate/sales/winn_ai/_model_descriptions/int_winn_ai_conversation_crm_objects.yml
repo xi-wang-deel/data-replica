@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: int_winn_ai_conversation_crm_objects
+    config:
+      group: sales
+    description: |
+      Data Owner: Miguel Chambel     
+      This model is for staging the data from the WINN AI calls and the CRM object linked to it.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_winn_ai_conversation_crm_objects__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: conversation_id
+        description: |
+          {{ doc("int_winn_ai_conversation_crm_objects__conversation_id") }}
+
+      - name: crm_object_id
+        description: |
+          {{ doc("int_winn_ai_conversation_crm_objects__crm_object_id") }}
+
+      - name: crm_object_type
+        description: |
+          {{ doc("int_winn_ai_conversation_crm_objects__crm_object_type") }}

@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: winn_ai
+    database: raw
+    schema: webhooks
+    tables:
+      - name: winnai_conversations

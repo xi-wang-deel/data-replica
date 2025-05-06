@@ -374,3 +374,15 @@ models:
       - name: qualifying_source_category_gtm
         description: |
           {{ doc("int_salesforce_opportunity_qualifying_source_category__qualifying_source_category_gtm") }}
+
+      - name: is_winn_ai_opp
+        description: |
+          {{ doc("int_salesforce_opportunities__is_winn_ai_opp") }}
+
+      - name: winn_ai_champion
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__winn_ai_champion") }}
+
+      - name: winn_ai_economic_buyer
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__winn_ai_economic_buyer") }}

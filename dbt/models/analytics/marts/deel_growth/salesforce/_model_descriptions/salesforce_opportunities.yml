@@ -376,3 +376,15 @@ models:
       - name: opted_out_of_auto_renewal_date
         description: |
           {{ doc("stg_salesforce_deel_opportunities__opted_out_of_auto_renewal_date") }}
+
+      - name: is_winn_ai_opp
+        description: |
+          {{ doc("int_salesforce_opportunities__is_winn_ai_opp") }}
+
+      - name: winn_ai_champion
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__winn_ai_champion") }}
+
+      - name: winn_ai_economic_buyer
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__winn_ai_economic_buyer") }}
