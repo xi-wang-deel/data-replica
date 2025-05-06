@@ -23,3 +23,7 @@
 {% docs fact_gp_employments_activity__start_effective_date %}
 "Start date of the contract. A contract may have a payroll days after its effective date and therefore not be considered active by this model on these days"
 {% enddocs %}
+
+{% docs fact_gp_employments_activity__monthly_contract_status %}
+"Custom contract status of the contract on the specific month"
+{% enddocs %}

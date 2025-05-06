@@ -59,3 +59,7 @@ models:
       - name: start_effective_date
         description: |
           {{ doc("fact_gp_employments_activity__start_effective_date") }}
+
+      - name: monthly_contract_status
+        description: |
+          {{ doc("fact_gp_employments_activity__monthly_contract_status") }}
