@@ -115,7 +115,7 @@ final as (
         left join {{ ref('stg_deel_public__profile') }} as gm_prof
             on process.gm_agent_id = gm_prof.profile_uuid
         left join {{ ref('stg_deel_public__profile') }} as agent_prof
-            on process.agent_id = gm_prof.profile_uuid
+            on process.active_agent_id = agent_prof.profile_uuid
         left join {{ ref('stg_deel_public__profile') }} as csm_prof
             on process.csm_agent_id = csm_prof.profile_uuid
         left join first_strategy_status as fss
