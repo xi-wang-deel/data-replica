@@ -1,8 +1,7 @@
 -- base_hofy_organizations.sql
-
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'hofy_s3',
     tags = ['hofy']
   )
@@ -22,6 +21,16 @@ with hofy_orgs as (
         domain
     from {{ ref('stg_hofy_s3__organizations') }}
     where is_revenue_generating = true
+    and hofy_organization_id not in (
+            '0286cddd-c0f1-41f7-b1de-1bbf6e9a477e',
+            'cc04b768-3712-4314-8d6d-fcf4821e612b',
+            '1fae8915-cd50-4d93-a469-f5f2d9f3eac0',
+            'd22f5c47-1e1c-4622-b740-5bf8e9a4719b',
+            '053ef4f4-2994-4990-9368-4b16061bf616',
+            '329f2bcf-0cfa-4ed0-b2c6-2b30702e67c0',
+            'a7da9ece-8760-4587-a706-ec3944b35139'
+        --manually attributed on org_id_map cte
+        )
 
 ),
 
@@ -80,7 +89,6 @@ exact_matches as (
     from many_to_many_exact_matches
     where
         duplicate_rank = 1
-
 ),
 
 unmatched_hofy_orgs as (
@@ -148,7 +156,6 @@ partial_matches as (
         organization_uuid
     from fuzzy_matching
     where jw_dist >= 98
-
 ),
 
 missing_matches as (
@@ -169,7 +176,6 @@ missing_matches as (
             from partial_matches as p
             where p.hofy_organization_id = h.hofy_organization_id
         )
-
 ),
 
 org_id_map as (
@@ -194,6 +200,13 @@ org_id_map as (
         organization_uuid,
         'unmatched' as match_type
     from missing_matches
+    union all
+    select
+        hofy_organization_id,
+        organization_id,
+        organization_uuid,
+        'manual' as match_type
+    from {{ ref('deel_it_org_assignment') }}
 
 ),
 
@@ -210,43 +223,42 @@ country_to_region as (
 final as (
 
     select
-        org_id_map.hofy_organization_id,
-        org_id_map.organization_id,
-        org_id_map.organization_uuid,
-        org_id_map.match_type,
+        oid.hofy_organization_id,
+        oid.organization_id,
+        oid.organization_uuid,
+        oid.match_type,
         coalesce(
-            deel_public_orgs.name,
-            hofy_orgs.organization_name
+            dpo.name,
+            ho.organization_name
         ) as name,
         coalesce(
-            deel_public_orgs.extracted_domain,
-            hofy_orgs.domain
+            dpo.extracted_domain,
+            ho.domain
         ) as extracted_domain,
-        hofy_orgs.contract_signed_date as created_at,
-        country_to_region.deel_region as region,
-        country_to_region.sub_region,
+        ho.contract_signed_date as created_at,
+        cr.deel_region as region,
+        cr.sub_region,
         case
-            when hofy_orgs.company_headcount_salesforce >= 1 and hofy_orgs.company_headcount_salesforce <= 200 then 'SMB'
-            when hofy_orgs.company_headcount_salesforce >= 201 and hofy_orgs.company_headcount_salesforce <= 2000 then 'MM'
-            when hofy_orgs.company_headcount_salesforce >= 2001 then 'ENT'
+            when ho.company_headcount_salesforce >= 1 and ho.company_headcount_salesforce <= 200 then 'SMB'
+            when ho.company_headcount_salesforce >= 201 and ho.company_headcount_salesforce <= 2000 then 'MM'
+            when ho.company_headcount_salesforce >= 2001 then 'ENT'
         end as account_company_segment,
         case
-            when hofy_orgs.company_headcount_salesforce >= 1 and hofy_orgs.company_headcount_salesforce <= 50 then '1. Lower SMB: 1-50'
-            when hofy_orgs.company_headcount_salesforce >= 51 and hofy_orgs.company_headcount_salesforce <= 200 then '2. Upper SMB: 51-200'
-            when hofy_orgs.company_headcount_salesforce >= 201 and hofy_orgs.company_headcount_salesforce <= 2000 then '3. MM: 201-2000'
-            when hofy_orgs.company_headcount_salesforce >= 2001 then '4. Ent: 2000+'
+            when ho.company_headcount_salesforce >= 1 and ho.company_headcount_salesforce <= 50 then '1. Lower SMB: 1-50'
+            when ho.company_headcount_salesforce >= 51 and ho.company_headcount_salesforce <= 200 then '2. Upper SMB: 51-200'
+            when ho.company_headcount_salesforce >= 201 and ho.company_headcount_salesforce <= 2000 then '3. MM: 201-2000'
+            when ho.company_headcount_salesforce >= 2001 then '4. Ent: 2000+'
             else 'No SF Data'
         end as account_company_size_segment
-    from org_id_map
-        left join deel_public_orgs
-            on org_id_map.organization_id = deel_public_orgs.organization_id
-        left join hofy_orgs
-            on org_id_map.hofy_organization_id = hofy_orgs.hofy_organization_id
-        left join country_to_region
+    from org_id_map as oid
+        left join deel_public_orgs as dpo
+            on oid.organization_id = dpo.organization_id
+        left join hofy_orgs as ho
+            on oid.hofy_organization_id = ho.hofy_organization_id
+        left join country_to_region as cr
             on
-                hofy_orgs.default_subsidiary_country_code
-                = country_to_region.alpha_2
-
+                ho.default_subsidiary_country_code
+                = cr.alpha_2
 )
 
 select * from final
