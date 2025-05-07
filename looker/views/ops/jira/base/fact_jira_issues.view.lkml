@@ -4663,6 +4663,17 @@ dimension_group: sla_starting_timer{
     Business Owner: Jaafar Al Tell."
   }
 
+  dimension: customfield_20673_risk_term {
+    type: string
+    label: "Risk Term"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_20673_risk_term ;;
+    description: "RR Project: Risk Term-
+    label: Risk Term-
+    Source: JIRA  -customfield_20673 -
+    Business Owner: Jaafar Al Tell."
+  }
+
 ################################
 #  PRODUCT FEEDBACK DIMENSIONS  #
 ################################

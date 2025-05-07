@@ -30,31 +30,31 @@ view: +tickets {
   }
 
   set: breached_at_detail {
-    fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, groups.name, first_reply_time_breached_at_time, resolution_time_breached_at_time, requester_wait_time_breached_at_time,  periodic_update_time_breached_at_time]
+    fields: [ticket_link , created_date, solved_date, status, via_channel, requester.name, subject, assignee.name, groups.name, first_reply_time_breached_at_time, resolution_time_breached_at_time, requester_wait_time_breached_at_time,  periodic_update_time_breached_at_time]
   }
 
   set: sla_resolution_detail {
-    fields: [ticket_link , created_date, status, via_channel, requester.name, count_resolution_time_sla_tickets, count_resolution_time_sla_breached_tickets, pct_resolution_time_sla_tickets_breach ]
+    fields: [ticket_link , created_date, solved_date, status, via_channel, requester.name, count_resolution_time_sla_tickets, count_resolution_time_sla_breached_tickets, pct_resolution_time_sla_tickets_breach ]
   }
 
   set: sla_requester_wait_time_detail {
-    fields: [ticket_link , created_date, status, via_channel, requester.name, count_requester_wait_time_sla_tickets, count_requester_wait_time_sla_breached_tickets, pct_requester_wait_time_sla_tickets_breach, are_hours_between_ticket_breached_and_following_status_update_less_24, are_hours_between_ticket_breached_and_following_comment_less_24 ]
+    fields: [ticket_link , created_date, solved_date, status, via_channel, requester.name, count_requester_wait_time_sla_tickets, count_requester_wait_time_sla_breached_tickets, pct_requester_wait_time_sla_tickets_breach, are_hours_between_ticket_breached_and_following_status_update_less_24, are_hours_between_ticket_breached_and_following_comment_less_24 ]
   }
 
   set: sla_periodic_update_time_detail {
-    fields: [ticket_link , created_date, status, via_channel, requester.name, count_periodic_update_time_sla_instances, count_periodic_update_time_sla_breaches, pct_periodic_update_time_sla_instances_breach]
+    fields: [ticket_link , created_date, solved_date, status, via_channel, requester.name, count_periodic_update_time_sla_instances, count_periodic_update_time_sla_breaches, pct_periodic_update_time_sla_instances_breach]
   }
 
   set: sla_first_reply_detail {
-    fields: [ticket_link , created_date, status, via_channel, requester.name, count_first_reply_time_sla_tickets, count_first_reply_time_sla_breached_tickets, pct_first_reply_time_sla_tickets_breach ]
+    fields: [ticket_link , created_date, solved_date, status, via_channel, requester.name, count_first_reply_time_sla_tickets, count_first_reply_time_sla_breached_tickets, pct_first_reply_time_sla_tickets_breach ]
   }
 
   set: sla_next_reply_detail {
-    fields: [ticket_link , created_date, status, via_channel, requester.name, count_next_reply_time_sla_instances, count_next_reply_time_sla_breaches, pct_next_reply_time_sla_instances_breach]
+    fields: [ticket_link , created_date, solved_date, status, via_channel, requester.name, count_next_reply_time_sla_instances, count_next_reply_time_sla_breaches, pct_next_reply_time_sla_instances_breach]
   }
 
   set: sla_agent_work_time_detail {
-    fields: [ticket_link , created_date, status, via_channel, requester.name, count_agent_work_time_sla_tickets, count_agent_work_time_sla_breached_tickets]
+    fields: [ticket_link , created_date, solved_date, status, via_channel, requester.name, count_agent_work_time_sla_tickets, count_agent_work_time_sla_breached_tickets]
   }
 
   set: autoclosed_detail {
@@ -69,13 +69,14 @@ view: +tickets {
       last_agent_comment_created_at_raw, last_requester_comment_created_at_raw, hours_since_last_agent_public_comment, last_hrx_public_comment_created_at_raw, last_payroll_public_comment_created_at_raw, last_cx_public_comment_created_at_raw, last_hrx_or_payroll_public_comment_created_at_raw, number_of_public_comments, number_of_hrx_public_comments, times_reopened,
       is_hold, is_pending, is_new, is_open, is_closed , is_deleted, is_isaac, is_layla, is_platform, pod_name, is_fastlane_approved, is_fastlane_declined, is_sent_to_fastlane, product_area, has_tag_client_churn_risk, has_tag_csm_to_call_client_or_request_to_call_client, has_tag_upset_client, has_tag_dsat_remediation, first_escalated_raw, is_jira_active, custom_issue_type, manual_kyc_root_cause, country, escalator_name, escalator_team_lead, escalator_pod, what_is_your_request_or_inquiry_related_to_, why_did_the_user_reach_out, zd_profile_type, admin_tag, tags, agent_who_first_solved, first_ever_assignee_name, first_assignee_support_team_lead, first_assignee_pod_affiliation,
       first_assignee_age, count_incorrectly_escalated_tickets, has_tags_escalated_from_support, has_tags_deescalated_to_support, was_first_reply_time_sla_breached, incorrect_level_raise_reason, is_incorrectly_escalated_ticket,
-      count, count_percent, count_and_percentage_hovering, count_distinct_tickets, is_escalated_l1_to_l2, is_client_pod, is_norah, dynamic_timeframe_ticket_created, timeframe_picker, tags
+      count, count_percent, count_and_percentage_hovering, count_distinct_tickets, is_escalated_l1_to_l2, is_client_pod, is_norah, dynamic_timeframe_ticket_created, timeframe_picker, tags, all_comments_list, agent_comments_list, custom_destination_country,number_of_public_comments, number_of_agent_public_comments, number_of_requester_public_comments, number_of_internal_comments, number_of_agent_internal_comments, number_of_requester_internal_comments, number_of_hrx_public_comments, last_agent_public_comment_created_at_time, first_agent_public_comment_created_at_time, last_requester_public_comment_created_at_time, last_public_comment_created_at_time, last_cx_public_comment_created_at_time, last_hrx_public_comment_created_at_time, last_payroll_public_comment_created_at_time, last_hrx_or_payroll_public_comment_created_at_time, agent_comments_list, requester_comments_list, all_comments_list, last_agent_comment_created_at_time, last_requester_comment_created_at_time, last_comment_created_at_time
+
 
     ] #, weeks_csat_cohort_week_number, agent_csat_score, agent_csat_score_categories, agent_owning_csat, avg_agent_csat_score_positive, csat_agent_pod, csat_agent_team_lead, cx_csat_inserted_at_month
   }
 
   set: ticket_detail {
-    fields: [ticket_link, created_date, status, via_channel, requester.name, subject, assignee.name, groups.name, custom_root_cause_support ]
+    fields: [ticket_link, created_date, solved_date, status, via_channel, requester.name, subject, assignee.name, groups.name, custom_root_cause_support ]
   }
 
   set: first_solved_detail_hs {
@@ -102,19 +103,19 @@ view: +tickets {
   }
 
   set: ticket_escalated_detail {
-    fields: [ticket_link , created_date, status, via_channel, assignee.name, groups.name, escalated_from_group, escalated_from_ticket_id, is_incorrectly_escalated_ticket, escalation_decline_reason]
+    fields: [ticket_link , created_date, solved_date, status, via_channel, assignee.name, groups.name, escalated_from_group, escalated_from_ticket_id, is_incorrectly_escalated_ticket, escalation_decline_reason]
   }
 
   set: side_ticket_escalated_detail {
-    fields: [ticket_link , created_date, status, assignee.name, groups.name, custom_root_cause_support, escalated_ticket_assignee]
+    fields: [ticket_link , created_date, solved_date, status, assignee.name, groups.name, custom_root_cause_support, escalated_ticket_assignee]
   }
 
   set: escalation_detail {
-    fields: [ticket_link , created_date, status, via_channel, assignee.name, groups.name, direct_escalations, last_escalated_to_group]
+    fields: [ticket_link , created_date, solved_date, status, via_channel, assignee.name, groups.name, direct_escalations, last_escalated_to_group]
   }
 
   set: deescalation_detail {
-    fields: [ticket_link , created_date, status, via_channel, assignee.name, groups.name, direct_deescalations, escalated_from_group]
+    fields: [ticket_link , created_date, solved_date, status, via_channel, assignee.name, groups.name, direct_deescalations, escalated_from_group]
   }
 
   set: response_detail {
@@ -179,7 +180,7 @@ view: +tickets {
   }
 
   set: intryc_detail {
-    fields: [ticket_link, intryc_ticket_id, intryc_reviewee_name, intryc_evaluation_score]
+    fields: [ticket_link, created_date, solved_date, intryc_ticket_id, intryc_reviewee_name, intryc_evaluation_score]
   }
 
 # set: csm_response_detail {
