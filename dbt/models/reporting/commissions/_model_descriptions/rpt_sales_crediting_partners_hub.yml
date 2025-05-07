@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: rpt_sales_crediting_partners_hub
+    config:
+      group: sales
+    columns:
+      - name: uid
+        description: |
+            {{ doc("rpt_sales_crediting_partners_hub__uid") }}
+        data_tests:
+          - unique
+
+      - name: account_id
+        description: |
+            {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
+      - name: primary_product_code
+        description: |
+            {{ doc("business_units__primary_product_code") }}
+
+      - name: partner_account_name
+        description: |
+            {{ doc("int_sales_crediting_resellers_pros__partner_account_name") }}
+
+      - name: partner_relationship_name
+        description: |
+            {{ doc("stg_salesforce_deel_partner_relationship__partner_relationship_name") }}
+
+      - name: type
+        description: |
+            {{ doc("stg_salesforce_deel_partner_relationship__type") }}
+
+      - name: partner_commercial_model_c
+        description: |
+            {{ doc("rpt_sales_crediting_partners_hub__partner_commercial_model_c") }}
+
+      - name: partner_offer_amount
+        description: |
+            {{ doc("rpt_sales_crediting_partners_hub__partner_offer_amount") }}
+
+      - name: revenue_month
+        description: |
+            {{ doc("rpt_sales_crediting_partners_hub__revenue_month") }}
+
+      - name: first_revenue_month
+        description: |
+            {{ doc("rpt_sales_crediting_partners_hub__first_revenue_month") }}
+
+      - name: credited_mrr
+        description: |
+            {{ doc("rpt_sales_crediting_partners_hub__credited_mrr") }}
+
+      - name: revenue_type
+        description: |
+            {{ doc("rpt_sales_crediting_partners_hub__revenue_type") }}
+
+      - name: partner_payout_amount
+        description: |
+            {{ doc("rpt_sales_crediting_partners_hub__partner_payout_amount") }}

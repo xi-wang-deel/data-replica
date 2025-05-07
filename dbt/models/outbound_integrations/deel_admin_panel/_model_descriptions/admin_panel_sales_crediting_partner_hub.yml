@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: admin_panel_sales_crediting_partner_hub
+    config:
+      group: sales
+    columns:
+      - name: uid
+        description: |
+            {{ doc("rpt_sales_crediting_partners_hub__uid") }}
+        data_type: varchar
+
+      - name: account_id
+        description: |
+            {{ doc("stg_salesforce_deel_accounts__account_id") }}
+        data_type: varchar
+
+      - name: primary_product_code
+        description: |
+            {{ doc("business_units__primary_product_code") }}
+        data_type: varchar
+
+      - name: partner_account_name
+        description: |
+            {{ doc("int_sales_crediting_resellers_pros__partner_account_name") }}
+        data_type: varchar
+
+      - name: partner_relationship_name
+        description: |
+            {{ doc("stg_salesforce_deel_partner_relationship__partner_relationship_name") }}
+        data_type: varchar
+
+      - name: type
+        description: |
+            {{ doc("stg_salesforce_deel_partner_relationship__type") }}
+        data_type: varchar
+
+      - name: partner_commercial_model_c
+        description: |
+            {{ doc("rpt_sales_crediting_partners_hub__partner_commercial_model_c") }}
+        data_type: varchar
+
+      - name: partner_offer_amount
+        description: |
+            {{ doc("rpt_sales_crediting_partners_hub__partner_offer_amount") }}
+        data_type: float
+
+      - name: revenue_month
+        description: |
+            {{ doc("rpt_sales_crediting_partners_hub__revenue_month") }}
+        data_type: date
+
+      - name: first_revenue_month
+        description: |
+            {{ doc("rpt_sales_crediting_partners_hub__first_revenue_month") }}
+        data_type: date
+
+      - name: credited_mrr
+        description: |
+            {{ doc("rpt_sales_crediting_partners_hub__credited_mrr") }}
+        data_type: float
+
+      - name: revenue_type
+        description: |
+            {{ doc("rpt_sales_crediting_partners_hub__revenue_type") }}
+        data_type: varchar
+
+      - name: partner_payout_amount
+        description: |
+            {{ doc("rpt_sales_crediting_partners_hub__partner_payout_amount") }}
+        data_type: float
