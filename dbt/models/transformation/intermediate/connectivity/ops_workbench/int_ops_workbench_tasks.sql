@@ -72,23 +72,93 @@ reopened_tasks as (
     group by all
 ),
 
-time_in_status_raw as (
+custom_status_mapping as (  -- Map custom task statuses to status packs
+    select
+        statuses.custom_task_status_id,
+        statuses.status_pack_id,
+        packs.status_pack_name,
+        statuses.custom_status,
+        statuses.default_status
+    from {{ ref('stg_deel_ops_workbench__custom_task_statuses') }} as statuses
+        inner join {{ ref('stg_deel_ops_workbench__status_packs') }} as packs
+            on statuses.status_pack_id = packs.status_pack_id
+),
+
+custom_status_packs as (  -- Map tasks to status packs
+    select
+        tasks.task_id,
+        custom_status_mapping.status_pack_id,
+        custom_status_mapping.status_pack_name
+    from {{ ref('stg_deel_ops_workbench__ops_workbench_tasks') }} as tasks
+        left join custom_status_mapping
+            on tasks.custom_task_status_id = custom_status_mapping.custom_task_status_id
+),
+
+logs_with_mapped_statuses as ( -- Enrich logs with mapped default statuses
+    select
+        logs.task_id,
+        logs.created_at,
+        logs.log_type,
+        custom_status_packs.status_pack_name,
+
+        -- Raw status values from logs
+        logs.previous_value as previous_status,
+        logs.current_value as current_status,
+
+        -- Combined status mappings, falling back to raw value if not mapped
+        coalesce(prev_statuses.default_status, logs.previous_value) as combined_previous_status,
+        coalesce(current_statuses.default_status, logs.current_value) as combined_current_status,
+
+        -- Timing helpers for calculating time in each status
+        lag(logs.created_at) over (partition by logs.task_id order by logs.created_at) as previous_created_at,
+        last_value(coalesce(current_statuses.default_status, logs.current_value)) over (
+            partition by logs.task_id order by logs.created_at
+        ) as latest_status
+
+    from ops_workbench_task_logs as logs
+
+        left join custom_status_packs
+            on logs.task_id = custom_status_packs.task_id
+
+        -- Map previous and current values to default statuses using status_pack_id
+        left join custom_status_mapping as prev_statuses
+            on
+                logs.previous_value = prev_statuses.custom_status
+                and custom_status_packs.status_pack_id = prev_statuses.status_pack_id
+
+        left join custom_status_mapping as current_statuses
+            on
+                logs.current_value = current_statuses.custom_status
+                and custom_status_packs.status_pack_id = current_statuses.status_pack_id
+
+    where logs.log_type = 'STATUS_CHANGED'
+),
+
+time_in_status_raw as (  -- Compute time spent in each key status per log span
     select
         task_id,
-        current_value,
-        previous_value,
-        last_value(current_value) over (partition by task_id order by created_at) as latest_status,
+        status_pack_name,
+        combined_previous_status,
+        combined_current_status,
+        latest_status,
+
+        -- Escalation duration: between ESCALATED → next status or still in ESCALATED
         case
-            when previous_value = 'ESCALATED' then datediff('minute', lag(created_at) over (partition by task_id order by created_at asc), created_at)
-            when latest_status = 'ESCALATED' and current_value = 'ESCALATED' then datediff('minute', created_at, current_timestamp)
+            when combined_previous_status = 'ESCALATED'
+                then datediff('minute', previous_created_at, created_at)
+            when latest_status = 'ESCALATED' and combined_current_status = 'ESCALATED'
+                then datediff('minute', created_at, current_timestamp)
         end as time_in_escalated_minutes,
+
+        -- On-hold duration: same logic for ON_HOLD
         case
-            when previous_value = 'ON_HOLD' then datediff('minute', lag(created_at) over (partition by task_id order by created_at asc), created_at)
-            when latest_status = 'ON_HOLD' and current_value = 'ON_HOLD' then datediff('minute', created_at, current_timestamp)
+            when combined_previous_status = 'ON_HOLD'
+                then datediff('minute', previous_created_at, created_at)
+            when latest_status = 'ON_HOLD' and combined_current_status = 'ON_HOLD'
+                then datediff('minute', created_at, current_timestamp)
         end as time_on_hold_minutes
-    from ops_workbench_task_logs
-    where
-        log_type = 'STATUS_CHANGED'
+    from logs_with_mapped_statuses
+
 ),
 
 time_in_status as (
