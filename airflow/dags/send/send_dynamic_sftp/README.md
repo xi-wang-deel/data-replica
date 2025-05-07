@@ -54,6 +54,8 @@ The core of this DAG’s dynamic functionality lies in the `config.yaml` file. E
 - `data_filters`: A list of string of all the where clauses to be applied while quering the data. Defaults to `None`.
 - `file_delimeter`: A string, separator for the file contents, defaults to `,`
 - `encrypt_data`: A boolean, used to check whether data should be encrypted. Defaults to `False`. If set to true, there must be a `pub_encrypt_key` in the secret
+- `dbt_command`: A string, dbt command to be exxecuted before querying the data.
+- `exclude_columns`: A list of strings of columns to exclude in the select statement
 
 ### Example `config.yaml`:
 ```yaml
@@ -66,6 +68,11 @@ The core of this DAG’s dynamic functionality lies in the `config.yaml` file. E
   sftp_folder_name: "some_sftp_folder/"
   file_prefix: employee_file
   secret: sftp_credentials_key_in_secrets
+  encrypt_data: True
+  dbt_command: dbt debug
   data_filters: 
     - name='customer'
     - date_trunc('month', created_at) = date_trunc('month', current_timestamp)
+  exclude_columns:
+    - name
+    - created_at

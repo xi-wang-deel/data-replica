@@ -2,8 +2,9 @@ from airflow import AirflowException
 from airflow.decorators import dag, task
 from airflow.utils.dag_parsing_context import get_parsing_context
 from datetime import timedelta, datetime
+from deel_custom_packages.operators.dbt import DbtCoreOperator
 from deel_custom_packages.utils.airflow_utils import is_prod, write_dict_csv, encrypt_file
-from deel_custom_packages.utils.aws_utils import Secrets
+from deel_custom_packages.utils.aws_utils import Secrets, S3Interface
 from deel_custom_packages.utils.sftp_utils import SFTPClient, FTPClient
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.snowflake_utils import execute_query
@@ -50,6 +51,8 @@ for config in configs:
     data_filters = config.get("data_filters", [])
     file_delimeter = config.get("file_delimeter", ",")
     encrypt_data = config.get("encrypt_data", False)
+    dbt_command = config.get("dbt_command", None)
+    exclude_columns = config.get("exclude_columns", [])
 
     default_args = {
         "owner": owner,
@@ -80,23 +83,57 @@ for config in configs:
             """
             logging.info("starting DAG run...")
 
+        @task.branch
+        def dbt_command_check(**kwargs):
+            """
+            Decides whether to run a dbt command
+            """
+            log.info("Checking if to run dbt before executing query")
+            if dbt_command:
+                log.info("dbt command found. Preparing dbt run")
+                return "run_dbt"
+            else:
+                log.info("No dbt command to run. Skipping dbt")
+                return "skip_dbt"
+
         @task
+        def skip_dbt():
+            """
+            Dummy task to skip dbt command
+            """
+            logging.info("Skipping dbt command...")
+
+        run_dbt = DbtCoreOperator(
+            task_id="run_dbt",
+            dbt_command=dbt_command,
+        )
+
+        @task(trigger_rule="one_success")
         def extract_and_upload(
             schema: str,
             table: str,
             data_filters: list,
+            exclude_columns: list,
             secret: str,
             execution_date: datetime,
             **kwargs
         ):
             """
             Extracts data from Snowfake and sends it to SFTP
+            Uploading to S3 and cleaning up the local files is also done here since the file is only available to the
+            current airflow worker.
             """
+            if exclude_columns:
+                exclude_columns_str = ", ".join(exclude_columns)
+                select_clause = f"select * exclude({exclude_columns_str})"
+            else:
+                select_clause = "select *"
+
             if data_filters:
                 data_filters = " and ".join(data_filters)
-                query = f"select * from {DB}.{schema}.{table} where {data_filters}"
+                query = f"{select_clause} from {DB}.{schema}.{table} where {data_filters}"
             else:
-                query = f"select * from {DB}.{schema}.{table}"
+                query = f"{select_clause} from {DB}.{schema}.{table}"
             result = execute_query(query, returns_results=True, role=ROLE, warehouse=WAREHOUSE)
 
             headers = list(result[0].keys())
@@ -122,12 +159,22 @@ for config in configs:
             client.test_connection()
             client.create_directory(sftp_folder_name)
             client.upload_file(local_file_path=local_file_path, remote_file_path=remote_file_path)
+
             if kwargs["params"]["is_test"]:
-                log.info("Test mode is enabled. Deleting uploaded file.")
+                log.info("Test mode is enabled. Deleting uploaded file and skipping S3 upload.")
                 client.delete_file(remote_file_path)
+            else:
+                # uploading to s3 for audit purposes
+                log.info("Uploading exported file to S3 for audit purposes.")
+                s3 = S3Interface()
+                s3.write(
+                    file_path=local_file_path,
+                    key_folder=f"exports/sftp/{name}/{execution_date.strftime('%Y%m%d')}"
+                )
             client.list_files(sftp_folder_name)
             client.close()
 
+            # Clean up local files
             pattern = f"/tmp/{file_prefix}*"
             files = glob.glob(pattern)
 
@@ -147,9 +194,19 @@ for config in configs:
             """
             logging.info("DAG run successfully.")
 
+        extract_and_sftp_upload = extract_and_upload(
+            schema=schema,
+            table=table,
+            data_filters=data_filters,
+            exclude_columns=exclude_columns,
+            secret=secret,
+        )
+
         (
             start_task()
-            >> extract_and_upload(schema=schema, table=table, data_filters=data_filters, secret=secret)
+            >> dbt_command_check()
+            >> [run_dbt, skip_dbt()]
+            >> extract_and_sftp_upload
             >> end_task()
         )
 

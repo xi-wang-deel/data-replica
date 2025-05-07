@@ -31,6 +31,8 @@ def define_schema() -> Dict[str, Any]:
                 "data_filters": {"type": "array"},
                 "file_delimeter": {"type": "string"},
                 "encrypt_data": {"type": "boolean"},
+                "exclude_columns": {"type": "array"},
+                "dbt_command": {"type": "string"},
             },
             "required": [
                 "name",
