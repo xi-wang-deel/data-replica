@@ -1338,6 +1338,39 @@ measure: p95_time_to_close_business_hours {
 }
 
 ######################################################
+#  Calendar Hours - Within 24hs
+######################################################
+
+
+  dimension: ttc_below_24h {
+    hidden: yes
+    type: yesno
+    sql: ${time_to_close_calendar_seconds}/60 < 1440 ;;
+    description: "True if Time to Close is less than 24 hours."
+  }
+
+  measure: count_ttc_below_24h {
+    label: "# < 24h"
+    group_label: "SLAs - TTC"
+    type: count_distinct
+    sql: ${support_case_id} ;;
+    filters: [ttc_below_24h: "yes"]
+    drill_fields: [deel_ai_conversation_id, root_ticket_id, time_to_close_calendar_hours]
+    description: "Count of tickets where Time to Close is less than 24 hours."
+  }
+
+measure: pct_ttc_below_24h {
+  label: "% < 24h"
+  group_label: "SLAs - TTC"
+  type: number
+  sql: ${count_ttc_below_24h} / NULLIF(${count_support_cases}, 0) ;;
+  value_format_name: percent_2
+  drill_fields: [deel_ai_conversation_id, root_ticket_id, time_to_close_calendar_minutes]
+  description: "Percentage of tickets with Time to Close under 24 hours."
+}
+
+
+######################################################
   measure: pct_negative_csats {
     hidden: yes
     label: "% Negative CSATs"
