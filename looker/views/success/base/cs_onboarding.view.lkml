@@ -798,6 +798,10 @@ view: cs_onboarding {
     description: "Depends on the success plan type, and returns TRUE if:
     * Core, IC, EOR & COR: Actual Go-Live Date Corrected (or Current Date, if it hasn't gone live yet) is more than 35 days beyond Current Expected Go-Live Date
     * PEO, GP, Embedded Payroll: Actual Go-Live Month Corrected (or Current Month, if it hasn't gone live yet) is later than Current Expected Go-Live Month"
+    link: {
+      label: "View Onboarding Timeline Updates JIRA log"
+      url: "https://deel.cloud.looker.com/looks/11510?f[fact_jira_issues.customfield_16746_onboarding_success_plan_name]= {{ success_plan_name._value }}"
+    }
   }
 
   dimension: is_client_delay {
