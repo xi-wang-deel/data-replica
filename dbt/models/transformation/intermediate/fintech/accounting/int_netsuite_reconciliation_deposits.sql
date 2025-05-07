@@ -57,6 +57,7 @@ base_ns as (
         tl.journal_entry_id::string as journal_entry_id,
         tl.account_number as ns_account_number,
         tl.reversal_date,
+        tl.is_ns_automated_creation,
         am.type,
         tl.created_by_email as ns_created_by_email,
         coalesce(rs.invoice_id is not null, false) as is_refund_statement_invoice,
@@ -87,7 +88,7 @@ base_deposits as (
         l.payment_currency,
 
         max(ci.issued_at) as issued_at,
-        max(ci.money_received_at) as money_received_at,
+        max(l.transacted_date) as money_received_at,
 
         sum(l.amount) as lc_amount,
         sum(l.invoice_amount_usd) as usd_amount
@@ -118,12 +119,11 @@ base_refunds as (
         coalesce(cn.payment_currency, rs.payment_currency) as payment_currency,
 
         max(coalesce(cn.issued_at, rs.issued_at)) as issued_at,
-        max(coalesce(cn.money_received_at, rs.money_received_at)) as money_received_at,
+        max(coalesce(l.transacted_date, cn.money_received_at, rs.money_received_at)) as money_received_at,
 
         sum(coalesce(cn.payment_amount, rs.payment_amount)) as lc_amount,
         sum(coalesce(cn.payment_amount_usd, rs.payment_amount_usd)) as usd_amount
     from deposit_liabilities as l
-
         left join int_fintech_child_invoices_shield as cis
             on l.invoice_id = cis.invoice_id
 
@@ -158,9 +158,10 @@ base_deposits_joined_ns as ( /* join ns and deposit liabilities*/
         coalesce(ns.ns_account_number, ns_shield_gp.ns_account_number, l.account_number) as ns_account_number,
         coalesce(ns.ns_currency, ns_shield_gp.ns_currency) as ns_currency,
         coalesce(ns.journal_entry_id, ns_shield_gp.journal_entry_id) as ns_journal_entry_id,
+        coalesce(ns.is_ns_automated_creation, ns_shield_gp.is_ns_automated_creation) as is_ns_automated_creation,
+
         coalesce(ns.ns_usd_amount, ns_shield_gp.ns_usd_amount) as ns_usd_amount_support,
         coalesce(ns.ns_lc_amount, ns_shield_gp.ns_lc_amount) as ns_lc_amount_support,
-
         coalesce(ns_lc_amount_support, 0) as ns_lc_amount,
         coalesce(ns_usd_amount_support, 0) as ns_usd_amount,
 
@@ -204,9 +205,10 @@ base_refunds_joined_ns as (
         ns.ns_account_number as ns_account_number,
         ns.ns_currency as ns_currency,
         ns.journal_entry_id as ns_journal_entry_id,
+        ns.is_ns_automated_creation,
+
         ns.ns_usd_amount as ns_usd_amount_support,
         ns.ns_lc_amount as ns_lc_amount_support,
-
         coalesce(ns_lc_amount_support, 0) as ns_lc_amount,
         coalesce(ns_usd_amount_support, 0) as ns_usd_amount,
 
@@ -251,6 +253,8 @@ only_ns as ( /* union NS JE that were not able to join in the CTE above, many ca
         ns_account_number,
         ns_currency as ns_currency,
         journal_entry_id as ns_journal_entry_id,
+        is_ns_automated_creation,
+
         ns_usd_amount as ns_usd_amount_support,
         ns_lc_amount as ns_lc_amount_support,
         coalesce(ns_lc_amount_support, 0) as ns_lc_amount,
@@ -328,26 +332,29 @@ final as ( /* add categorical fields and booleans descriptions */
         coalesce(abs(lc_amount - ns_lc_amount) < 5, false) as close_match,
         coalesce(issued_at::date = ns_transaction_date::date, false) as is_deposit_date_match,
         coalesce(date_trunc(month, issued_at) = date_trunc(month, ns_transaction_date), false) as is_deposit_year_month_match,
-        abs(diff_lc) <= 1 as is_lc_amount_approximate_match,
+        abs(diff_lc) <= 1 as is_lc_amount_match,
+        abs(diff_usd) <= 1 as is_usd_amount_match,
+        abs(diff_lc) <= 5 as is_lc_amount_approximate_match,
         abs(diff_usd) <= 5 as is_usd_amount_approximate_match,
         coalesce(deposit_currency = ns_currency, false) as is_currency_match,
         -- match cases
         case
-            when source = 'deposit' then 'Case 07: deposit only'
+            when is_ns_automated_creation = false and source = 'netsuite' then '04.04 netsuite only: manual JE'
+            when source = 'deposit' then '03.00 platform only'
             when source = 'netsuite' and ns_invoice_id is null and transaction_type = 'refund'
-                then 'Case 09: netsuite only - refund without invoice_id'
-            when source = 'netsuite' and ns_invoice_id is null then 'Case 10: netsuite only - without invoice_id'
-            when source = 'netsuite' and is_parent_invoice = true then 'Case 11: netsuite only - ns input is parent invoice'
-            when source = 'netsuite' and status not in ('paid', 'processing') then 'Case 12: netsuite only - not paid invoice'
-            when source = 'netsuite' then 'Case 08: netsuite only'
-            when is_deposit_date_match = true and is_usd_amount_approximate_match = true then 'Case 01: date match, USD amount match'
-            when is_deposit_date_match = true and is_lc_amount_approximate_match = true then 'Case 02: date match, LC amount match'
-            when is_deposit_date_match = true then 'Case 03: date match, amount mismatch'
-            when is_deposit_date_match = false and is_usd_amount_approximate_match = true then 'Case 04: date mismatch, USD amount match'
-            when is_deposit_date_match = false and is_lc_amount_approximate_match = true then 'Case 05: date mismatch, LC amount match'
-            when
-                is_deposit_date_match = false and is_usd_amount_approximate_match = false and is_lc_amount_approximate_match = false
-                then 'Case 06: date mismatch, amount mismatch'
+                then '04.01 netsuite only: refund without invoice_id'
+            when source = 'netsuite' and ns_invoice_id is null then '04.01 netsuite only: without invoice_id'
+            when source = 'netsuite' and is_parent_invoice = true then '04.02 netsuite only: ns input is parent invoice'
+            when source = 'netsuite' and status not in ('paid', 'processing') then '04.03 netsuite only: not paid invoice'
+            when source = 'netsuite' then '04.00 netsuite only'
+            when is_lc_amount_match = true and is_usd_amount_match = true then '01.01 match without issues: lc and usd amount matching'
+            when is_lc_amount_match = true or is_usd_amount_match = true then '01.02 match without issues: lc or usd amount matching'
+            when (is_lc_amount_approximate_match = true or is_usd_amount_approximate_match = true)
+                then '01.03 match without issues: lc or usd close amount matching'
+            when is_usd_amount_approximate_match = false and is_lc_amount_approximate_match = false and is_ns_automated_creation = false
+                then '02.02 match with issues: amount not matching | manual JE'
+            when is_usd_amount_approximate_match = false and is_lc_amount_approximate_match = false
+                then '02.01 match with issues: amount not matching'
             else 'Case 99: other'
         end as match_case_description,
         count(*) over (partition by invoice_id) > 1 as is_dup_invoice,
