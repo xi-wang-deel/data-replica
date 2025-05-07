@@ -28,9 +28,9 @@ models:
         description: |
           {{ doc("stg_deel_wiki__deel_country_product_availability__is_cor_available") }}
 
-      - name: is_gp_avaliable
+      - name: is_gp_available
         description: |
-          {{ doc("stg_deel_wiki__deel_country_product_availability__is_gp_avaliable") }}
+          {{ doc("stg_deel_wiki__deel_country_product_availability__is_gp_available") }}
 
       - name: can_deel_make_payments_behalf_of_gp_clients
         description: |

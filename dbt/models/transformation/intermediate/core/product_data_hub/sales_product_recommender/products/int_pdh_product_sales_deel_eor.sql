@@ -23,12 +23,12 @@ with spine as (
 -- CTE with Order Form details, we care whether there is active, prepaid OF for a given product code
 order_forms as (
     select
-        order_forms.organization_id::int as organization_id,
-        order_forms.primary_product_code,
-        order_forms.product_code,
-        min(order_forms.first_payment_date) as purchase_date
-    from {{ ref('int_order_form_line_items') }} as order_forms
-    where order_forms.order_form_end_date >= current_date
+        organization_id::int as organization_id,
+        min(first_payment_date) as purchase_date
+    from {{ ref('int_order_form_line_items') }}
+    where
+        order_form_end_date >= current_date
+        and order_forms.product_code = 'EOR'
     group by all
 ),
 
@@ -50,15 +50,7 @@ revenue as (
 ),
 
 -- CTE with organization product eligibility, we check whether the product is available for the given organization
-organization_product_eligibility as (
-    select
-        le.organization_id::int as organization_id,
-        boolor_agg(product_availability.is_eor_available) as is_eor_available
-    from {{ ref('int_legal_entity') }} as le
-        left join {{ ref('int_deel_country_product_availability') }} as product_availability
-            on le.country_code = product_availability.country_code
-    group by all
-),
+-- all orgs are eligible
 
 -- In the final query we first check orderforms whether there is prepayment, if yes we consider product as purchased (on a given date).
 -- If there is no OF or OF is not prepaid, we take the linked revenue stream and check whether there is/was revenue in the reporting month or month preceding; if yes we consider product as purchased. 
@@ -84,15 +76,11 @@ joined as (
         left join order_forms as order_forms
             on
                 spine.organization_id = order_forms.organization_id
-                and order_forms.product_code = 'EOR'
                 and spine.reporting_date >= order_forms.purchase_date
         left join revenue
             on
                 spine.organization_id = revenue.organization_id
                 and spine.reporting_date = revenue.reporting_date
-        inner join organization_product_eligibility as product_eligibility
-            on
-                spine.organization_id = product_eligibility.organization_id
 ),
 
 

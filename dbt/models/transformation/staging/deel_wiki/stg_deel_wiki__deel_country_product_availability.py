@@ -98,4 +98,7 @@ def model(dbt, session):
 
     df = parse_html_table(page_html, schema, session)
 
+    # Remove rows where country_code is empty
+    df = df[(df["country_code"] != "-") & (df["country_code"] != "")]
+
     return df

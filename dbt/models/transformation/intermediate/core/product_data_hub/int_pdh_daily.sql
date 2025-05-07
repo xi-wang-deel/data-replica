@@ -122,21 +122,26 @@
 ] %}
 
 {% set pdh_products = [
-'sales_deel_eor'
+'sales_deel_eor',
+'sales_deel_contractor',
+'sales_deel_global_payroll',
+'sales_deel_local_payroll',
+'sales_deel_us_payroll',
+'sales_deel_peo'
 ] %}
 
 with unioned as (
     -- Include int_pdh_feature_ models
     {% for feature in pdh_features %}
         {% set model_feature = 'int_pdh_feature_' ~ feature %}
-        select *
-        from {{ ref(model_feature) }}
+        select mf.*
+        from {{ ref(model_feature) }} as mf
 
         {% if is_incremental() %} --noqa
-            where reporting_date >= (
-                select coalesce(max(reporting_date), '2015-01-01')
+            where mf.reporting_date >= (
+                select coalesce(max(mf.reporting_date), '2015-01-01')
                 from {{ this }}
-                where feature_name = '{{ feature }}'
+                where mf.feature_name = '{{ feature }}'
             ) --noqa
         {% endif %} --noqa
 
@@ -148,14 +153,14 @@ with unioned as (
     -- Include int_pdh_product_ models
     {% for product in pdh_products %}
         {% set model_product = 'int_pdh_product_' ~ product %}
-        select *
-        from {{ ref(model_product) }}
+        select mp.*
+        from {{ ref(model_product) }} as mp
 
         {% if is_incremental() %} --noqa
-            where reporting_date >= (
-                select coalesce(max(reporting_date), '2015-01-01')
+            where mp.reporting_date >= (
+                select coalesce(max(mp.reporting_date), '2015-01-01')
                 from {{ this }}
-                where feature_name = '{{ product }}'
+                where mp.feature_name = '{{ product }}'
             ) --noqa
         {% endif %} --noqa
 

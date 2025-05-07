@@ -20,7 +20,7 @@ Is Deel Contractor (IC) available in this country?
 Is Deel Contractor of Record (previously known as Shield) available in this country?
 {% enddocs %}
 
-{% docs stg_deel_wiki__deel_country_product_availability__is_gp_avaliable %}
+{% docs stg_deel_wiki__deel_country_product_availability__is_gp_available %}
 Does Deel provide payroll services for Global Payroll clients in this country? 
 {% enddocs %}
 
