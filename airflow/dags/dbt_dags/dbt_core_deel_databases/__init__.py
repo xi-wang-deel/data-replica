@@ -146,7 +146,7 @@ def dbt_deel_core_databases():
     dbt_build = DbtCoreOperator(
         task_id="dbt_build",
         dbt_command=f"dbt --use-experimental-parser build -s tag:hourly {DBT_CONFIG} ",
-        execution_timeout=datetime.timedelta(minutes=150),
+        execution_timeout=datetime.timedelta(minutes=240),
         on_failure_callback=on_dbt_failure_callback,
         on_success_callback=on_dbt_success_callback,
         outlets=[
