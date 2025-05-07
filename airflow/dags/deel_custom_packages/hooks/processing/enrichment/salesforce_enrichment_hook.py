@@ -310,7 +310,7 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
                         $1:COGNISM_ID::varchar as cognism_id,
                         $1:UNIQUE_KEY::varchar as unique_key
                     from @{self.target_snowflake_database}.{self.target_snowflake_schema}.cognism_stage
-                    (pattern => '.*./enrichment/accounts/enriched/{self.execution_date}/.*.json.gz')
+                    (pattern => '.*./enrichment/accounts/enriched/.*.json.gz')
                 ),
                 content as (
                     select
@@ -371,7 +371,7 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
                         $1:COGNISM_ID::varchar as cognism_id,
                         $1:UNIQUE_KEY::varchar as unique_key
                     from @{self.target_snowflake_database}.{self.target_snowflake_schema}.cognism_stage
-                    (pattern => '.*./enrichment/contacts/enriched/{self.execution_date}/.*.json.gz')
+                    (pattern => '.*./enrichment/contacts/enriched/.*.json.gz')
                 ),
                 content as (
                     select
@@ -513,7 +513,7 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
                 f"Error when persisting Cognism enriched data to Snowflake. Details: {ex}."
             )
 
-    def enrich_cognism_salesforce_accounts(self, fetch_size: int = 100, max_parallelism: int = 50) -> bool:
+    def enrich_cognism_salesforce_accounts(self, fetch_size: int = 350, max_parallelism: int = 50) -> bool:
         """
         This function is responsible for querying the Salesforce accounts
         to enrich from outbound_integrations.cognism.cognism_account in Snowflake
@@ -618,7 +618,7 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
 
         return True
 
-    def enrich_cognism_salesforce_contacts(self, fetch_size: int = 100, max_parallelism: int = 50) -> bool:
+    def enrich_cognism_salesforce_contacts(self, fetch_size: int = 350, max_parallelism: int = 50) -> bool:
         """
         This function is responsible for querying the Salesforce contacts
         to enrich from outbound_integrations.cognism.cognism_account_users in Snowflake
