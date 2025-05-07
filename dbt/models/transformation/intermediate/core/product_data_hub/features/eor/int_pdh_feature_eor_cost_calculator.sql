@@ -29,7 +29,9 @@ joined as (
         left join {{ ref('int_amplitude_events') }} as evt
             on
                 org.organization_id = evt.organization_id
-                and lower(evt.event_type) = 'eor cost calculator - start employee cost calculation'
+                and lower(evt.event_type) in (
+                    'eor cost calculator - employee cost calculated', 'eor cost calculator - start employee cost calculation'
+                )
                 and evt.event_at::date between org.reporting_date::date - 90 and org.reporting_date::date
     where org.eor_contracts_active > 0
     group by all
