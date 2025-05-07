@@ -8,6 +8,7 @@ include: "/looker/views/fintech/accounting/*/*.view.lkml"
 
 include: "/looker/views/reporting/accounting/*/*rpt_accounting_invoice_events.view.lkml"
 include: "/looker/views/reporting/accounting/*/*rpt_accounting_invoice_events.view.lkml"
+include: "/looker/views/reporting/accounting/*/*rpt_country_manager_benefits_report_thanksben_allianz.view.lkml"
 
 
 ################
@@ -85,6 +86,12 @@ explore: balance_sheet_transactions {
   description: "List all JE that will impact the balance sheet"
   label: "Accounting | Balance Sheet Transactions"
   view_label: "» Balance Sheet Transactions"
+}
+
+explore: rpt_country_manager_benefits_report_thanksben_allianz {
+  description: "Country financial report for benefits amount"
+  label: "Accounting | Country Manager Benefits Report"
+  view_label: "» Country Manager Benefits"
 }
 
 # VALUE FORMATS

@@ -223,7 +223,7 @@ view: deposit_reconciliations {
 
   dimension: match_case_description {
     type: string
-    sql: ${TABLE}.match_case_description ;;
+    sql: ${TABLE}.match_case_description;;
     description: "Describes the matching case between deposit data and NetSuite data based on date and amount comparisons"
   }
 
