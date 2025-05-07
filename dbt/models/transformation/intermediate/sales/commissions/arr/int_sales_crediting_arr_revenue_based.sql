@@ -11,7 +11,7 @@ with revenue as (
         r.organization_id,
         r.contract_id,
         r.invoice_id,
-        r.revenue_stream_id,
+        r.revenue_stream_id::int as revenue_stream_id,
         case -- eor_benefits need to be split into the underlying 3 types
             when r.revenue_stream_id = 10 then r.revenue_stream_type
         end as revenue_stream_type_adjusted,
@@ -56,7 +56,7 @@ revenue_credits_working as (
         row_number()
             over (
                 partition by r.organization_id, r.contract_id, r.revenue_stream_id, r.crediting_value_rule_adjusted
-                order by r.sales_revenue_date asc, r.revenue_in_usd desc
+                order by r.sales_revenue_date asc, r.revenue_in_usd desc, r.invoice_id asc
             )
             as latest_invoice_rn,
         r.is_credited_each_invoice

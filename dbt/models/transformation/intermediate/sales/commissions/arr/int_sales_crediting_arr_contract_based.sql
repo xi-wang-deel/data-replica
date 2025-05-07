@@ -30,7 +30,8 @@ frb as (
             when cs.is_payment_credit_date and not i.is_paid_within_x_hours and not i.is_within_payment_window then i.money_received_at
             else rb.sales_revenue_date
         end as crediting_sales_revenue_date,
-        rb.*
+        rb.* exclude (revenue_stream_id),
+        rb.revenue_stream_id::int as revenue_stream_id -- temp fix
     from {{ ref('fact_revenues_base') }} as rb
 
         left join {{ ref('int_sales_invoice_settlement') }} as i
