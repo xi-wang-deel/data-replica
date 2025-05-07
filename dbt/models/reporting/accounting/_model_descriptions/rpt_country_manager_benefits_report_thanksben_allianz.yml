@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: rpt_country_manager_benefits_report_thanksben_allianz
+    config:
+      group: finance
+    description:  |
+
+      Country financial report for benefits amount
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_country_manager_benefits_report_thanksben_allianz__unique_key") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("rpt_country_manager_benefits_report_thanksben_allianz__contract_oid") }}
+
+      - name: benefits_status
+        description: |
+          {{ doc("rpt_country_manager_benefits_report_thanksben_allianz__benefits_status") }}
+
+      - name: client_selected_plan_name
+        description: |
+          {{ doc("rpt_country_manager_benefits_report_thanksben_allianz__client_selected_plan_name") }}
+
+      - name: client_selected_plan_name_array
+        description: |
+          {{ doc("rpt_country_manager_benefits_report_thanksben_allianz__client_selected_plan_name_array") }}
+
+      - name: country_code
+        description: |
+          {{ doc("rpt_country_manager_benefits_report_thanksben_allianz__country_code") }}
+
+      - name: exchange_rate
+        description: |
+          {{ doc("rpt_country_manager_benefits_report_thanksben_allianz__exchange_rate") }}
+
+      - name: g2n
+        description: |
+          {{ doc("rpt_country_manager_benefits_report_thanksben_allianz__g2n") }}
+
+      - name: g2n_healthcare_benefit
+        description: |
+          {{ doc("rpt_country_manager_benefits_report_thanksben_allianz__g2n_healthcare_benefit") }}
+
+      - name: g2n_net_addition
+        description: |
+          {{ doc("rpt_country_manager_benefits_report_thanksben_allianz__g2n_net_addition") }}
+
+      - name: invoice_health_allowance_plan_cost
+        description: |
+          {{ doc("rpt_country_manager_benefits_report_thanksben_allianz__invoice_health_allowance_plan_cost") }}
+
+      - name: month
+        description: |
+          {{ doc("rpt_country_manager_benefits_report_thanksben_allianz__month") }}
+
+      - name: work_cycle_start
+        description: |
+          {{ doc("rpt_country_manager_benefits_report_thanksben_allianz__work_cycle_start") }}
+
+      - name: benefits_end_at
+        description: |
+          {{ doc("rpt_country_manager_benefits_report_thanksben_allianz__benefits_end_at") }}
+
+      - name: benefits_start_at
+        description: |
+          {{ doc("rpt_country_manager_benefits_report_thanksben_allianz__benefits_start_at") }}
+
+      - name: effective_date
+        description: |
+          {{ doc("rpt_country_manager_benefits_report_thanksben_allianz__effective_date") }}
