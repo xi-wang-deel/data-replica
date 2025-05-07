@@ -46,7 +46,7 @@ final as (
     from renamed
     where variant_id is not null -- these ~4.6k out of 3.1m rows are abandoned changes to country availability in the upstream denormalised variant logs table. variant_id is chosen here as it is the primary key for the variant logs table,
     -- we do not need to track non-changes to the variant. 
-
+    qualify (row_number() over (partition by unique_key order by date_day desc) = 1)
 )
 
 select * from final
