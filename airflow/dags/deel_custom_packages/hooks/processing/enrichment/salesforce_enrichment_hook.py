@@ -739,11 +739,11 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
 
         datasets = [
             {
-                "snowflake_stage_prefix": f"{self.enriched_accounts_s3_prefix}/enriched/{self.execution_date}",
+                "snowflake_stage_prefix": f"{self.enriched_accounts_s3_prefix}/enriched/",
                 "snowflake_table": "COGNISM_ENRICHED_SALESFORCE_ACCOUNTS"
             },
             {
-                "snowflake_stage_prefix": f"{self.enriched_accounts_s3_prefix}/failed/{self.execution_date}",
+                "snowflake_stage_prefix": f"{self.enriched_accounts_s3_prefix}/failed/",
                 "snowflake_table": "COGNISM_ENRICHMENT_FAILURES"
             }
         ]
@@ -783,11 +783,11 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
 
         datasets = [
             {
-                "snowflake_stage_prefix": f"{self.enriched_contacts_s3_prefix}/enriched/{self.execution_date}",
+                "snowflake_stage_prefix": f"{self.enriched_contacts_s3_prefix}/enriched/",
                 "snowflake_table": "COGNISM_ENRICHED_SALESFORCE_ACCOUNT_USERS"
             },
             {
-                "snowflake_stage_prefix": f"{self.enriched_contacts_s3_prefix}/failed/{self.execution_date}",
+                "snowflake_stage_prefix": f"{self.enriched_contacts_s3_prefix}/failed/",
                 "snowflake_table": "COGNISM_ENRICHMENT_FAILURES"
             }
         ]
