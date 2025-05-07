@@ -226,6 +226,14 @@ view: rpt_treasury_financial_accounts {
     description: "Boolean that indicates if the metrics (balances, transactions, balance diff) are reliable. This is the source of truth that finance uses to review accounts."
   }
 
+  dimension: is_finance_analytics_tracked {
+    type: yesno
+    group_label: " Booleans"
+    description: " Exclude financial accounts the finance analytics team is not tracking."
+    sql: ${TABLE}.is_finance_analytics_tracked;;
+
+  }
+
   dimension_group: opening_date {
     type: time
     timeframes: [

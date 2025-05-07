@@ -69,8 +69,8 @@ view: +deposit_reconciliations {
         diff_lc,
         diff_usd,
         match_case_description,
-        transacted_date,
-        ns_transaction_date
+        ns_posting_date,
+        money_received_date
     ]
   }
 #}
