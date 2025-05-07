@@ -46,6 +46,17 @@ def get_ingestion_config() -> dict:
             "estuary_collection_prefix": "deel/prod/source/aurora_postgres/data_platform/time_and_attendance/",
             "estuary_materialization_prefix": "deel/prod/materialization/snowflake/landing/real-time-sync/",
             "default_parallelism": 15
+        },
+        {
+            "source_db": "compensation_management",
+            "snowflake_landing_database": os.environ.get("SNOWFLAKE_LANDING_DB", "DEV_LANDING"),
+            "snowflake_raw_database": os.environ.get("SNOWFLAKE_RAW_DB", "DEV_RAW"),
+            "snowflake_schema_pattern": "COMPENSATION_MANAGEMENT_%_STREAM",
+            "snowflake_role": "ESTUARY_LOADER" if is_prod() else "DEVELOPER",
+            "snowflake_warehouse": "WH_ESTUARY_LOADING" if is_prod() else "DEV",
+            "estuary_collection_prefix": "deel/prod/source/aurora_postgres/data_platform/compensation_management/",
+            "estuary_materialization_prefix": "deel/prod/materialization/snowflake/landing/real-time-sync/",
+            "default_parallelism": 15
         }
     ]
 
