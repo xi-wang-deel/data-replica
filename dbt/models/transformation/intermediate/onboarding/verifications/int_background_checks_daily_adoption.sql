@@ -10,13 +10,15 @@
 with base_date as (
     select date
     from {{ ref('int_date') }}
-    where date <= current_date
+    where
+        date <= current_date
+        and date >= '2019-01-16' -- this is the first date available in the model output prior to adding this filter
 ),
 
 contracts as (
     select
         contracts.contract_oid,
-        contracts.created_at,
+        contracts.created_at::date as created_at,
         contracts.organization_id
     from {{ ref('int_contracts') }} as contracts
     where contracts.activated_at is not null
@@ -38,7 +40,7 @@ contract_spine as (
     from
         base_date as dat
         inner join contracts
-            on dat.date >= contracts.created_at::date
+            on dat.date >= contracts.created_at
 ),
 
 bgc_types as (
@@ -46,7 +48,7 @@ bgc_types as (
     select
         contract_oid,
         concat('bgc_', name) as bgc_type,
-        created_at
+        created_at::date as created_date
     from {{ ref('stg_deel_verifications__background_checks') }}
     qualify row_number() over (partition by contract_oid, name order by created_at asc) = 1
 ),
@@ -55,7 +57,7 @@ bgc as (
 -- a contract can have more than one BGC, we only need the first one in this case
     select
         contract_oid,
-        created_at
+        created_at::date as created_date
     from {{ ref('stg_deel_verifications__background_checks') }}
     qualify row_number() over (partition by contract_oid order by created_at asc) = 1
 ),
@@ -79,7 +81,7 @@ bgc_types_spine as (
             on
                 ic.contract_oid = bgc.contract_oid
                 and
-                ic.date >= bgc.created_at::date
+                ic.date >= bgc.created_date
                 and
                 bgc_types.bgc_type = bgc.bgc_type
     qualify row_number() over (partition by ic.organization_id, ic.date, bgc_types.bgc_type order by ic.created_at desc) < 4
@@ -99,7 +101,7 @@ bgc_spine as (
             on
                 ic.contract_oid = bgc.contract_oid
                 and
-                ic.date >= bgc.created_at::date
+                ic.date >= bgc.created_date
     qualify row_number() over (partition by ic.organization_id, ic.date order by ic.created_at desc) < 4
 ),
 
