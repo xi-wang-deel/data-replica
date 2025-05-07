@@ -9,6 +9,7 @@
     schema = 'fintech',
     unique_key = 'surrogate_key',
     tags = ['daily'],
+    enabled = false,
     post_hook=[
         '
         update {{ this }}

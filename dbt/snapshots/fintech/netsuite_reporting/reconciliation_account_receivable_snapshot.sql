@@ -6,6 +6,7 @@
     target_schema = 'fintech',
     strategy = 'check',
     unique_key = 'unique_key',
+    snowflake_warehouse = 'TRANSFORMING_S',
     check_cols = 'all',
     tags = ['netsuite_accounts']
   )
