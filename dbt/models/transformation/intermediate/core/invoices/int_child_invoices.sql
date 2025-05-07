@@ -37,9 +37,16 @@ payment_statements as (
         organization_id,
         organization_payment_terms_id,
         due_date
+
     from {{ ref('stg_deel_public__invoice') }}
     where
         contract_id in (-223, -200)
+),
+
+auto_billing_payment_attempts as (
+    select distinct payment_statement_id
+    from {{ ref('stg_deel_client_payments__auto_billing_configuration_payment_attempts') }}
+    where success = true
 ),
 
 base_team as (
@@ -258,6 +265,7 @@ final as (
         i.terminate_contract_after_payment,
         i.is_payable_off_platform,
         i._fivetran_deleted,
+        autobilling.payment_statement_id is not null as is_paid_with_auto_billing,
         -- Dates
         i.released_by_date,
         i.period_end,
@@ -311,6 +319,8 @@ final as (
             on i.organization_payment_terms_id = npt.organization_payment_terms_id
         left join most_recent_sequencing_books as books
             on i.invoice_id = books.invoice_id
+        left join auto_billing_payment_attempts as autobilling
+            on parent_invoice_id = autobilling.payment_statement_id
 
 )
 

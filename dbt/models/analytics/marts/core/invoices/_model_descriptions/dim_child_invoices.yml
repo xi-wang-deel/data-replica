@@ -479,3 +479,7 @@ models:
       - name: netx_days_until_payment_due
         description: |
           {{ doc("int_child_invoices__netx_days_until_payment_due") }}
+
+      - name: is_paid_with_auto_billing
+        description: |
+          {{ doc("int_payment_statements__is_paid_with_auto_billing") }}
