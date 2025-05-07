@@ -159,7 +159,7 @@ terminations as (
     where t.organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
 ),
 
-org_structure_base as ( -- The base of org structure, regarding deparments and teams
+org_structure_base_route as ( -- The base of org structure, regarding departments and teams
     select
         hp.hris_profile_oid,
         hp.first_name,
@@ -168,11 +168,8 @@ org_structure_base as ( -- The base of org structure, regarding deparments and t
             as org_department,
         max(case when ht.hris_team_id = p.hris_team_id and org.org_structure_name = 'Finance Department' then ht.hris_team_name end)
             as finance_department,
-        max(case when ht.hris_team_id = p.hris_team_id then ht.hris_team_name_route end) as department_route,
-        trim(split_part(department_route, '/', 1)) as department_top_level,
-        {%- for i in range (2,10) %}
-            trim(split_part(department_route, '/', {{ i }})) as department_tier_{{ i }} {%- if not loop.last %}, {%- endif %}
-        {%- endfor %}
+        case when ht.hris_team_id = p.hris_team_id then ht.hris_team_name_route end as department_route_base
+
     from {{ ref('stg_deel_public__hris_teams') }} as ht
         inner join {{ ref('stg_deel_public__hris_org_structures') }} as org
             on ht.hris_org_structure_id = org.hris_org_structure_id
@@ -189,6 +186,23 @@ org_structure_base as ( -- The base of org structure, regarding deparments and t
         and p.is_supportive = false
     group by all
 ),
+
+org_structure_base as (
+    select
+        hris_profile_oid,
+        first_name,
+        last_name,
+        max(org_department) as org_department,
+        max(finance_department) as finance_department,
+        max(case when trim(split_part(department_route_base, '/', -1)) = trim(org_department) then department_route_base end) as department_route,
+        trim(split_part(department_route, '/', 1)) as department_top_level,
+        {%- for i in range (2,10) %}
+            trim(split_part(department_route, '/', {{ i }})) as department_tier_{{ i }} {%- if not loop.last %}, {%- endif %}
+        {%- endfor %}
+    from org_structure_base_route
+    group by all
+),
+
 
 org_structure as ( -- Get Org Chart fields from HRIS for Deelers
     select
@@ -548,8 +562,7 @@ final as (
         ddl.parent_department,
         org.org_department as department,
         org.finance_department,
-        org.department_top_level as raw_department_top_level,
-        trim(split_part(org.department_top_level, '-', 1)) as department_top_level, -- workaround for faulty entries, like R&D - Engineering or S&M - Sales
+        org.department_top_level,
         org.department_route,
         {%- for i in range (2,10) %}
             org.department_tier_{{ i }},
@@ -560,7 +573,7 @@ final as (
         ddl.hrbp_email,
         ddl.dept_head as department_head,
         ddl.finance_department_mapping as sot_finance_department,
-        equal_null (lower(ddl.finance_department_mapping), lower(org.finance_department)) as is_correct_finance_department,
+        equal_null(lower(ddl.finance_department_mapping), lower(org.finance_department)) as is_correct_finance_department,
         {%- for i in range(2,11) %}
             mm.manager_level_{{ i }},
         {% endfor %}

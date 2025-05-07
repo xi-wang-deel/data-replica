@@ -79,7 +79,7 @@
 {%- set values_check = 
     [
         ("acquired_org", "acquired_org", "('Assemble', 'Atlantic Money', 'Capbase', 'Employ Africa Group', 'Hofy', 'Legalpad', 'Paygroup', 'Payspace', 'Roots', 'Safeguard Pay', 'Zavvy', 'Zeitgold')"),
-        ("department_top_level", "raw_department_top_level", "('COGS', 'G&A', 'S&M', 'Payspace', 'R&D', 'Hofy')" ),
+        ("department_top_level", "department_top_level", "('COGS', 'G&A', 'S&M', 'Payspace', 'R&D', 'Hofy')" ),
         ("work_email_domain", "split_part(work_email, '@',2)", "('letsdeel.com', 'deel.com', 'payspace.com')"),
         ("contract_region", "contract_deel_region", "('APAC', 'EMEA', 'LATAM', 'NAM')"),
         ("residence_region", "residence_deel_region", "('APAC', 'EMEA', 'LATAM', 'NAM')"),
