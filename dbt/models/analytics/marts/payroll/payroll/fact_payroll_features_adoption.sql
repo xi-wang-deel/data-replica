@@ -796,6 +796,7 @@ adoption_self_service_payroll_activation as (
     where
         -- Feature release date
         d.date >= '2024-10-29'
+        and pa.payroll_product is null
 
     union all
 
