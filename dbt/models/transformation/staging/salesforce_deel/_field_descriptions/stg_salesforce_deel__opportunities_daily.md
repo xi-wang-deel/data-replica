@@ -1,0 +1,1 @@
+# stg_salesforce_deel__opportunities_daily

@@ -6,7 +6,7 @@
     full_refresh = false,
     on_schema_change='append_new_columns',
     schema = 'salesforce_deel',
-    tags = ['salesforce']
+    tags = ['daily']
   )
 }}
 
@@ -15,7 +15,7 @@ with final as (
         *,
         current_date - 1 as partition_date
     from {{ source('salesforce', 'user') }}
-    where current_date > (select max(partition_date) from {{ this }}) + 1
+    where current_date > (select max(a.partition_date) from {{ this }} as a) + 1
 )
 
 select * from final

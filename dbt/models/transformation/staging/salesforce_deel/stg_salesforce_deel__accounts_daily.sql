@@ -6,7 +6,7 @@
     full_refresh = false,
     on_schema_change='append_new_columns',
     schema = 'salesforce_deel',
-    tags = ['salesforce']
+    tags = ['daily']
   )
 }}
 
@@ -15,9 +15,10 @@ with final as (
         *,
         current_date - 1 as partition_date
     from {{ source('salesforce', 'account') }}
-    where not is_deleted
+    where
+        not is_deleted
         and not _fivetran_deleted
-        and current_date > (select max(partition_date) from {{ this }}) + 1
+        and current_date > (select max(a.partition_date) from {{ this }} as a) + 1
 )
 
 select * from final

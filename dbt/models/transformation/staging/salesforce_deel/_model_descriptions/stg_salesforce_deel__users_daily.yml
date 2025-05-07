@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_salesforce_deel__users_daily
+    config:
+      group: marketing
     columns:
       - name: id
         data_tests:

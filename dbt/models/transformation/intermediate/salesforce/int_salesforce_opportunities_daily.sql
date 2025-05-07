@@ -5,7 +5,7 @@
     materialized = 'incremental',
     transient = false,
     unique_key = 'opportunity_date_id',
-    tags = ['salesforce']
+    tags = ['daily']
 ) }}
 
 with opportunities as (
@@ -13,7 +13,7 @@ with opportunities as (
     from {{ ref('stg_salesforce_deel__opportunities_daily') }}
 
     {% if is_incremental() %}
-        where partition_date > (select max(partition_date) from {{ this }})
+        where partition_date > (select max(a.partition_date) from {{ this }} as a)
     {% endif %}
 ),
 

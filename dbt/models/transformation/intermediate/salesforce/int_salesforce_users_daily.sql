@@ -3,7 +3,7 @@
 {{ config(
     schema = 'salesforce',
     materialized = 'table',
-    tags = ['salesforce']
+    tags = ['daily']
 ) }}
 
 {% set sdr_related_roles = (
@@ -83,10 +83,10 @@ final as (
             when u.role_c in ('Sales Development Representative (Outbound)', 'Sales Development Representative (Inbound)') then 'SDR'
         end as sales_role,
         case
-            when role_c in {{ sdr_related_roles }} then 'SDR'
-            when role_c in {{ ae_related_roles }} then 'AE'
-            when role_c in {{ cs_related_roles }} then 'CS'
-            when role_c in ('Partner Manager', 'Partnership Manager') then 'Partner Manager'
+            when u.role_c in {{ sdr_related_roles }} then 'SDR'
+            when u.role_c in {{ ae_related_roles }} then 'AE'
+            when u.role_c in {{ cs_related_roles }} then 'CS'
+            when u.role_c in ('Partner Manager', 'Partnership Manager') then 'Partner Manager'
         end as role_group,
         case
             when u.role_c = 'Global Workforce Consultant' then 'Expansion'
