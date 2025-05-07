@@ -29,30 +29,32 @@ months as (
 benefits_snapshots as (
 
     select
-        id as ba_contract_benefit_id,
-        selected_benefit_provider_id,
-        date_trunc(month, dbt_updated_at) as month,
-        contract_id,
-        contract_type,
-        employee_period_contribution, -- Column ideally not needed, but kept for cross-checking purposes
-        employee_total_contribution as total_period_contribution, -- Actual column used for contribution calculations
-        client_total_contribution, -- Needed to calculate an exception for US data on Feb 2024
-        dbt_updated_at,
-        coalesce(dbt_valid_to, date_trunc(month, current_date)) as dbt_valid_to,
+        cb_snap.id as ba_contract_benefit_id,
+        cb_snap.selected_benefit_provider_id,
+        date_trunc(month, cb_snap.dbt_updated_at) as month,
+        cb_snap.contract_id,
+        cb_snap.contract_type,
+        cb_snap.employee_period_contribution, -- Column ideally not needed, but kept for cross-checking purposes
+        cb_snap.employee_total_contribution as total_period_contribution, -- Actual column used for contribution calculations
+        cb_snap.client_total_contribution, -- Needed to calculate an exception for US data on Feb 2024
+        cb_snap.dbt_updated_at,
+        coalesce(cb_snap.dbt_valid_to, date_trunc(month, current_date)) as dbt_valid_to,
         case -- For status, follow the custom logic enforced in stg_deel_public__ba_contract_benefits. Modify for snapshot purposes
             when
-                status not in ('OPTED_OUT_PENDING_PROCESS', 'OPTED_OUT', 'EXPIRED')
+                cb_snap.status not in ('OPTED_OUT_PENDING_PROCESS', 'OPTED_OUT', 'EXPIRED')
                 and (
-                    ended_at < dbt_updated_at
-                    or deleted_at < dbt_updated_at
+                    cb_snap.ended_at < cb_snap.dbt_updated_at
+                    or cb_snap.deleted_at < cb_snap.dbt_updated_at
                 ) then 'NOT_ENROLLED'
-            else status
+            else cb_snap.status
         end as status,
-        ended_at,
-        deleted_at,
-        effective_to
-    from {{ ref('deel_public__ba_contract_benefits_snapshot') }}
-    where not _fivetran_deleted
+        cb_snap.ended_at,
+        cb_snap.deleted_at,
+        cb_stg.effective_to
+    from {{ ref('deel_public__ba_contract_benefits_snapshot') }} as cb_snap
+        left join {{ ref('stg_deel_public__ba_contract_benefits') }} as cb_stg
+            on cb_snap.id = cb_stg.ba_contract_benefit_id
+    where not cb_snap._fivetran_deleted
 
 ),
 
@@ -78,7 +80,11 @@ enrolled_at_estimates as (
     select
         ba_contract_benefit_id,
         min(case when status = 'ENROLLED' then dbt_updated_at end) as estimated_enrolled_at,
-        min(least(coalesce(deleted_at, '2100-01-01'), coalesce(ended_at, '2100-01-01'))) as ended_at
+        least(
+            min(coalesce(deleted_at, '2100-01-01')),
+            min(coalesce(ended_at, '2100-01-01')),
+            max(coalesce(effective_to, '2100-01-01')) -- Use max to account for cases where the latest record is still active, i.e. effective_to is null
+        ) as ended_at
     from benefits_snapshots
     group by 1
 
@@ -213,6 +219,7 @@ final as (
             when
                 datediff(day, eor.end_date, contract_end_at_estimated) = 1
                 then eor.end_date
+            else contract_end_at_estimated
         end as contract_end_at,
         e.estimated_enrolled_at,
         m.contract_type,
@@ -223,6 +230,7 @@ final as (
                 and (
                     convert_timezone('UTC', c.timezone, m.ended_at::timestamp_ntz) < k.month
                     or convert_timezone('UTC', c.timezone, m.deleted_at::timestamp_ntz) < k.month
+                    or convert_timezone('UTC', c.timezone, m.effective_to::timestamp_ntz) < k.month
                 ) then 'NOT_ENROLLED'
             when e.ba_contract_benefit_id is not null then 'ENROLLED' -- If contract has at least an enrolled snapshot that month
             else m.status
@@ -278,7 +286,7 @@ final as (
                 and (p.country_code = 'GLOBAL' or c.country = p.country_code)
         left join fx_conversion as fx
             on c.currency = fx.to_currency
---     where k.month between coalesce(p.premium_start_date, '2000-01-01') and coalesce(p.premium_end_date, current_date)
+    --     where k.month between coalesce(p.premium_start_date, '2000-01-01') and coalesce(p.premium_end_date, current_date)
     qualify
         row_number()
             over (partition by
