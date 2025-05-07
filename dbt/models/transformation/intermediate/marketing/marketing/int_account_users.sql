@@ -84,34 +84,31 @@ lead_users as ( -- Extract only leads with no converted contact - these will not
     select
         -- IDs
         null as contact_id,
-        leads.lead_id,
-        leads.lead_id as lead_contact_id,
+        lead_id,
+        lead_id as lead_contact_id,
         null as account_id,
         null as organization_id,
-        leads.hubspot_id,
-        nullif(leads.amplitude_device_id, '') as amplitude_device_id,
-        nullif(leads.amplitude_session_id, '') as amplitude_session_id,
+        hubspot_id,
+        nullif(amplitude_device_id, '') as amplitude_device_id,
+        nullif(amplitude_session_id, '') as amplitude_session_id,
         null as deel_user_id,
         null as deel_client_profile_id,
-        leads.owner_id,
+        owner_id,
 
         -- Strings
-        leads.email as account_user_email,
-        leads.email_domain as account_user_email_domain,
-        leads.first_name as account_user_first_name,
-        leads.last_name as account_user_last_name,
-        leads.phone as account_user_phone_number,
-        leads.status as account_user_status,
+        email as account_user_email,
+        email_domain as account_user_email_domain,
+        first_name as account_user_first_name,
+        last_name as account_user_last_name,
+        phone as account_user_phone_number,
+        status as account_user_status,
 
         -- Timestamps
-        leads.lead_created_at,
+        lead_created_at,
         null as contact_created_at
 
-    from
-        leads
-        left join contacts
-            on leads.contact_id = contacts.contact_id
-    where contacts.contact_id is null
+    from leads
+    where contact_id is null
 ),
 
 unioned as (

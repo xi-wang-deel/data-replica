@@ -81,6 +81,7 @@ final as (
             when u.role_c in ('Account Executive (New Business)', 'Account Executive', 'Account Executive (Hybrid)') then 'AE'
             when u.role_c in ('Account Executive (Client Development)', 'Global Workforce Consultant') then 'GWC'
             when u.role_c in ('Sales Development Representative (Outbound)', 'Sales Development Representative (Inbound)') then 'SDR'
+            when u.role_c in ('GWC Sales Development Representative') then 'GWC SDR'
         end as sales_role,
         case
             when u.role_c in {{ sdr_related_roles }} then 'SDR'

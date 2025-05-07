@@ -86,7 +86,7 @@ final as (
         left join users
             on
                 activities.activity_owner_id = users.user_id
-                and activities.created_at::date = users.partition_date - interval '1 day'
+                and activities.created_at::date - interval '1 day' = users.partition_date
         left join account_users_activities
             on activities.activity_id = account_users_activities.activity_id
 )
