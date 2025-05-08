@@ -1,4 +1,4 @@
--- rpt_order_form_line_items.sql
+-- rpt_order_form_line_items
 
 {{ config(
     materialized = 'table',

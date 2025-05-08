@@ -13,6 +13,18 @@ with of_line_items_monthly as (
     from {{ ref('rpt_order_form_opportunity_product_country_monthly') }}
 ),
 
+dbc_usage as (
+    select
+        unique_key,
+        paid_month,
+        primary_product_code,
+        organization_id,
+        organization_name,
+        sum(consumed_dbc_credits) as consumed_dbc_credits
+    from {{ ref('rpt_order_form_dbc_usage') }}
+    group by all
+),
+
 of_primary_products_rollup as (
     -- granularity switched to primary product code
     select
@@ -27,9 +39,9 @@ of_primary_products_rollup as (
         {% for column in ["committed_recurring_revenue", "committed_one_time_revenue", "committed_revenue",
                         "committed_primary_recurring_quantity", "committed_quantity"] %}
             {% set columnloop = loop %}
-            {% for prefix in ["", "net_change_in_"] %}
-                sum({{ prefix ~ column }}) as {{ prefix ~ column }}{% if not (columnloop.last and loop.last) %},{% endif %}
-            {% endfor %}
+        {% for prefix in ["", "net_change_in_"] %}
+            sum({{ prefix ~ column }}) as {{ prefix ~ column }}{% if not (columnloop.last and loop.last) %},{% endif %}
+        {% endfor %}
         {% endfor %}
 
     from of_line_items_monthly
@@ -177,20 +189,20 @@ add_realized_metrics as (
         ) as has_revenue_comparison,
 
         -- two versions: committed revenue and committed recurring revenue
-        {% for prefix in ["", "recurring_"] %}
-            case
-                when has_revenue_comparison
-                    then actual_{{ prefix }}revenue
-            end as net_realized_{{ prefix }}commitment,
-            least(committed_{{ prefix }}revenue, net_realized_{{ prefix }}commitment)
-                as gross_realized_{{ prefix }}commitment,
-            greatest(committed_{{ prefix }}revenue - net_realized_{{ prefix }}commitment, 0)
-                as under_realized_{{ prefix }}commitment,
-            greatest(net_realized_{{ prefix }}commitment - committed_{{ prefix }}revenue, 0)
-                as over_realized_{{ prefix }}commitment,
-            case when net_realized_{{ prefix }}commitment is null then committed_{{ prefix }}revenue end
-                as {{ prefix }}committed_no_comparison{% if not loop.last %},{% endif %}
-        {% endfor %}
+    {% for prefix in ["", "recurring_"] %}
+        case
+            when has_revenue_comparison
+                then actual_{{ prefix }}revenue
+        end as net_realized_{{ prefix }}commitment,
+        least(committed_{{ prefix }}revenue, net_realized_{{ prefix }}commitment)
+            as gross_realized_{{ prefix }}commitment,
+        greatest(committed_{{ prefix }}revenue - net_realized_{{ prefix }}commitment, 0)
+            as under_realized_{{ prefix }}commitment,
+        greatest(net_realized_{{ prefix }}commitment - committed_{{ prefix }}revenue, 0)
+            as over_realized_{{ prefix }}commitment,
+        case when net_realized_{{ prefix }}commitment is null then committed_{{ prefix }}revenue end
+            as {{ prefix }}committed_no_comparison{% if not loop.last %},{% endif %}
+    {% endfor %}
 
     from add_revenue_metrics
 ),
@@ -332,14 +344,63 @@ cte_activatable_recurring_revenue as (
 
 final as (
     select
-        aom.*,
+        coalesce(aom.unique_key, dbc.unique_key) as unique_key,
+        coalesce(aom.reporting_month, dbc.paid_month) as reporting_month,
+        coalesce(aom.organization_id, dbc.organization_id) as organization_id,
+        coalesce(aom.organization_name, dbc.organization_name) as organization_name,
+        coalesce(aom.primary_product_code, dbc.primary_product_code) as primary_product_code,
+        coalesce(aom.has_missing_product_only, 0) as has_missing_product_only,
+        coalesce(aom.committed_recurring_revenue, 0) as committed_recurring_revenue,
+        coalesce(aom.net_change_in_committed_recurring_revenue, 0) as net_change_in_committed_recurring_revenue,
+        coalesce(aom.committed_one_time_revenue, 0) as committed_one_time_revenue,
+        coalesce(aom.net_change_in_committed_one_time_revenue, 0) as net_change_in_committed_one_time_revenue,
+        coalesce(aom.committed_revenue, 0) as committed_revenue,
+        coalesce(aom.net_change_in_committed_revenue, 0) as net_change_in_committed_revenue,
+        coalesce(aom.committed_primary_recurring_quantity, 0) as committed_primary_recurring_quantity,
+        coalesce(aom.net_change_in_committed_primary_recurring_quantity, 0) as net_change_in_committed_primary_recurring_quantity,
+        coalesce(aom.committed_quantity, 0) as committed_quantity,
+        coalesce(aom.net_change_in_committed_quantity, 0) as net_change_in_committed_quantity,
+        coalesce(aom.count_primary_products_this_month, 0) as count_primary_products_this_month,
+        coalesce(aom.actual_revenue, 0) as actual_revenue,
+        coalesce(aom.actual_recurring_revenue, 0) as actual_recurring_revenue,
+        coalesce(aom.unrealized_commitment_fee, 0) as unrealized_commitment_fee,
+        aom.has_revenue_comparison,
+        coalesce(aom.net_realized_commitment, 0) as net_realized_commitment,
+        coalesce(aom.gross_realized_commitment, 0) as gross_realized_commitment,
+        coalesce(aom.under_realized_commitment, 0) as under_realized_commitment,
+        coalesce(aom.over_realized_commitment, 0) as over_realized_commitment,
+        coalesce(aom.committed_no_comparison, 0) as committed_no_comparison,
+        coalesce(aom.net_realized_recurring_commitment, 0) as net_realized_recurring_commitment,
+        coalesce(aom.gross_realized_recurring_commitment, 0) as gross_realized_recurring_commitment,
+        coalesce(aom.under_realized_recurring_commitment, 0) as under_realized_recurring_commitment,
+        coalesce(aom.over_realized_recurring_commitment, 0) as over_realized_recurring_commitment,
+        coalesce(aom.recurring_committed_no_comparison, 0) as recurring_committed_no_comparison,
+        coalesce(dbc.consumed_dbc_credits, 0) as consumed_dbc_credits,
+        coalesce(aom.number_opportunities, 0) as number_opportunities,
+        aom.has_multiple_opportunities,
+        aom.opportunity_id,
+        aom.list_opportunity_ids,
+        aom.opportunity_product_committed_start_month,
+        aom.is_opportunity_product_committed_start_month,
+        aom.first_realized_month,
+        aom.had_first_realized_month,
+        aom.months_to_realized,
+        aom.is_realized_in_committed_start_month,
+        aom.is_realized_in_committed_start_month_or_next_month,
+        aom.months_since_committed_start_month,
         a.activated_comparison_month,
-        a.net_activated_recurring_revenue_estimate,
-        a.gross_activated_recurring_revenue_estimate,
-        a.activatable_recurring_revenue
+        coalesce(a.net_activated_recurring_revenue_estimate, 0) as net_activated_recurring_revenue_estimate,
+        coalesce(a.gross_activated_recurring_revenue_estimate, 0) as gross_activated_recurring_revenue_estimate,
+        coalesce(a.activatable_recurring_revenue, 0) as activatable_recurring_revenue
     from add_opportunity_metrics as aom
         left join cte_activatable_recurring_revenue as a
             on aom.unique_key = a.unique_key
+        -- we need a full join because we don't have "others" data points in many cases, so left join wouldn't work
+        full join dbc_usage as dbc
+            on
+                aom.reporting_month = dbc.paid_month
+                and aom.organization_id = dbc.organization_id
+                and aom.primary_product_code = dbc.primary_product_code
 )
 
 select *

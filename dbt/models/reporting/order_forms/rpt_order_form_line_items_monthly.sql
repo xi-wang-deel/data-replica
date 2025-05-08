@@ -1,4 +1,4 @@
--- rpt_order_form_line_items_monthly.sql
+-- rpt_order_form_line_items_monthly
 
 {{ config(
     materialized = 'table',

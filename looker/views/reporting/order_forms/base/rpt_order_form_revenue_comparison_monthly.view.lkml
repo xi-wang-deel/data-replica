@@ -421,6 +421,14 @@ view: rpt_order_form_revenue_comparison_monthly {
     Can't be a negative amount."
   }
 
+  dimension: consumed_dbc_credits {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.consumed_dbc_credits ;;
+    value_format_name: usd_0
+    description: "Total consumed DBC credits, calculated from invoices and transactions."
+  }
+
 
 #}
 
@@ -681,6 +689,15 @@ view: rpt_order_form_revenue_comparison_monthly {
     group_label: "Activatable Recurring Revenue"
     drill_fields: [detail*]
   }
+
+  measure: sum_consumed_dbc_credits {
+    type: sum
+    sql: ${consumed_dbc_credits} ;;
+    value_format_name: usd_0
+    description: "Total consumed DBC credits, calculated from invoices and transactions."
+    drill_fields: [detail*]
+  }
+
 
 #}
 
