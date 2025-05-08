@@ -27,7 +27,7 @@
   secret: AMAZON_DEEL_BE_SFTP
   schema: dbt_customer_analytics
   table: deel_payroll_report_test
-  sftp_folder_name: "deel_be_dsp/"
+  sftp_folder_name: "/"
   file_prefix: test_deel_be_payroll
   date_format: "%Y%m%d"
   encrypt_data: true
@@ -42,7 +42,7 @@
   secret: AMAZON_DEEL_IT_SFTP
   schema: dbt_customer_analytics
   table: deel_payroll_report_test
-  sftp_folder_name: "deel_it_dsp/"
+  sftp_folder_name: "/"
   file_prefix: test_deel_it_payroll
   date_format: "%Y%m%d"
   encrypt_data: true
@@ -57,7 +57,7 @@
   secret: AMAZON_DEEL_AU_SFTP
   schema: dbt_customer_analytics
   table: deel_dsp_payroll_report
-  sftp_folder_name: "deel_au_dsp/"
+  sftp_folder_name: "/"
   file_prefix: deel_au_payroll
   date_format: "%Y%m%d"
   encrypt_data: true
@@ -72,7 +72,7 @@
   secret: AMAZON_DEEL_AU_SFTP
   schema: dbt_customer_analytics
   table: deel_dsp_employee_profile_report
-  sftp_folder_name: "deel_au_dsp/"
+  sftp_folder_name: "/"
   file_prefix: deel_au_employee_profile
   date_format: "%Y%m%d"
   encrypt_data: true
@@ -87,7 +87,7 @@
   secret: AMAZON_DEEL_AU_SFTP
   schema: dbt_customer_analytics
   table: deel_dsp_payroll_pto_report
-  sftp_folder_name: "deel_au_dsp/"
+  sftp_folder_name: "/"
   file_prefix: deel_au_payroll_pto
   date_format: "%Y%m%d"
   encrypt_data: true
@@ -102,7 +102,7 @@
   secret: AMAZON_DEEL_NL_SFTP
   schema: dbt_customer_analytics
   table: deel_payroll_report_test
-  sftp_folder_name: "deel_nl_dsp/"
+  sftp_folder_name: "/"
   file_prefix: test_deel_nl_payroll
   date_format: "%Y%m%d"
   encrypt_data: true
