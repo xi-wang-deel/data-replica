@@ -45,7 +45,7 @@ with final as (
         updated_at,
 
         -- Originals in case of audit changes
-        snowflake_raw:"CREDITING_MONTH"::date as original_crediting_month,
+        snowflake_raw:"CREDITING_MONTH"::string as original_crediting_month,
         snowflake_raw:"PRODUCT_CREDIT_TYPE"::string as original_product_credit_type,
         snowflake_raw:"YEAR_1"::float as original_year_1,
         snowflake_raw:"YEAR_2"::float as original_year_2,
