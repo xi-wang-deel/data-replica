@@ -54,15 +54,17 @@ def get_revoke_statements(db):
     """
     Get the revoke statements for the future grants at schema level.
     """
+    log.info("Generating revoke statements for future grants.")
     raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
     sql = f"""select revoke_sql
                 from {raw_db}.data_team.dev_dbs_future_grants_revoke
-                where db_name = '{db}'
+                where db_name = upper('{db}')
                 and revoke_sql is not null;
             """
     res = execute_query(sql, returns_results=True)
 
     if not res:
+        log.info(f"No revoke statements found for {db}.")
         return ""
 
     return "\n".join([qry["REVOKE_SQL"] for qry in res])
