@@ -131,7 +131,7 @@ final as (
             'event_label', event_label,
             'event_score', event_score,
             'event_products_of_interest', event_products_of_interest
-        ) as event_payload,
+        ) as event_payload, -- TODO: remove when we have event history object fully live
 
         -- Timestamps
         event_at

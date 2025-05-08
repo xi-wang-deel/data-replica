@@ -55,16 +55,6 @@ events_history as (
     group by 1
 ),
 
--- all products that users had events for
-products_of_interest as (
-    select
-        e.account_user_id,
-        array_unique_agg(products.value) as account_user_products_of_interest
-    from events as e
-        cross join lateral flatten(input => split(e.event_products_of_interest, ';')) as products
-    group by 1
-),
-
 -- last marketing_qualified Date & Reason and product of interest for each user
 last_propery_record as (
     select
@@ -109,7 +99,6 @@ final as (
         array_to_string(eh.account_user_event_history, ', ') as account_user_event_history,
         -- product from last event that triggered MQL, to be pushed to SF
         lpr.account_user_last_product_of_interest,
-        poi.account_user_products_of_interest,
         aue.account_user_email,
         aue.first_name_enriched,
         aue.last_name_enriched,
@@ -137,8 +126,6 @@ final as (
             on lrd.account_user_id = lpr.account_user_id
         left join events_history as eh
             on lrd.account_user_id = eh.account_user_id
-        left join products_of_interest as poi
-            on lrd.account_user_id = poi.account_user_id
         left join account_users_enriched as aue
             on lrd.account_user_id = aue.account_user_id
 )

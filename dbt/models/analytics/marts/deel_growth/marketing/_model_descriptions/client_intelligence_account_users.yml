@@ -56,7 +56,3 @@ models:
       - name: account_user_last_product_of_interest
         description: |
           {{ doc("int_client_intelligence_account_users__account_user_last_product_of_interest") }}
-
-      - name: account_user_products_of_interest
-        description: |
-          {{ doc("int_client_intelligence_account_users__account_user_products_of_interest") }}

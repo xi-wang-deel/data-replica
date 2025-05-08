@@ -24,7 +24,3 @@ A user is considered `existing` if their account generated revenue within the 6 
 {% docs int_client_intelligence_account_users__account_user_last_product_of_interest %}
 The product from the most recent property assignment of user, used for efficient routing.
 {% enddocs %}
-
-{% docs int_client_intelligence_account_users__account_user_products_of_interest %}
-The list of products reconciled from all marketing interactions of the account user.
-{% enddocs %}
