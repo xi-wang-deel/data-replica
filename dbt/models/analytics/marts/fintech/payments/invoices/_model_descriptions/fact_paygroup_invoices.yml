@@ -25,6 +25,14 @@ models:
         description: |
           {{ doc("stg_deel_public__invoice__invoice_id") }}
 
+      - name: bill_to_legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__invoice__recipient_legal_entity_id") }}
+
+      - name: bill_from_legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__invoice__sender_legal_entity_id") }}
+
       - name: bill_to_legal_entity_name
         description: |
           {{ doc("fact_paygroup_invoices__bill_to_legal_entity_name") }}

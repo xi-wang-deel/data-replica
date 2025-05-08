@@ -15,10 +15,12 @@ with final as (
         || sequencing_books.sequencing_book_index || '-'
         || sequencing_books.year as invoice_number,
         invoices.invoice_id,
+        invoices.recipient_legal_entity_id as bill_to_legal_entity_id,
+        invoices.sender_legal_entity_id as bill_from_legal_entity_id,
 
         -- Strings
-        bill_to_legal_entities.name as bill_to_legal_entity_name,
-        bill_from_legal_entities.name as bill_from_legal_entity_name,
+        bill_to_le.name as bill_to_legal_entity_name,
+        bill_from_le.name as bill_from_legal_entity_name,
         service_reports.description,
         invoices.currency,
         service_reports.type as service_report_type,
@@ -47,10 +49,10 @@ with final as (
             on
                 invoices.invoice_id = sequencing_books.invoice_id
                 and sequencing_books.prefix = 'INV'
-        left join {{ ref('stg_deel_public__legal_entities') }} as bill_to_legal_entities
-            on invoices.recipient_legal_entity_id = bill_to_legal_entities.legal_entity_id
-        left join {{ ref('stg_deel_public__legal_entities') }} as bill_from_legal_entities
-            on invoices.sender_legal_entity_id = bill_from_legal_entities.legal_entity_id
+        left join {{ ref('stg_deel_public__legal_entities') }} as bill_to_le
+            on invoices.recipient_legal_entity_id = bill_to_le.legal_entity_id
+        left join {{ ref('stg_deel_public__legal_entities') }} as bill_from_le
+            on invoices.sender_legal_entity_id = bill_from_le.legal_entity_id
     where invoices.type = 'PAYGROUP'
 )
 
