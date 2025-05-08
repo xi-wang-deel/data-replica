@@ -221,8 +221,9 @@ view: +reconciliation_account_receivable {
                 and iff(${contract_id} = -208, true, false) = false -- SaaS fees are booked at payments, so they should never be AR.
                 and iff(${invoice_type} = 'SHIELD_DEPOSIT' and ${payment_method} = 'internal', true, false) = false -- We do not book Shield Deposit we do not display to the customer
                 and iff(${invoice_type} = 'SHIELD_DEPOSIT' and ${status} = 'pending', true, false) = false -- We do not book pending Shield Deposit
-                 and (${invoice_type} not in ('GP_FUNDING_STATEMENT', 'GP_DEPOSIT_STATEMENT', 'CREDIT_NOTE', 'PREPAID_BILLING_FUNDING_STATEMENT', 'EOR_FUNDING_STATEMENT', 'US_PAYROLL_FUNDING_STATEMENT', 'PEO_FUNDING_STATEMENT')) -- We do not book funding statements. Credit notes are considered as the original credited invoice
+                and (${invoice_type} not in ('GP_FUNDING_STATEMENT', 'GP_DEPOSIT_STATEMENT', 'CREDIT_NOTE', 'PREPAID_BILLING', 'PREPAID_BILLING_FUNDING_STATEMENT', 'EOR_FUNDING_STATEMENT', 'US_PAYROLL_FUNDING_STATEMENT', 'PEO_FUNDING_STATEMENT')) -- We do not book funding statements. Credit notes are considered as the original credited invoice
                 and iff(${legal_company_name_clean} = 'test', true, false) = false -- We do not book companies tagged as test
+                and iff(${platform_amount_usd} = 0, true, false) = false
               )
             then true
             else false
