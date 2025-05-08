@@ -15,6 +15,7 @@ include: "/looker/views/connectivity/platform_core/*/fact_custom_role_events.vie
 include: "/looker/views/connectivity/platform_core/*/fact_legal_entity_calendar_events.view.lkml"
 include: "/looker/views/connectivity/platform_core/*/fact_role_assignments.view.lkml"
 include: "/looker/views/connectivity/gtm_tools/*/*fact_demo_account_events.view.lkml"
+include: "/looker/views/connectivity/gtm_tools/*/*fact_mysales_users_daily.view.lkml"
 
 include: "/looker/views/contracts/eor/documents/*/*i9_sections_1.view.lkml"
 include: "/looker/views/contracts/eor/documents/*/*i9_sections_2.view.lkml"
@@ -1524,14 +1525,6 @@ explore: fact_profile_events {
   }
 }
 
-######## GTM Tools #########
-
-explore: fact_demo_account_events {
-  view_label: "Demo Account Events"
-  description: "Data regarding demo account generation attempts"
-  from: fact_demo_account_events
-}
-
 explore: fact_deel_ai_wiki_sop_gaps_alerts {
   label: "Deel AI SOP Wiki Gap Alerts"
   view_label: "» Deel AI SOP Gap Alerts"
@@ -1543,6 +1536,19 @@ explore: fact_deel_ai_wiki_sop_gaps_alerts {
   }
 }
 
+######## GTM Tools #########
+
+explore: fact_demo_account_events {
+  view_label: "Demo Account Events"
+  description: "Data regarding demo account generation attempts"
+  from: fact_demo_account_events
+}
+
+explore: fact_mysales_users_daily {
+  view_label: "MySales Users Daily"
+  description: "Data regarding my sales usage by sales employees"
+  from: fact_mysales_users_daily
+}
 
 ######## DEEL PLATFORM CORE #########
 
