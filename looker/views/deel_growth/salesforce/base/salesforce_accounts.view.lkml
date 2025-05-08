@@ -225,7 +225,6 @@ view: salesforce_accounts {
     description: "Days since the Last Activity on this Account  where the Activity Owner is a GWC SDR. Valid activities must have an Activity Type that is not 'Other'."
   }
 
-
   dimension_group: last_activity_ae {
     type: time
     timeframes: [date, week, month, quarter, year]
@@ -445,6 +444,13 @@ view: salesforce_accounts {
     description: "Classifies the Sales Rep territory as Primary or Secondary"
     type: string
     sql: ${TABLE}."AE_TERRITORY_DESIGNATION" ;;
+  }
+
+  dimension: deel_it_solutions_consultant_id {
+    label: "Deel IT Solution Consultant ID"
+    description: "Salesforce user id for the Deel IT Solution Consultant of the Account"
+    type: string
+    sql: ${TABLE}."DEEL_IT_SOLUTIONS_CONSULTANT_ID" ;;
   }
 
   measure: demandbase_pipeline_prediction_score {

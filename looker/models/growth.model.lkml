@@ -374,6 +374,14 @@ explore: salesforce_opportunities {
     sql_on: ${salesforce_opportunities.opportunity_mobility_solutions_consultant_id} = ${opportunity_mobility_solutions_consultant_id.user_id} ;;
   }
 
+   join: account_deel_it_solutions_consultant {
+    view_label: "Users"
+    fields: [name]
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.deel_it_solutions_consultant_id} = ${account_deel_it_solutions_consultant.user_id} ;;
+  }
+
 }
 
 explore: horseman_subregion_sqo_targets {
