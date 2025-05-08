@@ -9,7 +9,7 @@
   )
 }}
 
-with 
+with
 
 success_plan_history as (
     select
@@ -41,18 +41,16 @@ success_plan as (
         date_trunc(month, sp.closed_date) as closed_month,
 
         case
-            when lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor') 
+            when lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor')
                 then dateadd(day, 35, sp.sales_expected_go_live_date)
             when lower(sp.success_plan_type) in ('gp', 'embedded payroll', 'managed usp', 'peo')
                 then dateadd(day, -1, dateadd(month, 1, date_trunc(month, sp.sales_expected_go_live_date)))
-            else null
         end as delay_cutoff_date_sales,
         case
-            when lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor') 
+            when lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor')
                 then dateadd(day, 35, sp.current_expected_go_live_date)
             when lower(sp.success_plan_type) in ('gp', 'embedded payroll', 'managed usp', 'peo')
                 then dateadd(day, -1, dateadd(month, 1, date_trunc(month, sp.current_expected_go_live_date)))
-            else null
         end as delay_cutoff_date_current,
 
         coalesce(
@@ -67,9 +65,9 @@ success_plan as (
         ) as is_included_in_delay_analysis_current,
 
         fsm.first_status_movement_date,
-        datediff(day, sp.created_date, fsm.first_status_movement_date) as days_obm_assigned_to_first_status_movement,
+        datediff(day, sp.created_date, fsm.first_status_movement_date) as days_obm_assigned_to_first_status_movement
 
-    from 
+    from
         {{ ref('int_gainsight_success_plan_by_product') }} as sp
         left join first_status_movement as fsm
             on sp.success_plan_id = fsm.success_plan_id
@@ -115,7 +113,7 @@ sp_enriched_by_entity as (
                 lower(sp.success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
                 then null
             when
-                lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo',' gp', 'embedded payroll', 'managed usp')
+                lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', ' gp', 'embedded payroll', 'managed usp')
                 and sp.sales_expected_go_live_date is not null
                 and actual_go_live_date_corrected is not null
                 and actual_go_live_date_corrected <= sp.delay_cutoff_date_sales
@@ -141,7 +139,7 @@ sp_enriched_by_entity as (
             when
                 lower(sp.success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
                 then null
-            when 
+            when
                 lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
                 and coalesce(actual_go_live_date_corrected, current_date) > sp.delay_cutoff_date_sales
                 then true
@@ -151,7 +149,7 @@ sp_enriched_by_entity as (
             when
                 lower(sp.success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
                 then null
-            when 
+            when
                 lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
                 and coalesce(actual_go_live_date_corrected, current_date) > sp.delay_cutoff_date_current
                 then true
@@ -164,9 +162,8 @@ sp_enriched_by_entity as (
                 then null
             when lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
                 then datediff(day, sp.active_date, actual_go_live_date_corrected)
-            else null
         end as days_onboarding_completion,
-        
+
         case
             when
                 lower(sp.success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
@@ -182,7 +179,7 @@ sp_enriched_by_entity as (
                 then 0
             when lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
                 then datediff(day, sp.delay_cutoff_date_current, coalesce(actual_go_live_date_corrected, current_date))
-        end as days_onboarding_delay_current,
+        end as days_onboarding_delay_current
 
     from
         success_plan as sp
@@ -209,8 +206,14 @@ contracts_activity as (
             else contract_type_main
         end as contract_type_main,
         contract_country as country,
+        created_at::date as created_date,
+        date_trunc(month, created_at::date) as created_month,
         activated_at::date as activated_date,
-        date_trunc(month, activated_at::date) as activated_month
+        date_trunc(month, activated_at::date) as activated_month,
+        start_date::date as start_date,
+        date_trunc(month, start_date::date) as start_month,
+        first_revenue_date::date as first_revenue_date,
+        date_trunc(month, first_revenue_date::date) as first_revenue_month
     from {{ ref('int_contracts') }}
     where activated_at is not null
 ),
@@ -265,27 +268,59 @@ spee_enriched_by_contract as (
     select
         spee.*,
         count(distinct contracts.contract_id) as activated_contracts,
-        count(distinct case when
-            (
-                spee.product in ('gp', 'peo', 'usp')
-                and contracts.activated_date between coalesce(spee.actual_go_live_date_corrected, spee.current_expected_go_live_date) and spee.closed_date
-            )
-            or (
-                spee.product not in ('gp', 'peo', 'usp')
-                and contracts.activated_date between spee.sales_expected_go_live_date and spee.closed_date
-            )
-            then contracts.contract_id
+        count(distinct case
+            when
+                (
+                    spee.product in ('gp', 'peo', 'usp')
+                    and coalesce(contracts.first_revenue_date, contracts.activated_month, contracts.created_month) between
+                    least(
+                        coalesce(spee.actual_go_live_date_corrected, spee.current_expected_go_live_date, spee.sales_expected_go_live_date),
+                        spee.closed_date
+                    )
+                    and greatest(
+                        coalesce(spee.actual_go_live_date_corrected, spee.current_expected_go_live_date, spee.sales_expected_go_live_date),
+                        spee.closed_date
+                    )
+                )
+                or (
+                    spee.product not in ('gp', 'peo', 'usp')
+                    and coalesce(contracts.first_revenue_date, contracts.activated_month, contracts.created_month) between
+                    least(
+                        coalesce(spee.current_expected_go_live_date, spee.sales_expected_go_live_date),
+                        spee.closed_date
+                    )
+                    and greatest(
+                        coalesce(spee.sales_expected_go_live_date, spee.sales_expected_go_live_date),
+                        spee.closed_date
+                    )
+                )
+                then contracts.contract_id
         end) as activated_contracts_project_duration,
-        count(distinct case when
-            (
-                spee.product in ('gp', 'peo', 'usp')
-                and contracts.activated_month = date_trunc(month, coalesce(spee.actual_go_live_date_corrected, spee.current_expected_go_live_date))
-            )
-            or (
-                spee.product not in ('gp', 'peo', 'usp')
-                and contracts.activated_month = date_trunc(month, spee.sales_expected_go_live_date)
-            )
-            then contracts.contract_id
+        count(distinct case
+            when
+                (
+                    spee.product in ('gp', 'peo', 'usp')
+                    and coalesce(contracts.first_revenue_month, contracts.activated_month, contracts.created_month)
+                    = date_trunc(
+                        month,
+                        least(
+                            coalesce(spee.actual_go_live_date_corrected, spee.current_expected_go_live_date, spee.sales_expected_go_live_date),
+                            spee.closed_date
+                        )
+                    )
+                )
+                or (
+                    spee.product not in ('gp', 'peo', 'usp')
+                    and coalesce(contracts.first_revenue_month, contracts.activated_month, contracts.created_month)
+                    = date_trunc(
+                        month,
+                        least(
+                            coalesce(spee.current_expected_go_live_date, spee.sales_expected_go_live_date),
+                            spee.closed_date
+                        )
+                    )
+                )
+                then contracts.contract_id
         end) as activated_contracts_first_cycle
 
     from
@@ -296,18 +331,54 @@ spee_enriched_by_contract as (
             and (
                 (
                     spee.product in ('gp', 'peo', 'usp')
-                    and contracts.activated_month between date_trunc(month, coalesce(spee.actual_go_live_date_corrected, spee.current_expected_go_live_date)) and dateadd(month, 3, date_trunc(month, spee.closed_date))
+                    and coalesce(contracts.first_revenue_month, contracts.activated_month, contracts.created_month) between
+                    date_trunc(
+                        month,
+                        least(
+                            coalesce(spee.actual_go_live_date_corrected, spee.current_expected_go_live_date, spee.sales_expected_go_live_date),
+                            spee.closed_date
+                        )
+                    )
+                    and dateadd(
+                        month,
+                        3,
+                        date_trunc(
+                            month,
+                            greatest(
+                                coalesce(spee.actual_go_live_date_corrected, spee.current_expected_go_live_date, spee.sales_expected_go_live_date),
+                                spee.closed_date
+                            )
+                        )
+                    )
                     and (
-                        spee.entity_id = contracts.client_legal_entity_id 
+                        spee.entity_id = contracts.client_legal_entity_id
                         or spee.country_code = contracts.country
                     )
                 )
                 or (
                     spee.product not in ('gp', 'peo', 'usp')
-                    and contracts.activated_month between date_trunc(month, spee.sales_expected_go_live_date) and dateadd(month, 3, date_trunc(month, spee.closed_date))
+                    and coalesce(contracts.first_revenue_month, contracts.activated_month, contracts.created_month) between
+                    date_trunc(
+                        month,
+                        least(
+                            coalesce(spee.current_expected_go_live_date, spee.sales_expected_go_live_date),
+                            spee.closed_date
+                        )
+                    )
+                    and dateadd(
+                        month,
+                        3,
+                        date_trunc(
+                            month,
+                            greatest(
+                                coalesce(spee.current_expected_go_live_date, spee.sales_expected_go_live_date),
+                                spee.closed_date
+                            )
+                        )
+                    )
                 )
             )
-    
+
     group by all
 ),
 

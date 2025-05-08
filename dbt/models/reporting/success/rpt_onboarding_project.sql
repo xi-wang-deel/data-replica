@@ -47,8 +47,12 @@ final as (
 
         -- Booleans --
         coalesce(
-            onboarding_assignment_date is null 
-            and op.success_plan_id is null,
+            (
+                op.onboarding_assignment_date is null
+                and op.success_plan_id is null
+            )
+            -- Default dummy record used by the team, and its usage indicates that the onboarding project is unassigned
+            or op.skill_record = 'a2t6q000004xuooua0',
             false
         ) as is_unassigned,
         coalesce(
@@ -63,11 +67,11 @@ final as (
 
         -- Dates --
         op.created_date,
-        op.onboarding_assignment_date,
+        op.onboarding_assignment_date
 
-    from 
+    from
         onboarding_project as op
-        left join {{ ref('int_salesforce_opportunities')}} as iso
+        left join {{ ref('int_salesforce_opportunities') }} as iso
             on op.opportunity_id = iso.opportunity_id
 )
 
