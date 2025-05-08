@@ -41,6 +41,7 @@ explore: fincrime_risk_scoring_organization {
   }
 }
 explore: fincrime_aml_risk_scoring_legal_entity {}
+explore: fincrime_aml_risk_scoring_legal_entity_all {}
 
 # Fincrime transaction monitoring
 explore: fincrime_transaction_monitoring_payments {}
