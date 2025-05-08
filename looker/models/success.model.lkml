@@ -22,7 +22,8 @@ include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_opportunities.view.lkml"
-include: "/looker/views/deel_growth/salesforce/*/salesforce_users.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*salesforce_accounts.view.lkml"
 
 include: "/looker/views/fintech/payments/*/*payment_issues.view.lkml"
 
@@ -41,7 +42,6 @@ include: "/looker/views/reporting/success/*/*rpt_eor_termination_fact_jira.view.
 include: "/looker/views/reporting/success/*/*rpt_ic_eor_offboardings.view.lkml"
 include: "/looker/views/reporting/success/*/*rpt_gainsight_disengaged_clients.view.lkml"
 include: "/looker/views/reporting/success/*/*rpt_onboarding_project.view.lkml"
-
 
 ################
 #---EXPLORES---#
@@ -222,6 +222,12 @@ explore: cs_onboarding {
     type: left_outer
     relationship: many_to_one
     sql_on: ${cs_onboarding.success_plan_id} = ${rpt_cs_onboarding_readiness.success_plan_id};;
+  }
+  join: salesforce_opportunities {
+    view_label: "1.13. Salesforce Opportunities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${cs_onboarding.sf_opportunity_id} = ${salesforce_opportunities.opportunity_id};;
   }
 }
 
@@ -562,6 +568,14 @@ explore: rpt_onboarding_project {
     relationship: many_to_many
     sql_on:
       ${rpt_onboarding_project.success_plan_id} = ${gainsight_activity_timeline.success_plan_id}
+    ;;
+  }
+  join: salesforce_accounts {
+    view_label: "1.5. Salesforce Accounts"
+    type: left_outer
+    relationship: many_to_one
+    sql_on:
+      ${rpt_onboarding_project.account_id} = ${salesforce_accounts.account_id}
     ;;
   }
 }

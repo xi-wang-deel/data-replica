@@ -67,6 +67,7 @@ view:  +cs_onboarding {
 
   set: success_plan_detail_v3 {
     fields: [
+      salesforce_opportunities.order_form_signed_date,
       cs_onboarding.created_date,
       cs_onboarding.organization_id,
       cs_onboarding.success_plan_id,
@@ -83,9 +84,10 @@ view:  +cs_onboarding {
       cs_onboarding.actual_go_live_date_corrected,
       cs_onboarding.days_onboarding_delay_sales,
       cs_onboarding.days_onboarding_delay_current,
-      rpt_cs_onboarding_readiness.is_client_readiness_delay_sales_gld,
-      rpt_cs_onboarding_readiness.client_ready_deadline_date_sales_gld,
-      rpt_cs_onboarding_readiness.client_ready_date
+      cs_onboarding.is_client_delay,
+      cs_onboarding.current_onboarding_timeline_update_type,
+      cs_onboarding.current_onboarding_delay_reason,
+      cs_onboarding.current_notes_plain_text
     ]
   }
 

@@ -20,6 +20,7 @@ view: +rpt_onboarding_project {
     fields: [
       rpt_onboarding_project.created_date,
       rpt_onboarding_project.organization_id,
+      salesforce_accounts.account_name,
       rpt_onboarding_project.onboarding_project_id,
       rpt_onboarding_project.opportunity_id,
       rpt_onboarding_project.success_plan_id,
