@@ -58,7 +58,7 @@
   schema: dbt_customer_analytics
   table: deel_dsp_payroll_report
   sftp_folder_name: "/"
-  file_prefix: deel_au_payroll
+  file_prefix: deel_au_payroll_report
   date_format: "%Y%m%d"
   encrypt_data: true
   data_filters:
