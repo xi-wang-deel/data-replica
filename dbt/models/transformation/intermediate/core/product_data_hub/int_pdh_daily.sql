@@ -130,19 +130,24 @@
 'sales_deel_peo'
 ] %}
 
-with unioned as (
+with max_reporting_dates as (
+    select
+        feature_name,
+        max(reporting_date) as max_reporting_date
+    from {{ this }}
+    group by feature_name
+),
+
+unioned as (
     -- Include int_pdh_feature_ models
     {% for feature in pdh_features %}
         {% set model_feature = 'int_pdh_feature_' ~ feature %}
         select mf.*
         from {{ ref(model_feature) }} as mf
-
+            left join max_reporting_dates as mrd
+                on mrd.feature_name = '{{ feature }}'
         {% if is_incremental() %} --noqa
-            where mf.reporting_date >= (
-                select coalesce(max(mf.reporting_date), '2015-01-01')
-                from {{ this }}
-                where mf.feature_name = '{{ feature }}'
-            ) --noqa
+            where mf.reporting_date >= coalesce(mrd.max_reporting_date, '2015-01-01')
         {% endif %} --noqa
 
         {% if not loop.last or pdh_products | length > 0 %}
@@ -155,13 +160,10 @@ with unioned as (
         {% set model_product = 'int_pdh_product_' ~ product %}
         select mp.*
         from {{ ref(model_product) }} as mp
-
+            left join max_reporting_dates as mrd
+                on mrd.feature_name = '{{ product }}'
         {% if is_incremental() %} --noqa
-            where mp.reporting_date >= (
-                select coalesce(max(mp.reporting_date), '2015-01-01')
-                from {{ this }}
-                where mp.feature_name = '{{ product }}'
-            ) --noqa
+            where mp.reporting_date >= coalesce(mrd.max_reporting_date, '2015-01-01')
         {% endif %} --noqa
 
         {% if not loop.last %}
