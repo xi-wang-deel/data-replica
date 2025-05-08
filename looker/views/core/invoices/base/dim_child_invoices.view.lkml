@@ -583,6 +583,12 @@ view: dim_child_invoices {
     description: "Flag to indicate if invoice is paid outside the platform"
   }
 
+  dimension: is_paid_with_auto_billing {
+    type: yesno
+    sql: ${TABLE}.is_paid_with_auto_billing ;;
+    description: "Boolean, true if the parent invoice is paid with autobilling"
+  }
+
   dimension_group: released_by {
     type: time
     timeframes: [
