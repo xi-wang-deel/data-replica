@@ -49,6 +49,39 @@ zoominfo_contacts_accounts as (
             on zc.zoominfo_company_id = sa.zoominfo_id
 ),
 
+revenue as (
+    select * from {{ ref('fact_revenues_base') }}
+),
+
+revenue_streams as (
+    select * from {{ ref('stg_deel_revenue__revenue_streams') }}
+),
+
+-- Extract dates where each account had revenue
+revenue_by_date as (
+    select
+        r.account_id,
+        r.revenue_date
+    from revenue as r
+        inner join revenue_streams as rs
+            on r.revenue_stream_id = rs.revenue_stream_id
+    where rs.is_saas
+    group by 1, 2
+),
+
+last_revenue_date as (
+    select
+        au.account_user_id,
+        -- last revenue date before account user creation
+        max(rbd.revenue_date) as max_account_revenue_date
+    from account_users as au
+        left join revenue_by_date as rbd
+            on
+                au.account_id = rbd.account_id
+                and rbd.revenue_date < au.account_user_created_at::date
+    group by 1
+),
+
 amplitude_cities as (
     select
         profile_id,
@@ -61,6 +94,8 @@ final as (
     select
         -- IDs
         au.account_user_id,
+        au.contact_id,
+        au.lead_id,
 
         --Strings
         au.account_user_email,
@@ -81,7 +116,12 @@ final as (
         zc.zoominfo_linkedin_profile_url as linkedin_profile_url_enriched,
         zc.zoominfo_account_website as account_website_enriched,
         dep.role as admin_role_enriched,
-        au.account_user_status
+        au.account_user_status,
+        iff(
+            datediff('days', lrd.max_account_revenue_date, au.account_user_created_at::date) <= 180, 'existing', 'new'
+        ) as account_user_lifecycle_status,
+
+        au.account_user_created_at
     from
         account_users as au
         left join zoominfo_contacts_accounts as zc
@@ -100,6 +140,8 @@ final as (
             on au.deel_client_profile_id = ac.profile_id
         left join countries as c
             on zc.zoominfo_country = c.name
+        left join last_revenue_date as lrd
+            on au.account_user_id = lrd.account_user_id
 )
 
 select * from final

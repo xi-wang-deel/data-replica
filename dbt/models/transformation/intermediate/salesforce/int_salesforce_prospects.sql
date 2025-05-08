@@ -27,7 +27,8 @@ users as (
 ),
 
 account_users as (
-    select * from {{ ref('int_client_intelligence_account_users') }}
+    select * from {{ ref('int_account_user_enriched') }}
+    qualify row_number() over (partition by contact_id order by account_user_created_at) = 1
 ),
 
 demandbase_abm_account as (
@@ -222,11 +223,11 @@ final as (
             coalesce(cast(mpf.lead_created_at as timestamp), current_timestamp),
             coalesce(cast(mpf.contact_created_at as timestamp), current_timestamp)
         ) as prospect_created_at,
-        au.account_user_lifecycle_status as prospect_lifecycle_status,
-        au.has_excluded_email_domain
-    from marketing_programs_fixed as mpf
-    left join account_users as au
-        on mpf.prospect_id = au.prospect_id
+        coalesce(au.account_user_lifecycle_status, 'new') as prospect_lifecycle_status
+    from
+        marketing_programs_fixed as mpf
+        left join account_users as au
+            on mpf.contact_id = au.contact_id
 )
 
 select * from final

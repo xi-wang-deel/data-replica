@@ -58,6 +58,7 @@ with final as (
         end as organic_lead_source,
         partner_lead_source_c as partner_lead_source,
         products_of_interest_c as products_of_interest,
+        mql_product_category_c as mql_product_category,
         no_of_contractors_c as lead_company_size,
         case
             when no_of_contractors_c in ('1-50', '51-200') then 'SMB'

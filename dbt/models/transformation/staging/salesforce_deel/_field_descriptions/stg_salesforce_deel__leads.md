@@ -129,6 +129,10 @@ Third level details of lead source
 Product that the lead has shown interest in
 {% enddocs %}
 
+{% docs stg_salesforce_deel_leads__mql_product_category %}
+The product listed on the event that led to the user being marketing qualified (e.g. the product a content piece is about)
+{% enddocs %}
+
 {% docs stg_salesforce_deel_leads__lead_company_size %}
 Number of employees in the lead's company, according to form input
 {% enddocs %}

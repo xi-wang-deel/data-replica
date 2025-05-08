@@ -107,6 +107,10 @@ Salesforce; direct, organic, self-signup, in-app
 Product that the contact has shown interest in
 {% enddocs %}
 
+{% docs stg_salesforce_deel_contacts__mql_product_category %}
+The product listed on the event that led to the user being marketing qualified (e.g. the product a content piece is about)
+{% enddocs %}
+
 {% docs stg_salesforce_deel_contacts__company_size %}
 Number of employees in the contact's company, according to form input. From the Contact object
 {% enddocs %}

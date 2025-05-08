@@ -127,6 +127,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_leads__products_of_interest") }}
 
+      - name: mql_product_category
+        description: |
+          {{ doc("stg_salesforce_deel_leads__mql_product_category") }}
+
       - name: sub_status
         description: |
           {{ doc("stg_salesforce_deel_leads__sub_status") }}

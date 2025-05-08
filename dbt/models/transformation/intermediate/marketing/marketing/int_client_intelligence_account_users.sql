@@ -7,6 +7,8 @@
  )
 }}
 
+-- This model will be deprecated shortly, please refer to int_account_user_enriched for further development
+
 with account_users as (
     select * from {{ ref('int_account_users') }}
 ),

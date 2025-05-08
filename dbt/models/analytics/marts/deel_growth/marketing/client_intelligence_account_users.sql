@@ -8,6 +8,7 @@
  )
 }}
 
+-- This model will be deprecated shortly, please do not build on it
 
 with final as (
     select * from {{ ref('int_client_intelligence_account_users') }}
