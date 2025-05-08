@@ -1,0 +1,125 @@
+version: 2
+
+models:
+  - name: stg_employees__headcount_tracker
+    config:
+      group: people
+    description: |
+      This staging file is for preparing the people_analytics_raw.google_sheets.headcount_tracker source for downstream data modeling.
+    columns:
+      - name: req_id
+        description: |
+          {{ doc("stg_employees__headcount_tracker__req_id") }}
+      
+      - name: eid
+        description: |
+          {{ doc("stg_employees__headcount_tracker__eid") }}
+      
+      - name: hc_type_clean_
+        description: |
+          {{ doc("stg_employees__headcount_tracker__hc_type_clean_") }}
+      
+      - name: created_month
+        description: |
+          {{ doc("stg_employees__headcount_tracker__created_month") }}
+      
+      - name: hiring_manager
+        description: |
+          {{ doc("stg_employees__headcount_tracker__hiring_manager") }}
+      
+      - name: updated_month
+        description: |
+          {{ doc("stg_employees__headcount_tracker__updated_month") }}
+      
+      - name: job_title
+        description: |
+          {{ doc("stg_employees__headcount_tracker__job_title") }}
+      
+      - name: team_member_full_name
+        description: |
+          {{ doc("stg_employees__headcount_tracker__team_member_full_name") }}
+      
+      - name: created
+        description: |
+          {{ doc("stg_employees__headcount_tracker__created") }}
+      
+      - name: backfill_type
+        description: |
+          {{ doc("stg_employees__headcount_tracker__backfill_type") }}
+      
+      - name: reason_for_role
+        description: |
+          {{ doc("stg_employees__headcount_tracker__reason_for_role") }}
+      
+      - name: finance_department
+        description: |
+          {{ doc("stg_employees__headcount_tracker__finance_department") }}
+      
+      - name: country
+        description: |
+          {{ doc("stg_employees__headcount_tracker__country") }}
+      
+      - name: resolved
+        description: |
+          {{ doc("stg_employees__headcount_tracker__resolved") }}
+      
+      - name: sales_sub_region_text_
+        description: |
+          {{ doc("stg_employees__headcount_tracker__sales_sub_region_text_") }}
+      
+      - name: sales_product_line_text_
+        description: |
+          {{ doc("stg_employees__headcount_tracker__sales_product_line_text_") }}
+      
+      - name: sales_region_text_
+        description: |
+          {{ doc("stg_employees__headcount_tracker__sales_region_text_") }}
+      
+      - name: type_of_change_to_existing_approved_headcount
+        description: |
+          {{ doc("stg_employees__headcount_tracker__type_of_change_to_existing_approved_headcount") }}
+      
+      - name: department_head_text_
+        description: |
+          {{ doc("stg_employees__headcount_tracker__department_head_text_") }}
+      
+      - name: key
+        description: |
+          {{ doc("stg_employees__headcount_tracker__key") }}
+      
+      - name: summary
+        description: |
+          {{ doc("stg_employees__headcount_tracker__summary") }}
+      
+      - name: current_department
+        description: |
+          {{ doc("stg_employees__headcount_tracker__current_department") }}
+      
+      - name: sales_segment_text_
+        description: |
+          {{ doc("stg_employees__headcount_tracker__sales_segment_text_") }}
+      
+      - name: duplicate
+        description: |
+          {{ doc("stg_employees__headcount_tracker__duplicate") }}
+      
+      - name: region_tech_
+        description: |
+          {{ doc("stg_employees__headcount_tracker__region_tech_") }}
+      
+      - name: market_tier
+        description: |
+          {{ doc("stg_employees__headcount_tracker__market_tier") }}
+      
+      - name: number_of_headcount_requested
+        description: |
+          {{ doc("stg_employees__headcount_tracker__number_of_headcount_requested") }}
+      
+      - name: _row
+        description: |
+          {{ doc("stg_employees__headcount_tracker___row") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_employees__headcount_tracker___fivetran_synced") }}
+      

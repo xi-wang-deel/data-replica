@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: google_sheets
+    database: people_analytics_raw
+    tables:
+      - name: termination_tracker
+      - name: headcount_tracker
+      - name: hris_profiles_change_requests

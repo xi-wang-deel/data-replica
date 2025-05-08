@@ -1,0 +1,125 @@
+version: 2
+
+models:
+  - name: stg_employees__termination_tracker
+    config:
+      group: people
+    description: |
+      This staging file is for preparing the people_analytics_raw.google_sheets.termination_tracker source for downstream data modeling.
+    columns:
+      - name: eid
+        description: |
+          {{ doc("stg_employees__termination_tracker__eid") }}
+      
+      - name: assignee
+        description: |
+          {{ doc("stg_employees__termination_tracker__assignee") }}
+      
+      - name: deel_email_address
+        description: |
+          {{ doc("stg_employees__termination_tracker__deel_email_address") }}
+      
+      - name: termination_reason
+        description: |
+          {{ doc("stg_employees__termination_tracker__termination_reason") }}
+      
+      - name: department_people_
+        description: |
+          {{ doc("stg_employees__termination_tracker__department_people_") }}
+      
+      - name: acquired_company_hire
+        description: |
+          {{ doc("stg_employees__termination_tracker__acquired_company_hire") }}
+      
+      - name: current_department
+        description: |
+          {{ doc("stg_employees__termination_tracker__current_department") }}
+      
+      - name: termination_reason_code_vol_
+        description: |
+          {{ doc("stg_employees__termination_tracker__termination_reason_code_vol_") }}
+      
+      - name: personal_email_deel_
+        description: |
+          {{ doc("stg_employees__termination_tracker__personal_email_deel_") }}
+      
+      - name: personal_email
+        description: |
+          {{ doc("stg_employees__termination_tracker__personal_email") }}
+      
+      - name: manager_text_
+        description: |
+          {{ doc("stg_employees__termination_tracker__manager_text_") }}
+      
+      - name: summary
+        description: |
+          {{ doc("stg_employees__termination_tracker__summary") }}
+      
+      - name: team_member_full_name
+        description: |
+          {{ doc("stg_employees__termination_tracker__team_member_full_name") }}
+      
+      - name: hrbp
+        description: |
+          {{ doc("stg_employees__termination_tracker__hrbp") }}
+      
+      - name: eligible_for_rehire
+        description: |
+          {{ doc("stg_employees__termination_tracker__eligible_for_rehire") }}
+      
+      - name: is_a_people_manager
+        description: |
+          {{ doc("stg_employees__termination_tracker__is_a_people_manager") }}
+      
+      - name: regrettable_non_regrettable
+        description: |
+          {{ doc("stg_employees__termination_tracker__regrettable_non_regrettable") }}
+      
+      - name: termination_type
+        description: |
+          {{ doc("stg_employees__termination_tracker__termination_type") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_employees__termination_tracker__status") }}
+      
+      - name: finalised_end_date_time
+        description: |
+          {{ doc("stg_employees__termination_tracker__finalised_end_date_time") }}
+      
+      - name: priority
+        description: |
+          {{ doc("stg_employees__termination_tracker__priority") }}
+      
+      - name: created
+        description: |
+          {{ doc("stg_employees__termination_tracker__created") }}
+      
+      - name: issue_type
+        description: |
+          {{ doc("stg_employees__termination_tracker__issue_type") }}
+      
+      - name: termination_date_people_
+        description: |
+          {{ doc("stg_employees__termination_tracker__termination_date_people_") }}
+      
+      - name: employee_location
+        description: |
+          {{ doc("stg_employees__termination_tracker__employee_location") }}
+      
+      - name: termination_reason_code_invol_
+        description: |
+          {{ doc("stg_employees__termination_tracker__termination_reason_code_invol_") }}
+      
+      - name: updated
+        description: |
+          {{ doc("stg_employees__termination_tracker__updated") }}
+      
+      - name: _row
+        description: |
+          {{ doc("stg_employees__termination_tracker___row") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_employees__termination_tracker___fivetran_synced") }}
+      
