@@ -705,6 +705,7 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_15964_trend_analysis_category_tech,
         aifhf.customfield_16614_trend_analysis_category_checkboxes,
         aifhf.customfield_16615_trend_analysis_category_dropdown,
+        aifhf.customfield_20673_risk_term,
 
         --automation_project
         aifhf.cxaa_request_type,

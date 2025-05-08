@@ -741,6 +741,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_16615_trend_analysis_category_dropdown") }}
 
+      - name: customfield_20673_risk_term
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_20673_risk_term") }}
+
       - name: cxaa_request_type
         description: |
           {{ doc("int_jira_deel_issues__cxaa_request_type") }}

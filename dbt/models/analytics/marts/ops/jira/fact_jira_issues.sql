@@ -785,6 +785,7 @@ final as (
         issues.customfield_15964_trend_analysis_category_tech,
         issues.customfield_16614_trend_analysis_category_checkboxes,
         issues.customfield_16615_trend_analysis_category_dropdown,
+        issues.customfield_20673_risk_term,
         issues.count_linked_hoesd_issues,
         issues.opsf_nps_score,
         issues.opsf_arr,

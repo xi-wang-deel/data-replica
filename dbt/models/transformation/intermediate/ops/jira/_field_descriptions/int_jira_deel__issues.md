@@ -939,6 +939,13 @@ Source: JIRA  -customfield_16615 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_20673_risk_term %}
+RR Project: Risk Term-
+label: Risk Term-
+Source: JIRA  -customfield_20673 -
+Business Owner: Jaafar Al Tell.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__cxaa_request_type %}
 CXAA Project: Request Type -
 label: Automations Request Type - 
