@@ -66,7 +66,7 @@ view: fincrime_aml_risk_scoring_legal_entity_all {
     description: "Risk score associated with the legal entity's industry."
     sql: ${TABLE}.score_industry ;;
   }
-  dimension: score_recently_incorporated { // Typo from SQL, keeping for consistency unless SQL is changed
+  dimension: score_recently_incorporated { # Typo from SQL, keeping for consistency unless SQL is changed
     type: number
     description: "Risk score if the legal entity was recently incorporated."
     sql: ${TABLE}.score_recently_incorporated ;;
