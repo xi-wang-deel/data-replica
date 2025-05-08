@@ -28,6 +28,9 @@ invoice as (--handling small transformation to get contract_oid by description a
         organization_id,
         issued_at,
         status,
+        transaction_id,
+        conversion_rate,
+        currency,
         currency_rates,
         status as invoice_status,
         payment_method,
@@ -55,6 +58,9 @@ invoice_contracts as (--joining together invoices + contracts to complement data
         contract.contract_id,
         invoice.description,
         invoice.profile_id,
+        invoice.currency,
+        invoice.conversion_rate,
+        invoice.transaction_id,
         invoice.organization_id,
         invoice.issued_at,
         invoice.status,
@@ -64,57 +70,51 @@ invoice_contracts as (--joining together invoices + contracts to complement data
         invoice.paid_date
     from invoice
         left join {{ ref('stg_deel_public__contract') }} as contract
-            on contract.contract_oid = invoice.description_contract_oid
+            on invoice.description_contract_oid = contract.contract_oid
 ),
 
-transactions as (--getting the transactions needed for this revenue stream
+service_reports as (
     select
-        transaction_id,
-        team_id,
-        currency,
-        currency_fx_rate,
         invoice_id,
-        --here we are using pay out transactions, so in the source the amounts will always be negative
-        --we are using the abs() function so we can have the as absolute to proper recognize as revenue
-        abs(amount) as absolute_transaction_amount_local_currency
-    from {{ ref('int_transactions') }}
-    where
-        transaction_type = 'pay_out'
-        and absolute_transaction_amount_local_currency > 0
+        servicereports_id as report_id,
+        amount as sr_amount
+    from {{ ref('stg_deel_public__service_reports') }}
+    where type in ('background_check')
 ),
 
 final as (--final model joining CTEs together
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['tr.transaction_id', 'i.invoice_id', 'i.contract_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['sr.report_id', 'i.invoice_id', 'i.contract_id']) }} as unique_key,
         null as line_item_id,
-        tr.transaction_id,
+        sr.report_id,
+        i.transaction_id,
         i.invoice_id,
         i.contract_id,
         i.organization_id,
         44 as revenue_stream_id,
 
         -- Strings
-        tr.currency,
+        i.currency,
         null as line_item_type,
         i.invoice_status,
         i.payment_method,
 
         -- Numbers
-        coalesce(tr.currency_fx_rate, fxt.fx_rate_from_forex) as fx_rate,
-        tr.absolute_transaction_amount_local_currency as amount_in_local_currency,
-        tr.absolute_transaction_amount_local_currency / fx_rate as revenue_in_usd,
+        coalesce(i.conversion_rate, fxt.fx_rate_from_forex) as fx_rate,
+        sr.sr_amount as amount_in_local_currency,
+        sr.sr_amount / fx_rate as revenue_in_usd,
 
         -- Timestamps
         i.paid_date as revenue_date,
         i.paid_date as sales_revenue_date
     from
-        transactions as tr
+        service_reports as sr
         inner join invoice_contracts as i
-            on tr.invoice_id = i.invoice_id
+            on sr.invoice_id = i.invoice_id
         left join conversion as fxt
             on
-                tr.currency = fxt.to_currency
+                i.currency = fxt.to_currency
                 and i.paid_date = fxt.conversion_date
 )
 

@@ -1,4 +1,5 @@
--- rev_saas_fees_and_premium
+-- rev_saas_fees_and_premium.sql
+
 
 {{ config(
     materialized = 'table',
@@ -45,6 +46,18 @@ invoices as (
             on i.invoice_id = atts.invoice_id
 ),
 
+service_reports as (
+    select
+        invoice_id,
+        sum(amount) as sr_amount
+    from {{ ref('stg_deel_public__service_reports')}}
+    where type in ('saas_per_contract', 'discount')
+    --the discount will be negative amounts, so we will report just the magamement fee - discounts
+        and created_at >= '2025-01-01'
+        --period when the prepaid payments started, so we need to rely on service reports for revenue reporting
+    group by all
+),
+
 fees as (
     select
         {{ dbt_utils.generate_surrogate_key(['fees.transaction_id', 'fees.invoice_id', 'fees.saas_fees_contract_id']) }} as unique_key,
@@ -60,8 +73,8 @@ fees as (
         iff(fees.contract_id = -221, true, false) as is_deel_premium,
         iff(fees.currency not like 'USD%' and fees.fx_rate = 1, c.fx_rate_from_forex, fees.fx_rate) as fx_rate,
         fees.payment_method,
-        fees.amount,
-        fees.amount / iff(fees.currency not like 'USD%' and fees.fx_rate = 1, c.fx_rate_from_forex, fees.fx_rate) as amount_usd
+        coalesce(sr_amount, fees.amount) as amount,
+        coalesce(sr_amount, fees.amount) / iff(fees.currency not like 'USD%' and fees.fx_rate = 1, c.fx_rate_from_forex, fees.fx_rate) as amount_usd
     from
         invoices as fees
         left join conversion as c
@@ -74,6 +87,8 @@ fees as (
             on fees.transformed_contract_oid = cont.contract_oid
         left join {{ ref('stg_deel_public__shield_contracts') }} as shd
             on cont.contract_id = shd.contract_id
+        left join service_reports as sr
+            on sr.invoice_id = fees.invoice_id
     where
         (
             (invoice_status = 'processing' and fees.paid_at is not null)
