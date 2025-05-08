@@ -131,3 +131,27 @@ SFDC ID of the Owner of the credit
 {% docs stg_deel_public__my_sales_bookings__crediting_owner_job_title %}
 SFDC ID of the Owner of the credit
 {% enddocs %}
+
+{% docs stg_deel_public__my_sales_bookings__original_crediting_month %}
+The original value for `crediting_month` as ingested from Snowflake before changed by an audit request
+{% enddocs %}
+
+{% docs stg_deel_public__my_sales_bookings__original_product_credit_type %}
+The original value for `product_credit_type` as ingested from Snowflake before changed by an audit request
+{% enddocs %}
+
+{% docs stg_deel_public__my_sales_bookings__original_year_1 %}
+The original value for `year_1` as ingested from Snowflake before changed by an audit request
+{% enddocs %}
+
+{% docs stg_deel_public__my_sales_bookings__original_year_2 %}
+The original value for `year_2` as ingested from Snowflake before changed by an audit request
+{% enddocs %}
+
+{% docs stg_deel_public__my_sales_bookings__original_year_3 %}
+The original value for `year_3` as ingested from Snowflake before changed by an audit request
+{% enddocs %}
+
+{% docs stg_deel_public__my_sales_bookings__original_year_4 %}
+The original value for `year_4` as ingested from Snowflake before changed by an audit request
+{% enddocs %}

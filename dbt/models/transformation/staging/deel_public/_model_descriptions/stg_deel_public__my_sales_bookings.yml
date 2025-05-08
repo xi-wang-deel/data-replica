@@ -105,7 +105,25 @@ models:
       - name: crediting_owner_id
         description: |
          { { doc("stg_deel_public__my_sales_bookings__crediting_owner_id") } }
-      - name: crediting_owner_id
+      - name: crediting_owner_job_title
         description: |
          { { doc("stg_deel_public__my_sales_bookings__crediting_owner_job_title") } }
+      - name: original_crediting_month
+        description: |
+         { { doc("stg_deel_public__my_sales_bookings__original_crediting_month") } }
+      - name: original_product_credit_type
+        description: |
+         { { doc("stg_deel_public__my_sales_bookings__original_product_credit_type") } }
+      - name: original_year_1
+        description: |
+         { { doc("stg_deel_public__my_sales_bookings__original_year_1") } }
+      - name: original_year_2
+        description: |
+         { { doc("stg_deel_public__my_sales_bookings__original_year_2") } }
+      - name: original_year_3
+        description: |
+         { { doc("stg_deel_public__my_sales_bookings__original_year_3") } }
+      - name: original_year_4
+        description: |
+         { { doc("stg_deel_public__my_sales_bookings__original_year_4") } }
 

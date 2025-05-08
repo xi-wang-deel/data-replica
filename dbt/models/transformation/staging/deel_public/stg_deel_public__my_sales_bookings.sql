@@ -42,7 +42,15 @@ with final as (
         credited_owner_email,
         is_audited,
         created_at,
-        updated_at
+        updated_at,
+
+        -- Originals in case of audit changes
+        snowflake_raw:"CREDITING_MONTH"::date as original_crediting_month,
+        snowflake_raw:"PRODUCT_CREDIT_TYPE"::string as original_product_credit_type,
+        snowflake_raw:"YEAR_1"::float as original_year_1,
+        snowflake_raw:"YEAR_2"::float as original_year_2,
+        snowflake_raw:"YEAR_3"::float as original_year_3,
+        snowflake_raw:"YEAR_4"::float as original_year_4
 
     from {{ source('deel_public', 'my_sales_bookings') }}
     where _fivetran_deleted = false
