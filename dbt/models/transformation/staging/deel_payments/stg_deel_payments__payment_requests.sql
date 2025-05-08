@@ -40,6 +40,7 @@ with final as (
         deleted_at,
         _fivetran_synced,
         -- Semi-structured data
+        clearing_file_s3_key,
         data
 
     from {{ source('deel_payments', 'payment_requests') }}

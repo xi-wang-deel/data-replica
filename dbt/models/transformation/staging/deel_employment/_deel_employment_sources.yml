@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: deel_employment
-    database: RAW
+    database: raw
     tables:
       - name: country_payroll_policies
       - name: employments
@@ -44,3 +44,4 @@ sources:
       - name: third_party_g2n_mapping_groups
       - name: third_party_g2n_mapping_columns
       - name: third_party_entity_mappings
+      - name: payroll_events_to_payment_packages
