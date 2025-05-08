@@ -1908,5 +1908,79 @@ measure: pct_ttc_below_24h {
     description: "Displays the p95 of total days a case remained open with a formatted output. If the case is still open, the duration is calculated from `created_at` to the current timestamp; otherwise, from `created_at` to `closed_at`."
   }
 
+
+  ##### Rolling Window ########
+
+  parameter: rolling_timeframe_window_days {
+    label: "Rolling Timeframe Window (Days)"
+    group_label: "Rolling Window"
+    type: unquoted
+    default_value: "30"
+    allowed_value: {
+      label: "30 Days"
+      value: "30"
+    }
+    allowed_value: {
+      label: "60 Days"
+      value: "60"
+    }
+    allowed_value: {
+      label: "90 Days"
+      value: "90"
+    }
+    allowed_value: {
+      label: "120 Days"
+      value: "120"
+    }
+  }
+
+  dimension: is_within_dynamic_rolling_window {
+    hidden: yes
+    type: yesno
+    label: "Within Rolling Window"
+    group_label: "Rolling Window"
+    sql:
+    CASE
+      WHEN ${closed_at_date} IS NOT NULL THEN
+        DATEDIFF(day, ${created_at_date}, ${closed_at_date}) <= {% parameter rolling_timeframe_window_days %}
+      ELSE
+        DATEDIFF(day, ${created_at_date}, CURRENT_DATE) <= {% parameter rolling_timeframe_window_days %}
+    END ;;
+    description: "Returns 'Yes' if the ticket was closed or is still open within the selected rolling timeframe window from its creation date."
+  }
+
+  measure: count_closed_within_24h_rolling {
+    label: "# < 24h (Rolling Window)"
+    group_label: "SLAs - TTC"
+    type: count
+    filters: [
+      ttc_below_24h: "yes",
+      is_within_dynamic_rolling_window: "yes"
+    ]
+    description: "Number of tickets closed within 24h of creation, filtered by selected rolling window days."
+
+  }
+
+  measure: total_tickets_rolling {
+    label: "# Cases (Rolling Window)"
+    hidden: yes
+    type: count
+    filters: [is_within_dynamic_rolling_window: "yes"]
+    description: "Total tickets created within the selected rolling window days."
+    }
+
+  measure: percent_closed_within_24h_rolling {
+    label: "% < 24h (Rolling Window)"
+    group_label: "SLAs - TTC"
+    type: number
+    sql: CASE
+         WHEN ${total_tickets_rolling} = 0 THEN NULL
+         ELSE 1.0 * ${count_closed_within_24h_rolling} / ${total_tickets_rolling}
+       END ;;
+    value_format_name: percent_2
+    description: "Percentage of tickets closed within 24h, filtered by the selected rolling window days)."
+
+    }
+
 #}
 }
