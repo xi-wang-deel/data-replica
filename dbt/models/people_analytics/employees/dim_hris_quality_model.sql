@@ -9,8 +9,6 @@
     )
 }}
 
--- "source_ats",
-
 {%- set non_nullable_columns =
     [
         "annual_benefits_plan_cost",
@@ -76,6 +74,7 @@
     ]
     %}
 
+-- Add the tuples as Field Name, what to check, and allowed values
 {%- set values_check = 
     [
         ("acquired_org", "acquired_org", "('Assemble', 'Atlantic Money', 'Capbase', 'Employ Africa Group', 'Hofy', 'Legalpad', 'Paygroup', 'Payspace', 'Roots', 'Safeguard Pay', 'Zavvy', 'Zeitgold')"),
@@ -95,6 +94,7 @@
     ]
 %}
 
+-- Add here the name of the CTEs of the standalone checks
 {%- set standalone_checks = 
     [
         "wrong_value_finance_department",
@@ -104,7 +104,10 @@
         "wrong_bonus_currency",
         "wrong_commission_currency",
         "has_different_countries",
-        "has_conflicting_status"
+        "has_conflicting_status",
+        "ic_as_manager",
+        "no_reports_manager",
+        "currency_mismatch"
     ]
 %}
 
@@ -112,6 +115,19 @@ with inactive_workers as (
     select worker_id
     from {{ ref('dim_deel_employees_hris_cleaned') }}
     where worker_status = 'terminated'
+),
+
+last_payment_currency as (
+    select
+        hc.contract_id,
+        t.currency
+    from {{ ref('stg_deel_public__transactions') }} as t
+        inner join {{ ref('stg_deel_public__contract') }} as c
+            on t.contract_id = c.contract_id
+        inner join {{ ref('dim_deel_employees_hris_cleaned') }} as hc
+            on c.contract_oid = hc.contract_id
+    where t.transaction_type = 'pay_in'
+    qualify row_number() over (partition by t.contract_id order by t.created_at desc) = 1
 ),
 
 dep_tier_2_check as (
@@ -341,6 +357,62 @@ has_conflicting_status as (
 
     from {{ ref('dim_deel_employees_hris_cleaned') }}
     where worker_status = 'active' and not (is_worker_active)
+),
+
+ic_as_manager as (
+    select
+        worker_id,
+        preferred_name,
+        department,
+        department_top_level,
+        worker_start_date,
+        worker_status,
+        acquired_org,
+        'IC Job Level as Manager' as error_type,
+        'The worker is flagged as a Manager, but the Job Level does not correspond to a Managerial Role' as error_description,
+        job_level::text as failing_value,
+        'N/A' as expected_value
+
+    from {{ ref('dim_deel_employees_hris_cleaned') }}
+    where job_level in ('P6', 'P5', 'P4', 'P3', 'P2', 'P1', 'S5', 'S4', 'S3', 'S2', 'S1', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6') and is_manager
+),
+
+no_reports_manager as (
+    select
+        worker_id,
+        preferred_name,
+        department,
+        department_top_level,
+        worker_start_date,
+        worker_status,
+        acquired_org,
+        'Manager Role with no Reports' as error_type,
+        'The worker has a Managerial Role, but the does not have any direct reports' as error_description,
+        job_level::text as failing_value,
+        'N/A' as expected_value
+
+    from {{ ref('dim_deel_employees_hris_cleaned') }}
+    where job_level in ('PM1', 'PM2', 'PM3', 'PM4', 'PM5', 'PM6', 'TM2', 'TM3', 'TM4', 'TM5', 'TM6') and not (is_manager)
+),
+
+currency_mismatch as (
+    select
+        hc.worker_id,
+        hc.preferred_name,
+        hc.department,
+        hc.department_top_level,
+        hc.worker_start_date,
+        hc.worker_status,
+        hc.acquired_org,
+        'Paying Currency Mismatch' as error_type,
+        'The currecy that the worker is paid with is different from the currency in the HRIS table' as error_description,
+        hc.base_pay_currency::text as failing_value,
+        lpc.currency as expected_value
+
+    from {{ ref('dim_deel_employees_hris_cleaned') }} as hc
+        inner join last_payment_currency as lpc
+            on hc.contract_id = lpc.contract_id
+    where hc.base_pay_currency != lpc.currency
 ),
 
 unioned_ctes as (
