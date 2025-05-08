@@ -29,10 +29,19 @@ view: fact_mysales_users_daily {
     description: "Surrogate key with unique combination of fields"
   }
 
-  dimension: reporting_date {
-    type: date
+  dimension_group: reporting_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.reporting_date ;;
-    description: "The date of reporting."
+    description: "The date of reporting"
   }
 
   dimension: salesforce_user_id {
