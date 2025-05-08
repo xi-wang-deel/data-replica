@@ -303,26 +303,27 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
             """
 
         if db.lower() == "customer_analytics_reporting" and original_prefix == "dev":
-            sql += """
-                grant usage on database dev_customer_analytics_reporting to role
-                    dev_deel_analytics_application_reader;
-                grant usage on all schemas in database dev_customer_analytics_reporting to role
-                    dev_deel_analytics_application_reader;
-                grant select on all tables in database dev_customer_analytics_reporting to role
-                    dev_deel_analytics_application_reader;
-                grant select on all dynamic tables in database dev_customer_analytics_reporting to role
-                    dev_deel_analytics_application_reader;
-                grant select on all views in database dev_customer_analytics_reporting to role
-                    dev_deel_analytics_application_reader;
-                grant select on future tables in database dev_customer_analytics_reporting to role
-                    dev_deel_analytics_application_reader;
-                grant select on future dynamic tables in database dev_customer_analytics_reporting to role
-                    dev_deel_analytics_application_reader;
-                grant select on future views in database dev_customer_analytics_reporting to role
-                    dev_deel_analytics_application_reader;
-                grant usage on future schemas in database dev_customer_analytics_reporting to role
-                    dev_deel_analytics_application_reader;
-            """
+            analytics_reader_roles = [
+                "dev_deel_analytics_application_reader",
+                "customer_analytics_developer"
+            ]
+
+            role_grants = []
+            for role in analytics_reader_roles:
+                role_grants.append(f"""
+                grant usage on database dev_customer_analytics_reporting to role {role};
+                grant usage on all schemas in database dev_customer_analytics_reporting to role {role};
+                grant select on all tables in database dev_customer_analytics_reporting to role {role};
+                grant select on all dynamic tables in database dev_customer_analytics_reporting to role {role};
+                grant select on all views in database dev_customer_analytics_reporting to role {role};
+                grant select on future tables in database dev_customer_analytics_reporting to role {role};
+                grant select on future dynamic tables in database dev_customer_analytics_reporting to role {role};
+                grant select on future views in database dev_customer_analytics_reporting to role {role};
+                grant usage on future schemas in database dev_customer_analytics_reporting to role {role};
+                """)
+
+            sql += "".join(role_grants)
+
     # granting select on all tables for the people_analytics_reader for access from Looker.
     elif db.lower() == "people_analytics":
         sql += (
