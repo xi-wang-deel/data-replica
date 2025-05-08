@@ -782,9 +782,9 @@ payroll_activation_events as (
 adoption_self_service_payroll_activation as (
     select
         d.date,
-        round(pa.count_entities_self_service_activated / nullif(pa.count_entities_activated, 0), 4) as adoption_rate,
-        pa.count_entities_self_service_activated as adoption_rate_numerator,
-        pa.count_entities_activated as adoption_rate_denominator,
+        round(sum(pa.count_entities_self_service_activated) / nullif(sum(pa.count_entities_activated), 0), 4) as adoption_rate,
+        sum(pa.count_entities_self_service_activated) as adoption_rate_numerator,
+        sum(pa.count_entities_activated) as adoption_rate_denominator,
         'Self-service Payroll Activation' as feature_name,
         'Self-service Payroll Activation Adoption Rate' as adoption_metric_name,
         'client' as feature_users,
@@ -796,7 +796,7 @@ adoption_self_service_payroll_activation as (
     where
         -- Feature release date
         d.date >= '2024-10-29'
-        and pa.payroll_product is null
+    group by all
 
     union all
 
@@ -805,7 +805,7 @@ adoption_self_service_payroll_activation as (
         round(pa.count_entities_self_service_activated / nullif(pa.count_entities_activated, 0), 4) as adoption_rate,
         pa.count_entities_self_service_activated as adoption_rate_numerator,
         pa.count_entities_activated as adoption_rate_denominator,
-        'Self-service Payroll Activation' as feature_name,
+        'Self-service ' || initcap(pa.payroll_product) || ' Activation' as feature_name,
         'Self-service ' || initcap(pa.payroll_product) || ' Activation Adoption Rate' as adoption_metric_name,
         'client' as feature_users,
         'GTM-48034' as gtm_epic,
