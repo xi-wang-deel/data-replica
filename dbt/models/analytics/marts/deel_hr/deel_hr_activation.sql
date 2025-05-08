@@ -17,7 +17,7 @@ with pre_data as (
     from {{ ref('deel_hr_usage') }}
 ),
 
-habit_moments as ( -- This CTE is used to find the earliest setup, aha, and habit moments for each organization
+habit_moments as ( -- This CTE is used to find the earliest setup, aha, and habit moments for each organization.
     select
         organization_id,
         min(case when has_setup_moment_on_date then reporting_date end) as setup_date,

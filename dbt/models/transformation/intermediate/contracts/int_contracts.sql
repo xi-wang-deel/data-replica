@@ -485,6 +485,19 @@ health_insurance_enrollments as (
     qualify row_number() over (partition by contract_id order by updated_at desc) = 1 -- there were duplicate entries for the contract 1972383
 ),
 
+abandoned_ic_contract as (
+    select
+        contract_id,
+        max(paid_at) as latest_paid_at
+    from {{ ref('int_child_invoices') }}
+    where
+        contract_type_main = 'ic'
+        and status = 'paid'
+        and is_paid_to_contractor = true -- we use this flag to check if funds were released to contractor, sometimes invoice might be marked as paid, but actually we haven't got money from client
+        and type = 'PAYMENT' -- to exclude shield deposits
+    group by all
+),
+
 final as (
     select
         -- Grouping is made according to context except IDs.
@@ -646,12 +659,10 @@ final as (
         iff(ms.contract_id is not null, true, false) as ic_has_misclassification_signal,
         ms.latest_misclassification_signal_created_at as ic_latest_misclassification_signal_created_at,
         iff(contracts.contract_type_main = 'ic', contracts.is_paid_outside_of_deel, null) as ic_is_paid_outside_of_deel,
-        coalesce(
-            contracts.contract_type_main = 'ic'
-            and current_date > dateadd(month, 4, contract_payments.last_payment_at)
-            and coalesce(contract_payments.is_parent_invoice, false) = false,
-            false
-        ) as is_abandoned_ic_contract,
+        iff(
+            contracts.contract_type_main = 'ic', current_date > dateadd(month, 4, coalesce(abandoned_ic_contract.latest_paid_at, '2000-01-01')), false
+        )
+            as is_abandoned_ic_contract,
         case
             when
                 contracts.contract_type_main = 'ic' and addons.is_active and addons.product_type = 'premium' and addons.contract_id is not null
@@ -1126,6 +1137,9 @@ final as (
                 coalesce(worker_profiles.email, eor_sow.employee_email) = deel_talent_candidates.email
                 and coalesce(base_team.organization_id, employee_org.organization_id) = deel_talent_candidates.organization_id
                 and contracts.created_at > deel_talent_candidates.created_at
+
+        left join abandoned_ic_contract
+            on contracts.contract_id = abandoned_ic_contract.contract_id
 
         -- Joins on Seeds
         left join {{ ref('stg_seeds_countries') }} as org_country
