@@ -21,6 +21,7 @@ with final as (
         user_id as user_uuid,
         event_properties['contract_oid']::varchar as contract_oid,
         event_properties['organization_id']::varchar as organization_id,
+        event_properties['value.payroll_event_id']::varchar as payroll_event_id,
 
         -- Strings
         country,

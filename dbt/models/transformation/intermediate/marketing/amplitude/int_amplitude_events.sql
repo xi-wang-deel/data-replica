@@ -46,7 +46,6 @@ final as (
         -- this is a workaround to fetch all profile_ids in one column
         coalesce(try_to_number(contractor_profile_uuid::varchar), try_to_number(client_profile_uuid::varchar), profile_id) as combined_profile_id,
         try_to_number(entity_id) as entity_id,
-        payroll_event_id,
 
         -- Strings
         page_domain,

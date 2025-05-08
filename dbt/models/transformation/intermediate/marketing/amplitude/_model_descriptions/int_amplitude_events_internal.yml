@@ -126,3 +126,7 @@ models:
       - name: client_event_at
         description: |
           {{ doc("stg_amplitude_events__client_event_at") }}
+      
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_amplitude_events__payroll_event_id") }}

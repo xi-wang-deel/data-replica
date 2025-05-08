@@ -194,7 +194,3 @@ models:
       - name: page_product
         description: |
           {{ doc("stg_amplitude_events__page_product") }}
-
-      - name: payroll_event_id
-        description: |
-          {{ doc("stg_amplitude_events__payroll_event_id") }}

@@ -33,6 +33,7 @@ final as (
         user_uuid,
         contract_oid,
         organization_id,
+        payroll_event_id,
 
         -- Strings
         country,
