@@ -28,7 +28,7 @@ order_forms as (
     from {{ ref('int_order_form_line_items') }}
     where
         order_form_end_date >= current_date
-        and order_forms.product_code = 'EOR'
+        and product_code = 'EOR'
     group by all
 ),
 
