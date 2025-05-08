@@ -337,26 +337,28 @@ final as ( /* add categorical fields and booleans descriptions */
         abs(diff_lc) <= 5 as is_lc_amount_approximate_match,
         abs(diff_usd) <= 5 as is_usd_amount_approximate_match,
         coalesce(deposit_currency = ns_currency, false) as is_currency_match,
-        -- match cases
-        case
-            when is_ns_automated_creation = false and source = 'netsuite' then '04.04 netsuite only: manual JE'
-            when source = 'deposit' then '03.00 platform only'
-            when source = 'netsuite' and ns_invoice_id is null and transaction_type = 'refund'
-                then '04.01 netsuite only: refund without invoice_id'
-            when source = 'netsuite' and ns_invoice_id is null then '04.01 netsuite only: without invoice_id'
-            when source = 'netsuite' and is_parent_invoice = true then '04.02 netsuite only: ns input is parent invoice'
-            when source = 'netsuite' and status not in ('paid', 'processing') then '04.03 netsuite only: not paid invoice'
-            when source = 'netsuite' then '04.00 netsuite only'
-            when is_lc_amount_match = true and is_usd_amount_match = true then '01.01 match without issues: lc and usd amount matching'
-            when is_lc_amount_match = true or is_usd_amount_match = true then '01.02 match without issues: lc or usd amount matching'
-            when (is_lc_amount_approximate_match = true or is_usd_amount_approximate_match = true)
-                then '01.03 match without issues: lc or usd close amount matching'
-            when is_usd_amount_approximate_match = false and is_lc_amount_approximate_match = false and is_ns_automated_creation = false
-                then '02.02 match with issues: amount not matching | manual JE'
-            when is_usd_amount_approximate_match = false and is_lc_amount_approximate_match = false
-                then '02.01 match with issues: amount not matching'
-            else 'Case 99: other'
-        end as match_case_description,
+        cast(
+            case
+                when is_ns_automated_creation = false and source = 'netsuite' then '04.04 netsuite only: manual JE'
+                when source = 'deposit' then '03.00 platform only'
+                when source = 'netsuite' and ns_invoice_id is null and transaction_type = 'refund'
+                    then '04.01 netsuite only: refund without invoice_id'
+                when source = 'netsuite' and ns_invoice_id is null then '04.01 netsuite only: without invoice_id'
+                when source = 'netsuite' and is_parent_invoice = true then '04.02 netsuite only: ns input is parent invoice'
+                when source = 'netsuite' and status not in ('paid', 'processing') then '04.03 netsuite only: not paid invoice'
+                when source = 'netsuite' then '04.00 netsuite only'
+                when is_lc_amount_match = true and is_usd_amount_match = true then '01.01 match without issues: lc and usd amount matching'
+                when is_lc_amount_match = true or is_usd_amount_match = true then '01.02 match without issues: lc or usd amount matching'
+                when (is_lc_amount_approximate_match = true or is_usd_amount_approximate_match = true)
+                    then '01.03 match without issues: lc or usd close amount matching'
+                when is_usd_amount_approximate_match = false and is_lc_amount_approximate_match = false and is_ns_automated_creation = false
+                    then '02.02 match with issues: amount not matching | manual JE'
+                when is_usd_amount_approximate_match = false and is_lc_amount_approximate_match = false
+                    then '02.01 match with issues: amount not matching'
+                else 'Case 99: other'
+            end
+            as varchar(100)
+        ) as match_case_description,
         count(*) over (partition by invoice_id) > 1 as is_dup_invoice,
         count(*) over (partition by ns_journal_entry_id) > 1 as is_dup_ns_je,
 

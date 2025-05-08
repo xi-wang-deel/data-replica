@@ -13,6 +13,7 @@ with int_client_balance_transactions as (
     from {{ ref('int_client_balance_transactions') }}
     where
         cancelled_at is null
+        and available_at is not null
 ),
 
 int_invoice_payments_allocation as (
