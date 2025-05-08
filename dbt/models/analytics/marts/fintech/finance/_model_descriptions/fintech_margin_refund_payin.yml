@@ -268,6 +268,10 @@ models:
         description: |
           {{ doc("int_fintech_refund_payin__has_incoming_transaction") }}
 
+      - name: is_possible_double_refund
+        description: |
+          {{ doc("int_fintech_refund_payin__is_possible_double_refund") }}
+
       - name: unique_invoice_filter
         description: |
           {{ doc("int_fintech_refund_payin__unique_invoice_filter") }}

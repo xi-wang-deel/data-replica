@@ -226,6 +226,7 @@ base_invoices_refunds_joined as (
         is_paired_tms_transaction or is_paired_client_balance as is_paired,
         coalesce(account_currency = i.payment_currency and tms_currency = i.payment_currency, false) as is_currency_consistent,
         coalesce(tms_withdrawal.has_incoming_transaction or tms_client_refund.has_incoming_transaction, false) as has_incoming_transaction,
+        coalesce((i.refund_from_client_balance + i.deposit_refund_from_client_balance) > 0 and net_tms_cashout < 0, false) as is_possible_double_refund, /*if the invoice was both (i) refunded through TMS and (ii) sent to the client balance - it's a sceneraio where deel could have double paid the same refund statement*/
 
         -- Dates
         i.issued_at,
@@ -329,6 +330,7 @@ final as (
         is_currency_consistent,
         abs(fintech_cost_reconciliation_usd) < 1 as is_amount_consistent,
         has_incoming_transaction,
+        is_possible_double_refund,
         row_number() over (partition by invoice_id order by paid_at desc) = 1 as unique_invoice_filter, /* filter unique invoice_ids. Duplications may happen due process issues (less than 1% of invoices) */
         -- Dates
         issued_at,

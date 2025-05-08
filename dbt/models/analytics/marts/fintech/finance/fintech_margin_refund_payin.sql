@@ -77,6 +77,7 @@ select
     is_currency_consistent,
     is_amount_consistent,
     has_incoming_transaction,
+    is_possible_double_refund,
     unique_invoice_filter,
     -- Dates
     issued_at,

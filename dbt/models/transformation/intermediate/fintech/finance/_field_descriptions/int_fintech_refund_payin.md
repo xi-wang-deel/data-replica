@@ -159,6 +159,10 @@ Boolean to check if abs(payment_amount_usd + settlement_amount_usd - total_fees_
 Checks if refund invoice has a incoming financial transaction
 {% enddocs %}
 
+{% docs int_fintech_refund_payin__is_possible_double_refund %}
+if the invoice was both (i) refunded through TMS and (ii) sent to the client balance - it's a sceneraio where deel could have double paid the same refund statement
+{% enddocs %}
+
 {% docs int_fintech_refund_payin__unique_invoice_filter %}
 Keep only one invoice_id in the pay-in model
 {% enddocs %}
