@@ -50,6 +50,24 @@ def re_create_stages(destination_db, all_stages):
     return all_sql
 
 
+def get_revoke_statements(db):
+    """
+    Get the revoke statements for the future grants at schema level.
+    """
+    raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
+    sql = f"""select revoke_sql
+                from {raw_db}.data_team.dev_dbs_future_grants_revoke
+                where db_name = '{db}'
+                and revoke_sql is not null;
+            """
+    res = execute_query(sql, returns_results=True)
+
+    if not res:
+        return ""
+
+    return "\n".join([qry["REVOKE_SQL"] for qry in res])
+
+
 def create_dev_stages(db, destination_db=None):
     """
     Generate the necessary SQL statements to create the Prod stages in the specified dev database.
@@ -143,11 +161,14 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
         set dev_env = '{dev_env_name}';
     """
 
-    clone_sql = """
+    revoke_future_grants_on_schemas = get_revoke_statements(dev_env_name)
+
+    clone_sql = f"""
         use role cloner;
         use warehouse dev;
         drop database if exists IDENTIFIER($dev_env);
         create database if not exists IDENTIFIER($dev_env) clone IDENTIFIER($db);
+        {revoke_future_grants_on_schemas}
     """
 
     developer_grants = f"""
