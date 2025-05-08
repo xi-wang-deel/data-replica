@@ -107,7 +107,9 @@
         "has_conflicting_status",
         "ic_as_manager",
         "no_reports_manager",
-        "currency_mismatch"
+        "currency_mismatch",
+        "tier_mismatch",
+        "ssn_check"
     ]
 %}
 
@@ -130,15 +132,21 @@ last_payment_currency as (
     qualify row_number() over (partition by t.contract_id order by t.created_at desc) = 1
 ),
 
-dep_tier_2_check as (
+manager_worker_data as (
     select
         hc.worker_id,
+        hc.preferred_name,
         hc.acquired_org,
         hc.department,
         hc.department_top_level,
         hc.worker_start_date,
+        hc.worker_status,
         hc.department_tier_2 as worker_department,
         m_hc.department_tier_2 as manager_department,
+        hc.department_route as worker_route,
+        m_hc.department_route as manager_route,
+        regexp_count(hc.department_route, '/') as worker_tier_count,
+        regexp_count(m_hc.department_route, '/') as manager_tier_count,
         hc.department_tier_2 = m_hc.department_tier_2 as is_equal_dept_tier_2
     from {{ ref('dim_deel_employees_hris_cleaned') }} as hc
         left join {{ ref('dim_deel_employees_hris_cleaned') }} as m_hc
@@ -181,6 +189,28 @@ dep_tier_2_check as (
         from {{ ref('dim_deel_employees_hris_cleaned') }}
         where {{ field }} is null and worker_status = 'terminated'
     ),
+{% endfor %}
+
+-- excluding termination end date from the check, as someone can be active but have a future termination end date
+{%- for field in termination_fields %}
+    {% if field != "termination_end_date" %}
+        {{ field }}_falsely_set as (
+            select
+                worker_id,
+                preferred_name,
+                department,
+                department_top_level,
+                worker_start_date,
+                worker_status,
+                acquired_org,
+                'Field {{ field }} is falsely set' as error_type,
+                'The worker was not terminated and the field {{ field }} has a value set' as error_description,
+                {{ field }}::text as failing_value,
+                'null' as expected_value
+            from {{ ref('dim_deel_employees_hris_cleaned') }}
+            where {{ field }} is not null and worker_status != 'terminated'
+        ),
+    {% endif %}
 {% endfor %}
 
 {%- for field_name, checked_column, check_condition in values_check %}
@@ -256,7 +286,7 @@ is_manager_diff_tier_2 as (
         d.manager_department as expected_value
 
     from {{ ref('dim_deel_employees_hris_cleaned') }} as hc
-        left join dep_tier_2_check as d
+        left join manager_worker_data as d
             on hc.worker_id = d.worker_id
     where not (d.is_equal_dept_tier_2)
 
@@ -415,6 +445,44 @@ currency_mismatch as (
     where hc.base_pay_currency != lpc.currency
 ),
 
+tier_mismatch as (
+    select
+        worker_id,
+        preferred_name,
+        department,
+        department_top_level,
+        worker_start_date,
+        worker_status,
+        acquired_org,
+        'Tier level Mismatch' as error_type,
+        'The worker is in an upper tier than their manager' as error_description,
+        worker_route::text as failing_value,
+        manager_route as expected_value
+
+    from manager_worker_data
+
+    where worker_tier_count < manager_tier_count
+),
+
+ssn_check as (
+    select
+        worker_id,
+        preferred_name,
+        department,
+        department_top_level,
+        worker_start_date,
+        worker_status,
+        acquired_org,
+        'Missing SSN' as error_type,
+        'The worker has a contract in the USA, is a full time employee and does not have a SSN set' as error_description,
+        null::text as failing_value,
+        'N/A' as expected_value
+
+    from {{ ref('dim_deel_employees_hris_cleaned') }}
+
+    where contract_country = 'United States' and type = 'fte' and ssn is null
+),
+
 unioned_ctes as (
     {% for field in non_nullable_columns %}
         select
@@ -435,6 +503,24 @@ unioned_ctes as (
     {% endfor %}
 
     {%- for field in termination_fields %}
+        {% if field != "termination_end_date" %}
+            select
+                worker_id,
+                preferred_name,
+                department,
+                department_top_level,
+                worker_start_date,
+                worker_status,
+                acquired_org,
+                error_type,
+                error_description,
+                failing_value,
+                expected_value
+            from {{ field }}_falsely_set
+
+            union all
+        {% endif %}
+
         select
             worker_id,
             preferred_name,
