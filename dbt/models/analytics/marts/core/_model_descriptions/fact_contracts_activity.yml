@@ -591,3 +591,7 @@ models:
         description: |
           {{ doc("int_contracts__is_contract_created_via_deel_talent") }}
 
+      - name: expected_end_date
+        description: |
+          {{ doc("int_contract_milestone_dates__expected_end_date") }}        
+

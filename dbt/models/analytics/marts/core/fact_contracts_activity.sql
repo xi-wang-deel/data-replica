@@ -109,6 +109,7 @@ final as (
         contracts_activity.last_work_date,
         contracts_activity.last_login_date,
         contracts_activity.actual_end_date,
+        contracts_activity.expected_end_date,
         contracts_activity.end_date,
         contracts_activity.activated_at,
         contracts_activity.deactivated_at,
