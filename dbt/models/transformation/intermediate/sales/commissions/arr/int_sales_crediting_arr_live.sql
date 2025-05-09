@@ -1,4 +1,4 @@
--- int_sales_crediting_arr_live
+-- int_sales_crediting_arr_live.sql
 {{ config(
     materialized = 'table',
     schema = 'sales',

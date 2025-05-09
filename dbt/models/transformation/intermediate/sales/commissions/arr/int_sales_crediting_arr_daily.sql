@@ -11,7 +11,8 @@
 
 with final as (
     select
-        *,
+        * exclude (contract_id),
+        contract_id::numeric(38, 5) as contract_id,
         current_date - interval '1 day' as partition_date,
         {{ dbt_utils.generate_surrogate_key(['uid', 'partition_date']) }} as unique_key
 
