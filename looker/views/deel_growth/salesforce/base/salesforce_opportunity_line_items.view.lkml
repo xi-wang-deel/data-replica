@@ -276,6 +276,12 @@ view: salesforce_opportunity_line_items {
     value_format_name: usd_0
   }
 
+  measure: expected_arr {
+    type: number
+    label: "$ Expected ARR"
+    sql: ${expected_mrr}*12;;
+    value_format_name: usd_0
+  }
 
   dimension: opportunity_id {
     type: string
