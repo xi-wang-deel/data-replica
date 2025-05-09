@@ -19,6 +19,8 @@ with changed as (
         _processing_timestamp,
         'update' as action_type,
         _changed as changed_array,
+        before,
+        after,
         after['legalFirstName']::text as legal_first_name,
         after['legalMiddleName']::text as legal_middle_name,
         after['legalLastName']::text as legal_last_name,
@@ -54,6 +56,8 @@ created as (
         _processing_timestamp,
         'create' as action_type,
         cast(null as variant) as changed_array,
+        cast(null as variant) as before,
+        after,
         after['legalFirstName']::text as legal_first_name,
         after['legalMiddleName']::text as legal_middle_name,
         after['legalLastName']::text as legal_last_name,
@@ -134,6 +138,8 @@ final as (
         -- Semi-structured data
 
         -- Other
+        before,
+        after,
         employments,
         kyc,
         ooo,

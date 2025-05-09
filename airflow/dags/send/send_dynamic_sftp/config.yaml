@@ -73,7 +73,7 @@
   schema: dbt_customer_analytics
   table: deel_dsp_employee_profile_report
   sftp_folder_name: ""
-  file_prefix: deel_au_employee_profile
+  file_prefix: deel_au_employee_profile_report
   date_format: "%Y%m%d"
   encrypt_data: true
   data_filters:
@@ -88,7 +88,7 @@
   schema: dbt_customer_analytics
   table: deel_dsp_payroll_pto_report
   sftp_folder_name: ""
-  file_prefix: deel_au_payroll_pto
+  file_prefix: deel_au_payroll_pto_report
   date_format: "%Y%m%d"
   encrypt_data: true
   data_filters:
