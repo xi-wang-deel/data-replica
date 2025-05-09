@@ -135,8 +135,8 @@ csm_segment_calculation as (
     select
         csm_segment_base.*,
         case
-            -- EOR-only special case ---
-            when is_one_eor_only then 'Pooled Scale'
+            -- EOR-only special case for SMB and MM ---
+            when is_one_eor_only and segment_enriched in ('SMB', 'MM') then 'Scale Pooled'
             -- ARR ≥ $159K → L1 ---
             when total_saas_arr_without_deel_it >= 159000
                 then 'L1'
@@ -152,39 +152,48 @@ csm_segment_calculation as (
             when is_org_ic_only = true then
                 case
                     when total_saas_arr_without_deel_it between 20000 and 34999 then 'L3'
-                    when total_saas_arr_without_deel_it between 0 and 20000 and segment_enriched in ('SMB', 'MM') then 'Pooled Scale'
+                    when total_saas_arr_without_deel_it between 0 and 20000 and segment_enriched in ('SMB', 'MM') then 'Scale Pooled'
                 end
             -- EOR / SHIELD (Low ARR) ---
             when total_saas_arr_without_deel_it between 0 and 7500 
                 and (count_eor_contracts_active > 0 or count_shielded_contracts_active > 0)
                 and segment_enriched in ('SMB', 'MM') 
-            then 'Pooled Scale'    
+            then 'Scale Pooled'    
             -- Deel IT Only ---
             when is_org_it_only = true
                 and total_deel_it_arr_saas between 0 and 159000 
-                and segment_enriched in ('SMB', 'MM') then 'Pooled Scale'
+                and segment_enriched in ('SMB', 'MM') then 'Scale Pooled'
             -- Generic Catch-Alls ---
             when total_saas_arr_without_deel_it between 7500 and 34999 then 'L3'
             when total_saas_arr_without_deel_it between 0 and 7500 
-                and segment_enriched in ('SMB', 'MM') then 'Pooled Scale'
+                and segment_enriched in ('SMB', 'MM') then 'Scale Pooled'
         end as initial_csm_segment
     from csm_segment_base
 ),
 
 final as (
-    -- adding a level bump in case it has been flagged as high potential
     select
         csm_segment_calculation.*,
+        -- adding a level bump in case it has been flagged as high potential
         case
             when key_client_tier_exception = true then
                 case
-                    when initial_csm_segment = 'Pooled Scale' then 'L3'
+                    when initial_csm_segment = 'Scale Pooled' then 'L3'
                     when initial_csm_segment = 'L3' then 'L2'
                     when initial_csm_segment = 'L2' then 'L1'
                     else initial_csm_segment
                 end
             else initial_csm_segment
-        end as csm_segment
+        end as csm_segment_bumped_up,
+        -- adding the segment enriched to the name csm segment
+        case
+            when segment_enriched is null then
+                csm_segment_bumped_up
+            else segment_enriched || ' ' || csm_segment_bumped_up end as csm_segment_size,
+        -- In case the segment is scale pooled, it will always be SMB
+        case
+            when csm_segment_size like '%Scale Pooled%' then 'SMB Scale Pooled'
+        else csm_segment_size end as csm_segment,
     from csm_segment_calculation
 )
 
