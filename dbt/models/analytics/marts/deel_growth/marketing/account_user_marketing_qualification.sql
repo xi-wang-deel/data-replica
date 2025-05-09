@@ -64,7 +64,7 @@ activities_post_mql as (
                 me.account_user_id = a.account_user_id
                 and me.property_assigned_at < a.created_at
                 and a.created_at < me.property_assigned_at + interval '90 days'
-                and a.activity_owner_role in ('SDR', 'GWC SDR', 'AE', 'GWC')
+                and a.activity_owner_role in ('SDR', 'Solutions Consultant', 'AE', 'GWC')
     group by 1
 ),
 
@@ -88,7 +88,7 @@ activities_pre_mql as (
             on
                 au.account_user_id = a.account_user_id
                 and a.created_at between au.account_user_created_at and coalesce(me.property_assigned_at, current_timestamp)
-                and a.activity_owner_role in ('SDR', 'GWC SDR', 'AE', 'GWC')
+                and a.activity_owner_role in ('SDR', 'Solutions Consultant', 'AE', 'GWC')
     group by 1
 ),
 

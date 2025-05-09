@@ -59,12 +59,12 @@ with final as (
         user_sales_segment_c as segment_detailed,
         -- Set sub-segment to SMB1/2 for SMB but ENT/MM for others
         coalesce(sub_segment_c, user_sales_segment_c) as sub_segment,
-        -- this case statement comes from Mario's mapping. We will have to re-do this after the salesforce-user-overhaul is finished ~ end Q2 '24.
         case
             when role_c in ('Account Executive (New Business)', 'Account Executive', 'Account Executive (Hybrid)') then 'AE'
             when role_c in ('Account Executive (Client Development)', 'Global Workforce Consultant') then 'GWC'
             when role_c in ('Sales Development Representative (Outbound)', 'Sales Development Representative (Inbound)') then 'SDR'
             when role_c in ('GWC Sales Development Representative') then 'GWC SDR'
+            when user_role_c in ('Solutions Consultant') then 'Solutions Consultant'
         end as sales_role,
         case
             when role_c in {{ sdr_related_roles }} then 'SDR'
