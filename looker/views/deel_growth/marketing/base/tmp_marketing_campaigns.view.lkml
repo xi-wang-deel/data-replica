@@ -251,6 +251,41 @@ view: tmp_marketing_campaigns {
     description: "Flag to identify whether the campaign is part of a paid program"
   }
 
+  dimension: paid_pl_grouping {
+    type: string
+    group_label: "Paid Ads OKRs: Groups"
+    sql: case
+        when ${marketing_program_source} in ('paid_other / shrm','paid_other / hrdive','paid_other / hr-brew','paid_other / cfodive') then 'sponsored_post'
+        when ${marketing_program_source} in ('paid_other / beehiiv','paid_other / hrpronews','paid_other / shrm','paid_other / hrci','paid_other / culturerh',
+                                          'paid_other / accountingtoday','paid_other / hr-brew','paid_other / nickday','paid_other / hrdive','paid_other / cfodive',
+                                          'paid_other / shortsqueeze','paid_other / tldrfounder','paid_other / hrd','paid_other / peoplemanagingpeople',
+                                          'paid_other / hrm','paid_other / hrzone','paid_other / smartbrief','paid_other / founderspass','paid_other / sifted',
+                                          'paid_other / hrjolt','paid_other / hr-grapevine','paid_other / startupscaleup','paid_other / leadershipintech',
+                                          'paid_other / ihateithere','paid_other / chainofthought','paid_other / personnel-today','paid_other / napkinmath',
+                                          'paid_other / cfotrends','paid_other / emergingtechupdate','paid_other / ceotrends') then 'sponsored_newsletter'
+        when ${marketing_program_source} in ('paid_social / linkedin','abm / linkedin') then 'paid_social / linkedin'
+        when ${marketing_program_source} in ('paid_social / facebook','abm / facebook') then 'paid_social / facebook'
+        when ${marketing_program_source} in ('paid_search / bing','paid_brand_search / bing') then 'paid_search / bing'
+        when ${marketing_program} in ('paid_search','paid_brand_search') then 'paid_search / google'
+        when ${marketing_program_source} in ('listicle_leadbuy_listing / peoplemanagingpeople','listicle_leadbuy_listing / mvf-global',
+                                          'listicle_leadbuy_listing / selectsoftwarereviews','listicle_leadbuy_listing / spotower',
+                                          'listicle_leadbuy_listing / techno-advice','listicle_leadbuy_listing / fadv','listicle_leadbuy_listing / businesscom',
+                                          'listicle_leadbuy_listing / appvizer','listicle_leadbuy_listing / comparisun','listicle_leadbuy_listing / recruiterslineup',
+                                          'listicle_leadbuy_listing / ryzebeyond','listicle_leadbuy_listing / hrlineup','listicle_leadbuy_listing / shortlister',
+                                          'listicle_leadbuy_listing / chatgpt.com','listicle_leadbuy_listing / softwaresuggest','listicle_leadbuy_listing / omr') then 'paid_listicle'
+        when ${marketing_program_source} in ('listicle_leadbuy_listing / shrm','listicle_leadbuy_listing / select','listicle_leadbuy_listing / softwareadvice',
+                                          'listicle_leadbuy_listing / prospectpath','listicle_leadbuy_listing / peoplemanagingpeople',
+                                          'listicle_leadbuy_listing / ryzebeyond','listicle_leadbuy_listing / betterbuys',
+                                          'listicle_leadbuy_listing / selectsoftwarereviews') then 'paid_lead_buy'
+        when ${marketing_program_source} in ('listicle_leadbuy_listing / capterra','listicle_leadbuy_listing / g2','listicle_leadbuy_listing / shrm',
+                                          'listicle_leadbuy_listing / chatgpt.com','listicle_leadbuy_listing / perplexity') then 'paid_company_listing'
+        when ${marketing_program_source} in ('paid_social / whatsappbtn','paid_social / global-hiring-toolkit','paid_social / partner','paid_social / chatgpt.com') then 'other_paid_social'
+        when ${marketing_program_source} in ('paid_other / anteriad','paid_other / google','paid_other / youtube','paid_other / nytimes','paid_other / demand-works',
+                                          'paid_other / ggmj') then 'other_paid'
+    end ;;
+    description: "Grouping of program and sources for paid team s pl"
+  }
+
   dimension_group: campaign_created {
     type: time
     timeframes: [date, week, month, quarter, year]
