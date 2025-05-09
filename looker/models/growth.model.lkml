@@ -540,6 +540,13 @@ explore: salesforce_opportunity_line_items {
     relationship: many_to_one
     sql_on: ${salesforce_accounts.peo_obm_id} = ${account_peo_onboarding_manager.user_id} ;;
   }
+  join: account_customer_success_manager {
+    fields: [name]
+    view_label: "Users"
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.csm_id} = ${account_customer_success_manager.user_id} ;;
+  }
 
 }
 
