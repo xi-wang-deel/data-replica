@@ -204,6 +204,13 @@ view: zendesk_support_deel__agent_tickets_daily_activity {
     hidden: yes
   }
 
+  dimension: periodic_update_time_breach_count_by_agent {
+    type: number
+    sql: ${TABLE}.periodic_update_time_breach_count_by_agent ;;
+    description: ""
+    hidden: yes
+  }
+
   dimension: requester_wait_time_breach_count_by_agent {
     type: number
     sql: ${TABLE}.requester_wait_time_breach_count_by_agent ;;
@@ -228,6 +235,13 @@ view: zendesk_support_deel__agent_tickets_daily_activity {
   dimension: next_reply_time_instances_by_agent {
     type: number
     sql: ${TABLE}.next_reply_time_instances_by_agent ;;
+    description: ""
+    hidden: yes
+  }
+
+  dimension: periodic_update_time_instances_by_agent {
+    type: number
+    sql: ${TABLE}.periodic_update_time_instances_by_agent ;;
     description: ""
     hidden: yes
   }

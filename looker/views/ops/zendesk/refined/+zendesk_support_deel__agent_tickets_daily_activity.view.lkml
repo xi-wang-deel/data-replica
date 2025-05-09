@@ -339,6 +339,24 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     drill_fields: [sla_details*]
   }
 
+  measure: sum_periodic_update_time_breaches {
+    label: "Total # Periodic Update Breaches"
+    group_label: "ZD SLA Breaches"
+    type: sum
+    sql: ${periodic_update_time_breach_count_by_agent} ;;
+    description: "Number of Periodic Update Time breaches by the agent"
+    drill_fields: [sla_details*]
+  }
+
+  measure: sum_response_breaches {
+    label: "Total # Response Breaches"
+    group_label: "ZD SLA Breaches"
+    type: number
+    sql: coalesce(${sum_periodic_update_time_breaches}, 0) + coalesce(${sum_frt_breaches}, 0) + coalesce(${sum_nrt_breaches}, 0);;
+    description: "Number of Periodic Update Time, FRT and NRT breaches by the agent"
+    drill_fields: [sla_details*]
+  }
+
   measure: sum_frt_instances {
     label: "Total # FRT Instances"
     group_label: "ZD SLA Instances"
@@ -354,6 +372,24 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     type: sum
     sql: ${next_reply_time_instances_by_agent} ;;
     description: "Number of NRT breaches by the agent. This is the total number of breaches by the agent, plus the number of fulfilments they made that they did not breach. If another agent breached the SLA before, then it still counts as a fulfillment."
+    drill_fields: [sla_details*]
+  }
+
+  measure: sum_periodic_update_time_instances {
+    label: "Total # Periodic Update Instances"
+    group_label: "ZD SLA Instances"
+    type: sum
+    sql: ${periodic_update_time_instances_by_agent} ;;
+    description: "Number of Periodic Update Time breaches by the agent. This is the total number of breaches by the agent, plus the number of fulfilments they made that they did not breach. If another agent breached the SLA before, then it still counts as a fulfillment."
+    drill_fields: [sla_details*]
+  }
+
+  measure: sum_response_instances {
+    label: "Total # Response Instances"
+    group_label: "ZD SLA Instances"
+    type: number
+    sql: coalesce(${sum_periodic_update_time_instances}, 0) + coalesce(${sum_frt_instances}, 0) + coalesce(${sum_nrt_instances}, 0);;
+    description: "Number of Periodic Update Time, FRT and NRT instances by the agent, This is the total number of breaches by the agent, plus the number of fulfilments they made that they did not breach. If another agent breached the SLA before, then it still counts as a fulfillment."
     drill_fields: [sla_details*]
   }
 
@@ -531,6 +567,26 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     value_format_name: percent_2
     sql: ${sum_nrt_breaches}/nullif(${sum_nrt_instances}, 0) ;;
     description: "Percentage of NRT instances assigned to this agent that they breached."
+    group_label: "ZD SLA Breaches"
+    drill_fields: [sla_details*]
+  }
+
+  measure: pct_periodic_update_time_breached_instances {
+    label: "% ZD Periodic Update Breached Instances"
+    type: number
+    value_format_name: percent_2
+    sql: ${sum_periodic_update_time_breaches}/nullif(${sum_periodic_update_time_instances}, 0) ;;
+    description: "Percentage of Periodic Update instances assigned to this agent that they breached."
+    group_label: "ZD SLA Breaches"
+    drill_fields: [sla_details*]
+  }
+
+  measure: pct_response_breached_instances {
+    label: "% ZD Response Breached Instances"
+    type: number
+    value_format_name: percent_2
+    sql: ${sum_response_breaches}/nullif(${sum_response_instances}, 0) ;;
+    description: "Percentage of Periodic Update, FRT and NRT instances assigned to this agent that they breached."
     group_label: "ZD SLA Breaches"
     drill_fields: [sla_details*]
   }

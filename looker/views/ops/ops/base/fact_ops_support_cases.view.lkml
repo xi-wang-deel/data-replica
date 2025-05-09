@@ -425,6 +425,34 @@ view: fact_ops_support_cases {
     description: "Seconds between created at and solved at, including weekends"
   }
 
+  dimension: agent_time_to_close_calendar_seconds {
+    group_label: "SLAs - TTC"
+    type: number
+    sql: ${TABLE}.agent_time_to_close_calendar_seconds ;;
+    description: "Seconds between agent support started at and agent support closed at, excluding weekends"
+  }
+
+  dimension: agent_time_to_close_business_seconds {
+    group_label: "SLAs - TTC"
+    type: number
+    sql: ${TABLE}.agent_time_to_close_business_seconds ;;
+    description: "Seconds between agent support started at and agent support closed at, including weekends"
+  }
+
+  dimension: ai_time_to_close_calendar_seconds {
+    group_label: "SLAs - TTC"
+    type: number
+    sql: ${TABLE}.ai_time_to_close_calendar_seconds ;;
+    description: "Seconds between AI support started at and AI support closed at, excluding weekends"
+  }
+
+  dimension: ai_time_to_close_business_seconds {
+    group_label: "SLAs - TTC"
+    type: number
+    sql: ${TABLE}.ai_time_to_close_business_seconds ;;
+    description: "Seconds between AI support started at and AI support closed at, including weekends"
+  }
+
   dimension: is_outbound {
     group_label: "Root Ticket fields"
     type: yesno
@@ -476,6 +504,62 @@ view: fact_ops_support_cases {
     ]
     sql: ${TABLE}.escalated_to_agent_at ;;
     description: "For cases that started in AI, this is the timestamp when the support case was escalated to an agent."
+  }
+
+  dimension_group: agent_support_started_at {
+    label: "Agent Support Timeframes"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}.agent_support_started_at ;;
+    description: "For cases that started in AI, this is the timestamp when the support case was escalated to an agent, for those that started with an agent, this is the created time."
+  }
+
+  dimension_group: agent_support_closed_at {
+    label: "Agent Support Timeframes"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}.agent_support_closed_at ;;
+    description: "This is the time that agent support stopped. This is the time that the last linked movement that is not a Product Feedback issue was closed."
+  }
+
+  dimension_group: ai_support_started_at {
+    label: "AI Support Timeframes"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}.ai_support_started_at ;;
+    description: "For cases that started in AI, this is the timestamp when the support case started."
+  }
+
+  dimension_group: ai_support_closed_at {
+    label: "AI Support Timeframes"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}.ai_support_closed_at ;;
+    description: "This is the time that AI support stopped. This is either the time that it was escalated to an agent, or when the chat was closed."
   }
 
   dimension: ticket_ids {

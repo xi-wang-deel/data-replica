@@ -269,6 +269,26 @@ view: +fact_ops_support_cases {
     value_format_name: decimal_1
   }
 
+  dimension: agent_time_to_close_business_minutes {
+    label: "Agent Time to Close Business Minutes"
+    group_label: "SLAs - TTC"
+    group_item_label: "Agent Business Minutes"
+    sql: ${agent_time_to_close_business_seconds}/60.0 ;;
+    type: number
+    description: "Minutes between created at and solved at, excluding weekends"
+    value_format_name: decimal_1
+  }
+
+  dimension: ai_time_to_close_business_minutes {
+    label: "AI Time to Close Business Minutes"
+    group_label: "SLAs - TTC"
+    group_item_label: "AI Business Minutes"
+    sql: ${ai_time_to_close_business_seconds}/60.0 ;;
+    type: number
+    description: "Minutes between created at and solved at, excluding weekends"
+    value_format_name: decimal_1
+  }
+
   dimension: avg_support_case_nrt_calendar_seconds {
     group_label: "SLAs - NRT"
     label: "Avg NRT Calendar Seconds"
@@ -342,6 +362,26 @@ view: +fact_ops_support_cases {
     value_format_name: decimal_1
   }
 
+  dimension: agent_time_to_close_calendar_minutes {
+    label: "Agent Time to Close Calendar Minutes"
+    group_label: "SLAs - TTC"
+    group_item_label: "Agent Calendar Minutes"
+    sql: ${agent_time_to_close_calendar_seconds}/60.0 ;;
+    type: number
+    description: "Minutes between created at and solved at, including weekends"
+    value_format_name: decimal_1
+  }
+
+  dimension: ai_time_to_close_calendar_minutes {
+    label: "AI Time to Close Calendar Minutes"
+    group_label: "SLAs - TTC"
+    group_item_label: "AI Calendar Minutes"
+    sql: ${ai_time_to_close_calendar_seconds}/60.0 ;;
+    type: number
+    description: "Minutes between created at and solved at, including weekends"
+    value_format_name: decimal_1
+  }
+
   dimension: frt_business_hours {
     group_label: "SLAs - FRT"
     label: "FRT Business Hours"
@@ -384,6 +424,26 @@ view: +fact_ops_support_cases {
     value_format_name: decimal_1
   }
 
+  dimension: agent_time_to_close_business_hours {
+    label: "Agent Time to Close Business Hours"
+    group_label: "SLAs - TTC"
+    group_item_label: "Agent Business hours"
+    sql: ${agent_time_to_close_business_seconds}/3600.0 ;;
+    type: number
+    description: "Hours between agent support started at and agent support solved at, excluding weekends"
+    value_format_name: decimal_1
+  }
+
+  dimension: ai_time_to_close_business_hours {
+    label: "AI Time to Close Business Hours"
+    group_label: "SLAs - TTC"
+    group_item_label: "AI Business hours"
+    sql: ${ai_time_to_close_business_seconds}/3600.0 ;;
+    type: number
+    description: "Hours between AI support started at and AI support solved at, excluding weekends"
+    value_format_name: decimal_1
+  }
+
   dimension: tpt_calendar_hours {
     group_label: "SLAs - TPT"
     label: "TPT Calendar Hours"
@@ -401,6 +461,26 @@ view: +fact_ops_support_cases {
     sql: ${time_to_close_calendar_seconds}/3600.0 ;;
     type: number
     description: "Hours between created at and solved at, including weekends"
+    value_format_name: decimal_1
+  }
+
+  dimension: agent_time_to_close_calendar_hours {
+    label: "Agent Time to Close Calendar Hours"
+    group_label: "SLAs - TTC"
+    group_item_label: "Agent Calendar hours"
+    sql: ${agent_time_to_close_calendar_seconds}/3600.0 ;;
+    type: number
+    description: "Hours between agent support created at and agent support solved at, including weekends"
+    value_format_name: decimal_1
+  }
+
+  dimension: ai_time_to_close_calendar_hours {
+    label: "AI Time to Close Calendar Hours"
+    group_label: "SLAs - TTC"
+    group_item_label: "AI Calendar hours"
+    sql: ${ai_time_to_close_calendar_seconds}/3600.0 ;;
+    type: number
+    description: "Hours between AI support created at and AI support solved at, including weekends"
     value_format_name: decimal_1
   }
 #}
@@ -858,6 +938,61 @@ view: +fact_ops_support_cases {
   }
 
 ######################################################
+#  Calendar Times - Totals
+######################################################
+
+measure: total_time_to_close_calendar_seconds {
+  hidden: yes
+  label: "Total Time to Close Calendar Seconds"
+  group_label: "SLAs - TTC"
+  group_item_label: "Total Calendar Seconds"
+  type: sum
+  sql: ${time_to_close_calendar_seconds} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: total_agent_time_to_close_calendar_seconds {
+  hidden: yes
+  label: "Total Agent Time to Close Calendar Seconds"
+  group_label: "SLAs - TTC"
+  group_item_label: "Agent Total Calendar Seconds"
+  type: sum
+  sql: ${agent_time_to_close_calendar_seconds} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: total_ai_time_to_close_calendar_seconds {
+  hidden: yes
+  label: "Total AI Time to Close Calendar Seconds"
+  group_label: "SLAs - TTC"
+  group_item_label: "AI Total Calendar Seconds"
+  type: sum
+  sql: ${ai_time_to_close_calendar_seconds} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: pct_time_in_ai {
+  label: "% Time in AI"
+  group_label: "AI Time vs Agent Time"
+  type: number
+  sql: ${total_ai_time_to_close_calendar_seconds}/nullif(${total_time_to_close_calendar_seconds}, 0) ;;
+  value_format_name: percent_2
+  drill_fields: [slas*]
+}
+
+measure: pct_time_in_agent {
+  label: "% Time in Agent"
+  group_label: "AI Time vs Agent Time"
+  type: number
+  sql: ${total_agent_time_to_close_calendar_seconds}/nullif(${total_time_to_close_calendar_seconds}, 0) ;;
+  value_format_name: percent_2
+  drill_fields: [slas*]
+}
+
+######################################################
 #  Calendar Minutes - Averages
 ######################################################
 
@@ -901,6 +1036,26 @@ measure: avg_time_to_close_calendar_minutes {
   drill_fields: [slas*]
 }
 
+measure: avg_agent_time_to_close_calendar_minutes {
+  label: "Average Agent Time to Close Calendar Minutes"
+  group_label: "SLAs - TTC"
+  group_item_label: "Agent Average Calendar Minutes"
+  type: average
+  sql: ${agent_time_to_close_calendar_minutes} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: avg_ai_time_to_close_calendar_minutes {
+  label: "Average AI Time to Close Calendar Minutes"
+  group_label: "SLAs - TTC"
+  group_item_label: "AI Average Calendar Minutes"
+  type: average
+  sql: ${ai_time_to_close_calendar_minutes} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
 ######################################################
 #  Calendar Minutes - Medians
 ######################################################
@@ -934,6 +1089,26 @@ measure: median_time_to_close_calendar_minutes {
   value_format_name: decimal_1
   drill_fields: [slas*]
 }
+
+measure: median_agent_time_to_close_calendar_minutes {
+  label: "Median Agent Time to Close Calendar Minutes"
+  group_label: "SLAs - TTC"
+  group_item_label: "Agent Median Calendar Minutes"
+  type: median
+  sql: ${agent_time_to_close_calendar_minutes} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+  measure: median_ai_time_to_close_calendar_minutes {
+    label: "Median AI Time to Close Calendar Minutes"
+    group_label: "SLAs - TTC"
+    group_item_label: "AI Median Calendar Minutes"
+    type: median
+    sql: ${ai_time_to_close_calendar_minutes} ;;
+    value_format_name: decimal_1
+    drill_fields: [slas*]
+  }
 
 ######################################################
 #  Business Minutes - Averages
@@ -979,6 +1154,26 @@ measure: avg_time_to_close_business_minutes {
   drill_fields: [slas*]
 }
 
+measure: avg_agent_time_to_close_business_minutes {
+  label: "Average Agent Time to Close Business Minutes"
+  group_label: "SLAs - TTC"
+  group_item_label: "Agent Average Business Minutes"
+  type: average
+  sql: ${agent_time_to_close_business_minutes} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: avg_ai_time_to_close_business_minutes {
+  label: "Average AI Time to Close Business Minutes"
+  group_label: "SLAs - TTC"
+  group_item_label: "AI Average Business Minutes"
+  type: average
+  sql: ${ai_time_to_close_business_minutes} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
 ######################################################
 #  Business Minutes - Medians
 ######################################################
@@ -1009,6 +1204,26 @@ measure: median_time_to_close_business_minutes {
   group_item_label: "Median Business Minutes"
   type: median
   sql: ${time_to_close_business_minutes} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: median_agent_time_to_close_business_minutes {
+  label: "Median Agent Time to Close Business Minutes"
+  group_label: "SLAs - TTC"
+  group_item_label: "Agent Median Business Minutes"
+  type: median
+  sql: ${agent_time_to_close_business_minutes} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: median_ai_time_to_close_business_minutes {
+  label: "Median AI Time to Close Business Minutes"
+  group_label: "SLAs - TTC"
+  group_item_label: "AI Median Business Minutes"
+  type: median
+  sql: ${ai_time_to_close_business_minutes} ;;
   value_format_name: decimal_1
   drill_fields: [slas*]
 }
@@ -1057,6 +1272,26 @@ measure: avg_time_to_close_calendar_hours {
   drill_fields: [slas*]
 }
 
+measure: avg_agent_time_to_close_calendar_hours {
+  label: "Average Agent Time to Close Calendar Hours"
+  group_label: "SLAs - TTC"
+  group_item_label: "Agent Average Calendar Hours"
+  type: average
+  sql: ${agent_time_to_close_calendar_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: avg_ai_time_to_close_calendar_hours {
+  label: "Average AI Time to Close Calendar Hours"
+  group_label: "SLAs - TTC"
+  group_item_label: "AI Average Calendar Hours"
+  type: average
+  sql: ${ai_time_to_close_calendar_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
 ######################################################
 #  Calendar Hours - Medians
 ######################################################
@@ -1087,6 +1322,26 @@ measure: median_time_to_close_calendar_hours {
   group_item_label: "Median Calendar Hours"
   type: median
   sql: ${time_to_close_calendar_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: median_agent_time_to_close_calendar_hours {
+  label: "Median Agent Time to Close Calendar Hours"
+  group_label: "SLAs - TTC"
+  group_item_label: "Agent Median Calendar Hours"
+  type: median
+  sql: ${agent_time_to_close_calendar_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: median_ai_time_to_close_calendar_hours {
+  label: "Median AI Time to Close Calendar Hours"
+  group_label: "SLAs - TTC"
+  group_item_label: "AI Median Calendar Hours"
+  type: median
+  sql: ${ai_time_to_close_calendar_hours} ;;
   value_format_name: decimal_1
   drill_fields: [slas*]
 }
