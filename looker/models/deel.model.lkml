@@ -95,6 +95,7 @@ include: "/looker/views/fintech/payments/*/*client_balance_transactions.view.lkm
 include: "/looker/views/fintech/payments/*/*payments_method_validations.view.lkml"
 include: "/looker/views/fintech/payments/*/*prepaid_billing_client_contracts.view.lkml"
 include: "/looker/views/fintech/payments/*/*fact_payment_requests.view.lkml"
+include: "/looker/views/fintech/payments/*/*peo_packages_funding.view.lkml"
 include: "/looker/views/fintech/payments/*/*prepaid_billing_periods.view.lkml"
 include: "/looker/views/fintech/payments/*/*auto_billing_configurations.view.lkml"
 include: "/looker/views/fintech/payments/wallets/*/*client_wallets.view.lkml"
@@ -485,6 +486,12 @@ explore: fact_payment_requests {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_payment_requests.employment_country} = ${employment_country.alpha_2} ;;
+  }
+  join: peo_packages_funding {
+    view_label: "PEO Packages Funding"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payment_requests.package_id} = ${peo_packages_funding.payment_package_id} ;;
   }
 }
 
