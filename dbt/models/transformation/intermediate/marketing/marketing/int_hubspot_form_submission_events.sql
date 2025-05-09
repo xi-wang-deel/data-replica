@@ -1,4 +1,4 @@
--- int_hubspot_form_submission_events
+-- int_hubspot_form_submission_events.sql
 
 {{
   config(
