@@ -43,6 +43,9 @@ final as (
         data_points.data_point_name,
         data_points.schema_name || '.' || data_points.table_name || '.' || data_points.data_point_name as data_point_full_path,
         veh.vendor,
+        change_log.old_value,
+        change_log.new_value,
+        change_log.employee_legal_name,
 
         -- Numerics
         -- Booleans
@@ -52,11 +55,10 @@ final as (
 
         -- Dates
         -- Timestamps
-
         change_log.created_at,
         change_log.audit_clk_at,
         coalesce(change_log.sync_updated_at, change_log.updated_at) as synced_at,
-        change_log.last_checked_at
+        change_log.effective_at
 
         -- Semi-structured data
 

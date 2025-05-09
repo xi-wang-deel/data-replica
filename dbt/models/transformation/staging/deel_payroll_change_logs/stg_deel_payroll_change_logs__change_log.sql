@@ -9,50 +9,42 @@
 }}
 
 -- to get the timestamp of the last time the change was checked by a PRM
-with checked_changes as (
-    select
-        id,
-        max(updated_at) as last_checked_at
-    from {{ ref('deel_payroll_change_logs__change_log_snapshot') }}
-    where is_checked_by_prm = true
-    group by 1
-),
-
-final as (
+with final as (
     select
         -- IDs
-        s.id as change_log_id,
-        s.legal_entity_id,
-        s.employee_contract_oid,
-        s.data_point_id,
-        s.sync_user_id,
+        id as change_log_id,
+        legal_entity_id,
+        employee_contract_oid,
+        data_point_id,
+        sync_user_id,
 
         -- Strings
-        s.legal_entity_name,
-        s.country as employment_country_code,
-        s.status,
+        legal_entity_name,
+        country as employment_country_code,
+        status,
+        old_value,
+        new_value,
+        employee_legal_name,
 
         -- Numerics
         -- Booleans
-        s.is_checked_by_prm,
-        s.is_important,
-        iff(s.sync_user_id = '-54322', true, false) as is_integrated_api,
+        is_checked_by_prm,
+        is_important,
+        iff(sync_user_id = '-54322', true, false) as is_integrated_api,
 
         -- Dates
         -- Timestamps
-        s.created_at,
-        s.audit_timestamp_clk as audit_clk_at,
-        s.updated_at,
-        s.sync_updated_at,
-        checked_changes.last_checked_at
+        created_at,
+        audit_timestamp_clk as audit_clk_at,
+        updated_at,
+        sync_updated_at,
+        effective_date as effective_at
 
         -- Semi-structured data
 
-    from {{ source('deel_payroll_change_logs', 'change_log') }} as s
-        left join checked_changes
-            on s.id = checked_changes.id
+    from {{ source('deel_payroll_change_logs', 'change_log') }}
     where
-        s._fivetran_deleted = false
+        _fivetran_deleted = false
         and {{ filter_out_test_entity_id('legal_entity_id') }}
 
 )

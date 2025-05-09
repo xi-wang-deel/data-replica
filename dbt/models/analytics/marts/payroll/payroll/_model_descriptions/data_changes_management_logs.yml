@@ -66,10 +66,6 @@ models:
         description: |
           {{ doc("stg_deel_payroll_change_logs_change_log__audit_clk_at") }}
 
-      - name: last_checked_at
-        description: |
-          {{ doc("stg_deel_payroll_change_logs_change_log__last_checked_at") }}
-
       - name: data_changed_in_table
         description: |
           {{ doc("data_changes_management_logs__data_changed_in_table") }}
@@ -89,3 +85,19 @@ models:
       - name: synced_at
         description: |
           {{ doc("data_changes_management_logs__synced_at") }}              
+
+      - name: old_value
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__old_value") }}          
+
+      - name: new_value
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__new_value") }}          
+
+      - name: employee_legal_name
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__employee_legal_name") }}          
+
+      - name: effective_at
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__effective_at") }}

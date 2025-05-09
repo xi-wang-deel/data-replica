@@ -56,10 +56,22 @@ Wall clock time at which audited event's trigger call occurred
 Time at which change log updated
 {% enddocs %}
 
-{% docs stg_deel_payroll_change_logs_change_log__last_checked_at %}
-Last time the change was checked by a PRM
-{% enddocs %}
-
 {% docs stg_deel_payroll_change_logs_change_log__sync_updated_at %}
 Time at which user synced the change log
+{% enddocs %}
+
+{% docs stg_deel_payroll_change_logs_change_log__old_value %}
+Previous value of the updated data_point
+{% enddocs %}
+
+{% docs stg_deel_payroll_change_logs_change_log__new_value %}
+Current value of the updated data_point
+{% enddocs %}
+
+{% docs stg_deel_payroll_change_logs_change_log__employee_legal_name %}
+Employee legal name
+{% enddocs %}
+
+{% docs stg_deel_payroll_change_logs_change_log__effective_at %}
+Time when change log will be valid - when changes will be realized
 {% enddocs %}
