@@ -1,0 +1,125 @@
+version: 2
+
+models:
+  - name: int_peo_packages_funding
+    config:
+      group: payments
+    description:  |
+
+      This model tracks the funding of PEO packages to pay EOR workers.
+
+    columns:
+      - name: payment_package_id
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__payment_package_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("int_peo_packages_funding__legal_entity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("base_organization__organization_id") }}
+
+      - name: company_name
+        description: |
+          {{ doc("base_organization__name") }}
+
+      - name: credit_control_tags_list
+        description: |
+          {{ doc("base_organization__credit_control_tags_list") }}
+
+      - name: csm
+        description: |
+          {{ doc("int_peo_packages_funding__csm") }}
+
+      - name: invoice_admin_dash_link
+        description: |
+          {{ doc("dim_child_invoices__admin_dash_link") }}
+
+      - name: invoice_amount
+        description: |
+          {{ doc("int_child_invoices__amount") }}
+
+      - name: invoice_currency
+        description: |
+          {{ doc("int_child_invoices__currency") }}
+
+      - name: invoice_status
+        description: |
+          {{ doc("int_child_invoices__status") }}
+
+      - name: is_blocked_by_credit_control
+        description: |
+          {{ doc("int_peo_packages_funding__is_blocked_by_credit_control") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("int_peo_packages_funding__legal_entity_name") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("int_child_invoices__payment_method") }}
+
+      - name: payment_method_type
+        description: |
+          {{ doc("int_child_invoices__payment_method_type") }}
+
+      - name: payment_package_name
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__name") }}
+
+      - name: payment_package_status
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__status") }}
+
+      - name: payment_status
+        description: |
+          {{ doc("int_peo_packages_funding__payment_status") }}
+
+      - name: payout_type
+        description: |
+          {{ doc("stg_deel_employment__payroll_events_to_payment_packages__payout_type") }}
+
+      - name: payroll_amount_wo_liabilities
+        description: |
+          {{ doc("int_peo_packages_funding__payroll_amount_wo_liabilities") }}
+
+      - name: payroll_currency
+        description: |
+          {{ doc("stg_deel_payments__payment__currency") }}
+
+      - name: payroll_cycle_end
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__payroll_cycle_end") }}
+
+      - name: payroll_cycle_start
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__payroll_cycle_start") }}
+
+      - name: invoice_due_date
+        description: |
+          {{ doc("int_child_invoices__due_date") }}
+
+      - name: invoice_money_received_at
+        description: |
+          {{ doc("int_child_invoices__money_received_at") }}
+
+      - name: invoice_paid_at
+        description: |
+          {{ doc("int_child_invoices__paid_at") }}
+
+      - name: payment_package_created_date
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__created_at") }}
+
+      - name: payment_package_due_date
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__updated_at") }}

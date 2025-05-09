@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: deel_credit_control
-    database: RAW
+    database: raw
     tables:
       - name: credit_control_settings
       - name: credit_control_actions
@@ -14,5 +14,3 @@ sources:
       - name: credit_control_organization_notes
       - name: payout_package_whitelist_records
       - name: workbench_processes
-
-
