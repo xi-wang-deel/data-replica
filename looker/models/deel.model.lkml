@@ -2067,6 +2067,13 @@ explore: ba_benefit_enrollment_history {
     sql_on: ${dim_contracts.contract_id} = ${ba_benefit_enrollment_history.contract_id} and ${dim_contracts.activated_at_month} <= ${ba_benefit_enrollment_history.observed_month} and (${dim_contracts.deactivated_at_month} >= ${ba_benefit_enrollment_history.observed_month} or ${dim_contracts.deactivated_at_month} is null);;
     relationship: many_to_one
   }
+  join: dim_eor_contracts {
+    from: dim_eor_contracts
+    view_label: "EOR Contracts"
+    type: left_outer
+    sql_on: ${dim_contracts.contract_id} = ${dim_eor_contracts.contract_id} ;;
+    relationship: many_to_one
+  }
 }
 
 explore: contract_requirements {
