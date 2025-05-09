@@ -389,12 +389,11 @@
             organization_id,
             legal_entity_name,
             payroll_legal_entity_country_code as country,
-            expected_payroll_submission_date as timestamp,
+            date_trunc('day', expected_payroll_submission_date) as timestamp,
             expected_payroll_submission_date::date + interval '1 day' as expected_date,
             has_submission_milestone_overdue as is_overdue,
             abs(days_till_expected_payroll_submission) as days_till_event,
-            'GP Submission Milestone Overdue - ' as milestone_type,
-            1 as milestone_type_int
+            'GP Submission' as milestone_type
         from base_overdue_events
         -- removing future events
         where expected_payroll_submission_date <= current_date
@@ -407,12 +406,11 @@
             organization_id,
             legal_entity_name,
             payroll_legal_entity_country_code as country,
-            expected_payroll_approval_date as timestamp,
+            date_trunc('day', expected_payroll_approval_date) as timestamp,
             expected_payroll_approval_date::date + interval '1 day' as expected_date,
             has_approval_milestone_overdue as is_overdue,
             abs(days_till_expected_payroll_approval) as days_till_event,
-            'GP Approval Milestone Overdue - ' as milestone_type,
-            2 as milestone_type_int
+            'GP Approval' as milestone_type
         from base_overdue_events
         -- removing future events
         where expected_payroll_approval_date <= current_date
@@ -425,12 +423,11 @@
             organization_id,
             legal_entity_name,
             payroll_legal_entity_country_code as country,
-            expected_payment_receipt_date as timestamp,
+            date_trunc('day', expected_payment_receipt_date) as timestamp,
             expected_payment_receipt_date::date + interval '1 day' as expected_date,
             has_payment_milestone_overdue as is_overdue,
             abs(days_till_expected_payment_receipt_date) as days_till_event,
-            'GP Payment Receipt Milestone Overdue - ' as milestone_type,
-            3 as milestone_type_int
+            'GP Payment Receipt' as milestone_type
         from base_overdue_events
         -- removing future events
         where expected_payment_receipt_date <= current_date
@@ -458,14 +455,26 @@
         from ordered_events
     ),
 
-    final_overdue_events as (
-        select
-            *,
-            (replace(expected_date, '-') || entity_id || milestone_type_int)::int as tech_id
+    filter_overdue_events as (
+        select *
         from consecutive_events
         where
             is_consecutive_overdue = true
             and days_late > 3
+    ),
+
+    grouped_milestones as (
+        select
+            organization_id,
+            timestamp,
+            expected_date,
+            listagg(entity_id, ', ') within group (order by expected_date) as list_of_entities,
+            listagg(country, ', ') within group (order by expected_date) as list_of_countries,
+            listagg(legal_entity_name, ', ') within group (order by expected_date) as list_of_entitiy_names,
+            listagg(milestone_type, ', ') within group (order by expected_date) as list_of_milestone_overdue,
+            (replace(expected_date, '-') || organization_id)::int as tech_id
+        from filter_overdue_events
+        group by 1, 2, 3
     ),
 
     zendesk_tickets as (
@@ -535,7 +544,7 @@
             fledr.updated_at as timestamp,
             fledr.status as status,
             fledr.legal_entity_id,
-            (fledr.organization_id || fledr.legal_entity_document_requirement_id)::int as tech_id
+            (fledr.organization_id || fledr.legal_entity_document_requirement_id || fledr.legal_entity_id)::int as tech_id
         from peo_state_registration_orgs as org
             left join {{ ref('dim_legal_entity') }} as dle
                 on org.organization_id = dle.organization_id
@@ -1183,19 +1192,21 @@
         union all
 
         select
-            milestone_type || legal_entity_name || ' - ' || country as event,
+            'Milestone overdue - ' || organization_id as event,
             timestamp,
             organization_id,
             null as profile_id,
             tech_id,
             null as events_count,
-            'https://admin.deel.network/organizations/' || organization_id || '/entities/' || entity_id as admin_link,
+            'https://admin.deel.network/organizations/' || organization_id as admin_link,
             object_construct(
-                'Entity Name', legal_entity_name,
-                'Type of Milestone Overdue', milestone_type,
-                'Expected Date', expected_date
+                'List of id of concerned entities', list_of_entities,
+                'List of Milestone Overdue', list_of_milestone_overdue,
+                'List of names of concerned entities', list_of_entitiy_names,
+                'List of countries', list_of_countries,
+                'Expected date', expected_date
             ) as meta_data
-        from final_overdue_events
+        from grouped_milestones
 
         union all
 
@@ -1269,5 +1280,4 @@
         events_count,
         meta_data
     from final
-    qualify row_number() over (partition by unique_key order by timestamp asc) = 1
 {% endsnapshot %}
