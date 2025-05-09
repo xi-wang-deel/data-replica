@@ -60,6 +60,7 @@ final as (
         next_reply_breach_count_by_agent,
         requester_wait_time_breach_count_by_agent,
         resolution_time_breach_count_by_agent,
+        periodic_update_time_breach_count_by_agent,
 
         first_reply_time_sla_breached_fulfillment_count_by_agent,
         next_reply_time_sla_breached_fulfillment_count_by_agent,
@@ -71,6 +72,9 @@ final as (
         requester_wait_time_sla_not_breached_fulfillment_count_by_agent
         + requester_wait_time_breach_count_by_agent as requewster_wait_time_instances_by_agent,
         resolution_time_sla_not_breached_fulfillment_count_by_agent + resolution_time_breach_count_by_agent as resolution_time_instances_by_agent,
+        periodic_update_time_sla_not_breached_fulfillment_count_by_agent
+        + periodic_update_time_breach_count_by_agent as periodic_update_time_instances_by_agent,
+
 
         first_reply_time_activations,
         next_reply_time_activations,

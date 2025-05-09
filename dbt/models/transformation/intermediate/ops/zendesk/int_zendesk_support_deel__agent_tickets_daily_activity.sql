@@ -383,6 +383,7 @@ final as (
         coalesce(sla_activity.next_reply_breach_count_by_agent, 0) as next_reply_breach_count_by_agent,
         coalesce(sla_activity.requester_wait_time_breach_count_by_agent, 0) as requester_wait_time_breach_count_by_agent,
         coalesce(sla_activity.resolution_time_breach_count_by_agent, 0) as resolution_time_breach_count_by_agent,
+        coalesce(sla_activity.periodic_update_time_breach_count_by_agent, 0) as periodic_update_time_breach_count_by_agent,
 
         coalesce(sla_activity.first_reply_time_sla_breached_fulfillment_count_by_agent, 0)
             as first_reply_time_sla_breached_fulfillment_count_by_agent,
@@ -410,6 +411,8 @@ final as (
             as requester_wait_time_sla_not_breached_fulfillment_count_by_agent,
         coalesce(sla_activity.resolution_time_sla_not_breached_fulfillment_count_by_agent, 0)
             as resolution_time_sla_not_breached_fulfillment_count_by_agent,
+        coalesce(sla_activity.periodic_update_time_sla_not_breached_fulfillment_count_by_agent, 0)
+            as periodic_update_time_sla_not_breached_fulfillment_count_by_agent,
 
         -- c.changes on ticket
         coalesce(solved.times_solved_by_agent, 0) as times_solved_by_agent,

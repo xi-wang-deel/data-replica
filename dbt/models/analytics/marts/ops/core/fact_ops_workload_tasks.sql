@@ -26,7 +26,7 @@ final as (
         team,
         operational_unit,
         task_type,
-        task_subtype,
+        coalesce(task_subtype, task_type) as task_subtype,
 
         -- Numerics
         duration_hours,

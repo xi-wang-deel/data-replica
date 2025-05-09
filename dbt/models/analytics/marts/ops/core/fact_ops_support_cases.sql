@@ -15,19 +15,8 @@ with int_zendesk_support_cases as (
 ),
 
 int_deel_ai_conversations as (
-    select
-        *
+    select *
     from {{ ref('int_deel_ai_chat_support_conversations') }}
-),
-
-stg_deel_ai_aisats as (
-    select
-        deel_ai_conversation_id,
-        count(final_sat_score) as zd_aisats_submitted,
-        count(case when final_sat_score < 3 then deel_ai_conversation_id end) as negative_zd_aisats_submitted,
-        sum(final_sat_score) as zd_aisat_total_score
-    from {{ ref('stg_data_science_deel__ai_sat_score') }}
-    group by deel_ai_conversation_id
 ),
 
 joined as (
@@ -39,6 +28,10 @@ joined as (
         'agent' as support_case_closed_by,
         zd.created_at,
         zd.solved_at as closed_at,
+        zd.solved_excl_pf_issues_at as agent_support_closed_at,
+        zd.agent_support_started_at,
+        zd.ai_support_closed_at,
+        zd.ai_support_started_at,
         zd.movements,
         zd.escalations,
         zd.follow_ups,
@@ -107,6 +100,10 @@ joined as (
         'AI' as support_case_closed_by,
         conversation_initiated_at as created_at,
         last_message_at as closed_at,
+        null as agent_support_closed_at,
+        null as agent_support_started_at,
+        created_at as ai_support_closed_at,
+        closed_at as ai_support_started_at,
         0 as movements,
         0 as escalations,
         0 as follow_ups,
@@ -235,6 +232,12 @@ final as (
         joined.nrt_instances,
         datediff(second, joined.created_at, joined.closed_at) as time_to_close_calendar_seconds,
         {{ datediff_seconds_excluding_weekends('joined.created_at', 'joined.closed_at') }} as time_to_close_business_seconds,
+        datediff(second, joined.agent_support_started_at, joined.agent_support_closed_at) as agent_time_to_close_calendar_seconds,
+        {{ datediff_seconds_excluding_weekends('joined.agent_support_started_at', 'joined.agent_support_closed_at') }}
+            as agent_time_to_close_business_seconds,
+        datediff(second, joined.ai_support_started_at, joined.ai_support_closed_at) as ai_time_to_close_calendar_seconds,
+        {{ datediff_seconds_excluding_weekends('joined.ai_support_started_at', 'joined.ai_support_closed_at') }}
+            as ai_time_to_close_business_seconds,
         joined.distinct_agents,
         joined.distinct_agents_root_ticket,
         joined.distinct_agents_escalated_tickets,
@@ -243,6 +246,10 @@ final as (
         -- Timestamps
         joined.created_at,
         joined.closed_at,
+        joined.agent_support_started_at,
+        joined.agent_support_closed_at,
+        joined.ai_support_started_at,
+        joined.ai_support_closed_at,
         joined.escalated_to_zd_at as escalated_to_agent_at,
 
         -- Booleans

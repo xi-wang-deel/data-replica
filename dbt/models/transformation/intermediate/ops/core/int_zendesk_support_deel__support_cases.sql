@@ -62,6 +62,14 @@ ticket_movement_and_linked_ticket_metrics as (
         e.root_ticket_id,
         min(e.event_started_at) as zd_ticket_first_created_at,
         max(case when e.event_category_activity_rank_desc = 1 then e.event_ended_at end) as solved_at,
+        min_by(
+            e.movement_event_solved_at,
+            case
+                when e.movement_event_moved_to_tool = 'jira' and split(e.event_ending_value_raw, '-')[0] = 'PF'
+                    then null
+                else e.event_category_activity_rank_desc
+            end
+        ) as solved_excl_pf_issues_at,
         count(case when e.event_category in ('escalation', 'transfer', 'deescalation', 'follow_up') then 1 end) as movements,
         count(case when e.event_category in ('escalation') then 1 end) as escalations,
         count(case when e.event_category in ('follow_up') then 1 end) as follow_ups,
@@ -218,7 +226,11 @@ final as (
         -- Timestamps
         om.created_at,
         tm.solved_at,
+        tm.solved_excl_pf_issues_at,
         iff(was_started_in_ai, tm.zd_ticket_first_created_at, null) as escalated_to_zd_at,
+        iff(was_started_in_ai, tm.zd_ticket_first_created_at, om.created_at) as agent_support_started_at,
+        iff(was_started_in_ai, om.created_at, null) as ai_support_started_at,
+        coalesce(escalated_to_zd_at, tm.solved_at) as ai_support_closed_at,
 
         -- Semi structured data
         tm.ticket_ids,

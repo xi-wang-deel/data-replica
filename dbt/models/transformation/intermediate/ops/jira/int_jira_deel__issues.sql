@@ -540,6 +540,7 @@ final as ( -- final to combine all CTEs
         ilspr.is_reporter_employee_experience,
         iff(datediff('day', ilspr.created_at, current_date()) > 30, ' 30 days +', to_char(ilspr.created_at, 'yyyy-mm-dd')) as created_date_category,
         iff(resolved_at_coalesce is null, timestampdiff(day, ilspr.created_at, current_date()), null) as days_open,
+        datediff('minutes', ilspr.created_at, resolved_at_coalesce) as minutes_to_resolution,
         datediff('hours', ilspr.created_at, resolved_at_coalesce) as hours_to_resolution,
         datediff('day', ilspr.created_at, resolved_at_coalesce) as days_to_resolution,--to be deleted
 
@@ -1270,6 +1271,8 @@ final as ( -- final to combine all CTEs
         iff(ilspr.labels_array::text ilike '%escalated-tech-ops%', true, null) as label_was_escalated_to_techops,
         iff(ilspr.labels_array::text ilike '%Declined%', true, null) as label_was_declined,
         iff(ilspr.labels_array::text ilike '%re-opened%', true, null) as label_was_reopened,
+
+        -- custom ops categories
         case
             when ilspr.issue_type = 'FinTech - FinCrime Reviews SOP' then 'SOP'
             when
@@ -1307,6 +1310,22 @@ final as ( -- final to combine all CTEs
                 ilspr.issue_type = 'Vendor Approval'
                 and ilspr.project_key = 'FNCRM' then 'Vendor Approval - Due Diligence'
         end as custom_fincrime_ops_case_category,
+        case
+            when ilspr.project_key = 'GSC' and ilspr.issue_type = 'Triage flow tracking'
+                then 'Triage'
+            when
+                ilspr.issue_type in (
+                    'Ask a question',
+                    'Admin Contract Manual Upload',
+                    'RevOps - Deal Desk Requests',
+                    'RevOps - Existing Business Management Fee Changes',
+                    'GSC - Escalations',
+                    'RevOps - EOR Offboarding Fees / Set Up Fee Waiver'
+                )
+                then 'Deal Desk'
+            when ilspr.project_key = 'RSD' and ilspr.issue_type = 'RFP'
+                then 'RFP'
+        end as custom_gsc_ops_case_category,
         linked_if.caused_by_issue_financial_implications,
         iff(linked_if.caused_by_issue_ids = [], null, linked_if.caused_by_issue_ids) as caused_by_issue_ids,
         iff(linked_if.caused_by_issue_keys = [], null, linked_if.caused_by_issue_keys) as caused_by_issue_keys,

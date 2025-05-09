@@ -15,6 +15,15 @@ with int_eor_contracts as (
         and eor_type in ('deel', 'affiliate')
 ),
 
+int_eor_termination_flows as (
+    select *
+    from {{ ref('int_eor_termination_flows') }}
+    where
+        status != 'CANCELLED'
+        and cancelled_at is null
+    qualify row_number() over (partition by eor_contract_id order by created_at desc) = 1
+),
+
 mobility_tasks as (
     select
         case_id::string as task_id,
@@ -34,8 +43,8 @@ mobility_tasks as (
 
 hrx_onboarding_tasks as (
     select
-        eor_contract_id::string as task_id,
-        'eor_contract_id' as task_id_type,
+        contract_oid::string as task_id,
+        'contract_oid' as task_id_type,
         'HR Experience' as team,
         team as operational_unit,
         'onboarding' as task_type,
@@ -49,8 +58,8 @@ hrx_onboarding_tasks as (
 
 hrx_offboarding_tasks as (
     select
-        t.termination_id::string as task_id,
-        'termination_id' as task_id_type,
+        e.contract_oid::string as task_id,
+        'contract_oid' as task_id_type,
         'HR Experience' as team,
         team as operational_unit,
         'offboarding' as task_type,
@@ -58,9 +67,9 @@ hrx_offboarding_tasks as (
         t.created_at as started_at,
         t.end_date as completed_at,
         iff(t.end_date is null, null, t.employee_experience_processing_time_hours) as duration_hours
-    from {{ ref('int_eor_termination_flows') }} as t
-        inner join int_eor_contracts as e -- inner join to filter out fake quotes and duplicates
-            on t.eor_contract_id = e.eor_contract_id
+    from int_eor_contracts as e
+        inner join int_eor_termination_flows as t -- inner join to filter out fake quotes and duplicates
+            on e.eor_contract_id = t.eor_contract_id
 ),
 
 hrx_amendment_tasks as (
@@ -106,6 +115,100 @@ payment_ops_events as (
         and coalesce(actor_id, '-100') not in ('-100', '430') -- exclude system and alex@deel.com
 ),
 
+gsc_expenses as (
+    select
+        adjustments_id::string as task_id,
+        'adjustments_id' as task_id_type,
+        'Global Service Center' as team,
+        'Payroll' as operational_unit,
+        'expenses' as task_type,
+        null as task_subtype,
+        reviewed_at as started_at,
+        last_verified_at as completed_at,
+        datediff(hour, created_at, completed_at) as duration_hours
+    from {{ ref('int_adjustments') }}
+    where
+        adjustment_status in ('DISBURSE_SCHEDULED', 'APPROVED', 'REIMBURSED')
+        and is_last_verification_done_by_ai = false
+        and reviewed_at is not null -- remove expenses that have not been reviewed by the client
+),
+
+gsc_payslips as (
+    select distinct
+        payslip.payslip_id::string as task_id,
+        'payslip_id' as task_id_type,
+        'Global Service Center' as team,
+        'Payroll' as operational_unit,
+        'payslips' as task_type,
+        payslip.contract_type_main as task_subtype,
+        case
+            when payslip.contract_type_main = 'eor' then payslip.payslip_created_at
+            when payslip.contract_type_main = 'gp' then calendar.last_payroll_approved_at
+        end as started_at,
+        payslip.last_manual_approval_at as completed_at, --using this as a proxy until we configure out an actual completed timestamp
+        datediff(hour, started_at, completed_at) as duration_hours
+    from {{ ref('int_payslip_enriched') }} as payslip
+        left join {{ ref('int_payroll_calendar_steps_mapped') }} as calendar
+            on payslip.payroll_event_external_id = calendar.payroll_event_id
+        inner join {{ ref('stg_deel_public__payslip_approvals') }} as approval
+            on
+                payslip.payslip_id = approval.payslip_id
+                and approval.approver_user_id not in (-123, -54321) -- only count manual approvals
+    where
+        started_at is not null
+),
+
+gsc_tax_documents as (
+    select
+        doc.employee_tax_document_id::string as task_id,
+        'employee_tax_document_id' as task_id_type,
+        'Global Service Center' as team,
+        'Payroll' as operational_unit,
+        'tax_forms' as task_type,
+        null as task_subtype,
+        doc.created_at as started_at,
+        max(approval.approved_at) as completed_at,
+        datediff(hour, doc.created_at, completed_at) as duration_hours
+    from {{ ref('stg_deel_public__employee_tax_documents') }} as doc
+        left join {{ ref('stg_deel_public__employee_tax_document_approvals') }} as approval
+            on doc.employee_tax_document_id = approval.employee_tax_document_id
+    where
+        approval.user_id not in (-123) -- only count manual approvals
+    group by all
+),
+
+gsc_i9_section_1 as (
+    select
+        i9_1.id::string as task_id,
+        'i9_section_1_id' as task_id_type,
+        'Global Service Center' as team,
+        'HR Experience' as operational_unit,
+        'i9_e_verify' as task_type,
+        'i9_section_1' as task_subtype,
+        i9_1.created_at as started_at,
+        greatest_ignore_nulls(i9_1.approved_at, i9_1.rejected_at) as completed_at,
+        datediff(hour, i9_1.created_at, completed_at) as duration_hours
+    from {{ ref('stg_deel_public__i9_sections_1') }} as i9_1
+        inner join int_eor_contracts as e
+            on i9_1.contract_id = e.contract_id
+),
+
+gsc_i9_section_2 as (
+    select
+        i9_2.id::string as task_id,
+        'i9_section_2_id' as task_id_type,
+        'Global Service Center' as team,
+        'HR Experience' as operational_unit,
+        'i9_e_verify' as task_type,
+        'i9_section_2' as task_subtype,
+        i9_2.created_at as started_at,
+        greatest_ignore_nulls(i9_2.approved_at, i9_2.rejected_at) as completed_at,
+        datediff(hour, i9_2.created_at, completed_at) as duration_hours
+    from {{ ref('stg_deel_public__i9_sections_2') }} as i9_2
+        inner join int_eor_contracts as e
+            on i9_2.contract_id = e.contract_id
+),
+
 unioned_tasks as (
     select *
     from mobility_tasks
@@ -129,6 +232,31 @@ unioned_tasks as (
 
     select *
     from payment_ops_events
+
+    union all
+
+    select *
+    from gsc_expenses
+
+    union all
+
+    select *
+    from gsc_payslips
+
+    union all
+
+    select *
+    from gsc_tax_documents
+
+    union all
+
+    select *
+    from gsc_i9_section_1
+
+    union all
+
+    select *
+    from gsc_i9_section_2
 ),
 
 final as (
@@ -152,7 +280,7 @@ final as (
         completed_at,
 
         -- Primary key
-        {{ dbt_utils.generate_surrogate_key(['task_id', 'task_id_type', 'task_type']) }} as unique_key
+        {{ dbt_utils.generate_surrogate_key(['task_id', 'task_id_type', 'task_type', 'started_at']) }} as unique_key
 
     from unioned_tasks
 )

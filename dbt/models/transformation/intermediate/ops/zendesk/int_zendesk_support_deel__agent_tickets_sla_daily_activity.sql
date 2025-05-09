@@ -23,7 +23,7 @@ slas as (
     from {{ ref('int_zendesk_support_deel__slas') }}
     where
         metric_granularity = 'ticket'
-        and metric in ('first_reply_time', 'next_reply_time', 'resolution_time', 'requester_wait_time')
+        and metric in ('first_reply_time', 'next_reply_time', 'resolution_time', 'requester_wait_time', 'periodic_update_time')
 ),
 
 date_spine as (
@@ -65,6 +65,7 @@ ticket_sla_breach_count as ( -- aggregates SLA breach count on a ticket x assign
         count_if(metric = 'next_reply_time') as next_reply_breach_count,
         count_if(metric = 'requester_wait_time') as requester_wait_time_breach_count,
         count_if(metric = 'resolution_time') as resolution_time_breach_count,
+        count_if(metric = 'periodic_update_time') as periodic_update_time_breach_count,
         count_if(
             metric = 'first_reply_time' -- second clause checks if the metric is still unfulfilled, or was not fulfilled on the day of the breach
             and (is_metric_fulfilled = false or sla_breached_at::date < metric_fulfilled_at::date)
@@ -104,6 +105,8 @@ ticket_sla_fulfillments as (
             as requester_wait_time_sla_not_breached_by_agent_fulfillment_count,
         count_if(metric = 'resolution_time' and not coalesce(sla_breach_assignee_id = metric_fulfilled_assignee_id, false))
             as resolution_time_sla_not_breached_by_agent_fulfillment_count,
+        count_if(metric = 'periodic_update_time' and not coalesce(sla_breach_assignee_id = metric_fulfilled_assignee_id, false))
+            as periodic_update_time_sla_not_breached_by_agent_fulfillment_count,
         count_if(metric = 'first_reply_time' and sla_breach_assignee_id = metric_fulfilled_assignee_id)
             as first_reply_time_sla_breached_fulfillment_count,
         count_if(metric = 'next_reply_time' and sla_breach_assignee_id = metric_fulfilled_assignee_id)
@@ -263,6 +266,7 @@ final as (
         sla_breaches.next_reply_breach_count as next_reply_breach_count_by_agent,
         sla_breaches.requester_wait_time_breach_count as requester_wait_time_breach_count_by_agent,
         sla_breaches.resolution_time_breach_count as resolution_time_breach_count_by_agent,
+        sla_breaches.periodic_update_time_breach_count as periodic_update_time_breach_count_by_agent,
 
         sla_fulfillments.first_reply_time_sla_breached_fulfillment_count as first_reply_time_sla_breached_fulfillment_count_by_agent,
         sla_fulfillments.next_reply_time_sla_breached_fulfillment_count as next_reply_time_sla_breached_fulfillment_count_by_agent,
@@ -284,6 +288,8 @@ final as (
         sla_fulfillments.requester_wait_time_sla_not_breached_by_agent_fulfillment_count
             as requester_wait_time_sla_not_breached_fulfillment_count_by_agent,
         sla_fulfillments.resolution_time_sla_not_breached_by_agent_fulfillment_count as resolution_time_sla_not_breached_fulfillment_count_by_agent,
+        sla_fulfillments.periodic_update_time_sla_not_breached_by_agent_fulfillment_count
+            as periodic_update_time_sla_not_breached_fulfillment_count_by_agent,
 
         -- Falcon flags
         max(overdues.days_since_frt_first_breached) as days_since_frt_first_breached_and_still_unreplied, -- max has be taken here as NRT and FRT can breach on the same day so this avoids duplicate rows
@@ -297,14 +303,6 @@ final as (
 
     from
         ticket_activity_joined as ta
-        -- ensures that ticket ids are only joined on the days between the start and end date of the sla data
-        --         inner join ticket_range as t
-        --             on ta.date between date(t.start_date) and date(t.end_date)
-        -- joins the user ids onto the tickets on the days when an activity for that user has happened
-        --         left join ticket_activity_joined as ta
-        --             on
-        --                 t.ticket_id = ta.ticket_id
-        --                 and date_spine.date = ta.date
         -- joins SLA breach count for each ticket x user on the day that it happened
         left join ticket_sla_breach_count as sla_breaches
             on
