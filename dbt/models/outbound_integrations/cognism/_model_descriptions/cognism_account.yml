@@ -32,4 +32,3 @@ models:
       - name: account_website_domain
         description: |
           {{ doc("cognism_account_account_website_domain") }}
-
