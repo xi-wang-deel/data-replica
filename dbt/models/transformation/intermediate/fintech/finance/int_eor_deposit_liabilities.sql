@@ -157,7 +157,7 @@ deposit_paid as (
             on
                 dhr.invoice_id = i.invoice_id
                 -- some refund processes can change the status of the deposit invoice to "refunded"
-                and i.status in ('paid', 'refunded')
+                and i.status in ('paid', 'refunded', 'pending', 'processing', 'credited')
     group by all
 ),
 
