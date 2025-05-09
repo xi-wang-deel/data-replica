@@ -4,6 +4,10 @@
 Public contract identification
 {% enddocs %}
 
+{% docs rpt_country_manager_benefits_report_thanksben_allianz__contract_id %}
+Public contract identification
+{% enddocs %}
+
 {% docs rpt_country_manager_benefits_report_thanksben_allianz__benefits_status %}
 Enrollment status of the benefit during the relevant period
 {% enddocs %}
@@ -38,6 +42,10 @@ Net addition reported in the gross to net payroll report
 
 {% docs rpt_country_manager_benefits_report_thanksben_allianz__invoice_health_allowance_plan_cost %}
 Invoiced cost for the health allowance plan, adjusted to 95% of the original total
+{% enddocs %}
+
+{% docs rpt_country_manager_benefits_report_thanksben_allianz__has_many_benefits_plans %}
+Boolean, identifies if contract has more than 1 benefit plan
 {% enddocs %}
 
 {% docs rpt_country_manager_benefits_report_thanksben_allianz__month %}

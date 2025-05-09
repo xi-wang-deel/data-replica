@@ -12,10 +12,17 @@ models:
       - name: unique_key
         description: |
           {{ doc("rpt_country_manager_benefits_report_thanksben_allianz__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
 
       - name: contract_oid
         description: |
           {{ doc("rpt_country_manager_benefits_report_thanksben_allianz__contract_oid") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("rpt_country_manager_benefits_report_thanksben_allianz__contract_id") }}          
 
       - name: benefits_status
         description: |
@@ -53,13 +60,13 @@ models:
         description: |
           {{ doc("rpt_country_manager_benefits_report_thanksben_allianz__invoice_health_allowance_plan_cost") }}
 
+      - name: has_many_benefits_plans
+        description: |
+          {{ doc("rpt_country_manager_benefits_report_thanksben_allianz__has_many_benefits_plans") }}          
+
       - name: month
         description: |
           {{ doc("rpt_country_manager_benefits_report_thanksben_allianz__month") }}
-
-      - name: work_cycle_start
-        description: |
-          {{ doc("rpt_country_manager_benefits_report_thanksben_allianz__work_cycle_start") }}
 
       - name: benefits_end_at
         description: |

@@ -68,7 +68,7 @@ fact_withdrawals as (
     from {{ ref('fact_withdrawals') }}
     where
         status = 'paid'
-        and purpose not in ('client_refund')
+        and purpose in ('contractor_payment', 'nium_account_closure')
         and withdrawal_id not in (24503, 116, 136, 2212, 6996, 6078, 6995) -- issue from 2019 & 2020. 7 withdrawal with $0 amounts. Not possible to withdraw 0 dollars
 ),
 
