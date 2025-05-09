@@ -579,3 +579,15 @@ models:
       - name: key_client_tier_exception
         description: |
           {{ doc("stg_gainsight_deel__company__key_client_tier_exception") }}
+      
+      - name: is_mdm_enabled
+        description: |
+          {{ doc("gainsight_organizations__is_mdm_enabled") }}
+      
+      - name: is_host_agent_enabled
+        description: |
+          {{ doc("gainsight_organizations__is_host_agent_enabled") }}
+      
+      - name: total_dlm_enrolled_items
+        description: |
+          {{ doc("gainsight_organizations__total_dlm_enrolled_items") }}

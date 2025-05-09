@@ -14,6 +14,7 @@
     with organizations as (
         select
             organization_id,
+            organization_uuid,
             account_id as sf_account_id,
             'https://admin.deel.network/organizations/' || organization_id || '/overview' as admin_link,
             iff(lower(name) = 'null', 'Customer did not name organization', name) as organization_name,
@@ -479,7 +480,7 @@
             and last_group_category_ever in ('L1 Support', 'L2 Support')
         group by 1
 
-        union
+        union all
 
         select
             organization_id,
@@ -593,6 +594,29 @@
         from {{ ref('int_csm_segment') }}
     ),
 
+    deel_it_booleans as (
+        select
+            deel_organization_uuid as organization_uuid,
+            mdm_enabled as is_mdm_enabled,
+            host_agent_enabled as is_host_agent_enabled
+        from {{ ref('fact_deel_it_organizations') }}
+        where organization_uuid is not null
+        qualify (row_number() over( partition by organization_uuid order by created_at desc)) = 1
+    ),
+
+    dlm_enrollment as (
+        select
+            assigned_organization_id as organization_uuid,
+            count(distinct id) as total_dlm_enrolled_items
+        from {{ ref('fact_deel_it_items') }}
+        where
+            status = 'active'
+            and is_dlm_enrolled
+            and dlm_enrollment_date >= ((dateadd('month', -12, date_trunc('month', current_date()))))
+            and organization_uuid is not null
+        group by 1
+    ),
+
     -----------------------
     -----------------------
 
@@ -650,12 +674,13 @@
             gp_churn.count_gp_entity_hard_churn,
             o.count_entities,
             otu.total_reporting_tool_usage,
+            dlm.total_dlm_enrolled_items,
 
             -- Contracts
             o.count_milestone_contracts_active as count_contracts_active_milestone,
             o.count_fixed_contracts_active as count_contracts_active_fixed,
             o.count_payg_contracts_active as count_contracts_active_payg,
-            o.count_hris_contracts_active as count_contracts_active_hris,      
+            o.count_hris_contracts_active as count_contracts_active_hris,
             o.count_total_contracts_active_w_premium as count_contracts_active_w_premium,
             business_unit_metrics.count_total_contracts_active as count_contracts_active_total,
             business_unit_metrics.count_eor_contracts_active as count_contracts_active_eor,
@@ -767,6 +792,8 @@
             high_growth_flag.is_high_growth_client_6m_based_on_initial_segment,
             high_growth_flag.is_high_growth_client_12m_based_on_initial_segment,
             coalesce(pfrl.organization_id is not null, false) as is_in_payroll_funding_reminders_list,
+            dit.is_mdm_enabled,
+            dit.is_host_agent_enabled,
 
             -- Dates
             o.min_payment_date,
@@ -850,6 +877,10 @@
                 on o.organization_id = business_unit_metrics.organization_id
             left join csm_segment
                 on o.organization_id = csm_segment.organization_id
+            left join deel_it_booleans as dit
+                on o.organization_uuid = dit.organization_uuid
+            left join dlm_enrollment as dlm
+                on o.organization_uuid = dlm.organization_uuid
     )
 
     select *

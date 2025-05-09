@@ -301,3 +301,15 @@ The highest number of days between the due date and current date, pulled from th
 {% docs gainsight_organizations__total_reporting_tool_usage %}
 The total number of times the Reporting Tool was used (Total Dashboard Usage + Total Custom Data Report Usage) in the last month.
 {% enddocs %}
+
+{% docs gainsight_organizations__is_mdm_enabled %}
+Organizations with at least 1 security product: mdm.
+{% enddocs %}
+
+{% docs gainsight_organizations__is_host_agent_enabled %}
+Organizations with at least 1 security product: host agent.
+{% enddocs %}
+
+{% docs gainsight_organizations__total_dlm_enrolled_items %}
+Number of DLM enrolled items per organization.
+{% enddocs %}
