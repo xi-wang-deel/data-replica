@@ -101,6 +101,12 @@ view: fact_admin_tags {
     sql: ${TABLE}."IS_PAY_GROUP";;
   }
 
+  dimension: is_tlc_client {
+    type: yesno
+    description: "Identifies organizations with 'payroll tlc' in their tag name"
+    sql: ${TABLE}."TAG_NAME" LIKE '%payroll tlc%' ;;
+  }
+
   ##### MEASURES #####
 
   measure: count {
