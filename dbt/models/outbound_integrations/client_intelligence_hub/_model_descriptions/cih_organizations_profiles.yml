@@ -12,7 +12,7 @@ models:
         data_tests:
           - unique
           - not_null
-        data_type: number
+        data_type: text
 
       - name: organization_id
         data_type: number
@@ -29,3 +29,14 @@ models:
       - name: profile_email
         data_type: string
 
+      - name: profile_management_level
+        data_type: string
+
+      - name: profile_mobile_phone_number
+        data_type: string
+
+      - name: profile_linkedin_url
+        data_type: string
+
+      - name: profile_country
+        data_type: string

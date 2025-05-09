@@ -138,3 +138,38 @@ models:
         description: |
           {{ doc("cih_organizations_overview__call_spotlight_next_steps") }}
 
+      - name: is_golden_organization
+        data_type: boolean
+        description: |
+          {{ doc("cih_organizations_overview__is_golden_organization") }}
+
+      - name: golden_threshold
+        data_type: int
+        description: |
+          {{ doc("cih_organizations_overview__golden_threshold") }}
+
+      - name: total_points
+        data_type: int
+        description: |
+          {{ doc("cih_organizations_overview__total_points") }}
+
+      - name: activities_json
+        data_type: array
+        description: |
+          {{ doc("cih_organizations_overview__activities_json") }}
+
+      - name: total_escalations
+        data_type: int
+        description: |
+          {{ doc("cih_organizations_overview__total_escalations") }}
+
+      - name: open_escalations
+        data_type: int
+        description: |
+          {{ doc("cih_organizations_overview__open_escalations") }}
+
+      - name: closed_escalations
+        data_type: int
+        description: |
+          {{ doc("cih_organizations_overview__closed_escalations") }}
+

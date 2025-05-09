@@ -16,6 +16,10 @@ models:
           - unique
           - not_null
 
+      - name: account_id
+        description: |
+          {{ doc("int_account_users__account_id") }}
+
       - name: email_enriched
         description: |
           {{ doc("stg_zoominfo_deel_contacts__zoominfo_email") }}

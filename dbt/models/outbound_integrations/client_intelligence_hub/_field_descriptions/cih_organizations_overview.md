@@ -76,3 +76,31 @@ Last call summary for the organization registered in Gong.
 {% docs cih_organizations_overview__call_spotlight_next_steps %}
 Last call next steps for the organization registered in Gong.
 {% enddocs %}
+
+{% docs cih_organizations_overview__is_golden_organization %}
+Boolean to validate if the organization is golden deel
+{% enddocs %}
+
+{% docs cih_organizations_overview__golden_threshold %}
+Minimum value of points to be Golden Deel
+{% enddocs %}
+
+{% docs cih_organizations_overview__total_points %}
+Current Golden Deel Total points of the organization
+{% enddocs %}
+
+{% docs cih_organizations_overview__activities_json %}
+Last 7 weeks of activities count per type and role
+{% enddocs %}
+
+{% docs cih_organizations_overview__total_escalations %}
+Total number of escalations
+{% enddocs %}
+
+{% docs cih_organizations_overview__open_escalations %}
+Current open escalations
+{% enddocs %}
+
+{% docs cih_organizations_overview__closed_escalations %}
+Closed Escalations
+{% enddocs %}

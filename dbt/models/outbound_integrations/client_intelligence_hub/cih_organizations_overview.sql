@@ -184,6 +184,53 @@ organizations_last_call_infos as (
     qualify row_number() over (partition by o.organization_id order by call.call_start_date desc) = 1
 ),
 
+organizations_golden_deel as (
+
+select organization_id,
+    is_golden_organization,
+    golden_threshold,
+    total_points
+from {{ ref('golden_deel') }}
+
+),
+
+organizations_escalations as (
+    select
+        organization_id,
+        total_escalations,
+        open_escalations,
+        closed_escalations
+        from {{ ref('fact_success_organization_monthly') }}
+        where reporting_month = dateadd(month,-1,date_trunc(month,current_date))
+),
+
+organizations_all_activities as (
+    select date_trunc(week,a.completed_at) as completed_week,
+    o.organization_id,
+    coalesce(a.activity_type,'Other') as activity_type,
+    coalesce(a.activity_owner_role,'Other') as activity_owner_role,
+    count(a.activity_id) as count_activities
+    from {{ ref('salesforce_activities') }} a
+    left join {{ ref('dim_organization') }} as o
+    on a.account_id = o.account_id
+    where a.is_past
+    and a.account_id is not null
+    and a.completed_at >= dateadd(week,-7,date_trunc(week,current_date))
+    group by all
+),
+
+organizations_weekly_activities as (
+    select organization_id,
+    array_agg(object_construct(
+            'type', activity_type,
+            'role', activity_owner_role,
+            'week', completed_week,
+            'activities', to_number(count_activities, 38, 2)
+        )) as activities_json
+from organizations_all_activities
+group by all
+),
+
 final as (
     select
         o.organization_id,
@@ -214,7 +261,14 @@ final as (
         olci.call_start_date,
         olci.call_participants,
         olci.call_spotlight_brief,
-        olci.call_spotlight_next_steps
+        olci.call_spotlight_next_steps,
+        ogd.is_golden_organization,
+        ogd.golden_threshold,
+        ogd.total_points,
+        owa.activities_json,
+        oe.total_escalations,
+        oe.open_escalations,
+        oe.closed_escalations
 
     from organizations as o
         left join organizations_balance_transactions as obt on o.organization_id = obt.organization_id
@@ -225,6 +279,10 @@ final as (
         left join organizations_current_order_form_infos as ocofi on o.organization_id = ocofi.organization_id
         left join organizations_invoices_amount as oia on o.organization_id = oia.organization_id
         left join organizations_last_call_infos as olci on o.organization_id = olci.organization_id
+        left join organizations_golden_deel as ogd on o.organization_id = ogd.organization_id
+        left join organizations_escalations as oe on o.organization_id = oe.organization_id
+        left join organizations_weekly_activities as owa on o.organization_id = owa.organization_id
+
 )
 
 select *

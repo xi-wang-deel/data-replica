@@ -94,6 +94,7 @@ final as (
     select
         -- IDs
         au.account_user_id,
+        au.account_id,
         au.contact_id,
         au.lead_id,
 
