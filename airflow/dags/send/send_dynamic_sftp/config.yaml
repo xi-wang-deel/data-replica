@@ -57,7 +57,7 @@
   secret: AMAZON_DEEL_AU_SFTP
   schema: dbt_customer_analytics
   table: deel_dsp_payroll_report
-  sftp_folder_name: "/"
+  sftp_folder_name: ""
   file_prefix: deel_au_payroll_report
   date_format: "%Y%m%d"
   encrypt_data: true
@@ -72,7 +72,7 @@
   secret: AMAZON_DEEL_AU_SFTP
   schema: dbt_customer_analytics
   table: deel_dsp_employee_profile_report
-  sftp_folder_name: "/"
+  sftp_folder_name: ""
   file_prefix: deel_au_employee_profile
   date_format: "%Y%m%d"
   encrypt_data: true
@@ -87,7 +87,7 @@
   secret: AMAZON_DEEL_AU_SFTP
   schema: dbt_customer_analytics
   table: deel_dsp_payroll_pto_report
-  sftp_folder_name: "/"
+  sftp_folder_name: ""
   file_prefix: deel_au_payroll_pto
   date_format: "%Y%m%d"
   encrypt_data: true
