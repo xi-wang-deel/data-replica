@@ -363,7 +363,7 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
                         last_name as "lastName",
                         email as "email",
                         linkedin_url as "linkedinUrl",
-                        website as "website"
+                        website as "accountWebsite"
                     from {self.source_snowflake_database}.dbt_cognism.cognism_account_user
                 ),
                 enriched_contacts as (
