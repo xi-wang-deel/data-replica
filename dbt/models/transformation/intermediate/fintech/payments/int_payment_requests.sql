@@ -46,7 +46,7 @@ with automations as (
 payment_request_parts as (
     select
         p.payment_request_id,
-        pa.payment_id,
+        p.payment_id,
         p.currency,
         p.result as psp_response_payload,
         pa.first_automation_status,
