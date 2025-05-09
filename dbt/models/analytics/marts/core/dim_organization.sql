@@ -281,7 +281,7 @@ order_forms as (
         min(order_form_start_date) as first_order_form_start_date,
         max(order_form_end_date) as last_order_form_end_date,
         boolor_agg(is_active_order_form) as has_active_order_form,
-        boolor_agg(is_active_or_signed_order_form) as has_active_or_signed_order_form,
+        boolor_agg(is_active_or_signed_order_form) as has_active_or_signed_order_form
     from {{ ref('int_order_forms') }}
     group by 1
 ),
@@ -381,6 +381,7 @@ final as (
         base_organization.mobility_sdr_account_owner_email,
         base_organization.linkedin_url,
         base_organization.enabled_integrations,
+        base_organization.account_access_email_chain,
 
         -- Numbers
         base_organization.count_entities,

@@ -1,4 +1,4 @@
--- deel_hr_activation.sql
+-- deel_hr_activation
 
 {{ config(
     materialized = 'table',

@@ -477,6 +477,12 @@ view: dim_organization {
     sql: ${TABLE}."PARTNER_REF_CODE" ;;
   }
 
+  dimension: account_access_email_chain {
+    group_label: "1) Organization Dimensions"
+    type: string
+    sql: ${TABLE}."ACCOUNT_ACCESS_EMAIL_CHAIN" ;;
+  }
+
   dimension: netx_description {
     group_label: "1) Organization Dimensions"
     type: string
