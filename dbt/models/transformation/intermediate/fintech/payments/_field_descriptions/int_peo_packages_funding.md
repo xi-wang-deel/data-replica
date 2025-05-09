@@ -23,3 +23,7 @@ Total amount of the payment request, not including liabilities
 {% docs int_peo_packages_funding__csm %}
 User name of the CSM agent/team
 {% enddocs %}
+
+{% docs int_peo_packages_funding__payment_package_oid %}
+Sequential internal package oid
+{% enddocs %}

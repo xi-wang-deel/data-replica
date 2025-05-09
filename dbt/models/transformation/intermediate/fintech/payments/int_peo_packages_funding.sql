@@ -11,7 +11,7 @@
 
 with payroll_amounts as (
     select
-        package_name,
+        payout_package_id,
         currency as payroll_currency,
         sum(amount) as payroll_amount_wo_liabilities
     from {{ ref('int_payment_requests') }}
@@ -21,7 +21,8 @@ with payroll_amounts as (
 final as (
     select
         -- IDs
-        pp.client_ref as payment_package_id,
+        pp.client_ref as payment_package_oid,
+        pp.payment_package_id,
         ci.invoice_id,
         o.organization_id,
         le.legal_entity_id,
@@ -79,7 +80,7 @@ final as (
         left join {{ ref('base_organization') }} as o
             on le.organization_id = o.organization_id
         left join payroll_amounts as pa
-            on pp.name = pa.package_name
+            on pp.payment_package_id = pa.payout_package_id
     where
         pp.status in ('NEW', 'SUCCEEDED', 'PENDING', 'PENDING_CFM_APPROVAL')
 )

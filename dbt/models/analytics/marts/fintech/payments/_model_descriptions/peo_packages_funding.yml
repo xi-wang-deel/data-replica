@@ -16,6 +16,10 @@ models:
           - not_null
           - unique
 
+      - name: payment_package_oid
+        description: |
+          {{ doc("int_peo_packages_funding__payment_package_oid") }}
+
       - name: invoice_id
         description: |
           {{ doc("int_child_invoices__invoice_id") }}

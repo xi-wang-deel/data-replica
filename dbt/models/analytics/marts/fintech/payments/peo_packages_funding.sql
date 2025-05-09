@@ -14,6 +14,7 @@ with final as (
     select
         -- IDs
         payment_package_id,
+        payment_package_oid,
         invoice_id,
         organization_id,
         legal_entity_id,
