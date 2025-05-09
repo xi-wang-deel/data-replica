@@ -21,6 +21,15 @@ active_contracts as (
     group by all
 ),
 
+amp_events as (
+    select
+        payroll_event_id,
+        max(to_timestamp_tz(event_at)) as last_client_report_download_at
+    from {{ ref('stg_amplitude__events_internal') }}
+    where event_type = 'Cycles - Client payroll report'
+    group by payroll_event_id
+),
+
 ms_task as (
     select
         pt.payroll_event_id,
@@ -71,6 +80,35 @@ ms_task as (
         and pc.cycle_end_date < current_date()
 ),
 
+events_format as (
+    select distinct
+        ae.payroll_event_id,
+        mt.payroll_event_type,
+        mt.legal_entity_name,
+        mt.payroll_legal_entity_id,
+        mt.payroll_legal_entity_country_code,
+        mt.country_active_contracts,
+        mt.country_maturity,
+        mt.experience_type,
+        mt.cycle_start_date,
+        mt.cycle_end_date,
+        mt.last_payroll_submitted_at,
+        '1.5. Download Client Report' as task_name_ed,
+        null as task_template_id,
+        mt.payroll_current_version,
+        ae.last_client_report_download_at as task_completed_at
+
+    from amp_events as ae
+        inner join ms_task as mt
+            on ae.payroll_event_id = mt.payroll_event_id
+),
+
+all_task_gp as (
+    select * from events_format
+    union all
+    select * from ms_task
+),
+
 prev_task as (
     select
         *,
@@ -83,7 +121,7 @@ prev_task as (
             order by task_name_ed
         ) as previous_completed_task_at
 
-    from ms_task
+    from all_task_gp
 ),
 
 gp_final as (
@@ -180,7 +218,6 @@ eor_final as (
     where task_name_ed != '0. Payroll Report'
     order by payroll_event_id asc, task_name_ed asc
 ),
-
 
 final as (
     select *
