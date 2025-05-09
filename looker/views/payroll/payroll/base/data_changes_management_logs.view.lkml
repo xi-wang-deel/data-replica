@@ -63,13 +63,6 @@ view: data_changes_management_logs {
     sql: CAST(${TABLE}.synced_at AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension_group: last_checked {
-    type: time
-    description: "Last time the change was checked by a PRM"
-    timeframes: [raw,time,date,week,month,quarter,year]
-    sql: CAST(${TABLE}."LAST_CHECKED_AT" AS TIMESTAMP_NTZ) ;;
-  }
-
   dimension: sync_user_id {
     type: string
     description: "User id who synced the change log"
@@ -161,6 +154,31 @@ view: data_changes_management_logs {
   dimension: legal_entity_name {
     type: string
     sql: ${TABLE}."LEGAL_ENTITY_NAME" ;;
+  }
+
+  dimension: old_value {
+    type: string
+    description: "Previous value of the updated data_point"
+    sql: ${TABLE}.old_value ;;
+  }
+
+  dimension: new_value {
+    type: string
+    description: "Current value of the updated data_point"
+    sql: ${TABLE}.new_value ;;
+  }
+
+  dimension: employee_legal_name {
+    type: string
+    description: "Employee legal name"
+    sql: ${TABLE}.employee_legal_name ;;
+  }
+
+  dimension_group: effective_at {
+    type: time
+    description: "Time when change log will be valid - when changes will be realized"
+    timeframes: [raw,time,date,week,month,quarter,year]
+    sql: ${TABLE}.effective_at ;;
   }
 
 #########################
