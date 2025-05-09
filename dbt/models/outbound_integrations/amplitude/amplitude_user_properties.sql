@@ -19,6 +19,7 @@ with users as (
             user_id::varchar
         ) as deel_user_id,
         normalized_email,
+        has_active_direct_reports,
         updated_at
     from {{ ref('dim_user') }}
 ),
@@ -49,7 +50,8 @@ final as (
         object_construct(
             'hashed_email', sha2_binary(users.normalized_email, 256),
             'hashed_phone_number', sha2_binary(profiles.phone_number, 256),
-            'deel_user_id', users.deel_user_id
+            'deel_user_id', users.deel_user_id,
+            'has_active_direct_reports', users.has_active_direct_reports
         ) as user_properties,
         current_timestamp as updated_at
     from

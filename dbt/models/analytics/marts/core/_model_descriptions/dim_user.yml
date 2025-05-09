@@ -48,3 +48,6 @@ models:
 
       - name: unique_profiles_per_user
         description: "Number of unique profiles the user has"
+
+      - name: has_active_direct_reports
+        description: "Flag to identify if an user has active contracts under its user account"

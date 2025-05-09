@@ -161,6 +161,14 @@ mfa as (
     from {{ ref('stg_deel_public__mobile_mfa_devices') }}
 ),
 
+hris as (
+    select
+        user_id,
+        max(has_active_direct_reports) as has_active_direct_reports
+    from {{ ref('int_hris_profiles') }}
+    group by user_id
+),
+
 final as (
     select
 
@@ -196,6 +204,7 @@ final as (
         u.is_blocked,
         ud.totp_used_and_then_disabled,
         u.is_backup_email_verified,
+        hris.has_active_direct_reports,
 
         -- Integers
         u.totp_retry,
@@ -235,6 +244,8 @@ final as (
             on u.user_id = amplitude_users.user_id
         left join mfa
             on u.user_id = mfa.user_id
+        left join hris
+            on u.user_id = hris.user_id
 ----
 )
 

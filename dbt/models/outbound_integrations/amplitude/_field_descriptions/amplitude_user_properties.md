@@ -9,6 +9,9 @@ The change from user_id to user_uuid happened on December 6, 2023.
 {% docs amplitude_user_properties__user_properties %}
 A dictionary to map status to value, based on dim_user:
 {
-    hashed_email: hashed_email
+    hashed_email: hashed_email,
+    hashed_phone_number: hashed_phone_number,
+    deel_user_id: deel_user_id,
+    has_active_direct_reports: has_active_direct_reports
 }
 {% enddocs %}
