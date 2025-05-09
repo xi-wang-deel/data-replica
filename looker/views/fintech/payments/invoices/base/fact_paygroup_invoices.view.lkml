@@ -80,6 +80,16 @@ view: fact_paygroup_invoices {
     sql: CAST(${TABLE}."ISSUED_AT" AS TIMESTAMP_NTZ) ;;
     description: "Timestamp when invoice was issued"
   }
+  dimension: bill_to_legal_entity_id {
+    type: string
+    sql: ${TABLE}.bill_to_legal_entity_id ;;
+    description: "Legal entity id of invoice recipient, public.legalentities.id"
+  }
+  dimension: bill_from_legal_entity_id {
+    type: string
+    sql: ${TABLE}.bill_from_legal_entity_id ;;
+    description: "Legal entity id of invoice sender, public.legalentities.id"
+  }
   dimension: bill_to_legal_entity_name {
     type: string
     sql: ${TABLE}."BILL_TO_LEGAL_ENTITY_NAME" ;;
