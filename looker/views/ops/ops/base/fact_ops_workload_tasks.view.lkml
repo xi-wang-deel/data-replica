@@ -28,6 +28,23 @@ view: fact_ops_workload_tasks {
     type: string
     sql: ${TABLE}.task_id ;;
     description: "Unique idenfier for the task, relevant to the task type"
+    link: {
+      url:
+      "{% if task_id_type._value == 'ticket_id' %}
+        https://letsdeel.zendesk.com/agent/tickets/{{ task_id._value }}
+      {% elsif task_id_type._value == 'issue_key' %}
+        https://letsdeel.atlassian.net/browse/{{ task_id._value }}
+      {% elsif task_id_type._value == 'workbench_task_id' %}
+        https://admin.deel.network/ops-workbench/{{ task_id._value }}
+      {% elsif task_id_type._value == 'case_id' %}
+        https://admin.deel.network/mobility/case-management/cases/{{ task_id._value }}
+      {% elsif task_id_type._value == 'contract_oid' %}
+        https://admin.deel.network/contracts/{{ task_id._value }}
+      {% else %}
+        {{ task_id._value }}
+      {% endif %}"
+      label: "View Task"
+    }
   }
 
   dimension: unique_key {
@@ -56,6 +73,13 @@ view: fact_ops_workload_tasks {
     type: string
     sql: ${TABLE}.team ;;
     description: "The team that carries out the task"
+  }
+
+  dimension: operational_unit {
+    group_label: "Team"
+    type: string
+    sql: ${TABLE}.operational_unit ;;
+    description: "The Operational Unit linked to the task. This is normally the same as team, however it can differ for GSC."
   }
 
   dimension: task_type {
