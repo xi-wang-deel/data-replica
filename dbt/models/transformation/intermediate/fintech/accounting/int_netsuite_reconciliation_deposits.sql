@@ -339,13 +339,16 @@ final as ( /* add categorical fields and booleans descriptions */
         coalesce(deposit_currency = ns_currency, false) as is_currency_match,
         cast(
             case
+                when ns_journal_entry_id = 'JEINC71826449' then '04.04 netsuite only: manual JE revaluation'
                 when is_ns_automated_creation = false and source = 'netsuite' then '04.04 netsuite only: manual JE'
                 when source = 'deposit' then '03.00 platform only'
                 when source = 'netsuite' and ns_invoice_id is null and transaction_type = 'refund'
                     then '04.01 netsuite only: refund without invoice_id'
                 when source = 'netsuite' and ns_invoice_id is null then '04.01 netsuite only: without invoice_id'
                 when source = 'netsuite' and is_parent_invoice = true then '04.02 netsuite only: ns input is parent invoice'
-                when source = 'netsuite' and status not in ('paid', 'processing') then '04.03 netsuite only: not paid invoice'
+                when source = 'netsuite' and status in ('credited', 'pending')
+                    then '04.03 netsuite only: not paid invoice | credited, pending'
+                when source = 'netsuite' and status in ('failed', 'cancelled') then '04.03 netsuite only: not paid invoice | failed, cancelled'
                 when source = 'netsuite' then '04.00 netsuite only'
                 when is_lc_amount_match = true and is_usd_amount_match = true then '01.01 match without issues: lc and usd amount matching'
                 when is_lc_amount_match = true or is_usd_amount_match = true then '01.02 match without issues: lc or usd amount matching'
