@@ -52,6 +52,7 @@ class TestSalesforceSnowflakeEnrichmentHook(unittest.TestCase):
                     "COGNISM_ID": None,
                     "UNIQUE_KEY": "some-unique-key-company-1",
                     "INPUT_PARAMETERS": {
+                        "name": "account-name",
                         "linkedinUrl": "https://linkedin.com/xyz-company-linkedin",
                         "website": "www.xyz.com",
                         "domain": "xyz.com",
@@ -61,6 +62,7 @@ class TestSalesforceSnowflakeEnrichmentHook(unittest.TestCase):
                     "COGNISM_ID": "cognism-id",
                     "UNIQUE_KEY": "some-unique-key-company-1",
                     "INPUT_PARAMETERS": {
+                        "name": "account-name",
                         "linkedinUrl": "https://linkedin.com/xyz-company-linkedin",
                         "website": "www.xyz.com",
                         "domain": "xyz.com",
@@ -72,6 +74,7 @@ class TestSalesforceSnowflakeEnrichmentHook(unittest.TestCase):
                     "COGNISM_ID": "cognism-id",
                     "UNIQUE_KEY": "some-unique-key-company-2",
                     "INPUT_PARAMETERS": {
+                        "name": "account-name",
                         "linkedinUrl": "https://linkedin.com/acme-company-linkedin",
                         "website": "www.acme.com",
                         "domain": "acme.com",
@@ -83,6 +86,7 @@ class TestSalesforceSnowflakeEnrichmentHook(unittest.TestCase):
                     "COGNISM_ID": None,
                     "UNIQUE_KEY": "some-unique-key-company-2",
                     "INPUT_PARAMETERS": {
+                        "name": "account-name",
                         "linkedinUrl": "https://linkedin.com/acme-company-linkedin",
                         "website": "www.acme.com",
                         "domain": "acme.com",
@@ -107,7 +111,8 @@ class TestSalesforceSnowflakeEnrichmentHook(unittest.TestCase):
                         "linkedinUrl": "https://linkedin.com/john-doe",
                         "firstName": "John",
                         "lastName": "Doe",
-                        "email": "john.doe@mail.com"
+                        "email": "john.doe@mail.com",
+                        "accountWebsite": "account_website.com"
                     }
                 },
                 {
@@ -117,7 +122,8 @@ class TestSalesforceSnowflakeEnrichmentHook(unittest.TestCase):
                         "linkedinUrl": "https://linkedin.com/jane-doe",
                         "firstName": "Jane",
                         "lastName": "Doe",
-                        "email": "jane.doe@mail.com"
+                        "email": "jane.doe@mail.com",
+                        "accountWebsite": "account_website.com"
                     }
                 }
             ],
@@ -129,7 +135,8 @@ class TestSalesforceSnowflakeEnrichmentHook(unittest.TestCase):
                         "linkedinUrl": "https://linkedin.com/Texas-cowboy",
                         "firstName": "Texas",
                         "lastName": "Cowboy",
-                        "email": "texas.cowboy@mail.com"
+                        "email": "texas.cowboy@mail.com",
+                        "accountWebsite": "account_website.com"
                     }
                 }
             ],
@@ -141,7 +148,8 @@ class TestSalesforceSnowflakeEnrichmentHook(unittest.TestCase):
                         "linkedinUrl": "https://linkedin.com/Joao-doe",
                         "firstName": "Joao",
                         "lastName": "Doe",
-                        "email": "joao.doe@mail.com"
+                        "email": "joao.doe@mail.com",
+                        "accountWebsite": "account_website.com"
                     }
                 }
             ]

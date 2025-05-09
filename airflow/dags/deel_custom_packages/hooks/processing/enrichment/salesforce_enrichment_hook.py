@@ -300,6 +300,7 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
                     select
                         account_id as "account_id",
                         cognism_id as "cognism_id",
+                        account_name as "name",
                         account_website as "website",
                         account_website_domain as "domain",
                         linkedin_url as "linkedinUrl"
