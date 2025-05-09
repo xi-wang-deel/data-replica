@@ -457,6 +457,20 @@ view: +fact_advances {
     description: "The sum of advance amounts w/o discount amounts and repayments with status = lost or overdue"
   }
 
+  # Defaulted defined as lost or overdue == due_date > current_date - 6 months
+  measure: total_amount_defaulted {
+    type: sum
+    group_label: "3) Repayments Measures"
+    sql: case
+          when ((${status} = 'lost') or ( ${status} = 'overdue' and ${due_date} > DATEADD(month, -6, current_date)))
+          then ${advance_amount_usd} - ${repayment_amount_usd}
+          else 0
+        end;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
+    drill_fields: [detail*]
+    description: "The sum of advance amounts w/o discount amounts and repayments with status = lost or (status = overdue AND due_date > current_date - 6 months)"
+  }
+
   measure: count_new_users {
     type: count_distinct
     group_label: "1) General Measures"
