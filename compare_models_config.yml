@@ -1,18 +1,21 @@
 # Specify the production model to test against
-database:
-schema:
-model:
+database: customer_analytics_reporting
+schema: ddd_people
+model: dim_workers_source
 
 # Specify the development model - this will find the database and schema automatically
-dev_model:
+dev_model: dim_workers_source
 
 # Specify the primary key for both models, the naming here needs to be identical
-pk:
+pk: deel_people_id
 
 # Specify any renamed columns or columns to exclude in the comparison
 #  Enter the renamed columns as key-value pairs in a dictionary - {original column: renamed column}
-exclude_columns: []
-renamed_columns: {}
+exclude_columns: ['manager_user_id', 'user_id', 'contract_created_at', 'contract_url', 'contract_scope', 'payroll_department',
+        'payroll_division', 'annualized_compensation_estimated', ]
+renamed_columns: {full_name: preferred_full_name, nationality: nationality_country_name, phone_number: personal_phone_number,
+                  street: home_address_street, state_province: home_address_state, city: home_address_city, zip_code: home_address_zip_code,
+                  seniority_level: seniority, count_direct_reports: direct_reports_count }
 
 # Specify the number of rows to display in the column level comparison output, defaults to 10 rows
 row_limit:

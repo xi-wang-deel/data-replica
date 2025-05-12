@@ -17,7 +17,7 @@ with hris_employees as (
 direct_report_count as ( -- Counts the number of direct reports per Manager
     select
         he.manager_deel_people_id,
-        count(distinct he.deel_people_id) as count_direct_reports
+        count(distinct he.deel_people_id) as direct_reports_count
     from hris_employees as he
     where
         he.manager_worker_id is not null
@@ -47,13 +47,14 @@ final as (
         -- Identity Fields
         he.preferred_first_name,
         he.preferred_last_name,
-        he.full_name,
+        he.preferred_full_name,
         he.legal_first_name,
         he.legal_middle_name,
         he.legal_last_name,
         he.work_email,
         he.date_of_birth,
-        he.nationality,
+        he.nationality_country_code,
+        he.nationality_country_name,
 
         -- Contact Details
         he.phone_number,
@@ -91,7 +92,7 @@ final as (
         he.contract_status,
         he.contract_url,
         he.contract_scope,
-        he.seniority_level,
+        he.seniority,
         he.job_title,
         c.group_name,
         c.payroll_department,
@@ -110,8 +111,8 @@ final as (
         he.manager_last_name,
         he.manager_work_email,
         he.manager_worker_id,
-        drc.count_direct_reports,
-        coalesce(drc.count_direct_reports >= 1, false) as is_manager,
+        drc.direct_reports_count,
+        coalesce(drc.direct_reports_count >= 1, false) as is_manager,
 
         -- Work
         he.is_worker_active,
@@ -130,7 +131,8 @@ final as (
         he.timezone,
 
         -- Custom Fields
-        he.custom_fields
+        he.custom_fields,
+        he.org_structures
 
     from hris_employees as he
         left join direct_report_count as drc

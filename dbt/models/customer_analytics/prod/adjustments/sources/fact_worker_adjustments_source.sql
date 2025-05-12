@@ -66,11 +66,11 @@ result_eor as (
         c.organization_uuid as organization_id,
         ar.contract_oid as contract_id,
         apw.deel_people_id as submitted_by_deel_people_id,
-        apw.deel_people_id as reviewed_by_deel_people_id,
+        rpw.deel_people_id as reviewed_by_deel_people_id,
         ar.created_at,
         le.name as payroll_entity_name,
         c.contract_type,
-        w.full_name as worker_name,
+        w.preferred_full_name as worker_name,
         ar.adjustment_title,
         ar.description,
         prc.label as adjustment_type,
@@ -95,11 +95,16 @@ result_eor as (
         c.contract_country_code,
         ar.vendor_name as vendor
     from {{ ref('stg_deel_adjustments__adjustments') }} as ar
-        inner join {{ ref('ddd_int_worker_contracts') }} as c on ar.contract_oid = c.contract_oid
-        inner join {{ ref('ddd_int_workers') }} as w on c.hris_profile_id = w.hris_profile_id
-        inner join {{ ref('stg_deel_public__eor_contracts') }} as ec on c.contract_id = ec.contract_id
-        inner join {{ ref('stg_deel_public_eor__eors') }} as e on ec.eor_id = e.eor_id
-        inner join {{ ref('stg_deel_public__legal_entities') }} as le on e.legal_entity_id = le.legal_entity_id
+        inner join {{ ref('ddd_int_worker_contracts') }} as c
+            on ar.contract_oid = c.contract_oid
+        inner join {{ ref('ddd_int_workers') }} as w
+            on c.hris_profile_id = w.hris_profile_id
+        inner join {{ ref('stg_deel_public__eor_contracts') }} as ec
+            on c.contract_id = ec.contract_id
+        inner join {{ ref('stg_deel_public_eor__eors') }} as e
+            on ec.eor_id = e.eor_id
+        inner join {{ ref('stg_deel_public__legal_entities') }} as le
+            on e.legal_entity_id = le.legal_entity_id
         inner join {{ ref('stg_deel_employment__payroll_settings') }} as ps
             on
                 le.legal_entity_id = ps.payroll_legal_entity_id
@@ -107,20 +112,25 @@ result_eor as (
                 and ps.is_latest_payroll_setting = true
 
         -- Get reporter profile
-        inner join {{ ref('stg_deel_public__profile') }} as ap on ar.adjuster_profile_id = ap.profile_id
-        left join profile_id_mapping as apw on ar.adjuster_profile_id = apw.profile_id
+        inner join {{ ref('stg_deel_public__profile') }} as ap
+            on ar.adjuster_profile_id = ap.profile_id
+        left join profile_id_mapping as apw
+            on ar.adjuster_profile_id = apw.profile_id
 
         -- Get reviewer profile
-        left join adjustment_reviews as adjrev on ar.adjustments_id = adjrev.adjustment_id
-        left join {{ ref('stg_deel_public__profile') }} as rp on adjrev.reviewer_profile_id = rp.profile_id
-        left join profile_id_mapping as rpw on adjrev.reviewer_profile_id = rpw.profile_id
-
+        left join adjustment_reviews as adjrev
+            on ar.adjustments_id = adjrev.adjustment_id
+        left join {{ ref('stg_deel_public__profile') }} as rp
+            on adjrev.reviewer_profile_id = rp.profile_id
+        left join profile_id_mapping as rpw
+            on adjrev.reviewer_profile_id = rpw.profile_id
         left join {{ ref('stg_deel_employment__payroll_events') }} as ope
             on
                 ps.payroll_settings_id = ope.payroll_settings_id
                 and ope.state = 'OPEN'
                 and ope.payroll_event_type = 'REGULAR'
-        left join {{ ref('stg_deel_adjustments__categories') }} as ac on ar.adjustment_category_id = ac.category_id
+        left join {{ ref('stg_deel_adjustments__categories') }} as ac
+            on ar.adjustment_category_id = ac.category_id
         left join category_contract_types as acct
             on
                 ac.category_id = acct.adjustment_category_id
@@ -129,9 +139,12 @@ result_eor as (
             on
                 prc.system_name = acct.payroll_report_column_system_name::text
                 and prc.system_name in ('ALLOWANCE', 'BONUS', 'SALARY_ADVANCE', 'EXPENSE')
-        left join {{ ref('stg_deel_adjustments__category_groups') }} as acg on ac.adjustment_category_group_id = acg.category_group_id
-        left join eor_hourly_reports as hr on ar.adjustments_id = hr.adjustment_service_id
-        left join payroll_event_adjustments as pe on ar.adjustments_id = pe.adjustment_id
+        left join {{ ref('stg_deel_adjustments__category_groups') }} as acg
+            on ac.adjustment_category_group_id = acg.category_group_id
+        left join eor_hourly_reports as hr
+            on ar.adjustments_id = hr.adjustment_service_id
+        left join payroll_event_adjustments as pe
+            on ar.adjustments_id = pe.adjustment_id
 
     where
         ar.adjustment_status not in ('DECLINED', 'DRAFT')

@@ -53,6 +53,13 @@ with inputs as (
 select
     {{ dbt_utils.generate_surrogate_key(['worker_profile_id', 'organization_id', 'category', 'field_name', 'old_value', 'new_value', 'changed_at']) }}
         as unique_key,
-    *
+    worker_profile_id as deel_people_id,
+    organization_id,
+    category,
+    field_name,
+    old_value,
+    new_value,
+    changed_at,
+    month
 from inputs
 group by all

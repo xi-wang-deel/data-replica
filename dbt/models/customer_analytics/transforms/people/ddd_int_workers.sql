@@ -163,6 +163,43 @@ worker_department as (
     where hos.org_structure_type = 'DEPARTMENT'
 ),
 
+org_structures as (
+    select
+        hris_profile_id,
+        array_agg(
+            object_construct(
+                'id', hris_org_structure_id,
+                'name', org_structure_name,
+                'positions', positions
+            )
+        ) as org_structures
+            from (
+                select
+                    hpos.hris_profile_id,
+                    hstruct.hris_org_structure_id,
+                    hstruct.org_structure_name,
+                    array_agg(
+                        object_construct(
+                            'team', hteam.hris_team_name,
+                            'teamId', hteam.hris_team_id,
+                            'role', hr.role_name,
+                            'roleId', hr.role_uuid,
+                            'supportive', hpos.is_supportive
+                        )
+                    ) as positions
+                from {{ ref('stg_deel_public__hris_positions') }} as hpos
+                    inner join {{ ref('stg_deel_public__hris_teams') }} as hteam
+                        on hteam.hris_team_id = hpos.hris_team_id
+                    inner join {{ ref('stg_deel_public__hris_org_structures') }} as hstruct
+                        on hstruct.hris_org_structure_id = hteam.hris_org_structure_id
+                    left join {{ ref('stg_deel_public__roles') }} as hr
+                        on hr.role_uuid = hpos.role_id
+                where hpos.is_supportive = false
+                group by hpos.hris_profile_id, hstruct.hris_org_structure_id, hstruct.org_structure_name
+    )
+    group by 1
+),
+
 final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional attributes
     select
         hp.hris_profile_oid as deel_people_id,
@@ -195,7 +232,7 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
 
         c.job_title,
         c.contract_name,
-        c.seniority_level,
+        c.seniority_level as seniority,
         c.worker_status,
         c.contract_state,
         c.contract_country_code,
@@ -215,7 +252,7 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
         hp.legal_first_name,
         hp.legal_middle_name,
         hp.legal_last_name,
-        hp.full_name,
+        hp.full_name as preferred_full_name,
         hp.preferred_first_name,
         hp.preferred_last_name,
         hp.preferred_name,
@@ -225,7 +262,8 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
         hp.manager_work_email,
         hp.date_of_birth,
         hp.hp_country,
-        n.code as nationality,
+        n.code as nationality_country_code,
+        country.name as nationality_country_name,
         hp.state,
         hp.email,
         hp.work_email,
@@ -278,7 +316,8 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
         end) / 365) as tenure_years,
 
         -- Custom Fields
-        hcp.custom_fields
+        hcp.custom_fields,
+        os.org_structures
 
     from hris_profiles as hp
         left join {{ ref('ddd_int_worker_contracts') }} as c
@@ -299,6 +338,10 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
             on hp.hris_profile_id = wl.hris_profile_id
         left join worker_department as wd
             on hp.hris_profile_oid = wd.hris_profile_id
+        left join {{ ref('stg_seeds_countries') }} as country
+            on n.code = country.alpha_2
+        left join org_structures as os
+            on hp.hris_profile_oid = os.hris_profile_id
     qualify row_number() over (partition by hp.hris_profile_id order by c.is_primary_employment desc nulls last, c.created_at desc) = 1
 )
 

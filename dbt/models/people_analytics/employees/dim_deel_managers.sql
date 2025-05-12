@@ -13,7 +13,7 @@ with recursive managers_multilayers as (
     -- Base case: Start with all workers and their direct managers
     select
         ws.worker_id,
-        ws.full_name as preferred_name,
+        ws.preferred_full_name as preferred_name,
         ws.manager_worker_id,
         concat(ws.manager_preferred_name, ' * ', ws.manager_worker_id, ' * ', ws.manager_work_email) as manager_route
     from

@@ -55,7 +55,7 @@ final as (
         coalesce(employee_plan.name, peo_benefits.plan_name) as employee_plan_name,
         year(peo_benefits.coverage_start_date) as benefit_plan_year,
 
-        w.full_name,
+        w.preferred_full_name,
         (
             case
                 when c.status in ('cancelled', 'user_cancelled', 'rejected') then 'INACTIVE'

@@ -25,7 +25,7 @@ with final as (
         b.employee_provider_name,
         b.employee_plan_name,
         b.benefit_plan_year,
-        b.full_name,
+        b.preferred_full_name,
         b.employee_status,
         b.enrolment_status,
 

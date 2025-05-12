@@ -16,7 +16,7 @@ with final as (
         wi.deel_people_id,
         wi.preferred_first_name,
         wi.preferred_last_name,
-        wi.full_name as preferred_name,
+        wi.preferred_full_name as preferred_name,
         wi.legal_first_name,
         wi.legal_middle_name,
         wi.legal_last_name,

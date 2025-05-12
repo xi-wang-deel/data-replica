@@ -10,7 +10,7 @@ models:
           - unique
           - not_null
 
-      - name: worker_profile_id
+      - name: deel_people_id
         description: |
           {{ doc("fact_worker_change_logs_source__worker_profile_id") }}
 

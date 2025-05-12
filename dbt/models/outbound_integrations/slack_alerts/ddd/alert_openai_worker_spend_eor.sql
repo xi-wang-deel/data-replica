@@ -22,7 +22,7 @@ contracts as (
     select
         contracts.deel_people_id,
         contracts.contract_id,
-        workers.full_name,
+        workers.preferred_full_name,
         workers.worker_status,
         contracts.group_name,
         contracts.contract_country_code
@@ -37,7 +37,7 @@ contracts as (
 
 final as (
     select
-        c.full_name,
+        c.preferred_full_name,
         c.group_name,
         c.worker_status,
         c.contract_country_code,

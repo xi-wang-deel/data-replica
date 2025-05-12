@@ -71,7 +71,7 @@ final as (
         monthly.month::date as reporting_month,
         monthly.contract_id,
         coalesce(line_item_spend.line_item_type, gplit.line_item_type) as line_item_type,
-        workers.full_name,
+        workers.preferred_full_name,
         dc.name as contract_country,
         workers.group_name,
         workers.contract_category,

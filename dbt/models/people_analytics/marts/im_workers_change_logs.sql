@@ -45,18 +45,18 @@ department_changes as (
 fact_changes as (
     select
         d.worker_id,
-        s.worker_profile_id as deel_people_id,
+        s.deel_people_id,
         s.category,
         s.field_name,
         s.old_value,
         s.new_value,
         s.changed_at,
         s.month as changed_month,
-        row_number() over (partition by s.worker_profile_id, s.field_name order by s.changed_at asc) as attribution_order
+        row_number() over (partition by s.deel_people_id, s.field_name order by s.changed_at asc) as attribution_order
     from
         {{ ref('fact_worker_change_logs_source') }} as s
         left join {{ ref('dim_workers_source') }} as d
-            on s.worker_profile_id = d.deel_people_id
+            on s.deel_people_id = d.deel_people_id
     where
         s.organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
         and d.organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'

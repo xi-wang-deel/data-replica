@@ -23,7 +23,7 @@ with final as (
         employee_provider_name,
         employee_plan_name,
         benefit_plan_year,
-        full_name,
+        preferred_full_name,
         employee_status,
         enrolment_status,
         last_ingest_at,

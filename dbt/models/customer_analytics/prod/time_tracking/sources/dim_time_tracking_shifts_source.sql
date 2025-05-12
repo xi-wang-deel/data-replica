@@ -34,7 +34,7 @@ final as (
         c.contract_oid as contract_id,
         w.deel_people_id,
         w.worker_id,
-        w.full_name as worker_name,
+        w.preferred_full_name as worker_name,
         w.email,
         c.contract_type,
         (case when (c.is_hourly_compensation) then 'hourly' else 'salaried' end) as employee_type,

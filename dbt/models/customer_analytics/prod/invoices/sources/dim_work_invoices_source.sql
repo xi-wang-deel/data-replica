@@ -139,12 +139,12 @@ final as (
 
         -- Numerics
         i.amount as amount_local,
-        i.fx_exchange_fee_local_currency,
-        iff(i.currency in ('USD', 'USDC'), 1, coalesce(i.invoice_local_currency_rate, fx.fx_rate)) as conversion_rate,
+        round(i.fx_exchange_fee_local_currency, 2)::number(38, 6) as fx_exchange_fee_local_currency,
+        iff(i.currency in ('USD', 'USDC'), 1, coalesce(i.invoice_local_currency_rate, fx.fx_rate))::number(38, 8) as conversion_rate,
         i.fee_credit_applied,
         i.fee,
         i.deel_fee,
-        round(i.amount / conversion_rate, 2) as amount_usd,
+        (i.amount / conversion_rate)::number(38, 2) as amount_usd,
         refunds.num_refunds_issued,
         refunds.total_refunded_amount_usd,
         refunds.first_refund_issued_date,

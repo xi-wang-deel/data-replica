@@ -6,7 +6,7 @@
     database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
     unique_key = 'invoice_line_item_id',
     schema = 'ddd_invoices',
-    tags = ['ddd', 'ddd_source'],
+    tags = ['ddd', 'ddd_source']
   )
 }}
 
@@ -52,7 +52,7 @@ final as (
         ili.type,
         ili.description,
         inv.currency as invoice_currency,
-        iff(inv.currency in ('USD', 'USDC'), 1, coalesce(inv.invoice_local_currency_rate, fx.fx_rate)) as invoice_conversion_rate,
+        iff(inv.currency in ('USD', 'USDC'), 1, coalesce(inv.invoice_local_currency_rate, fx.fx_rate))::number(38, 8) as invoice_conversion_rate,
 
         -- Booleans
         ili._fivetran_deleted as is_record_deleted,
@@ -60,7 +60,7 @@ final as (
         -- Numerics
         ili.total,
         ili.amount_refunded,
-        round(ili.total / invoice_conversion_rate, 2) as total_usd,
+        (ili.total / invoice_conversion_rate)::number(38, 2) as total_usd,
 
         -- Dates
         ili.created_at::date as created_date,
