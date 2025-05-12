@@ -1852,6 +1852,13 @@ view: dim_organization {
     description: "Boolean, whether the organization has pay group customer tag in the admin platform."
   }
 
+  dimension: is_workforce_planning_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}.is_workforce_planning_enabled ;;
+    description: "Boolean, whether the organization has Workforce Planning currently enabled."
+  }
+
 #}
 
 ##################
@@ -2434,6 +2441,20 @@ view: dim_organization {
       year
     ]
     sql: ${TABLE}.ats_enabled_at ;;
+  }
+
+  dimension_group: workforce_planning_last_enabled_at {
+    description: "Timestamp when workforce planning was last enabled. Only for Orgs with WFP active"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.workforce_planning_last_enabled_at ;;
   }
 #}
 

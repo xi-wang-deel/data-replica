@@ -497,3 +497,11 @@ Timestamp when the first contract of the organization got activated
 {% docs base_organization__first_contract_created_at %}
 Timestamp when the first contract of the organization got created
 {% enddocs %}
+
+{% docs base_organization__is_workforce_planning_enabled %}
+Whether the Organization currently has workforce planning enabled
+{% enddocs %}
+
+{% docs base_organization__workforce_planning_last_enabled_at %}
+Timestamp when workforce planning was last enabled. Only for Orgs with WFP active
+{% enddocs %}

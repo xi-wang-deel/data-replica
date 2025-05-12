@@ -552,6 +552,7 @@ final as (
         base_organization.has_ats_enabled,
         base_organization.has_reseller_tag,
         base_organization.has_paygroup_tag,
+        base_organization.is_workforce_planning_enabled,
 
         -- Booleans - Product Interest
         base_organization.has_product_interest,
@@ -654,6 +655,7 @@ final as (
         base_organization.is_skip_severance_deposit_enabled,
         base_organization.is_skip_sensitive_severance_deposit_enabled,
         base_organization.first_eor_invoice_due_date,
+        base_organization.workforce_planning_last_enabled_at,
 
         -- Timestamps - Integrations
         connected_integrations.min_not_deleted_integration_installed_at,

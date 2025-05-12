@@ -874,3 +874,11 @@ models:
       - name: key_client_tier_exception
         description: |
           {{ doc("stg_gainsight_deel__company__key_client_tier_exception") }}
+
+      - name: is_workforce_planning_enabled
+        description: |
+          {{ doc("base_organization__is_workforce_planning_enabled") }}
+
+      - name: workforce_planning_last_enabled_at
+        description: |
+          {{ doc("base_organization__workforce_planning_last_enabled_at") }}

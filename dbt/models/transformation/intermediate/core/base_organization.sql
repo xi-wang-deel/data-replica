@@ -641,8 +641,17 @@ product_admin_tags as (
     group by all
 ),
 
+workforce_planning_activations as (
+    select
+        organization_id,
+        is_active as is_workforce_planning_enabled,
+        iff(is_active, updated_at, null) as workforce_planning_last_enabled_at
+    from {{ ref('stg_deel_public__hris_workforce_planning_activations') }}
+),
+
 final as (
     select
+        -- IDs
         -- IDs
         org.organization_id,
         org.organization_uuid,
@@ -833,6 +842,7 @@ final as (
         org.is_skip_severance_deposit_enabled,
         org.is_skip_sensitive_severance_deposit_enabled,
         iff(ewa.ewa_organizations_id is null, false, true) as is_earned_wage_access_enabled,
+        wfp.is_workforce_planning_enabled,
 
         -- Booleans - Product Interest
         coalesce(point.organization_id is not null, false) as has_product_interest,
@@ -946,7 +956,8 @@ final as (
                 org.insights_enabled_at
 
         end as default_insights_enabled_at,
-        first_date_for_organization.first_eor_invoice_due_date
+        first_date_for_organization.first_eor_invoice_due_date,
+        wfp.workforce_planning_last_enabled_at
 
     from
         {{ ref('int_acquired_organizations_union') }} as org
@@ -1044,6 +1055,8 @@ final as (
             on org.organization_id = verification_letter_settings.organization_id
         left join first_date_for_organization_contracts_input as fco
             on org.organization_id = fco.organization_id
+        left join workforce_planning_activations as wfp
+            on org.organization_id = wfp.organization_id
 )
 
 select *

@@ -410,3 +410,4 @@ sources:
       - name: partner_portal_organizations
       - name: g2n_report_mapping_snapshots
       - name: payment_provider_webhooks
+      - name: hris_workforce_planning_activations
