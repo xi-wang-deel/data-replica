@@ -836,3 +836,58 @@
   message: |
     Here is the weekly report on AU DSPs that are missing key datapoints
   model: alert_amazon_au_dsp_missing_data
+
+- name: alert_payroll_event_payment_package
+  owner: payments
+  type: send_query_results
+  schedule_interval: '0 9 * * 1'
+  channel: C08SBVDM3HP
+  message: |
+    Here is a list of the approved PEO payroll event with more than one approved payment package
+    
+    cc: <@U08KD726J8Z>
+  model: alert_payroll_event_payment_package
+
+- name: alert_payroll_event_payment_package_funding_total
+  owner: finance
+  type: send_query_results
+  schedule_interval: '0 9 * * 1'
+  channel: C08SBVDM3HP
+  message: |
+    Here is a list of the PEO payroll event that have a payment package bigger than the funding invoice total
+    
+    cc: <@U08KD726J8Z>
+  model: alert_payroll_event_payment_package_funding_total
+
+- name: alert_payroll_event_payment_package_contracts
+  owner: finance
+  type: send_query_results
+  schedule_interval: '0 9 * * 1'
+  channel: C08SBVDM3HP
+  message: |
+    Here is a list of the PEO payroll event payout package payment requests that are not linked to contracts that exist on the event g2n and event employments
+    
+    cc: <@U08KD726J8Z>
+  model: alert_payroll_event_payment_package_contracts
+
+- name: alert_payroll_event_payment_package_account_setup
+  owner: finance
+  type: send_query_results
+  schedule_interval: '0 9 * * 1'
+  channel: C08SBVDM3HP
+  message: |
+    Here is a list of the payment requests that should be check, as the employee has any bank account setup as check payment
+    
+    cc: <@U08KD726J8Z>
+  model: alert_payroll_event_payment_package_account_setup
+
+- name: alert_tax_payment_file_without_payment_request_match
+  owner: finance
+  type: send_query_results
+  schedule_interval: '0 9 * * 1'
+  channel: C08SBVDM3HP
+  message: |
+    Here is a list of the tax payment files whose id doesn't have a match in payment requests:
+    
+    cc: <@U08KD726J8Z>
+  model: alert_tax_payment_file_without_payment_request_match
