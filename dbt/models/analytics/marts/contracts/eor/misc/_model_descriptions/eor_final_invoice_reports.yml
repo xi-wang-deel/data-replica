@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: eor_final_invoice_reports
+    config:
+      group: eor
+    description:  |
+
+      Table showing EOR Final Invoice Reports
+
+    columns:
+
+      - name: eor_final_invoice_report_id
+        description: |
+          {{ doc("stg_deel_public__eor_final_invoice_reports__eor_final_invoice_report_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("stg_deel_public__eor_final_invoice_reports__eor_contract_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_deel_public__eor_final_invoice_reports__payroll_event_id") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_public__eor_final_invoice_reports__amount") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_public__eor_final_invoice_reports__description") }}
+
+      - name: item_reason
+        description: |
+          {{ doc("stg_deel_public__eor_final_invoice_reports__item_reason") }}
+
+      - name: state
+        description: |
+          {{ doc("stg_deel_public__eor_final_invoice_reports__state") }}
+
+      - name: submitted_by
+        description: |
+          {{ doc("stg_deel_public__eor_final_invoice_reports__submitted_by") }}
+
+      - name: support_doc
+        description: |
+          {{ doc("stg_deel_public__eor_final_invoice_reports__support_doc") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__eor_final_invoice_reports__type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__eor_final_invoice_reports__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__eor_final_invoice_reports__deleted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__eor_final_invoice_reports__updated_at") }}
