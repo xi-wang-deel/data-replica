@@ -211,6 +211,22 @@ Whether the Org Chart is enabled for the organization
 Whether the Org Chart visualization is disabled for any of the organization's worker types
 {% enddocs %}
 
+{% docs int_organization_deelhr_daily__has_workforce_planning_enabled_on_date %}
+True if workforce planning was enabled on the reporting date for that organization.
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__has_created_first_job_request %}
+True if the organization has created at least one job request.
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__has_created_first_job_position %}
+True if the organization has created at least one job position.
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__has_created_first_job_profile %}
+True if the organization has created at least one job profile.
+{% enddocs %}
+
 {% docs int_organization_deelhr_daily__sum_features_used_28d %}
 Total count of features used by an organization on a single day, summed over the previous 28 days.
 {% enddocs %}

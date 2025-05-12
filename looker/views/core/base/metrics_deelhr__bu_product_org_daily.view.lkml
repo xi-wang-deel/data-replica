@@ -572,6 +572,34 @@ view: metrics_deelhr__bu_product_org_daily {
     description: "Whether the Org Chart visualization is disabled for any of the organization's worker types"
   }
 
+  dimension: has_workforce_planning_enabled_on_date {
+    type: yesno
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.has_workforce_planning_enabled_on_date ;;
+    description: "True if workforce planning was enabled on the reporting date for that organization."
+  }
+
+  dimension: has_created_first_job_request {
+    type: yesno
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.has_created_first_job_request ;;
+    description: "True if the organization has created at least one job request."
+  }
+
+  dimension: has_created_first_job_position {
+    type: yesno
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.has_created_first_job_position ;;
+    description: "True if the organization has created at least one job position."
+  }
+
+  dimension: has_created_first_job_profile {
+    type: yesno
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.has_created_first_job_profile ;;
+    description: "True if the organization has created at least one job profile."
+  }
+
   dimension: has_setup_moment_on_date {
     type: yesno
     group_label: "Activation moments"

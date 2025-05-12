@@ -338,3 +338,19 @@ models:
       - name: is_org_chart_disabled_for_any_worker_type
         description: |
           {{ doc('int_organization_deelhr_daily__is_org_chart_disabled_for_any_worker_type') }}
+
+      - name: has_workforce_planning_enabled_on_date
+        description: |
+          {{ doc('int_organization_deelhr_daily__has_workforce_planning_enabled_on_date') }}
+
+      - name: has_created_first_job_request
+        description: |
+          {{ doc('int_organization_deelhr_daily__has_created_first_job_request') }}
+
+      - name: has_created_first_job_position
+        description: |
+          {{ doc('int_organization_deelhr_daily__has_created_first_job_position') }}
+
+      - name: has_created_first_job_profile
+        description: |
+          {{ doc('int_organization_deelhr_daily__has_created_first_job_profile') }}

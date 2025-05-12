@@ -604,4 +604,13 @@ measure: total_time_off_recipients_last_6_months_peo {
     sql: case when ${has_habit_moment_on_date} = 'yes' then ${organization_id} end;;
   }
 
+measure: count_organizations_with_workforce_planning_enabled {
+  group_label: "Deel HR Measures"
+  description: "Count of Organizations that had Workforce Planning enabled on date"
+  type: count_distinct
+  sql: ${organization_id} ;;
+  filters: [has_workforce_planning_enabled_on_date: "Yes"]
+}
+
+
 }

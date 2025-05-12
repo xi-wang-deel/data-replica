@@ -640,6 +640,43 @@ org_chart_settings as (
     group by all
 ),
 
+workforce_planning_activations as (
+    select
+        organization_id,
+        iff(is_active, updated_at, created_at)::date as workforce_planning_last_enabled_from,
+        iff(is_active, current_date, updated_at)::date as workforce_planning_last_enabled_to
+    from {{ ref('stg_deel_public__hris_workforce_planning_activations') }}
+    group by all
+),
+
+job_requests as (
+    select
+        organization_id,
+        min(created_at)::date as first_job_request_created_date
+    from {{ ref('int_deel_hr__hris_job_requests') }}
+    where is_first_organization_job_request
+    group by all
+),
+
+job_positions as (
+    select
+        organization_id,
+        min(created_at)::date as first_job_position_created_date
+    from {{ ref('int_deel_hr__hris_job_positions') }}
+    where is_first_organization_job_position
+    group by all
+),
+
+
+job_profiles as (
+    select
+        organization_id,
+        min(created_at)::date as first_job_profile_created_date
+    from {{ ref('int_deel_hr__hris_job_profiles') }}
+    where is_first_organization_job_profile
+    group by all
+),
+
 aggregated_results as (
     select
         {{ dbt_utils.generate_surrogate_key(['cross_join.date',
@@ -825,8 +862,21 @@ aggregated_results as (
             partition by legacy_activation_metrics.organization_id
             order by legacy_activation_metrics.reporting_date
             rows between 28 preceding and current row
-        ) as sum_features_used_28d
+        ) as sum_features_used_28d,
 
+        --workforce planning
+        iff(
+            wfp.organization_id is not null
+            and cross_join.date between wfp.workforce_planning_last_enabled_from and wfp.workforce_planning_last_enabled_to,
+            true,
+            false
+        ) as has_workforce_planning_enabled_on_date,
+        iff(job_requests.organization_id is not null and cross_join.date >= job_requests.first_job_request_created_date, true, false)
+            as has_created_first_job_request,
+        iff(job_positions.organization_id is not null and cross_join.date >= job_positions.first_job_position_created_date, true, false)
+            as has_created_first_job_position,
+        iff(job_profiles.organization_id is not null and cross_join.date >= job_profiles.first_job_profile_created_date, true, false)
+            as has_created_first_job_profile
     from cross_join
         left join active_workers
             on
@@ -920,6 +970,18 @@ aggregated_results as (
             on
                 cross_join.organization_id = org_chart_settings.organization_id
                 and cross_join.date = org_chart_settings.date
+        left join job_requests
+            on
+                cross_join.organization_id = job_requests.organization_id
+        left join job_positions
+            on
+                cross_join.organization_id = job_positions.organization_id
+        left join job_profiles
+            on
+                cross_join.organization_id = job_profiles.organization_id
+        left join workforce_planning_activations as wfp
+            on
+                cross_join.organization_id = wfp.organization_id
 ),
 
 final as (
@@ -997,6 +1059,10 @@ final as (
             count_recipients_last_6_months_{{ contract_type }},
         {% endfor %}
         has_time_off_sync_last_90d,
+        has_workforce_planning_enabled_on_date,
+        has_created_first_job_request,
+        has_created_first_job_position,
+        has_created_first_job_profile,
 
         count_demographic_fields_enabled_to_date,
         count_demographic_fields_disabled_to_date,
