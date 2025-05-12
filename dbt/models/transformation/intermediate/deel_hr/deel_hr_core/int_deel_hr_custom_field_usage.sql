@@ -50,12 +50,13 @@ final as (
         cf.only_for_worker_types,
         cf.group_permission_set,
         cf.data_change_approval_policy_id,
-        coalesce(hp.value, ccf.value, cf.filed_values) as field_value,
-        coalesce(hp.created_at, ccf.created_at, cf.created_at) as value_created_at,
+        coalesce(hp.value, ccf.value) as field_value,
+        coalesce(hp.created_at, ccf.created_at) as value_created_at,
         coalesce(cfc.custom_field_id is not null, false) as is_country_specific_field,
         coalesce(hp.hris_profile_id, c.hris_profile_id) as custom_field_worker_hris_profile_id,
-        cf.created_at,
-        cf.updated_at
+        cf.created_at as custom_field_created_at,
+        cf.updated_at as custom_field_updated_at,
+        cf.deleted_at as custom_field_deleted_at
     from
         {{ ref('stg_deel_public__custom_fields') }} as cf
         left join {{ ref('stg_deel_public__hris_profile_custom_fields') }} as hp
@@ -72,4 +73,4 @@ final as (
 
 select *
 from final
-qualify row_number() over (partition by deel_hr_custom_usage_id order by updated_at desc) = 1
+qualify row_number() over (partition by deel_hr_custom_usage_id order by custom_field_updated_at desc) = 1

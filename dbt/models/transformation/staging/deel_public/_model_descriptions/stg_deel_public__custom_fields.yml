@@ -31,9 +31,9 @@ models:
         description: |
           {{ doc("deel_public_custom_fields__type") }}
 
-      - name: filed_values
+      - name: possible_values
         description: |
-          {{ doc("deel_public_custom_fields__filed_values") }}
+          {{ doc("deel_public_custom_fields__possible_values") }}
 
       - name: created_at
         description: |
@@ -42,6 +42,10 @@ models:
       - name: updated_at
         description: |
           {{ doc("deel_public_custom_fields__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("deel_public_custom_fields__deleted_at") }}          
 
       - name: default_value
         description: |

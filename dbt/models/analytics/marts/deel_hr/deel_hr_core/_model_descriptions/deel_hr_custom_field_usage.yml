@@ -49,6 +49,18 @@ models:
         description: |
           {{ doc("int_deel_hr_custom_field_usage__value_created_at") }}
 
+      - name: custom_field_created_at
+        description: |
+          {{ doc("int_deel_hr_custom_field_usage__custom_field_created_at") }}
+
+      - name: custom_field_updated_at
+        description: |
+          {{ doc("int_deel_hr_custom_field_usage__custom_field_updated_at") }}
+
+      - name: custom_field_deleted_at
+        description: |
+          {{ doc("int_deel_hr_custom_field_usage__custom_field_deleted_at") }}
+
       - name: group_permission_set
         description: |
           {{ doc("deel_public_custom_fields__group_permission_set") }}

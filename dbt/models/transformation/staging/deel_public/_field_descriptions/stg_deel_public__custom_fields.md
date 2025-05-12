@@ -20,8 +20,8 @@ Name of the custom field
 Type of custom field
 {% enddocs %}
 
-{% docs deel_public_custom_fields__filed_values %}
-Value in field
+{% docs deel_public_custom_fields__possible_values %}
+Possible values for list and multiselect custom fields
 {% enddocs %}
 
 {% docs deel_public_custom_fields__created_at %}
@@ -30,6 +30,10 @@ Timestamp that record was created
 
 {% docs deel_public_custom_fields__updated_at %}
 Timestamp when record was last updated
+{% enddocs %}
+
+{% docs deel_public_custom_fields__deleted_at %}
+Timestamp when record was deleted
 {% enddocs %}
 
 {% docs deel_public_custom_fields__default_value %}

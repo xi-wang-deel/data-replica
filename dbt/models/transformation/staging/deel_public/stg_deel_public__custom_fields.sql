@@ -19,7 +19,7 @@ with final as (
         -- Strings
         field_placement,
         description,
-        "VALUES" as filed_values,
+        "VALUES" as possible_values,
         defaultvalue as default_value,
         provided_by as provided_by_client_or_worker,
         name,
@@ -40,7 +40,8 @@ with final as (
 
         -- Timestamps
         createdat as created_at,
-        updatedat as updated_at
+        updatedat as updated_at,
+        deletedat as deleted_at
 
     from {{ source('deel_public', 'customfields') }}
     where _fivetran_deleted = false

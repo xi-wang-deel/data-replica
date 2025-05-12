@@ -94,7 +94,7 @@ workflow_data as (
 custom_field_data as (
     select
         organization_id,
-        date_trunc(day, created_at) as created_at
+        date_trunc(day, custom_field_created_at) as created_at
     from {{ ref('deel_hr_custom_field_usage') }}
     qualify row_number() over (partition by organization_id order by created_at asc) = 1
 ),

@@ -25,17 +25,18 @@ view: deel_hr_custom_field_usage {
       quarter,
       year
     ]
-    sql: ${TABLE}."CREATED_AT";;
+    sql: ${TABLE}."CUSTOM_FIELD_CREATED_AT";;
   }
 
   dimension: custom_field_id {
     type: number
-    primary_key: yes
     sql: ${TABLE}."CUSTOM_FIELD_ID" ;;
   }
 
   dimension: deel_hr_custom_usage_id {
     type: string
+    primary_key: yes
+    hidden: yes
     sql: ${TABLE}."DEEL_HR_CUSTOM_USAGE_ID" ;;
   }
 
@@ -99,7 +100,21 @@ view: deel_hr_custom_field_usage {
       quarter,
       year
     ]
-    sql: ${TABLE}."UPDATED_AT";;
+    sql: ${TABLE}."CUSTOM_FIELD_UPDATED_AT";;
+  }
+
+  dimension_group: deleted {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."CUSTOM_FIELD_DELETED_AT";;
   }
 
   dimension: worker_type {
@@ -149,7 +164,7 @@ view: deel_hr_custom_field_usage {
     sql: ${TABLE}."IS_SENSITIVE" ;;
   }
 
-  measure: count {
+  measure: count_custom_field_fillings {
     type: count
     drill_fields: [field_name]
   }
