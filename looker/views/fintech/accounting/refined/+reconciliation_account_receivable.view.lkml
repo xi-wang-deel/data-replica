@@ -75,6 +75,7 @@ view: +reconciliation_account_receivable {
         contract_type,
         contract_type_main,
         contract_owning_legal_entity_country,
+        contract_name,
         organization_name,
         legal_company_name_clean,
         sender_legal_entity_name,
@@ -219,9 +220,10 @@ view: +reconciliation_account_receivable {
               ((${status} in ('paid','processing', 'pending')) or (${status} = 'credited' and ${credit_note_after_max_date_issued_date} >= {% parameter max_date_parameter %}) or (${status} = 'refunded'))
                 and iff(${invoice_type} = 'PAYMENT' and ${contract_type_main} = 'ic', true, false) = false -- IC Payments are booked at payments, so they should never be AR.
                 and iff(${contract_id} = -208, true, false) = false -- SaaS fees are booked at payments, so they should never be AR.
+                and iff(${contract_id} in (-217, -229, -232) and ${invoice_type} = 'PAYMENT', true, false) = false -- Fees are not booked in AR
                 and iff(${invoice_type} = 'SHIELD_DEPOSIT' and ${payment_method} = 'internal', true, false) = false -- We do not book Shield Deposit we do not display to the customer
                 and iff(${invoice_type} = 'SHIELD_DEPOSIT' and ${status} = 'pending', true, false) = false -- We do not book pending Shield Deposit
-                and (${invoice_type} not in ('GP_FUNDING_STATEMENT', 'GP_DEPOSIT_STATEMENT', 'CREDIT_NOTE', 'PREPAID_BILLING', 'PREPAID_BILLING_FUNDING_STATEMENT', 'EOR_FUNDING_STATEMENT', 'US_PAYROLL_FUNDING_STATEMENT', 'PEO_FUNDING_STATEMENT')) -- We do not book funding statements. Credit notes are considered as the original credited invoice
+                and (${invoice_type} not in ('MISSING_SAAS_FEE', 'PAYMENT_PROCESSING_FEE', 'PREPAID_FUNDING_STATEMENT', 'GP_FUNDING_STATEMENT', 'GP_DEPOSIT_STATEMENT', 'CREDIT_NOTE', 'PREPAID_BILLING', 'PREPAID_BILLING_FUNDING_STATEMENT', 'EOR_FUNDING_STATEMENT', 'US_PAYROLL_FUNDING_STATEMENT', 'PEO_FUNDING_STATEMENT')) -- We do not book funding statements. Credit notes are considered as the original credited invoice
                 and iff(${legal_company_name_clean} = 'test', true, false) = false -- We do not book companies tagged as test
                 and iff(${platform_amount_usd} = 0, true, false) = false
               )

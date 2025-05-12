@@ -1,0 +1,229 @@
+include: "../base/reconciliation_contractor_clearing.view.lkml"
+view: +reconciliation_contractor_clearing {
+
+
+##################
+#---VIEW ADMIN---#
+##################
+
+## Owner:'ANTONIN_JANMOT' ;;
+## Created date:02/18/25;;
+## Updated date:02/18/25;;
+
+
+##################
+#---PARAMETERS---#
+##################
+
+#{
+
+  parameter: min_date_parameter {
+    type: date
+    group_label: "Date Filter Parameters"
+    description: "Use this field to select the minimum date to include."
+  }
+
+  parameter: max_date_parameter {
+    type: date
+    group_label: "Date Filter Parameters"
+    description: "Use this field to select the maximum date to include."
+  }
+
+#}
+
+############
+#---SETS---#
+############
+
+#{
+
+set: detail {
+    fields: [
+        platform_invoice_id,
+        ns_invoice_id,
+        platform_amount_usd,
+        ns_amount_usd,
+        ns_in_range_amount_usd,
+        platform_in_range_amount_usd,
+        ns_journal_entry_id,
+        ns_transaction_id,
+        ns_external_id_prefix,
+        ns_external_id_suffix,
+        platform_date,
+        ns_transaction_date
+    ]
+}
+
+
+#}
+
+#########################
+#---CUSTOM DIMENSIONS---#
+#########################
+
+#{
+
+  dimension: is_date_within_parameters {
+    type: yesno
+    group_label: "Date Filter Field"
+    sql: (${platform_raw} is not null and
+            coalesce({% parameter min_date_parameter %} <= ${platform_raw}, true)
+            and coalesce({% parameter max_date_parameter %} > ${platform_raw}, true)) ;;
+    description: "Is the invoice between min and max parameters"
+  }
+
+  dimension: is_ns_date_within_parameters {
+    type: yesno
+    group_label: "Date Filter Field"
+    sql: (${ns_transaction_date} is not null and
+          coalesce({% parameter min_date_parameter %} <= ${ns_transaction_date}, true) and
+          coalesce({% parameter max_date_parameter %} > ${ns_transaction_date}, true)) ;;
+    description: "Is the NS Date within the Min/Max Date Parameters."
+  }
+
+  dimension: date_filter {
+    type: yesno
+    group_label: "Date Filter Field"
+    sql:
+      iff(coalesce(${is_date_within_parameters}, false) or coalesce(${is_ns_date_within_parameters}, false), true, false) ;;
+    description: "If either platform date or ns date are within the Min/Max Date Parameters."
+  }
+
+  dimension: ns_in_range_amount_usd {
+    type: number
+    group_label: "In Range Comparison"
+    sql: iff(${is_ns_date_within_parameters} = true, ${ns_amount_usd}, null) ;;
+    value_format_name: decimal_0
+    description: "USD amount from NS within date range"
+    drill_fields: [detail*]
+  }
+
+  dimension: platform_in_range_amount_usd {
+    type: number
+    group_label: "In Range Comparison"
+    sql: iff(${is_date_within_parameters} = true, ${platform_amount_usd}, null) ;;
+    value_format_name: decimal_0
+    description: "USD amount from platform within date range"
+    drill_fields: [detail*]
+  }
+
+  dimension: diff_in_range_usd  {
+    type: number
+    group_label: "In Range Comparison"
+    sql: round(${platform_in_range_amount_usd} - coalesce(${ns_in_range_amount_usd}, 0), 2) ;;
+    value_format_name: decimal_0
+    description: "Difference between platform and netsuite in date range."
+    drill_fields: [detail*]
+  }
+
+  dimension: abs_diff_in_range_usd  {
+    type: number
+    group_label: "In Range Comparison"
+    sql: abs(${diff_in_range_usd}) ;;
+    value_format_name: decimal_0
+    description: "Abs difference between platform and netsuite in date range."
+    drill_fields: [detail*]
+  }
+
+  dimension: is_amount_consistent_in_range {
+    type: yesno
+    group_label: "In Range Comparison"
+    sql: coalesce(abs(diff_usd) <= 15, false) ;;
+    description: "Indicated if the invoices considered in range have matching amounts."
+    drill_fields: [detail*]
+  }
+
+  dimension: match_case_description_in_range  {
+    type: string
+    group_label: "In Range Comparison"
+    sql:  case
+                 when ${ns_transaction_id} is null then 'Case 01: Platform only'
+                 when ${is_ns_date_within_parameters} = false then 'Case 01: Platform only | Netsuite outside of date range'
+                 when ${platform_invoice_id} is null then
+                     case
+                         when ${ns_is_ns_automated_creation} then 'Case 02: Netsuite only | Manual entry'
+                         else 'Case 02: Netsuite only'
+                    end
+                 when ${is_date_within_parameters} = false then 'Case 02: Netsuite only | Platform outside of date range'
+                 when ${is_amount_consistent_in_range} = false then 'Case 03: USD Amount not matching'
+                 when ${is_amount_consistent_in_range} = true then 'Case 04: USD amount matching'
+          end ;;
+    description: "Indicated if the invoices considered in range have matching amounts."
+    drill_fields: [detail*]
+  }
+#}
+
+#################
+#--- MEASURES ---#
+#################
+
+#{
+
+  measure: count {
+    type: count_distinct
+    sql: ${unique_key} ;;
+    value_format_name: decimal_0
+    group_label: " Count"
+    description: "Count of events"
+    drill_fields: [detail*]
+  }
+
+  measure: total_amount_usd {
+    type: sum
+    sql: ${platform_amount_usd} ;;
+    value_format_name: decimal_0
+    description: "Total USD amount"
+    drill_fields: [detail*]
+  }
+
+  measure: total_ns_amount_usd {
+    type: sum
+    sql: ${ns_amount_usd} ;;
+    value_format_name: decimal_0
+    description: "Total USD amount from NS"
+    drill_fields: [detail*]
+  }
+
+  measure: total_ns_in_range_amount_usd {
+    type: sum
+    sql: ${ns_in_range_amount_usd} ;;
+    value_format_name: decimal_0
+    description: "Total USD amount from NS within date range"
+    drill_fields: [detail*]
+  }
+
+  measure: total_platform_in_range_amount_usd {
+    type: sum
+    sql: ${platform_in_range_amount_usd} ;;
+    value_format_name: decimal_0
+    description: "Total USD amount from platform within date range"
+    drill_fields: [detail*]
+  }
+
+  measure: total_diff_usd {
+    type: sum
+    group_label: " Diff"
+    sql: ${diff_usd} ;;
+    value_format_name: usd_0
+    description: "Total difference between usd_amount and ns_usd_amount"
+    drill_fields: [detail*]
+  }
+
+  measure: total_abs_diff_usd {
+    type: sum
+    group_label: " Diff"
+    sql: abs(${diff_usd}) ;;
+    value_format_name: usd_0
+    description: "Total absolute difference between usd_amount and ns_usd_amount"
+    drill_fields: [detail*]
+  }
+#}
+
+#########################################
+#---DUMMY MEASURES - FOR DRILL DOWN SETS---#
+#########################################
+
+#{
+#}
+
+}

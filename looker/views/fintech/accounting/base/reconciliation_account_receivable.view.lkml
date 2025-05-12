@@ -162,6 +162,13 @@ view: reconciliation_account_receivable {
       description: "Contract owning legal entity country"
     }
 
+    dimension: contract_name {
+      type: string
+      group_label: "Platform - Invoice attributes"
+      sql: ${TABLE}.contract_name ;;
+      description: "Contract name"
+    }
+
     dimension: organization_name {
       type: string
       group_label: "Platform - Invoice attributes"

@@ -69,6 +69,12 @@ explore: reconciliation_contractor_balance {
   view_label: "» Contractor Balance Reconciliation"
 }
 
+explore: reconciliation_contractor_clearing {
+  description: "This table reconciles contractor clearing account data with NetSuite transaction lines."
+  label: "NetSuite | Contractor Clearing Reconciliation"
+  view_label: "» Contractor Clearing Reconciliation"
+}
+
 explore: reconciliation_prepaid_billing_liability {
   description: "This table reconciles prepaid billing liabilities data with NetSuite transaction lines."
   label: "NetSuite | Prepaid Billing Liability"
