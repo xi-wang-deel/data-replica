@@ -28,6 +28,7 @@ paid_quotes as (
     select
         pp.process_id,
         pp.quote_id,
+        q.created_by,
         pp.invoice_id,
         pp.invoice_paid_date,
         (pp.total_invoice_amount_usd * ili.proportion_exc_gov_fees) as total_invoice_excl_gov_fees -- we need to remove the government fees from the payment plans as well as single paid invoices
@@ -35,6 +36,9 @@ paid_quotes as (
 
         inner join line_items as ili
             on pp.quote_id = ili.quote_id
+
+        left join {{ ref('int_mobility_process_quotes') }} as q
+            on pp.quote_id = q.quote_id
 ),
 
 eor_mob_fees as (
@@ -54,10 +58,10 @@ working as (
         mc.case_id,
         p.process_id,
         mc.case_type_name,
-        p.gm_agent as credit_owner,
+        q.created_by as credit_owner_profile_uuid,
         su.user_id as crediting_owner_id,
-        su.name as crediting_owner_name,
-        su.email as crediting_owner_email,
+        ip.name as crediting_owner_name,
+        ip.email as crediting_owner_email,
         mc.salesforce_url,
         p.process_type_name as product,
         c.contract_id::string as contract_id,
@@ -85,8 +89,11 @@ working as (
         left join {{ ref('int_contracts') }} as c
             on mc.contract_oid = c.contract_oid
 
+        left join {{ ref('int_profile') }} as ip
+            on q.created_by = ip.profile_uuid
+
         left join {{ ref('stg_salesforce_deel__users') }} as su
-            on p.gm_agent = su.name
+            on ip.email = su.email
 
         left join eor_mob_fees as emb
             on c.contract_id = emb.contract_id
@@ -96,7 +103,7 @@ working as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['contract_id', 'process_id', 'crediting_owner_id', 'crediting_date']) }} as uid,
+        {{ dbt_utils.generate_surrogate_key(['contract_id', 'process_id', 'credit_owner_profile_uuid', 'crediting_date']) }} as uid,
         contract_id,
         process_id,
         crediting_owner_id,
