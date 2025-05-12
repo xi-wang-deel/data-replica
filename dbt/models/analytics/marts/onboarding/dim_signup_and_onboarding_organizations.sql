@@ -51,6 +51,15 @@ no_owner_accounts as (
                 fa.first_account_date < coalesce(piv.setup_basic_completed_at, current_date)
 ),
 
+product_interest as (
+    select
+        organization_id,
+        listagg(product_name, ', ') as interest_products
+    from {{ ref('stg_deel_public__organization_products_of_interests') }}
+    where product_name <> 'DEEL_HR'
+    group by 1
+),
+
 final as (
     select
         onb.organization_id,
@@ -99,16 +108,30 @@ final as (
         -- the following fields are used to check if the organization onboarded with no prospects, no account_owner or both (self serve)
         sso.organization_id is null as is_no_prospect_onboarding,
         noa.organization_id is null as is_no_account_owner_onboarding,
-        iff(sso.organization_id is null or noa.organization_id is null, true, false) as is_no_prospect_no_owner_onboarding
+        iff(sso.organization_id is null or noa.organization_id is null, true, false) as is_no_prospect_no_owner_onboarding,
+        pi.interest_products,
+        pi.interest_products in ('EMPLOYER_OF_RECORD', 'CONTRACTOR_MANAGEMENT') as is_eor_ic_onboarding,
+
+        -- these dimensions are for AB testing, will get deleted
+        case
+            when is_eor_ic_onboarding and onb.organization_created_at > '2025-04-29' and org.salesforce_lead_id is null then true
+            when is_eor_ic_onboarding and onb.organization_created_at > '2025-05-12' then true
+            else false
+        end as is_part_of_ab_test,
+        iff((onb.organization_id % 100) + 1 <= 50, 'test', 'control') as ab_test_group
 
     from
         {{ ref('int_organization_onboarding_pivoted') }} as onb
         left join {{ ref('int_organization_perfect_onboarding') }} as po
             on onb.organization_id = po.organization_id
+        left join {{ ref('stg_deel_public__organizations') }} as org
+            on onb.organization_id = org.organization_id
         left join sales_signup_orgs as sso
             on onb.organization_id = sso.organization_id
         left join no_owner_accounts as noa
             on onb.organization_id = noa.organization_id
+        left join product_interest as pi
+            on onb.organization_id = pi.organization_id
 )
 
 select *

@@ -453,6 +453,32 @@ Take into account that there is an issue with account duplications, where some p
     description: "Issue boolean"
   }
 
+  dimension: interest_products {
+    type: string
+    sql: ${TABLE}.interest_products ;;
+    description: "What products the client is interested in, excluding HRIS"
+  }
+
+  dimension: is_eor_ic_onboarding {
+    type: yesno
+    sql: ${TABLE}.is_eor_ic_onboarding ;;
+    description: "Is the onboarding tailored just for IC or EOR products"
+  }
+
+  ### Test Dimensions, will delete ###
+
+  dimension: is_part_of_ab_test {
+    type: yesno
+    sql: ${TABLE}.is_part_of_ab_test ;;
+    description: "Is the organization part of the onboarding AB test"
+  }
+
+  dimension: ab_test_group {
+    type: string
+    sql: ${TABLE}.ab_test_group ;;
+    description: "What group does the organization belong to in the AB test"
+  }
+
 #}
 
 }

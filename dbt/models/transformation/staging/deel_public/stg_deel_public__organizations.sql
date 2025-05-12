@@ -16,6 +16,7 @@ with final as (
         public_id as organization_uuid,
         deel_it_agreement_id,
         deel_it_activated_by as deel_it_activated_by_id,
+        salesforceleadid as salesforce_lead_id,
 
         -- Strings
         name,
