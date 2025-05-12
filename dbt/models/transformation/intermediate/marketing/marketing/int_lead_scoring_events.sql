@@ -24,6 +24,15 @@ scores as (
     select * from {{ ref('account_user_events_scoring_snapshot') }}
 ),
 
+mql_reasons as (
+    select
+        {{ dbt_utils.generate_surrogate_key(
+            ['event_action', 'event_category', 'event_engagement_level']
+        ) }} as unique_key,
+        *
+    from {{ ref('lead_scoring_mql_reason_mapping') }}
+),
+
 revenue as (
     select * from {{ ref('fact_revenues_base') }}
 ),
@@ -95,13 +104,15 @@ events_scored as (
         coalesce(
             iff(event_lifecycle_status = 'existing', s.existing_business_event_score, s.event_score), 0
         ) as event_score,
-        s.marketing_qualified_reason
+        mql.marketing_qualified_reason
     from events_base as eb
         inner join scores as s
             on eb.event_unique_key = s.unique_key
             -- get the right scores for each event given when it happened
             and eb.event_at >= s.dbt_valid_from
             and eb.event_at <= coalesce(s.dbt_valid_to, current_timestamp())
+        left join mql_reasons as mql
+            on eb.event_unique_key = mql.unique_key
 ),
 
 final as (

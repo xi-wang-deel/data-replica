@@ -166,7 +166,8 @@ active_ic_contract_created_24m as (
         'ic_contract_24m' as event_category,
         null as event_label,
         'eor' as primary_product_code,
-        created_at::date + interval '24 months' as event_at
+        -- +1 hour as tie breaker for events coincide with ic_contract_18m event
+        (created_at::date + interval '24 months') + interval '1 hour'  as event_at
     from ic_contracts
     where
         actual_end_date is null

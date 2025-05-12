@@ -68,10 +68,10 @@ final as (
         -- for gated content pieces, the funnel type is not available in the form submission data as not set in CMS
         coalesce(fs.funnel_type, ftmf.funnel_type) as content_funnel_type,
         case
+            when (fs.campaign_type = 'Demo Request' and partner_lead_source is not null) or fs.campaign_type = 'Partner Demo Request' then 'partner'
             when fs.campaign_type = 'Demo Request' and fs.utm_medium = 'sdr' then 'sdr_demo'
             when fs.campaign_type = 'Demo Request' and fs.utm_source = 'linkedin' and fs.page_host = 'www.linkedin.com' then 'linkedin_demo'
             when fs.campaign_type = 'Demo Request' then 'demo'
-            when fs.campaign_type = 'Partner Demo Request' then 'partner'
             when fs.campaign_type = 'Marketing Content' and content_funnel_type in ('bofu', 'mofu', 'tofu') then content_funnel_type
         end as event_category,
         case

@@ -79,3 +79,7 @@ The products of interest selected in the form submission.
 {% docs stg_hubspot_deel__form_submissions_lead_source_detail_v2 %}
 Updated lead source detail field used by Engineering for improved tagging.
 {% enddocs %}
+
+{% docs stg_hubspot_deel__form_submissions_partner_lead_source %}
+The partner lead source stamped on the form submission.
+{% enddocs %}

@@ -45,10 +45,6 @@ models:
         description: |
           {{ doc("int_account_user_property_assignment__property_assigned_at") }}
 
-      - name: marketing_qualified_reason_details
-        description: |
-          {{ doc("int_account_user_property_assignment__property_event_payload") }}
-
       - name: first_sdr_activity_at
         description: |
           {{ doc("account_user_marketing_qualification__first_sdr_activity_at") }}

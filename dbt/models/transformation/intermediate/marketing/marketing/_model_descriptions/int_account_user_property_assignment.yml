@@ -37,10 +37,6 @@ models:
         data_tests:
           - not_null
 
-      - name: property_event_payload
-        description: |
-          {{ doc("int_account_user_property_assignment__property_event_payload") }}
-
       - name: products_of_interest
         description: |
           {{ doc("int_account_user_property_assignment__products_of_interest") }}

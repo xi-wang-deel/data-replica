@@ -19,6 +19,7 @@ with final as (
         lower(property_field_funnel_type_0_1_23d89ffe) as funnel_type,
         lower(property_field_lead_source_detail_0_1_e6375deb) as lead_source_detail,
         lower(property_field_lead_source_detail_v2_0_1_f245c266) as lead_source_detail_v2,
+        lower(property_field_partner_lead_source__c_0_1_89947868) as partner_lead_source,
         lower(property_field_email_0_1_877e70ef) as email,
         lower(coalesce(
             property_field_inbound_product_s__intere_0_1_a53ec0ff,

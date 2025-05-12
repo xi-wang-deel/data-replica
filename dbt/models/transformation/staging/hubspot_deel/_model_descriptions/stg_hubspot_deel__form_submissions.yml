@@ -99,3 +99,7 @@ models:
       - name: products_of_interest
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_products_of_interest") }}
+
+      - name: partner_lead_source
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_partner_lead_source") }}

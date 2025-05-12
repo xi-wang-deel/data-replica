@@ -155,7 +155,6 @@ post_mql as (
         me.event_lifecycle_status as lifecycle_status,
         me.products_of_interest,
         me.property_value as marketing_qualified_reason,
-        me.property_event_payload as marketing_qualified_reason_details,
         me.event_category as qualifying_event_category,
         me.event_label as qualifying_event_label,
 
@@ -196,7 +195,6 @@ pre_mql as (
         null as lifecycle_status,
         null as products_of_interest,
         null as marketing_qualified_reason,
-        null as marketing_qualified_reason_details,
         null as qualifying_event_category,
         null as qualifying_event_label,
 
@@ -240,7 +238,6 @@ final as (
         lifecycle_status,
         products_of_interest,
         marketing_qualified_reason,
-        marketing_qualified_reason_details,
         qualifying_event_category,
         qualifying_event_label,
         is_unrouted,

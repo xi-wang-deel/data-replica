@@ -111,3 +111,7 @@ models:
       - name: email
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_email") }}
+
+      - name: partner_lead_source
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_partner_lead_source") }}
