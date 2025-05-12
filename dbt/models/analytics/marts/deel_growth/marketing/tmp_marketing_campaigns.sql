@@ -24,6 +24,7 @@ with final as (
         campaign_type,
         campaign_details,
         campaign_category,
+        campaign_category_marketing_group,
         campaign_region_tier,
         business_unit,
         primary_product_code,

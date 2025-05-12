@@ -141,3 +141,8 @@ models:
       - name: marketing_program_source
         description: |
           {{ doc("int_marketing_campaigns__marketing_program_source") }}
+
+      - name: campaign_category_marketing_group
+        description: |
+          {{ doc("int_tmp_marketing_campaigns__campaign_category_marketing_group") }}
+  

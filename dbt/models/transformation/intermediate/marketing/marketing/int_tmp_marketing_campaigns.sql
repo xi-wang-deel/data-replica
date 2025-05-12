@@ -267,6 +267,7 @@ final as (
         wcp.funnel_stage,
         coalesce(bu.business_unit, 'no_business_unit_attributed') as business_unit,
         coalesce(bu.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
+        coalesce(bu.marketing_group, 'no_group_attributed') as campaign_category_marketing_group,
         wcp.abm_campaign_program_type,
         wcp.marketing_program_source,
         wcp.paid_ads_okr_region_group,
