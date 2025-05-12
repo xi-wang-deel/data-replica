@@ -1,0 +1,264 @@
+industry,organizations,industry_clean
+Civil Engineering; Information Technology,1,(Multiple)
+Climate Technology and Energy,1,(Multiple)
+AI,1,(Other)
+AI & machine learning,1,(Other)
+Artificial Intelligence,1,(Other)
+Data and AI,1,(Other)
+Alternative Medicine,7,(Other)
+Crypto,1,(Other)
+Cryptocurrency,1,(Other)
+Law Enforcement,5,(Other)
+Libraries,7,(Other)
+Alternative Dispute Resolution,1,(Other)
+Mortgage and Nonmortgage Loan Brokers,1,(Other)
+Organizations,17,(Other)
+e-commerce,1,(Other)
+Artists and Writers,2,(Other)
+App de Livros,1,(Other)
+Other,1,(Other)
+social meal experience,1,(Other)
+Property Tech,1,(Other)
+Travel Arrangements,1,(Other)
+Wireless,11,(Other)
+Railroad Manufacture,5,(Other)
+Ranching,2,(Other)
+Web3 (metaverse; DeFi; Nft; GameFi; SocialFi; etc.),2,(Other)
+Wellness & Fitness,1,(Other)
+Wellness and Fitness Services,3,(Other)
+Accounting,368,Accounting
+Airlines and Aviation,1,Airlines / Aviation / Aerospace
+Airlines/Aviation,220,Airlines / Aviation / Aerospace
+Aviation & Aerospace,5,Airlines / Aviation / Aerospace
+Animation,74,Animation
+Apparel & Fashion,383,Apparel & Fashion
+Architecture & Planning,200,Architecture & Planning
+Arts & Crafts,19,Arts & Crafts
+Automotive,272,Automotive
+Motor Vehicle Dealers,4,Automotive
+Banking,104,Banking
+Biotechnology,501,Biotechnology
+Biotechnology Research,2,Biotechnology
+Building Materials,64,Building Materials
+Business Consulting and Services,31,Business Consulting and Services
+Business consulting & services,172,Business Consulting and Services
+Consulting,1,Business Consulting and Services
+External consultant,1,Business Consulting and Services
+Business Services,176,Business Consulting and Services
+Business Supplies and Equipment,16,Business Supplies and Equipment
+Capital Markets,25,Capital Markets
+Chemicals,114,Chemicals
+Civic & Social Organization,132,Civic & Social Organization
+Civil Engineering,88,Civil Engineering
+Computer & Network Security,535,Computer & Network Security
+Computer Networking,39,Computer & Network Security
+Computer and Network Security,1,Computer & Network Security
+cybersecurity,1,Computer & Network Security
+Computer Hardware,89,Computer Hardware
+Computer Hardware Manufacturing,1,Computer Hardware
+Apps,1,Computer Software
+Computer Software,8882,Computer Software
+Custom Software & IT Services,1,Computer Software
+Software,43,Computer Software
+Software Development,50,Computer Software
+Software Publishers,3,Computer Software
+Tech,1,Computer Software
+Technology,2,Computer Software
+Technology - AI,1,Computer Software
+Program Development,4,Computer Software
+Construction,553,Construction
+Consumer Electronics,37,Consumer Electronics
+Consumer Goods,44,Consumer Goods
+Consumer Services,364,Consumer Services
+Cosmetics,135,Cosmetics
+Defense & Space,65,Defense & Space
+Design,638,Design
+Design Services,2,Design
+E-Learning Providers,2,E-learning
+E-learning,615,E-learning
+Education,51,Education
+Education Administration Programs,2,Education
+Education Management,138,Education
+Primary/Secondary Education,71,Education
+Electrical & Electronic Manufacturing,3,Electrical / Electronic Manufacturing
+Electrical/Electronic Manufacturing,56,Electrical / Electronic Manufacturing
+Entertainment,486,Entertainment
+Entertainment Providers,3,Entertainment
+Motion Pictures & Film,1,Entertainment
+Motion Pictures and Film,10,Entertainment
+Online Audio and Video Media,1,Entertainment
+Environmental Services,291,Environmental Services
+Events Services,200,Events Services
+Executive Office,30,Executive Office
+Facilities Services,97,Facilities Services
+Facilities services/transport,7,Facilities Services
+Agriculture,6,Farming
+Farming,91,Farming
+Finance,35,Financial Services
+Financial Services,2958,Financial Services
+Fintech,1,Financial Services
+Fintech/Financial Services,1,Financial Services
+Servicios Financieros,1,Financial Services
+Fine Art,8,Fine Art
+Fishery,10,Fishery
+Food & Beverages,383,Food & Beverages
+Food Production,27,Food & Beverages
+Food and Beverage Manufacturing,2,Food & Beverages
+Food and Beverage Services,1,Food & Beverages
+Supplements,1,Food & Beverages
+Supermarkets,1,Food & Beverages
+Wine and Spirits,5,Food & Beverages
+Fund-Raising,24,Fund-Raising
+Philanthropic Fundraising Services,1,Fund-Raising
+Philanthropy,9,Fund-Raising
+Furniture,104,Furniture
+Gambling & Casinos,69,Gambling & Casinos
+Gambling & Gaming,1,Gambling & Casinos
+Computer Games,723,Gaming
+Mobile Games,8,Gaming
+Government,7,Government Administration
+Government Administration,68,Government Administration
+Government Relations,18,Government Administration
+Graphic Design,79,Graphic Design
+Healthcare,1,Healthcare
+Healthcare Services,12,Healthcare
+Hospital & Health Care,633,Healthcare
+Hospitals & Physicians Clinics,27,Healthcare
+Hospitals and Health Care,1,Healthcare
+Medical Practice,111,Healthcare
+Mental Health Care,173,Healthcare
+Colleges & Universities,1,Higher Education
+Higher Education,530,Higher Education
+Holding Companies,1,Holding Companies & Conglomerates
+Holding Companies & Conglomerates,3,Holding Companies & Conglomerates
+Hospitality,330,Hospitality
+Human Resources,629,Human Resources
+Human Resources Services,3,Human Resources
+Human Resources Software,1,Human Resources
+Staffing & Recruiting,1027,Human Resources
+Staffing and Recruiting,33,Human Resources
+Import & Export,1,Import and Export
+Import and Export,31,Import and Export
+Individual & Family Services,94,Individual & Family Services
+Industrial Automation,26,Industrial Automation
+Industrial Machinery Manufacturing,1,Industrial Automation
+IT,1,Information Technology
+IT Services and IT Consulting,28,Information Technology
+Information Services,372,Information Technology
+Information Technology,7665,Information Technology
+Information Technology & Services,219,Information Technology
+Information Technology and Services,79,Information Technology
+Information and Communication Technology,1,Information Technology
+Insurance,401,Insurance
+International Affairs,45,International Affairs
+International Trade & Development,2,International Trade and Development
+International Trade and Development,139,International Trade and Development
+Internet,532,Internet
+Internet Marketplace Platforms,1,Internet
+Internet Publishing,1,Internet
+Investment Banking,41,Investment Banking
+Investment Management,139,Investment Management
+Law Firms & Legal Services,30,Legal Services
+Law Practice,253,Legal Services
+Legal Services,165,Legal Services
+Logistics & Supply Chain,4,Logistics and Supply Chain
+Logistics and Supply Chain,32,Logistics and Supply Chain
+Supply Chain Management (SCM) Software,1,Logistics and Supply Chain
+Luxury Goods & Jewelry,24,Luxury Goods & Jewelry
+Luxury Goods and Jewelry,1,Luxury Goods & Jewelry
+Automation Machinery Manufacturing,1,Machinery manufacturing
+Machinery,4,Machinery manufacturing
+Machinery manufacturing,299,Machinery manufacturing
+Management Consulting,1383,Management Consulting
+Manufacturing,216,Manufacturing
+Maritime,6,Maritime
+Shipbuilding,8,Maritime
+Market Research,139,Market Research
+Advertising Services,7,Marketing and Advertising
+Marketing & Advertising,71,Marketing and Advertising
+Marketing Services,1,Marketing and Advertising
+Marketing and Advertising,2987,Marketing and Advertising
+Mechanical or Industrial Engineering,20,Mechanical / Industrial Engineering
+Broadcast Media,124,Media Production
+Media,1,Media Production
+Media & Internet,27,Media Production
+Media Production,289,Media Production
+Media Representatives,1,Media Production
+Online Media,197,Media Production
+Medical Device,2,Medical Devices
+Medical Devices,322,Medical Devices
+Medical Equipment Manufacturing,1,Medical Devices
+Minerals & Mining,2,Mining & Metals
+Mining & Metals,112,Mining & Metals
+Museums and Institutions,13,Museums and Institutions
+Music,165,Music
+Nanotechnology,20,Nanotechnology
+Newspapers,18,Newspapers
+NPO,71,NPO
+Non-profit Organization Management,91,NPO
+Non-profit Organizations,38,NPO
+nonprofit organization management,223,NPO
+Oil & Energy,217,Oil & Energy
+Outsourcing and Offshoring Consulting,2,Outsourcing / Offshoring
+Outsourcing/Offshoring,276,Outsourcing / Offshoring
+Package/Freight Delivery,19,Packaging and Containers
+Packaging and Containers,65,Packaging and Containers
+Paper & Forest Products,5,Paper & Forest Products
+Paper And Forest Products,1,Paper & Forest Products
+Performing Arts,35,Performing Arts
+Pharmaceutical Manufacturing,1,Pharmaceuticals
+Pharmaceuticals,181,Pharmaceuticals
+Photography,45,Photography
+Plastics,13,Plastics
+Political Organization,12,Political Organization
+Printing,57,Printing
+Professional Training,17,Professional Training
+Professional Training & Coaching,301,Professional Training & Coaching
+Public Policy,10,Public Policy
+Public Relations & Communications,1,Public Relations and Communication
+Public Relations and Communication,137,Public Relations and Communication
+Public Relations and Communications Services,1,Public Relations and Communication
+Public Safety,28,Public Safety
+Publishing,122,Publishing
+Commercial Real Estate,3,Real Estate
+Real Estate,855,Real Estate
+Recreational Facilities and Services,21,Recreational Facilities and Services
+Religious Institutions,46,Religious Institutions
+Religious Organizations,1,Religious Institutions
+Renewable Electricity,1,Renewables & Environment
+Renewable Energy Semiconductor Manufacturing,1,Renewables & Environment
+Renewables & Environment,327,Renewables & Environment
+Renewables And Environment,1,Renewables & Environment
+Research,285,Research
+Research & Development,1,Research
+Research Services,2,Research
+Restaurants,116,Restaurants
+Retail,647,Retail
+Retail Apparel and Fashion,2,Retail
+Retail Furniture and Home Furnishings,1,Retail
+Security & Investigations,3,Security and Investigations
+Security and Investigations,113,Security and Investigations
+Semiconductor Manufacturing,1,Semiconductors
+Semiconductors,107,Semiconductors
+Sporting Goods,29,Sporting Goods
+Spectator Sports,1,Sports
+Sports,199,Sports
+Sports and Recreation Instruction,1,Sports
+Telecommunications,473,Telecommunications
+Textiles,59,Textiles
+Think Tanks,56,Think Tanks
+Tobacco,10,Tobacco
+Translation & Localisation,136,Translation & Localisation
+Translation & Localization,1,Translation & Localisation
+translation and localization,2,Translation & Localisation
+Freight Transportation Arrangement,1,Transportation / Trucking / Railroad
+Transportation,12,Transportation / Trucking / Railroad
+Transportation/Trucking/Railroad,401,Transportation / Trucking / Railroad
+Truck Transportation,3,Transportation / Trucking / Railroad
+Utilities,93,Utilities
+Venture Capital & Private Equity,559,Venture Capital & Private Equity
+Venture Capital and Private Equity Principals,2,Venture Capital & Private Equity
+Veterinary,18,Veterinary
+Warehousing,10,Warehousing
+Wholesale,155,Wholesale
+Writing & Editing,44,Writing & Editing

@@ -113,7 +113,7 @@ sp_enriched_by_entity as (
                 lower(sp.success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
                 then null
             when
-                lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', ' gp', 'embedded payroll', 'managed usp')
+                lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
                 and sp.sales_expected_go_live_date is not null
                 and actual_go_live_date_corrected is not null
                 and actual_go_live_date_corrected <= sp.delay_cutoff_date_sales

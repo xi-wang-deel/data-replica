@@ -47,12 +47,8 @@ final as (
 
         -- Booleans --
         coalesce(
-            (
-                op.onboarding_assignment_date is null
-                and op.success_plan_id is null
-            )
             -- Default dummy record used by the team, and its usage indicates that the onboarding project is unassigned
-            or op.skill_record = 'a2t6q000004xuooua0',
+            op.skill_record = 'a2t6q000004xuooua0',
             false
         ) as is_unassigned,
         coalesce(
