@@ -1,7 +1,7 @@
 -- int_deel_hr_activation.sql
 
 {{ config(
-    materialized = 'incremental',
+    materialized = 'table',
     unique_key = 'unique_key',
     transient = false,
     on_schema_change = 'sync_all_columns',
@@ -16,9 +16,6 @@ with date_base as ( -- import date values for date spine
     from {{ ref('int_date') }}
     where
         date between '2023-01-01' and current_date()
-        {% if is_incremental() %}
-            and date >= (select max(this.reporting_date) from {{ this }} as this)
-        {% endif %}
 ),
 
 cross_join as ( -- cross join date_spine with organization ids
@@ -86,9 +83,6 @@ product_data_hub as (
     where
         feature_category = 'hr'
         and metric_category = 'adoption'
-        {% if is_incremental() %}
-            and reporting_date >= (select max(this.reporting_date) from {{ this }} as this)
-        {% endif %}
     group by reporting_date, organization_id
 
 ),

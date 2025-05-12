@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'incremental',
+    materialized = 'table',
     unique_key = 'unique_key',
     transient = false,
     on_schema_change = 'sync_all_columns',
@@ -34,9 +34,6 @@ with date_base as ( -- import date values for date spine
     from {{ ref('int_date') }}
     where
         date between '2023-01-01' and current_date()
-        {% if is_incremental() %}
-            and date >= (select max(this.reporting_date) from {{ this }} as this)
-        {% endif %}
 ),
 
 direct_employees as (
@@ -62,9 +59,6 @@ daily_hris_profile_spine as ( -- import date / hris_profile_id values for date s
         and iac.hris_profile_id is not null
         and iac.organization_id is not null
         and iac.is_active_on_date = true
-        {% if is_incremental() %}
-            and iac.date >= (select max(this.reporting_date) from {{ this }} as this)
-        {% endif %}
     group by all
 ),
 
@@ -91,9 +85,6 @@ active_workers as ( -- calculating the number of workers and hris direct employe
     from daily_hris_profile_spine as contracts_activity
         left join direct_employees as hp
             on contracts_activity.hris_profile_id = hp.hris_profile_id
-    {% if is_incremental() %}
-        where contracts_activity.date >= (select max(this.reporting_date) from {{ this }} as this)
-    {% endif %}
     group by contracts_activity.organization_id, contracts_activity.date
 ),
 
@@ -130,9 +121,6 @@ hris_direct_employees_onboarding as ( -- calculating the number of hris direct e
     where
         ad.contract_type_group = 'hris'
         and (ad.activated_at is not null and ad.deactivated_at is null)
-        {% if is_incremental() %}
-            and ad.activated_at >= (select max(this.reporting_date) from {{ this }} as this)
-        {% endif %}
     group by c.organization_id, ad.activated_at::date
 ),
 
@@ -215,9 +203,6 @@ org_rev_daily as ( -- import organization revenue metrics on daily granularity
     from {{ ref('int_organization_revenue_daily') }}
     where
         organization_id != 'no_organization_attributed'
-        {% if is_incremental() %}
-            and reporting_date >= (select max(this.reporting_date) from {{ this }} as this)
-        {% endif %}
     group by organization_id, reporting_date
 ),
 
@@ -229,9 +214,6 @@ organization_contracts_daily as ( -- import organization contracts metrics on da
     from {{ ref('int_organization_contracts_daily') }}
     where
         organization_id != 'no_organization_attributed'
-        {% if is_incremental() %}
-            and reporting_date >= (select max(this.reporting_date) from {{ this }} as this)
-        {% endif %}
     group by organization_id, reporting_date
 ),
 
@@ -245,9 +227,6 @@ organization_contracts_daily as ( -- import organization contracts metrics on da
         where
             lower(event_type) = 'product_activation'
             and lower(payload:product::string) = '{{ product }}'
-            {% if is_incremental() %}
-                and created_at >= (select max(this.reporting_date) from {{ this }} as this)
-            {% endif %}
         qualify row_number() over (partition by organization_id, created_at::date order by created_at::date desc) = 1
     ),
 {% endfor %}
@@ -275,9 +254,6 @@ hris_demographic_fields as (
         count_ethnicity_fields_filled_to_date,
         count_workers_eligible_for_ethnicity_field
     from {{ ref('int_deel_hr__hris_organization_demographics_daily') }}
-    {% if is_incremental() %}
-        where date >= (select max(this.reporting_date) from {{ this }} as this)
-    {% endif %}
 ),
 
 organizations as ( -- import organization ids
@@ -328,9 +304,6 @@ time_off_activity_base as (
     from {{ ref('int_contract_time_off_daily') }} as tod
         left join orgs_with_integrations as owi
             on tod.organization_id = owi.organization_id
-    {% if is_incremental() %}
-        where tod.reporting_date >= (select max(this.reporting_date) from {{ this }} as this)
-    {% endif %}
     group by
         tod.reporting_date,
         tod.contract_type_main,
@@ -448,10 +421,6 @@ legacy_product_data_hub_features as (
             'temp_deel_hr_direct_employee_logins',
             'temp_deel_hr_workflows_engagement'
         )
-
-        {% if is_incremental() %}
-            and reporting_date >= (select max(this.reporting_date) from {{ this }} as this)
-        {% endif %}
     group by
         reporting_date,
         organization_id
@@ -548,9 +517,6 @@ activation_metrics as (
         has_aha_moment_on_date,
         has_habit_moment_on_date
     from {{ ref('int_deel_hr_activation') }}
-    {% if is_incremental() %}
-        where reporting_date >= (select max(this.reporting_date) from {{ this }} as this)
-    {% endif %}
 ),
 
 mass_edit as ( -- calculating the number of mass edit requests for each organization by date
@@ -582,9 +548,6 @@ worker_relationships as ( -- calculating the number of worker relationships crea
     from {{ ref('stg_deel_public__hris_relationships') }} as relationships
         inner join {{ ref('stg_deel_public__hris_relationship_types') }} as type
             on relationships.hris_relationship_type_id = type.hris_relationship_type_id
-    {% if is_incremental() %}
-        where relationships.created_at >= (select max(this.reporting_date) from {{ this }} as this)
-    {% endif %}
     group by type.organization_id, relationships.created_at::date
 ),
 
@@ -655,9 +618,6 @@ hr__workers_w_org_structure as (
                 and spine.date >= events.date
     where
         spine.count_active_contracts_on_date > 0
-        {% if is_incremental() %}
-            and spine.date >= (select max(this.reporting_date) from {{ this }} as this)
-        {% endif %}
     group by all
 ),
 
