@@ -17,10 +17,12 @@
 
 with
 third_business_day as ( -- This CTE retrieves the 3rd business day of the current month
-    select dateadd(day, seq4(), date_trunc(month, current_date)) as third_business_day
-    from table(generator(rowcount => 31)) -- This creates a table with the month's days
-    where dayofweekiso(third_business_day) not in (6, 7) -- Get only weekdays
-    qualify row_number() over (order by third_business_day) = 3 -- Get the 3rd business day
+    select date as third_business_day
+    from {{ ref('int_date') }}
+    where
+        dayofweekiso(date) not in (6, 7) -- Get only weekdays
+        and date_trunc('month', date) = date_trunc('month', current_date)
+    qualify row_number() over (order by date) = 3 -- Get the 3rd business day
 ),
 
 outbound_arr as ( -- This CTE selects the required columns and only the latest record of each uid in the snapshot
@@ -59,10 +61,10 @@ final as ( -- CTE that defines which records should be sent out to the outbound 
     select
         arr.*,
         case
-            {% if relation_exists %} -- Adds this condition if table already exists in DB
-                when old.crediting_month < arr.crediting_month and current_date > tbd.third_business_day
-                    then false
-            {% endif %}
+        {% if relation_exists %}
+            when old.crediting_month < arr.crediting_month and current_date > tbd.third_business_day
+                then false
+        {% endif %}
             when arr.crediting_month = date_trunc('month', current_date) - interval '1 month' and current_date <= tbd.third_business_day
                 then true
             when arr.crediting_month = date_trunc('month', current_date)
