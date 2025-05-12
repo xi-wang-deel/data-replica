@@ -92,6 +92,10 @@ Deel organization type from adjusted parent invoice
 Invoice status from adjusted parent invoice.
 {% enddocs %}
 
+{% docs int_platform_invoice_enriched_account_receivable__contract_name %}
+Contract name
+{% enddocs %}
+
 {% docs int_platform_invoice_enriched_account_receivable__adjusted_parent_fintech_invoice_payment_status %}
 Fintech invoice payment status from adjusted parent invoice
 {% enddocs %}

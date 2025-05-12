@@ -60,6 +60,7 @@ final as (
         contract_type,
         contract_type_main,
         contract_owning_legal_entity_country,
+        contract_name,
         organization_name,
         legal_company_name_clean,
         sender_legal_entity_name,

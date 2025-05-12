@@ -68,6 +68,10 @@ models:
         description: |
             {{ doc("int_platform_invoice_enriched_account_receivable__contract_owning_legal_entity_country") }}
 
+      - name: contract_name
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__contract_name") }}
+
       - name: organization_name
         description: |
             {{ doc("int_platform_invoice_enriched_account_receivable__organization_name") }}

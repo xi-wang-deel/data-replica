@@ -69,6 +69,10 @@ models:
         description: |
             {{ doc("int_platform_invoice_enriched_account_receivable__contract_id") }}
 
+      - name: contract_name
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__contract_name") }}
+
       - name: organization_id
         description: |
             {{ doc("int_platform_invoice_enriched_account_receivable__organization_id") }}
