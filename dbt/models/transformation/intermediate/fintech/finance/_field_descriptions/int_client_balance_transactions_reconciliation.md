@@ -98,10 +98,6 @@ The timestamp of when a transaction is cancelled
 Timestamp for financial account creation
 {% enddocs %}
 
-{% docs int_client_balance_transactions_reconciliation__is_possible_double_refund %}
-if the invoice was both (i) refunded through TMS and (ii) sent to the client balance - it's a sceneraio where deel could have double paid the same refund statement
-{% enddocs %}
-
 {% docs int_client_balance_transactions_reconciliation__is_possible_duplicated_movement %}
 boolean, flag if adjusted_item_id and adjusted_type are duplicated in data model
 {% enddocs %}

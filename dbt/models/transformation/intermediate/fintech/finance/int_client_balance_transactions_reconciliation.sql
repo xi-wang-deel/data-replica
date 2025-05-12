@@ -170,7 +170,6 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
             when join_type = 'client_balance_netting' then tr.transactions_netting_amount_diff_lc
         end as amount_diff_lc,
         coalesce(abs(amount_diff_lc) < 1, false) as is_amount_consistent_lc,
-        coalesce(fmr.reconciliation_id is not null, false) as is_possible_double_refund, /*if the invoice was both (i) refunded through TMS and (ii) sent to the client balance - it's a sceneraio where deel could have double paid the same refund statement*/
         case
             when cb.adjusted_item_id = -100 then false
             else count(*) over (partition by cb.adjusted_type, cb.adjusted_item_id) > 1
@@ -250,7 +249,6 @@ final as (
         is_eod_balance,
         is_paired,
         is_amount_consistent_lc,
-        is_possible_double_refund,
         is_possible_duplicated_movement,
         -- Dates
 

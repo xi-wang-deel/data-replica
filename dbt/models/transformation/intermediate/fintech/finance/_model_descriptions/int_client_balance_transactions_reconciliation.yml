@@ -97,10 +97,6 @@ models:
         description: |
           {{ doc("int_client_balance_transactions_reconciliation__is_paired") }}
 
-      - name: is_possible_double_refund
-        description: |
-          {{ doc("int_client_balance_transactions_reconciliation__is_possible_double_refund") }}
-
       - name: is_possible_duplicated_movement
         description: |
           {{ doc("int_client_balance_transactions_reconciliation__is_possible_duplicated_movement") }}          

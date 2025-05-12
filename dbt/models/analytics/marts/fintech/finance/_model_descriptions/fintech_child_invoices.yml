@@ -368,6 +368,14 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices__eor_allowance_usd") }}
 
+      - name: eor_health_allowance_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_health_allowance_lc") }}
+
+      - name: eor_health_allowance_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_health_allowance_usd") }}
+
       - name: eor_extra_month_lc
         description: |
           {{ doc("int_fintech_child_invoices__eor_extra_month_lc") }}                    
@@ -407,6 +415,14 @@ models:
       - name: eor_benefits_share_usd
         description: |
           {{ doc("int_fintech_child_invoices__eor_benefits_share_usd") }}
+
+      - name: eor_benefit_premium_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_benefit_premium_lc") }}
+
+      - name: eor_benefit_premium_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_benefit_premium_usd") }}
 
       - name: eor_offboarding_fee_lc
         description: |

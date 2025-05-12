@@ -41,7 +41,6 @@ with final as (
         is_eod_balance,
         is_paired,
         is_amount_consistent_lc,
-        is_possible_double_refund,
         is_possible_duplicated_movement,
         -- Dates
 

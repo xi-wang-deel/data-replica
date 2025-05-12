@@ -72,6 +72,14 @@ Revenue stream id ('41') realized by deel, in LC
 Revenue stream id ('41') realized by deel, in USD
 {% enddocs %}
 
+{% docs int_fintech_child_invoices__eor_benefit_premium_lc %}
+Revenue stream id ('147', '148') realized by deel, in LC
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__eor_benefit_premium_usd %}
+Revenue stream id ('147', '148') realized by deel, in USD
+{% enddocs %}
+
 {% docs int_fintech_child_invoices__eor_offboarding_fee_lc %}
 Revenue stream id ('57') realized by deel, in LC
 {% enddocs %}
@@ -236,7 +244,15 @@ Total (LC) from invoice hourly report, types in ('allowance') and without a depo
 {% docs int_fintech_child_invoices__eor_allowance_usd %}
 Total (USD) from invoice hourly report, types in ('allowance') and without a deposit_id
 {% enddocs %}
+
+{% docs int_fintech_child_invoices__eor_health_allowance_lc %}
+Total (LC) from invoice hourly report, types in ('life_insurance', 'health_benefit', 'mental_health', 'health_allowance','life_insurance_plan_cost', 'health_allowance_plan_cost', 'mental_health_plan_cost')
+{% enddocs %}
  
+{% docs int_fintech_child_invoices__eor_health_allowance_usd %}
+Total (USD) from invoice hourly report, types in ('life_insurance', 'health_benefit', 'mental_health', 'health_allowance','life_insurance_plan_cost', 'health_allowance_plan_cost', 'mental_health_plan_cost')
+{% enddocs %}
+
 {% docs int_fintech_child_invoices__eor_extra_month_lc %}
 Total (LC) from invoice hourly report, types in ('13th_14th_month_salary') and without a deposit_id
 {% enddocs %}
