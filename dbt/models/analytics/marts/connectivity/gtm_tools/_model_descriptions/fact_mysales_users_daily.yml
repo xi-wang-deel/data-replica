@@ -42,3 +42,27 @@ models:
       - name: segment
         description: |
           {{ doc("int_salesforce_users_daily__segment") }}
+
+      - name: products
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__products") }}
+
+      - name: is_active_mysales_user
+        description: |
+          {{ doc("fact_mysales_users_daily__is_active_mysales_user") }}
+
+      - name: is_viewed_quota_credits
+        description: |
+          {{ doc("fact_mysales_users_daily__is_viewed_quota_credits") }}
+
+      - name: is_viewed_accounts
+        description: |
+          {{ doc("fact_mysales_users_daily__is_viewed_accounts") }}
+
+      - name: is_viewed_book_of_business
+        description: |
+          {{ doc("fact_mysales_users_daily__is_viewed_book_of_business") }}
+      
+      - name: is_viewed_client_intel_hub
+        description: |
+          {{ doc("fact_mysales_users_daily__is_viewed_client_intel_hub") }}

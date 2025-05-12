@@ -7,11 +7,17 @@
     tags = ['bi_daily']
 ) }}
 
-with mysales_events as (  -- Get the mysales events from Amplitude
+{% set start_date = '2025-01-01' %}
+
+with mysales_events as (  -- Page views by profile and day
 
     select
         event_at::date as event_date,
-        profile_id
+        profile_id,
+        max(coalesce(lower(page_path) = '/sales/quota-credits', false)) as is_viewed_quota_credits,
+        max(coalesce(lower(page_path) = '/sales/accounts', false)) as is_viewed_accounts,
+        max(coalesce(lower(page_path) = '/sales/book-of-business', false)) as is_viewed_book_of_business,
+        max(coalesce(lower(page_path) = '/client-intelligence-hub', false)) as is_viewed_client_intel_hub
     from {{ ref('int_amplitude_events_internal') }}
     where
         event_type = 'Page View'
@@ -27,12 +33,16 @@ with mysales_events as (  -- Get the mysales events from Amplitude
 
 ),
 
-mysales_profiles as (  -- Get the email of the profile_id
+mysales_profiles as (  -- Enrich with email from profile table
 
     select
         mysales_events.event_date,
         mysales_events.profile_id,
-        profiles.email
+        profiles.email,
+        mysales_events.is_viewed_quota_credits,
+        mysales_events.is_viewed_accounts,
+        mysales_events.is_viewed_book_of_business,
+        mysales_events.is_viewed_client_intel_hub
     from mysales_events
         inner join {{ ref('int_profile') }} as profiles
             on mysales_events.profile_id = profiles.profile_id
@@ -47,11 +57,13 @@ active_aes as (  -- Get the active AE users from Salesforce
         email,
         sales_role,
         region,
-        segment
+        segment,
+        products
     from {{ ref('int_salesforce_users_daily') }}
     where
         sales_role in ('AE', 'GWC')
         and is_active = true
+        and partition_date >= '{{ start_date }}'
 
 ),
 
@@ -66,11 +78,16 @@ final as (
             as profile_id,
 
         mysales_profiles.email is not null as is_active_mysales_user,  -- Mark AEs active if they viewed a MySales page that day
+        coalesce(mysales_profiles.is_viewed_quota_credits, false) as is_viewed_quota_credits,
+        coalesce(mysales_profiles.is_viewed_accounts, false) as is_viewed_accounts,
+        coalesce(mysales_profiles.is_viewed_book_of_business, false) as is_viewed_book_of_business,
+        coalesce(mysales_profiles.is_viewed_client_intel_hub, false) as is_viewed_client_intel_hub,
 
         active_aes.email,
         active_aes.sales_role,
         active_aes.region,
-        active_aes.segment
+        active_aes.segment,
+        active_aes.products
     from active_aes
         left join mysales_profiles
             on
