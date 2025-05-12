@@ -142,3 +142,11 @@ models:
       - name: success_handoff_date
         description: |
           {{ doc("dim_deel_engage_companies__success_handoff_date") }}
+
+      - name: org_activated_date
+        description: |
+          {{ doc("dim_deel_engage_companies__org_activated_date") }}
+
+      - name: days_first_worker_to_activated
+        description: |
+          {{ doc("dim_deel_engage_companies__days_first_worker_to_activated") }}

@@ -111,3 +111,11 @@ The days between the organization enabled date and the success handoff date
 {% docs dim_deel_engage_companies__success_handoff_date %}
 The date of successful handoff in gainsight 
 {% enddocs %}
+
+{% docs dim_deel_engage_companies__org_activated_date %}
+The first date when the org is adopted i.e. 30% of committed workers are activated 
+{% enddocs %}
+
+{% docs dim_deel_engage_companies__days_first_worker_to_activated %}
+The days between the first worker that is activated and the 30% of workers activated
+{% enddocs %}

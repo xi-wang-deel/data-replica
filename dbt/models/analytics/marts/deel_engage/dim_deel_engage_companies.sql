@@ -102,6 +102,27 @@ success_handoff as (
 
 ),
 
+percentage_workers as (
+    select
+        reporting_date,
+        organization_id,
+        total_active_worker_users_count,
+        total_seats,
+        total_active_worker_users_count / nullifzero(total_seats) as workers_seats_ratio
+    from {{ ref('int_organization_engage_daily') }}
+
+),
+
+active_orgs as (
+    select
+        organization_id,
+        min(reporting_date) as org_activated_date --- date when at least 30% of workered were activated
+    from percentage_workers
+    where workers_seats_ratio >= 0.30 -- current qualifier of 30% of committed workers activated
+    group by 1
+
+),
+
 final as (
     select
         orgs.organization_id,
@@ -117,6 +138,7 @@ final as (
         order_form.product_start_date,
         -- first workers activated
         first_workers.first_worker_assigned_date,
+        active_orgs.org_activated_date,
         -- first assignments created
         first_assignment.first_assignment_created_at,
         first_assignment.first_career_assignment_at,
@@ -137,6 +159,7 @@ final as (
         datediff(days, first_workers.first_worker_assigned_date, success_handoff.success_handoff_date) as days_workers_to_success_handoff,
         datediff(days, engage_enabled.engage_enabled_date, success_handoff.success_handoff_date) as days_enabled_to_success_handoff,
         --- adoption metrics
+        datediff(days, first_workers.first_worker_assigned_date, active_orgs.org_activated_date) as days_first_worker_to_activated,
         datediff(days, first_workers.first_worker_assigned_date, first_assignment.first_assignment_created_at) as days_worker_to_assignment,
         datediff(days, engage_enabled.engage_enabled_date, first_assignment.first_assignment_created_at) as days_to_first_assignment,
         datediff(days, engage_enabled.engage_enabled_date, first_assignment.first_career_assignment_at) as days_to_first_career_assignment,
@@ -166,7 +189,11 @@ final as (
             on
                 orgs.organization_id = first_workers.organization_id
         left join success_handoff
-            on orgs.organization_id = success_handoff.organization_id
+            on
+                orgs.organization_id = success_handoff.organization_id
+        left join active_orgs
+            on
+                orgs.organization_id = active_orgs.organization_id
 )
 
 select * from final
