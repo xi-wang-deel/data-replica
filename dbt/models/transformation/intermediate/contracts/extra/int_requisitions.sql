@@ -30,6 +30,7 @@ with final as (
         r.close_reason,
         r.close_note,
         r.locations,
+        array_agg(distinct v.vendor_name) as matched_talent_partners,
 
         -- Booleans
         max(iff(c.candidate_id is not null, true, false)) as has_any_candidate,
@@ -56,6 +57,10 @@ with final as (
             on r.requisition_id = vr.requisition_id
         left join {{ ref('stg_deel_vms__candidates') }} as c
             on vr.vendor_requisition_id = c.vendor_requisition_id
+        left join {{ ref('stg_deel_vms__vendors') }} as v
+            on 
+                vr.vendor_id = v.vendor_id
+                and  vr.work_order_vendor_signed_at is not null
     group by all
 )
 

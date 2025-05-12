@@ -150,6 +150,13 @@ view: dim_requisitions {
     description: "List of locations position open at"
   }
 
+  dimension: matched_talent_partners {
+    group_label: "Requisition data"
+    type: string
+    sql: ${TABLE}.matched_talent_partners ;;
+    description: "Names of the talent partners that are matched with the given requsition. Talent partner is considered matched when the order form is signed(work_order_vendor_signed_at)"
+  }
+
   dimension: quantity {
     group_label: "Requisition data"
     type: number

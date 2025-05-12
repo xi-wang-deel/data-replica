@@ -30,6 +30,7 @@ with final as (
         close_reason,
         close_note,
         locations,
+        matched_talent_partners,
 
         -- Booleans
         has_any_candidate,
