@@ -24,3 +24,4 @@ nltk==3.9.1
 #remove for prod
 virtualenv==20.27.1
 pgpy==0.6.0
+faker==37.1.0

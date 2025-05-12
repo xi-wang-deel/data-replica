@@ -91,21 +91,23 @@ class SnowflakeConnection:
 
         """
         airflow_env = Variable.get("airflow_env", "local")
+        credentials = {}
         if airflow_env == "local":
             """
             Local Airflow connection to SF is set up using the Airflow Connections.
             """
             snowflake_config = self._get_snowflake_config()
             snowflake_extra = self._get_snowflake_config(get_extras=True)
-            key_path = snowflake_extra["private_key_file"]
+            key_path = snowflake_extra.get("private_key_file")
             passphrase = snowflake_config.password
             pk = self._get_private_key(key_path=key_path, passphrase=passphrase)
             config = {
                 "user": snowflake_config.login,
                 "account": snowflake_extra["account"] + "." + snowflake_extra["region"],
+                "password": snowflake_config.password,
                 "private_key": pk,
-                "role": snowflake_extra["role"],
-                "warehouse": snowflake_extra["warehouse"],
+                "role": snowflake_extra.get("role"),
+                "warehouse": snowflake_extra.get("warehouse"),
             }
         elif airflow_env == "dev":
             log.info(f"Connecting to Snowflake {self.account} from the Airflow dev env using DEV_AIRFLOW_USER")
@@ -121,7 +123,6 @@ class SnowflakeConnection:
 
         else:
             log.error("Could not set the airflow user config!")
-            credentials = {}
 
         if credentials:
             credential_json = json.loads(credentials)
