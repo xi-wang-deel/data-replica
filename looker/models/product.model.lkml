@@ -1601,6 +1601,13 @@ explore: fact_role_assignments {
   view_label: "Role Assignments"
   description: "Data regarding roles assigned to profiles across different scopes such as teams, organizations, and entities"
   from: fact_role_assignments
+
+  join: dim_profile {
+    type: left_outer
+    view_label: "Dim Profile"
+    relationship: many_to_one
+    sql_on: ${fact_role_assignments.profile_id} = ${dim_profile.profile_id} ;;
+  }
 }
 
 # VALUE FORMATS
