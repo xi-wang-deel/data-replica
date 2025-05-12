@@ -97,6 +97,7 @@ final as (
         count_gp_entity_hard_churn,
         count_entities,
         total_reporting_tool_usage,
+        total_dlm_enrolled_items,
         -- Contracts
         count_contracts_active_total,
         count_contracts_active_eor,
@@ -192,6 +193,8 @@ final as (
         is_high_growth_client_6m_based_on_initial_segment,
         is_high_growth_client_12m_based_on_initial_segment,
         is_in_payroll_funding_reminders_list,
+        is_mdm_enabled,
+        is_host_agent_enabled,
 
         -- Dates
         min_payment_date,
