@@ -20,6 +20,10 @@ models:
         description: |
           {{ doc("int_mobility_processes__agent") }}
 
+      - name: agent_manager_name
+        description: |
+          {{ doc("int_mobility_processes__agent_manager_name") }}
+
       - name: agent_id
         description: |
           {{ doc("int_mobility_processes__agent_id") }}
@@ -40,98 +44,174 @@ models:
         description: |
           {{ doc("int_mobility_processes__hrx_agent_id") }}
 
+      - name: hrx_agent
+        description: |
+          {{ doc("int_mobility_processes__hrx_agent") }}
+
+      - name: gm_agent
+        description: |
+          {{ doc("int_mobility_processes__gm_agent") }}
+
+      - name: gm_agent_manager_name
+        description: |
+          {{ doc("int_mobility_processes__gm_agent_manager_name") }}
+
+      - name: csm_agent
+        description: |
+          {{ doc("int_mobility_processes__csm_agent") }}
+
+      - name: document_type_id
+        description: |
+          {{ doc("int_mobility_processes__document_type_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("int_mobility_processes__legal_entity_id") }}
+
       - name: last_status_changed_by_id
         description: |
           {{ doc("int_mobility_processes__last_status_changed_by_id") }}
-
-      - name: is_closed
-        description: |
-          {{ doc("int_mobility_processes__is_closed") }}
-
-      - name: has_rfe
-        description: |
-          {{ doc("int_mobility_processes__has_rfe") }}
-
-      - name: minutes_in_application_preparation
-        description: |
-          {{ doc("int_mobility_processes__minutes_in_application_preparation") }}
-
-      - name: minutes_in_awaiting_applicant
-        description: |
-          {{ doc("int_mobility_processes__minutes_in_awaiting_applicant") }}
-
-      - name: minutes_in_awaiting_documents
-        description: |
-          {{ doc("int_mobility_processes__minutes_in_awaiting_documents") }}
-
-      - name: minutes_in_awaiting_information
-        description: |
-          {{ doc("int_mobility_processes__minutes_in_awaiting_information") }}
-
-      - name: minutes_in_document_review
-        description: |
-          {{ doc("int_mobility_processes__minutes_in_document_review") }}
-
-      - name: minutes_in_eligible
-        description: |
-          {{ doc("int_mobility_processes__minutes_in_eligible") }}
-
-      - name: minutes_in_in_review
-        description: |
-          {{ doc("int_mobility_processes__minutes_in_in_review") }}
-
-      - name: minutes_in_local_procedures
-        description: |
-          {{ doc("int_mobility_processes__minutes_in_local_procedures") }}
-
-      - name: minutes_in_new
-        description: |
-          {{ doc("int_mobility_processes__minutes_in_new") }}
-
-      - name: minutes_in_progress
-        description: |
-          {{ doc("int_mobility_processes__minutes_in_progress") }}
-
-      - name: minutes_in_with_authorities
-        description: |
-          {{ doc("int_mobility_processes__minutes_in_with_authorities") }}
-
-      - name: process_status_kind
-        description: |
-          {{ doc("int_mobility_processes__process_status_kind") }}
-
-      - name: process_status_name
-        description: |
-          {{ doc("int_mobility_processes__process_status_name") }}
-
-      - name: process_type_name
-        description: |
-          {{ doc("int_mobility_processes__process_type_name") }}
-
-      - name: rejection_additional_details
-        description: |
-          {{ doc("int_mobility_processes__rejection_additional_details") }}
-
-      - name: rejection_reason
-        description: |
-          {{ doc("int_mobility_processes__rejection_reason") }}
-
-      - name: closed_at
-        description: |
-          {{ doc("int_mobility_processes__closed_at") }}
-
-      - name: created_at
-        description: |
-          {{ doc("int_mobility_processes__created_at") }}
-
-      - name: expected_completion_date
-        description: |
-          {{ doc("int_mobility_processes__expected_completion_date") }}
 
       - name: last_status_change_at
         description: |
           {{ doc("int_mobility_processes__last_status_change_at") }}
 
+      - name: process_status_name
+        description: |
+          {{ doc("int_mobility_processes__process_status_name") }}
+
+      - name: process_status_kind
+        description: |
+          {{ doc("int_mobility_processes__process_status_kind") }}
+
+      - name: process_status_order
+        description: |
+          {{ doc("int_mobility_processes__process_status_order") }}
+
+      - name: is_closed
+        description: |
+          {{ doc("int_mobility_processes__is_closed") }}
+
+      - name: is_approved
+        description: |
+          {{ doc("int_mobility_processes__is_approved") }}
+
+      - name: is_rejected
+        description: |
+          {{ doc("int_mobility_processes__is_rejected") }}
+
+      - name: process_type_name
+        description: |
+          {{ doc("int_mobility_processes__process_type_name") }}
+
+      - name: rejection_reason
+        description: |
+          {{ doc("int_mobility_processes__rejection_reason") }}
+
+      - name: rejection_additional_details
+        description: |
+          {{ doc("int_mobility_processes__rejection_additional_details") }}
+
+      - name: has_rfe
+        description: |
+          {{ doc("int_mobility_processes__has_rfe") }}
+
+      - name: is_completed_before_eta
+        description: |
+          {{ doc("int_mobility_processes__is_completed_before_eta") }}
+
+      - name: purpose
+        description: |
+          {{ doc("int_mobility_processes__purpose") }}
+
+      - name: expected_completion_date
+        description: |
+          {{ doc("int_mobility_processes__expected_completion_date") }}
+
+      - name: rfe_deadline_date
+        description: |
+          {{ doc("int_mobility_processes__rfe_deadline_date") }}
+
+      - name: first_case_strategy_at
+        description: |
+          {{ doc("int_mobility_processes__first_case_strategy_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("int_mobility_processes__deleted_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_mobility_processes__created_at") }}
+
       - name: updated_at
         description: |
           {{ doc("int_mobility_processes__updated_at") }}
+
+      - name: last_external_note_created_at
+        description: |
+          {{ doc("int_mobility_processes__last_external_note_created_at") }}
+
+      - name: closed_at
+        description: |
+          {{ doc("int_mobility_processes__closed_at") }}
+
+      - name: minutes_in_progress
+        description: |
+          {{ doc("int_mobility_processes__minutes_in_progress") }}
+
+      - name: minutes_in_status
+        description: |
+          {{ doc("int_mobility_processes__minutes_in_status") }}
+
+      - name: minutes_in_information_intake
+        description: |
+          {{ doc("int_mobility_processes__minutes_in_information_intake") }}
+
+      - name: minutes_in_application_shipped
+        description: |
+          {{ doc("int_mobility_processes__minutes_in_application_shipped") }}
+
+      - name: minutes_in_intake_review
+        description: |
+          {{ doc("int_mobility_processes__minutes_in_intake_review") }}
+
+      - name: minutes_in_processing_request
+        description: |
+          {{ doc("int_mobility_processes__minutes_in_processing_request") }}
+
+      - name: minutes_in_application_client_review
+        description: |
+          {{ doc("int_mobility_processes__minutes_in_application_client_review") }}
+
+      - name: minutes_in_application_attorney_review
+        description: |
+          {{ doc("int_mobility_processes__minutes_in_application_attorney_review") }}
+
+      - name: minutes_in_application_shipping
+        description: |
+          {{ doc("int_mobility_processes__minutes_in_application_shipping") }}
+
+      - name: minutes_in_final_attorney_review
+        description: |
+          {{ doc("int_mobility_processes__minutes_in_final_attorney_review") }}
+
+      - name: minutes_in_case_strategy_client_review
+        description: |
+          {{ doc("int_mobility_processes__minutes_in_case_strategy_client_review") }}
+
+      - name: minutes_in_case_strategy_attorney_review
+        description: |
+          {{ doc("int_mobility_processes__minutes_in_case_strategy_attorney_review") }}
+
+      - name: minutes_in_case_strategy_drafting
+        description: |
+          {{ doc("int_mobility_processes__minutes_in_case_strategy_drafting") }}
+
+      - name: minutes_in_case_assignment
+        description: |
+          {{ doc("int_mobility_processes__minutes_in_case_assignment") }}
+
+      - name: minutes_in_application_review
+        description: |
+          {{ doc("int_mobility_processes__minutes_in_application_review") }}

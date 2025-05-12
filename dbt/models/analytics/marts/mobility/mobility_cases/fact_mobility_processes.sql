@@ -6,7 +6,8 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'mobility',
     unique_key = 'process_id',
-    tags = ['hourly', 'mobility']
+    tags = ['hourly', 'mobility'],
+    persist_docs={"relation": true, "columns": true}
   )
 }}
 

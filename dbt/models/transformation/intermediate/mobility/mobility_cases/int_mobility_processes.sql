@@ -70,6 +70,7 @@ final as (
             hrx_prof.signature,
             csm_prof.signature
         ) as agent,
+        agent_manager.manager_name as agent_manager_name,
         hrx_prof.signature as hrx_agent,
         gm_prof.signature as gm_agent,
         deel_empl.manager_name as gm_agent_manager_name,
@@ -134,6 +135,15 @@ final as (
             on process.process_id = lpn.process_id
         left join {{ ref('int_deel_employees') }} as deel_empl
             on gm_prof.user_id = deel_empl.deel_user_id
+        left join {{ ref('int_deel_employees') }} as agent_manager
+            on
+                coalesce(
+                    agent_prof.user_id,
+                    gm_prof.user_id,
+                    hrx_prof.user_id,
+                    csm_prof.user_id
+                ) = agent_manager.deel_user_id
+
 )
 
 select * from final

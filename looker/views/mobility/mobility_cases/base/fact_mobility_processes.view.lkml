@@ -1,5 +1,5 @@
 view: fact_mobility_processes {
-  sql_table_name:
+  sql_table_name: 
    -- if dev -- dev_analytics.mobility.fact_mobility_processes
    -- if prod -- analytics.mobility.fact_mobility_processes
    ;;
@@ -7,12 +7,12 @@ view: fact_mobility_processes {
 ##################
 #---VIEW ADMIN---#
 ##################
-
+    
 #{
 
-## Owner:'JAVIER_DIEZ' ;;
-## Created date:04/01/24;;
-## Updated date:04/01/24;;
+## Owner:'FLORIS_EEKEN' ;;
+## Created date:05/12/25;;
+## Updated date:05/12/25;;
 ## Description:'';;
 
 #}
@@ -33,7 +33,7 @@ view: fact_mobility_processes {
 ##################
 #---DIMENSIONS---#
 ##################
-
+    
 #{
 
   dimension: process_id {
@@ -61,7 +61,7 @@ view: fact_mobility_processes {
     description: "Id of the HRX Agent supporting the process"
   }
 
-    dimension: gm_agent_id {
+  dimension: gm_agent_id {
     type: string
     sql: ${TABLE}.gm_agent_id ;;
     description: "Id of the GM Agent supporting the process"
@@ -71,7 +71,7 @@ view: fact_mobility_processes {
     type: string
     sql: ${TABLE}.csm_agent_id ;;
     description: "Id of the CSM Agent supporting the process"
-    }
+  }
 
   dimension: agent {
     type: string
@@ -91,40 +91,28 @@ view: fact_mobility_processes {
     description: "GM Agent supporting the process"
   }
 
+  dimension: gm_agent_manager_name {
+    type: string
+    sql: ${TABLE}.gm_agent_manager_name ;;
+    description: "Name of the Manager of the GM agent supporting the process"
+  }
+
   dimension: csm_agent {
     type: string
     sql: ${TABLE}.csm_agent ;;
     description: "CSM Agent supporting the process"
   }
 
-    dimension: process_type_name {
+  dimension: document_type_id {
     type: string
-    sql: ${TABLE}.process_type_name ;;
-    description: "Name of the process type"
+    sql: ${TABLE}.document_type_id ;;
+    description: "ID of the document type associated with the process"
   }
 
-  dimension: process_status_order {
-    type: number
-    sql: ${TABLE}.process_status_order ;;
-    description: "Order of the process status"
-  }
-
-  dimension: purpose {
+  dimension: legal_entity_id {
     type: string
-    sql: ${TABLE}.purpose ;;
-    description: "Purpose of the process"
-  }
-
-  dimension: rejection_reason {
-    type: string
-    sql: ${TABLE}.rejection_reason ;;
-    description: "Reason for process rejection"
-  }
-
-  dimension: rejection_additional_details {
-    type: string
-    sql: ${TABLE}.rejection_additional_details ;;
-    description: "Additional explanation as to why the process was rejected"
+    sql: ${TABLE}.legal_entity_id ;;
+    description: "ID of the legal entity associated with the process"
   }
 
   dimension_group: last_status_change_at {
@@ -140,51 +128,6 @@ view: fact_mobility_processes {
     ]
     sql: ${TABLE}.last_status_change_at ;;
     description: "Timestamp for the record last updated status"
-  }
-
-  dimension_group: rfe_deadline {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.rfe_deadline_date ;;
-    description: "Date for the record RFE deadline"
-  }
-
-  dimension_group: first_case_strategy_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.first_case_strategy_at ;;
-    description: "Timestamp for the first time the process entered a case strategy status"
-  }
-
-  dimension_group: last_external_note_created_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.last_external_note_created_at ;;
-    description: "The last time the client received an update from the team by means of an external note"
   }
 
   dimension: last_status_changed_by_id {
@@ -205,10 +148,10 @@ view: fact_mobility_processes {
     description: "Process Status kind"
   }
 
-  dimension: has_rfe {
-    type: yesno
-    sql: ${TABLE}.has_rfe ;;
-    description: "Boolean for the case going through the RFE process"
+  dimension: process_status_order {
+    type: number
+    sql: ${TABLE}.process_status_order ;;
+    description: "Order of the process status"
   }
 
   dimension: is_closed {
@@ -220,7 +163,7 @@ view: fact_mobility_processes {
   dimension: is_approved {
     type: yesno
     sql: ${TABLE}.is_approved ;;
-    description: "Was the process approved"
+    description: "Boolean indicating whether the process has been approved"
   }
 
   dimension: is_rejected {
@@ -229,10 +172,40 @@ view: fact_mobility_processes {
     description: "Was the process rejected"
   }
 
+  dimension: process_type_name {
+    type: string
+    sql: ${TABLE}.process_type_name ;;
+    description: "Name of the process type"
+  }
+
+  dimension: rejection_reason {
+    type: string
+    sql: ${TABLE}.rejection_reason ;;
+    description: "Reason for process rejection"
+  }
+
+  dimension: rejection_additional_details {
+    type: string
+    sql: ${TABLE}.rejection_additional_details ;;
+    description: "Additional explanation as to why the process was rejected"
+  }
+
+  dimension: has_rfe {
+    type: yesno
+    sql: ${TABLE}.has_rfe ;;
+    description: "Boolean for the case going through the RFE process"
+  }
+
   dimension: is_completed_before_eta {
     type: yesno
     sql: ${TABLE}.is_completed_before_eta ;;
-    description: "Was the process closed before the expected completion time"
+    description: "Boolean indicating whether the process was completed before the expected completion date"
+  }
+
+  dimension: purpose {
+    type: string
+    sql: ${TABLE}.purpose ;;
+    description: "Purpose of the process"
   }
 
   dimension: minutes_in_in_review {
@@ -247,22 +220,10 @@ view: fact_mobility_processes {
     description: "minutes the process spent in awaiting documents stage"
   }
 
-  dimension: minutes_in_application_preparation {
+  dimension: minutes_in_awaiting_information {
     type: number
-    sql: ${TABLE}.minutes_in_application_preparation ;;
-    description: "minutes the process spent in application preparation stage"
-  }
-
-  dimension: minutes_in_document_review {
-    type: number
-    sql: ${TABLE}.minutes_in_document_review ;;
-    description: "minutes the process spent in document review stage"
-  }
-
-  dimension: minutes_in_awaiting_applicant {
-    type: number
-    sql: ${TABLE}.minutes_in_awaiting_applicant ;;
-    description: "minutes the process spent in awaiting applicant stage"
+    sql: ${TABLE}.minutes_in_awaiting_information ;;
+    description: "minutes the process spent in awaiting information stage"
   }
 
   dimension: minutes_in_new {
@@ -277,16 +238,22 @@ view: fact_mobility_processes {
     description: "minutes the process spent in eligible stage"
   }
 
-  dimension: minutes_in_awaiting_information {
+  dimension: minutes_in_application_preparation {
     type: number
-    sql: ${TABLE}.minutes_in_awaiting_information ;;
-    description: "minutes the process spent in awaiting information stage"
+    sql: ${TABLE}.minutes_in_application_preparation ;;
+    description: "minutes the process spent in application preparation stage"
   }
 
-  dimension: minutes_in_local_procedures {
+  dimension: minutes_in_information_intake {
     type: number
-    sql: ${TABLE}.minutes_in_local_procedures ;;
-    description: "minutes the process spent in local procedures stage"
+    sql: ${TABLE}.minutes_in_information_intake ;;
+    description: "Minutes the process spent in the information intake stage"
+  }
+
+  dimension: minutes_in_document_review {
+    type: number
+    sql: ${TABLE}.minutes_in_document_review ;;
+    description: "minutes the process spent in document review stage"
   }
 
   dimension: minutes_in_with_authorities {
@@ -295,7 +262,97 @@ view: fact_mobility_processes {
     description: "minutes the process spent in with authorities stage"
   }
 
-  dimension_group: expected_completion {
+  dimension: minutes_in_application_shipped {
+    type: number
+    sql: ${TABLE}.minutes_in_application_shipped ;;
+    description: "Minutes the process spent in the application shipped stage"
+  }
+
+  dimension: minutes_in_intake_review {
+    type: number
+    sql: ${TABLE}.minutes_in_intake_review ;;
+    description: "Minutes the process spent in the intake review stage"
+  }
+
+  dimension: minutes_in_local_procedures {
+    type: number
+    sql: ${TABLE}.minutes_in_local_procedures ;;
+    description: "minutes the process spent in local procedures stage"
+  }
+
+  dimension: minutes_in_processing_request {
+    type: number
+    sql: ${TABLE}.Minutes the process spent in the processing request stage"
+  }
+
+  dimension: minutes_in_application_client_review {
+    type: number
+    sql: ${TABLE}.minutes_in_application_client_review ;;
+    description: "Minutes the process spent in the application client review stage"
+  }
+
+  dimension: minutes_in_application_attorney_review {
+    type: number
+    sql: ${TABLE}.minutes_in_application_attorney_review ;;
+    description: "Minutes the process spent in the application attorney review stage"
+  }
+
+  dimension: minutes_in_application_shipping {
+    type: number
+    sql: ${TABLE}.minutes_in_application_shipping ;;
+    description: "Minutes the process spent in the application shipping stage"
+  }
+
+  dimension: minutes_in_final_attorney_review {
+    type: number
+    sql: ${TABLE}.minutes_in_final_attorney_review ;;
+    description: "Minutes the process spent in the final attorney review stage"
+  }
+
+  dimension: minutes_in_case_strategy_client_review {
+    type: number
+    sql: ${TABLE}.minutes_in_case_strategy_client_review ;;
+    description: "Minutes the process spent in the case strategy client review stage"
+  }
+
+  dimension: minutes_in_case_strategy_attorney_review {
+    type: number
+    sql: ${TABLE}.minutes_in_case_strategy_attorney_review ;;
+    description: "Minutes the process spent in the case strategy attorney review stage"
+  }
+
+  dimension: minutes_in_case_strategy_drafting {
+    type: number
+    sql: ${TABLE}.minutes_in_case_strategy_drafting ;;
+    description: "Minutes the process spent in the case strategy drafting stage"
+  }
+
+  dimension: minutes_in_case_assignment {
+    type: number
+    sql: ${TABLE}.minutes_in_case_assignment ;;
+    description: "Minutes the process spent in the case assignment stage"
+  }
+
+  dimension: minutes_in_application_review {
+    type: number
+    sql: ${TABLE}.minutes_in_application_review ;;
+    description: "Minutes the process spent in the application review stage"
+  }
+
+  dimension: expected_completion_date {
+    type: date
+    sql: ${TABLE}.expected_completion_date ;;
+    description: "Expected date for the completion of the process"
+  }
+
+
+  dimension: rfe_deadline_date {
+    type: date
+    sql: ${TABLE}.rfe_deadline_date ;;
+    description: "Date for the record RFE deadline"
+  }
+
+  dimension_group: first_case_strategy_at {
     type: time
     timeframes: [
       raw,
@@ -306,8 +363,23 @@ view: fact_mobility_processes {
       quarter,
       year
     ]
-    sql: ${TABLE}.expected_completion_date ;;
-    description: "Expected date for the completion of the process"
+    sql: ${TABLE}.first_case_strategy_at ;;
+    description: "Timestamp for the first time the process entered a case strategy status"
+  }
+
+  dimension_group: deleted_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.deleted_at ;;
+    description: "The timestamp when the process was marked as deleted"
   }
 
   dimension_group: created_at {
@@ -340,7 +412,7 @@ view: fact_mobility_processes {
     description: "Timestamp for record last updated time"
   }
 
-  dimension_group: deleted_at {
+  dimension_group: last_external_note_created_at {
     type: time
     timeframes: [
       raw,
@@ -351,8 +423,8 @@ view: fact_mobility_processes {
       quarter,
       year
     ]
-    sql: ${TABLE}.deleted_at ;;
-    description: "Timestamp for record deletion"
+    sql: ${TABLE}.last_external_note_created_at ;;
+    description: "The timestamp when the last external note was created for the process"
   }
 
   dimension_group: closed_at {
