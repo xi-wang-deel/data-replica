@@ -103,6 +103,12 @@ view: tmp_marketing_campaigns {
     description: "The category of campaign extracted from campaign name"
   }
 
+  dimension: campaign_category_marketing_group {
+    type: string
+    sql: ${TABLE}.campaign_category_marketing_group ;;
+    description: "Grouping(fintech, pay, manage, hire, it, services, platform) of categories of campaign extracted from campaign name"
+  }
+
   dimension: business_unit {
     type: string
     sql: ${TABLE}.business_unit ;;
