@@ -38,7 +38,7 @@ mql_details as (
         iff(pp.primary_product_code is null, 'general', pp.primary_product_code) as products_of_interest_adjusted
     from
         {{ ref('int_account_user_property_assignment') }} as iaupa
-        inner join primary_products as pp
+        left join primary_products as pp
             on iaupa.products_of_interest = pp.primary_product_code
 ),
 
