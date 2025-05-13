@@ -51,7 +51,7 @@ with final as (
         price_per_unit,
         original_currency_total,
         amount_refunded,
-        parse_json(metadata['marginPercentage']::varchar)/100 as markup_percentage,
+        parse_json(metadata['marginPercentage']::varchar) / 100 as markup_percentage,
         -- booleans
         _fivetran_deleted,
         -- dates
@@ -61,6 +61,7 @@ with final as (
         created_at,
         updated_at,
         _fivetran_synced,
+        deleted_at,
 
         -- Semi-structured data
         metadata
