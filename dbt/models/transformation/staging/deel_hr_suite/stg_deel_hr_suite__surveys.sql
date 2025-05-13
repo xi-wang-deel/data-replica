@@ -22,6 +22,7 @@ with final as (
         repetition_rrule_string,
         answering_starts_rrule_string,
         submitting_deadline_rrule_string,
+        type_slug,
 
         -- Dates
         created_at::date as created_date,
