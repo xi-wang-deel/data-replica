@@ -83,6 +83,7 @@ TABLES_TO_EXPORT = {
         "s3_path": "external_data/mysales_temp_offload",
         "is_delta": False,
         "add_date_folder": False,  # adds a date folder to the s3 path (YYYYMMDD)
+        "file_format": "csv_format",
         "compression": "None"
     },
 }
