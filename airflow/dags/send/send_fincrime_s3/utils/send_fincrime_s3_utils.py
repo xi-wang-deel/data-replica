@@ -79,6 +79,12 @@ TABLES_TO_EXPORT = {
         "file_format": "json_format",
         "compression": "None"
     },
+    "mysales_temp_offload": {
+        "s3_path": "external_data/mysales_temp_offload",
+        "is_delta": False,
+        "add_date_folder": False,  # adds a date folder to the s3 path (YYYYMMDD)
+        "compression": "None"
+    },
 }
 
 # TODO: Check possibility of sending file compressed. if so, create a new SF Stage.
