@@ -2171,9 +2171,9 @@ view: +tickets {
   }
 
   measure: average_calendar_hours_requester_wait_time {
-    label: "TPT Avg Calendar Minutes (excl pending, solved)"
+    label: "TPT Avg Calendar Hs (excl pending, solved)"
     group_label: "SLAs - TPT (excluding pending and solved)"
-    group_item_label: "Avg Calendar Minutes"
+    group_item_label: "Avg Calendar Hours"
     type: average
     value_format: "0.00"
     sql: ${requester_wait_time_calendar_minutes}/60 ;;

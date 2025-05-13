@@ -496,6 +496,45 @@ view: +fact_jira_issues {
     description: "Custom Risk Reporting Project Risk days open, from created date to resolved date or current date if still open."
   }
 
+  measure: average_rr_days_open {
+    label: "Avg Days Open"
+    group_label: "Risk Reporting"
+    type: average
+    sql: datediff('day', ${created_at_date}, coalesce(${resolved_at_date}, current_date())) ;;
+    value_format: "0"
+    html: {{ rendered_value }} ({{ count._rendered_value }}<img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16>);;
+    drill_fields: [jira_issue_link, rr_team, created_at_date, rr_days_open, assignee_email, rr_risk_manager_name, rr_risk_owner_name, reporter_email, reporter_department]
+    description: "Average number of days risks have been open."
+  }
+
+  dimension: days_open_bucket {
+    type: string
+    label: "Days Open Bucket"
+    group_label: "Risk Reporting"
+    sql:
+    CASE
+      WHEN ${rr_days_open} = 1 THEN '01 - 1'
+      WHEN ${rr_days_open} = 2 THEN '02 - 2'
+      WHEN ${rr_days_open} = 3 THEN '03 - 3'
+      WHEN ${rr_days_open} = 4 THEN '04 - 4'
+      WHEN ${rr_days_open} = 5 THEN '05 - 5'
+      WHEN ${rr_days_open} = 6 THEN '06 - 6'
+      WHEN ${rr_days_open} = 7 THEN '07 - 7'
+      WHEN ${rr_days_open} = 8 THEN '08 - 8'
+      WHEN ${rr_days_open} = 9 THEN '09 - 9'
+      WHEN ${rr_days_open} = 10 THEN '10 - 10'
+      WHEN ${rr_days_open} > 10 AND ${rr_days_open} <= 15 THEN '11 - 10–15'
+      WHEN ${rr_days_open} > 15 AND ${rr_days_open} <= 20 THEN '12 - 15–20'
+      WHEN ${rr_days_open} > 20 AND ${rr_days_open} <= 30 THEN '13 - 20–30'
+      WHEN ${rr_days_open} > 30 AND ${rr_days_open} <= 60 THEN '14 - 30–60'
+      WHEN ${rr_days_open} > 60 AND ${rr_days_open} <= 90 THEN '15 - 60–90'
+      WHEN ${rr_days_open} > 90 THEN '16 - 90+'
+      ELSE '00 - Unknown'
+    END
+  ;;
+    description: "Buckets for the Days Open scatter chart, prefixed for sorting."
+  }
+
   dimension: status_sop_category {
     type: string
     sql:

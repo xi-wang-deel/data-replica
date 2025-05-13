@@ -2858,6 +2858,26 @@ dimension_group: sla_starting_timer{
     Business Owner: ahmed.nadim@deel.com"
   }
 
+  dimension: customfield_19921_roi_result {
+    type: string
+    label: "ROI Result"
+    group_label: "IHI"
+    sql: ${TABLE}.customfield_19921_roi_result ;;
+    description: "IHI Project: ROI Result -
+    Source: JIRA customfield_19921 -
+    Business Owner: marina.leme@deel.com"
+  }
+
+  dimension: customfield_20640_blocked_reason {
+    type: string
+    label: "Blocked Reason"
+    group_label: "IHI"
+    sql: ${TABLE}.customfield_20640_blocked_reason ;;
+    description: "IHI Project: Blocked Reason -
+    Source: JIRA customfield_20640 -
+    Business Owner: marina.leme@deel.com"
+  }
+
   dimension: gsc_peo_case_chosen {
     type: string
     label: "Case Chosen"

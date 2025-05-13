@@ -1466,6 +1466,19 @@ measure: p95_time_to_close_calendar_minutes {
   description: "95th percentile of Time to Close Calendar Minutes (solved tickets)"
 }
 
+  measure: p95_agent_time_to_close_calendar_minutes {
+    label: "Agent Time to Close p95 Calendar Minutes"
+    group_label: "SLAs - TTC"
+    group_item_label: "P95 Agent Calendar Minutes"
+    type: percentile
+    percentile: 95
+    sql: ${agent_time_to_close_calendar_minutes} ;;
+    #filters: [is_solved: "Yes"]
+    value_format_name: decimal_2
+    drill_fields: [slas*]
+    description: "95th percentile of Agent Time to Close Calendar Minutes (solved tickets)"
+  }
+
 ######################################################
 #  Business Minutes - P95
 ######################################################
@@ -1507,6 +1520,19 @@ measure: p95_time_to_close_business_minutes {
   drill_fields: [slas*]
   description: "95th percentile of Time to Close Business Minutes (solved tickets)"
 }
+
+  measure: p95_agent_time_to_close_business_minutes {
+    label: "Agent Time to Close p95 Business Minutes"
+    group_label: "SLAs - TTC"
+    group_item_label: "P95 Agent Business Minutes"
+    type: percentile
+    percentile: 95
+    sql: ${agent_time_to_close_business_minutes} ;;
+    #filters: [is_solved: "Yes"]
+    value_format_name: decimal_2
+    drill_fields: [slas*]
+    description: "95th percentile of Agent Time to Close Business Minutes (solved tickets)"
+  }
 
 ######################################################
 #  Calendar Hours - P95
@@ -1550,6 +1576,19 @@ measure: p95_time_to_close_calendar_hours {
   description: "95th percentile of Time to Close Calendar Hours (solved tickets, calculated from minutes)"
 }
 
+  measure: p95_agent_time_to_close_calendar_hours {
+    label: "Agent Time to Close p95 Calendar Hours"
+    group_label: "SLAs - TTC"
+    group_item_label: "P95 Agent Calendar Hours"
+    type: percentile
+    percentile: 95
+    sql: ${agent_time_to_close_calendar_minutes}/60 ;;
+    #filters: [is_solved: "Yes"]
+    value_format_name: decimal_2
+    drill_fields: [slas*]
+    description: "95th percentile of Agent Time to Close Calendar Hours (solved tickets, calculated from minutes)"
+  }
+
 ######################################################
 #  Business Hours - P95
 ######################################################
@@ -1592,6 +1631,19 @@ measure: p95_time_to_close_business_hours {
   description: "95th percentile of Time to Close Business Hours (solved tickets, calculated from minutes)"
 }
 
+  measure: p95_agent_time_to_close_business_hours {
+    label: "Agent Time to Close p95 Business Hours"
+    group_label: "SLAs - TTC"
+    group_item_label: "P95 Agent Business Hours"
+    type: percentile
+    percentile: 95
+    sql: ${agent_time_to_close_business_minutes}/60 ;;
+    #filters: [is_solved: "Yes"]
+    value_format_name: decimal_2
+    drill_fields: [slas*]
+    description: "95th percentile of Agent Time to Close Business Hours (solved tickets, calculated from minutes)"
+  }
+
 ######################################################
 #  Calendar Hours - Within 24hs
 ######################################################
@@ -1612,6 +1664,16 @@ measure: p95_time_to_close_business_hours {
     filters: [ttc_below_24h: "yes"]
     drill_fields: [deel_ai_conversation_id, root_ticket_id, time_to_close_calendar_hours]
     description: "Count of tickets where Time to Close is less than 24 hours."
+  }
+
+  measure: count_ttc_above_or_equal_24h {
+    label: "# ≥ 24h"
+    group_label: "SLAs - TTC"
+    type: count_distinct
+    sql: ${support_case_id} ;;
+    filters: [ttc_below_24h: "no"]
+    drill_fields: [deel_ai_conversation_id, root_ticket_id, time_to_close_calendar_hours]
+    description: "Count of tickets where Time to Close is 24 hours or more."
   }
 
 measure: pct_ttc_below_24h {
@@ -2216,9 +2278,20 @@ measure: pct_ttc_below_24h {
 
   }
 
-  measure: total_tickets_rolling {
+  measure: count_not_closed_within_24h_rolling {
+    label: "# ≥ 24h (Rolling Window)"
+    group_label: "SLAs - TTC"
+    type: count
+    filters: [
+      ttc_below_24h: "no",
+      is_within_dynamic_rolling_window: "yes"
+    ]
+    description: "Number of tickets closed in 24h or more, filtered by selected rolling window days."
+  }
+
+  measure: total_cases_rolling {
     label: "# Cases (Rolling Window)"
-    hidden: yes
+    group_label: "Count Support Cases"
     type: count
     filters: [is_within_dynamic_rolling_window: "yes"]
     description: "Total tickets created within the selected rolling window days."
@@ -2229,8 +2302,8 @@ measure: pct_ttc_below_24h {
     group_label: "SLAs - TTC"
     type: number
     sql: CASE
-         WHEN ${total_tickets_rolling} = 0 THEN NULL
-         ELSE 1.0 * ${count_closed_within_24h_rolling} / ${total_tickets_rolling}
+         WHEN ${total_cases_rolling} = 0 THEN NULL
+         ELSE 1.0 * ${count_closed_within_24h_rolling} / ${total_cases_rolling}
        END ;;
     value_format_name: percent_2
     description: "Percentage of tickets closed within 24h, filtered by the selected rolling window days)."
