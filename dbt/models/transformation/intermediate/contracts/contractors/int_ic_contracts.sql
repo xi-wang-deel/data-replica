@@ -89,7 +89,9 @@ invoicing_policies as (
         wsp.work_statement_payment_policy_id
     from {{ ref('stg_deel_public__work_statement_payment_policies') }} as wsp
         left join {{ ref('stg_deel_public__work_statements') }} as ws
-            on wsp.work_statement_payment_policy_id = ws.work_statement_payment_policy_id
+            on
+                wsp.work_statement_payment_policy_id = ws.work_statement_payment_policy_id
+                and ws.status = 'active'
 ),
 
 last_month_revenue as (
