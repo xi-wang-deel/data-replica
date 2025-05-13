@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: change_requests
+    config:
+      group: people
+    description: |
+      Table containing the worker profile change requests coming from Jira tickets processed. 
+      Some of the changes are: department swaps, title changes, manager updates, team moves, compensation adjustments.
+
+    columns:
+      - name: worker_id
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_id') }}

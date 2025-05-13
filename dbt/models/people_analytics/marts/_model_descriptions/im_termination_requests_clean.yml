@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: im_termination_requests_clean
+    config:
+      group: people
+    description: |
+      Table containing termination request data from Jira enriched with new fields, like is_future_termination
+
+    columns:
+      - name: worker_id
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_id') }}
+
+      - name: worker_name
+        description: |
+          {{ doc('ddd_int_workers__full_name') }}
+
+      - name: deel_work_email
+        description: |
+          {{ doc('ddd_int_workers__work_email') }}
+
+      - name: personal_email_latest
+        description: |
+          {{ doc('ddd_int_workers__personal_email') }}
+
+      - name: manager_name
+        description: |
+          {{ doc('ddd_int_workers__manager_preferred_name') }}
+
+      - name: hrbp
+        description: |
+          {{ doc('dim_deel_employees_hris__hr_business_partner') }}
+
+      - name: is_people_manager
+        description: |
+          {{ doc('dim_workers_source__is_manager') }}
+
+      - name: is_people_manager
+        description: |
+          {{ doc('dim_workers_source__is_manager') }}
+
+      - name: termination_type
+        description: |
+          {{ doc('contract_terminations__termination_type') }}
+
+      - name: worker_type
+        description: |
+          {{ doc('dim_deel_employees_hris__type') }}
