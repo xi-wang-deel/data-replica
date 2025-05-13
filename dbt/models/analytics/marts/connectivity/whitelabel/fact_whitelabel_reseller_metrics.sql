@@ -74,7 +74,7 @@ orgs_first_won_month as (
 
     select
         accounts.organization_id,
-        min(date_trunc('month', coalesce(opps.opportunity_won_date, opps.opportunity_close_date))) as first_won_month
+        min(date_trunc('month', coalesce(opps.opportunity_won_date, opps.opportunity_close_date)))::date as first_won_month
     from {{ ref('salesforce_opportunities') }} as opps
         inner join {{ ref('salesforce_accounts') }} as accounts
             on opps.account_id = accounts.account_id
@@ -115,6 +115,7 @@ final as (
         ) as arr_usd_since_first_won,
         -- flag for orgs with at least one closed won opp
         first_won.first_won_month is not null as has_first_won_opportunity,
+        first_won.first_won_month,
 
         resellers.is_whitelabel_enabled,
         resellers.whitelabel_enabled_at,

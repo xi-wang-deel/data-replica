@@ -62,3 +62,7 @@ models:
       - name: has_first_won_opportunity
         description: |
           {{ doc("fact_whitelabel_reseller_metrics__has_first_won_opportunity") }}
+
+      - name: first_won_month
+        description: |
+          {{ doc("fact_whitelabel_reseller_metrics__first_won_month") }}

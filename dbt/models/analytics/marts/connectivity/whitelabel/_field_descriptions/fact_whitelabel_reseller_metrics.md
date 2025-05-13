@@ -11,3 +11,7 @@ ARR in USD from the month of first Closed Won opportunity onward.
 {% docs fact_whitelabel_reseller_metrics__has_first_won_opportunity %}
 Indicates if the organization has at least one Closed Won opportunity.
 {% enddocs %}
+
+{% docs fact_whitelabel_reseller_metrics__first_won_month %}
+Month when the organization had its first Closed Won opportunity.
+{% enddocs %}
