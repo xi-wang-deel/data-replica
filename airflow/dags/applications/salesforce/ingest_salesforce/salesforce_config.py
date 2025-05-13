@@ -147,6 +147,7 @@ MODELS_CONFIG = {
         "ingestion_type": "upsert",
         "column_mappings": {
             "contact_id": "ID",
+            "mql_product_category": "MQL_Product_Category__c",
             "last_marketing_qualified_at": "Sales_Ready_Lead_Date__c",
             "last_marketing_qualified_reason": "MQL_Reason__c",
             "last_marketing_qualified_reason_details": "MQL_Reason_Details__c",
@@ -160,6 +161,7 @@ MODELS_CONFIG = {
         "ingestion_type": "upsert",
         "column_mappings": {
             "lead_id": "ID",
+            "mql_product_category": "MQL_Product_Category__c",
             "last_marketing_qualified_at": "Sales_Ready_Lead_Date__c",
             "last_marketing_qualified_reason": "MQL_Reason__c",
             """concat('"',last_marketing_qualified_reason_details, '"')""": "MQL_Reason_Details__c",
@@ -184,6 +186,25 @@ MODELS_CONFIG = {
             "profile_id": "Deel_Profile_Id__c",
             "poc_type": "Admin_Poc_Type__c",
             "contact_source": "Contact_Source__c",
+        },
+    },
+    "account_user_events": {
+        "table_name": "outbound_integrations.dbt_outbound_salesforce.OUTBOUND_SALESFORCE_ACCOUNT_USER_EVENTS_HISTORY",
+        "pk": "ID",
+        "schedule_interval": "0 */6 * * *",
+        "salesforce_object": "Sales_Signal_Events_Tracking__c",
+        "ingestion_type": "upsert",
+        "column_mappings": {
+            "unique_key": "ID",
+            "contact_id": "Contact_Id__C",
+            "lead_id": "Lead_Id__C",
+            "event_category": "Event_Category__C",
+            "event_action": "Event_Action__C",
+            "event_label": "Event_Label__C",
+            "event_engagement_level": "Engagement_Level__c",
+            "primary_product_code": "Primary_Product_Code__C",
+            "event_score": "Score__c",
+            "event_at": "Event_At__C",
         },
     },
 }

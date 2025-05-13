@@ -187,7 +187,7 @@ class SnowflakeToSalesforceOperator(BaseOperator):
         )
 
         columns = [
-            x + " as " + y for x, y in self.model_config["column_mappings"].items()
+            f"coalesce({x},'#N/A')" + " as " + y for x, y in self.model_config["column_mappings"].items()
         ]
 
         snowflake_query = f"""select {','.join(columns)} from {table_name}
@@ -459,7 +459,7 @@ class SnowflakeToSalesforceOperator(BaseOperator):
             log.info(status_response)
             log.info(status)
             while status not in ["JobComplete", "Failed", "Aborted"]:
-                time.sleep(150)
+                time.sleep(120)
                 access_token, instance_url = self.authenticate_salesforce()
                 log.info("Job status: %s, waiting for completion...", status)
                 status, status_response = self.check_job_status(
@@ -494,7 +494,7 @@ class SnowflakeToSalesforceOperator(BaseOperator):
                 access_token, instance_url, job_id
             )
             while status not in ["JobComplete", "Failed", "Aborted"]:
-                time.sleep(150)
+                time.sleep(120)
                 log.info("Job status: %s, waiting for completion...", status)
                 access_token, instance_url = self.authenticate_salesforce()
                 status, status_response = self.check_job_status(
