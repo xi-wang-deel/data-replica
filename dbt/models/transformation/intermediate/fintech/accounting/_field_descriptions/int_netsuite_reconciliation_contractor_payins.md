@@ -40,6 +40,10 @@ Netsuite invoice paid to contractor id (transaction id)
 Contractor profile ID
 {% enddocs %}
 
+{% docs int_netsuite_reconciliation_contractor_payins__is_contractor_blocked %}
+Boolean indicating if the contractor is blocked on platform
+{% enddocs %}
+
 {% docs int_netsuite_reconciliation_contractor_payins__transaction_id %}
 Platform Transaction ID
 {% enddocs %}

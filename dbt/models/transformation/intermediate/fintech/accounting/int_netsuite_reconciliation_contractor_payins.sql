@@ -113,6 +113,7 @@ load_contractor_balances as (
         cb.transaction_subtype,
         cb.paid_at,
         date_trunc('day', cb.paid_at) as paid_date,
+        cb.is_contractor_blocked,
         ci.invoice_id,
         ci.paid_at as invoice_paid_at,
         date_trunc('day', ci.paid_at) as invoice_paid_date
@@ -171,6 +172,7 @@ payin_invoice as (
         diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
 
         -- Booleans
+        b.is_contractor_blocked,
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         null as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
@@ -226,6 +228,7 @@ payin_invoice_reconciled_by_transaction as (
         diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
 
         -- Booleans
+        b.is_contractor_blocked,
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         null as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
@@ -282,6 +285,7 @@ pay_in_commission_microverse as (
         diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
 
         -- Booleans
+        b.is_contractor_blocked,
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         null as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
@@ -336,6 +340,7 @@ payin_deel_advance as (
         diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
 
         -- Booleans
+        b.is_contractor_blocked,
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         null as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
@@ -389,6 +394,7 @@ payin_funding_transaction as (
         diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
 
         -- Booleans
+        b.is_contractor_blocked,
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         coalesce(b.tms_reconciliation_id is not null, false) as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
@@ -440,6 +446,7 @@ payin_deel_advance as (
         diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
 
         -- Booleans
+        b.is_contractor_blocked,
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         null as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
@@ -494,6 +501,7 @@ payin_null_subtype as (
         b.amount_usd as diff_usd,
 
         -- Booleans
+        b.is_contractor_blocked,
         false as has_same_profile_id,
         null as is_tms_reconciled,
         false as is_amount_consistent,
@@ -513,6 +521,60 @@ payin_null_subtype as (
 
     from load_contractor_balances as b
     where b.transaction_subtype is null
+),
+
+lc_pair_advance_in as (
+    select
+        -- IDs
+        b.transaction_id,
+        b.profile_id,
+        b.invoice_id,
+        null as tms_reconciliation_id,
+        null as ns_journal_entry_id,
+        null as ns_profile_id,
+        null as ns_transaction_id,
+        null as ns_transaction_line_id,
+        null as ns_external_id,
+        null as ns_list_transaction_id,
+        null as ns_advance_id,
+        null as ns_invoice_paid_to_contractor_id,
+
+        -- Strings
+
+        'lc_pair_advance_in' as source,
+        b.transaction_currency,
+        null as ns_currency,
+
+        -- Numerics
+        b.amount_local_currency as amount_lc,
+        b.amount_usd,
+        null as ns_amount_lc,
+        null as ns_amount_usd,
+        b.amount_local_currency as diff_lc,
+        b.amount_usd as diff_usd,
+
+        -- Booleans
+        b.is_contractor_blocked,
+        false as has_same_profile_id,
+        null as is_tms_reconciled,
+        false as is_amount_consistent,
+        false as is_date_match,
+
+        -- Dates
+        null as ns_transaction_date,
+        b.invoice_paid_date,
+        b.paid_date,
+        null as tms_transaction_date,
+
+        -- Timestamps
+        b.invoice_paid_at,
+        b.paid_at
+
+        -- Semi-structured data
+
+    from load_contractor_balances as b
+    where
+        b.transaction_subtype = 'lc_pair advance_in'
 ),
 
 pay_in_refund_to_contractor as (
@@ -546,6 +608,7 @@ pay_in_refund_to_contractor as (
         b.amount_usd as diff_usd,
 
         -- Booleans
+        b.is_contractor_blocked,
         false as has_same_profile_id,
         null as is_tms_reconciled,
         false as is_amount_consistent,
@@ -588,6 +651,9 @@ unioned_platform as ( /* union of all logic */
     union all
     select *
     from payin_deel_advance
+    union all
+    select *
+    from lc_pair_advance_in
 ),
 
 payin_transaction_not_implemented as (
@@ -621,6 +687,7 @@ payin_transaction_not_implemented as (
         b.amount_usd as diff_usd,
 
         -- Booleans
+        b.is_contractor_blocked,
         false as has_same_profile_id,
         null as is_tms_reconciled,
         false as is_amount_consistent,
@@ -701,6 +768,7 @@ transaction_netsuite_only as (
         ns.usd_amount as diff_usd,
 
         -- Booleans
+        null as is_contractor_blocked,
         null as has_same_profile_id,
         null as is_tms_reconciled,
         null as is_amount_consistent,
@@ -836,6 +904,7 @@ final as (
         diff_usd,
 
         -- Booleans
+        is_contractor_blocked,
         has_same_profile_id,
         is_tms_reconciled,
         is_amount_consistent,

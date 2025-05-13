@@ -89,6 +89,10 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_payins__is_amount_consistent") }}
 
+      - name: is_contractor_blocked
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__is_contractor_blocked") }}
+
       - name: source
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_payins__source") }}

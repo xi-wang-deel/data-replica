@@ -77,6 +77,10 @@ It can compare amounts for: margin models, deel cards (TMS amount), and deel adv
 Flags if withdrawal is reconciled with tms transaction
 {% enddocs %}
 
+{% docs int_netsuite_reconciliation_contractor_withdrawals__is_contractor_blocked %}
+Boolean indicating if the contractor is blocked on platform
+{% enddocs %}
+
 {% docs int_netsuite_reconciliation_contractor_withdrawals__is_withdrawal_with_many_reconciliations %}
 Flag if the withdrawal has many reconciliations
 {% enddocs %}

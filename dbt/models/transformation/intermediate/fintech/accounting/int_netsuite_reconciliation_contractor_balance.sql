@@ -29,6 +29,7 @@ platform_contractor_balance as (
     select
         profile_id,
         paid_at::date as paid_date,
+        is_contractor_blocked,
         sum(amount_usd) as platform_daily_transaction_amount_usd
 
     from {{  ref('int_contractor_balances') }}
@@ -38,6 +39,7 @@ platform_contractor_balance as (
 platform_profile_balance_daily_enriched as (
     select
         bd.*,
+        cb.is_contractor_blocked,
         cb.platform_daily_transaction_amount_usd
 
     from platform_profile_balance_daily as bd
@@ -135,7 +137,8 @@ joined_balance as (
         abs(diff_usd) as abs_diff_usd,
         b.platform_daily_transaction_amount_usd,
         ns.ns_daily_transaction_amount_usd,
-        coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent
+        coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
+        b.is_contractor_blocked
 
 
     from platform_profile_balance_daily_enriched as b
@@ -163,6 +166,7 @@ final as (
         b.ns_daily_transaction_amount_usd,
 
         -- Booleans
+        b.is_contractor_blocked,
         b.is_amount_consistent,
         d.is_month_last_day_or_now,
 

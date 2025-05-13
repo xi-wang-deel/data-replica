@@ -164,6 +164,7 @@ payout_withdrawals as (  /* source: payout_withdrawals -  contractor withdrawals
         diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
 
         -- Booleans
+        b.is_contractor_blocked,
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         coalesce(b.tms_reconciliation_id is not null, false) as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
@@ -216,6 +217,7 @@ payout_client_refund as ( /* source: payout_client_refund - refunds joined with 
         diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
 
         -- Booleans
+        b.is_contractor_blocked,
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         coalesce(b.tms_reconciliation_id is not null, false) as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
@@ -233,7 +235,12 @@ payout_client_refund as ( /* source: payout_client_refund - refunds joined with 
 
     from load_contractor_balances as b
         left join netsuite_by_repayment as ns
-            on b.profile_id = ns.ns_profile_id and ns.ns_repayment_id = (try_to_number(b.item_id) + 1)
+            on b.profile_id = ns.ns_profile_id and (
+                ns.ns_repayment_id = (try_to_number(b.item_id) + 1)
+                or ns.ns_repayment_id = (try_to_number(b.item_id) + 2)
+                or ns.ns_repayment_id = (try_to_number(b.item_id) + 3)
+                or ns.ns_repayment_id = (try_to_number(b.item_id) + 4)
+                )
     where b.contract_id = -218
 ),
 
@@ -267,6 +274,7 @@ early_payout_revenue as ( /* source: early_payout_revenues -  */
         diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
 
         -- Booleans
+        b.is_contractor_blocked,
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         coalesce(b.tms_reconciliation_id is not null, false) as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
@@ -318,6 +326,7 @@ deel_advance_payout_and_fee as ( /* source: deel_advance_payout_and_fee -  */
         diff_lc * b.deel_advance_payout_and_fee_amount_usd / b.amount_local_currency as diff_usd,
 
         -- Booleans
+        b.is_contractor_blocked,
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         coalesce(b.tms_reconciliation_id is not null, false) as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
@@ -368,6 +377,7 @@ payout_null_subtype as ( /* source: payout_null_subtype  */
         b.amount_usd as diff_usd,
 
         -- Booleans
+        b.is_contractor_blocked,
         false as has_same_profile_id,
         null as is_tms_reconciled,
         false as is_amount_consistent,
@@ -389,6 +399,57 @@ payout_null_subtype as ( /* source: payout_null_subtype  */
         and b.contract_id not in (-204, -218)
 ),
 
+lc_pair_advance_out as ( /* source: lc_pair_advance_out  */
+    select
+        -- IDs
+        b.transaction_id,
+        b.profile_id,
+        b.tms_reconciliation_id,
+        null as ns_journal_entry_id,
+        null as ns_profile_id,
+        null as ns_transaction_id,
+        null as ns_transaction_line_id,
+        null as ns_external_id,
+        null as ns_list_transaction_id,
+        null as ns_repayment_id,
+        null as ns_payout_fee_id,
+        null as ns_advance_repayment_id,
+
+        -- Strings
+        'lc_pair_advance_out' as source,
+        b.transaction_currency,
+        null as ns_currency,
+
+        -- Numerics
+        b.amount_local_currency as amount_lc,
+        b.amount_usd,
+        null as ns_amount_lc,
+        null as ns_amount_usd,
+        b.amount_local_currency as diff_lc,
+        b.amount_usd as diff_usd,
+
+        -- Booleans
+        b.is_contractor_blocked,
+        false as has_same_profile_id,
+        null as is_tms_reconciled,
+        false as is_amount_consistent,
+        false as is_date_match,
+        false as is_withdrawal_with_many_reconciliations,
+
+        -- Dates
+        null as ns_transaction_date,
+        b.tms_transaction_date,
+
+        -- Timestamps
+        b.paid_at
+
+        -- Semi-structured data
+
+    from load_contractor_balances as b
+    where
+        b.transaction_subtype = 'lc_pair advance_out'
+),
+
 unioned_platform as ( /* union of all logic */
     select *
     from payout_null_subtype
@@ -404,6 +465,9 @@ unioned_platform as ( /* union of all logic */
     union all
     select *
     from deel_advance_payout_and_fee
+    union all
+    select *
+    from lc_pair_advance_out
 ),
 
 payout_transaction_not_implemented as (
@@ -436,6 +500,7 @@ payout_transaction_not_implemented as (
         b.amount_usd as diff_usd,
 
         -- Booleans
+        b.is_contractor_blocked,
         false as has_same_profile_id,
         null as is_tms_reconciled,
         false as is_amount_consistent,
@@ -515,6 +580,7 @@ transaction_netsuite_only as (
         ns.usd_amount as diff_usd,
 
         -- Booleans
+        null as is_contractor_blocked,
         null as has_same_profile_id,
         null as is_tms_reconciled,
         null as is_amount_consistent,
@@ -654,6 +720,7 @@ final as ( /* final table */
         diff_usd,
 
         -- Booleans
+        is_contractor_blocked,
         has_same_profile_id,
         is_amount_consistent,
         is_tms_reconciled,

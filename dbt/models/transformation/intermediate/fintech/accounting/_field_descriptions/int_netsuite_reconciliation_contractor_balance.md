@@ -44,6 +44,10 @@ Boolean indicating if the amount is consistent (abs_diff <= 15)
 Boolean indicating this date is the last day of the month.
 {% enddocs %}
 
+{% docs int_netsuite_reconciliation_contractor_balance__is_contractor_blocked %}
+Boolean indicating if the contractor is blocked.
+{% enddocs %}
+
 {% docs int_netsuite_reconciliation_contractor_balance__source %}
 Indicates from which source we have balance for this date
 {% enddocs %}

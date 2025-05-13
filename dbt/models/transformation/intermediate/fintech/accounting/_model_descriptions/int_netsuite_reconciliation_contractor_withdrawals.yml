@@ -101,6 +101,10 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__is_tms_reconciled") }}
 
+      - name: is_contractor_blocked
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__is_contractor_blocked") }}
+
       - name: source
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__source") }}
