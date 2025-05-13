@@ -28,11 +28,18 @@ with salesforce_contacts as (
     from {{ ref('stg_salesforce_deel__contacts') }}
 ),
 
+primary_products as (
+    select distinct primary_product_code from {{ ref('business_units') }}
+),
+
 mql_details as (
     select
-        *,
-        upper(iff(products_of_interest like '%;%' or products_of_interest is null, 'general', products_of_interest)) as products_of_interest_adjusted
-    from {{ ref('int_account_user_property_assignment') }}
+        iaupa.*,
+        iff(pp.primary_product_code is null, 'general', pp.primary_product_code) as products_of_interest_adjusted
+    from
+        {{ ref('int_account_user_property_assignment') }} as iaupa
+        inner join primary_products as pp
+            on iaupa.products_of_interest = pp.primary_product_code
 ),
 
 modified as (
@@ -43,8 +50,8 @@ modified as (
         md.property_value as last_marketing_qualified_reason,
         md.event_category as last_marketing_qualified_reason_details,
         -- Forms a statement like replace(replace(products_of_interest, 'shd', 'cor'), ..., ...) for all products in product_mapping above
-        {% for i in range(product_mapping|length) %}replace({% endfor %}md.products_of_interest_adjusted -- noqa
-        {% for key, value in product_mapping.items() %}, '{{ key }}', '{{ value }}'){% endfor %} as mql_product_category, -- noqa
+        upper({% for i in range(product_mapping|length) %}replace({% endfor %}md.products_of_interest_adjusted -- noqa
+        {% for key, value in product_mapping.items() %}, '{{ key }}', '{{ value }}'){% endfor %}) as mql_product_category, -- noqa
         {{ dbt_utils.generate_surrogate_key(['account_user_last_marketing_qualified_at_ntz', 'md.property_value',
             'md.event_category', 'mql_product_category']) }} as last_mql_reason_key
 

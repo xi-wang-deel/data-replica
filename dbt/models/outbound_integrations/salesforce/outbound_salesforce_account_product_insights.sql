@@ -12,7 +12,7 @@
 with account_product_insights as (
     select * from {{ ref('fact_organization_product_monthly') }}
     {% if is_incremental() %} --noqa
-        where reporting_month >= (select max(reporting_month) from {{ this }}) - interval '1 months'
+        where reporting_month >= (select max(a.reporting_month) from {{ this }} as a) - interval '1 months'
     {% endif %}
 ),
 
@@ -28,6 +28,7 @@ final as (
     from account_product_insights
     where account_id is not null
     group by all
+    having contracts_active > 0 or saas_revenue > 0
 )
 
 select * from final
