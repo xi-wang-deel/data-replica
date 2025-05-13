@@ -1,4 +1,4 @@
--- stg_hofy_s3__revenues.sql
+-- rev_deel_it_s3.sql
 
 {{
   config(
@@ -26,6 +26,7 @@ with revenue as (
         fx_rate
     from {{ ref('stg_hofy_s3__revenues') }}
     where reporting_date > date('2024-07-23')  -- Hofy acquisition date
+    and has_overlap_at_deel_invoices = false
 
 ),
 

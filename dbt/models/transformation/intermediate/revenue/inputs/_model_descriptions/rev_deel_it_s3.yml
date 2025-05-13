@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: rev_deel_it
+  - name: rev_deel_it_s3
     config:
       group: revenue
     description: |
