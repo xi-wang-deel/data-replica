@@ -75,6 +75,7 @@ view: +reconciliation_contractor_payins {
         profile_id,
         source,
         match_case_description,
+        is_contractor_blocked,
         ns_journal_entry_id,
         ns_profile_id,
         ns_transaction_id,
@@ -170,6 +171,7 @@ view: +reconciliation_contractor_payins {
                             'payin_invoice',
                             'payin_invoice_reconciled_by_transaction',
                             'pay_in_refund_to_contractor',
+                            'lc_pair_advance_in',
                             'payin_transaction_not_implemented')
             and ${paid_date} is not null
             and coalesce({% parameter min_date_parameter %} <= ${paid_date}, true)

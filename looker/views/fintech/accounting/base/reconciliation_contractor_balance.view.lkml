@@ -78,6 +78,12 @@ view: reconciliation_contractor_balance {
     description: "Netsuite daily transaction amount in USD."
   }
 
+  dimension: is_contractor_blocked {
+    type: yesno
+    sql: ${TABLE}.is_contractor_blocked ;;
+    description: "Indicates if the contractor is blocked on platform"
+  }
+
   dimension: is_amount_consistent {
     type: yesno
     sql: ${TABLE}.is_amount_consistent ;;

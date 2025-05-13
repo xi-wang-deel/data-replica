@@ -169,6 +169,12 @@ view: reconciliation_contractor_payins {
     description: "Flag if NS and platform profile_id are the same"
   }
 
+  dimension: is_contractor_blocked {
+    type: yesno
+    sql: ${TABLE}.is_contractor_blocked ;;
+    description: "Indicates if the contractor is blocked on platform"
+  }
+
   dimension: is_amount_consistent {
     type: yesno
     sql: ${TABLE}.is_amount_consistent ;;

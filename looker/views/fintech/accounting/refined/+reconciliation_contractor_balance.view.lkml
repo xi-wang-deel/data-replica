@@ -42,7 +42,8 @@ view: +reconciliation_contractor_balance {
         platform_balance_usd,
         ns_balance_usd,
         diff_usd,
-        is_amount_consistent
+        is_amount_consistent,
+        is_contractor_blocked
     ]
   }
 #}

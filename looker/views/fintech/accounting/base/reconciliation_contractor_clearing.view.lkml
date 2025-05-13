@@ -1,7 +1,7 @@
 view: reconciliation_contractor_clearing {
   sql_table_name:
    -- if dev -- dev_analytics.accounting.reconciliation_contractor_clearing
-   -- if prod -- analytics.fintech.reconciliation_contractor_clearing
+   -- if prod -- analytics.accounting.reconciliation_contractor_clearing
    ;;
 
 ##################
