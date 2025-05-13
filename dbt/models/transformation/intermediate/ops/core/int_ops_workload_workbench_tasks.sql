@@ -42,7 +42,7 @@ tasks_from_google_sheet as (
                     when team_name = '{{ row[2] }}' and task_type_name = '{{ row[1] }}'
                         then '{{ row[4] }}'
                 {% elif row[3] == 'contains' %}
-                    when team_name = '{{ row[2] }}' and task_type_name ilike '%{{ row[1] }}%'
+                    when team_name = '{{ row[2] }}' and task_type_name ilike '%{{ row[1] | replace("'", "") }}%'
                         then '{{ row[4] }}'
                 {% elif row[3] == 'list' %}
                     when team_name = '{{ row[2] }}' and task_type_name in {{ row[1] }}
@@ -56,7 +56,7 @@ tasks_from_google_sheet as (
                     when team_name = '{{ row[2] }}' and task_type_name = '{{ row[1] }}'
                         then '{{ row[0] }}'
                 {% elif row[3] == 'contains' %}
-                    when team_name = '{{ row[2] }}' and task_type_name ilike '%{{ row[1] }}%'
+                    when team_name = '{{ row[2] }}' and task_type_name ilike '%{{ row[1] | replace("'", "") }}%'
                         then '{{ row[0] }}'
                 {% elif row[3] == 'list' %}
                     when team_name = '{{ row[2] }}' and task_type_name in {{ row[1] }}
