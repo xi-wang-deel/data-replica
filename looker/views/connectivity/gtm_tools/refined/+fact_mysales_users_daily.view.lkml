@@ -103,7 +103,7 @@ view: +fact_mysales_users_daily {
 
   measure: percent_book_of_business_users {
     type: number
-    sql: ${is_viewed_book_of_business} / NULLIF(${total_users}, 0);;
+    sql: ${active_book_of_business_users} / NULLIF(${total_users}, 0);;
     description: "Percentage of active users calculated by dividing is_viewed_book_of_business by total_users"
     value_format_name: percent_1
   }
