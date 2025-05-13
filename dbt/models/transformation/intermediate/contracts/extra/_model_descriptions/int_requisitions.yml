@@ -149,4 +149,8 @@ models:
       - name: matched_talent_partners
         description: |
           {{ doc("int_requisitions__matched_talent_partners") }}
+      
+      - name: count_of_candidates_pending_approval
+        description: |
+          {{ doc("int_requisitions__count_of_candidates_pending_approval") }}
 

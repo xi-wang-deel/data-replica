@@ -38,6 +38,7 @@ with final as (
         -- Numerics
         count_of_candidates,
         count_of_candidates_with_contract,
+        count_of_candidates_pending_approval,
         quantity,
         yoe_min,
         hours_per_month,

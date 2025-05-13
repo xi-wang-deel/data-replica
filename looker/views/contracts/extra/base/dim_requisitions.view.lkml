@@ -150,6 +150,27 @@ view: dim_requisitions {
     description: "List of locations position open at"
   }
 
+  dimension: count_of_candidates {
+    group_label: "Candidate data"
+    type: number
+    sql: ${TABLE}.count_of_candidates ;;
+    description: "Total number of candidates per requisition."
+  }
+
+  dimension: count_of_candidates_with_contract {
+    group_label: "Candidate data"
+    type: number
+    sql: ${TABLE}.count_of_candidates_with_contract ;;
+    description: "Number of candidates with a contract per requisition"
+  }
+
+  dimension: count_of_candidates_pending_approval {
+    group_label: "Candidate data"
+    type: number
+    sql: ${TABLE}.count_of_candidates_pending_approval ;;
+    description: "Number of candidates that are in pending approval status per requisition"
+  }
+
   dimension: matched_talent_partners {
     group_label: "Requisition data"
     type: string

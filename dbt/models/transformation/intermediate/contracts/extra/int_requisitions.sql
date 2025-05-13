@@ -38,6 +38,7 @@ with final as (
         -- Numerics
         count(c.candidate_id) as count_of_candidates,
         count(distinct case when c.contract_id is not null then c.candidate_id end) as count_of_candidates_with_contract,
+        count(distinct case when c.candidate_status = 'PENDING_APPROVAL' then c.candidate_id end) as count_of_candidates_pending_approval,
         r.quantity,
         r.yoe_min,
         r.hours_per_month,
@@ -58,9 +59,9 @@ with final as (
         left join {{ ref('stg_deel_vms__candidates') }} as c
             on vr.vendor_requisition_id = c.vendor_requisition_id
         left join {{ ref('stg_deel_vms__vendors') }} as v
-            on 
+            on
                 vr.vendor_id = v.vendor_id
-                and  vr.work_order_vendor_signed_at is not null
+                and vr.work_order_vendor_signed_at is not null
     group by all
 )
 
