@@ -178,3 +178,4 @@ TRUE if the payslip passed net payment matching in AI approval
 {% docs int_payslip_enriched__is_pay_cycle_matched %}
 TRUE if the payslip passed pay cycle matching in AI approval
 {% enddocs %}
+

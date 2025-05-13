@@ -6,6 +6,7 @@
     unique_key = "payslip_id || ' - ' || approver_user_id",
     strategy = 'check',
     check_cols = 'all',
+    enabled = false
   )
 }}
 
