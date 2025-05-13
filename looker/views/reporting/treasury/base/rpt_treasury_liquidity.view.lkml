@@ -41,6 +41,24 @@ view: rpt_treasury_liquidity {
     description: "Boolean indicating if the date is the last day of month or the last date we have for this month."
   }
 
+  dimension: is_assets {
+    type: yesno
+    sql: ${TABLE}.is_assets ;;
+    description: "Boolean indicating if the entity_name is an asset."
+  }
+
+  dimension: is_liabilities {
+    type: yesno
+    sql: ${TABLE}.is_liabilities ;;
+    description: "Boolean indicating if the entity_name is a liability."
+  }
+
+  dimension: is_liquidity_equation {
+    type: yesno
+    sql: ${TABLE}.is_liquidity_equation ;;
+    description: "true if the entity_name is assets or liabilities."
+  }
+
   dimension: amount_usd {
     type: number
     sql: ${TABLE}.amount_usd ;;
