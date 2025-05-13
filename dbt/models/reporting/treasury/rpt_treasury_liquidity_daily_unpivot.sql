@@ -158,17 +158,18 @@ liquidity_with_eod_fx as (
 
         -- Amount USD with TMS EOD FX
         sum(iff(l.entity_name in (
-               'TOTAL_CASH',
-                'EXOTIC_CURRENCY_ACCOUNTS',
-                'NOTIONAL_POOL_ACCOUNTS',
-                'SHORT_TERM_INVESTMENTS',
-                'MEDIUM_LONG_TERM_INVESTMENTS',
-                'GLOBAL_BANK_PAYIN_ACCOUNTS',
-                'GLOBAL_BANK_PAYOUT_ACCOUNTS',
-                'LOCAL_BANK_ACCOUNTS',
-                'PSP_ACCOUNTS',
-                'FBO_ACCOUNTS',
-                'CORPORATE_ACCOUNTS'), 0, l.amount_usd)) as amount_eod_fx_usd,
+            'TOTAL_CASH',
+            'EXOTIC_CURRENCY_ACCOUNTS',
+            'NOTIONAL_POOL_ACCOUNTS',
+            'SHORT_TERM_INVESTMENTS',
+            'MEDIUM_LONG_TERM_INVESTMENTS',
+            'GLOBAL_BANK_PAYIN_ACCOUNTS',
+            'GLOBAL_BANK_PAYOUT_ACCOUNTS',
+            'LOCAL_BANK_ACCOUNTS',
+            'PSP_ACCOUNTS',
+            'FBO_ACCOUNTS',
+            'CORPORATE_ACCOUNTS'
+        ), 0, l.amount_usd)) as amount_eod_fx_usd,
         sum(case
             when (l.entity_name like 'BAL_DIFF%' or l.entity_name = 'MANUAL_ADJUSTMENT_AMOUNT_USD') then amount_usd
             when
@@ -189,7 +190,7 @@ liquidity_with_eod_fx as (
                 )
                 then (-1 * abs(l.amount_usd)) - 0.01
             when l.entity_name in (
-               'TOTAL_CASH',
+                'TOTAL_CASH',
                 'EXOTIC_CURRENCY_ACCOUNTS',
                 'NOTIONAL_POOL_ACCOUNTS',
                 'SHORT_TERM_INVESTMENTS',
@@ -199,7 +200,8 @@ liquidity_with_eod_fx as (
                 'LOCAL_BANK_ACCOUNTS',
                 'PSP_ACCOUNTS',
                 'FBO_ACCOUNTS',
-                'CORPORATE_ACCOUNTS') then 0
+                'CORPORATE_ACCOUNTS'
+            ) then 0
             else abs(l.amount_usd)
         end) as amount_eod_fx_with_sign_usd
 
@@ -207,11 +209,43 @@ liquidity_with_eod_fx as (
     group by all
 ),
 
+-- liabilities or assets
+liquidity_booleans as (
+select *,
+        iff(entity_name in (
+            'NOTIONAL_POOL_ACCOUNTS',
+            'PSP_ACCOUNTS',
+            'SHORT_TERM_INVESTMENTS',
+            'GLOBAL_BANK_PAYOUT_ACCOUNTS',
+            'GLOBAL_BANK_PAYIN_ACCOUNTS',
+            'LOCAL_BANK_ACCOUNTS',
+            'MANUAL_ADJUSTMENT_AMOUNT_USD',
+            'CORPORATE_ACCOUNTS',
+            'FBO_ACCOUNTS',
+            'PENDING_INVOICE_PAYMENTS_USD',
+            'MEDIUM_LONG_TERM_INVESTMENTS'
+        ), true, false) as is_assets,
+
+        -- liabilities or assets
+        iff(entity_name in (
+            'EOR_MONTHLY_EXPECTED_PAYOUTS_USD',
+            'GP_MONTHLY_EXPECTED_PAYOUTS_USD',
+            'TMS_AP_USD_MONTHLY_AMOUNT_OUT',
+            'IC_BALANCE_USD',
+            'DEPOSIT_USD_RUNNING_BAL'
+        ), true, false) as is_liabilities,
+
+        -- liquidity equation to identify assets and liabilities
+        iff(is_assets = true or is_liabilities = true, true, false) as is_liquidity_equation
+
+from liquidity_with_eod_fx
+),
+
 final as (
     select
         -- IDs
         -- Strings
-        {{ dbt_utils.generate_surrogate_key(['date', 'entity_name'])}} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['date', 'entity_name']) }} as unique_key,
         entity_name,
 
         -- Numerics
@@ -222,6 +256,9 @@ final as (
 
         -- Booleans
         is_month_last_day_or_now,
+        is_assets,
+        is_liabilities,
+        is_liquidity_equation,
 
         -- Dates
         date
@@ -229,7 +266,7 @@ final as (
         -- Timestamps
         -- Semi-structured data
 
-    from liquidity_with_eod_fx
+    from liquidity_booleans
 )
 
 select * from final

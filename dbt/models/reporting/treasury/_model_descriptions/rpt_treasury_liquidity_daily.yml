@@ -204,3 +204,15 @@ models:
       - name: corporate_accounts_eod_fx
         description: |
           {{ doc("rpt_treasury_liquidity_daily__corporate_accounts_eod_fx") }}
+
+      - name: is_assets
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__is_assets") }}
+
+      - name: is_liabilities
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__is_liabilities") }}
+
+      - name: is_liquidity_equation
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__is_liquidity_equation") }}

@@ -206,3 +206,31 @@ treasury accounts where account_type = psp accounts and account_use is FBO
 {% docs rpt_treasury_liquidity_daily__corporate_accounts_eod_fx %}
 treasury accounts where account_type = local bank and account_use is Corporate Account 
 {% enddocs %}
+
+{% docs rpt_treasury_liquidity_daily__is_assets %}
+entities that are considered assets in order to evaluate remaining cash where entity_name are following:
+NOTIONAL_POOL_ACCOUNTS
+PSP_ACCOUNTS
+SHORT_TERM_INVESTMENTS
+GLOBAL_BANK_PAYOUT_ACCOUNTS
+GLOBAL_BANK_PAYIN_ACCOUNTS
+LOCAL_BANK_ACCOUNTS
+MANUAL_ADJUSTMENT_AMOUNT_USD
+CORPORATE_ACCOUNTS
+FBO_ACCOUNTS
+PENDING_INVOICE_PAYMENTS_USD
+MEDIUM_LONG_TERM_INVESTMENTS
+{% enddocs %}
+
+{% docs rpt_treasury_liquidity_daily__is_liabilities %}
+entities that are considered liabilities in order to evaluate remaining cash where entity_name are following:
+EOR_MONTHLY_EXPECTED_PAYOUTS_USD
+GP_MONTHLY_EXPECTED_PAYOUTS_USD
+TMS_AP_USD_MONTHLY_AMOUNT_OUT
+IC_BALANCE_USD
+DEPOSIT_USD_RUNNING_BAL
+{% enddocs %}
+
+{% docs rpt_treasury_liquidity_daily__is_liquidity_equation %}
+true if assets or liabilities in order to evaluate remaining cash
+{% enddocs %}

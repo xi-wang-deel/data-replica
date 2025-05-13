@@ -33,6 +33,9 @@ with final as (
 
         -- Booleans
         is_month_last_day_or_now,
+        is_assets,
+        is_liabilities,
+        is_liquidity_equation,
 
         -- Dates
         date,
