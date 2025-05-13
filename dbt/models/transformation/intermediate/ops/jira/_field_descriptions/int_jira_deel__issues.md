@@ -2616,6 +2616,18 @@ Source: JIRA customfield_19953 -
 Business Owner: ahmed.nadim@deel.com
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_19921_roi_result %}
+IHI Project: ROI Result -  
+Source: JIRA customfield_19921 -  
+Business Owner: marina.leme@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_20640_blocked_reason %}
+IHI Project: Blocked Reason -  
+Source: JIRA customfield_20640 -  
+Business Owner: marina.leme@deel.com
+{% enddocs %}
+
 {% docs int_jira_deel_issues__goisd_additional_score_1 %}
 GSC Service Desk: Additional Score 1 - 
 label: Additional Score 1 - 

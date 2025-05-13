@@ -1669,6 +1669,14 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_19953_organization_id") }}
 
+      - name: customfield_19921_roi_result
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19921_roi_result") }}
+
+      - name: customfield_20640_blocked_reason
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_20640_blocked_reason") }}
+
       - name: gsc_peo_preferred_go_live_date
         description: |
           {{ doc("int_jira_deel_issues__gsc_peo_preferred_go_live_date") }}

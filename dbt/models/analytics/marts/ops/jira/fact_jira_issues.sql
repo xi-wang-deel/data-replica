@@ -616,6 +616,8 @@ final as (
         issues.customfield_19951_reason,
         issues.customfield_19952_source,
         issues.customfield_19953_organization_id,
+        issues.customfield_19921_roi_result,
+        issues.customfield_20640_blocked_reason,
 
         issues.ec_legal_watch_team,
         issues.ec_legal_responsible,

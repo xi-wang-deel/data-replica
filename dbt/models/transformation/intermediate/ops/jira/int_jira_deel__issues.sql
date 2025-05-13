@@ -1032,7 +1032,7 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_17175_deal_desk_order_form_category,
         aifhf.customfield_17208_deal_desk_cpq_category,
         aifhf.customfield_19057_cpq_sync_fail_reason,
-        -- IMMESC Immigration project
+        -- IMMESC Immigration/ IHI project
         aifhf.customfield_19947_client_name,
         aifhf.customfield_19948_case_link,
         aifhf.customfield_19949_country_of_employment,
@@ -1040,6 +1040,8 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_19951_reason,
         aifhf.customfield_19952_source,
         aifhf.customfield_19953_organization_id,
+        aifhf.customfield_19921_roi_result,
+        aifhf.customfield_20640_blocked_reason,
         -----active_issue_field_history_fields
         aifhf.bug_discovered_on,
         aifhf.manual_redlines_ea_change_required,
