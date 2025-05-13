@@ -14,7 +14,7 @@ models:
           - unique
           - not_null
       
-      - name: contractid
+      - name: contract_id
         description: |
           {{ doc("stg_deel_public_stream__contractcustomfields_live__contractid") }}
       
@@ -30,7 +30,7 @@ models:
         description: |
           {{ doc("stg_deel_public_stream__contractcustomfields_live__public_id") }}
       
-      - name: customfieldid
+      - name: custom_field_id
         description: |
           {{ doc("stg_deel_public_stream__contractcustomfields_live__customfieldid") }}
       
@@ -54,11 +54,11 @@ models:
         description: |
           {{ doc("stg_deel_public_stream__contractcustomfields_live__value_date") }}
       
-      - name: updatedat
+      - name: updated_at
         description: |
           {{ doc("stg_deel_public_stream__contractcustomfields_live__updatedat") }}
       
-      - name: createdat
+      - name: created_at
         description: |
           {{ doc("stg_deel_public_stream__contractcustomfields_live__createdat") }}
       
@@ -66,7 +66,7 @@ models:
         description: |
           {{ doc("stg_deel_public_stream__contractcustomfields_live__flow_published_at") }}
       
-      - name: deletedat
+      - name: deleted_at
         description: |
           {{ doc("stg_deel_public_stream__contractcustomfields_live__deletedat") }}
       

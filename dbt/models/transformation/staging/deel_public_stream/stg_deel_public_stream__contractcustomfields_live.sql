@@ -14,11 +14,11 @@ with final as (
         id as contract_custom_field_id,
 
         -- IDs
-        contractid,
+        contractid as contract_id,
         hris_custom_field_value_id,
         oldcustomfieldid,
         public_id,
-        customfieldid,
+        customfieldid as custom_field_id,
 
         -- Strings
         raw_value,
@@ -38,10 +38,10 @@ with final as (
         -- Semi-structured data
 
         -- Other
-        updatedat,
-        createdat,
+        updatedat as updated_at,
+        createdat as created_at,
         flow_published_at,
-        deletedat
+        deletedat as deleted_at
 
     from {{ source('deel_public_stream', 'contractcustomfields_live') }}
     where "_meta/op" != 'd'
