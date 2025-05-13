@@ -233,7 +233,7 @@ view: dim_profile {
   }
 
   dimension: last_organization_id {
-    type: number
+    type: string
     sql: ${TABLE}."LAST_ORGANIZATION_ID" ;;
     group_label: "Client dimensions"
   }
