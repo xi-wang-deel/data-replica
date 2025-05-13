@@ -303,7 +303,8 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
                         account_name as "name",
                         account_website as "website",
                         account_website_domain as "domain",
-                        linkedin_url as "linkedinUrl"
+                        linkedin_url as "linkedinUrl",
+                        95 as "minMatchScore" -- minimum match score to accept an enriched record as valid
                     from {self.source_snowflake_database}.dbt_cognism.cognism_account
                 ),
                 enriched_accounts as (
@@ -364,7 +365,8 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
                         last_name as "lastName",
                         email as "email",
                         linkedin_url as "linkedinUrl",
-                        website as "accountWebsite"
+                        website as "accountWebsite",
+                        95 as "minMatchScore" -- minimum match score to accept an enriched record as valid
                     from {self.source_snowflake_database}.dbt_cognism.cognism_account_user
                 ),
                 enriched_contacts as (
