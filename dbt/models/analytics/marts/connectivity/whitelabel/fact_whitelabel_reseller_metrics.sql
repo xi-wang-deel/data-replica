@@ -70,6 +70,19 @@ revenue_monthly as (
 
 ),
 
+orgs_first_won_month as (
+
+    select
+        accounts.organization_id,
+        min(date_trunc('month', coalesce(opps.opportunity_won_date, opps.opportunity_close_date))) as first_won_month
+    from {{ ref('salesforce_opportunities') }} as opps
+        inner join {{ ref('salesforce_accounts') }} as accounts
+            on opps.account_id = accounts.account_id
+    where opps.is_won = true
+    group by 1
+
+),
+
 calendar as (
 
     select distinct first_day_of_month as reporting_month
@@ -88,9 +101,20 @@ final as (
 
         coalesce(contract_count_aggregated.total_n_active_contracts, 0) as count_active_contracts,
         coalesce(contract_count_aggregated.contract_count_object, object_construct()) as contract_count_details,
+
         -- revenue and ARR only if active contract
         iff(count_active_contracts > 0, coalesce(revenue_monthly.revenue_usd, 0), 0) as revenue_usd,
         iff(count_active_contracts > 0, coalesce(revenue_monthly.arr_usd, 0), 0) as arr_usd,
+
+        -- ARR from first won month onwards
+        iff(
+            count_active_contracts > 0
+            and calendar.reporting_month >= first_won.first_won_month,
+            coalesce(revenue_monthly.arr_usd, 0),
+            0
+        ) as arr_usd_since_first_won,
+        -- flag for orgs with at least one closed won opp
+        first_won.first_won_month is not null as has_first_won_opportunity,
 
         resellers.is_whitelabel_enabled,
         resellers.whitelabel_enabled_at,
@@ -106,6 +130,8 @@ final as (
             on
                 resellers.organization_id = revenue_monthly.organization_id
                 and calendar.reporting_month = revenue_monthly.reporting_month
+        left join orgs_first_won_month as first_won
+            on resellers.organization_id = first_won.organization_id  -- some orgs may not have any Closed Won opportunities
 
     where calendar.reporting_month >= date_trunc('month', resellers.reporting_start_at) -- include data starting from reporting start month
 

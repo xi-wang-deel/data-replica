@@ -54,3 +54,11 @@ models:
       - name: reseller_tagged_at
         description: |
           {{ doc("dim_whitelabel_resellers__reseller_tagged_at") }}
+
+      - name: arr_usd_since_first_won
+        description: |
+          {{ doc("fact_whitelabel_reseller_metrics__arr_usd_since_first_won") }}
+
+      - name: has_first_won_opportunity
+        description: |
+          {{ doc("fact_whitelabel_reseller_metrics__has_first_won_opportunity") }}
