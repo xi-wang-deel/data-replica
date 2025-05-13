@@ -1,0 +1,184 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__hris_employments
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.HRIS_EMPLOYMENTS source for downstream data modeling.
+    columns:
+      - name: hris_employment_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__contract_id") }}
+      
+      - name: hris_service_provider_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__hris_service_provider_id") }}
+      
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__client_legal_entity_id") }}
+      
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__contract_oid") }}
+      
+      - name: invitation_oid
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__invitation_oid") }}
+      
+      - name: payment_cycle_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__payment_cycle_id") }}
+      
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__hris_profile_id") }}
+      
+      - name: team_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__team_id") }}
+      
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__profile_id") }}
+      
+      - name: amendment_status
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__amendment_status") }}
+      
+      - name: payment_cycle_status
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__payment_cycle_status") }}
+      
+      - name: state
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__state") }}
+      
+      - name: invitation_timezone
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__invitation_timezone") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__name") }}
+      
+      - name: job_title
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__job_title") }}
+      
+      - name: invitation_status
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__invitation_status") }}
+      
+      - name: seniority_level
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__seniority_level") }}
+      
+      - name: hiring_type
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__hiring_type") }}
+      
+      - name: hiring_status
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__hiring_status") }}
+      
+      - name: external_employee_number
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__external_employee_number") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__meta_op") }}
+      
+      - name: contract_coverage
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__contract_coverage") }}
+      
+      - name: country
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__country") }}
+      
+      - name: worker_timezone
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__worker_timezone") }}
+      
+      - name: hourly_report_total
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__hourly_report_total") }}
+      
+      - name: probation_period_days
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__probation_period_days") }}
+      
+      - name: is_primary
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__is_primary") }}
+      
+      - name: is_on_probation_period
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__is_on_probation_period") }}
+      
+      - name: has_active_termination
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__has_active_termination") }}
+      
+      - name: is_interview_process_required
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__is_interview_process_required") }}
+      
+      - name: is_eor_consultant_contract
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__is_eor_consultant_contract") }}
+      
+      - name: is_voluntarily_left
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__is_voluntarily_left") }}
+      
+      - name: is_archived
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__is_archived") }}
+      
+      - name: is_user_contract_deleted
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__is_user_contract_deleted") }}
+      
+      - name: is_ended
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__is_ended") }}
+      
+      - name: start_date
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__start_date") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__flow_document") }}
+      
+      - name: invitation_send_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__invitation_send_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__flow_published_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__updated_at") }}
+      
+      - name: completion_date
+        description: |
+          {{ doc("stg_deel_public_stream__hris_employments__completion_date") }}
+      

@@ -1,0 +1,416 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__eorcontracts
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.EORCONTRACTS source for downstream data modeling.
+    columns:
+      - name: employeecontractid
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__employeecontractid") }}
+      
+      - name: is_auto_quote_validation_passed
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__is_auto_quote_validation_passed") }}
+      
+      - name: healthplanid
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__healthplanid") }}
+      
+      - name: ea_reviewed_by_profile_id
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__ea_reviewed_by_profile_id") }}
+      
+      - name: employeeid
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__employeeid") }}
+      
+      - name: ea_template_instance_id
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__ea_template_instance_id") }}
+      
+      - name: eorid
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__eorid") }}
+      
+      - name: contractid
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__contractid") }}
+      
+      - name: resignationlettertemplateid
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__resignationlettertemplateid") }}
+      
+      - name: icp_id
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__icp_id") }}
+      
+      - name: state_data_version_id
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__state_data_version_id") }}
+      
+      - name: refundmethodid
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__refundmethodid") }}
+      
+      - name: active_termination_id
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__active_termination_id") }}
+      
+      - name: addressid
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__addressid") }}
+      
+      - name: country_data_version_id
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__country_data_version_id") }}
+      
+      - name: eorcontract_id
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: verification_letter_jira_ticket_id
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__verification_letter_jira_ticket_id") }}
+      
+      - name: special_job_id
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__special_job_id") }}
+      
+      - name: signing_bonus_payout_type
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__signing_bonus_payout_type") }}
+      
+      - name: quote
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__quote") }}
+      
+      - name: resignationlettersignature
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__resignationlettersignature") }}
+      
+      - name: cancellation_message
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__cancellation_message") }}
+      
+      - name: active_termination_status
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__active_termination_status") }}
+      
+      - name: work_arrangement_description
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__work_arrangement_description") }}
+      
+      - name: work_schedule_assignment_settings
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__work_schedule_assignment_settings") }}
+      
+      - name: cancellation_reason
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__cancellation_reason") }}
+      
+      - name: reject_reason
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__reject_reason") }}
+      
+      - name: endingtype
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__endingtype") }}
+      
+      - name: signatory_position_ea
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__signatory_position_ea") }}
+      
+      - name: employmentstate
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__employmentstate") }}
+      
+      - name: endingapprovalstatus
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__endingapprovalstatus") }}
+      
+      - name: origin
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__origin") }}
+      
+      - name: icp_status
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__icp_status") }}
+      
+      - name: refund_client_balance_currency
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__refund_client_balance_currency") }}
+      
+      - name: ea_request_changes_reason
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__ea_request_changes_reason") }}
+      
+      - name: work_arrangement
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__work_arrangement") }}
+      
+      - name: employmentcountry
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__employmentcountry") }}
+      
+      - name: signatory_position_sow
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__signatory_position_sow") }}
+      
+      - name: resignationletterattachment
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__resignationletterattachment") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__meta_op") }}
+      
+      - name: reason_for_fixed_term
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__reason_for_fixed_term") }}
+      
+      - name: deposit_skipped_reason
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__deposit_skipped_reason") }}
+      
+      - name: country_data_deel_engine_version
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__country_data_deel_engine_version") }}
+      
+      - name: firstmonthsalary
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__firstmonthsalary") }}
+      
+      - name: registered_by
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__registered_by") }}
+      
+      - name: foreign_currency_contract_fee_usd
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__foreign_currency_contract_fee_usd") }}
+      
+      - name: healthallowance_old
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__healthallowance_old") }}
+      
+      - name: signingbonus
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__signingbonus") }}
+      
+      - name: depositmonths
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__depositmonths") }}
+      
+      - name: standardmonthlyclientcontribution
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__standardmonthlyclientcontribution") }}
+      
+      - name: firstmonthemployercost
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__firstmonthemployercost") }}
+      
+      - name: offboarded_by
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__offboarded_by") }}
+      
+      - name: refund_using_client_balance
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__refund_using_client_balance") }}
+      
+      - name: is_foreign_currency_contract
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__is_foreign_currency_contract") }}
+      
+      - name: skip_severance_deposit
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__skip_severance_deposit") }}
+      
+      - name: hassingingbonusinvoice
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__hassingingbonusinvoice") }}
+      
+      - name: is_after_13th_14th_salary_feature
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__is_after_13th_14th_salary_feature") }}
+      
+      - name: completedonboarding
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__completedonboarding") }}
+      
+      - name: ea_review_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__ea_review_enabled") }}
+      
+      - name: offboarded_by_icp
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__offboarded_by_icp") }}
+      
+      - name: is_employee_onboarding_delayed
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__is_employee_onboarding_delayed") }}
+      
+      - name: is_ea_countersign_allowed_without_deposit
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__is_ea_countersign_allowed_without_deposit") }}
+      
+      - name: employee_past_probation
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__employee_past_probation") }}
+      
+      - name: payrolleligible
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__payrolleligible") }}
+      
+      - name: isonboardingonhold
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__isonboardingonhold") }}
+      
+      - name: is_resubmit_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__is_resubmit_enabled") }}
+      
+      - name: is_early_invoice_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__is_early_invoice_enabled") }}
+      
+      - name: is_verification_letter_sharing_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__is_verification_letter_sharing_enabled") }}
+      
+      - name: is_consultant_contract
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__is_consultant_contract") }}
+      
+      - name: was_migrated_to_gp
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__was_migrated_to_gp") }}
+      
+      - name: registered_by_icp
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__registered_by_icp") }}
+      
+      - name: workvisa
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__workvisa") }}
+      
+      - name: allow_consultant_equipment_reimbursement
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__allow_consultant_equipment_reimbursement") }}
+      
+      - name: employeeagreementsentat
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__employeeagreementsentat") }}
+      
+      - name: expected_registration_date
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__expected_registration_date") }}
+      
+      - name: endingadditionalinfo
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__endingadditionalinfo") }}
+      
+      - name: signfees
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__signfees") }}
+      
+      - name: deel_engine_country_data_versions
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__deel_engine_country_data_versions") }}
+      
+      - name: deposit_months_rules
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__deposit_months_rules") }}
+      
+      - name: data
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__data") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__flow_document") }}
+      
+      - name: refunded_off_platform_at
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__refunded_off_platform_at") }}
+      
+      - name: quotestartdate
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__quotestartdate") }}
+      
+      - name: startdate
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__startdate") }}
+      
+      - name: exclusivityend
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__exclusivityend") }}
+      
+      - name: endingapprovedat
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__endingapprovedat") }}
+      
+      - name: enddateconfirmedat
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__enddateconfirmedat") }}
+      
+      - name: createdat
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__createdat") }}
+      
+      - name: resubmitted_at
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__resubmitted_at") }}
+      
+      - name: quoterespondedat
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__quoterespondedat") }}
+      
+      - name: registered_by_icp_at
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__registered_by_icp_at") }}
+      
+      - name: endingdocumentsconfirmedat
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__endingdocumentsconfirmedat") }}
+      
+      - name: updatedat
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__updatedat") }}
+      
+      - name: migrated_at
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__migrated_at") }}
+      
+      - name: resignationlettersignedat
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__resignationlettersignedat") }}
+      
+      - name: seniority_date
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__seniority_date") }}
+      
+      - name: ea_client_reviewed_at
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__ea_client_reviewed_at") }}
+      
+      - name: quoterequestedat
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__quoterequestedat") }}
+      
+      - name: endingfinalpaymentconfirmedat
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__endingfinalpaymentconfirmedat") }}
+      
+      - name: offboarded_by_icp_at
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__offboarded_by_icp_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__eorcontracts__flow_published_at") }}
+      

@@ -1,0 +1,180 @@
+version: 2
+
+models:
+  - name: stg_deel_time_off_stream__time_offs
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_TIME_OFF_STREAM.TIME_OFFS source for downstream data modeling.
+    columns:
+      - name: engage_id
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__engage_id") }}
+      
+      - name: time_off_id
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: is_paid
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__is_paid") }}
+      
+      - name: time_off_type_id
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__time_off_type_id") }}
+      
+      - name: recipient_profile_id
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__recipient_profile_id") }}
+      
+      - name: requester_profile_id
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__requester_profile_id") }}
+      
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__contract_oid") }}
+      
+      - name: external_integration_id
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__external_integration_id") }}
+      
+      - name: contractor_time_off_id
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__contractor_time_off_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__organization_id") }}
+      
+      - name: uid
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__uid") }}
+      
+      - name: eor_time_off_id
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__eor_time_off_id") }}
+      
+      - name: time_off_event_id
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__time_off_event_id") }}
+      
+      - name: original_employment_id
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__original_employment_id") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__meta_op") }}
+      
+      - name: deleted_by_type
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__deleted_by_type") }}
+      
+      - name: other_type_description
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__other_type_description") }}
+      
+      - name: external_integration_name
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__external_integration_name") }}
+      
+      - name: delete_reason
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__delete_reason") }}
+      
+      - name: reason
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__reason") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__description") }}
+      
+      - name: deleted_by
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__deleted_by") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__status") }}
+      
+      - name: time_off_percentage
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__time_off_percentage") }}
+      
+      - name: deduction_amount
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__deduction_amount") }}
+      
+      - name: amount
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__amount") }}
+      
+      - name: is_retroactive
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__is_retroactive") }}
+      
+      - name: is_end_date_estimated
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__is_end_date_estimated") }}
+      
+      - name: half_start_date
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__half_start_date") }}
+      
+      - name: half_end_date
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__half_end_date") }}
+      
+      - name: start_date
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__start_date") }}
+      
+      - name: end_date
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__end_date") }}
+      
+      - name: requested_at
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__requested_at") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__flow_document") }}
+      
+      - name: approved_at
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__approved_at") }}
+      
+      - name: registered_by_icp_at
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__registered_by_icp_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__created_at") }}
+      
+      - name: canceled_at
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__canceled_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__updated_at") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__deleted_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__flow_published_at") }}
+      
+      - name: plugin_status_processed_at
+        description: |
+          {{ doc("stg_deel_time_off_stream__time_offs__plugin_status_processed_at") }}
+      

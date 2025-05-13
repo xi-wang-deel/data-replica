@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__termination_reasons_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.deel_public_stream.termination_reasons_live source for downstream data modeling.
+    columns:
+      - name: termination_reason_id
+        description: |
+          {{ doc("stg_deel_public_stream__termination_reasons_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: frequency
+        description: |
+          {{ doc("stg_deel_public_stream__termination_reasons_live__frequency") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__termination_reasons_live__meta_op") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_public_stream__termination_reasons_live__name") }}
+      
+      - name: type
+        description: |
+          {{ doc("stg_deel_public_stream__termination_reasons_live__type") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__termination_reasons_live__flow_published_at") }}
+      

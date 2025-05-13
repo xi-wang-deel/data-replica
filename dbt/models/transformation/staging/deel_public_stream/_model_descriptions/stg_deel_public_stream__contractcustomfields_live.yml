@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__contractcustomfields_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.deel_public_stream.contractcustomfields_live source for downstream data modeling.
+    columns:
+      - name: contract_custom_field_id
+        description: |
+          {{ doc("stg_deel_public_stream__contractcustomfields_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: contractid
+        description: |
+          {{ doc("stg_deel_public_stream__contractcustomfields_live__contractid") }}
+      
+      - name: hris_custom_field_value_id
+        description: |
+          {{ doc("stg_deel_public_stream__contractcustomfields_live__hris_custom_field_value_id") }}
+      
+      - name: oldcustomfieldid
+        description: |
+          {{ doc("stg_deel_public_stream__contractcustomfields_live__oldcustomfieldid") }}
+      
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public_stream__contractcustomfields_live__public_id") }}
+      
+      - name: customfieldid
+        description: |
+          {{ doc("stg_deel_public_stream__contractcustomfields_live__customfieldid") }}
+      
+      - name: raw_value
+        description: |
+          {{ doc("stg_deel_public_stream__contractcustomfields_live__raw_value") }}
+      
+      - name: value
+        description: |
+          {{ doc("stg_deel_public_stream__contractcustomfields_live__value") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__contractcustomfields_live__meta_op") }}
+      
+      - name: numeric_value
+        description: |
+          {{ doc("stg_deel_public_stream__contractcustomfields_live__numeric_value") }}
+      
+      - name: value_date
+        description: |
+          {{ doc("stg_deel_public_stream__contractcustomfields_live__value_date") }}
+      
+      - name: updatedat
+        description: |
+          {{ doc("stg_deel_public_stream__contractcustomfields_live__updatedat") }}
+      
+      - name: createdat
+        description: |
+          {{ doc("stg_deel_public_stream__contractcustomfields_live__createdat") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__contractcustomfields_live__flow_published_at") }}
+      
+      - name: deletedat
+        description: |
+          {{ doc("stg_deel_public_stream__contractcustomfields_live__deletedat") }}
+      

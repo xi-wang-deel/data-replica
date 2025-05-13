@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_deel_time_tracking_stream__shift_state_transitions
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_TIME_TRACKING_STREAM.SHIFT_STATE_TRANSITIONS source for downstream data modeling.
+    columns:
+      - name: shift_id
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__shift_state_transitions__shift_id") }}
+      
+      - name: shift_state_transition_id
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__shift_state_transitions__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__shift_state_transitions__public_id") }}
+      
+      - name: shift_to
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__shift_state_transitions__to") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__shift_state_transitions__meta_op") }}
+      
+      - name: shift_from
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__shift_state_transitions__from") }}
+      
+      - name: profile_type
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__shift_state_transitions__profile_type") }}
+      
+      - name: created_by
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__shift_state_transitions__created_by") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__shift_state_transitions__flow_document") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__shift_state_transitions__flow_published_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__shift_state_transitions__created_at") }}
+      

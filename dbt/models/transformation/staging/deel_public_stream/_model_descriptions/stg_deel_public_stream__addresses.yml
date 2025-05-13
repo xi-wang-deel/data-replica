@@ -1,0 +1,80 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__addresses
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.ADDRESSES source for downstream data modeling.
+    columns:
+      - name: address_id
+        description: |
+          {{ doc("stg_deel_public_stream__addresses__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: valid
+        description: |
+          {{ doc("stg_deel_public_stream__addresses__valid") }}
+      
+      - name: country
+        description: |
+          {{ doc("stg_deel_public_stream__addresses__country") }}
+      
+      - name: geo_code
+        description: |
+          {{ doc("stg_deel_public_stream__addresses__geo_code") }}
+      
+      - name: city
+        description: |
+          {{ doc("stg_deel_public_stream__addresses__city") }}
+      
+      - name: province
+        description: |
+          {{ doc("stg_deel_public_stream__addresses__province") }}
+      
+      - name: street
+        description: |
+          {{ doc("stg_deel_public_stream__addresses__street") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__addresses___meta_op") }}
+      
+      - name: line_two
+        description: |
+          {{ doc("stg_deel_public_stream__addresses__line_two") }}
+      
+      - name: state
+        description: |
+          {{ doc("stg_deel_public_stream__addresses__state") }}
+      
+      - name: phone
+        description: |
+          {{ doc("stg_deel_public_stream__addresses__phone") }}
+      
+      - name: zip
+        description: |
+          {{ doc("stg_deel_public_stream__addresses__zip") }}
+      
+      - name: callingcode
+        description: |
+          {{ doc("stg_deel_public_stream__addresses__callingcode") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__addresses__flow_document") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__addresses__flow_published_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__addresses__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__addresses__updated_at") }}
+      

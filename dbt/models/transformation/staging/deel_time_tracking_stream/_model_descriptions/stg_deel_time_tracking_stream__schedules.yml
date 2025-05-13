@@ -1,0 +1,88 @@
+version: 2
+
+models:
+  - name: stg_deel_time_tracking_stream__schedules
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_TIME_TRACKING_STREAM.SCHEDULES source for downstream data modeling.
+    columns:
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedules__public_id") }}
+      
+      - name: schedule_id
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedules__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedules__organization_id") }}
+      
+      - name: original_schedule_id
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedules__original_schedule_id") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedules__meta_op") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedules__name") }}
+      
+      - name: employment_type
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedules__employment_type") }}
+      
+      - name: work_hours_per_week
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedules__work_hours_per_week") }}
+      
+      - name: daily_break_hours
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedules__daily_break_hours") }}
+      
+      - name: is_default
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedules__is_default") }}
+      
+      - name: readonly
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedules__readonly") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedules__flow_document") }}
+      
+      - name: worker_types
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedules__worker_types") }}
+      
+      - name: config
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedules__config") }}
+      
+      - name: country_codes
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedules__country_codes") }}
+      
+      - name: archived_at
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedules__archived_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedules__flow_published_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedules__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedules__updated_at") }}
+      

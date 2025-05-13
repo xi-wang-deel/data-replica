@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: stg_deel_time_tracking_stream__contracts
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_TIME_TRACKING_STREAM.CONTRACTS source for downstream data modeling.
+    columns:
+      - name: submission_method_id
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__contracts__submission_method_id") }}
+      
+      - name: rate_policy_id
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__contracts__rate_policy_id") }}
+      
+      - name: time_tracking_contract_id
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__contracts__id") }}
+      
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__contracts__contract_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: icp_id
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__contracts__icp_id") }}
+      
+      - name: schedule_id
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__contracts__schedule_id") }}
+      
+      - name: employee_contract_id
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__contracts__employee_contract_id") }}
+      
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__contracts__legal_entity_id") }}
+      
+      - name: country
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__contracts__country") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__contracts__meta_op") }}
+      
+      - name: flsa_overtime_status
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__contracts__flsa_overtime_status") }}
+      
+      - name: overtime_acknowledgement
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__contracts__overtime_acknowledgement") }}
+      
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__contracts__contract_type") }}
+      
+      - name: hourly_rate
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__contracts__hourly_rate") }}
+      
+      - name: is_embedded_payroll
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__contracts__is_embedded_payroll") }}
+      
+      - name: is_hourly
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__contracts__is_hourly") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__contracts__flow_document") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__contracts__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__contracts__updated_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__contracts__flow_published_at") }}
+      

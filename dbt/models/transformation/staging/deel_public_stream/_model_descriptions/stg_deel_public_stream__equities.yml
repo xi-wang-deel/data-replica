@@ -1,0 +1,132 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__equities
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.EQUITIES source for downstream data modeling.
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public_stream__equities__organization_id") }}
+      
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public_stream__equities__public_id") }}
+      
+      - name: equity_id
+        description: |
+          {{ doc("stg_deel_public_stream__equities__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: equity_type_id
+        description: |
+          {{ doc("stg_deel_public_stream__equities__equity_type_id") }}
+      
+      - name: equity_grant_type_id
+        description: |
+          {{ doc("stg_deel_public_stream__equities__equity_grant_type_id") }}
+      
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public_stream__equities__hris_profile_id") }}
+      
+      - name: value_currency
+        description: |
+          {{ doc("stg_deel_public_stream__equities__value_currency") }}
+      
+      - name: source
+        description: |
+          {{ doc("stg_deel_public_stream__equities__source") }}
+      
+      - name: external_source_url
+        description: |
+          {{ doc("stg_deel_public_stream__equities__external_source_url") }}
+      
+      - name: grant_name
+        description: |
+          {{ doc("stg_deel_public_stream__equities__grant_name") }}
+      
+      - name: exercise_price_currency
+        description: |
+          {{ doc("stg_deel_public_stream__equities__exercise_price_currency") }}
+      
+      - name: grant_status
+        description: |
+          {{ doc("stg_deel_public_stream__equities__grant_status") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__equities__meta_op") }}
+      
+      - name: additional_grant_requirements_and_restrictions
+        description: |
+          {{ doc("stg_deel_public_stream__equities__additional_grant_requirements_and_restrictions") }}
+      
+      - name: other_information
+        description: |
+          {{ doc("stg_deel_public_stream__equities__other_information") }}
+      
+      - name: tranches
+        description: |
+          {{ doc("stg_deel_public_stream__equities__tranches") }}
+      
+      - name: vesting_length
+        description: |
+          {{ doc("stg_deel_public_stream__equities__vesting_length") }}
+      
+      - name: vested_quantity
+        description: |
+          {{ doc("stg_deel_public_stream__equities__vested_quantity") }}
+      
+      - name: cliff_period
+        description: |
+          {{ doc("stg_deel_public_stream__equities__cliff_period") }}
+      
+      - name: quantity
+        description: |
+          {{ doc("stg_deel_public_stream__equities__quantity") }}
+      
+      - name: exercise_price
+        description: |
+          {{ doc("stg_deel_public_stream__equities__exercise_price") }}
+      
+      - name: value
+        description: |
+          {{ doc("stg_deel_public_stream__equities__value") }}
+      
+      - name: grant_date
+        description: |
+          {{ doc("stg_deel_public_stream__equities__grant_date") }}
+      
+      - name: option_expiration
+        description: |
+          {{ doc("stg_deel_public_stream__equities__option_expiration") }}
+      
+      - name: vesting_start_date
+        description: |
+          {{ doc("stg_deel_public_stream__equities__vesting_start_date") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__equities__flow_document") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__equities__flow_published_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__equities__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__equities__created_at") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public_stream__equities__deleted_at") }}
+      

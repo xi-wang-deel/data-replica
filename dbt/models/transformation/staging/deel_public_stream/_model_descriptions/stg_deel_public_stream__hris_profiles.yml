@@ -1,0 +1,144 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__hris_profiles
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.HRIS_PROFILES source for downstream data modeling.
+    columns:
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__user_id") }}
+      
+      - name: tax_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__tax_id") }}
+      
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__organization_id") }}
+      
+      - name: slack_user_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__slack_user_id") }}
+      
+      - name: oid
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__oid") }}
+      
+      - name: vat_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__vat_id") }}
+      
+      - name: personal_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__personal_id") }}
+      
+      - name: worker_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__worker_id") }}
+      
+      - name: address_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__address_id") }}
+      
+      - name: external_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__external_id") }}
+      
+      - name: tax_residence
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__tax_residence") }}
+      
+      - name: middle_name
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__middle_name") }}
+      
+      - name: preferred_last_name
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__preferred_last_name") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__meta_op") }}
+      
+      - name: preferred_first_name
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__preferred_first_name") }}
+      
+      - name: state
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__state") }}
+      
+      - name: first_name
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__first_name") }}
+      
+      - name: work_email
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__work_email") }}
+      
+      - name: country
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__country") }}
+      
+      - name: email
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__email") }}
+      
+      - name: preferred_name
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__preferred_name") }}
+      
+      - name: app_experience
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__app_experience") }}
+      
+      - name: nationality
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__nationality") }}
+      
+      - name: pic_url
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__pic_url") }}
+      
+      - name: last_name
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__last_name") }}
+      
+      - name: is_kyc_verified
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__is_kyc_verified") }}
+      
+      - name: date_of_birth
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__date_of_birth") }}
+      
+      - name: start_date
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__start_date") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__flow_document") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__flow_published_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profiles__created_at") }}
+      

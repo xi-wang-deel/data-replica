@@ -1,0 +1,128 @@
+version: 2
+
+models:
+  - name: stg_deel_employments_stream__payroll_events
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_EMPLOYMENT_STREAM.PAYROLL_EVENTS source for downstream data modeling.
+    columns:
+      - name: payroll_schedule_id
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_events__payroll_schedule_id") }}
+      
+      - name: payroll_calendar_id
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_events__payroll_calendar_id") }}
+      
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_events__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: global_ledger_log_id
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_events__global_ledger_log_id") }}
+      
+      - name: payroll_settings_id
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_events__payroll_settings_id") }}
+      
+      - name: payment_method
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_events__payment_method") }}
+      
+      - name: net_salaries_payer_type
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_events__net_salaries_payer_type") }}
+      
+      - name: client_report_file_key
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_events__client_report_file_key") }}
+      
+      - name: action_state
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_events__action_state") }}
+      
+      - name: state
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_events__state") }}
+      
+      - name: reference
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_events__reference") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_events__meta_op") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_events__name") }}
+      
+      - name: type
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_events__type") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_events__description") }}
+      
+      - name: created_by
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_events__created_by") }}
+      
+      - name: current_version
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_events__current_version") }}
+      
+      - name: updated_by
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_events__updated_by") }}
+      
+      - name: is_created_by_admin
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_events__is_created_by_admin") }}
+      
+      - name: is_approved_by_admin
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_events__is_approved_by_admin") }}
+      
+      - name: is_eligible_for_pts_report
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_events__is_eligible_for_pts_report") }}
+      
+      - name: payroll_event_end
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_events__end") }}
+      
+      - name: payroll_event_start
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_events__start") }}
+      
+      - name: metadata
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_events__metadata") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_events__flow_document") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_events__flow_published_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_events__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_events__updated_at") }}
+      
+      - name: lock
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_events__lock") }}
+      

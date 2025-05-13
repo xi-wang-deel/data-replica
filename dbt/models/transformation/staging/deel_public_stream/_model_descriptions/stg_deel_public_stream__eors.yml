@@ -1,0 +1,256 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__eors
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.EORS source for downstream data modeling.
+    columns:
+      - name: local_collection_billing_legal_entity_id
+        description: |
+          {{ doc("stg_deel_public_stream__eors__local_collection_billing_legal_entity_id") }}
+      
+      - name: auto_quote_validation_enabled_at
+        description: |
+          {{ doc("stg_deel_public_stream__eors__auto_quote_validation_enabled_at") }}
+      
+      - name: userid
+        description: |
+          {{ doc("stg_deel_public_stream__eors__userid") }}
+      
+      - name: netsuite_subsidiary_id
+        description: |
+          {{ doc("stg_deel_public_stream__eors__netsuite_subsidiary_id") }}
+      
+      - name: legalentityid
+        description: |
+          {{ doc("stg_deel_public_stream__eors__legalentityid") }}
+      
+      - name: eortaxdataid
+        description: |
+          {{ doc("stg_deel_public_stream__eors__eortaxdataid") }}
+      
+      - name: icpid
+        description: |
+          {{ doc("stg_deel_public_stream__eors__icpid") }}
+      
+      - name: billinglegalentityid
+        description: |
+          {{ doc("stg_deel_public_stream__eors__billinglegalentityid") }}
+      
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public_stream__eors__public_id") }}
+      
+      - name: eor_id
+        description: |
+          {{ doc("stg_deel_public_stream__eors__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: teamid
+        description: |
+          {{ doc("stg_deel_public_stream__eors__teamid") }}
+      
+      - name: is_auto_quote_validation_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__eors__is_auto_quote_validation_enabled") }}
+      
+      - name: billinglegalentityprofileid
+        description: |
+          {{ doc("stg_deel_public_stream__eors__billinglegalentityprofileid") }}
+      
+      - name: healthproviderid
+        description: |
+          {{ doc("stg_deel_public_stream__eors__healthproviderid") }}
+      
+      - name: healthinsurance_old
+        description: |
+          {{ doc("stg_deel_public_stream__eors__healthinsurance_old") }}
+      
+      - name: internal_name
+        description: |
+          {{ doc("stg_deel_public_stream__eors__internal_name") }}
+      
+      - name: special_jobs_learn_more_file_name
+        description: |
+          {{ doc("stg_deel_public_stream__eors__special_jobs_learn_more_file_name") }}
+      
+      - name: paydaytype
+        description: |
+          {{ doc("stg_deel_public_stream__eors__paydaytype") }}
+      
+      - name: monthly_invoice_breakdown_one_line_description
+        description: |
+          {{ doc("stg_deel_public_stream__eors__monthly_invoice_breakdown_one_line_description") }}
+      
+      - name: signatory_position_sow
+        description: |
+          {{ doc("stg_deel_public_stream__eors__signatory_position_sow") }}
+      
+      - name: signature_sow
+        description: |
+          {{ doc("stg_deel_public_stream__eors__signature_sow") }}
+      
+      - name: signatory_position
+        description: |
+          {{ doc("stg_deel_public_stream__eors__signatory_position") }}
+      
+      - name: quotecurrency
+        description: |
+          {{ doc("stg_deel_public_stream__eors__quotecurrency") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__eors__meta_op") }}
+      
+      - name: payrollcycletype
+        description: |
+          {{ doc("stg_deel_public_stream__eors__payrollcycletype") }}
+      
+      - name: sample_ea_file_key
+        description: |
+          {{ doc("stg_deel_public_stream__eors__sample_ea_file_key") }}
+      
+      - name: country
+        description: |
+          {{ doc("stg_deel_public_stream__eors__country") }}
+      
+      - name: fee_invoice_breakdown_one_line_description
+        description: |
+          {{ doc("stg_deel_public_stream__eors__fee_invoice_breakdown_one_line_description") }}
+      
+      - name: sample_ea_file_name
+        description: |
+          {{ doc("stg_deel_public_stream__eors__sample_ea_file_name") }}
+      
+      - name: special_jobs_learn_more_file_key
+        description: |
+          {{ doc("stg_deel_public_stream__eors__special_jobs_learn_more_file_key") }}
+      
+      - name: signatory_position_ea
+        description: |
+          {{ doc("stg_deel_public_stream__eors__signatory_position_ea") }}
+      
+      - name: city_name
+        description: |
+          {{ doc("stg_deel_public_stream__eors__city_name") }}
+      
+      - name: signature_ea
+        description: |
+          {{ doc("stg_deel_public_stream__eors__signature_ea") }}
+      
+      - name: odp_payment_processing_sla
+        description: |
+          {{ doc("stg_deel_public_stream__eors__odp_payment_processing_sla") }}
+      
+      - name: odp_payroll_processing_sla
+        description: |
+          {{ doc("stg_deel_public_stream__eors__odp_payroll_processing_sla") }}
+      
+      - name: one_off_post_termination_buffer
+        description: |
+          {{ doc("stg_deel_public_stream__eors__one_off_post_termination_buffer") }}
+      
+      - name: priority
+        description: |
+          {{ doc("stg_deel_public_stream__eors__priority") }}
+      
+      - name: odp_payment_settlement_sla
+        description: |
+          {{ doc("stg_deel_public_stream__eors__odp_payment_settlement_sla") }}
+      
+      - name: paymentdueday
+        description: |
+          {{ doc("stg_deel_public_stream__eors__paymentdueday") }}
+      
+      - name: managementcommission
+        description: |
+          {{ doc("stg_deel_public_stream__eors__managementcommission") }}
+      
+      - name: payday
+        description: |
+          {{ doc("stg_deel_public_stream__eors__payday") }}
+      
+      - name: firstpayrollend
+        description: |
+          {{ doc("stg_deel_public_stream__eors__firstpayrollend") }}
+      
+      - name: secondpayrolllock
+        description: |
+          {{ doc("stg_deel_public_stream__eors__secondpayrolllock") }}
+      
+      - name: firstpayrolllock
+        description: |
+          {{ doc("stg_deel_public_stream__eors__firstpayrolllock") }}
+      
+      - name: enable_special_jobs
+        description: |
+          {{ doc("stg_deel_public_stream__eors__enable_special_jobs") }}
+      
+      - name: is_consultant_mode_enabled_old
+        description: |
+          {{ doc("stg_deel_public_stream__eors__is_consultant_mode_enabled_old") }}
+      
+      - name: workvisa
+        description: |
+          {{ doc("stg_deel_public_stream__eors__workvisa") }}
+      
+      - name: split_payroll_settings
+        description: |
+          {{ doc("stg_deel_public_stream__eors__split_payroll_settings") }}
+      
+      - name: use_legal_name_for_signature
+        description: |
+          {{ doc("stg_deel_public_stream__eors__use_legal_name_for_signature") }}
+      
+      - name: isaffiliate
+        description: |
+          {{ doc("stg_deel_public_stream__eors__isaffiliate") }}
+      
+      - name: enabled
+        description: |
+          {{ doc("stg_deel_public_stream__eors__enabled") }}
+      
+      - name: internal
+        description: |
+          {{ doc("stg_deel_public_stream__eors__internal") }}
+      
+      - name: is_countersign_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__eors__is_countersign_enabled") }}
+      
+      - name: is_routing_priority
+        description: |
+          {{ doc("stg_deel_public_stream__eors__is_routing_priority") }}
+      
+      - name: depositaccrualenabled
+        description: |
+          {{ doc("stg_deel_public_stream__eors__depositaccrualenabled") }}
+      
+      - name: is_employee_agreement_countersign_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__eors__is_employee_agreement_countersign_enabled") }}
+      
+      - name: isdeel
+        description: |
+          {{ doc("stg_deel_public_stream__eors__isdeel") }}
+      
+      - name: isinvoicebreakdownenabled
+        description: |
+          {{ doc("stg_deel_public_stream__eors__isinvoicebreakdownenabled") }}
+      
+      - name: disabled_automation_items
+        description: |
+          {{ doc("stg_deel_public_stream__eors__disabled_automation_items") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__eors__flow_document") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__eors__flow_published_at") }}
+      

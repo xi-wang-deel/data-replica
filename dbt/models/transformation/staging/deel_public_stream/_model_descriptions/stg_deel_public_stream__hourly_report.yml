@@ -1,0 +1,236 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__hourly_report
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.HOURLY_REPORT source for downstream data modeling.
+    columns:
+      - name: deposit_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__deposit_id") }}
+      
+      - name: adjustment_service_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__adjustment_service_id") }}
+      
+      - name: milestone_cycle_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__milestone_cycle_id") }}
+      
+      - name: pro_rata_payment_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__pro_rata_payment_id") }}
+      
+      - name: shield_source_contract_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__shield_source_contract_id") }}
+      
+      - name: service_report_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__service_report_id") }}
+      
+      - name: line_item_tax_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__line_item_tax_id") }}
+      
+      - name: shield_source_invoice_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__shield_source_invoice_id") }}
+      
+      - name: recurring_report_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__recurring_report_id") }}
+      
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__invoice_id") }}
+      
+      - name: adjustment_request_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__adjustment_request_id") }}
+      
+      - name: off_cycle_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__off_cycle_id") }}
+      
+      - name: invoice_report_category_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__invoice_report_category_id") }}
+      
+      - name: payment_cycle_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__payment_cycle_id") }}
+      
+      - name: work_statement_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__work_statement_id") }}
+      
+      - name: approval_request_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__approval_request_id") }}
+      
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__public_id") }}
+      
+      - name: hourly_report_preset_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__hourly_report_preset_id") }}
+      
+      - name: reviewer_profile_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__reviewer_profile_id") }}
+      
+      - name: remover_profile_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__remover_profile_id") }}
+      
+      - name: hourly_report_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__contract_id") }}
+      
+      - name: reporter_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__reporter_id") }}
+      
+      - name: title
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__title") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__description") }}
+      
+      - name: delete_reason
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__delete_reason") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__meta_op") }}
+      
+      - name: deposit_accrual_type
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__deposit_accrual_type") }}
+      
+      - name: review_reason
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__review_reason") }}
+      
+      - name: filename
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__filename") }}
+      
+      - name: client_category
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__client_category") }}
+      
+      - name: service_period
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__service_period") }}
+      
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__currency") }}
+      
+      - name: type
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__type") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__status") }}
+      
+      - name: source_currency
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__source_currency") }}
+      
+      - name: source_total
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__source_total") }}
+      
+      - name: revenue
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__revenue") }}
+      
+      - name: deel_commission
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__deel_commission") }}
+      
+      - name: bonus
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__bonus") }}
+      
+      - name: total
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__total") }}
+      
+      - name: tax
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__tax") }}
+      
+      - name: exchange_rate
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__exchange_rate") }}
+      
+      - name: source_bonus
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__source_bonus") }}
+      
+      - name: amount
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__amount") }}
+      
+      - name: confirmed
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__confirmed") }}
+      
+      - name: is_sealed
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__is_sealed") }}
+      
+      - name: was_amount_edited
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__was_amount_edited") }}
+      
+      - name: accounting_integrations_data_old
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__accounting_integrations_data_old") }}
+      
+      - name: exchange_rate_info
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__exchange_rate_info") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__flow_document") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__flow_published_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__created_at") }}
+      
+      - name: reviewed_at
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__reviewed_at") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report__deleted_at") }}
+      

@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__hris_termination_reasons
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.HRIS_TERMINATION_REASONS source for downstream data modeling.
+    columns:
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_reasons__public_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_reasons__organization_id") }}
+      
+      - name: hris_termination_reason_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_reasons__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: termination_reason
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_reasons__termination_reason") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_reasons__meta_op") }}
+      
+      - name: is_global_payroll
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_reasons__is_global_payroll") }}
+      
+      - name: is_peo
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_reasons__is_peo") }}
+      
+      - name: is_common
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_reasons__is_common") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_reasons__flow_document") }}
+      
+      - name: termination_types
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_reasons__termination_types") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_reasons__flow_published_at") }}
+      

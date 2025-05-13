@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__hris_profile_addresses_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.deel_public_stream.hris_profile_addresses_live source for downstream data modeling.
+    columns:
+      - name: work_location_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profile_addresses_live__work_location_id") }}
+      
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profile_addresses_live__contract_id") }}
+      
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profile_addresses_live__hris_profile_id") }}
+      
+      - name: address_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profile_addresses_live__address_id") }}
+      
+      - name: hris_profile_address_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profile_addresses_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profile_addresses_live__meta_op") }}
+      
+      - name: type
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profile_addresses_live__type") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profile_addresses_live__created_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profile_addresses_live__flow_published_at") }}
+      

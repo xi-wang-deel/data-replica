@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__hris_termination_severance_requests_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.deel_public_stream.hris_termination_severance_requests_live source for downstream data modeling.
+    columns:
+      - name: hris_termination_severance_requests_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_severance_requests_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: termination_details_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_severance_requests_live__termination_details_id") }}
+      
+      - name: type
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_severance_requests_live__type") }}
+      
+      - name: time_unit
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_severance_requests_live__time_unit") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_severance_requests_live__meta_op") }}
+      
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_severance_requests_live__currency") }}
+      
+      - name: state
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_severance_requests_live__state") }}
+      
+      - name: amount
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_severance_requests_live__amount") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_severance_requests_live__updated_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_severance_requests_live__flow_published_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_severance_requests_live__created_at") }}
+      

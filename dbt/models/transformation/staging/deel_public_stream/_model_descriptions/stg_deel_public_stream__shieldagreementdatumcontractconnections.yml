@@ -1,0 +1,80 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__shieldagreementdatumcontractconnections
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.SHIELDAGREEMENTDATUMCONTRACTCONNECTIONS source for downstream data modeling.
+    columns:
+      - name: contractid
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdatumcontractconnections__contractid") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: sow_template_id
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdatumcontractconnections__sow_template_id") }}
+      
+      - name: shieldagreementdatumid
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdatumcontractconnections__shieldagreementdatumid") }}
+      
+      - name: client_sign_profile_id
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdatumcontractconnections__client_sign_profile_id") }}
+      
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdatumcontractconnections__client_legal_entity_id") }}
+      
+      - name: client_signature
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdatumcontractconnections__client_signature") }}
+      
+      - name: honor_notice_period_comment
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdatumcontractconnections__honor_notice_period_comment") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdatumcontractconnections__meta_op") }}
+      
+      - name: shielddepositrequiredbeforesign
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdatumcontractconnections__shielddepositrequiredbeforesign") }}
+      
+      - name: honor_notice_period
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdatumcontractconnections__honor_notice_period") }}
+      
+      - name: is_deposit_required
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdatumcontractconnections__is_deposit_required") }}
+      
+      - name: client_signature_audit
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdatumcontractconnections__client_signature_audit") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdatumcontractconnections__flow_document") }}
+      
+      - name: updatedat
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdatumcontractconnections__updatedat") }}
+      
+      - name: client_signed_at
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdatumcontractconnections__client_signed_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdatumcontractconnections__flow_published_at") }}
+      
+      - name: createdat
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdatumcontractconnections__createdat") }}
+      

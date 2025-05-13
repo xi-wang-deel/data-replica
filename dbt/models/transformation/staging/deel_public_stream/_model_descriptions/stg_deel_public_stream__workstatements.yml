@@ -1,0 +1,344 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__workstatements
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.WORKSTATEMENTS source for downstream data modeling.
+    columns:
+      - name: signed_by_contractor_profile_id
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__signed_by_contractor_profile_id") }}
+      
+      - name: client_sign_status_changed_by_profile_id
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__client_sign_status_changed_by_profile_id") }}
+      
+      - name: contractid
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__contractid") }}
+      
+      - name: amended_work_statement_id
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__amended_work_statement_id") }}
+      
+      - name: source_seniority_id
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__source_seniority_id") }}
+      
+      - name: delegateeid
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__delegateeid") }}
+      
+      - name: workstatement_id
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: signature_request_id
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__signature_request_id") }}
+      
+      - name: work_statement_payment_policy_id
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__work_statement_payment_policy_id") }}
+      
+      - name: signed_by_client_profile_id
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__signed_by_client_profile_id") }}
+      
+      - name: creator_profile_id
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__creator_profile_id") }}
+      
+      - name: last_edited_by_profile_id
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__last_edited_by_profile_id") }}
+      
+      - name: contractor_sign_status_changed_by_profile_id
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__contractor_sign_status_changed_by_profile_id") }}
+      
+      - name: compensation_pending_change_id
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__compensation_pending_change_id") }}
+      
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__public_id") }}
+      
+      - name: source_job_title_id
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__source_job_title_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__organization_id") }}
+      
+      - name: document_renderer_type
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__document_renderer_type") }}
+      
+      - name: contract_static_document_key
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__contract_static_document_key") }}
+      
+      - name: scale
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__scale") }}
+      
+      - name: contractor_sign_status
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__contractor_sign_status") }}
+      
+      - name: contractor_sign_notes
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__contractor_sign_notes") }}
+      
+      - name: specialclause
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__specialclause") }}
+      
+      - name: seniority_level
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__seniority_level") }}
+      
+      - name: sign_status
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__sign_status") }}
+      
+      - name: customname
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__customname") }}
+      
+      - name: client_sign_status
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__client_sign_status") }}
+      
+      - name: paymentduetype
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__paymentduetype") }}
+      
+      - name: sign_flow_type
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__sign_flow_type") }}
+      
+      - name: attachment_filename
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__attachment_filename") }}
+      
+      - name: attachment
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__attachment") }}
+      
+      - name: cyclescale
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__cyclescale") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__meta_op") }}
+      
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__currency") }}
+      
+      - name: job_title_name
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__job_title_name") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__status") }}
+      
+      - name: contract_static_document_filename
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__contract_static_document_filename") }}
+      
+      - name: contractor_signature
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__contractor_signature") }}
+      
+      - name: clientsignature
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__clientsignature") }}
+      
+      - name: client_sign_notes
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__client_sign_notes") }}
+      
+      - name: seniority_name
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__seniority_name") }}
+      
+      - name: scope
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__scope") }}
+      
+      - name: cycleendtype
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__cycleendtype") }}
+      
+      - name: rate
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__rate") }}
+      
+      - name: firstcycleday
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__firstcycleday") }}
+      
+      - name: terminationnoticedays
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__terminationnoticedays") }}
+      
+      - name: paymentduedays
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__paymentduedays") }}
+      
+      - name: custompaymentduedays
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__custompaymentduedays") }}
+      
+      - name: secondcycleday
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__secondcycleday") }}
+      
+      - name: firstpayment
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__firstpayment") }}
+      
+      - name: cycleend
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__cycleend") }}
+      
+      - name: use_seniority_on_promote
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__use_seniority_on_promote") }}
+      
+      - name: use_job_title_on_promote
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__use_job_title_on_promote") }}
+      
+      - name: paybeforeweekends
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__paybeforeweekends") }}
+      
+      - name: onlyclientreports
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__onlyclientreports") }}
+      
+      - name: closest_payment_cycle_start_date
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__closest_payment_cycle_start_date") }}
+      
+      - name: completion_plain_date
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__completion_plain_date") }}
+      
+      - name: effective_plain_date
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__effective_plain_date") }}
+      
+      - name: closest_affected_pay_date
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__closest_affected_pay_date") }}
+      
+      - name: first_pay_plain_date
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__first_pay_plain_date") }}
+      
+      - name: initial_completion_date
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__initial_completion_date") }}
+      
+      - name: to_be_applied_date
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__to_be_applied_date") }}
+      
+      - name: amended_fields
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__amended_fields") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__flow_document") }}
+      
+      - name: completiondate
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__completiondate") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__flow_published_at") }}
+      
+      - name: updatedat
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__updatedat") }}
+      
+      - name: signedat
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__signedat") }}
+      
+      - name: last_edited_at
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__last_edited_at") }}
+      
+      - name: contractor_sign_status_changed_at
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__contractor_sign_status_changed_at") }}
+      
+      - name: to_be_applied_timestamp
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__to_be_applied_timestamp") }}
+      
+      - name: signed_at
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__signed_at") }}
+      
+      - name: reminded_to_approve_at
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__reminded_to_approve_at") }}
+      
+      - name: effectivedate
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__effectivedate") }}
+      
+      - name: client_sign_status_changed_at
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__client_sign_status_changed_at") }}
+      
+      - name: firstpaydate
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__firstpaydate") }}
+      
+      - name: clientsignedat
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__clientsignedat") }}
+      
+      - name: deletedat
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__deletedat") }}
+      
+      - name: expected_remind_to_approve_at
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__expected_remind_to_approve_at") }}
+      
+      - name: createdat
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__createdat") }}
+      
+      - name: attachment_updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__attachment_updated_at") }}
+      
+      - name: expected_delete_as_declined_at
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__expected_delete_as_declined_at") }}
+      
+      - name: contractorsignedat
+        description: |
+          {{ doc("stg_deel_public_stream__workstatements__contractorsignedat") }}
+      

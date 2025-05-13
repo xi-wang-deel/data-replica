@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__hris_profile_demographic_options_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.deel_public_stream.hris_profile_demographic_options_live source for downstream data modeling.
+    columns:
+      - name: hris_profile_demographic_option_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profile_demographic_options_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: demographic_option_type
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profile_demographic_options_live__demographic_option_type") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profile_demographic_options_live__name") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profile_demographic_options_live__meta_op") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profile_demographic_options_live__flow_published_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profile_demographic_options_live__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profile_demographic_options_live__created_at") }}
+      

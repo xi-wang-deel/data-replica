@@ -1,0 +1,156 @@
+version: 2
+
+models:
+  - name: stg_deel_employments_stream__employment_terms
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_EMPLOYMENT_STREAM.EMPLOYMENT_TERMS source for downstream data modeling.
+    columns:
+      - name: work_location_id
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__work_location_id") }}
+      
+      - name: employment_id
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__employment_id") }}
+      
+      - name: employment_term_id
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: scale
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__scale") }}
+      
+      - name: location
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__location") }}
+      
+      - name: last_payroll_reference
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__last_payroll_reference") }}
+      
+      - name: overtime_status
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__overtime_status") }}
+      
+      - name: comments
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__comments") }}
+      
+      - name: division
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__division") }}
+      
+      - name: department
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__department") }}
+      
+      - name: change_type
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__change_type") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__meta_op") }}
+      
+      - name: type
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__type") }}
+      
+      - name: pay_type
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__pay_type") }}
+      
+      - name: overtime_rate
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__overtime_rate") }}
+      
+      - name: change_reason
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__change_reason") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__status") }}
+      
+      - name: custom_change_reason
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__custom_change_reason") }}
+      
+      - name: job_title
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__job_title") }}
+      
+      - name: first_payroll_reference
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__first_payroll_reference") }}
+      
+      - name: scope
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__scope") }}
+      
+      - name: pay_currency
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__pay_currency") }}
+      
+      - name: full_time_percentage
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__full_time_percentage") }}
+      
+      - name: product_area
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__product_area") }}
+      
+      - name: rate
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__rate") }}
+      
+      - name: estimated_employer_cost
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__estimated_employer_cost") }}
+      
+      - name: start_date
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__start_date") }}
+      
+      - name: effective_date
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__effective_date") }}
+      
+      - name: end_date
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__end_date") }}
+      
+      - name: salary_backdated_from
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__salary_backdated_from") }}
+      
+      - name: desired_start_date
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__desired_start_date") }}
+      
+      - name: amended_items
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__amended_items") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__flow_document") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__flow_published_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employments_stream__employment_terms__created_at") }}
+      

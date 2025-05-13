@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__contractevents_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.deel_public_stream.contractevents_live source for downstream data modeling.
+    columns:
+      - name: adminuserid
+        description: |
+          {{ doc("stg_deel_public_stream__contractevents_live__adminuserid") }}
+      
+      - name: contractid
+        description: |
+          {{ doc("stg_deel_public_stream__contractevents_live__contractid") }}
+      
+      - name: contract_events_id
+        description: |
+          {{ doc("stg_deel_public_stream__contractevents_live__id") }}
+        data_tests:
+            - unique
+            - not_null
+
+      - name: profileid
+        description: |
+          {{ doc("stg_deel_public_stream__contractevents_live__profileid") }}
+      
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public_stream__contractevents_live__public_id") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__contractevents_live__meta_op") }}
+      
+      - name: type
+        description: |
+          {{ doc("stg_deel_public_stream__contractevents_live__type") }}
+      
+      - name: payload
+        description: |
+          {{ doc("stg_deel_public_stream__contractevents_live__payload") }}
+      
+      - name: createdat
+        description: |
+          {{ doc("stg_deel_public_stream__contractevents_live__createdat") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__contractevents_live__flow_published_at") }}
+      
+      - name: updatedat
+        description: |
+          {{ doc("stg_deel_public_stream__contractevents_live__updatedat") }}
+      

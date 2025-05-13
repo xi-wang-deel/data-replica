@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__finalpayments_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.deel_public_stream.finalpayments_live source for downstream data modeling.
+    columns:
+      - name: creatorid
+        description: |
+          {{ doc("stg_deel_public_stream__finalpayments_live__creatorid") }}
+      
+      - name: final_payment_id
+        description: |
+          {{ doc("stg_deel_public_stream__finalpayments_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: contractid
+        description: |
+          {{ doc("stg_deel_public_stream__finalpayments_live__contractid") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__finalpayments_live__meta_op") }}
+      
+      - name: calculationtype
+        description: |
+          {{ doc("stg_deel_public_stream__finalpayments_live__calculationtype") }}
+      
+      - name: workweekstart
+        description: |
+          {{ doc("stg_deel_public_stream__finalpayments_live__workweekstart") }}
+      
+      - name: dailyrate
+        description: |
+          {{ doc("stg_deel_public_stream__finalpayments_live__dailyrate") }}
+      
+      - name: remainingdays
+        description: |
+          {{ doc("stg_deel_public_stream__finalpayments_live__remainingdays") }}
+      
+      - name: customamount
+        description: |
+          {{ doc("stg_deel_public_stream__finalpayments_live__customamount") }}
+      
+      - name: workweekend
+        description: |
+          {{ doc("stg_deel_public_stream__finalpayments_live__workweekend") }}
+      
+      - name: finalcyclestart
+        description: |
+          {{ doc("stg_deel_public_stream__finalpayments_live__finalcyclestart") }}
+      
+      - name: updatedat
+        description: |
+          {{ doc("stg_deel_public_stream__finalpayments_live__updatedat") }}
+      
+      - name: createdat
+        description: |
+          {{ doc("stg_deel_public_stream__finalpayments_live__createdat") }}
+      
+      - name: finalcycleend
+        description: |
+          {{ doc("stg_deel_public_stream__finalpayments_live__finalcycleend") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__finalpayments_live__flow_published_at") }}
+      

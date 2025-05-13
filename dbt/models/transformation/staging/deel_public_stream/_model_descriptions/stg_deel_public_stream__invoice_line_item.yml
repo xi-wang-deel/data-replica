@@ -1,0 +1,120 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__invoice_line_item
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.INVOICE_LINE_ITEM source for downstream data modeling.
+    columns:
+      - name: fee_line_item_id
+        description: |
+          {{ doc("stg_deel_public_stream__invoice_line_item__fee_line_item_id") }}
+      
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public_stream__invoice_line_item__public_id") }}
+      
+      - name: refunded_line_item_id
+        description: |
+          {{ doc("stg_deel_public_stream__invoice_line_item__refunded_line_item_id") }}
+      
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public_stream__invoice_line_item__invoice_id") }}
+      
+      - name: report_id
+        description: |
+          {{ doc("stg_deel_public_stream__invoice_line_item__report_id") }}
+      
+      - name: idempotency_key
+        description: |
+          {{ doc("stg_deel_public_stream__invoice_line_item__idempotency_key") }}
+      
+      - name: invoice_line_item_id
+        description: |
+          {{ doc("stg_deel_public_stream__invoice_line_item__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: tax_type
+        description: |
+          {{ doc("stg_deel_public_stream__invoice_line_item__tax_type") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__invoice_line_item__meta_op") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_public_stream__invoice_line_item__description") }}
+      
+      - name: sub_description
+        description: |
+          {{ doc("stg_deel_public_stream__invoice_line_item__sub_description") }}
+      
+      - name: unit_type
+        description: |
+          {{ doc("stg_deel_public_stream__invoice_line_item__unit_type") }}
+      
+      - name: original_currency
+        description: |
+          {{ doc("stg_deel_public_stream__invoice_line_item__original_currency") }}
+      
+      - name: type
+        description: |
+          {{ doc("stg_deel_public_stream__invoice_line_item__type") }}
+      
+      - name: ordering_key
+        description: |
+          {{ doc("stg_deel_public_stream__invoice_line_item__ordering_key") }}
+      
+      - name: amount_refunded
+        description: |
+          {{ doc("stg_deel_public_stream__invoice_line_item__amount_refunded") }}
+      
+      - name: quantity
+        description: |
+          {{ doc("stg_deel_public_stream__invoice_line_item__quantity") }}
+      
+      - name: tax_rate
+        description: |
+          {{ doc("stg_deel_public_stream__invoice_line_item__tax_rate") }}
+      
+      - name: price_per_unit
+        description: |
+          {{ doc("stg_deel_public_stream__invoice_line_item__price_per_unit") }}
+      
+      - name: original_currency_total
+        description: |
+          {{ doc("stg_deel_public_stream__invoice_line_item__original_currency_total") }}
+      
+      - name: total
+        description: |
+          {{ doc("stg_deel_public_stream__invoice_line_item__total") }}
+      
+      - name: metadata
+        description: |
+          {{ doc("stg_deel_public_stream__invoice_line_item__metadata") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__invoice_line_item__flow_document") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__invoice_line_item__created_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__invoice_line_item__flow_published_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__invoice_line_item__updated_at") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public_stream__invoice_line_item__deleted_at") }}
+      

@@ -1,0 +1,301 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__contract
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.CONTRACT source for downstream data modeling.
+    columns:
+      - name: job_title_id
+        description: |
+          {{ doc("stg_deel_public_stream__contract__job_title_id") }}
+      
+      - name: eor_team_id
+        description: |
+          {{ doc("stg_deel_public_stream__contract__eor_team_id") }}
+      
+      - name: team_id
+        description: |
+          {{ doc("stg_deel_public_stream__contract__team_id") }}
+      
+      - name: signature_request_id
+        description: |
+          {{ doc("stg_deel_public_stream__contract__signature_request_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public_stream__contract__organization_id") }}
+      
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public_stream__contract__hris_profile_id") }}
+      
+      - name: oid
+        description: |
+          {{ doc("stg_deel_public_stream__contract__oid") }}
+      
+      - name: creator_id
+        description: |
+          {{ doc("stg_deel_public_stream__contract__creator_id") }}
+      
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public_stream__contract__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      
+      - name: seniority_id
+        description: |
+          {{ doc("stg_deel_public_stream__contract__seniority_id") }}
+      
+      - name: client_id
+        description: |
+          {{ doc("stg_deel_public_stream__contract__client_id") }}
+      
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("stg_deel_public_stream__contract__client_legal_entity_id") }}
+      
+      - name: contractor_legal_entity_id
+        description: |
+          {{ doc("stg_deel_public_stream__contract__contractor_legal_entity_id") }}
+      
+      - name: document_template_id
+        description: |
+          {{ doc("stg_deel_public_stream__contract__document_template_id") }}
+      
+      - name: template_id
+        description: |
+          {{ doc("stg_deel_public_stream__contract__template_id") }}
+      
+      - name: contractor_id
+        description: |
+          {{ doc("stg_deel_public_stream__contract__contractor_id") }}
+      
+      - name: is_paid_outside_of_deel
+        description: |
+          {{ doc("stg_deel_public_stream__contract__is_paid_outside_of_deel") }}
+      
+      - name: who_reports
+        description: |
+          {{ doc("stg_deel_public_stream__contract__who_reports") }}
+      
+      - name: timezone
+        description: |
+          {{ doc("stg_deel_public_stream__contract__timezone") }}
+      
+      - name: job_title_name
+        description: |
+          {{ doc("stg_deel_public_stream__contract__job_title_name") }}
+      
+      - name: expected_contractor_email
+        description: |
+          {{ doc("stg_deel_public_stream__contract__expected_contractor_email") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_public_stream__contract__name") }}
+      
+      - name: note
+        description: |
+          {{ doc("stg_deel_public_stream__contract__note") }}
+      
+      - name: special_clause
+        description: |
+          {{ doc("stg_deel_public_stream__contract__special_clause") }}
+      
+      - name: state
+        description: |
+          {{ doc("stg_deel_public_stream__contract__state") }}
+      
+      - name: country
+        description: |
+          {{ doc("stg_deel_public_stream__contract__country") }}
+      
+      - name: document_renderer_type
+        description: |
+          {{ doc("stg_deel_public_stream__contract__document_renderer_type") }}
+      
+      - name: missing_onboarding_data_reject_reason
+        description: |
+          {{ doc("stg_deel_public_stream__contract__missing_onboarding_data_reject_reason") }}
+      
+      - name: invited_client_email
+        description: |
+          {{ doc("stg_deel_public_stream__contract__invited_client_email") }}
+      
+      - name: work_permit_type
+        description: |
+          {{ doc("stg_deel_public_stream__contract__work_permit_type") }}
+      
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public_stream__contract__currency") }}
+      
+      - name: attachment
+        description: |
+          {{ doc("stg_deel_public_stream__contract__attachment") }}
+      
+      - name: first_sign
+        description: |
+          {{ doc("stg_deel_public_stream__contract__first_sign") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__contract__meta_op") }}
+      
+      - name: contractor_expected_first_name
+        description: |
+          {{ doc("stg_deel_public_stream__contract__contractor_expected_first_name") }}
+      
+      - name: shield_shielded_status
+        description: |
+          {{ doc("stg_deel_public_stream__contract__shield_shielded_status") }}
+      
+      - name: contractor_expected_last_name
+        description: |
+          {{ doc("stg_deel_public_stream__contract__contractor_expected_last_name") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_public_stream__contract__status") }}
+      
+      - name: invited_contractor_email
+        description: |
+          {{ doc("stg_deel_public_stream__contract__invited_contractor_email") }}
+      
+      - name: contractor_signature
+        description: |
+          {{ doc("stg_deel_public_stream__contract__contractor_signature") }}
+      
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_public_stream__contract__contract_type") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_public_stream__contract__description") }}
+      
+      - name: pdf
+        description: |
+          {{ doc("stg_deel_public_stream__contract__pdf") }}
+      
+      - name: client_signature
+        description: |
+          {{ doc("stg_deel_public_stream__contract__client_signature") }}
+      
+      - name: termination_notice_days
+        description: |
+          {{ doc("stg_deel_public_stream__contract__termination_notice_days") }}
+      
+      - name: withholding_tax_percentage
+        description: |
+          {{ doc("stg_deel_public_stream__contract__withholding_tax_percentage") }}
+      
+      - name: initial_termination_notice_days
+        description: |
+          {{ doc("stg_deel_public_stream__contract__initial_termination_notice_days") }}
+      
+      - name: is_main_income
+        description: |
+          {{ doc("stg_deel_public_stream__contract__is_main_income") }}
+      
+      - name: country_specific_check_items_done
+        description: |
+          {{ doc("stg_deel_public_stream__contract__country_specific_check_items_done") }}
+      
+      - name: is_attachment_signed
+        description: |
+          {{ doc("stg_deel_public_stream__contract__is_attachment_signed") }}
+      
+      - name: skip_releasing_balance
+        description: |
+          {{ doc("stg_deel_public_stream__contract__skip_releasing_balance") }}
+      
+      - name: completion_plain_date
+        description: |
+          {{ doc("stg_deel_public_stream__contract__completion_plain_date") }}
+      
+      - name: effective_plain_date
+        description: |
+          {{ doc("stg_deel_public_stream__contract__effective_plain_date") }}
+      
+      - name: initial_effective_plain_date
+        description: |
+          {{ doc("stg_deel_public_stream__contract__initial_effective_plain_date") }}
+      
+      - name: data
+        description: |
+          {{ doc("stg_deel_public_stream__contract__data") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__contract__flow_document") }}
+      
+      - name: termination_notice_date
+        description: |
+          {{ doc("stg_deel_public_stream__contract__termination_notice_date") }}
+      
+      - name: effective_date
+        description: |
+          {{ doc("stg_deel_public_stream__contract__effective_date") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__contract__updated_at") }}
+      
+      - name: contractor_signed_at
+        description: |
+          {{ doc("stg_deel_public_stream__contract__contractor_signed_at") }}
+      
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_public_stream__contract__completed_at") }}
+      
+      - name: activated_at
+        description: |
+          {{ doc("stg_deel_public_stream__contract__activated_at") }}
+      
+      - name: additional_information_reviewed_at
+        description: |
+          {{ doc("stg_deel_public_stream__contract__additional_information_reviewed_at") }}
+      
+      - name: initial_effective_date
+        description: |
+          {{ doc("stg_deel_public_stream__contract__initial_effective_date") }}
+      
+      - name: deactivated_at
+        description: |
+          {{ doc("stg_deel_public_stream__contract__deactivated_at") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public_stream__contract__deleted_at") }}
+      
+      - name: signed_completion_date
+        description: |
+          {{ doc("stg_deel_public_stream__contract__signed_completion_date") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__contract__created_at") }}
+      
+      - name: cancelled_at
+        description: |
+          {{ doc("stg_deel_public_stream__contract__cancelled_at") }}
+      
+      - name: client_signed_at
+        description: |
+          {{ doc("stg_deel_public_stream__contract__client_signed_at") }}
+      
+      - name: completion_date
+        description: |
+          {{ doc("stg_deel_public_stream__contract__completion_date") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__contract__flow_published_at") }}
+      

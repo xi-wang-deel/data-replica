@@ -1,0 +1,476 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__organizations
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.ORGANIZATIONS source for downstream data modeling.
+    columns:
+      - name: total_deposits_paid
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__total_deposits_paid") }}
+      
+      - name: salesforceleadid
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__salesforceleadid") }}
+      
+      - name: hris_contractor_outside_deel_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__hris_contractor_outside_deel_enabled") }}
+      
+      - name: deel_it_agreement_id
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__deel_it_agreement_id") }}
+      
+      - name: isshieldprovider
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__isshieldprovider") }}
+      
+      - name: creatorid
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__creatorid") }}
+      
+      - name: zavvy_company_id
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__zavvy_company_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: hofy_uuid
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__hofy_uuid") }}
+      
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__public_id") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__meta_op") }}
+      
+      - name: headquarters_country
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__headquarters_country") }}
+      
+      - name: extracteddomain
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__extracteddomain") }}
+      
+      - name: extractedname
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__extractedname") }}
+      
+      - name: compliance_review
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__compliance_review") }}
+      
+      - name: approval_status
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__approval_status") }}
+      
+      - name: contract_document_renderer_type
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__contract_document_renderer_type") }}
+      
+      - name: website_url
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__website_url") }}
+      
+      - name: financial_poc_full_name
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__financial_poc_full_name") }}
+      
+      - name: engage_billing_status
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__engage_billing_status") }}
+      
+      - name: deel_it_status
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__deel_it_status") }}
+      
+      - name: financial_poc_email
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__financial_poc_email") }}
+      
+      - name: linkedin_url
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__linkedin_url") }}
+      
+      - name: multiple_signatures
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__multiple_signatures") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__name") }}
+      
+      - name: logo_url
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__logo_url") }}
+      
+      - name: type
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__type") }}
+      
+      - name: screening_status
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__screening_status") }}
+      
+      - name: extractedlegalcompanyname
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__extractedlegalcompanyname") }}
+      
+      - name: current_onboarding_status
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__current_onboarding_status") }}
+      
+      - name: eor_deposit_type
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__eor_deposit_type") }}
+      
+      - name: preferred_payment_method
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__preferred_payment_method") }}
+      
+      - name: eor_early_invoice_currency
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__eor_early_invoice_currency") }}
+      
+      - name: count_eor_overdue_invoices
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__count_eor_overdue_invoices") }}
+      
+      - name: eor_early_invoice_disabled_by
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__eor_early_invoice_disabled_by") }}
+      
+      - name: eor_invoice_due_days
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__eor_invoice_due_days") }}
+      
+      - name: eor_deposit_months
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__eor_deposit_months") }}
+      
+      - name: eor_accrual_months
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__eor_accrual_months") }}
+      
+      - name: early_invoices_monthly_fraction
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__early_invoices_monthly_fraction") }}
+      
+      - name: deel_it_activated_by
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__deel_it_activated_by") }}
+      
+      - name: eor_process_payment_days
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__eor_process_payment_days") }}
+      
+      - name: credit_score_probability
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__credit_score_probability") }}
+      
+      - name: total_eor_overdue_invoices_amount
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__total_eor_overdue_invoices_amount") }}
+      
+      - name: credit_score
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__credit_score") }}
+      
+      - name: eor_early_invoice_enabled_by
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__eor_early_invoice_enabled_by") }}
+      
+      - name: early_invoices_issue_day
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__early_invoices_issue_day") }}
+      
+      - name: managementfeeusd
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__managementfeeusd") }}
+      
+      - name: is_legal_entities_calendar_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__is_legal_entities_calendar_enabled") }}
+      
+      - name: ea_redlining_allowed
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__ea_redlining_allowed") }}
+      
+      - name: hold_counter_signature_last_date
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__hold_counter_signature_last_date") }}
+      
+      - name: isexemptfromdeposit
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__isexemptfromdeposit") }}
+      
+      - name: eor_amendments_v_2_enabled_old
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__eor_amendments_v_2_enabled_old") }}
+      
+      - name: is_blocked
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__is_blocked") }}
+      
+      - name: skip_adjustments_upfront_payment
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__skip_adjustments_upfront_payment") }}
+      
+      - name: contractor_can_mark_milestones_as_complete
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__contractor_can_mark_milestones_as_complete") }}
+      
+      - name: offboarding_fee_waived
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__offboarding_fee_waived") }}
+      
+      - name: is_insights_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__is_insights_enabled") }}
+      
+      - name: is_deel_admin_login_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__is_deel_admin_login_enabled") }}
+      
+      - name: cor_skip_mandatory_docs
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__cor_skip_mandatory_docs") }}
+      
+      - name: hris_demographic_sexual_orientation_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__hris_demographic_sexual_orientation_enabled") }}
+      
+      - name: hris_demographic_veteran_status_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__hris_demographic_veteran_status_enabled") }}
+      
+      - name: should_sign_ds_addendum
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__should_sign_ds_addendum") }}
+      
+      - name: engage_enabled_old
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__engage_enabled_old") }}
+      
+      - name: hris_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__hris_enabled") }}
+      
+      - name: is_contractor_payout_blocked
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__is_contractor_payout_blocked") }}
+      
+      - name: global_payroll_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__global_payroll_enabled") }}
+      
+      - name: hris_demographic_gender_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__hris_demographic_gender_enabled") }}
+      
+      - name: hris_demographic_pronouns_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__hris_demographic_pronouns_enabled") }}
+      
+      - name: is_early_invoice_in_contract_currency
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__is_early_invoice_in_contract_currency") }}
+      
+      - name: ea_review_default
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__ea_review_default") }}
+      
+      - name: contractorcanaddmilestones
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__contractorcanaddmilestones") }}
+      
+      - name: is_sow_without_signature_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__is_sow_without_signature_enabled") }}
+      
+      - name: is_deposit_refund_blocked
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__is_deposit_refund_blocked") }}
+      
+      - name: skip_sensitive_severance_deposit
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__skip_sensitive_severance_deposit") }}
+      
+      - name: credit_score_prediction
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__credit_score_prediction") }}
+      
+      - name: is_eor_fee_invoice_in_contract_currency_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__is_eor_fee_invoice_in_contract_currency_enabled") }}
+      
+      - name: skip_severance_deposit
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__skip_severance_deposit") }}
+      
+      - name: is_api_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__is_api_enabled") }}
+      
+      - name: hris_demographic_disability_status_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__hris_demographic_disability_status_enabled") }}
+      
+      - name: hris_direct_employee_payroll_data_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__hris_direct_employee_payroll_data_enabled") }}
+      
+      - name: terminate_abandoned_contracts
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__terminate_abandoned_contracts") }}
+      
+      - name: setup_fee_waived
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__setup_fee_waived") }}
+      
+      - name: opted_out_formation_date
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__opted_out_formation_date") }}
+      
+      - name: is_eor_early_invoice_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__is_eor_early_invoice_enabled") }}
+      
+      - name: canskipdeposit
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__canskipdeposit") }}
+      
+      - name: hris_demographic_neurodiversity_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__hris_demographic_neurodiversity_enabled") }}
+      
+      - name: skipwithdrawalfees
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__skipwithdrawalfees") }}
+      
+      - name: has_peo_entity
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__has_peo_entity") }}
+      
+      - name: ea_review_allowed
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__ea_review_allowed") }}
+      
+      - name: hris_direct_relationship_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__hris_direct_relationship_enabled") }}
+      
+      - name: hris_demographic_religious_beliefs_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__hris_demographic_religious_beliefs_enabled") }}
+      
+      - name: is_early_invoice_unblocking_employee_onboarding
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__is_early_invoice_unblocking_employee_onboarding") }}
+      
+      - name: hris_demographic_ethnicity_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__hris_demographic_ethnicity_enabled") }}
+      
+      - name: can_edit_urls
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__can_edit_urls") }}
+      
+      - name: nohealthinsurancefee
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__nohealthinsurancefee") }}
+      
+      - name: earlyinvoiceprocessing
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__earlyinvoiceprocessing") }}
+      
+      - name: signupdata
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__signupdata") }}
+      
+      - name: integration_settings
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__integration_settings") }}
+      
+      - name: autocomplete_suggestions
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__autocomplete_suggestions") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__flow_document") }}
+      
+      - name: deel_it_activated_at
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__deel_it_activated_at") }}
+      
+      - name: deletedat
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__deletedat") }}
+      
+      - name: hris_access_status_changed_at
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__hris_access_status_changed_at") }}
+      
+      - name: min_eor_overdue_invoice_due_at
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__min_eor_overdue_invoice_due_at") }}
+      
+      - name: white_label_enabled_at
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__white_label_enabled_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__flow_published_at") }}
+      
+      - name: eor_early_invoice_enabled_at
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__eor_early_invoice_enabled_at") }}
+      
+      - name: engage_access_status_changed_at
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__engage_access_status_changed_at") }}
+      
+      - name: last_onboarding_reminder_check_at
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__last_onboarding_reminder_check_at") }}
+      
+      - name: eor_early_invoice_disabled_at
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__eor_early_invoice_disabled_at") }}
+      
+      - name: formation_date
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__formation_date") }}
+      
+      - name: is_insights_enabled_updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__is_insights_enabled_updated_at") }}
+      
+      - name: updatedat
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__updatedat") }}
+      
+      - name: createdat
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__createdat") }}
+      
+      - name: current_onboarding_status_date
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__current_onboarding_status_date") }}
+      
+      - name: max_eor_overdue_invoice_due_at
+        description: |
+          {{ doc("stg_deel_public_stream__organizations__max_eor_overdue_invoice_due_at") }}
+      

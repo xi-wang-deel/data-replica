@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__termination_impacts
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.TERMINATION_IMPACTS source for downstream data modeling.
+    columns:
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public_stream__termination_impacts__public_id") }}
+      
+      - name: termination_impact_id
+        description: |
+          {{ doc("stg_deel_public_stream__termination_impacts__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public_stream__termination_impacts__organization_id") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_public_stream__termination_impacts__status") }}
+      
+      - name: title
+        description: |
+          {{ doc("stg_deel_public_stream__termination_impacts__title") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_public_stream__termination_impacts__description") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__termination_impacts__meta_op") }}
+      
+      - name: hiring_types
+        description: |
+          {{ doc("stg_deel_public_stream__termination_impacts__hiring_types") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__termination_impacts__flow_document") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__termination_impacts__flow_published_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__termination_impacts__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__termination_impacts__updated_at") }}
+      

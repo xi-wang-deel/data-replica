@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__hris_profile_labels_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.deel_public_stream.hris_profile_labels_live source for downstream data modeling.
+    columns:
+      - name: hris_profile_label_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profile_labels_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profile_labels_live__hris_profile_id") }}
+      
+      - name: hris_label_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profile_labels_live__hris_label_id") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profile_labels_live__meta_op") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profile_labels_live__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profile_labels_live__updated_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profile_labels_live__flow_published_at") }}
+      

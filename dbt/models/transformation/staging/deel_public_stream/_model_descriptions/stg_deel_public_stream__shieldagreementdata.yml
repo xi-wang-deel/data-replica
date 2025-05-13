@@ -1,0 +1,100 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__shieldagreementdata
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.SHIELDAGREEMENTDATA source for downstream data modeling.
+    columns:
+      - name: supporting_legal_document_id
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdata__supporting_legal_document_id") }}
+      
+      - name: msacontractid
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdata__msacontractid") }}
+      
+      - name: providerlegalentityid
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdata__providerlegalentityid") }}
+      
+      - name: providerorganizationid
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdata__providerorganizationid") }}
+      
+      - name: contractor_agreement_template_id
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdata__contractor_agreement_template_id") }}
+      
+      - name: clientorganizationid
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdata__clientorganizationid") }}
+      
+      - name: shieldagreementdata_id
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdata__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: agreementid
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdata__agreementid") }}
+      
+      - name: providerid
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdata__providerid") }}
+      
+      - name: clientlegalentityid
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdata__clientlegalentityid") }}
+      
+      - name: is_auto_sign_contracts_by_provider
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdata__is_auto_sign_contracts_by_provider") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdata__meta_op") }}
+      
+      - name: shielded_min_termination_notice_days
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdata__shielded_min_termination_notice_days") }}
+      
+      - name: invoicing_version
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdata__invoicing_version") }}
+      
+      - name: is_signed_off_platform
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdata__is_signed_off_platform") }}
+      
+      - name: is_deel_assign
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdata__is_deel_assign") }}
+      
+      - name: is_auto_created
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdata__is_auto_created") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdata__flow_document") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdata__flow_published_at") }}
+      
+      - name: updatedat
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdata__updatedat") }}
+      
+      - name: last_client_invitation_sent_at
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdata__last_client_invitation_sent_at") }}
+      
+      - name: createdat
+        description: |
+          {{ doc("stg_deel_public_stream__shieldagreementdata__createdat") }}
+      

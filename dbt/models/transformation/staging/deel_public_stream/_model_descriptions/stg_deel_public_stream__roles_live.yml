@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__roles_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.deel_public_stream.roles_live source for downstream data modeling.
+    columns:
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public_stream__roles_live__public_id") }}
+      
+      - name: hris_org_structure_id
+        description: |
+          {{ doc("stg_deel_public_stream__roles_live__hris_org_structure_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public_stream__roles_live__organization_id") }}
+      
+      - name: role_id
+        description: |
+          {{ doc("stg_deel_public_stream__roles_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__roles_live__meta_op") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_public_stream__roles_live__description") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_public_stream__roles_live__name") }}
+      
+      - name: role_scope
+        description: |
+          {{ doc("stg_deel_public_stream__roles_live__role_scope") }}
+      
+      - name: role
+        description: |
+          {{ doc("stg_deel_public_stream__roles_live__role") }}
+      
+      - name: type
+        description: |
+          {{ doc("stg_deel_public_stream__roles_live__type") }}
+      
+      - name: permission_sets
+        description: |
+          {{ doc("stg_deel_public_stream__roles_live__permission_sets") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__roles_live__flow_published_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__roles_live__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__roles_live__updated_at") }}
+      

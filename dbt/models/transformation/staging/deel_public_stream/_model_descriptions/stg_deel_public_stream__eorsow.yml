@@ -1,0 +1,352 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__eorsow
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.EORSOW source for downstream data modeling.
+    columns:
+      - name: clienttemplateid
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__clienttemplateid") }}
+      
+      - name: voiddeadline
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__voiddeadline") }}
+      
+      - name: voiddeadlinetype
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__voiddeadlinetype") }}
+      
+      - name: employeepersonalid
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__employeepersonalid") }}
+      
+      - name: employeetemplateid
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__employeetemplateid") }}
+      
+      - name: holidays
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__holidays") }}
+      
+      - name: voiditems
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__voiditems") }}
+      
+      - name: eorsow_id
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: variable_compensation_ids
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__variable_compensation_ids") }}
+      
+      - name: previous_active_eorsow_id
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__previous_active_eorsow_id") }}
+      
+      - name: seniorityid
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__seniorityid") }}
+      
+      - name: work_schedule_id
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__work_schedule_id") }}
+      
+      - name: incentive_plan_id
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__incentive_plan_id") }}
+      
+      - name: holidaystype
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__holidaystype") }}
+      
+      - name: eorcontractid
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__eorcontractid") }}
+      
+      - name: fixed_adjustment_ids
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__fixed_adjustment_ids") }}
+      
+      - name: amendment_flow_id
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__amendment_flow_id") }}
+      
+      - name: document_type
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__document_type") }}
+      
+      - name: qualifications_for_consultant
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__qualifications_for_consultant") }}
+      
+      - name: employeeaddress
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__employeeaddress") }}
+      
+      - name: jobtitle
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__jobtitle") }}
+      
+      - name: notice_period_type
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__notice_period_type") }}
+      
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__currency") }}
+      
+      - name: project_duties_for_consultant
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__project_duties_for_consultant") }}
+      
+      - name: timeofftype
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__timeofftype") }}
+      
+      - name: employmentstate
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__employmentstate") }}
+      
+      - name: clientsignature
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__clientsignature") }}
+      
+      - name: job_code
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__job_code") }}
+      
+      - name: probation_period_type_for_definite
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__probation_period_type_for_definite") }}
+      
+      - name: employeenationality
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__employeenationality") }}
+      
+      - name: job_category
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__job_category") }}
+      
+      - name: employeeemail
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__employeeemail") }}
+      
+      - name: client_job_title
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__client_job_title") }}
+      
+      - name: variable
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__variable") }}
+      
+      - name: organizationtype
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__organizationtype") }}
+      
+      - name: amendment_type
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__amendment_type") }}
+      
+      - name: employeesignature
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__employeesignature") }}
+      
+      - name: eoremployeesignature
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__eoremployeesignature") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__status") }}
+      
+      - name: probationperiodtype
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__probationperiodtype") }}
+      
+      - name: scope
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__scope") }}
+      
+      - name: project_title_for_consultant
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__project_title_for_consultant") }}
+      
+      - name: employmenttype
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__employmenttype") }}
+      
+      - name: working_time_arrangement
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__working_time_arrangement") }}
+      
+      - name: eorclientsignature
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__eorclientsignature") }}
+      
+      - name: employeelegalname
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__employeelegalname") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__meta_op") }}
+      
+      - name: employeequalification
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__employeequalification") }}
+      
+      - name: healthbenefit
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__healthbenefit") }}
+      
+      - name: probationperiod
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__probationperiod") }}
+      
+      - name: eor_management_fee_usd
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__eor_management_fee_usd") }}
+      
+      - name: working_days_per_year
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__working_days_per_year") }}
+      
+      - name: requested_by
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__requested_by") }}
+      
+      - name: actioned_by
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__actioned_by") }}
+      
+      - name: notice_period_after_probation
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__notice_period_after_probation") }}
+      
+      - name: notice_period_during_probation
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__notice_period_during_probation") }}
+      
+      - name: sick_leave_days
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__sick_leave_days") }}
+      
+      - name: salary
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__salary") }}
+      
+      - name: employercost
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__employercost") }}
+      
+      - name: work_hours_per_week
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__work_hours_per_week") }}
+      
+      - name: terminationnoticedaysamount
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__terminationnoticedaysamount") }}
+      
+      - name: is_used_for_employee_activation
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__is_used_for_employee_activation") }}
+      
+      - name: is_created_by_admin
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__is_created_by_admin") }}
+      
+      - name: setup_fee_waived
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__setup_fee_waived") }}
+      
+      - name: initial
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__initial") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__flow_document") }}
+      
+      - name: eor_changed_amendment_items
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__eor_changed_amendment_items") }}
+      
+      - name: amendeditemsforlegalreview
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__amendeditemsforlegalreview") }}
+      
+      - name: workschedule
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__workschedule") }}
+      
+      - name: data
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__data") }}
+      
+      - name: amendeditems
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__amendeditems") }}
+      
+      - name: employeesignedat
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__employeesignedat") }}
+      
+      - name: effectivedate
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__effectivedate") }}
+      
+      - name: deletedat
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__deletedat") }}
+      
+      - name: latestart
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__latestart") }}
+      
+      - name: updatedat
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__updatedat") }}
+      
+      - name: senttoclientat
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__senttoclientat") }}
+      
+      - name: eorclientsignedat
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__eorclientsignedat") }}
+      
+      - name: enddate
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__enddate") }}
+      
+      - name: createdat
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__createdat") }}
+      
+      - name: startdate
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__startdate") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__flow_published_at") }}
+      
+      - name: senttoemployeeat
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__senttoemployeeat") }}
+      
+      - name: clientsignedat
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__clientsignedat") }}
+      
+      - name: eoremployeesignedat
+        description: |
+          {{ doc("stg_deel_public_stream__eorsow__eoremployeesignedat") }}
+      

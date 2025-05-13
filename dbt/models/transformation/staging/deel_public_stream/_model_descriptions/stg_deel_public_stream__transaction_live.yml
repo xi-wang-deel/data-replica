@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__transaction_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.deel_public_stream.transaction source for downstream data modeling.
+    columns:
+      - name: original_transaction_id
+        description: |
+          {{ doc("stg_deel_public_stream__transaction_live__original_transaction_id") }}
+      
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public_stream__transaction_live__public_id") }}
+      
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public_stream__transaction_live__contract_id") }}
+      
+      - name: client_balance_transaction_id
+        description: |
+          {{ doc("stg_deel_public_stream__transaction_live__client_balance_transaction_id") }}
+      
+      - name: deel_card_tx_id
+        description: |
+          {{ doc("stg_deel_public_stream__transaction_live__deel_card_tx_id") }}
+      
+      - name: item_id
+        description: |
+          {{ doc("stg_deel_public_stream__transaction_live__item_id") }}
+      
+      - name: advance_id
+        description: |
+          {{ doc("stg_deel_public_stream__transaction_live__advance_id") }}
+      
+      - name: repayment_id
+        description: |
+          {{ doc("stg_deel_public_stream__transaction_live__repayment_id") }}
+      
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_public_stream__transaction_live__user_id") }}
+      
+      - name: transaction_id
+        description: |
+          {{ doc("stg_deel_public_stream__transaction_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public_stream__transaction_live__currency") }}
+      
+      - name: transaction_type
+        description: |
+          {{ doc("stg_deel_public_stream__transaction_live__transaction_type") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__transaction_live__meta_op") }}
+      
+      - name: amount
+        description: |
+          {{ doc("stg_deel_public_stream__transaction_live__amount") }}
+      
+      - name: pending
+        description: |
+          {{ doc("stg_deel_public_stream__transaction_live__pending") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public_stream__transaction_live__deleted_at") }}
+      
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_public_stream__transaction_live__completed_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__transaction_live__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__transaction_live__created_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__transaction_live__flow_published_at") }}
+      

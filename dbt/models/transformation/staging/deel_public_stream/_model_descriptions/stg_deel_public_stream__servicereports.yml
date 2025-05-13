@@ -1,0 +1,132 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__servicereports
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.SERVICEREPORTS source for downstream data modeling.
+    columns:
+      - name: invoiceid
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__invoiceid") }}
+      
+      - name: organizationid
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__organizationid") }}
+      
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__public_id") }}
+      
+      - name: contractid
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__contractid") }}
+      
+      - name: hris_monthly_snapshot_id
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__hris_monthly_snapshot_id") }}
+      
+      - name: servicereport_id
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: equipmentid
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__equipmentid") }}
+      
+      - name: health_insurance_id
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__health_insurance_id") }}
+      
+      - name: periodid
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__periodid") }}
+      
+      - name: wework_access_id
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__wework_access_id") }}
+      
+      - name: travel_insurance_id
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__travel_insurance_id") }}
+      
+      - name: guaranteeid
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__guaranteeid") }}
+      
+      - name: hofy_equipment_id
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__hofy_equipment_id") }}
+      
+      - name: profileid
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__profileid") }}
+      
+      - name: teamid
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__teamid") }}
+      
+      - name: dpaagreementid
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__dpaagreementid") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__meta_op") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__description") }}
+      
+      - name: reason
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__reason") }}
+      
+      - name: type
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__type") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__status") }}
+      
+      - name: tax_rate
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__tax_rate") }}
+      
+      - name: amount
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__amount") }}
+      
+      - name: count
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__count") }}
+      
+      - name: is_credit
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__is_credit") }}
+      
+      - name: metadata
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__metadata") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__flow_document") }}
+      
+      - name: deletedat
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__deletedat") }}
+      
+      - name: createdat
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__createdat") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__servicereports__flow_published_at") }}
+      

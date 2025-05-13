@@ -1,0 +1,148 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__hris_termination_details
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.HRIS_TERMINATION_DETAILS source for downstream data modeling.
+    columns:
+      - name: termination_impact_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__termination_impact_id") }}
+      
+      - name: hris_termination_detail_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: agent_profile_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__agent_profile_id") }}
+      
+      - name: custom_termination_reason_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__custom_termination_reason_id") }}
+      
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__public_id") }}
+      
+      - name: hris_termination_reason_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__hris_termination_reason_id") }}
+      
+      - name: confirmed_timeoff_value_to_be_paid_out
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__confirmed_timeoff_value_to_be_paid_out") }}
+      
+      - name: offcycle_payroll_event_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__offcycle_payroll_event_id") }}
+      
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__contract_id") }}
+      
+      - name: confirmed_vacation_days_to_be_paid_out
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__confirmed_vacation_days_to_be_paid_out") }}
+      
+      - name: termination_letter_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__termination_letter_id") }}
+      
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__hris_profile_id") }}
+      
+      - name: confirmed_timeoff_unit
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__confirmed_timeoff_unit") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__status") }}
+      
+      - name: personal_email
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__personal_email") }}
+      
+      - name: additional_details
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__additional_details") }}
+      
+      - name: eligible_for_rehire
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__eligible_for_rehire") }}
+      
+      - name: eligible_for_rehire_reason
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__eligible_for_rehire_reason") }}
+      
+      - name: offcycle_payroll_event_type
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__offcycle_payroll_event_type") }}
+      
+      - name: payroll_type
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__payroll_type") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__meta_op") }}
+      
+      - name: state
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__state") }}
+      
+      - name: type
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__type") }}
+      
+      - name: executed_by
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__executed_by") }}
+      
+      - name: confirmed_vacation_days_used
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__confirmed_vacation_days_used") }}
+      
+      - name: is_voluntary
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__is_voluntary") }}
+      
+      - name: is_expiration
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__is_expiration") }}
+      
+      - name: is_auto_approved
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__is_auto_approved") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__flow_document") }}
+      
+      - name: creation_date
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__creation_date") }}
+      
+      - name: desired_end_date
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__desired_end_date") }}
+      
+      - name: effective_from
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__effective_from") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__flow_published_at") }}
+      
+      - name: last_date_of_work
+        description: |
+          {{ doc("stg_deel_public_stream__hris_termination_details__last_date_of_work") }}
+      

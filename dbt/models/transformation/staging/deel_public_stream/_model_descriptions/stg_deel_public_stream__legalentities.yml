@@ -1,0 +1,368 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__legalentities
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.LEGALENTITIES source for downstream data modeling.
+    columns:
+      - name: hofy_uuid
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__hofy_uuid") }}
+      
+      - name: opted_out_vat_id
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__opted_out_vat_id") }}
+      
+      - name: vatid
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__vatid") }}
+      
+      - name: contractor_id
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__contractor_id") }}
+      
+      - name: vatiderror
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__vatiderror") }}
+      
+      - name: onboarded_with_existing_payroll_provider
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__onboarded_with_existing_payroll_provider") }}
+      
+      - name: taxid
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__taxid") }}
+      
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__user_id") }}
+      
+      - name: netsuite_subsidiary_id
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__netsuite_subsidiary_id") }}
+      
+      - name: creatorid
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__creatorid") }}
+      
+      - name: usevatid
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__usevatid") }}
+      
+      - name: individualprofileid
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__individualprofileid") }}
+      
+      - name: legalentity_id
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: processing_entity_id
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__processing_entity_id") }}
+      
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__public_id") }}
+      
+      - name: isshieldprovider
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__isshieldprovider") }}
+      
+      - name: organizationid
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__organizationid") }}
+      
+      - name: creditsafe_connect_id
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__creditsafe_connect_id") }}
+      
+      - name: archiver_id
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__archiver_id") }}
+      
+      - name: payroll_implementation_tracker_board_id
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__payroll_implementation_tracker_board_id") }}
+      
+      - name: discovery_sheet_file_link_old
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__discovery_sheet_file_link_old") }}
+      
+      - name: industry_name
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__industry_name") }}
+      
+      - name: payment_method
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__payment_method") }}
+      
+      - name: registration_status
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__registration_status") }}
+      
+      - name: entitytype
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__entitytype") }}
+      
+      - name: email
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__email") }}
+      
+      - name: handover_file_link
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__handover_file_link") }}
+      
+      - name: taxed_as
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__taxed_as") }}
+      
+      - name: localized_name
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__localized_name") }}
+      
+      - name: phone
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__phone") }}
+      
+      - name: payer
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__payer") }}
+      
+      - name: legaltype
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__legaltype") }}
+      
+      - name: timezone
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__timezone") }}
+      
+      - name: vatcountry
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__vatcountry") }}
+      
+      - name: gp_service_fee_invoice_currency
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__gp_service_fee_invoice_currency") }}
+      
+      - name: entity_stamp_file_key
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__entity_stamp_file_key") }}
+      
+      - name: naics_code
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__naics_code") }}
+      
+      - name: business_type
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__business_type") }}
+      
+      - name: logo_url
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__logo_url") }}
+      
+      - name: internal_sic_number
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__internal_sic_number") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__name") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__meta_op") }}
+      
+      - name: custom_payment_description
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__custom_payment_description") }}
+      
+      - name: registrationnumber
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__registrationnumber") }}
+      
+      - name: dnb_duns_number
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__dnb_duns_number") }}
+      
+      - name: fx_contract_rule
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__fx_contract_rule") }}
+      
+      - name: entity_stamp_file_name
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__entity_stamp_file_name") }}
+      
+      - name: sic_number
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__sic_number") }}
+      
+      - name: handover_status
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__handover_status") }}
+      
+      - name: handover_outcome
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__handover_outcome") }}
+      
+      - name: fx_invoice_basis_points
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__fx_invoice_basis_points") }}
+      
+      - name: gp_vat_percentage
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__gp_vat_percentage") }}
+      
+      - name: paygroup_invoice_due_days
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__paygroup_invoice_due_days") }}
+      
+      - name: funding_days
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__funding_days") }}
+      
+      - name: fx_payout_basis_points
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__fx_payout_basis_points") }}
+      
+      - name: variance_tolerance
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__variance_tolerance") }}
+      
+      - name: eor_local_payments_percentage
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__eor_local_payments_percentage") }}
+      
+      - name: use_address_as_business_address
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__use_address_as_business_address") }}
+      
+      - name: is_eor_local_payments_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__is_eor_local_payments_enabled") }}
+      
+      - name: isdeelshield
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__isdeelshield") }}
+      
+      - name: is_local_billing_deel_entity
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__is_local_billing_deel_entity") }}
+      
+      - name: is_fer_entity
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__is_fer_entity") }}
+      
+      - name: is_gp_expenses_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__is_gp_expenses_enabled") }}
+      
+      - name: opted_out_registration_number
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__opted_out_registration_number") }}
+      
+      - name: is_draft_old
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__is_draft_old") }}
+      
+      - name: should_run_us_contractors_at_deel
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__should_run_us_contractors_at_deel") }}
+      
+      - name: should_run_payroll_at_deel
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__should_run_payroll_at_deel") }}
+      
+      - name: embedded_managed_experience_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__embedded_managed_experience_enabled") }}
+      
+      - name: is_aso_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__is_aso_enabled") }}
+      
+      - name: useaddressaspostaladdress
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__useaddressaspostaladdress") }}
+      
+      - name: should_check_payslips_funding
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__should_check_payslips_funding") }}
+      
+      - name: is_peo
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__is_peo") }}
+      
+      - name: contact_emails
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__contact_emails") }}
+      
+      - name: postaladdress
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__postaladdress") }}
+      
+      - name: address
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__address") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__flow_document") }}
+      
+      - name: product_codes
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__product_codes") }}
+      
+      - name: registrationaddress
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__registrationaddress") }}
+      
+      - name: credit_report
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__credit_report") }}
+      
+      - name: deletedat
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__deletedat") }}
+      
+      - name: archived_at
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__archived_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__flow_published_at") }}
+      
+      - name: gp_expenses_enabled_at
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__gp_expenses_enabled_at") }}
+      
+      - name: payment_method_updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__payment_method_updated_at") }}
+      
+      - name: tax_report_setup_generated_at
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__tax_report_setup_generated_at") }}
+      
+      - name: updatedat
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__updatedat") }}
+      
+      - name: onboarding_completed_at
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__onboarding_completed_at") }}
+      
+      - name: createdat
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__createdat") }}
+      
+      - name: payer_updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__legalentities__payer_updated_at") }}
+      

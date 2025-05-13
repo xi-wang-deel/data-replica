@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_deel_time_off_stream__profiles
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_TIME_OFF_STREAM.PROFILES source for downstream data modeling.
+    columns:
+      - name: uid
+        description: |
+          {{ doc("stg_deel_time_off_stream__profiles__uid") }}
+      
+      - name: client_profile_id
+        description: |
+          {{ doc("stg_deel_time_off_stream__profiles__client_profile_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_time_off_stream__profiles__organization_id") }}
+      
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_time_off_stream__profiles__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_time_off_stream__profiles__hris_profile_id") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_time_off_stream__profiles__meta_op") }}
+      
+      - name: hris_profile_start_date
+        description: |
+          {{ doc("stg_deel_time_off_stream__profiles__hris_profile_start_date") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_time_off_stream__profiles__flow_document") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_time_off_stream__profiles__updated_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_time_off_stream__profiles__flow_published_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_time_off_stream__profiles__created_at") }}
+      

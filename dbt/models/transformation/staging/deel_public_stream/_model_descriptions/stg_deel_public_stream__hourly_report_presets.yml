@@ -1,0 +1,80 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__hourly_report_presets
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.HOURLY_REPORT_PRESETS source for downstream data modeling.
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_presets__organization_id") }}
+      
+      - name: hourly_report_preset_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_presets__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: work_statement_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_presets__work_statement_id") }}
+      
+      - name: hourly_report_root_preset_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_presets__hourly_report_root_preset_id") }}
+      
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_presets__contract_id") }}
+      
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_presets__public_id") }}
+      
+      - name: attachment_filename
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_presets__attachment_filename") }}
+      
+      - name: title
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_presets__title") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_presets__meta_op") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_presets__description") }}
+      
+      - name: attachment_key
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_presets__attachment_key") }}
+      
+      - name: rate
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_presets__rate") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_presets__flow_document") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_presets__flow_published_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_presets__created_at") }}
+      
+      - name: attachment_updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_presets__attachment_updated_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_presets__updated_at") }}
+      

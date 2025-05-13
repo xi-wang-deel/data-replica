@@ -1,0 +1,124 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__teams
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.TEAMS source for downstream data modeling.
+    columns:
+      - name: organizationid
+        description: |
+          {{ doc("stg_deel_public_stream__teams__organizationid") }}
+      
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public_stream__teams__public_id") }}
+      
+      - name: team_id
+        description: |
+          {{ doc("stg_deel_public_stream__teams__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: companyid
+        description: |
+          {{ doc("stg_deel_public_stream__teams__companyid") }}
+      
+      - name: debuglegalentityid
+        description: |
+          {{ doc("stg_deel_public_stream__teams__debuglegalentityid") }}
+      
+      - name: ownerid
+        description: |
+          {{ doc("stg_deel_public_stream__teams__ownerid") }}
+      
+      - name: archiver_id
+        description: |
+          {{ doc("stg_deel_public_stream__teams__archiver_id") }}
+      
+      - name: generalledgeraccount
+        description: |
+          {{ doc("stg_deel_public_stream__teams__generalledgeraccount") }}
+      
+      - name: country
+        description: |
+          {{ doc("stg_deel_public_stream__teams__country") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__teams__meta_op") }}
+      
+      - name: picurl
+        description: |
+          {{ doc("stg_deel_public_stream__teams__picurl") }}
+      
+      - name: massapprove
+        description: |
+          {{ doc("stg_deel_public_stream__teams__massapprove") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_public_stream__teams__name") }}
+      
+      - name: deelfeepercent
+        description: |
+          {{ doc("stg_deel_public_stream__teams__deelfeepercent") }}
+      
+      - name: invoicereviewdays
+        description: |
+          {{ doc("stg_deel_public_stream__teams__invoicereviewdays") }}
+      
+      - name: approvesrequired
+        description: |
+          {{ doc("stg_deel_public_stream__teams__approvesrequired") }}
+      
+      - name: isautopayenabled
+        description: |
+          {{ doc("stg_deel_public_stream__teams__isautopayenabled") }}
+      
+      - name: is_hris_approve_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__teams__is_hris_approve_enabled") }}
+      
+      - name: isdeelshield
+        description: |
+          {{ doc("stg_deel_public_stream__teams__isdeelshield") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__teams__flow_document") }}
+      
+      - name: external_metadata
+        description: |
+          {{ doc("stg_deel_public_stream__teams__external_metadata") }}
+      
+      - name: company
+        description: |
+          {{ doc("stg_deel_public_stream__teams__company") }}
+      
+      - name: createdat
+        description: |
+          {{ doc("stg_deel_public_stream__teams__createdat") }}
+      
+      - name: massapprovelockedat
+        description: |
+          {{ doc("stg_deel_public_stream__teams__massapprovelockedat") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__teams__flow_published_at") }}
+      
+      - name: deletedat
+        description: |
+          {{ doc("stg_deel_public_stream__teams__deletedat") }}
+      
+      - name: archived_at
+        description: |
+          {{ doc("stg_deel_public_stream__teams__archived_at") }}
+      
+      - name: updatedat
+        description: |
+          {{ doc("stg_deel_public_stream__teams__updatedat") }}
+      

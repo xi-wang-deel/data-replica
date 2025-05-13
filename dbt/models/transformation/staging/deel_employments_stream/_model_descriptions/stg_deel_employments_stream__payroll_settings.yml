@@ -1,0 +1,108 @@
+version: 2
+
+models:
+  - name: stg_deel_employments_stream__payroll_settings
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_EMPLOYMENT_STREAM.PAYROLL_SETTINGS source for downstream data modeling.
+    columns:
+      - name: payroll_setting_id
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_settings__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: payroll_submission_policy_id
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_settings__payroll_submission_policy_id") }}
+      
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_settings__payroll_legal_entity_id") }}
+      
+      - name: payroll_package_policy_id
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_settings__payroll_package_policy_id") }}
+      
+      - name: icp_id
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_settings__icp_id") }}
+      
+      - name: legal_entity_internal_id
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_settings__legal_entity_internal_id") }}
+      
+      - name: cycle_type
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_settings__cycle_type") }}
+      
+      - name: experience_type
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_settings__experience_type") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_settings__name") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_settings__meta_op") }}
+      
+      - name: deactivation_subreason
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_settings__deactivation_subreason") }}
+      
+      - name: deactivation_reason
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_settings__deactivation_reason") }}
+      
+      - name: deactivation_reason_additional_details
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_settings__deactivation_reason_additional_details") }}
+      
+      - name: deactivated_by
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_settings__deactivated_by") }}
+      
+      - name: is_external_icp
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_settings__is_external_icp") }}
+      
+      - name: is_soft_gp_enabled
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_settings__is_soft_gp_enabled") }}
+      
+      - name: is_active
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_settings__is_active") }}
+      
+      - name: embedded_payroll_enabled
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_settings__embedded_payroll_enabled") }}
+      
+      - name: last_payroll_event
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_settings__last_payroll_event") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_settings__flow_document") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_settings__created_at") }}
+      
+      - name: deactivated_at
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_settings__deactivated_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_settings__updated_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_settings__flow_published_at") }}
+      

@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__payment_cycle
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.PAYMENT_CYCLE source for downstream data modeling.
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public_stream__payment_cycle__organization_id") }}
+      
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public_stream__payment_cycle__public_id") }}
+      
+      - name: payment_cycle_id
+        description: |
+          {{ doc("stg_deel_public_stream__payment_cycle__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public_stream__payment_cycle__contract_id") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__payment_cycle__meta_op") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_public_stream__payment_cycle__status") }}
+      
+      - name: reference
+        description: |
+          {{ doc("stg_deel_public_stream__payment_cycle__reference") }}
+      
+      - name: is_reminder_sent
+        description: |
+          {{ doc("stg_deel_public_stream__payment_cycle__is_reminder_sent") }}
+      
+      - name: completed_by_amendment
+        description: |
+          {{ doc("stg_deel_public_stream__payment_cycle__completed_by_amendment") }}
+      
+      - name: disable_withholding_tax
+        description: |
+          {{ doc("stg_deel_public_stream__payment_cycle__disable_withholding_tax") }}
+      
+      - name: start_plain_date
+        description: |
+          {{ doc("stg_deel_public_stream__payment_cycle__start_plain_date") }}
+      
+      - name: end_plain_date
+        description: |
+          {{ doc("stg_deel_public_stream__payment_cycle__end_plain_date") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__payment_cycle__flow_document") }}
+      
+      - name: invoice_issue_date
+        description: |
+          {{ doc("stg_deel_public_stream__payment_cycle__invoice_issue_date") }}
+      
+      - name: payment_cycle_start
+        description: |
+          {{ doc("stg_deel_public_stream__payment_cycle__start") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__payment_cycle__updated_at") }}
+      
+      - name: due
+        description: |
+          {{ doc("stg_deel_public_stream__payment_cycle__due") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__payment_cycle__created_at") }}
+      
+      - name: payment_cycle_end
+        description: |
+          {{ doc("stg_deel_public_stream__payment_cycle__end") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__payment_cycle__flow_published_at") }}
+      
