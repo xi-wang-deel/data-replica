@@ -104,12 +104,6 @@ view: account_user_marketing_qualification {
     description: "The label of the event that qualified the prospect"
   }
 
-  dimension: marketing_qualified_reason_details {
-    type: string
-    sql: ${TABLE}.marketing_qualified_reason_details ;;
-    description: "The history of the each property assigments of the account user."
-  }
-
   dimension: is_unrouted {
     label: "Is Unrouted"
     type: yesno
