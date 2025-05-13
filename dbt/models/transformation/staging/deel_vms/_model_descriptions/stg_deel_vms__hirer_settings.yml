@@ -33,3 +33,7 @@ models:
       - name: created_at
         description: |
           {{ doc("stg_deel_vms__hirer_settings__created_at") }}
+
+      - name: first_job_created_at
+        description: |
+          {{ doc("stg_deel_vms__hirer_settings__first_job_created_at") }}

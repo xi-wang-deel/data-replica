@@ -18,6 +18,7 @@ with final as (
         app_experience,
 
         -- Timestamps
+        first_job_created_at,
         created_at,
         updated_at
 

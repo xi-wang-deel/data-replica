@@ -505,3 +505,7 @@ Whether the Organization currently has workforce planning enabled
 {% docs base_organization__workforce_planning_last_enabled_at %}
 Timestamp when workforce planning was last enabled. Only for Orgs with WFP active
 {% enddocs %}
+
+{% docs base_organization__median_hours_to_onboard_deel_talent %}
+Median time from client first draft job submission to Talent partner match
+{% enddocs %}

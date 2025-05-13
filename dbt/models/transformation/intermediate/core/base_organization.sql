@@ -588,7 +588,7 @@ bgc_orgs as (
     from
         {{ ref('stg_deel_verifications__background_check_accounts') }} as bga
         left join {{ ref('stg_deel_verifications__background_checks') }} as bgc
-            on bgc.organization_id = bgc.organization_id
+            on bga.organization_id = bgc.organization_id
     group by 1
 ),
 
@@ -647,6 +647,16 @@ workforce_planning_activations as (
         is_active as is_workforce_planning_enabled,
         iff(is_active, updated_at, null) as workforce_planning_last_enabled_at
     from {{ ref('stg_deel_public__hris_workforce_planning_activations') }}
+),
+
+talent_partner_onbaording as (
+    select
+        ov.organization_id,
+        round(median(timestampdiff('hours', hr.first_job_created_at, ov.created_at)), 0) as median_hours_to_onboard_deel_talent
+    from {{ ref('stg_deel_vms__organization_vendors') }} as ov
+        left join {{ ref('stg_deel_vms__hirer_settings') }} as hr
+            on ov.organization_id = hr.organization_id
+    group by all
 ),
 
 final as (
@@ -771,6 +781,7 @@ final as (
         org.credit_score,
         aopt.netx_fee,
         oss.slack_node,
+        tpo.median_hours_to_onboard_deel_talent,
 
         -- Booleans
         org.has_early_invoice_processing,
@@ -1057,6 +1068,8 @@ final as (
             on org.organization_id = fco.organization_id
         left join workforce_planning_activations as wfp
             on org.organization_id = wfp.organization_id
+        left join talent_partner_onbaording as tpo
+            on org.organization_id = tpo.organization_id
 )
 
 select *

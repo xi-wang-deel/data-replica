@@ -19,3 +19,7 @@ Timetsamp when the record is updated
 {% docs stg_deel_vms__hirer_settings__created_at %}
 Timetsamp when the record is created
 {% enddocs %}
+
+{% docs stg_deel_vms__hirer_settings__first_job_created_at %}
+Timetsamp when the first job (not job request) was created
+{% enddocs %}

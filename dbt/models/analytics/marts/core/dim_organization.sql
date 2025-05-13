@@ -401,6 +401,7 @@ final as (
         ios.payg_reminder_due_days,
         base_organization.netx_fee,
         base_organization.slack_node,
+        base_organization.median_hours_to_onboard_deel_talent,
 
         -- Invoices
         base_organization.count_eor_overdue_invoices,

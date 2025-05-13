@@ -826,6 +826,12 @@ view: dim_organization {
     sql: ${TABLE}.total_workforce_apac ;;
   }
 
+  dimension: median_hours_to_onboard_deel_talent {
+    group_label: "Deel Talent Size"
+    type: number
+    sql: ${TABLE}.median_hours_to_onboard_deel_talent ;;
+    description: "Median time from client first draft job submission to Talent partner match"
+  }
   #}
 
   ##################

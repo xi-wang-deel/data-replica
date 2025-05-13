@@ -17,7 +17,8 @@ with final as (
         app_experience,
 
         -- Timestamps
-        created_at,
+        first_job_created_at
+            as created_at,
         updated_at
 
     from {{ ref('stg_deel_vms__hirer_settings') }}
