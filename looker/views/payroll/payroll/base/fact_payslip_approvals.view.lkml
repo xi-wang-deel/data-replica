@@ -1,16 +1,18 @@
-view: fact_eor_payslip_approvals {
+view: fact_payslip_approvals {
   sql_table_name:
-    -- if dev -- dev_analytics.eor.fact_eor_payslip_approvals
-    -- if prod -- analytics.eor.fact_eor_payslip_approvals
+    -- if dev -- dev_analytics.payroll.fact_payslip_approvals
+    -- if prod -- analytics.payroll.fact_payslip_approvals
     ;;
 
   dimension: approver_user_id {
     type: number
+    description: "Approver user ID of payslips "
     sql: ${TABLE}."APPROVER_USER_ID" ;;
   }
 
   dimension_group: created {
     type: time
+    description: "Timestamp when the user approved the payslip"
     timeframes: [
       raw,
       time,
@@ -25,6 +27,7 @@ view: fact_eor_payslip_approvals {
 
   dimension: payslip_id {
     type: number
+    description: "Ref to public.payslip data source"
     sql: ${TABLE}."PAYSLIP_ID" ;;
   }
 
@@ -56,14 +59,14 @@ view: fact_eor_payslip_approvals {
 
   measure: count_manual_approvals {
     type: sum
-    sql: case when ${approver_user_id} not in (-123, -54321) then 1 else 0 end ;;
+    sql: case when ${approver_user_id} > 0 then 1 else 0 end ;;
     drill_fields: []
   }
 
   measure: count_manual_approved_payslips {
     type: count_distinct
     description: "This metric tracks the number of payslips that were manually approved, defining by they were not approved by AI"
-    sql: case when ${approver_user_id} not in (-123, -54321) then ${payslip_id} end ;;
+    sql: case when ${approver_user_id} > 0 then ${payslip_id} end ;;
     drill_fields: []
   }
 }

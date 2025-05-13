@@ -11,10 +11,10 @@ include: "/looker/views/data/*/*dim_deel_org_chart_relationships.view.lkml"
 
 
 include: "/looker/views/contracts/eor/personal_information/*/*dim_employee_contract_additional_info.view.lkml"
-include: "/looker/views/contracts/eor/payroll/*/*fact_eor_payslip_approvals.view.lkml"
 include: "/looker/views/contracts/eor/payroll/*/*eor_offcycle_payroll_requests.view.lkml"
 include: "/looker/views/contracts/eor/payroll/*/*eor_adjustment_requests.view.lkml"
 
+include: "/looker/views/contracts/eor/base/*dim_eor_contracts.view.lkml"
 include: "/looker/views/core/*/*dim_contracts.view.lkml"
 include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
 include: "/looker/views/core/*/*dim_profile.view.lkml"
@@ -329,11 +329,19 @@ explore: fact_payslips {
     sql_on: ${fact_payslips.payroll_event_external_id} = ${fact_payroll_cycles.payroll_event_id} ;;
   }
 
-  join: fact_eor_payslip_approvals {
+  join: fact_payslip_approvals {
     view_label: "Payslip Approvals"
     type: left_outer
     relationship: one_to_one
-    sql_on: ${fact_payslips.payslip_id} = ${fact_eor_payslip_approvals.payslip_id} ;;
+    sql_on: ${fact_payslips.payslip_id} = ${fact_payslip_approvals.payslip_id} ;;
+  }
+
+  join: dim_user {
+    view_label: "Payslip Approval User Email"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payslip_approvals.approver_user_id} = ${dim_user.user_id} ;;
+    fields: [dim_user.email]
   }
 
   join: fact_payroll_processing {
@@ -348,6 +356,13 @@ explore: fact_payslips {
     type: inner
     relationship: many_to_one
     sql_on: ${fact_payslips.contract_oid} = ${dim_contracts.contract_oid} ;;
+  }
+
+  join: dim_eor_contracts {
+    view_label: "EOR Contracts"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payslips.eor_contract_id} = ${dim_eor_contracts.eor_contract_id} ;;
   }
 
   join: dim_legal_entity {
@@ -399,8 +414,8 @@ explore: fact_payslips {
     type: left_outer
     relationship: many_to_many
     sql_on: ${dim_entity_assignments.legal_entity_id} = ${derived_payslips_per_prm_by_entity.payroll_legal_entity_id}  ;;
-
   }
+
 }
 
 explore: payroll_packages {
