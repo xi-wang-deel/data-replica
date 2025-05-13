@@ -7,16 +7,13 @@
     unique_key = 'id',
     strategy = 'check',
     check_cols = 'all',
-    enabled = false
+    enabled = true
   )
 }}
 
--- this snapshot is disabled
-
-select
-    {{ dbt_utils.star(source('deel_employment', 'payout_packages')) }},
-    null as deleted_at
-from
-    {{ source('deel_employment', 'payout_packages') }}
+    select
+        {{ dbt_utils.star(source('deel_employment', 'payout_packages')) }}
+    from
+        {{ source('deel_employment', 'payout_packages') }}
 
 {% endsnapshot %}
