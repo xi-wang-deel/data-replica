@@ -60,7 +60,31 @@ view: fact_mysales_users_daily {
   dimension: is_active_mysales_user {
     type: yesno
     sql: ${TABLE}.is_active_mysales_user ;;
-    description: ""
+    description: "Checks if user viewed any MySales page"
+  }
+
+  dimension: is_viewed_quota_credits {
+    type: yesno
+    sql: ${TABLE}.is_viewed_quota_credits ;;
+    description: "Checks if user viewed Quota Credits Page"
+  }
+
+  dimension: is_viewed_accounts {
+    type: yesno
+    sql: ${TABLE}.is_viewed_accounts ;;
+    description: "Checks if user viewed Accounts Page"
+  }
+
+  dimension: is_viewed_book_of_business {
+    type: yesno
+    sql: ${TABLE}.is_viewed_book_of_business ;;
+    description: "Checks if user viewed Book of Business Page"
+  }
+
+  dimension: is_viewed_client_intel_hub {
+    type: yesno
+    sql: ${TABLE}.is_viewed_client_intel_hub ;;
+    description: "Checks if user viewed Client Intelligence Hub Page"
   }
 
   dimension: email {
@@ -87,6 +111,11 @@ view: fact_mysales_users_daily {
     description: "Mapping from user_sales_segment_c since its introduction in August 2024; from the preceding field segment_c before_that"
   }
 
+  dimension: products {
+    type: string
+    sql: ${TABLE}.products ;;
+    description: "The products the user is currently responsible (EG EOR/IC)"
+  }
 #}
 
 }
