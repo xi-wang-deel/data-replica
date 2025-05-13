@@ -1,4 +1,4 @@
--- rpt_revenue_reconciliation.sql
+-- rpt_revenue_reconciliation
 
 {{ config(
     materialized = 'table',
