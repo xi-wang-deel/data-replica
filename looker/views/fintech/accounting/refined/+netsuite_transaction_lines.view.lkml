@@ -108,6 +108,15 @@ view: +netsuite_transaction_lines {
     drill_fields: [detail*]
   }
 
+  measure: total_amount_usd_reversed {
+    type: sum
+    sql: ${amount_usd} * -1;;
+    label: "USD Amount (*-1)"
+    value_format_name: usd
+    description: "Sum of Amount in USD * -1"
+    drill_fields: [detail*]
+  }
+
   measure: sum_abs_amount_lc {
     type: sum
     sql: abs(${amount_lc}) ;;

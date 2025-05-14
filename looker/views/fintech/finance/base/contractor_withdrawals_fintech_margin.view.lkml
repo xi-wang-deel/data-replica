@@ -272,6 +272,13 @@ view: contractor_withdrawals_fintech_margin {
     sql: ${TABLE}."IS_PROVIDER_RUNNING_FX_CONVERSION" ;;
   }
 
+  dimension: is_duplicated_withdrawal{
+    type: yesno
+    group_label: "Booleans"
+    description: "Boolean, True count of withdrawals in the table > 1"
+    sql: ${TABLE}.is_duplicated_withdrawal ;;
+  }
+
   dimension: fx_payout_spread_revenue {
     type: number
     group_label: " Local Currency - Revenue stream"

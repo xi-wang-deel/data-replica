@@ -121,6 +121,12 @@ view: balance_sheet_transactions {
     description: "Netsuite account type"
   }
 
+  dimension: vendor_entity_name {
+    type: string
+    sql: ${TABLE}.vendor_entity_name ;;
+    description: "Transaction line vendor entity name"
+  }
+
   dimension: usd_amount {
     type: number
     value_format_name: decimal_1

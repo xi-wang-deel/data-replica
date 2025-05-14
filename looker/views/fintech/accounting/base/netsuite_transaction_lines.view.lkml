@@ -33,6 +33,7 @@ view: netsuite_transaction_lines {
 
   dimension: unique_key {
     type: string
+    group_label: " IDs"
     sql: ${TABLE}.unique_key ;;
     primary_key: yes
     description: "Unique identifier "
@@ -40,6 +41,7 @@ view: netsuite_transaction_lines {
 
   dimension: account_number {
     type: string
+    group_label: " IDs"
     sql: ${TABLE}.account_number ;;
     description: "Netsuite account number"
   }
@@ -132,48 +134,56 @@ view: netsuite_transaction_lines {
 
   dimension: reconciliation_id {
     type: string
+    group_label: " IDs"
     sql: ${TABLE}.reconciliation_id ;;
     description: "TMS reconciliation ID"
   }
 
   dimension: invoice_id {
     type: string
+    group_label: " IDs"
     sql: ${TABLE}.invoice_id ;;
     description: "Invoice id"
   }
 
   dimension: transaction_line_invoice_id {
     type: string
+    group_label: " IDs"
     sql: ${TABLE}.transaction_line_invoice_id ;;
     description: "Transaction line invoice id"
   }
 
   dimension: profile_id {
     type: string
+    group_label: " IDs"
     sql: ${TABLE}.profile_id ;;
     description: "Profile id"
   }
 
   dimension: organization_id {
     type: string
+    group_label: " IDs"
     sql: ${TABLE}.organization_id ;;
     description: "Organization id"
   }
 
   dimension: internal_org_id {
     type: string
+    group_label: " IDs"
     sql: ${TABLE}.internal_org_id ;;
     description: "Internal org id"
   }
 
   dimension: entity_id {
     type: string
+    group_label: " IDs"
     sql: ${TABLE}.entity_id ;;
     description: "Entity id"
   }
 
   dimension: transaction_entity_id {
     type: string
+    group_label: " IDs"
     sql: ${TABLE}.transaction_entity_id ;;
     description: "Transaction Entity id"
   }
@@ -184,6 +194,12 @@ view: netsuite_transaction_lines {
     description: "Transaction Entity name"
   }
 
+  dimension: vendor_entity_name {
+    type: string
+    sql: ${TABLE}.vendor_entity_name ;;
+    description: "Transaction line vendor entity name"
+  }
+
   dimension: memo {
     type: string
     sql: ${TABLE}.memo ;;
@@ -192,6 +208,7 @@ view: netsuite_transaction_lines {
 
   dimension: journal_entry_id {
     type: string
+    group_label: " IDs"
     sql: ${TABLE}.journal_entry_id ;;
     description: "Journal entry id"
   }
@@ -204,6 +221,7 @@ view: netsuite_transaction_lines {
 
   dimension: external_id {
     type: string
+    group_label: " IDs"
     sql: ${TABLE}.external_id ;;
     description: "External id"
   }
@@ -216,6 +234,7 @@ view: netsuite_transaction_lines {
 
   dimension: external_id_suffix {
     type: string
+    group_label: " IDs"
     sql: ${TABLE}.external_id_suffix ;;
     description: "External id suffix"
   }
@@ -228,6 +247,7 @@ view: netsuite_transaction_lines {
 
   dimension: transaction_id {
     type: string
+    group_label: " IDs"
     sql: ${TABLE}.transaction_id ;;
     description: "NetSuite transaction ID."
   }
