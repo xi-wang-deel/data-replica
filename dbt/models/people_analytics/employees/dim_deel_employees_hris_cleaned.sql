@@ -194,10 +194,10 @@ org_structure_base as (
         last_name,
         max(org_department) as org_department,
         max(finance_department) as finance_department,
-        max(case when trim(split_part(department_route_base, '/', -1)) = trim(org_department) then department_route_base end) as department_route,
-        trim(split_part(department_route, '/', 1)) as department_top_level,
+        max(case when trim(split_part(department_route_base, ' / ', -1)) = trim(org_department) then department_route_base end) as department_route,
+        trim(split_part(department_route, ' / ', 1)) as department_top_level,
         {%- for i in range (2,10) %}
-            trim(split_part(department_route, '/', {{ i }})) as department_tier_{{ i }} {%- if not loop.last %}, {%- endif %}
+            trim(split_part(department_route, ' / ', {{ i }})) as department_tier_{{ i }} {%- if not loop.last %}, {%- endif %}
         {%- endfor %}
     from org_structure_base_route
     group by all
