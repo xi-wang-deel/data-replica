@@ -59,8 +59,6 @@ final as (
         s.time_off_type,
         s.policy_name,
 
-        s.entitlement_unit,
-        s.balance_tracking_type,
         s.tracking_cadence,
         s.status as pto_status,
         s.reason,

@@ -64,8 +64,6 @@ final as (
         r.time_off_type,
         c.category as time_off_category,
 
-        r.entitlement_unit,
-        r.balance_tracking_type,
         r.tracking_cadence,
         r.pto_status,
         a.approval_status,

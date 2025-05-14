@@ -18,7 +18,7 @@ with final as (
         tax_id,
         organization_id,
         slack_user_id,
-        oid,
+        oid as hris_profile_oid,
         vat_id,
         personal_id,
         worker_id,

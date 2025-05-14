@@ -19,7 +19,7 @@ models:
         description: |
           {{ doc("stg_deel_time_off_stream__profiles__organization_id") }}
       
-      - name: profile_id
+      - name: time_off_profile_id
         description: |
           {{ doc("stg_deel_time_off_stream__profiles__id") }}
         data_tests:

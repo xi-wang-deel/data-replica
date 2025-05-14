@@ -30,7 +30,7 @@ models:
         description: |
           {{ doc("stg_deel_public_stream__hris_profiles__slack_user_id") }}
       
-      - name: oid
+      - name: hris_profile_oid
         description: |
           {{ doc("stg_deel_public_stream__hris_profiles__oid") }}
       

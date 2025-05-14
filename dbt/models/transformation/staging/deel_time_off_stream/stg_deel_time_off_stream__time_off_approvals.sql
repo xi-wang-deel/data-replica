@@ -22,7 +22,7 @@ with final as (
         approval_rule_id,
 
         -- Strings
-        status,
+        status as approval_status,
         comment,
         "_meta/op" as meta_op,
 

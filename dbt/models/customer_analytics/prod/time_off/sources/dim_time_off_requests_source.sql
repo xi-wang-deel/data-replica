@@ -11,12 +11,12 @@
 
 with timeoffs as (
     select *
-    from {{ ref('stg_deel_time_off__time_offs') }}
+    from {{ ref('stg_deel_time_off_stream__time_offs') }}
 ),
 
 timeoff_policies as (
     select *
-    from {{ ref('stg_deel_time_off__policies') }}
+    from {{ ref('stg_deel_time_off_stream__policies') }}
 ),
 
 timeoff_employments as (
@@ -24,14 +24,14 @@ timeoff_employments as (
         time_off_employment_id,
         contract_id,
         accrual_start_date,
-    from {{ ref('stg_deel_time_off__employments') }}
+    from {{ ref('stg_deel_time_off_stream__employments') }}
 ),
 
 time_off_profiles as (
     select
         time_off_profile_id,
         hris_profile_id
-    from {{ ref('stg_deel_time_off__profiles') }}
+    from {{ ref('stg_deel_time_off_stream__profiles') }}
 ),
 
 time_off_types as (
@@ -39,7 +39,7 @@ time_off_types as (
         id,
         time_off_type,
         policy_id
-    from {{ ref('stg_deel_time_off__time_off_types') }}
+    from {{ ref('stg_deel_time_off_stream__time_off_types') }}
 ),
 
 time_off_approval_base as (
@@ -81,14 +81,14 @@ hris_profiles as (
         hris_profile_id,
         hris_profile_oid,
         organization_id
-    from {{ ref('stg_deel_public__hris_profiles') }}
+    from {{ ref('stg_deel_public_stream__hris_profiles') }}
 ),
 
 organizations as (
     select
         organization_id,
         organization_uuid
-    from {{ ref('stg_deel_public__organizations') }}
+    from {{ ref('stg_deel_public_stream__organizations') }}
 ),
 
 final as (
@@ -103,10 +103,6 @@ final as (
         timeoffs.start_date,
         timeoffs.end_date,
         tp.name as policy_name,
-        tp.accrual_type,
-        toe.accrual_start_date,
-        tp.entitlement_unit,
-        tp.balance_tracking_type,
         tp.tracking_cadence,
         tp.tracking_unit,
         tp.tracking_unit_amount,
@@ -143,7 +139,7 @@ final as (
             on coalesce(requestor_hris.organization_id, recipient_hris.organization_id) = orgs.organization_id
         left join timeoff_employments as toe
             on timeoffs.original_employment_id = toe.time_off_employment_id
-        left join {{ ref('stg_deel_public__contract') }} as c
+        left join {{ ref('stg_deel_public_stream__contract') }} as c
             on timeoffs.contract_oid = c.contract_oid
 )
 

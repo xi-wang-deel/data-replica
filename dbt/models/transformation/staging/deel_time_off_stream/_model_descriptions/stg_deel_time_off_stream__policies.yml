@@ -1,0 +1,145 @@
+version: 2
+
+models:
+  - name: stg_deel_time_off_stream__policies
+    config:
+      group: data_platform
+    description: |
+      description: |
+      This staging file is for preparing the LANDING.DEEL_TIME_OFF_STREAM.POLICIES source for downstream data modeling.
+
+    columns:
+      - name: policy_id
+        description: |
+          {{ doc("deel_time_off_policies__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: origin_policy_id
+        description: |
+          {{ doc("deel_time_off_policies__origin_policy_id") }}
+
+      - name: policy_type_id
+        description: |
+          {{ doc("deel_time_off_policies__policy_type_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_time_off_policies__organization_id") }}
+
+      - name: uid
+        description: |
+          {{ doc("deel_time_off_policies__uid") }}
+
+      - name: name
+        description: |
+          {{ doc("deel_time_off_policies__name") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_time_off_policies__description") }}
+
+      - name: tracking_cadence
+        description: |
+          {{ doc("deel_time_off_policies__tracking_cadence") }}
+
+      - name: entitlement_start_type
+        description: |
+          {{ doc("deel_time_off_policies__entitlement_start_type") }}
+
+      - name: balance_tracking_type
+        description: |
+          {{ doc("deel_time_off_policies__balance_tracking_type") }}
+
+      - name: rollover_type
+        description: |
+          {{ doc("deel_time_off_policies__rollover_type") }}
+
+      - name: tracking_unit
+        description: |
+          {{ doc("deel_time_off_policies__tracking_unit") }}
+
+      - name: entitlement_unit
+        description: |
+          {{ doc("deel_time_off_policies__entitlement_unit") }}
+
+      - name: entitlement_start_unit
+        description: |
+          {{ doc("deel_time_off_policies__entitlement_start_unit") }}
+
+      - name: rollover_expiration_unit
+        description: |
+          {{ doc("deel_time_off_policies__rollover_expiration_unit") }}
+
+      - name: accrual_unit
+        description: |
+          {{ doc("deel_time_off_policies__accrual_unit") }}
+
+      - name: rollover_limit_unit_amount
+        description: |
+          {{ doc("deel_time_off_policies__rollover_limit_unit_amount") }}
+
+      - name: tracking_unit_amount
+        description: |
+          {{ doc("deel_time_off_policies__tracking_unit_amount") }}
+
+      - name: entitlement_unit_amount
+        description: |
+          {{ doc("deel_time_off_policies__entitlement_unit_amount") }}
+
+      - name: entitlement_start_unit_amount
+        description: |
+          {{ doc("deel_time_off_policies__entitlement_start_unit_amount") }}
+
+      - name: rollover_expiration_unit_amount
+        description: |
+          {{ doc("deel_time_off_policies__rollover_expiration_unit_amount") }}
+
+      - name: accrual_unit_amount
+        description: |
+          {{ doc("deel_time_off_policies__accrual_unit_amount") }}
+
+      - name: max_time_off_per_tracking
+        description: |
+          {{ doc("deel_time_off_policies__max_time_off_per_tracking") }}
+
+      - name: can_team_manager_approve
+        description: |
+          {{ doc("deel_time_off_policies__can_team_manager_approve") }}
+
+      - name: can_direct_manager_approve
+        description: |
+          {{ doc("deel_time_off_policies__can_direct_manager_approve") }}
+
+      - name: can_client_approve
+        description: |
+          {{ doc("deel_time_off_policies__can_client_approve") }}
+
+      - name: enable_pay_out_balance
+        description: |
+          {{ doc("deel_time_off_policies__enable_pay_out_balance") }}
+
+      - name: enable_bank_holidays
+        description: |
+          {{ doc("deel_time_off_policies__enable_bank_holidays") }}
+
+      - name: zero_out_negative_balances_on_rollover
+        description: |
+          {{ doc("deel_time_off_policies__zero_out_negative_balances_on_rollover") }}
+
+      - name: prorate_first_accrual
+        description: |
+          {{ doc("deel_time_off_policies__prorate_first_accrual") }}
+
+      - name: tracking_start_date
+        description: |
+          {{ doc("deel_time_off_policies__tracking_start_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_time_off_policies__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_time_off_policies__updated_at") }}

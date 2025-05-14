@@ -31,7 +31,7 @@ models:
         description: |
           {{ doc("stg_deel_public_stream__contract__hris_profile_id") }}
       
-      - name: oid
+      - name: contract_oid
         description: |
           {{ doc("stg_deel_public_stream__contract__oid") }}
       

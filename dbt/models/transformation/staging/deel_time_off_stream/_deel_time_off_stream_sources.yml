@@ -7,3 +7,6 @@ sources:
       - name: time_off_approvals_live
       - name: profiles_live
       - name: time_offs_live
+      - name: policies
+      - name: employments
+      - name: time_off_types

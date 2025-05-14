@@ -19,14 +19,14 @@ with time_off_approvals as (
         iff(approval_status = 'APPROVED', updated_at, null) as approved_at,
         updated_at,
         created_at
-    from {{ ref('stg_deel_time_off__time_off_approvals') }}
+    from {{ ref('stg_deel_time_off_stream__time_off_approvals') }}
 ),
 
 time_off_profiles as (
     select
         time_off_profile_id,
         hris_profile_id
-    from {{ ref('stg_deel_time_off__profiles') }}
+    from {{ ref('stg_deel_time_off_stream__profiles') }}
 ),
 
 hris_profiles as (
@@ -34,14 +34,14 @@ hris_profiles as (
         hris_profile_id,
         hris_profile_oid,
         organization_id
-    from {{ ref('stg_deel_public__hris_profiles') }}
+    from {{ ref('stg_deel_public_stream__hris_profiles') }}
 ),
 
 organizations as (
     select
         organization_id,
         organization_uuid
-    from {{ ref('stg_deel_public__organizations') }}
+    from {{ ref('stg_deel_public_stream__organizations') }}
 ),
 
 eor_contracts as ( -- Used to filter out EOR approvals

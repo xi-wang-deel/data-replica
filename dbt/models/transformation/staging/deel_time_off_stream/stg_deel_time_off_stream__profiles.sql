@@ -11,7 +11,7 @@
 with final as (
     select
         -- Primary Key
-        id as profile_id,
+        id as time_off_profile_id,
 
         -- IDs
         uid,

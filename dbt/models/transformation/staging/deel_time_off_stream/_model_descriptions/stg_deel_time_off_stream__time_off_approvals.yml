@@ -38,7 +38,7 @@ models:
         description: |
           {{ doc("stg_deel_time_off_stream__time_off_approvals__approval_rule_id") }}
       
-      - name: status
+      - name: approval_status
         description: |
           {{ doc("stg_deel_time_off_stream__time_off_approvals__status") }}
       

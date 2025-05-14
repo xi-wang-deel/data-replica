@@ -46,7 +46,7 @@ models:
         description: |
           {{ doc("stg_deel_public_stream__organizations__hofy_uuid") }}
       
-      - name: public_id
+      - name: organization_uuid
         description: |
           {{ doc("stg_deel_public_stream__organizations__public_id") }}
       

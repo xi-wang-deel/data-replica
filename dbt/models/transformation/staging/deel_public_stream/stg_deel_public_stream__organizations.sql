@@ -22,7 +22,7 @@ with final as (
         creatorid,
         zavvy_company_id,
         hofy_uuid,
-        public_id,
+        public_id as organization_uuid,
 
         -- Strings
         "_meta/op" as meta_op,

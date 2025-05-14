@@ -20,7 +20,7 @@ with final as (
         signature_request_id,
         organization_id,
         hris_profile_id,
-        oid,
+        oid as contract_oid,
         creator_id,
         seniority_id,
         client_id,
