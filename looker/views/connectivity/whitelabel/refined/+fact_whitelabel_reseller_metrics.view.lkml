@@ -65,6 +65,13 @@ include: "../base/fact_whitelabel_reseller_metrics.view.lkml"
       description: "Count distinct number of organizations that are white label only"
     }
 
+    measure: count_won_orgs {
+      type: count_distinct
+      filters: [has_first_won_opportunity: "yes"]
+      sql: ${organization_id} ;;
+      description: "Indicates if the organization has at least one Closed Won opportunity. Source from Salesforce Opportunities. Note that not all orgs have matching records in salesforce."
+    }
+
     measure: total_revenue_usd {
       type: sum
       sql: ${revenue_usd} ;;
@@ -79,6 +86,15 @@ include: "../base/fact_whitelabel_reseller_metrics.view.lkml"
       value_format_name: currency_value_format
       group_label: "Revenue Metrics"
       description: "Sum of arr in usd"
+    }
+
+    measure: total_arr_usd_since_first_won {
+      type: sum
+      sql: ${arr_usd_since_first_won} ;;
+      value_format_name: currency_value_format
+      filters: [has_first_won_opportunity: "yes"]
+      group_label: "Revenue Metrics"
+      description: "ARR in USD from the month of first Closed Won opportunity onward. Source from Salesforce Opportunties."
     }
 
     measure: total_active_contracts {

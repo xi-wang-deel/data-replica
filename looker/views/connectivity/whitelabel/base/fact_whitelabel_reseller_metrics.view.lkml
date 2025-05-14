@@ -48,6 +48,17 @@ view: fact_whitelabel_reseller_metrics {
     description: "The reporting month / quarter / year."
   }
 
+  dimension_group: first_won {
+    type: time
+    timeframes: [
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_won_month ;;
+    description: "Month when the organization had its first Closed Won opportunity."
+  }
+
   dimension: client_category {
     type: string
     sql: ${TABLE}.client_category ;;
@@ -80,6 +91,19 @@ view: fact_whitelabel_reseller_metrics {
     sql: ${TABLE}.contract_count_details ;;
     description: "Number of active contracts by type and month as JSON object."
   }
+
+  dimension: arr_usd_since_first_won {
+    type: string
+    sql: ${TABLE}.arr_usd_since_first_won ;;
+    description: "ARR in USD from the month of first Closed Won opportunity onward."
+  }
+
+  dimension: has_first_won_opportunity {
+    type: yesno
+    sql: ${TABLE}.has_first_won_opportunity ;;
+    description: "Indicates if the organization has at least one Closed Won opportunity."
+  }
+
 
   dimension: is_whitelabel_enabled {
     type: yesno
