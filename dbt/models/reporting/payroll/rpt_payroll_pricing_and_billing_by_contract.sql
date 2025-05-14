@@ -135,8 +135,7 @@ contracts_number as (
 ),
 
 prep_forecast_total_contract as (
-    select
-        distinct
+    select distinct
         report.*,
         pricing.is_new_pricing,
         pricing.fee
@@ -208,3 +207,5 @@ from agg_contracts as ac
             ac.payroll_legal_entity_id = p.legal_entity_id
             and ac.cycle_start_date between p.effective_from and p.effective_to
             and ac.contracts_in_cycle between p.lower_bound_contracts_count and p.upper_bound_contracts_count
+
+qualify row_number() over (partition by ac.payroll_event_id order by ac.cycle_start_date desc) = 1
