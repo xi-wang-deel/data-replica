@@ -312,6 +312,13 @@ view: new_business_attribution {
     sql: date_part('day', current_timestamp) >= date_part('day', ${TABLE}.touched_at)  ;;
   }
 
+  dimension: mtd_flag_sqo_date  {
+    group_label: "Date Flags"
+    label: "Flag: Is MTD (SQO Date)"
+    type: yesno
+    sql: date_part('day', current_timestamp) >= date_part('day', ${TABLE}.sales_qualified_date)  ;;
+  }
+
   dimension: weekday_flag_touched_date  {
     group_label: "Date Flags"
     label: "Flag: Is Weekday (Touched Date)"

@@ -475,6 +475,20 @@ view: salesforce_prospects {
     sql: date_part('day', current_timestamp) >= date_part('day', ${TABLE}.prospect_created_at)  ;;
   }
 
+  dimension: mtd_flag_sales_ready_date  {
+    group_label: "Date Flags"
+    label: "Flag: Is MTD (Sales Ready Date)"
+    type: yesno
+    sql: date_part('day', current_timestamp) >= date_part('day', ${TABLE}.sales_ready_date)  ;;
+  }
+
+  dimension: mtd_flag_demo_occurred_date  {
+    group_label: "Date Flags"
+    label: "Flag: Is MTD (Demo Date)"
+    type: yesno
+    sql: date_part('day', current_timestamp) >= date_part('day', ${TABLE}.first_demo_occurred_date)  ;;
+  }
+
   dimension: weekday_flag_prospect_created_date  {
     group_label: "Date Flags"
     label: "Flag: Is Weekday (Prospect Created Date)"
