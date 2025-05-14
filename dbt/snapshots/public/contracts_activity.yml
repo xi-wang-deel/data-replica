@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: contracts_activity
+    description: Temporary snapshot to invetsigate changing activity numbers for historical months 
+
+    columns:
+      - name: contract_id
+        description: Natural key
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"
