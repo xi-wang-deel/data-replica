@@ -59,3 +59,11 @@ Name of the agent who shipped the case
 {% docs stg_deel_mobility__activity_events__prev_agent_full_name %}
 Name of the agent who shipped the case
 {% enddocs %}
+
+{% docs stg_deel_mobility__activity_events__resource %}
+The resource associated with the activity event. This could represent the entity or object that the event is related to.
+{% enddocs %}
+
+{% docs stg_deel_mobility__activity_events__action %}
+The action performed in the activity event. This describes what happened during the event.
+{% enddocs %}

@@ -58,3 +58,7 @@ models:
       - name: sla_days
         description: |
           {{ doc("stg_deel_mobility__process_status_updates__sla_days") }}
+
+      - name: processing_agent_name
+        description: |
+          {{ doc("int_deel_mobility__process_stage_duration__processing_agent_name") }}

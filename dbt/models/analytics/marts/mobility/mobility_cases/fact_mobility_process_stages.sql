@@ -6,7 +6,8 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'mobility',
     unique_key = 'process_state_duration_id',
-    tags = ['hourly', 'mobility']
+    tags = ['hourly', 'mobility'],
+    persist_docs={"relation": true, "columns": true}
   )
 }}
 
@@ -34,10 +35,11 @@ aggregated as (
         sum(minutes_in_status) as minutes_in_status,
         max(case when rn = 1 then due_date end) as due_date,
         max(case when rn = 1 then sla_days end) as sla_days,
-        max(case when rn = 1 then is_sla_breached end) as is_sla_breached
+        max(case when rn = 1 then is_sla_breached end) as is_sla_breached,
+        max(case when rn = 1 then processing_agent_name end) as processing_agent_name
 
     from base
-    group by process_id, process_status_name
+    group by all
 
 ),
 

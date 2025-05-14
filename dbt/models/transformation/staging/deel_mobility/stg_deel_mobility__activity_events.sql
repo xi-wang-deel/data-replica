@@ -20,6 +20,8 @@ with final as (
 
         -- Strings
         type,
+        resource,
+        action,
         details:message::varchar as message,
         details:noteType::varchar as note_type,
         details:status::varchar as status,

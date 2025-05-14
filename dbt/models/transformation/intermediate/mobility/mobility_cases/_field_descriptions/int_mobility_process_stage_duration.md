@@ -27,3 +27,7 @@ timestamp for when the process changed status
 {% docs int_deel_mobility__process_stage_duration__is_sla_breached %}
 Boolean for the process stage not being completed inside the sla range
 {% enddocs %}
+
+{% docs int_deel_mobility__process_stage_duration__processing_agent_name %}
+The name of the agent responsible for processing the current stage.
+{% enddocs %}

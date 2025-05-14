@@ -7,12 +7,12 @@ view: fact_mobility_process_stages {
 ##################
 #---VIEW ADMIN---#
 ##################
-
+    
 #{
 
-## Owner:'PENKO_ATANASCHEV' ;;
-## Created date:04/23/25;;
-## Updated date:04/23/25;;
+## Owner:'FLORIS_EEKEN' ;;
+## Created date:05/13/25;;
+## Updated date:05/13/25;;
 ## Description:'';;
 
 #}
@@ -20,13 +20,13 @@ view: fact_mobility_process_stages {
 ##################
 #---DIMENSIONS---#
 ##################
-
+    
 #{
 
   dimension: process_stage_id {
     type: string
     sql: ${TABLE}.process_stage_id ;;
-    description: "Unique ID for the record, generated from the process ID and process status name.
+    description: "Unique ID for the record, generated from the process ID and process status name.  
     Ensures one row per process + status combination."
   }
 
@@ -54,7 +54,7 @@ view: fact_mobility_process_stages {
       year
     ]
     sql: ${TABLE}.stage_start_date ;;
-    description: "Timestamp of the first time the process entered this status, based on the earliest `updated_at`."
+    description: "Timestamp of the first time the process entered this status, based on the earliest of `created_at` or `updated_at`."
   }
 
   dimension_group: stage_completion_date {
@@ -70,7 +70,7 @@ view: fact_mobility_process_stages {
     ]
     sql: ${TABLE}.stage_completion_date ;;
     description: "Timestamp of when the process moved out of this status, based on the latest `next_status_updated_at`.
-    May be null if the process is currently in this status."
+  May be null if the process is currently in this status."
   }
 
   dimension: stage_completed {
@@ -101,6 +101,12 @@ view: fact_mobility_process_stages {
     type: yesno
     sql: ${TABLE}.is_sla_breached ;;
     description: "Boolean for the process stage not being completed inside the sla range"
+  }
+
+  dimension: processing_agent_name {
+    type: string
+    sql: ${TABLE}.processing_agent_name ;;
+    description: "The name of the agent responsible for processing the current stage."
   }
 
   dimension: gm_agent {

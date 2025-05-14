@@ -28,6 +28,47 @@ with status as (
             on updates.process_status_id = status.process_status_id
 ),
 
+
+agent_activity_events as (
+
+    select
+        process_id,
+        date(created_at) as created_date,
+        details:fullName as processing_agent_name
+    from {{ ref('stg_deel_mobility__activity_events') }}
+    where -- Most recent logic, updated April 2025
+        action = 'assigned'
+        and resource = 'agent'
+        and process_id is not null
+
+    union all
+
+    select
+        process_id,
+        date(created_at) as created_date,
+        details:fullName as processing_agent_name
+    from {{ ref('stg_deel_mobility__activity_events') }}
+    where -- Legacy logic, prior to change April 2025
+        type = 'PERSON_ASSIGNMENT'
+        and process_id is not null
+
+),
+
+joined as (
+    select
+        status.*,
+        activity_events.processing_agent_name
+    from status
+        left join agent_activity_events as activity_events
+            on status.process_id = activity_events.process_id
+                and activity_events.created_date >= status.created_at
+                and (
+                    activity_events.created_date < status.next_status_updated_at
+                    or status.next_status_updated_at is null
+                )
+
+),
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['process_id', 'process_status_name', 'updated_at', 'next_status']) }} as process_state_duration_id,
@@ -42,8 +83,9 @@ final as (
         next_status,
         next_status_updated_at,
         minutes_in_status,
-        is_sla_breached
-    from status
+        is_sla_breached,
+        processing_agent_name
+    from joined
     -- qualify to fix the pipeline while the product team fixes issues
     qualify row_number() over (partition by process_id, process_status_name, updated_at, next_status order by updated_at desc) = 1
 )

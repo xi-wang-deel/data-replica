@@ -17,38 +17,26 @@ models:
       - name: process_id
         description: |
           {{ doc("stg_deel_mobility__activity_events__process_id") }}
-      
+
       - name: external_profile_id
         description: |
           {{ doc("stg_deel_mobility__activity_events__external_profile_id") }}
-      
+
       - name: profile_id
         description: |
           {{ doc("stg_deel_mobility__activity_events__profile_id") }}
-      
+
       - name: type
         description: |
           {{ doc("stg_deel_mobility__activity_events__type") }}
-      
-      - name: _fivetran_deleted
+
+      - name: resource
         description: |
-          {{ doc("stg_deel_mobility__activity_events___fivetran_deleted") }}
-      
-      - name: _fivetran_synced
+          {{ doc("stg_deel_mobility__activity_events__resource") }}
+
+      - name: action
         description: |
-          {{ doc("stg_deel_mobility__activity_events___fivetran_synced") }}
-      
-      - name: updated_at
-        description: |
-          {{ doc("stg_deel_mobility__activity_events__updated_at") }}
-      
-      - name: created_at
-        description: |
-          {{ doc("stg_deel_mobility__activity_events__created_at") }}
-      
-      - name: details
-        description: |
-          {{ doc("stg_deel_mobility__activity_events__details") }}
+          {{ doc("stg_deel_mobility__activity_events__action") }}
 
       - name: message
         description: |
@@ -69,4 +57,23 @@ models:
       - name: prev_agent_full_name
         description: |
           {{ doc("stg_deel_mobility__activity_events__prev_agent_full_name") }}
-      
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_mobility__activity_events___fivetran_deleted") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_mobility__activity_events___fivetran_synced") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_mobility__activity_events__updated_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_mobility__activity_events__created_at") }}
+
+      - name: details
+        description: |
+          {{ doc("stg_deel_mobility__activity_events__details") }}
