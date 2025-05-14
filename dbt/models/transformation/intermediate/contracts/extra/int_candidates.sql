@@ -4,7 +4,7 @@
     materialized = 'table',
     unique_key = 'unique_key',
     schema = 'contracts',
-    tags = ['daily']
+    tags = ['hourly']
 ) }}
 
 with final as (
