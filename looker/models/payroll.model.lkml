@@ -810,13 +810,20 @@ explore: dim_gp_employments {
       dim_contracts.deactivated_at_date]
   }
 
-join: dim_payroll_settings {
-  view_label: "Payroll Settings"
-  type: left_outer
-  relationship: many_to_one
-  sql_on: ${dim_gp_employments.payroll_settings_id} = ${dim_payroll_settings.payroll_settings_id};;
-}
+  join: dim_payroll_settings {
+    view_label: "Payroll Settings"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_gp_employments.payroll_settings_id} = ${dim_payroll_settings.payroll_settings_id};;
+  }
 
+  join: dim_legal_entity {
+    view_label: "Legal Entities"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_gp_employments.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+    fields: [dim_legal_entity.has_embedded_managed_experience_enabled]
+  }
 }
 
 explore: dim_gp_entities {
@@ -1044,6 +1051,14 @@ explore: fact_gp_employments_activity {
     relationship: many_to_one
     sql_on: ${dim_gp_entities.country_code} = ${dim_country.alpha_2} ;;
     fields: [dim_country.country]
+  }
+
+  join: dim_legal_entity {
+    view_label: "Legal Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_gp_employments_activity.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+    fields: [dim_legal_entity.has_embedded_managed_experience_enabled]
   }
 }
 

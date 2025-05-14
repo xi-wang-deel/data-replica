@@ -696,6 +696,11 @@ view: dim_legal_entity {
     sql: ${TABLE}.count_hris_not_lw_contracts_active ;;
   }
 
+  dimension: has_embedded_managed_experience_enabled {
+    type: yesno
+    description: "Indicates if the legal entity is a managed embedded payroll entity (not self served)."
+    sql: ${TABLE}.has_embedded_managed_experience_enabled ;;
+  }
 
 #}
 
