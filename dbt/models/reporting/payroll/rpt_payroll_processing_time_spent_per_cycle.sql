@@ -25,7 +25,7 @@ amp_events as (
     select
         payroll_event_id,
         max(to_timestamp_tz(event_at)) as last_client_report_download_at
-    from {{ ref('stg_amplitude__events_internal') }}
+    from {{ ref('int_amplitude_events_internal') }}
     where event_type = 'Cycles - Client payroll report'
     group by payroll_event_id
 ),
@@ -93,7 +93,7 @@ events_format as (
         mt.cycle_start_date,
         mt.cycle_end_date,
         mt.last_payroll_submitted_at,
-        '1.5. Download Client Report' as task_name_ed,
+        '0. Download Client Report' as task_name_ed,
         null as task_template_id,
         mt.payroll_current_version,
         ae.last_client_report_download_at as task_completed_at
@@ -129,12 +129,18 @@ gp_final as (
         *,
         {{ dbt_utils.generate_surrogate_key(['payroll_event_id','task_template_id']) }} as unique_key,
         case
-            when task_name_ed = '1. Generate Deel G2N' then datediff(hour, last_payroll_submitted_at, task_completed_at)
+            when task_name_ed = '0. Download Client Report' then datediff(hour, last_payroll_submitted_at, task_completed_at)
+            when
+                task_name_ed = '1. Generate Deel G2N'
+                then datediff(hour, coalesce(previous_completed_task_at, last_payroll_submitted_at), task_completed_at)
             else
                 datediff(hour, previous_completed_task_at, task_completed_at)
         end as time_to_complete_hours,
         case
-            when task_name_ed = '1. Generate Deel G2N' then datediff(day, last_payroll_submitted_at, task_completed_at)
+            when task_name_ed = '0. Download Client Report' then datediff(day, last_payroll_submitted_at, task_completed_at)
+            when
+                task_name_ed = '1. Generate Deel G2N'
+                then datediff(day, coalesce(previous_completed_task_at, last_payroll_submitted_at), task_completed_at)
             else
                 datediff(day, previous_completed_task_at, task_completed_at)
         end as time_to_complete_days
