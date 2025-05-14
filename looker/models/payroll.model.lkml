@@ -2489,3 +2489,24 @@ explore: fact_parallel_run {
       fact_payroll_cycles.experience_type, fact_payroll_cycles.count]
   }
 }
+
+explore: rpt_payroll_pricing_and_billing_by_contract {
+  label: "Payroll Pricing and Billing per Cycle"
+  view_label: "» Payroll Pricing and Billing per Cycle"
+  description: "This table provides interim reporting on the comparison between fee pricing and actual invoiced billing per GP cycle"
+
+  join: dim_gp_entities {
+    view_label: "GP Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_payroll_pricing_and_billing_by_contract.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
+  }
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${rpt_payroll_pricing_and_billing_by_contract.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
+}
