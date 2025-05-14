@@ -492,9 +492,20 @@ job_profiles as (
     group by all
 ),
 
+genders as (
+    select
+        wi.contract_id,
+        coalesce(c.data['additionalInfo']['gender'], c2.data['additionalInfo']['gender'])::text as gender
+    from
+        {{ ref('stg_deel_public__contract') }} as c
+        inner join workers_info as wi on c.contract_oid = wi.contract_id
+        left join {{ ref('stg_deel_public__eor_contracts') }} as ec on c.contract_id = ec.contract_id
+        left join {{ ref('stg_deel_public__contract') }} as c2 on ec.employee_contract_id = c2.contract_id
+),
+
 final as (
     select
-        wi.*,
+        wi.* exclude gender,
         ti.bank_information_tax_id,
         sf.sfdc_user_id,
         (sf.sfdc_user_id is not null) as is_salesforce_user,
@@ -518,6 +529,7 @@ final as (
             when year(wi.date_of_birth) between 1946 and 1964 then 'Boomers'
             when year(wi.date_of_birth) between 1928 and 1945 then 'Silent'
         end as generation_bucket,
+        coalesce(wi.gender, g.gender) as gender,
         co.country_name as residence_country,
         co.deel_region as residence_deel_region,
         co.sub_region as residence_deel_sub_region,
@@ -644,6 +656,8 @@ final as (
             on coc.country_name = ct.country
         left join job_profiles as jp
             on wi.worker_id = jp.worker_id
+        left join genders as g
+            on wi.contract_id = g.contract_id
     where
         wi.contract_status not in ('cancelled', 'rejected')
         and coalesce(ci.actual_end_date > wi.contract_start_date, true)
