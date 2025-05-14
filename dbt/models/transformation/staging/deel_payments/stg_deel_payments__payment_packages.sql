@@ -12,6 +12,7 @@ with final as (
     select
         -- IDs
         id as payment_package_id,
+        payroll_event_id,
         client_ref,
         legal_entity_id,
         original_file_s3_key,
