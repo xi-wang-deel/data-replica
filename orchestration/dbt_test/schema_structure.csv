@@ -54,6 +54,7 @@ transformation,dbt/models/transformation/intermediate,core,utils
 transformation,dbt/models/transformation/intermediate,customer_success,customer_success
 transformation,dbt/models/transformation/intermediate,data_internal,data_internal
 transformation,dbt/models/transformation/intermediate,data_science,data_science
+transformation,dbt/models/transformation/intermediate,deel_it,deel_it
 transformation,dbt/models/transformation/intermediate,deel_hr,deel_hr
 transformation,dbt/models/transformation/intermediate,engage,engage
 transformation,dbt/models/transformation/intermediate,fintech,fintech
