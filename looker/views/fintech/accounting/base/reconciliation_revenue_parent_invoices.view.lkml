@@ -271,6 +271,48 @@ view: reconciliation_revenue_parent_invoices {
     description: "Status of the invoices"
   }
 
+  dimension_group: dbt_valid_from {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date
+    ]
+    sql: ${TABLE}.dbt_valid_from ;;
+    group_label: "Snapshot Timestamps"
+    description: "First date from which this record is valid from in the snapshots"
+ }
+
+  dimension_group: dbt_valid_to {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date
+    ]
+    sql: ${TABLE}.dbt_valid_to ;;
+    group_label: "Snapshot Timestamps"
+    description: "First date from which this record is valid until in the snapshots. If null, still valid"
+  }
+
+  dimension_group: dbt_updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date
+    ]
+    sql: ${TABLE}.dbt_updated_at ;;
+    group_label: "Snapshot Timestamps"
+    description: "Time at which the record was updated in the snapshots"
+  }
+
+  dimension: report_type {
+    type: string
+    sql: ${TABLE}.report_type ;;
+    group_label: "Snapshot"
+    description: "Indicates if the data is coming from snapshot or live."
+  }
 #}
 
 }
