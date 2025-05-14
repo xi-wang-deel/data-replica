@@ -518,7 +518,7 @@ int_child_invoices_filtered_union as ( /* filter and union all allowed invoices 
         )
         and
         (
-            ci.type = 'PAYMENT' and exists (
+            ci.type in ('PAYMENT', 'MOBILITY_OFFCYCLE', 'OFFICE_SOLUTION_SERVICE') and exists (
                 select 1
                 from base_revenue as rev
                 where
@@ -536,7 +536,8 @@ int_child_invoices_filtered_union as ( /* filter and union all allowed invoices 
                     'LEGAL_EQUITY',
                     'ENTITY_SETUP_SERVICE',
                     'LEGAL_CONSULTING',
-                    'US_PAYROLL'
+                    'US_PAYROLL',
+                    'SHIELD_PERCENTAGE_MANAGEMENT_FEE'
                 )
             )
             or (ci.type in ('PEO')) /* This is not 100% fees*/
