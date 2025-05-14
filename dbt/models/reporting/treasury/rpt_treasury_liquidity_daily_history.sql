@@ -10,7 +10,7 @@
     tags = ['daily'],
     full_refresh = false,
     on_schema_change = 'sync_all_columns',
-    post_hook = ['delete from {{this}} where saved_at < dateadd(month, -3, current_date)']
+    post_hook = ['delete from {{this}} where saved_at < dateadd(month, -4, current_date)']
   )
 }}
 
@@ -45,7 +45,7 @@ with final as (
         -- Semi-structured data
 
     from {{ ref('rpt_treasury_liquidity_daily_unpivot') }}
-    where date between dateadd('month', -3, current_date) and current_date
+    where date between dateadd('month', -6, current_date) and current_date
 )
 
 select *

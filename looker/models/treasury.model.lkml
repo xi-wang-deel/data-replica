@@ -27,8 +27,6 @@ include: "/looker/views/reporting/treasury/*/*rpt_reconciliation_metric.view.lkm
 include: "/looker/views/reporting/treasury/*/*rpt_fx_monthly_activity.view.lkml"
 include: "/looker/views/reporting/treasury/*/*rpt_client_balance_prefunding_daily_balance.view.lkml"
 include: "/looker/views/reporting/treasury/*/*rpt_financial_account_missing_balances_backlog.view.lkml"
-include: "/looker/views/reporting/treasury/*/*rpt_treasury_liquidity_daily_unpivot.view.lkml"
-include: "/looker/views/reporting/treasury/*/*rpt_treasury_liquidity_daily_history.view.lkml"
 include: "/looker/views/reporting/treasury/*/*rpt_treasury_liquidity.view.lkml"
 include: "/looker/views/reporting/treasury/*/*rpt_fx_forecast_daily.view.lkml"
 include: "/looker/views/reporting/treasury/*/*rpt_fx_forecast_consolidated_history.view.lkml"
@@ -357,18 +355,6 @@ explore: treasury_cash_classified {
     relationship: many_to_many
     sql_on: ${reconciliation_tags.reconciliation_id} = ${treasury_cash_classified.reconciliation_id} ;;
   }
-}
-
-explore: rpt_treasury_liquidity_daily_unpivot {
-  label: "Treasury Liquidity Daily Unpivot"
-  view_label: "» Treasury Liquidity Daily Unpivot"
-  description: "Pivoted table of the rpt_treasury_liquidity_daily explore"
-}
-
-explore: rpt_treasury_liquidity_daily_history {
-  label: "Treasury Liquidity Daily History"
-  view_label: "» Treasury Liquidity Daily History"
-  description: "History of the rpt_treasury_liquidity_daily_unpivot"
 }
 
 explore: rpt_treasury_liquidity {
