@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: stg_deel_managed_hr__middesk_registrations
+    config:
+      group: payroll
+    description:  |
+
+      Table containing data for US Registrations. Relevant for PEO and USP entities.  
+
+    columns:
+      - name: middesk_registration_id
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_registrations__middesk_registration_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: middesk_registration_oid
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_registrations__middesk_registration_oid") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_registrations__legal_entity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_registrations__organization_id") }}
+
+      - name: deel_profile_id
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_registrations__deel_profile_id") }}
+
+      - name: middesk_registration_state
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_registrations__middesk_registration_state") }}
+
+      - name: middesk_registration_status
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_registrations__middesk_registration_status") }}
+
+      - name: registration_url
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_registrations__registration_url") }}
+
+      - name: city
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_registrations__city") }}
+
+      - name: wants_foreign_reg
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_registrations__wants_foreign_reg") }}
+
+      - name: wants_sui
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_registrations__wants_sui") }}
+
+      - name: wants_swh
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_registrations__wants_swh") }}
+
+      - name: wants_local_reg
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_registrations__wants_local_reg") }}
+
+      - name: is_peo
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_registrations__is_peo") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_registrations__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_registrations__updated_at") }}
+
+      - name: items
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_registrations__items") }}
+
+      - name: agencies
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_registrations__agencies") }}

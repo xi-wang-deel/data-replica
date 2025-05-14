@@ -7,3 +7,5 @@ sources:
       - name: country_activations
       - name: product_activations
       - name: managed_hr_support_tickets
+      - name: middesk_registrations
+      - name: middesk_communications
