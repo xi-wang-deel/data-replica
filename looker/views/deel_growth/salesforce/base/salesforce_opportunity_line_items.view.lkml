@@ -63,7 +63,7 @@ view: salesforce_opportunity_line_items {
     sql: ${TABLE}."SALES_QUALIFIED_DATE" ;;
   }
 
-  dimension_group: order_form_start {
+  dimension_group: line_item_order_form_start {
     type: time
     description: "Start date for the order form"
     timeframes: [
@@ -78,7 +78,7 @@ view: salesforce_opportunity_line_items {
     sql: ${TABLE}."ORDER_FORM_START_DATE" ;;
   }
 
-  dimension_group: order_form_end {
+  dimension_group: line_item_order_form_end {
     type: time
     description: "End date for the order form"
     timeframes: [
@@ -98,7 +98,7 @@ view: salesforce_opportunity_line_items {
     sql: ${TABLE}."LINE_ITEM_NAME" ;;
   }
 
-  dimension: order_form_year{
+  dimension: line_item_order_form_year{
     description: "Year of the current line item on the order form"
     type: string
     sql: ${TABLE}."ORDER_FORM_YEAR" ;;
@@ -425,7 +425,7 @@ view: salesforce_opportunity_line_items {
     value_format_name: usd
   }
 
-  measure: order_form_minimum_payment {
+  measure: line_item_order_form_minimum_payment {
     type: sum
     label: "$ Order Form Minimal Payment"
     sql: ${TABLE}."ORDER_FORM_MINIMUM_PAYMENT" ;;
