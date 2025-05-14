@@ -34,7 +34,6 @@ final as (
         tl.transaction_line_invoice_id,
         tl.subsidiary_id,
         t.entity_id as transaction_entity_id,
-        ve_tr.entity_name as transaction_entity_name,
         case
             when cu.external_id_type in ('contractor') then cu.external_id
             when et.external_id_type in ('internal_contractor') then split_part(et.external_id, ':', 2)
@@ -58,6 +57,8 @@ final as (
         e.email as created_by_email,
         sub.subsidiary_name as transaction_subsidiary_name,
         sub.subsidiary_full_name as transaction_subsidiary_full_name,
+        ve_tr.entity_name as transaction_entity_name,
+        ve.entity_name as vendor_entity_name,
 
         -- Numerics
         tl.net_amount * -1 as lc_amount,

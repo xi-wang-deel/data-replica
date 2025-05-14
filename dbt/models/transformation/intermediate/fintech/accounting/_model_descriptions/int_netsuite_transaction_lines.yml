@@ -189,3 +189,7 @@ models:
       - name: transaction_entity_name
         description: |
           {{ doc("stg_netsuite_deel__vendor__entity_name") }}
+
+      - name: vendor_entity_name
+        description: |
+          {{ doc("int_netsuite_transaction_lines__vendor_entity_name") }}          

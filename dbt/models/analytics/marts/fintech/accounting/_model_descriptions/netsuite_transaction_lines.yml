@@ -172,3 +172,7 @@ models:
       - name: is_ns_automated_creation
         description: |
           {{ doc("int_netsuite_transaction_lines__is_ns_automated_creation") }}
+
+      - name: vendor_entity_name
+        description: |
+          {{ doc("int_netsuite_transaction_lines__vendor_entity_name") }}

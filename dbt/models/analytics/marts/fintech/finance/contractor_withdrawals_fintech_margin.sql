@@ -88,7 +88,7 @@ with final as (
         tms_is_reconciled,
         is_internal_deel_contractor,
         is_deel_card,
-
+        is_duplicated_withdrawal,
         -- Dates
 
         -- Timestamps

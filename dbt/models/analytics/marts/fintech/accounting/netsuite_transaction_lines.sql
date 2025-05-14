@@ -21,7 +21,7 @@ with final as (
         organization_id,
         internal_org_id,
         transaction_entity_id,
-
+        entity_id,
         -- Strings
         account_description,
         account_name,
@@ -29,12 +29,12 @@ with final as (
         currency,
         memo,
         created_by_email,
-        entity_id,
         account_subsidiary_name,
         account_subsidiary_full_name,
         transaction_subsidiary_name,
         transaction_subsidiary_full_name,
         transaction_entity_name,
+        vendor_entity_name,
         -- Numerics
         lc_amount,
         usd_amount,

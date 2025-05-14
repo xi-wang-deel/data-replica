@@ -293,6 +293,10 @@ models:
         description: |
           {{ doc("int_contractor_withdrawals_fintech_margin__is_deel_card") }}
 
+      - name: is_duplicated_withdrawal
+        description: |
+          {{ doc("int_contractor_withdrawals_fintech_margin__is_duplicated_withdrawal") }}          
+
       - name: payment_created_at
         description: |
           {{ doc("int_contractor_withdrawals_fintech_margin__payment_created_at") }}

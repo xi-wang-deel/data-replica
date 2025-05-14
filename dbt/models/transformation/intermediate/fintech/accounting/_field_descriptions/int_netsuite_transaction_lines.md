@@ -60,6 +60,10 @@ Name of the subsidiary where the transaction was recorded
 Full legal name of the subsidiary where the transaction was recorded
 {% enddocs %}
 
+{% docs int_netsuite_transaction_lines__vendor_entity_name %}
+Transaction line vendor entity name
+{% enddocs %}
+
 {% docs int_netsuite_transaction_lines__organization_id %}
 When the external_id type is in organization , then the external id otherwise null
 {% enddocs %}

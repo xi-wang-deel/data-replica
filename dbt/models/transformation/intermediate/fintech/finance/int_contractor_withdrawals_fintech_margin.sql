@@ -460,7 +460,7 @@ final as (
         coalesce(t.is_reconciled, false) as tms_is_reconciled,
         c.is_internal_deel_contractor,
         w.is_deel_card,
-
+        count(*) over (partition by w.withdrawal_id) > 1 as is_duplicated_withdrawal,
         -- Dates
 
         -- Timestamps

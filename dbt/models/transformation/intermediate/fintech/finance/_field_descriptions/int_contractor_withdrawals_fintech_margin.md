@@ -287,6 +287,10 @@ Boolean, True if the withdrawal is requested by Deel internal contractor
 Boolean, True if the withdrawal payment method is deel_card
 {% enddocs %}
 
+{% docs int_contractor_withdrawals_fintech_margin__is_duplicated_withdrawal %}
+Boolean, True count of withdrawals in the table > 1
+{% enddocs %}
+
 {% docs int_contractor_withdrawals_fintech_margin__payment_created_at %}
 Date of withdrawal, as per platfrom. It is null for Deel Card
 {% enddocs %}
