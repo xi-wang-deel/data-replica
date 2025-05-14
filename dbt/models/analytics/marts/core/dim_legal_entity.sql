@@ -71,6 +71,7 @@ with final as (
         count_hourly_eor_contracts_active,
         count_usp_contracts_active,
         count_hris_not_lw_contracts_active,
+        alviere_approval_duration_mins,
 
         -- Booleans
         is_deel_shield,

@@ -259,6 +259,7 @@ final as (
         row_number() over (partition by le.organization_id order by le.created_at) as sequence_number_of_entity_per_org,
         cs.credit_limit,
         cs.insurance_amount,
+        iff(fin_accounts.account_type = 'BUSINESS' and status = 'ACTIVE', datediff('minutes', fin_accounts.created_at, fin_accounts.updated_at), null) as alviere_approval_duration_mins,
 
         /* count of active contracts dimensions */
         coalesce(cac.count_total_contracts_active, eac.count_total_contracts_active, 0) as count_total_contracts_active,
