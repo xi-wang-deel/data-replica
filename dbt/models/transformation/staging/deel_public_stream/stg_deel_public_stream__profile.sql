@@ -62,6 +62,31 @@ with final as (
         phone,
         username,
 
+        -- Generate column which is not tracked through fivetran, Data Team needs to maintain this logic to align with postgres deel_public.profiles.
+        case
+            when (nullif(last_name, ''::text) is null)
+                then
+                    case
+                        when (nullif(middle_name, ''::text) is null) then first_name
+                        else ((first_name || ' '::text) || middle_name)
+                    end
+            when (nullif(first_name, ''::text) is null)
+                then
+                    case
+                        when (nullif(last_name, ''::text) is null) then middle_name
+                        else ((middle_name || ' '::text) || last_name)
+                    end
+            when (nullif(middle_name, ''::text) is null)
+                then
+                    case
+                        when (nullif(first_name, ''::text) is null) then last_name
+                        else ((first_name || ' '::text) || last_name)
+                    end
+            else ((((first_name || ' '::text) || middle_name) || ' '::text) || last_name)
+        end as name_generated,
+
+        iff(name_generated = 'Deel', name_generated || ' ' || country, name_generated) as name,
+
         -- Numerics
         flags,
         deel_fee_percent,

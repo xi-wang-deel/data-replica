@@ -19,7 +19,7 @@ models:
         description: |
           {{ doc("stg_deel_time_tracking_stream__contracts__id") }}
       
-      - name: contract_id
+      - name: contract_oid
         description: |
           {{ doc("stg_deel_time_tracking_stream__contracts__contract_id") }}
         data_tests:

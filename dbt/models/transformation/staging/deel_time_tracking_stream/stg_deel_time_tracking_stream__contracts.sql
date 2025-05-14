@@ -16,7 +16,7 @@ with final as (
         -- IDs
         submission_method_id,
         rate_policy_id,
-        contract_id,
+        contract_id as contract_oid,
         icp_id,
         schedule_id,
         employee_contract_id,

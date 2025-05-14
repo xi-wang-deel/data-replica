@@ -55,7 +55,7 @@ models:
         description: |
           {{ doc("stg_deel_public_stream__legalentities__individualprofileid") }}
       
-      - name: legalentity_id
+      - name: legal_entity_id
         description: |
           {{ doc("stg_deel_public_stream__legalentities__id") }}
         data_tests:

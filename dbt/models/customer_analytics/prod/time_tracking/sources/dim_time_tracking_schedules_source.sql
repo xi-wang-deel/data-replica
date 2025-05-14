@@ -24,12 +24,12 @@ with schedules as (
         sd.start_time,
         sd.end_time,
         sd.work_hours
-    from {{ ref('stg_deel_time_tracking__contracts') }} as ttc
+    from {{ ref('stg_deel_time_tracking_stream__contracts') }} as ttc
         inner join {{ ref('ddd_int_worker_contracts') }} as c
             on ttc.contract_oid = c.contract_oid
-        inner join {{ ref('stg_deel_time_tracking__schedules') }} as s
+        inner join {{ ref('stg_deel_time_tracking_stream__schedules') }} as s
             on ttc.schedule_id = s.schedule_id
-        left join {{ ref('stg_deel_time_tracking__schedule_days') }} as sd
+        left join {{ ref('stg_deel_time_tracking__schedule_days') }} as sd -- todo: replace with stream model (once source is available)
             on s.schedule_id = sd.schedule_id
 
 ),

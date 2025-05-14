@@ -71,7 +71,7 @@ models:
         description: |
           {{ doc("stg_deel_public_stream__hourly_report__approval_request_id") }}
       
-      - name: public_id
+      - name: hourly_report_uuid
         description: |
           {{ doc("stg_deel_public_stream__hourly_report__public_id") }}
       

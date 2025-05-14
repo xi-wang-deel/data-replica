@@ -30,7 +30,7 @@ with final as (
         payment_cycle_id,
         work_statement_id,
         approval_request_id,
-        public_id,
+        public_id as hourly_report_uuid,
         hourly_report_preset_id,
         reviewer_profile_id,
         remover_profile_id,

@@ -11,7 +11,7 @@
 with final as (
     select
         -- Primary Key
-        id as legalentity_id,
+        id as legal_entity_id,
 
         -- IDs
         hofy_uuid,
