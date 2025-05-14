@@ -28,6 +28,7 @@ models:
               values: ['enabled', 'disabled']
               config:
                 severity: warn
+                meta: {'slack_channel_id': 'C089V7M657X'}
 
       - name: webhook_name
         description: |

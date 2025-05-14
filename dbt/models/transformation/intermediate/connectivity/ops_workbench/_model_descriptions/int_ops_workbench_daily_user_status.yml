@@ -14,6 +14,7 @@ models:
           expression: "total_duration_seconds <= 86400"
           config:
             severity: warn
+            meta: {'slack_channel_id': 'C089V7M657X'}
     columns:
       - name: unique_key
         description: |

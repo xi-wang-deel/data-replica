@@ -54,6 +54,7 @@ models:
                 'PRM', 'RELATIONSHIP_TYPE', 'TEAM']
               config:
                 severity: warn
+                meta: {'slack_channel_id': 'C089V7M657X'}
 
       - name: role_type
         description: |
@@ -63,6 +64,7 @@ models:
               values: ['CLIENT', 'WORKER', 'PRM']
               config:
                 severity: warn
+                meta: {'slack_channel_id': 'C089V7M657X'}
 
       - name: role_created_at
         description: |

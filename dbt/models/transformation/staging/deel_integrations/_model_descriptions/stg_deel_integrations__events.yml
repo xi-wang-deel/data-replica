@@ -59,6 +59,7 @@ models:
               config:
                 severity: warn
                 where: "event_type = 'integration_status_change'"
+                meta: {'slack_channel_id': 'C089V7M657X'}
 
       - name: event_category
         description: |

@@ -45,6 +45,7 @@ models:
               config:
                 where: "activity_log_type = 'USER_STATUS_CHANGED'"
                 severity: warn
+                meta: {'slack_channel_id': 'C089V7M657X'}
 
       - name: new_values
         description: |

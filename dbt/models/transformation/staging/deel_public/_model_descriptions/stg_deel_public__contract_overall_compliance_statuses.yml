@@ -29,7 +29,8 @@ models:
           - accepted_values:
               values: ['moderate_risk', 'high_risk', 'very_high_risk']
               config:
-                severity: warn    
+                severity: warn   
+                meta: {'slack_channel_id': 'C089V7M657X'} 
 
       - name: compliance_status_created_at
         description: |

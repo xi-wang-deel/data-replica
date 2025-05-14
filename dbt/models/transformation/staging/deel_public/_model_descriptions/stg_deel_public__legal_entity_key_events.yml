@@ -27,6 +27,7 @@ models:
               values: ['compliance', 'payroll compliance']
               config:
                 severity: warn
+                meta: {'slack_channel_id': 'C089V7M657X'}
 
       - name: event_status
         description: |

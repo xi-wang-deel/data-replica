@@ -48,6 +48,7 @@ models:
                 'no_answer', 'not_enough_details', 'other', 'thumbs_down', 'wrong_topic']
               config:
                 severity: warn
+                meta: {'slack_channel_id': 'C089V7M657X'}
 
       - name: feedback_status
         description: |
@@ -93,6 +94,7 @@ models:
               values: [1, 2, 3, 4]
               config:
                 severity: warn
+                meta: {'slack_channel_id': 'C089V7M657X'}
 
       - name: feedback_last_response_time
         description: |
