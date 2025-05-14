@@ -187,7 +187,7 @@ class SnowflakeToSalesforceOperator(BaseOperator):
         )
 
         columns = [
-            f"coalesce({x},'#N/A')" + " as " + y for x, y in self.model_config["column_mappings"].items()
+            x + " as " + y for x, y in self.model_config["column_mappings"].items()
         ]
 
         snowflake_query = f"""select {','.join(columns)} from {table_name}
