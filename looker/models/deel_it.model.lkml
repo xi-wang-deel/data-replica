@@ -3,6 +3,7 @@ connection: "snowflake_analytics"
 
 # Specific other schemas includes, order alphabetically
 include: "/looker/views/deel_it/*/*.view.lkml"
+include: "/looker/views/core/*/*dim_organization.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -158,4 +159,25 @@ explore: fact_deel_it_variants {
 
 explore: fact_deel_it_organizations {
   view_label: "» Deel IT Organizations"
+  description: "Explore for all legacy Hofy Organizations, joined with Deel IT Organizations when their UUIDs match"
+
+  join: dim_organization {
+    from: dim_organization
+    view_label: "Deel Organizations"
+    type: left_outer
+    relationship: one_to_one # opting one to one here as there are unique non null tests on the base Deel IT org table for Org ID
+    sql_on: ${fact_deel_it_organizations.deel_organization_uuid} = ${dim_organization.organization_uuid} ;;
+    fields: [
+      company_name,
+      deel_it_status,
+      is_deel_it_enabled,
+      organization_id,
+      organization_uuid,
+      account_id,
+      dim_organization.deel_it_activated_at_raw,
+      dim_organization.deel_it_activated_at_date,
+      dim_organization.deel_it_activated_at_week,
+      dim_organization.deel_it_activated_at_month
+    ]
+  }
 }
