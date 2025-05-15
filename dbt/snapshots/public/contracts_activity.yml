@@ -5,7 +5,7 @@ snapshots:
     description: Temporary snapshot to invetsigate changing activity numbers for historical months 
 
     columns:
-      - name: contract_id
+      - name: unique_key
         description: Natural key
         data_tests:
           - unique:

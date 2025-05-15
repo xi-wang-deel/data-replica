@@ -3,7 +3,7 @@
 {{ config(
     tags = ['hourly', 'deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
-    unique_key = 'contract_id',
+    unique_key = 'unique_key',
     strategy = 'check',
     check_cols = 'all',
   )
