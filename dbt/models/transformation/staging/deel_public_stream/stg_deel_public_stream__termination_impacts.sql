@@ -19,7 +19,7 @@ with final as (
 
         -- Strings
         status,
-        title,
+        title as termination_impact,
         description,
         "_meta/op" as meta_op,
 

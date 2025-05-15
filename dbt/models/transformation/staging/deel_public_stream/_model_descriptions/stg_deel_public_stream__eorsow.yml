@@ -35,7 +35,7 @@ models:
         description: |
           {{ doc("stg_deel_public_stream__eorsow__voiditems") }}
       
-      - name: eorsow_id
+      - name: eor_sow_id
         description: |
           {{ doc("stg_deel_public_stream__eorsow__id") }}
         data_tests:

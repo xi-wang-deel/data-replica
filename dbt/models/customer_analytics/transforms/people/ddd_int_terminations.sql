@@ -21,12 +21,15 @@ contracts as (
         c.contract_type_main,
         c.status,
         c.timezone,
-        convert_timezone(c.timezone, c.completed_at) as completed_at,
-        convert_timezone(c.timezone, c.completion_date) as completion_date
-    from {{ ref('stg_deel_public__contract') }} as c
-        left join {{ ref('stg_deel_public__teams') }} as teams
+        c.completed_at,
+        c.completion_date
+    --         -- Estuary stream currently has too many unknown timezones
+    --         convert_timezone(c.timezone, c.completed_at) as completed_at,
+    --         convert_timezone(c.timezone, c.completion_date) as completion_date
+    from {{ ref('stg_deel_public_stream__contract') }} as c
+        left join {{ ref('stg_deel_public_stream__teams') }} as teams
             on c.team_id = teams.team_id
-        left join {{ ref('stg_deel_public__organizations') }} as org
+        left join {{ ref('stg_deel_public_stream__organizations') }} as org
             on teams.organization_id = org.organization_id
 
 ),
@@ -36,7 +39,7 @@ offboarding_reminders as (
     select
         contract_id,
         count(*) as number_of_offboarding_reminders_sent
-    from {{ ref('stg_deel_public__contract_events') }}
+    from {{ ref('stg_deel_public_stream__contractevents_live') }}
     where
         type = 'EMAIL_SENT'
         and payload_type = 'BULK_REMINDER_OFFBOARDING'
@@ -46,7 +49,7 @@ offboarding_reminders as (
 
 contract_terminations as (
     select *
-    from {{ ref('stg_deel_public__contract_terminations') }}
+    from {{ ref('stg_deel_public_stream__contract_terminations') }}
     -- keeping last contract id created
     qualify (row_number() over (partition by contract_id order by created_at desc)) = 1
 ),
@@ -72,7 +75,7 @@ terminations as (
             when contract_terminations.initiated_by_side = 'CONTRACTOR' then 'RESIGNATION'
             else 'TERMINATION'
         end as termination_type,
-        contract_terminations.description as termination_description,
+        null as termination_description, -- Should be contract_terminations.description but it isn't in estuary stream
         case
             when letters.signature_requirement_type = 'LETTER_ALREADY_SIGNED' then 'Added - File Contains Signatures'
             when
@@ -99,13 +102,13 @@ terminations as (
         null as eor_desired_end_date
 
     from contract_terminations
-        left join {{ ref('stg_deel_public__termination_reasons') }} as termination_reasons
+        left join {{ ref('stg_deel_public_stream__termination_reasons_live') }} as termination_reasons
             on contract_terminations.termination_reason_id = termination_reasons.termination_reason_id
         left join contracts
             on contract_terminations.contract_id = contracts.contract_id
-        left join {{ ref('stg_deel_public__shield_deposit_refunds') }} as sdf
+        left join {{ ref('stg_deel_public_stream__shield_deposit_refunds_live') }} as sdf
             on contract_terminations.contract_id = sdf.contract_id
-        left join {{ ref('stg_deel_public__termination_letters') }} as letters
+        left join {{ ref('stg_deel_public_stream__termination_letters_live') }} as letters
             on contract_terminations.termination_letter_id = letters.termination_letter_id
     where coalesce(contract_terminations.version_status, 'ACTUAL') = 'ACTUAL'
 
@@ -154,11 +157,11 @@ terminations as (
         t.desired_end_date as eor_desired_end_date
 
     from {{ ref('stg_deel_eor_experience__termination_flows') }} as t
-        inner join {{ ref('stg_deel_public__eor_contracts') }} as ec
+        inner join {{ ref('stg_deel_public_stream__eorcontracts') }} as ec
             on t.eor_contract_id = ec.eor_contract_id
         inner join contracts as c
             on ec.contract_id = c.contract_id
-        left join {{ ref('stg_deel_public_eor__eor_sow') }} as eor_sow
+        left join {{ ref('stg_deel_public_stream__eorsow') }} as eor_sow
             on
                 t.eor_contract_id = eor_sow.eor_contract_id
                 and eor_sow.status = 'active'
@@ -200,12 +203,12 @@ terminations as (
         coalesce(peo.deactivated_at::date, c.completed_at::date) as termination_end_date,
         null as eor_desired_end_date
 
-    from {{ ref('stg_deel_peo__peo_employee_terminations') }} as t
-        inner join {{ ref('stg_deel_peo__peo_contracts') }} as peo
+    from {{ ref('stg_deel_peo_stream__peo_employee_terminations') }} as t
+        inner join {{ ref('stg_deel_peo_stream__peo_contracts') }} as peo
             on t.peo_contract_id = peo.id
         left join contracts as c
             on peo.deel_contract_id = c.contract_id
-        left join {{ ref('stg_deel_public__hris_termination_reasons') }} as htr
+        left join {{ ref('stg_deel_public_stream__hris_termination_reasons') }} as htr
             on
                 t.deel_termination_reason_id = htr.termination_reason_public_id
                 and htr.is_peo = true
@@ -243,14 +246,14 @@ terminations as (
         t.eligible_for_rehire_raw as is_eligible_for_rehire,
         t.created_at as termination_created_at,
         t.updated_at as termination_updated_at,
-        coalesce(t.effective_from, t.end_date) as termination_end_date,
+        t.effective_from as termination_end_date,
         null as eor_desired_end_date
-    from {{ ref('stg_deel_public__hris_termination_details') }} as t
-        left join {{ ref('stg_deel_public__hris_termination_reasons') }} as htr
+    from {{ ref('stg_deel_public_stream__hris_termination_details') }} as t
+        left join {{ ref('stg_deel_public_stream__hris_termination_reasons') }} as htr
             on t.termination_reason_id = htr.termination_reason_id
-        left join {{ ref('stg_deel_public__hris_termination_severance_requests') }} as htsr
+        left join {{ ref('stg_deel_public_stream__hris_termination_severance_requests_live') }} as htsr
             on t.termination_id = htsr.termination_details_id
-        left join {{ ref('stg_deel_public__hris_profiles') }} as executed_by_profile
+        left join {{ ref('stg_deel_public_stream__hris_profiles') }} as executed_by_profile
             on t.executed_by = executed_by_profile.user_id
         inner join contracts as c
             on t.contract_id = c.contract_id
@@ -314,9 +317,9 @@ final as (
         t.termination_updated_at
 
     from terminations as t
-        left join {{ ref('stg_deel_public__custom_termination_reasons') }} as ctr
+        left join {{ ref('stg_deel_public_stream__custom_termination_reasons_live') }} as ctr
             on t.custom_termination_reason_id = ctr.custom_termination_reason_id
-        left join {{ ref('stg_deel_public__termination_impacts') }} as term_impact
+        left join {{ ref('stg_deel_public_stream__termination_impacts') }} as term_impact
             on t.termination_impact_id = term_impact.termination_impact_id
         left join offboarding_reminders as reminders
             on t.contract_id = reminders.contract_id

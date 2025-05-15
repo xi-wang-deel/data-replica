@@ -11,7 +11,7 @@ models:
         description: |
           {{ doc("stg_deel_public_stream__hris_termination_details__termination_impact_id") }}
       
-      - name: hris_termination_detail_id
+      - name: termination_id
         description: |
           {{ doc("stg_deel_public_stream__hris_termination_details__id") }}
         data_tests:

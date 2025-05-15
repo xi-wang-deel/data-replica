@@ -14,7 +14,7 @@ with first_onboarding_deadlines as (
     select
         contract_id,
         min(deadline) as first_onboarding_deadline
-    from {{ ref('stg_deel_public__employee_onboarding_steps') }}
+    from {{ ref('stg_deel_public_stream__employee_onboarding_steps_live') }}
     where deadline is not null
     group by 1
 
@@ -23,7 +23,7 @@ with first_onboarding_deadlines as (
 withdrawal_transactions as (
 
     select distinct contract_id
-    from {{ ref('stg_deel_public__transactions') }}
+    from {{ ref('stg_deel_public_stream__transaction_live') }}
     where
         transaction_type = 'pay_out'
         and deleted_at is null
@@ -38,7 +38,7 @@ peo_invitations as (
     select
         contract_id,
         min(created_at) as invite_sent_at
-    from {{ ref('stg_deel_public__contract_events') }}
+    from {{ ref('stg_deel_public_stream__contractevents_live') }}
     where
         type = 'EMAIL_SENT'
         and (
@@ -60,10 +60,10 @@ hris_invitations as (
     select
         c.contract_id,
         min(emp.invitation_send_at) as invite_sent_at
-    from {{ ref('stg_deel_public__hris_employments') }} as emp
-        left join {{ ref('stg_deel_public__hris_profiles') }} as p
+    from {{ ref('stg_deel_public_stream__hris_employments') }} as emp
+        left join {{ ref('stg_deel_public_stream__hris_profiles') }} as p
             on emp.hris_profile_id = p.hris_profile_id
-        left join {{ ref('stg_deel_public__contract') }} as c
+        left join {{ ref('stg_deel_public_stream__contract') }} as c
             on emp.contract_oid = c.contract_oid
     where
         c.contract_type_main = 'hris'
@@ -77,7 +77,7 @@ other_invitations as (
     select
         contract_id,
         min(created_at) as invite_sent_at
-    from {{ ref('stg_deel_public__contract_events') }}
+    from {{ ref('stg_deel_public_stream__contractevents_live') }}
     where type = 'EMAIL_SENT'
     group by 1
 
@@ -88,7 +88,7 @@ onboarding_reminders as (
     select
         contract_id,
         count(*) as number_of_onboarding_reminders_sent
-    from {{ ref('stg_deel_public__contract_events') }}
+    from {{ ref('stg_deel_public_stream__contractevents_live') }}
     where
         type = 'EMAIL_SENT'
         and payload_type in (
@@ -102,7 +102,7 @@ onboarding_reminders as (
 background_checks as (
 
     select *
-    from {{ ref('stg_deel_verifications__background_checks') }}
+    from {{ ref('stg_deel_verifications_stream__background_checks') }}
     qualify row_number() over (partition by contract_oid order by updated_at desc) = 1
 
 ),
@@ -131,7 +131,7 @@ final as (
             else oi.invite_sent_at
         end as invite_sent_at,
         onbr.number_of_onboarding_reminders_sent
-    from {{ ref('stg_deel_public__contract') }} as c
+    from {{ ref('stg_deel_public_stream__contract') }} as c
         left join first_onboarding_deadlines as d
             on c.contract_id = d.contract_id
         left join withdrawal_transactions as w

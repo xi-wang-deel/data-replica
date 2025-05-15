@@ -13,7 +13,7 @@ with shield_contracts as (
     select
         contract_id,
         shield_agreement_datum_id
-    from {{ ref('stg_deel_public__shield_contracts') }}
+    from {{ ref('stg_deel_public_stream__shieldagreementdatumcontractconnections') }}
 ),
 
 shield_agreements as (
@@ -21,7 +21,7 @@ shield_agreements as (
         shield_agreement_id,
         msa_contract_id,
         client_legal_entity_id
-    from {{ ref('stg_deel_public__shield_agreements') }}
+    from {{ ref('stg_deel_public_stream__shieldagreementdata') }}
 ),
 
 final as (

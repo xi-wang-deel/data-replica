@@ -8,129 +8,134 @@
   )
 }}
 
+{%- set private_domains = "('gmail', 'letsdeel', 'yahoo', 'aol', 'googlemail', 'protonmail', 'proton',
+            'outlook', 'hotmail', 'msn', 'live', 'mail', 'heymail', 'qq', 'icloud', 'me', 'yandex', 't-online', 'gmx',
+            'fastmail', 'inbox', 'bk', 'rambler', 'seznam', 'freemail', 'mailfence', 'hushmail')" -%}
+
 with final as (
     select
-        -- Primary Key
-        id as profile_id,
 
-        -- IDs
-        salesforce_account_id,
+        id as profile_id,
+        public_id as profile_uuid,
         user_id,
-        is_mobility_individual_profile,
         icp_id,
-        is_shield_provider,
-        stripe_gb_customer_id,
-        company_id,
-        current_legal_entity_id,
-        last_organization_id,
-        is_financial_data_hidden,
-        public_id,
-        icp_ids,
-        address_id,
-        middle_name,
-        employee_details_id,
         employee_external_id,
+        personal_team as team_id,
+        last_team as last_team_id,
+        last_organization_id,
+        company_id,
+        address_id,
         stripe_customer_id,
+        stripe_gb_customer_id,
 
         -- Strings
-        electronic_payment_consent,
-        signature,
-        timezone,
-        referral_gift_country,
-        kyc,
-        preferred_first_name,
-        pic_url,
-        compliance_review,
-        currency,
-        job_title,
-        "_meta/op" as meta_op,
-        icp_name,
-        first_name,
-        icp_type,
-        preferred_last_name,
-        profile_type,
-        daas_worker_consent,
-        invitation_message,
-        country,
-        preferred_name,
-        email,
-        current_onboarding_step,
-        signature_url,
-        last_name,
-        preferred_date_picker_format,
-        citizen,
-        phone,
-        username,
+        coalesce(first_name, company['personal']['firstName']::varchar) as first_name,
+        middle_name,
+        coalesce(last_name, company['personal']['lastName']::varchar) as last_name,
 
-        -- Generate column which is not tracked through fivetran, Data Team needs to maintain this logic to align with postgres deel_public.profiles.
+        -- Name generation logic
         case
-            when (nullif(last_name, ''::text) is null)
+            when nullif(last_name, '') is null
                 then
                     case
-                        when (nullif(middle_name, ''::text) is null) then first_name
-                        else ((first_name || ' '::text) || middle_name)
+                        when nullif(middle_name, '') is null then first_name
+                        else first_name || ' ' || middle_name
                     end
-            when (nullif(first_name, ''::text) is null)
+            when nullif(first_name, '') is null
                 then
                     case
-                        when (nullif(last_name, ''::text) is null) then middle_name
-                        else ((middle_name || ' '::text) || last_name)
+                        when nullif(last_name, '') is null then middle_name
+                        else middle_name || ' ' || last_name
                     end
-            when (nullif(middle_name, ''::text) is null)
+            when nullif(middle_name, '') is null
                 then
                     case
-                        when (nullif(first_name, ''::text) is null) then last_name
-                        else ((first_name || ' '::text) || last_name)
+                        when nullif(first_name, '') is null then last_name
+                        else first_name || ' ' || last_name
                     end
-            else ((((first_name || ' '::text) || middle_name) || ' '::text) || last_name)
+            else first_name || ' ' || middle_name || ' ' || last_name
         end as name_generated,
 
         iff(name_generated = 'Deel', name_generated || ' ' || country, name_generated) as name,
+        email,
+        split_part(split_part(email, '@', 2), '.', 1) as domain,
+        iff(domain in {{ private_domains }}, 'private_domain', 'professional_domain') as domain_type,
+        profile_type,
+        case
+            when profile_type in ('client', 'client_temporary') then 'client'
+            when profile_type in ('contractor', 'direct_employee', 'hris_direct_employee', 'peo_employee') or employee = true then 'worker'
+            when profile_type is null then null
+            else 'other'
+        end as profile_category,
+        pic_url,
+        case
+            when company['phone']['number'] is not null then concat(company['phone']['code']::varchar, company['phone']['number']::varchar)
+            else company['phone']::varchar
+        end as phone_number,
+        job_title,
+        username,
+        signature,
+        timezone,
+        currency,
+        nullif(citizen, '') as citizen_country,
+        flags,
+        signature_url,
+        invitation_message,
+        current_onboarding_step,
+        compliance_review as first_time_invoice_review_status,
+        country,
+        lower(kyc) as kyc,
+
+        -- Age calculation
+        case
+            when date_trunc('year', dob) >= '1900-01-01' and date_trunc('year', dob) <= date_trunc('year', current_date)
+                then date_part('year', current_date) - date_part('year', dob)
+        end as age,
+
+        -- Age bracket
+        case
+            when age between 16 and 24 then '16 - 24'
+            when age between 25 and 34 then '25 - 34'
+            when age between 35 and 44 then '35 - 44'
+            when age between 45 and 54 then '45 - 54'
+            when age between 55 and 64 then '55 - 64'
+            when age between 65 and 80 then '65 - 80'
+        end as age_bracket,
+
+        -- Age bracket by year
+        case
+            when age >= 16 and date_part('year', dob) >= 2000 then 'Post 00s'
+            when date_part('year', dob) >= 1990 then 'Post 90s'
+            when date_part('year', dob) >= 1980 then 'Post 80s'
+            when date_part('year', dob) >= 1970 then 'Post 70s'
+            when date_part('year', dob) >= 1900 and date_part('year', dob) < 1970 then 'Pre 70s'
+        end as age_bracket_year,
 
         -- Numerics
-        flags,
         deel_fee_percent,
-        last_team,
-        personal_team,
 
         -- Booleans
-        is_internal_icp,
-        global_payroll_agent,
-        auto_approve_withdrawal,
-        paper_tax_form,
-        employee,
-        has_accepted_get_hired_program,
-        is_auto_pay_enabled,
-        date_of_birth_consent,
         is_eor,
         is_auto_withdraw_enabled,
+        is_auto_pay_enabled,
         is_own_shareholder,
-        has_booked_demo,
+        auto_approve_withdrawal as has_auto_approve_withdrawal,
+        employee as is_employee,
+        coalesce(dashboard['isPeopleListEnabled']::boolean, false) as is_hris_beta_flag,
+        coalesce(has_accepted_get_hired_program, false) as has_accepted_get_hired_program,
 
         -- Dates
+        current_onboarding_step_date,
+        dob as birth_date,
 
         -- Timestamps
-
-        -- Semi-structured data
-        company,
-
-        dashboard,
-        data,
-
-        -- Other
-        daas_worker_consent_date,
-        book_demo_date,
-        dob,
-        electronic_payment_consent_date,
-        current_onboarding_step_date,
+        last_login,
         created_at,
-        flow_published_at,
         updated_at,
-        archived_at,
-        last_login
+        archived_at
 
     from {{ source('deel_public_stream', 'profile_live') }}
-    where meta_op != 'd'
+    where "_meta/op" != 'd'
 )
 
 select *

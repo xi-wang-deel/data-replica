@@ -10,34 +10,24 @@
 
 with final as (
     select
-        -- Primary Key
-        id as contract_events_id,
-
         -- IDs
-        adminuserid,
-        contractid,
-        profileid,
+        id as contract_event_id,
+        contractid as contract_id,
+        adminuserid as admin_user_id,
+        profileid as profile_id,
         public_id,
 
         -- Strings
-        "_meta/op" as meta_op,
         type,
-
-        -- Numerics
-
-        -- Booleans
-
-        -- Dates
+        payload['type'] as payload_type,
+        payload['to'] as email_address,
 
         -- Timestamps
+        createdat as created_at,
+        updatedat as updated_at,
 
         -- Semi-structured data
-        payload,
-
-        -- Other
-        createdat,
-        flow_published_at,
-        updatedat
+        payload
 
     from {{ source('deel_public_stream', 'contractevents_live') }}
     where "_meta/op" != 'd'

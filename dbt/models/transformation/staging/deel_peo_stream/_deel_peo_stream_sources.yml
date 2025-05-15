@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: deel_peo_stream
+    schema: deel_peo_stream
+    database: RAW
+    tables:
+      - name: peo_contracts
+      - name: peo_employee_terminations

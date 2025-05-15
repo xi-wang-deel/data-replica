@@ -15,7 +15,7 @@ models:
         description: |
           {{ doc("stg_deel_public_stream__contractevents_live__contractid") }}
       
-      - name: contract_events_id
+      - name: contract_event_id
         description: |
           {{ doc("stg_deel_public_stream__contractevents_live__id") }}
         data_tests:

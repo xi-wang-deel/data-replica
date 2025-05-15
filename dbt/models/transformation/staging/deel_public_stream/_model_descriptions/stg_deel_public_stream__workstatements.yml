@@ -31,7 +31,7 @@ models:
         description: |
           {{ doc("stg_deel_public_stream__workstatements__delegateeid") }}
       
-      - name: workstatement_id
+      - name: work_statement_id
         description: |
           {{ doc("stg_deel_public_stream__workstatements__id") }}
         data_tests:

@@ -30,7 +30,7 @@ with final as (
         contract_type,
 
         -- Numerics
-        hourly_rate,
+        hourly_rate as contract_hourly_rate,
 
         -- Booleans
         is_embedded_payroll,

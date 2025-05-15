@@ -10,61 +10,39 @@
 
 with final as (
     select
-        -- Primary Key
-        id as contract_termination_id,
-
         -- IDs
-        termination_impact_id,
-        parent_work_statement_id,
-        contract_id,
-        amended_contract_termination_id,
-        initiated_by_profile_id,
+        id as contract_termination_id,
         termination_reason_id,
-        public_id,
-        initiated_by_side,
+        initiated_by_profile_id,
+        contract_id,
         termination_letter_id,
-        applied_work_statement_id,
+        termination_impact_id,
         custom_termination_reason_id,
-        organization_id,
+        amended_contract_termination_id,
 
         -- Strings
-        eligible_for_rehire_type,
-        "_meta/op" as meta_op,
-        attachment_key,
-        payment_strategy,
-        application_type,
-        applied_application_type,
-        version_status,
-        source_type,
-        message_from_initiator,
-        action_type,
-        prolongation_type,
-        termination_reason_description,
-        termination_type,
-        update_status,
-        attachment_filename,
+        initiated_by_side,
         eligible_for_rehire_reason,
+        eligible_for_rehire_type as eligible_for_rehire_raw,
+        application_type,
+        payment_strategy,
+        version_status,
+        prolongation_type,
 
         -- Numerics
 
         -- Booleans
+        coalesce(eligible_for_rehire_type = 'YES', false) as is_eligible_for_rehire,
 
         -- Dates
+        completion_date,
         completion_plain_date,
-        termination_notice_date,
 
         -- Timestamps
+        created_at,
+        updated_at
 
         -- Semi-structured data
-
-        -- Other
-        flow_published_at,
-        termination_notice_timestamp,
-        updated_at,
-        completion_date,
-        attachment_updated_at,
-        deleted_at,
-        created_at
 
     from {{ source('deel_public_stream', 'contract_terminations_live') }}
     where "_meta/op" != 'd'

@@ -9,55 +9,43 @@
 }}
 
 with final as (
-    select
-        -- Primary Key
-        id as team_id,
 
+    {%- set shield_ids = "(28804, 110111, 110113, 110116, 110293, 110447, 112149, 112592)" -%}
+
+    select
         -- IDs
-        organizationid,
-        public_id,
-        companyid,
-        debuglegalentityid,
-        ownerid,
-        archiver_id,
+        id as team_id,
+        companyid as company_id,
+        organizationid as organization_id,
+        ownerid as owner_id,
+        debuglegalentityid as legal_entity_id,
 
         -- Strings
-        generalledgeraccount,
-        country,
-        "_meta/op" as meta_op,
-        picurl,
-        massapprove,
         name,
+        country,
+        picurl as pic_url,
 
         -- Numerics
-        deelfeepercent,
+        deelfeepercent as deel_fee_percent,
         invoicereviewdays,
-        approvesrequired,
+        approvesrequired as approvers_required,
 
         -- Booleans
-        isautopayenabled,
+        isautopayenabled as is_auto_pay_enabled,
+        iff(name ilike '%shield%' or id in {{ shield_ids }}, true, isdeelshield) as is_deel_shield,
         is_hris_approve_enabled,
-        isdeelshield,
 
         -- Dates
 
         -- Timestamps
+        createdat as created_at,
+        updatedat as updated_at,
 
         -- Semi-structured data
-
-        external_metadata,
-        company,
-
-        -- Other
-        createdat,
-        massapprovelockedat,
-        flow_published_at,
-        deletedat,
-        archived_at,
-        updatedat
+        company
 
     from {{ source('deel_public_stream', 'teams_live') }}
-    where meta_op != 'd'
+    where "_meta/op" != 'd'
 )
 
 select *

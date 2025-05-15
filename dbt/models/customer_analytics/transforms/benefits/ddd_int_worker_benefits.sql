@@ -174,6 +174,9 @@ final as (
         and ecb.ended_at is null
         and (ecb.ba_contract_benefit_id is not null or peo_benefits.peo_employee_benefit_id is not null)
         and c.status not in ('cancelled', 'rejected', 'user_cancelled', 'completed', 'under_review')
+
+    -- Add this qualify because the inclusion of test contracts in the Estuary stream is causing duplicates from QLE table
+    qualify row_number() over (partition by unique_key order by qle_date desc) = 1
 )
 
 select *

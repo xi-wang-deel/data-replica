@@ -13,7 +13,7 @@ with direct_managers as (
     select
         hr.child_hris_profile_id as hris_profile_id,
         hr.parent_hris_profile_id as manager_hris_profile_id
-    from {{ ref('stg_deel_public__hris_relationships') }} as hr
+    from {{ ref('stg_deel_public_stream__hris_relationships') }} as hr
     where
         hr.child_hris_profile_id is not null
         and hr.parent_hris_profile_id is not null
@@ -37,7 +37,7 @@ hris_profiles as ( -- Get spine of all HRIS profiles
         org.organization_uuid,
         hp.address_id,
         hp.worker_id,
-        hp.zavvy_company_user_id,
+        --         hp.zavvy_company_user_id, -- Not in Estuary stream
         hp.external_id,
         hp.slack_user_id,
 
@@ -66,12 +66,12 @@ hris_profiles as ( -- Get spine of all HRIS profiles
         hp.start_date,
         hp.created_at
 
-    from {{ ref('stg_deel_public__hris_profiles') }} as hp
+    from {{ ref('stg_deel_public_stream__hris_profiles') }} as hp
         left join direct_managers as dm
             on hp.hris_profile_id = dm.hris_profile_id
-        left join {{ ref('stg_deel_public__hris_profiles') }} as manager_information
+        left join {{ ref('stg_deel_public_stream__hris_profiles') }} as manager_information
             on dm.manager_hris_profile_id = manager_information.hris_profile_id
-        left join {{ ref('stg_deel_public__organizations') }} as org
+        left join {{ ref('stg_deel_public_stream__organizations') }} as org
             on hp.organization_id = org.organization_id
 ),
 
@@ -91,8 +91,8 @@ hris_address as ( -- CTE to bring information about Deelers' addresses
             iff(a.country is not null, a.country, '')
         ) as full_address
 
-    from {{ ref('stg_deel_public__hris_profile_addresses') }} as hpa
-        left join {{ ref('stg_deel_public__addresses') }} as a
+    from {{ ref('stg_deel_public_stream__hris_profile_addresses_live') }} as hpa
+        left join {{ ref('stg_deel_public_stream__addresses') }} as a
             on hpa.address_id = a.address_id
 
     qualify row_number() over (partition by hpa.hris_profile_id order by hpa.created_at desc) = 1 -- gets the most recent address entry
@@ -100,12 +100,12 @@ hris_address as ( -- CTE to bring information about Deelers' addresses
 
 eeo_base as ( -- CTE to be used as a base for EEO data
     select
-        pd.hris_profile_demographics_id,
+        pd.hris_profile_demographic_id,
         pd.hris_profile_id,
         pdo.demographic_option_type,
         pdo.name
-    from {{ ref('stg_deel_public__new_hris_profile_demographics') }} as pd
-        left join {{ ref('stg_deel_public__hris_profile_demographic_options') }} as pdo
+    from {{ ref('stg_deel_public_stream__new_hris_profile_demographics_live') }} as pd
+        left join {{ ref('stg_deel_public_stream__hris_profile_demographic_options_live') }} as pdo
             on pd.hris_profile_demographic_option_id = pdo.hris_profile_demographic_option_id
 ),
 
@@ -130,7 +130,7 @@ nationalities as ( -- CTE to bring information about Deelers' nationalities
         hris_profile_id,
         code,
         created_at
-    from {{ ref('stg_deel_public__hris_profile_nationalities') }}
+    from {{ ref('stg_deel_public_stream__hris_profile_nationalities_live') }}
 
     qualify row_number() over (partition by hris_profile_id order by created_at desc) = 1 -- gets the most recent nationality entry
 ),
@@ -139,10 +139,10 @@ work_location as (
     select
         hpl.hris_profile_id,
         hl.name as work_location
-    from {{ ref('stg_deel_public__hris_profile_labels') }} as hpl
+    from {{ ref('stg_deel_public_stream__hris_profile_labels_live') }} as hpl
         left join {{ ref('stg_deel_public__hris_labels') }} as hl
             on hpl.hris_label_id = hl.hris_label_id
-        left join {{ ref('stg_deel_public__hris_label_groups') }} as hlg
+        left join {{ ref('stg_deel_public_stream__hris_label_groups_live') }} as hlg
             on
                 hl.hris_label_group_id = hlg.hris_label_group_id
                 and hlg.name = 'Work Location'
@@ -152,11 +152,11 @@ worker_department as (
     select
         hpos.hris_profile_id,
         ht.hris_team_name as department
-    from {{ ref('stg_deel_public__hris_org_structures') }} as hos
-        inner join {{ ref('stg_deel_public__hris_teams') }} as ht
+    from {{ ref('stg_deel_public_stream__hris_org_structures_live') }} as hos
+        inner join {{ ref('stg_deel_public_stream__hris_teams_live') }} as ht
             on
                 hos.hris_org_structure_id = ht.hris_org_structure_id
-        inner join {{ ref('stg_deel_public__hris_positions') }} as hpos
+        inner join {{ ref('stg_deel_public_stream__hris_positions_live') }} as hpos
             on
                 ht.hris_team_id = hpos.hris_team_id
                 and hpos.is_supportive = false
@@ -173,31 +173,31 @@ org_structures as (
                 'positions', positions
             )
         ) as org_structures
-            from (
-                select
-                    hpos.hris_profile_id,
-                    hstruct.hris_org_structure_id,
-                    hstruct.org_structure_name,
-                    array_agg(
-                        object_construct(
-                            'team', hteam.hris_team_name,
-                            'teamId', hteam.hris_team_id,
-                            'role', hr.role_name,
-                            'roleId', hr.role_uuid,
-                            'supportive', hpos.is_supportive
-                        )
-                    ) as positions
-                from {{ ref('stg_deel_public__hris_positions') }} as hpos
-                    inner join {{ ref('stg_deel_public__hris_teams') }} as hteam
-                        on hteam.hris_team_id = hpos.hris_team_id
-                    inner join {{ ref('stg_deel_public__hris_org_structures') }} as hstruct
-                        on hstruct.hris_org_structure_id = hteam.hris_org_structure_id
-                    left join {{ ref('stg_deel_public__roles') }} as hr
-                        on hr.role_uuid = hpos.role_id
-                where hpos.is_supportive = false
-                group by hpos.hris_profile_id, hstruct.hris_org_structure_id, hstruct.org_structure_name
+    from (
+        select
+            hpos.hris_profile_id,
+            hstruct.hris_org_structure_id,
+            hstruct.org_structure_name,
+            array_agg(
+                object_construct(
+                    'team', hteam.hris_team_name,
+                    'teamId', hteam.hris_team_id,
+                    'role', hr.role_name,
+                    'roleId', hr.role_uuid,
+                    'supportive', hpos.is_supportive
+                )
+            ) as positions
+        from {{ ref('stg_deel_public_stream__hris_positions_live') }} as hpos
+            inner join {{ ref('stg_deel_public_stream__hris_teams_live') }} as hteam
+                on hpos.hris_team_id = hteam.hris_team_id
+            inner join {{ ref('stg_deel_public_stream__hris_org_structures_live') }} as hstruct
+                on hteam.hris_org_structure_id = hstruct.hris_org_structure_id
+            left join {{ ref('stg_deel_public_stream__roles_live') }} as hr
+                on hpos.role_id = hr.role_uuid
+        where hpos.is_supportive = false
+        group by all
     )
-    group by 1
+    group by all
 ),
 
 final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional attributes
@@ -209,7 +209,7 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
         hp.organization_uuid,
         hp.address_id,
         hp.worker_id,
-        hp.zavvy_company_user_id,
+        --         hp.zavvy_company_user_id, -- Not in Estuary stream
         hp.external_id,
         hp.slack_user_id,
         c.hris_employment_id,
@@ -220,11 +220,11 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
         c.contract_id,
         c.employee_number,
         case
-            when employee_type in ('EMPLOYEE_FT') then 'Full Time'
-            when employee_type in ('EMPLOYEE_PT') then 'Part Time'
-            when employee_type in ('ON_LEAVE') then 'On Leave'
-            when employee_type in ('TERMINATED') then 'Terminated'
-            else employee_type::text
+            when c.employee_type in ('EMPLOYEE_FT') then 'Full Time'
+            when c.employee_type in ('EMPLOYEE_PT') then 'Part Time'
+            when c.employee_type in ('ON_LEAVE') then 'On Leave'
+            when c.employee_type in ('TERMINATED') then 'Terminated'
+            else c.employee_type::text
         end as employee_type,
         hp.manager_hris_profile_oid as manager_deel_people_id,
         hp.manager_worker_id,
@@ -322,9 +322,9 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
     from hris_profiles as hp
         left join {{ ref('ddd_int_worker_contracts') }} as c
             on hp.hris_profile_id = c.hris_profile_id
-        left join {{ ref('stg_deel_public__profile') }} as p
+        left join {{ ref('stg_deel_public_stream__profile') }} as p
             on c.contractor_profile_id = p.profile_id
-        left join {{ ref('stg_deel_public__addresses') }} as a
+        left join {{ ref('stg_deel_public_stream__addresses') }} as a
             on hp.address_id = a.address_id
         left join hris_address as ha
             on hp.hris_profile_id = ha.hris_profile_id

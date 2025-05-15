@@ -67,7 +67,7 @@ models:
         description: |
           {{ doc("stg_deel_public_stream__eorcontracts__country_data_version_id") }}
       
-      - name: eorcontract_id
+      - name: eor_contract_id
         description: |
           {{ doc("stg_deel_public_stream__eorcontracts__id") }}
         data_tests:

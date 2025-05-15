@@ -10,23 +10,20 @@
 
 with final as (
     select
-        -- Primary Key
-        id as hris_termination_reason_id,
-
         -- IDs
-        public_id,
+        id as termination_reason_id,
+        public_id as termination_reason_public_id,
         organization_id,
 
         -- Strings
         termination_reason,
-        "_meta/op" as meta_op,
 
         -- Numerics
 
         -- Booleans
-        is_global_payroll,
-        is_peo,
         is_common,
+        is_global_payroll,
+        is_peo
 
         -- Dates
 
@@ -34,13 +31,8 @@ with final as (
 
         -- Semi-structured data
 
-        termination_types,
-
-        -- Other
-        flow_published_at
-
     from {{ source('deel_public_stream', 'hris_termination_reasons_live') }}
-    where meta_op != 'd'
+    where "_meta/op" != 'd'
 )
 
 select *

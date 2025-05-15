@@ -10,51 +10,39 @@
 
 with final as (
     select
-        -- Primary Key
-        id as payroll_event_id,
 
         -- IDs
+        id as payroll_event_id,
+        payroll_settings_id,
+        reference as payroll_cycle_reference,
         payroll_schedule_id,
         payroll_calendar_id,
         global_ledger_log_id,
-        payroll_settings_id,
 
         -- Strings
-        payment_method,
-        net_salaries_payer_type,
-        client_report_file_key,
-        action_state,
         state,
-        reference,
-        "_meta/op" as meta_op,
-        name,
-        type,
-        description,
+        action_state,
+        type as payroll_event_type,
+        payment_method as payroll_payment_method,
 
         -- Numerics
-        created_by,
-        current_version,
-        updated_by,
+        current_version as payroll_current_version,
 
         -- Booleans
         is_created_by_admin,
-        is_approved_by_admin,
-        is_eligible_for_pts_report,
 
         -- Dates
-        end as payroll_event_end,
-        "start" as payroll_event_start,
+        "start" as cycle_start_date,
+        end as cycle_end_date,
 
-        -- Timestamps
 
-        -- Semi-structured data
-        metadata,
-
-        -- Other
-        flow_published_at,
+        -- timestamps
+        lock as cycle_lock_at,
         created_at,
         updated_at,
-        lock
+
+        -- Semi-structured data
+        metadata -- to be transformed downstream
 
     from {{ source('deel_employment_stream', 'payroll_events') }}
     where "_meta/op" != 'd'

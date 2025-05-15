@@ -22,7 +22,7 @@ with contracts as (
         contract_type,
         completion_date::date as completion_date,
         iff(completed_at::date <= current_date, completed_at::date, null) as actual_end_date
-    from {{ ref('stg_deel_public__contract') }}
+    from {{ ref('stg_deel_public_stream__contract') }}
 ),
 
 /* MAIN SOURCE WITH ACTIVE EMPLOYMENT TERM FOR ALL CONTRACTS: HRIS, PEO, GP, IC AND EOR */
@@ -47,8 +47,8 @@ base_hris_employments as ( --one row per contract / hris_employment_id
         s_he.start_date,
         s_he.completion_date as expected_end_date,
         to_timestamp_ntz(s_hc.created_at) as hris_compensation_created_at
-    from {{ ref('stg_deel_public__hris_employments') }} as s_he
-        left join {{ ref('stg_deel_public__hris_compensations') }} as s_hc
+    from {{ ref('stg_deel_public_stream__hris_employments') }} as s_he
+        left join {{ ref('stg_deel_public_stream__hris_compensations') }} as s_hc
             on s_he.hris_employment_id = s_hc.hris_employment_id
         inner join contracts as c
             on s_he.contract_oid = c.contract_oid
@@ -86,8 +86,8 @@ base_employment_terms as ( --could have multiples rows per contract
         s_et.effective_date as employment_term_effective_date,
         -- some contracts have the same created_at, fivetran_synced_at and status. Need to order by multiples fields
         row_number() over (partition by s_e.employment_id order by s_et.created_at desc, employment_term_status asc, s_et.rate desc) as rn
-    from {{ ref('stg_deel_employment__employments') }} as s_e
-        left join {{ ref('stg_deel_employment__employment_terms') }} as s_et
+    from {{ ref('stg_deel_employments_stream__employments') }} as s_e
+        left join {{ ref('stg_deel_employments_stream__employment_terms') }} as s_et
             on s_e.employment_id = s_et.employment_id
 ),
 
@@ -108,7 +108,7 @@ base_work_statements as ( --could have multiples rows per contract
         i_ws.cycle_scale as payment_cycle_scale,
         to_timestamp_ntz(i_ws.completion_date)::date as expected_end_date,
         coalesce(i_ws.to_be_applied_date, i_ws.effective_plain_date) as employment_term_effective_date
-    from {{ ref('stg_deel_public__work_statements') }} as i_ws
+    from {{ ref('stg_deel_public_stream__workstatements') }} as i_ws
         left join contracts as c
             on i_ws.contract_id = c.contract_id
     qualify row_number() over (partition by i_ws.contract_id, i_ws.status order by i_ws.created_at desc) = 1
@@ -120,7 +120,7 @@ base_hourly_eor as ( --to be fix scale and rate for HOURLY EOR contracts
         contract_oid,
         contract_hourly_rate as compensation_rate,
         'hourly' as compensation_scale
-    from {{ ref('stg_deel_time_tracking__contracts') }}
+    from {{ ref('stg_deel_time_tracking_stream__contracts') }}
     where
         contract_type = 'EOR'
         and is_hourly
@@ -142,8 +142,8 @@ eor_sow as (
         es.effective_date,
         es.status,
         es.scope
-    from {{ ref('stg_deel_public_eor__eor_sow') }} as es
-        inner join {{ ref('stg_deel_public__eor_contracts') }} as ec
+    from {{ ref('stg_deel_public_stream__eorsow') }} as es
+        inner join {{ ref('stg_deel_public_stream__eorcontracts') }} as ec
             on es.eor_contract_id = ec.eor_contract_id
         inner join contracts as c
             on ec.contract_id = c.contract_id
@@ -573,8 +573,8 @@ hris_profiles as (
         org.organization_uuid,
         hp.user_id,
         hp.worker_id
-    from {{ ref('stg_deel_public__hris_profiles') }} as hp
-        left join {{ ref('stg_deel_public__organizations') }} as org
+    from {{ ref('stg_deel_public_stream__hris_profiles') }} as hp
+        left join {{ ref('stg_deel_public_stream__organizations') }} as org
             on hp.organization_id = org.organization_id
 ),
 

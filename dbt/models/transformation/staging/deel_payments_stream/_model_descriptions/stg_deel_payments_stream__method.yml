@@ -1,0 +1,141 @@
+version: 2
+
+models:
+  - name: stg_deel_payments_stream__method
+    config:
+      group: eor
+    description:  |
+
+      Table description
+
+    columns:
+      - name: payment_method_chain_id
+        description: |
+          {{ doc("stg_deel_payments_stream__method__payment_method_chain_id") }}
+
+      - name: payment_method_id
+        description: |
+          {{ doc("stg_deel_payments_stream__method__payment_method_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payment_method_uuid
+        description: |
+          {{ doc("stg_deel_payments_stream__method__payment_method_uuid") }}
+
+      - name: address_line_1
+        description: |
+          {{ doc("stg_deel_payments_stream__method__address_line_1") }}
+
+      - name: address_line_2
+        description: |
+          {{ doc("stg_deel_payments_stream__method__address_line_2") }}
+
+      - name: bank_country_code
+        description: |
+          {{ doc("stg_deel_payments_stream__method__bank_country_code") }}
+
+      - name: bank_name
+        description: |
+          {{ doc("stg_deel_payments_stream__method__bank_name") }}
+
+      - name: beneficiary_account_number
+        description: |
+          {{ doc("stg_deel_payments_stream__method__beneficiary_account_number") }}
+
+      - name: beneficiary_bank_name
+        description: |
+          {{ doc("stg_deel_payments_stream__method__beneficiary_bank_name") }}
+
+      - name: city
+        description: |
+          {{ doc("stg_deel_payments_stream__method__city") }}
+
+      - name: client_ref
+        description: |
+          {{ doc("stg_deel_payments_stream__method__client_ref") }}
+
+      - name: client_type
+        description: |
+          {{ doc("stg_deel_payments_stream__method__client_type") }}
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_payments_stream__method__country_code") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_payments_stream__method__currency") }}
+
+      - name: data
+        description: |
+          {{ doc("stg_deel_payments_stream__method__data") }}
+
+      - name: full_name
+        description: |
+          {{ doc("stg_deel_payments_stream__method__full_name") }}
+
+      - name: funds_distribution
+        description: |
+          {{ doc("stg_deel_payments_stream__method__funds_distribution") }}
+
+      - name: iban
+        description: |
+          {{ doc("stg_deel_payments_stream__method__iban") }}
+
+      - name: is_active_version
+        description: |
+          {{ doc("stg_deel_payments_stream__method__is_active_version") }}
+
+      - name: is_default
+        description: |
+          {{ doc("stg_deel_payments_stream__method__is_default") }}
+
+      - name: method_name
+        description: |
+          {{ doc("stg_deel_payments_stream__method__method_name") }}
+
+      - name: original_name
+        description: |
+          {{ doc("stg_deel_payments_stream__method__original_name") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("stg_deel_payments_stream__method__payment_method") }}
+
+      - name: postal_code
+        description: |
+          {{ doc("stg_deel_payments_stream__method__postal_code") }}
+
+      - name: provider
+        description: |
+          {{ doc("stg_deel_payments_stream__method__provider") }}
+
+      - name: provider_ref
+        description: |
+          {{ doc("stg_deel_payments_stream__method__provider_ref") }}
+
+      - name: province_state
+        description: |
+          {{ doc("stg_deel_payments_stream__method__province_state") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_payments_stream__method__status") }}
+
+      - name: swift_bic
+        description: |
+          {{ doc("stg_deel_payments_stream__method__swift_bic") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("stg_deel_payments_stream__method__archived_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payments_stream__method__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payments_stream__method__updated_at") }}

@@ -10,37 +10,26 @@
 
 with final as (
     select
-        -- Primary Key
-        id as hris_org_structure_id,
-
         -- IDs
-        external_id,
-        last_auto_gen_external_id,
-        auto_gen_hris_teams_external_id,
+        id as hris_org_structure_id,
         organization_id,
+        external_id,
 
         -- Strings
-        "_meta/op" as meta_op,
-        name,
-        type,
+        name as org_structure_name,
+        type as org_structure_type,
 
         -- Numerics
 
         -- Booleans
-        enable_roles,
-        is_mandatory,
+        enable_roles as are_roles_enabled,
         is_multiselect,
 
         -- Dates
 
         -- Timestamps
-
-        -- Semi-structured data
-
-        -- Other
-        updated_at,
-        flow_published_at,
-        created_at
+        created_at,
+        updated_at
 
     from {{ source('deel_public_stream', 'hris_org_structures_live') }}
     where "_meta/op" != 'd'

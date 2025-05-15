@@ -43,7 +43,7 @@ with final as (
         invoice_issue_date,
         "start" as payment_cycle_start,
         updated_at,
-        due,
+        due as due_at,
         created_at,
         end as payment_cycle_end,
         flow_published_at

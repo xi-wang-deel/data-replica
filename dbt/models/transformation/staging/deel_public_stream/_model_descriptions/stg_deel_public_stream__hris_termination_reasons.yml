@@ -15,7 +15,7 @@ models:
         description: |
           {{ doc("stg_deel_public_stream__hris_termination_reasons__organization_id") }}
       
-      - name: hris_termination_reason_id
+      - name: termination_reason_id
         description: |
           {{ doc("stg_deel_public_stream__hris_termination_reasons__id") }}
         data_tests:

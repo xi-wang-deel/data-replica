@@ -10,94 +10,114 @@
 
 with final as (
     select
-        -- Primary Key
-        id as contract_id,
 
         -- IDs
-        job_title_id,
-        eor_team_id,
-        team_id,
-        signature_request_id,
-        organization_id,
-        hris_profile_id,
+        id as contract_id,
         oid as contract_oid,
-        creator_id,
-        seniority_id,
-        client_id,
+        organization_id,
         client_legal_entity_id,
-        contractor_legal_entity_id,
-        document_template_id,
+        client_id as client_profile_id,
+        contractor_id as contractor_profile_id,
+        creator_id as creator_profile_id,
+        eor_team_id,
+        hris_profile_id,
+        team_id,
         template_id,
-        contractor_id,
-        is_paid_outside_of_deel,
+        job_title_id,
+        seniority_id,
+        document_template_id as custom_template_id,
+        signature_request_id,
 
         -- Strings
-        who_reports,
-        timezone,
-        job_title_name,
-        expected_contractor_email,
-        name,
-        note,
-        special_clause,
-        state,
-        country,
-        document_renderer_type,
-        missing_onboarding_data_reject_reason,
-        invited_client_email,
-        work_permit_type,
-        currency,
-        attachment,
-        first_sign,
-        "_meta/op" as meta_op,
-        contractor_expected_first_name,
-        shield_shielded_status,
-        contractor_expected_last_name,
+        'https://admin.deel.network/contracts/' || contract_oid as admin_dash_link,
         status,
-        invited_contractor_email,
-        contractor_signature,
+        name,
+        data['additionalInfo']['lastName']::text as last_name,
+        state,
+        job_title_name,
         contract_type,
+        {{ generate_contract_type_group('contract_type') }} as contract_type_group,
+        {{ generate_contract_type_main('contract_type') }} as contract_type_main,
+        first_sign,
+        currency,
+        country,
+        case timezone
+            when 'Europe/Saratov' then 'Etc/GMT-4'
+            when 'Africa/Casablanca' then 'Etc/GMT-1'
+            when 'Europe/Saratov' then 'Etc/GMT-4'
+            when 'Asia/Atyrau' then 'Etc/GMT-5'
+            when 'Asia/Qostanay' then 'Etc/GMT-6'
+            when 'Asia/Yangon' then 'Asia/Rangoon'
+            when 'Asia/Famagusta' then 'Asia/Nicosia'
+            when 'America/Nuuk' then 'America/Godthab'
+            when 'America/Punta_Arenas' then 'America/Santiago'
+            when 'London' then 'Europe/London'
+            when 'New York' then 'America/New_York'
+            when 'Mumbai' then 'Asia/Kolkata'
+            else timezone
+        end as timezone,
+        invited_client_email,
+        note,
+        who_reports,
+        invited_contractor_email,
         description,
-        pdf,
+        special_clause,
         client_signature,
+        pdf,
+        attachment,
+        contractor_signature,
+        lower(data['additionalInfo']['gender']::string) as gender,
+        data['additionalInfo']['nrn']::string as national_register_number,
+        case
+            when termination_notice_days = 0 then '1. 0'
+            when termination_notice_days <= 9 then '2. 1-9'
+            when termination_notice_days >= 10 then '3. 10+'
+        end as termination_notice_days_group,
+        iff(datediff('day', current_timestamp(), effective_date) >= 0, datediff('day', current_timestamp(), effective_date), null) as days_to_start,
 
-        -- Numerics
+        -- Numbers
         termination_notice_days,
         withholding_tax_percentage,
-        initial_termination_notice_days,
+        iff(
+            client_signed_at is not null and contractor_signed_at is not null,
+            datediff('day', created_at, greatest(client_signed_at, contractor_signed_at)),
+            null
+        ) as time_to_countersign,
+        case
+            when datediff('day', current_timestamp(), effective_date) between 0 and 1 then 'a) Starting in 1 day'
+            when datediff('day', current_timestamp(), effective_date) between 2 and 3 then 'b) Starting in 3 days'
+            when datediff('day', current_timestamp(), effective_date) between 4 and 5 then 'c) Starting in 5 days'
+            when datediff('day', current_timestamp(), effective_date) between 6 and 10 then 'd) Starting in 10 days'
+            when datediff('day', current_timestamp(), effective_date) > 10 then 'e) Starting after 10 days'
+        end as days_to_start_bucket,
 
         -- Booleans
+        invited_contractor_email is not null as is_contractor_invited,
         is_main_income,
         country_specific_check_items_done,
-        is_attachment_signed,
-        skip_releasing_balance,
+        coalesce(data['docsAreMandatory']::string, 'true') as has_required_docs,
+        is_paid_outside_of_deel,
 
         -- Dates
-        completion_plain_date,
-        effective_plain_date,
-        initial_effective_plain_date,
+        to_timestamp_ntz(case
+            when status in ('in_progress', 'processing_payment', 'waiting_for_client_payment') then null
+            else completed_at
+        end) as completed_at,
+        to_timestamp_ntz(completion_date) as completion_date,
+        effective_date,
+        initial_effective_date,
+        signed_completion_date,
 
         -- Timestamps
-
-        -- Semi-structured data
-        data,
-
-        -- Other
-        termination_notice_date,
-        effective_date,
-        updated_at,
-        contractor_signed_at,
-        completed_at,
-        activated_at,
+        to_timestamp_ntz(client_signed_at) as client_signed_at,
+        to_timestamp_ntz(contractor_signed_at) as contractor_signed_at,
         additional_information_reviewed_at,
-        initial_effective_date,
-        deactivated_at,
-        deleted_at,
-        signed_completion_date,
-        created_at,
-        cancelled_at,
-        client_signed_at,
-        completion_date,
-        flow_published_at
+        to_timestamp_ntz(activated_at) as activated_at,
+        to_timestamp_ntz(deactivated_at) as deactivated_at,
+        to_timestamp_ntz(created_at) as created_at,
+        to_timestamp_ntz(updated_at) as updated_at,
+        -- Variant
+        data
 
     from {{ source('deel_public_stream', 'contract_live') }}
     where "_meta/op" != 'd'

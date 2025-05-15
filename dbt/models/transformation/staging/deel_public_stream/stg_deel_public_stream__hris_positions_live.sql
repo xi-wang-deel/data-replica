@@ -10,31 +10,22 @@
 
 with final as (
     select
-        -- Primary Key
-        id as hris_position_id,
-
         -- IDs
-        role_id,
-        organization_id,
+        id as hris_position_id,
         hris_profile_id,
         hris_team_id,
+        role_id,
 
         -- Strings
-        "_meta/op" as meta_op,
 
         -- Numerics
 
         -- Booleans
-        supportive,
+        supportive as is_supportive,
 
         -- Dates
 
         -- Timestamps
-
-        -- Semi-structured data
-
-        -- Other
-        flow_published_at,
         created_at,
         updated_at
 

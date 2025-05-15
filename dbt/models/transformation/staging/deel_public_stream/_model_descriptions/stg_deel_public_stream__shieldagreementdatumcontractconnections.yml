@@ -7,7 +7,7 @@ models:
     description: |
       This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.SHIELDAGREEMENTDATUMCONTRACTCONNECTIONS source for downstream data modeling.
     columns:
-      - name: contractid
+      - name: contract_id
         description: |
           {{ doc("stg_deel_public_stream__shieldagreementdatumcontractconnections__contractid") }}
         data_tests:

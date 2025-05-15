@@ -10,60 +10,52 @@
 
 with final as (
     select
-        -- Primary Key
-        id as hris_termination_detail_id,
 
         -- IDs
+        id as termination_id,
+
+        --removing hris as it seems that the data is both HRIS and GP
+        hris_profile_id as profile_id,
+        hris_termination_reason_id as termination_reason_id,
         termination_impact_id,
-        agent_profile_id,
-        custom_termination_reason_id,
-        public_id,
-        hris_termination_reason_id,
-        confirmed_timeoff_value_to_be_paid_out,
-        offcycle_payroll_event_id,
-        contract_id,
-        confirmed_vacation_days_to_be_paid_out,
         termination_letter_id,
-        hris_profile_id,
+        custom_termination_reason_id,
+        executed_by,
+        contract_id,
+        agent_profile_id,
 
         -- Strings
-        confirmed_timeoff_unit,
-        status,
-        personal_email,
         additional_details,
-        eligible_for_rehire,
-        eligible_for_rehire_reason,
-        offcycle_payroll_event_type,
-        payroll_type,
-        "_meta/op" as meta_op,
-        state,
+        status,
         type,
+        state,
+        payroll_type,
+        eligible_for_rehire_reason,
+        eligible_for_rehire as eligible_for_rehire_raw,
+        confirmed_timeoff_unit,
 
         -- Numerics
-        executed_by,
         confirmed_vacation_days_used,
+        confirmed_vacation_days_to_be_paid_out,
+        confirmed_timeoff_value_to_be_paid_out,
 
         -- Booleans
         is_voluntary,
-        is_expiration,
+        coalesce(eligible_for_rehire = 'YES', false) as is_eligible_for_rehire,
         is_auto_approved,
 
         -- Dates
 
         -- Timestamps
+        effective_from,
+        creation_date as created_at,
+        flow_published_at as updated_at,
+        last_date_of_work,
+        desired_end_date
 
         -- Semi-structured data
-
-
-        -- Other
-        creation_date,
-        desired_end_date,
-        effective_from,
-        flow_published_at,
-        last_date_of_work
-
     from {{ source('deel_public_stream', 'hris_termination_details_live') }}
-    where meta_op != 'd'
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -10,43 +10,32 @@
 
 with final as (
     select
-        -- Primary Key
 
         -- IDs
-        contractid,
-        sow_template_id,
-        shieldagreementdatumid,
-        client_sign_profile_id,
-        client_legal_entity_id,
+        contractid as contract_id,
+        shieldagreementdatumid as shield_agreement_datum_id,
 
         -- Strings
         client_signature,
-        honor_notice_period_comment,
-        "_meta/op" as meta_op,
 
         -- Numerics
 
         -- Booleans
-        shielddepositrequiredbeforesign,
-        honor_notice_period,
+        shielddepositrequiredbeforesign as is_shield_deposit_required_before_sign,
         is_deposit_required,
 
-        -- Dates
-
         -- Timestamps
+        client_signed_at,
+        updatedat as updated_at,
+        createdat as created_at,
+        null as deleted_at
 
         -- Semi-structured data
-        client_signature_audit,
-
-
-        -- Other
-        updatedat,
-        client_signed_at,
-        flow_published_at,
-        createdat
+        -- client_signature_audit (this is a json we do not need at the moment and so we shouldn't carry downstream
+        -- to not increase runtime
 
     from {{ source('deel_public_stream', 'shieldagreementdatumcontractconnections_live') }}
-    where meta_op != 'd'
+    where "_meta/op" != 'd'
 )
 
 select *

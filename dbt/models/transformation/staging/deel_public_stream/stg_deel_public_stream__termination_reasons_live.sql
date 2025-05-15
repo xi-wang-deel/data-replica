@@ -18,8 +18,8 @@ with final as (
         -- Strings
         frequency,
         "_meta/op" as meta_op,
-        name,
-        type,
+        name as termination_reason,
+        type as termination_type,
 
         -- Numerics
 

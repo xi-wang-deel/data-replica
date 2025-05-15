@@ -15,7 +15,7 @@ models:
         description: |
           {{ doc("stg_deel_employments_stream__employment_terms__employment_id") }}
       
-      - name: employment_term_id
+      - name: employment_terms_id
         description: |
           {{ doc("stg_deel_employments_stream__employment_terms__id") }}
         data_tests:

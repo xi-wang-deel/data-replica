@@ -31,7 +31,7 @@ models:
         description: |
           {{ doc("stg_deel_public_stream__shieldagreementdata__clientorganizationid") }}
       
-      - name: shieldagreementdata_id
+      - name: shield_agreement_id
         description: |
           {{ doc("stg_deel_public_stream__shieldagreementdata__id") }}
         data_tests:

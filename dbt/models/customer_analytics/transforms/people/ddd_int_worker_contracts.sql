@@ -24,8 +24,8 @@ withdrawal_method_profiles as (
             when pm.client_type in ('CONTRACTOR_V1', 'CLIENT_V1', 'EOR_V1', 'PEO_V1', 'TREASURY_V1', 'HRIS_V1') then pm.client_ref
             when pm.client_type = 'GP_V2' then c.contractor_profile_id
         end as profile_id
-    from {{ ref('stg_deel_payments__method') }} as pm
-        left join {{ ref('stg_deel_public__contract') }} as c
+    from {{ ref('stg_deel_payments_stream__method') }} as pm
+        left join {{ ref('stg_deel_public_stream__contract') }} as c
             on pm.client_ref = c.contract_oid
 
 ),
@@ -35,7 +35,7 @@ payment_cycles as (
     select
         contract_id,
         due_at
-    from {{ ref('stg_deel_public__payment_cycle') }}
+    from {{ ref('stg_deel_public_stream__payment_cycle') }}
     where status in ('active', 'overdue', 'awaiting_payment')
     qualify row_number() over (partition by contract_id order by due_at desc) = 1
 
@@ -48,7 +48,7 @@ final_payments as (
         max(remaining_days) as remaining_days_until_final_payment,
         max(final_cycle_start) as final_cycle_start_date,
         max(final_cycle_end) as final_cycle_end_date
-    from {{ ref('stg_deel_public__final_payments') }}
+    from {{ ref('stg_deel_public_stream__finalpayments_live') }}
     group by 1
 
 ),
@@ -140,12 +140,12 @@ contracts as (
         c.created_at,
         p.last_login as last_login_at,
         c.timezone
-    from {{ ref('stg_deel_public__contract') }} as c
-        left join {{ ref('stg_deel_public__teams') }} as teams
+    from {{ ref('stg_deel_public_stream__contract') }} as c
+        left join {{ ref('stg_deel_public_stream__teams') }} as teams
             on c.team_id = teams.team_id
-        left join {{ ref('stg_deel_public__organizations') }} as org
+        left join {{ ref('stg_deel_public_stream__organizations') }} as org
             on teams.organization_id = org.organization_id
-        left join {{ ref('stg_deel_public__hris_profiles') }} as hp
+        left join {{ ref('stg_deel_public_stream__hris_profiles') }} as hp
             on c.hris_profile_id = hp.hris_profile_id
         left join {{ ref('ddd_int_employment_terms') }} as he
             on
@@ -157,9 +157,9 @@ contracts as (
             on c.contract_id = shield_contracts.worker_contract_id
         left join {{ ref('ddd_int_contract_onboarding_tracker') }} as onbt
             on c.contract_id = onbt.contract_id
-        left join {{ ref('stg_deel_public__profile') }} as p
+        left join {{ ref('stg_deel_public_stream__profile') }} as p
             on c.contractor_profile_id = p.profile_id
-        left join {{ ref('stg_deel_public__eor_contracts') }} as bec
+        left join {{ ref('stg_deel_public_stream__eorcontracts') }} as bec
             on c.contract_id = bec.contract_id
         left join withdrawal_method_profiles as wmp
             on c.contractor_profile_id = wmp.profile_id
@@ -167,7 +167,7 @@ contracts as (
             on c.contract_id = pc.contract_id
         left join final_payments as fp
             on c.contract_id = fp.contract_id
-        left join {{ ref('stg_deel_employment__employments') }} as emp
+        left join {{ ref('stg_deel_employments_stream__employments') }} as emp
             on c.contract_oid = emp.contract_oid
     where c.contract_type_main is not null -- Also removes Employee contracts so as not to double EOR contracts
 
@@ -214,7 +214,7 @@ eor_milestones as (
         c.created_at,
         c.first_onboarding_deadline as onboarding_due_date
     from contracts as c
-        left join {{ ref('stg_deel_public_eor__eor_sow') }} as es
+        left join {{ ref('stg_deel_public_stream__eorsow') }} as es
             on
                 c.eor_contract_id = es.eor_contract_id
                 and es.status = 'active'
@@ -236,11 +236,11 @@ gp_milestones as (
         c.created_at,
         e.onboarding_due_date
     from contracts as c
-        left join {{ ref('stg_deel_employment__employments') }} as e
+        left join {{ ref('stg_deel_employments_stream__employments') }} as e
             on c.contract_oid = e.contract_oid
-        left join {{ ref('stg_deel_employment__employment_payroll_events') }} as epe
+        left join {{ ref('stg_deel_employments_stream__employment_payroll_events') }} as epe
             on e.employment_id = epe.employment_id
-        inner join {{ ref('stg_deel_employment__payroll_events') }} as pe
+        inner join {{ ref('stg_deel_employments_stream__payroll_events') }} as pe
             on epe.payroll_event_id = pe.payroll_event_id
     where c.contract_type_main = 'gp'
     group by all
@@ -277,7 +277,7 @@ peo_milestones as (
         c.created_at,
         c.first_onboarding_deadline as onboarding_due_date
     from contracts as c
-        inner join {{ ref('stg_deel_peo__peo_contracts') }} as peo
+        inner join {{ ref('stg_deel_peo_stream__peo_contracts') }} as peo
             on c.contract_id = peo.deel_contract_id
     where c.contract_type_main = 'peo'
 
@@ -419,7 +419,7 @@ final as (
     from contracts as c
         left join all_milestones as m
             on c.contract_id = m.contract_id
-        left join {{ ref('stg_deel_public__teams') }} as teams
+        left join {{ ref('stg_deel_public_stream__teams') }} as teams
             on c.team_id = teams.team_id
         left join contract_custom_fields as ccf
             on c.contract_id = ccf.contract_id

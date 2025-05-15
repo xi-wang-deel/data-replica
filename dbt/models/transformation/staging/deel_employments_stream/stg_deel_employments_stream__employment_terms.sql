@@ -10,58 +10,60 @@
 
 with final as (
     select
-        -- Primary Key
-        id as employment_term_id,
 
         -- IDs
-        work_location_id,
+        id as employment_terms_id,
         employment_id,
+        work_location_id,
 
-        -- Strings
-        scale,
-        location,
-        last_payroll_reference,
-        overtime_status,
-        comments,
-        division,
-        department,
-        change_type,
-        "_meta/op" as meta_op,
-        type,
-        pay_type,
-        overtime_rate,
-        change_reason,
+        -- strings
         status,
-        custom_change_reason,
+        overtime_status,
+        product_area,
+        location,
+        case --matching the nomenclature from public.hris_employments database
+            when scale = 'WEEK' then 'weekly'
+            when scale = 'MONTH' then 'monthly'
+            when scale = 'TWO_WEEK' then 'biweekly'
+            when scale = 'BI_MONTHLY' then 'semimonthly'
+            when scale = 'HOUR' then 'hourly'
+            when scale = 'DAY' then 'daily'
+            when scale = 'YEAR' then 'annual'
+        end as scale,
+        type,
+        change_type,
+        pay_currency,
+        division,
+        change_reason,
+        scope,
+        pay_type,
+        department,
         job_title,
         first_payroll_reference,
-        scope,
-        pay_currency,
+        last_payroll_reference,
+        comments,
 
-        -- Numerics
-        full_time_percentage,
-        product_area,
+        -- numerics
         rate,
+        overtime_rate,
+        full_time_percentage,
         estimated_employer_cost,
 
-        -- Booleans
+        -- booleans
 
-        -- Dates
-        start_date,
-        effective_date,
-        end_date,
-        salary_backdated_from,
+
+        -- dates
         desired_start_date,
+        start_date,
+        end_date,
+        effective_date,
 
-        -- Timestamps
+        -- timestamps
+        created_at,
+        updated_at,
 
         -- Semi-structured data
-        amended_items,
-
-        -- Other
-        flow_published_at,
-        updated_at,
-        created_at
+        amended_items
 
     from {{ source('deel_employment_stream', 'employment_terms_live') }}
     where "_meta/op" != 'd'

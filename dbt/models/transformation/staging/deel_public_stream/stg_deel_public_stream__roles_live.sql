@@ -10,37 +10,24 @@
 
 with final as (
     select
-        -- Primary Key
-        id as role_id,
-
         -- IDs
-        public_id,
-        hris_org_structure_id,
+        id as role_id,
+        public_id as role_uuid,
         organization_id,
+        hris_org_structure_id,
 
         -- Strings
-        "_meta/op" as meta_op,
-        description,
-        name,
+        type as role_type,
+        trim(name) as role_name,
+        description as role_description,
         role_scope,
-        role,
-        type,
-
-        -- Numerics
-
-        -- Booleans
-
-        -- Dates
 
         -- Timestamps
+        created_at as role_created_at,
+        updated_at as role_updated_at,
 
         -- Semi-structured data
-        permission_sets,
-
-        -- Other
-        flow_published_at,
-        created_at,
-        updated_at
+        permission_sets
 
     from {{ source('deel_public_stream', 'roles_live') }}
     where "_meta/op" != 'd'

@@ -10,38 +10,34 @@
 
 with final as (
     select
-        -- Primary Key
+
+        -- Primary key
         id as final_payment_id,
 
         -- IDs
-        creatorid,
-        contractid,
+        contractid as contract_id,
+        creatorid as creator_id,
 
         -- Strings
-        "_meta/op" as meta_op,
-        calculationtype,
+        calculationtype as calculation_type,
 
         -- Numerics
-        workweekstart,
-        dailyrate,
-        remainingdays,
-        customamount,
-        workweekend,
+        dailyrate as daily_rate,
+        workweekstart as work_week_start,
+        workweekend as work_week_end,
+        customamount as custom_amount,
+        remainingdays as remaining_days,
 
         -- Booleans
-
         -- Dates
 
         -- Timestamps
+        finalcyclestart as final_cycle_start,
+        finalcycleend as final_cycle_end,
+        createdat as created_at,
+        updatedat as updated_at
 
         -- Semi-structured data
-
-        -- Other
-        finalcyclestart,
-        updatedat,
-        createdat,
-        finalcycleend,
-        flow_published_at
 
     from {{ source('deel_public_stream', 'finalpayments_live') }}
     where "_meta/op" != 'd'
