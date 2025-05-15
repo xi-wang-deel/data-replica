@@ -9,7 +9,15 @@
     'mental_health_plan_cost', 'life_insurance_plan_cost' , 'mental_health', 'life_insurance', 'accident_and_disability')
     %}
 
-with benefits_amounts as (
+with partial_refunds as (
+    select
+        report_id,
+        amount_refunded
+    from {{ ref('stg_deel_public__invoice_line_item') }}
+    where amount_refunded > 0
+),
+
+benefits_amounts as (
     select
         r.hourly_report_id as report_id,
         i.issued_at::date as issued_date,
@@ -30,8 +38,8 @@ with benefits_amounts as (
         i.organization_id,
         i.status as invoice_status,
         i.payment_method,
-        coalesce(li.amount_refunded, 0) as line_item_amount_refunded,
-        div0null(coalesce(li.amount_refunded, 0), r.fx_rate) as line_item_amount_refunded_usd,
+        coalesce(pr.amount_refunded, 0) as line_item_amount_refunded,
+        div0null(coalesce(pr.amount_refunded, 0), r.fx_rate) as line_item_amount_refunded_usd,
         --total charged divided by markup_benefits_percentage (charged / 1 + markup percentage) = contribution
         (r.total - line_item_amount_refunded) / markup_benefits_percentage as contribution_total,
         (r.total_usd - line_item_amount_refunded_usd) / markup_benefits_percentage as contribution_total_usd,
@@ -47,6 +55,8 @@ with benefits_amounts as (
                 and li.total > 0
         --line items needs to be above zero because the refunds already counts on the positive charges, otherwise
         --we can bring duplicates and the refunds is deducted above
+        left join partial_refunds as pr
+            on r.hourly_report_uuid = pr.report_id
         left join {{ ref('int_child_invoices') }} as i
             on r.invoice_id = i.invoice_id
         left join {{ ref('stg_deel_public__contract') }} as c
