@@ -7,7 +7,7 @@ view: fact_mobility_process_stages {
 ##################
 #---VIEW ADMIN---#
 ##################
-    
+
 #{
 
 ## Owner:'FLORIS_EEKEN' ;;
@@ -20,13 +20,14 @@ view: fact_mobility_process_stages {
 ##################
 #---DIMENSIONS---#
 ##################
-    
+
 #{
 
   dimension: process_stage_id {
     type: string
     sql: ${TABLE}.process_stage_id ;;
-    description: "Unique ID for the record, generated from the process ID and process status name.  
+    primary_key: yes
+    description: "Unique ID for the record, generated from the process ID and process status name.
     Ensures one row per process + status combination."
   }
 

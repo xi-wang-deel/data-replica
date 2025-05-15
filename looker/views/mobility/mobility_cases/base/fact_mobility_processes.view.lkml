@@ -1,5 +1,5 @@
 view: fact_mobility_processes {
-  sql_table_name: 
+  sql_table_name:
    -- if dev -- dev_analytics.mobility.fact_mobility_processes
    -- if prod -- analytics.mobility.fact_mobility_processes
    ;;
@@ -7,7 +7,7 @@ view: fact_mobility_processes {
 ##################
 #---VIEW ADMIN---#
 ##################
-    
+
 #{
 
 ## Owner:'FLORIS_EEKEN' ;;
@@ -33,7 +33,7 @@ view: fact_mobility_processes {
 ##################
 #---DIMENSIONS---#
 ##################
-    
+
 #{
 
   dimension: process_id {
@@ -95,6 +95,12 @@ view: fact_mobility_processes {
     type: string
     sql: ${TABLE}.gm_agent_manager_name ;;
     description: "Name of the Manager of the GM agent supporting the process"
+  }
+
+  dimension: agent_manager_name {
+    type: string
+    sql: ${TABLE}.agent_manager_name ;;
+    description: "Name of the Manager of the agent supporting the process"
   }
 
   dimension: csm_agent {
