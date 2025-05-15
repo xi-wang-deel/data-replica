@@ -132,8 +132,6 @@ final as (
         benefits_amounts
     where
         contribution_total_usd > 0
-        and contract_country in ('US', 'CA')
-        --PHB defined that at this moment, we are just recognizing this stream for US and CA. It can be modified in the future
 )
 
 select
