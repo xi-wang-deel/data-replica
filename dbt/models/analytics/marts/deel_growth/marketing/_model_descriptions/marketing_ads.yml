@@ -85,3 +85,7 @@ models:
       - name: consider_content_type
         description: |
           {{ doc("int_marketing_ads__consider_content_type") }}
+
+      - name: ad_creative_name
+        description: |
+          {{ doc("int_marketing_ads__ad_creative_name") }}

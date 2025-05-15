@@ -25,117 +25,120 @@ models:
 
       - name: campaign_id
         description: |
-          {{ doc("int_marketing_campaigns__campaign_id") }}
+          {{ doc("int_tmp_marketing_campaigns__campaign_id") }}
 
       - name: campaign_join_key
         description: |
-          {{ doc('int_marketing_campaigns__campaign_join_key') }}
+          {{ doc('int_tmp_marketing_campaigns__campaign_join_key') }}
 
       - name: campaign_name
         description: |
-          {{ doc('int_marketing_campaigns__campaign_name') }}
+          {{ doc('int_tmp_marketing_campaigns__campaign_name') }}
 
       - name: funnel_stage
         description: |
-          {{ doc("int_marketing_campaigns__funnel_stage") }}
+          {{ doc("int_tmp_marketing_campaigns__funnel_stage") }}
 
       - name: marketing_program
         description: |
-          {{ doc("int_marketing_campaigns__marketing_program") }}
+          {{ doc("int_tmp_marketing_campaigns__marketing_program") }}
 
       - name: marketing_team
         description: |
-          {{ doc("int_marketing_campaigns__marketing_team") }}
+          {{ doc("int_tmp_marketing_campaigns__marketing_team") }}
 
       - name: utm_source
         description: |
-          {{ doc("int_marketing_campaigns__utm_source") }}
+          {{ doc("int_tmp_marketing_campaigns__utm_source") }}
 
       - name: geo_info
         description: |
-          {{ doc("int_marketing_campaigns__geo_info") }}
+          {{ doc("int_tmp_marketing_campaigns__geo_info") }}
 
       - name: campaign_group
         description: |
-          {{ doc("int_marketing_campaigns__campaign_group") }}
+          {{ doc("int_tmp_marketing_campaigns__campaign_group") }}
 
       - name: campaign_type
         description: |
-          {{ doc("int_marketing_campaigns__campaign_type") }}
+          {{ doc("int_tmp_marketing_campaigns__campaign_type") }}
 
       - name: vendor
         description: |
-          {{ doc("int_marketing_campaigns__vendor") }}
+          {{ doc("int_tmp_marketing_campaigns__vendor") }}
 
       - name: ad_type
         description: |
-          {{ doc("int_marketing_campaigns__ad_type") }}
+          {{ doc("int_tmp_marketing_campaigns__ad_type") }}
 
       - name: campaign_details
         description: |
-          {{ doc("int_marketing_campaigns__campaign_details") }}
+          {{ doc("int_tmp_marketing_campaigns__campaign_details") }}
 
       - name: campaign_category
         description: |
-          {{ doc("int_marketing_campaigns__campaign_category") }}
+          {{ doc("int_tmp_marketing_campaigns__campaign_category") }}
 
       - name: company_size
         description: |
-          {{ doc("int_marketing_campaigns__company_size") }}
+          {{ doc("int_tmp_marketing_campaigns__company_size") }}
 
       - name: is_searchbrand_type
         description: |
-          {{ doc("int_marketing_campaigns__is_searchbrand_type") }}
+          {{ doc("int_tmp_marketing_campaigns__is_searchbrand_type") }}
 
       - name: is_abm_campaign
         description: |
-          {{ doc("int_marketing_campaigns__is_abm_campaign") }}
+          {{ doc("int_tmp_marketing_campaigns__is_abm_campaign") }}
 
       - name: business_unit
         description: |
-          {{ doc("int_marketing_campaigns__business_unit") }}
+          {{ doc("int_tmp_marketing_campaigns__business_unit") }}
 
       - name: primary_product_code
         description: |
-          {{ doc("int_marketing_campaigns__primary_product_code") }}
+          {{ doc("int_tmp_marketing_campaigns__primary_product_code") }}
 
       - name: segment
         description: |
-          {{ doc("int_marketing_campaigns__segment") }}
+          {{ doc("int_tmp_marketing_campaigns__segment") }}
 
       - name: deel_region
         description: |
-          {{ doc("int_marketing_campaigns__deel_region") }}
+          {{ doc("int_tmp_marketing_campaigns__deel_region") }}
 
       - name: is_paid_program
         description: |
-          {{ doc("int_marketing_campaigns__is_paid_program") }}
+          {{ doc("int_tmp_marketing_campaigns__is_paid_program") }}
 
       - name: is_evergreen_campaign
         description: |
-          {{ doc("int_marketing_campaigns__is_evergreen_campaign") }}
+          {{ doc("int_tmp_marketing_campaigns__is_evergreen_campaign") }}
 
       - name: abm_campaign_program_type
         description: |
-          {{ doc("int_marketing_campaigns__abm_campaign_program_type") }}
+          {{ doc("int_tmp_marketing_campaigns__abm_campaign_program_type") }}
 
       - name: paid_ads_okr_region_group
         description: |
-          {{ doc("int_marketing_campaigns__paid_ads_okr_region_group") }}
+          {{ doc("int_tmp_marketing_campaigns__paid_ads_okr_region_group") }}
 
       - name: paid_ads_okr_channel_group
         description: |
-          {{ doc("int_marketing_campaigns__paid_ads_okr_channel_group") }}
+          {{ doc("int_tmp_marketing_campaigns__paid_ads_okr_channel_group") }}
 
       - name: campaign_region_tier
         description: |
-          {{ doc("int_marketing_campaigns__campaign_region_tier") }}
+          {{ doc("int_tmp_marketing_campaigns__campaign_region_tier") }}
 
       - name: marketing_program_source
         description: |
-          {{ doc("int_marketing_campaigns__marketing_program_source") }}
+          {{ doc("int_tmp_marketing_campaigns__marketing_program_source") }}
+
+      - name: traffic_source_group
+        description: |
+          {{ doc("int_tmp_marketing_campaigns__traffic_source_group") }}
 
       - name: campaign_category_marketing_group
         description: |
           {{ doc("int_tmp_marketing_campaigns__campaign_category_marketing_group") }}
-  

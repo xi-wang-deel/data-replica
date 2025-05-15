@@ -6,12 +6,12 @@ models:
       group: marketing
 
     description: |
-      This model stores campaigns being passed through amplitude, to be added to dbt_marketing.marketing_campaigns
+      This is a complementary model storing UTMs from amplitude and SF campaigns which are not captured from the main dimension tables: int_paid_platform_campaigns, int_email_campaigns and Braze campaigns.
 
     columns:
       - name: unique_key
         description: |
-          {{ doc("int_marketing_campaigns__unique_key") }}
+          {{ doc("int_utm_campaigns__unique_key") }}
         data_tests:
           - unique
           - not_null

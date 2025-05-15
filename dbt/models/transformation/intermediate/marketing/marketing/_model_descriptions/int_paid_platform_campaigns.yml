@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: int_paid_platform_campaigns
+    config:
+      group: marketing
+
+    description: |
+      This is a main dimension table storing exclusively paid platform campaigns data.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_paid_platform_campaigns__unique_key") }}
+        data_tests:
+          - unique
+          - not_null

@@ -39,12 +39,8 @@ non_search_costs as (
     from
         paid_platforms as pp
         left join marketing_campaigns as mc
-            on
-                pp.marketing_program = mc.marketing_program
-                and pp.platform_source = mc.utm_source
-                and pp.campaign_join_key::varchar = mc.campaign_join_key
-        left join
-            countries as c
+            on pp.marketing_campaign_unique_key = mc.unique_key
+        left join countries as c
             on pp.iso_country_code_2 = c.alpha_2
     where
         pp.marketing_program not in ('paid_search', 'paid_brand_search')
@@ -66,9 +62,7 @@ paid_search_costs as (
     from
         paid_search_keywords as psk
         left join marketing_campaigns as mc
-            on
-                psk.traffic_source = mc.utm_source
-                and psk.campaign_id::varchar = mc.campaign_join_key
+            on psk.marketing_campaign_unique_key = mc.unique_key
                 and mc.marketing_program in ('paid_search', 'paid_brand_search')
     group by all
 ),

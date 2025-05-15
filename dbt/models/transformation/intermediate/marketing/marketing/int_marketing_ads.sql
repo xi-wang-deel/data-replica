@@ -28,7 +28,6 @@ paid_platform_ads as (
         campaign_name,
         campaign_join_key,
         ad_name,
-        min(traffic_date) as created_at,
         max(traffic_date) as last_seen_at,
     from {{ ref('int_paid_platforms') }}
     -- Filter to include only "parseable" ads
@@ -63,7 +62,6 @@ with_extracted_fields as (
         campaign_name,
         campaign_join_key,
         ad_name,
-        created_at,
         last_seen_at,
         -- extract ad properties from ad_name. replace empty strings from broken names with NULL.
         {% for key, value in ad_name_structure.items() %}
@@ -90,7 +88,6 @@ final as (
     select
         -- IDs
         {{ dbt_utils.generate_surrogate_key(['wap.utm_source',
-                                'wap.marketing_program',
                                 'wap.campaign_join_key',
                                 'wap.ad_name']
                               ) }} as unique_key,
@@ -127,12 +124,7 @@ final as (
                     when ad_type = 'image' and ad_other_details = 'toolkit' then 'toolkit'
                     when ad_type = 'image' and ad_other_details = 'webinar' then 'webinar'
                     else 'traffic' end
-        else 'other' end as consider_content_type,
-
-        -- Timestamps
-        wap.created_at,
-        wap.last_seen_at
-
+        else 'other' end as consider_content_type
     from with_ad_params as wap
         left join business_units as bu
             on wap.ad_category = bu.domain_product_name

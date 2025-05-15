@@ -11,6 +11,7 @@ boosted-social,false,false,social,social
 email-sequence,false,false,prospect_email,lifecycle
 pdf,false,false,content,content
 direct,false,false,website,website
+direct,true,false,website,website
 display,false,true,abm,paid
 article,false,false,paid_other,paid
 direct-referral,false,false,content,content

@@ -31,10 +31,6 @@ with final as (
         ad_primary_product_code,
         ad_business_unit,
         consider_content_type,
-
-        -- Timestamps
-        created_at,
-        last_seen_at
     from {{ ref('int_marketing_ads') }}
 )
 

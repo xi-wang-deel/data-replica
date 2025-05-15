@@ -18,6 +18,7 @@ with final as (
         marketing_program,
         marketing_team,
         utm_source,
+        traffic_source_group,
         campaign_name,
         campaign_join_key,
         campaign_group,
@@ -49,11 +50,8 @@ with final as (
         is_abm_campaign,
         has_utm_content,
         is_evergreen_campaign,
-        is_paid_program,
+        is_paid_program
 
-        -- Timestamps
-        created_at,
-        last_seen_at
     from {{ ref('int_tmp_marketing_campaigns') }}
 )
 

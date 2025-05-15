@@ -23,6 +23,7 @@ braze_aggregated as (
         'lifecycle' as marketing_team,
         'braze' as traffic_source,
         coalesce(campaign_id, 'no_campaign_attributed') as campaign_join_key,
+        {{ dbt_utils.generate_surrogate_key(['campaign_join_key', 'traffic_source']) }} as marketing_campaign_unique_key,
         sum(email_sends) as emails_sent,
         sum(email_opens) as emails_opened,
         sum(email_clicks) as emails_clicked,
@@ -50,10 +51,7 @@ enriched as (
         'no_opportunity_type_gtm_attributed' as opportunity_type_gtm
     from braze_aggregated as agg
         left join marketing_campaigns as mc
-            on
-                agg.traffic_source = mc.utm_source
-                and agg.campaign_join_key = mc.campaign_join_key
-                and agg.marketing_program = mc.marketing_program
+            on agg.marketing_campaign_unique_key = mc.unique_key
 ),
 
 final as (

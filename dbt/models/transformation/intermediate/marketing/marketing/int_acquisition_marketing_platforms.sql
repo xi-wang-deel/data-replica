@@ -73,10 +73,7 @@ paid_platforms_programs as (
     from
         paid_platforms as pp
         left join marketing_campaigns as mc
-            on
-                pp.platform_source = mc.utm_source
-                and pp.campaign_join_key = mc.campaign_join_key
-                and pp.marketing_program = mc.marketing_program
+            on pp.marketing_campaign_unique_key = mc.unique_key
     group by all
 ),
 

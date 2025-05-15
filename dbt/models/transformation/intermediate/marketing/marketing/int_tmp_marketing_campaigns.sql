@@ -27,7 +27,7 @@ manual_inputs as (
     from {{ ref('stg_paid_platforms__paid_platforms_manual_inputs') }}
 ),
 
--- Sendgrid& Hubspot emails for prospects
+-- Main dataset for Sendgrid& Hubspot emails (for prospects)
 email_campaigns as (
     select
         utm_source,
@@ -36,47 +36,37 @@ email_campaigns as (
         campaign_id,
         campaign_name,
         campaign_join_key,
-        min(created_at) as created_at,
-        max(last_seen_at) as last_seen_at,
-        1 as priority
+        utm_source as traffic_source_group
     from {{ ref('int_email_campaigns') }}
-    group by all -- to dedup because of utm_medium -- TODO: remove once old models and utm_medium deprecated
 ),
 
+-- Main dataset for Paid campaigns from main networks
 paid_platform_campaigns as (
     select
-        platform_source as utm_source,
+        utm_source,
         marketing_program,
         marketing_team,
-        campaign_id::varchar as campaign_id,
+        campaign_id,
         campaign_name,
         campaign_join_key,
-        min(traffic_date) as created_at,
-        max(traffic_date) as last_seen_at,
-        1 as priority
-    from {{ ref('int_paid_platforms') }}
-    group by all
+        utm_source as traffic_source_group
+    from {{ ref('int_paid_platform_campaigns') }}
 ),
 
 braze_email_banner as (
     -- Braze emails for existing customers
-    select
-        email_sends.campaign_id,
-        min(email_sends.send_time) as created_at,
-        max(email_sends.send_time) as last_seen_at
-    from {{ ref('stg_braze__email_send') }} as email_sends
-    group by 1
+    select distinct campaign_id
+    from {{ ref('stg_braze__email_send') }}
+    where campaign_id is not null
 
-    union all
+    union
 
-    select
-        banner_sends.campaign_id,
-        min(banner_sends.send_time) as created_at,
-        max(banner_sends.send_time) as last_seen_at
-    from {{ ref('stg_braze__contentcard_send') }} as banner_sends
-    group by 1
+    select distinct campaign_id
+    from {{ ref('stg_braze__contentcard_send') }}
+    where campaign_id is not null
 ),
 
+-- Main dataset for Braze campaigns
 braze_campaigns as (
     select
         'braze' as utm_source,
@@ -85,16 +75,13 @@ braze_campaigns as (
         beb.campaign_id,
         cn.campaign_name,
         beb.campaign_id as campaign_join_key,
-        beb.created_at,
-        beb.last_seen_at,
-        1 as priority
+        utm_source as traffic_source_group
     from braze_email_banner as beb
-        left join
-            {{ ref('stg_braze__campaign_names') }} as cn
-            on
-                beb.campaign_id = cn.campaign_id
+        left join {{ ref('stg_braze__campaign_names') }} as cn
+            on beb.campaign_id = cn.campaign_id
 ),
 
+-- Complemetary dataset to capture UTMs not captured in main datasets
 utm_campaigns as (
     select
         utm_source,
@@ -103,11 +90,8 @@ utm_campaigns as (
         campaign_id,
         campaign_name,
         campaign_join_key,
-        min(created_at) as created_at,
-        max(last_seen_at) as last_seen_at,
-        2 as priority
+        'other' as traffic_source_group -- for long tail sources
     from {{ ref('int_utm_campaigns') }}
-    group by all -- to dedup because of utm_medium -- TODO: remove once old models and utm_medium deprecated
 ),
 
 unioned as (
@@ -120,26 +104,6 @@ unioned as (
     select * from braze_campaigns
 ),
 
-campaigns_adjusted as (
-    select
-        *,
-        -- Due to our campaign name generator naming, YouTube campaigns are labeled inconsistently: as YT in Attribution but as Google in Platform.
-        -- The platform value is overridden in upstream for consistency, but here it is reverted to its original value to ensure proper cleaning with qualify.
-        iff(utm_source = 'youtube', 'google', utm_source) as adjusted_utm_source,
-        -- Priority 2 campaigns in 'utm_campaigns' are not categorized as 'paid_brand_search' but under 'paid_search'. Adjusted to ensure proper cleaning with qualify.
-        iff(marketing_program = 'paid_brand_search', 'paid_search', marketing_program) as adjusted_marketing_program
-    from unioned
-),
-
-deduped as (
-    select *
-    from campaigns_adjusted
-    qualify row_number() over (
-        partition by adjusted_utm_source, adjusted_marketing_program, campaign_join_key
-        order by priority asc, campaign_id asc, last_seen_at desc
-    ) = 1
-),
-
 with_extracted_fields as (
     select
         utm_source,
@@ -148,8 +112,7 @@ with_extracted_fields as (
         campaign_id,
         campaign_name,
         campaign_join_key,
-        created_at,
-        last_seen_at,
+        traffic_source_group,
         -- extract campaign properties from campaign_name. replace empty strings from broken names with NULL.
         {% for key, value in campaign_name_structure.items() %}
             nullif(split_part(campaign_name, '_', {{ key }}), '') as {{ value }}
@@ -157,7 +120,7 @@ with_extracted_fields as (
                 ,
             {% endif %}
         {% endfor %}
-    from deduped
+    from unioned
 ),
 
 with_campaign_params as (
@@ -235,10 +198,7 @@ with_campaign_params as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['wcp.utm_source',
-                                'wcp.marketing_program',
-                                'wcp.campaign_join_key']
-                              ) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['wcp.campaign_join_key', 'wcp.utm_source']) }} as unique_key,
         wcp.campaign_id,
         wcp.campaign_join_key,
 
@@ -265,6 +225,7 @@ final as (
         wcp.deel_region,
         wcp.segment,
         wcp.funnel_stage,
+        wcp.traffic_source_group,
         coalesce(bu.business_unit, 'no_business_unit_attributed') as business_unit,
         coalesce(bu.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
         coalesce(bu.marketing_group, 'no_group_attributed') as campaign_category_marketing_group,
@@ -282,10 +243,6 @@ final as (
         ) as has_utm_content,
         wcp.is_evergreen_campaign,
         wcp.is_paid_program,
-
-        -- Timestamps
-        wcp.created_at,
-        wcp.last_seen_at
 
     from with_campaign_params as wcp
         left join business_units as bu

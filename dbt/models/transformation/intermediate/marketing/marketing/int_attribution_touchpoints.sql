@@ -1,4 +1,4 @@
--- int_attribution_touchpoints.sql
+-- int_attribution_touchpoints
 
 {{ config(
     schema = 'marketing',
@@ -30,12 +30,7 @@ marketing_programs as (
 ),
 
 marketing_campaigns as (
-    select
-        *,
-        -- The logic to determine if a campaign is a searchbrand campaign is unreliable due to ID-like utm_campaign.
-        iff(marketing_program = 'paid_brand_search', 'paid_search', marketing_program) as marketing_program_adjusted,
-        {{ dbt_utils.generate_surrogate_key(['campaign_join_key', 'utm_source', 'marketing_program_adjusted']) }} as marketing_program_adjusted_key
-    from {{ ref('int_tmp_marketing_campaigns') }}
+    select * from {{ ref('int_tmp_marketing_campaigns') }}
 ),
 
 sf_touches as (
@@ -246,30 +241,22 @@ with_key as (
         ) }} as touchpoint_id,
         *,
         lag(touchpoint_id) over (partition by prospect_id order by touched_at) as previous_touchpoint_id,
-        -- campaign name part 6 is 'campaign details' of which part 2 is 'target'
-        coalesce(split_part(split_part(utm_campaign, '_', 6), '-', 2) = 'abm', false) as is_abm_campaign,
-        /* The logic to determine if a campaign is a searchbrand campaign is unreliable due to ID-like utm_campaign.
-           Directly setting to false and making necessary adjustments in attribution part later.
-        */
-        false as is_searchbrand_type,
-        {{ dbt_utils.generate_surrogate_key(['utm_medium', 'is_searchbrand_type', 'is_abm_campaign']) }} as marketing_program_unique_key
+        {{ dbt_utils.generate_surrogate_key(['utm_campaign', 'utm_source']) }} as marketing_campaign_unique_key
     from unioned
 ),
 
 with_previous_touchpoints as (
     select
-        touchpoints.* exclude (marketing_program_unique_key),
+        touchpoints.*,
         datediff('days', previous_touchpoints.touched_at, touchpoints.touched_at) as days_since_last_touch,
-        coalesce(programs.marketing_program, 'no_marketing_program_attributed') as marketing_program,
-        coalesce(programs.marketing_team, 'no_marketing_team_attributed') as marketing_team,
-        {{ dbt_utils.generate_surrogate_key(
-            ['touchpoints.utm_campaign', 'touchpoints.utm_source', 'marketing_program']
-        ) }} as marketing_program_adjusted_key
+        coalesce(campaigns.funnel_stage, 'no_funnel_stage_attributed') as funnel_stage,
+        coalesce(campaigns.is_searchbrand_type, false) as is_searchbrand_type,
+        coalesce(campaigns.is_abm_campaign, false) as is_abm_campaign
     from with_key as touchpoints
         left join with_key as previous_touchpoints
             on touchpoints.previous_touchpoint_id = previous_touchpoints.touchpoint_id
-        left join marketing_programs as programs
-            on touchpoints.marketing_program_unique_key = programs.unique_key
+        left join marketing_campaigns as campaigns
+            on touchpoints.marketing_campaign_unique_key = campaigns.unique_key
     where
         previous_touchpoints.touchpoint_id is null
         or not (
@@ -279,19 +266,17 @@ with_previous_touchpoints as (
         )
 ),
 
-
 final as (
     select
-        touchpoints.* exclude (marketing_program, marketing_program_adjusted_key),
-        /* Get the correct marketing programs from marketing_campaigns durectly;
-           particularly for 'paid_brand_search' which were all set to 'paid_search' previously
-        */
-        coalesce(campaigns.marketing_program, 'no_marketing_program_attributed') as marketing_program,
-        coalesce(campaigns.funnel_stage, 'no_funnel_stage_attributed') as funnel_stage
+        touchpoints.*,
+        {{ dbt_utils.generate_surrogate_key(
+            ['touchpoints.utm_medium', 'touchpoints.is_searchbrand_type', 'touchpoints.is_abm_campaign']
+        ) }} as marketing_program_unique_key,
+        coalesce(programs.marketing_program, 'no_marketing_program_attributed') as marketing_program,
+        coalesce(programs.marketing_team, 'no_marketing_team_attributed') as marketing_team
     from with_previous_touchpoints as touchpoints
-        left join marketing_campaigns as campaigns
-            on
-                touchpoints.marketing_program_adjusted_key = campaigns.marketing_program_adjusted_key
+        left join marketing_programs as programs
+            on marketing_program_unique_key = programs.unique_key
 )
 
 select * from final

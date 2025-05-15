@@ -61,13 +61,7 @@ marketing_programs as (
 ),
 
 marketing_campaigns as (
-    select
-        *,
-        /* The logic to determine if a campaign is a searchbrand campaign is unreliable due to ID-like utm_campaign from Salesforce.
-           Creating marketing_program_adjusted just to enable join with Salesforce data, with corrections to be applied later.
-        */
-        iff(marketing_program = 'paid_brand_search', 'paid_search', marketing_program) as marketing_program_adjusted
-    from {{ ref('int_tmp_marketing_campaigns') }}
+    select * from {{ ref('int_tmp_marketing_campaigns') }}
 ),
 
 lead_contact as (
@@ -134,14 +128,6 @@ lead_contact as (
         coalesce(demandbase_abm_account.is_lifecycle_abm, false) as is_demandbase_lifecycle_abm_account,
         coalesce(contacts.is_email_valid, leads.is_email_valid) as is_email_valid,
         coalesce(contacts.email_validation_detail, leads.email_validation_detail) as email_validation_detail,
-        -- campaign name/utm_campaign part 6 is 'campaign details' of which part 2 is 'target'
-        coalesce(
-            lower(split_part(split_part(coalesce(contacts.utm_campaign, leads.utm_campaign), '_', 6), '-', 2)) = 'abm', false
-        ) as is_abm_campaign,
-        /* The logic to determine if a campaign is a searchbrand campaign is unreliable due to ID-like utm_campaign.
-           Directly setting to false and making necessary adjustments later.
-        */
-        false as is_searchbrand_type,
 
         -- Dates
         coalesce(contacts.last_activity_date, leads.last_activity_date) as last_activity_date,
@@ -180,37 +166,33 @@ lead_contact as (
     ) = 1
 ),
 
-with_marketing_programs as (
+with_marketing_campaigns as (
     select
-        {{ dbt_utils.generate_surrogate_key(['lc.utm_medium', 'lc.is_searchbrand_type', 'lc.is_abm_campaign']) }}
-            as marketing_program_unique_key,
+        {{ dbt_utils.generate_surrogate_key(['lc.utm_campaign', 'lc.utm_source']) }} as marketing_campaign_unique_key,
         lc.*,
         coalesce(u.region, 'no_region_attributed') as prospect_owner_region,
         coalesce(u.sub_region, 'no_sub_region_attributed') as prospect_owner_sub_region,
         coalesce(u.segment, 'no_segment_attributed') as prospect_owner_segment,
-        coalesce(mp.marketing_program, 'no_marketing_program_attributed') as marketing_program,
-        coalesce(mp.marketing_team, 'no_marketing_team_attributed') as marketing_team
+        coalesce(mc.is_abm_campaign, false) as is_abm_campaign,
+        coalesce(mc.is_searchbrand_type, false) as is_searchbrand_type,
+        coalesce(mc.funnel_stage, 'no_funnel_stage_attributed') as funnel_stage,
+        coalesce(mc.business_unit, 'no_business_unit_attributed') as business_unit
     from lead_contact as lc
         left join users as u
             on lc.prospect_owner_id = u.user_id
-        left join marketing_programs as mp
-            on marketing_program_unique_key = mp.unique_key
+        left join marketing_campaigns as mc
+            on marketing_campaign_unique_key = mc.unique_key
 ),
 
-marketing_programs_fixed as (
+with_marketing_programs as (
     select
-        wmp.* exclude (marketing_program),
-        /* Get the correct marketing programs based on reliable searchbrand flag in marketing_campaigns which were all set to 'paid_search' previously*/
-        iff(mc.is_searchbrand_type = true and mc.marketing_program_adjusted = 'paid_search', mc.marketing_program, wmp.marketing_program)
-            as marketing_program,
-        coalesce(mc.funnel_stage, 'no_funnel_stage_attributed') as funnel_stage,
-        coalesce(mc.business_unit, 'no_business_unit_attributed') as business_unit
-    from with_marketing_programs as wmp
-        left join marketing_campaigns as mc
-            on
-                wmp.utm_source = mc.utm_source
-                and wmp.utm_campaign = mc.campaign_join_key
-                and wmp.marketing_program = mc.marketing_program_adjusted
+        wmp.*,
+        {{ dbt_utils.generate_surrogate_key(['wmp.utm_medium', 'wmp.is_searchbrand_type', 'wmp.is_abm_campaign']) }} as marketing_program_unique_key,
+        coalesce(mp.marketing_program, 'no_marketing_program_attributed') as marketing_program,
+        coalesce(mp.marketing_team, 'no_marketing_team_attributed') as marketing_team
+    from with_marketing_campaigns as wmp
+        left join marketing_programs as mp
+            on marketing_program_unique_key = mp.unique_key
 ),
 
 final as (
@@ -225,7 +207,7 @@ final as (
         ) as prospect_created_at,
         coalesce(au.account_user_lifecycle_status, 'new') as prospect_lifecycle_status
     from
-        marketing_programs_fixed as mpf
+        with_marketing_programs as mpf
         left join account_users as au
             on mpf.contact_id = au.contact_id
 )

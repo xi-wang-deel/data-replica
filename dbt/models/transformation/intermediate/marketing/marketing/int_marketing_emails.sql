@@ -9,6 +9,7 @@
 with prospect_email_events as (
     select *,
         coalesce(lower(email_campaign_id::varchar), 'no_campaign_attributed') as campaign_join_key,
+        {{ dbt_utils.generate_surrogate_key(['campaign_join_key', 'source']) }} as marketing_campaign_unique_key,
         'prospect_email' as marketing_program,
         'lifecycle' as marketing_team
     from {{ ref('int_email_events') }}
@@ -29,9 +30,7 @@ enriched as (
         coalesce(mc.deel_region, 'no_region_attributed') as region
     from prospect_email_events as pes
         left join marketing_campaigns as mc
-            on pes.marketing_program = mc.marketing_program
-            and pes.source = mc.utm_source
-            and pes.campaign_join_key = mc.campaign_join_key
+            on pes.marketing_campaign_unique_key = mc.unique_key
 ),
 
 prospect_email_stats as (

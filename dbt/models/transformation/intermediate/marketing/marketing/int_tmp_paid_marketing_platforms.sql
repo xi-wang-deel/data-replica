@@ -9,6 +9,7 @@
 -- Import CTEs
 with paid_platforms as (
     select * from {{ ref('int_paid_platforms') }}
+    where marketing_team in ('paid', 'regional')
 ),
 
 marketing_campaigns as (
@@ -37,12 +38,8 @@ paid_platforms_programs as (
         sum(pp.num_attendees) as attendees
     from
         paid_platforms as pp
-        inner join marketing_campaigns as mc
-            on
-                pp.platform_source = mc.utm_source
-                and pp.campaign_join_key = mc.campaign_join_key
-                and pp.marketing_program = mc.marketing_program
-    where (mc.marketing_team = 'paid' or mc.marketing_program = 'regional')
+        left join marketing_campaigns as mc
+            on pp.marketing_campaign_unique_key = mc.unique_key
     group by all
 ),
 

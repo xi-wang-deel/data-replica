@@ -2,7 +2,7 @@
 
 {{ config(
     schema = 'marketing',
-    materialized = 'view',
+    materialized = 'table',
     tags = ['salesforce']
 ) }}
 
@@ -26,9 +26,9 @@ google_keyword_data as (
 bing_paid_keyword_data as (
     select
         bdp.traffic_date,
-        'paid_search' as marketing_program,
         'bing' as utm_source,
         bdp.campaign_id,
+        {{ dbt_utils.generate_surrogate_key(['bdp.campaign_id', 'utm_source']) }} as marketing_campaign_unique_key,
         lower(bkh.keyword) as keyword,
         sum(bdp.cost) as cost,
         sum(bdp.num_impressions) as num_impressions,
@@ -44,9 +44,9 @@ bing_paid_keyword_data as (
 google_paid_keyword_data as (
     select
         traffic_date,
-        'paid_search' as marketing_program,
         'google' as utm_source,
         campaign_id,
+        {{ dbt_utils.generate_surrogate_key(['campaign_id', 'utm_source']) }} as marketing_campaign_unique_key,
         lower(keyword) as keyword,
         sum(cost) as cost,
         sum(num_impressions) as num_impressions,
@@ -56,13 +56,7 @@ google_paid_keyword_data as (
 ),
 
 marketing_campaigns as (
-    select
-        *,
-        /* The logic to determine if a campaign is a searchbrand campaign is unreliable due to ID-like utm_campaign from touchpoints.
-           Creating marketing_program_adjusted just to enable join with touchpoints data, with corrections to be applied later.
-        */
-        iff(marketing_program = 'paid_brand_search', 'paid_search', marketing_program) as marketing_program_adjusted
-    from {{ ref('int_tmp_marketing_campaigns') }}
+    select * from {{ ref('int_tmp_marketing_campaigns') }}
 ),
 
 keyword_data_unioned as (
@@ -76,6 +70,7 @@ keyword_data_enriched as (
         kd.traffic_date,
         mc.marketing_program as marketing_program,
         kd.utm_source as traffic_source,
+        kd.marketing_campaign_unique_key,
         kd.campaign_id,
         campaign_join_key,
         kd.keyword::varchar as keyword,
@@ -83,19 +78,15 @@ keyword_data_enriched as (
         sum(kd.num_impressions) as num_impressions,
         sum(kd.num_clicks) as num_clicks
     from keyword_data_unioned as kd
-        left join
-            marketing_campaigns as mc
-            on
-                kd.utm_source = mc.utm_source
-                and kd.campaign_id::varchar = mc.campaign_join_key
-                and kd.marketing_program = mc.marketing_program_adjusted
+        left join marketing_campaigns as mc
+            on kd.marketing_campaign_unique_key = mc.unique_key
     group by all
 ),
 
 final as (
     select
         cast({{ dbt_utils.generate_surrogate_key(['traffic_date', 'marketing_program', 'traffic_source'
-        ,'campaign_join_key','keyword']) }} as varchar) as unique_key,
+        , 'campaign_join_key', 'keyword']) }} as varchar) as unique_key,
         *
     from keyword_data_enriched
 )

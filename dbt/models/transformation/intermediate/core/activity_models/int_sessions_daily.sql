@@ -23,33 +23,23 @@ marketing_programs as (
 ),
 
 marketing_campaigns as (
-    select
-        *,
-        campaign_id is not null as has_campaign_id
-    from {{ ref('int_tmp_marketing_campaigns') }}
-    -- Note: this qualify is not completely correct as some sources use the same campaign ID for different programs. We will
-    -- work that out when adding
-    qualify row_number() over (partition by campaign_join_key, utm_source order by has_campaign_id desc, created_at desc) = 1
+    select * from {{ ref('int_tmp_marketing_campaigns') }}
 ),
 
 -- Get the first session event
 first_sessions as (
     select
         e.session_id,
-        lower(e.utm_campaign) as utm_campaign,
+        lower(e.utm_campaign) as campaign_join_key,
+        lower(e.utm_medium) as utm_medium,
         lower(coalesce(e.utm_source, e.organic_source)) as traffic_source,
         lower(coalesce(e.utm_medium, e.organic_medium)) as traffic_medium,
-        -- campaign name part 6 is 'campaign details' of which part 2 is 'target'
-        mc.is_abm_campaign,
-        -- The logic to determine if a campaign is a searchbrand campaign is unreliable due to ID-like utm_campaign from Google
-        mc.is_searchbrand_type,
-        {{ dbt_utils.generate_surrogate_key(['traffic_medium', 'mc.is_searchbrand_type', 'mc.is_abm_campaign']) }} as marketing_program_unique_key
-    from
-        events as e
+        {{ dbt_utils.generate_surrogate_key(['campaign_join_key', 'traffic_source']) }} as marketing_campaign_unique_key,
+        coalesce(mc.is_abm_campaign, false) as is_abm_campaign,
+        coalesce(mc.is_searchbrand_type, false) as is_searchbrand_type
+    from events as e
         left join marketing_campaigns as mc
-            on
-                lower(e.utm_campaign) = mc.campaign_join_key
-                and traffic_source = mc.utm_source
+            on marketing_campaign_unique_key = mc.unique_key
     where e.event_type = 'Page View'
     qualify row_number() over (partition by e.session_id order by e.event_at asc) = 1
 ),
@@ -58,13 +48,14 @@ first_sessions as (
 sessions_programs as (
     select
         fs.session_id,
+        {{ dbt_utils.generate_surrogate_key(['fs.traffic_medium', 'fs.is_searchbrand_type', 'fs.is_abm_campaign']) }} as marketing_program_unique_key,
         mp.marketing_program,
         mp.marketing_team,
         fs.traffic_source
     from
         first_sessions as fs
         left join marketing_programs as mp
-            on fs.marketing_program_unique_key = mp.unique_key
+            on marketing_program_unique_key = mp.unique_key
 ),
 
 countries as (

@@ -164,6 +164,7 @@ final as (
                                     'iso_country_code_2'
                                     ]
                                       ) }} as date_campaign_country_id,
+        {{ dbt_utils.generate_surrogate_key(['campaign_join_key', 'platform_source']) }} as marketing_campaign_unique_key,
         *
     from enriched
 )

@@ -3,7 +3,7 @@
 {{ config(
     schema = 'salesforce',
     tags = ['salesforce'],
-    materialized = 'view'
+    materialized = 'table'
 ) }}
 
 with contacts as (
@@ -71,14 +71,11 @@ account_campaigns as (
             on attribution_touchpoints.contact_id = contacts.contact_id
         left join marketing_campaigns
             on
-                attribution_touchpoints.utm_campaign = marketing_campaigns.campaign_join_key
-                and attribution_touchpoints.utm_source = marketing_campaigns.utm_source
-                and attribution_touchpoints.marketing_program = marketing_campaigns.marketing_program
+                attribution_touchpoints.marketing_campaign_unique_key = marketing_campaigns.unique_key
         left join marketing_ads
             on
                 attribution_touchpoints.utm_campaign = marketing_ads.campaign_join_key
                 and attribution_touchpoints.utm_source = marketing_ads.utm_source
-                and attribution_touchpoints.marketing_program = marketing_ads.marketing_program
                 and attribution_touchpoints.utm_content = marketing_ads.ad_name
         -- marketing_ads covers only paid ad networks, use seed for extra coverage
         left join ad_product_mapping as content_product
