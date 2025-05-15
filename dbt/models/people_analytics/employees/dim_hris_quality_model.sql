@@ -116,7 +116,7 @@
 with inactive_workers as (
     select worker_id
     from {{ ref('dim_deel_employees_hris_cleaned') }}
-    where worker_status = 'terminated'
+    where detailed_status = 'inactive'
 ),
 
 last_payment_currency as (
@@ -187,7 +187,7 @@ manager_worker_data as (
             null::text as failing_value,
             'N/A' as expected_value
         from {{ ref('dim_deel_employees_hris_cleaned') }}
-        where {{ field }} is null and worker_status = 'terminated'
+        where {{ field }} is null and detailed_status = 'inactive'
     ),
 {% endfor %}
 
