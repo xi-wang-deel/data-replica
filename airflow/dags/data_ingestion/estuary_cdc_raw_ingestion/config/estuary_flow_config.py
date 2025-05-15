@@ -73,7 +73,7 @@ def get_ingestion_config() -> dict:
             "source_db": "deel_it",
             "snowflake_landing_database": os.environ.get("SNOWFLAKE_LANDING_DB", "DEV_LANDING"),
             "snowflake_raw_database": os.environ.get("SNOWFLAKE_RAW_DB", "DEV_RAW"),
-            "snowflake_schema_pattern": "DEEL_IT_%_STREAM",
+            "snowflake_schema_pattern": "DEELIT_%_STREAM",
             "snowflake_role": "ESTUARY_LOADER" if is_prod() else "DEVELOPER",
             "snowflake_warehouse": "WH_ESTUARY_LOADING" if is_prod() else "DEV",
             "estuary_collection_prefix": "deel/prod/source/aurora_postgres/data_platform/deel_it/",
