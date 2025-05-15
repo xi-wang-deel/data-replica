@@ -30,7 +30,7 @@ final as (
         au.contact_id,
         ie.event_action,
         ie.event_category,
-        ie.event_label,
+        iff(ie.event_label like ('https://www.deel.com/%'), parse_url(ie.event_label, 1):path::string, ie.event_label) as event_label,
         ie.event_engagement_level,
         ie.event_products_of_interest as primary_product_code,
         ie.event_score,
@@ -38,7 +38,7 @@ final as (
         current_timestamp as updated_at
     from incoming_events as ie
         inner join account_users as au
-        on ie.account_user_id = au.account_user_id
+            on ie.account_user_id = au.account_user_id
 )
 
 select * from final
