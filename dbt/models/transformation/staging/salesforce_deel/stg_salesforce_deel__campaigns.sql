@@ -12,7 +12,8 @@ with final as (
         id as campaign_id,
         lower(name) as campaign_name,
         type as campaign_type,
-        type in ('Marketing Content', 'Content Download') as is_download_campaign,
+        -- if the campaign name contains 'con' in the 3rd part of the name, it is created by workflow and causes duplicates
+        type in ('Marketing Content', 'Content Download') and split_part(campaign_name, '_', 3) != 'con' as is_download_campaign,
         type in ('Demo Signup / Trial', 'Demo Request') as is_demo_signup_campaign,
         type in ('Tradeshow', 'Hosted Event', 'Webinar', 'Webinar - Deel Hosted', 'Deel Hosted Event: In-Person') as is_event,
         created_date as campaign_created_at,
