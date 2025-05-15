@@ -92,6 +92,7 @@ final as (
         and tr.transaction_type = 'pay_out'
         and amount_in_local_currency is not null
         and amount_in_local_currency != 0
+        and revenue_in_usd is not null --temp fix
 )
 
 select *
