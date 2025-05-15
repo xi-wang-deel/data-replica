@@ -17,6 +17,7 @@ with final as (
         beneficiary_id,
         method_uuid,
         aggregated_to,
+        iff(data['clientLegalEntityId'] = '', null, data['clientLegalEntityId'])::integer as client_legal_entity_id, --fix to cast empty values as integer
         data['paymentReference']::string as payment_reference,
         -- Strings
         method_client_ref,

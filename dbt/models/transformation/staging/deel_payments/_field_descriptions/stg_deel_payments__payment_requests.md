@@ -88,3 +88,7 @@ payment reference extracted from data json
 is payout_type ilike 'offcycle'
 {% enddocs %}
 
+{% docs stg_deel_payments__payment_requests__client_legal_entity_id %}
+client legal entity id extracted from data json
+{% enddocs %}
+

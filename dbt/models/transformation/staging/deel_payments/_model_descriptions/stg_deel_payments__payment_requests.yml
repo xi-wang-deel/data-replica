@@ -99,5 +99,9 @@ models:
       - name: is_payroll_offcycle
         description: |
           {{ doc("stg_deel_payments__payment_requests__is_payroll_offcycle") }}
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__client_legal_entity_id") }}
           
           

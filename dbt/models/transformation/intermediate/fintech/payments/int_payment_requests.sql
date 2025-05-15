@@ -193,7 +193,7 @@ final as (
         -- IDs
         prs.payment_request_id as request_id,
         prp.external_id,
-        pp.legal_entity_id,
+        coalesce(pp.legal_entity_id, prs.client_legal_entity_id) as legal_entity_id,
         b.client_ref as beneficiary_id,
         b.profile_id as beneficiary_profile_id,
         prs.payment_package_id as payout_package_id, --check that this has similar outputs
