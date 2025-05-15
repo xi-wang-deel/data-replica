@@ -65,7 +65,10 @@ final as (
         c.category as time_off_category,
 
         r.tracking_cadence,
-        r.pto_status,
+        case
+            when r.pto_status = 'USED' and current_date between r.pto_start_date and r.pto_end_date then 'ONGOING'
+            else r.pto_status
+        end as pto_status,
         a.approval_status,
 
         r.amount,
