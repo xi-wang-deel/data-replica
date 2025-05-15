@@ -591,3 +591,11 @@ models:
       - name: total_dlm_enrolled_items
         description: |
           {{ doc("gainsight_organizations__total_dlm_enrolled_items") }}
+
+      - name: is_sgp_insource
+        description: |
+          {{ doc("gainsight_organizations__is_sgp_insource") }}
+      
+      - name: is_sgp_migrated
+        description: |
+          {{ doc("gainsight_organizations__is_sgp_migrated") }}

@@ -313,3 +313,11 @@ Organizations with at least 1 security product: host agent.
 {% docs gainsight_organizations__total_dlm_enrolled_items %}
 Number of DLM enrolled items per organization.
 {% enddocs %}
+
+{% docs gainsight_organizations__is_sgp_insource %}
+Boolean flag to identify the clients for which we will do payroll processing for but the front end is still SGP.
+{% enddocs %}
+
+{% docs gainsight_organizations__is_sgp_migrated %}
+Boolean flag to identify the clients that have fully migrated on to Deel.
+{% enddocs %}

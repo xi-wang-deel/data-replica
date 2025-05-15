@@ -617,6 +617,18 @@
         group by 1
     ),
 
+    safeguard_migration_status as (
+        select
+            entity_tags.organization_id,
+            max(case when tags.name = 'sgp migrated' then 1 else 0 end) as is_sgp_migrated,
+            max(case when tags.name = 'sgp insource' then 1 else 0 end) as is_sgp_insource
+        from {{ ref('stg_deel_public__entity_tags') }} as entity_tags
+        left join {{ ref('stg_deel_public__tags') }} as tags
+            on tags.id = entity_tags.tag_id
+        where tags.name in ('sgp migrated', 'sgp insource')
+        group by 1
+    ),
+
     -----------------------
     -----------------------
 
@@ -794,6 +806,8 @@
             coalesce(pfrl.organization_id is not null, false) as is_in_payroll_funding_reminders_list,
             dit.is_mdm_enabled,
             dit.is_host_agent_enabled,
+            sms.is_sgp_insource,
+            sms.is_sgp_migrated,
 
             -- Dates
             o.min_payment_date,
@@ -881,6 +895,8 @@
                 on o.organization_uuid = dit.organization_uuid
             left join dlm_enrollment as dlm
                 on o.organization_uuid = dlm.organization_uuid
+            left join safeguard_migration_status as sms
+                on o.organization_id = sms.organization_id
     )
 
     select *

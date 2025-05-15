@@ -195,6 +195,8 @@ final as (
         is_in_payroll_funding_reminders_list,
         is_mdm_enabled,
         is_host_agent_enabled,
+        is_sgp_insource,
+        is_sgp_migrated,
 
         -- Dates
         min_payment_date,
