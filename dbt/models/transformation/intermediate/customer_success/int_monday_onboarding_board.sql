@@ -141,6 +141,7 @@ select
     {{ dbt_utils.generate_surrogate_key(['board_plan_id', 'plan_name']) }} as unique_key,
     board_plan_id,
     workspace_id,
+    gsid,
     company_organization_id,
     -- strings
     plan_name,
@@ -148,7 +149,6 @@ select
     company_client_csm_segment,
     company_name,
     company_region,
-    gsid,
     description,
     lead_pim,
     pim_manager,

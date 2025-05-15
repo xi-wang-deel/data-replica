@@ -176,11 +176,11 @@ select
     company_organization_id,
     -- strings
     plan_name,
-    description,
     company_admin_link,
     company_client_csm_segment,
     company_name,
     company_region,
+    description,
     lead_pim,
     pim_manager,
     pim,

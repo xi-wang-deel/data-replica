@@ -14,8 +14,6 @@ with final as (
     union all
     select *
     from {{ ref('int_monday_onboarding_subitems') }}
-    -- Date of roll out of new onboarding format
-    where created_at >= '2025-05-13'
 )
 
 select
