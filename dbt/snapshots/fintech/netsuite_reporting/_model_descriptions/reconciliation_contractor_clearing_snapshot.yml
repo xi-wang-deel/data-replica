@@ -1,0 +1,109 @@
+version: 2
+
+models:
+  - name: reconciliation_contractor_clearing_snapshot
+    config:
+      group: finance
+    description:  |
+
+      Reconciliation model between platform and netsuite for contractor clearing account. Represents all invoices paid by clients and payed in to contractors?
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_clearing__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: ns_external_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__external_id") }}
+
+      - name: ns_invoice_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_clearing__ns_invoice_id") }}
+
+      - name: ns_journal_entry_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__journal_entry_id") }}
+
+      - name: ns_link_to_inv_invoice_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__link_to_inv") }}
+
+      - name: ns_transaction_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__transaction_id") }}
+
+      - name: platform_invoice_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_clearing__platform_invoice_id") }}
+
+      - name: abs_diff_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_clearing__abs_diff_usd") }}
+
+      - name: diff_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_clearing__diff_usd") }}
+
+      - name: is_amount_consistent
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_clearing__is_amount_consistent") }}
+
+      - name: match_case_description
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_clearing__match_case_description") }}
+
+      - name: ns_amount_lc
+        description: |
+          {{ doc("int_netsuite_transaction_lines__lc_amount") }}
+
+      - name: ns_amount_usd
+        description: |
+          {{ doc("int_netsuite_transaction_lines__usd_amount") }}
+
+      - name: ns_created_by_email
+        description: |
+          {{ doc("stg_netsuite_deel__employee__email") }}
+
+      - name: ns_external_id_prefix
+        description: |
+          {{ doc("int_netsuite_transaction_lines__external_id_prefix") }}
+
+      - name: ns_external_id_suffix
+        description: |
+          {{ doc("int_netsuite_transaction_lines__external_id_suffix") }}
+
+      - name: ns_is_ns_automated_creation
+        description: |
+          {{ doc("int_netsuite_transaction_lines__is_ns_automated_creation") }}
+
+      - name: ns_memo
+        description: |
+          {{ doc("stg_netsuite_deel__transaction_lines__memo") }}
+
+      - name: platform_amount_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_clearing__platform_amount_usd") }}
+
+      - name: platform_amount_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_clearing__platform_amount_lc") }}
+
+      - name: source
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_clearing__source") }}
+
+      - name: ns_posting_date
+        description: |
+          {{ doc("stg_netsuite_deel__accounting_period__posting_date") }}
+
+      - name: ns_transaction_date
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__transaction_date") }}
+
+      - name: platform_at
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_clearing__platform_at") }}
