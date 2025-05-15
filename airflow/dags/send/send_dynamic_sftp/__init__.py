@@ -115,7 +115,6 @@ for config in configs:
             data_filters: list,
             exclude_columns: list,
             secret: str,
-            execution_date: datetime,
             **kwargs
         ):
             """
@@ -138,7 +137,7 @@ for config in configs:
 
             headers = list(result[0].keys())
             csv_data = {"headers": headers, "rows": result}
-            file_with_date = f"{file_prefix}_{execution_date.strftime(date_format)}.csv"
+            file_with_date = f"{file_prefix}_{datetime.now().strftime(date_format)}.csv"
             file_name = file_with_date if append_date else f"{file_prefix}.csv"
 
             auth_credentials_str = Secrets.get_secret(secret)
@@ -169,7 +168,7 @@ for config in configs:
                 s3 = S3Interface()
                 s3.write(
                     file_path=local_file_path,
-                    key_folder=f"exports/sftp/{name}/{execution_date.strftime('%Y%m%d')}"
+                    key_folder=f"exports/sftp/{name}/{datetime.now().strftime('%Y%m%d')}"
                 )
             client.list_files(sftp_folder_name)
             client.close()
