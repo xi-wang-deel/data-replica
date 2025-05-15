@@ -36,6 +36,10 @@ models:
         description: |
           {{ doc("stg_deel_public__invoice__contractor_tx_id") }}
 
+      - name: shield_issued_at
+        description: |
+          {{ doc("stg_deel_public__invoice__issued_at") }}    
+
       - name: adjusted_parent_invoice_id
         description: |
           {{ doc("int_fintech_child_invoices_shield__adjusted_parent_invoice_id") }}          

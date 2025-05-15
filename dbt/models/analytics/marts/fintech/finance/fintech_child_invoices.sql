@@ -161,6 +161,7 @@ with final as (
         -- Dates
         -- Timestamps
         issued_at,
+        shield_issued_at,
         paid_at,
         _fivetran_synced
         -- Semi-structured data

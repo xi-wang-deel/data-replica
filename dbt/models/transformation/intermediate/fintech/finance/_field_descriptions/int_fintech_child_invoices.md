@@ -430,6 +430,10 @@ When eor_type = 'Partner' there's a revenue share between deel and the partner.
 Timestamp of when the record was synced via Fivetran, from base_invoices
 {% enddocs %}
 
+{% docs int_fintech_child_invoices___shield_issued_at %}
+Timestamp of when the shield has been issued.
+{% enddocs %}
+
 {% docs int_fintech_child_invoices__peo_payroll_cost_lc %}
 Invoice amount (LC) when invoice_line_item = 'PEO_PAYROLL_COST'
 {% enddocs %}

@@ -635,6 +635,7 @@ child_invoices as ( /* select child invoices */
         coalesce(li.peo_payroll_cost_lc, sr.peo_payroll_cost_lc) / i.conversion_rate as peo_payroll_cost_usd,
 
         /*shield*/
+        sd.issued_at as shield_issued_at,
         coalesce(sd.shield_parent_invoice_id, i.parent_invoice_id) as adjusted_parent_invoice_id,
         sd.shield_child_invoice_id,
         sd.shield_parent_invoice_id,
@@ -1050,6 +1051,7 @@ final as (
         -- Dates
         -- Timestamps
         i.issued_at,
+        i.shield_issued_at,
         i.paid_at,
         i._fivetran_synced
         -- Semi-structured data

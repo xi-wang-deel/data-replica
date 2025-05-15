@@ -104,6 +104,10 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices___fivetran_synced") }}          
 
+      - name: shield_issued_at
+        description: |
+          {{ doc("stg_deel_public__invoice__issued_at") }}    
+
       - name: shield_child_invoice_id
         description: |
           {{ doc("int_fintech_child_invoices_shield__shield_child_invoice_id") }}
