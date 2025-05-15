@@ -87,6 +87,8 @@ and SF__ERROR not in ({exceptions})
 
 SALESFORCE_SANDBOX = "deel" if is_prod() else "deel--uat.sandbox"
 
+SLEEP_TIME = 120 if is_prod() else 10
+
 
 class SnowflakeToSalesforceOperator(BaseOperator):
     @apply_defaults
@@ -459,7 +461,7 @@ class SnowflakeToSalesforceOperator(BaseOperator):
             log.info(status_response)
             log.info(status)
             while status not in ["JobComplete", "Failed", "Aborted"]:
-                time.sleep(120)
+                time.sleep(SLEEP_TIME)
                 access_token, instance_url = self.authenticate_salesforce()
                 log.info("Job status: %s, waiting for completion...", status)
                 status, status_response = self.check_job_status(
@@ -494,7 +496,7 @@ class SnowflakeToSalesforceOperator(BaseOperator):
                 access_token, instance_url, job_id
             )
             while status not in ["JobComplete", "Failed", "Aborted"]:
-                time.sleep(120)
+                time.sleep(SLEEP_TIME)
                 log.info("Job status: %s, waiting for completion...", status)
                 access_token, instance_url = self.authenticate_salesforce()
                 status, status_response = self.check_job_status(

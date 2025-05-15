@@ -195,7 +195,7 @@ MODELS_CONFIG = {
         "salesforce_object": "Sales_Signal_Events_Tracking__c",
         "ingestion_type": "upsert",
         "column_mappings": {
-            "unique_key": "ID",
+            "unique_key": "External_ID__c",
             "contact_id": "Contact_Id__C",
             "lead_id": "Lead_Id__C",
             "event_category": "Event_Category__C",
