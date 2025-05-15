@@ -179,3 +179,4 @@ unioned as (
 
 select *
 from unioned
+qualify row_number() over (partition by unique_key order by reporting_date desc) = 1 --temp fix
