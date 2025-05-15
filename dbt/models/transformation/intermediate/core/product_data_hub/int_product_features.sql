@@ -1,11 +1,12 @@
 -- int_product_features.sql
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'core',
     tags = ['core', 'product_data_hub']
   )
 }}
+
 
 select
     ssot.feature_uuid,
