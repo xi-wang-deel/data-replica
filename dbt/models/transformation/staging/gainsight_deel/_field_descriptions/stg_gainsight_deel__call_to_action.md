@@ -107,3 +107,11 @@ Timestamp that the CTA record was last updated
 {% docs stg_gainsight_deel__call_to_action___fivetran_synced %}
 Timestamp that the CTA record last synced with fivetran
 {% enddocs %}
+
+{% docs stg_gainsight_deel__call_to_action__escalation_rejection_reason %}
+Contains the values of the dropdown escalation_rejection_reason.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__call_to_action__ticket_id %}
+Ticket id linked to this CTA.
+{% enddocs %}

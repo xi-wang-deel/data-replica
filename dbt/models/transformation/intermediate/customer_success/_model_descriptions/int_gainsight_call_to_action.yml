@@ -5,10 +5,20 @@ models:
     config:
       group: customer_success
     description: |
-      This table is for enriching our call_to_action data with gainsight objects. On rows in this table will represent a CTA.
+        {{ doc("int_gainsight_call_to_action") }}
+      
     columns:
       - name: cta_id
-        description: "Primary Key"
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__cta_id") }}
         data_tests:
           - unique
           - not_null
+      
+      - name: escalation_rejection_reason
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__escalation_rejection_reason") }}
+      
+      - name: ticket_id
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__ticket_id") }}

@@ -21,6 +21,7 @@ final as (
         success_plan_id,
         sf_owner_id,
         organization_id,
+        ticket_id,
 
         -- Strings
         comments,
@@ -31,6 +32,7 @@ final as (
         cta_priority,
         cta_status,
         cta_url,
+        escalation_rejection_reason,
 
         -- Numbers
         days_past_due_date,

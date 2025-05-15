@@ -50,6 +50,7 @@ final as (
         cta.gs_company_id,
         gs_company.sf_account_id,
         gs_company.organization_id,
+        cta.ticket_id,
 
         -- Strings
         cta.comments,
@@ -60,6 +61,7 @@ final as (
         cta_priority.picklist_name as cta_priority,
         cta_status.picklist_name as cta_status,
         cta.cta_url,
+        cta.escalation_rejection_reason,
 
         -- Numbers
         cta.days_past_due_date,

@@ -14,3 +14,11 @@ models:
         data_tests:
           - unique
           - not_null
+      
+      - name: escalation_rejection_reason
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__escalation_rejection_reason") }}
+      
+      - name: ticket_id
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__ticket_id") }}

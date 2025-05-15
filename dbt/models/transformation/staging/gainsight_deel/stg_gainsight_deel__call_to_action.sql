@@ -20,12 +20,14 @@ with final as (
         owner_id as gs_owner_id,
         priority_id,
         company_id as gs_company_id,
+        ticket_id_gc as ticket_id,
 
         -- Strings
         comments,
         over_due_type,
         name as cta_name,
         'https://deel.eu.gainsightcloud.com/v1/ui/cockpit#/list/cta/' || cta_id as cta_url,
+        escalation_rejection_reason_gc as escalation_rejection_reason,
 
         -- Numbers
         days_past_due_date,
