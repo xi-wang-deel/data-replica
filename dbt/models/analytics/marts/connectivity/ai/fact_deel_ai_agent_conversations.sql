@@ -79,6 +79,10 @@ final as (
         messages.conversation_content_rank,
         messages.conversation_content_rank_desc,
 
+        -- AI root cause
+        messages.ai_root_cause_category,
+        messages.ai_root_cause_subcategory,
+
         -- SAT Scores
         messages.customer_sentiment_score,
         messages.agent_communication_score,

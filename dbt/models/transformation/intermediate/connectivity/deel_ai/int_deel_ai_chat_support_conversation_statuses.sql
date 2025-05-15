@@ -61,11 +61,23 @@ deel_ai_root_causes as (
     from {{ ref('stg_data_science_deel__deel_ai_root_cause') }}
 ),
 
+root_cause_categories as (
+
+    select
+        conversation_id,
+        ai_root_cause_category,
+        ai_root_cause_subcategory
+    from {{ ref('stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai') }}
+
+),
+
 final as (
 
     select
         cs.*,
         rc.root_cause as zd_mapped_root_cause,
+        root_cause_categories.ai_root_cause_category,
+        root_cause_categories.ai_root_cause_subcategory,
         tickets.ticket_ids,
         tickets.count_of_zendesk_tickets,
         tickets.first_ticket_created_at,
@@ -144,9 +156,10 @@ final as (
     from chat_support_conversations as cs
         left join zendesk_tickets as tickets
             on cs.conversation_id = tickets.deel_ai_conversation_id
-
         left join deel_ai_root_causes as rc
             on cs.conversation_id = rc.deel_ai_conversation_id
+        left join root_cause_categories
+            on cs.conversation_id = root_cause_categories.conversation_id
 
 )
 

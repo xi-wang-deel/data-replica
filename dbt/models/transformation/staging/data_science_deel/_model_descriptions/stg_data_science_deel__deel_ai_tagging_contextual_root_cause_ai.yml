@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai
+    config:
+      group: data_science
+    description: |
+      Root cause categories inferred from Deel AI conversations, used for issue classification and analysis.
+    columns:
+      - name: conversation_id
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_root_cause__deel_ai_conversation_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: ai_root_cause_category
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_category") }}
+    
+      - name: ai_root_cause_subcategory
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_subcategory") }}
+      
+      - name: saved_at
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_root_cause__saved_at") }}

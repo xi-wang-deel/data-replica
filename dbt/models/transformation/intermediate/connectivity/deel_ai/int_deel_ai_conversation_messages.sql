@@ -109,6 +109,16 @@ conversation_root_causes as (
 
 ),
 
+root_cause_categories as (
+
+    select
+        conversation_id,
+        ai_root_cause_category,
+        ai_root_cause_subcategory
+    from {{ ref('stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai') }}
+
+),
+
 final as (
 
     select
@@ -151,6 +161,8 @@ final as (
         root_causes.zd_root_cause,
         root_causes.zd_root_cause_domain_title,
         root_causes.zd_root_cause_issue,
+        root_cause_categories.ai_root_cause_category,
+        root_cause_categories.ai_root_cause_subcategory,
         sat_scores.customer_sentiment_reasoning,
         sat_scores.agent_communication_reasoning,
         sat_scores.resolution_reasoning,
@@ -231,6 +243,8 @@ final as (
             on conversations.conversation_id = sat_scores.conversation_id
         left join conversation_root_causes as root_causes
             on conversations.conversation_id = root_causes.conversation_id
+        left join root_cause_categories
+            on conversations.conversation_id = root_cause_categories.conversation_id
 
 )
 

@@ -73,6 +73,10 @@ final as (
         messages.zd_root_cause_domain_title,
         messages.zd_root_cause_issue,
 
+        -- AI root cause
+        messages.ai_root_cause_category,
+        messages.ai_root_cause_subcategory,
+
         -- SAT score reasoning
         messages.customer_sentiment_reasoning,
         messages.agent_communication_reasoning,
