@@ -85,8 +85,7 @@ explore: paid_marketing_performance {
   join: marketing_ads {
     fields: [marketing_ads.ad_primary_product_code]
     relationship: many_to_one
-    sql_on: ${marketing_campaigns.marketing_program} = ${marketing_ads.marketing_program}
-          AND ${paid_marketing_performance.utm_source} = ${marketing_ads.utm_source}
+    sql_on: ${paid_marketing_performance.utm_source} = ${marketing_ads.utm_source}
           AND ${paid_marketing_performance.utm_campaign} = ${marketing_ads.campaign_join_key}
           AND lower(${paid_marketing_performance.utm_content}) = ${marketing_ads.ad_name};;
   }
@@ -116,15 +115,13 @@ explore: new_business_attribution {
 
   join: tmp_marketing_campaigns {
     relationship: many_to_one
-    sql_on: ${new_business_attribution.marketing_program} = ${tmp_marketing_campaigns.marketing_program}
-          AND ${new_business_attribution.utm_source} = ${tmp_marketing_campaigns.utm_source}
+    sql_on: ${new_business_attribution.utm_source} = ${tmp_marketing_campaigns.utm_source}
           AND ${new_business_attribution.utm_campaign} = ${tmp_marketing_campaigns.campaign_join_key};;
   }
 
   join: marketing_ads {
     relationship: many_to_one
-    sql_on: ${new_business_attribution.marketing_program} = ${marketing_ads.marketing_program}
-          AND ${new_business_attribution.utm_source} = ${marketing_ads.utm_source}
+    sql_on: ${new_business_attribution.utm_source} = ${marketing_ads.utm_source}
           AND ${new_business_attribution.utm_campaign} = ${marketing_ads.campaign_join_key}
           AND lower(${new_business_attribution.utm_content}) = ${marketing_ads.ad_name};;
   }
@@ -157,8 +154,7 @@ explore: lifecycle_marketing_performance_product_daily {
 
   join: tmp_marketing_campaigns {
     relationship: many_to_one
-    sql_on: ${lifecycle_marketing_performance_product_daily.marketing_program} = ${tmp_marketing_campaigns.marketing_program}
-          AND ${lifecycle_marketing_performance_product_daily.traffic_source} = ${tmp_marketing_campaigns.utm_source}
+    sql_on: ${lifecycle_marketing_performance_product_daily.traffic_source} = ${tmp_marketing_campaigns.utm_source}
           AND ${lifecycle_marketing_performance_product_daily.campaign_join_key} = ${tmp_marketing_campaigns.campaign_join_key};;
   }
 }
@@ -445,9 +441,8 @@ explore: salesforce_prospects {
 
    join: tmp_marketing_campaigns {
     relationship: many_to_one
-    sql_on: lower(${salesforce_prospects.marketing_program}) = lower(${tmp_marketing_campaigns.marketing_program})
-          and lower(${salesforce_prospects.utm_source}) = lower(${tmp_marketing_campaigns.utm_source})
-          and lower(${salesforce_prospects.utm_campaign}) = lower(${tmp_marketing_campaigns.campaign_join_key});;
+    sql_on: ${salesforce_prospects.utm_source} = ${tmp_marketing_campaigns.utm_source}
+          and ${salesforce_prospects.utm_campaign} = ${tmp_marketing_campaigns.campaign_join_key};;
   }
 }
 
@@ -754,10 +749,9 @@ explore: paid_search_keywords {
 explore: tmp_paid_search_keywords {
   join: tmp_marketing_campaigns {
     relationship: many_to_one
-    fields: [campaign_name, campaign_group, campaign_audience, campaign_country_code, campaign_details, campaign_region, campaign_tier, campaign_type, geo_info, funnel_stage, marketing_program, campaign_region_tier]
-    sql_on: lower(${tmp_paid_search_keywords.marketing_program}) = lower(${tmp_marketing_campaigns.marketing_program})
-          and lower(${tmp_paid_search_keywords.traffic_source}) = lower(${tmp_marketing_campaigns.utm_source})
-          and lower(${tmp_paid_search_keywords.utm_campaign}) = lower(${tmp_marketing_campaigns.campaign_join_key});;
+    fields: [campaign_name, campaign_group, campaign_audience, campaign_country_code, campaign_details, campaign_region, campaign_tier, campaign_type, geo_info, funnel_stage, campaign_region_tier]
+    sql_on: ${tmp_paid_search_keywords.traffic_source} = ${tmp_marketing_campaigns.utm_source}
+          and ${tmp_paid_search_keywords.utm_campaign} = ${tmp_marketing_campaigns.campaign_join_key};;
   }
   sql_always_where: ${tmp_paid_search_keywords.traffic_source} in ('bing','google') ;;
 }
@@ -767,8 +761,7 @@ explore: braze_performance {
     relationship: many_to_one
     fields: [tmp_marketing_campaigns.campaign_name]
     sql_on: ${braze_performance.campaign_id} = ${tmp_marketing_campaigns.campaign_join_key}
-            and ${tmp_marketing_campaigns.utm_source} = 'braze'
-            and ${tmp_marketing_campaigns.marketing_program} = 'customer_braze_communications';;
+            and ${tmp_marketing_campaigns.utm_source} = 'braze';;
   }
 
   join: braze_canvas_step_lookup {
@@ -820,14 +813,12 @@ explore: rpt_benefit_referrals {}
 explore: paid_marketing_performance_daily {
   join: tmp_marketing_campaigns {
     relationship: many_to_one
-    sql_on: lower(${paid_marketing_performance_daily.marketing_program}) = lower(${tmp_marketing_campaigns.marketing_program})
-          AND lower(${paid_marketing_performance_daily.traffic_source}) = lower(${tmp_marketing_campaigns.utm_source})
-          AND lower(${paid_marketing_performance_daily.campaign_join_key}) = lower(${tmp_marketing_campaigns.campaign_join_key});;
+    sql_on: ${paid_marketing_performance_daily.traffic_source} = ${tmp_marketing_campaigns.utm_source}
+          AND ${paid_marketing_performance_daily.campaign_join_key} = ${tmp_marketing_campaigns.campaign_join_key};;
   }
   join: marketing_ads {
     relationship: many_to_one
-    sql_on: ${paid_marketing_performance_daily.marketing_program} = ${marketing_ads.marketing_program}
-      AND ${paid_marketing_performance_daily.traffic_source} = ${marketing_ads.utm_source}
+    sql_on: ${paid_marketing_performance_daily.traffic_source} = ${marketing_ads.utm_source}
       AND ${paid_marketing_performance_daily.campaign_join_key} = ${marketing_ads.campaign_join_key}
       AND lower(${paid_marketing_performance_daily.ad_name}) = ${marketing_ads.ad_name};;
   }

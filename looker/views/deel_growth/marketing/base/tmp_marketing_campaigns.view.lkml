@@ -53,7 +53,7 @@ view: tmp_marketing_campaigns {
 
   dimension: marketing_team {
     type: string
-    hidden: no
+    hidden: yes
     sql: ${TABLE}.marketing_team ;;
     description: "The team owning the budget for the campaign, e.g., Paid"
   }
