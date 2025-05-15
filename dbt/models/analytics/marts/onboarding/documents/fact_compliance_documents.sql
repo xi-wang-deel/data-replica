@@ -16,6 +16,7 @@ with final as (
         type,
         contractor_profile_id,
         contract_id,
+        is_shielded,
         contract_type,
         contract_type_main,
         contract_type_group,

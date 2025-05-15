@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: int_compliance_documents
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Elijah Evans, Analytics Engineering
-      Slack Channel ID: C053J8H89K2
-
-      Dev Owner: N/A
-
       This table joins all contractor and contract document tables with the contract requirements table.
 
     columns:
@@ -93,3 +90,7 @@ models:
       - name: type
         description: |
           {{ doc("int_compliance_documents__type") }}
+
+      - name: is_shielded
+        description: |
+          {{ doc("int_contracts__is_shielded") }}

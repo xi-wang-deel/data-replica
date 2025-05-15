@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: fact_compliance_documents
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Elijah Evans, Analytics Engineering
-      Slack Channel ID: C053J8H89K2
-
-      Dev Owner: N/A
-
       Analytics model for tracking requirements and submissions of compliance documents on the Deel platform
 
     columns:
@@ -109,3 +106,7 @@ models:
       - name: type
         description: |
           {{ doc("int_compliance_documents__type") }}
+
+      - name: is_shielded
+        description: |
+          {{ doc("int_contracts__is_shielded") }}

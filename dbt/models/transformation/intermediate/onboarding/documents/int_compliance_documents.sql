@@ -248,6 +248,7 @@ final as (
         u.contractor_profile_id,
 
         --  booleans
+        contracts.is_shielded,
 
         -- fillable data
 
@@ -314,6 +315,8 @@ final as (
             on
                 u.contractor_profile_id = fr.profile_id
                 and u.requirement_id = fr.requirement_id
+        left join {{ ref('int_contracts') }} as contracts
+            on u.contract_id = contracts.contract_id
 )
 
 select *
