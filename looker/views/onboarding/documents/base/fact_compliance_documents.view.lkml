@@ -64,6 +64,12 @@ view: fact_compliance_documents {
     description: "ID of contract connected to compliance file"
   }
 
+  dimension: is_shielded {
+    type: yesno
+    sql: ${TABLE}.is_shielded ;;
+    description: "Boolean flag to identify if contract is shielded"
+  }
+
   dimension: contract_type {
     type: string
     sql: ${TABLE}.contract_type ;;
