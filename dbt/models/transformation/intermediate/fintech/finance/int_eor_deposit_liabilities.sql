@@ -110,7 +110,7 @@ deposit_hourly_report as (
         or hr.description ilike '%deposit refunded twice%'
     )
     and hr.deleted_at is null
-    and hr.status = 'paid'
+    and hr.status in ('paid', 'approved', 'processing')
 
     group by all
 ),
