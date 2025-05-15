@@ -2,7 +2,8 @@ version: 2
 
 models:
   - name: stg_salesforce_deel__opportunity_line_items_daily
-
+    config:
+      group: revenue
     description: |
       Data Owner: Juliano Garcia, Revenue & Growth
 
