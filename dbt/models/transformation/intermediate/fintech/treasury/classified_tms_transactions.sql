@@ -37,6 +37,13 @@ with base_accounts as (
             on ta.treasury_legal_entity_id = de.treasury_legal_entity_id
 ),
 
+int_contractor_withdrawals_fintech_margin as (
+    select *
+    from {{ ref('int_contractor_withdrawals_fintech_margin') }}
+    qualify
+        row_number() over (partition by withdrawal_id order by payment_created_at asc) = 1
+),
+
 treasury_reconciliation_tags as (
     select
         ta.reconciliation_id,
@@ -266,7 +273,8 @@ base_tms as (
         coalesce(t.direction = 'INCOMING' and tags.is_tms_tags_others_payin = 1, false) as is_tms_tags_others_payin,
 
         -- outgoing
-        coalesce(t.direction = 'OUTGOING' and tags.is_tms_tags_others_payout = 1, false) as is_tms_tags_others_payout
+        coalesce(t.direction = 'OUTGOING' and tags.is_tms_tags_others_payout = 1, false) as is_tms_tags_others_payout,
+        coalesce(cw.is_internal_deel_contractor, false) as is_internal_deel_contractor_withdrawal
 
     from {{ ref('stg_deel_treasury__financial_transactions') }} as t
         left join {{ ref('stg_deel_treasury__reconciliations') }} as r
@@ -280,6 +288,10 @@ base_tms as (
                 t.currency = if.to_currency
                 and if.from_currency = 'USD'
                 and date_trunc('day', if.conversion_date) = date_trunc('day', t.created_at)
+        left join int_contractor_withdrawals_fintech_margin as cw
+            on
+                r.deel_platform_id = cw.withdrawal_id
+                and r.deel_platform_type = 'Withdrawal'
 
 ),
 
@@ -342,6 +354,7 @@ final as (
         is_account_mobility,
         is_account_deposit_refund,
         is_subledger_account,
+        is_internal_deel_contractor_withdrawal,
         -- Dates
         -- Timestamps
         created_at

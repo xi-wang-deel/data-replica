@@ -260,6 +260,9 @@ classified_tms_transactions_joined as ( /* create new fields to classify all fin
                 t.deel_platform_type in ('Invoice', 'InvoicePaymentTransaction')
                 then concat('deel_platform_type | funding | invoice | invoice_', bi.invoice_contract_type, ' | ', bi.invoice_contract_type)
 
+            when
+                t.deel_platform_type in ('Withdrawal') and t.is_internal_deel_contractor_withdrawal
+                then 'deel_platform_type | withdrawal | withdrawal | withdrawal_deel_internal | ic'
             when t.deel_platform_type in ('Withdrawal') then 'deel_platform_type | withdrawal | withdrawal | withdrawal | ic'
             when
                 t.deel_platform_type in ('Payslip') and fp.contract_type_main = 'eor'

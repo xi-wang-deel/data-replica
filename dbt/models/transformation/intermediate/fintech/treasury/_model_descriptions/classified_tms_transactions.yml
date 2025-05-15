@@ -180,6 +180,10 @@ models:
         description: |
           {{ doc("classified_tms_transactions__is_subledger_account") }}          
 
+      - name: is_internal_deel_contractor_withdrawal
+        description: |
+          {{ doc("int_contractor_withdrawals_fintech_margin__is_internal_deel_contractor") }}
+
       - name: provider
         description: |
           {{ doc("classified_tms_transactions__provider") }}

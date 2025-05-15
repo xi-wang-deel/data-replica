@@ -28,11 +28,6 @@ fact_withdrawals as (
     from {{ ref('fact_withdrawals') }}
 ),
 
-int_deel_advances as (
-    select *
-    from {{ ref('int_deel_advances') }}
-),
-
 int_profile as (
     select *
     from {{ ref('int_profile') }}
@@ -49,12 +44,13 @@ contractor_profiles as (
         max(contractors_client.client_profile_id) is not null as is_contractor_client
 
     from {{ ref('int_contract_activity_daily') }} as contracts
-        left join {{ ref('stg_deel_public__contract') }} as contractors_client
+        left join {{ ref('int_contracts') }} as contractors_client
             on contracts.worker_profile_id = contractors_client.client_profile_id
     where
         contracts.contract_type_main = 'ic'
         and contracts.is_active_on_date = true
         and contracts.contract_id > 0
+        and not (contracts.worker_email = 'employ@deel.com') /* exclude deel accounts with the IC contract type*/
     group by all
     having
         is_contractor_client = false
