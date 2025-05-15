@@ -23,7 +23,7 @@ organizations as (
     select
         organization_id,
         organization_uuid
-    from {{ ref('stg_deel_public__organizations') }}
+    from {{ ref('stg_deel_public_stream__organizations') }}
 ),
 
 legal_entities as (
@@ -31,7 +31,7 @@ legal_entities as (
         le.legal_entity_id,
         le.organization_id,
         o.organization_uuid
-    from {{ ref('stg_deel_public__legal_entities') }} as le
+    from {{ ref('stg_deel_public_stream__legalentities') }} as le
         left join organizations as o
             on le.organization_id = o.organization_id
 ),
@@ -43,7 +43,7 @@ most_recent_sequencing_books as (
         max(sequencing_book_index) as sequencing_book_index,
         max_by(year, sequencing_book_index) as year,
         max_by(output_prefix, sequencing_book_index) as output_prefix
-    from {{ ref('stg_deel_public__sequencing_books') }}
+    from {{ ref('stg_deel_public_stream__sequencingbooks') }}
     where prefix = 'PQ'
     group by 1
 ),
@@ -51,14 +51,14 @@ most_recent_sequencing_books as (
 -- imports payment statements which by definition is identified by contract_id = -223 and -200
 payment_statements as (
     select *
-    from {{ ref('stg_deel_public__invoice') }}
+    from {{ ref('stg_deel_public_stream__invoice') }}
     where contract_id in (-223, -200)
 ),
 
 final as (
     select
         -- IDs
-        i.invoice_oid as payment_statement_id,
+        i.invoice_public_id as payment_statement_id,
         i.invoice_id as invoice_id_internal,
         coalesce(orgs.organization_uuid, le.organization_uuid) as organization_id,
         i.recipient_legal_entity_id,
@@ -87,7 +87,6 @@ final as (
 
         -- Booleans
         i.is_paid,
-        i._fivetran_deleted as is_record_deleted,
 
         -- Dates
         i.due_date::date as due_date,
@@ -95,10 +94,9 @@ final as (
         i.paid_at::date as paid_date,
         i.charge_back::date as chargeback_date,
         i.cancelled_at::date as cancelled_date,
-        i.deleted_at::date as deleted_date,
 
         -- Timestamps
-        i._fivetran_synced as synced_at
+        i.flow_published_at as synced_at
 
     from payment_statements as i
         left join organizations as orgs

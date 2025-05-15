@@ -22,13 +22,13 @@ with hourly_reports as (
         amount,
         {{ dbt_utils.generate_surrogate_key(['item_source', 'hourly_report_id']) }} as unique_key
 
-    from {{ ref('stg_deel_public__hourly_report') }}
+    from {{ ref('stg_deel_public_stream__hourly_report') }}
 ),
 
 service_reports as (
     select
         'service_report' as item_source,
-        servicereports_id as report_id,
+        service_report_id as report_id,
         public_id as report_public_id,
         contract_id::int::text as contract_id,
         null as shield_worker_contract_id,
@@ -36,9 +36,9 @@ service_reports as (
         type,
         description,
         amount,
-        {{ dbt_utils.generate_surrogate_key(['item_source', 'servicereports_id']) }} as unique_key
+        {{ dbt_utils.generate_surrogate_key(['item_source', 'service_report_id']) }} as unique_key
 
-    from {{ ref('stg_deel_public__service_reports') }}
+    from {{ ref('stg_deel_public_stream__servicereports') }}
 ),
 
 combined as (
@@ -63,9 +63,9 @@ final as (
         combined.description,
         combined.amount
     from combined
-        left join {{ ref('stg_deel_public__contract') }} as contracts
+        left join {{ ref('stg_deel_public_stream__contract') }} as contracts
             on combined.contract_id = contracts.contract_id
-        left join {{ ref('stg_deel_public__contract') }} as contracts_shd
+        left join {{ ref('stg_deel_public_stream__contract') }} as contracts_shd
             on combined.shield_worker_contract_id = contracts_shd.contract_id
 )
 

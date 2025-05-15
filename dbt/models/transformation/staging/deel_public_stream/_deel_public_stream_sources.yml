@@ -24,7 +24,7 @@ sources:
       - name: eorsow_live
       - name: hris_profiles_live
       - name: hris_relationship_types_live
-      - name: invoice_live
+      - name: invoice
       - name: legalentities_live
       - name: organizations_live
       - name: sequencingbooks_live
@@ -35,7 +35,7 @@ sources:
       - name: profile_live
       - name: hourly_report_presets_live
       - name: hris_relationships_live
-      - name: invoice_line_item_live
+      - name: invoice_line_item
       - name: payment_cycle
       - name: hris_termination_details_live
       - name: custom_fields_live

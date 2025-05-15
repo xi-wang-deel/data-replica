@@ -11,13 +11,13 @@
 with final as (
     select
         -- Primary Key
-        id as servicereport_id,
+        id as service_report_id,
 
         -- IDs
-        invoiceid,
-        organizationid,
+        invoiceid as invoice_id,
+        organizationid as organization_id,
         public_id,
-        contractid,
+        contractid as contract_id,
         hris_monthly_snapshot_id,
         equipmentid,
         health_insurance_id,

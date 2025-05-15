@@ -31,7 +31,7 @@ models:
         description: |
           {{ doc("stg_deel_public_stream__invoice_line_item__idempotency_key") }}
       
-      - name: invoice_line_item_id
+      - name: line_item_id
         description: |
           {{ doc("stg_deel_public_stream__invoice_line_item__id") }}
         data_tests:

@@ -11,7 +11,7 @@
 with final as (
     select
         -- Primary Key
-        id as invoice_line_item_id,
+        id as line_item_id,
 
         -- IDs
         fee_line_item_id,
@@ -55,8 +55,10 @@ with final as (
         updated_at,
         deleted_at
 
-    from {{ source('deel_public_stream', 'invoice_line_item_live') }}
-    where meta_op != 'd'
+    from {{ source('deel_public_stream', 'invoice_line_item') }}
+    where
+        meta_op != 'd'
+        and deleted_at is null
 )
 
 select *

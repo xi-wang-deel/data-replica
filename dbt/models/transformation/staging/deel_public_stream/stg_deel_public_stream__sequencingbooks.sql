@@ -17,17 +17,17 @@ with final as (
         organizationid,
         client_balance_transaction_id,
         profileid,
-        invoiceid,
+        invoiceid as invoice_id,
         deelinvoiceid,
 
         -- Strings
         prefix,
         "_meta/op" as meta_op,
-        outputprefix,
+        outputprefix as output_prefix,
 
         -- Numerics
         year,
-        index,
+        index as sequencing_book_index,
 
         -- Booleans
 

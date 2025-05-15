@@ -23,7 +23,7 @@ organizations as (
     select
         organization_id,
         organization_uuid
-    from {{ ref('stg_deel_public__organizations') }}
+    from {{ ref('stg_deel_public_stream__organizations') }}
 ),
 
 legal_entities as (
@@ -31,7 +31,7 @@ legal_entities as (
         le.legal_entity_id,
         le.organization_id,
         o.organization_uuid
-    from {{ ref('stg_deel_public__legal_entities') }} as le
+    from {{ ref('stg_deel_public_stream__legalentities') }} as le
         left join organizations as o
             on le.organization_id = o.organization_id
 ),
@@ -40,7 +40,7 @@ final as (
     select
         -- IDs
         ili.line_item_id,
-        inv.invoice_oid as invoice_id,
+        inv.invoice_public_id as invoice_id,
         ili.report_id,
         ili.public_id,
         ili.refunded_line_item_id,
@@ -54,22 +54,18 @@ final as (
         inv.currency as invoice_currency,
         iff(inv.currency in ('USD', 'USDC'), 1, coalesce(inv.invoice_local_currency_rate, fx.fx_rate))::number(38, 8) as invoice_conversion_rate,
 
-        -- Booleans
-        ili._fivetran_deleted as is_record_deleted,
-
         -- Numerics
         ili.total,
         ili.amount_refunded,
         (ili.total / invoice_conversion_rate)::number(38, 2) as total_usd,
 
         -- Dates
-        ili.created_at::date as created_date,
-        ili.deleted_at::date as deleted_date
+        ili.created_at::date as created_date
 
-    from {{ ref('stg_deel_public__invoice_line_item') }} as ili
+    from {{ ref('stg_deel_public_stream__invoice_line_item') }} as ili
         left join {{ ref('ddd_int_invoice_report_union') }} as reports
             on ili.report_id = reports.report_public_id
-        inner join {{ ref('stg_deel_public__invoice') }} as inv
+        inner join {{ ref('stg_deel_public_stream__invoice') }} as inv
             on coalesce(ili.invoice_id, reports.invoice_id) = inv.invoice_id
         left join conversion as fx
             on

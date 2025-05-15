@@ -6,7 +6,7 @@
     database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
     unique_key = 'invoice_id',
     schema = 'ddd_invoices',
-    tags = ['ddd', 'ddd_source'],
+    tags = ['ddd', 'ddd_source']
   )
 }}
 
@@ -23,7 +23,7 @@ organizations as (
     select
         organization_id,
         organization_uuid
-    from {{ ref('stg_deel_public__organizations') }}
+    from {{ ref('stg_deel_public_stream__organizations') }}
 ),
 
 legal_entities as (
@@ -31,7 +31,7 @@ legal_entities as (
         le.legal_entity_id,
         le.organization_id,
         o.organization_uuid
-    from {{ ref('stg_deel_public__legal_entities') }} as le
+    from {{ ref('stg_deel_public_stream__legalentities') }} as le
         left join organizations as o
             on le.organization_id = o.organization_id
 ),
@@ -42,7 +42,7 @@ most_recent_sequencing_books as ( -- sequencing books data for constructing docu
         max(sequencing_book_index) as sequencing_book_index,
         max_by(year, sequencing_book_index) as year,
         max_by(output_prefix, sequencing_book_index) as output_prefix
-    from {{ ref('stg_deel_public__sequencing_books') }}
+    from {{ ref('stg_deel_public_stream__sequencingbooks') }}
     where prefix = 'INV'
     group by 1
 ),
@@ -50,15 +50,15 @@ most_recent_sequencing_books as ( -- sequencing books data for constructing docu
 payment_statements as ( -- Imports payment statements to get invoice_oid of root_invoice_id
     select
         invoice_id,
-        invoice_oid as payment_statement_oid
-    from {{ ref('stg_deel_public__invoice') }}
+        invoice_public_id as payment_statement_oid
+    from {{ ref('stg_deel_public_stream__invoice') }}
     where contract_id in (-223, -200)
 ),
 
 -- imports child invoices which by definition excludes payment statements (contracts -223 & -200), refund statements (contract -218), and is not a credit note or credit statement (as filtered by type)
 child_invoices as (
     select *
-    from {{ ref('stg_deel_public__invoice') }}
+    from {{ ref('stg_deel_public_stream__invoice') }}
     where
         type not in ('CREDIT_NOTE', 'CREDIT_STATEMENT')
         and contract_id not in (-223, -200, -218)
@@ -113,7 +113,7 @@ line_items as (
 final as (
     select
         -- IDs
-        i.invoice_oid as invoice_id,
+        i.invoice_public_id as invoice_id,
         i.invoice_id as invoice_id_internal,
         pays.payment_statement_oid as payment_statement_id,
         case
@@ -138,21 +138,20 @@ final as (
         i.cancellation_reason,
 
         -- Numerics
-        i.amount as amount_local,
+        i.amount::double as amount_local,
         round(i.fx_exchange_fee_local_currency, 2)::number(38, 6) as fx_exchange_fee_local_currency,
         iff(i.currency in ('USD', 'USDC'), 1, coalesce(i.invoice_local_currency_rate, fx.fx_rate))::number(38, 8) as conversion_rate,
         i.fee_credit_applied,
         i.fee,
         i.deel_fee,
-        (i.amount / conversion_rate)::number(38, 2) as amount_usd,
+        round((i.amount / conversion_rate), 2) as amount_usd,
         refunds.num_refunds_issued,
-        refunds.total_refunded_amount_usd,
+        round(refunds.total_refunded_amount_usd, 2) as total_refunded_amount_usd,
         refunds.first_refund_issued_date,
         refunds.last_refund_issued_date,
 
         -- Booleans
         i.is_paid,
-        i._fivetran_deleted as is_record_deleted,
 
         -- Dates
         i.due_date::date as due_date,
@@ -161,9 +160,6 @@ final as (
         i.charge_back::date as chargeback_date,
         i.cancelled_at::date as cancelled_date,
         i.deleted_at::date as deleted_date,
-
-        -- Timestamps
-        i._fivetran_synced as synced_at,
 
         i.user_rates
 
@@ -185,7 +181,7 @@ final as (
                 i.currency = fx.to_currency
                 and coalesce(i.paid_at, i.updated_at)::date = fx.conversion_date
         left join line_items as li
-            on i.invoice_oid = li.invoice_id
+            on i.invoice_public_id = li.invoice_id
 )
 
 select *

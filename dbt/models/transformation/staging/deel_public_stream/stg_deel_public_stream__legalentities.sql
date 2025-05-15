@@ -29,7 +29,7 @@ with final as (
         processing_entity_id,
         public_id,
         isshieldprovider,
-        organizationid,
+        organizationid as organization_id,
         creditsafe_connect_id,
         archiver_id,
         payroll_implementation_tracker_board_id,

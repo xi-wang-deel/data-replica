@@ -7,11 +7,11 @@ models:
     description: |
       This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.SERVICEREPORTS source for downstream data modeling.
     columns:
-      - name: invoiceid
+      - name: invoice_id
         description: |
           {{ doc("stg_deel_public_stream__servicereports__invoiceid") }}
       
-      - name: organizationid
+      - name: organization_id
         description: |
           {{ doc("stg_deel_public_stream__servicereports__organizationid") }}
       
@@ -19,7 +19,7 @@ models:
         description: |
           {{ doc("stg_deel_public_stream__servicereports__public_id") }}
       
-      - name: contractid
+      - name: contract_id
         description: |
           {{ doc("stg_deel_public_stream__servicereports__contractid") }}
       
@@ -27,7 +27,7 @@ models:
         description: |
           {{ doc("stg_deel_public_stream__servicereports__hris_monthly_snapshot_id") }}
       
-      - name: servicereport_id
+      - name: service_report_id
         description: |
           {{ doc("stg_deel_public_stream__servicereports__id") }}
         data_tests:

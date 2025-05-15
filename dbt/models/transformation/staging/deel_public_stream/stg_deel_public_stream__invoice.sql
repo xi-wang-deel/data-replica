@@ -41,7 +41,6 @@ with final as (
         recipient_legal_entity_id,
         shield_msa_invoice_id,
         paid_before_due_by,
-        paid_at,
 
         -- Strings
         ref,
@@ -55,14 +54,15 @@ with final as (
         immutability_hash,
         cancellation_reason,
         payment_currency,
+        currency,
         reconciliation_status,
         credit_reason,
         filename,
         description,
         type,
-        payment_method,
+        {{ payment_method_mapping('payment_method') }} as payment_method_type,
         domain,
-        currency,
+        beneficiary_details['provider']::text as beneficiary_provider,
 
         -- Numerics
         shield_exchange_fee,
@@ -80,8 +80,35 @@ with final as (
         total_tax,
         exchange_fee,
         fee,
+        coalesce(
+            try_cast(payment_method_fees['fixed']::text as numeric(38, 8)),
+            try_cast(
+                get_path(
+                    parse_json(payment_fees),
+                    concat(payment_method, '.', currency, '.paymentMethodFees.fixed')
+                )::string as number
+            )
+        ) as provider_fixed,
+        coalesce(
+            try_cast(payment_method_fees['variable']::text as numeric(38, 8)),
+            try_cast(
+                get_path(
+                    parse_json(payment_fees),
+                    concat(payment_method, '.', currency, '.paymentMethodFees.variable')
+                )::string as number
+            )
+        ) as provider_variable,
+        case
+            when exchange_fees[payment_currency] = 'NaN' then null
+            else round(exchange_fees[payment_currency]::float, 2)
+        end as fx_exchange_fee_local_currency,
+        rates['rates'][currency]::float as invoice_local_currency_rate,
+        rates['rates'][payment_currency]::float as invoice_payment_local_currency_rate,
+        rates['risks'][currency]::numeric(38, 8) as invoice_fx_risks,
+        rates['risk']::numeric(38, 8) as invoice_fx_risk,
 
         -- Booleans
+        coalesce(contract_id in (-200, -223, -218), false) as is_parent_invoice,
         is_sealed,
         after_payment_actions_processed,
         skip_releasing_balance,
@@ -94,17 +121,21 @@ with final as (
         can_release_funds,
         is_net_x,
         preserve,
+        (
+            status in ('paid', 'processing')
+            and (paid_at is not null or processed_at is not null)
+        ) as is_paid,
 
         -- Dates
-
         -- Timestamps
+        paid_at,
 
-        -- Semi-structured data
+            -- Semi-structured data
         pdf_data,
         extra_data,
         payment_fees,
         beneficiary_details,
-        rates,
+        rates as currency_rates,
         user_rates,
         exchange_fees,
         line_item_rates,
@@ -130,7 +161,7 @@ with final as (
         period_end,
         updated_at
 
-    from {{ source('deel_public_stream', 'invoice_live') }}
+    from {{ source('deel_public_stream', 'invoice') }}
     where meta_op != 'd'
 )
 
