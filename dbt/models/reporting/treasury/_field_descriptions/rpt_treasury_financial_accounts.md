@@ -36,6 +36,22 @@ Sum of balance_diff between account opening date and balance_at < '2024-01-01'
 Sum of balance_diff from fact_treasury_account_balance_diffs. The balance_diff is calculated as 'balance[D0] - balance[D+1] - net amount (Sum of transactions)'.
 {% enddocs %}
 
+{% docs rpt_treasury_financial_accounts__balance_diff_q1_2025 %}
+Sum of balance_diff from fact_treasury_account_balance_diffs in Q1 of 2025. The balance_diff is calculated as 'balance[D0] - balance[D+1] - net amount (Sum of transactions)'.
+{% enddocs %}
+
+{% docs rpt_treasury_financial_accounts__balance_diff_q2_2025 %}
+Sum of balance_diff from fact_treasury_account_balance_diffs in Q2 of 2025. The balance_diff is calculated as 'balance[D0] - balance[D+1] - net amount (Sum of transactions)'.
+{% enddocs %}
+
+{% docs rpt_treasury_financial_accounts__balance_diff_q3_2025 %}
+Sum of balance_diff from fact_treasury_account_balance_diffs in Q3 of 2025. The balance_diff is calculated as 'balance[D0] - balance[D+1] - net amount (Sum of transactions)'.
+{% enddocs %}
+
+{% docs rpt_treasury_financial_accounts__balance_diff_q4_2025 %}
+Sum of balance_diff from fact_treasury_account_balance_diffs in Q4 of 2025. The balance_diff is calculated as 'balance[D0] - balance[D+1] - net amount (Sum of transactions)'.
+{% enddocs %}
+
 {% docs rpt_treasury_financial_accounts__count_not_null_opening_balance_local_currency %}
 Count of balances that are not null. This is used to compare with how many balances that the account should have (DATE_DIFF_CURRENT_OPENING_DATE).
 {% enddocs %}

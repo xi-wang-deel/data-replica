@@ -57,6 +57,19 @@ balances as (-- join balance diff with treasury account/entity/institution
             sum(iff(date_trunc(year, bd.balance_at) = '{{ year }}-01-01', bd.balance_diff, 0)) as balance_diff_{{ year }},
         {% endfor %}
 
+        {% for year in range(2025, 2028) %}
+        {% for q in range(1, 5) %}
+        {% set quarter_start = get_quarter_start(year, q) %}
+            {% if q < 4 %}
+                {% set quarter_end = get_quarter_start(year, q + 1) %}
+            {% else %}
+            {% set quarter_end = get_quarter_start(year + 1, 1) %}
+            {% endif %}
+                sum(iff(bd.balance_at >= '{{ quarter_start }}' and bd.balance_at < '{{ quarter_end }}', bd.balance_diff, 0)) as balance_diff_q{{ q }}_{{ year }},
+            {% endfor %}
+        {% endfor %}
+
+
         -- Timestamps
         min(
             iff(
@@ -244,6 +257,10 @@ final as (
         round(b.balance_diff_2024, 2) as balance_diff_2024,
         round(b.balance_diff_2025, 2) as balance_diff_2025,
         round(b.balance_diff_op_202401, 2) as balance_diff_op_202401,
+        round(b.balance_diff_q1_2025, 2) as balance_diff_q1_2025,
+        round(b.balance_diff_q2_2025, 2) as balance_diff_q2_2025,
+        round(b.balance_diff_q3_2025, 2) as balance_diff_q3_2025,
+        round(b.balance_diff_q4_2025, 2) as balance_diff_q4_2025,
         b.balances_after_closing_date,
         b.diffs_31_days_less_than_1000,
         b.first_missing_balance_at,
@@ -332,6 +349,10 @@ select
     balance_diff_2024,
     balance_diff_2025,
     balance_diff_op_202401,
+    balance_diff_q1_2025,
+    balance_diff_q2_2025,
+    balance_diff_q3_2025,
+    balance_diff_q4_2025,
     balances_after_closing_date,
     treasury_transactions_before_opening_date,
     treasury_transactions_after_closing,

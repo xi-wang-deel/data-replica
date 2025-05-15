@@ -49,6 +49,22 @@ models:
         description: |
           {{ doc("rpt_treasury_financial_accounts__balance_diff_total") }}
 
+      - name: balance_diff_q1_2025
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__balance_diff_q1_2025") }}
+
+      - name: balance_diff_q2_2025
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__balance_diff_q2_2025") }}
+
+      - name: balance_diff_q3_2025
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__balance_diff_q3_2025") }}
+
+      - name: balance_diff_q4_2025
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__balance_diff_q4_2025") }}
+
       - name: count_not_null_opening_balance_local_currency
         description: |
           {{ doc("rpt_treasury_financial_accounts__count_not_null_opening_balance_local_currency") }}
