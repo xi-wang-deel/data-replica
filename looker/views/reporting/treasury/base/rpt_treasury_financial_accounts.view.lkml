@@ -158,6 +158,38 @@ view: rpt_treasury_financial_accounts {
     value_format_name: decimal_1
   }
 
+  dimension: balance_diff_q1_2025 {
+    type: number
+    sql: ${TABLE}.balance_diff_q1_2025 ;;
+    group_label: " Balances"
+    description: "Sum of balance_diff between account opening date and balance_at between '2025-01-01' and '2025-03-31'"
+    value_format_name: decimal_1
+  }
+
+  dimension: balance_diff_q2_2025 {
+    type: number
+    sql: ${TABLE}.balance_diff_q2_2025 ;;
+    group_label: " Balances"
+    description: "Sum of balance_diff between account opening date and balance_at between '2025-04-01' and '2025-06-30'"
+    value_format_name: decimal_1
+  }
+
+  dimension: balance_diff_q3_2025 {
+    type: number
+    sql: ${TABLE}.balance_diff_q3_2025 ;;
+    group_label: " Balances"
+    description: "Sum of balance_diff between account opening date and balance_at between '2025-07-01' and '2025-09-30'"
+    value_format_name: decimal_1
+  }
+
+  dimension: balance_diff_q4_2025 {
+    type: number
+    sql: ${TABLE}.balance_diff_q4_2025 ;;
+    group_label: " Balances"
+    description: "Sum of balance_diff between account opening date and balance_at between '2025-10-01' and '2025-12-31'"
+    value_format_name: decimal_1
+  }
+
   dimension: balances_after_closing_date {
     type: number
     sql: ${TABLE}.balances_after_closing_date ;;
