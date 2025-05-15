@@ -27,7 +27,18 @@ with int_workbench_tasks as (
     select
         *,
         iff(team_name = 'PaymentOps', 'Payment Operations', trim(team_name)) as team_name_cleaned,
-        lower(replace(task_type_name, ' ', '_')) as task_type_name_cleaned
+        lower(replace(task_type_name, ' ', '_')) as task_type_name_cleaned,
+        iff(is_task_completed, completed_at, null) as resolution_time_end_at,
+        coalesce(least(moved_to_do_at, moved_in_progress_at), created_at) as resolution_time_start_at,
+        datediff(second, created_at, resolution_time_end_at) as time_to_complete_calendar_seconds,
+        datediff(second, resolution_time_start_at, resolution_time_end_at) as resolution_time_calendar_seconds,
+        resolution_time_calendar_seconds - coalesce(time_paused_seconds, 0) as processing_time_calendar_seconds,
+        {{ datediff_seconds_excluding_weekends('resolution_time_start_at', 'resolution_time_end_at') }} as resolution_time_business_seconds,
+        resolution_time_business_seconds - coalesce(time_paused_business_seconds, 0) as processing_time_business_seconds,
+        iff(is_sla_paused_by_status_change, null, sla_time_seconds_historic) as resolution_time_sla_target_seconds,
+        iff(is_sla_paused_by_status_change, sla_time_seconds_historic, null) as processing_time_sla_target_seconds,
+        iff(resolution_time_sla_target_seconds is not null, is_sla_in_business_hours, null) as is_resolution_time_sla_target_in_business_hours,
+        iff(processing_time_sla_target_seconds is not null, is_sla_in_business_hours, null) as is_processing_time_sla_target_in_business_hours
     from {{ ref('int_ops_workbench_tasks') }}
 ),
 
@@ -64,11 +75,19 @@ tasks_from_google_sheet as (
                 {% endif %}
             {% endfor %}
         end as task_type,
-        --         task_type_name_cleaned as task_type,
         task_type_name as task_subtype,
         created_at as started_at,
-        completed_at,
-        datediff(hour, created_at, completed_at) as duration_hours
+        resolution_time_end_at as completed_at,
+        time_to_complete_calendar_seconds,
+        resolution_time_calendar_seconds,
+        processing_time_calendar_seconds,
+        resolution_time_business_seconds,
+        processing_time_business_seconds,
+        resolution_time_sla_target_seconds,
+        processing_time_sla_target_seconds,
+        is_resolution_time_sla_target_in_business_hours,
+        is_processing_time_sla_target_in_business_hours
+
     from int_workbench_tasks
     where task_type is not null
 ),
@@ -82,8 +101,16 @@ fincrime_tasks as (
         task_type_name_cleaned as task_type,
         null as task_subtype,
         created_at as started_at,
-        completed_at,
-        datediff(hour, created_at, completed_at) as duration_hours
+        resolution_time_end_at as completed_at,
+        time_to_complete_calendar_seconds,
+        resolution_time_calendar_seconds,
+        processing_time_calendar_seconds,
+        resolution_time_business_seconds,
+        processing_time_business_seconds,
+        resolution_time_sla_target_seconds,
+        processing_time_sla_target_seconds,
+        is_resolution_time_sla_target_in_business_hours,
+        is_processing_time_sla_target_in_business_hours
     from int_workbench_tasks
     where
         task_type_name in ('Entity CDD', 'Contractor Entity CDD', 'US PAYROLL RFI')
@@ -101,8 +128,16 @@ fincrime_transaction_monitoring as (
             when name like '%Withdrawals%' then 'withdrawals'
         end as task_subtype,
         created_at as started_at,
-        completed_at,
-        datediff(hour, created_at, completed_at) as duration_hours
+        resolution_time_end_at as completed_at,
+        time_to_complete_calendar_seconds,
+        resolution_time_calendar_seconds,
+        processing_time_calendar_seconds,
+        resolution_time_business_seconds,
+        processing_time_business_seconds,
+        resolution_time_sla_target_seconds,
+        processing_time_sla_target_seconds,
+        is_resolution_time_sla_target_in_business_hours,
+        is_processing_time_sla_target_in_business_hours
     from int_workbench_tasks
     where
         source_type in ('TRANSACTION_MONITORING')
@@ -118,8 +153,16 @@ fintech_operations as (
         task_type_name_cleaned as task_type,
         name as task_subtype,
         created_at as started_at,
-        completed_at,
-        datediff(hour, created_at, completed_at) as duration_hours
+        resolution_time_end_at as completed_at,
+        time_to_complete_calendar_seconds,
+        resolution_time_calendar_seconds,
+        processing_time_calendar_seconds,
+        resolution_time_business_seconds,
+        processing_time_business_seconds,
+        resolution_time_sla_target_seconds,
+        processing_time_sla_target_seconds,
+        is_resolution_time_sla_target_in_business_hours,
+        is_processing_time_sla_target_in_business_hours
     from int_workbench_tasks
     where
         team_name in ('FinTech Support ', 'PaymentOps')
@@ -160,11 +203,31 @@ final as (
         task_subtype,
 
         -- Numerics
-        duration_hours,
+        time_to_complete_calendar_seconds,
+        resolution_time_calendar_seconds,
+        processing_time_calendar_seconds,
+        resolution_time_business_seconds,
+        processing_time_business_seconds,
+        resolution_time_sla_target_seconds,
+        processing_time_sla_target_seconds,
 
         -- Timestamps
         started_at,
         completed_at,
+
+        -- Booleans
+        is_resolution_time_sla_target_in_business_hours,
+        is_processing_time_sla_target_in_business_hours,
+        iff(
+            is_resolution_time_sla_target_in_business_hours,
+            resolution_time_business_seconds > resolution_time_sla_target_seconds,
+            resolution_time_calendar_seconds > resolution_time_sla_target_seconds
+        ) as is_resolution_time_sla_breached,
+        iff(
+            is_processing_time_sla_target_in_business_hours,
+            processing_time_business_seconds > processing_time_sla_target_seconds,
+            processing_time_calendar_seconds > processing_time_sla_target_seconds
+        ) as is_processing_time_sla_breached,
 
         -- Primary key
         {{ dbt_utils.generate_surrogate_key(['task_id', 'task_id_type', 'task_type']) }} as unique_key

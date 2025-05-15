@@ -164,6 +164,10 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__support_case_metrics__time_to_close_calendar_seconds") }}
 
+      - name: agent_time_to_close_business_seconds
+
+      - name: ai_time_to_close_calendar_seconds
+
       - name: total_next_reply_time_business_seconds
         description: |
           {{ doc("int_zendesk_support_deel__support_case_metrics__total_next_reply_time_business_seconds") }}

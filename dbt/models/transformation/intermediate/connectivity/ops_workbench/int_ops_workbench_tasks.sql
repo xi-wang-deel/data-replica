@@ -145,18 +145,34 @@ time_in_status_raw as (  -- Compute time spent in each key status per log span
         -- Escalation duration: between ESCALATED → next status or still in ESCALATED
         case
             when combined_previous_status = 'ESCALATED'
-                then datediff('minute', previous_created_at, created_at)
+                then datediff('second', previous_created_at, created_at)
             when latest_status = 'ESCALATED' and combined_current_status = 'ESCALATED'
-                then datediff('minute', created_at, current_timestamp)
-        end as time_in_escalated_minutes,
+                then datediff('second', created_at, current_timestamp)
+        end as time_in_escalated_seconds,
 
         -- On-hold duration: same logic for ON_HOLD
         case
             when combined_previous_status = 'ON_HOLD'
-                then datediff('minute', previous_created_at, created_at)
+                then datediff('second', previous_created_at, created_at)
             when latest_status = 'ON_HOLD' and combined_current_status = 'ON_HOLD'
-                then datediff('minute', created_at, current_timestamp)
-        end as time_on_hold_minutes
+                then datediff('second', created_at, current_timestamp)
+        end as time_on_hold_seconds,
+
+        -- Escalation duration: between ESCALATED → next status or still in ESCALATED in business seconds (excluding weekends)
+        case
+            when combined_previous_status = 'ESCALATED'
+                then {{ datediff_seconds_excluding_weekends('previous_created_at', 'created_at') }}
+            when latest_status = 'ESCALATED' and combined_current_status = 'ESCALATED'
+                then {{ datediff_seconds_excluding_weekends('created_at', 'current_timestamp') }}
+        end as time_in_escalated_business_seconds,
+
+        -- On-hold duration: same logic for ON_HOLD (excluding weekends)
+        case
+            when combined_previous_status = 'ON_HOLD'
+                then {{ datediff_seconds_excluding_weekends('previous_created_at', 'created_at') }}
+            when latest_status = 'ON_HOLD' and combined_current_status = 'ON_HOLD'
+                then {{ datediff_seconds_excluding_weekends('created_at', 'current_timestamp') }}
+        end as time_on_hold_business_seconds
     from logs_with_mapped_statuses
 
 ),
@@ -164,8 +180,10 @@ time_in_status_raw as (  -- Compute time spent in each key status per log span
 time_in_status as (
     select
         task_id,
-        sum(time_in_escalated_minutes) as time_in_escalated_minutes,
-        sum(time_on_hold_minutes) as time_on_hold_minutes
+        sum(time_in_escalated_seconds) as time_in_escalated_seconds,
+        sum(time_on_hold_seconds) as time_on_hold_seconds,
+        sum(time_in_escalated_business_seconds) as time_in_escalated_business_seconds,
+        sum(time_on_hold_business_seconds) as time_on_hold_business_seconds
     from time_in_status_raw
     group by 1
 ),
@@ -235,10 +253,18 @@ final as (
         reopened.task_id is not null as is_reopened,
         task_configs.is_task_config_archived,
         task_configs.is_jira_form_mirrored,
+        coalesce(task_configs.is_sla_paused_by_escalated_status, false) as is_sla_paused_by_escalated_status,
+        coalesce(task_configs.is_sla_paused_by_on_hold_status, false) as is_sla_paused_by_on_hold_status,
+        coalesce(task_configs.is_sla_paused_by_status_change, false) as is_sla_paused_by_status_change,
+        task_configs.is_sla_excluding_weekends as is_sla_in_business_hours,
 
         -- Numerics
-        status_time.time_in_escalated_minutes,
-        status_time.time_on_hold_minutes,
+        iff(is_sla_paused_by_escalated_status, coalesce(status_time.time_in_escalated_seconds, 0), 0) +
+            iff(is_sla_paused_by_on_hold_status, coalesce(status_time.time_on_hold_seconds, 0), 0) as time_paused_seconds,
+        iff(is_sla_paused_by_escalated_status, coalesce(status_time.time_in_escalated_business_seconds, 0), 0) +
+            iff(is_sla_paused_by_on_hold_status, coalesce(status_time.time_on_hold_business_seconds, 0), 0) as time_paused_business_seconds,
+        floor(status_time.time_in_escalated_seconds/60) as time_in_escalated_minutes,
+        floor(status_time.time_on_hold_seconds/60) as time_on_hold_minutes,
         task_configs.sla_time_seconds,
         tasks.sla_time_seconds_historic,
         tasks.high_priority,

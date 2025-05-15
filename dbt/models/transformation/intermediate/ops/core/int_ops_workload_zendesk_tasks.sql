@@ -35,7 +35,17 @@ all_tasks as (
         lower(replace(t.custom_fincrime_ops_case_category, ' ', '_')) as task_subtype, -- null for non fincrime tickets
         t.created_at as started_at,
         t.solved_at as completed_at,
-        m.resolution_time_calendar_seconds / 3600.0 as duration_hours
+        datediff(second, t.created_at, t.solved_at) as time_to_complete_calendar_seconds,
+        m.resolution_time_calendar_seconds,
+        m.requester_wait_time_calendar_seconds as processing_time_calendar_seconds,
+        m.resolution_time_business_seconds,
+        m.requester_wait_time_business_seconds as processing_time_business_seconds,
+        m.resolution_time_sla_target_in_minutes * 60 as resolution_time_sla_target_seconds,
+        m.requester_wait_time_sla_target_in_minutes * 60 as processing_time_sla_target_seconds,
+        m.is_resolution_time_sla_target_in_business_hours,
+        m.is_requester_wait_time_sla_target_in_business_hours as is_processing_time_sla_target_in_business_hours,
+        m.resolution_time_breached_at is not null as is_resolution_time_sla_breached,
+        m.requester_wait_time_breached_at is not null as is_processing_time_sla_breached
     from int_tickets as t
         left join int_ticket_metrics as m
             on t.ticket_id = m.ticket_id
@@ -58,11 +68,23 @@ final as (
         task_subtype,
 
         -- Numerics
-        duration_hours,
+        time_to_complete_calendar_seconds,
+        resolution_time_calendar_seconds,
+        processing_time_calendar_seconds,
+        resolution_time_business_seconds,
+        processing_time_business_seconds,
+        resolution_time_sla_target_seconds,
+        processing_time_sla_target_seconds,
 
         -- Timestamps
         started_at,
         completed_at,
+
+        -- Booleans
+        is_resolution_time_sla_target_in_business_hours,
+        is_processing_time_sla_target_in_business_hours,
+        is_resolution_time_sla_breached,
+        is_processing_time_sla_breached,
 
         -- Primary key
         {{ dbt_utils.generate_surrogate_key(['task_id', 'task_id_type', 'task_type']) }} as unique_key

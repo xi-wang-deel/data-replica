@@ -60,11 +60,23 @@ final as (
         task_subtype,
 
         -- Numerics
-        duration_hours,
+        time_to_complete_calendar_seconds,
+        resolution_time_calendar_seconds,
+        processing_time_calendar_seconds,
+        resolution_time_business_seconds,
+        processing_time_business_seconds,
+        resolution_time_sla_target_seconds,
+        processing_time_sla_target_seconds,
 
         -- Timestamps
         started_at,
-        completed_at
+        completed_at,
+
+        -- Booleans
+        is_resolution_time_sla_target_in_business_hours::boolean as is_resolution_time_sla_target_in_business_hours,
+        is_processing_time_sla_target_in_business_hours::boolean as is_processing_time_sla_target_in_business_hours,
+        is_resolution_time_sla_breached::boolean as is_resolution_time_sla_breached,
+        is_processing_time_sla_breached::boolean as is_processing_time_sla_breached
 
     from unioned_tasks
 )

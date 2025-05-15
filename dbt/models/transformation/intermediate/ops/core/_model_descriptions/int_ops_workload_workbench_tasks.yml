@@ -20,9 +20,49 @@ models:
         description: |
           {{ doc("int_ops_workload_tasks__task_id") }}
 
-      - name: duration_hours
+      - name: time_to_complete_calendar_seconds
         description: |
-          {{ doc("int_ops_workload_tasks__duration_hours") }}
+          {{ doc("int_ops_workload_tasks__time_to_complete_calendar_seconds") }}
+
+      - name: resolution_time_calendar_seconds
+        description: |
+          {{ doc("int_ops_workload_tasks__resolution_time_calendar_seconds") }}
+
+      - name: processing_time_calendar_seconds
+        description: |
+          {{ doc("int_ops_workload_tasks__process_time_calendar_seconds") }}
+
+      - name: resolution_time_business_seconds
+        description: |
+          {{ doc("int_ops_workload_tasks__resolution_time_business_seconds") }}
+
+      - name: processing_time_business_seconds
+        description: |
+          {{ doc("int_ops_workload_tasks__process_time_business_seconds") }}
+
+      - name: resolution_time_sla_target_seconds
+        description: |
+          {{ doc("int_ops_workload_tasks__resolution_time_sla_target_seconds") }}
+
+      - name: process_time_sla_target_seconds
+        description: |
+          {{ doc("int_ops_workload_tasks__process_time_sla_target_seconds") }}
+
+      - name: is_resolution_time_sla_target_in_business_hours
+        description: |
+          {{ doc("int_ops_workload_tasks__is_resolution_time_sla_target_in_business_hours") }}
+
+      - name: is_processing_time_sla_target_in_business_hours
+        description: |
+          {{ doc("int_ops_workload_tasks__is_processing_time_sla_target_in_business_hours") }}
+
+      - name: is_resolution_time_sla_breached
+        description: |
+          {{ doc("int_ops_workload_tasks__is_resolution_time_sla_breached") }}
+
+      - name: is_processing_time_sla_breached
+        description: |
+          {{ doc("int_ops_workload_tasks__is_processing_time_sla_breached") }}
 
       - name: task_id_type
         description: |

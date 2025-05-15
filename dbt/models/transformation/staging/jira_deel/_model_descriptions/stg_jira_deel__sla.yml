@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_jira_deel__sla
+    config:
+      group: ops
     description: |
       Data Owner: Data Team
 
@@ -43,6 +45,14 @@ models:
         description: |
           {{ doc("jira_deel_sla__sla_remaining_time_hs") }}
 
+      - name: sla_goal_duration_seconds
+        description: |
+          {{ doc("jira_deel_sla__sla_goal_duration_seconds") }}
+
+      - name: sla_remaining_time_seconds
+        description: |
+          {{ doc("jira_deel_sla__sla_remaining_time_seconds") }}
+
       - name: elapsed_time_business_hs_open
         description: |
           {{ doc("jira_deel_sla__elapsed_time_business_hs_open") }}
@@ -50,6 +60,14 @@ models:
       - name: elapsed_time_calendar_hs_open
         description: |
           {{ doc("jira_deel_sla__elapsed_time_calendar_hs_open") }}
+
+      - name: elapsed_time_business_seconds_open
+        description: |
+          {{ doc("jira_deel_sla__elapsed_time_business_seconds_open") }}
+
+      - name: elapsed_time_calendar_seconds_open
+        description: |
+          {{ doc("jira_deel_sla__elapsed_time_calendar_seconds_open") }}
 
       - name: is_breached
         description: |

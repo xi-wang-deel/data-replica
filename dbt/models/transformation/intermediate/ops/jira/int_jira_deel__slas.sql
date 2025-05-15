@@ -25,9 +25,12 @@ final as (
 
         -- Numerics
         slas.sla_goal_duration_hs,
+        slas.sla_goal_duration_seconds,
         slas.sla_remaining_time_hs,
         slas.elapsed_time_business_hs_open,
         slas.elapsed_time_calendar_hs_open,
+        slas.elapsed_time_business_seconds_open,
+        slas.elapsed_time_calendar_seconds_open,
         slas.sla_occurrence_order_asc,
         slas.sla_occurrence_order_desc,
         -- Booleans

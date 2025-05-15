@@ -33,6 +33,9 @@ with final as (
         is_sla_excluding_weekends,
         jira_request_type_id is not null as is_jira_form_mirrored,
         coalesce(is_archived, false) as is_task_config_archived,
+        array_contains('ESCALATED'::variant, sla_pause_statuses) as is_sla_paused_by_escalated_status,
+        array_contains('ON_HOLD'::variant, sla_pause_statuses) as is_sla_paused_by_on_hold_status,
+        (array_size(sla_pause_statuses) = 0) as is_sla_paused_by_status_change,
 
         -- Dates
         -- Timestamps

@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: base_jira_deel__slas
+    config:
+      group: ops
     description: |
       Data Owner: Javier Gamboa
 
@@ -104,3 +106,19 @@ models:
       - name: is_sla_to_be_filtered
         description: |
           {{ doc("base_jira_deel_slas__is_sla_to_be_filtered") }}
+
+      - name: elapsed_time_business_seconds_open
+        description: |
+          {{ doc("jira_deel_sla__elapsed_time_business_seconds_open") }}
+
+      - name: elapsed_time_calendar_seconds_open
+        description: |
+          {{ doc("jira_deel_sla__elapsed_time_calendar_seconds_open") }}
+
+      - name: sla_goal_duration_seconds
+        description: |
+          {{ doc("jira_deel_sla__sla_goal_duration_seconds") }}
+
+      - name: sla_remaining_time_seconds
+        description: |
+          {{ doc("jira_deel_sla__sla_remaining_time_seconds") }}

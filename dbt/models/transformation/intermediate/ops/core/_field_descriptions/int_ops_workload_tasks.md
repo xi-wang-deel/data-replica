@@ -8,8 +8,61 @@ Unique idenfier for the model
 Unique idenfier for the task, relevant to the task type
 {% enddocs %}
 
-{% docs int_ops_workload_tasks__duration_hours %}
-Time taken for the task to be completed in hours. This isn't necessarily the time between created and completed as it may have been paused.
+{% docs int_ops_workload_tasks__time_to_complete_calendar_seconds %}
+Time taken for the task to be completed in calendar seconds. 
+This is the raw time between the created_at and completed_at timestamp. Null if the task is not yet completed.
+{% enddocs %}
+
+{% docs int_ops_workload_tasks__resolution_time_calendar_seconds %}
+Time taken for the task to be resolved in calendar seconds. 
+This is not necessarily the raw time between created and completed as the resolution time may pause or start later after the task is created. 
+Null if the task is not yet completed.
+Including weekends.
+{% enddocs %}
+
+{% docs int_ops_workload_tasks__process_time_calendar_seconds %}
+Time taken for the task to be processed in calendar seconds. This is the time spent working on the task.
+This is not necessarily the raw time between created and completed as the processing time may pause or start later after the task is created. 
+Null if the task is not yet completed.
+Including weekends.
+{% enddocs %}
+
+{% docs int_ops_workload_tasks__resolution_time_business_seconds %}
+Time taken for the task to be resolved in calendar seconds. 
+This is not necessarily the raw time between created and completed as the resolution time may pause or start later after the task is created. 
+Null if the task is not yet completed.
+Excluding weekends.
+{% enddocs %}
+
+{% docs int_ops_workload_tasks__process_time_business_seconds %}
+Time taken for the task to be processed in calendar seconds. This is the time spent working on the task.
+This is not necessarily the raw time between created and completed as the processing time may pause or start later after the task is created. 
+Null if the task is not yet completed.
+Excluding weekends.
+{% enddocs %}
+
+{% docs int_ops_workload_tasks__resolution_time_sla_target_seconds %}
+Number of target seconds for the resolution time SLA.
+{% enddocs %}
+
+{% docs int_ops_workload_tasks__process_time_sla_target_seconds %}
+Number of target seconds for the processing time SLA.
+{% enddocs %}
+
+{% docs int_ops_workload_tasks__is_resolution_time_sla_target_in_business_hours %}
+Boolean to indicate if the resolution time SLA is measured in business hours. False if measured in calendar hours.
+{% enddocs %}
+
+{% docs int_ops_workload_tasks__is_processing_time_sla_target_in_business_hours %}
+Boolean to indicate if the processing time SLA is measured in business hours. False if measured in calendar hours.
+{% enddocs %}
+
+{% docs int_ops_workload_tasks__is_resolution_time_sla_breached %}
+Boolean to indicate if the resolution time SLA was breached.
+{% enddocs %}
+
+{% docs int_ops_workload_tasks__is_processing_time_sla_breached %}
+Boolean to indicate if the processing time SLA was breached.
 {% enddocs %}
 
 {% docs int_ops_workload_tasks__task_id_type %}

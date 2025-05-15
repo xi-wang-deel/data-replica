@@ -34,7 +34,7 @@ mobility_tasks as (
         null as task_subtype,
         created_at as started_at,
         completed_at,
-        datediff(hour, created_at, completed_at) as duration_hours
+        datediff(second, created_at, completed_at) as time_to_complete_calendar_seconds
     from {{ ref('int_mobility_cases') }}
     where
         organization_id != '34305' -- not Deel QA
@@ -51,7 +51,7 @@ hrx_onboarding_tasks as (
         null as task_subtype,
         client_signed_at as started_at,
         eor_signed_ea_at as completed_at,
-        datediff(hour, client_signed_at, eor_signed_ea_at) as duration_hours
+        datediff(second, client_signed_at, eor_signed_ea_at) as time_to_complete_calendar_seconds
     from int_eor_contracts
     where client_signed_at is not null
 ),
@@ -66,7 +66,7 @@ hrx_offboarding_tasks as (
         t.type as task_subtype,
         t.created_at as started_at,
         t.end_date as completed_at,
-        iff(t.end_date is null, null, t.employee_experience_processing_time_hours) as duration_hours
+        iff(t.end_date is null, null, t.employee_experience_processing_time_hours) * 3600 as time_to_complete_calendar_seconds
     from int_eor_contracts as e
         inner join int_eor_termination_flows as t -- inner join to filter out fake quotes and duplicates
             on e.eor_contract_id = t.eor_contract_id
@@ -82,7 +82,7 @@ hrx_amendment_tasks as (
         null as task_subtype,
         s.created_at as started_at,
         s.eor_client_signed_at as completed_at,
-        iff(s.eor_client_signed_at is null, null, s.total_processing_time_hours) as duration_hours
+        iff(s.eor_client_signed_at is null, null, s.total_processing_time_hours) * 3600 as time_to_complete_calendar_seconds
     from {{ ref('int_eor_sow') }} as s
         inner join int_eor_contracts as e -- inner join to filter out fake quotes and duplicates
             on s.eor_contract_id = e.eor_contract_id
@@ -99,7 +99,7 @@ payment_ops_events as (
         null as task_subtype,
         created_at as started_at,
         created_at as completed_at, --using this as a proxy until we configure out an actual completed timestamp
-        datediff(hour, created_at, completed_at) as duration_hours
+        datediff(second, created_at, completed_at) as time_to_complete_calendar_seconds
     from {{ ref('stg_deel_public__profile_events') }}
     where
         type in (
@@ -125,7 +125,7 @@ gsc_expenses as (
         null as task_subtype,
         reviewed_at as started_at,
         last_verified_at as completed_at,
-        datediff(hour, created_at, completed_at) as duration_hours
+        datediff(second, created_at, completed_at) as time_to_complete_calendar_seconds
     from {{ ref('int_adjustments') }}
     where
         adjustment_status in ('DISBURSE_SCHEDULED', 'APPROVED', 'REIMBURSED')
@@ -146,7 +146,7 @@ gsc_payslips as (
             when payslip.contract_type_main = 'gp' then calendar.last_payroll_approved_at
         end as started_at,
         payslip.last_manual_approval_at as completed_at, --using this as a proxy until we configure out an actual completed timestamp
-        datediff(hour, started_at, completed_at) as duration_hours
+        datediff(second, started_at, completed_at) as time_to_complete_calendar_seconds
     from {{ ref('int_payslip_enriched') }} as payslip
         left join {{ ref('int_payroll_calendar_steps_mapped') }} as calendar
             on payslip.payroll_event_external_id = calendar.payroll_event_id
@@ -168,7 +168,7 @@ gsc_tax_documents as (
         null as task_subtype,
         doc.created_at as started_at,
         max(approval.approved_at) as completed_at,
-        datediff(hour, doc.created_at, completed_at) as duration_hours
+        datediff(second, doc.created_at, completed_at) as time_to_complete_calendar_seconds
     from {{ ref('stg_deel_public__employee_tax_documents') }} as doc
         left join {{ ref('stg_deel_public__employee_tax_document_approvals') }} as approval
             on doc.employee_tax_document_id = approval.employee_tax_document_id
@@ -187,7 +187,7 @@ gsc_i9_section_1 as (
         'i9_section_1' as task_subtype,
         i9_1.created_at as started_at,
         greatest_ignore_nulls(i9_1.approved_at, i9_1.rejected_at) as completed_at,
-        datediff(hour, i9_1.created_at, completed_at) as duration_hours
+        datediff(second, i9_1.created_at, completed_at) as time_to_complete_calendar_seconds
     from {{ ref('stg_deel_public__i9_sections_1') }} as i9_1
         inner join int_eor_contracts as e
             on i9_1.contract_id = e.contract_id
@@ -203,7 +203,7 @@ gsc_i9_section_2 as (
         'i9_section_2' as task_subtype,
         i9_2.created_at as started_at,
         greatest_ignore_nulls(i9_2.approved_at, i9_2.rejected_at) as completed_at,
-        datediff(hour, i9_2.created_at, completed_at) as duration_hours
+        datediff(second, i9_2.created_at, completed_at) as time_to_complete_calendar_seconds
     from {{ ref('stg_deel_public__i9_sections_2') }} as i9_2
         inner join int_eor_contracts as e
             on i9_2.contract_id = e.contract_id
@@ -273,11 +273,23 @@ final as (
         task_subtype,
 
         -- Numerics
-        duration_hours,
+        time_to_complete_calendar_seconds,
+        time_to_complete_calendar_seconds as resolution_time_calendar_seconds, -- temp until next PR when i update to admin SLAs
+        time_to_complete_calendar_seconds as processing_time_calendar_seconds, -- temp until next PR when i update to admin SLAs
+        time_to_complete_calendar_seconds as resolution_time_business_seconds, -- temp until next PR when i update to admin SLAs
+        time_to_complete_calendar_seconds as processing_time_business_seconds, -- temp until next PR when i update to admin SLAs
+        null as resolution_time_sla_target_seconds, -- temp until next PR when i update to admin SLAs
+        null as processing_time_sla_target_seconds, -- temp until next PR when i update to admin SLAs
 
         -- Timestamps
         started_at,
         completed_at,
+
+        -- Booleans
+        null as is_resolution_time_sla_target_in_business_hours, -- temp until next PR when i update to admin SLAs
+        null as is_processing_time_sla_target_in_business_hours, -- temp until next PR when i update to admin SLAs
+        false as is_resolution_time_sla_breached, -- temp until next PR when i update to admin SLAs
+        false as is_processing_time_sla_breached, -- temp until next PR when i update to admin SLAs
 
         -- Primary key
         {{ dbt_utils.generate_surrogate_key(['task_id', 'task_id_type', 'task_type', 'started_at']) }} as unique_key

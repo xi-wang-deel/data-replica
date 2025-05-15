@@ -20,6 +20,14 @@ Time task was in "ESCALATED" status in minutes
 Time task was in "ON_HOLD" status in minutes
 {% enddocs %}
 
+{% docs int_ops_workbench_tasks__time_paused_seconds %}
+Time that the task SLA was paused in seconds (usually on hold and escalated), including weekends
+{% enddocs %}
+
+{% docs int_ops_workbench_tasks__time_paused_business_seconds %}
+Time that the task SLA was paused in seconds (usually on hold and escalated), excluding weekends
+{% enddocs %}
+
 {% docs int_ops_workbench_tasks__completed_at %}
 Last time task status was changed to "COMPLETED"
 {% enddocs %}

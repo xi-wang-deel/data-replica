@@ -24,12 +24,28 @@ SLA target time in hs
 SLA remaining time in hs
 {% enddocs %}
 
+{% docs jira_deel_sla__sla_goal_duration_seconds %}
+SLA target time in seconds
+{% enddocs %}
+
+{% docs jira_deel_sla__sla_remaining_time_seconds %}
+SLA remaining time in seconds
+{% enddocs %}
+
 {% docs jira_deel_sla__elapsed_time_business_hs_open %}
 SLA elapsed time in business hs
 {% enddocs %}
 
 {% docs jira_deel_sla__elapsed_time_calendar_hs_open %}
 SLA elapsed time in calendar hs
+{% enddocs %}
+
+{% docs jira_deel_sla__elapsed_time_business_seconds_open %}
+SLA elapsed time in business seconds
+{% enddocs %}
+
+{% docs jira_deel_sla__elapsed_time_calendar_seconds_open %}
+SLA elapsed time in calendar seconds
 {% enddocs %}
 
 {% docs jira_deel_sla__is_sla_breached %}

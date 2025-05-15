@@ -540,7 +540,7 @@ final as ( -- final to combine all CTEs
         ilspr.is_reporter_employee_experience,
         iff(datediff('day', ilspr.created_at, current_date()) > 30, ' 30 days +', to_char(ilspr.created_at, 'yyyy-mm-dd')) as created_date_category,
         iff(resolved_at_coalesce is null, timestampdiff(day, ilspr.created_at, current_date()), null) as days_open,
-        datediff('minutes', ilspr.created_at, resolved_at_coalesce) as minutes_to_resolution,
+        datediff('second', ilspr.created_at, resolved_at_coalesce) as seconds_to_resolution,
         datediff('hours', ilspr.created_at, resolved_at_coalesce) as hours_to_resolution,
         datediff('day', ilspr.created_at, resolved_at_coalesce) as days_to_resolution,--to be deleted
 
