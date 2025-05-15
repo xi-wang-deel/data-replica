@@ -54,7 +54,12 @@ def main():
         #  TODO: Stage data on S3 First once we can make the process incremental.
         #  For, now stage data straight into Snowflake
         full_table_name = DB_PREFIX + CONFIG["bookings"]
-        loader = SnowflakeLoader(filepath, full_table_name, "JSON", add_audit_cols=True)
+        loader = SnowflakeLoader(
+            filepath,
+            full_table_name, "JSON",
+            add_audit_cols=True,
+            stage="@raw.api.airflow/cal_bookings"
+        )
         stage_filepath = loader.load_stage()
         delete_files(file_patterns=["cal_bookings*"])
         return stage_filepath
