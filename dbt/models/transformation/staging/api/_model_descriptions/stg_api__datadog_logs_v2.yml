@@ -12,8 +12,8 @@ models:
           field: record_synced_on
           interval: 1
       - dbt_expectations.expect_table_row_count_to_be_between:
-          min_value: 250000
-          max_value: 1700000
+          min_value: 450000
+          max_value: 2600000
           row_condition: "record_synced_on::date = current_date - interval '1 day'"
           severity: warn
           meta: {'slack_channel_id': 'C089V7M657X'}
