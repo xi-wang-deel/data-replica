@@ -146,10 +146,6 @@ models:
         description: |
           {{ doc('ddd_int_workers__manager_worker_id') }}
 
-      - name: is_worker_active
-        description: |
-          {{ doc('ddd_int_workers__is_worker_active') }}
-
       - name: job_title
         description: |
           {{ doc('ddd_int_employment_terms__job_title') }}
@@ -225,7 +221,6 @@ models:
       - name: phone_number
         description: |
           {{ doc('ddd_int_workers__phone_number') }}
-
 
       - name: full_address
         description: |
@@ -370,7 +365,6 @@ models:
       - name: manager_level_10
         description: |
           {{ doc('dim_deel_employees_hris__manager_level_10') }}
-
 
       - name: business_control
         description: |
@@ -560,7 +554,6 @@ models:
       - name: sfdc_user_id
         description: |
           {{ doc('dim_deel_employees_hris__sfdc_user_id') }}
-
 
       - name: sfdc_team
         description: |

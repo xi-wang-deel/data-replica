@@ -64,7 +64,6 @@ with workers_info as ( --DONE
         trim(wi.job_title) as job_title,
         wi.nationality_country_code as nationality,
         wi.timezone,
-        wi.is_worker_active,
         wi.gender,
         wi.ethnicity
     from

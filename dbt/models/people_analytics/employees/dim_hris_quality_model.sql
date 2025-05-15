@@ -381,12 +381,12 @@ has_conflicting_status as (
         worker_status,
         acquired_org,
         'Conflicting Worker Status' as error_type,
-        'Worker status is "active" but the flag "Is worker Active" is false". If the worker is active, the flag should be True' as error_description,
+        'Worker status (derived field) is "active" but the Status from Deel is Inactive ' as error_description,
         worker_status::text as failing_value,
-        'N/A' as expected_value
+        'terminated' as expected_value
 
     from {{ ref('dim_deel_employees_hris_cleaned') }}
-    where worker_status = 'active' and not (is_worker_active)
+    where worker_status = 'active' and detailed_status = 'inactive'
 ),
 
 ic_as_manager as (

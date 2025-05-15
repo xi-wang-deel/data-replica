@@ -375,12 +375,6 @@ view: dim_deel_employees_hris_cleaned {
     description: "The timezone of the worker."
   }
 
-  dimension: is_worker_active {
-    type: yesno
-    sql: ${TABLE}.is_worker_active ;;
-    description: "A boolean indicating whether the worker is currently active."
-  }
-
   dimension: gender {
     type: string
     sql: ${TABLE}.gender ;;
