@@ -1136,6 +1136,13 @@ explore: contract {
     sql_on: ${dim_organization.organization_id} = ${dim_legal_entity.organization_id};;
   }
 
+  join: dim_gp_entities {
+    view_label: "SP GP Entities"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id}  ;;
+  }
+
     join: salesforce_model {
       from:  salesforce_model
       view_label: "SP Salesforce Model"
