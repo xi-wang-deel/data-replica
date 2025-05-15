@@ -54,9 +54,41 @@ view: dim_legal_entity {
     sql: ${TABLE}."ALVIERE_STATUS" ;;
   }
 
+  dimension: alviere_approval_duration_mins {
+    type: number
+    sql: ${TABLE}.alviere_approval_duration_mins;;
+    description: "minutes it takes to complete Alviere screening"
+  }
+
   dimension: alviere_status_reason {
     type: string
     sql: ${TABLE}."ALVIERE_STATUS_REASON" ;;
+  }
+
+  dimension_group: alviere_start_at {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.alviere_start_at ;;
+  }
+
+  dimension_group: alviere_updated_at {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.alviere_updated_at ;;
   }
 
   dimension: is_deel_shield {

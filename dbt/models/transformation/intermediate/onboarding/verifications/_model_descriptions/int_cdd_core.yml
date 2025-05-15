@@ -87,3 +87,7 @@ models:
       - name: is_approved
         description: |
           {{ doc("int_cdd_core__is_approved") }}
+
+      - name: has_first_rejection
+        description: |
+          {{ doc("int_cdd_core__has_first_rejection") }}

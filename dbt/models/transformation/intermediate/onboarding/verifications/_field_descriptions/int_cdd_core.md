@@ -19,3 +19,7 @@ distinct documents uploaded for the process
 {% docs int_cdd_core__is_approved %}
 Boolean for the cdd being approved
 {% enddocs %}
+
+{% docs int_cdd_core__has_first_rejection %}
+Boolean for the cdd having a rejection email
+{% enddocs %}

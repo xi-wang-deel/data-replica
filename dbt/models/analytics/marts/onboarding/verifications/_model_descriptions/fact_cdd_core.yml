@@ -84,3 +84,7 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_cdd__cdd_core__updated_at") }}
+
+      - name: has_first_rejection
+        description: |
+          {{ doc("int_cdd_core__has_first_rejection") }}

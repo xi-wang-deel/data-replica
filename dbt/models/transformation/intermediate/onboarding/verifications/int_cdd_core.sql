@@ -24,9 +24,14 @@ documents as (
         cdd.cdd_core_id,
         listagg(distinct cdd.document_type, ', ') as uploaded_documents,
         count(distinct cdd.cdd_document_id) as number_uploaded_documents
-    from
-        {{ ref('stg_deel_cdd__cdd_documents') }} as cdd
+    from {{ ref('stg_deel_cdd__cdd_documents') }} as cdd
     group by 1
+),
+
+rejection_email as (
+    select email_data:entityName as ent_name
+    from {{ ref('stg_aws_emails') }}
+    where email_template_name = 'CLIENT_CDD_ENTITY_REJECTED'
 ),
 
 final as (
@@ -55,7 +60,8 @@ final as (
         rr.number_rejections,
         docs.uploaded_documents::varchar as uploaded_documents,
         docs.number_uploaded_documents,
-        otcf.flow as organization_cdd_flow
+        otcf.flow as organization_cdd_flow,
+        re.ent_name is not null as has_first_rejection
     from
         {{ ref('stg_deel_cdd__cdd_core') }} as core
         left join {{ ref('stg_deel_cdd__cdd_supplementals') }} as sup
@@ -65,7 +71,9 @@ final as (
         left join {{ ref('stg_deel_cdd__organization_to_cdd_flows') }} as otcf
             on core.organization_id = otcf.organization_id
         left join {{ ref('stg_deel_public__legal_entities') }} as ent
-            on ent.legal_entity_id = core.legal_entity_id
+            on core.legal_entity_id = ent.legal_entity_id
+        left join rejection_email as re
+            on ent.name = re.ent_name
         left join rejection_reasons as rr
             on core.cdd_core_id = rr.cdd_core_id
         left join documents as docs

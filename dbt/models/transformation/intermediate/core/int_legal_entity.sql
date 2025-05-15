@@ -259,7 +259,11 @@ final as (
         row_number() over (partition by le.organization_id order by le.created_at) as sequence_number_of_entity_per_org,
         cs.credit_limit,
         cs.insurance_amount,
-        iff(fin_accounts.account_type = 'BUSINESS' and status = 'ACTIVE', datediff('minutes', fin_accounts.created_at, fin_accounts.updated_at), null) as alviere_approval_duration_mins,
+        iff(
+            fin_accounts.account_type = 'BUSINESS' and fin_accounts.status = 'ACTIVE',
+            datediff('minutes', fin_accounts.created_at, fin_accounts.updated_at),
+            null
+        ) as alviere_approval_duration_mins,
 
         /* count of active contracts dimensions */
         coalesce(cac.count_total_contracts_active, eac.count_total_contracts_active, 0) as count_total_contracts_active,
@@ -335,7 +339,9 @@ final as (
         coalesce(ue.ghq_submitted_timestamp, pp.ghq_submitted_at) as ghq_submitted_timestamp,
         coalesce(ue.ru_started_timestamp, pp.risk_underwriting_started_at) as ru_started_timestamp,
         coalesce(ue.ru_submitted_timestamp, pp.risk_under_writing_submitted_at) as ru_submitted_timestamp,
-        pp.created_at as client_added_to_peo_prospect_tracker_timestamp
+        pp.created_at as client_added_to_peo_prospect_tracker_timestamp,
+        fin_accounts.created_at as alviere_start_at,
+        fin_accounts.updated_at as alviere_updated_at
 
     from
         {{ ref('stg_deel_public__legal_entities') }} as le

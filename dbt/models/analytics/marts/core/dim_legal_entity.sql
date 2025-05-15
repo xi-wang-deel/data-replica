@@ -120,7 +120,9 @@ with final as (
         ghq_submitted_timestamp,
         ru_started_timestamp,
         ru_submitted_timestamp,
-        client_added_to_peo_prospect_tracker_timestamp
+        client_added_to_peo_prospect_tracker_timestamp,
+        alviere_start_at,
+        alviere_updated_at
 
     from
         {{ ref('int_legal_entity') }}

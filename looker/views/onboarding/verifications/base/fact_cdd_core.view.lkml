@@ -138,6 +138,12 @@ view: fact_cdd_core {
     description: "is the person filling in the process a PWSC"
   }
 
+  dimension: has_first_rejection {
+    type: yesno
+    sql: ${TABLE}.has_first_rejection ;;
+    description: "Boolean for the cdd having a rejection email"
+  }
+
   dimension: legal_entity_products {
     type: string
     sql: ${TABLE}.legal_entity_products ;;
