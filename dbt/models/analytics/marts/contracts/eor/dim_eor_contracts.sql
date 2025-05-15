@@ -11,32 +11,6 @@ with
 
 -- The CTEs below are in the Analytics layer because they query from sources that depend on int_eor_contracts
 
-benefits_flags as (
-
-    select
-        contract_id,
-        boolor_agg(client_selected_provider_id is not null and benefit_type = 'HEALTHCARE') as is_healthcare_benefit_offered,
-        boolor_agg(client_selected_provider_id is not null and benefit_type = 'LIFE_INSURANCE') as is_life_benefit_offered,
-        boolor_agg(client_selected_provider_id is not null and benefit_type = 'PENSION') as is_pension_benefit_offered,
-        boolor_agg(client_selected_provider_id is not null and benefit_type = 'MEAL_VOUCHER') as is_meal_voucher_offered,
-        boolor_agg(client_selected_provider_id is not null and benefit_type = 'FERTILITY') as is_fertility_benefit_offered,
-        boolor_agg(client_selected_provider_id is not null and benefit_type = 'MENTAL_HEALTH') as is_mental_health_benefit_offered,
-        boolor_agg(status = 'ENROLLED' and benefit_type = 'HEALTHCARE') as is_enrolled_to_healthcare_benefit,
-        boolor_agg(status = 'ENROLLED' and benefit_type = 'LIFE_INSURANCE') as is_enrolled_to_life_benefit,
-        boolor_agg(status = 'ENROLLED' and benefit_type = 'PENSION') as is_enrolled_to_pension_benefit,
-        boolor_agg(status = 'ENROLLED' and benefit_type = 'MEAL_VOUCHER') as is_enrolled_to_meal_voucher_benefit,
-        boolor_agg(status = 'ENROLLED' and benefit_type = 'FERTILITY') as is_enrolled_to_fertility_benefit,
-        boolor_agg(status = 'ENROLLED' and benefit_type = 'MENTAL_HEALTH') as is_enrolled_to_mental_health_benefit,
-        boolor_agg(is_benefit_mandatory = true and benefit_type = 'HEALTHCARE') as is_healthcare_benefit_mandatory,
-        boolor_agg(is_benefit_mandatory = true and benefit_type = 'LIFE_INSURANCE') as is_life_benefit_mandatory,
-        boolor_agg(is_benefit_mandatory = true and benefit_type = 'PENSION') as is_pension_benefit_mandatory,
-        boolor_agg(is_benefit_mandatory = true and benefit_type = 'MEAL_VOUCHER') as is_meal_voucher_benefit_mandatory,
-        boolor_agg(is_benefit_mandatory = true and benefit_type = 'FERTILITY') as is_fertility_benefit_mandatory,
-        boolor_agg(is_benefit_mandatory = true and benefit_type = 'MENTAL_HEALTH') as is_mental_health_benefit_mandatory
-    from {{ ref('int_ba_benefits') }}
-    group by 1
-),
-
 terminations as (
     select t.*
     from {{ ref('int_eor_termination_flows') }} as t
@@ -114,26 +88,6 @@ final as (
         all_tags.profile_tags,
         all_tags.organization_tags,
         all_tags.all_tags,
-
-        -- Benefits offer and enrollment fields
-        bf.is_healthcare_benefit_offered,
-        bf.is_life_benefit_offered,
-        bf.is_pension_benefit_offered,
-        bf.is_meal_voucher_offered,
-        bf.is_fertility_benefit_offered,
-        bf.is_mental_health_benefit_offered,
-        bf.is_enrolled_to_healthcare_benefit,
-        bf.is_enrolled_to_life_benefit,
-        bf.is_enrolled_to_pension_benefit,
-        bf.is_enrolled_to_meal_voucher_benefit,
-        bf.is_enrolled_to_fertility_benefit,
-        bf.is_enrolled_to_mental_health_benefit,
-        bf.is_healthcare_benefit_mandatory,
-        bf.is_life_benefit_mandatory,
-        bf.is_pension_benefit_mandatory,
-        bf.is_meal_voucher_benefit_mandatory,
-        bf.is_fertility_benefit_mandatory,
-        bf.is_mental_health_benefit_mandatory,
 
         -- SOW fields; Exclude those that are already in int_eor_contracts, as we only want the "miscellaneous" fields
         case
@@ -273,8 +227,6 @@ final as (
             on ec.eor_contract_id = qvl.eor_contract_id
         left join {{ ref('stg_deel_eor_experience__incentive_plans') }} as ip
             on ec.active_eor_sow_id = ip.eor_sow_id -- Should be unique
-        left join benefits_flags as bf
-            on ec.contract_id = bf.contract_id
         left join org_first_eor_contract_activity as org_act
             on ec.organization_id = org_act.organization_id
         left join all_tags
