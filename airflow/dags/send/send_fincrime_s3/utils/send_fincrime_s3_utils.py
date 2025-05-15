@@ -79,6 +79,14 @@ TABLES_TO_EXPORT = {
         "file_format": "json_format",
         "compression": "None"
     },
+    "admin_panel_sales_crediting_partner_hub": {
+        "s3_path": "external_data/deel_partner_hub/admin_panel_sales_crediting_partner_hub",
+        "is_delta": False,
+        "add_date_folder": False,  # adds a date folder to the s3 path (YYYYMMDD)
+        "file_format": "csv_pipe_separated",
+        "compression": "None",
+        "schema": "dbt_deel_partner_hub",
+    },
 }
 
 # TODO: Check possibility of sending file compressed. if so, create a new SF Stage.
