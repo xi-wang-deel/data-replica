@@ -758,6 +758,8 @@ final as (
         cct.credit_control_tags_list,
         salesforce_accounts.linkedin_url,
         active_integrations.enabled_integrations,
+        salesforce_accounts.deel_it_csm_owner,
+        salesforce_accounts.deel_it_csm_email,
 
         -- Numbers
         lepo.count_entities,

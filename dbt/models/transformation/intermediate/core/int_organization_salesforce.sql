@@ -102,8 +102,9 @@ denormalized_accounts as (
         mobility_sdr.name as mobility_sdr_account_owner,
         mobility_sdr.email as mobility_sdr_account_owner_email,
         salesforce_accounts.linkedin_url,
-        account_enriched.account_access_email_chain
-
+        account_enriched.account_access_email_chain,
+        deel_it_csm.name as deel_it_csm_owner,
+        deel_it_csm.email as deel_it_csm_email
     from
         {{ ref('stg_deel_public__salesforce_accounts') }} as sa_platform
         left join {{ ref('base_salesforce_deel__accounts') }} as salesforce_accounts
@@ -138,6 +139,9 @@ denormalized_accounts as (
         left join salesforce_users as mobility_sdr
             on
                 salesforce_accounts.mobility_sdr_account_owner_id = mobility_sdr.user_id
+        left join salesforce_users as deel_it_csm
+            on
+                salesforce_accounts.deel_it_csm_id = deel_it_csm.user_id
 
 ),
 
@@ -213,7 +217,9 @@ final as (
         crediting_window_exception_days,
         is_opted_out_of_reference_participation,
         linkedin_url,
-        account_access_email_chain
+        account_access_email_chain,
+        deel_it_csm_owner,
+        deel_it_csm_email
     from denormalized_accounts
 
     union all
@@ -273,7 +279,9 @@ final as (
         null as crediting_window_exception_days,
         null as is_opted_out_of_reference_participation,
         null as linkedin_url,
-        null as account_access_email_chain
+        null as account_access_email_chain,
+        null as deel_it_csm_owner,
+        null as deel_it_csm_email
     from hofy_accounts
 
 )

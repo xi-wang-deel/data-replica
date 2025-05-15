@@ -1201,6 +1201,14 @@ models:
       - name: workforce_planning_last_enabled_at
         description: |
           {{ doc("base_organization__workforce_planning_last_enabled_at") }}
+      
+      - name: deel_it_csm_owner
+        description: |
+          {{ doc("stg_salesforce_deel_users__name") }}
+
+      - name: deel_it_csm_email
+        description: |
+          {{ doc("stg_salesforce_deel_users__email") }}
 
       - name: median_hours_to_onboard_deel_talent
         description: |

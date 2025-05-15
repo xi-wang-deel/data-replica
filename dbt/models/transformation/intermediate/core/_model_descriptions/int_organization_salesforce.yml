@@ -86,3 +86,11 @@ models:
       - name: ae_territory_designation
         description: |
           {{ doc("stg_salesforce_deel_accounts__ae_territory_designation") }}
+
+      - name: deel_it_csm_owner
+        description: |
+          {{ doc("stg_salesforce_deel_users__name") }}
+
+      - name: deel_it_csm_email
+        description: |
+          {{ doc("stg_salesforce_deel_users__email") }}

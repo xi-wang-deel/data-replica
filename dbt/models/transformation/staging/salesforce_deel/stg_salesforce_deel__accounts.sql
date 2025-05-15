@@ -127,6 +127,7 @@ with final as (
         crunchbase_uuid_c as crunchbase_id,
         enr_cognism_id_c as cognism_id,
         duns_c as duns_and_bradstreet_id,
+        deel_it_sdr_account_owner_c as deel_it_csm_id,
 
         --website
         lower(enriched_account_website_c) as zoominfo_sfdc_website,

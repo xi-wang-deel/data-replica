@@ -405,3 +405,7 @@ models:
       - name: has_active_reference
         description: |
           {{ doc("stg_salesforce_deel_accounts__has_active_reference") }}
+
+      - name: deel_it_csm_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__deel_it_csm_id") }}

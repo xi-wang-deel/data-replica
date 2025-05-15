@@ -382,6 +382,8 @@ final as (
         base_organization.linkedin_url,
         base_organization.enabled_integrations,
         base_organization.account_access_email_chain,
+        base_organization.deel_it_csm_owner,
+        base_organization.deel_it_csm_email,
 
         -- Numbers
         base_organization.count_entities,
