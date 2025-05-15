@@ -3,8 +3,8 @@
 {{ config(
     materialized = 'view',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
-    schema = 'deel_admin_panel',
-    tags = ['deel_admin_panel', 'daily']
+    schema = 'deel_partner_hub',
+    tags = ['daily']
 ) }}
 
 select
