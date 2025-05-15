@@ -79,6 +79,13 @@ view: gainsight_call_to_action {
     description: "The id of each organization in the Deel platform"
   }
 
+  dimension: ticket_id {
+    group_label: "CTA Dimensions"
+    type: string
+    sql: ${TABLE}.ticket_id ;;
+    description: "The ticket id related to the CTA record"
+  }
+
   dimension: over_due_type {
     group_label: "CTA Dimensions"
     type: string
@@ -91,6 +98,13 @@ view: gainsight_call_to_action {
     type: string
     sql: ${TABLE}.cta_name ;;
     description: "Name of the CTA record"
+  }
+
+  dimension: escalation_rejection_reason {
+    group_label: "CTA Dimensions"
+    type: string
+    sql: ${TABLE}.escalation_rejection_reason ;;
+    description: "Reason for rejecting the escalation"
   }
 
   dimension: cta_reason {

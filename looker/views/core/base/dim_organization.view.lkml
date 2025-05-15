@@ -181,6 +181,18 @@ view: dim_organization {
     sql: ${TABLE}."ACCOUNT_OWNER_EMAIL" ;;
   }
 
+  dimension: deel_it_csm_owner {
+    group_label: "1) Organization Dimensions"
+    type: string
+    sql: ${TABLE}."DEEL_IT_CSM_OWNER" ;;
+  }
+
+  dimension: deel_it_csm_email {
+    group_label: "1) Organization Dimensions"
+    type: string
+    sql: ${TABLE}."DEEL_IT_CSM_EMAIL" ;;
+  }
+
   dimension: account_owner_region {
     group_label: "1) Organization Dimensions"
     type: string

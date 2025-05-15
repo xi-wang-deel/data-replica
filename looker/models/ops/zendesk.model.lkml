@@ -21,6 +21,8 @@ include: "/looker/views/core/*/*dim_profile.view.lkml"
 
 include: "/looker/views/deel_growth/salesforce/*/salesforce_users.view.lkml"
 
+include: "/looker/views/success/base/gainsight_call_to_action.view.lkml"
+
 
 ################
 #---EXPLORES---#
@@ -345,11 +347,16 @@ explore: tickets {
     ]
   }
 
-
   join: zendesk_support_deel__agent_ai_sat_score {
     view_label: "2 - AI SAT Score"
     relationship: one_to_one
     sql_on: ${tickets.id} = ${zendesk_support_deel__agent_ai_sat_score.ticket_id} ;;
+  }
+
+  join: gainsight_call_to_action {
+    view_label: "Gainsight CTA"
+    relationship: one_to_one
+    sql_on: ${tickets.id} = ${gainsight_call_to_action.ticket_id} ;;
   }
 }
 
