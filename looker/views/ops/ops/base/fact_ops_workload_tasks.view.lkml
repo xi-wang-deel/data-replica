@@ -31,17 +31,17 @@ view: fact_ops_workload_tasks {
     link: {
       url:
       "{% if task_id_type._value == 'ticket_id' %}
-        https://letsdeel.zendesk.com/agent/tickets/{{ task_id._value }}
+      https://letsdeel.zendesk.com/agent/tickets/{{ task_id._value }}
       {% elsif task_id_type._value == 'issue_key' %}
-        https://letsdeel.atlassian.net/browse/{{ task_id._value }}
+      https://letsdeel.atlassian.net/browse/{{ task_id._value }}
       {% elsif task_id_type._value == 'workbench_task_id' %}
-        https://admin.deel.network/ops-workbench/{{ task_id._value }}
+      https://admin.deel.network/ops-workbench/{{ task_id._value }}
       {% elsif task_id_type._value == 'case_id' %}
-        https://admin.deel.network/mobility/case-management/cases/{{ task_id._value }}
+      https://admin.deel.network/mobility/case-management/cases/{{ task_id._value }}
       {% elsif task_id_type._value == 'contract_oid' %}
-        https://admin.deel.network/contracts/{{ task_id._value }}
+      https://admin.deel.network/contracts/{{ task_id._value }}
       {% else %}
-        {{ task_id._value }}
+      {{ task_id._value }}
       {% endif %}"
       label: "View Task"
     }
@@ -96,12 +96,80 @@ view: fact_ops_workload_tasks {
     description: "Subtype of the task, specific to each task type"
   }
 
-  dimension: duration_hours {
-    group_label: "Duration"
-    group_item_label: "Hours"
+  dimension: time_to_complete_calendar_seconds {
+    hidden: yes
+    group_label: "TTC"
+    group_item_label: "Seconds"
     type: number
-    sql: ${TABLE}.duration_hours ;;
-    description: "Time taken for the task to be completed in hours. This isn't necessarily the time between created and completed as it may have been paused."
+    sql: ${TABLE}.time_to_complete_calendar_seconds ;;
+    description: "Time taken for the task to be completed in calendar seconds.
+    This is the raw time between the created_at and completed_at timestamp. Null if the task is not yet completed."
+  }
+
+  dimension: resolution_time_calendar_seconds {
+    hidden: yes
+    group_label: "TRT"
+    group_item_label: "Calendar Seconds"
+    type: number
+    sql: ${TABLE}.resolution_time_calendar_seconds ;;
+    description: "Time taken for the task to be resolved in calendar seconds.
+    This is not necessarily the raw time between created and completed as the resolution time may pause or start later after the task is created.
+    Null if the task is not yet completed.
+    Including weekends."
+  }
+
+  dimension: processing_time_calendar_seconds {
+    hidden: yes
+    group_label: "TPT"
+    group_item_label: "Calendar Seconds"
+    type: number
+    sql: ${TABLE}.processing_time_calendar_seconds ;;
+    description: "Time taken for the task to be processed in calendar seconds. This is the time spent working on the task.
+    This is not necessarily the raw time between created and completed as the processing time may pause or start later after the task is created.
+    Null if the task is not yet completed.
+    Including weekends."
+  }
+
+  dimension: resolution_time_business_seconds {
+    hidden: yes
+    group_label: "TRT"
+    group_item_label: "Business Seconds"
+    type: number
+    sql: ${TABLE}.resolution_time_business_seconds ;;
+    description: "Time taken for the task to be resolved in business seconds.
+    This is not necessarily the raw time between created and completed as the resolution time may pause or start later after the task is created.
+    Null if the task is not yet completed.
+    Excluding weekends."
+  }
+
+  dimension: processing_time_business_seconds {
+    hidden: yes
+    group_label: "TPT"
+    group_item_label: "Business Seconds"
+    type: number
+    sql: ${TABLE}.processing_time_business_seconds ;;
+    description: "Time taken for the task to be processed in business seconds. This is the time spent working on the task.
+    This is not necessarily the raw time between created and completed as the processing time may pause or start later after the task is created.
+    Null if the task is not yet completed.
+    Excluding weekends."
+  }
+
+  dimension: resolution_time_sla_target_seconds {
+    hidden: yes
+    group_label: "TRT"
+    group_item_label: "SLA Target Seconds"
+    type: number
+    sql: ${TABLE}.resolution_time_sla_target_seconds ;;
+    description: "Number of target seconds for the resolution time SLA."
+  }
+
+  dimension: processing_time_sla_target_seconds {
+    hidden: yes
+    group_label: "TPT"
+    group_item_label: "SLA Target Seconds"
+    type: number
+    sql: ${TABLE}.processing_time_sla_target_seconds ;;
+    description: "Number of target seconds for the processing time SLA."
   }
 
   dimension_group: started_at {
@@ -125,11 +193,41 @@ view: fact_ops_workload_tasks {
       date,
       week,
       month,
-      quarter,
-      year
     ]
     sql: ${TABLE}.completed_at ;;
     description: "Timestamp when the task was completed"
+  }
+
+  dimension: is_resolution_time_sla_target_in_business_hours {
+    group_label: "TRT"
+    group_item_label: "Is SLA Target in Business Hours?"
+    type: yesno
+    sql: ${TABLE}.is_resolution_time_sla_target_in_business_hours ;;
+    description: "Boolean to indicate if the resolution time SLA is measured in business hours. False if measured in calendar hours."
+  }
+
+  dimension: is_processing_time_sla_target_in_business_hours {
+    group_label: "TPT"
+    group_item_label: "Is SLA Target in Business Hours?"
+    type: yesno
+    sql: ${TABLE}.is_processing_time_sla_target_in_business_hours ;;
+    description: "Boolean to indicate if the processing time SLA is measured in business hours. False if measured in calendar hours."
+  }
+
+  dimension: is_resolution_time_sla_breached {
+    group_label: "TRT"
+    group_item_label: "Is SLA Breached?"
+    type: yesno
+    sql: ${TABLE}.is_resolution_time_sla_breached ;;
+    description: "Boolean to indicate if the resolution time SLA was breached."
+  }
+
+  dimension: is_processing_time_sla_breached {
+    group_label: "TPT"
+    group_item_label: "Is SLA Breached?"
+    type: yesno
+    sql: ${TABLE}.is_processing_time_sla_breached ;;
+    description: "Boolean to indicate if the processing time SLA was breached."
   }
 
 #}
