@@ -51,7 +51,6 @@ monthly_revenue as (
         max(
             case
                 when frb.revenue_stream_id in (36, 137, 138, 145) then frb.revenue_in_usd
-                when frb.revenue_stream_id = 46 then (frb.revenue_in_usd * 2) --invoiced 2x per month
             end
         ) as max_monthly_revenue_in_usd,
         sum(frb.revenue_in_usd) as monthly_revenue_in_usd
@@ -59,15 +58,16 @@ monthly_revenue as (
         left join {{ ref('int_sales_crediting_arr_contracts') }} as c
             on frb.contract_id = c.contract_id
     where
-        frb.revenue_stream_id in (5, 115, 63, 36, 46, 137, 138, 145)
+        frb.revenue_stream_id in (5, 115, 63, 36, 137, 138, 145)
         and (c.contract_type_group is null or c.contract_type_group != 'fixed')
         and frb.crediting_sales_revenue_date is not null
 
     group by all
 ),
 
--- peo needs splitting onto it's own due to aggrgating on both issued and paid date
-peo_payments as (
+-- some contracts can have multiple invoices and payments per month
+-- need separate aggregation on both issued and paid date
+multi_payments as (
     select
         organization_id,
         contract_id,
@@ -76,18 +76,20 @@ peo_payments as (
         crediting_sales_revenue_date::date as payment_date,
         sum(revenue_in_usd) as fee_mrr
     from frb
-    where revenue_stream_id = 73
+    where revenue_stream_id in (46, 73)
     group by all
 ),
 
-agg_peo as (
+agg_payments as (
     select
         * exclude (fee_mrr),
         null as max_monthly_revenue_in_usd,
         sum(fee_mrr)
-            over (partition by organization_id, mrr_month order by payment_date rows between unbounded preceding and current row)
-            as monthly_revenue_in_usd
-    from peo_payments
+            over (
+                partition by revenue_stream_id, organization_id, contract_id, mrr_month
+                order by payment_date rows between unbounded preceding and current row
+            ) as monthly_revenue_in_usd
+    from multi_payments
 ),
 
 unioned_revenue as (
@@ -95,7 +97,7 @@ unioned_revenue as (
 
     union all
 
-    select * from agg_peo
+    select * from agg_payments
 ),
 
 incremental_mrr as ( -- Gets the incremental MRR upon each payment in reference to the MRR month
@@ -107,20 +109,11 @@ incremental_mrr as ( -- Gets the incremental MRR upon each payment in reference 
 
         coalesce(u.max_monthly_revenue_in_usd, u.monthly_revenue_in_usd) as monthly_revenue_usd,
         coalesce(
-            case
-                when u.revenue_stream_id = 73
-                    then -- peo uses just org_id for aggregation
-                        max(u.monthly_revenue_in_usd)
-                            over (
-                                partition by u.organization_id, c.comparison_revenue_stream_id
-                                order by u.mrr_month rows between unbounded preceding and 1 preceding
-                            )
-                else max(monthly_revenue_usd)
-                    over (
-                        partition by u.organization_id, u.contract_id, c.comparison_revenue_stream_id
-                        order by u.mrr_month rows between unbounded preceding and 1 preceding
-                    )
-            end, 0
+            max(monthly_revenue_usd)
+                over (
+                    partition by u.organization_id, u.contract_id, c.comparison_revenue_stream_id
+                    order by u.mrr_month rows between unbounded preceding and 1 preceding
+                ), 0
         )
             as credited_mrr_to_date,
         iff(monthly_revenue_usd > credited_mrr_to_date, monthly_revenue_usd - credited_mrr_to_date, 0) as incremental_mrr
