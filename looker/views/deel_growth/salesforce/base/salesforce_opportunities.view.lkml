@@ -1119,6 +1119,13 @@ This represents the latest date the client that the client can give Deel notice 
     value_format_name: usd
   }
 
+  dimension: billing_term {
+    description: "Defines how the billing is set up: Annual upfront, Monthly upfront, Quarterly upfroint, Semi-Annual upfront or Monthly in Arrears"
+    view_label: "Quotes/Order Forms"
+    type: string
+    sql: ${TABLE}.billing_term ;;
+  }
+
   dimension_group: medicc_last_updated {
     group_label: "MEDDICC"
     #view_label: "Salesforce Opportunities"
