@@ -2525,3 +2525,30 @@ explore: rpt_payroll_pricing_and_billing_by_contract {
   }
 
 }
+
+explore: fact_us_registrations {
+  label: "US Registrations"
+  view_label: "» US Registrations"
+  description: "This table provides reporting to US registrations product. Relevant for PEO and USP clients."
+
+  join: fact_us_registrations_communications {
+    view_label: "US Registration Communications"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${fact_us_registrations.middesk_registration_oid} = ${fact_us_registrations_communications.middesk_registration_oid} ;;
+  }
+
+  join: dim_legal_entity {
+    view_label: "Legal Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_us_registrations.legal_entity_id} = ${dim_legal_entity.legal_entity_id};;
+  }
+
+  join: dim_organization {
+    view_label: "Organizations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_us_registrations.organization_id} = ${dim_organization.organization_id};;
+  }
+}
