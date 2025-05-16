@@ -408,16 +408,24 @@ dimension_group: first_worker_assigned_date {
   description: "The date the first worker was added to Deel Engage"
 }
 
-  dimension: org_activated_date {
-    type: date
-    sql: ${TABLE}.org_activated_date ;;
-    description: "The first date when the org is adopted i.e. 30% of committed workers are activated"
-  }
-
   dimension: days_first_worker_to_activated {
     type: number
     sql: ${TABLE}.days_first_worker_to_activated ;;
     description: "The days between the first worker that is activated and the 30% of workers activated"
+  }
+
+  dimension_group: org_activated_date {
+    group_label: "Org Activated Date"
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.org_activated_date ;;
+    description: "The first date when 30% of committed seats have been activated i.e. 30% of workers activated"
   }
 
 #}
