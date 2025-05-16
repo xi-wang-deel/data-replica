@@ -9,12 +9,9 @@
 ) }}
 
 /* creating a list of fields to use in WHERE statement in two different CTEs */
-{% set hourly_report_types = [
-    'anytime_payroll_fee', 'deposit', 'local_collection_fee',
-    'management_fee', 'eor_funding_statement', 'mobility_immigration_dependant',
-    'mobility_immigration_work_permit', 'mobility_immigration_dependant_renewal',
-    'external_legal_advisory_cost'
-    ] %}
+-- set list for fields without pattern
+-- "mobility_" and "_fee" will be excluded directly in where condition
+{% set hourly_report_types = ['deposit','eor_funding_statement', 'external_legal_advisory_cost','prepaid_billing'] %}
 
 /* creating a list of EOR entity ID to be added in report */
 /*
@@ -61,6 +58,8 @@ hourly_report as (
         deleted_at is null
         /* getting only the invoice components from payroll cycle to match with payroll document (g2n) */
         and type not in ('{{ hourly_report_types | join("', '") }}')
+        and type not like 'mobility_%'
+        and type not like '%_fee'
     group by all
 ),
 
@@ -75,6 +74,8 @@ deduction_hourly_report as (
             allowing to compare the invoice payroll components with payroll components in G2N
         */
         and type in ('{{ hourly_report_types | join("', '") }}')
+        and type like 'mobility_%'
+        and type like '%_fee'
     group by all
 ),
 
@@ -89,7 +90,7 @@ invoices as (
 fact_invoices as (
     select * from invoices
     where
-        is_paid
+        status not in ('failed', 'skipped', 'cancelled', 'credited')
         and issued_at >= '2023-06-01'
         and type not in ('EOR_DEPOSIT', 'CREDIT_NOTE') -- EOR DEPOSIT and CREDIT NOTE invoices are not related with payroll components
 ),
@@ -304,11 +305,16 @@ g2n_with_converted_amounts as (
         iff(g2n.has_contract_fx_conversion = false, null, g2n.cycle_fx_rate) as contract_fx_rate,
         iff(g2n.has_contract_fx_conversion = false, null, g2n.cycle_fx_conversion_date) as contract_fx_conversion_date,
         iff(g2n.has_contract_fx_conversion = false, null, g2n.cycle_fx_destination_currency) as contract_fx_destination_currency,
-        iff(g2n.has_contract_fx_conversion = false, null, g2n.cycle_fx_source_currency) as contract_fx_source_currency,
-        {% for column_name in column_names %} --noqa
-        to_number(round({{ column_name|lower }} / coalesce(iff(g2n.has_contract_fx_conversion = false, null, g2n.cycle_fx_rate), 1), 2), 18, 2) as {{ column_name|lower }}_contract_currency --noqa
-        {% if not loop.last %},{% endif %} --noqa
-        {% endfor %} --noqa
+        iff(g2n.has_contract_fx_conversion = false, null, g2n.cycle_fx_source_currency) as contract_fx_source_currency{% if column_names %},{% endif %}
+
+    {% for column_name in column_names %}--noqa
+        to_number(
+            round(g2n.{{ column_name|lower }} / coalesce(iff(g2n.has_contract_fx_conversion = false, null, g2n.cycle_fx_rate), 1), 2), 18, 2
+        )
+            as {{ column_name|lower }}_contract_currency{% if not loop.last %},
+        {% endif %}
+
+    {% endfor %}--noqa
 
     from g2n
 ),
@@ -346,12 +352,12 @@ g2n_regular_cycles as (
         array_agg(contract_fx_rate::string) within group (order by created_at asc, g2n_report_item_id asc) as contract_fx_rate, --need to by array to show empty values as []
         array_agg(contract_fx_destination_currency) within group (order by created_at asc, g2n_report_item_id asc) as contract_fx_destination_currency, --need to by array to show empty values as []
         array_agg(contract_fx_source_currency) within group (order by created_at asc, g2n_report_item_id asc) as contract_fx_source_currency, --need to by array to show empty values as []
-        array_agg(g2n_report_item_id) within group (order by created_at asc, g2n_report_item_id asc) as g2n_report_item_id, --need to by array to show empty values as []
-        {% for column_name in column_names %} --noqa
-        round(sum({{ column_name|lower }}), 2) as {{ column_name|lower }}, --noqa
-        round(sum({{ column_name|lower }}_contract_currency), 2) as {{ column_name|lower }}_contract_currency --noqa
-        {% if not loop.last %},{% endif %} --noqa
-        {% endfor %} --noqa
+        array_agg(g2n_report_item_id) within group (order by created_at asc, g2n_report_item_id asc) as g2n_report_item_id{% if column_names %},{% endif %} --need to by array to show empty values as []
+
+    {% for column_name in column_names %}--noqa
+        round(sum({{ column_name|lower }}), 2) as {{ column_name|lower }},
+        round(sum({{ column_name|lower }}_contract_currency), 2) as {{ column_name|lower }}_contract_currency{% if not loop.last %},{% endif %}
+    {% endfor %}--noqa
 
     from prep_g2n_regular_cycles
     group by all
@@ -376,12 +382,12 @@ g2n_off_cycles as (
         array_agg(contract_fx_rate::string) within group (order by created_at asc, g2n_report_item_id asc) as contract_fx_rate, --need to by array union all with REGULAR cte above
         array_agg(contract_fx_destination_currency) within group (order by created_at asc, g2n_report_item_id asc) as contract_fx_destination_currency, --need to by array union all with REGULAR cte above
         array_agg(contract_fx_source_currency) within group (order by created_at asc, g2n_report_item_id asc) as contract_fx_source_currency, --need to by array union all with REGULAR cte above
-        array_agg(g2n_report_item_id) within group (order by created_at asc) as g2n_report_item_id, --need to by array union all with REGULAR cte above
-        {% for column_name in column_names %} --noqa
-        round(sum({{ column_name|lower }}), 2) as {{ column_name|lower }}, --noqa
-        round(sum({{ column_name|lower }}_contract_currency), 2) as {{ column_name|lower }}_contract_currency --noqa
-        {% if not loop.last %},{% endif %} --noqa
-        {% endfor %} --noqa
+        array_agg(g2n_report_item_id) within group (order by created_at asc) as g2n_report_item_id{% if column_names %},{% endif %} --need to by array union all with REGULAR cte above
+
+    {% for column_name in column_names %}--noqa
+        round(sum({{ column_name|lower }}), 2) as {{ column_name|lower }},
+        round(sum({{ column_name|lower }}_contract_currency), 2) as {{ column_name|lower }}_contract_currency{% if not loop.last %},{% endif %}
+    {% endfor %}--noqa
 
     from g2n_with_converted_amounts
     where payroll_event_type = 'OFFCYCLE'
