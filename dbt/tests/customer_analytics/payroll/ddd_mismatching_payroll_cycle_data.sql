@@ -19,19 +19,19 @@ raw as (
         events.id as payroll_event_id,
         events."START" as cycle_start_date,
         events."END" as cycle_end_date
-    from {{ source('deel_employment', 'payroll_events') }} as events
-    left join {{ source('deel_employment', 'payroll_settings') }} as settings
+    from {{ source('deel_employments_stream', 'payroll_events') }} as events
+    left join {{ source('deel_employments_stream', 'payroll_settings') }} as settings
        on events.payroll_settings_id = settings.id
-    left join {{ source('deel_public', 'legalentities') }} as entities
+    left join {{ source('deel_public_stream', 'legalentities') }} as entities
         on settings.payroll_legal_entity_id = entities.id
     left join {{ ref('bad_entities_data') }} as be
         on entities.id = be.entity_id
-    left join {{ source('deel_public', 'organizations') }} as orgs
+    left join {{ source('deel_public_stream', 'organizations_live') }} as orgs
         on entities.organizationid = orgs.id
     inner join ddd_orgs
         on orgs.public_id = ddd_orgs.organization_id
     where
-        events._fivetran_deleted = false
+        events."_meta/op" != 'd'
         and entities.deletedat is null
         and be.entity_id is null
         and (settings.experience_type != 'EOR'  or entities.organizationid = 3536)

@@ -19,18 +19,18 @@ raw as (
         c.oid as contract_id,
         c.status,
         c.name as contract_name
-    from {{ source('deel_public', 'contract') }} as c
-    left join {{ source('deel_public', 'teams') }} as t
+    from {{ source('deel_public_stream', 'contract') }} as c
+    left join {{ source('deel_public_stream', 'teams') }} as t
         on c.team_id = t.id
-    left join {{ source('deel_public', 'organizations') }} as orgs
+    left join {{ source('deel_public_stream', 'organizations_live') }} as orgs
         on t.organizationid = orgs.id
     inner join ddd_orgs
         on orgs.public_id = ddd_orgs.organization_id
     where
         {{ generate_contract_type_main('c.contract_type') }} is not null
-        and c._fivetran_deleted = false
+        and c."_meta/op" != 'd'
         and c.deleted_at is null
-        and t._fivetran_deleted = false
+        and t."_meta/op" != 'd'
 
 ),
 

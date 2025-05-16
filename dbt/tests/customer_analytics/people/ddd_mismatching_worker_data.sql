@@ -19,12 +19,12 @@ raw as (
         h.oid as deel_people_id,
         coalesce(h.preferred_first_name, first_name) as preferred_first_name,
         coalesce(h.preferred_last_name, last_name) as preferred_last_name
-    from {{ source('deel_public', 'hris_profiles') }} as h
-    left join {{ source('deel_public', 'organizations') }} as orgs
+    from {{ source('deel_public_stream', 'hris_profiles') }} as h
+    left join {{ source('deel_public_stream', 'organizations_live') }} as orgs
         on h.organization_id = orgs.id
     inner join ddd_orgs
         on orgs.public_id = ddd_orgs.organization_id
-    where h._fivetran_deleted = false
+    where h."_meta/op" != 'd'
 
 ),
 

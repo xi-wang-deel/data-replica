@@ -18,18 +18,18 @@ raw as (
     select
         t.id as time_off_approval_id,
         t.status as approval_status
-    from {{ source('deel_time_off', 'time_off_approvals') }} as t
-    left join {{ source('deel_time_off', 'profiles') }} as p
+    from {{ source('deel_time_off_stream', 'time_off_approvals_live') }} as t
+    left join {{ source('deel_time_off_stream', 'profiles_live') }} as p
         on t.reviewer_profile_id = p.id
-    left join {{ source('deel_public', 'hris_profiles') }} as h
+    left join {{ source('deel_public_stream', 'hris_profiles') }} as h
         on p.hris_profile_id = h.oid
-    left join {{ source('deel_public', 'organizations') }} as orgs
+    left join {{ source('deel_public_stream', 'organizations_live') }} as orgs
         on h.organization_id = orgs.id
     inner join ddd_orgs
         on orgs.public_id = ddd_orgs.organization_id
-    where t._fivetran_deleted = false
-    and p._fivetran_deleted = false
-    and h._fivetran_deleted = false
+    where t."_meta/op" != 'd'
+    and p."_meta/op" != 'd'
+    and h."_meta/op" != 'd'
 ),
 
 ddd as (

@@ -18,23 +18,23 @@ raw as (
     select
         t.id as time_off_id,
         t.status
-    from raw.deel_time_off.time_offs as t
-    left join raw.deel_time_off.profiles as requestor_p
+    from {{ source('deel_time_off_stream', 'time_offs_live') }} as t
+    left join {{ source('deel_time_off_stream', 'profiles_live') }} as requestor_p
         on t.requester_profile_id = requestor_p.id
-    left join raw.deel_time_off.profiles as recipient_p
+    left join {{ source('deel_time_off_stream', 'profiles_live') }} as recipient_p
         on t.recipient_profile_id = recipient_p.id
-    left join raw.deel_public.hris_profiles as requestor_h
+    left join {{ source('deel_public_stream', 'hris_profiles') }} as requestor_h
         on requestor_p.hris_profile_id = requestor_h.oid
-    left join raw.deel_public.hris_profiles as recipient_h
+    left join {{ source('deel_public_stream', 'hris_profiles') }} as recipient_h
         on recipient_p.hris_profile_id = recipient_h.oid
-    left join raw.deel_public.organizations as orgs
+    left join {{ source('deel_public_stream', 'organizations_live') }} as orgs
         on coalesce(requestor_h.organization_id, recipient_h.organization_id) = orgs.id
     inner join ddd_orgs
         on orgs.public_id = ddd_orgs.organization_id
     left join raw.deel_public.contract as c
         on coalesce(requestor_h.id, recipient_h.id)  = c.hris_profile_id
             and c.contract_type = 'eor'
-    where t._fivetran_deleted = false
+    where t."_meta/op" != 'd'
     and coalesce(requestor_p._fivetran_deleted, false) = false
     and coalesce(recipient_p._fivetran_deleted, false) = false
     and coalesce(requestor_h._fivetran_deleted, false) = false

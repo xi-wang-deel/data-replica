@@ -18,24 +18,24 @@ raw as (
     select
         payslips.id as payslip_id,
         contracts.oid as contract_id
-    from {{ source('deel_public', 'payslips') }} as payslips
-    left join {{ source('deel_public', 'eorcontracts') }} as eorc
+    from {{ source('deel_public_stream', 'payslips') }} as payslips
+    left join {{ source('deel_public_stream', 'eorcontracts') }} as eorc
         on payslips.eorcontractid = eorc.id
-    left join {{ source('deel_public', 'contract') }} as contracts
+    left join {{ source('deel_public_stream', 'contract') }} as contracts
             on
                 coalesce(eorc.contractid, payslips.global_payroll_contract_id, payslips.peo_contract_id, payslips.hris_contract_id)
                 = contracts.id
-            and contracts._fivetran_deleted = false
+            and contracts."_meta/op" != 'd'
             and contracts.deleted_at is null
-    left join {{ source('deel_public', 'teams') }} as t
+    left join {{ source('deel_public_stream', 'teams') }} as t
         on contracts.team_id = t.id
-        and t._fivetran_deleted = false
-    left join {{ source('deel_public', 'organizations') }} as orgs
+        and t."_meta/op" != 'd'
+    left join {{ source('deel_public_stream', 'organizations_live') }} as orgs
         on t.organizationid = orgs.id
     inner join ddd_orgs
         on orgs.public_id = ddd_orgs.organization_id
     where payslips.deletedat is null
-    and payslips._fivetran_deleted = false
+    and payslips."_meta/op" != 'd'
 
 ),
 

@@ -19,41 +19,41 @@ raw as (
     select
         contract_id,
         'ic' as contract_type_main
-    from {{ source('deel_public', 'contract_terminations') }}
+    from {{ source('deel_public_stream', 'contract_terminations') }}
     where
         coalesce(version_status, 'ACTUAL') = 'ACTUAL'
-        and _fivetran_deleted = false
+        and "_meta/op" != 'd'
 
     union all
 
     select
         ec.contractid as contract_id,
         'eor' as contract_type_main
-    from {{ source('deel_eor_experience', 'termination_flows') }} as t
-        left join {{ source('deel_public', 'eorcontracts') }} as ec
+    from {{ source('deel_eor_experience_stream', 'termination_flows') }} as t
+        left join {{ source('deel_public_stream', 'eorcontracts') }} as ec
             on t.eor_contract_id = ec.id
     where t.status != 'CANCELLED'
-    and t._fivetran_deleted = false
-    and ec._fivetran_deleted = false
+    and t."_meta/op" != 'd'
+    and ec."_meta/op" != 'd'
 
     union all
 
     select
         peo.deel_contract_id as contract_id,
         'peo' as contract_type_main
-    from {{ source('deel_peo', 'peo_employee_terminations') }} as t
-    left join {{ source('deel_peo', 'peo_contracts') }} as peo
+    from {{ source('deel_peo_stream', 'peo_employee_terminations') }} as t
+    left join {{ source('deel_peo_stream', 'peo_contracts') }} as peo
         on t.peo_contract_id = peo.id
-    where t._fivetran_deleted = false
-    and peo._fivetran_deleted = false
+    where t."_meta/op" != 'd'
+    and peo."_meta/op" != 'd'
 
     union all
 
     select
         contract_id,
         'hris' as contract_type_main
-    from {{ source('deel_public', 'hris_termination_details') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'hris_termination_details') }}
+    where "_meta/op" != 'd'
     and status != 'CANCELED'
     qualify row_number() over (
         partition by contract_id order by
@@ -71,17 +71,17 @@ raw_filtered as (
 
     select raw.*
     from raw
-    left join {{ source('deel_public', 'contract') }} as c
+    left join {{ source('deel_public_stream', 'contract') }} as c
         on raw.contract_id = c.id
-    left join {{ source('deel_public', 'teams') }} as t
+    left join {{ source('deel_public_stream', 'teams') }} as t
         on c.team_id = t.id
-    left join {{ source('deel_public', 'organizations') }} as orgs
+    left join {{ source('deel_public_stream', 'organizations_live') }} as orgs
         on t.organizationid = orgs.id
     inner join ddd_orgs
         on orgs.public_id = ddd_orgs.organization_id
-    where c._fivetran_deleted = false
+    where c."_meta/op" != 'd'
     and c.deleted_at is null
-    and t._fivetran_deleted = false
+    and t."_meta/op" != 'd'
 
 ),
 
