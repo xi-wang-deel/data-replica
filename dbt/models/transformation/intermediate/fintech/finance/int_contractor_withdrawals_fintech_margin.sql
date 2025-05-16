@@ -8,7 +8,17 @@
   )
 }}
 
-with int_contracts as (
+with fact_withdrawals as (
+    select *
+    from {{ ref('fact_withdrawals') }}
+),
+
+int_payments_payment as (
+    select *
+    from {{ ref('int_payments_payment') }}
+),
+
+int_contracts as (
     select *
     from {{ ref('int_contracts') }}
 ),
@@ -44,32 +54,39 @@ tms_base as ( --base CTE with all TMS data
         and is_processed = true
 ),
 
-fact_withdrawals as (
+base_withdrawals as (
     select
-        withdrawal_id,
-        transaction_id,
-        withdrawer_profile_id,
-        payment_method,
-        payment_method = 'deel_card' as is_deel_card,
-        type,
-        country,
-        conversion_rate,
-        transaction_currency,
-        settlement_currency,
-        settlement_amount,
-        custom_payment_method as withdrawal_custom_payment_method,
-        transaction_currency as initial_withdrawal_currency,
-        transaction_amount as withdrawal_amount,
-        withdrawal_amount_usd as withdrawal_amount_usd,
-        created_at,
-        paid_at,
-        _fivetran_synced
+        w.withdrawal_id,
+        w.transaction_id,
+        w.withdrawer_profile_id,
+        w.payment_method,
+        w.payment_method = 'deel_card' as is_deel_card,
+        w.type,
+        w.country,
+        w.conversion_rate,
+        w.transaction_currency,
+        w.settlement_currency,
+        w.settlement_amount,
+        w.custom_payment_method as withdrawal_custom_payment_method,
+        w.transaction_currency as initial_withdrawal_currency,
+        w.transaction_amount as withdrawal_amount,
+        w.withdrawal_amount_usd as withdrawal_amount_usd,
+        w.created_at,
+        w.paid_at,
+        w._fivetran_synced,
 
-    from {{ ref('fact_withdrawals') }}
+        tr.currency_fx_rate as transaction_currency_fx_rate,
+        round(iff(is_deel_card, coalesce(tr.deel_card_tx_id, p.provider_ref), null), 0)::string as card_transaction_id,
+        iff(is_deel_card, tr.transaction_country, w.country) as withdrawal_country
+    from fact_withdrawals as w
+        left join int_payments_payment as p
+            on w.transaction_id = p.transaction_id
+        left join int_transactions as tr
+            on w.transaction_id = tr.transaction_id
     where
-        status = 'paid'
-        and purpose in ('contractor_payment', 'nium_account_closure')
-        and withdrawal_id not in (24503, 116, 136, 2212, 6996, 6078, 6995) -- issue from 2019 & 2020. 7 withdrawal with $0 amounts. Not possible to withdraw 0 dollars
+        w.status = 'paid'
+        and w.purpose in ('contractor_payment', 'nium_account_closure')
+        and w.withdrawal_id not in (24503, 116, 136, 2212, 6996, 6078, 6995) -- issue from 2019 & 2020. 7 withdrawal with $0 amounts. Not possible to withdraw 0 dollars
 ),
 
 base_new_cards_ids as (
@@ -247,7 +264,7 @@ nium_airwallex_payment_provider as (
             else 'other_deel_card'
         end as payment_provider_name_deel_card
 
-    from fact_withdrawals as w
+    from base_withdrawals as w
         left join int_transactions as t
             on w.transaction_id = t.transaction_id
         left join int_deel_card_transactions as c
@@ -266,13 +283,13 @@ final as (
         t.reconciliation_id as tms_reconciliation_id,
         t.financial_account_id as tms_financial_account_id,
         p.payment_id as payment_id,
-        trx.deel_card_tx_id as card_transaction_id,
+        w.card_transaction_id,
 
         -- Strings
         w.payment_method,
         iff(w.is_deel_card, cards.type, w.type) as type,
         w.withdrawal_custom_payment_method,
-        iff(w.is_deel_card, trx.transaction_country, w.country) as withdrawal_country,
+        w.withdrawal_country,
         iff(w.is_deel_card, cards.status, p.status) as status,
         t.provider as tms_provider_name,
         case
@@ -334,7 +351,7 @@ final as (
         ) as payment_platform_conversion_applied_rate,
         iff(
             w.is_deel_card,
-            trx.currency_fx_rate,
+            w.transaction_currency_fx_rate,
             iff(w.transaction_currency = 'USD', p.fx_rate_currency, p.fx_rate_currency * nullif(w.conversion_rate, 0))
         ) as payment_platform_conversion_live_rate,
         iff(
@@ -474,7 +491,7 @@ final as (
 
         -- Semi-structured data
     from
-        fact_withdrawals as w
+        base_withdrawals as w
         left join tms_base_table as t
             on w.withdrawal_id = t.withdrawal_id
         left join fact_payments as p
@@ -483,12 +500,12 @@ final as (
             on p.transaction_id = r.transaction_id
         left join cte_to_flag_deel_contractors as c
             on w.withdrawer_profile_id = c.contractor_profile_id
-        left join int_transactions as trx
-            on w.transaction_id = trx.transaction_id
+
+        /*deel cards*/
         left join cards_revenues as rcard
-            on trx.deel_card_tx_id = rcard.card_transaction_id
+            on w.card_transaction_id = rcard.card_transaction_id
         left join int_deel_card_transactions as cards
-            on trx.deel_card_tx_id = cards.card_transaction_id
+            on w.card_transaction_id = cards.card_transaction_id
         left join nium_airwallex_payment_provider as na
             on w.withdrawal_id = na.withdrawal_id
 )
