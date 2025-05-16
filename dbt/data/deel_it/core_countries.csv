@@ -1,0 +1,241 @@
+code,name,region,is_core
+AD,Andorra,EEA,true
+AE,United Arab Emirates,ROW,false
+AF,Afghanistan,ROW,false
+AG,Antigua and Barbuda,ROW,false
+AI,Anguilla,ROW,false
+AL,Albania,ROW,false
+AM,Armenia,ROW,false
+AO,Angola,ROW,false
+AR,Argentina,ROW,false
+AS,American Samoa,ROW,false
+AT,Austria,EEA,true
+AU,Australia,ROW,false
+AW,Aruba,ROW,false
+AX,Aland Islands,ROW,false
+AZ,Azerbaijan,ROW,false
+BA,Bosnia and Herzegovina,ROW,false
+BB,Barbados,ROW,false
+BD,Bangladesh,ROW,false
+BE,Belgium,EEA,true
+BF,Burkina Faso,ROW,false
+BG,Bulgaria,EEA,true
+BH,Bahrain,ROW,false
+BI,Burundi,ROW,false
+BJ,Benin,ROW,false
+BL,Saint Barthelemy,ROW,false
+BM,Bermuda,ROW,false
+BN,Brunei,ROW,false
+BO,Bolivia,ROW,false
+BQ,"Bonaire, Sint Eustatius and Saba",ROW,false
+BR,Brazil,ROW,false
+BS,Bahamas,ROW,false
+BT,Bhutan,ROW,false
+BW,Botswana,ROW,false
+BY,Belarus,ROW,false
+BZ,Belize,ROW,false
+CA,Canada,ROW,false
+CD,Congo (Democratic Republic),ROW,false
+CF,Central African Republic,ROW,false
+CG,Congo,ROW,false
+CH,Switzerland,EEA,true
+CI,Ivory Coast,ROW,false
+CK,Cook Islands,ROW,false
+CL,Chile,ROW,false
+CM,Cameroon,ROW,false
+CN,China,ROW,false
+CO,Colombia,ROW,false
+CR,Costa Rica,ROW,false
+CU,Cuba,ROW,false
+CV,Cabo Verde,ROW,false
+CW,Curacao,ROW,false
+CY,Cyprus,EEA,true
+CZ,Czechia,EEA,true
+DE,Germany,EEA,true
+DJ,Djibouti,ROW,false
+DK,Denmark,EEA,true
+DM,Dominica,ROW,false
+DO,Dominican Republic,ROW,false
+DZ,Algeria,ROW,false
+EC,Ecuador,ROW,false
+EE,Estonia,EEA,true
+EG,Egypt,ROW,false
+EH,Western Sahara,ROW,false
+ER,Eritrea,ROW,false
+ES,Spain,EEA,true
+ET,Ethiopia,ROW,false
+FI,Finland,EEA,true
+FJ,Fiji,ROW,false
+FK,Falkland Islands,ROW,false
+FM,Micronesia,ROW,false
+FO,Faroe Islands,ROW,false
+FR,France,EEA,true
+GA,Gabon,ROW,false
+GB,United Kingdom,UK,true
+GD,Grenada,ROW,false
+GE,Georgia,ROW,false
+GF,French Guiana,ROW,false
+GG,Guernsey,UK,true
+GH,Ghana,ROW,false
+GI,Gibraltar,EEA,true
+GL,Greenland,ROW,false
+GM,Gambia,ROW,false
+GN,Guinea,ROW,false
+GP,Guadeloupe,ROW,false
+GQ,Equatorial Guinea,ROW,false
+GR,Greece,EEA,true
+GT,Guatemala,ROW,false
+GU,Guam,ROW,false
+GW,Guinea-Bissau,ROW,false
+GY,Guyana,ROW,false
+HK,Hong Kong,ROW,false
+HN,Honduras,ROW,false
+HR,Croatia,EEA,true
+HT,Haiti,ROW,false
+HU,Hungary,EEA,true
+IC,Canary Islands,EEA,true
+ID,Indonesia,ROW,false
+IE,Ireland,EEA,true
+IL,Israel,ROW,false
+IM,Isle Of Man,UK,true
+IN,India,ROW,false
+IQ,Iraq,ROW,false
+IR,Iran,ROW,false
+IS,Iceland,EEA,true
+IT,Italy,EEA,true
+JE,Jersey,UK,true
+JM,Jamaica,ROW,false
+JO,Jordan,ROW,false
+JP,Japan,ROW,false
+KE,Kenya,ROW,false
+KG,Kyrgyzstan,ROW,false
+KH,Cambodia,ROW,false
+KI,Kiribati,ROW,false
+KM,Comoros,ROW,false
+KN,Saint Kitts and Nevis,ROW,false
+KP,North Korea,ROW,false
+KR,Korea,ROW,false
+KW,Kuwait,ROW,false
+KY,Cayman Islands,ROW,false
+KZ,Kazakhstan,ROW,false
+LA,Laos,ROW,false
+LB,Lebanon,ROW,false
+LC,Saint Lucia,ROW,false
+LI,Liechtenstein,EEA,true
+LK,Sri Lanka,ROW,false
+LR,Liberia,ROW,false
+LS,Lesotho,ROW,false
+LT,Lithuania,EEA,true
+LU,Luxembourg,EEA,true
+LV,Latvia,EEA,true
+LY,Libya,ROW,false
+MA,Morocco,ROW,false
+MC,Monaco,EEA,true
+MD,Moldova,ROW,false
+ME,Montenegro,ROW,false
+MF,Saint Martin,ROW,false
+MG,Madagascar,ROW,false
+MH,Marshall Islands,ROW,false
+MK,Republic of North Macedonia,ROW,false
+ML,Mali,ROW,false
+MM,Myanmar,ROW,false
+MN,Mongolia,ROW,false
+MO,Macao,ROW,false
+MP,Northern Mariana Islands,ROW,false
+MQ,Martinique,ROW,false
+MR,Mauritania,ROW,false
+MS,Montserrat,ROW,false
+MT,Malta,EEA,true
+MU,Mauritius,ROW,false
+MV,Maldives,ROW,false
+MW,Malawi,ROW,false
+MX,Mexico,ROW,false
+MY,Malaysia,ROW,false
+MZ,Mozambique,ROW,false
+NA,Namibia,ROW,false
+NC,New Caledonia,ROW,false
+NE,Niger,ROW,false
+NF,Norfolk Island,ROW,false
+NG,Nigeria,ROW,false
+NI,Nicaragua,ROW,false
+NL,Netherlands,EEA,true
+NO,Norway,EEA,true
+NP,Nepal,ROW,false
+NR,Nauru,ROW,false
+NU,Niue,ROW,false
+NZ,New Zealand,ROW,false
+OM,Oman,ROW,false
+PA,Panama,ROW,false
+PE,Peru,ROW,false
+PF,French Polynesia,ROW,false
+PG,Papua New Guinea,ROW,false
+PH,Philippines,ROW,false
+PK,Pakistan,ROW,false
+PL,Poland,EEA,true
+PM,Saint Pierre and Miquelon,ROW,false
+PR,Puerto Rico,ROW,false
+PS,Palestine,ROW,false
+PT,Portugal,EEA,true
+PW,Palau,ROW,false
+PY,Paraguay,ROW,false
+QA,Qatar,ROW,false
+RE,Reunion,ROW,false
+RO,Romania,EEA,true
+RS,Serbia,ROW,false
+RU,Russia,ROW,false
+RW,Rwanda,ROW,false
+SA,Saudi Arabia,ROW,false
+SB,Solomon Islands,ROW,false
+SC,Seychelles,ROW,false
+SD,Sudan,ROW,false
+SE,Sweden,EEA,true
+SG,Singapore,ROW,false
+SH,"Saint Helena, Ascension and Tristan da Cunha",ROW,false
+SI,Slovenia,EEA,true
+SK,Slovakia,EEA,true
+SL,Sierra Leone,ROW,false
+SM,San Marino,EEA,true
+SN,Senegal,ROW,false
+SO,Somalia,ROW,false
+SR,Suriname,ROW,false
+SS,South Sudan,ROW,false
+ST,Sao Tome and Principe,ROW,false
+SV,El Salvador,ROW,false
+SX,Sint Maarten,ROW,false
+SY,Syrian Arab Republic,ROW,false
+SZ,Eswatini,ROW,false
+TC,Turks and Caicos Islands,ROW,false
+TD,Chad,ROW,false
+TG,Togo,ROW,false
+TH,Thailand,ROW,false
+TJ,Tajikistan,ROW,false
+TK,Tokelau,ROW,false
+TL,Timor-Leste,ROW,false
+TM,Turkmenistan,ROW,false
+TN,Tunisia,ROW,false
+TO,Tonga,ROW,false
+TR,Turkey,ROW,false
+TT,Trinidad and Tobago,ROW,false
+TV,Tuvalu,ROW,false
+TW,Taiwan,ROW,false
+TZ,Tanzania,ROW,false
+UA,Ukraine,ROW,false
+UG,Uganda,ROW,false
+US,United States of America,US,true
+UY,Uruguay,ROW,false
+UZ,Uzbekistan,ROW,false
+VA,Holy See,EEA,true
+VC,Saint Vincent and the Grenadines,ROW,false
+VE,Venezuela,ROW,false
+VG,Virgin Islands (British),ROW,false
+VI,Virgin Islands (US),ROW,false
+VN,Vietnam,ROW,false
+VU,Vanuatu,ROW,false
+WF,Wallis and Futuna,ROW,false
+WS,Samoa,ROW,false
+XK,Kosovo,ROW,false
+YE,Yemen,ROW,false
+YT,Mayotte,ROW,false
+ZA,South Africa,ROW,false
+ZM,Zambia,ROW,false
+ZW,Zimbabwe,ROW,false

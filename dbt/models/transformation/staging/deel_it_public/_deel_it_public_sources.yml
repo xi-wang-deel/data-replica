@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: deelit_public_stream
+    database: RAW
+    tables:
+      - name: addresses
+      - name: hofy_warehouses
+      - name: shipment_tracking_updates
+      - name: shipment_trackings
+      - name: shipments
+      - name: warehouses

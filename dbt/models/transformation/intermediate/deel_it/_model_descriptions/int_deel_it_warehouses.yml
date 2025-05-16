@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: int_deel_it_warehouses
+    config:
+      group: deel_it
+    description: |
+      tbd
+    columns:
+      - name: warehouse_id
+        description: |
+          {{ doc("int_deel_it_warehouses__warehouse_id") }}
+        data_tests:
+          - unique
+          - not_null
+      - name: address_id
+        description: |
+          {{ doc("int_deel_it_warehouses__address_id") }}
+      - name: hofy_warehouse_id
+        description: |
+          {{ doc("int_deel_it_warehouses__hofy_warehouse_id") }}
+      - name: warehouse_name
+        description: |
+          {{ doc("int_deel_it_warehouses__warehouse_name") }}
+      - name: warehouse_country_code
+        description: |
+          {{ doc("int_deel_it_warehouses__warehouse_country_code") }}
+      - name: warehouse_country_name
+        description: |
+          {{ doc("int_deel_it_warehouses__warehouse_country_name") }}
+      - name: warehouse_country_region
+        description: |
+          {{ doc("int_deel_it_warehouses__warehouse_country_region") }}
+      - name: is_warehouse_in_core_country
+        description: |
+          {{ doc("int_deel_it_warehouses__is_warehouse_in_core_country") }}
+      - name: is_hofy_warehouse
+        description: |
+          {{ doc("int_deel_it_warehouses__is_hofy_warehouse") }}
+      - name: hofy_warehouse_type
+        description: |
+          {{ doc("int_deel_it_warehouses__hofy_warehouse_type") }}
+      - name: is_main_hofy_warehouse
+        description: |
+          {{ doc("int_deel_it_warehouses__is_main_hofy_warehouse") }}

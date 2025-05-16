@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: stg_seeds__core_countries_deel_it
+    config:
+      group: deel_it
+    description: |
+      tbd
+    columns:
+      - name: country_code
+        description: |
+          {{ doc("stg_seeds__core_countries_deel_it__country_code") }}
+        data_tests:
+          - unique
+          - not_null
+      - name: country_name
+        description: |
+          {{ doc("stg_seeds__core_countries_deel_it__country_name") }}
+      - name: country_region
+        description: |
+          {{ doc("stg_seeds__core_countries_deel_it__country_region") }}
+      - name: is_hofy_core_country
+        description: |
+          {{ doc("stg_seeds__core_countries_deel_it__is_hofy_core_country") }}
