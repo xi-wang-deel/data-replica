@@ -149,12 +149,11 @@ unioned as (
         {% set model_feature = 'int_pdh_feature_' ~ feature %}
         select mf.*
         from {{ ref(model_feature) }} as mf
+        {% if is_incremental() %}
             left join max_reporting_dates as mrd
                 on mrd.feature_name = '{{ feature }}'
-        {% if is_incremental() %} --noqa
-            where mf.reporting_date >= coalesce(mrd.max_reporting_date, '2015-01-01')
-        {% endif %} --noqa
-
+        where mf.reporting_date >= coalesce(mrd.max_reporting_date, '2015-01-01')
+        {% endif %}
         {% if not loop.last or pdh_products | length > 0 %}
             union all
         {% endif %}
@@ -165,12 +164,11 @@ unioned as (
         {% set model_product = 'int_pdh_product_' ~ product %}
         select mp.*
         from {{ ref(model_product) }} as mp
+        {% if is_incremental() %}
             left join max_reporting_dates as mrd
                 on mrd.feature_name = '{{ product }}'
-        {% if is_incremental() %} --noqa
-            where mp.reporting_date >= coalesce(mrd.max_reporting_date, '2015-01-01')
-        {% endif %} --noqa
-
+        where mp.reporting_date >= coalesce(mrd.max_reporting_date, '2015-01-01')
+        {% endif %}
         {% if not loop.last %}
             union all
         {% endif %}
@@ -179,4 +177,3 @@ unioned as (
 
 select *
 from unioned
-qualify row_number() over (partition by unique_key order by reporting_date desc) = 1 --temp fix
