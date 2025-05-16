@@ -84,7 +84,8 @@ adoption_feature_template as (
         'GP Entities Adopted Feature Template' as adoption_metric_name,
         'client' as feature_users,
         'GTM-19034' as gtm_epic,
-        'GTM-21548' as gtm_data_task
+        'GTM-21548' as gtm_data_task,
+        0 as ops_hours_saved
     from cum_feature_template as cft
         left join active_gp_entities as gpe
             on cft.date = gpe.date
@@ -136,7 +137,8 @@ adoption_variance_explained as (
         'EOR Entities Adopted Variances Explanation' as adoption_metric_name,
         'prm' as feature_users,
         'GTM-36583' as gtm_epic,
-        'GTM-36587' as gtm_data_task
+        'GTM-36587' as gtm_data_task,
+        0 as ops_hours_saved
     from cum_variances_explained as cve
         left join active_eor_entities as ee
             on cve.date = ee.date
@@ -162,7 +164,8 @@ adoption_auto_explanation_monthly as (
         'Monthly Automated Variances Explanation Adoption' as adoption_metric_name,
         'prm' as feature_users,
         'GTM-38276' as gtm_epic,
-        'GTM-38304' as gtm_data_task
+        'GTM-38304' as gtm_data_task,
+        0 as ops_hours_saved
     from dim_date as d
         left join auto_explain_monthly as f
             on date_trunc('month', d.date) = f.month_explained
@@ -208,7 +211,8 @@ adoption_eor_calendar as (
         'EOR Payroll Calendar Adoption' as adoption_metric_name,
         'prm' as feature_users,
         'GTM-31218' as gtm_epic,
-        'GTM-38533' as gtm_data_task
+        'GTM-38533' as gtm_data_task,
+        0 as ops_hours_saved
     from cum_eor_calendar as cec
         left join active_eor_entities as ee
             on cec.date = ee.date
@@ -258,7 +262,8 @@ adoption_funding_request as (
         'GP Entities Adopted Funding Request' as adoption_metric_name,
         'client' as feature_users,
         'GTM-20072' as gtm_epic,
-        'GTM-20077' as gtm_data_task
+        'GTM-20077' as gtm_data_task,
+        0 as ops_hours_saved
     from cum_sum_funding_request as cs left join active_gp_entities as ae on cs.date = ae.date
 ),
 
@@ -294,7 +299,8 @@ adoption_manual_payout_package as (
         'Manual Payout Packages Rate' as adoption_metric_name,
         'prm' as feature_users,
         'GTM-40006' as gtm_epic,
-        'GTM-40006' as gtm_data_task
+        'GTM-40006' as gtm_data_task,
+        0 as ops_hours_saved
     from cum_manual_pp
 ),
 
@@ -308,7 +314,8 @@ adoption_updated_payout_package as (
         'Updated Payout Packages Rate' as adoption_metric_name,
         'prm' as feature_users,
         'GTM-39838' as gtm_epic,
-        'GTM-39838' as gtm_data_task
+        'GTM-39838' as gtm_data_task,
+        0 as ops_hours_saved
     from cum_manual_pp
 ),
 
@@ -377,7 +384,8 @@ adoption_data_change_report as (
         'PRMs Adopted Data Updates Configuration' as adoption_metric_name,
         'prm' as feature_users,
         'GTM-28577' as gtm_epic,
-        'GTM-28577' as gtm_data_task
+        'GTM-28577' as gtm_data_task,
+        0 as ops_hours_saved
     from cum_data_change_report as cr
         left join active_prm as p on cr.date = p.date
 ),
@@ -452,7 +460,8 @@ cycles_no_gp_balancing_flag as (
         'Monthly GP Cycles w/o Balancing Flag' as adoption_metric_name,
         'prm' as feature_users,
         'GTM-37204' as gtm_epic,
-        'GTM-37204' as gtm_data_task
+        'GTM-37204' as gtm_data_task,
+        0 as ops_hours_saved
     from dim_date as d
         left join agg_flag_cycles_adj as f
             on date_trunc('month', d.date) = f.cycle_start_month
@@ -471,7 +480,8 @@ cycles_no_eor_balancing_flag as (
         'Monthly EOR Cycles w/o Balancing Flag' as adoption_metric_name,
         'prm' as feature_users,
         'GTM-40960' as gtm_epic,
-        'GTM-42388' as gtm_data_task
+        'GTM-42388' as gtm_data_task,
+        0 as ops_hours_saved
     from dim_date as d
         left join agg_flag_cycles_adj as f
             on date_trunc('month', d.date) = f.cycle_start_month
@@ -541,7 +551,8 @@ adoption_orgin_submitted_csat as (
         'GP Organizations Submitted CSAT Reviews Rate' as adoption_metric_name,
         'client' as feature_users,
         'GTM-28700' as gtm_epic,
-        'GTM-28700' as gtm_data_task
+        'GTM-28700' as gtm_data_task,
+        0 as ops_hours_saved
     from cum_csat as c
         left join cum_org as o
             on c.date = o.date
@@ -584,7 +595,8 @@ adoption_role_permission as (
         'Entity Role Level Permission Adoption Rate' as adoption_metric_name,
         'client' as feature_users,
         'GTM-44797' as gtm_epic,
-        'GTM-44797' as gtm_data_task
+        'GTM-44797' as gtm_data_task,
+        0 as ops_hours_saved
     from cum_role_permission as crp
         left join active_gp_entities as gpe
             on crp.date = gpe.date
@@ -617,7 +629,10 @@ adoption_multi_pgs as (
         'Multi Payroll Groups Adoption Rate' as adoption_metric_name,
         'prm' as feature_users,
         'GTM-38656' as gtm_epic,
-        'GTM-38656' as gtm_data_task
+        'GTM-38656' as gtm_data_task,
+        -- Note: Hard to estimate OHS at the moment so will keep it empty for now
+        -- POC for estimation: irene.fanton@deel.com
+        0 as ops_hours_saved
     from payroll_settings_activity
 
 ),
@@ -628,7 +643,12 @@ auto_approval_termination as (
     select
         termination_created_at::date as date,
         count(termination_id) as count_terminations,
-        count(case when hris_is_auto_approved then termination_id end) as count_auto_approved
+        count(case when hris_is_auto_approved then termination_id end) as count_auto_approved,
+        -- Ops Hours Saved: It used to take 4 minutes to process terminations manually and now it is automatic
+        -- POC for estimation: irene.fanton@deel.com
+        count_auto_approved * 4 as minutes_manual_processing,
+        count_auto_approved * 0.01 as minutes_auto_approval,
+        (minutes_manual_processing - minutes_auto_approval) / 60 as ops_hours_saved
     from {{ ref('fact_contract_terminations') }}
     where
         -- Include only terminations that have been reviewed and approved
@@ -650,7 +670,8 @@ adoption_auto_approval_termination as (
         'Auto-approval Termination Adoption Rate' as adoption_metric_name,
         'prm' as feature_users,
         'GTM-68019' as gtm_epic,
-        'GTM-68019' as gtm_data_task
+        'GTM-68019' as gtm_data_task,
+        ops_hours_saved
     from auto_approval_termination
 ),
 
@@ -716,7 +737,8 @@ third_party_mapping_final as (
         'Cumulative Third Party Mapped Rate' as adoption_metric_name,
         'client' as feature_users,
         'GTM-60916' as gtm_epic,
-        'DTSD-2179' as gtm_data_task
+        'DTSD-2179' as gtm_data_task,
+        0 as ops_hours_saved
     from third_party_combo
 ),
 
@@ -757,7 +779,10 @@ adoption_pit_monday as (
         'Payroll Implementation Tracker Adoption Rate' as adoption_metric_name,
         'client' as feature_users,
         'GTM-30339' as gtm_epic,
-        'GTM-30339' as gtm_data_task
+        'GTM-30339' as gtm_data_task,
+        -- Note: Hard to estimate OHS at the moment so will keep it empty for now
+        -- POC for estimation: irene.fanton@deel.com
+        0 as ops_hours_saved
     from cum_pit_monday_adoption
 ),
 
@@ -789,7 +814,10 @@ adoption_self_service_payroll_activation as (
         'Self-service Payroll Activation Adoption Rate' as adoption_metric_name,
         'client' as feature_users,
         'GTM-48034' as gtm_epic,
-        'GTM-59910' as gtm_data_task
+        'GTM-59910' as gtm_data_task,
+        -- Note: Hard to estimate OHS at the moment so will keep it empty for now
+        -- POC for estimation: irene.fanton@deel.com
+        0 as ops_hours_saved
     from dim_date as d
         left join payroll_activation_events as pa
             on d.date = pa.activated_date
@@ -809,7 +837,10 @@ adoption_self_service_payroll_activation as (
         'Self-service ' || initcap(pa.payroll_product) || ' Activation Adoption Rate' as adoption_metric_name,
         'client' as feature_users,
         'GTM-48034' as gtm_epic,
-        'GTM-59910' as gtm_data_task
+        'GTM-59910' as gtm_data_task,
+        -- Note: Hard to estimate OHS at the moment so will keep it empty for now
+        -- POC for estimation: irene.fanton@deel.com
+        0 as ops_hours_saved
     from dim_date as d
         left join payroll_activation_events as pa
             on d.date = pa.activated_date
@@ -853,7 +884,12 @@ cum_mass_edit_terminations as (
             as cumulative_count_confirmed_terminations,
         sum(coalesce(met.count_admin_mass_edited_terminations, 0))
             over (order by d.date rows between unbounded preceding and current row)
-            as cumulative_count_admin_mass_edited_terminations
+            as cumulative_count_admin_mass_edited_terminations,
+        -- Ops Hours Saved: It used to take 10 minutes to edit terminations
+        -- POC for estimation: irene.fanton@deel.com
+        met.count_admin_mass_edited_terminations * 10 as minutes_manual_processing,
+        met.count_admin_mass_edited_terminations * 0.01 as minutes_mass_edit,
+        (minutes_manual_processing - minutes_mass_edit) / 60 as ops_hours_saved
     from dim_date as d
         left join confirmed_terminations as ct
             on d.date = ct.termination_prm_confirmed_date
@@ -874,7 +910,8 @@ adoption_mass_edit_termination as (
         'Mass-Edit Termination Adoption Rate' as adoption_metric_name,
         'prm' as feature_users,
         'GTM-73774' as gtm_epic,
-        'GTM-75964' as gtm_data_task
+        'GTM-75964' as gtm_data_task,
+        ops_hours_saved
     from cum_mass_edit_terminations
 ),
 
@@ -891,6 +928,8 @@ payroll_cycles_created_after_release as (
     where
         pc.experience_type = 'GP'
         and pc.payroll_event_type = 'PARALLEL'
+        and pc.has_embedded_payroll_enabled = 'false'
+        and pc.is_soft_gp_enabled = 'false'
         -- Feature release date
         and pc.payroll_event_created_at::date >= '2025-04-10'
 ),
@@ -899,7 +938,12 @@ agg_parallel_run_comparison as (
     select
         d.date,
         count(distinct prc.payroll_event_id) as count_payroll_cycles,
-        count(distinct case when prc.is_pararell_run_used = true then prc.payroll_event_id end) as count_payroll_cycles_parallel_run_used
+        count(distinct case when prc.is_pararell_run_used = true then prc.payroll_event_id end) as count_payroll_cycles_parallel_run_used,
+        -- Ops Hours Saved: It used to take 20 minutes to compare g2n and now it takes 5
+        -- POC for estimation: irene.fanton@deel.com
+        count_payroll_cycles_parallel_run_used * 20 as minutes_per_cycle_prior_release,
+        count_payroll_cycles_parallel_run_used * 5 as minutes_per_cycle_after_release,
+        (minutes_per_cycle_prior_release - minutes_per_cycle_after_release) / 60 as ops_hours_saved
     from dim_date as d
         left join payroll_cycles_created_after_release as prc
             on d.date = prc.payroll_event_created_date
@@ -916,8 +960,71 @@ adoption_parallel_run_comparison as (
         'Parallel Run Validations Adoption Rate' as adoption_metric_name,
         'prm' as feature_users,
         'GTM-73806' as gtm_epic,
-        'GTM-74191' as gtm_data_task
+        'GTM-74191' as gtm_data_task,
+        ops_hours_saved
     from agg_parallel_run_comparison
+),
+
+/* Payroll Parsing Engine */
+-- Note: Adding Ops Hours Saved, Feature Adoption will be added after confirmation from PM
+-- POC for estimation: irene.fanton@deel.com
+parsing_engine_batches as (
+    select
+        created_at::date as batch_created_day,
+        count(distinct legal_entity_id) as count_entities_parsing_engine,
+        sum(count_parsed_ids) as sum_parsed_ids,
+        sum_parsed_ids * 10 as minutes_manual_parsing,
+        sum_parsed_ids * 0.01 as minutes_parsing_engine,
+        (minutes_manual_parsing - minutes_parsing_engine) / 60 as ops_hours_saved
+    from {{ ref('fact_payroll_parsing_engine_batches') }}
+    group by all
+),
+
+adoption_parsing_engine as (
+    select
+        d.date,
+        null as adoption_rate,
+        coalesce(eb.count_entities_parsing_engine, 0) as adoption_rate_numerator,
+        null as adoption_rate_denominator,
+        'Payroll Parsing Engine' as feature_name,
+        'Payroll Parsing Engine Adoption Rate' as adoption_metric_name,
+        'prm' as feature_users,
+        'GTM-73766' as gtm_epic,
+        'GTM-76499' as gtm_data_task,
+        coalesce(eb.ops_hours_saved, 0) as ops_hours_saved
+    from dim_date as d
+        left join parsing_engine_batches as eb
+            on d.date = eb.batch_created_day
+),
+
+/* Mass Import Contract Creation */
+
+mass_import_contract_creation as (
+    select
+        onboarding_completed_at::date as onboarding_completed_day,
+        count(distinct case when onboarding_method = 'mass_upload' then contract_oid end) as count_gp_contracts_mass_upload,
+        count(distinct contract_oid) as count_gp_contracts
+    from {{ ref('dim_gp_employments') }}
+    group by all
+),
+
+adoption_mass_import_contract_creation as (
+    select
+        d.date,
+        round(coalesce(micc.count_gp_contracts_mass_upload, 0) / nullif(micc.count_gp_contracts, 0), 4) as adoption_rate,
+        coalesce(micc.count_gp_contracts_mass_upload, 0) as adoption_rate_numerator,
+        coalesce(micc.count_gp_contracts, 0) as adoption_rate_denominator,
+        -- Note: Ops Hours Saved will be added after PM's confirmation
+        -- POC for estimation: irene.fanton@deel.com
+        'Mass Import Contract Creation' as feature_name,
+        'Mass Import Contract Creation Adoption Rate' as adoption_metric_name,
+        'prm' as feature_users,
+        'GTM-73783' as gtm_epic,
+        'GTM-78853' as gtm_data_task,
+        0 as ops_hours_saved
+    from dim_date as d
+        left join mass_import_contract_creation as micc
+            on d.date = micc.onboarding_completed_day
 ),
 
 /* UNION ALL FEATURES
@@ -992,6 +1099,12 @@ union_all_features as (
     union all
     select *
     from adoption_parallel_run_comparison
+    union all
+    select *
+    from adoption_parsing_engine
+    union all
+    select *
+    from adoption_mass_import_contract_creation
 ),
 
 final as (
@@ -1010,6 +1123,8 @@ final as (
         coalesce(adoption_rate, 0.0000) as adoption_rate,
         coalesce(adoption_rate_numerator, 0.00) as adoption_rate_numerator,
         coalesce(adoption_rate_denominator, 0.00) as adoption_rate_denominator,
+
+        coalesce(ops_hours_saved, 0.00) as ops_hours_saved,
 
         -- Booleans
         date = last_day(date, 'week') as is_last_day_week,
