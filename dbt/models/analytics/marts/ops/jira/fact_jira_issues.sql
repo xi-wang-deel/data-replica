@@ -618,6 +618,7 @@ final as (
         issues.customfield_19953_organization_id,
         issues.customfield_19921_roi_result,
         issues.customfield_20640_blocked_reason,
+        issues.customfield_10357_start_date,
 
         issues.ec_legal_watch_team,
         issues.ec_legal_responsible,
@@ -764,6 +765,11 @@ final as (
         tier_mapping.integrations_oshd_tier,
         tier_mapping.api_oshd_tier,
         tier_mapping.eor_oshd_tier,
+        issues.customfield_20277_product_line,
+        issues.customfield_20279_responsible_team,
+        issues.customfield_20280_hours_saved,
+        issues.customfield_20281_gap,
+
 
         -- Numerics
         issues.story_points,

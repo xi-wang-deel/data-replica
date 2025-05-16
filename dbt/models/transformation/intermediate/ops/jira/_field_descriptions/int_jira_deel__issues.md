@@ -2628,6 +2628,12 @@ Source: JIRA customfield_20640 -
 Business Owner: marina.leme@deel.com
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_10357_start_date %}
+IHI Project: Start Date -  
+Source: JIRA customfield_10357 -  
+Business Owner: marina.leme@deel.com
+{% enddocs %}
+
 {% docs int_jira_deel_issues__goisd_additional_score_1 %}
 GSC Service Desk: Additional Score 1 - 
 label: Additional Score 1 - 
@@ -4427,3 +4433,31 @@ Business Owner: hussein.mrad@deel.com
 {% docs int_jira_deel_issues__satisfaction_rating_agent_user_id %}
 User ID of the agent assigned to the issue at the time of the CSAT rating.
 {% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_20277_product_line %}
+Payroll Success: Product Line
+Source: JIRA - customfield_20277_product_line
+Business Owner: nadia.serhrouchni@deel.com.
+{% enddocs %}
+
+
+{% docs int_jira_deel_issues__customfield_20279_responsible_team %}
+Payroll Success: Responsible Team
+Source: JIRA - customfield_20279_responsible_team
+Business Owner: nadia.serhrouchni@deel.com.
+{% enddocs %}
+
+
+{% docs int_jira_deel_issues__customfield_20280_hours_saved %}
+Payroll Success: Hours Saved
+Source: JIRA - customfield_20280_hours_saved
+Business Owner: nadia.serhrouchni@deel.com.
+{% enddocs %}
+
+
+{% docs int_jira_deel_issues__customfield_20281_gap %}
+Payroll Success: GAP
+Source: JIRA - customfield_20281_gap
+Business Owner: nadia.serhrouchni@deel.com.
+{% enddocs %}
+

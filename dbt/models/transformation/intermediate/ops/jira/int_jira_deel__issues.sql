@@ -1042,6 +1042,7 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_19953_organization_id,
         aifhf.customfield_19921_roi_result,
         aifhf.customfield_20640_blocked_reason,
+        try_to_date(aifhf.customfield_10357_start_date) as customfield_10357_start_date,
         -----active_issue_field_history_fields
         aifhf.bug_discovered_on,
         aifhf.manual_redlines_ea_change_required,
@@ -1264,6 +1265,12 @@ final as ( -- final to combine all CTEs
         ijc_fields.first_status_updated_by_user,
         ijc_fields.last_status_updated_by_user,
         ilspr.first_sprint_added_time,
+
+        --Payroll success project
+        aifhf.customfield_20277_product_line,
+        aifhf.customfield_20279_responsible_team,
+        aifhf.customfield_20280_hours_saved,
+        aifhf.customfield_20281_gap,
 
         --Others
         ilspr.labels_array,

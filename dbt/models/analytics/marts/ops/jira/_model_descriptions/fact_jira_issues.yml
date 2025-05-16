@@ -1598,6 +1598,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_20640_blocked_reason") }}
 
+      - name: customfield_10357_start_date
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_10357_start_date") }}
+
       - name: gsc_peo_preferred_go_live_date
         description: |
           {{ doc("int_jira_deel_issues__gsc_peo_preferred_go_live_date") }}
@@ -2971,3 +2975,19 @@ models:
       - name: customfield_15120_original_due_date
         description: |
           {{ doc("int_jira_deel_issues__customfield_15120_original_due_date") }}
+
+      - name: customfield_20277_product_line
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_20277_product_line") }}
+
+      - name: customfield_20279_responsible_team
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_20279_responsible_team") }}
+
+      - name: customfield_20280_hours_saved
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_20280_hours_saved") }}
+
+      - name: customfield_20281_gap
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_20281_gap") }}
