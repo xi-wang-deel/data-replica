@@ -67,6 +67,8 @@ class SnowflakeEstuaryPersistenceHook():
             list[dict]: A list of dictionaries containing the tables without streams.
         """
 
+        snowflake_schema_pattern = snowflake_schema_pattern.replace('_', '\\_')
+
         snowflake_streams_query = f"show streams in database {self.snowflake_landing_database};"
 
         snowflake_set_stream_query_id = "set streams_query_id = last_query_id();"
@@ -85,7 +87,7 @@ class SnowflakeEstuaryPersistenceHook():
                     table_name as table_name,
                     table_catalog || '.' || table_schema || '.' || table_name as full_table_name
                 from {self.snowflake_landing_database}.information_schema.tables
-                where table_schema ilike '{snowflake_schema_pattern}'
+                where table_schema ilike '{snowflake_schema_pattern}' ESCAPE '\\'
             )
             select
                 landing_tables.table_name,
@@ -126,6 +128,8 @@ class SnowflakeEstuaryPersistenceHook():
             list[dict]: A list of dictionaries containing the tables that not exist in raw.
         """
 
+        snowflake_schema_pattern = snowflake_schema_pattern.replace('_', '\\_')
+
         snowflake_tables_to_create_query = f"""
             with raw_tables as (
                 select
@@ -133,7 +137,7 @@ class SnowflakeEstuaryPersistenceHook():
                     table_schema as table_schema,
                     table_name as table_name
                 from {self.snowflake_raw_database}.information_schema.tables
-                where table_schema ilike '{snowflake_schema_pattern}'
+                where table_schema ilike '{snowflake_schema_pattern}' ESCAPE '\\'
             ),
             landing_tables as (
                 select
@@ -141,7 +145,7 @@ class SnowflakeEstuaryPersistenceHook():
                     table_schema as table_schema,
                     table_name as table_name
                 from {self.snowflake_landing_database}.information_schema.tables
-                where table_schema ilike '{snowflake_schema_pattern}'
+                where table_schema ilike '{snowflake_schema_pattern}' ESCAPE '\\'
             )
             select
                 landing_tables.table_database,
@@ -231,6 +235,8 @@ class SnowflakeEstuaryPersistenceHook():
             list[dict]: A list of dictionaries containing the existing landing tables.
         """
 
+        snowflake_schema_pattern = snowflake_schema_pattern.replace('_', '\\_')
+
         snowflake_landing_tables = f"""
             select
                 table_catalog as table_database,
@@ -239,7 +245,7 @@ class SnowflakeEstuaryPersistenceHook():
                 array_agg(concat('"', column_name, '"')) as table_columns,
                 object_agg(column_name::varchar, data_type::variant) as column_types
             from {self.snowflake_landing_database}.information_schema.columns
-            where table_schema ilike '{snowflake_schema_pattern}'
+            where table_schema ilike '{snowflake_schema_pattern}' ESCAPE '\\'
             group by table_database, table_schema, table_name
         """
 
@@ -270,6 +276,8 @@ class SnowflakeEstuaryPersistenceHook():
             list[dict]: A list of dictionaries containing the raw missing columns and its respective tables.
         """
 
+        snowflake_schema_pattern = snowflake_schema_pattern.replace('_', '\\_')
+
         snowflake_missing_columns_table = f"""
         with raw_tables as (
             select
@@ -279,7 +287,7 @@ class SnowflakeEstuaryPersistenceHook():
                 column_name as column_name,
                 data_type as table_column_data_type
             from {self.snowflake_raw_database}.information_schema.columns
-            where table_schema ilike '{snowflake_schema_pattern}'
+            where table_schema ilike '{snowflake_schema_pattern}' ESCAPE '\\'
         ),
         landing_tables as (
             select
@@ -289,7 +297,7 @@ class SnowflakeEstuaryPersistenceHook():
                 column_name as column_name,
                 data_type as table_column_data_type
             from {self.snowflake_landing_database}.information_schema.columns
-            where table_schema ilike '{snowflake_schema_pattern}'
+            where table_schema ilike '{snowflake_schema_pattern}' ESCAPE '\\'
         )
         select
             landing_tables.table_database,
