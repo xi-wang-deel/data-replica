@@ -334,6 +334,46 @@ view: fact_payslips {
     sql: ${TABLE}.ai_approval_matched_on ;;
   }
 
+  dimension: first_approver_user_id {
+    type: string
+    description: "User ID of the first payslip approver"
+    sql: ${TABLE}.first_approver_user_id ;;
+  }
+
+  dimension: last_approver_user_id {
+    type: string
+    description: "User ID of the last payslip approver"
+    sql: ${TABLE}.last_approver_user_id ;;
+  }
+
+  dimension: first_approver_user_email {
+    type: string
+    description: "User email of the first payslip approver"
+    sql: ${TABLE}.first_approver_user_email ;;
+  }
+
+  dimension: last_approver_user_email {
+    type: string
+    description: "User email of the last payslip approver"
+    sql: ${TABLE}.last_approver_user_email ;;
+  }
+
+  dimension_group: first_approval {
+    type: time
+    datatype: datetime
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}.first_approval_at ;;
+    description: "Time when the payslip was first approved"
+  }
+
+  dimension_group: last_approval {
+    type: time
+    datatype: datetime
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}.last_approval_at ;;
+    description: "Time when the payslip was last approved"
+  }
+
   #####################
   #       MEASURES    #
   #####################
