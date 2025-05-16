@@ -67,8 +67,7 @@ class SnowflakeEstuaryPersistenceHook():
             list[dict]: A list of dictionaries containing the tables without streams.
         """
 
-        snowflake_schema_pattern = snowflake_schema_pattern.replace('_', '\\_')
-
+        snowflake_schema_pattern = snowflake_schema_pattern.replace('_', '\\\\_')
         snowflake_streams_query = f"show streams in database {self.snowflake_landing_database};"
 
         snowflake_set_stream_query_id = "set streams_query_id = last_query_id();"
@@ -128,7 +127,7 @@ class SnowflakeEstuaryPersistenceHook():
             list[dict]: A list of dictionaries containing the tables that not exist in raw.
         """
 
-        snowflake_schema_pattern = snowflake_schema_pattern.replace('_', '\\_')
+        snowflake_schema_pattern = snowflake_schema_pattern.replace('_', '\\\\_')
 
         snowflake_tables_to_create_query = f"""
             with raw_tables as (
@@ -235,7 +234,7 @@ class SnowflakeEstuaryPersistenceHook():
             list[dict]: A list of dictionaries containing the existing landing tables.
         """
 
-        snowflake_schema_pattern = snowflake_schema_pattern.replace('_', '\\_')
+        snowflake_schema_pattern = snowflake_schema_pattern.replace('_', '\\\\_')
 
         snowflake_landing_tables = f"""
             select
@@ -276,7 +275,7 @@ class SnowflakeEstuaryPersistenceHook():
             list[dict]: A list of dictionaries containing the raw missing columns and its respective tables.
         """
 
-        snowflake_schema_pattern = snowflake_schema_pattern.replace('_', '\\_')
+        snowflake_schema_pattern = snowflake_schema_pattern.replace('_', '\\\\_')
 
         snowflake_missing_columns_table = f"""
         with raw_tables as (
