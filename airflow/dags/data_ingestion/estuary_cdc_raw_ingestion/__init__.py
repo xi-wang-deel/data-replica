@@ -50,6 +50,30 @@ def main():
     def end():
         logger.info("Finishing DAG Execution.")
 
+    @task
+    def create_snowflake_streams(snowflake_schema_pattern: str, snowflake_streaming_hook):
+        snowflake_streaming_hook.create_snowflake_streams(
+            snowflake_schema_pattern=snowflake_schema_pattern
+        )
+
+    @task
+    def create_snowflake_raw_objects(snowflake_schema_pattern: str, snowflake_streaming_hook):
+        snowflake_streaming_hook.create_snowflake_raw_tables(
+            snowflake_schema_pattern=snowflake_schema_pattern
+        )
+
+    @task
+    def add_new_columns_to_raw_objects(snowflake_schema_pattern, snowflake_streaming_hook):
+        snowflake_streaming_hook.add_new_columns_to_raw(
+            snowflake_schema_pattern=snowflake_schema_pattern
+        )
+
+    @task
+    def merge_snowflake_raw_data(snowflake_schema_pattern, snowflake_streaming_hook):
+        snowflake_streaming_hook.merge_raw_data(
+            snowflake_schema_pattern=snowflake_schema_pattern
+        )
+
     _start = start()
     _end = end()
 
@@ -59,30 +83,6 @@ def main():
 
             snowflake_streaming_hook_instance = get_snowflake_persistence_hook(ingestion_config=ingestion_config)
             ingestion_schema_pattern = ingestion_config.get('snowflake_schema_pattern')
-
-            @task
-            def create_snowflake_streams(snowflake_schema_pattern: str, snowflake_streaming_hook):
-                snowflake_streaming_hook.create_snowflake_streams(
-                    snowflake_schema_pattern=snowflake_schema_pattern
-                )
-
-            @task
-            def create_snowflake_raw_objects(snowflake_schema_pattern: str, snowflake_streaming_hook):
-                snowflake_streaming_hook.create_snowflake_raw_tables(
-                    snowflake_schema_pattern=snowflake_schema_pattern
-                )
-
-            @task
-            def add_new_columns_to_raw_objects(snowflake_schema_pattern, snowflake_streaming_hook):
-                snowflake_streaming_hook.add_new_columns_to_raw(
-                    snowflake_schema_pattern=snowflake_schema_pattern
-                )
-
-            @task
-            def merge_snowflake_raw_data(snowflake_schema_pattern, snowflake_streaming_hook):
-                snowflake_streaming_hook.merge_raw_data(
-                    snowflake_schema_pattern=snowflake_schema_pattern
-                )
 
             (
                 [

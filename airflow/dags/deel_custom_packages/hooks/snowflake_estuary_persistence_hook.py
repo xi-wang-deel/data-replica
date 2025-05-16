@@ -239,7 +239,7 @@ class SnowflakeEstuaryPersistenceHook():
                 array_agg(concat('"', column_name, '"')) as table_columns,
                 object_agg(column_name::varchar, data_type::variant) as column_types
             from {self.snowflake_landing_database}.information_schema.columns
-            where table_schema like '{snowflake_schema_pattern}'
+            where table_schema ilike '{snowflake_schema_pattern}'
             group by table_database, table_schema, table_name
         """
 
@@ -637,7 +637,9 @@ class SnowflakeEstuaryPersistenceHook():
             ) as executor:
 
                 failed_tasks = []
-                executor_tasks = []
+
+                alter_table_executor_tasks = []
+                create_live_view_executor_tasks = []
 
                 for table in columns_to_add:
 
@@ -650,23 +652,28 @@ class SnowflakeEstuaryPersistenceHook():
                         missing_columns
                     )
 
-                    executor_tasks.extend(
-                        [
-                            executor.submit(
-                                snu.execute_query,
-                                query=list(alter_table_commands),
-                                role=self.snowflake_role,
-                                warehouse=self.snowflake_warehouse
-                            ),
-                            executor.submit(
-                                self.create_snowflake_live_view,
-                                snowflake_schema=table_schema,
-                                snowflake_table=table_name
-                            )
-                        ]
+                    alter_table_executor_tasks.append(
+                        executor.submit(
+                            snu.execute_query,
+                            query=list(alter_table_commands),
+                            role=self.snowflake_role,
+                            warehouse=self.snowflake_warehouse
+                        )
                     )
 
-                for task in as_completed(executor_tasks):
+                for task in as_completed(alter_table_executor_tasks):
+                    if task.exception():
+                        failed_tasks.append(task.exception())
+
+                    create_live_view_executor_tasks.append(
+                        executor.submit(
+                            self.create_snowflake_live_view,
+                            snowflake_schema=table_schema,
+                            snowflake_table=table_name
+                        )
+                    )
+
+                for task in as_completed(create_live_view_executor_tasks):
                     if task.exception():
                         failed_tasks.append(task.exception())
 
