@@ -4,6 +4,8 @@ connection: "snowflake_analytics"
 # Specific other schemas includes, order alphabetically
 include: "/looker/views/deel_it/*/*.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
+include: "/looker/views/connectivity/integrations/base/fact_integrations.view.lkml"
+include: "/looker/views/connectivity/integrations/refined/+fact_integrations.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -248,5 +250,38 @@ explore: fact_deel_it_organizations {
       dim_organization.deel_it_activated_at_week,
       dim_organization.deel_it_activated_at_month
     ]
+  }
+
+  join: fact_integrations {
+    from: fact_integrations
+    view_label: "Fact integrations"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_deel_it_organizations.deel_organization_uuid} = ${fact_integrations.organization_uuid};;
+    fields: [
+      fact_integrations.integration_id,
+      fact_integrations.integration_name,
+      fact_integrations.integration_category,
+      fact_integrations.integration_built_by,
+      fact_integrations.is_activated,
+      fact_integrations.is_deleted,
+      fact_integrations.count_integration,
+      fact_integrations.count_deleted_integration,
+      fact_integrations.count_integration_category,
+      fact_integrations.integration_activated_at_time,
+      fact_integrations.integration_activated_at_date,
+      fact_integrations.integration_activated_at_week,
+      fact_integrations.integration_activated_at_month,
+      fact_integrations.integration_activated_at_year,
+      fact_integrations.integration_connected_at_time,
+      fact_integrations.integration_connected_at_date,
+      fact_integrations.integration_connected_at_week,
+      fact_integrations.integration_connected_at_month,
+      fact_integrations.integration_connected_at_year,
+      fact_integrations.integration_deleted_at_time,
+      fact_integrations.integration_deleted_at_date,
+      fact_integrations.integration_deleted_at_week,
+      fact_integrations.integration_deleted_at_month,
+      fact_integrations.integration_deleted_at_year ]
   }
 }
