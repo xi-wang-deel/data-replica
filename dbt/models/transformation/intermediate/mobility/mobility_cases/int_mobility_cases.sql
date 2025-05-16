@@ -61,6 +61,15 @@ shipped_processes as (--getting every case that passed the application_shipped s
     qualify row_number() over (partition by ip.case_id order by ip.shipped_at desc) = 1 -- deduping and getting the latest status change
 ),
 
+first_shipped_processes as (--getting every case that passed the application_shipped status. This is done so we can create a leader board for shipped cases per deel employee
+    select
+        ip.case_id,
+        ip.shipped_by as shipping_agent_name,
+        ip.shipped_at
+    from {{ ref('int_mobility_shipped_cases') }} as ip
+    qualify row_number() over (partition by ip.case_id order by ip.shipped_at asc) = 1 -- deduping and getting the first status change
+),
+
 application_case_types as (
     select distinct cases.case_type_id
     from
@@ -274,6 +283,7 @@ final as (
         agents.attorney_agent_name,
         agents.print_ship_agent_name,
         shipped.shipping_agent_name,
+        f_shipped.shipping_agent_name as first_shipping_agent_name,
 
         -- new case data
         cases.new_case_id is not null as has_new_case,
@@ -294,6 +304,7 @@ final as (
 
         -- dates & times data
         shipped.shipped_at,
+        f_shipped.shipped_at as first_shipped_at,
         greatest_ignore_nulls(lpn.created_at, cases.updated_at, process.last_status_change_at, process.updated_at) as last_client_updated_at,
         lpn.created_at as last_external_note_created_at,
         cases.created_at,
@@ -327,6 +338,8 @@ final as (
             on cases.case_id = agents.case_id
         left join shipped_processes as shipped
             on cases.case_id = shipped.case_id
+        left join first_shipped_processes as f_shipped
+            on cases.case_id = f_shipped.case_id
         left join application_case_types as ap_types
             on cases.case_type_id = ap_types.case_type_id
         left join completed_cases as completed

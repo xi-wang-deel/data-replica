@@ -632,6 +632,12 @@ view: fact_mobility_cases {
     description: "The name of the agent that shipped the case in last place"
   }
 
+  dimension: first_shipping_agent_name {
+    type: string
+    sql: ${TABLE}.first_shipping_agent_name ;;
+    description: "The name of the agent that shipped the case in first place"
+  }
+
   dimension: case_purposes {
     type: string
     sql: ${TABLE}.case_purposes ;;
@@ -650,7 +656,22 @@ view: fact_mobility_cases {
       year
     ]
     sql: ${TABLE}.shipped_at ;;
-    description: "The timestamp at which the case was moved to APPLICATION SHIPPED or APPLICATION SHIPPING status"
+    description: "The timestamp at which the case was moved to APPLICATION SHIPPED or APPLICATION SHIPPING status for the last time"
+  }
+
+  dimension_group: first_shipped_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_shipped_at ;;
+    description: "The timestamp at which the case was moved to APPLICATION SHIPPED or APPLICATION SHIPPING status for the first time"
   }
 
   dimension: applicant_name {
