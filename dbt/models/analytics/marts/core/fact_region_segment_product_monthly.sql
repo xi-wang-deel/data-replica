@@ -257,6 +257,8 @@ final as (
         gtm.revenue_existing_business_target,
         gtm.saas_revenue_target,
         gtm.ae_ramped_target,
+        gtm.outbound_sdr_ramped_target,
+        gtm.gwc_ramped_target,
 
         -- Sessions
         gtm.website_sessions,

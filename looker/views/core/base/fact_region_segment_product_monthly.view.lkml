@@ -623,6 +623,25 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     type: sum
     sql: ${TABLE}.ae_ramped_target ;;
     description: "Target for number of ramped AEs"
+    value_format_name: decimal_0
+  }
+
+  measure: gwc_ramped_target {
+    group_label: "Targets"
+    label: "# GWC Ramped Target"
+    type: sum
+    sql: ${TABLE}.gwc_ramped_target ;;
+    description: "Target for number of ramped outbound SDRs"
+    value_format_name: decimal_0
+  }
+
+  measure: outbound_sdr_ramped_target {
+    group_label: "Targets"
+    label: "# Outbound SDR Ramped Target"
+    type: sum
+    sql: ${TABLE}.outbound_sdr_ramped_target ;;
+    description: "Target for number of ramped outbound SDRs"
+    value_format_name: decimal_0
   }
 
   measure: saas_revenue_usd {

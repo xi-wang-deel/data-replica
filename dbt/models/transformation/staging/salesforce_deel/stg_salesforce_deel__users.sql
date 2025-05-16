@@ -60,11 +60,10 @@ with final as (
         -- Set sub-segment to SMB1/2 for SMB but ENT/MM for others
         coalesce(sub_segment_c, user_sales_segment_c) as sub_segment,
         case
-            when role_c in ('Account Executive (New Business)', 'Account Executive', 'Account Executive (Hybrid)') then 'AE'
-            when role_c in ('Account Executive (Client Development)', 'Global Workforce Consultant') then 'GWC'
-            when role_c in ('Sales Development Representative (Outbound)', 'Sales Development Representative (Inbound)') then 'SDR'
-            when role_c in ('GWC Sales Development Representative') then 'GWC SDR'
-            when user_role_c in ('Solutions Consultant') then 'Solutions Consultant'
+            when user_role_c = 'Account Executive' then 'AE'
+            when role_c = 'GWC Sales Development Representative' then 'GWC SDR'
+            when user_role_c in ('Global Workforce Consultant', 'Account Manager') then 'GWC'
+            when user_role_c in ('SDR', 'Solutions Consultant') then user_role_c
         end as sales_role,
         case
             when role_c in {{ sdr_related_roles }} then 'SDR'

@@ -10,7 +10,7 @@ with users_daily as ( -- Pick out snapshots to use for each month:
     select *
     from {{ ref('int_salesforce_users_daily') }}
     where
-        is_active and (sales_role != 'AE' or products in ('Deel Core', 'EOR/IC'))
+        is_active and (sales_role not in ('AE', 'SDR') or products in ('Deel Core', 'EOR/IC'))
         and partition_date = date_trunc('month', partition_date)
 ),
 
@@ -50,7 +50,7 @@ users_daily_ramp as (
         ude.segment,
         ude.sales_role,
         -- If the user is not on ramp in the given month, set ramp_percentage to 1
-        coalesce(rs.ramp_percentage, 1) as ramp_percentage
+        min(coalesce(rs.ramp_percentage, 1)) as ramp_percentage
     from
         users_daily_enhanced as ude
         -- Ramp percentages are set on monthly basis since ramp_start; get the right percentage for each headcount month
@@ -60,6 +60,7 @@ users_daily_ramp as (
                 and ude.sales_role = rs.sales_role
                 and ude.months_since_ramp_start >= rs.months_since_start_min
                 and ude.months_since_ramp_start <= rs.months_since_start_max
+    group by all
 ),
 
 aggregated as ( -- Rollup subtotals on the final grain dims to get number of sales employees ramped + active

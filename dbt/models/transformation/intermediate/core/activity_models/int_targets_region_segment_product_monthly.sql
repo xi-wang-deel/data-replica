@@ -31,6 +31,15 @@ logo_targets_2025 as (
     where primary_product_code != 'general'
 ),
 
+headcount_targets_2025 as (
+    select
+        *,
+        'no_business_unit_attributed' as business_unit_adjusted,
+        'no_primary_product_attributed' as primary_product_code_adjusted
+    from {{ ref('stg_google_sheets_deel__subregion_revenue_targets_2025') }}
+    where primary_product_code = 'general'
+),
+
 business_units as (
     select * from {{ ref('stg_seeds_business_units') }}
 ),
@@ -93,6 +102,23 @@ logos_aggregated as (
         logo_targets_2025 as lt
         left join business_units as bu
             on lt.primary_product_code = bu.primary_product_code
+    group by all
+),
+
+headcount_aggregated as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['target_month', 'region', 'sub_region', 'segment', 'business_unit_adjusted',
+            'primary_product_code_adjusted']) }} as unique_key,
+        target_month as reporting_month,
+        region,
+        sub_region,
+        segment,
+        business_unit_adjusted as business_unit,
+        primary_product_code_adjusted as primary_product_code,
+        sum(outbound_sdr_ramped_target) as outbound_sdr_ramped_target,
+        sum(gwc_ramped_target) as gwc_ramped_target,
+        sum(ae_ramped_target) as ae_ramped_target
+    from headcount_targets_2025
     group by all
 ),
 
@@ -160,6 +186,18 @@ target_ranges_unioned as ( -- union all sources with min and max date -- get sta
         max(reporting_month) as end_date
     from ae_closed_won_mrr_targets
     group by all
+    union all
+    select
+        unique_key,
+        region,
+        sub_region,
+        segment,
+        business_unit,
+        primary_product_code,
+        min(reporting_month) as start_date,
+        max(reporting_month) as end_date
+    from headcount_aggregated
+    group by all
 ),
 
 target_ranges as ( -- get start and end date per combination - used in date spine. Note: we have to add an extra union
@@ -215,10 +253,15 @@ final as (
         la.organizations_cross_sell_target,
         la.revenue_existing_business_target,
 
+        -- Headcount Targets
+        ha.outbound_sdr_ramped_target,
+        ha.gwc_ramped_target,
+        coalesce(ha.ae_ramped_target, act.ae_ramped_target) as ae_ramped_target,
+
         -- Legacy 2024 Targets
         ra.saas_revenue_target,
-        act.opportunities_new_business_closed_won_target,
-        act.ae_ramped_target
+        act.opportunities_new_business_closed_won_target
+
     from
         target_date_spine as tds
         left join sqo_aggregated as sa
@@ -229,6 +272,8 @@ final as (
             on tds.unique_key = act.unique_key
         left join logos_aggregated as la
             on tds.unique_key = la.unique_key
+        left join headcount_aggregated as ha
+            on tds.unique_key = ha.unique_key
 )
 
 select * from final

@@ -78,11 +78,10 @@ final as (
         end as segment,
         -- this case statement comes from Mario's mapping. We will have to re-do this after the salesforce-user-overhaul is finished ~ end Q2 '24.
         case
-            when u.role_c in ('Account Executive (New Business)', 'Account Executive', 'Account Executive (Hybrid)') then 'AE'
-            when u.role_c in ('Account Executive (Client Development)', 'Global Workforce Consultant') then 'GWC'
-            when u.role_c in ('Sales Development Representative (Outbound)', 'Sales Development Representative (Inbound)') then 'SDR'
-            when u.role_c in ('GWC Sales Development Representative') then 'GWC SDR'
-            when u.user_role_c in ('Solutions Consultant') then 'Solutions Consultant'
+            when u.user_role_c = 'Account Executive' then 'AE'
+            when u.role_c = 'GWC Sales Development Representative' then 'GWC SDR'
+            when u.user_role_c in ('Global Workforce Consultant', 'Account Manager') then 'GWC'
+            when u.user_role_c in ('SDR', 'Solutions Consultant') then u.user_role_c
         end as sales_role,
         case
             when u.role_c in {{ sdr_related_roles }} then 'SDR'

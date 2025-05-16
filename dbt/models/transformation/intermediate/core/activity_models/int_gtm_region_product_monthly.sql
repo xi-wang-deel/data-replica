@@ -319,8 +319,9 @@ final as (
         t.organizations_cross_sell_target,
         t.revenue_existing_business_target,
         t.saas_revenue_target,
-
         t.ae_ramped_target,
+        t.outbound_sdr_ramped_target,
+        t.gwc_ramped_target,
         s.website_sessions,
         s.user_sessions,
         s.mobile_app_sessions,

@@ -29,7 +29,7 @@ view: account_user_marketing_qualification {
     type: string
     allowed_value: {label: "Lifecycle Status" value: "lifecycle_status"}
     allowed_value: {label: "Products of Interest" value: "products_of_interest"}
-    allowed_value: {label: "MQL Reason" value: "marketing_qualified_reason"}
+    allowed_value: {label: "SRL Reason" value: "marketing_qualified_reason"}
     allowed_value: {label: "Qualifying Event Category" value: "qualifying_event_category"}
     allowed_value: {label: "Qualifying Event Label" value: "qualifying_event_label"}
     default_value: ""
@@ -87,6 +87,7 @@ view: account_user_marketing_qualification {
   }
 
   dimension: marketing_qualified_reason {
+    label: "SRL Reason"
     type: string
     sql: ${TABLE}.marketing_qualified_reason ;;
     description: "The property assignment of the account user e.g., marketing_qualified reason"
@@ -124,6 +125,7 @@ view: account_user_marketing_qualification {
       year
     ]
     sql: ${TABLE}.marketing_qualified_at ;;
+    label: "Sales Ready"
     description: "The timestamp of when the account user stamped with the property assigned."
   }
 
@@ -284,7 +286,7 @@ view: account_user_marketing_qualification {
   measure: num_marketing_qualified {
     group_label: "Counts"
     type: count_distinct
-    label: "# MQL"
+    label: "# SRL"
     sql: ${account_user_id} ;;
     filters: [marketing_qualified_date: "-null"]
     drill_fields: [drill_set*]
