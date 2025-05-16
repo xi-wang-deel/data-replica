@@ -35,7 +35,7 @@ balances as (-- join balance diff with treasury account/entity/institution
         ta.account_status as account_status,
         ta.currency_code as currency_code,
         tfi.provider as provider,
-
+        ta.account_type,
         -- numeric
         extract(day, current_date()) as day_month,
         sum(iff(bd.opening_balance_local_currency is not null, 1, 0)) as count_not_null_opening_balance_local_currency,
@@ -301,6 +301,11 @@ final as (
             when b.account_use in ('FBO') then false
             else true
         end as is_finance_analytics_tracked,
+        case
+            when b.financial_account_id in (1302, 3107, 8140, 2285) then false --nium / cards
+            when b.account_type = 'Subledger' and b.financial_account_id not in (9537) then false --subleger accounts, excluding master account that is deel's
+            else true
+        end as is_deel_scope,
         concat(
             iff(has_0_transactions_before_opening_date, '', 'has_0_transactions_before_opening_date; '),
             iff(has_less_than_3_missing_balances, '', 'has_less_than_3_missing_balances; '),
@@ -363,7 +368,7 @@ select
     -- Booleans
     quality_control_flag,
     is_finance_analytics_tracked,
-
+    is_deel_scope,
     -- Dates
     opening_date,
     closing_date,

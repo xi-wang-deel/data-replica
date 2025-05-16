@@ -155,4 +155,8 @@ models:
 
       - name: is_finance_analytics_tracked
         description: |
-          {{ doc("rpt_treasury_financial_accounts__is_finance_analytics_tracked") }}          
+          {{ doc("rpt_treasury_financial_accounts__is_finance_analytics_tracked") }}
+
+      - name: is_deel_scope
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__is_deel_scope") }}

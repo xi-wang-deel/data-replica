@@ -143,3 +143,7 @@ Count of TMS transactions before the opening date. It should be 0.
 {% docs rpt_treasury_financial_accounts__is_finance_analytics_tracked %}
 Boolean, excludes financial accounts the finance analytics team is not tracking it's data quality/completness
 {% enddocs %}
+
+{% docs rpt_treasury_financial_accounts__is_deel_scope %}
+Boolean, excludes deel cards (NIUM) and subledger financial accounts 
+{% enddocs %}
