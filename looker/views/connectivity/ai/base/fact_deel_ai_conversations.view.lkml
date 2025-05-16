@@ -784,6 +784,21 @@ sql_table_name:
     description: "Specific issue of the Zendesk root cause for the conversation, determined by AI, whether convo is escalated or not."
   }
 
+  ################# contextual root cause #################
+  dimension: ai_root_cause_category {
+  type: string
+  sql: ${TABLE}.ai_root_cause_category ;;
+  group_label: "AI determined contextual root cause"
+  description: "High-level root cause category inferred from Deel AI conversations."
+  }
+
+  dimension: ai_root_cause_subcategory {
+  type: string
+  sql: ${TABLE}.ai_root_cause_subcategory ;;
+  group_label: "AI determined contextual root cause"
+  description: "Detailed subcategory within the AI-inferred root cause category."
+  }
+
 
 #################
 #--- MEASURES ---#
