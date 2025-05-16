@@ -22,6 +22,8 @@ with final as (
         uploader_user_id,
         global_payroll_details_id,
         publisher_user_id,
+        first_approver_user_id,
+        last_approver_user_id,
 
         -- Strings
         contract_type_main,
@@ -33,6 +35,8 @@ with final as (
         uploader_user_email,
         rejector_user_email,
         list_approver_user_email,
+        first_approver_user_email,
+        last_approver_user_email,
         rejected_reason,
         ai_approval_matched_on,
 
@@ -59,6 +63,8 @@ with final as (
         first_manual_approval_at,
         last_bot_approval_at,
         last_manual_approval_at,
+        first_approval_at,
+        last_approval_at,
         payslip_created_at,
         payslip_rejected_at,
         payslip_uploaded_at,

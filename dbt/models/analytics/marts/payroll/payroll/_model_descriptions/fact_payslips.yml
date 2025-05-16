@@ -183,3 +183,27 @@ models:
       - name: ai_approval_matched_on
         description: |
           {{ doc("deel_public__payslips_ai_approval_matched_on") }}
+
+      - name: first_approver_user_id
+        description: |
+          {{ doc("int_payslip_enriched__first_approver_user_id") }}
+
+      - name: last_approver_user_id
+        description: |
+          {{ doc("int_payslip_enriched__last_approver_user_id") }}
+
+      - name: first_approver_user_email
+        description: |
+          {{ doc("int_payslip_enriched__first_approver_user_email") }}
+
+      - name: last_approver_user_email
+        description: |
+          {{ doc("int_payslip_enriched__last_approver_user_email") }}
+
+      - name: first_approval_at
+        description: |
+          {{ doc("int_payslip_enriched__first_approval_at") }}
+
+      - name: last_approval_at
+        description: |
+          {{ doc("int_payslip_enriched__last_approval_at") }}

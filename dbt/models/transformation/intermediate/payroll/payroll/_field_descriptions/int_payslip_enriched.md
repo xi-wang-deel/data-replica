@@ -179,3 +179,26 @@ TRUE if the payslip passed net payment matching in AI approval
 TRUE if the payslip passed pay cycle matching in AI approval
 {% enddocs %}
 
+{% docs int_payslip_enriched__first_approver_user_id %}
+User ID of the first payslip approver
+{% enddocs %}
+
+{% docs int_payslip_enriched__last_approver_user_id %}
+User ID of the last payslip approver
+{% enddocs %}
+
+{% docs int_payslip_enriched__first_approver_user_email %}
+User email of the first payslip approver
+{% enddocs %}
+
+{% docs int_payslip_enriched__last_approver_user_email %}
+User email of the last payslip approver
+{% enddocs %}
+
+{% docs int_payslip_enriched__first_approval_at %}
+Time when the payslip was first approved
+{% enddocs %}
+
+{% docs int_payslip_enriched__last_approval_at %}
+Time when the payslip was last approved
+{% enddocs %}

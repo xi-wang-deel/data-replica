@@ -109,7 +109,31 @@ payslip_publishing_status as (
     from payslip_publishing_date_comparison
 ),
 
-payslip_approval as (
+ranked_approvals as (
+    select
+        payslip_id,
+        approver_user_id,
+        created_at,
+        row_number() over (partition by payslip_id order by created_at asc) as rn_first,
+        row_number() over (partition by payslip_id order by created_at desc) as rn_last
+    from {{ ref('stg_deel_public__payslip_approvals') }}
+),
+
+first_last_approvals as (
+    select
+        payslip_id,
+        max(case when rn_first = 1 then approver_user_id end) as first_approver_user_id,
+        max(case when rn_first = 1 then created_at end) as first_approval_at,
+        max(case when rn_last = 1 then approver_user_id end) as last_approver_user_id,
+        max(case when rn_last = 1 then created_at end) as last_approval_at
+    from ranked_approvals
+    where
+        rn_first = 1
+        or rn_last = 1
+    group by all
+),
+
+payslip_approval as ( -- todo: simplify logic using ctes above
     select
         payslips_source.payslip_id,
         listagg(users.email, ' | ') within group (order by payslip_approval.created_at) as list_approver_user_email,
@@ -156,6 +180,8 @@ final as (
         payslips.uploader_user_id,
         payslips.global_payroll_details_id,
         payslips.publisher_user_id,
+        fla.first_approver_user_id,
+        fla.last_approver_user_id,
 
         -- Strings
         payslips.contract_type_main,
@@ -169,6 +195,8 @@ final as (
         payslip_approval.list_approver_user_email,
         payslips.rejected_reason,
         payslips.ai_approval_matched_on,
+        first_approver_email.email as first_approver_user_email,
+        last_approver_email.email as last_approver_user_email,
 
         -- Numerics
         g2n_amount.net_pay,
@@ -194,6 +222,8 @@ final as (
         payslip_approval.first_manual_approval_at,
         payslip_approval.last_bot_approval_at,
         payslip_approval.last_manual_approval_at,
+        fla.first_approval_at,
+        fla.last_approval_at,
         payslips.payslip_created_at,
         payslips.payslip_rejected_at,
         payslips.payslip_uploaded_at,
@@ -221,6 +251,12 @@ final as (
         left join payroll_events
             -- N payslip for 1 payroll cycle
             on payslips.payroll_event_external_id = payroll_events.payroll_event_id
+        left join first_last_approvals as fla
+            on  payslips.payslip_id = fla.payslip_id
+        left join users as first_approver_email
+            on fla.first_approver_user_id = first_approver_email.user_id
+        left join users as last_approver_email
+            on fla.last_approver_user_id = last_approver_email.user_id
 )
 
 select *
