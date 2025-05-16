@@ -34,6 +34,9 @@ g2n_validations as (
     from {{ ref('stg_deel_public__g2n_report_validations') }} as g2nv
         inner join g2n_reports as g2n
             on g2nv.g2n_report_id = g2n.g2n_report_id
+    where
+        g2n.order_g2n_per_payroll_cycle = 1 --remove g2n reports with same payroll event id
+        and g2n.has_blocking_errors = false
 ),
 
 /* to check downstream if the cycle has at least one payroll_package created */
@@ -167,8 +170,10 @@ final as (
         payrolls.payroll_legal_entity_name,
         payrolls.payroll_legal_entity_country_code,
         payroll_org.name as payroll_organization_name,
-        iff(contracts.contract_type_main = 'eor', client_entity.client_legal_entity_name, payrolls.payroll_legal_entity_name) as client_legal_entity_name,
-        iff(contracts.contract_type_main = 'eor', client_entity.client_legal_entity_country, payrolls.payroll_legal_entity_country_code) as client_legal_entity_country,
+        iff(contracts.contract_type_main = 'eor', client_entity.client_legal_entity_name, payrolls.payroll_legal_entity_name)
+            as client_legal_entity_name,
+        iff(contracts.contract_type_main = 'eor', client_entity.client_legal_entity_country, payrolls.payroll_legal_entity_country_code)
+            as client_legal_entity_country,
         iff(contracts.contract_type_main = 'eor', client_org.name, payroll_org.name) as client_organization_name,
         /* G2N fields */
         g2nr.g2n_currency_code,
