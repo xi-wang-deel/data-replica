@@ -92,6 +92,12 @@ view: deposit_reconciliations {
     description: "Deposit or refund"
   }
 
+  dimension: invoice_status {
+    type: string
+    sql: ${TABLE}.invoice_status ;;
+    description: "Status of the invoice"
+  }
+
   dimension: deposit_currency {
     type: string
     sql: ${TABLE}.deposit_currency ;;
@@ -302,6 +308,20 @@ view: deposit_reconciliations {
     description: "Posting date from NetSuite"
   }
 
+  dimension_group: invoice_updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.invoice_updated_at ;;
+    description: "Invoice updated at"
+  }
 
 #}
 

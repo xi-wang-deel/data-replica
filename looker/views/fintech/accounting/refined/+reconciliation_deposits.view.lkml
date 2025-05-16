@@ -57,6 +57,7 @@ view: +deposit_reconciliations {
         ns_account_number,
         source,
         type,
+        invoice_status,
         transaction_type,
         ns_created_by_email,
         transaction_type,
@@ -70,7 +71,8 @@ view: +deposit_reconciliations {
         diff_usd,
         match_case_description,
         ns_posting_date,
-        money_received_date
+        ns_transaction_date,
+        invoice_updated_date
     ]
   }
 #}
