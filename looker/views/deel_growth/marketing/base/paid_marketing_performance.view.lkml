@@ -289,7 +289,6 @@ view: paid_marketing_performance {
         when ${marketing_campaigns.campaign_name} like any ('%^_ind-%','%-ind-%') ESCAPE '^' then 'IND'
         when ${marketing_campaigns.campaign_name} like '%abm%' then 'IND'
         when ${marketing_campaigns.campaign_name} like '%abtest%' then 'WW'
-        when ${marketing_campaigns.utm_source} like '%nytimes%' then 'WW'
         when ${marketing_campaigns.utm_medium} like '%paid-content-syndication%' then 'WW'
         when ${marketing_campaigns.utm_source} = 'facebook' AND ${marketing_campaigns.campaign_name} like '%ww%' then 'WW'
         when ${paid_marketing_performance.combo_region_tier} in ('AMS-T1','NAM-T1') then 'AMS-T1'
