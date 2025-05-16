@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: deel_plugins_platform
+    database: raw
+    tables:
+      - name: integrations
+      - name: organization_apps
+      - name: apps
