@@ -8,7 +8,29 @@
   )
 }}
 
-with contracts_joined as (
+with contracts as (
+    select
+        contract_id,
+        contract_oid,
+        team_id,
+        client_legal_entity_id,
+        currency
+    from {{ ref('stg_deel_public__contract') }}
+    where contract_type = 'eor'
+
+    union distinct
+
+    select
+        contract_id,
+        contract_oid,
+        team_id,
+        client_legal_entity_id,
+        currency
+    from {{ ref('stg_deel_public__deleted_contracts') }}
+    where contract_type = 'eor'
+),
+
+contracts_joined as (
     select
         c.contract_id,
         c.contract_oid,
@@ -22,7 +44,7 @@ with contracts_joined as (
         ec.eor_contract_id,
         ec.refunded_off_platform_at as contract_refunded_off_platform_at,
         drct.refund_for_contract_termination_from_date
-    from {{ ref('stg_deel_public__contract') }} as c
+    from contracts as c
         inner join {{ ref('stg_deel_public__teams') }} as teams
             on c.team_id = teams.team_id
         inner join {{ ref('stg_deel_public__eor_contracts') }} as ec
@@ -40,7 +62,6 @@ with contracts_joined as (
         left join {{ ref('int_deposit_refunds_contract_termination') }} as drct
             on
                 c.contract_id = drct.contract_id
-    where c.contract_type = 'eor'
 ),
 
 invoices as (
@@ -344,6 +365,7 @@ final as (
         u.is_contract_refunded_off_platform,
         u.is_money_received_at_missing,
         -- dates
+        i.issued_at,
         coalesce(i.paid_at, i.updated_at) as invoice_conversion_date,
         date_trunc(day, to_date(u.transacted_date)) as transacted_date,
         u.refund_for_contract_termination_from_date
