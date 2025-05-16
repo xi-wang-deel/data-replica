@@ -7,7 +7,15 @@
     tags = ['hourly', 'product']
 ) }}
 
-with file_base as (
+with hris_document_tags as (
+    select
+        hris_secure_vault_file_id,
+        count(distinct document_tag_id) as sv_file_number_tags
+    from {{ ref('stg_deel_public__hris_profile_secure_vault_file_tags') }}
+    group by 1
+),
+
+file_base as (
     select
         p_files.*,
         regexp_substr(p_files.public_file_key, '^[^/]+') as process_type,
@@ -15,15 +23,18 @@ with file_base as (
         coalesce(sv_pfiles.deleted_by_id, sv_files.deleted_by_id) as sv_deleted_by_id,
         coalesce(sv_pfiles.deleted_at, sv_files.deleted_at) as sv_deleted_at,
         coalesce(sv_pfiles.last_downloaded_at, sv_files.last_downloaded_at) as sv_last_downloaded_at,
-        sv_folders.hris_profile_secure_vault_folder_id is not null as sv_file_has_folder
+        sv_pfiles.hris_profile_secure_documents_folder_id is not null or sv_files.organization_documents_folder_id is not null
+            as sv_file_has_folder,
+        d_tags.hris_secure_vault_file_id is not null as sv_file_has_tag,
+        d_tags.sv_file_number_tags
     from
         {{ ref('stg_deel_public__files') }} as p_files
         left join {{ ref('stg_deel_public__organization_secure_vault_files') }} as sv_files
             on p_files.file_id = sv_files.file_id
         left join {{ ref('stg_deel_public__hris_profile_secure_vault_files') }} as sv_pfiles
             on p_files.file_id = sv_pfiles.file_id
-        left join {{ ref('stg_deel_public__hris_profile_secure_vault_folders') }} as sv_folders
-            on sv_pfiles.hris_profile_secure_documents_folder_id = sv_folders.hris_profile_secure_vault_folder_id
+        left join hris_document_tags as d_tags
+            on sv_pfiles.hris_profile_secure_vault_file_id = d_tags.hris_secure_vault_file_id
 ),
 
 gp_msa_organization_id as (
@@ -64,7 +75,9 @@ final as (
         sv_deleted_by_id,
         sv_deleted_at,
         sv_last_downloaded_at,
-        sv_file_has_folder
+        sv_file_has_folder,
+        sv_file_has_tag,
+        sv_file_number_tags
     from gp_msa_organization_id
 
     union all
@@ -84,7 +97,9 @@ final as (
         sv_deleted_by_id,
         sv_deleted_at,
         sv_last_downloaded_at,
-        sv_file_has_folder
+        sv_file_has_folder,
+        sv_file_has_tag,
+        sv_file_number_tags
     from other_organization_id
 
 )

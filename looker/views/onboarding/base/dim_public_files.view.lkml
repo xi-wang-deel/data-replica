@@ -63,6 +63,18 @@ view: dim_public_files {
     sql: ${TABLE}."FILE_ID" ;;
   }
 
+  dimension: sv_file_has_tag {
+    type: yesno
+    sql: ${TABLE}.sv_file_has_tag;;
+    description: "Does the file have a tag in the SV"
+  }
+
+  dimension: sv_file_number_tags {
+    type: number
+    sql: ${TABLE}.sv_file_number_tags;;
+    description: "Number of tags the file has in the SV"
+  }
+
   dimension: organization_id {
     type: number
     sql: ${TABLE}."ORGANIZATION_ID" ;;
@@ -104,7 +116,7 @@ view: dim_public_files {
   }
 
   dimension: secure_vault_file_has_folder {
-    type: number
+    type: yesno
     sql: ${TABLE}."SV_FILE_HAS_FOLDER" ;;
     description: "Boolean for the Secure Vault file being in a folder"
   }

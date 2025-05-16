@@ -26,6 +26,7 @@ final as (
         require.file_id,
         require.template_id,
         require.creator_id,
+        templ.document_template_id,
 
         -- Strings
         templ.name,

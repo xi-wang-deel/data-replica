@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_deel_public__document_templates_locations
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_public.document_templates_locations source for downstream data modeling.
+    columns:
+      - name: document_template_location_id
+        description: |
+          {{ doc("stg_deel_public__document_templates_locations__document_template_location_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: document_template_id
+        description: |
+          {{ doc("deel_public_document_templates__document_template_id") }}
+      
+      - name: country
+        description: |
+          {{ doc("stg_deel_public__document_templates_locations__country") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__document_templates_locations___fivetran_synced") }}
+      
+      - name: provinces
+        description: |
+          {{ doc("stg_deel_public__document_templates_locations__provinces") }}
+      

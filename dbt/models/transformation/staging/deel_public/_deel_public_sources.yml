@@ -410,6 +410,10 @@ sources:
       - name: partner_portal_organizations
       - name: g2n_report_mapping_snapshots
       - name: payment_provider_webhooks
+      - name: worker_document_requirement_locations
+      - name: document_tags
+      - name: hris_profile_secure_vault_file_tags
+      - name: document_templates_locations
       - name: hris_workforce_planning_activations
       - name: hris_job_position_integrations
       - name: contract_work_location_addresses

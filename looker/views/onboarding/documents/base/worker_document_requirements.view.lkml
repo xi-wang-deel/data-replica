@@ -84,6 +84,12 @@ view: worker_document_requirements {
     sql: ${TABLE}."DOCUMENT_TYPE" ;;
   }
 
+  dimension: who_should_sign_document {
+    type: string
+    sql: ${TABLE}.who_should_sign_document ;;
+    description: "Explains who has to sign the document, client, worker or both"
+  }
+
   dimension: hiring_types {
     type: string
     sql: ${TABLE}."HIRING_TYPES" ;;

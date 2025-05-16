@@ -16,6 +16,7 @@ select
     organization_id,
     file_id,
     deleted_by_id,
+    organization_documents_folder_id,
 
     -- Strings
 

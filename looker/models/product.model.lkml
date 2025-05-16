@@ -102,6 +102,8 @@ include: "/looker/views/onboarding/documents/*/*contractor_document_requirements
 include: "/looker/views/onboarding/documents/*/*dim_profile_document_submissions.view.lkml"
 include: "/looker/views/onboarding/documents/*/*dim_organization_document_status.view.lkml"
 include: "/looker/views/onboarding/documents/*/*worker_document_requirements.view.lkml"
+include: "/looker/views/onboarding/documents/*/*dim_worker_document_requirements_breakdown.view.lkml"
+include: "/looker/views/onboarding/documents/*/*fact_secure_vault_files_tags.view.lkml"
 
 
 include: "/looker/views/onboarding/verifications/*/*fact_screenings.view.lkml"
@@ -1423,6 +1425,13 @@ explore: contract_doc {
       relationship: one_to_many
     }
 
+    join: fact_secure_vault_files_tags {
+      view_label: "DOC File Tags"
+      type:  left_outer
+      sql_on: ${dim_public_files.file_id} = ${fact_secure_vault_files_tags.file_id} ;;
+      relationship: one_to_many
+    }
+
     join: file_uploader_profile {
       from:  dim_profile
       view_label: "DOC File Upload Profile"
@@ -1447,8 +1456,15 @@ explore: contract_doc {
 
     join: worker_document_requirements {
       view_label: "DOC Custom Documents"
-      type: left_outer
+      type: full_outer
       sql_on: ${organization.organization_id} = ${worker_document_requirements.organization_id} ;;
+      relationship: one_to_many
+    }
+
+    join: dim_worker_document_requirements_breakdown {
+      view_label: "DOC Custom Documents Breakdown"
+      type: left_outer
+      sql_on: ${worker_document_requirements.worker_document_requirement_id} = ${dim_worker_document_requirements_breakdown.worker_document_requirement_id} ;;
       relationship: one_to_many
     }
 

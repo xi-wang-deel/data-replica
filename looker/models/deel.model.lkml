@@ -162,9 +162,11 @@ include: "/looker/views/onboarding/*/*dim_signup_and_onboarding_contracts.view.l
 include: "/looker/views/onboarding/*/*dim_signup_and_onboarding_contract_steps.view.lkml"
 include: "/looker/views/onboarding/*/*dim_public_files.view.lkml"
 include: "/looker/views/onboarding/documents/*/*worker_document_requirements.view.lkml"
+include: "/looker/views/onboarding/documents/*/*dim_worker_document_requirements_breakdown.view.lkml"
 include: "/looker/views/onboarding/documents/*/*dim_organization_document_status.view.lkml"
 include: "/looker/views/onboarding/documents/*/*fact_poa_documents.view.lkml"
 include: "/looker/views/onboarding/documents/*/*fact_ndas.view.lkml"
+include: "/looker/views/onboarding/documents/*/*fact_secure_vault_files_tags.view.lkml"
 include: "/looker/views/onboarding/documents/*/*fact_legal_entity_document_requests.view.lkml"
 include: "/looker/views/onboarding/verifications/*/*fact_cdd1_screenings.view.lkml"
 include: "/looker/views/onboarding/verifications/*/*fact_cdd2_screenings.view.lkml"
@@ -1721,8 +1723,14 @@ explore: organization {
   }
 
   join: worker_document_requirements {
-    type: left_outer
+    type: full_outer
     sql_on: ${organization.organization_id} = ${worker_document_requirements.organization_id} ;;
+    relationship: one_to_many
+  }
+
+  join: dim_worker_document_requirements_breakdown {
+    type: left_outer
+    sql_on: ${worker_document_requirements.worker_document_requirement_id} = ${dim_worker_document_requirements_breakdown.worker_document_requirement_id} ;;
     relationship: one_to_many
   }
 
@@ -1735,6 +1743,13 @@ explore: organization {
   join: dim_public_files {
     type: full_outer
     sql_on: ${organization.organization_id} = ${dim_public_files.organization_id} ;;
+    relationship: one_to_many
+  }
+
+  join: fact_secure_vault_files_tags {
+    view_label: "DOC File Tags"
+    type:  left_outer
+    sql_on: ${dim_public_files.file_id} = ${fact_secure_vault_files_tags.file_id} ;;
     relationship: one_to_many
   }
 

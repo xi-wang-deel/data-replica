@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_public__organization_secure_vault_files
+    config:
+      group: deelhr_engage_onboarding
     description: |
       Data Owner: Javier Diez, Platform Team
 
