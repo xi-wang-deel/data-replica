@@ -24,6 +24,10 @@ Type of the transaction, either pay-in or pay-out
 Currency of the transaction
 {% enddocs %}
 
+{% docs int_contractor_balances_cumulative__contract_contractor_type %}
+Identifies if the contract has both profile and contract as IC
+{% enddocs %}
+
 {% docs int_contractor_balances_cumulative__amount_local_currency %}
 Transaction amount in local currency
 {% enddocs %}

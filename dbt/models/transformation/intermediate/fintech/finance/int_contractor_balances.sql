@@ -164,6 +164,7 @@ base_contractors_balance as (
         {{ generate_admin_link('user', 'cb.profile_id') }} as admin_link_to_profile,
         cb.transaction_type,
         cb.transaction_currency,
+        cb.contract_contractor_type,
         fi.payment_method,
         ft.currency,
 
@@ -290,6 +291,7 @@ final as (
         cb.admin_link_to_profile,
         cb.transaction_type,
         cb.transaction_currency,
+        cb.contract_contractor_type,
         case
             when cb.transaction_type = 'pay_out' and cwm.transaction_id is not null then 'pay_out withdrawal'
             when cb.transaction_type = 'pay_out' and br.transaction_id = true then 'pay_out early payout revenue'

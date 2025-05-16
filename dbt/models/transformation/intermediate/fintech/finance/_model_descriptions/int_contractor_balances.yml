@@ -52,6 +52,10 @@ models:
         description: |
           {{ doc("int_contractor_balances_cumulative__transaction_currency") }}
 
+      - name: contract_contractor_type
+        description: |
+          {{ doc("int_contractor_balances_cumulative__contract_contractor_type") }}
+
       - name: amount_local_currency
         description: |
           {{ doc("int_contractor_balances_cumulative__amount_local_currency") }}

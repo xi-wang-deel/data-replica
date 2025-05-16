@@ -22,8 +22,9 @@ with final as (
         email,
         admin_link_to_profile,
         transaction_type,
-        transaction_currency,
         transaction_subtype,
+        transaction_currency,
+        contract_contractor_type,
 
         -- Numerics
         amount_local_currency,

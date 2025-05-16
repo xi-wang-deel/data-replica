@@ -38,32 +38,14 @@ dim_organization as (
     from {{ ref('base_organization') }}
 ),
 
-contractor_profiles as (
-    select
-        contracts.worker_profile_id as contractor_profile_id,
-        max(contractors_client.client_profile_id) is not null as is_contractor_client
-
-    from {{ ref('int_contract_activity_daily') }} as contracts
-        left join {{ ref('int_contracts') }} as contractors_client
-            on contracts.worker_profile_id = contractors_client.client_profile_id
-    where
-        contracts.contract_type_main = 'ic'
-        and contracts.is_active_on_date = true
-        and contracts.contract_id > 0
-        and not (contracts.worker_email = 'employ@deel.com') /* exclude deel accounts with the IC contract type*/
-    group by all
-    having
-        is_contractor_client = false
+int_contract_activity_daily as (
+    select *
+    from {{ ref('int_contract_activity_daily') }}
 ),
 
-active_contracts as (
-    select
-        worker_profile_id as contractor_profile_id,
-        listagg(distinct contract_oid, ', ') within group (order by contract_oid) as currently_active_contract_oids
+int_contracts as (
+    select *
     from {{ ref('int_contracts') }}
-    where
-        is_active_now
-    group by all
 ),
 
 contractor_withdrawals_fintech_margin as (
@@ -79,12 +61,91 @@ contractor_withdrawals_fintech_margin as (
     qualify row_number() over (partition by transaction_id order by withdrawal_created_at asc) = 1
 ),
 
+profiles_with_balance_positive as ( /* profiles with at least one transaction with amount <> 0 */
+    select distinct profile_id
+    from int_transactions
+    where abs(amount) > 0
+),
+
+contractor_profiles__contracts as (
+    select
+        contracts.worker_profile_id as contractor_profile_id,
+        max(contractors_client.client_profile_id) is not null as is_contractor_client
+
+    from int_contract_activity_daily as contracts
+        left join int_contracts as contractors_client
+            on contracts.worker_profile_id = contractors_client.client_profile_id
+    where
+        contracts.contract_type_main = 'ic'
+        and contracts.is_active_on_date = true
+        and contracts.contract_id > 0
+        and not (contracts.worker_email = 'employ@deel.com') /* exclude deel accounts with the IC contract type*/
+    group by all
+    having
+        is_contractor_client = false
+),
+
+contractor_profiles__others as (
+    /*
+        Some vendors (not actual contractors) are categorized as contractors in the profile Contractors, but without a contractor = IC
+        These profiles are needed to reconcile NetSuite
+    */
+    select profile_id as contractor_profile_id
+    from int_profile
+    where
+        profile_type = 'contractor'
+        and created_at <= '2020-12-31'
+        and domain != 'deel'
+        and kyc = 'approved'
+),
+
+contractor_profiles__others_filtered as ( /* list all vendors profile = IC, that have at least one transaction */
+    select contractor_profile_id
+    from contractor_profiles__others as c
+    where
+        not exists (
+            select 1
+            from contractor_profiles__contracts as cc
+            where c.contractor_profile_id = cc.contractor_profile_id
+        )
+        and exists (
+            select 1
+            from profiles_with_balance_positive as pp
+            where c.contractor_profile_id = pp.profile_id
+        )
+),
+
+contractor_profiles as (
+    select
+        contractor_profile_id,
+        'contractor' as contract_contractor_type
+    from contractor_profiles__contracts
+
+    union all
+
+    select
+        contractor_profile_id,
+        'other' as contract_contractor_type
+    from contractor_profiles__others_filtered
+),
+
+active_contracts as (
+    select
+        worker_profile_id as contractor_profile_id,
+        listagg(distinct contract_oid, ', ') within group (order by contract_oid) as currently_active_contract_oids
+    from int_contracts
+    where
+        is_active_now
+    group by all
+),
+
 transaction_history as ( /*base fact_transaction table excluding amount = 0 and negative profiles*/
     select
         t.transaction_id,
         t.profile_id,
         t.transaction_type,
         t.currency as transaction_currency,
+        cpl.contract_contractor_type,
 
         iff(t.transaction_type = 'pay_out', -1 * abs(t.amount), abs(t.amount)) as amount_local_currency,
         iff(t.transaction_type = 'pay_out', -1 * t.amount_usd, t.amount_usd) as amount_usd,
@@ -126,6 +187,7 @@ transaction_history_with_cumulative_sums as (
         transaction_id,
         transaction_type,
         transaction_currency,
+        contract_contractor_type,
 
         amount_local_currency,
         amount_usd,
@@ -156,6 +218,7 @@ cumulative_balances as (
 
         transaction_type,
         transaction_currency,
+        contract_contractor_type,
 
         amount_local_currency,
         amount_usd,
@@ -185,6 +248,7 @@ contractor_balances_ranking as (
         transaction_id,
         transaction_type,
         transaction_currency,
+        contract_contractor_type,
 
         amount_local_currency,
         amount_usd,
@@ -215,6 +279,7 @@ contractor_balances_with_grouped_transactions as (
         transaction_id,
         transaction_type,
         transaction_currency,
+        contract_contractor_type,
 
         amount_local_currency,
         amount_usd,
@@ -260,6 +325,7 @@ contractor_balances_with_consecutive_negative_balance_counter as (
         transaction_id,
         transaction_type,
         transaction_currency,
+        contract_contractor_type,
 
         amount_local_currency,
         amount_usd,
@@ -294,6 +360,7 @@ final as (
         -- Strings
         cb.transaction_type,
         cb.transaction_currency,
+        cb.contract_contractor_type,
         dp.email,
 
         -- Numerics

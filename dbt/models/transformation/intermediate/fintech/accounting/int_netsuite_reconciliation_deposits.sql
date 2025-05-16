@@ -24,6 +24,11 @@ child_invoices as (
     from {{ ref('int_child_invoices') }}
 ),
 
+stg_deel_public__invoice as (
+    select *
+    from {{ ref('stg_deel_public__invoice') }}
+),
+
 deposit_liabilities as (
     select *
     from {{ ref('int_deposit_liabilities') }}
@@ -114,7 +119,6 @@ base_deposits as (
         coalesce(s.shield_child_invoice_id, l.invoice_id) as invoice_id,
         coalesce(s.adjusted_parent_invoice_id, l.parent_invoice_id) as parent_invoice_id,
         am.account_number,
-
         l.type,
         l.transaction_type,
         l.deposit_currency,
@@ -325,7 +329,9 @@ unioned_data_with_invoice_categorization as ( /* bring invoice field to categori
     select
         ud.*,
         ps.invoice_id is not null as is_parent_invoice,
-        coalesce(ps.status, ci.status) as status,
+        iff(ud.invoice_id is null and ud.ns_invoice_id is not null, i.status, null) as ns_only_invoice_status,
+        i.status as invoice_status,
+        i.updated_at as invoice_updated_at,
         case
         /* Sometimes the same refund appears in multiple JEs, which makes the sum of deposit_liabilities incorrect
         This field will be used to calculate the correct total for deposit_liabilities*/
@@ -337,8 +343,8 @@ unioned_data_with_invoice_categorization as ( /* bring invoice field to categori
     from unioned_data as ud
         left join int_payment_statements as ps
             on ud.ns_invoice_id = ps.invoice_id
-        left join child_invoices as ci
-            on ud.ns_invoice_id = ci.invoice_id
+        left join stg_deel_public__invoice as i
+            on coalesce(ud.invoice_id, ud.ns_invoice_id) = i.invoice_id
 ),
 
 final as ( /* add categorical fields and booleans descriptions */
@@ -364,6 +370,7 @@ final as ( /* add categorical fields and booleans descriptions */
         payment_currency,
         ns_currency,
         ns_created_by_email,
+        invoice_status,
         -- fullname,
 
         -- Numerics
@@ -393,9 +400,10 @@ final as ( /* add categorical fields and booleans descriptions */
                     then '04.01 netsuite only: refund without invoice_id'
                 when source = 'netsuite' and ns_invoice_id is null then '04.01 netsuite only: without invoice_id'
                 when source = 'netsuite' and is_parent_invoice = true then '04.02 netsuite only: ns input is parent invoice'
-                when source = 'netsuite' and status in ('credited', 'pending')
+                when source = 'netsuite' and ns_only_invoice_status in ('credited', 'pending')
                     then '04.03 netsuite only: not paid invoice | credited, pending'
-                when source = 'netsuite' and status in ('failed', 'cancelled') then '04.03 netsuite only: not paid invoice | failed, cancelled'
+                when source = 'netsuite' and ns_only_invoice_status in ('failed', 'cancelled')
+                    then '04.03 netsuite only: not paid invoice | failed, cancelled'
                 when source = 'netsuite' then '04.00 netsuite only'
                 when is_lc_amount_match = true and is_usd_amount_match = true then '01.01 match without issues: lc and usd amount matching'
                 when is_lc_amount_match = true or is_usd_amount_match = true then '01.02 match without issues: lc or usd amount matching'
@@ -413,6 +421,7 @@ final as ( /* add categorical fields and booleans descriptions */
         count(*) over (partition by ns_journal_entry_id) > 1 as is_dup_ns_je,
 
         -- Dates
+        invoice_updated_at,
         transacted_date,
         money_received_at,
         ns_posting_date,
