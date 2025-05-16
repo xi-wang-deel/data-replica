@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_deel_public__hris_job_position_integrations
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_public.hris_job_position_integrations source for downstream data modeling.
+    columns:
+      - name: hris_job_position_integration_id
+        description: |
+          {{ doc("stg_deel_public__hris_job_position_integrations__hris_job_position_integration_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: hris_job_position_id
+        description: |
+          {{ doc("stg_deel_public__hris_job_position_integrations__hris_job_position_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__hris_job_position_integrations__organization_id") }}
+      
+      - name: ats_integration_id
+        description: |
+          {{ doc("stg_deel_public__hris_job_position_integrations__ats_integration_id") }}
+      
+      - name: ats_integration_type
+        description: |
+          {{ doc("stg_deel_public__hris_job_position_integrations__ats_integration_type") }}
+      
+      - name: hris_job_position_integration_status
+        description: |
+          {{ doc("stg_deel_public__hris_job_position_integrations__hris_job_position_integration_status") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__hris_job_position_integrations__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__hris_job_position_integrations__updated_at") }}

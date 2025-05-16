@@ -792,6 +792,14 @@ explore: deel_hr {
     sql_on: ${time_off_requests.contract_oid} = ${dim_contracts.contract_oid} ;;
   }
 
+  join: dim_hris_job_position_integrations {
+
+    view_label: "Workforce Planning - Job Position Integrations"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_hris_job_positions.job_position_id} = ${dim_hris_job_position_integrations.hris_job_position_id} ;;
+  }
+
 }
 
 

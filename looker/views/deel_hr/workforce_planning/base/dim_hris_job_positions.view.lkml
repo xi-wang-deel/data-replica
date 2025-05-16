@@ -160,6 +160,12 @@ view: dim_hris_job_positions {
     sql: ${TABLE}."EMPLOYMENT_TYPE" ;;
   }
 
+  dimension: has_active_ats_integration {
+    type: yesno
+    description: "True if the Job Position has at least 1 active integration with any ATS."
+    sql: ${TABLE}."HAS_ACTIVE_ATS_INTEGRATION" ;;
+  }
+
   measure: count {
     type: count
     description: "Total count of job positions."

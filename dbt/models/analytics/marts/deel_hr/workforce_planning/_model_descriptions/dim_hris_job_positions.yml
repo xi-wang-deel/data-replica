@@ -73,3 +73,7 @@ models:
       - name: employment_type
         description: |
           {{ doc("stg_deel_hr__hris_job_positions__employment_type") }}
+
+      - name: has_active_ats_integration
+        description: |
+          {{ doc("int_deel_hr__hris_job_positions__has_active_ats_integration") }}

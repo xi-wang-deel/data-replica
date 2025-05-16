@@ -5,7 +5,7 @@
     unique_key = 'job_position_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_hr',
-    tags = ['hourly']
+    tags = ['daily']
 ) }}
 
 with final as (
@@ -36,6 +36,7 @@ with final as (
         -- Booleans
         is_sensitive,
         is_first_organization_job_position,
+        has_active_ats_integration,
         -- Dates
 
         -- Timestamps
