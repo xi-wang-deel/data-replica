@@ -86,7 +86,7 @@ class SnowflakeEstuaryPersistenceHook():
                     table_name as table_name,
                     table_catalog || '.' || table_schema || '.' || table_name as full_table_name
                 from {self.snowflake_landing_database}.information_schema.tables
-                where table_schema ilike '{snowflake_schema_pattern}' ESCAPE '\\'
+                where table_schema ilike '{snowflake_schema_pattern}' ESCAPE '\\\\'
             )
             select
                 landing_tables.table_name,
@@ -136,7 +136,7 @@ class SnowflakeEstuaryPersistenceHook():
                     table_schema as table_schema,
                     table_name as table_name
                 from {self.snowflake_raw_database}.information_schema.tables
-                where table_schema ilike '{snowflake_schema_pattern}' ESCAPE '\\'
+                where table_schema ilike '{snowflake_schema_pattern}' ESCAPE '\\\\'
             ),
             landing_tables as (
                 select
@@ -144,7 +144,7 @@ class SnowflakeEstuaryPersistenceHook():
                     table_schema as table_schema,
                     table_name as table_name
                 from {self.snowflake_landing_database}.information_schema.tables
-                where table_schema ilike '{snowflake_schema_pattern}' ESCAPE '\\'
+                where table_schema ilike '{snowflake_schema_pattern}' ESCAPE '\\\\'
             )
             select
                 landing_tables.table_database,
@@ -169,7 +169,7 @@ class SnowflakeEstuaryPersistenceHook():
         except Exception as ex:
             raise RuntimeError(
                 f"Error on querying tables to create. Snowflake Schema Pattern: {snowflake_schema_pattern}."
-                f" Details: {ex}."
+                f" Details:  {ex}."
             )
 
     def __get_landing_columns(self, snowflake_schema: str, snowflake_table: str) -> list[dict]:
@@ -244,7 +244,7 @@ class SnowflakeEstuaryPersistenceHook():
                 array_agg(concat('"', column_name, '"')) as table_columns,
                 object_agg(column_name::varchar, data_type::variant) as column_types
             from {self.snowflake_landing_database}.information_schema.columns
-            where table_schema ilike '{snowflake_schema_pattern}' ESCAPE '\\'
+            where table_schema ilike '{snowflake_schema_pattern}' ESCAPE '\\\\'
             group by table_database, table_schema, table_name
         """
 
@@ -286,7 +286,7 @@ class SnowflakeEstuaryPersistenceHook():
                 column_name as column_name,
                 data_type as table_column_data_type
             from {self.snowflake_raw_database}.information_schema.columns
-            where table_schema ilike '{snowflake_schema_pattern}' ESCAPE '\\'
+            where table_schema ilike '{snowflake_schema_pattern}' ESCAPE '\\\\'
         ),
         landing_tables as (
             select
@@ -296,7 +296,7 @@ class SnowflakeEstuaryPersistenceHook():
                 column_name as column_name,
                 data_type as table_column_data_type
             from {self.snowflake_landing_database}.information_schema.columns
-            where table_schema ilike '{snowflake_schema_pattern}' ESCAPE '\\'
+            where table_schema ilike '{snowflake_schema_pattern}' ESCAPE '\\\\'
         )
         select
             landing_tables.table_database,
