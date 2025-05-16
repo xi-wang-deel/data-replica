@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: stg_deel_vms__comments
+    config:
+      group: contractors
+    description: |
+
+      DEV Owner: Leandro Rodrigues, Back-end Engineer
+
+      Staging model for that holds the comments from candidate feedback, job request briefings and business chats.
+
+    columns:
+      - name: comment_id
+        description: |
+          {{ doc("stg_deel_vms__comments__comment_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: candidate_id
+        description: |
+          {{ doc("stg_deel_vms__comments__candidate_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_vms__comments__public_id") }}
+  
+      - name: org_vendor_id
+        description: |
+          {{ doc("stg_deel_vms__comments__org_vendor_id") }}
+
+      - name: vendor_requisition_id
+        description: |
+          {{ doc("stg_deel_vms__comments__vendor_requisition_id") }}
+
+      - name: created_by_id
+        description: |
+          {{ doc("stg_deel_vms__comments__created_by_id") }}
+
+      - name: updated_by_id
+        description: |
+          {{ doc("stg_deel_vms__comments__updated_by_id") }}
+
+      - name: sender_type
+        description: |
+          {{ doc("stg_deel_vms__comments__sender_type") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_vms__comments__type") }}
+
+      - name: comment
+        description: |
+          {{ doc("stg_deel_vms__comments__comment") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_vms__comments__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_vms__comments__updated_at") }}

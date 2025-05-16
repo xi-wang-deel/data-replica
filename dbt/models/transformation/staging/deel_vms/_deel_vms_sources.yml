@@ -11,3 +11,4 @@ sources:
       - name: candidate_offers
       - name: organization_vendors
       - name: hirer_settings
+      - name: comments
