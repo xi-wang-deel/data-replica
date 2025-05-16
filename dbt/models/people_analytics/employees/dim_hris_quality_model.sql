@@ -109,7 +109,8 @@
         "no_reports_manager",
         "currency_mismatch",
         "tier_mismatch",
-        "ssn_check"
+        "ssn_check",
+        "email_special_characters"
     ]
 %}
 
@@ -168,7 +169,9 @@ manager_worker_data as (
             null::text as failing_value,
             'N/A' as expected_value
         from {{ ref('dim_deel_employees_hris_cleaned') }}
-        where {{ field }} is null
+        where
+            {{ field }} is null
+            {% if  field == 'slack_user_id' %} and detailed_status != 'inactive' and not (is_future_contract) {% endif %} -- exclude the check for inactive workers, as they might not have a slack user ID, as well future workers
     ),
 {% endfor %}
 
@@ -481,6 +484,25 @@ ssn_check as (
     from {{ ref('dim_deel_employees_hris_cleaned') }}
 
     where contract_country = 'United States' and type = 'fte' and ssn is null
+),
+
+email_special_characters as (
+    select
+        worker_id,
+        preferred_name,
+        department,
+        department_top_level,
+        worker_start_date,
+        worker_status,
+        acquired_org,
+        'Special Characters in Email' as error_type,
+        'The worker email has some kind of special character (e.g. ã, ó, ç) which are not allowed ' as error_description,
+        work_email::text as failing_value,
+        'N/A' as expected_value
+
+    from {{ ref('dim_deel_employees_hris_cleaned') }}
+
+    where length(work_email) != bit_length(work_email) / 8
 ),
 
 unioned_ctes as (
