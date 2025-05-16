@@ -47,3 +47,7 @@ models:
       - name: is_sensitive
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows__is_sensitive") }}
+
+      - name: is_automated_resignation_flow_enabled_on_country
+        description: |
+            {{ doc("stg_deel_eor_experience__termination_flows__is_automated_resignation_flow_enabled_on_country") }}

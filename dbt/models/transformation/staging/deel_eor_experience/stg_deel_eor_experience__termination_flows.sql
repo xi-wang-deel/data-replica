@@ -135,6 +135,8 @@ with final as (
         strip_null_value(employee_sign_off_data['isEmployeeSignOffEnabledOnCountry'])::boolean as is_employee_sign_off_enabled_on_country,
         coalesce(strip_null_value(request_data['ptoAutoconfirmed'])::boolean, false) as is_pto_auto_confirmed,
         request_data['hasClientAcceptedResignationRequest']::boolean as has_client_accepted_resignation_request,
+        coalesce(strip_null_value(request_data['isAutomatedResignationFlowEnabledOnCountry'])::boolean, false)
+            as is_automated_resignation_flow_enabled_on_country,
 
         --dates
         desired_end_date,

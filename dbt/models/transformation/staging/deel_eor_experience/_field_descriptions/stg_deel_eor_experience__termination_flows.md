@@ -1,3 +1,5 @@
+# stg_deel_eor_experience__termination_flows
+
 {% docs stg_deel_eor_experience__termination_flows__created_at %}
 When the termination was created
 {% enddocs %}
@@ -326,4 +328,8 @@ Employee remaining PTO until end date, as inputted by the client
 
 {% docs stg_deel_eor_experience__termination_flows__is_eligible_for_rehire %}
 Boolean indicating if the worker is eligible for being rehired
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows__is_automated_resignation_flow_enabled_on_country %}
+Boolean indicating if automated resignation flow is enabled in employee country
 {% enddocs %}

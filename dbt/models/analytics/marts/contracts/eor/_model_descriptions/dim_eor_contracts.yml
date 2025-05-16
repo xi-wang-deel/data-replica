@@ -5164,3 +5164,7 @@ models:
       - name: count_cancelled_terminations
         description: | 
             {{ doc("int_eor_contracts__count_cancelled_terminations") }}
+
+      - name: termination_is_automated_resignation_flow_enabled_on_country
+        description: |
+            {{ doc("stg_deel_eor_experience__termination_flows__is_automated_resignation_flow_enabled_on_country") }}

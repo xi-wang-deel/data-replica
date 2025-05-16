@@ -113,6 +113,7 @@ with final as (
         is_pto_auto_confirmed,
         is_eligible_for_rehire,
         has_support_thread,
+        is_automated_resignation_flow_enabled_on_country,
 
         --dates
         desired_end_date,

@@ -335,3 +335,7 @@ models:
       - name: is_eligible_for_rehire
         description: |
             {{ doc("stg_deel_eor_experience__termination_flows__is_eligible_for_rehire") }}
+
+      - name: is_automated_resignation_flow_enabled_on_country
+        description: |
+            {{ doc("stg_deel_eor_experience__termination_flows__is_automated_resignation_flow_enabled_on_country") }}
