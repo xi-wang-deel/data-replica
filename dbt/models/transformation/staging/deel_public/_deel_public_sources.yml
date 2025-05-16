@@ -411,3 +411,4 @@ sources:
       - name: g2n_report_mapping_snapshots
       - name: payment_provider_webhooks
       - name: hris_workforce_planning_activations
+      - name: contract_work_location_addresses

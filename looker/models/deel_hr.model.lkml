@@ -677,8 +677,17 @@ explore: deel_hr {
     view_label: "Time Tracking - Shifts"
     type: left_outer
     relationship: one_to_many
-    sql_on: ${deel_time_tracking_new.contract_oid} =  ${dim_contracts.contract_oid} ;;
+    sql_on: ${deel_time_tracking_new.contract_oid} = ${dim_contracts.contract_oid} ;;
   }
+
+  join: dim_contract_work_location_addresses {
+
+    view_label: "Contract Work Location Addresses"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_contract_work_location_addresses.contract_id} = ${dim_contracts.contract_id} ;;
+  }
+
   ####### 6. MISC: TABLES THAT ARE JOINED AT OTHER LEVELS
   # Approvals
   join: data_change_request_fields {
