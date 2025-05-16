@@ -8,12 +8,22 @@
 ) }}
 
 
-with final as (
-    select *
+with unioned_monday_boards as (
+    select
+        *,
+        1 as source
     from {{ ref('int_monday_onboarding_board') }}
     union all
-    select *
+    select
+        *,
+        2 as source
     from {{ ref('int_monday_onboarding_subitems') }}
+),
+
+final as (
+    select *
+    from unioned_monday_boards
+    qualify row_number() over (partition by gsid order by source desc) = 1
 )
 
 select
@@ -62,5 +72,5 @@ select
     deposit_payment_status,
     -- timestamps
     created_at,
-    last_updated_at,
+    last_updated_at
 from final
