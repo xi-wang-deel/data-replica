@@ -167,6 +167,15 @@ view: +dim_deel_engage_companies {
     description: "The average number of days between the order form signed date and the product start date"
   }
 
+  measure: avg_days_first_worker_to_activate {
+    label: "Avg Days First Worker to Activate"
+    type: average
+    sql: ${TABLE}.days_first_worker_to_activated ;;
+    value_format: "0.#"
+    filters: [days_signed_to_start: ">0"]
+    description: "The average number of days between the first worker added to 30% of committed seats activated"
+  }
+
 #}
 
 

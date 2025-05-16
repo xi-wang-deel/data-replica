@@ -162,6 +162,12 @@ view: dim_deel_engage_surveys {
     description: "Survey due date timestamp"
   }
 
+  dimension: survey_type {
+    type: string
+    sql: ${TABLE}.survey_type ;;
+    description: "Slug representing the entity of the record, such as “Survey”, “Template”, etc."
+  }
+
 
 ##################
 #---MEASURES---#
