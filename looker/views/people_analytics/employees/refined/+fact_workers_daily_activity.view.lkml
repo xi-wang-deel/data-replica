@@ -356,4 +356,12 @@ view: +fact_workers_daily_activity {
     type: count_distinct
     sql: ${worker_id} ;;
   }
+
+    measure: ote_usd_bom {
+    label: "Average Monthly OTE"
+    value_format: "#,##0.00"
+    type: average
+    sql: case when ${was_active_first_day_of_month} then ${ote_usd} else 0 end ;;
+  }
+  
  }
