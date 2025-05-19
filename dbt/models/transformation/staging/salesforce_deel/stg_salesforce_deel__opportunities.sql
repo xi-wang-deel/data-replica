@@ -26,6 +26,7 @@ with final as (
         original_of_opp_id_c as original_order_form_opportunity_ids,
         related_associated_opportunity_c as related_associated_opportunity_id,
         renewal_opportunity_c as renewal_opportunity_id,
+        record_type_id as opportunity_record_type_id,
 
         -- Strings
         billing_term_c as billing_term,

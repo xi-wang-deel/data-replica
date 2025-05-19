@@ -414,3 +414,7 @@ models:
       - name: winn_ai_economic_buyer
         description: |
           {{ doc("stg_salesforce_deel_opportunities__winn_ai_economic_buyer") }}
+
+      - name: opportunity_record_type_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_record_type_id") }}

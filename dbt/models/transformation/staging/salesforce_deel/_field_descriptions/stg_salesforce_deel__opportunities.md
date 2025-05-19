@@ -443,3 +443,6 @@ Field enriched by WINN AI with the champion based on a call linked to the opport
 Field enriched by WINN AI with the economic buyer based on a call linked to the opportunity
 {% enddocs %}
 
+{% docs stg_salesforce_deel_opportunities__opportunity_record_type_id %}
+Id of the record type for the opportunity, used to identify specific types of opportunities like Benefit Referrals
+{% enddocs %}

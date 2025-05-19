@@ -37,7 +37,7 @@ with final as (
         opportunity_created_at,
         opportunity_close_date
     from {{ ref('stg_salesforce_deel__opportunities') }}
-    where benefit_referrals_benefit_category_type is not null
+    where opportunity_record_type_id = '012Vw000000IAddIAG'
 )
 
 select * from final
