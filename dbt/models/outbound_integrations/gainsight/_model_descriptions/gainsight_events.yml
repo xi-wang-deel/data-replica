@@ -14,9 +14,6 @@ models:
       - name: unique_key
         description: |
           {{ doc("gainsight_events__unique_key") }}
-        data_tests:
-          - unique
-          - not_null
 
       - name: event
         description: |

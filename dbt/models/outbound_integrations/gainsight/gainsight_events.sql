@@ -1,10 +1,14 @@
 -- gainsight_events.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'incremental',
+    unique_key='unique_key',
+    transient = false,
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
+    on_schema_change = 'append_new_columns',
+    full_refresh = false,
     schema = 'gainsight',
-    tags = ['gainsight'],
+    tags = ['gainsight']
 ) }}
 
 with source_with_active_flag as (
@@ -12,6 +16,9 @@ with source_with_active_flag as (
         *,
         boolor_agg(dbt_valid_to is null) over (partition by unique_key) as has_active_record
     from {{ ref('export__gainsight_events_snapshot') }}
+    {% if is_incremental() %}
+    where dbt_valid_from >= (select max(updated_at) from {{ this }})
+    {% endif %}
 ),
 
 active_records as (
