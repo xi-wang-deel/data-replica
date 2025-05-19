@@ -142,5 +142,11 @@ view: fact_payroll_features_adoption {
     sql: ${TABLE}."ADOPTION_RATE_DENOMINATOR" ;;
   }
 
+  measure: sum_ops_hours_saved {
+    type: sum
+    label: "Ops Hours Saved"
+    sql: ${TABLE}."OPS_HOURS_SAVED" ;;
+  }
+
 #}
 }
