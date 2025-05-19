@@ -89,3 +89,19 @@ This is the amount in LC corresponding to the amount being charged extra.
 For the old shield invoices (with parent_invoice_id), in some cases the shield management_fee from the hourly report is charged in a different invoice.  
 This is the amount in USD corresponding to the amount being charged extra.
 {% enddocs %}
+
+{% docs int_fintech_child_invoices_shield__issued_at %}
+Issue date of the child invoice.
+{% enddocs %}
+
+{% docs int_fintech_child_invoices_shield__paid_at %}
+Paid date of the child invoice.
+{% enddocs %}
+
+{% docs int_fintech_child_invoices_shield__shield_issued_at %}
+Issue date of the shield.
+{% enddocs %}
+
+{% docs int_fintech_child_invoices_shield__shield_paid_at %}
+Paid date of the shield.
+{% enddocs %}

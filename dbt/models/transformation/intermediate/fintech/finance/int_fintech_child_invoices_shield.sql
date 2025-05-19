@@ -15,24 +15,30 @@ with base_shield_hr as ( --all invoices with an shield_source_invoice_id
         shield_source_invoice_id is not null
 ),
 
+
+
 base_shield_hr_amount_new_logic as ( -- for each invoice and contract, split in columns the shield hourly report types
     select
-        invoice_id,
-        shield_source_invoice_id,
-        shield_source_contract_id,
-        round(sum(iff(type in ('shield_service'), total_usd, 0)), 2) as total_shield_service_usd,
-        round(sum(iff(type in ('shield_service'), total, 0)), 2) as total_shield_service_lc,
-        round(sum(iff(type in ('deposit'), total_usd, 0)), 2) as total_shield_deposit_usd,
-        round(sum(iff(type in ('deposit'), total, 0)), 2) as total_shield_deposit_lc,
-        round(sum(iff(type in ('refund'), total_usd, 0)), 2) as total_shield_refund_usd,
-        round(sum(iff(type in ('refund'), total, 0)), 2) as total_shield_refund_lc,
-        round(sum(iff(type in ('management_fee'), total_usd, 0)), 2) as total_shield_management_fee_usd,
-        round(sum(iff(type in ('management_fee'), total, 0)), 2) as total_shield_management_fee_lc,
+        ihr.invoice_id,
+        ihr.shield_source_invoice_id,
+        ihr.shield_source_contract_id,
+        round(sum(iff(ihr.type in ('shield_service'), ihr.total_usd, 0)), 2) as total_shield_service_usd,
+        round(sum(iff(ihr.type in ('shield_service'), ihr.total, 0)), 2) as total_shield_service_lc,
+        round(sum(iff(ihr.type in ('deposit'), ihr.total_usd, 0)), 2) as total_shield_deposit_usd,
+        round(sum(iff(ihr.type in ('deposit'), ihr.total, 0)), 2) as total_shield_deposit_lc,
+        round(sum(iff(ihr.type in ('refund'), ihr.total_usd, 0)), 2) as total_shield_refund_usd,
+        round(sum(iff(ihr.type in ('refund'), ihr.total, 0)), 2) as total_shield_refund_lc,
+        round(sum(iff(ihr.type in ('management_fee'), ihr.total_usd, 0)), 2) as total_shield_management_fee_usd,
+        round(sum(iff(ihr.type in ('management_fee'), ihr.total, 0)), 2) as total_shield_management_fee_lc,
         count(*) as count_hr_report_id,
         count_hr_report_id = 1 and total_shield_management_fee_usd > 0 as is_extra_management_fee
-    from {{ ref('int_hourly_report') }}
+    from {{ ref('int_hourly_report') }} as ihr
     where
-        invoice_id in (select invoice_id from base_shield_hr)
+        exists (
+            select 1
+            from base_shield_hr as bshr
+            where bshr.invoice_id = ihr.invoice_id
+        )
     group by all
 ),
 
@@ -205,7 +211,9 @@ final as (
         -- Dates
         -- Timestamps
         fi.issued_at,
-        fi.paid_at
+        fi.paid_at,
+        fi2.issued_at as shield_issued_at,
+        fi2.paid_at as shield_paid_at
         -- Semi-structured data
     from int_shield_child_invoices as c
         left join {{ ref('int_child_invoices') }} as fi
@@ -220,6 +228,8 @@ final as (
                 c.shield_child_invoice_id = sf_extra.invoice_id
                 and c.extra_shield_source_contract_id = sf_extra.contract_id
                 and c.invoice_rn = 1  --if invoice has many shield_child_invoice_id, revenue will be join with the highest amount
+        left join {{ ref('int_child_invoices') }} as fi2 ---- join to retrieve issued and paid timestamps
+            on c.shield_child_invoice_id = fi2.invoice_id
     where
         fi.status in ('paid', 'processing')
 )

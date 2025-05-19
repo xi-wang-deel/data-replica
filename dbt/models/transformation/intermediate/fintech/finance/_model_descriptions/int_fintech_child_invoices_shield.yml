@@ -123,3 +123,11 @@ models:
       - name: paid_at
         description: |
           {{ doc("stg_deel_public__invoice__paid_at") }}
+
+      - name: shield_issued_at
+        description: |
+          {{ doc("stg_deel_public__invoice__issued_at") }}
+
+      - name: shield_paid_at
+        description: |
+          {{ doc("stg_deel_public__invoice__paid_at") }}
