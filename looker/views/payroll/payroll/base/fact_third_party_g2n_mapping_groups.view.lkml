@@ -178,6 +178,12 @@ view: fact_third_party_g2n_mapping_groups {
     description: "Column's updated at timestamp"
   }
 
+  dimension: is_mapped_to_g2n {
+    type: yesno
+    sql: ${group_mapping_scope} = 'COUNTRY' ;;
+    description: "TRUE if the third party is mapped as mandatory for the country"
+  }
+
 #########################
 #---MEASURES---#
 #########################
@@ -189,6 +195,7 @@ view: fact_third_party_g2n_mapping_groups {
     description: "Number of entities that are mapped to G2N through the third party"
     drill_fields: [third_party_id, icp_name, icp_id, legal_entity_id, dim_legal_entity.legal_entity_name]
   }
+
 
 #}
 

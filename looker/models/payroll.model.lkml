@@ -392,6 +392,7 @@ explore: fact_payslips {
     relationship: many_to_many
     sql_on: ${fact_payroll_cycles.payroll_legal_entity_id} = ${dim_entity_assignments.legal_entity_id} ;;
     sql_where:  ${dim_entity_assignments.assigned_role} = 'PRM' ;;
+
     fields: [
       dim_entity_assignments.assigned_email,
       dim_entity_assignments.assigned_full_name,
