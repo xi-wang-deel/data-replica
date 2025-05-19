@@ -35,6 +35,9 @@ final as (
         end as event_action,
         iff(l.list_name = 'lead buy list uploaded for lead scoring', 'leadbuy', null) as event_category,
 
+        -- Dates
+        lm.added_at::date as event_date,
+
         -- Timestamps
         lm.added_at as event_at
     from lists as l

@@ -223,7 +223,7 @@ tech-migration-report,tofu
 template-de-analise-de-lacunas-de-habilidades,mofu
 template-de-carta-oferta-de-emprego,tofu
 template-de-discussao-de-carreira,tofu
-template-de-estrutura-de-competencias-de-lideranca,mofu
+template-de-estrutura-de-competencias-de-lideranca,bofu
 template-de-estrutura-de-competencias,bofu
 template-de-folha-de-pagamento-global,tofu
 template-de-mapeamento-de-competencias,bofu
@@ -424,3 +424,4 @@ uruguay,tofu
 uzbekistan,tofu
 vietnam,tofu
 eor-vs-entity-calculator,tofu
+how-uk-startups-can-expand-globally, mofu

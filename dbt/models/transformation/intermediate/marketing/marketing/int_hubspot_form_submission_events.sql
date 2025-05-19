@@ -66,7 +66,7 @@ final as (
         fs.lead_source_detail_enriched,
         fs.content_name,
         -- for gated content pieces, the funnel type is not available in the form submission data as not set in CMS
-        coalesce(fs.funnel_type, ftmf.funnel_type) as content_funnel_type,
+        coalesce(ftmf.funnel_type, fs.funnel_type) as content_funnel_type,
         case
             when (fs.campaign_type = 'Demo Request' and partner_lead_source is not null) or fs.campaign_type = 'Partner Demo Request' then 'partner'
             when fs.campaign_type = 'Demo Request' and fs.utm_medium = 'sdr' then 'sdr_demo'
@@ -84,6 +84,9 @@ final as (
             when event_action = 'content_downloaded' then cfpm.products_of_interest
         end as products_of_interest,
 
+        -- Dates
+        fs.form_submitted_at::date as event_date,
+        
         -- Timestamps
         fs.form_submitted_at as event_at
     from form_submissions as fs

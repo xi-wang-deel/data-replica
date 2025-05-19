@@ -134,7 +134,8 @@ final as (
         {{ dbt_utils.generate_surrogate_key(
             ['hubspot_id', 'event_action', 'event_category', 'event_engagement_level', 'event_at']
         ) }} as unique_key,
-        *
+        *,
+        event_at::date as event_date
     from unioned
 )
 

@@ -34,17 +34,14 @@ forms as (
 cleaned as (
     select
         foc.hubspot_id,
-        fs.*
+        fs.*,
+        iff(fs.lead_source_detail = 'gated content', fs.page_url, fs.cq_req_id) as dedup_key
     from form_submissions as fs
         inner join form_submissions_to_contacts as foc
             on fs.form_submission_id = foc.form_submission_id
     -- flag genuine form submissions from the updates on submitted forms- not applied to content downlaads
     qualify
-        iff(
-            fs.lead_source_detail = 'gated content',
-            1,
-            row_number() over (partition by foc.hubspot_id, fs.form_id, fs.form_submitted_at::date, fs.cq_req_id order by fs.form_submitted_at)
-        ) = 1
+        row_number() over (partition by foc.hubspot_id, fs.form_id, fs.form_submitted_at::date, dedup_key order by fs.form_submitted_at) = 1
 ),
 
 products_mapped as (

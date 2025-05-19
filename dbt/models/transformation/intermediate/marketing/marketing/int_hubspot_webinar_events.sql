@@ -28,6 +28,9 @@ cleaned as (
         iff(a.event_attendance_status in ('registered', 'attended'), concat('event_', a.event_attendance_status), null) as event_action,
         a.event_label,
 
+        -- Dates
+        a.event_attended_at::date as event_date,
+
         -- Timestamps
         a.event_attended_at as event_at
     from attendances as a

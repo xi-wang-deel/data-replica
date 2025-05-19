@@ -1,4 +1,4 @@
--- int_account_user_property_assignment.sql
+-- int_account_user_property_assignment
 
 {{ config(
    materialized = 'table',
@@ -31,7 +31,7 @@ events_lookback_window as (
     select
         e.*,
         /* check if the main POC has an open opportunity at the time of the event
-           def lookback period to limit past events considered and during which a prospect cannot re-MQLed 
+           def lookback period to limit past events considered and during which a prospect cannot re-MQLed
         */
         iff(e.marketing_qualified_reason like ('% Demo') and oo.id is null, {{ demo_lookback_window }}, {{ other_lookback_window }}) as lookback_days,
         iff(e.marketing_qualified_reason is not null, e.event_at, null) as valid_reason_at
@@ -47,6 +47,12 @@ events_lookback_window as (
 with_previous_events as (
     select
         current_event.account_user_id,
+        current_event.utm_campaign,
+        current_event.utm_medium,
+        current_event.utm_source,
+        current_event.utm_content,
+        current_event.utm_term,
+        current_event.utm_place,
         current_event.event_category,
         current_event.event_label,
         current_event.event_products_of_interest,
@@ -81,6 +87,12 @@ final as (
     select
         {{ dbt_utils.generate_surrogate_key(['account_user_id', 'event_at', 'property']) }} as unique_key,
         account_user_id,
+        utm_campaign,
+        utm_medium,
+        utm_source,
+        utm_content,
+        utm_term,
+        utm_place,
         event_lifecycle_status,
         property,
         event_at as property_assigned_at,

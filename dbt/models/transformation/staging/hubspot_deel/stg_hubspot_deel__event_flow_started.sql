@@ -25,7 +25,10 @@ with raw as (
           when event_project_name like any ('%engage%', '%performance management%', '%career management%', '%learning management%') then 'eng'
           when event_project_name like ('%deel it%') then 'it'
           when event_project_name like any ('% hr %', '%dhr%') then 'dhr'
-        end as event_products_of_interest,
+        end as products_of_interest,
+
+        -- Dates
+        occurredat::date as event_date,
 
         -- Timestamps
         occurredat as event_at
