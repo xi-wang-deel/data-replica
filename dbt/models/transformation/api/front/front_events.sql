@@ -1,3 +1,5 @@
+-- front_events.sql
+
 {{ config(
     materialized = 'incremental',
     transient = false,
