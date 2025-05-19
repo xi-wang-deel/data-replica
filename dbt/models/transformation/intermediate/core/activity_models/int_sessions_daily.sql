@@ -1,4 +1,4 @@
--- int_sessions_daily.sql
+-- int_sessions_daily
 
 {{ config(
     materialized = 'incremental',
@@ -10,52 +10,30 @@
 
 with events as (
     select *
-    from {{ ref('stg_amplitude__events') }}
+    from {{ ref('int_amplitude_events') }}
     where
         event_at::date <= current_date
+        and coalesce(is_deel_internal, false) = false
     {% if is_incremental() %} --noqa
         and event_at >= ((select max(event_date) from {{ this }})) --noqa
     {% endif %} --noqa
 ),
 
-marketing_programs as (
-    select * from {{ ref('int_marketing_programs') }}
+sessions as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['utm_campaign', 'utm_source']) }} as marketing_campaign_unique_key,
+        *
+    from {{ ref('int_amplitude_sessions') }}
+    where
+        session_started_at::date <= current_date
+    {% if is_incremental() %} --noqa
+        and session_started_at >= ((select max(event_date) from {{ this }})) --noqa
+    {% endif %} --noqa
+    qualify row_number() over (partition by session_id order by session_started_at asc) = 1
 ),
 
 marketing_campaigns as (
     select * from {{ ref('int_tmp_marketing_campaigns') }}
-),
-
--- Get the first session event
-first_sessions as (
-    select
-        e.session_id,
-        lower(e.utm_campaign) as campaign_join_key,
-        lower(e.utm_medium) as utm_medium,
-        lower(coalesce(e.utm_source, e.organic_source)) as traffic_source,
-        lower(coalesce(e.utm_medium, e.organic_medium)) as traffic_medium,
-        {{ dbt_utils.generate_surrogate_key(['campaign_join_key', 'traffic_source']) }} as marketing_campaign_unique_key,
-        coalesce(mc.is_abm_campaign, false) as is_abm_campaign,
-        coalesce(mc.is_searchbrand_type, false) as is_searchbrand_type
-    from events as e
-        left join marketing_campaigns as mc
-            on marketing_campaign_unique_key = mc.unique_key
-    where e.event_type = 'Page View'
-    qualify row_number() over (partition by e.session_id order by e.event_at asc) = 1
-),
-
--- Get marketing program/team based on the first session event
-sessions_programs as (
-    select
-        fs.session_id,
-        {{ dbt_utils.generate_surrogate_key(['fs.traffic_medium', 'fs.is_searchbrand_type', 'fs.is_abm_campaign']) }} as marketing_program_unique_key,
-        mp.marketing_program,
-        mp.marketing_team,
-        fs.traffic_source
-    from
-        first_sessions as fs
-        left join marketing_programs as mp
-            on marketing_program_unique_key = mp.unique_key
 ),
 
 countries as (
@@ -70,31 +48,16 @@ business_units as (
     select * from {{ ref('stg_seeds_business_units') }}
 ),
 
-events_product as (-- TODO: replace this mapping with actual product info coming from Amplitude events, not yet implemented
+-- Get marketing team/program info for the session
+sessions_programs as (
     select
-        *,
-        split_part(split_part(page_path, '/', 2), '/', 1) as second_page_path,
-        split_part(split_part(page_path, '/', 3), '/', 1) as third_page_path,
-        split_part(split_part(page_path, '/', 4), '/', 1) as fourth_page_path,
-        case
-            when
-                second_page_path = 'global-payroll' or third_page_path = 'global-payroll' or fourth_page_path = 'global-payroll'
-                or second_page_path = 'payroll' or third_page_path = 'payroll' or fourth_page_path = 'payroll'
-                then 'gp'
-            when second_page_path = 'eor' or third_page_path = 'eor' or fourth_page_path = 'eor' then 'eor'
-            when second_page_path = 'peo' or third_page_path = 'peo' or fourth_page_path = 'peo' then 'peo'
-            when second_page_path = 'contractors' or third_page_path = 'contractors' or fourth_page_path = 'contractors' then 'ic'
-            when
-                second_page_path = 'hr' or third_page_path = 'hr' or fourth_page_path = 'hr'
-                or second_page_path = 'deel-hr' or third_page_path = 'deel-hr' or fourth_page_path = 'deel-hr'
-                then 'dhr'
-            when second_page_path = 'deel-it' or third_page_path = 'deel-it' or fourth_page_path = 'deel-it' then 'it'
-            when second_page_path = 'us-payroll' or third_page_path = 'us-payroll' or fourth_page_path = 'us-payroll' then 'usp'
-            when second_page_path = 'engage' or third_page_path = 'engage' or fourth_page_path = 'engage' then 'eng'
-        end as primary_product_code,
-        coalesce(organization_uuid, organization_id)::varchar as organization_join_key
-    from events
-    where is_deel_internal = false or is_deel_internal is null
+        s.session_id,
+        s.utm_source as traffic_source,
+        mc.marketing_program,
+        mc.marketing_team
+    from sessions as s
+        left join marketing_campaigns as mc
+            on s.marketing_campaign_unique_key = mc.unique_key
 ),
 
 aggregated as (
@@ -106,8 +69,8 @@ aggregated as (
         coalesce(max(c.deel_region), 'no_region_attributed') as region,
         coalesce(max(c.sub_region), 'no_sub_region_attributed') as sub_region,
         coalesce(bu.business_unit, 'no_business_unit_attributed') as business_unit,
-        coalesce(ep.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
-        max(coalesce(o1.account_owner_segment, o2.account_owner_segment, 'no_segment_attributed')) as account_owner_segment,
+        coalesce(bu.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
+        max(coalesce(o.account_owner_segment, 'no_segment_attributed')) as account_owner_segment,
         coalesce(sp.marketing_program, 'no_marketing_program_attributed') as marketing_program,
         coalesce(sp.marketing_team, 'no_marketing_team_attributed') as marketing_team,
         coalesce(sp.traffic_source, 'no_traffic_source_attributed') as traffic_source,
@@ -119,15 +82,13 @@ aggregated as (
         count(*) as num_events,
         count(distinct ep.page_path) as num_pages_viewed
 
-    from events_product as ep
+    from events as ep
         left join countries as c
             on ep.country = c.name
         left join business_units as bu
-            on ep.primary_product_code = bu.primary_product_code
-        left join organizations as o1
-            on ep.organization_join_key = o1.organization_uuid
-        left join organizations as o2
-            on ep.organization_join_key = o2.organization_uuid
+            on ep.page_product = bu.primary_product_code
+        left join organizations as o
+            on ep.organization_uuid = o.organization_uuid
         left join sessions_programs as sp
             on ep.session_id = sp.session_id
     group by all
