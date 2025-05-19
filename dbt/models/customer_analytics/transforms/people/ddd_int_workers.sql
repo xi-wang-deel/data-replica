@@ -75,7 +75,7 @@ hris_profiles as ( -- Get spine of all HRIS profiles
             on hp.organization_id = org.organization_id
 ),
 
-hris_address as ( -- CTE to bring information about Deelers' addresses
+hris_home_address as ( -- CTE to bring information about Deelers' addresses
     select
         hpa.hris_profile_id,
         a.street,
@@ -94,8 +94,25 @@ hris_address as ( -- CTE to bring information about Deelers' addresses
     from {{ ref('stg_deel_public_stream__hris_profile_addresses_live') }} as hpa
         left join {{ ref('stg_deel_public_stream__addresses') }} as a
             on hpa.address_id = a.address_id
+    where hpa.type = 'HOME'
+),
 
-    qualify row_number() over (partition by hpa.hris_profile_id order by hpa.created_at desc) = 1 -- gets the most recent address entry
+hris_postal_address as ( -- CTE to bring information about Deelers' addresses
+    select
+        hpa.hris_profile_id,
+        coalesce(a.state, a.province) as state_province,
+        concat(
+            iff(a.street is not null, concat(a.street, ', '), ''),
+            iff(a.city is not null, concat(a.city, ', '), ''),
+            iff(state_province is not null, concat(state_province, ', '), ''),
+            iff(a.zip is not null, concat(a.zip, ', '), ''),
+            iff(a.country is not null, a.country, '')
+        ) as postal_full_address
+
+    from {{ ref('stg_deel_public_stream__hris_profile_addresses_live') }} as hpa
+        left join {{ ref('stg_deel_public_stream__addresses') }} as a
+            on hpa.address_id = a.address_id
+    where hpa.type = 'POSTAL'
 ),
 
 eeo_base as ( -- CTE to be used as a base for EEO data
@@ -275,6 +292,7 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
         p.phone_number,
         p.timezone,
 
+        pha.postal_full_address,
         ha.full_address,
         ha.zip as zip_code,
         ha.street,
@@ -326,8 +344,10 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
             on c.contractor_profile_id = p.profile_id
         left join {{ ref('stg_deel_public_stream__addresses') }} as a
             on hp.address_id = a.address_id
-        left join hris_address as ha
+        left join hris_home_address as ha
             on hp.hris_profile_id = ha.hris_profile_id
+        left join hris_postal_address as pha
+            on hp.hris_profile_id = pha.hris_profile_id
         left join eeo
             on hp.hris_profile_id = eeo.hris_profile_id
         left join nationalities as n

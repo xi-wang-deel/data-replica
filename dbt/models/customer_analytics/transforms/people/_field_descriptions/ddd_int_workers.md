@@ -45,7 +45,11 @@ The worker's personal email address.
 {% enddocs %}
 
 {% docs ddd_int_workers__full_address %}
-The worker's full address.
+The worker's home full address.
+{% enddocs %}
+
+{% docs ddd_int_workers__full_postal_address %}
+The worker's postal full address.
 {% enddocs %}
 
 {% docs ddd_int_workers__street %}

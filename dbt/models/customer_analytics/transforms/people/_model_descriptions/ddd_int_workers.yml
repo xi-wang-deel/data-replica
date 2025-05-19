@@ -90,6 +90,10 @@ models:
         description: |
           {{ doc('ddd_int_workers__full_address') }}
 
+      - name: full_postal_address
+        description: |
+          {{ doc('ddd_int_workers__full_postal_address') }}
+
       - name: street
         description: |
           {{ doc('ddd_int_workers__street') }}
