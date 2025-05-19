@@ -1,4 +1,5 @@
 -- fact_revenues_base.sql
+
 {{ config(
     materialized = 'table',
     schema = 'revenue',

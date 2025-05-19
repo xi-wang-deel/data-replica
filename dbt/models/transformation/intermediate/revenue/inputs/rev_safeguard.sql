@@ -32,7 +32,8 @@ final as (
         null as transaction_id,
         null as invoice_id,
         null as contract_id,
-        mod(abs(hash(i.client)), 100000) + 1 as organization_id, --logic to create a generic organization id. useful to generate reports and analyse churn and etc
+        mod(abs(hash(i.client)), 1000000) + 2000000 as organization_id,
+        --range between 2M-3M
         r.revenue_stream_id,
 
         -- Strings

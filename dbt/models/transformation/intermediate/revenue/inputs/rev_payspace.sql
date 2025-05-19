@@ -36,6 +36,7 @@ payspace_revenue_adjustments as (
     select
         {{ dbt_utils.generate_surrogate_key(['adj.month', 'adj.currency', 'adj.line_item_description']) }} as unique_key,
         null as payspace_organization_id,
+        null as organization_id, --we don't have in 2024 the revenues at org_level
         null as payspace_entity_id,
         plim.deel_revenue_stream_id as revenue_stream_id,
         adj.line_item_description,
@@ -64,6 +65,8 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['rls.unique_key', 'cs.billing_currency']) }} as unique_key,
         rls.payspace_organization_id,
         rls.payspace_entity_id,
+        mod(abs(hash(rls.payspace_organization_id)), 1000000) + 1000000 as organization_id,
+        --range between 1M-2M
         plim.deel_revenue_stream_id as revenue_stream_id,
         rls.line_item_description,
         rls.revenue_type,
