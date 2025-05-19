@@ -48,6 +48,10 @@ Total gross pay predicted for GP in the next month, in USD
 Total gross pay predicted for PEO in the next month, in USD
 {% enddocs %}
 
+{% docs rpt_client_payment_prefunding_limit_forecast__sum_ic_milestones_gross_pay_next_month_predict_usd %}
+Total gross pay predicted for IC milestone in the next month, in USD
+{% enddocs %}
+
 {% docs rpt_client_payment_prefunding_limit_forecast__sum_gross_pay_next_month_predict_usd %}
 Total gross pay predicted in the next month, in USD
 {% enddocs %}

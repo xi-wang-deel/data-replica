@@ -2,8 +2,9 @@ version: 2
 
 models:
   - name: rpt_client_payment_prefunding_limit_forecast
+    config:
+      group: payments
     description: |
-
       This model forecasts the total payouts each org will have to do next month, so that prefunding can be limited based on this amount to prevent fraud.
 
     columns:
@@ -61,6 +62,10 @@ models:
       - name: sum_peo_gross_pay_next_month_predict_usd
         description: |
           {{ doc("rpt_client_payment_prefunding_limit_forecast__sum_peo_gross_pay_next_month_predict_usd") }}
+
+      - name: sum_ic_milestones_gross_pay_next_month_predict_usd
+        description: |
+          {{ doc("rpt_client_payment_prefunding_limit_forecast__sum_ic_milestones_gross_pay_next_month_predict_usd") }}    
 
       - name: sum_gross_pay_next_month_predict_usd
         description: |
