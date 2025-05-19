@@ -75,6 +75,12 @@ explore: reconciliation_contractor_clearing {
   view_label: "» Contractor Clearing Reconciliation"
 }
 
+explore: reconciliation_contractor_withdrawal_clearing {
+  description: "This table reconciles contractor withdrawal clearing account data with NetSuite transaction lines."
+  label: "NetSuite | Contractor Withdrawal Clearing Reconciliation"
+  view_label: "» Contractor  Withdrawal Clearing Reconciliation"
+}
+
 explore: reconciliation_prepaid_billing_liability {
   description: "This table reconciles prepaid billing liabilities data with NetSuite transaction lines."
   label: "NetSuite | Prepaid Billing Liability"
