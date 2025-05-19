@@ -541,6 +541,7 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
             self.__create_schema_if_not_exists()
 
             for accounts_to_enrich in accounts_to_enrich_generator:
+
                 accounts_with_cognism_id = filter(
                     lambda account: account.get("COGNISM_ID", None) is not None, accounts_to_enrich
                 )
@@ -565,6 +566,8 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
                 df_accounts_to_redeem = pd.concat(
                     [df_enriched_data, df_accounts_with_cognism_id]
                 )
+
+                df_accounts_to_redeem = df_accounts_to_redeem.drop_duplicates()
 
                 if df_accounts_to_redeem.shape[0] == 0:
                     self.log.warning(
@@ -591,8 +594,8 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
                 df_enriched_accounts = pd.merge(
                     df_redeem_data,
                     df_accounts_to_redeem,
-                    left_on="COGNISM_ID",
-                    right_on="COGNISM_ID",
+                    left_on="UNIQUE_KEY",
+                    right_on="UNIQUE_KEY",
                     how="inner",
                     suffixes=('_x', '')
                 )
@@ -600,7 +603,11 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
                 df_failed_requests = pd.concat([df_redeem_failures,  df_enrichment_failures])
 
                 columns_to_remove = [col for col in df_enriched_accounts.columns if col.endswith('_x')]
+
                 df_enriched_accounts = df_enriched_accounts.drop(columns=columns_to_remove)
+                df_enriched_accounts = df_enriched_accounts.drop_duplicates()
+
+                df_failed_requests = df_failed_requests.drop_duplicates()
 
                 self.__send_data_to_s3(
                     df_content=df_enriched_accounts,
@@ -674,6 +681,8 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
                     [df_enriched_data, df_contacts_with_cognism_id]
                 )
 
+                df_contacts_to_redeem = df_contacts_to_redeem.drop_duplicates()
+
                 if df_contacts_to_redeem.shape[0] == 0:
                     self.log.warning(
                         "There are no cognism ids returned from Snowflake neither from the Enrichment API, "
@@ -699,8 +708,8 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
                 df_enriched_contacts = pd.merge(
                     df_redeem_data,
                     df_contacts_to_redeem,
-                    left_on="COGNISM_ID",
-                    right_on="COGNISM_ID",
+                    left_on="UNIQUE_KEY",
+                    right_on="UNIQUE_KEY",
                     how="inner",
                     suffixes=('_x', '')
                 )
@@ -708,7 +717,11 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
                 df_failed_requests = pd.concat([df_redeem_failures,  df_enrichment_failures])
 
                 columns_to_remove = [col for col in df_enriched_contacts.columns if col.endswith('_x')]
+
                 df_enriched_contacts = df_enriched_contacts.drop(columns=columns_to_remove)
+                df_enriched_contacts = df_enriched_contacts.drop_duplicates()
+
+                df_failed_requests = df_failed_requests.drop_duplicates()
 
                 self.__send_data_to_s3(
                     df_content=df_enriched_contacts,
