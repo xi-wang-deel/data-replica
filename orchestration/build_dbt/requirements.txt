@@ -3,4 +3,5 @@ dbt-core==1.9.4
 dbt-snowflake==1.9.0
 markupsafe==3.0.2
 python-dotenv==1.0.1
+pyOpenSSL==24.2.1
 certifi==2025.1.31  # Added due to a certificate validity problem of newer versions

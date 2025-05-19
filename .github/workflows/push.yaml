@@ -104,7 +104,6 @@ jobs:
 
       - name: build dbt          
         run: |
-          pip install --no-build-isolation pyopenssl --upgrade
           MAX_RETRIES=${{ env.MAX_RETRIES }}
           RETRY_DELAY=${{ env.RETRY_DELAY }}
           for ((i=1; i<=MAX_RETRIES; i++)); do
@@ -136,7 +135,6 @@ jobs:
 
       - name: run adhoc sql
         run: |
-          uv pip install --no-build-isolation pyopenssl --upgrade
           uv pip install --no-build-isolation -r orchestration/adhoc_sql/requirements.txt
           python3 orchestration/adhoc_sql/run_sql.py adhoc
         env:
@@ -231,13 +229,11 @@ jobs:
   
       - name: dbt clean
         run: |
-          uv pip install --no-build-isolation pyopenssl --upgrade
           uv pip install --no-build-isolation -r orchestration/dbt_cd/clean_dbt_test/requirements.txt
           python3 orchestration/dbt_cd/clean_dbt_test/drop_dbs.py
 
       - name: send airflow infra changes alert
         run: |
-          uv pip install --no-build-isolation pyopenssl --upgrade
           uv pip install --no-build-isolation -r orchestration/airflow/requirements.txt
           python3 orchestration/airflow/alert_airflow_infra_changes.py
 

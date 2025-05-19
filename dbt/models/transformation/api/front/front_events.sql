@@ -1,4 +1,4 @@
--- front_events.sql
+-- front_events
 
 {{ config(
     materialized = 'incremental',
