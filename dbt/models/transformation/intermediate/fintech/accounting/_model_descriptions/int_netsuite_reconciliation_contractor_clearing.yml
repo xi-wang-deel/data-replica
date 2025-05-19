@@ -6,7 +6,7 @@ models:
       group: finance
     description:  |
 
-      Reconciliation model between platform and netsuite for contractor clearing account. Represents all invoices paid by clients and payed in to contractors?
+      Reconciliation model between platform and netsuite for contractor clearing account. Represents all invoices paid by clients and payed in to contractors
 
     columns:
       - name: unique_key
