@@ -3837,6 +3837,13 @@ view: dim_eor_contracts {
     sql: ${TABLE}.has_termination_requested_during_probation_period ;;
   }
 
+  dimension: termination_is_automated_resignation_flow_enabled_on_country {
+    group_label: "Termination Flags"
+    type: yesno
+    description: "Flag indicating whether the automated resignation flow was used or not in the resignation process"
+    sql: ${TABLE}.termination_is_automated_resignation_flow_enabled_on_country ;;
+  }
+
   dimension_group: requested_termination_timezone {
     type: time
     timeframes: [
