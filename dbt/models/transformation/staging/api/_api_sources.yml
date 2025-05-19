@@ -66,6 +66,10 @@ sources:
       - name: gainsight_successplan_api_data
       - name: gainsight_activity_api_data
       - name: cal_bookings
+      - name: cal_bookings_v2
+        loaded_at_field: updated_at
+        freshness:
+          warn_after: { count: 48, period: hour }
       - name: cal_users
       - name: cal_group_event_types
       - name: cal_slots

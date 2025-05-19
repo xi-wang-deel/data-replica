@@ -1,0 +1,142 @@
+version: 2
+
+models:
+  - name: stg_api_calcom_deel__bookings_v2
+    config:
+      group: ops
+    description: |
+      Data Owner: Leo Henriques, Data Engineer / Ignacio, Central Ops Data Team
+
+      This table stores Booking fields from the Cal.com API V2 endpoint.
+
+    columns:
+      - name: booking_id
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__booking_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: event_id
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__event_id") }}
+
+      - name: event_type_slug
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__event_type_slug") }}
+
+      - name: calcom_user_id
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__calcom_user_id") }}
+
+      - name: recurring_booking_id
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__recurring_booking_id") }}
+
+      - name: ics_user_id
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__ics_user_id") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__title") }}
+
+      - name: additional_notes
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__additional_notes") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__status") }}
+
+      - name: cancellation_reason
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__cancellation_reason") }}
+
+      - name: cancelled_by_email
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__cancelled_by_email") }}
+
+      - name: rescheduled_by_email
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__rescheduled_by_email") }}
+
+      - name: reschedule_reason
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__reschedule_reason") }}
+
+      - name: booking_host_email
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__booking_host_email") }}
+
+      - name: booking_host_name
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__booking_host_name") }}
+
+      - name: location
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__location") }}
+
+      - name: location_details
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__location_details") }}
+
+      - name: salesforce_opportunity_id
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__salesforce_opportunity_id") }}
+
+      - name: booking_team_name
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__booking_team_name") }}
+
+      - name: duration
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__duration") }}
+
+      - name: is_host_absent
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__is_host_absent") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__created_at") }}
+
+      - name: started_at
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__started_at") }}
+
+      - name: ended_at
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__ended_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__updated_at") }}
+
+      - name: rescheduled_from_booking_id
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__rescheduled_from_booking_id") }}
+
+      - name: attendees
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__attendees") }}
+
+      - name: guest_list
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__guest_list") }}
+
+      - name: user
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__user") }}
+
+      - name: responses
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__responses") }}
+
+      - name: metadata
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__metadata") }}
+
+      - name: booking_rating
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__booking_rating") }}

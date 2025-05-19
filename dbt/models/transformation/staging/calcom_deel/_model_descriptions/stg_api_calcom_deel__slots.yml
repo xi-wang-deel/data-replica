@@ -6,7 +6,9 @@ models:
       group: ops
     description: |
       This model is the staging layer for slots, providing clean and structured data for available time slots.
+    
     columns:
+
       - name: slot_unique_id
         description: |
           {{ doc("stg_api_calcom_deel__slots__slot_unique_id") }}
@@ -29,12 +31,15 @@ models:
       - name: slot_time
         description: |
           {{ doc("stg_api_calcom_deel__slots__slot_time") }}
+
       - name: data_extracted_date
         description: |
           {{ doc("stg_api_calcom_deel__slots__data_extracted_date") }}
+
       - name: audit_created_at
         description: |
           {{ doc("stg_api_calcom_deel__slots__audit_created_at") }}
+
       - name: created_by_user
         description: |
           {{ doc("stg_api_calcom_deel__slots__created_by_user") }}

@@ -6,7 +6,9 @@ models:
       group: ops
     description: |
       This model is the staging layer for users, providing structured data for user details and metadata.
+    
     columns:
+
       - name: calcom_user_id
         description: |
           {{ doc("stg_api_calcom_deel__users__calcom_user_id") }}
@@ -17,66 +19,87 @@ models:
       - name: user_username
         description: |
           {{ doc("stg_api_calcom_deel__users__username") }}
+
       - name: user_name
         description: |
           {{ doc("stg_api_calcom_deel__users__full_name") }}
+
       - name: user_email
         description: |
           {{ doc("stg_api_calcom_deel__users__email") }}
+
       - name: is_email_verified
         description: |
           {{ doc("stg_api_calcom_deel__users__email_verified_at") }}
+
       - name: user_bio
         description: |
           {{ doc("stg_api_calcom_deel__users__bio") }}
+
       - name: user_avatar_url
         description: |
           {{ doc("stg_api_calcom_deel__users__avatar_url") }}
+
       - name: user_timezone
         description: |
           {{ doc("stg_api_calcom_deel__users__user_timezone") }}
+
       - name: user_week_start
         description: |
           {{ doc("stg_api_calcom_deel__users__week_start") }}
+
       - name: user_app_theme
         description: |
           {{ doc("stg_api_calcom_deel__users__app_theme") }}
+
       - name: user_theme
         description: |
           {{ doc("stg_api_calcom_deel__users__theme") }}
+
       - name: default_schedule_id
         description: |
           {{ doc("stg_api_calcom_deel__users__default_schedule_id") }}
+
       - name: user_locale
         description: |
           {{ doc("stg_api_calcom_deel__users__user_locale") }}
+
       - name: user_time_format
         description: |
           {{ doc("stg_api_calcom_deel__users__time_format") }}
+
       - name: is_branding_hidden
         description: |
           {{ doc("stg_api_calcom_deel__users__is_branding_hidden") }}
+
       - name: user_brand_color
         description: |
           {{ doc("stg_api_calcom_deel__users__brand_color") }}
+
       - name: user_dark_brand_color
         description: |
           {{ doc("stg_api_calcom_deel__users__dark_brand_color") }}
+
       - name: is_dynamic_booking_allowed
         description: |
           {{ doc("stg_api_calcom_deel__users__is_dynamic_booking_allowed") }}
+
       - name: user_created_date
         description: |
           {{ doc("stg_api_calcom_deel__users__user_created_date") }}
+
       - name: is_user_verified
         description: |
           {{ doc("stg_api_calcom_deel__users__is_user_verified") }}
+
       - name: user_invited_to
         description: |
           {{ doc("stg_api_calcom_deel__users__invited_to") }}
+
       - name: audit_created_at
         description: |
           {{ doc("stg_api_calcom_deel__users__audit_created_at") }}
+
       - name: created_by_user
         description: |
           {{ doc("stg_api_calcom_deel__users__created_by_user") }}

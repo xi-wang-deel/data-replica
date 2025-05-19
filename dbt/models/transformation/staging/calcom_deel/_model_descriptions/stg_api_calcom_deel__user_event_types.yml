@@ -6,7 +6,9 @@ models:
       group: ops
     description: |
       This model is the staging layer for user event types, providing structured data for events created by users.
+    
     columns:
+
       - name: event_id
         description: |
           {{ doc("stg_api_calcom_deel__user_event_types__event_id") }}
@@ -17,30 +19,39 @@ models:
       - name: calcom_user_id
         description: |
           {{ doc("stg_api_calcom_deel__user_event_types__calcom_user_id") }}
+
       - name: event_title
         description: |
           {{ doc("stg_api_calcom_deel__user_event_types__event_title") }}
+
       - name: event_description
         description: |
           {{ doc("stg_api_calcom_deel__user_event_types__event_description") }}
+
       - name: event_slug
         description: |
           {{ doc("stg_api_calcom_deel__user_event_types__event_slug") }}
+
       - name: event_length
         description: |
           {{ doc("stg_api_calcom_deel__user_event_types__event_length_minutes") }}
+
       - name: min_booking_notice
         description: |
           {{ doc("stg_api_calcom_deel__user_event_types__min_booking_notice") }}
+
       - name: is_event_instant
         description: |
           {{ doc("stg_api_calcom_deel__user_event_types__is_event_instant") }}
+
       - name: extracted_date
         description: |
           {{ doc("stg_api_calcom_deel__user_event_types__extracted_date") }}
+
       - name: audit_created_at
         description: |
           {{ doc("stg_api_calcom_deel__user_event_types__audit_created_at") }}
+
       - name: created_by_user
         description: |
           {{ doc("stg_api_calcom_deel__user_event_types__created_by_user") }}

@@ -10,7 +10,7 @@
 
 with bookings as (
     select *
-    from {{ ref('stg_api_calcom_deel__bookings') }}
+    from {{ ref('stg_api_calcom_deel__bookings_v2') }}
 ),
 
 responses as ( --Aggregates in a list all the booking attendees
@@ -31,7 +31,6 @@ responses as ( --Aggregates in a list all the booking attendees
 
 final as (
     select
-
         -- IDs
         b.booking_id,
         b.event_id,

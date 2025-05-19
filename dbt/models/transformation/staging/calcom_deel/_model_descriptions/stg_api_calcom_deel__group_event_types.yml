@@ -6,7 +6,9 @@ models:
       group: ops
     description: |
       This model is the staging layer for group event types, providing structured data for group events and associated metadata.
+    
     columns:
+
       - name: event_id
         description: |
           {{ doc("stg_api_calcom_deel__group_event_types__event_id") }}
@@ -17,42 +19,55 @@ models:
       - name: parent_event_id
         description: |
           {{ doc("stg_api_calcom_deel__group_event_types__parent_event_id") }}
+
       - name: team_id
         description: |
           {{ doc("stg_api_calcom_deel__group_event_types__team_id") }}
+
       - name: event_title
         description: |
           {{ doc("stg_api_calcom_deel__group_event_types__event_title") }}
+
       - name: event_description
         description: |
           {{ doc("stg_api_calcom_deel__group_event_types__event_description") }}
+
       - name: event_slug
         description: |
           {{ doc("stg_api_calcom_deel__group_event_types__event_slug") }}
+
       - name: event_length
         description: |
           {{ doc("stg_api_calcom_deel__group_event_types__event_length") }}
+
       - name: membership_role
         description: |
           {{ doc("stg_api_calcom_deel__group_event_types__membership_role") }}
+
       - name: event_types
         description: |
           {{ doc("stg_api_calcom_deel__group_event_types__event_types") }}
+
       - name: booker_url
         description: |
           {{ doc("stg_api_calcom_deel__group_event_types__booker_url") }}
+
       - name: profile_identifier
         description: |
           {{ doc("stg_api_calcom_deel__group_event_types__profile_identifier") }}
+
       - name: extracted_date
         description: |
           {{ doc("stg_api_calcom_deel__group_event_types__extracted_date") }}
+
       - name: audit_created_at
         description: |
           {{ doc("stg_api_calcom_deel__group_event_types__audit_created_at") }}
+
       - name: event_metadata
         description: |
           {{ doc("stg_api_calcom_deel__group_event_types__event_metadata") }}
+
       - name: created_by_user
         description: |
           {{ doc("stg_api_calcom_deel__group_event_types__created_by_user") }}
