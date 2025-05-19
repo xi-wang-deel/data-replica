@@ -12,7 +12,13 @@ view: +fact_deel_it_catalogue_daily {
 
   #{
     set: detail {
-      fields: [country,is_core_country, product_name, product_category, product_brand]
+      fields: [
+        country,
+        is_core_country,
+        product_name,
+        product_category,
+        product_brand
+        ]
     }
   #}
 

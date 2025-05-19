@@ -12,7 +12,15 @@ view: +fact_deel_it_bookings {
 
   #{
   set: detail {
-    fields: [contract_id, organization_id, organization_name, hofy_account_owner, company_size_segment, end_user_region, reporting_type]
+    fields: [
+      contract_id,
+      organization_id,
+      organization_name,
+      hofy_account_owner,
+      company_size_segment,
+      end_user_region,
+      reporting_type
+      ]
   }
   #}
 

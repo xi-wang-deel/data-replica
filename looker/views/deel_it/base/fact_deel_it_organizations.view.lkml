@@ -62,9 +62,12 @@ view: fact_deel_it_organizations {
     primary_key: yes
     type: string
     group_label: "IDs"
-    html: <a href="[https://admin.deel.network/organizations/{{ value }}](https://admin.app.hofy.com/organizations/%7B%7B%20value%20%7D%7D/details)" target="_blank"><img src="https://www.deel.com/favicon.ico" height=16 width=16> {{ value }}</a> ;;
     sql: ${TABLE}.hofy_organization_id ;;
-    description: "Hofys internal platform identifier for a customer organization. These are incrementing integers. We have an organization entry for every organization that has ever had an account, including those who do trials and then churn. One organization can have multiple subsidiaries which we refer to in our data model as billing entities."
+    description: "Hofy's internal platform identifier for a customer organization. These are incrementing integers. We have an organization entry for every organization that has ever had an account, including those who do trials and then churn. One organization can have multiple subsidiaries which we refer to in our data model as billing entities."
+    link: {
+      label: "View on Hofy Admin"
+      url: "https://admin.app.hofy.com/organizations/{{ value }}/details"
+    }
   }
 
   dimension: hofy_organization_int_id {

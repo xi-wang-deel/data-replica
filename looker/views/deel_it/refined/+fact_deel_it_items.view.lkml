@@ -12,7 +12,18 @@ view: +fact_deel_it_items {
 
   #{
   set: detail {
-    fields: [id, serial_number, product_name, supplier_name, product_brand, product_category, status, ownership, item_location, assigned_organization_name]
+    fields: [
+      id,
+      serial_number,
+      product_name,
+      supplier_name,
+      product_brand,
+      product_category,
+      status,
+      ownership,
+      item_location,
+      assigned_organization_name
+      ]
   }
   #}
 

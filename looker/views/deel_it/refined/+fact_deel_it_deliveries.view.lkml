@@ -12,7 +12,22 @@ view: +fact_deel_it_deliveries {
 
   #{
   set: detail {
-    fields: [shipment_public_id_link, assignment_public_id, product_category, order_date_date, was_valid_otd_assignment, was_on_time_delivery, shipment_public_id, latest_delivery_on_date, delivered_on_date, warehouse_id, to_country, to_country_is_core, shipment_type, assignment_notes]
+    fields: [
+      shipment_public_id_link,
+      assignment_public_id,
+      product_category,
+      order_date_date,
+      was_valid_otd_assignment,
+      was_on_time_delivery,
+      shipment_public_id,
+      latest_delivery_on_date,
+      delivered_on_date,
+      warehouse_id,
+      to_country,
+      to_country_is_core,
+      shipment_type,
+      assignment_notes
+      ]
   }
   #}
 

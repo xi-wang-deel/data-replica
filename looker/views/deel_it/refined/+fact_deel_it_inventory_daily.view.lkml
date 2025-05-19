@@ -12,7 +12,17 @@ view: +fact_deel_it_inventory_daily {
 
   #{
     set: detail {
-      fields: [hofy_subsidiary_name, hofy_warehouse_type, location, new_vs_used, ownership, parent_product_category, product_brand_top_20, warehouse_country_code, warehouse_name]
+      fields: [
+        hofy_subsidiary_name,
+        hofy_warehouse_type,
+        location,
+        new_vs_used,
+        ownership,
+        parent_product_category,
+        product_brand_top_20,
+        warehouse_country_code,
+        warehouse_name
+        ]
     }
   #}
 

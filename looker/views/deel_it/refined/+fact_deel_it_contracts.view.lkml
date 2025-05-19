@@ -12,7 +12,17 @@ view: +fact_deel_it_contracts {
 
   #{
     set: detail {
-      fields: [hofy_subsidiary_name, organization_name, account_executive_owner, contract_type, contract_status, customer_acquisition_channel_l1, product_category, parent_product_category, user_country_name]
+      fields: [
+        hofy_subsidiary_name,
+        organization_name,
+        account_executive_owner,
+        contract_type,
+        contract_status,
+        customer_acquisition_channel_l1,
+        product_category,
+        parent_product_category,
+        user_country_name
+        ]
     }
   #}
 
