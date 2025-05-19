@@ -607,8 +607,6 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
                 df_enriched_accounts = df_enriched_accounts.drop(columns=columns_to_remove)
                 df_enriched_accounts = df_enriched_accounts.drop_duplicates()
 
-                df_failed_requests = df_failed_requests.drop_duplicates()
-
                 self.__send_data_to_s3(
                     df_content=df_enriched_accounts,
                     s3_prefix=f"{self.enriched_accounts_s3_prefix}/enriched/{self.execution_date}",
@@ -720,8 +718,6 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
 
                 df_enriched_contacts = df_enriched_contacts.drop(columns=columns_to_remove)
                 df_enriched_contacts = df_enriched_contacts.drop_duplicates()
-
-                df_failed_requests = df_failed_requests.drop_duplicates()
 
                 self.__send_data_to_s3(
                     df_content=df_enriched_contacts,
