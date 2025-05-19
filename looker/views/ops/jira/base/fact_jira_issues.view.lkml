@@ -12,7 +12,7 @@ view: fact_jira_issues {
 ## Owner:'JAVIER_GAMBOA' ;;
 ## Created date:12/14/23;;
 ## Updated date:12/14/23;;
-## Description:' Table stores all JIRA issues current details. Only Requested Projects are synced in Looker - If you need to sync a new project reach out through #deel-data. Deleted Issues are filtered out and wont be visible in this table.';;
+## Description:' Table stores all JIRA issues current details. Only Requested Projects are synced in Looker - If you need to sync a new project reach out through #deel-data. Deleted Issues are filtered out and wont be visible in this table. ';;
 
 #}
 
@@ -2876,24 +2876,6 @@ dimension_group: sla_starting_timer{
     description: "IHI Project: Blocked Reason -
     Source: JIRA customfield_20640 -
     Business Owner: marina.leme@deel.com"
-  }
-
-  dimension_group: customfield_10357_start_date {
-    label: "Start Date"
-    group_label: "IHI"
-    type: time
-    timeframes: [
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.customfield_10357_start_date ;;
-    description: "IHI Project: Start Date -
-    Source: JIRA customfield_10357 -
-    Business Owner: marina.leme@deel.com
   }
 
   dimension: gsc_peo_case_chosen {
@@ -7215,46 +7197,6 @@ dimension_group: sla_starting_timer{
     description: "Service Desk: Domain - Automations Project
     Source: JIRA - customfield_18104
     Business Owner: hussein.mrad@deel.com."
-  }
-
-  dimension: customfield_20277_product_line {
-    type: number
-    label: "Product Line"
-    group_label: "Payroll Success"
-    sql: ${TABLE}.customfield_20277_product_line ;;
-    description: "Payroll Success: Product Line
-    Source: JIRA - customfield_20277_product_line
-    Business Owner: nadia.serhrouchni@deel.com."
-  }
-
-  dimension: customfield_20279_responsible_team {
-    type: number
-    label: "Responsible Team"
-    group_label: "Payroll Success"
-    sql: ${TABLE}.customfield_20279_responsible_team ;;
-    description: "Payroll Success: Responsible Team
-    Source: JIRA - customfield_20279_responsible_team
-    Business Owner: nadia.serhrouchni@deel.com."
-  }
-
-  dimension: customfield_20280_hours_saved {
-    type: number
-    label: "Hours Saved"
-    group_label: "Payroll Success"
-    sql: ${TABLE}.customfield_20280_hours_saved ;;
-    description: "Payroll Success: Hours Saved
-    Source: JIRA - customfield_20280_hours_saved
-    Business Owner: nadia.serhrouchni@deel.com."
-  }
-
-  dimension: customfield_20281_gap {
-    type: number
-    label: "GAP"
-    group_label: "Payroll Success"
-    sql: ${TABLE}.customfield_20281_gap ;;
-    description: "Payroll Success: GAP
-    Source: JIRA - customfield_20281_gap
-    Business Owner: nadia.serhrouchni@deel.com."
   }
 
 #}
