@@ -39,6 +39,7 @@ joined as (
             on
                 spine.organization_id = fs.organization_id
                 and spine.reporting_date >= fs.contract_created_date
+    where spine.total_contracts_active > 0
     group by all
 ),
 

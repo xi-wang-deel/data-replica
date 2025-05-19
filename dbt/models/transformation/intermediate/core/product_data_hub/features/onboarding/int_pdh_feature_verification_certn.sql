@@ -40,6 +40,7 @@ joined as (
             on
                 spine.organization_id = fs.organization_id
                 and fs.certn_account_created_at <= spine.reporting_date::date
+    where spine.total_contracts_active > 0
 ),
 
 adoption_metric as (
