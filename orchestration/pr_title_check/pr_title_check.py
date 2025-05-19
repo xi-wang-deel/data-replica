@@ -29,8 +29,13 @@ def validate_pr_title(title):
     allowed_prefixes = ['feat:', 'fix:', 'refactor:', 'docs:', 'style:', 'test:', 'chore:']
     not_allowed_characters = ["(", ")", "#", "\"", "'"]
     min_length = 17
+    is_revert = title.startswith("Revert")
+    error_message = ""
 
     errors = []
+
+    if is_revert:
+        return error_message
 
     # Check regex format
     if not re.match(regex, title):
@@ -53,8 +58,6 @@ def validate_pr_title(title):
             'PR title is invalid. The PR title can not contain the'
             f'following characters {not_allowed_characters}'
         )
-
-    error_message = ""
 
     if errors:
         rules = [
