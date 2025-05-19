@@ -293,7 +293,8 @@ This has a value when the client stops offering the benefit, the contract ends, 
 {% enddocs %}
 
 {% docs int_ba_benefits__enrolled_at %}
-"The time from the moment the Employee enrolls into an offered benefit."
+The time from the moment the Employee enrolls into an offered benefit.
+This is missing for most records and is therefore not currently reliable.
 {% enddocs %}
 
 {% docs int_ba_benefits__first_billing_at %}
@@ -337,4 +338,9 @@ Based on: Provider legal entity, whether or not the contract is part-time, and c
 {% docs int_ba_benefits__enrollment_id %}
 Proxy surrogate key used to distinguish unique benefit enrollments. 
 This is created using a combo of contract_id, benefit_id, and offered_at
+{% enddocs %}
+
+{% docs int_ba_benefits__estimated_enrolled_at %}
+More reliable estimate of when the contract enrolled to the benefit. 
+This is obtained by getting the first historical timestamp when the benefit had status = 'ENROLLED'
 {% enddocs %}

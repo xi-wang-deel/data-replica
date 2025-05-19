@@ -16,6 +16,13 @@ models:
           - unique
           - not_null
 
+      - name: enrollment_to_employee_selection_id
+        description: |
+          {{ doc("int_ba_contract_benefits_history_unified__enrollment_to_employee_selection_id") }}
+        data_tests:
+          - unique
+          - not_null
+
       - name: client_selected_plan_id
         description: |
           {{ doc("int_ba_benefits__client_selected_plan_id") }}
@@ -347,3 +354,8 @@ models:
       - name: offered_at
         description: |
           {{ doc("stg_deel_public__ba_contract_benefit_offerings__offered_at") }}
+
+      - name: estimated_enrolled_at
+        description: |
+          {{ doc("int_ba_benefits__estimated_enrolled_at") }}
+

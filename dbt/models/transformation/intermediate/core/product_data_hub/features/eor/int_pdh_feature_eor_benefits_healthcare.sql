@@ -23,23 +23,10 @@ contracts_benefits as (
 
     select
         b.contract_id,
-        greatest_ignore_nulls(min(b.start_at::date), min(snap_grouped.start_at::date)) as start_date,
+        min(b.estimated_enrolled_at) as start_date,
         -- b.ended_at refers to opt-out date. Naming to be re-factored
-        max(coalesce(b.end_at::date, b.ended_at, current_date)) as end_date
+        max(coalesce(b.ended_or_opted_out_at, current_date)) as end_date
     from {{ ref('int_ba_benefits') }} as b
-        inner join (
-            select
-                snap.contract_id,
-                min(greatest_ignore_nulls(snap.effective_from, snap.dbt_valid_from)) as start_at
-            from {{ ref('deel_public__ba_contract_benefits_snapshot') }} as snap
-            where
-                snap._fivetran_deleted = false
-                and (snap.asserted_to > current_timestamp or snap.asserted_to is null)
-                and snap.status = 'ENROLLED'
-                and snap.benefit_id = 1 -- Healthcare. This field was only available starting May 2024
-            group by 1
-        ) as snap_grouped
-            on b.contract_id = snap_grouped.contract_id
     where
         b.contract_type = 'EOR' -- this metric is only for EOR benefits
         and b.benefit_type = 'HEALTHCARE'

@@ -228,7 +228,9 @@ int_mobility_contract_documents as (
 has_benefit_flag as (
     select distinct contract_id
     from {{ ref('stg_deel_public__ba_contract_benefits') }}
-    where status not in ('OPTED_OUT_PENDING_PROCESS', 'OPTED_OUT', 'EXPIRED', 'NOT_ENROLLED')
+    where
+        status not in ('OPTED_OUT_PENDING_PROCESS', 'OPTED_OUT', 'EXPIRED', 'NOT_ENROLLED')
+        and coalesce(effective_to, '2100-01-01') > current_date
 ),
 
 was_mass_upload_contract_flag as (
