@@ -17,7 +17,7 @@ line_item_revenue_mapping as (
 ),
 
 line_item as (
-    select * from {{ ref('stg_deel_public__invoice_line_item') }}
+    select * from {{ ref('stg_deel_public__invoice_line_item') }} where deleted_at is null
 ),
 
 child_invoices as (

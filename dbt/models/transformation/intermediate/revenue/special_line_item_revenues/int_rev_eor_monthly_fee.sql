@@ -11,7 +11,7 @@ with reports as (
 ),
 
 line_item as (
-    select * from {{ ref('stg_deel_public__invoice_line_item') }} where type = 'EOR_MANAGEMENT_FEE'
+    select * from {{ ref('stg_deel_public__invoice_line_item') }} where type = 'EOR_MANAGEMENT_FEE' and deleted_at is null
 ),
 
 child_invoices as (
