@@ -107,7 +107,7 @@ final as (
         gc.created_at as goal_cycle_created_at,
         gc.updated_at as goal_cycle_updated_at,
         g.status_updated_at as latest_updated_at,
-        g.goal_status as latest_goal_status,
+        coalesce(g.goal_status, 'no status') as latest_goal_status,
         gp.value,
         gp.normalized_value_percentage,
         case
@@ -118,7 +118,7 @@ final as (
             when a.max_approved_at is null and a.max_rejected_at is null then 'awaiting decision'
         end as goal_approval_status
     from base as b
-        inner join goal_status as g
+        left join goal_status as g
             on b.goal_id = g.goal_id
         left join approved_or_rejected as a
             on b.goal_id = a.goal_id
