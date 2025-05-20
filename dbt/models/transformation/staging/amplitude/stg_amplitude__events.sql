@@ -36,6 +36,8 @@ final as (
         replace(user_properties['deel_user_id'], '@') as user_id,
         user_properties['organization_uuid'] as organization_uuid,
         event_properties['entity_id']::varchar as entity_id,
+        event_properties['optimizely_experiment_id']::varchar as optimizely_experiment_id,
+        event_properties['optimizely_variation_id']::varchar as optimizely_variation_id,
 
         -- Strings
         country,
@@ -101,6 +103,8 @@ final as (
             when referrer is null then 'direct'
         end as organic_source,
         event_properties['payroll_product']::varchar as payroll_product,
+        event_properties['optimizely_experiment_name']::varchar as optimizely_experiment_name,
+        event_properties['optimizely_variation_name']::varchar as optimizely_variation_name,
 
         -- Booleans
         try_cast(event_properties['deel_internal']::varchar as boolean) as is_deel_internal,

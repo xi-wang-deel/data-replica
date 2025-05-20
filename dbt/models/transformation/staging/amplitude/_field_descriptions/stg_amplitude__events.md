@@ -220,3 +220,19 @@ Product associated with the event.
 {% docs stg_amplitude_events__payroll_event_id %}
 Payroll event id of the payroll cycle associate with the event.
 {% enddocs %}
+
+{% docs stg_amplitude_events__optimizely_experiment_id %}
+ID of the Optimizely experiment.
+{% enddocs %}
+
+{% docs stg_amplitude_events__optimizely_variation_id %}
+ID of the Optimizely variation shown within the experiment.
+{% enddocs %}
+
+{% docs stg_amplitude_events__optimizely_experiment_name %}
+Name of the Optimizely experiment.
+{% enddocs %}
+
+{% docs stg_amplitude_events__optimizely_variation_name %}
+Name of the Optimizely variation shown within the experiment.
+{% enddocs %}

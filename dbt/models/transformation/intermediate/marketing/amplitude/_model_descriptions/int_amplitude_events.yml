@@ -200,3 +200,19 @@ models:
       - name: combined_profile_id
         description: |
           {{ doc("int_amplitude_events__combined_profile_id") }}
+      
+      - name: optimizely_experiment_id
+        description: |
+          {{ doc("stg_amplitude_events__optimizely_experiment_id") }}
+
+      - name: optimizely_variation_id
+        description: |
+          {{ doc("stg_amplitude_events__optimizely_variation_id") }}
+
+      - name: optimizely_experiment_name
+        description: |
+          {{ doc("stg_amplitude_events__optimizely_experiment_name") }}
+
+      - name: optimizely_variation_name
+        description: |
+          {{ doc("stg_amplitude_events__optimizely_variation_name") }}

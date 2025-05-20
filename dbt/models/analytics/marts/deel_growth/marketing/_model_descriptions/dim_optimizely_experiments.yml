@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: dim_optimizely_experiments
+    config:
+      group: marketing
+    description: |
+      Contains one row per profile and Optimizely experiment variation, with the first experiment entry timestamp.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: optimizely_experiment_id
+        description: |
+          {{ doc("stg_amplitude_events__optimizely_experiment_id") }}
+
+      - name: optimizely_variation_id
+        description: |
+          {{ doc("stg_amplitude_events__optimizely_variation_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("stg_amplitude_events__user_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_amplitude_events__profile_id") }}
+
+      - name: client_profile_uuid
+        description: |
+          {{ doc("int_amplitude_events__client_profile_uuid") }}
+
+      - name: optimizely_experiment_name
+        description: |
+          {{ doc("stg_amplitude_events__optimizely_experiment_name") }}
+
+      - name: optimizely_variation_name
+        description: |
+          {{ doc("stg_amplitude_events__optimizely_variation_name") }}
+
+      - name: experiment_entry_at
+        description: |
+          {{ doc("dim_optimizely_experiments__experiment_entry_at") }}
