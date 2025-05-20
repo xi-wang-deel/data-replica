@@ -68,6 +68,18 @@ load_legal_entity as (
     from {{ ref('int_legal_entity') }}
 ),
 
+load_contractor_balances as (
+    select
+        transaction_id,
+        transaction_subtype,
+        contract_contractor_type,
+        amount_usd,
+        amount_local_currency,
+        paid_at
+
+    from {{ ref('int_contractor_balances') }}
+),
+
 ns_adjusted_invoice as (
     select
         unique_key as ns_unique_key,
@@ -133,12 +145,11 @@ platform_partner_invoice_issued as (
 
     from load_fintech_child_invoices as fc
         left join load_child_invoices as c on fc.invoice_id = c.invoice_id
+        left join load_contractor_balances as b on fc.contractor_tx_id = b.transaction_id
         left join load_organization as o on fc.organization_id = o.organization_id
-        left join load_legal_entity as l on c.sender_legal_entity_id = l.legal_entity_id
     where
         fc.type = 'PAYMENT'
-        and fc.contract_aggregation = 'eor'
-        and l.organization_id in (37295, 25271, 50552, 3677, 37294, 25267, 37307, 30387)
+        and b.contract_contractor_type = 'other'
         and iff(
             (o.name = 'Deel HQ' and c.team_id not in (3022, 126549, 126558, 121208, 294676)) -- All teams of Deel except acquired
             or (c.team_id in (3022, 126549, 126558) and platform_at > '2024-08-01') -- Teams from Hofy, part of Deel after acquired
@@ -168,7 +179,7 @@ platform_failed_and_return_invoice_issued as (
             or (c.team_id in (121208, 294676) and platform_at > '2024-12-01'), -- Teams from Atlantic Money, part of Deel after acquired
             true, false
         ) = false
-        and platform_invoice_id not in (select distinct platform_invoice_id from platform_ic_invoice_issued)
+        and c.invoice_id not in (select distinct platform_ic_invoice_issued.platform_invoice_id from platform_ic_invoice_issued)
 ),
 
 platform_ic_payin as (
@@ -179,35 +190,12 @@ platform_ic_payin as (
         -cb.amount_local_currency as platform_amount_lc,
         cb.paid_at::timestamp as platform_at
 
-    from {{ ref('int_contractor_balances') }} as cb
+    from load_contractor_balances as cb
         left join load_fintech_child_invoices as fc on cb.transaction_id = fc.contractor_tx_id
         left join load_child_invoices as c on fc.invoice_id = c.invoice_id
         left join load_organization as o on fc.organization_id = o.organization_id
     where
         cb.transaction_subtype = 'pay_in invoice'
-        and iff(
-            (o.name = 'Deel HQ' and c.team_id not in (3022, 126549, 126558, 121208, 294676)) -- All teams of Deel except acquired
-            or (c.team_id in (3022, 126549, 126558) and platform_at > '2024-08-01') -- Teams from Hofy, part of Deel after acquired
-            or (c.team_id in (121208, 294676) and platform_at > '2024-12-01'), -- Teams from Atlantic Money, part of Deel after acquired
-            true, false
-        ) = false
-),
-
-platform_partner_payin as (
-    select
-        fc.invoice_id as platform_invoice_id,
-        'partner_pay_in' as source,
-        -fc.amount_usd as platform_amount_usd,
-        -fc.amount_lc as platform_amount_lc,
-        fc.paid_at::timestamp as platform_at
-
-    from load_fintech_child_invoices as fc
-        left join load_child_invoices as c on fc.invoice_id = c.invoice_id
-        left join load_legal_entity as l on c.sender_legal_entity_id = l.legal_entity_id
-        left join load_organization as o on fc.organization_id = o.organization_id
-    where
-        l.organization_id in (37295, 25271, 50552, 3677, 37294, 25267, 37307, 30387)
-        and fc.type = 'PAYMENT'
         and iff(
             (o.name = 'Deel HQ' and c.team_id not in (3022, 126549, 126558, 121208, 294676)) -- All teams of Deel except acquired
             or (c.team_id in (3022, 126549, 126558) and platform_at > '2024-08-01') -- Teams from Hofy, part of Deel after acquired
@@ -236,7 +224,7 @@ platform_failed_and_return_payin as (
             or (c.team_id in (121208, 294676) and platform_at > '2024-12-01'), -- Teams from Atlantic Money, part of Deel after acquired
             true, false
         ) = false
-        and platform_invoice_id not in (select distinct platform_invoice_id from platform_ic_payin)
+        and c.invoice_id not in (select distinct platform_ic_payin.platform_invoice_id from platform_ic_payin)
 ),
 
 invoice_issued_unioned as (
@@ -249,8 +237,6 @@ invoice_issued_unioned as (
 
 payin_unioned as (
     select * from platform_ic_payin
-    union all
-    select * from platform_partner_payin
     union all
     select * from platform_failed_and_return_payin
 ),
