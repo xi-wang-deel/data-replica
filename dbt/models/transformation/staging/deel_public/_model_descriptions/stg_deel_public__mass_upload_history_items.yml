@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: stg_deel_public__mass_upload_history_items
+    config:
+      group: contractors
+    description: |
+
+      DEV Owner: Alexey Panashchenko | Senior Back-End Engineer
+
+      Staging model for mass_upload_history_items.
+
+    columns:
+      - name: mass_upload_history_item_id
+        description: |
+          {{ doc("stg_deel_public__mass_upload_history_items__mass_upload_history_item_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: mass_upload_history_id
+        description: |
+          {{ doc("stg_deel_public__mass_upload_history_items__mass_upload_history_id") }}
+
+      - name: hourly_report_id
+        description: |
+          {{ doc("stg_deel_public__mass_upload_history_items__hourly_report_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__mass_upload_history_items__created_at") }}

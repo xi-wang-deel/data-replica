@@ -46,6 +46,7 @@ select
     is_confirmed,
     was_amount_edited,
     is_custom_category,
+    is_via_mass_upload,
 
     -- Dates
     -- Timestamps

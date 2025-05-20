@@ -164,3 +164,7 @@ models:
       - name: service_period
         description: |
           {{ doc("stg_deel_public__hourly_report__service_period") }}
+
+      - name: is_via_mass_upload
+        description: |
+          {{ doc("int_hourly_report__is_via_mass_upload") }}

@@ -15,3 +15,7 @@ Total amount in LC
 {% docs int_hourly_report__is_custom_category %}
 Whether or not the category is custom - invoice_report_category_id is not null
 {% enddocs %}
+
+{% docs int_hourly_report__is_via_mass_upload %}
+Whether or not the hourly report was uploaded via the mass upload feature
+{% enddocs %}
