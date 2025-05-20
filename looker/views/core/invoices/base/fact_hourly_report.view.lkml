@@ -207,6 +207,12 @@ view: fact_hourly_report {
     description: "References public.contract.id. This is the contract ID of the COR worker rather than the MSA contract ID."
   }
 
+  dimension: is_via_mass_upload {
+    type: yesno
+    sql: ${TABLE}.is_via_mass_upload ;;
+    description: "Flags if an hourly report was uploaded via mass upload feature"
+  }
+
   dimension_group: eor_mid_month {
     type: time
     timeframes: [
