@@ -27,9 +27,12 @@ with opportunities as (
 ),
 
 opportunity_history as (
-    select * from {{ ref('stg_salesforce_deel__opportunities_daily') }}
+    select
+        *,
+        -- handle timezone issues as snowflake store timestamps in UTC but sales_qualified_date_c is a date and can't be converted
+        iff(datediff('day', sales_qualified_date_c, created_date) = 1, partition_date - interval '1 day', partition_date) as partition_date_corrected
+    from {{ ref('stg_salesforce_deel__opportunities_daily') }}
     where created_date >= '2025-01-01'
-        and sales_qualified_date_c is not null
 ),
 
 -- All contacts linked to an opportunity
@@ -78,20 +81,33 @@ mql_history as (
         and au.contact_id is not null
 ),
 
-base as (
+opportunity_base as (
     select
         o.opportunity_id,
         o.sales_qualified_date,
-        oh.main_poc_c as opportunity_main_poc_contact_id_at_sqo,
+        o.opportunity_created_date,
+        o.opportunity_created_by_id,
         coalesce(o.booking_status_at_sqo = 'Booked', false) as has_meeting_booked_at_sqo,
-        coalesce(oh.sdr_owner_user_c is not null, false) as has_opportunity_sdr_owner_id_at_sqo,
-        coalesce(oh.account_csm_manager_c is not null, false) as has_account_csm_manager_at_sqo,
+        max_by(oh.main_poc_c, oh.partition_date_corrected) as opportunity_main_poc_contact_id_at_sqo,
+        coalesce(max_by(oh.sdr_owner_user_c, oh.partition_date_corrected) is not null, false) as has_opportunity_sdr_owner_id_at_sqo,
+        coalesce(max_by(oh.account_csm_manager_c, oh.partition_date_corrected) is not null, false) as has_account_csm_manager_at_sqo
+    from
+        opportunities as o
+            left join opportunity_history as oh
+                on o.opportunity_id = oh.id
+                and o.sales_qualified_date >= oh.partition_date_corrected
+    group by all
+),
+
+opportunity_base_enriched as (
+    select
+        ob.*,
         max_by(uh.role_group, uh.partition_date) as opportunity_created_by_role_group,
         coalesce(max(ac.activity_date) is not null, false)as has_sdr_meaningful_connection,
         max(mqlh.marketing_qualified_date) as marketing_qualified_date_at_sqo,
         max_by(mqlh.marketing_qualified_reason, mqlh.marketing_qualified_at) as marketing_qualified_reason_at_sqo,
         coalesce(
-            datediff(day, marketing_qualified_date_at_sqo, o.sales_qualified_date) between 0 and 90,
+            datediff(day, marketing_qualified_date_at_sqo, ob.sales_qualified_date) between 0 and 90,
             false
         ) as has_marketing_qualified_to_sqo_within_90d,
         coalesce(
@@ -99,41 +115,37 @@ base as (
             false
         ) as has_mql_reason_null_or_pql_or_over_90d
     from
-        opportunities as o
-            -- attributes of the opportunity at the time of qualification
-            left join opportunity_history as oh
-                on o.opportunity_id = oh.id
-                and o.sales_qualified_date = oh.partition_date
+        opportunity_base as ob
             -- created role by the time of opportunity creation
             left join users_history as uh
-                on o.opportunity_created_by_id = uh.user_id
-                and o.opportunity_created_date >= uh.partition_date
+                on ob.opportunity_created_by_id = uh.user_id
+                and ob.opportunity_created_date >= uh.partition_date
             -- the last Marketing Qualified date& reason of POC at the time ofqualification
             left join mql_history as mqlh
-                on oh.main_poc_c = mqlh.contact_id
-                and o.sales_qualified_date >= mqlh.marketing_qualified_date
+                on ob.opportunity_main_poc_contact_id_at_sqo = mqlh.contact_id
+                and ob.sales_qualified_date >= mqlh.marketing_qualified_date
             -- all contacts linked to the opportunity
             left join opportunity_contacts as oc
-                on o.opportunity_id = oc.opportunity_id
+                on ob.opportunity_id = oc.opportunity_id
             -- activities of all contacts linked to the opportunity
             left join activities as ac
                 on oc.contact_id = ac.who_id
-                and ac.activity_date between dateadd('days', -60, o.opportunity_created_date) and o.opportunity_created_date
+                and ac.activity_date between dateadd('days', -60, ob.opportunity_created_date) and ob.opportunity_created_date
     group by all
 ),
 
 
 final as (
     select
-        o.*,
+        obe.*,
         min_by(c.qualifying_source_category_gtm, c.priority) as qualifying_source_category_gtm
-    from base as o
+    from opportunity_base_enriched as obe
         left join qsc_conditions_mapping as c
             -- for each rule, null means “don't care”
             on
             {% for key in join_keys %}
                 {% if not loop.first -%} and {% endif -%}
-                (o.{{key}} = c.{{key}} or c.{{key}} is null)
+                (obe.{{key}} = c.{{key}} or c.{{key}} is null)
             {% endfor %}
     group by all
 )

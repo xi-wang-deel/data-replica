@@ -17,7 +17,7 @@ Partner,Partner Demo,11,Partner Demo,FALSE,TRUE,,,,TRUE,
 Partner,Partner Referal,12,,TRUE,,,,,,Partner Manager
 Marketing,In-App Demo,13,In App Demo,FALSE,TRUE,,,,TRUE,
 Marketing,Direct Website Demo,14,LinkedIn Direct Demo,FALSE,TRUE,,,,TRUE,
-Marketing,Direct Website Demo,15,Website Direct Demo,FALSE,TRUE,,,,TRUE,
+Marketing,Direct Website Demo,15,Website Direct Demo,FALSE,TRUE,FALSE,,,TRUE,
 SDR,Marketing Influenced,16,,FALSE,TRUE,,TRUE,,,
 SDR,SDR Outbound,17,,TRUE,,,TRUE,,,
 SDR,SDR Outbound,18,,TRUE,,,,,,SDR
