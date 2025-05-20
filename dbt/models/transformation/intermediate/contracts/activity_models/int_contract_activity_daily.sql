@@ -128,17 +128,6 @@ int_contract_payment_aggregates as (
     qualify row_number() over (partition by contract_id order by cycle_start_date desc) = 1
 ),
 
--- Background Checks
-background_checks as (
--- The qualify is to get rid of duplicated contract ids in the background checks table
-    select
-        bc.created_at,
-        bc.contract_oid
-    from {{ ref('stg_deel_verifications__background_checks') }} as bc
-    qualify
-        row_number() over (partition by bc.contract_oid order by bc.created_at asc) = 1
-),
-
 -- Active contract addons
 addons_aggregated as (
     select
@@ -441,11 +430,7 @@ final as (
             on
                 contracts.worker_profile_id::string = advance_eligibility.contractor_id
                 and d.date between advance_eligibility.validity_start_date and coalesce(advance_eligibility.validity_end_date, current_date())
-        left join background_checks as bc
-            on
-                c.contract_oid = bc.contract_oid
-                and d.date >= bc.created_at
-                and contracts.status not in ('completed', 'user_cancelled', 'cancelled')
+
         left join addons_aggregated as addons
             on
                 c.contract_id = addons.contract_id
@@ -463,4 +448,7 @@ final as (
 
 select *
 from final
-order by 2 -- order by date to improve query performance in downstream models (joins and filters mostly done on date)
+-- order by 2 -- order by date to improve query performance in downstream models (joins and filters mostly done on date)
+
+-- pipeline_error
+qualify row_number() over (partition by unique_key order by date asc) = 1
