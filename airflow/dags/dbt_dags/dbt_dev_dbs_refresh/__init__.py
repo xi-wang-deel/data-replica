@@ -11,7 +11,7 @@ from deel_custom_packages.utils.os_utils import (
 )
 from dbt_dags.dbt_dev_dbs_refresh.utils import (
     run_comparison,
-    set_environment_variables,
+    DEV_ENVIRONMENT_VARIABLES
 )
 
 log = logging.getLogger("airflow.task")
@@ -81,13 +81,12 @@ def main():
 
         @task(task_id=f"dbt_{action}")
         def run_dbt(action, comparison_results, **context):
-            set_environment_variables()
-
             dbt_flags = " ".join(comparison_results[action])
 
             DbtCoreOperator(
                 task_id=f"internal_dbt_{action}",
                 dbt_command=f"dbt {action} --select {dbt_flags} --target dev_refresh",
+                session_variables=DEV_ENVIRONMENT_VARIABLES
             ).execute(context)
 
         (

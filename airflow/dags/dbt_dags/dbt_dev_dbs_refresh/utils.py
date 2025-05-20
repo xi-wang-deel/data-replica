@@ -11,6 +11,14 @@ log = logging.getLogger(__name__)
 
 DEST_DIR = "/tmp/dbt_prod_manifest/"
 
+DEV_ENVIRONMENT_VARIABLES: dict = {
+    "SNOWFLAKE_TRANSFORMATION_DB": "DEV_TRANSFORMATION",
+    "SNOWFLAKE_ANALYTICS_DB": "DEV_ANALYTICS",
+    "SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB": "DEV_OUTBOUND_INTEGRATIONS",
+    "SNOWFLAKE_PEOPLE_ANALYTICS_DB": "DEV_PEOPLE_ANALYTICS",
+    "SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB": "DEV_CUSTOMER_ANALYTICS_REPORTING"
+}
+
 
 def run_dbt(dbt_command: list[str], manifest=None):
     """Executes a dbt command using the dbtRunner interface.
@@ -46,10 +54,13 @@ def set_environment_variables():
     This is needed to run the dbt build in the development environment, as it will use the correct
     databases for the development environment.
     """
-    os.environ["SNOWFLAKE_TRANSFORMATION_DB"] = "DEV_TRANSFORMATION"
-    os.environ["SNOWFLAKE_ANALYTICS_DB"] = "DEV_ANALYTICS"
-    os.environ["SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB"] = "DEV_OUTBOUND_INTEGRATIONS"
-    os.environ["SNOWFLAKE_PEOPLE_ANALYTICS_DB"] = "DEV_PEOPLE_ANALYTICS"
+
+    for environment_variable, value in DEV_ENVIRONMENT_VARIABLES.items():
+        logging.info(
+            f"Setting the value {value} to the environment variable {environment_variable}."
+        )
+
+        os.environ[environment_variable] = value
 
 
 def get_latest_manifest_version(bucket, prefix, file_name) -> str:
