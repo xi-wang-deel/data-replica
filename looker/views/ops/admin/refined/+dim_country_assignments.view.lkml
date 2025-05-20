@@ -65,7 +65,25 @@ view: +dim_country_assignments {
     group_label: "Assignee counts"
     description: "Unique count of assigned PRMs"
     sql: ${admin_profile_id} ;;
-    filters: [assigned_role: "PRM"]
+    filters: [assigned_role: "PRM,EOR PRM,GP PRM"]
+    drill_fields: [admin_profile_id, country_code, assigned_role, assigned_email, assigned_full_name]
+  }
+
+  measure: count_assigned_gp_prms {
+    type: count_distinct
+    group_label: "Assignee counts"
+    description: "Unique count of GP PRMs"
+    sql: ${admin_profile_id} ;;
+    filters: [assigned_role: "GP PRM"]
+    drill_fields: [admin_profile_id, country_code, assigned_role, assigned_email, assigned_full_name]
+  }
+
+  measure: count_assigned_eor_prms {
+    type: count_distinct
+    group_label: "Assignee counts"
+    description: "Unique count of EOR PRMs"
+    sql: ${admin_profile_id} ;;
+    filters: [assigned_role: "EOR PRM"]
     drill_fields: [admin_profile_id, country_code, assigned_role, assigned_email, assigned_full_name]
   }
 
