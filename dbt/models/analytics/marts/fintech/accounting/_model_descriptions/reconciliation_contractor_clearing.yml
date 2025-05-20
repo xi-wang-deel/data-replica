@@ -9,12 +9,16 @@ models:
       Reconciliation model between platform and netsuite for contractor clearing account. Represents all invoices paid by clients and payed in to contractors?
 
     columns:
-      - name: unique_key
+      - name: surrogate_key
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_clearing__unique_key") }}
         data_tests:
           - not_null
           - unique
+
+      - name: unique_key
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_clearing__unique_key") }}
 
       - name: ns_external_id
         description: |

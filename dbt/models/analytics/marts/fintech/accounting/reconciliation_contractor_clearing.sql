@@ -8,49 +8,11 @@
 ) }}
 
 with final as (
-    select
-        -- Primary Key
-        unique_key,
-
-        -- IDs
-        platform_invoice_id,
-        ns_journal_entry_id,
-
-        -- Strings
-        match_case_description,
-        source,
-        ns_invoice_id,
-        ns_transaction_id,
-        ns_link_to_inv_invoice_id,
-        ns_external_id,
-        ns_external_id_prefix,
-        ns_external_id_suffix,
-        ns_memo,
-        ns_created_by_email,
-
-        -- Numerics
-        platform_amount_usd,
-        platform_amount_lc,
-        ns_amount_usd,
-        ns_amount_lc,
-        diff_usd,
-        abs_diff_usd,
-
-        -- Booleans
-        is_amount_consistent,
-        ns_is_ns_automated_creation,
-
-        -- Dates
-        ns_transaction_date,
-        ns_posting_date,
-
-        -- Timestamps
-        platform_at
-
-        -- Semi-structured data
-
-    from {{ ref('int_netsuite_reconciliation_contractor_clearing') }}
+     {{ dbt_utils.union_relations([ref('int_netsuite_reconciliation_contractor_clearing'),ref('reconciliation_contractor_clearing_snapshot')]) }} --noqa
 )
 
-select *
+select
+    {{ dbt_utils.generate_surrogate_key(['unique_key','_dbt_source_relation','dbt_valid_from']) }} as surrogate_key,
+    iff(_dbt_source_relation like '%snapshot%', 'snapshot', 'live') as report_type,
+    * exclude (_dbt_source_relation)
 from final

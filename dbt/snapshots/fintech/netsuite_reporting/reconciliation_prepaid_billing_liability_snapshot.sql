@@ -13,6 +13,6 @@
 
     select
         *
-    from {{ ref('reconciliation_prepaid_billing_liability') }}
+    from {{ ref('int_netsuite_reconciliation_prepaid_billing_liability') }}
 
 {% endsnapshot %}

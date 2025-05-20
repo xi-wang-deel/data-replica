@@ -13,6 +13,6 @@
 
     select
         *
-    from {{ ref('reconciliation_contractor_clearing') }}
+    from {{ ref('int_netsuite_reconciliation_contractor_clearing') }}
 
 {% endsnapshot %}

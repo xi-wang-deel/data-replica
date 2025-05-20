@@ -8,12 +8,16 @@ models:
       Reconciles prepaid billing debit and credit invoices between the Netsuite accounting system and platform records
 
     columns:
-      - name: unique_key
+      - name: surrogate_key
         description: |
           {{ doc("int_netsuite_reconciliation_prepaid_billing_liability__unique_key") }}
         data_tests:
           - unique
           - not_null
+
+      - name: unique_key
+        description: |
+          {{ doc("int_netsuite_reconciliation_prepaid_billing_liability__unique_key") }}
 
       - name: invoice_id
         description: |
