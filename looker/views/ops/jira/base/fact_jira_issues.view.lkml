@@ -7218,7 +7218,7 @@ dimension_group: sla_starting_timer{
   }
 
   dimension: customfield_20277_product_line {
-    type: number
+    type: string
     label: "Product Line"
     group_label: "Payroll Success"
     sql: ${TABLE}.customfield_20277_product_line ;;
@@ -7228,7 +7228,7 @@ dimension_group: sla_starting_timer{
   }
 
   dimension: customfield_20279_responsible_team {
-    type: number
+    type: string
     label: "Responsible Team"
     group_label: "Payroll Success"
     sql: ${TABLE}.customfield_20279_responsible_team ;;
@@ -7248,7 +7248,7 @@ dimension_group: sla_starting_timer{
   }
 
   dimension: customfield_20281_gap {
-    type: number
+    type: string
     label: "GAP"
     group_label: "Payroll Success"
     sql: ${TABLE}.customfield_20281_gap ;;
