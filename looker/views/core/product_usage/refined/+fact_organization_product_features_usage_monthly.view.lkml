@@ -126,6 +126,23 @@ view: +fact_organization_product_features_usage_monthly {
     allowed_value: {label: "Feature: Deel Engage Adoption" value: "deel_engage_adoption"}
     allowed_value: {label: "Feature: IC Health Insurance" value: "contracts_ic_health_insurance"}
     allowed_value: {label: "Feature: Earned Wage Access" value: "earned_wage_access"}
+    allowed_value: {label: "Feature: Compliance CDD" value: "compliance_cdd"}
+    allowed_value: {label: "Feature: Documents - Custom Documents" value: "documents_custom_documents"}
+    allowed_value: {label: "Feature: Documents - DPA" value: "documents_dpa"}
+    allowed_value: {label: "Feature: Documents - Entity Documents" value: "documents_entity_documents"}
+    allowed_value: {label: "Feature: Documents - NDA" value: "documents_nda"}
+    allowed_value: {label: "Feature: Documents - Secure Vault" value: "documents_secure_vault"}
+    allowed_value: {label: "Feature: Documents - Client Secure Vault" value: "documents_client_secure_vault"}
+    allowed_value: {label: "Feature: Documents - Worker Secure Vault" value: "documents_worker_secure_vault"}
+    allowed_value: {label: "Feature: Mobile App" value: "mobile_app"}
+    allowed_value: {label: "Feature: Mobile App - Clients" value: "mobile_app_clients"}
+    allowed_value: {label: "Feature: Mobile App - Workers" value: "mobile_app_workers"}
+    allowed_value: {label: "Feature: Offboarding - Custom Terminations" value: "offboarding_custom_terminations"}
+    allowed_value: {label: "Feature: Offboarding - Termination Letters" value: "offboarding_termination_letters"}
+    allowed_value: {label: "Feature: Onboarding - Custom Onboarding" value: "onboarding_custom_onboarding"}
+    allowed_value: {label: "Feature: Onboarding - Mass Onboarding" value: "onboarding_mass_onboarding"}
+    allowed_value: {label: "Feature: Verifications Certn" value: "verification_certn"}
+    allowed_value: {label: "Feature: Verifications i9" value: "verifications_i9"}
     allowed_value: {label: "All features" value: "all"}
     description: "Use this parameter to select a product item to track."
   }
@@ -260,6 +277,23 @@ view: +fact_organization_product_features_usage_monthly {
           when ${feature_name} = 'deel_engage_adoption' then 'Feature: Deel Engage Adoption'
           when ${feature_name} = 'contracts_ic_health_insurance' then 'Feature: IC Health Insurance'
           when ${feature_name} = 'earned_wage_access' then 'Feature: Earned Wage Access'
+          when ${feature_name} = 'compliance_cdd' then 'Feature: Compliance CDD'
+          when ${feature_name} = 'documents_custom_documents' then 'Feature: Documents - Custom Documents'
+          when ${feature_name} = 'documents_dpa' then 'Feature: Documents - DPA'
+          when ${feature_name} = 'documents_entity_documents' then 'Feature: Documents - Entity Documents'
+          when ${feature_name} = 'documents_nda' then 'Feature: Documents - NDA'
+          when ${feature_name} = 'documents_secure_vault' then 'Feature: Documents - Secure Vault'
+          when ${feature_name} = 'documents_client_secure_vault' then 'Feature: Documents - Client Secure Vault'
+          when ${feature_name} = 'documents_worker_secure_vault' then 'Feature: Documents - Worker Secure Vault'
+          when ${feature_name} = 'mobile_app' then 'Feature: Mobile App'
+          when ${feature_name} = 'mobile_app_clients' then 'Feature: Mobile App - Clients'
+          when ${feature_name} = 'mobile_app_workers' then 'Feature: Mobile App - Workers'
+          when ${feature_name} = 'offboarding_custom_terminations' then 'Feature: Offboarding - Custom Terminations'
+          when ${feature_name} = 'offboarding_termination_letters' then 'Feature: Offboarding - Termination Letters'
+          when ${feature_name} = 'onboarding_custom_onboarding' then 'Feature: Onboarding - Custom Onboarding'
+          when ${feature_name} = 'onboarding_mass_onboarding' then 'Feature: Onboarding - Mass Onboarding'
+          when ${feature_name} = 'verification_certn' then 'Feature: Verifications Certn'
+          when ${feature_name} = 'verifications_i9' then 'Feature: Verifications i9'
           else ${feature_name}
         end ;;
     description: "Clean version of an feature name with indication whether it is feature, product or integration."
@@ -372,6 +406,23 @@ view: +fact_organization_product_features_usage_monthly {
           when ${output_metric_name} = 'count_time_tracking_shifts_submitted_30d' then 'Count of time tracking shifts submitted last 30 days'
           when ${output_metric_name} = 'count_dates_offboarding_features_used_30d' then 'Count of organizations that used offboarding tools'
           when ${output_metric_name} = 'pct_count_employees_used_earned_wage_access' then '% employees that used Earned Wage Access'
+          when ${output_metric_name} = 'cdd_processed_entities' then 'Count of entities with at least 1 completed CDD'
+          when ${output_metric_name} = 'count_sv_files' then 'Count of files uploaded to the Secure Vault'
+          when ${output_metric_name} = 'count_client_sv_files' then 'Count of files uploaded to the Client Secure Vault'
+          when ${output_metric_name} = 'count_worker_sv_files' then 'Count of files uploaded to the Worker Secure Vault'
+          when ${output_metric_name} = 'number_custom_documents' then 'Count of created custom documents'
+          when ${output_metric_name} = 'number_dpas_created' then 'Count of created DPA custom documents'
+          when ${output_metric_name} = 'number_ndas_created' then 'Count of created NDA custom documents'
+          when ${output_metric_name} = 'number_documents_submitted' then 'Count of submitted documents using Registration (Entity Documents)'
+          when ${output_metric_name} = 'count_client_mobile_app_users_last_30d' then 'Count of Client profiles logged into the Mobile App in the last month'
+          when ${output_metric_name} = 'count_worker_mobile_app_users_last_30d' then 'Count of Worker profiles logged into the Mobile App in the last month'
+          when ${output_metric_name} = 'count_mobile_app_users_last_30d' then 'Count of profiles logged into the Mobile App in the last month'
+          when ${output_metric_name} = 'number_termination_reasons' then 'Count of termination reasons created'
+          when ${output_metric_name} = 'number_termination_letters' then 'Count of termination letters created'
+          when ${output_metric_name} = 'count_workers_custom_step' then 'Count of organizations with a custom onboarding step completed'
+          when ${output_metric_name} = 'number_contracts_created_using_mass_onboarding' then 'Count of contracts created by Mass Onboarding'
+          when ${output_metric_name} = 'has_certn_account' then 'Has the Org created a Certn account?'
+          when ${output_metric_name} = 'active_i9_contracts' then 'Count of active US contracts with i9 completed'
           else ${output_metric_name}
         end ;;
     description: "Clean version of an output metric name."
