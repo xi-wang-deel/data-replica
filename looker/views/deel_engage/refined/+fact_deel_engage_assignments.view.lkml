@@ -48,6 +48,12 @@ view: +fact_deel_engage_assignments {
 
 #{
 
+  dimension: goal_owner_name {
+    label: "Goal Owner Name"
+    view_label: "Deel HQ Goals"
+    type: string
+    sql: ${assignments_goals.assignee_name} ;;
+  }
 
 
 #}

@@ -69,6 +69,12 @@ view: fact_deel_engage_assignments {
     description: "HRIS organization ID of the user"
   }
 
+  dimension: assignee_name {
+    type: string
+    sql: ${TABLE}.assignee_name ;;
+    description: "Assignee full name"
+  }
+
   dimension: organization_id {
     type: number
     sql: ${TABLE}.organization_id ;;

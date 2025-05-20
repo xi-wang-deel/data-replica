@@ -23,6 +23,8 @@ explore: dim_deel_engage_companies {
   view_label: "Companies"
   label: "Deel Engage"
 
+  fields: [ALL_FIELDS*, -assignments.goal_owner_name]
+
   join: dim_organization {
     view_label: ">>> Organization Dimensions"
     type: inner
@@ -52,6 +54,15 @@ explore: dim_deel_engage_companies {
     type: left_outer
     relationship: one_to_many
     sql_on: ${company_users.hris_organization_user_id} = ${assignments.hris_organization_user_id} ;;
+  }
+
+  join: assignments_goals {
+    view_label: "Deel HQ Goals"
+    from: fact_deel_engage_assignments
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${goals.goal_id} = ${assignments_goals.assignment_id} AND ${assignments_goals.assignment_type} = 'goal' ;;
+    fields: [assignments_goals.goal_owner_name]
   }
 
   join: career_frameworks {
