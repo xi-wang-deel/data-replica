@@ -42,6 +42,3 @@ with final as (
 
 select *
 from final
-
--- pipeline_error
-where payroll_event_id is not null
