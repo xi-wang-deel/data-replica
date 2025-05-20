@@ -31,6 +31,7 @@ final as (
         try_cast(parsed_hosts[0]:id::string as int) as calcom_user_id,
         recurringbookinguid as recurring_booking_id,
         icsuid as ics_user_id,
+        rescheduledfromuid as rescheduled_from_u_id,
 
         -- Strings
         title,
@@ -65,11 +66,11 @@ final as (
         try_cast(absenthost as boolean) as is_host_absent,
 
         -- Timestamps
-        createdat as created_at,
-        "START" as started_at,
-        "END" as ended_at,
-        updatedat as updated_at,
-        rescheduledfromuid as rescheduled_from_booking_id,
+        to_timestamp_tz(createdat) as created_at,
+        to_timestamp_tz("START") as started_at,
+        to_timestamp_tz(end) as ended_at,
+        to_timestamp_tz(updatedat) as updated_at,
+        _audit_created_date as audit_created_at,
 
         -- Semi-structured data
         parsed_attendees as attendees,
