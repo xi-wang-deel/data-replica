@@ -9,9 +9,7 @@
 
 -- TODO: Refactor into organization daily/monthly model
 
-with
-
-activities as ( -- Get the Gainsight activities related to the disengaged clients definition
+with activities as ( -- Get the Gainsight activities related to the disengaged clients definition
     select
         sf_account_id as account_id,
         activity_id,
@@ -27,24 +25,24 @@ activities as ( -- Get the Gainsight activities related to the disengaged client
 ),
 
 clients as ( -- Get all the clients in Gainsight that matches the conditions to be used for the metric
-    select distinct
+    select
         ch.partition_date,
-        do.organization_id,
-        ch.sfdc_account_id as account_id,
-        ch.csm_client_segment_gc,
-        ch.last_month_saas_revenue_gc as last_month_saas_revenue
-    from {{ ref('stg_gainsight_deel__company_history') }} as ch
-        left join {{ ref('dim_organization') }} as do
-            on ch.sfdc_account_id = do.account_id
+        sa.organization_id,
+        ch.account_id,
+        ch.csm_segment,
+        ch.last_month_saas_revenue
+    from {{ ref('int_gs_company_history') }} as ch
+    left join {{ ref('stg_deel_public__salesforce_accounts') }} as sa
+        on ch.account_id = sa.sf_account_id
     where
-        ch.sfdc_account_id is not null
+        ch.account_id is not null
         -- and csm_journey_gc = 'CSM Owned' -- Used in old definition but might be asked to be included back
         -- and last_month_saas_revenue_gc > 0 -- Used in old definition but might be asked to be included back
-        and lower(ch.status) = 'active'
-        and ch.slack_channel_name_gc is null
-    qualify
+        and ch.status = 'active'
+        and ch.slack_channel_name is null
+        qualify
         row_number()
-            over (partition by ch.partition_date, ch.sfdc_account_id order by ch.last_month_saas_revenue_gc desc nulls last, do.created_date desc)
+            over (partition by ch.partition_date, ch.account_id order by ch.last_month_saas_revenue desc nulls last, sa.created_at desc)
         = 1
 ),
 
@@ -53,7 +51,7 @@ spine as ( -- Gets a daily spine per Organization with their Gainsight informati
         dd.date as reporting_date,
         ac.organization_id,
         ac.account_id,
-        ac.csm_client_segment_gc,
+        ac.csm_segment,
         ac.last_month_saas_revenue
     from {{ ref('dim_date') }} as dd
         left join clients as ac
@@ -69,7 +67,7 @@ final as ( -- Provides organization disengaged status on daily level
         sp.reporting_date,
         sp.organization_id,
         sp.account_id,
-        coalesce(sp.csm_client_segment_gc, 'no_segment_assigned') as csm_segment,
+        coalesce(sp.csm_segment, 'no_segment_assigned') as csm_segment,
         sp.last_month_saas_revenue,
         max(ac.activity_date) as last_activity_date,
         max(iff(ac.type_name != 'Email', ac.activity_date, null)) as last_non_email_activity_date,

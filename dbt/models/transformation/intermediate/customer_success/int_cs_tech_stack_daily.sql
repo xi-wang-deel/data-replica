@@ -24,11 +24,11 @@ cs_onboarding as (
 
 onboarding_dates as ( -- First onboarding_completion_date record per org
     select
-        organization_id_2_gc as organization_id,
-        min(onboarding_completed_at_gc) as onboarding_completed_at_gc
-    from {{ ref('stg_gainsight_deel__company_history') }}
+        organization_id,
+        min(onboarding_completed_at) as onboarding_completed_at
+    from {{ ref('int_gs_company_history') }}
     where
-        onboarding_completed_at_gc is not null
+        onboarding_completed_at is not null
     group by 1
 ),
 
@@ -115,7 +115,7 @@ organization_enriched as (
         su2.name as csm_name,
         su2.manager_name as csm_manager_name,
         ed.is_active_in_month,
-        coalesce(cso.actual_go_live_date_corrected, od.onboarding_completed_at_gc) as onboarding_completion_date,
+        coalesce(cso.actual_go_live_date_corrected, od.onboarding_completed_at) as onboarding_completion_date,
         onboarding_completion_date is not null as is_onboarding_complete,
         ed.engagement_framework_status,
         ed.engagement_framework_score,
@@ -154,7 +154,7 @@ organization_enriched as (
                 bo.organization_id = od.organization_id
                 -- this join should only happen for self-onboarding companies (that don't exist in cs_onboarding)
                 and cso.organization_id is null
-                and isad.partition_date >= od.onboarding_completed_at_gc
+                and isad.partition_date >= od.onboarding_completed_at
         left join engagement_daily as ed
             on
                 isad.partition_date = ed.reporting_date

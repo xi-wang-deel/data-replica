@@ -170,12 +170,12 @@ revenue_monthly as ( -- Monthly revenue and number of rev generating primary pro
 
 gainsight_snapshot as ( -- Used to get CS segment before Gainsight daily snapshots started
     select
-        organization_id_2_gc as organization_id,
+        organization_id,
         partition_date,
-        csm_client_segment_gc as csm_client_segment,
-        slack_channel_id_gc as slack_channel_id,
-        csm_journey_gc as csm_journey
-    from {{ ref('stg_gainsight_deel__company_history') }}
+        csm_segment as csm_client_segment,
+        slack_channel_id,
+        csm_journey
+    from {{ ref('int_gs_company_history') }}
 ),
 
 first_gainsight_snapshot as (

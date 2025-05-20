@@ -25,29 +25,23 @@ cs_onboarding as (
     select
         organization_id,
         min(actual_go_live_date_corrected) as actual_go_live_date_corrected
-
     from {{ ref('cs_onboarding') }}
-
-    group by all
+    group by 1
 ),
 
 onboarding_dates as ( -- First onboarding_completion_date record per org
     select
-        organization_id_2_gc as organization_id,
-        min(onboarding_completed_at_gc) as onboarding_completed_at_gc
-
-    from {{ ref('stg_gainsight_deel__company_history') }}
-
-    where
-        onboarding_completed_at_gc is not null
-
-    group by all
+        organization_id,
+        min(onboarding_completed_at) as onboarding_completed_at
+    from {{ ref('int_gs_company_history') }}
+    where onboarding_completed_at is not null
+    group by 1
 ),
 
 daily_engagement_with_framework as (
     select
         de.*,
-        coalesce(cso.actual_go_live_date_corrected, od.onboarding_completed_at_gc) as onboarding_completion_date,
+        coalesce(cso.actual_go_live_date_corrected, od.onboarding_completed_at) as onboarding_completion_date,
         coalesce(onboarding_completion_date is not null, false) as is_onboarding_complete
     from
         daily_engagement as de
@@ -61,7 +55,7 @@ daily_engagement_with_framework as (
                 de.organization_id = od.organization_id
                 -- this join should only happen for self-onboarding companies (that don't exist in cs_onboarding)
                 and cso.organization_id is null
-                and de.reporting_date >= od.onboarding_completed_at_gc
+                and de.reporting_date >= od.onboarding_completed_at
 ),
 
 quarterly_target_baseline as (

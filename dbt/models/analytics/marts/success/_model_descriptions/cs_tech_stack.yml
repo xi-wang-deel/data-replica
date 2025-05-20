@@ -217,11 +217,11 @@ models:
 
       - name: csm_segment
         description: |
-          {{ doc("cs_tech_stack__csm_segment") }}
+          {{ doc("stg_gainsight_deel__company_history__csm_segment") }}
 
       - name: csm_journey
         description: |
-          {{ doc("int_organization_engagement_daily__csm_journey") }}
+          {{ doc("stg_gainsight_deel__company_history__csm_journey") }}
 
       - name: engagement_framework_status
         description: |
@@ -229,11 +229,11 @@ models:
 
       - name: hris_provider_main
         description: |
-          {{ doc("cs_tech_stack__hris_provider_main") }}
+          {{ doc("stg_gainsight_deel__company_history__hris_provider_main") }}
 
       - name: hris_provider_other
         description: |
-          {{ doc("cs_tech_stack__hris_provider_other") }}
+          {{ doc("stg_gainsight_deel__company_history__hris_provider_other") }}
 
       - name: hris_provider_final
         description: |
@@ -257,7 +257,7 @@ models:
       
       - name: contractor_eor_provider
         description: |
-          {{ doc("cs_tech_stack__contractor_eor_provider") }}
+          {{ doc("stg_gainsight_deel__company_history__contractor_eor_provider") }}
 
       - name: contractor_eor_provider_final
         description: |
@@ -281,11 +281,11 @@ models:
 
       - name: global_payroll_provider_main
         description: |
-          {{ doc("cs_tech_stack__global_payroll_provider_main") }}
+          {{ doc("stg_gainsight_deel__company_history__global_payroll_provider_main") }}
 
       - name: global_payroll_provider_other
         description: |
-          {{ doc("cs_tech_stack__global_payroll_provider_other") }}
+          {{ doc("stg_gainsight_deel__company_history__global_payroll_provider_other") }}
 
       - name: global_payroll_provider_final
         description: |
@@ -309,11 +309,11 @@ models:
 
       - name: domestic_payroll_provider_main
         description: |
-          {{ doc("cs_tech_stack__domestic_payroll_provider_main") }}
+          {{ doc("stg_gainsight_deel__company_history__domestic_payroll_provider_main") }}
 
       - name: domestic_payroll_provider_other
         description: |
-          {{ doc("cs_tech_stack__domestic_payroll_provider_other") }}
+          {{ doc("stg_gainsight_deel__company_history__domestic_payroll_provider_other") }}
 
       - name: domestic_payroll_provider_final
         description: |
@@ -337,7 +337,7 @@ models:
 
       - name: applicant_tracking_provider
         description: |
-          {{ doc("cs_tech_stack__applicant_tracking_provider") }}
+          {{ doc("stg_gainsight_deel__company_history__applicant_tracking_provider") }}
 
       - name: applicant_tracking_provider_final
         description: |

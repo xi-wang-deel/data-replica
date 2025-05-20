@@ -70,7 +70,7 @@ organization_monthly as (
         isam.account_id,
         isam.organization_id,
         lower(bo.name) as organization_name,
-        lower(ch.csm_client_segment_gc) as csm_segment,
+        ch.csm_segment,
         isam.account_csm_id as csm_id,
         sud.name as csm_name,
         lower(sud.email) as csm_email,
@@ -95,11 +95,11 @@ organization_monthly as (
             on
                 iocm.reporting_month = isam.reporting_month
                 and bo.account_id = isam.account_id
-        inner join {{ ref('stg_gainsight_deel__company_history') }} as ch
+        inner join {{ ref('int_gs_company_history') }} as ch
             on
                 isam.reporting_date = ch.partition_date
-                and isam.organization_id = ch.organization_id_2_gc
-                and lower(ch.csm_client_segment_gc) in ('ent l1', 'ent l2', 'ent l3', 'mm l1', 'mm l2', 'mm l3', 'smb l1', 'smb l2', 'smb l3')
+                and isam.organization_id = ch.organization_id
+                and ch.csm_segment in ('ent l1', 'ent l2', 'ent l3', 'mm l1', 'mm l2', 'mm l3', 'smb l1', 'smb l2', 'smb l3')
         inner join {{ ref('salesforce_users_daily') }} as sud
             on
                 isam.reporting_date = sud.partition_date

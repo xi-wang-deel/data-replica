@@ -58,9 +58,9 @@ revenue_windows as (
 
 all_segments as (
     select
-        organization_id_num_gc as organization_id,
+        organization_id,
         partition_date,
-        lower(csm_client_segment_gc) as csm_client_segment,
+        csm_segment as csm_client_segment,
         case
             when partition_date = date_trunc('month', partition_date)
                 then 'historical_segment'
@@ -68,15 +68,13 @@ all_segments as (
                 then 'segments_end_of_last_month'
         end as segment_type
     from
-        {{ ref('stg_gainsight_deel__company_history') }}
+        {{ ref('int_gs_company_history') }}
     where
-        organization_id_num_gc is not null
+        organization_id is not null
         and partition_date in (
             date_trunc('month', partition_date),
             last_day(date_trunc('month', current_date) - interval '1 month')
         )
-    -- filtering for just one partition date in case of duplicated per organization
-    qualify (row_number() over (partition by organization_id, partition_date order by partition_date desc)) = 1
 ),
 
 aggregated_revenue_data as (

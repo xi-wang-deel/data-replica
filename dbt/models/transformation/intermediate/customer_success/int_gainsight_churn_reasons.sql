@@ -9,16 +9,16 @@
 
 with gainsight_company_history_with_churn_reason as (
     select
-        try_to_numeric(organization_id_2_gc) as organization_id,
-        max_churn_month_gc as last_churn_month,
-        churn_main_reason_gc as churned_reason,
-        churn_subreason_gc as churned_sub_reason,
-        churn_subreason_addressable_gc as churned_addressable,
+        organization_id,
+        last_churn_month,
+        churned_reason,
+        churned_sub_reason,
+        churned_addressable,
         partition_date
-    from {{ ref('stg_gainsight_deel__company_history') }}
+    from {{ ref('int_gs_company_history') }}
     where
-        max_churn_month_gc is not null
-        and (churn_main_reason_gc is not null or churn_subreason_gc is not null)
+        last_churn_month is not null
+        and (churned_reason is not null or churned_sub_reason is not null)
 ),
 
 gainsight_company_churn_reason_with_max_date as (

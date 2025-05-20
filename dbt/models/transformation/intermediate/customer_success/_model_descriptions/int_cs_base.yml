@@ -1,0 +1,111 @@
+version: 2
+
+models:
+  - name: int_cs_base
+    config:
+      group: customer_success
+    description: |
+      This table holds the base for all CS downstream models. It has a daily, account granularity.
+    columns:
+      - name: account_date_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__account_date_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: account_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__account_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__organization_id") }}
+      
+      - name: csm_id
+        description: |
+          {{ doc("int_cs_base__csm_id") }}
+      
+      - name: csm_id_current
+        description: |
+          {{ doc("int_cs_base__csm_id_current") }}
+      
+      - name: organization_name
+        description: |
+          {{ doc("base_organization__name") }}
+      
+      - name: region_enriched
+        description: |
+          {{ doc("int_account_enriched_country__region_enriched") }}
+      
+      - name: sub_region_enriched
+        description: |
+          {{ doc("int_account_enriched_country__sub_region_enriched") }}
+      
+      - name: csm_journey
+        description: |
+          {{ doc("stg_gainsight_deel__company__csm_journey") }}
+      
+      - name: csm_segment
+        description: |
+          {{ doc("int_cs_base__csm_segment") }}
+      
+      - name: csm_name
+        description: |
+          {{ doc("int_cs_base__csm_name") }}
+      
+      - name: csm_manager_name
+        description: |
+          {{ doc("int_cs_base__csm_manager_name") }}
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_partition_date") }}
+
+      - name: onboarding_completion_date
+        description: |
+          {{ doc("int_cs_base__onboarding_completion_date") }}
+
+      - name: is_onboarding_complete
+        description: |
+          {{ doc("int_cs_base__is_onboarding_complete") }}
+      
+      - name: is_escalations_only
+        description: |
+          {{ doc("int_cs_base__is_escalations_only") }}
+
+      - name: hris_provider_main
+        description: |
+          {{ doc("stg_gainsight_deel__company_history__hris_provider_main") }}
+
+      - name: hris_provider_other
+        description: |
+          {{ doc("stg_gainsight_deel__company_history__hris_provider_other") }}
+      
+      - name: contractor_eor_provider
+        description: |
+          {{ doc("stg_gainsight_deel__company_history__contractor_eor_provider") }}
+      
+      - name: global_payroll_provider_main
+        description: |
+          {{ doc("stg_gainsight_deel__company_history__global_payroll_provider_main") }}
+      
+      - name: global_payroll_provider_other
+        description: |
+          {{ doc("stg_gainsight_deel__company_history__global_payroll_provider_other") }}
+      
+      - name: domestic_payroll_provider_main
+        description: |
+          {{ doc("stg_gainsight_deel__company_history__domestic_payroll_provider_main") }}
+
+      - name: domestic_payroll_provider_other
+        description: |
+          {{ doc("stg_gainsight_deel__company_history__domestic_payroll_provider_other") }}
+
+      - name: applicant_tracking_provider
+        description: |
+          {{ doc("stg_gainsight_deel__company_history__applicant_tracking_provider") }}
+      
+      - name: slack_channel_id
+        description: |
+          {{ doc("stg_gainsight_deel__company_history__slack_channel_id") }}

@@ -8,10 +8,6 @@ The Salesforce User ID of the assigned CSM to that Account in the reporting date
 Unique key of the model. Granular to Reporting Date & Organization ID
 {% enddocs %}
 
-{% docs int_organization_engagement_daily__csm_journey %}
-CSM Journey for the organization at the reporting date.
-{% enddocs %}
-
 {% docs int_organization_engagement_daily__csm_client_segment_at_date %}
 The CSM Segment at the reporting date. Assumes the first GS snapshot - Jan 23rd, 2024 - for dates before that.
 {% enddocs %}

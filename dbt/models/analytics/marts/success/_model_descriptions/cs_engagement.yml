@@ -31,7 +31,7 @@ models:
 
       - name: csm_journey
         description: |
-          {{ doc("int_organization_engagement_daily__csm_journey") }}
+          {{ doc("stg_gainsight_deel__company__csm_journey") }}
 
       - name: csm_client_segment_at_date
         description: |

@@ -131,21 +131,21 @@ aux as (
 
 company_history as (
     select
-        organization_id_2_gc,
+        organization_id,
         partition_date,
-        lower(csm_client_segment_gc) as csm_segment,
+        csm_segment,
         left(csm_segment, 3) as temp_csm_segment_aux,
-        lower(csm_journey_gc) as csm_journey,
-        coalesce(lower(csm_journey_gc) = 'escalations only', false) as is_escalations_only,
-        lower(hris_gc) as hris_provider_main,
-        lower(hris_other_gc) as hris_provider_other,
-        lower(contractor_eor_provider_gc) as contractor_eor_provider,
-        lower(global_payroll_gc) as global_payroll_provider_main,
-        lower(global_payroll_other_gc) as global_payroll_provider_other,
-        lower(domestic_payroll_gc) as domestic_payroll_provider_main,
-        lower(domestic_payroll_other_gc) as domestic_payroll_provider_other,
-        lower(applicant_tracking_software_gc) as applicant_tracking_provider
-    from {{ ref('stg_gainsight_deel__company_history') }}
+        csm_journey,
+        coalesce(csm_journey = 'escalations only', false) as is_escalations_only,
+        hris_provider_main,
+        hris_provider_other,
+        contractor_eor_provider,
+        global_payroll_provider_main,
+        global_payroll_provider_other,
+        domestic_payroll_provider_main,
+        domestic_payroll_provider_other,
+        applicant_tracking_provider
+    from {{ ref('int_gs_company_history') }}
 ),
 
 tech_stack_base as (
@@ -200,12 +200,12 @@ tech_stack_base as (
                     iff(ch.{{ column }} = 'other', '(other)', ch.{{ column }}) -- Convert 'other' to '(other)'
                 ) as {{ column }}_final
             {% endif %}
-        {% if not loop.last %},{% endif %}
+            {% if not loop.last %},{% endif %}
         {% endfor %}
     from organization_enriched as oe
         left join company_history as ch
             on
-                oe.organization_id = ch.organization_id_2_gc
+                oe.organization_id = ch.organization_id
                 and oe.reporting_date = ch.partition_date
 ),
 
@@ -228,7 +228,7 @@ tech_stack_lagged as (
         {% for column in provider_columns %}
             -- Fetch the previous day's value for each provider column
             prev_day.{{ column }}_final as {{ column }}_final_day_before
-            {% if not loop.last %},{% endif %}
+        {% if not loop.last %},{% endif %}
         {% endfor %}
     from tech_stack_base_with_key as current_day
     -- Perform a left join to get the previous day's data for comparison
@@ -245,7 +245,7 @@ filtered_tech_stack as (
         -- Keep only rows where at least one provider column has changed compared to the previous day
         {% for column in provider_columns %}
             {{ column }}_final is distinct from {{ column }}_final_day_before
-            {% if not loop.last %}or{% endif %}
+        {% if not loop.last %}or{% endif %}
         {% endfor %}
 ),
 
@@ -258,7 +258,7 @@ tech_stack_updates as (
                 when {{ column }}_final is distinct from {{ column }}_final_day_before
                     then reporting_date
             end) as last_{{ column }}_update
-            {% if not loop.last %},{% endif %}
+        {% if not loop.last %},{% endif %}
         {% endfor %}
     from filtered_tech_stack -- Use filtered dataset to track actual changes
     group by 1

@@ -9,22 +9,20 @@
 }}
 
 with monthly_snapshots as (
-    select distinct
+    select
         date_trunc('month', partition_date) as reporting_month,
         partition_date as reporting_date,
-        to_varchar(organization_id_2_gc) as organization_id,
+        to_varchar(organization_id) as organization_id,
         iff(
-            lower(csm_client_segment_gc) in ('smb - scale', 'smb - pooled scale'),
+            csm_segment in ('smb - scale', 'smb - pooled scale'),
             'smb - pooled scale',
-            lower(csm_client_segment_gc)
+            csm_segment
         ) as csm_client_segment,
-        lower(csm_journey_gc) as csm_journey,
-        lower(churn_main_reason_gc) as churn_main_reason,
-        lower(churn_subreason_gc) as churn_sub_reason
-
+        csm_journey,
+        churned_reason as churn_main_reason,
+        churned_sub_reason as churn_sub_reason
     from
-        {{ ref('stg_gainsight_deel__company_history') }}
-
+        {{ ref('int_gs_company_history') }}
     qualify
         row_number() over (partition by organization_id, reporting_month order by reporting_date desc) = 1
 ),
