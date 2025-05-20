@@ -1,0 +1,104 @@
+version: 2
+
+models:
+  - name: stg_deel__ipo_requests
+    config:
+      group: people
+    description: |
+      This staging file is for preparing the people_analytics_raw.google_sheets.ipo_requests source for downstream data modeling.
+    columns:
+      - name: key
+        description: |
+          {{ doc("stg_deel__ipo_requests__key") }}
+        data_tests:
+          - not_null
+          - unique
+          
+      - name: worker_id
+        description: |
+          {{ doc("stg_deel__ipo_requests__worker_id") }}
+      
+      - name: req_id
+        description: |
+          {{ doc("stg_deel__ipo_requests__req_id") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel__ipo_requests__created_at") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel__ipo_requests__status") }}
+      
+      - name: job_title
+        description: |
+          {{ doc("stg_deel__ipo_requests__job_title") }}
+      
+      - name: summary
+        description: |
+          {{ doc("stg_deel__ipo_requests__summary") }}
+      
+      - name: country
+        description: |
+          {{ doc("stg_deel__ipo_requests__country") }}
+      
+      - name: type_of_change_to_existing_approved_headcount
+        description: |
+          {{ doc("stg_deel__ipo_requests__type_of_change_to_existing_approved_headcount") }}
+      
+      - name: team_member_full_name
+        description: |
+          {{ doc("stg_deel__ipo_requests__team_member_full_name") }}
+      
+      - name: linked_issues
+        description: |
+          {{ doc("stg_deel__ipo_requests__linked_issues") }}
+      
+      - name: resolved_at
+        description: |
+          {{ doc("stg_deel__ipo_requests__resolved_at") }}
+      
+      - name: updated_month
+        description: |
+          {{ doc("stg_deel__ipo_requests__updated_month") }}
+      
+      - name: current_department
+        description: |
+          {{ doc("stg_deel__ipo_requests__current_department") }}
+      
+      - name: backfill_type
+        description: |
+          {{ doc("stg_deel__ipo_requests__backfill_type") }}
+      
+      - name: hiring_manager
+        description: |
+          {{ doc("stg_deel__ipo_requests__hiring_manager") }}
+      
+      - name: region
+        description: |
+          {{ doc("stg_deel__ipo_requests__region") }}
+      
+      - name: reason_for_role
+        description: |
+          {{ doc("stg_deel__ipo_requests__reason_for_role") }}
+      
+      - name: finance_department
+        description: |
+          {{ doc("stg_deel__ipo_requests__finance_department") }}
+      
+      - name: number_of_headcount_requested
+        description: |
+          {{ doc("stg_deel__ipo_requests__number_of_headcount_requested") }}
+      
+      - name: _row
+        description: |
+          {{ doc("stg_deel__ipo_requests___row") }}
+      
+      - name: market_tier
+        description: |
+          {{ doc("stg_deel__ipo_requests__market_tier") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel__ipo_requests___fivetran_synced") }}
+      

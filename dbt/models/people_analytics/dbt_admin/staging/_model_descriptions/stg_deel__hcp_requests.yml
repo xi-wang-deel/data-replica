@@ -1,0 +1,116 @@
+version: 2
+
+models:
+  - name: stg_deel__hcp_requests
+    config:
+      group: people
+    description: |
+      This staging file is for preparing the people_analytics_raw.google_sheets.hcp_requests source for downstream data modeling.
+    columns:
+      - name: key
+        description: |
+          {{ doc("stg_deel__hcp_requests__key") }}
+        data_tests:
+          - not_null
+          - unique
+          
+      - name: req_id
+        description: |
+          {{ doc("stg_deel__hcp_requests__req_id") }}
+      
+      - name: worker_id
+        description: |
+          {{ doc("stg_deel__hcp_requests__worker_id") }}
+      
+      - name: summary
+        description: |
+          {{ doc("stg_deel__hcp_requests__summary") }}
+      
+      - name: type_of_change_to_existing_approved_headcount
+        description: |
+          {{ doc("stg_deel__hcp_requests__type_of_change_to_existing_approved_headcount") }}
+      
+      - name: hiring_manager
+        description: |
+          {{ doc("stg_deel__hcp_requests__hiring_manager") }}
+      
+      - name: department_head
+        description: |
+          {{ doc("stg_deel__hcp_requests__department_head") }}
+      
+      - name: finance_department
+        description: |
+          {{ doc("stg_deel__hcp_requests__finance_department") }}
+      
+      - name: sales_product_line
+        description: |
+          {{ doc("stg_deel__hcp_requests__sales_product_line") }}
+      
+      - name: sales_sub_region
+        description: |
+          {{ doc("stg_deel__hcp_requests__sales_sub_region") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel__hcp_requests__status") }}
+      
+      - name: updated_month
+        description: |
+          {{ doc("stg_deel__hcp_requests__updated_month") }}
+      
+      - name: region
+        description: |
+          {{ doc("stg_deel__hcp_requests__region") }}
+      
+      - name: sales_region
+        description: |
+          {{ doc("stg_deel__hcp_requests__sales_region") }}
+      
+      - name: team_member_full_name
+        description: |
+          {{ doc("stg_deel__hcp_requests__team_member_full_name") }}
+      
+      - name: backfill_type
+        description: |
+          {{ doc("stg_deel__hcp_requests__backfill_type") }}
+      
+      - name: resolved_at
+        description: |
+          {{ doc("stg_deel__hcp_requests__resolved_at") }}
+      
+      - name: current_department
+        description: |
+          {{ doc("stg_deel__hcp_requests__current_department") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel__hcp_requests__created_at") }}
+      
+      - name: job_title
+        description: |
+          {{ doc("stg_deel__hcp_requests__job_title") }}
+      
+      - name: country
+        description: |
+          {{ doc("stg_deel__hcp_requests__country") }}
+      
+      - name: sales_segment
+        description: |
+          {{ doc("stg_deel__hcp_requests__sales_segment") }}
+      
+      - name: number_of_headcount_requested
+        description: |
+          {{ doc("stg_deel__hcp_requests__number_of_headcount_requested") }}
+      
+      - name: _row
+        description: |
+          {{ doc("stg_deel__hcp_requests___row") }}
+      
+      - name: market_tier
+        description: |
+          {{ doc("stg_deel__hcp_requests__market_tier") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel__hcp_requests___fivetran_synced") }}
+      

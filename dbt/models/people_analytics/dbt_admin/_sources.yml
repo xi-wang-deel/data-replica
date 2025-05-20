@@ -10,3 +10,5 @@ sources:
       - name: prp_case_logs
       - name: deel_jobs_list
       - name: compensation_ranges
+      - name: hcp_requests
+      - name: ipo_requests
