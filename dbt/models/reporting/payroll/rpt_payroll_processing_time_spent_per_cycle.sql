@@ -100,7 +100,9 @@ events_format as (
 
     from amp_events as ae
         inner join ms_task as mt
-            on ae.payroll_event_id = mt.payroll_event_id
+            on
+                ae.payroll_event_id = mt.payroll_event_id
+                and ae.last_client_report_download_at between mt.cycle_start_date and mt.cycle_end_date
 ),
 
 all_task_gp as (
