@@ -28,6 +28,6 @@
     from
         {{ ref('fact_contracts_activity') }}
     where
-        date between '2025-03-01' and '2025-03-10'
-        and contract_type_main = 'eor'
+        date between '2025-03-01' and '2025-04-01'
+        and contract_type_main = 'peo'
 {% endsnapshot %}
