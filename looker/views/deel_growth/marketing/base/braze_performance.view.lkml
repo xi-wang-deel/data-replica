@@ -161,6 +161,13 @@ view: braze_performance {
     value_format_name: decimal_1
   }
 
+  measure: num_demo_requests {
+    label: "# Demo Requests"
+    type: sum
+    sql: ${TABLE}.num_demo_requests ;;
+    description: "Count of demo requests generated coming from traffic source Braze"
+  }
+
   measure: email_open_rate_pct {
     label: "% Email Open Rate"
     type: number
