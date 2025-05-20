@@ -1,14 +1,43 @@
 {% macro define_paid_ads_okr_channel() %}
-     case
-        when funnel_stage in ('conversion', 'consideration') then (
-            case
-                when marketing_program in ('paid_search', 'paid_brand_search') and utm_source not in ('google', 'bing') then funnel_stage || ' - ' || 'test paid-search'
-                when marketing_program = 'paid_social' then funnel_stage || ' - ' || 'test paid-social'
-                when marketing_program = 'paid_other' and utm_source in ('google', 'youtube') then funnel_stage || ' - ' || 'google/yt' end
-        )
-        when funnel_stage not in ('conversion', 'consideration') and utm_source = 'quora' then funnel_stage || ' - ' || 'test paid-social'
-        when funnel_stage = 'consideration' and marketing_program = 'paid_other' and utm_source = 'bing' then funnel_stage || ' - ' || 'test paid-social'
-        when funnel_stage in ('awareness', 'consideration') and utm_source = 'demandbase' then funnel_stage || ' - ' || 'test display'
-        when funnel_stage = 'awareness' and utm_source in ('google','youtube') then funnel_stage || ' - ' || 'google/yt'
-        else funnel_stage || ' - ' || utm_source end
+    case
+        -- Acquisition
+        when utm_source = 'google' and funnel_stage = 'conversion' and marketing_program = 'paid_search' then 'Acq - Google Search'
+        when utm_source in ('google','youtube') and funnel_stage = 'conversion' and ad_type = 'dis' then 'Acq - Google/YT Display'
+        when utm_source = 'bing' and funnel_stage = 'conversion' then 'Acq - Bing'
+        when utm_source = 'facebook' and funnel_stage = 'conversion' then 'Acq - Meta'
+        when (ad_type = 'video' or utm_source = 'mntn') and funnel_stage = 'conversion' then 'Acq - CTV'
+        when utm_source = 'linkedin' and funnel_stage = 'conversion' then 'Acq - LinkedIn'
+        when marketing_program = 'listicle_leadbuy_listing' then 'Acq - ReviewSites/PaidListicle/LeadBuy'
+        when funnel_stage = 'conversion' and marketing_program = 'paid_search' then 'Acq - Test Paid-Search'
+        when funnel_stage = 'conversion' and marketing_program = 'paid_social' then 'Acq - Test Paid-Social'
+        when marketing_program = 'paid_search' and utm_source in ('google','googlr') and funnel_stage != 'consideration' then 'Acq - Google Search'
+        when utm_source = 'quora' and funnel_stage not in ('conversion', 'consideration') then 'Acq - Test Paid-Social'
+        when funnel_stage = 'conversion' then 'Acq - TestChannels'
+        -- Awareness
+        when utm_source = 'facebook' and funnel_stage = 'awareness' then 'Aware - Meta'
+        when (ad_type = 'video' or utm_source = 'mntn') and funnel_stage = 'awareness' then 'Aware - CTV'
+        when utm_source = 'linkedin' and funnel_stage = 'awareness' then 'Aware - LinkedIn'
+        when utm_source = 'tiktok' and funnel_stage = 'awareness' then 'Aware - Tiktok'
+        when utm_source in ('google','youtube') and funnel_stage = 'awareness' then 'Aware - Google/YT'
+        when utm_source = 'demandbase' and funnel_stage = 'awareness' then 'Aware - Test Display'
+        when ad_type = 'podcast' and funnel_stage = 'awareness' then 'Aware - Podcast'
+        when utm_source = 'xing' and funnel_stage = 'awareness' then 'Aware - Test Display'
+        when utm_source = 'reddit' and funnel_stage = 'awareness' then 'Aware - Test Paid Social'
+        -- Consider
+        when utm_source = 'facebook' and funnel_stage = 'consideration' then 'Consider - Meta'
+        when (ad_type = 'video' or utm_source = 'mntn') and funnel_stage = 'consideration' then 'Consider - CTV'
+        when utm_source = 'linkedin' and funnel_stage = 'consideration' then 'Consider - LinkedIn'
+        when utm_source = 'bing' and funnel_stage = 'consideration' and ad_type != 'native' then 'Consider - Bing'
+        when utm_source = 'google' and funnel_stage = 'consideration' and marketing_program = 'paid_search' then 'Consider - Google Search'
+        when utm_source in ('google','youtube') and funnel_stage = 'consideration' then 'Consider - Google/YT Display'
+        when ad_type = 'sponnewsletter' and funnel_stage = 'consideration'  then 'Consider - Newsletter'
+        when ad_type = 'consynd' and funnel_stage = 'consideration' then 'Consider - ContentSync'
+        when ad_type = 'sponpost' and funnel_stage = 'consideration' then 'Consider - SponsoredPost'
+        when funnel_stage = 'consideration' and marketing_program = 'paid_search' then 'Consider - Test Paid-Search'
+        when funnel_stage = 'consideration' and marketing_program = 'paid_social' then 'Consider - Test Paid-Social'
+        when utm_source = 'demandbase' and funnel_stage = 'consideration' then 'Consider - Test Display'
+        when ad_type = 'native' and utm_source = 'bing' and funnel_stage = 'consideration' then 'Consider - Test Paid-Social'
+        when funnel_stage = 'consideration' then 'Consider - TestChannels'
+        else 'other'
+    end
 {% endmacro %}
