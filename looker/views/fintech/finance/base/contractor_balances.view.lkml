@@ -286,6 +286,12 @@ view: contractor_balances {
     sql: ${TABLE}.transaction_subtype ;;
   }
 
+  dimension: contract_contractor_type {
+    type: string
+    description: "Identifies if the contract has both profile and contract as IC"
+    sql: ${TABLE}.contract_contractor_type ;;
+  }
+
 #}
 
 ##################
