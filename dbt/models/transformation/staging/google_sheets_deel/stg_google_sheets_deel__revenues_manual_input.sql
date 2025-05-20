@@ -19,6 +19,7 @@ with final as (
         currency,
         amount_usd,
         amount_in_local_currency,
+        fx_rate,
         revenue_date,
         sales_revenue_date
     from {{ source('google_sheets', 'revenues_manual_input') }}
