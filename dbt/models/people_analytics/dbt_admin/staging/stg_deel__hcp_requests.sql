@@ -28,7 +28,7 @@ with final as (
         sales_sub_region_text_ as sales_sub_region,
         status,
         updated_month,
-        region_tech_,
+        region_tech_ as region,
         sales_region_text_ as sales_region,
         team_member_full_name,
         backfill_type,
