@@ -154,6 +154,18 @@ view: fact_compliance_documents {
     description: "Timestamp of when the file was rejected"
   }
 
+  dimension: hours_to_first_review {
+    type: number
+    label: "Hours to First Review (Approval or Rejection)"
+    sql:
+    datediff(
+      hour,
+      ${file_created_at_raw},
+      coalesce(${file_approved_at_raw}, ${file_first_rejected_at_raw})
+    ) ;;
+    description: "Time in hours from file submission to first review action, either approval or rejection."
+  }
+
   dimension: title {
     type: string
     sql: ${TABLE}.title ;;
