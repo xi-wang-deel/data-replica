@@ -12,3 +12,7 @@ unique key
 Supplementary id for assignments which require two ids
 {% enddocs %}
 
+{% docs int_deel_engage_assignments__assignee_name %}
+Assignee full name
+{% enddocs %}
+

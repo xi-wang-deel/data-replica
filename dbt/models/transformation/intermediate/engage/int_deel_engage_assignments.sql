@@ -120,6 +120,24 @@ union_cte as (
 
 ),
 
+names as (
+    select
+        union_cte.assignment_id,
+        union_cte.supplementary_assignment_id,
+        union_cte.created_at,
+        union_cte.updated_at,
+        union_cte.hris_organization_user_id,
+        concat(hp.first_name, ' ', hp.last_name) as assignee_name,
+        union_cte.organization_id,
+        union_cte.assignment_type
+    from union_cte
+        left join {{ ref('stg_deel_public__hris_organization_users') }} as u
+            on union_cte.hris_organization_user_id = u.hris_organization_user_id
+        left join {{ ref('int_hris_profiles') }} as hp
+            on u.hris_profile_id = hp.hris_profile_id
+
+),
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['assignment_id', 'hris_organization_user_id', 'created_at']) }} as unique_key,
@@ -128,9 +146,10 @@ final as (
         created_at,
         updated_at,
         hris_organization_user_id,
+        assignee_name,
         organization_id,
         assignment_type
-    from union_cte
+    from names
 )
 
 select * from final

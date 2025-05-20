@@ -27,6 +27,10 @@ models:
         description: |
           {{ doc("stg_deel_public__hris_organization_users__hris_organization_user_id") }}
 
+      - name: assignee_name
+        description: |
+          {{ doc("int_deel_engage_assignments__assignee_name") }}
+
       - name: assignment_type
         description: |
           {{ doc("int_deel_engage_assignments__assignment_type") }}
