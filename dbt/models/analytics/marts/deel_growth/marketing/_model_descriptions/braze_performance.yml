@@ -96,3 +96,7 @@ models:
       - name: num_sales_qualified
         description: |
           {{ doc('braze_performance__num_sales_qualified') }}
+
+      - name: num_demo_requests
+        description: |
+          {{ doc('braze_performance__num_demo_requests') }}
