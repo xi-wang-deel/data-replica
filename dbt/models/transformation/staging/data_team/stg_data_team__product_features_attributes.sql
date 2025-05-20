@@ -1,4 +1,4 @@
--- stg_data_team__product_features_attributes.sql
+-- stg_data_team__product_features_attributes
 
 {{ config(
     materialized = 'view',

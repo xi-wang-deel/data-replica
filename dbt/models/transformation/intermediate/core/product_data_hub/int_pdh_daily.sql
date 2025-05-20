@@ -133,6 +133,11 @@
 'sales_deel_premium',
 'sales_deel_gp_treasury_services',
 'sales_deel_payroll_connect',
+'sales_deel_immigration',
+'sales_entity_setup',
+'sales_equity_consulting',
+'sales_managed_hr',
+'sales_consulting_services'
 ] %}
 
 with max_reporting_dates as (
