@@ -46,6 +46,27 @@ int_deel_ai_conversations as (
     from {{ ref('int_deel_ai_chat_support_conversations') }}
 ),
 
+int_payslip_enriched as (
+    select
+        payroll_event_external_id as payroll_event_id,
+        contract_id as employee_contract_id,
+        contract_oid as employee_contract_oid,
+        worker_email,
+        cycle_start_date,
+        cycle_end_date,
+        payslip_published_at,
+        lead(payslip_published_at) over (
+            partition by worker_email
+            order by payslip_published_at
+        ) as next_payslip_published_at
+    from
+        {{ ref('int_payslip_enriched') }}
+    where
+        payroll_event_type = 'REGULAR'
+        and net_pay > 0
+        and payslip_published_at is not null
+),
+
 jira_assignees as (
     select
         issue_key,
@@ -60,6 +81,8 @@ jira_assignees as (
 ticket_movement_and_linked_ticket_metrics as (
     select
         e.root_ticket_id,
+        min(t.ticket_linked_organization_id) as ticket_linked_organization_id,
+        min(t.payroll_affected_employee_email) as payroll_affected_employee_email,
         min(e.event_started_at) as zd_ticket_first_created_at,
         max(case when e.event_category_activity_rank_desc = 1 then e.event_ended_at end) as solved_at,
         min_by(
@@ -139,6 +162,9 @@ final as (
         root_ticket.deel_ai_conversation_id,
         tm.last_movement_linked_id,
         root_ticket.requester_id,
+        coalesce(root_ticket.ticket_linked_organization_id, tm.ticket_linked_organization_id) as organization_id,
+        coalesce(root_ticket.affected_employee_contract_id, paywkr.employee_contract_id, paycl.employee_contract_id) as employee_contract_id,
+        coalesce(root_ticket.payroll_event_id, paywkr.payroll_event_id, paycl.payroll_event_id) as payroll_event_id,
 
         -- Strings
         tm.groups_list,
@@ -153,8 +179,11 @@ final as (
         root_ticket.custom_domain as domain,
         root_ticket.custom_product_team as product_team, --will update name later
         root_ticket.product_vertical,
+        root_ticket.business_unit,
+        root_ticket.primary_product_code,
         requester.last_created_profile_type as profile_type,
         requester.worker_type,
+        requester.email as requester_email,
         last_ticket.status as last_ticket_status,
         last_issue.status_category as last_issue_status,
         coalesce(
@@ -259,6 +288,21 @@ final as (
 
         left join int_deel_ai_conversations as deel_ai
             on root_ticket.deel_ai_conversation_id = deel_ai.conversation_id
+
+        left join int_payslip_enriched as paywkr -- join to get workers payroll_event_id when its missing
+            on
+                om.created_at >= paywkr.payslip_published_at
+                and om.created_at < coalesce(paywkr.next_payslip_published_at, current_date)
+                and requester.email = paywkr.worker_email
+                --and tm.last_group_category = 'Payroll'
+                and root_ticket.payroll_event_id is null
+        left join int_payslip_enriched as paycl  -- join to get clients payroll_event_id when its missing
+            on
+                om.created_at >= paycl.payslip_published_at
+                and om.created_at < coalesce(paycl.next_payslip_published_at, current_date)
+                and tm.payroll_affected_employee_email = paycl.worker_email
+                --and tm.last_group_category = 'Payroll'
+                and root_ticket.payroll_event_id is null
 
     where
         root_ticket.exclude_from_analytics = false

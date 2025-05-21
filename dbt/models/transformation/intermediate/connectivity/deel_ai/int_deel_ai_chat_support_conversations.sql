@@ -53,10 +53,12 @@ aggregates as (
     select
         conversation_id,
         sunshine_conversation_id,
+        organization_id,
         first_ticket_id,
         chat_support_conversation_status,
         profile_type,
         worker_type,
+        user_email,
         channel,
         zd_mapped_root_cause,
         reason_for_chat,
@@ -88,11 +90,13 @@ final as (
         a.conversation_id,
         a.sunshine_conversation_id,
         a.first_ticket_id,
+        a.organization_id,
 
         -- Strings
         a.chat_support_conversation_status,
         a.profile_type,
         a.worker_type,
+        a.user_email,
         a.channel,
         a.reason_for_chat,
         a.zd_mapped_root_cause,

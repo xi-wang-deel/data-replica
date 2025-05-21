@@ -69,6 +69,34 @@ paygroup_admin_tags as ( --CTE to get organizations tagged as paygroup in Admin
         tag_name in ('paygroup', 'pay group customer')
 ),
 
+int_contracts as (
+    select
+        contract_id,
+        contract_oid,
+        worker_email
+    from {{ ref('int_contracts') }}
+),
+
+payroll_communication_center as ( --CTE to add datapoints coming from  PCC
+    select
+        zendesk_ticket_id,
+        legal_entity_id,
+        affected_employee_contract_id,
+        payroll_event_id
+    from {{ ref('stg_deel_public__payroll_support_requests') }}
+    group by all
+),
+
+payroll_affected_employee as (--CTE to get employee affected from ticket messages
+    select
+        tb.ticket_id,
+        ic.worker_email as payroll_affected_employee_email
+    from
+        tickets_base as tb
+        left join int_contracts as ic
+            on tb.payroll_affected_employee_contract_oid = ic.contract_oid
+),
+
 final as (
     select
         t.ticket_id,
@@ -484,7 +512,12 @@ final as (
         field_history.first_assigned_at,
         field_history.first_closed_at,
         field_history.solved_at,
-        field_history.first_open_at
+        field_history.first_open_at,
+
+        pcc.legal_entity_id,
+        pcc.affected_employee_contract_id,
+        pcc.payroll_event_id,
+        pae.payroll_affected_employee_email
 
 
     from
@@ -507,6 +540,10 @@ final as (
             on t.ticket_id = aisat.ticket_id
         left join ai_rca_grouping as airca
             on t.ticket_id = airca.ticket_id
+        left join payroll_communication_center as pcc
+            on t.ticket_id = pcc.zendesk_ticket_id
+        left join payroll_affected_employee as pae
+            on t.ticket_id = pae.ticket_id
 )
 
 select

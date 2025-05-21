@@ -83,6 +83,10 @@ models:
         description: |
           {{ doc("deel_wiki_conversations__user_type") }}
 
+      - name: user_email
+        description: |
+          {{ doc("deel_wiki_conversations__user_email") }}
+
       - name: user_category
         description: |
           {{ doc("deel_wiki_conversations__user_category") }}

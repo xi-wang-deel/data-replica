@@ -1306,3 +1306,5 @@ models:
       - name: fintech_escalation_type
         description: |
           {{ doc("zendesk_support_deel_tickets__fintech_escalation_type") }}
+          
+

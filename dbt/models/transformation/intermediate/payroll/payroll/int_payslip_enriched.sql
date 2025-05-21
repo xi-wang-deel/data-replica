@@ -17,7 +17,8 @@ with payslips_source as (
         payslips.ai_invalidation_reason:"payCycleMatches"::boolean as is_pay_cycle_matched,
         contracts.contract_id,
         contracts.contract_oid,
-        contracts.contract_type_main
+        contracts.contract_type_main,
+        contracts.worker_email
     from {{ ref('stg_deel_public__payslips') }} as payslips
         left join {{ ref('stg_deel_public__eor_contracts') }} as eorc
             on payslips.eor_contract_id = eorc.eor_contract_id
@@ -185,6 +186,7 @@ final as (
 
         -- Strings
         payslips.contract_type_main,
+        payslips.worker_email,
         payroll_events.payroll_event_type,
         payslips.filename,
         payslips.payslip_status,

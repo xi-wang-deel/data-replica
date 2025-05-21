@@ -25,6 +25,7 @@ with conversations as (
         user_type,
         profile_type,
         user_category,
+        user_email,
         channel,
         worker_type,
         created_at
@@ -151,6 +152,7 @@ final as (
         conversations.user_type,
         conversations.profile_type,
         conversations.user_category,
+        conversations.user_email,
         conversations.channel,
         conversations.worker_type,
         chat_support_tags.reason_for_chat,

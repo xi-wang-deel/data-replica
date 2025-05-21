@@ -60,6 +60,10 @@ models:
         description: |
           {{ doc("int_payslip_enriched__contract_type_main") }}
 
+      - name: worker_email
+        description: |
+          {{ doc("int_contracts__worker_email") }}
+
       - name: count_payslip_approver
         description: |
           {{ doc("int_payslip_enriched__count_payslip_approver") }}

@@ -143,10 +143,18 @@ organizations as (
     from {{ ref('stg_zendesk_support_deel__organizations') }}
 ),
 
-comment_type as (
+first_comment_type as (
     select
         ticket_id,
-        is_public
+        is_public,
+        regexp_replace(
+            regexp_substr(
+                body,
+                'https://admin\\.deel\\.network/contracts/[a-zA-Z0-9_-]+/(overview|details)'
+            ),
+            'https://admin\\.deel\\.network/contracts/|/(overview|details)',
+            ''
+        ) as payroll_affected_employee_contract_oid
     from {{ ref('stg_zendesk_support_deel__tickets_comments') }}
     qualify row_number() over (partition by ticket_id order by created) = 1
 ),
@@ -368,6 +376,7 @@ final as (
         b.is_default as brand_is_default,
         (coalesce(tickets.custom_root_cause_support, '') in {{ spam_rc_list }}) as is_spam_root_cause,
         c.is_public as first_comment_is_public,
+        c.payroll_affected_employee_contract_oid,
 
         -- Dates
 
@@ -408,8 +417,9 @@ final as (
             on airc.ai_root_cause = cm2.root_cause_raw_name
         left join organizations as o
             on tickets.organization_id = o.organization_id
-        left join comment_type as c
+        left join first_comment_type as c
             on tickets.ticket_id = c.ticket_id
+
     -- removes duplicates due to sunshine error --noqa
     where contains(all_tags.all_tags_aggregated, 'sunshine_error1201') = false --noqa
         and tickets.status != 'deleted'

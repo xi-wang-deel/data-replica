@@ -23,6 +23,9 @@ joined as (
     select
         zd.root_ticket_id,
         zd.deel_ai_conversation_id,
+        zd.organization_id,
+        zd.employee_contract_id,
+        zd.payroll_event_id,
         -- TODO: fix the below on the connectivity model to capture missing conversation_id in some ZD tickets
         iff(zd.was_started_in_ai, 'AI', 'agent') as support_case_initiated_with, --hotfix to cover missing email cases from the connectivity model where deel_ai_conversation_id is missing in the ZD ticket
         'agent' as support_case_closed_by,
@@ -54,6 +57,7 @@ joined as (
         zd.product_vertical,
         coalesce(zd.profile_type, deel_ai.profile_type) as profile_type,
         coalesce(zd.worker_type, deel_ai.worker_type) as worker_type,
+        zd.requester_email,
         zd.csats_submitted as zd_csats_submitted,
         zd.negative_csats_submitted as negative_zd_csats_submitted,
         zd.csat_total_score as zd_csat_total_score,
@@ -96,6 +100,9 @@ joined as (
     select
         null as root_ticket_id,
         conversation_id as deel_ai_conversation_id,
+        organization_id,
+        null as employee_contract_id,
+        null as payroll_event_id,
         'AI' as support_case_initiated_with,
         'AI' as support_case_closed_by,
         conversation_initiated_at as created_at,
@@ -126,6 +133,7 @@ joined as (
         product_vertical_label as product_vertical, --when root cause for Ai chat is added, this will be filled
         profile_type,
         worker_type,
+        user_email as requester_email,
         0 as zd_csats_submitted,
         0 as negative_zd_csats_submitted,
         null as zd_csat_total_score,
@@ -180,6 +188,9 @@ final as (
         -- IDs
         joined.root_ticket_id,
         cast(joined.deel_ai_conversation_id as integer) as deel_ai_conversation_id,
+        joined.organization_id,
+        joined.employee_contract_id,
+        joined.payroll_event_id,
 
         -- Strings
         joined.support_case_initiated_with,
@@ -198,6 +209,7 @@ final as (
         joined.domain,
         nullif(joined.profile_type, 'unknown') as profile_type,
         nullif(joined.worker_type, 'unknown') as worker_type,
+        joined.requester_email,
         joined.support_case_status,
         joined.case_type,
 

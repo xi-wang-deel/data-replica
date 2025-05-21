@@ -110,6 +110,14 @@ organization_zd_tickets_monthly as (
     {% endif %}
 ),
 
+organization_ops_support_cases_monthly as (
+    select *
+    from {{ ref('int_organization_ops_support_cases_monthly') }}
+    {% if is_incremental() %}
+      where reporting_month >= '{{ max_date }}' -- noqa
+    {% endif %}
+),
+
 organization_nps_monthly as (
     select *
     from {{ ref('int_organization_nps_monthly') }}
@@ -227,6 +235,12 @@ final as ( -- join all aggregations together and use date spine to represent all
         oztm.zd_nrt_instances,
         oztm.zd_total_business_seconds_used_to_fulfill_frt,
         oztm.zd_total_business_seconds_used_to_fulfill_nrt,
+
+        -- OPS Support Cases counts
+        oscm.total_ops_support_cases_created,
+        oscm.total_ops_support_cases_created_payroll,
+        oscm.is_top_1000_total_cases,
+        oscm.is_top_1000_payroll_cases,
 
         -- nps scores
         onm.nps_rating_total,
@@ -364,6 +378,8 @@ final as ( -- join all aggregations together and use date spine to represent all
             on acods.unique_key = ogm.unique_key
         left join organization_zd_tickets_monthly as oztm
             on acods.unique_key = oztm.unique_key
+        left join organization_ops_support_cases_monthly as oscm
+            on acods.unique_key = oscm.unique_key
         left join organization_closed_won_monthly as ocwm
             on acods.unique_key = ocwm.unique_key_w_org
         left join organization_nps_monthly as onm
