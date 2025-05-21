@@ -24,7 +24,7 @@ with eor_contracts as (
 final as (
     select
         eor.eor_legal_entity_id as "Werkgever_code",
-        eor.contract_oid as "Werknemer_code",
+        coalesce(tor.contract_oid, eor.contract_oid) as "Werknemer_code",
         case
             when tor.time_off_type = 'Sick leave - NL' then 'Z'
             when tor.time_off_type = 'Maternity leave - NL' then 'ZWA'
@@ -50,7 +50,9 @@ final as (
 
     from {{ ref('time_off_requests') }} as tor
         left join eor_contracts as eor
-            on tor.requestor_profile_id = eor.employee_profile_id
+            on
+                tor.contract_oid = eor.contract_oid
+                or tor.requestor_profile_id = eor.employee_profile_id
         left join {{ ref('base_organization') }} as do
             on tor.organization_id = do.organization_id
     where
