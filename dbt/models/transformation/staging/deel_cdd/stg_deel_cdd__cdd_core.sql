@@ -16,6 +16,7 @@ with final as (
         -- IDs
         organization_id,
         legal_entity_id,
+        contractor_id,
 
         -- Strings
         type,

@@ -1259,9 +1259,17 @@ explore: contract {
 
     join: fact_cdd_core {
       view_label: "VER CDD Core"
-      type: left_outer
+      type: full_outer
       sql_on: ${dim_legal_entity.legal_entity_id} = ${fact_cdd_core.legal_entity_id};;
-      relationship: one_to_many
+      relationship: one_to_one
+    }
+
+    join: fact_cdd_core_contractors {
+      from: fact_cdd_core
+      view_label: "VER Contractors CDD Core"
+      type: left_outer
+      sql_on: ${dim_profile.profile_id} = ${fact_cdd_core_contractors.contractor_id};;
+      relationship: one_to_one
     }
 
     join: fact_aml_screenings {

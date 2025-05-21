@@ -40,6 +40,7 @@ final as (
         core.cdd_core_id,
         core.organization_id,
         core.legal_entity_id,
+        core.contractor_id,
         ent.created_at as legal_entity_created_at,
         core.type,
         core.status,

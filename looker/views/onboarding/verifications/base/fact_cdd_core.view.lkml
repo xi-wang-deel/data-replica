@@ -42,6 +42,12 @@ view: fact_cdd_core {
     description: "unique id for the cdd legal entity"
   }
 
+  dimension: contractor_id {
+    type: number
+    sql: ${TABLE}.contractor_id ;;
+    description: "unique id for the cdd contractor"
+  }
+
   dimension: type {
     type: string
     sql: ${TABLE}.type ;;

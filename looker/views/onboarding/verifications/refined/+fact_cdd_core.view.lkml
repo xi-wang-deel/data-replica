@@ -67,6 +67,12 @@ view: +fact_cdd_core {
     description: "date the cdd process is completed"
   }
 
+  dimension: cdd_core_type {
+    type: string
+    sql: case when ${legal_entity_id} is not null then 'Entity' else 'Contractor' end ;;
+    description: "Type of profile the cdd was performed on"
+  }
+
 
 #}
 
