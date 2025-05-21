@@ -18,7 +18,6 @@
     }
 %}
 
-
 with business_units as (
     select * from {{ ref('business_unit_campaign_category_mapping') }}
 ),
