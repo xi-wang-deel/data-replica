@@ -7,3 +7,4 @@ sources:
       - name: termination_tracker
       - name: headcount_tracker
       - name: hris_profiles_change_requests
+      - name: historical_pmc

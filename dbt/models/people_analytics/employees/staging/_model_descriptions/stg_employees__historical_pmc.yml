@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_employees__historical_pmc
+    config:
+      group: people
+    description: |
+      This staging file is for preparing the people_analytics_raw.google_sheets.historical_pmc source for downstream data modeling.
+    columns:
+      - name: worker_id
+        description: |
+          {{ doc("stg_employees__historical_pmc__worker_id") }}
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: work_email
+        description: |
+          {{ doc("stg_employees__historical_pmc__work_email") }}
+      
+      - name: q_3_2024_performance_rating
+        description: |
+          {{ doc("stg_employees__historical_pmc__q_3_2024_performance_rating") }}
+      
+      - name: q_1_2025_performance_rating
+        description: |
+          {{ doc("stg_employees__historical_pmc__q_1_2025_performance_rating") }}
+      
+      - name: q_1_2024_performance_rating
+        description: |
+          {{ doc("stg_employees__historical_pmc__q_1_2024_performance_rating") }}
+      
+      - name: q_2_2024_performance_rating
+        description: |
+          {{ doc("stg_employees__historical_pmc__q_2_2024_performance_rating") }}
+      
+      - name: q_4_2024_performance_rating
+        description: |
+          {{ doc("stg_employees__historical_pmc__q_4_2024_performance_rating") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_employees__historical_pmc___fivetran_synced") }}
+      
