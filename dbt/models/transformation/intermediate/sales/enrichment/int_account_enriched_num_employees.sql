@@ -8,7 +8,26 @@
 
 {% set tp_sources = ['linkedin','zoominfo', 'cognism', 'duns_and_bradstreet','crunchbase','revops','sfdc_admin'] %}
 
-with employee_clean_up as (
+with override_employee_count as (
+    select
+        override_account_id,
+        override_type,
+        max_by(cast(replace(override_new_value, ',', '') as string), override_timestamp) as override_employee_count,
+        true as is_override
+    from {{ ref('stg_salesforce_deel__enrichment_override') }}
+    where override_type in ('Employee Count')
+    group by all
+),
+
+cognism_under_management as (
+    select
+        salesforce_account_id,
+        account_employee_count
+    from {{ ref('base_cognism_account') }}
+),
+
+
+employee_clean_up as (
     select
         a.account_id,
         regexp_replace(split_part(a.sfdc_employees, '-', 1), '[^0-9]') as sfdc_employees_clean,
@@ -20,18 +39,21 @@ with employee_clean_up as (
         end
             as zoominfo_employee_match,
         case when w.sfdc_duns_and_bradstreet_domain_match then a.duns_and_bradstreet_employees else 0 end as duns_and_bradstreet_employee_match,
-        case when w.sfdc_crunchbase_domain_match then crunchbase_employees_clean else 0 end as crunchbase_employee_match,
-        coalesce(crunchbase_employees_clean, 0) as cognism_employee_match, --cognism does not have a domain to match
+        case when w.sfdc_crunchbase_domain_match then coalesce(crunchbase_employees_clean, 0) else 0 end as crunchbase_employee_match,
+        coalesce(cog.account_employee_count, a.total_workforce, 0) as cognism_employee_match, --cognism does not have a domain to match
         coalesce(a.revops_employees, 0) as revops_employee_match,
-        greatest_ignore_nulls(
-            zoominfo_employee_match,
-            duns_and_bradstreet_employee_match,
-            cognism_employee_match,
-            crunchbase_employee_match,
-            revops_employee_match,
-            sfdc_admin_employee_match,
-            linkedin_employee_match
-        ) as num_employees_enriched,
+        case
+            when po.override_employee_count is not null then try_cast(po.override_employee_count as number) else
+                greatest_ignore_nulls(
+                    zoominfo_employee_match,
+                    duns_and_bradstreet_employee_match,
+                    cognism_employee_match,
+                    crunchbase_employee_match,
+                    revops_employee_match,
+                    sfdc_admin_employee_match,
+                    linkedin_employee_match
+                )
+        end as num_employees_enriched,
         case
             when num_employees_enriched between 1 and 50 then 'SMB1'
             when num_employees_enriched between 51 and 200 then 'SMB2'
@@ -45,6 +67,7 @@ with employee_clean_up as (
         end as segment_enriched,
 
         case
+            when num_employees_enriched = 0 then 'no_source'
             {% for tp_source in tp_sources %}
                 when {{ tp_source }}_employee_match = num_employees_enriched
                     then '{{ tp_source }}'
@@ -69,6 +92,10 @@ with employee_clean_up as (
             on a.account_id = l.account_id
         left join {{ ref('int_zoominfo_account') }} as zi
             on a.account_id = zi.account_id
+        left join cognism_under_management as cog
+            on a.account_id = cog.salesforce_account_id
+        left join override_employee_count as po
+            on a.account_id = po.override_account_id
 ),
 
 final as (

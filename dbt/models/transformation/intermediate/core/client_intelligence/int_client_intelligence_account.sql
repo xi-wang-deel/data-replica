@@ -82,13 +82,17 @@ final as (
 
         -- Strings
         a.account_name,
-        a.account_industry,
+        ae.industry_enriched as account_industry,
         ae.region_enriched,
         ae.sub_region_enriched,
         ae.hq_country_iso_2_enriched,
         ae.hq_country_name_enriched,
         ae.segment_enriched,
         ae.sub_segment_enriched,
+        ae.hq_country_iso_2_enriched_source,
+        ae.hq_country_iso_2_enriched_sources_list,
+        ae.num_employees_enriched_source,
+        ae.num_employees_sources_list,
         ac.account_access_email_chain,
         ics.csm_segment,
 

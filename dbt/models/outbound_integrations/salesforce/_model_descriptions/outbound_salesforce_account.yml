@@ -87,3 +87,27 @@ models:
       - name: sub_region_enriched
         description: |
           {{ doc("int_account_enriched_country__sub_region_enriched") }}
+
+      - name: region_enriched
+        description: |
+          {{ doc("int_account_enriched_country__region_enriched") }}
+
+      - name: hq_country_iso_2_enriched_source
+        description: |
+          {{ doc("int_account_enriched_country__hq_country_iso_2_enriched_source") }}
+
+      - name: hq_country_iso_2_enriched_sources_list
+        description: |
+          {{ doc("int_account_enriched_country__hq_country_iso_2_enriched_sources_list") }}
+
+      - name: num_employees_enriched_source
+        description: |
+          {{ doc("int_account_enriched_num_employees__num_employees_enriched_source") }}
+
+      - name: num_employees_sources_list
+        description: |
+          {{ doc("int_account_enriched_num_employees__num_employees_sources_list") }}
+
+      - name: account_industry
+        description: |
+          {{ doc("int_account_enriched_firmographics__industry_enriched") }}

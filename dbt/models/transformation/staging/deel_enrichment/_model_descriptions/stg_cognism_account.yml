@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: stg_cognism_account
+    config:
+      group: sales
+    description: |
+      Data Owner: Miguel Chambel
+
+    columns:
+      - name: unique_id
+        description: |
+            {{ doc("stg_cognism_account__unique_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: salesforce_account_id
+        description: |
+            {{ doc("stg_cognism_account__salesforce_account_id") }}
+
+      - name: cognism_id
+        description: |
+          {{ doc("stg_cognism_account__cognism_id") }}
+
+      - name: account_website
+        description: |
+          {{ doc("stg_cognism_account__account_website") }}
+
+      - name: account_enrichment_date
+        description: |
+          {{ doc("stg_cognism_account__account_enrichment_date") }}
+
+      - name: account_year_founded
+        description: |
+          {{ doc("stg_cognism_account__account_year_founded") }}
+
+      - name: account_employee_count
+        description: |
+          {{ doc("stg_cognism_account__account_employee_count") }}
+
+      - name: account_hiring_event
+        description: |
+          {{ doc("stg_cognism_account__account_hiring_event") }}
+
+      - name: account_hq_phone_number
+        description: |
+          {{ doc("stg_cognism_account__account_hq_phone_number") }}
+
+      - name: account_all_industries
+        description: |
+          {{ doc("stg_cognism_account__account_all_industries") }}
+
+      - name: account_linkedin_url
+        description: |
+          {{ doc("stg_cognism_account__account_linkedin_url") }}
+
+      - name: account_naics
+        description: |
+          {{ doc("stg_cognism_account__account_naics") }}
+
+      - name: account_name
+        description: |
+          {{ doc("stg_cognism_account__account_name") }}
+
+      - name: account_annual_revenue
+        description: |
+          {{ doc("stg_cognism_account__account_annual_revenue") }}
+
+      - name: account_short_description
+        description: |
+          {{ doc("stg_cognism_account__account_short_description") }}
+
+      - name: account_sic_code
+        description: |
+          {{ doc("stg_cognism_account__account_sic_code") }}
+
+      - name: account_tech_stack
+        description: |
+          {{ doc("stg_cognism_account__account_tech_stack") }}
+
+      - name: account_ownership_type
+        description: |
+          {{ doc("stg_cognism_account__account_ownership_type") }}

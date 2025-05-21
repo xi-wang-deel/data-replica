@@ -189,6 +189,4 @@ view: dim_account_enriched {
     value_format_name: usd
     sql: ${TABLE}.hr_budget_enriched ;;
   }
-
-
 }

@@ -6,3 +6,9 @@ sources:
     tables:
       - name: enrichment_profiles
       - name: enrichment_profile_properties
+
+  - name: salesforce_enrichment
+    database: RAW
+    tables:
+      - name: cognism_enriched_salesforce_accounts
+      - name: cognism_enriched_salesforce_account_users

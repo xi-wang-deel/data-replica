@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_salesforce_deel__enrichment_override
+    config:
+      group: marketing
+    description: |
+      Data Owner: Miguel Chambel
+
+    columns:
+      - name: override_id
+        description: |
+          {{ doc("stg_salesforce_deel__enrichment_override__override_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: override_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel__enrichment_override__override_owner_id") }}
+
+      - name: override_name
+        description: |
+          {{ doc("stg_salesforce_deel__enrichment_override__override_name") }}
+
+      - name: override_created_date
+        description: |
+          {{ doc("stg_salesforce_deel__enrichment_override__override_created_date") }}
+
+      - name: override_created_by_id
+        description: |
+          {{ doc("stg_salesforce_deel__enrichment_override__override_created_by_id") }}
+
+      - name: override_reason
+        description: |
+          {{ doc("stg_salesforce_deel__enrichment_override__override_reason") }}
+
+      - name: override_type
+        description: |
+          {{ doc("stg_salesforce_deel__enrichment_override__override_type") }}
+
+      - name: override_account_id
+        description: |
+          {{ doc("stg_salesforce_deel__enrichment_override__override_account_id") }}
+
+      - name: override_description
+        description: |
+          {{ doc("stg_salesforce_deel__enrichment_override__override_description") }}
+
+      - name: override_timestamp
+        description: |
+          {{ doc("stg_salesforce_deel__enrichment_override__override_timestamp") }}
+
+      - name: override_new_value
+        description: |
+          {{ doc("stg_salesforce_deel__enrichment_override__override_new_value") }}
+
+      - name: override_old_value
+        description: |
+          {{ doc("stg_salesforce_deel__enrichment_override__override_old_value") }}

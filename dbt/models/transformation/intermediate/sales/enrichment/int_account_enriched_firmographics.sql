@@ -20,28 +20,47 @@ zoominfo_under_management as (
     from {{ ref('int_zoominfo_account') }}
 ),
 
+cognism_under_management as (
+    select *
+    from {{ ref('base_cognism_account') }}
+),
+
+--todo add cognism number of locations
+
 linkedin as (
-    select account_id, industry as linkedin_industry, year_founded, job_openings_count
+    select
+        account_id,
+        industry as linkedin_industry,
+        year_founded,
+        job_openings_count
     from {{ ref('int_linkedin_account') }}
 ),
 
 industry_mapping as (
     select *
-    from {{ ref('enrichment_industry_mapping')}}
+    from {{ ref('enrichment_industry_mapping') }}
 ),
+
 --todo add WINN.AI data points
 final as (
     select
         a.account_id,
         a.zoominfo_id,
         ar.region_enriched,
-
         --industry
 
-        coalesce(l.linkedin_industry, zi.zoominfo_industry, a.cognism_industry, a.crunchbase_industry, a.duns_and_bradstreet_industry, a.revops_industry)
+        coalesce(
+            l.linkedin_industry,
+            zi.zoominfo_industry,
+            cog.account_all_industries[0]::string,
+            a.cognism_industry,
+            a.crunchbase_industry,
+            a.duns_and_bradstreet_industry,
+            a.revops_industry
+        )
             as industry_enriched_unmapped,
 
-        coalesce(im.Enrichment_Industry, 'Other') as industry_enriched,
+        coalesce(im.enrichment_industry, 'Other') as industry_enriched,
         concat(
             {% for tp_source in tp_sources %}
                 case when {{ tp_source }}_industry is null then '' else concat('{{ tp_source }}: ', {{ tp_source }}_industry, '; ') end
@@ -56,13 +75,13 @@ final as (
         coalesce(a.pitchbook_latest_funding_round, zi.zoominfo_recent_funding_round) as latest_funding_round_enriched,
 
         --year founded
-        coalesce(l.year_founded, zi.zoominfo_founded_year) as year_founded_enriched,
+        coalesce(l.year_founded, cog.account_year_founded, zi.zoominfo_founded_year) as year_founded_enriched,
 
         --revenue
-        coalesce(zi.zoominfo_company_annual_revenue, a.annual_revenue) as annual_revenue_enriched,
+        coalesce(cog.account_annual_revenue, zi.zoominfo_company_annual_revenue, a.annual_revenue) as annual_revenue_enriched,
 
         --ownership
-        zi.zoominfo_ownership_type as ownership_type_enriched,
+        coalesce(cog.account_ownership_type, zi.zoominfo_ownership_type) as ownership_type_enriched,
 
         --job_posts
         l.job_openings_count as job_openings_enriched,
@@ -89,7 +108,9 @@ final as (
             on a.account_id = zi.account_id
         left join linkedin as l
             on a.account_id = l.account_id
-        left join industry_mapping im
+        left join cognism_under_management as cog
+            on a.account_id = cog.salesforce_account_id
+        left join industry_mapping as im
             on im.third_party_industry = industry_enriched_unmapped
 
 )

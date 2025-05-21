@@ -2289,6 +2289,12 @@ explore: dim_organization {
     sql_on: ${fact_organization_christmas_early_payout.profile_id} = ${dim_profile.profile_id} ;;
   }
 
+  join: dim_account_enriched {
+    view_label: "Enrichment: Account"
+    relationship: many_to_one
+    sql_on: ${dim_organization.account_id} = ${dim_account_enriched.account_id} ;;
+  }
+
 }
 
 explore: derived_third_party_g2n_mappings {

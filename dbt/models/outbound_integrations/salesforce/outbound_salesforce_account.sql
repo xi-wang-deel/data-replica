@@ -133,10 +133,16 @@ enrichment as (
     select
         account_id,
         organization_id,
+        account_industry,
         hq_country_name_enriched,
         sub_region_enriched,
+        region_enriched,
         num_employees_enriched,
         segment_enriched,
+        hq_country_iso_2_enriched_source,
+        hq_country_iso_2_enriched_sources_list,
+        num_employees_enriched_source,
+        num_employees_sources_list,
         {{ dbt_utils.generate_surrogate_key(['account_id', 'hq_country_name_enriched', 'num_employees_enriched']) }} as enrichment_id
     from {{ ref('int_client_intelligence_account') }}
 ),
@@ -179,10 +185,16 @@ final as ( -- Final dataset to sync to Salesforce. Only include accounts which h
         sa.deel_survey_free_text_applicant_tracking,
         sa.deel_survey_answer_hris,
         sa.deel_survey_free_text_hris,
+        ed.account_industry,
         ed.hq_country_name_enriched,
         ed.sub_region_enriched,
+        ed.region_enriched,
         ed.num_employees_enriched,
         ed.segment_enriched,
+        ed.hq_country_iso_2_enriched_source,
+        ed.hq_country_iso_2_enriched_sources_list,
+        ed.num_employees_enriched_source,
+        ed.num_employees_sources_list,
 
         -- Numerics
         oid.total_overdue_eor_work_invoices_usd,

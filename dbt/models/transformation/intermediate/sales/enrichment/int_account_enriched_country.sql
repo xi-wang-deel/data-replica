@@ -18,14 +18,24 @@ This logic comes from RevOps knowledge in territory carving and can be adjust ev
 */
 
 {% set region_source_order = {
-       'APAC': ['cognism', 'duns_and_bradstreet','zoominfo','crunchbase','revops','sfdc'],
-       'EMEA': ['duns_and_bradstreet','cognism','zoominfo','crunchbase','revops','sfdc'],
-       'LATAM': ['duns_and_bradstreet','zoominfo','cognism','crunchbase','revops','sfdc'],
-       'NAM': ['duns_and_bradstreet','zoominfo','cognism','crunchbase','revops','sfdc']
+       'APAC': ['override','cognism', 'duns_and_bradstreet','zoominfo','crunchbase','revops','sfdc'],
+       'EMEA': ['override','duns_and_bradstreet','cognism','zoominfo','crunchbase','revops','sfdc'],
+       'LATAM': ['override','duns_and_bradstreet','zoominfo','cognism','crunchbase','revops','sfdc'],
+       'NAM': ['override','duns_and_bradstreet','zoominfo','cognism','crunchbase','revops','sfdc']
 } %}
 {% set tp_sources = ['zoominfo', 'cognism', 'duns_and_bradstreet','crunchbase','revops','sfdc'] %}
 
-with dim_country as (
+with override_country as (
+    select
+        override_account_id,
+        override_type,
+        max_by(override_new_value, override_timestamp) as override_country
+    from {{ ref('stg_salesforce_deel__enrichment_override') }}
+    where override_type in ('Country')
+    group by all
+),
+
+dim_country as (
     select
         *,
         case
@@ -50,10 +60,13 @@ zoominfo_under_management as (
     from {{ ref('int_zoominfo_account') }}
 ),
 
+--todo add cognism HQ
+
 country_clean_up as (
     select
         sfdc.account_id,
         replace(sfdc.crunchbase_country, 'The Netherlands', 'Netherlands') as crunchbase_country_clean,
+
         --country
         sfdc.account_billing_country_name as sfdc_country,
         rc.alpha_2 as revops_country_iso_2,
@@ -61,7 +74,8 @@ country_clean_up as (
         case when w.sfdc_zoominfo_domain_match then coalesce(zic_2.alpha_2, zic.alpha_2) end as zoominfo_country_iso_2,            --1500 accounts not mapped to a country
         case when w.sfdc_duns_and_bradstreet_domain_match then dbc.alpha_2 end as duns_and_bradstreet_country_iso_2, --2500 accounts not mapped to a country
         case when w.sfdc_crunchbase_domain_match then cbc.alpha_2 end as crunchbase_country_iso_2,          --1200 accounts not mapped to a country
-        cgc.alpha_2 as cognism_country_iso_2,             --2500 accounts not mapped to a country
+        cgc.alpha_2 as cognism_country_iso_2,   --2500 accounts not mapped to a country
+        poc.alpha_2 as override_country_iso_2,
 
         --region
         rc.deel_region as revops_region,
@@ -72,8 +86,8 @@ country_clean_up as (
                 then dbc.deel_region
         end as duns_and_bradstreet_region,        --2500 accounts not mapped to a country
         case when w.sfdc_crunchbase_domain_match then cbc.deel_region end as crunchbase_region,                 --1200 accounts not mapped to a country
-        cgc.deel_region as cognism_region                    --2500 accounts not mapped to a country
-
+        cgc.deel_region as cognism_region,                    --2500 accounts not mapped to a country
+        poc.deel_region as override_region
     from {{ ref('stg_salesforce_deel__accounts') }} as sfdc
         left join {{ ref('int_account_enriched_website') }} as w
             on sfdc.account_id = w.account_id
@@ -101,6 +115,12 @@ country_clean_up as (
 
         left join dim_country as zic_2
             on lower(zi.zoominfo_company_country) = lower(zic_2.zi_country_match)
+
+        left join override_country as po
+            on sfdc.account_id = po.override_account_id
+
+        left join dim_country as poc
+            on po.override_country = poc.name
 ),
 
 region_selector as (

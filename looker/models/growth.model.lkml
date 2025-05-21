@@ -370,6 +370,12 @@ explore: salesforce_opportunities {
     sql_on: ${salesforce_opportunities.opportunity_mobility_solutions_consultant_id} = ${opportunity_mobility_solutions_consultant_id.user_id} ;;
   }
 
+  join: dim_account_enriched {
+    view_label: "Enrichment: Account"
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.account_id} = ${dim_account_enriched.account_id} ;;
+  }
+
    join: account_deel_it_solutions_consultant {
     view_label: "Users"
     fields: [name]
@@ -535,6 +541,7 @@ explore: salesforce_opportunity_line_items {
     relationship: many_to_one
     sql_on: ${salesforce_accounts.peo_obm_id} = ${account_peo_onboarding_manager.user_id} ;;
   }
+
   join: account_customer_success_manager {
     fields: [name]
     view_label: "Users"
@@ -542,7 +549,6 @@ explore: salesforce_opportunity_line_items {
     relationship: many_to_one
     sql_on: ${salesforce_accounts.csm_id} = ${account_customer_success_manager.user_id} ;;
   }
-
 }
 
 explore: account_user_marketing_qualification {
