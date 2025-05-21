@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: alert_fintech_child_invoice_missing_description
+    config:
+      group: payments
+    description: |
+      This alert sends a daily alert if a child invoice with contract_id= -217 are not carrying the underpaid invoice_id in the description.
+    columns:
+      - name: invoice_id
+        description: |
+          {{ doc("alert_fintech_child_invoice_missing_description__invoice_id") }}

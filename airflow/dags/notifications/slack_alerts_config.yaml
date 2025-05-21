@@ -891,3 +891,14 @@
     
     cc: <@U08KD726J8Z>
   model: alert_tax_payment_file_without_payment_request_match
+
+- name: alert_fintech_child_invoice_missing_description
+  owner: finance
+  type: send_query_results
+  schedule_interval: '0 10 * * *'
+  channel: C08TMQP15EV
+  message: |
+    Child invoices created yesterday with missing underpayment description:
+
+    cc: <@UU056J6L9SM8>
+  model: alert_fintech_child_invoice_missing_description
