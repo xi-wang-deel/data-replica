@@ -107,12 +107,31 @@ hris_postal_address as ( -- CTE to bring information about Deelers' addresses
             iff(state_province is not null, concat(state_province, ', '), ''),
             iff(a.zip is not null, concat(a.zip, ', '), ''),
             iff(a.country is not null, a.country, '')
-        ) as postal_full_address
+        ) as full_postal_address
 
     from {{ ref('stg_deel_public_stream__hris_profile_addresses_live') }} as hpa
         left join {{ ref('stg_deel_public_stream__addresses') }} as a
             on hpa.address_id = a.address_id
     where hpa.type = 'POSTAL'
+),
+
+hris_contract_address as ( -- CTE to bring information about Deelers' addresses
+    select
+        hpa.hris_profile_id,
+        coalesce(a.state, a.province) as state_province,
+        concat(
+            iff(a.street is not null, concat(a.street, ', '), ''),
+            iff(a.city is not null, concat(a.city, ', '), ''),
+            iff(state_province is not null, concat(state_province, ', '), ''),
+            iff(a.zip is not null, concat(a.zip, ', '), ''),
+            iff(a.country is not null, a.country, '')
+        ) as full_contract_address
+
+    from {{ ref('stg_deel_public_stream__hris_profile_addresses_live') }} as hpa
+        left join {{ ref('stg_deel_public_stream__addresses') }} as a
+            on hpa.address_id = a.address_id
+    where hpa.type = 'CONTRACT'
+    qualify row_number() over (partition by hpa.hris_profile_id order by hpa.created_at desc) = 1
 ),
 
 eeo_base as ( -- CTE to be used as a base for EEO data
@@ -292,7 +311,8 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
         p.phone_number,
         p.timezone,
 
-        pha.postal_full_address,
+        pha.full_postal_address,
+        cha.full_contract_address,
         ha.full_address,
         ha.zip as zip_code,
         ha.street,
@@ -348,6 +368,8 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
             on hp.hris_profile_id = ha.hris_profile_id
         left join hris_postal_address as pha
             on hp.hris_profile_id = pha.hris_profile_id
+        left join hris_contract_address as cha
+            on hp.hris_profile_id = cha.hris_profile_id
         left join eeo
             on hp.hris_profile_id = eeo.hris_profile_id
         left join nationalities as n

@@ -49,7 +49,11 @@ The worker's home full address.
 {% enddocs %}
 
 {% docs ddd_int_workers__full_postal_address %}
-The worker's postal full address.
+The worker's full postal address.
+{% enddocs %}
+
+{% docs ddd_int_workers__full_contract_address %}
+The worker's full contract address.
 {% enddocs %}
 
 {% docs ddd_int_workers__street %}

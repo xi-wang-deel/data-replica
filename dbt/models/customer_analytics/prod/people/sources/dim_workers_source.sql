@@ -61,6 +61,8 @@ final as (
         he.email as personal_email,
 
         -- Location Fields
+        he.full_postal_address,
+        he.full_contract_address,
         he.full_address,
         he.street,
         he.state_province,
