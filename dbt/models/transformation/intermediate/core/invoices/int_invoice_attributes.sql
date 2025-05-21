@@ -329,18 +329,25 @@ billing_service as (
 
 payment_statement_failure_reason as (
     select
-        invoice_id,
+        invoice_oid,
         payload_type,
         payload_action,
-        failure_reason_code,
-        failure_description
+        failure_code,
+        failure_description,
+        payload
     from {{ ref('stg_deel_public__payment_provider_webhooks') }}
-    where payload_action in ('failed', 'cancelled')
+    where (
+        payload['type'] in ('charge.failed', 'charge.dispute.created')
+        or payload['action'] in ('failed', 'cancelled', 'charged_back', 'customer_approval_denied')
+        or payload['status'] in ('FAILED')
+    )
+    qualify row_number() over(partition by invoice_oid order by updated_at desc) = 1
 ),
 
 invoice_contract_type_attributes as (
     select
         i.invoice_id,
+        i.invoice_oid,
         i.organization_id,
         i.is_parent_invoice,
         i.contract_id,
@@ -528,8 +535,9 @@ invoice_contract_type_attributes as (
         pa.settlement_invoice_id is not null as has_payment_adjustment,
         psfr.payload_type,
         psfr.payload_action,
-        psfr.failure_reason_code,
-        psfr.failure_description
+        psfr.failure_code,
+        psfr.failure_description,
+        psfr.payload
 
     from invoices as i
         left join deel_fees_related_contract_id as dfrci
@@ -585,13 +593,14 @@ invoice_contract_type_attributes as (
         left join {{ ref('stg_deel_public__payment_adjustment') }} as pa
             on i.invoice_id = pa.settlement_invoice_id
         left join payment_statement_failure_reason as psfr
-            on i.invoice_oid = psfr.invoice_id
+            on i.invoice_oid = psfr.invoice_oid
 ),
 
 final as (
     select
         -- IDs
         invoice_id,
+        invoice_oid,
         organization_id,
         is_parent_invoice,
         contract_id,
@@ -621,7 +630,7 @@ final as (
         billing_service_scope,
         payload_type,
         payload_action,
-        failure_reason_code,
+        failure_code,
         failure_description,
 
         -- Numerics
@@ -654,9 +663,10 @@ final as (
 
 
         -- Timestamps
-        contract_created_at
+        contract_created_at,
 
         -- Semi-structured data
+        payload
     from invoice_contract_type_attributes
 )
 

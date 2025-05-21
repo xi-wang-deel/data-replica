@@ -35,7 +35,7 @@ with final as (
         billing_service_scope,
         payload_type,
         payload_action,
-        failure_reason_code,
+        failure_code,
         failure_description,
 
         -- Numerics
