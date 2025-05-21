@@ -24,7 +24,7 @@ models:
 
       - name: csm_journey
         description: |
-          {{ doc("stg_gainsight_deel__company_history__csm_journey") }}
+          {{ doc("int_gs_company_history__csm_journey") }}
 
       - name: csm_client_segment_at_date
         description: |

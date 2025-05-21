@@ -32,15 +32,15 @@ clients as ( -- Get all the clients in Gainsight that matches the conditions to 
         ch.csm_segment,
         ch.last_month_saas_revenue
     from {{ ref('int_gs_company_history') }} as ch
-    left join {{ ref('stg_deel_public__salesforce_accounts') }} as sa
-        on ch.account_id = sa.sf_account_id
+        left join {{ ref('stg_deel_public__salesforce_accounts') }} as sa
+            on ch.account_id = sa.sf_account_id
     where
         ch.account_id is not null
         -- and csm_journey_gc = 'CSM Owned' -- Used in old definition but might be asked to be included back
         -- and last_month_saas_revenue_gc > 0 -- Used in old definition but might be asked to be included back
         and ch.status = 'active'
         and ch.slack_channel_name is null
-        qualify
+    qualify
         row_number()
             over (partition by ch.partition_date, ch.account_id order by ch.last_month_saas_revenue desc nulls last, sa.created_at desc)
         = 1
@@ -86,12 +86,12 @@ final as ( -- Provides organization disengaged status on daily level
 
         case
             when csm_segment = 'no_segment_assigned' then 45
-            when csm_segment like '% Scale' then 45
-            when csm_segment like '% L1' then 15
-            when csm_segment like '% L3' then 45
-            when csm_segment like '% L2' and sp.last_month_saas_revenue * 12 < 25000 then 45
-            when csm_segment like '% L2' and sp.last_month_saas_revenue * 12 >= 25000 then 30
-            when csm_segment like '% L2' then 45
+            when csm_segment like '% scale' then 45
+            when csm_segment like '% l1' then 15
+            when csm_segment like '% l3' then 45
+            when csm_segment like '% l2' and sp.last_month_saas_revenue * 12 < 25000 then 45
+            when csm_segment like '% l2' and sp.last_month_saas_revenue * 12 >= 25000 then 30
+            when csm_segment like '% l2' then 45
         end as engagement_window_length,
 
         days_since_last_activity > engagement_window_length as is_disengaged,

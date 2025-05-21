@@ -76,36 +76,36 @@ models:
 
       - name: hris_provider_main
         description: |
-          {{ doc("stg_gainsight_deel__company_history__hris_provider_main") }}
+          {{ doc("int_gs_company_history__hris_provider_main") }}
 
       - name: hris_provider_other
         description: |
-          {{ doc("stg_gainsight_deel__company_history__hris_provider_other") }}
+          {{ doc("int_gs_company_history__hris_provider_other") }}
       
       - name: contractor_eor_provider
         description: |
-          {{ doc("stg_gainsight_deel__company_history__contractor_eor_provider") }}
+          {{ doc("int_gs_company_history__contractor_eor_provider") }}
       
       - name: global_payroll_provider_main
         description: |
-          {{ doc("stg_gainsight_deel__company_history__global_payroll_provider_main") }}
+          {{ doc("int_gs_company_history__global_payroll_provider_main") }}
       
       - name: global_payroll_provider_other
         description: |
-          {{ doc("stg_gainsight_deel__company_history__global_payroll_provider_other") }}
+          {{ doc("int_gs_company_history__global_payroll_provider_other") }}
       
       - name: domestic_payroll_provider_main
         description: |
-          {{ doc("stg_gainsight_deel__company_history__domestic_payroll_provider_main") }}
+          {{ doc("int_gs_company_history__domestic_payroll_provider_main") }}
 
       - name: domestic_payroll_provider_other
         description: |
-          {{ doc("stg_gainsight_deel__company_history__domestic_payroll_provider_other") }}
+          {{ doc("int_gs_company_history__domestic_payroll_provider_other") }}
 
       - name: applicant_tracking_provider
         description: |
-          {{ doc("stg_gainsight_deel__company_history__applicant_tracking_provider") }}
+          {{ doc("int_gs_company_history__applicant_tracking_provider") }}
       
       - name: slack_channel_id
         description: |
-          {{ doc("stg_gainsight_deel__company_history__slack_channel_id") }}
+          {{ doc("int_gs_company_history__slack_channel_id") }}

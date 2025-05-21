@@ -211,7 +211,7 @@ daily_clients as ( -- Joins org daily spine to GS clients history
             else gch.slack_channel_id
         end is not null as has_slack_channel,
         gch.csm_journey as csm_journey,
-        coalesce(gch.csm_journey = 'Escalations Only', false) as is_escalations_only
+        coalesce(gch.csm_journey = 'escalations only', false) as is_escalations_only
     from retention_organization_spine as ros
         left join gainsight_snapshot as gch
             on
@@ -313,9 +313,9 @@ daily_client_engagement_base as ( -- Defines required fields on Org daily used f
         coalesce(gd.golden_threshold, gd_fallback.golden_threshold) as golden_threshold,
         -- engagement
         case
-            when dc.csm_client_segment_at_date like '% L1' then 15
+            when dc.csm_client_segment_at_date like '% l1' then 15
             when
-                dc.csm_client_segment_at_date like '% L2'
+                dc.csm_client_segment_at_date like '% l2'
                 and coalesce(rm.saas_revenue_usd_m1, 0) * 12 >= 25000 then 30
             else 45
         end as engagement_window_length

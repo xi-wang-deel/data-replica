@@ -29,11 +29,11 @@ models:
 
       - name: csm_segment
         description: |
-          {{ doc("stg_gainsight_deel__company_history__csm_segment") }}
+          {{ doc("int_gs_company_history__csm_segment") }}
 
       - name: last_month_saas_revenue
         description: |
-          {{ doc("stg_gainsight_deel__company_history__last_month_saas_revenue") }}
+          {{ doc("int_gs_company_history__last_month_saas_revenue") }}
 
       - name: last_activity_date
         description: |
