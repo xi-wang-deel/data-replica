@@ -30,9 +30,10 @@ primary_products_mapping as (
 ),
 
 account_existing_products as (
-    select distinct
+    select
         r.account_id,
-        p.product_name_id
+        p.product_name_id,
+        max(r.revenue_date) as last_saas_revenue_date
     from
         revenue as r
         inner join revenue_streams as rs
@@ -45,6 +46,7 @@ account_existing_products as (
         (rs.is_saas or r.revenue_stream_id in (42, 111))
         and r.revenue_date >= current_date - 180
         and r.account_id is not null
+    group by 1, 2
 ),
 
 final as (
@@ -53,6 +55,7 @@ final as (
         null as organization_id,
         account_id,
         product_name_id,
+        last_saas_revenue_date,
         null as product_category_comp,
         null as product_code,
         true as is_existing_product,
