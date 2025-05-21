@@ -168,7 +168,7 @@ view: rpt_payroll_pricing_and_billing_by_contract {
 
   dimension: expected_total_fee_per_cycle {
     type: number
-    sql: ${TABLE}.expected_total_fee_per_cycle ;;
+    sql: case when ${is_minimum_monthly_fee} = true then ${minimum_monthly_fee} else ${TABLE}.expected_total_fee_per_cycle end;;
     value_format: "$0.00"
     description: "expected total fee per cycle calculated using the billing inputs"
   }
