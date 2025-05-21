@@ -340,6 +340,20 @@ peo_deel_final as (
             on peo_deel_data.month = cycle_data.month and peo_deel_data.country = cycle_data.country
 ),
 
+safeguard_final as (
+    select date_trunc('month', payroll_cycle_start_date) as month,
+        'SafeGuard' as company_name,
+        null as subsidiary_name,
+        legal_entity_country_code as country,
+        count(distinct organization_id) as count_organizations,
+        count(distinct legal_entity_id) as count_entities,
+        sum(no_of_payslips) as count_employees,
+        sum(no_of_payslips) as count_payslips,
+        count(distinct contract_id) as count_cycles
+from {{ ref('stg_google_sheets_deel__safeguard_payroll_cycles') }}
+group by all
+),
+
 
 union_final as (
     select *
@@ -362,6 +376,9 @@ union_final as (
     union all
     select *
     from peo_deel_final
+    union all
+    select *
+    from safeguard_final
 )
 
 select

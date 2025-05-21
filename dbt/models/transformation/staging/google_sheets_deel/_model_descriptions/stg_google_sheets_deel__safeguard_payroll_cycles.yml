@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__safeguard_payroll_cycles
+    config:
+      group: payroll
+    description: |
+      This model is for staging the google sheet data containing manual payroll data input from Safeguard team. 
+      
+      Gsheet Link: https://docs.google.com/spreadsheets/d/1PHgZrminZXhN-1V7Oq4g2vx1Ykeg_hHfZ3F3Jj40U48/edit?gid=421976575#gid=421976575
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_google_sheets_deel__safeguard_payroll_cycles__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_google_sheets_deel__safeguard_payroll_cycles__legal_entity_id") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("stg_google_sheets_deel__safeguard_payroll_cycles__legal_entity_name") }}
+
+      - name: legal_entity_country_code
+        description: |
+          {{ doc("stg_google_sheets_deel__safeguard_payroll_cycles__legal_entity_country_code") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_google_sheets_deel__safeguard_payroll_cycles__organization_id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("stg_google_sheets_deel__safeguard_payroll_cycles__organization_name") }}
+
+      - name: payroll_cycle_id
+        description: |
+          {{ doc("stg_google_sheets_deel__safeguard_payroll_cycles__payroll_cycle_id") }}
+
+      - name: payroll_cycle_status
+        description: |
+          {{ doc("stg_google_sheets_deel__safeguard_payroll_cycles__payroll_cycle_status") }}
+
+      - name: payroll_cycle_start_date
+        description: |
+          {{ doc("stg_google_sheets_deel__safeguard_payroll_cycles__payroll_cycle_start_date") }}
+
+      - name: payroll_cycle_end_date
+        description: |
+          {{ doc("stg_google_sheets_deel__safeguard_payroll_cycles__payroll_cycle_end_date") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_google_sheets_deel__safeguard_payroll_cycles__contract_id") }}
+
+      - name: contract_start_date
+        description: |
+          {{ doc("stg_google_sheets_deel__safeguard_payroll_cycles__contract_start_date") }}
+
+      - name: contract_end_date
+        description: |
+          {{ doc("stg_google_sheets_deel__safeguard_payroll_cycles__contract_end_date") }}
+
+      - name: prm_name_prm_list
+        description: |
+          {{ doc("stg_google_sheets_deel__safeguard_payroll_cycles__prm_name_prm_list") }}
+
+      - name: no_of_payslips
+        description: |
+          {{ doc("stg_google_sheets_deel__safeguard_payroll_cycles__no_of_payslips") }}
