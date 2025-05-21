@@ -35,3 +35,11 @@ A standardized classification that defines the responsibilities, required skills
 {% docs dim_deel_employees_hris_cleaned__country_tier %}
 The tier of a country. It goes from 1 to 4, where 1 is the highest tier and 4 is the lowest.
 {% enddocs %}
+
+{% docs dim_deel_employees_hris_cleaned__tax_doc_name %}
+The name of the document used for tax purposes
+{% enddocs %}
+
+{% docs dim_deel_employees_hris_cleaned__tax_doc_number %}
+The number of the document in the tax doc name field
+{% enddocs %}

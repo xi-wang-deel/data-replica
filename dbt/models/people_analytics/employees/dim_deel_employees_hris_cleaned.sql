@@ -9,6 +9,29 @@
     )
 }}
 
+{%- set countries_tax_ids =
+    [
+        (('AU'), ('taxFileNumber', 'usiMemberNumber', 'smsfABN', 'smsfAccountNumber')),
+        (('NO'), ('idNumber', 'passportNumber', 'dNumber')),
+        (('FR'), ('ssin',)),
+        (('BR'), ('idNumber', 'CPF', 'CTPS', 'PIS')),
+        (('CA'), ('socialInsurance',)),
+        (('DE'), ('insuranceNumber', 'taxId', 'vwlContractNumber', 'f_VisaNumber')),
+        (('IN'), ('idNumber', 'passportNumber', 'panCardNumber', 'adharCardNumber', 'UANNumber')),
+        (('ES'), ('passportNumber', 'socialSecurity', 'idNumber', 'taxId', 'spouseTaxId')),
+        (('GB'), ('passportNumber', 'nationalInsuranceNumber')),
+        (('US'), ('socialSecurity',)),
+        (('IT'), ('taxId', 'f_VisaNumber')),
+        (('DK'), ('idNumber', 'passportNumber', 'cprSocialSecurityNumber')),
+        (('NL'), ('passportNumber', 'BSN')),
+        (('CH'), ('ahvNumber',)),
+        (('SE'), ('idNumber', 'passportNumber', 'socialSecurityNumber')),
+        (('BE'), ('idNumber', 'inszNumber', 'nrn')),
+        (('SG'), ('idNumber', 'passportNumber', 'identifyingNumber', 'PESEL')),
+        (('PT'), ('idNumber', 'taxpayerNumber', 'socialSecurity', 'ptSpouseTaxID', 'ptChildrenTaxID'))
+    ]
+%}
+
 with workers_info as ( --DONE
     select
         wi.hris_employment_id,
@@ -34,6 +57,8 @@ with workers_info as ( --DONE
         wi.date_of_birth,
         to_char(wi.date_of_birth, 'MM-DD') as birthday,
         wi.full_address,
+        wi.full_postal_address,
+        wi.full_contract_address,
         wi.street,
         wi.state_province,
         wi.city,
@@ -119,6 +144,37 @@ contracts_info as (
     where cs.organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
 ),
 
+tax_info as (
+    select
+        c.contract_oid as contract_id,
+        case
+        {%- for entry in countries_tax_ids %}
+            {%- for doc in entry[1] %}
+            when wi.contract_country_code = '{{ entry[0] }}' and nullif(c.data['additionalInfo']['{{ doc }}']::text, '') is not null then '{{ doc }}'
+            {%- endfor %}
+        {%- endfor %}
+        end as tax_doc_name,
+
+        case
+        {%- for entry in countries_tax_ids %}
+         when wi.contract_country_code = '{{ entry[0] }}' then 
+            {% if entry[1] | length == 1 %}
+            {% set doc = entry[1] | replace(',','') | replace ('(', '') | replace (')','') %}
+                c.data['additionalInfo'][{{ doc }}]::text
+            {% else %}
+             coalesce (
+            {%- for doc in entry[1] %} 
+               nullif(c.data['additionalInfo']['{{ doc }}']::text, '') {%- if not loop.last %} , {%- endif %} 
+            {%- endfor %})
+            {% endif %}
+        {%- endfor %}
+
+        end as tax_doc_number,
+    from {{ ref('stg_deel_public__contract') }} as c
+    inner join workers_info as wi
+    on c.contract_oid = wi.contract_id
+),
+
 ssn_info as (
     select
         c.contract_oid,
@@ -151,7 +207,8 @@ terminations as (
             when not t.is_termination_executed then null
             when t.termination_type = 'TERMINATION' then 'Involuntary'
             when t.termination_type = 'RESIGNATION' then 'Voluntary'
-        end as termination_type
+        end as termination_type,
+        t.is_eligible_for_rehire
     from {{ ref('dim_worker_terminations_source') }} as t
         left join termination_reasons_mapping as tm
             on lower(tm.old_reason) = lower(coalesce(t.custom_termination_reason, t.termination_reason))
@@ -201,7 +258,6 @@ org_structure_base as (
     from org_structure_base_route
     group by all
 ),
-
 
 org_structure as ( -- Get Org Chart fields from HRIS for Deelers
     select
@@ -455,13 +511,6 @@ recruiting_department_mapping as ( -- Gets the HC planning group that the recrui
             on final_layer = hc.department_route_final_layer
 ),
 
-tax_ids as (
-    select
-        employee_oid as contract_oid,
-        bank_information_tax_id
-    from {{ ref('stg_sensitive_internal__contract_personal_information') }}
-),
-
 country_tiers as (
     select * from
         {{ ref('dim_country_tiers') }}
@@ -505,7 +554,6 @@ genders as (
 final as (
     select
         wi.* exclude gender,
-        ti.bank_information_tax_id,
         sf.sfdc_user_id,
         (sf.sfdc_user_id is not null) as is_salesforce_user,
         sf.sfdc_team,
@@ -609,6 +657,8 @@ final as (
         jp.job_profile,
         jp.job_level,
         t.* exclude contract_id,
+        ti.tax_doc_name,
+        ti.tax_doc_number,
         si.ssn,
         (wi.contract_start_date > current_date) as is_future_contract,
         case when ci.contract_type_main != 'ic' then cr.worker_flc_multiplier else 1 end as flc_multiplier,
@@ -649,8 +699,8 @@ final as (
             on wi.work_email = sf.email
         left join ssn_info as si
             on wi.contract_id = si.contract_oid
-        left join tax_ids as ti
-            on wi.contract_id = ti.contract_oid
+        left join tax_info as ti
+            on wi.contract_id = ti.contract_id
         left join country_tiers as ct
             on coc.country_name = ct.country
         left join job_profiles as jp

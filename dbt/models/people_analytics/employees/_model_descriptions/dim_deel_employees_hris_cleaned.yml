@@ -38,6 +38,7 @@ models:
       - name: preferred_name
         description: |
           {{ doc('ddd_int_workers__full_name') }}
+          
       - name: legal_first_name
         description: |
           {{ doc('ddd_int_workers__legal_first_name') }}
@@ -221,6 +222,14 @@ models:
       - name: phone_number
         description: |
           {{ doc('ddd_int_workers__phone_number') }}
+      
+      - name: full_postal_address
+        description: |
+          {{ doc('ddd_int_workers__full_postal_address') }}
+
+      - name: full_contract_address
+        description: |
+          {{ doc('ddd_int_workers__full_contract_address') }}
 
       - name: full_address
         description: |
@@ -634,3 +643,15 @@ models:
       - name: external_id
         description: |
           {{ doc('deel_public_hris_profiles__external_id') }}
+
+      - name: tax_doc_number
+        description: |
+          {{ doc('dim_deel_employees_hris_cleaned__tax_doc_number') }}
+
+      - name: tax_doc_name
+        description: |
+          {{ doc('dim_deel_employees_hris_cleaned__tax_doc_name') }}
+
+      - name: is_eligible_for_rehire
+        description: |
+          {{ doc("ddd_int_terminations__is_eligible_for_rehire") }}
