@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'table', 
     database = env_var('SNOWFLAKE_PEOPLE_ANALYTICS_DB'),
     schema = 'information_mart',
     tags = ['people'],
@@ -10,8 +10,19 @@
 }}
 
 with src as (
-    select *
-    from {{ ref('stg_employees__termination_tracker') }}
+    select
+        t.* exclude (eid, deel_email_address, personal_email),
+        coalesce(hc.worker_id::text, t.eid::text) as eid,
+        coalesce(hc.work_email, t.deel_email_address) as deel_email_address,
+        coalesce(hc.personal_email, t.personal_email) as personal_email
+    from {{ ref('stg_employees__termination_tracker') }} as t
+        left join {{ ref('dim_deel_employees_hris_cleaned') }} as hc
+            on
+                t.eid::text = hc.worker_id::text
+                or trim(lower(t.team_member_full_name)) = trim(lower(hc.preferred_name))
+                or trim(lower(t.personal_email)) = trim(lower(hc.personal_email))
+                or trim(lower(t.deel_email_address)) = trim(lower(hc.work_email))
+
 ),
 
 prep as (
@@ -43,8 +54,8 @@ prep as (
         nullif(trim(termination_type), '') as termination_type_raw,
 
         case
-            when termination_type ilike '%voluntary%' then 'Voluntary'
             when termination_type ilike '%involuntary%' then 'Involuntary'
+            when termination_type ilike '%voluntary%' then 'Voluntary'
         end as voluntary_or_involuntary,
 
         case
@@ -105,6 +116,7 @@ enriched as (
 )
 
 select
+    {{ dbt_utils.generate_surrogate_key (['worker_id', 'created_ts_utc']) }} as unique_key,
     worker_id,
     worker_name,
     deel_work_email,

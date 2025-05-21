@@ -8,6 +8,13 @@ models:
       Table containing termination request data from Jira enriched with new fields, like is_future_termination
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc('im_termination_requests_clean__unique_key') }}
+        data_tests:
+          - not_null
+          - unique
+
       - name: worker_id
         description: |
           {{ doc('ddd_int_employment_terms__worker_id') }}
