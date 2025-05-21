@@ -36,6 +36,7 @@ def check_hardcoded_references(sql_content: str, file_name: str) -> str:
     # Remove SQL comments (single-line and multi-line)
     single_line_comment_pattern = r"--.*"
     multi_line_comment_pattern = r"/\*.*?\*/"
+
     sql_without_comments = re.sub(single_line_comment_pattern, "", sql_content)
     sql_without_comments = re.sub(
         multi_line_comment_pattern, "", sql_without_comments, flags=re.DOTALL
@@ -47,10 +48,16 @@ def check_hardcoded_references(sql_content: str, file_name: str) -> str:
         jinja_block_pattern, "", sql_without_comments, flags=re.DOTALL
     )
 
+    # Remove Function Source tables
+    function_source_pattern = r"table\(([\w\._]+)\((.*?)\)\)"
+    sql_without_comments_jinja_functions = re.sub(
+        function_source_pattern, "", sql_without_comments_or_jinja, flags=re.DOTALL
+    )
+
     # Remove URLs (http and https patterns)
     url_and_string_pattern = r"https?://\S+|['\"].*?['\"]"
-    sql_without_comments_jinja_urls = re.sub(
-        url_and_string_pattern, "", sql_without_comments_or_jinja
+    sql_without_comments_jinja_functions_urls = re.sub(
+        url_and_string_pattern, "", sql_without_comments_jinja_functions
     )
 
     # Regular expression to match hardcoded references in the format: object.object.object
@@ -58,7 +65,7 @@ def check_hardcoded_references(sql_content: str, file_name: str) -> str:
     hardcoded_pattern = r"\b(?<!['\"])\w+\.\w+\.\w+(?!['\"])\b"
 
     hardcoded_references = re.findall(
-        hardcoded_pattern, sql_without_comments_jinja_urls
+        hardcoded_pattern, sql_without_comments_jinja_functions_urls
     )
 
     if hardcoded_references:
