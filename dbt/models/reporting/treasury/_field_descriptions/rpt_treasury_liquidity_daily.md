@@ -224,9 +224,9 @@ MEDIUM_LONG_TERM_INVESTMENTS
 
 {% docs rpt_treasury_liquidity_daily__is_liabilities %}
 entities that are considered liabilities in order to evaluate remaining cash where entity_name are following:
-EOR_MONTHLY_EXPECTED_PAYOUTS_USD
-GP_MONTHLY_EXPECTED_PAYOUTS_USD
-TMS_AP_USD_MONTHLY_AMOUNT_OUT
+EOR_EXPECTED_PAYOUTS_USD
+GP_EXPECTED_PAYOUTS_USD
+LIABILITIES_EXPECTED_PAYOUTS_USD
 IC_BALANCE_USD
 DEPOSIT_USD_RUNNING_BAL
 {% enddocs %}

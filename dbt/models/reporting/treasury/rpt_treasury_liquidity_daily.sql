@@ -17,11 +17,27 @@
                         'psp_accounts',
                         'fbo_accounts'] %}
 
+{% set payout_packages = [
+    {
+        'name': 'eor',
+        'payout_types': ['EOR_OFFCYCLE', 'EOR_SALARY', 'EOR_BENEFITS']
+    },
+    {
+        'name': 'gp',
+        'payout_types': ['GP_OFFCYCLE', 'GP_SALARY', 'GP_BENEFITS']
+    },
+    {
+        'name': 'liabilities',
+        'payout_types': ['GP_LIABILITIES', 'EOR_LIABILITIES', 'CORPORATE_LIABILITIES']
+    }
+] %}
+
 with load_dim_date as (
     select
         date,
         date_trunc('month', date) as month,
-        is_month_last_day_or_now
+        is_month_last_day_or_now,
+        to_timestamp_ntz(concat(date, ' 23:00'), 'YYYY-MM-DD HH24:MI') as datetime
 
     from {{ ref('dim_date') }}
     where date between '2020-01-01' and dateadd('month', 1, current_date)
@@ -34,7 +50,9 @@ load_last_balance_per_day as (
         acc.account_use,
         div0(bal.balance, coalesce(eod_fx.rate, div0(bal.balance, bal.usd_balance))) as eod_fx_usd_balance, -- We convert the balance using EOD balance, if not available, we compute it using account balance.
         iff(
-            currency in ('AMD', 'ALL', 'BAM', 'INR', 'IDR', 'PHP', 'TWD', 'KRW', 'RWF', 'COP', 'BOB', 'ARS', 'BRL', 'RUB', 'CNY', 'UAY'), true, false
+            bal.currency in ('AMD', 'ALL', 'BAM', 'INR', 'IDR', 'PHP', 'TWD', 'KRW', 'RWF', 'COP', 'BOB', 'ARS', 'BRL', 'RUB', 'CNY', 'UAY'),
+            true,
+            false
         ) as is_exotic_currency_account,
         case
             when acc.account_type = 'Global Bank' and acc.account_use = 'Cash Pooling - Deel Inc' then 'notional_pool_accounts'
@@ -97,10 +115,10 @@ balance_diff_cash_base as (
         sum(-bal_diff.balance_diff_usd) as bal_diff_total_cash,
 
         -- Exotic currency accounts
-        sum(iff(is_exotic_currency_account = true, -bal_diff.balance_diff_usd, 0)) as bal_diff_exotic_currency_accounts,
+        sum(iff(bal.is_exotic_currency_account = true, -bal_diff.balance_diff_usd, 0)) as bal_diff_exotic_currency_accounts,
 
         {% for asset_name in assets_list %}
-            sum(iff(account_assignation = '{{ asset_name }}', -bal_diff.balance_diff_usd, 0)) as bal_diff_{{ asset_name }},
+            sum(iff(bal.account_assignation = '{{ asset_name }}', -bal_diff.balance_diff_usd, 0)) as bal_diff_{{ asset_name }},
         {% endfor %}
 
     from load_last_balance_per_day as bal
@@ -172,6 +190,50 @@ deposits_outstanding as (
     group by all
 ),
 
+-- eor payouts as
+payout_packages as (
+    select
+        d.date,
+        pps.dbt_valid_from,
+        pps.dbt_valid_to,
+        round((pps.amount / fx.fx_rate), 2) as amount_expected_payouts_usd,
+        pps.payout_type
+        --*
+
+    from load_dim_date as d
+        left join {{ ref('deel_employment__payout_packages_snapshot') }} as pps -- TODO - stage the model
+            on
+                d.datetime > pps.dbt_valid_from
+                and d.datetime < pps.dbt_valid_to
+        left join {{ ref('int_forex') }} as fx
+            on
+                pps.currency = fx.to_currency
+                and pps.created_at::date = fx.conversion_date
+        left join {{ ref('fact_payroll_cycles') }} as pc
+            on pps.payroll_event_id = pc.payroll_event_id
+    where
+        pps.deleted_at is null
+        and pps.status not in ('CREATED', 'IN_PROGRESS')
+        and pps.informational_status in ('EXECUTIONAL')
+        and pc.experience_type not in ('PEO')
+),
+
+{% for iter in payout_packages %}
+    {{ iter.name }}_payout_packages as (
+        select
+            date,
+            sum(amount_expected_payouts_usd) as amount_expected_payouts_usd
+        from payout_packages
+        where
+            payout_type in (
+                {% for payout_type in iter.payout_types %}
+                    '{{ payout_type }}'{% if not loop.last %}, {% endif %}
+                {% endfor %}
+            )
+        group by all
+    ),
+{% endfor %}
+
 --eor payouts
 pre_compute_eor_payouts as (
     select
@@ -191,15 +253,6 @@ pre_compute_eor_payouts as (
         and pp.payout_type in ('EOR_LIABILITIES', 'EOR_OFFCYCLE', 'EOR_SALARY')
         and pp.informational_status in ('EXECUTIONAL')
         and pc.experience_type not in ('PEO')
-    group by all
-),
-
-eor_payouts as (
-    select
-        due_date as date,
-        sum(amount_expected_payouts_usd) as eor_expected_payouts_usd
-
-    from pre_compute_eor_payouts
     group by all
 ),
 
@@ -231,15 +284,6 @@ pre_compute_gp_payouts as (
         and pp.payout_type in ('GP_LIABILITIES', 'GP_SALARY', 'GP_OFFCYCLE')
         and pp.informational_status in ('EXECUTIONAL')
         and pc.experience_type not in ('PEO')
-    group by all
-),
-
-gp_payouts as (
-    select
-        due_date as date,
-        sum(amount_expected_payouts_usd) as gp_expected_payouts_usd
-
-    from pre_compute_gp_payouts
     group by all
 ),
 
@@ -324,15 +368,16 @@ final as (
         b.tms_taxes_and_exp_usd_amount_out,
         b.tms_ap_usd_amount_out,
         lbm.tms_ap_usd_monthly_amount_out,
+        coalesce(lpp.amount_expected_payouts_usd, 0) as liabilities_expected_payouts_usd,
 
         -- eor payouts
         b.eor_usd_amount_out,
-        coalesce(eor.eor_expected_payouts_usd, 0) as eor_expected_payouts_usd,
+        coalesce(eor.amount_expected_payouts_usd, 0) as eor_expected_payouts_usd,
         coalesce(epm.eor_monthly_expected_payouts_usd, 0) as eor_monthly_expected_payouts_usd,
 
         -- gp payouts
         b.gp_usd_amount_out,
-        coalesce(gp.gp_expected_payouts_usd, 0) as gp_expected_payouts_usd,
+        coalesce(gp.amount_expected_payouts_usd, 0) as gp_expected_payouts_usd,
         coalesce(gpm.gp_monthly_expected_payouts_usd, 0) as gp_monthly_expected_payouts_usd,
 
         -- deposit outstanding
@@ -356,15 +401,17 @@ final as (
             on ldd.date = b.date
         left join liability_base_monthly as lbm
             on ldd.month = lbm.month
+        left join liabilities_payout_packages as lpp
+            on ldd.date = lpp.date
         left join ic_balance as ic
             on ldd.date = ic.date
         left join deposits_outstanding as d
             on ldd.date = d.date
-        left join eor_payouts as eor
+        left join eor_payout_packages as eor
             on ldd.date = eor.date
         left join eor_payouts_monthly as epm
             on ldd.month = epm.month
-        left join gp_payouts as gp
+        left join gp_payout_packages as gp
             on ldd.date = gp.date
         left join gp_payouts_monthly as gpm
             on ldd.month = gpm.month

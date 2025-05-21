@@ -55,6 +55,7 @@ with treasury_liquidity as (
         tms_taxes_and_exp_usd_amount_out,
         tms_ap_usd_amount_out,
         tms_ap_usd_monthly_amount_out,
+        liabilities_expected_payouts_usd,
         deposit_in,
         deposit_out,
         deposit_usd_running_bal,
@@ -117,6 +118,7 @@ treasury_liquidity_unpivot as (
             tms_taxes_and_exp_usd_amount_out,
             tms_ap_usd_amount_out,
             tms_ap_usd_monthly_amount_out,
+            liabilities_expected_payouts_usd,
             deposit_in,
             deposit_out,
             deposit_usd_running_bal,
@@ -145,6 +147,7 @@ liquidity_with_eod_fx as (
                     'EOR_USD_AMOUNT_OUT',
                     'TMS_AP_USD_AMOUNT_OUT',
                     'TMS_AP_USD_MONTHLY_AMOUNT_OUT',
+                    'LIABILITIES_EXPECTED_PAYOUTS_USD',
                     'CONTRACTOR_USD_AMOUNT_OUT',
                     'DEPOSIT_USD_RUNNING_BAL',
                     'DEPOSIT_OUT',
@@ -182,6 +185,7 @@ liquidity_with_eod_fx as (
                     'EOR_USD_AMOUNT_OUT',
                     'TMS_AP_USD_AMOUNT_OUT',
                     'TMS_AP_USD_MONTHLY_AMOUNT_OUT',
+                    'LIABILITIES_EXPECTED_PAYOUTS_USD',
                     'CONTRACTOR_USD_AMOUNT_OUT',
                     'DEPOSIT_USD_RUNNING_BAL',
                     'DEPOSIT_OUT',
@@ -211,7 +215,7 @@ liquidity_with_eod_fx as (
 
 -- liabilities or assets
 liquidity_booleans as (
-select *,
+    select *,
         iff(entity_name in (
             'NOTIONAL_POOL_ACCOUNTS',
             'PSP_ACCOUNTS',
@@ -228,9 +232,9 @@ select *,
 
         -- liabilities or assets
         iff(entity_name in (
-            'EOR_MONTHLY_EXPECTED_PAYOUTS_USD',
-            'GP_MONTHLY_EXPECTED_PAYOUTS_USD',
-            'TMS_AP_USD_MONTHLY_AMOUNT_OUT',
+            'EOR_EXPECTED_PAYOUTS_USD',
+            'GP_EXPECTED_PAYOUTS_USD',
+            'LIABILITIES_EXPECTED_PAYOUTS_USD',
             'IC_BALANCE_USD',
             'DEPOSIT_USD_RUNNING_BAL'
         ), true, false) as is_liabilities,
@@ -238,7 +242,7 @@ select *,
         -- liquidity equation to identify assets and liabilities
         iff(is_assets = true or is_liabilities = true, true, false) as is_liquidity_equation
 
-from liquidity_with_eod_fx
+    from liquidity_with_eod_fx
 ),
 
 final as (
