@@ -169,6 +169,7 @@ view: rpt_payroll_pricing_and_billing_by_contract {
   dimension: expected_total_fee_per_cycle {
     type: number
     sql: ${TABLE}.expected_total_fee_per_cycle ;;
+    value_format: "$0.00"
     description: "expected total fee per cycle calculated using the billing inputs"
   }
 
@@ -198,6 +199,19 @@ view: rpt_payroll_pricing_and_billing_by_contract {
     description: "The average amount of fee per employee in pricing"
   }
 
+  dimension: amount_per_cycle_ {
+    type: number
+    sql: ${total_usd_}/${count_cycles_in_invoice} ;;
+    description: "The total amount of the invoice's line item in USD divided by the number of cycles in the invoice"
+    value_format: "$###,###"
+  }
+
+  dimension: expected_total_fee_per_invoice {
+    type: number
+    sql: ${expected_total_fee_per_cycle}/${count_cycles_in_invoice} ;;
+    description: "expected total fee per invoice calculated using the billing inputs"
+  }
+
 ##################
 #----MEASURES----#
 ##################
@@ -209,6 +223,22 @@ view: rpt_payroll_pricing_and_billing_by_contract {
     description: "The total amount of the invoice's line item in USD"
     value_format: "$###,###"
   }
+
+  measure: amount_per_cycle {
+    type: sum
+    sql: ${amount_per_cycle_} ;;
+    description: "The total amount of the invoice's line item in USD divided by the number of cycles in the invoice"
+    value_format: "$###,###"
+  }
+
+  measure: expected_total_fee{
+    type: sum
+    sql: ${expected_total_fee_per_invoice} ;;
+    description: "The expected amount we would charge based on the GP invoice inputs"
+    value_format: "$###,###"
+  }
+
+
 
 
 #}
