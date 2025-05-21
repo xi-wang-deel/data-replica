@@ -1311,13 +1311,6 @@ explore: fact_payroll_cycles {
     fields: [fact_parallel_run.is_parallel_run_comparison_used]
   }
 
-  join: fact_ops_support_cases {
-    view_label: "Support Cases"
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_ops_support_cases.payroll_event_id} ;;
-  }
-
   join: fact_payroll_processing {
     view_label: "Payroll Processing Base"
     type: left_outer
@@ -1333,6 +1326,14 @@ explore: fact_payroll_cycles {
     relationship: many_to_one
     sql_on: ${fact_payroll_processing.client_organization_id} = ${dim_organization_client.organization_id} ;;
     fields: [company_segment,legal_entity_country_code, mrr]
+  }
+
+  join: fact_ops_support_cases {
+    view_label: "Support Cases"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_ops_support_cases.payroll_event_id}
+      and ${dim_organization_client.organization_id} = ${fact_ops_support_cases.organization_id};;
   }
 
 }
