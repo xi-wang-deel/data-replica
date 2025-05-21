@@ -1,0 +1,88 @@
+version: 2
+
+models:
+  - name: deposits
+    config:
+      group: finance
+    description: |
+      Deposits and refund including EOR, GP, and Shield invoices; classified by type and source
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_deposits__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("int_deposits__invoice_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_deposits__contract_id") }}
+
+      - name: parent_invoice_id
+        description: |
+          {{ doc("int_deposits__parent_invoice_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deposits__organization_id") }}
+
+      - name: recipient_legal_entity_id
+        description: |
+          {{ doc("int_deposits__recipient_legal_entity_id") }}
+
+      - name: type
+        description: |
+          {{ doc("int_deposits__type") }}
+
+      - name: data_source
+        description: |
+          {{ doc("int_deposits__data_source") }}
+
+      - name: transaction_type
+        description: |
+          {{ doc("int_deposits__transaction_type") }}
+
+      - name: deposit_type
+        description: |
+          {{ doc("int_deposits__deposit_type") }}
+
+      - name: currency
+        description: |
+          {{ doc("int_deposits__currency") }}
+
+      - name: contract_status
+        description: |
+          {{ doc("int_deposits__contract_status") }}       
+
+      - name: payment_currency
+        description: |
+          {{ doc("int_deposits__payment_currency") }}
+
+      - name: status
+        description: |
+          {{ doc("int_deposits__status") }}
+
+      - name: amount
+        description: |
+          {{ doc("int_deposits__amount") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("int_deposits__amount_usd") }}
+
+      - name: is_refunded_off_platform
+        description: |
+          {{ doc("int_deposits__is_refunded_off_platform") }}
+
+      - name: issued_at
+        description: |
+          {{ doc("int_deposits__issued_at") }}
+
+      - name: paid_at
+        description: |
+          {{ doc("int_deposits__paid_at") }}

@@ -15,8 +15,6 @@ with base_shield_hr as ( --all invoices with an shield_source_invoice_id
         shield_source_invoice_id is not null
 ),
 
-
-
 base_shield_hr_amount_new_logic as ( -- for each invoice and contract, split in columns the shield hourly report types
     select
         ihr.invoice_id,
@@ -231,7 +229,7 @@ final as (
         left join {{ ref('int_child_invoices') }} as fi2 ---- join to retrieve issued and paid timestamps
             on c.shield_child_invoice_id = fi2.invoice_id
     where
-        fi.status in ('paid', 'processing')
+        fi.status in ('paid', 'processing', 'refunded')
 )
 
 select *

@@ -1,0 +1,402 @@
+-- int_deposits
+
+{{
+  config(
+    materialized = 'table',
+    schema = 'fintech',
+    tags = ['hourly']
+  )
+}}
+
+with int_hourly_report as (
+    select *
+    from {{ ref('int_hourly_report') }}
+),
+
+int_child_invoices as (
+    select *
+    from {{ ref('int_child_invoices') }}
+),
+
+int_credit_notes as (
+    select *
+    from {{ ref('int_credit_notes') }}
+),
+
+int_fintech_child_invoices_shield as (
+    select *
+    from {{ ref('int_fintech_child_invoices_shield') }}
+),
+
+stg_deel_public__eor_deposit_refunds as (
+    select *
+    from {{ ref('stg_deel_public__eor_deposit_refunds') }}
+),
+
+stg_deel_public__hourly_report as (
+    select *
+    from {{ ref('stg_deel_public__hourly_report') }}
+),
+
+stg_deel_public__eor_contracts as (
+    select *
+    from {{ ref('stg_deel_public__eor_contracts') }}
+),
+
+child_and_credit_notes_invoices as ( --noqa
+    {{ dbt_utils.union_relations([ref('int_child_invoices'), ref('int_credit_notes')]) }} --noqa
+), --noqa
+
+int_contracts as (
+    select *
+    from {{ ref('int_contracts') }}
+),
+
+int_contracts_union as (
+    select
+        contract_id,
+        contract_oid,
+        eor_contract_id,
+        team_id,
+        client_legal_entity_id,
+        contract_type,
+        status
+    from int_contracts
+
+    union distinct
+
+    select
+        contract_id,
+        contract_oid,
+        null as eor_contract_id,
+        team_id,
+        client_legal_entity_id,
+        contract_type,
+        status
+    from {{ ref('stg_deel_public__deleted_contracts') }}
+),
+
+/* DEPOSITS */
+deposits_eor__hourly_report as (
+    select
+        hr.contract_id,
+        hr.invoice_id,
+        -- determine if line item for given contract and invoice is standard or severance deposit line item
+        case
+            when
+                -- standard accrual deposit
+                (hr.type = 'deposit' and hr.deposit_accrual_type = 'STANDARD') then 'standard_accrual'
+            when
+                -- standard accrual deposit
+                (hr.type = 'deposit' and hr.deposit_accrual_type = 'SEVERANCE') then 'severance_accrual'
+            when
+                -- standard one-off/amendment deposit
+                (hr.type = 'deposit' and hr.deposit_id is not null)
+                -- standard deposit
+                or (hr.type != 'deposit' and hr.deposit_id is not null) then 'standard'
+            when hr.type = 'deposit' and hr.deposit_accrual_type = 'SEVERANCE' then 'severance'
+
+            -- there are cases where we accidentally refunded deposit twice. We have the double refunds in our model, but the below logic adds the additional invoices we sent to recoup the double refund
+            when
+                (hr.description ilike '%double deposit refund%')
+                or (hr.description ilike '%duplicated deposit refund%')
+                or (hr.description ilike '%duplicate deposit refund%')
+                or (hr.description ilike '%double deposit - reconciliation%')
+                or (hr.description ilike '%deposit refunded twice%')
+                then 'double_refund_repayment'
+
+        end as deposit_type,
+
+        coalesce(sum(hr.total), 0) as deposit_paid
+    from stg_deel_public__hourly_report as hr
+        left join int_child_invoices as ci
+            on hr.invoice_id = ci.invoice_id
+        left join int_contracts_union as c
+            on ci.contract_id = c.contract_id
+    where
+        c.contract_type = 'eor'
+        and (
+            hr.type = 'deposit'
+            or hr.deposit_id is not null
+            -- below includes specific double refund invoices we sent to recoup money
+            or hr.description ilike '%double deposit refund%'
+            or hr.description ilike '%duplicated deposit refund%'
+            or hr.description ilike '%duplicate deposit refund%'
+            or hr.description ilike '%double deposit - reconciliation%'
+            or hr.description ilike '%deposit refunded twice%'
+        )
+        and hr.deleted_at is null
+        and ci.status in ('paid', 'processing', 'refund', 'pending', 'credited', 'refunded')
+    group by all
+),
+
+deposits_eor__not_in_hourly_report as ( /* eor deposits in the child model, but not in hourly report */
+    select ci.*
+    from int_child_invoices as ci
+    where
+        ci.type in ('EOR_DEPOSIT')
+        and ci.status in ('paid', 'processing', 'refund', 'pending', 'credited', 'refunded')
+        and not exists (
+            select 1
+            from deposits_eor__hourly_report as ehr
+            where ci.invoice_id = ehr.invoice_id
+        )
+),
+
+deposits_gp__hourly_report as ( /*GP invoices from hourly report */
+    select
+        hr.contract_id,
+        hr.invoice_id,
+        null as deposit_type,
+        coalesce(sum(hr.total), 0) as deposit_paid
+    from int_hourly_report as hr
+    where
+        hr.type = 'gp_deposit'
+        and hr.invoice_id is not null --2 invoices
+    group by all
+),
+
+deposits_shield as ( /* shield invoices with deposit lc*/
+    select *
+    from int_fintech_child_invoices_shield
+    where
+        abs(total_shield_deposit_lc) > 0
+),
+
+/* REFUNDS */
+contracts_refunded_off_platform as ( /* list of contracts that were refunded off platform */
+    select
+        c.contract_id,
+        max(ec.refunded_off_platform_at is not null or edr.is_refunded_off_platform) as is_refunded_off_platform
+    from int_contracts_union as c
+        left join stg_deel_public__eor_contracts as ec
+            on c.contract_id = ec.contract_id
+        left join stg_deel_public__eor_deposit_refunds as edr
+            on c.eor_contract_id = edr.eor_contract_id
+    where
+        ec.refunded_off_platform_at is not null or edr.is_refunded_off_platform
+    group by all
+),
+
+refunds_eor__standard as ( /* standard eor refunds */
+    select
+        cj.contract_id,
+        cn.refund_for as refund_for_invoice_id,
+        cn.invoice_id as credit_note_invoice_id,
+        null as deposit_type,
+        cn.currency as currency,
+        cn.amount as refund_amount,
+        cj.contract_type
+    from stg_deel_public__eor_deposit_refunds as edr
+        left join int_contracts_union as cj
+            on edr.eor_contract_id = cj.eor_contract_id
+        left join int_credit_notes as ri
+            on edr.refund_invoice_id = ri.parent_invoice_id
+        -- there are scenarios where a credit note is not connected via a parent refund statement to eor_deposit_refunds
+        -- therefore, we join back onto the refunds on refund_for to get any credit notes that were missed for refunding
+        -- a given deposit invoice
+        left join int_credit_notes as cn
+            on
+                ri.refund_for = cn.refund_for
+                and cj.contract_id = cn.contract_id
+    where
+        edr.deleted_at is null
+    group by all
+),
+
+refunds_eor__missing as ( /*EOR refunds in the hourly report, but not in eor_deposit_refunds*/
+    select
+        cn.contract_id,
+        cn.refund_for as refund_for_invoice_id,
+        hr.invoice_id as credit_note_invoice_id,
+        null as deposit_type,
+        cn.currency as currency,
+        c.contract_type,
+        sum(hr.total) as refund_amount
+    from int_hourly_report as hr
+        inner join int_credit_notes as cn
+            on hr.invoice_id = cn.invoice_id
+        left join int_contracts_union as c
+            on cn.contract_id = c.contract_id
+    where
+        hr.type = 'deposit_refund'
+        and cn.status in ('paid', 'processed', 'pending')
+        and c.contract_type = 'eor'
+        and not exists (
+            select 1
+            from refunds_eor__standard as re
+            where
+                cn.invoice_id = re.credit_note_invoice_id
+        )
+    group by all
+    having refund_amount < 0
+),
+
+refunds_gp as (
+    select
+        c.contract_id,
+        cn.refund_for as refund_for_invoice_id,
+        cn.invoice_id as credit_note_invoice_id,
+        null as deposit_type,
+        cn.currency as currency,
+        cn.amount as refund_amount,
+        c.contract_type
+    from int_credit_notes as cn
+        inner join int_child_invoices as ci
+            on cn.refund_for = ci.invoice_id
+        left join int_contracts_union as c
+            on cn.contract_id = c.contract_id
+    where
+        cn.type in ('CREDIT_NOTE', 'CREDIT_STATEMENT')
+        and ci.type in ('GP_DEPOSIT', 'GP_DEPOSIT_STATEMENT')
+),
+
+refunds_shield as (
+    select
+        cn.contract_id,
+        cn.invoice_id,
+        cn.amount
+    from int_credit_notes as cn
+        left join int_fintech_child_invoices_shield as s
+            on cn.refund_for = s.invoice_id
+    where
+        s.status = 'refunded'
+),
+
+unioned_deposits_refunds as (
+    select
+        contract_id,
+        invoice_id,
+        deposit_type,
+        deposit_paid as amount,
+        'eor' as type,
+        'deposit' as transaction_type,
+        'hourly_report' as data_source
+    from deposits_eor__hourly_report
+
+    union all
+
+    select
+        contract_id,
+        invoice_id,
+        deposit_type,
+        deposit_paid as amount,
+        'gp' as type,
+        'deposit' as transaction_type,
+        'hourly_report' as data_source
+    from deposits_gp__hourly_report
+
+    union all
+
+    select
+        contract_id,
+        invoice_id,
+        null as deposit_type,
+        total_shield_deposit_lc as amount,
+        'shield' as type,
+        'deposit' as transaction_type,
+        'fintech_child_invoices_shield' as data_source
+    from deposits_shield
+
+    union all
+
+    select
+        contract_id,
+        invoice_id,
+        null as deposit_type,
+        amount,
+        'eor' as type,
+        'deposit' as transaction_type,
+        'child_invoices where type in EOR_DEPOSIT' as data_source
+    from deposits_eor__not_in_hourly_report
+
+    union all
+
+    select
+        contract_id,
+        credit_note_invoice_id as invoice_id,
+        null as deposit_type,
+        refund_amount as amount,
+        'eor' as type,
+        'refund' as transaction_type,
+        'eor_deposit_refunds' as data_source
+    from refunds_eor__standard
+
+    union all
+
+    select
+        contract_id,
+        credit_note_invoice_id as invoice_id,
+        null as deposit_type,
+        refund_amount as amount,
+        'eor' as type,
+        'refund' as transaction_type,
+        'hourly_report not in eor_deposit_refunds' as data_source
+    from refunds_eor__missing
+
+    union all
+
+    select
+        contract_id,
+        credit_note_invoice_id as invoice_id,
+        null as deposit_type,
+        refund_amount as amount,
+        'gp' as type,
+        'refund' as transaction_type,
+        'credit_note' as data_source
+    from refunds_gp
+
+    union all
+
+    select
+        contract_id,
+        invoice_id as invoice_id,
+        null as deposit_type,
+        amount as amount,
+        'shield' as type,
+        'refund' as transaction_type,
+        'credit_note' as data_source
+    from refunds_shield
+),
+
+final as (
+    select
+        -- IDs
+        {{ dbt_utils.generate_surrogate_key(['hr.invoice_id', 'hr.contract_id', 'hr.type', 'hr.deposit_type']) }} as unique_key,
+        hr.invoice_id,
+        c.contract_id,
+        i.parent_invoice_id,
+        i.organization_id,
+        i.recipient_legal_entity_id,
+        -- Strings
+        hr.type,
+        hr.data_source,
+        hr.transaction_type,
+        hr.deposit_type,
+        i.currency,
+        i.payment_currency,
+        i.status,
+        c.status as contract_status,
+        -- Numerics
+        hr.amount as amount,
+        hr.amount * div0(i.amount_usd, i.amount) as amount_usd,
+        -- Booleans
+        coalesce(r.is_refunded_off_platform, false) as is_refunded_off_platform,
+        -- Dates
+        -- Timestamps
+        i.issued_at,
+        i.paid_at
+
+        -- Semi-structured data
+
+    from unioned_deposits_refunds as hr
+        left join child_and_credit_notes_invoices as i
+            on hr.invoice_id = i.invoice_id
+        left join contracts_refunded_off_platform as r
+            on hr.contract_id = r.contract_id
+        left join int_contracts_union as c
+            on hr.contract_id = c.contract_id
+)
+
+select *
+from final
