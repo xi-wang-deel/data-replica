@@ -12,7 +12,8 @@
     %}
 --all global payroll + benefits contribution revenue streams
 
-{% set payment_recognition = ('contractor_monthly_fee', 'contractor_monthly_variable_fee', 'premium_monthly_fee', 'background_checks')
+{% set payment_recognition = ('contractor_monthly_fee', 'contractor_monthly_variable_fee', 'premium_monthly_fee',
+    'background_checks', 'deel_shield_monthly_fee')
     %}
 --ic + background revenue streams
 
