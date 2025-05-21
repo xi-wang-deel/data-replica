@@ -48,7 +48,7 @@ view: fact_retention_worker_monthly {
 
   dimension_group: reporting {
     type: time
-    timeframes: [month, quarter, year]
+    timeframes: [month, quarter, year, raw, date]
     sql: ${TABLE}.reporting_month ;;
     description: "Month that the organization's revenue activity occurred"
   }
@@ -155,6 +155,30 @@ It categorizes organizations monthly based on their SaaS revenue patterns into t
     group_label: "_Support"
   }
 
+  dimension: workers_win_back_mom {
+    type: number
+    sql: ${TABLE}.workers_win_back_mom ;;
+    hidden: yes
+    description: "Number of workers whose product activity resumed this month after previously being marked as churned. Compared to the previous month."
+    group_label: "_Support"
+  }
+
+  dimension: workers_retained_mom {
+    type: number
+    sql: ${TABLE}.workers_retained_mom ;;
+    hidden: yes
+    description: "Number of workers that should have continued into this month, if no new, upsell or saved activity occurred."
+    group_label: "_Support"
+  }
+
+  dimension: workers_expected_mom {
+    type: number
+    sql: ${TABLE}.workers_expected_mom ;;
+    hidden: yes
+    description: "Number of workers that should be present this month if nothing had changed. Baseline to measure the impact of churn, upgrades, downgrades."
+    group_label: "_Support"
+  }
+
   dimension: workers_upgrade_mom {
     type: number
     sql: ${TABLE}.workers_upgrade_mom ;;
@@ -195,11 +219,19 @@ It categorizes organizations monthly based on their SaaS revenue patterns into t
     group_label: "_Support"
   }
 
-  dimension: workers_win_back_mom {
+  dimension: mrr_expected_mom {
     type: number
-    sql: ${TABLE}.workers_win_back_mom ;;
+    sql: ${TABLE}.mrr_expected_mom ;;
     hidden: yes
-    description: "Number of workers whose product activity resumed this month after previously being marked as churned. Compared to the previous month."
+    description: "MRR the account should have generated this month if nothing had changed. Baseline to measure the impact of churn, upgrades, downgrades."
+    group_label: "_Support"
+  }
+
+  dimension: mrr_retained_mom {
+    type: number
+    sql: ${TABLE}.mrr_retained_mom ;;
+    hidden: yes
+    description: "MRR that should have continued into this month, if no new, upsell or saved activity occurred."
     group_label: "_Support"
   }
 

@@ -109,6 +109,42 @@ view: +fact_retention_worker_monthly {
     group_label: "Worker Counts"
   }
 
+  measure: num_workers_expected_mom {
+    label: "# Expected Workers"
+    description: "Number of workers that should be present this month if nothing had changed. Baseline to measure the impact of churn, upgrades, downgrades."
+    sql: ${workers_expected_mom};;
+    type: sum
+    value_format_name: decimal_0
+    group_label: "Worker Counts"
+  }
+
+  measure: num_workers_retained_mom {
+    label: "# Retained Workers"
+    description: "Number of workers that should have continued into this month, if no new, upsell or saved activity occurred."
+    sql: ${workers_retained_mom};;
+    type: sum
+    value_format_name: decimal_0
+    group_label: "Worker Counts"
+  }
+
+  measure: sum_mrr_expected_mom {
+    label: "$ MRR Expected Workers"
+    description: "MRR the account should have generated this month if nothing had changed. Baseline to measure the impact of churn, upgrades, downgrades."
+    sql: ${mrr_expected_mom};;
+    type: sum
+    value_format_name: usd
+    group_label: "Worker MRR"
+  }
+
+  measure: sum_mrr_retained_mom {
+    label: "$ MRR Retained Workers"
+    description: "MRR that should have continued into this month, if no new, upsell or saved activity occurred."
+    sql: ${mrr_retained_mom};;
+    type: sum
+    value_format_name: usd
+    group_label: "Worker MRR"
+  }
+
   measure: sum_mrr_new_mom {
     label: "$ MRR New Workers"
     description: "MRR gained from new business, reflecting revenue from new workers compared to the previous month."
@@ -254,6 +290,157 @@ view: +fact_retention_worker_monthly {
     group_label: "Worker MRR"
   }
 
+  measure: net_revenue_retention {
+    label: "% Net Revenue Retention"
+    group_label: "Retention Measures"
+    description: "Percentage of expected MRR that was realized. This accounts for all changes in revenue (such as at risk workers and FX changes)."
+    type:  number
+    value_format_name: percent_2
+    sql:
+    (${sum_mrr_expected_mom} + ${sum_mrr_expanded_mom} - ${sum_mrr_churned_mom} - ${sum_mrr_contracted_mom})
+    / nullif(${sum_mrr_expected_mom},0);;
+    link: {label: "NRR by CSM"  url: "{{ csm_nrr_details._link }}&sorts=fact_retention_worker_monthly.net_revenue_retention+desc"}
+    link: {label: "NRR by Organization"  url: "{{ org_nrr_details._link }}&sorts=fact_retention_worker_monthly.net_revenue_retention+desc"}
+    link: {label: "Organization MRR Details"  url: "{{ organization_mrr_details._link }}"}
+  }
+
+  measure: mrr_retention {
+    label: "% MRR Retention"
+    group_label: "Retention Measures"
+    description: "Percentage of MRR that is retained at the end of a period, out of the MRR present at the beginning of the period. MRR Retention will decrease as paying workers move to the no payment activity type."
+    type:  number
+    value_format_name: percent_2
+    sql: ${sum_mrr_retained_mom} / nullif(${sum_mrr_expected_mom},0)   ;;
+    # drill_fields: [organization_monthly_MRR_details*]
+    link: {label: "MRR Retention by CSM"  url: "{{ csm_mrr_retention_details._link }}&sorts=fact_retention_worker_monthly.mrr_retention+desc"}
+    link: {label: "MRR Retention by Organization"  url: "{{ org_mrr_retention_details._link }}&sorts=fact_retention_worker_monthly.mrr_retention+desc"}
+    link: {label: "Organization MRR Details"  url: "{{ organization_mrr_details._link }}&sorts=fact_retention_worker_monthly.sum_mrr_retained_mom+desc"}
+  }
+
+  measure: workers_retention {
+    label: "% Workers Retention"
+    group_label: "Retention Measures"
+    description: "Percentage of workers that are retained at the end of a period, out of the workers present at the beginning of the period. Worker Retention will decrease as workers move to the no payment activity type."
+    type:  number
+    value_format_name: percent_2
+    sql: ${num_workers_retained_mom} / nullif(${num_workers_expected_mom},0)   ;;
+  }
+
+  measure: csm_mrr_retention_details {
+    drill_fields: [customer_success_manager.user_name, customer_success_manager.user_email, mrr_retention]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
+  measure: org_mrr_retention_details {
+    drill_fields: [customer_success_manager.user_name, organization_id, dim_organization.company_name, mrr_retention]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
+  measure: csm_nrr_details {
+    drill_fields: [customer_success_manager.user_name, customer_success_manager.user_email, net_revenue_retention]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
+  measure: org_nrr_details {
+    drill_fields: [customer_success_manager.user_name, organization_id, dim_organization.company_name, net_revenue_retention]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
+# ------------------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------------------
+# General Parameters
+# ------------------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------------------
+
+  parameter: grouping {
+    group_label: "Parameters"
+    label: "CS Grouping"
+    description: "Parameter utilized to switch beteen various dimensions based on CS use case."
+    type: unquoted
+    allowed_value: {label: "Aggregate" value: "none"}
+    allowed_value: {label: "Account CSM Segment" value: "account_csm_segment"}
+    allowed_value: {label: "Company Segment" value: "org_segment"}
+    allowed_value: {label: "Company Size" value: "org_size"}
+    allowed_value: {label: "CSM" value: "csm"}
+  }
+
+
+  parameter: date_grouping {
+    group_label: "Parameters"
+    description: "Parameter utilized to switch date granularity between month, quarter, and year."
+    type: unquoted
+    allowed_value: {label: "Month" value: "month"}
+    allowed_value: {label: "Quarter" value: "quarter"}
+    allowed_value: {label: "Year" value: "year"}
+  }
+
+# ------------------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------------------
+# General Dynamic Fields
+# ------------------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------------------
+
+  dimension: dynamic_date_field{
+    label: "Date Field Dynamic"
+    group_label: "Dynamic Fields"
+    description: "Date field that can be set to a specified aggregate level via parameter selection."
+    label_from_parameter: date_grouping
+    sql:
+          {% if date_grouping._parameter_value == 'month' %}
+            ${reporting_month}
+          {% elsif date_grouping._parameter_value == 'quarter' %}
+            ${reporting_quarter}
+          {% elsif date_grouping._parameter_value == 'year' %}
+            ${reporting_year}
+          {% else %}
+            ${reporting_month}
+          {% endif %} ;;
+  }
+
+  dimension: dynamic_grouping {
+    group_label: "Dynamic Fields"
+    label: "CS Grouping Dynamic"
+    description: "Dimension field used to change the grouping field by parameter selection."
+    label_from_parameter: grouping
+    sql:
+          {% if grouping._parameter_value == 'org_segment' %}
+            ${dim_organization.company_segment}
+          {% elsif grouping._parameter_value == 'org_size' %}
+            ${dim_organization.company_size}
+          {% elsif grouping._parameter_value == 'account_csm_segment' %}
+            ${dim_organization.account_csm_segment}
+          {% elsif grouping._parameter_value == 'none' %}
+            'Aggregate'
+          {% else %}
+            NULL
+          {% endif %} ;;
+  }
+
+# ---------------- Dummy Fields ----------------
+
+  measure: organization_mrr_details {
+    drill_fields: [organization_mrr_details*]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
+# ---------------- Drill Sets ----------------
+  set: organization_mrr_details {
+    fields: [
+      customer_success_manager.user_name,
+      organization_id,
+      dim_organization.company_name,
+      sum_mrr_new_mom,
+      sum_mrr_expected_mom,
+      sum_mrr_at_risk_mom,
+      sum_mrr_retained_mom,
+      net_revenue_retention
+    ]
+  }
 
 #}
 
