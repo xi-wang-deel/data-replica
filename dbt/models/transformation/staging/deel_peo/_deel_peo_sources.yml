@@ -17,6 +17,7 @@ sources:
       - name: peo_employee_dependents
       - name: peo_file_submissions
       - name: peo_files
+      - name: peo_garnishments
       - name: peo_general_employer_questionnaires
       - name: peo_ghq_files
       - name: peo_organization_applications
