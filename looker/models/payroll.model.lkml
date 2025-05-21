@@ -71,10 +71,9 @@ include: "/looker/views/success/*/*gainsight_success_plan.view.lkml"
 
 
 include: "/looker/views/deel_growth/salesforce/*/salesforce_users.view.lkml"
+include: "/looker/views/deel_growth/sales/*/*.view.lkml"
 
 include: "/looker/views/reporting/payroll/*/*"
-
-
 
 
 ################
@@ -2290,7 +2289,7 @@ explore: dim_organization {
   }
 
   join: dim_account_enriched {
-    view_label: "Enrichment: Account"
+    view_label: "Enriched: Account"
     relationship: many_to_one
     sql_on: ${dim_organization.account_id} = ${dim_account_enriched.account_id} ;;
   }
