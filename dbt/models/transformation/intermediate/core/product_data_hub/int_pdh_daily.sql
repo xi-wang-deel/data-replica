@@ -137,7 +137,11 @@
 'sales_entity_setup',
 'sales_equity_consulting',
 'sales_managed_hr',
-'sales_consulting_services'
+'sales_consulting_services',
+'sales_deel_engage',
+'sales_deel_compensation',
+'sales_deel_workforce_planning',
+'sales_deel_ats'
 ] %}
 
 with max_reporting_dates as (

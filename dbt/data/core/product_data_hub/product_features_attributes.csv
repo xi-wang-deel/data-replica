@@ -141,3 +141,7 @@ sales_equity_consulting,sales_deel_services,product,Product Data Hub code owners
 sales_entity_setup,sales_deel_services,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1
 sales_managed_hr,sales_deel_services,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1
 sales_consulting_services,sales_deel_services,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0  purchased: 1
+sales_deel_engage,sales_deel_hr,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1
+sales_deel_compensation,sales_deel_hr,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1
+sales_deel_workforce_planning,sales_deel_hr,product,Product Data Hub code owners,TRUE,FALSE,FALSE,sales,not_purchased: 0 purchased: 1
+sales_deel_ats,sales_deel_hr,product,Product Data Hub code owners,TRUE,FALSE,FALSE,sales,not_purchased: 0  purchased: 1
