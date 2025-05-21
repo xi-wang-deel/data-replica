@@ -28,7 +28,8 @@ credits_core_sc as (
         'CORE' as crediting_owner_type,
         null as crediting_owner_subtype,
         uid,
-        * exclude (uid)
+        * exclude (uid),
+        null as core_credit_id
     from credits
 
     union all
@@ -37,10 +38,12 @@ credits_core_sc as (
         'SPECIALIST' as crediting_owner_type,
         'GP' as crediting_owner_subtype,
         {{ dbt_utils.generate_surrogate_key(['uid', 'crediting_owner_type', 'crediting_owner_subtype']) }} as uid,
-        * exclude (uid)
+        * exclude (uid),
+        uid as core_credit_id
     from credits
-    where contract_category = 'gp'
-    and t_crediting_date >= '2025-04-01' -- Policy only started on April 2025
+    where
+        contract_category = 'gp'
+        and t_crediting_date >= '2025-04-01' -- Policy only started on April 2025
 
     union all
 
@@ -48,10 +51,12 @@ credits_core_sc as (
         'SPECIALIST' as crediting_owner_type,
         'ENGAGE' as crediting_owner_subtype,
         {{ dbt_utils.generate_surrogate_key(['uid', 'crediting_owner_type', 'crediting_owner_subtype']) }} as uid,
-        * exclude (uid)
+        * exclude (uid),
+        uid as core_credit_id
     from credits
-    where crediting_value_rule = 'engage'
-    and t_crediting_date >= '2025-04-01' -- Policy only started on April 2025
+    where
+        crediting_value_rule = 'engage'
+        and t_crediting_date >= '2025-04-01' -- Policy only started on April 2025
 ),
 
 final as (
@@ -62,6 +67,7 @@ final as (
         a.account_id,
         c.contract_id,
         c.crediting_owner_type,
+        c.core_credit_id,
         case
             when c.crediting_owner_type = 'CORE' then a.account_owner_id
             when c.crediting_owner_type = 'SPECIALIST' and c.crediting_owner_subtype = 'GP' then a.global_payroll_solutions_consultant_id

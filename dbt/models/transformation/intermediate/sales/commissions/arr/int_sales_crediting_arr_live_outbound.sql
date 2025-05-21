@@ -33,6 +33,7 @@ outbound_arr as ( -- This CTE selects the required columns and only the latest r
         company_name,
         crediting_owner_type,
         crediting_owner_id,
+        core_credit_id,
         organization_id,
         contract_id,
         contract_category,
@@ -61,10 +62,10 @@ final as ( -- CTE that defines which records should be sent out to the outbound 
     select
         arr.*,
         case
-        {% if relation_exists %}
-            when old.crediting_month < arr.crediting_month and current_date > tbd.third_business_day
-                then false
-        {% endif %}
+            {% if relation_exists %}
+                when old.crediting_month < arr.crediting_month and current_date > tbd.third_business_day
+                    then false
+            {% endif %}
             when arr.crediting_month = date_trunc('month', current_date) - interval '1 month' and current_date <= tbd.third_business_day
                 then true
             when arr.crediting_month = date_trunc('month', current_date)

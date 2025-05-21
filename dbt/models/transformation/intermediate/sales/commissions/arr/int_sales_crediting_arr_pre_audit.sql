@@ -19,12 +19,6 @@ owner_meta as (
     from {{ ref('int_sales_crediting_owner_meta') }}
 ),
 
-account_attribution as (
-    select *
-    from {{ ref('int_salesforce_accounts_daily') }}
-),
-
-
 new_infra_pre_audit as (
     select
         c.uid,
@@ -34,6 +28,7 @@ new_infra_pre_audit as (
         c.organization_id,
         c.crediting_owner_type,
         c.crediting_owner_user_id as crediting_owner_id,
+        c.core_credit_id,
 
         -- credit info 
         coalesce(round(c.contract_id, 0)::string, c.contract_id_str) as contract_id, -- needed to pull in the contract_id for deel it which is a string
@@ -96,11 +91,6 @@ new_infra_pre_audit as (
 
     from sales_crediting_arr as c
 
-        left join account_attribution as a
-            on
-                c.organization_id = a.organization_id
-                and c.crediting_window_end = a.partition_date
-
         left join owner_meta as u
             on
                 c.crediting_owner_user_id = u.crediting_owner_id
@@ -116,6 +106,7 @@ historical_data as ( -- adding historical data in here to give full history in o
         organization_id,
         crediting_owner_type,
         crediting_owner_id,
+        null as core_credit_id,
         contract_id,
         crediting_date,
         crediting_month,
@@ -146,7 +137,7 @@ historical_data as ( -- adding historical data in here to give full history in o
 ),
 
 final as (
-    select * from new_infra_pre_audit where uid not in (select uid from historical_data) -- making sure we're not double counting credits
+    select * from new_infra_pre_audit where uid not in (select historical_data.uid from historical_data) -- making sure we're not double counting credits
 
     union all
 

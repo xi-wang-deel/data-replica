@@ -17,6 +17,7 @@ with final as (
         company_name,
         crediting_owner_type,
         crediting_owner_id,
+        core_credit_id,
         organization_id,
         contract_id,
         contract_category,

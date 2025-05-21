@@ -23,3 +23,7 @@ Date trunc month of the crediting date
 {% docs int_sales_crediting_arr_live__crediting_owner_type %}
 The type for the crediting owner, either `CORE` or `SPECIALIST`
 {% enddocs %}
+
+{% docs int_sales_crediting_arr_pre_audit__core_credit_id %}
+Represents the Core representative’s ID associated with the corresponding Specialist (null when the record refers to a Core rep)
+{% enddocs %}

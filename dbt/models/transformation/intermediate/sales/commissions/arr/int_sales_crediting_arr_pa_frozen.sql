@@ -8,7 +8,7 @@
 
 with sales_crediting_arr_frozen as ( -- Get the snapshot of each month on the 3 business day of the following month
     select
-        * exclude (partition_date, unique_key, crediting_owner_type),
+        * exclude (partition_date, unique_key, crediting_owner_type, core_credit_id),
         partition_date as snapshot_date,
         false as is_live
     from {{ ref('int_sales_crediting_arr_daily') }}
@@ -27,13 +27,13 @@ sales_crediting_arr as (
     union all
 
     select
-        * exclude (crediting_owner_type),
+        * exclude (crediting_owner_type, core_credit_id),
         current_date as snapshot_date,
         true as is_live
     from {{ ref('int_sales_crediting_arr_live') }}
     where
-        crediting_month not in (select distinct crediting_month from sales_crediting_arr_frozen)
-        and uid not in (select distinct uid from sales_crediting_arr_frozen)
+        crediting_month not in (select distinct sales_crediting_arr_frozen.crediting_month from sales_crediting_arr_frozen)
+        and uid not in (select distinct sales_crediting_arr_frozen.uid from sales_crediting_arr_frozen)
         and crediting_owner_type = 'CORE' -- This model still runs the legacy infra where we didn't have specialist credits
 ),
 

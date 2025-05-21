@@ -17,6 +17,7 @@
         crediting_owner_id,
         organization_id,
         contract_id,
+        core_credit_id,
 
         -- STRINGs
         company_name,
