@@ -29,6 +29,27 @@ view: +reconciliation_contractor_clearing {
     description: "Use this field to select the maximum date to include."
   }
 
+  parameter: snapshot_date_parameter {
+    type: date
+    group_label: "Snapshot Parameters"
+    description: "Use this field to select the snapshot date"
+  }
+
+  parameter: report_type_parameter {
+    type: string
+    default_value: "live"
+    allowed_value: {
+      label: "live"
+      value: "live"
+    }
+    allowed_value: {
+      label: "snapshot"
+      value: "snapshot"
+    }
+    group_label: "Snapshot Parameters"
+    description: "Indicates if data are coming from live or snapshots."
+  }
+
 #}
 
 ############
@@ -62,6 +83,53 @@ set: detail {
 #########################
 
 #{
+
+  dimension: is_snapshot_record_eligible {
+    type: yesno
+    description: "Describes if the snapshot filter is eligible."
+    group_label: "Snapshot Booleans"
+    sql: ({% parameter report_type_parameter %} = 'snapshot'
+            and {% parameter snapshot_date_parameter %} >= ${dbt_valid_from_raw}
+            and (${dbt_valid_to_raw} is null or {% parameter snapshot_date_parameter %} < ${dbt_valid_to_raw})) ;;
+  }
+
+  dimension: is_snapshot_filter_active {
+    type: yesno
+    description: "Filter to define if the snapshot filter is active"
+    group_label: "Snapshot Booleans"
+    sql: case
+            when {% parameter report_type_parameter %} = 'live' and ${report_type} = 'live' then true
+            when {% parameter report_type_parameter %} = 'snapshot' and ${is_snapshot_record_eligible} then true
+         end ;;
+  }
+
+  measure: min_from_snapshot_raw {
+    type: date_time
+    description: "Minimum snapshot date"
+    group_label: "Snapshot Timestamps"
+    sql: min(${dbt_valid_from_raw}) ;;
+  }
+
+  measure: max_from_snapshot_raw {
+    type: date_time
+    description: "Minimum snapshot date"
+    group_label: "Snapshot Timestamps"
+    sql: max(${dbt_valid_from_raw}) ;;
+  }
+
+  measure: min_updated_raw {
+    type: date_time
+    description: "Maximum updated timestamp"
+    group_label: "Snapshot Timestamps"
+    sql: min(${dbt_updated_raw}) ;;
+  }
+
+  measure: max_updated_raw {
+    type: date_time
+    description: "Minimum updated timestamp"
+    group_label: "Snapshot Timestamps"
+    sql: max(${dbt_updated_raw}) ;;
+  }
 
   dimension: is_date_within_parameters {
     type: yesno

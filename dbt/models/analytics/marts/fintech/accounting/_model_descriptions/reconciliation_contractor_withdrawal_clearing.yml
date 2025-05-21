@@ -9,12 +9,14 @@ models:
       Reconciliation model between platform and netsuite for contractor withdrawal clearing account. Represents all withdrawals request and payments.
 
     columns:
-      - name: unique_key
-        description: |
-          {{ doc("int_netsuite_reconciliation_contractor_withdrawal_clearing__unique_key") }}
+      - name: surrogate_key
         data_tests:
           - not_null
           - unique
+
+      - name: unique_key
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawal_clearing__unique_key") }}
 
       - name: ns_external_id
         description: |

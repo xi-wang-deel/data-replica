@@ -16,4 +16,3 @@ select
     iff(_dbt_source_relation like '%snapshot%', 'snapshot', 'live') as report_type,
     * exclude (_dbt_source_relation)
 from final
-where report_type = 'live'
