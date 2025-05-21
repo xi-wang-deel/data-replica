@@ -46,6 +46,29 @@ view: fact_ops_support_cases {
     description: "This field represents the unique identifier (ID) linking to the associated conversation in Deel AI for Zendesk tickets. It is used to track and reference specific conversations that have been taken place within the support process, ensuring that any related AI-driven interactions are correctly linked to the corresponding support ticket in Zendesk."
   }
 
+  dimension: organization_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}.organization_id ;;
+    description: "The id of the organization in the Deel platform"
+  }
+
+  dimension: employee_contract_id {
+    hidden: yes
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}.employee_contract_id ;;
+    description: "Unique key for the Employee Contract ID affected. It is mentioned in the ticket when the tickets is created in the Payroll Communication Center or fetched from the conversation history if mentioned "
+  }
+
+  dimension: payroll_event_id {
+    hidden: yes
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Unique key for the Payroll Event that is link to each Payroll Cycle run. The Payroll Event ID is filled in when a ticket comes from the Payroll Communication Center or it is fetched from the conversation history if mentioned"
+  }
+
   dimension: support_case_initiated_with {
     group_label: "Case Handled By"
     type: string
@@ -165,6 +188,13 @@ view: fact_ops_support_cases {
     type: string
     sql: ${TABLE}.worker_type ;;
     description: "Worker type of the requester on the first ticket on the support case"
+  }
+
+  dimension: requester_email {
+    group_label: "Requester"
+    type: string
+    sql: ${TABLE}.requester_email ;;
+    description: "Email of the requester on the first ticket on the support case"
   }
 
   dimension: support_case_status {

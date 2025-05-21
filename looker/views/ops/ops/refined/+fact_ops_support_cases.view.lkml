@@ -67,6 +67,7 @@ view: +fact_ops_support_cases {
       count_negative_zd_csats_submitted,
       count_zd_csats_submitted,
       pct_negative_zd_csats,
+      support_case_avg_csat
     ]
   }
 
@@ -249,6 +250,17 @@ view: +fact_ops_support_cases {
     value_format_name: decimal_1
   }
 
+  dimension: nrt_business_minutes {
+    group_label: "SLAs - NRT"
+    label: "NRT Business Minutes"
+    group_item_label: "Business Minutes"
+    sql: ${total_nrt_business_seconds}/60.0 ;;
+    type: number
+    description: "Next reply time of the support case in business minutes (excluding weekends).
+    This is the embedded ZD calc of the FRT on the root ticket."
+    value_format_name: decimal_1
+  }
+
   dimension: tpt_business_minutes {
     group_label: "SLAs - TPT"
     label: "TPT Business Minutes"
@@ -338,6 +350,17 @@ view: +fact_ops_support_cases {
     sql: ${frt_calendar_seconds}/60.0 ;;
     type: number
     description: "First reply time of the support case in calendar minutes (including weekends).
+    This is the embedded ZD calc of the FRT on the root ticket."
+    value_format_name: decimal_1
+  }
+
+  dimension: nrt_calendar_minutes {
+    group_label: "SLAs - NRT"
+    label: "NRT Calendar Minutes"
+    group_item_label: "Calendar Minutes"
+    sql: ${total_nrt_calendar_seconds}/60.0 ;;
+    type: number
+    description: "Next reply time of the support case in calendar minutes (including weekends).
     This is the embedded ZD calc of the FRT on the root ticket."
     value_format_name: decimal_1
   }
@@ -506,6 +529,26 @@ view: +fact_ops_support_cases {
     group_item_label: "Inbound"
     description: "Unique count of INBOUND support cases"
     filters: [is_outbound: "no"]
+    drill_fields: [support_case_overview*]
+  }
+
+  measure: count_inbound_payroll_support_cases {
+    type: count_distinct
+    sql: ${support_case_id} ;;
+    group_label: "Count Support Cases"
+    group_item_label: "Payroll Inbound"
+    description: "Unique count of INBOUND Payroll support cases, means finally solved by Payroll"
+    filters: [is_outbound: "no", final_group_category: "Payroll"]
+    drill_fields: [support_case_overview*]
+  }
+
+  measure: count_inbound_payroll_client_support_cases {
+    type: count_distinct
+    sql: ${support_case_id} ;;
+    group_label: "Count Support Cases"
+    group_item_label: "Payroll Client Inbound"
+    description: "Unique count of INBOUND Payroll support cases coming from a Client, and finally solved by Payroll"
+    filters: [is_outbound: "no", final_group_category: "Payroll", worker_type: "client"]
     drill_fields: [support_case_overview*]
   }
 
@@ -703,6 +746,25 @@ view: +fact_ops_support_cases {
     group_label: "CSAT"
     description: "Number of negative ZD CSATs submitted"
     drill_fields: [csats*]
+  }
+
+  measure: sum_zd_csat_total_score {
+    hidden: yes
+    label: "Sum ZD CSATs"
+    type: sum
+    sql: ${zd_csat_total_score} ;;
+    group_label: "CSAT"
+    description: "Number of ZD CSATs submitted"
+    drill_fields: [csats*]
+  }
+
+  measure: support_case_avg_csat {
+    label: "Avg CSAT Score"
+    type: number
+    sql: ${sum_zd_csat_total_score} / NULLIF(${count_zd_csats_submitted}, 0) ;;
+    value_format_name: "decimal_2"
+    group_label: "CSAT"
+    description: "Average CSATs score per support case (total score divided by number of submitted CSATs)"
   }
 
   measure: sum_agent_aisats_submitted {
@@ -1070,6 +1132,16 @@ measure: median_frt_calendar_minutes {
   drill_fields: [slas*]
 }
 
+  measure: median_nrt_calendar_minutes {
+    label: "Median NRT Calendar Minutes"
+    group_label: "SLAs - FRT"
+    group_item_label: "Median Calendar Minutes"
+    type: median
+    sql: ${nrt_calendar_minutes} ;;
+    value_format_name: decimal_1
+    drill_fields: [slas*]
+  }
+
 measure: median_tpt_calendar_minutes {
   label: "Median TPT Calendar Minutes"
   group_label: "SLAs - TPT"
@@ -1187,6 +1259,16 @@ measure: median_frt_business_minutes {
   value_format_name: decimal_1
   drill_fields: [slas*]
 }
+
+  measure: median_nrt_business_minutes {
+    label: "Median NRT Business Minutes"
+    group_label: "SLAs - NRT"
+    group_item_label: "Median Business Minutes"
+    type: median
+    sql: ${nrt_business_minutes} ;;
+    value_format_name: decimal_1
+    drill_fields: [slas*]
+  }
 
 measure: median_tpt_business_minutes {
   label: "Median TPT Business Minutes"
@@ -1306,6 +1388,16 @@ measure: median_frt_calendar_hours {
   drill_fields: [slas*]
 }
 
+  measure: median_nrt_calendar_hours {
+    label: "Median NRT Calendar Hours"
+    group_label: "SLAs - NRT"
+    group_item_label: "Median Calendar Hours"
+    type: median
+    sql: ${total_nrt_calendar_hours} ;;
+    value_format_name: decimal_1
+    drill_fields: [slas*]
+  }
+
 measure: median_tpt_calendar_hours {
   label: "Median TPT Calendar Hours"
   group_label: "SLAs - TPT"
@@ -1404,6 +1496,16 @@ measure: median_frt_business_hours {
   drill_fields: [slas*]
 }
 
+  measure: median_nrt_business_hours {
+    label: "Median NRT Business Hours"
+    group_label: "SLAs - NRT"
+    group_item_label: "Median Business Hours"
+    type: median
+    sql: ${total_nrt_business_hours} ;;
+    value_format_name: decimal_1
+    drill_fields: [slas*]
+  }
+
 measure: median_tpt_business_hours {
   label: "Median TPT Business Hours"
   group_label: "SLAs - TPT"
@@ -1439,6 +1541,18 @@ measure: p95_frt_calendar_minutes {
   drill_fields: [slas*]
   description: "95th percentile of FRT Calendar Minutes"
 }
+
+  measure: p95_nrt_calendar_minutes {
+    label: "NRT p95 Calendar Minutes"
+    group_label: "SLAs - NRT"
+    group_item_label: "P95 Calendar Minutes"
+    type: percentile
+    percentile: 95
+    sql: ${nrt_calendar_minutes} ;;
+    value_format_name: decimal_2
+    drill_fields: [slas*]
+    description: "95th percentile of NRT Calendar Minutes"
+  }
 
 measure: p95_tpt_calendar_minutes {
   label: "TPT p95 Calendar Minutes"
@@ -1495,6 +1609,18 @@ measure: p95_frt_business_minutes {
   description: "95th percentile of FRT Business Minutes"
 }
 
+  measure: p95_nrt_business_minutes {
+    label: "NRT p95 Business Minutes"
+    group_label: "SLAs - NRT"
+    group_item_label: "P95 Business Minutes"
+    type: percentile
+    percentile: 95
+    sql: ${nrt_business_minutes} ;;
+    value_format_name: decimal_2
+    drill_fields: [slas*]
+    description: "95th percentile of NRT Business Minutes"
+  }
+
 measure: p95_tpt_business_minutes {
   label: "TPT p95 Business Minutes"
   group_label: "SLAs - TPT"
@@ -1550,6 +1676,18 @@ measure: p95_frt_calendar_hours {
   description: "95th percentile of FRT Calendar Hours (calculated from minutes)"
 }
 
+  measure: p95_nrt_calendar_hours {
+    label: "NRT p95 Calendar Hours"
+    group_label: "SLAs - FRT"
+    group_item_label: "P95 Calendar Hours"
+    type: percentile
+    percentile: 95
+    sql: ${nrt_calendar_minutes}/60 ;;
+    value_format_name: decimal_2
+    drill_fields: [slas*]
+    description: "95th percentile of NRT Calendar Hours (calculated from minutes)"
+  }
+
 measure: p95_tpt_calendar_hours {
   label: "TPT p95 Calendar Hours"
   group_label: "SLAs - TPT"
@@ -1604,6 +1742,18 @@ measure: p95_frt_business_hours {
   drill_fields: [slas*]
   description: "95th percentile of FRT Business Hours (calculated from minutes)"
 }
+
+  measure: p95_nrt_business_hours {
+    label: "NRT p95 Business Hours"
+    group_label: "SLAs - NRT"
+    group_item_label: "P95 Business Hours"
+    type: percentile
+    percentile: 95
+    sql: ${nrt_business_minutes}/60 ;;
+    value_format_name: decimal_2
+    drill_fields: [slas*]
+    description: "95th percentile of NRT Business Hours (calculated from minutes)"
+  }
 
 measure: p95_tpt_business_hours {
   label: "TPT p95 Business Hours"

@@ -43,6 +43,7 @@ include: "/looker/views/onboarding/verifications/*/*fact_cdd2_screenings.view.lk
 include: "/looker/views/ops/admin/*/*dim_country_assignments.view.lkml"
 include: "/looker/views/ops/admin/*/*dim_entity_assignments.view.lkml"
 include: "/looker/views/ops/jira/*/*fact_jira_issues.view.lkml"
+include: "/looker/views/ops/ops/*/*fact_ops_support_cases.view.lkml"
 include: "/looker/views/ops/simplesat/*/*simplesat_hrx_nps_surveys.view.lkml"
 include: "/looker/views/ops/zendesk/base/tickets.view.lkml"
 include: "/looker/views/ops/zendesk/*/*zendesk_support_deel__events_history.view.lkml"
@@ -1308,6 +1309,30 @@ explore: fact_payroll_cycles {
     relationship: one_to_many
     sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_parallel_run.payroll_event_id} ;;
     fields: [fact_parallel_run.is_parallel_run_comparison_used]
+  }
+
+  join: fact_ops_support_cases {
+    view_label: "Support Cases"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_ops_support_cases.payroll_event_id} ;;
+  }
+
+  join: fact_payroll_processing {
+    view_label: "Payroll Processing Base"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_payroll_processing.payroll_event_id} ;;
+    fields: [fact_payroll_processing.client_organization_id, fact_payroll_processing.client_organization_name]
+  }
+
+  join: dim_organization_client {
+    from: dim_organization
+    view_label: "Payroll Processing Base"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_processing.client_organization_id} = ${dim_organization_client.organization_id} ;;
+    fields: [company_segment,legal_entity_country_code, mrr]
   }
 
 }

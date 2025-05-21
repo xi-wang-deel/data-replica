@@ -1020,6 +1020,38 @@ view: fact_organization_product_monthly {
     description: "Number of seconds used to fulfill NRT SLAs on Zendesk tickets in a given time frame, excluding weekends."
   }
 
+  dimension: is_top_1000_total_cases {
+    label: "Top 1000 Orgs by Total Support Cases (12mo)"
+    group_label: "Booleans"
+    type: yesno
+    sql: ${TABLE}.is_top_1000_total_cases ;;
+    description: "Indicates whether the organization is among the top 1000 with the most total Support Cases created in the last 12 months."
+  }
+
+  dimension: is_top_1000_payroll_cases {
+    label: "Top 1000 Orgs by Payroll Support Cases (12mo)"
+    group_label: "Booleans"
+    type: yesno
+    sql: ${TABLE}.is_top_1000_payroll_cases ;;
+    description: "Indicates whether the organization is among the top 1000 with the most Payroll Support Cases created in the last 12 months."
+  }
+
+  measure: total_ops_support_cases_created {
+    label: "Total Ops Support Cases Created"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.total_ops_support_cases_created ;;
+    description: "Counts the total number of Support Cases created. A Support Case aggregates all linked or escalated Zendesk tickets into a single case, providing an end-to-end view of the customer experience."
+  }
+
+  measure: total_ops_support_cases_created_payroll {
+    label: "Total Payroll Ops Support Cases Created"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.total_ops_support_cases_created_payroll ;;
+    description: "Counts the total number of Payroll-related Support Cases created. Only includes cases that were ultimately resolved by the Payroll team. Each Support Case consolidates linked or escalated Zendesk tickets into a single view, reflecting the full customer experience."
+  }
+
   measure: csat_reviews_submitted {
     label: "Csat Reviews Submitted"
     hidden: yes

@@ -365,6 +365,44 @@ view: +fact_organization_product_monthly {
     drill_fields: [detail*, count_zd_nrt_instances, count_zd_nrt_instances]
   }
 
+  measure: sum_total_ops_support_cases_created {
+    group_label: "Support Cases"
+    label: "# Support Cases"
+    description: "Total number of Support Cases created"
+    type: number
+    sql: ${total_ops_support_cases_created} ;;
+    drill_fields: [detail*, sum_total_ops_support_cases_created]
+  }
+
+  measure: sum_total_ops_support_cases_created_payroll {
+    group_label: "Support Cases"
+    label: "# Support Cases - Payroll"
+    description: "Total number of Payroll Support Cases created.  Only includes cases that were ultimately resolved by the Payroll team."
+    type: number
+    sql: ${total_ops_support_cases_created_payroll} ;;
+    drill_fields: [detail*, total_ops_support_cases_created_payroll]
+  }
+
+  measure: pct_contact_rate_support_cases {
+    label: "Contact Rate - Support Cases"
+    group_label: "Support Cases"
+    description: "Rate of Support Cases per active contracts at the end of the month. Calculated as total_ops_support_cases_created divided by count_contracts_active_eom."
+    type: number
+    value_format_name: percent_2
+    sql: ifnull(${sum_total_ops_support_cases_created}, 0) / nullif(${count_contracts_active_eom}, 0) ;;
+    drill_fields: [detail*, total_ops_support_cases_created, count_contracts_active_eom, pct_contact_rate_support_cases]
+  }
+
+  measure: contact_rate_payroll_support_cases {
+    label: "Contact Rate - Payroll Support Cases"
+    group_label: "Support Cases"
+    description: "Rate of Payroll-related Support Cases (resolved by Payroll team) per active contract at the end of the month. Calculated as total_ops_support_cases_created_payroll divided by count_contracts_active_eom."
+    type: number
+    value_format_name: percent_2
+    sql: ifnull(${sum_total_ops_support_cases_created_payroll}, 0) / nullif(${count_contracts_active_eom}, 0) ;;
+    drill_fields: [detail*, total_ops_support_cases_created_payroll, count_contracts_active_eom, contact_rate_payroll_support_cases]
+  }
+
   measure: count_csat_reviews_submitted {
     group_label: "Product CSAT"
     label: "# Reviews"
