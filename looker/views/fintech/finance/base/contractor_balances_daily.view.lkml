@@ -66,6 +66,12 @@ view: contractor_balances_daily {
     description: "Transaction currency"
   }
 
+  dimension: contract_contractor_type {
+    type: string
+    sql: ${TABLE}.contract_contractor_type ;;
+    description: "Identifies if the contract has both profile and contract as IC"
+  }
+
   dimension: balance_eod_usd {
     type: number
     sql: ${TABLE}.balance_eod_usd ;;
