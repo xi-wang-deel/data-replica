@@ -12,6 +12,7 @@ with base_balances as ( -- table of transactions & profile balances from 2019-01
     select
         profile_id,
         transaction_currency,
+        contract_contractor_type,
         cumulative_sum_amount_usd,
         cumulative_sum_amount_local_currency,
         deel_cumulative_sum_amount_local_currency,
@@ -40,6 +41,7 @@ base_profiles as ( -- filter only eod balances for each contractor
     select
         base_profiles.profile_id,
         base_profiles.transaction_currency,
+        base_balances.contract_contractor_type,
         base_profiles.min_date as min_date,
         iff(base_balances.cumulative_sum_amount_usd = 0, base_profiles.max_date, current_date()) as max_date
 
@@ -57,6 +59,7 @@ base_dates_profiles as ( -- join all dates from dim_dates with contractor balanc
         dim_date.date,
         base_profiles.profile_id,
         base_profiles.transaction_currency,
+        base_profiles.contract_contractor_type,
         base_profiles.min_date
 
     from {{ ref('int_date') }} as dim_date
@@ -73,6 +76,7 @@ balances_eod_fix as ( -- filling contractor balances with previous balance for d
         last_day(dd.date) = dd.date as is_last_day_month,
         dd.profile_id,
         dd.transaction_currency,
+        dd.contract_contractor_type,
         base.cumulative_sum_amount_usd,
         dd.min_date,
         base._fivetran_synced,
@@ -113,6 +117,7 @@ balances_eod_count_positive_days as ( --calculate the count of days contractor h
     select
         profile_id,
         transaction_currency,
+        contract_contractor_type,
         balance_eod_usd,
         balance_eod_lc,
         deel_balance_eod_lc,
@@ -150,6 +155,7 @@ base_final as (
         bc.deel_balance_eod_lc,
         bc.deel_balance_eod_usd,
         bc.transaction_currency,
+        bc.contract_contractor_type,
         bc._fivetran_synced,
         bw.last_initial_withdrawal_currency,
         {{ generate_admin_link('user', 'bc.profile_id') }} as admin_link_to_profile,
@@ -201,6 +207,7 @@ final as (
         admin_link_to_profile,
         count_balance_days_type,
         transaction_currency as currency,
+        contract_contractor_type,
 
         -- Numerics
         balance_eod_usd,

@@ -12,6 +12,10 @@ Contractor profile ID
 Transaction currency
 {% enddocs %}
 
+{% docs int_contractor_balances_daily__contract_contractor_type %}
+Identifies if the contract has both profile and contract as IC
+{% enddocs %}
+
 {% docs int_contractor_balances_daily__count_balance_days_type %}
 Classify the daily balance in negative 30+ days, negative 0-29 days, positive 30+ days, positive 0-29 day, and zero
 {% enddocs %}

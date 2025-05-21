@@ -19,6 +19,7 @@ with final as (
         admin_link_to_profile,
         count_balance_days_type,
         currency,
+        contract_contractor_type,
 
         -- Numerics
         balance_eod_usd,

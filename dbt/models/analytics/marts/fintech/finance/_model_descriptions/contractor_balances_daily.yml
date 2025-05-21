@@ -32,6 +32,10 @@ models:
         description: |
           {{ doc("int_contractor_balances_daily__currency") }}
 
+      - name: contract_contractor_type
+        description: |
+          {{ doc("int_contractor_balances_daily__contract_contractor_type") }}
+
       - name: balance_eod_usd
         description: |
           {{ doc("int_contractor_balances_daily__balance_eod_usd") }}
