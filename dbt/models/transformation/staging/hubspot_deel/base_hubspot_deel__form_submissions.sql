@@ -79,7 +79,6 @@ products_mapped as (
 
         -- Timestamps
         c.form_submitted_at
-
     from cleaned as c
         -- decompose products_of_interest into elements to map to primary product code
         left join lateral flatten(input => split(coalesce(c.products_of_interest, ''), ';')) as poi
