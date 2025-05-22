@@ -140,6 +140,17 @@ explore: dim_ic_contracts {
       organization.created_at_year,
       ]
   }
+  join: profiles_via_invited_client_email {
+    from: dim_profile
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_ic_contracts.invited_client_email} = ${profiles_via_invited_client_email.email} ;;
+    fields: [
+      profiles_via_invited_client_email.profile_type,
+      profiles_via_invited_client_email.created_raw,
+      profiles_via_invited_client_email.created_date
+    ]
+  }
 }
 
 explore: ic_contract_terminations {
