@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'dbt_emails',
-    tags = ['salesforce']
+    tags = ['daily']
   )
 }}
 

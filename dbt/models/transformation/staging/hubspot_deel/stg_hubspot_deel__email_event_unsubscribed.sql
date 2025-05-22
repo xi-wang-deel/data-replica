@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'hubspot_deel',
-    tags = ['salesforce']
+    tags = ['daily']
   )
 }}
 

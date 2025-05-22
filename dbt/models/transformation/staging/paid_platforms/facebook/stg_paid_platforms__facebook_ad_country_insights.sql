@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'view',
     schema = 'paid_platforms_deel',
-    tags = ['salesforce']
+    tags = ['bi_daily']
     )
 }}
 

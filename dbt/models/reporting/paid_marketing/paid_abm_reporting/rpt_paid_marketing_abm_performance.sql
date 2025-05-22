@@ -1,11 +1,11 @@
--- rpt_paid_marketing_abm_performance.sql
+-- rpt_paid_marketing_abm_performance
 
 {{ config(
     schema = 'marketing',
     unique_key = 'date_campaign_account_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = 'table',
-    tags = ['salesforce']
+    tags = ['daily']
 ) }}
 
 with platform_stats_abm as (

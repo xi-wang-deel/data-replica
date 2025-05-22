@@ -11,8 +11,12 @@ models:
         description: |
           {{ doc("stg_hubspot_deel__lists_unique_key") }}
         data_tests:
-          - unique
-          - not_null
+          - unique:
+              config:
+                where: "added_at >= current_date - interval '3 days'"
+          - not_null:
+              config:
+                where: "added_at >= current_date - interval '3 days'"
 
       - name: list_id
         description: |

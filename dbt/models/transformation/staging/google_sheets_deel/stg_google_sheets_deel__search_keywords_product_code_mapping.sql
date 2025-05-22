@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'view',
     schema = 'google_sheets_deel',
-    tags = ['salesforce']
+    tags = ['bi_daily']
 ) }}
 
 with mapping as (

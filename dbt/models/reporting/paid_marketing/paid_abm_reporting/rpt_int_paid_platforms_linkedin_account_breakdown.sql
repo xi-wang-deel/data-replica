@@ -1,10 +1,10 @@
--- rpt_int_paid_platforms_linkedin_account_breakdown.sql
+-- rpt_int_paid_platforms_linkedin_account_breakdown
 
 {{ config(
     schema = 'marketing',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = 'view',
-    tags = ['salesforce']
+    tags = ['daily']
   ) }}
 
 with campaign_stats as (

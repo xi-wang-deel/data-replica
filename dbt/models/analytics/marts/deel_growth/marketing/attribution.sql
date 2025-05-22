@@ -4,7 +4,7 @@
     schema = 'marketing',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = 'view',
-    tags = ['salesforce']
+    tags = ['daily']
 ) }}
 
 with final as (

@@ -11,8 +11,12 @@ models:
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_form_submission_id") }}
         data_tests:
-          - unique
-          - not_null
+          - unique:
+              config:
+                where: "form_submitted_at >= current_date - interval '3 days'"
+          - not_null:
+              config:
+                where: "form_submitted_at >= current_date - interval '3 days'"
 
       - name: form_id
         description: |

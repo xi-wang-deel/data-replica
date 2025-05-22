@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_paid_platforms__facebook_video_views_video_p_75_watched_actions
+    config:
+      group: marketing
     description: |
       Data Owner: Petter Premberg, Revenue & Growth
 

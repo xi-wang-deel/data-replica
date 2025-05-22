@@ -3,7 +3,7 @@
 {{ config(
     schema = 'marketing',
     materialized = 'table',
-    tags = ['salesforce']
+    tags = ['bi_daily']
 ) }}
 
 with sendgrid_raw_campaigns as (

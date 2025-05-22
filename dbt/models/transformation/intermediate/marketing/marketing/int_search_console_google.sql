@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     schema = 'marketing',
-    tags = ['salesforce']
+    tags = ['daily']
 ) }}
 
 {% set content_pages = ('%blog%', '%glossary%', '%glosario%', '%glossario%', '%begrippenlijst%', '%events%', '%eventos%', '%evenements%', '%evenementen%', '%conteudo%', '%case-studies%') %}

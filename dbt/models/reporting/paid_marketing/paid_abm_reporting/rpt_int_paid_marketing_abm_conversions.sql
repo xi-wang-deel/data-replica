@@ -1,10 +1,10 @@
---rpt_int_paid_marketing_abm_conversions.sql
+-- rpt_int_paid_marketing_abm_conversions
 
 {{ config(
     schema = 'marketing',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = 'table',
-    tags = ['salesforce']
+    tags = ['daily']
 ) }}
 
 with attribution as (

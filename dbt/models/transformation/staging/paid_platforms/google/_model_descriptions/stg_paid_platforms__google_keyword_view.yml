@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_paid_platforms__google_keyword_view
+    config:
+      group: marketing
     description: |
       Data Owner: Petter Premberg, Revenue & Growth
 

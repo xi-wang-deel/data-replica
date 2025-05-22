@@ -6,7 +6,7 @@
     full_refresh = false,
     unique_key = 'account_id',
     schema = 'salesforce',
-    tags = ['salesforce']
+    tags = ['daily']
   )
 }}
 

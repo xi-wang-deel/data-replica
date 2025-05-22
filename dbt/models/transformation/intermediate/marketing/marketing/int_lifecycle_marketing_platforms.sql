@@ -3,7 +3,7 @@
 {{ config(
     schema = 'marketing',
     materialized = 'table',
-    tags = ['salesforce']
+    tags = ['bi_daily']
   ) }}
 
 -- Import platform data - only braze for now

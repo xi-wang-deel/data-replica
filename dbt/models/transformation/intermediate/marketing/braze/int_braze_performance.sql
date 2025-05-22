@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     schema = 'marketing',
-    tags = ['salesforce']
+    tags = ['bi_daily']
   )
 }}
 

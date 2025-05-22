@@ -2,7 +2,7 @@
 
 {{ config(
     schema = 'salesforce',
-    tags = ['salesforce'],
+    tags = ['daily'],
     materialized = 'table'
 ) }}
 

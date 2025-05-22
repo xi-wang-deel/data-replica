@@ -2,8 +2,8 @@
 
 {{ config(
     schema = 'marketing',
-    materialized = 'view',
-    tags = ['salesforce']
+    materialized = 'table',
+    tags = ['bi_daily']
   ) }}
 
 with listicle_stats as (

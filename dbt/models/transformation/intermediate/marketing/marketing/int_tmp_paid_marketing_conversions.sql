@@ -3,7 +3,7 @@
 {{ config(
     schema = 'marketing',
     materialized = 'table',
-    tags = ['salesforce']
+    tags = ['bi_daily']
 ) }}
 
 {% set opportunity_types = ['new_logo', 'expansion', 'cross_sell'] %}

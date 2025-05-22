@@ -3,7 +3,7 @@
 {{ config(
     schema = 'marketing',
     materialized = 'view',
-    tags = ['salesforce']
+    tags = ['bi_daily']
 ) }}
 
 select

@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'view',
     schema = 'google_search_console_deel',
-    tags = ['salesforce']
+    tags = ['daily']
 ) }}
 
 select

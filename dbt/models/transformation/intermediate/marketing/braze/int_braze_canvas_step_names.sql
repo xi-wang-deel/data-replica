@@ -1,8 +1,10 @@
+-- int_braze_canvas_step_names
+
 {{
   config(
     materialized = 'table',
     schema = 'marketing',
-    tags = ['salesforce']
+    tags = ['bi_daily']
   )
 }}
 

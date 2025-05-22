@@ -4,7 +4,7 @@
     schema = 'marketing',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = 'table',
-    tags = ['salesforce']
+    tags = ['bi_daily']
 ) }}
 
 -- platform and conversion data are split by product code; aggregate for overall totals.

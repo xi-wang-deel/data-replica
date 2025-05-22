@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_paid_platforms__quora
+    config:
+      group: marketing
     description: |
       Data Owner: Petter Premberg, Revenue & Growth
 

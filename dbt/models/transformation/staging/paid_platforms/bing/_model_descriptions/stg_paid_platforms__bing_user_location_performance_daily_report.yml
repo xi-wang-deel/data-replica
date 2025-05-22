@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_paid_platforms__bing_user_location_performance_daily_report
+    config:
+      group: marketing
     description: |
       Data Owner: Petter Premberg, Revenue & Growth
 

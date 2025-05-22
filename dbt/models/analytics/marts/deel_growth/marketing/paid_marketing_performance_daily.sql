@@ -4,7 +4,7 @@
     schema = 'marketing',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = 'table',
-    tags = ['salesforce']
+    tags = ['bi_daily']
 ) }}
 
 {% set opportunity_types = ['new_logo', 'expansion', 'cross_sell'] %}

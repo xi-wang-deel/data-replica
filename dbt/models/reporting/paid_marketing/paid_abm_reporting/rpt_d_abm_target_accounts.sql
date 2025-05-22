@@ -1,10 +1,10 @@
---rpt_d_abm_target_account.sql
+-- rpt_d_abm_target_accounts
 
 {{ config(
     schema = 'marketing',
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    tags = ['salesforce']
+    tags = ['daily']
 ) }}
 
 with demandbase_abm_account as (

@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_google_sheets_deel__paid_platforms_campaign_name_mapping
+    config:
+      group: marketing
     description: |
       Data Owner: Ramazan Basaran, Revenue & Growth
 

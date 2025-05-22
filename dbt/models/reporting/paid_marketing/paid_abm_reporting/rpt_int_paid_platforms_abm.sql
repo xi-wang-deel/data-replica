@@ -1,10 +1,10 @@
--- rpt_int_paid_platforms_abm.sql
+-- rpt_int_paid_platforms_abm
 
 {{ config(
     schema = 'marketing',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = 'table',
-    tags = ['salesforce']
+    tags = ['daily']
   ) }}
 
 with linkedin_account_data as (

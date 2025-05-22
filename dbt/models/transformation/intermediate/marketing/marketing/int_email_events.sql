@@ -5,7 +5,7 @@
     materialized = 'incremental',
     transient = false,
     unique_key = 'email_event_id',
-    tags = ['salesforce']
+    tags = ['bi_daily']
 ) }}
 
 with sendgrid_raw_email_events as (

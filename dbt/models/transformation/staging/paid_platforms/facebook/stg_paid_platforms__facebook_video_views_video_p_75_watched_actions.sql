@@ -1,9 +1,9 @@
--- stg_paid_platforms__facebook_video_views_p_75_watched_actions.sql
+-- stg_paid_platforms__facebook_video_views_video_p_75_watched_actions
 
 {{ config(
     materialized = 'view',
     schema = 'paid_platforms_deel',
-    tags = ['salesforce']
+    tags = ['bi_daily']
     )
 }}
 

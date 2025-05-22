@@ -1,9 +1,11 @@
+-- braze_canvas_step_names
+
 {{
   config(
     materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'marketing',
-    tags = ['salesforce']
+    tags = ['bi_daily']
   )
 }}
 

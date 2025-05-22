@@ -2,7 +2,7 @@
 {{ config(
     schema = 'marketing',
     materialized = 'table',
-    tags = ['salesforce']
+    tags = ['bi_daily']
 ) }}
 
 with amplitude_sessions as (
