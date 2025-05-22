@@ -22,7 +22,7 @@ with entities_and_providers as (
         replace(upper(b.name), ' ', '_') as benefit_name,
         eor.is_internal
     from {{ ref('stg_deel_public__legal_entities') }} as le
-        left join {{ ref('stg_deel_public__ba_benefit_providers') }} as p
+        left join {{ ref('stg_deel_benefits__benefit_providers') }} as p
             on le.legal_entity_id = p.legal_entity_id
         left join {{ ref('stg_deel_public__benefits') }} as b
             on p.benefit_id = b.benefit_id

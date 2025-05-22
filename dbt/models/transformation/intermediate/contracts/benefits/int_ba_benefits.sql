@@ -77,7 +77,7 @@ ba_benefit_providers as (
         -- Timestamps
         -- Semi-structured data
 
-    from {{ ref('stg_deel_public__ba_benefit_providers') }} as p
+    from {{ ref('stg_deel_benefits__benefit_providers') }} as p
         left join {{ ref('stg_deel_public__benefits') }} as b
             on p.benefit_id = b.benefit_id
 
@@ -100,7 +100,7 @@ ba_benefit_provider_plans as (
         -- Dates
         -- Timestamps
         -- Semi-structured data
-    from {{ ref('stg_deel_public__ba_benefit_provider_plans') }}
+    from {{ ref('stg_deel_benefits__benefit_provider_plans') }}
 ),
 
 time_tracking as (

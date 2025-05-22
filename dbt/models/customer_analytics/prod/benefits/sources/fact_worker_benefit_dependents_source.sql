@@ -146,9 +146,9 @@ with final as (
         ) as dependent_has_disability
     from
         {{ ref('ddd_int_worker_benefits') }} as b
-        left join {{ ref('stg_deel_public__ba_contract_benefit_dependents') }} as us_employee_cbd
+        left join {{ ref('stg_deel_benefits__contract_benefit_dependents') }} as us_employee_cbd
             on b.benefit_id = us_employee_cbd.ba_contract_benefit_id
-        left join {{ ref('stg_deel_public__ba_benefit_dependents') }} as ued
+        left join {{ ref('stg_deel_benefits__benefit_dependents') }} as ued
             on us_employee_cbd.dependent_id = ued.ba_benefit_dependent_id
         left join {{ ref('stg_deel_peo__peo_employee_dependents') }} as peo_dep
             on b.peo_employee_benefit_id = peo_dep.benefit_id

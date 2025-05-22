@@ -259,8 +259,8 @@ ba_benefit_dependent_base as (
         null as qle_status,
         null as enrolled_at
 
-    from {{ ref('stg_deel_public__ba_contract_benefit_dependents') }} as contract_dependent
-        left join {{ ref('stg_deel_public__ba_benefit_dependents') }} as dependent
+    from {{ ref('stg_deel_benefits__contract_benefit_dependents') }} as contract_dependent
+        left join {{ ref('stg_deel_benefits__benefit_dependents') }} as dependent
             on dependent.ba_benefit_dependent_id = contract_dependent.dependent_id
         left join ba_contract_benefit_base
             on ba_contract_benefit_base.ba_contract_benefit_id = contract_dependent.ba_contract_benefit_id
@@ -327,7 +327,7 @@ ba_qualifying_life_event_base as (
         ba_qualifying_life_events.status as qle_status,
         null as enrolled_at
 
-    from {{ ref('stg_deel_public__ba_qualifying_life_events') }} as ba_qualifying_life_events
+    from {{ ref('stg_deel_benefits__qualifying_life_events') }} as ba_qualifying_life_events
         left join ba_contract_benefit_base
             on ba_contract_benefit_base.offered_through_qle_id = ba_qualifying_life_events.ba_qualifying_life_event_id
 ),
@@ -392,7 +392,7 @@ ba_open_enrollment_base as (
         null as qle_status,
         null as enrolled_at
 
-    from {{ ref('stg_deel_public__ba_open_enrollments') }} as open_enrollments
+    from {{ ref('stg_deel_benefits__open_enrollments') }} as open_enrollments
         left join ba_contract_benefit_base
             on ba_contract_benefit_base.offered_through_oe_id = open_enrollments.open_enrollment_id
 

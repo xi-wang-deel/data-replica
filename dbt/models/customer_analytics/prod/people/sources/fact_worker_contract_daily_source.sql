@@ -28,7 +28,7 @@ historical_benefit_enrollments as (
             'b.selected_benefit_provider_plan_id',
             "case when b.contract_type = 'EOR' then o.offered_at::string else b.offered_through_oe_id::string end"]) }} as enrollment_id
     from {{ ref('deel_public__ba_contract_benefits_snapshot') }} as b
-        left join {{ ref('stg_deel_public__ba_contract_benefit_offerings') }} as o
+        left join {{ ref('stg_deel_benefits__contract_benefit_offerings') }} as o
             on b.id = o.ba_contract_benefit_id
     where
         b.status = 'ENROLLED'
@@ -52,8 +52,8 @@ benefit_details as (
         b.contract_id,
         greatest_ignore_nulls(o.offered_at, c.start_date) as start_at,
         least_ignore_nulls(o.ended_at, c.end_date, b.ended_at, b.deleted_at, b.effective_to) as end_at
-    from {{ ref('stg_deel_public__ba_contract_benefits') }} as b
-        left join {{ ref('stg_deel_public__ba_contract_benefit_offerings') }} as o
+    from {{ ref('stg_deel_benefits__contract_benefits') }} as b
+        left join {{ ref('stg_deel_benefits__contract_benefit_offerings') }} as o
             on b.ba_contract_benefit_id = o.ba_contract_benefit_id
         inner join {{ ref('ddd_int_workers') }} as c
             on b.contract_id = c.contract_id

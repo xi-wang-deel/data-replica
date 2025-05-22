@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_deel_benefits__contract_benefit_dependents
+    config:
+      group: eor
+    description:  |
+
+      This model associates ContractBenefits with its dependents.
+
+    columns:
+      - name: ba_contract_benefit_dependent_id
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefit_dependents__ba_contract_benefit_dependent_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: dependent_id
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefit_dependents__dependent_id") }}
+
+      - name: ba_contract_benefit_id
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefits__ba_contract_benefit_id") }}
+
+      - name: dependent_benefit_amount
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefit_dependents__dependent_benefit_amount") }}

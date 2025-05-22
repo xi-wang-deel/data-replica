@@ -103,9 +103,9 @@ main_union as (
     from {{ ref('deel_public__ba_contract_benefits_snapshot') }} as cb
         inner join benefits_before_bitemporal_refactor as old_benefits
             on cb.id = old_benefits.id
-        left join {{ ref('stg_deel_public__ba_contract_benefit_offerings') }} as bo
+        left join {{ ref('stg_deel_benefits__contract_benefit_offerings') }} as bo
             on cb.id = bo.ba_contract_benefit_id
-        inner join {{ ref('stg_deel_public__ba_contract_benefits') }} as cb_stg on cb.id = cb_stg.ba_contract_benefit_id
+        inner join {{ ref('stg_deel_benefits__contract_benefits') }} as cb_stg on cb.id = cb_stg.ba_contract_benefit_id
     where cb._fivetran_deleted = false
 
     union all
@@ -188,10 +188,10 @@ main_union as (
         to_timestamp_ntz(cb.effective_to) as effective_to
 
     from
-        {{ ref('stg_deel_public__ba_contract_benefits') }} as cb
+        {{ ref('stg_deel_benefits__contract_benefits') }} as cb
         left join benefits_before_bitemporal_refactor as old_benefits
             on cb.ba_contract_benefit_id = old_benefits.id
-        left join {{ ref('stg_deel_public__ba_contract_benefit_offerings') }} as bo
+        left join {{ ref('stg_deel_benefits__contract_benefit_offerings') }} as bo
             on cb.ba_contract_benefit_id = bo.ba_contract_benefit_id
     where
         cb.created_at >= '2025-01-20'

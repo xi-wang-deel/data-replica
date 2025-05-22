@@ -21,7 +21,7 @@ models:
 
       - name: ba_contract_benefit_id
         description: |
-          {{ doc("stg_deel_public__ba_contract_benefits__ba_contract_benefit_id") }}
+          {{ doc("stg_deel_benefits__contract_benefits__ba_contract_benefit_id") }}
 
       - name: contract_id
         description: |
@@ -149,7 +149,7 @@ models:
 
       - name: benefit_type
         description: |
-          {{ doc("stg_deel_public__ba_benefit_providers__benefit_type") }}
+          {{ doc("stg_deel_benefits__benefit_providers__benefit_type") }}
 
       - name: employee_selected_provider_name
         description: |
@@ -157,7 +157,7 @@ models:
 
       - name: name
         description: |
-          {{ doc("stg_deel_public__ba_benefit_provider_plans__name") }}
+          {{ doc("stg_deel_benefits__benefit_provider_plans__name") }}
 
       - name: employee_period_contribution
         description: |
@@ -169,7 +169,7 @@ models:
 
       - name: employee_total_contribution
         description: |
-          {{ doc("stg_deel_public__ba_contract_benefits__employee_total_contribution") }}
+          {{ doc("stg_deel_benefits__contract_benefits__employee_total_contribution") }}
 
       - name: employee_contribution_type
         description: |
@@ -177,19 +177,19 @@ models:
 
       - name: contract_type
         description: |
-          {{ doc("stg_deel_public__ba_contract_benefits__contract_type") }}
+          {{ doc("stg_deel_benefits__contract_benefits__contract_type") }}
 
       - name: beneficiary_type
         description: |
-          {{ doc("stg_deel_public__ba_benefit_dependents__beneficiary_type") }}
+          {{ doc("stg_deel_benefits__benefit_dependents__beneficiary_type") }}
 
       - name: relation_type
         description: |
-          {{ doc("stg_deel_public__ba_benefit_dependents__relation_type") }}
+          {{ doc("stg_deel_benefits__benefit_dependents__relation_type") }}
 
       - name: benefit_amount
         description: |
-          {{ doc("stg_deel_public__ba_benefit_dependents__benefit_percent") }}
+          {{ doc("stg_deel_benefits__benefit_dependents__benefit_percent") }}
 
       - name: qle_event
         description: |
@@ -217,19 +217,19 @@ models:
 
       - name: client_employee_contribution_type
         description: |
-          {{ doc("stg_deel_public__ba_benefit_provider_plan_contribution_rules__employee_contribution_type") }}
+          {{ doc("stg_deel_benefits__benefit_provider_plan_contribution_rules__employee_contribution_type") }}
 
       - name: client_dependent_contribution_type
         description: |
-          {{ doc("stg_deel_public__ba_benefit_provider_plan_contribution_rules__dependent_contribution_type") }}
+          {{ doc("stg_deel_benefits__benefit_provider_plan_contribution_rules__dependent_contribution_type") }}
 
       - name: client_employee_contribution_value
         description: |
-          {{ doc("stg_deel_public__ba_benefit_provider_plan_contribution_rules__employee_contribution_value") }}
+          {{ doc("stg_deel_benefits__benefit_provider_plan_contribution_rules__employee_contribution_value") }}
 
       - name: client_dependent_contribution_value
         description: |
-          {{ doc("stg_deel_public__ba_benefit_provider_plan_contribution_rules__dependent_contribution_value") }}
+          {{ doc("stg_deel_benefits__benefit_provider_plan_contribution_rules__dependent_contribution_value") }}
 
       - name: employee_selected_provider_currency
         description: |
@@ -237,7 +237,7 @@ models:
 
       - name: dependent_benefit_amount
         description: |
-          {{ doc("stg_deel_public__ba_contract_benefit_dependents__dependent_benefit_amount") }}
+          {{ doc("stg_deel_benefits__contract_benefit_dependents__dependent_benefit_amount") }}
 
       - name: total_annual_contribution
         description: |

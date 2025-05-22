@@ -1,0 +1,66 @@
+version: 2
+
+models:
+
+  - name: stg_deel_benefits__benefit_providers
+    config:
+      group: eor
+    description:  |
+
+      Table containing data per Benefit Provider
+
+    columns:
+      - name: ba_benefit_provider_id
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__ba_benefit_provider_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__legal_entity_id") }}
+
+      - name: payroll_report_column_id
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__payroll_report_column_id") }}
+
+      - name: benefit_type
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__benefit_type") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__country") }}
+
+      - name: billing_period_rule
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__billing_period_rule") }}
+
+      - name: eligibility_rule
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__eligibility_rule") }}
+
+      - name: eligibility_value
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__eligibility_value") }}
+
+      - name: is_administered_by_deel
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__is_administered_by_deel") }}
+
+      - name: is_active
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__is_active") }}
+
+      - name: is_visible_to_admin_only
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__is_visible_to_admin_only") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__deleted_at") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__currency") }}

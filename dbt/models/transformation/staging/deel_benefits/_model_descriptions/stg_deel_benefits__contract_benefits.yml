@@ -1,0 +1,101 @@
+version: 2
+
+models:
+  - name: stg_deel_benefits__contract_benefits
+    config:
+      group: contracts
+    description:  |
+
+      This model associates contracts with provided benefits from benfits admin, and the agreed contributions and costs for the contract.
+
+    columns:
+      - name: ba_contract_benefit_id
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefits__ba_contract_benefit_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: selected_benefit_provider_id
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefits__selected_benefit_provider_id") }}
+
+      - name: selected_benefit_provider_plan_id
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefits__selected_benefit_provider_plan_id") }}
+
+      - name: offered_through_qle_id
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefits__offered_through_qle_id") }}
+
+      - name: offered_through_oe_id
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefits__offered_through_oe_id") }}
+
+      - name: rejection_reason
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefits__rejection_reason") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefits__status") }}
+
+      - name: client_contribution_type
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefits__client_contribution_type") }}
+
+      - name: client_total_contribution
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefits__client_total_contribution") }}
+
+      - name: employee_total_contribution
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefits__employee_total_contribution") }}
+
+      - name: ended_at
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefits__ended_at") }}
+
+      - name: enrolled_at
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefits__enrolled_at") }}
+
+      - name: benefit_enrollment_window_starts_at
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefits__benefit_enrollment_window_starts_at") }}
+
+      - name: benefit_enrollment_window_ends_at
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefits__benefit_enrollment_window_ends_at") }}
+
+      - name: first_billing_at
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefits__first_billing_at") }}
+
+      - name: cover_all
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefits__cover_all") }}
+
+      - name: cover_dependents
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefits__cover_dependents") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefits__contract_type") }}
+
+      - name: coverage_start_at
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefits__coverage_start_at") }}
+
+      - name: billing_ended_at
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefits__billing_ended_at") }}
+
+      - name: benefit_id
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefits__benefit_id") }}
+
+      - name: event_id
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefits__event_id") }}

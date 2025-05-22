@@ -1,9 +1,9 @@
--- stg_deel_public__ba_open_enrollments.sql
+-- stg_deel_benefits__open_enrollments.sql
 
 {{
   config(
     materialized = 'view',
-    schema = 'deel_public',
+    schema = 'deel_benefits',
     tags = ['hourly']
   )
 }}

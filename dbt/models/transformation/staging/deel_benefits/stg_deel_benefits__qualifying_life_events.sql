@@ -1,9 +1,9 @@
--- stg_deel_public__ba_qualifying_life_events.sql
+-- stg_deel_benefits__qualifying_life_events.sql
 
 {{
   config(
     materialized = 'view',
-    schema = 'deel_public',
+    schema = 'deel_benefits',
     tags = ['hourly']
   )
 }}

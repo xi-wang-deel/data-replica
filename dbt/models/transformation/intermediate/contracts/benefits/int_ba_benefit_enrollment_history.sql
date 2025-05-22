@@ -171,7 +171,7 @@ ba_benefit_providers as (
         p.benefit_type,
         replace(upper(b.name), ' ', '_') as benefit_name,
         p.benefit_provider_name
-    from {{ ref('stg_deel_public__ba_benefit_providers') }} as p
+    from {{ ref('stg_deel_benefits__benefit_providers') }} as p
         left join {{ ref('stg_deel_public__benefits') }} as b
             on p.benefit_id = b.benefit_id
 
@@ -253,7 +253,7 @@ final as (
             on
                 k.month = e.month
                 and k.ba_contract_benefit_id = e.ba_contract_benefit_id
-        left join {{ ref('stg_deel_public__ba_contract_benefit_offerings') }} as csm
+        left join {{ ref('stg_deel_benefits__contract_benefit_offerings') }} as csm
             on m.ba_contract_benefit_id = csm.ba_contract_benefit_id
         left join ba_benefit_providers as b
             on coalesce(m.employee_selected_provider_id, csm.provider_id) = b.ba_benefit_provider_id

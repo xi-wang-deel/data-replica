@@ -345,17 +345,16 @@ models:
 
       - name: benefit_id
         description: |
-          {{ doc("stg_deel_public__ba_contract_benefits__benefit_id") }}
+          {{ doc("stg_deel_benefits__contract_benefits__benefit_id") }}
 
       - name: event_id
         description: |
-          {{ doc("stg_deel_public__ba_contract_benefits__event_id") }}
+          {{ doc("stg_deel_benefits__contract_benefits__event_id") }}
 
       - name: offered_at
         description: |
-          {{ doc("stg_deel_public__ba_contract_benefit_offerings__offered_at") }}
+          {{ doc("stg_deel_benefits__contract_benefit_offerings__offered_at") }}
 
       - name: estimated_enrolled_at
         description: |
           {{ doc("int_ba_benefits__estimated_enrolled_at") }}
-

@@ -78,7 +78,7 @@ contract as (
 
     from {{ ref('stg_deel_public__contract') }} as contract
         left join {{ ref('stg_deel_public__eor_contracts') }} as eorcontract
-            on eorcontract.contract_id = contract.contract_id
+            on contract.contract_id = eorcontract.contract_id
         left join {{ ref('stg_deel_public__profile') }} as profile
             on coalesce(eorcontract.employee_profile_id, contract.contractor_profile_id) = profile.profile_id
             --if eor contract then join on employee profile id
@@ -110,7 +110,7 @@ job_info as (
     from
         {{ ref('stg_deel_employment__employments') }} as employment
         left join {{ ref('stg_deel_employment__employment_terms') }} as employment_terms
-            on employment_terms.employment_id = employment.employment_id
+            on employment.employment_id = employment_terms.employment_id
     qualify row_number() over (partition by employment.contract_oid order by employment_terms.created_at desc) = 1
 ),
 
@@ -223,7 +223,7 @@ ba_contract_benefit_base as (
     from benefit_base
         left join contract_base
             on benefit_base.contract_id = contract_base.contract_id
-        left join {{ ref('stg_deel_public__ba_open_enrollments') }} as boe
+        left join {{ ref('stg_deel_benefits__open_enrollments') }} as boe
             on benefit_base.employee_selected_provider_id = boe.benefit_provider_id
 ),
 
@@ -297,11 +297,11 @@ ba_benefit_dependent_base as (
         contract_dependent.ba_contract_benefit_dependent_id,
         null as billing_ended_at
 
-    from {{ ref('stg_deel_public__ba_contract_benefit_dependents') }} as contract_dependent
-        left join {{ ref('stg_deel_public__ba_benefit_dependents') }} as dependent
-            on dependent.ba_benefit_dependent_id = contract_dependent.dependent_id
+    from {{ ref('stg_deel_benefits__contract_benefit_dependents') }} as contract_dependent
+        left join {{ ref('stg_deel_benefits__benefit_dependents') }} as dependent
+            on contract_dependent.dependent_id = dependent.ba_benefit_dependent_id
         left join ba_contract_benefit_base
-            on ba_contract_benefit_base.ba_contract_benefit_id = contract_dependent.ba_contract_benefit_id
+            on contract_dependent.ba_contract_benefit_id = ba_contract_benefit_base.ba_contract_benefit_id
 
 ),
 
@@ -472,6 +472,5 @@ final as (
 
 )
 
-select
-    *
+select *
 from final

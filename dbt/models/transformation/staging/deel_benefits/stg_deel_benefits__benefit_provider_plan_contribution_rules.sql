@@ -1,9 +1,9 @@
--- stg_deel_public__ba_benefit_provider_plan_contribution_rules.sql
+-- stg_deel_benefits__benefit_provider_plan_contribution_rules.sql
 
 {{
   config(
     materialized = 'view',
-    schema = 'deel_public',
+    schema = 'deel_benefits',
     tags = ['hourly']
   )
 }}

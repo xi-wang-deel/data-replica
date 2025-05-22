@@ -22,7 +22,7 @@ with last_ingests as (
 contract_benefits_deduplicated as (
 
     select *
-    from {{ ref('stg_deel_public__ba_contract_benefits') }}
+    from {{ ref('stg_deel_benefits__contract_benefits') }}
     -- Use this qualify to work-around a recent re-factor by Benefits engineers, where the ba_contract_benefit_id for a single enrollment
     -- changes as details (e.g. status) also change. A single enrollment can be identified with contract_id, benefit_id, coverage_start_at
     qualify row_number() over (partition by contract_id, benefit_id, coverage_start_at order by effective_to desc nulls first) = 1
@@ -152,19 +152,19 @@ final as (
         left join {{ ref('stg_deel_public_eor__eor_sow') }} as es on eor_contract.eor_contract_id = es.eor_contract_id and es.status = 'ACTIVE'
         inner join contract_benefits_deduplicated as ecb on c.contract_id = ecb.contract_id
         left join last_ingests as ingest on c.contract_id = ingest.contract_id
-        left join {{ ref('stg_deel_public__ba_contract_benefit_offerings') }} as bo on ecb.ba_contract_benefit_id = bo.ba_contract_benefit_id
+        left join {{ ref('stg_deel_benefits__contract_benefit_offerings') }} as bo on ecb.ba_contract_benefit_id = bo.ba_contract_benefit_id
         left join
-            {{ ref('stg_deel_public__ba_benefit_provider_plans') }} as employee_plan
+            {{ ref('stg_deel_benefits__benefit_provider_plans') }} as employee_plan
             on ecb.selected_benefit_provider_plan_id = employee_plan.ba_benefit_provider_plan_id
-        left join {{ ref('stg_deel_public__ba_benefit_providers') }} as employee_provider on employee_provider.ba_benefit_provider_id::varchar = ecb.selected_benefit_provider_id::varchar -- Double-check this; it's a UUID joined to an ID
+        left join {{ ref('stg_deel_benefits__benefit_providers') }} as employee_provider on employee_provider.ba_benefit_provider_id::varchar = ecb.selected_benefit_provider_id::varchar -- Double-check this; it's a UUID joined to an ID
         left join {{ ref('stg_deel_public__benefits') }} as employee_benefit on employee_provider.benefit_id = employee_benefit.benefit_id
-        left join {{ ref('stg_deel_public__ba_open_enrollments') }} as oe on employee_provider.ba_benefit_provider_id = oe.benefit_provider_id
-        left join {{ ref('stg_deel_public__ba_benefit_providers') }} as client_provider on client_provider.ba_benefit_provider_id::varchar = bo.provider_id::varchar -- Double-check this; it's a UUID joined to an ID
+        left join {{ ref('stg_deel_benefits__open_enrollments') }} as oe on employee_provider.ba_benefit_provider_id = oe.benefit_provider_id
+        left join {{ ref('stg_deel_benefits__benefit_providers') }} as client_provider on client_provider.ba_benefit_provider_id::varchar = bo.provider_id::varchar -- Double-check this; it's a UUID joined to an ID
         left join {{ ref('stg_deel_public__benefits') }} as client_benefit on client_provider.benefit_id = client_benefit.benefit_id
 
         -- US Benefits
         left join
-            {{ ref('stg_deel_public__ba_qualifying_life_events') }} as us_employee_qles
+            {{ ref('stg_deel_benefits__qualifying_life_events') }} as us_employee_qles
             on c.contractor_profile_id = us_employee_qles.uploaded_by
         left join {{ ref('stg_deel_peo__peo_contracts') }} as peo_contract on c.contract_id = peo_contract.deel_contract_id
         left join {{ ref('stg_deel_peo__peo_employees_benefits') }} as peo_benefits on peo_contract.id = peo_benefits.peo_contract_id
