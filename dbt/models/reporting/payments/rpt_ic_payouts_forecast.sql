@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'payroll',
+    schema = 'payments',
     tags = ['hourly']
 ) }}
 
@@ -63,7 +63,6 @@ ic_contracts as (
     from {{ ref('int_contracts') }} as c
     where
         c.contract_type_main in ('ic')
-        and c.is_hourly_compensation = false
         and c.activated_at is not null
         and ((c.start_date <= c.end_date) or c.end_date is null)
         and c.compensation_rate_usd > 0
@@ -99,6 +98,7 @@ final as (
         payment_due_date,
         compensation_scale,
         case
+            when compensation_scale = 'hourly' then compensation_rate_usd * 8
             when compensation_scale = 'daily' then compensation_rate_usd
             when compensation_scale = 'weekly' then compensation_rate_usd / 5
             when compensation_scale = 'biweekly' then compensation_rate_usd / 10
