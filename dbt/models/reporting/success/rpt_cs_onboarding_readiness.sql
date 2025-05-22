@@ -91,8 +91,9 @@ cso_enriched as (
         soli.count_parallel_runs,
         cso.sales_expected_go_live_date,
         cso.current_expected_go_live_date,
-        cso.due_date as success_plan_due_date,
-        cso.actual_go_live_date_corrected,
+        cso.target_go_live_date,
+        cso.actual_go_live_date,
+        cso.is_onboarding_delayed,
         dsaoe.gp_upload_documents_step_at::date as gp_upload_documents_step_date,
         dsaoe.gp_add_people_step_at::date as gp_add_people_step_date,
         dsaoe.peo_add_people_step_at::date as peo_add_people_step_date,
@@ -338,8 +339,9 @@ csoe_transformed as (
         min(csoe.count_parallel_runs) as count_parallel_runs,
         min(csoe.sales_expected_go_live_date) as sales_expected_go_live_date,
         min(csoe.current_expected_go_live_date) as current_expected_go_live_date,
-        min(csoe.success_plan_due_date) as success_plan_due_date,
-        min(csoe.actual_go_live_date_corrected) as actual_go_live_date_corrected,
+        min(csoe.target_go_live_date) as target_go_live_date,
+        min(csoe.actual_go_live_date) as actual_go_live_date,
+        min(csoe.is_onboarding_delayed) as is_onboarding_delayed,
         min(csoe.gp_upload_documents_step_date) as gp_upload_documents_step_date,
         min(csoe.gp_add_people_step_date) as gp_add_people_step_date,
         min(csoe.peo_add_people_step_date) as peo_add_people_step_date,
@@ -466,8 +468,8 @@ csoet_enhanced as (
         count_parallel_runs,
         sales_expected_go_live_date,
         current_expected_go_live_date,
-        success_plan_due_date,
-        actual_go_live_date_corrected,
+        target_go_live_date,
+        actual_go_live_date,
         gp_upload_documents_step_date,
         iff(
             sales_expected_go_live_date is null
@@ -528,16 +530,7 @@ csoet_enhanced as (
                         then 'missing sales expected go live date'
                 end
         end as missing_data_details,
-        coalesce(
-            (
-                actual_go_live_date_corrected > sales_expected_go_live_date
-                or (
-                    actual_go_live_date_corrected is null
-                    and current_date() > sales_expected_go_live_date
-                )
-            ),
-            false
-        ) as is_onboarding_delayed,
+        is_onboarding_delayed,
         coalesce(
             client_ready_date is not null,
             false
@@ -635,8 +628,8 @@ final as (
         order_form_start_date,
         sales_expected_go_live_date,
         current_expected_go_live_date,
-        success_plan_due_date,
-        actual_go_live_date_corrected,
+        target_go_live_date,
+        actual_go_live_date,
         gp_upload_documents_step_date,
 
         -- Booleans --

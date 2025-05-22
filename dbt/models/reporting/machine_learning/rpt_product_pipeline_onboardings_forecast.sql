@@ -58,7 +58,7 @@ cs_onboarding as (
             co.sales_expected_total_quantity * 0.95
         ) as coalesced_onboarding_quantity,
         coalesce(
-            co.actual_go_live_date_corrected,
+            co.actual_go_live_date,
             co.current_expected_go_live_date,
             co.sales_expected_go_live_date
         ) as coalesced_go_live_date

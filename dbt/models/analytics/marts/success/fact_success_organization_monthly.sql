@@ -307,7 +307,8 @@ irom_enriched as (
         igsm.csm_journey_current,
         coalesce(igsm.churn_main_reason_current, igsm.churn_sub_reason_current) as churn_main_reason_current,
         igsm.churn_sub_reason_current,
-        coalesce(irom.is_churned_end_of_month and coalesce(igsm.churn_main_reason_current, igsm.churn_sub_reason_current) is null, false) as is_missing_churn_main_reason,
+        coalesce(irom.is_churned_end_of_month and coalesce(igsm.churn_main_reason_current, igsm.churn_sub_reason_current) is null, false)
+            as is_missing_churn_main_reason,
         coalesce(irom.is_churned_end_of_month and igsm.churn_sub_reason_current is null, false) as is_missing_churn_sub_reason,
         isad.account_id,
         isad.csm_id,
@@ -324,7 +325,7 @@ irom_enriched as (
         lower(su4.sales_role) as sales_role_account_owner_current,
         gd.is_golden_organization,
         gd.total_golden_points,
-        gd.golden_threshold,
+        gd.golden_threshold
 
     from
         int_retention_organization_monthly as irom
@@ -366,8 +367,12 @@ irome_lagged as (
         lag(revenue_usd, 1, 0) over (partition by organization_id order by reporting_month asc) as revenue_usd_1m,
         lag(saas_revenue_usd, 1, 0) over (partition by organization_id order by reporting_month asc) as saas_revenue_usd_1m,
         lag(client_engagement_status, 2, null) over (partition by organization_id order by reporting_month asc) as client_engagement_status_2m,
-        lag(csm_engagement_framework_status, 2, null) over (partition by organization_id order by reporting_month asc) as csm_engagement_framework_status_2m,
-        lag(csm_engagement_framework_score, 2, null) over (partition by organization_id order by reporting_month asc) as csm_engagement_framework_score_2m,
+        lag(csm_engagement_framework_status, 2, null)
+            over (partition by organization_id order by reporting_month asc)
+            as csm_engagement_framework_status_2m,
+        lag(csm_engagement_framework_score, 2, null)
+            over (partition by organization_id order by reporting_month asc)
+            as csm_engagement_framework_score_2m,
         lag(engagement_strength, 2, null) over (partition by organization_id order by reporting_month asc) as engagement_strength_2m,
         lag(has_high_risk_competitor, 2, null) over (partition by organization_id order by reporting_month asc) as has_high_risk_competitor_2m,
         lag(is_protected_client, 2, null) over (partition by organization_id order by reporting_month asc) as is_protected_client_2m,

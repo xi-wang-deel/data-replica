@@ -52,17 +52,18 @@ success_plan as (
             when lower(sp.success_plan_type) in ('gp', 'embedded payroll', 'managed usp', 'peo')
                 then dateadd(day, -1, dateadd(month, 1, date_trunc(month, sp.current_expected_go_live_date)))
         end as delay_cutoff_date_current,
+        case
+            when lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor')
+                then dateadd(day, 35, sp.target_go_live_date)
+            when lower(sp.success_plan_type) in ('gp', 'embedded payroll', 'managed usp', 'peo')
+                then dateadd(day, -1, dateadd(month, 1, date_trunc(month, sp.target_go_live_date)))
+        end as delay_cutoff_date_target,
 
         coalesce(
-            delay_cutoff_date_sales is not null
-            and current_date > delay_cutoff_date_sales,
+            delay_cutoff_date_target is not null
+            and current_date > delay_cutoff_date_target,
             false
-        ) as is_included_in_delay_analysis_sales,
-        coalesce(
-            delay_cutoff_date_sales is not null
-            and current_date > delay_cutoff_date_current,
-            false
-        ) as is_included_in_delay_analysis_current,
+        ) as is_included_in_delay_analysis,
 
         fsm.first_status_movement_date,
         datediff(day, sp.created_date, fsm.first_status_movement_date) as days_obm_assigned_to_first_status_movement
@@ -101,9 +102,9 @@ sp_enriched_by_entity as (
             when lower(sp.success_plan_type) in ('gp', 'embedded payroll', 'managed usp') then dge.first_regular_approved_cycle_start_date::date
             when lower(sp.success_plan_type) = 'peo' then dle.first_peo_regular_cycle_start_date::date
             else sp.closed_date
-        end as actual_go_live_date_corrected,
+        end as actual_go_live_date,
 
-        actual_go_live_date_corrected is not null as is_onboarding_completed,
+        actual_go_live_date is not null as is_onboarding_completed,
 
         -- Compares Sales Expected Go-live to Actual Go-live
         -- For Payroll: Both should be in the same month 
@@ -115,8 +116,8 @@ sp_enriched_by_entity as (
             when
                 lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
                 and sp.sales_expected_go_live_date is not null
-                and actual_go_live_date_corrected is not null
-                and actual_go_live_date_corrected <= sp.delay_cutoff_date_sales
+                and actual_go_live_date is not null
+                and actual_go_live_date <= sp.delay_cutoff_date_sales
                 then true
             else false
         end as is_completed_on_time,
@@ -130,8 +131,8 @@ sp_enriched_by_entity as (
             when
                 lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
                 and sp.current_expected_go_live_date is not null
-                and actual_go_live_date_corrected is not null
-                and actual_go_live_date_corrected <= sp.delay_cutoff_date_current
+                and actual_go_live_date is not null
+                and actual_go_live_date <= sp.delay_cutoff_date_current
                 then true
         end as is_commitment_delivery,
 
@@ -141,45 +142,37 @@ sp_enriched_by_entity as (
                 then null
             when
                 lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
-                and coalesce(actual_go_live_date_corrected, current_date) > sp.delay_cutoff_date_sales
+                and coalesce(actual_go_live_date, current_date) > sp.delay_cutoff_date_target
                 then true
             else false
-        end as is_onboarding_delayed_sales,
-        case
-            when
-                lower(sp.success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
-                then null
-            when
-                lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
-                and coalesce(actual_go_live_date_corrected, current_date) > sp.delay_cutoff_date_current
-                then true
-            else false
-        end as is_onboarding_delayed_current,
+        end as is_onboarding_delayed,
 
         case
             when
                 lower(sp.success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
                 then null
             when lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
-                then datediff(day, sp.active_date, actual_go_live_date_corrected)
+                then datediff(day, sp.active_date, actual_go_live_date)
         end as days_onboarding_completion,
 
         case
             when
                 lower(sp.success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
-                or not is_onboarding_delayed_sales
+                or not is_onboarding_delayed
                 then 0
             when lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
-                then datediff(day, sp.delay_cutoff_date_sales, coalesce(actual_go_live_date_corrected, current_date))
-        end as days_onboarding_delay_sales,
+                then datediff(day, sp.delay_cutoff_date_target, coalesce(actual_go_live_date, current_date))
+        end as days_onboarding_delay,
+
         case
             when
                 lower(sp.success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
-                or not is_onboarding_delayed_current
+                or current_expected_go_live_date is null
+                or current_expected_go_live_date <= delay_cutoff_date_target
                 then 0
             when lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
-                then datediff(day, sp.delay_cutoff_date_current, coalesce(actual_go_live_date_corrected, current_date))
-        end as days_onboarding_delay_current
+                then datediff(day, sp.delay_cutoff_date_target, current_expected_go_live_date)
+        end as days_onboarding_delay_forecast
 
     from
         success_plan as sp
@@ -189,6 +182,18 @@ sp_enriched_by_entity as (
         left join dim_gp_entities as dge
             on
                 sp.entity_id = dge.payroll_legal_entity_id
+),
+
+contracts_revenue as (
+    select
+        contract_id,
+        primary_product_code,
+        min(reporting_date) as first_revenue_date
+
+    from
+        {{ ref('int_contract_revenue_daily') }}
+
+    group by all
 ),
 
 contracts_activity as (
@@ -218,52 +223,6 @@ contracts_activity as (
     where activated_at is not null
 ),
 
-/*
-success_plan_enriched_by_contract as (
-    select
-        success_plan.*,
-        count(distinct contracts.contract_id) as activated_contracts
-
-    from
-        spec_enriched_by_entity as success_plan
-        left join contracts_activity as contracts
-            on
-                success_plan.organization_id = contracts.organization_id
-                and (
-                    case
-                        when coalesce(success_plan.actual_start_month, success_plan.start_month) = success_plan.closed_month
-                            then contracts.activated_month between dateadd(month, -1, success_plan.closed_month) and success_plan.closed_month
-                        else
-                            contracts.activated_month between coalesce(success_plan.actual_start_month, success_plan.start_month) and coalesce(
-                                success_plan.closed_month, date_trunc(month, current_date)
-                            )
-                    end
-                )
-                -- Adjust contract activation monthly to account for minor discrepancies between the start/end dates of the success plan (SP) and the contract.
-
-                -- In some cases, employees may be onboarded without OBMs formally starting the SP, leading to SPs being opened and closed within a few days.
-                -- In these cases, we consider contract activation in both the closing month and the prior month.
-
-                -- Otherwise, contract activation should align with the interval between the start and completion of the SP,
-                -- ideally using the actual start date - the date when the OBM completed the first task.
-                -- However, this date is inconsistently available as it was introduced later.
-                and (
-                    (
-                        success_plan.product = 'gp'
-                        and success_plan.product = contracts.contract_type_main
-                        -- As per Daniel Ko's feedback, location_gc (success_plan_location,location_code) is more accurate than country_gc (success_plan_country,country_code). However, I am not sure if this is necessarily the case for GP specifically - do we need to adjust anything here?
-                        and (success_plan.entity_id = contracts.client_legal_entity_id or success_plan.country_code = contracts.country) -- match country if the entity_id is not available in the success plan
-                    )
-                    or
-                    (
-                        success_plan.product != 'gp'
-                        and success_plan.product = contracts.contract_type_main
-                    )
-                )
-    group by all
-),
-*/
-
 spee_enriched_by_contract as (
     select
         spee.*,
@@ -274,11 +233,11 @@ spee_enriched_by_contract as (
                     spee.product in ('gp', 'peo', 'usp')
                     and coalesce(contracts.first_revenue_date, contracts.activated_month, contracts.created_month) between
                     least(
-                        coalesce(spee.actual_go_live_date_corrected, spee.current_expected_go_live_date, spee.sales_expected_go_live_date),
+                        coalesce(spee.actual_go_live_date, spee.current_expected_go_live_date, spee.sales_expected_go_live_date),
                         spee.closed_date
                     )
                     and greatest(
-                        coalesce(spee.actual_go_live_date_corrected, spee.current_expected_go_live_date, spee.sales_expected_go_live_date),
+                        coalesce(spee.actual_go_live_date, spee.current_expected_go_live_date, spee.sales_expected_go_live_date),
                         spee.closed_date
                     )
                 )
@@ -304,7 +263,7 @@ spee_enriched_by_contract as (
                     = date_trunc(
                         month,
                         least(
-                            coalesce(spee.actual_go_live_date_corrected, spee.current_expected_go_live_date, spee.sales_expected_go_live_date),
+                            coalesce(spee.actual_go_live_date, spee.current_expected_go_live_date, spee.sales_expected_go_live_date),
                             spee.closed_date
                         )
                     )
@@ -335,7 +294,7 @@ spee_enriched_by_contract as (
                     date_trunc(
                         month,
                         least(
-                            coalesce(spee.actual_go_live_date_corrected, spee.current_expected_go_live_date, spee.sales_expected_go_live_date),
+                            coalesce(spee.actual_go_live_date, spee.current_expected_go_live_date, spee.sales_expected_go_live_date),
                             spee.closed_date
                         )
                     )
@@ -345,7 +304,7 @@ spee_enriched_by_contract as (
                         date_trunc(
                             month,
                             greatest(
-                                coalesce(spee.actual_go_live_date_corrected, spee.current_expected_go_live_date, spee.sales_expected_go_live_date),
+                                coalesce(spee.actual_go_live_date, spee.current_expected_go_live_date, spee.sales_expected_go_live_date),
                                 spee.closed_date
                             )
                         )
@@ -429,7 +388,6 @@ final as (
         speeec.location_code,
         speeec.success_plan_type,
         speeec.success_plan_status,
-        speeec.current_status,
         speeec.entity_name,
         speeec.success_plan_url,
         speeec.prmpim_email,
@@ -482,52 +440,47 @@ final as (
         speeec.initial_mrr_obm,
         speeec.activated_contracts * speeec.sales_price_cpq as realized_mrr,
         speeec.onboarding_complexity_score,
-        speeec.percent_complete,
         speeec.days_obm_assigned_to_first_status_movement,
         speeec.days_obm_assigned_to_in_progress,
-        speeec.days_onboarding_extended,
+        speeec.target_gld_delta,
         speeec.days_onboarding_closure,
         speeec.days_onboarding_completion,
-        speeec.days_onboarding_delay_sales,
-        speeec.days_onboarding_delay_current,
+        speeec.days_onboarding_delay,
+        speeec.days_onboarding_delay_forecast,
 
         -- Booleans
         speeec.is_created,
         speeec.is_open,
-        speeec.is_due,
-        speeec.is_overdue,
         speeec.is_cancelled,
         speeec.is_closed,
         speeec.is_high_potential_account,
-        speeec.is_onboarding_extended,
-        speeec.is_included_in_delay_analysis_sales,
-        speeec.is_included_in_delay_analysis_current,
+        speeec.has_target_gld_delta,
+        speeec.is_included_in_delay_analysis,
         speeec.is_onboarding_completed,
         speeec.is_completed_on_time,
         iff(owopd.organization_id is not null, true, speeec.is_completed_on_time) as is_completed_on_time_excluding_delays,
         speeec.is_commitment_delivery,
         iff(owopd.organization_id is not null, true, speeec.is_commitment_delivery) as is_commitment_delivery_excluding_delays,
-        speeec.is_onboarding_delayed_sales,
-        speeec.is_onboarding_delayed_current,
+        speeec.is_onboarding_delayed,
         coalesce(lower(gat.current_onboarding_delay_reason) like '%client%', false) as is_client_delay,
 
         -- Dates
         speeec.start_date,
         speeec.actual_start_date,
-        speeec.due_date,
         speeec.created_date,
         speeec.first_status_movement_date,
         speeec.active_date,
         speeec.cancelled_date,
         speeec.closed_date,
-        speeec.current_expected_go_live_date,
         speeec.target_first_payment_date,
-        speeec.expected_first_payroll_start_date,
         speeec.sales_expected_go_live_date,
+        speeec.current_expected_go_live_date,
+        speeec.target_go_live_date,
         speeec.latest_commitment_month,
         speeec.delay_cutoff_date_sales,
         speeec.delay_cutoff_date_current,
-        speeec.actual_go_live_date_corrected,
+        speeec.delay_cutoff_date_target,
+        speeec.actual_go_live_date,
         gat.gainsight_latest_activity_date,
 
         -- Timestamps

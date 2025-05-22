@@ -20,6 +20,10 @@ Regional onboarding director.
 Number of days between Created Date and Onboarding Assignment Date.
 {% enddocs %}
 
+{% docs rpt_onboarding_project__hours_since_creation %}
+Number of hours between Created Timestamp and Current Timestamp.
+{% enddocs %}
+
 {% docs rpt_onboarding_project__days_since_creation %}
 Number of days between Created Date and Current Date.
 {% enddocs %}

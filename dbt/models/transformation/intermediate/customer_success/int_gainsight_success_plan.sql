@@ -144,7 +144,6 @@ final as (
         success_plan_location_code.country_code as location_code,
         success_plan_type.picklist_name as success_plan_type,
         success_plan_status.picklist_name as success_plan_status,
-        call_to_action.cta_name as current_status,
         success_plan.entity_name,
         success_plan.success_plan_url,
         success_plan.prmpim_email,
@@ -197,7 +196,6 @@ final as (
         success_plan.objective_total,
         success_plan.task_open,
         success_plan.task_closed,
-        success_plan.percent_complete,
         success_plan.initial_mrr_sales,
 
         {% set product = ["gp", "eor", "hris", "ic", "shield", "peo", "usp"] %}
@@ -211,7 +209,7 @@ final as (
         {% endfor %}
 
         success_plan.days_obm_assigned_to_in_progress,
-        success_plan.days_onboarding_extended,
+        success_plan.target_gld_delta,
         success_plan.days_onboarding_closure,
         success_plan.onboarding_complexity_score,
         success_plan.expected_total_mass_termination_contracts,
@@ -219,11 +217,9 @@ final as (
         -- Booleans
         success_plan.is_created,
         success_plan.is_open,
-        success_plan.is_due,
-        success_plan.is_overdue,
         success_plan_status = 'Cancelled' as is_cancelled,
         success_plan.is_closed,
-        success_plan.is_onboarding_extended,
+        success_plan.has_target_gld_delta,
         sf_account.is_high_potential_account,
         success_plan.has_payroll_parallel_run,
         success_plan.has_payroll_gl_configurations,
@@ -232,15 +228,14 @@ final as (
         -- Dates
         success_plan.start_date,
         success_plan.actual_start_date,
-        success_plan.due_date,
         success_plan.created_date,
         success_plan.active_date,
         iff(is_cancelled = true, coalesce(ocm.onboarding_cancelled_activity_date, success_plan.closed_date), null) as cancelled_date, -- we began tracking these events at a given point, use a coalesce to backfill with closed_date
         success_plan.closed_date,
-        success_plan.current_expected_go_live_date,
-        success_plan.target_first_payment_date,
-        success_plan.expected_first_payroll_start_date,
         success_plan.sales_expected_go_live_date,
+        success_plan.current_expected_go_live_date,
+        success_plan.target_go_live_date,
+        success_plan.target_first_payment_date,
         success_plan.target_start_date,
         sph.latest_commitment_month,
 

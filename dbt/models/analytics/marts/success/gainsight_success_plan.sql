@@ -27,7 +27,6 @@ final as (
         success_plan_country,
         success_plan_type,
         success_plan_status,
-        current_status,
         entity_name,
         success_plan_url,
         prmpim_email,
@@ -58,9 +57,8 @@ final as (
         objective_total,
         task_open,
         task_closed,
-        percent_complete,
         days_obm_assigned_to_in_progress,
-        days_onboarding_extended,
+        target_gld_delta,
         days_onboarding_closure,
         expected_total_mass_termination_contracts,
 
@@ -81,11 +79,9 @@ final as (
         -- Booleans
         is_created,
         is_open,
-        is_due,
-        is_overdue,
         is_cancelled,
         is_closed,
-        is_onboarding_extended,
+        has_target_gld_delta,
         has_payroll_parallel_run,
         has_payroll_gl_configurations,
         is_benefit_included,
@@ -93,14 +89,14 @@ final as (
 
         -- Dates
         start_date,
-        due_date,
         created_date,
         closed_date,
         cancelled_date,
+        sales_expected_go_live_date,
         current_expected_go_live_date,
+        target_go_live_date,
         target_start_date,
         target_first_payment_date,
-        expected_first_payroll_start_date,
         onboarding_project_created_date,
 
         -- Timestamps

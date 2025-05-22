@@ -26,7 +26,6 @@ gainsight_success_plan as ( -- import success plan data with start and end dates
         success_plan_type,
         created_date,
         cancelled_date,
-        due_date,
         closed_date,
         coalesce(closed_date, dateadd(day, 1, current_date)) as closed_date_offset
     from {{ ref('int_gainsight_success_plan') }}
@@ -45,12 +44,9 @@ final as ( -- use spine to build table with a day for every day between when a S
         sp.success_plan_type,
         d.date = sp.created_date as is_created,
         d.date < sp.closed_date_offset as is_open,
-        d.date = sp.due_date and d.date != sp.closed_date_offset as is_due,
-        d.date > sp.due_date and d.date != sp.closed_date_offset as is_overdue,
         d.date = sp.cancelled_date as is_cancelled,
         d.date = sp.closed_date as is_closed,
         sp.created_date,
-        sp.due_date,
         sp.cancelled_date,
         sp.closed_date
     from

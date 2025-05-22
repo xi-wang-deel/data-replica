@@ -124,10 +124,6 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__da_picklist__picklist_name") }}
 
-      - name: current_status
-        description: |
-          {{ doc("stg_gainsight_deel__call_to_action__cta_name") }}
-
       - name: entity_name
         description: |
           {{ doc("stg_gainsight_deel__success_plan__entity_name") }}
@@ -328,10 +324,6 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__onboarding_complexity_score") }}
 
-      - name: percent_complete
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__percent_complete") }}
-
       - name: days_obm_assigned_to_first_status_movement
         description: |
           {{ doc("cs_onboarding__days_obm_assigned_to_first_status_movement") }}
@@ -340,9 +332,9 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__days_obm_assigned_to_in_progress") }}
 
-      - name: days_onboarding_extended
+      - name: target_gld_delta
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__days_onboarding_extended") }}
+          {{ doc("stg_gainsight_deel__success_plan__target_gld_delta") }}
 
       - name: days_onboarding_closure
         description: |
@@ -352,13 +344,13 @@ models:
         description: |
           {{ doc("cs_onboarding__days_onboarding_completion") }}
 
-      - name: days_onboarding_delay_sales
+      - name: days_onboarding_delay
         description: |
-          {{ doc("cs_onboarding__days_onboarding_delay_sales") }}
+          {{ doc("cs_onboarding__days_onboarding_delay") }}
 
-      - name: days_onboarding_delay_current
+      - name: days_onboarding_delay_forecast
         description: |
-          {{ doc("cs_onboarding__days_onboarding_delay_current") }}
+          {{ doc("cs_onboarding__days_onboarding_delay_forecast") }}
 
       - name: is_created
         description: |
@@ -367,14 +359,6 @@ models:
       - name: is_open
         description: |
           {{ doc("stg_gainsight_deel__success_plan__is_open") }}
-
-      - name: is_due
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__is_due") }}
-
-      - name: is_overdue
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__is_overdue") }}
 
       - name: is_cancelled
         description: |
@@ -388,17 +372,13 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__is_high_potential_account") }}
 
-      - name: is_onboarding_extended
+      - name: has_target_gld_delta
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__is_onboarding_extended") }}
+          {{ doc("stg_gainsight_deel__success_plan__has_target_gld_delta") }}
 
-      - name: is_included_in_delay_analysis_sales
+      - name: is_included_in_delay_analysis
         description: |
-          {{ doc("cs_onboarding__is_included_in_delay_analysis_sales") }}
-
-      - name: is_included_in_delay_analysis_current
-        description: |
-          {{ doc("cs_onboarding__is_included_in_delay_analysis_current") }}
+          {{ doc("cs_onboarding__is_included_in_delay_analysis") }}
 
       - name: is_onboarding_completed
         description: |
@@ -412,7 +392,7 @@ models:
         description: |
           {{ doc("cs_onboarding__is_completed_on_time_excluding_delays") }}
 
-      - name: is_commitment_delivery 
+      - name: is_commitment_delivery
         description: |
           {{ doc("cs_onboarding__is_commitment_delivery") }}
 
@@ -420,13 +400,9 @@ models:
         description: |
           {{ doc("cs_onboarding__is_commitment_delivery_excluding_delays") }}
 
-      - name: is_onboarding_delayed_sales 
+      - name: is_onboarding_delayed
         description: |
-          {{ doc("cs_onboarding__is_onboarding_delayed_sales") }}
-
-      - name: is_onboarding_delayed_current 
-        description: |
-          {{ doc("cs_onboarding__is_onboarding_delayed_current") }}
+          {{ doc("cs_onboarding__is_onboarding_delayed") }}
 
       - name: is_client_delay 
         description: |
@@ -439,10 +415,6 @@ models:
       - name: actual_start_date 
         description: |
           {{ doc("stg_gainsight_deel__success_plan__actual_start_date") }}
-
-      - name: due_date
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__due_date") }}
 
       - name: created_date
         description: |
@@ -464,26 +436,26 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__closed_date") }}
 
-      - name: current_expected_go_live_date
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__current_expected_go_live_date") }}
-
       - name: target_first_payment_date 
         description: |
           {{ doc("stg_gainsight_deel__success_plan__target_first_payment_date") }}
-
-      - name: expected_first_payroll_start_date 
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__expected_first_payroll_start_date") }}
 
       - name: sales_expected_go_live_date 
         description: |
           {{ doc("stg_gainsight_deel__success_plan__sales_expected_go_live_date") }}
 
+      - name: current_expected_go_live_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__current_expected_go_live_date") }}
+
+      - name: target_go_live_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__target_go_live_date") }}
+
       - name: latest_commitment_month
         description: |
           {{ doc("int_gainsight_success_plan__latest_commitment_month") }}
-
+      
       - name: delay_cutoff_date_sales
         description: |
           {{ doc("cs_onboarding__delay_cutoff_date_sales") }}
@@ -492,9 +464,13 @@ models:
         description: |
           {{ doc("cs_onboarding__delay_cutoff_date_current") }}
 
-      - name: actual_go_live_date_corrected
+      - name: delay_cutoff_date_target
         description: |
-          {{ doc("cs_onboarding__actual_go_live_date_corrected") }}
+          {{ doc("cs_onboarding__delay_cutoff_date_target") }}
+
+      - name: actual_go_live_date
+        description: |
+          {{ doc("cs_onboarding__actual_go_live_date") }}
 
       - name: gainsight_latest_activity_date
         description: |

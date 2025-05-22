@@ -17,7 +17,7 @@ with salesforce_users as (
 cs_onboarding as (
     select
         organization_id,
-        min(actual_go_live_date_corrected) as actual_go_live_date_corrected
+        min(actual_go_live_date) as actual_go_live_date
     from {{ ref('cs_onboarding') }}
     group by 1
 ),
@@ -115,7 +115,7 @@ organization_enriched as (
         su2.name as csm_name,
         su2.manager_name as csm_manager_name,
         ed.is_active_in_month,
-        coalesce(cso.actual_go_live_date_corrected, od.onboarding_completed_at) as onboarding_completion_date,
+        coalesce(cso.actual_go_live_date, od.onboarding_completed_at) as onboarding_completion_date,
         onboarding_completion_date is not null as is_onboarding_complete,
         ed.engagement_framework_status,
         ed.engagement_framework_score,
@@ -147,8 +147,8 @@ organization_enriched as (
         left join cs_onboarding as cso
             on
                 bo.organization_id = cso.organization_id
-                -- need to ensure that cso.organization_id is not null (if the organization actually exists in cso) even if cso.actual_go_live_date_corrected is null
-                and isad.partition_date >= coalesce(cso.actual_go_live_date_corrected, '1900-01-01')
+                -- need to ensure that cso.organization_id is not null (if the organization actually exists in cso) even if cso.actual_go_live_date is null
+                and isad.partition_date >= coalesce(cso.actual_go_live_date, '1900-01-01')
         left join onboarding_dates as od
             on
                 bo.organization_id = od.organization_id

@@ -128,13 +128,13 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__current_expected_go_live_date") }}
 
-      - name: success_plan_due_date
+      - name: target_go_live_date
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__due_date") }}
+          {{ doc("stg_gainsight_deel__success_plan__target_go_live_date") }}
 
-      - name: actual_go_live_date_corrected
+      - name: actual_go_live_date
         description: |
-          {{ doc("cs_onboarding__actual_go_live_date_corrected") }}
+          {{ doc("cs_onboarding__actual_go_live_date") }}
 
       - name: gp_upload_documents_step_date
         description: |

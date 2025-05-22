@@ -233,16 +233,12 @@ PEO sales price in the first year from CPQ. Auto-populated from Salesforce.
 USP sales price in the first year from CPQ. Auto-populated from Salesforce.
 {% enddocs %}
 
-{% docs stg_gainsight_deel__success_plan__percent_complete %}
-Percentage of project completion.
-{% enddocs %}
-
 {% docs stg_gainsight_deel__success_plan__days_obm_assigned_to_in_progress %}
 Number of days between Created Date and Active Date.
 {% enddocs %}
 
-{% docs stg_gainsight_deel__success_plan__days_onboarding_extended %}
-Number of days between the Sales Expected Go-Live Date and Current Expected Go-Live Date for a CS Success Plan Onboarding.
+{% docs stg_gainsight_deel__success_plan__target_gld_delta %}
+Number of days between the Sales Expected Go-Live Date and Target Go-Live Date for a CS Success Plan Onboarding.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__days_onboarding_closure %}
@@ -253,20 +249,12 @@ Number of days between Active Date and Closed Date for a CS Success Plan Onboard
 Complexity Score of the OB Project (pulled from SFDC).
 {% enddocs %}
 
-{% docs stg_gainsight_deel__success_plan__is_overdue %}
-Returns TRUE if the Success Plan is past its due date on the current date.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__is_due %}
-Returns TRUE if the Success Plan is due on the current date.
-{% enddocs %}
-
 {% docs stg_gainsight_deel__success_plan__is_closed %}
 Returns TRUE if the Success Plan is closed as of the current date.
 {% enddocs %}
 
-{% docs stg_gainsight_deel__success_plan__is_onboarding_extended %}
-Returns TRUE when Current Expected Go-Live Date is greater than Sales Expected Go-Live Date.
+{% docs stg_gainsight_deel__success_plan__has_target_gld_delta %}
+Returns TRUE when Target Go-Live Date is greater than Sales Expected Go-Live Date.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__is_open %}
@@ -311,10 +299,6 @@ Date when the success plan was closed.
 
 {% docs stg_gainsight_deel__success_plan__current_expected_go_live_date %}
 Current expected go-live date of the success plan.D efaults to Sales Expected Go-Live Date if it doesn't exist.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__due_date %}
-The due date of a success plan.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__start_date %}
@@ -399,6 +383,10 @@ This is a manual input to identify how the client will be paying. Deel - means d
 
 {% docs stg_gainsight_deel__success_plan__target_start_date %}
 Target start date as confirmed by the OBM with the client at the commencement of onboarding.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__target_go_live_date %}
+Confirmed Target Go-live Date by Onboarding Team at the start of a project.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__is_benefit_included %}

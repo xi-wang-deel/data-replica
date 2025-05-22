@@ -47,6 +47,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel__onboarding_project__created_date") }}
 
+      - name: created_timestamp
+        description: |
+          {{ doc("stg_salesforce_deel__onboarding_project__created_timestamp") }}
+
       - name: onboarding_assignment_date
         description: |
           {{ doc("stg_salesforce_deel__onboarding_project__onboarding_assignment_date") }}

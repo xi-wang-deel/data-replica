@@ -29,6 +29,7 @@ final as (
 
         -- Dates --
         created_date::date as created_date,
+        created_date as created_timestamp,
         onboarding_assignment_date_c::date as onboarding_assignment_date
 
     from {{ source('salesforce', 'onboarding_project_c') }}

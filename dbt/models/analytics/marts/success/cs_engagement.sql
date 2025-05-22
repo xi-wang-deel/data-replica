@@ -24,7 +24,8 @@ aux as (
 cs_onboarding as (
     select
         organization_id,
-        min(actual_go_live_date_corrected) as actual_go_live_date_corrected
+        min(actual_go_live_date) as actual_go_live_date
+
     from {{ ref('cs_onboarding') }}
     group by 1
 ),
@@ -41,15 +42,15 @@ onboarding_dates as ( -- First onboarding_completion_date record per org
 daily_engagement_with_framework as (
     select
         de.*,
-        coalesce(cso.actual_go_live_date_corrected, od.onboarding_completed_at) as onboarding_completion_date,
+        coalesce(cso.actual_go_live_date, od.onboarding_completed_at) as onboarding_completion_date,
         coalesce(onboarding_completion_date is not null, false) as is_onboarding_complete
     from
         daily_engagement as de
         left join cs_onboarding as cso
             on
                 de.organization_id = cso.organization_id
-                -- need to ensure that cso.organization_id is not null (if the organization actually exists in cso) even if cso.actual_go_live_date_corrected is null
-                and de.reporting_date >= coalesce(cso.actual_go_live_date_corrected, '1900-01-01')
+                -- need to ensure that cso.organization_id is not null (if the organization actually exists in cso) even if cso.actual_go_live_date is null
+                and de.reporting_date >= coalesce(cso.actual_go_live_date, '1900-01-01')
         left join onboarding_dates as od
             on
                 de.organization_id = od.organization_id

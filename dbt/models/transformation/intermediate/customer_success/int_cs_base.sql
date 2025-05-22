@@ -17,7 +17,7 @@ with salesforce_users as (
 cs_onboarding as (
     select
         organization_id,
-        min(actual_go_live_date_corrected) as go_live_date
+        min(actual_go_live_date) as go_live_date
     from {{ ref('cs_onboarding') }}
     where organization_id is not null
     group by 1

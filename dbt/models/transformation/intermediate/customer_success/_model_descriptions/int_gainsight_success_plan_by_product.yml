@@ -125,10 +125,6 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__da_picklist__picklist_name") }}
 
-      - name: current_status
-        description: |
-          {{ doc("stg_gainsight_deel__call_to_action__cta_name") }}
-
       - name: entity_name
         description: |
           {{ doc("stg_gainsight_deel__success_plan__entity_name") }}
@@ -209,17 +205,13 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__task_closed") }}
 
-      - name: percent_complete
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__percent_complete") }}
-
       - name: days_obm_assigned_to_in_progress
         description: |
           {{ doc("stg_gainsight_deel__success_plan__days_obm_assigned_to_in_progress") }}
 
-      - name: days_onboarding_extended
+      - name: target_gld_delta
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__days_onboarding_extended") }}
+          {{ doc("stg_gainsight_deel__success_plan__target_gld_delta") }}
 
       - name: days_onboarding_closure
         description: |
@@ -261,14 +253,6 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__is_open") }}
 
-      - name: is_due
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__is_due") }}
-
-      - name: is_overdue
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__is_overdue") }}
-
       - name: is_cancelled
         description: |
           {{ doc("int_gainsight_success_plan__is_cancelled") }}
@@ -281,9 +265,9 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__is_high_potential_account") }}
 
-      - name: is_onboarding_extended
+      - name: has_target_gld_delta
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__is_onboarding_extended") }}
+          {{ doc("stg_gainsight_deel__success_plan__has_target_gld_delta") }}
 
       - name: start_date
         description: |
@@ -292,10 +276,6 @@ models:
       - name: actual_start_date 
         description: |
           {{ doc("stg_gainsight_deel__success_plan__actual_start_date") }}
-
-      - name: due_date
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__due_date") }}
 
       - name: created_date
         description: |
@@ -313,21 +293,21 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__closed_date") }}
 
+      - name: sales_expected_go_live_date 
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__sales_expected_go_live_date") }}
+
       - name: current_expected_go_live_date
         description: |
           {{ doc("stg_gainsight_deel__success_plan__current_expected_go_live_date") }}
 
+      - name: target_go_live_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__target_go_live_date") }}
+
       - name: target_first_payment_date 
         description: |
           {{ doc("stg_gainsight_deel__success_plan__target_first_payment_date") }}
-
-      - name: expected_first_payroll_start_date 
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__expected_first_payroll_start_date") }}
-
-      - name: sales_expected_go_live_date 
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__sales_expected_go_live_date") }}
 
       - name: created_at
         description: |

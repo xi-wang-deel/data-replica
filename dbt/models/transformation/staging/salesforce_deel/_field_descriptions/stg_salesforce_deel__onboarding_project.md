@@ -36,6 +36,10 @@ Skill record associated with the onboarding project.
 Date when the onboarding project was created.
 {% enddocs %}
 
+{% docs stg_salesforce_deel__onboarding_project__created_timestamp %}
+Timestamp when the onboarding project was created.
+{% enddocs %}
+
 {% docs stg_salesforce_deel__onboarding_project__onboarding_assignment_date %}
 Date when the onboarding project was assigned.
 {% enddocs %}

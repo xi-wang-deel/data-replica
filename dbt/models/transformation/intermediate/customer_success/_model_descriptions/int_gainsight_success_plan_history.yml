@@ -246,17 +246,13 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__sales_price_cpq_usp") }}
 
-      - name: percent_complete
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__percent_complete") }}
-
       - name: days_obm_assigned_to_in_progress
         description: |
           {{ doc("stg_gainsight_deel__success_plan__days_obm_assigned_to_in_progress") }}
 
-      - name: days_onboarding_extended
+      - name: target_gld_delta
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__days_onboarding_extended") }}
+          {{ doc("stg_gainsight_deel__success_plan__target_gld_delta") }}
 
       - name: days_onboarding_closure
         description: |
@@ -266,21 +262,13 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__onboarding_complexity_score") }}
 
-      - name: is_overdue
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__is_overdue") }}
-
-      - name: is_due
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__is_due") }}
-
       - name: is_closed
         description: |
           {{ doc("stg_gainsight_deel__success_plan__is_closed") }}
 
-      - name: is_onboarding_extended
+      - name: has_target_gld_delta
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__is_onboarding_extended") }}
+          {{ doc("stg_gainsight_deel__success_plan__has_target_gld_delta") }}
 
       - name: is_open
         description: |
@@ -317,10 +305,6 @@ models:
       - name: current_expected_go_live_date
         description: |
           {{ doc("stg_gainsight_deel__success_plan__current_expected_go_live_date") }}
-
-      - name: due_date
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__due_date") }}
 
       - name: start_date
         description: |

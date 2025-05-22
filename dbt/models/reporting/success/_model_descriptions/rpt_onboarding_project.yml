@@ -64,6 +64,10 @@ models:
         description: |
           {{ doc("rpt_onboarding_project__days_to_assign") }}
 
+      - name: hours_since_creation
+        description: |
+          {{ doc("rpt_onboarding_project__hours_since_creation") }}
+
       - name: days_since_creation
         description: |
           {{ doc("rpt_onboarding_project__days_since_creation") }}
@@ -83,6 +87,10 @@ models:
       - name: created_date
         description: |
           {{ doc("stg_salesforce_deel__onboarding_project__created_date") }}
+
+      - name: created_timestamp
+        description: |
+          {{ doc("stg_salesforce_deel__onboarding_project__created_timestamp") }}
 
       - name: onboarding_assignment_date
         description: |

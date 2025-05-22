@@ -113,17 +113,16 @@ with final as (
         shield_sales_price_cpq_gc as sales_price_cpq_shield,
         peo_sales_price_cpq_gc as sales_price_cpq_peo,
         usp_sales_price_cpq_gc as sales_price_cpq_usp,
-        percent_complete / 100.0 as percent_complete,
         case
             when active_date::date <= created_date::date
                 then null
             else datediff(day, created_date::date, active_date::date)
         end as days_obm_assigned_to_in_progress,
         case
-            when actual_go_live_date_gc::date <= expected_first_payroll_start_date_gc::date
+            when target_go_live_date_gc::date <= expected_first_payroll_start_date_gc::date
                 then 0
-            else datediff(day, expected_first_payroll_start_date_gc::date, actual_go_live_date_gc::date) 
-        end as days_onboarding_extended,
+            else datediff(day, expected_first_payroll_start_date_gc::date, target_go_live_date_gc::date) 
+        end as target_gld_delta,
         case
             when closed_date::date <= active_date::date
                 then null
@@ -134,10 +133,8 @@ with final as (
         -- Booleans
         created_date::date = current_date() as is_created,
         closed_date >= current_date() or closed_date is null as is_open,
-        due_date::date = current_date() and closed_date is null as is_due,
-        due_date::date < current_date() and closed_date is null as is_overdue,
         closed_date <= current_date() as is_closed,
-        actual_go_live_date_gc::date > expected_first_payroll_start_date_gc::date as is_onboarding_extended,
+        target_go_live_date_gc::date > expected_first_payroll_start_date_gc::date as has_target_gld_delta,
         payroll_parallel_run_gc as has_payroll_parallel_run,
         payroll_gl_configurations_gc as has_payroll_gl_configurations,
         benefits_included_gc as is_benefit_included,
@@ -145,14 +142,13 @@ with final as (
         -- Dates
         start_date::date as start_date,
         actual_start_date_gc::date as actual_start_date,
-        due_date::date as due_date,
         created_date::date as created_date,
         active_date::date as active_date,
         closed_date::date as closed_date,
-        coalesce(actual_go_live_date_gc::date, expected_first_payroll_start_date_gc::date) as current_expected_go_live_date,
-        target_first_payment_date_gc::date as target_first_payment_date,
-        expected_first_payroll_start_date_gc::date as expected_first_payroll_start_date,
         expected_first_payroll_start_date_gc::date as sales_expected_go_live_date,
+        coalesce(actual_go_live_date_gc::date, expected_first_payroll_start_date_gc::date) as current_expected_go_live_date,
+        target_go_live_date_gc::date as target_go_live_date,
+        target_first_payment_date_gc::date as target_first_payment_date,
         onboarding_project_created_date_gc::date as onboarding_project_created_date,
         target_start_date_gc as target_start_date,
 
