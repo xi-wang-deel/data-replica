@@ -18,8 +18,28 @@ parent_invoice_id of shield child invoice linked through shield_msa_invoice_id O
 Contract_id of shield child invoice linked through shield_msa_invoice_id OR shield_source_contract_id (hourly_report)
 {% enddocs %}
 
+{% docs int_fintech_child_invoices_shield__shield_deposit_refund_id %}
+Unique identifier for the shield deposit refund event linked to the contract
+{% enddocs %}
+
+{% docs int_fintech_child_invoices_shield__credit_note_invoice_id %}
+Identifier for the credit note invoice related to the refund process
+{% enddocs %}
+
 {% docs int_fintech_child_invoices_shield__shield_payment_method %}
 Payment method of shield child invoice linked through shield_msa_invoice_id OR shield_source_contract_id (hourly_report)
+{% enddocs %}
+
+{% docs int_fintech_child_invoices_shield__shield_status %}
+Status of the shield invoice (e.g. paid, refunded, processing)
+{% enddocs %}
+
+{% docs int_fintech_child_invoices_shield__refund_status %}
+Status of the refund invoice for shield deposits
+{% enddocs %}
+
+{% docs int_fintech_child_invoices_shield__refund_source %}
+Source that the model uses to define the refund: credit note, off-platform or deposit status
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__shield_amount %}
@@ -90,6 +110,14 @@ For the old shield invoices (with parent_invoice_id), in some cases the shield m
 This is the amount in USD corresponding to the amount being charged extra.
 {% enddocs %}
 
+{% docs int_fintech_child_invoices_shield__refunded_off_platform %}
+Indicates if the refund was processed off-platform
+{% enddocs %}
+
+{% docs int_fintech_child_invoices_shield__is_refunded %}
+Boolean flag indicating if the invoice is considered refunded
+{% enddocs %}
+
 {% docs int_fintech_child_invoices_shield__issued_at %}
 Issue date of the child invoice.
 {% enddocs %}
@@ -104,4 +132,8 @@ Issue date of the shield.
 
 {% docs int_fintech_child_invoices_shield__shield_paid_at %}
 Paid date of the shield.
+{% enddocs %}
+
+{% docs int_fintech_child_invoices_shield__payment_processed_at %}
+Timestamp when the shield invoice payment was processed
 {% enddocs %}

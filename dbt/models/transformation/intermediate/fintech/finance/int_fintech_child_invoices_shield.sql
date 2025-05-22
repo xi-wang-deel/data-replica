@@ -8,9 +8,50 @@
   )
 }}
 
-with base_shield_hr as ( --all invoices with an shield_source_invoice_id
-    select distinct invoice_id
+with int_hourly_report as (
+    select *
     from {{ ref('int_hourly_report') }}
+),
+
+shield_deposit_refunds as (
+    select *
+    from {{ ref('stg_deel_public__shield_deposit_refunds') }}
+),
+
+int_child_invoices as (
+    select *
+    from {{ ref('int_child_invoices') }}
+),
+
+int_payment_statements as (
+    select *
+    from {{ ref('int_payment_statements') }}
+),
+
+int_credit_notes_refund_for as (
+    select
+        refund_for,
+        invoice_id
+    from {{ ref('int_credit_notes') }}
+    qualify
+        row_number() over (partition by refund_for order by paid_at asc) = 1 -- 3 cases with more than 1 credit note per deposit
+),
+
+shield_revenue as ( --shield revenue from the msa invoice
+    select
+        contract_id,
+        invoice_id,
+        sum(iff(revenue_stream_id = 5, revenue_in_local_currency, 0)) as deel_shield_fee_lc,
+        sum(iff(revenue_stream_id = 5, revenue_in_usd, 0)) as deel_shield_fee_usd
+    from {{ ref('fact_revenues_base') }}
+    where
+        revenue_stream_id in (5) --shield fee
+    group by all
+),
+
+base_shield_hr as ( --all invoices with an shield_source_invoice_id
+    select distinct invoice_id
+    from int_hourly_report
     where
         shield_source_invoice_id is not null
 ),
@@ -30,7 +71,7 @@ base_shield_hr_amount_new_logic as ( -- for each invoice and contract, split in 
         round(sum(iff(ihr.type in ('management_fee'), ihr.total, 0)), 2) as total_shield_management_fee_lc,
         count(*) as count_hr_report_id,
         count_hr_report_id = 1 and total_shield_management_fee_usd > 0 as is_extra_management_fee
-    from {{ ref('int_hourly_report') }} as ihr
+    from int_hourly_report as ihr
     where
         exists (
             select 1
@@ -67,6 +108,10 @@ base_new_shield as ( --new shield design from 2023-10 where the internal invoice
         fi_shield.parent_invoice_id as shield_parent_invoice_id,
         fi_shield.parent_invoice_id as adjusted_parent_invoice_id,
         fi_shield.contract_id as shield_contract_id,
+
+        fi.status as status,
+        fi_shield.status as shield_status,
+
         round(fi_shield.amount, 2) as shield_amount,
         round(fi_shield.amount_usd, 2) as shield_amount_usd,
         round(fi.amount_usd, 2) as amount_usd_check,
@@ -85,10 +130,10 @@ base_new_shield as ( --new shield design from 2023-10 where the internal invoice
         round(sha.total_shield_management_fee_usd, 2) as total_shield_management_fee_usd,
         0 as extra_shield_source_contract_id
 
-    from {{ ref('int_hourly_report') }} as hr
-        left join {{ ref('int_child_invoices') }} as fi -- internal invoice
+    from int_hourly_report as hr
+        left join int_child_invoices as fi -- internal invoice
             on hr.shield_source_invoice_id = fi.invoice_id
-        left join {{ ref('int_child_invoices') }} as fi_shield
+        left join int_child_invoices as fi_shield
             on hr.invoice_id = fi_shield.invoice_id
         left join base_shield_hr_amount_new_logic as sha
             on
@@ -114,6 +159,10 @@ base_old_shield as ( -- old shield logic (before 2023-10), using the shield_msa_
         fi.parent_invoice_id as shield_parent_invoice_id,
         fi.parent_invoice_id as adjusted_parent_invoice_id,
         fi.contract_id as shield_contract_id,
+
+        i.status as status,
+        fi.status as shield_status,
+
         round(fi.amount, 2) as shield_amount,
         round(fi.amount_usd, 2) as shield_amount_usd,
         round(fi.amount_usd, 2) as amount_usd_check,
@@ -130,10 +179,10 @@ base_old_shield as ( -- old shield logic (before 2023-10), using the shield_msa_
         coalesce(round(sha.total_shield_management_fee_usd, 2), 0) as total_shield_management_fee_usd,
         extra_sha.shield_source_contract_id as extra_shield_source_contract_id
 
-    from {{ ref('int_child_invoices') }} as i --child internal invoice
-        left join {{ ref('int_payment_statements') }} as p --parent internal invoice
+    from int_child_invoices as i --child internal invoice
+        left join int_payment_statements as p --parent internal invoice
             on i.parent_invoice_id = p.invoice_id
-        left join {{ ref('int_child_invoices') }} as fi --msa invoice
+        left join int_child_invoices as fi --msa invoice
             on p.shield_msa_invoice_id = fi.invoice_id
         left join base_new_shield as bsh
             on i.invoice_id = bsh.invoice_id
@@ -150,18 +199,6 @@ base_old_shield as ( -- old shield logic (before 2023-10), using the shield_msa_
         i.is_parent_invoice = false
         and i.payment_method = 'internal'
         and bsh.invoice_id is null
-),
-
-shield_revenue as ( --shield revenue from the msa invoice
-    select
-        contract_id,
-        invoice_id,
-        sum(iff(revenue_stream_id = 5, revenue_in_local_currency, 0)) as deel_shield_fee_lc,
-        sum(iff(revenue_stream_id = 5, revenue_in_usd, 0)) as deel_shield_fee_usd
-    from {{ ref('fact_revenues_base') }}
-    where
-        revenue_stream_id in (5) --shield fee
-    group by all
 ),
 
 int_shield_child_invoices as ( -- union old and new shield invoices
@@ -185,11 +222,31 @@ final as (
         c.adjusted_parent_invoice_id,
         c.shield_contract_id,
         iff(c.invoice_rn = 1, c.extra_shield_source_contract_id, null) as extra_shield_source_contract_id,
+        sdr.shield_deposit_refund_id,
+        cn.invoice_id as credit_note_invoice_id,
 
         -- Strings
         c.type,
         c.shield_payment_method,
-        fi.status,
+        c.status,
+        c.shield_status,
+        sdr.refund_status,
+        case
+            when c.total_shield_deposit_lc = 0 then null
+            when credit_note_invoice_id is not null then 'credit_note'
+            when sdr.shield_deposit_refund_id is not null and sdr.refunded_off_platform = true then 'off_platform'
+            /*contract_refund_paid and deposit_status are less reliable sources of refund categorization */
+            when
+                sdr.shield_deposit_refund_id is not null and sdr.refunded_off_platform = false and sdr.refund_status = 'PAID'
+                then 'contract_refund_paid'
+            when
+                (c.shield_status = 'refunded' and c.status = 'failed')
+                or (c.shield_status = 'paid' and fi.payment_processed_at is not null and c.status = 'refunded')
+                or (c.shield_status = 'refunded' and c.status = 'paid')
+                or (c.shield_status = 'failed' and c.status = 'refunded')
+                or (c.shield_status = 'refunded' and c.status = 'refunded')
+                then 'deposit_status'
+        end as refund_source,
         -- Numerics
         c.shield_amount,
         c.shield_amount_usd,
@@ -206,15 +263,19 @@ final as (
         coalesce(sf_extra.deel_shield_fee_usd, 0) as deel_shield_extra_fee_usd,
 
         -- Booleans
+        sdr.refunded_off_platform,
+        refund_source is not null as is_refunded,
         -- Dates
         -- Timestamps
         fi.issued_at,
         fi.paid_at,
         fi2.issued_at as shield_issued_at,
-        fi2.paid_at as shield_paid_at
+        fi2.paid_at as shield_paid_at,
+        fi.payment_processed_at
+
         -- Semi-structured data
     from int_shield_child_invoices as c
-        left join {{ ref('int_child_invoices') }} as fi
+        left join int_child_invoices as fi
             on c.invoice_id = fi.invoice_id
         left join shield_revenue as sf
             on
@@ -226,10 +287,14 @@ final as (
                 c.shield_child_invoice_id = sf_extra.invoice_id
                 and c.extra_shield_source_contract_id = sf_extra.contract_id
                 and c.invoice_rn = 1  --if invoice has many shield_child_invoice_id, revenue will be join with the highest amount
-        left join {{ ref('int_child_invoices') }} as fi2 ---- join to retrieve issued and paid timestamps
+        left join int_child_invoices as fi2 ---- join to retrieve issued and paid timestamps
             on c.shield_child_invoice_id = fi2.invoice_id
+        left join shield_deposit_refunds as sdr
+            on c.contract_id = sdr.contract_id
+        left join int_credit_notes_refund_for as cn
+            on c.invoice_id = cn.refund_for
     where
-        fi.status in ('paid', 'processing', 'refunded')
+        fi.status in ('paid', 'processing', 'refunded', 'credited', 'failed')
 )
 
 select *

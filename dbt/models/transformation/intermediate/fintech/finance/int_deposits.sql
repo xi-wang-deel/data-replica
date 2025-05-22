@@ -263,6 +263,17 @@ refunds_shield as (
         s.status = 'refunded'
 ),
 
+refunds_shield__without_credit_note as ( /* cases where the refund was done of platform and the status of the deposit shows that the deposit was refunded */
+    select
+        contract_id,
+        invoice_id,
+        total_shield_deposit_lc * -1 as amount
+    from int_fintech_child_invoices_shield
+    where
+        is_refunded = true
+        and refund_source != 'credit_note'
+),
+
 unioned_deposits_refunds as (
     select
         contract_id,
@@ -357,6 +368,18 @@ unioned_deposits_refunds as (
         'refund' as transaction_type,
         'credit_note' as data_source
     from refunds_shield
+
+    union all
+
+    select
+        contract_id,
+        invoice_id,
+        'refund without credit note' as deposit_type,
+        amount,
+        'shield' as type,
+        'refund' as transaction_type,
+        'child_invoices_shield' as data_source
+    from refunds_shield__without_credit_note
 ),
 
 final as (
