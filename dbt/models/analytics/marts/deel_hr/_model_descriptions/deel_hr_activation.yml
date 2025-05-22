@@ -18,3 +18,11 @@ models:
       - name: first_time_off_policy_assigned_date
         description: |
           {{ doc("deel_hr_deel_hr_activation__first_time_off_policy_assigned_date") }}
+
+      - name: has_csm
+        description: |
+          {{ doc("deel_hr_deel_hr_activation__has_csm") }}
+
+      - name: has_hris_obm
+        description: |
+          {{ doc("deel_hr_deel_hr_activation__has_hris_obm") }}

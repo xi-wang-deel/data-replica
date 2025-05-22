@@ -73,9 +73,17 @@ Date when the org chart ratio threshold (0.85) was met - the threshold is calcul
 {% enddocs %}
 
 {% docs deel_hr_deel_hr_activation__relationships_to_active_ratio_on_threshold_reached_date %}
-orgOorg chart ratio value on the day the threshold was met 
+org chart ratio value on the day the threshold was met 
 {% enddocs %}
 
 {% docs deel_hr_deel_hr_activation__first_time_off_policy_assigned_date %}
 the date of the first non eor policy assigned
+{% enddocs %}
+
+{% docs deel_hr_deel_hr_activation__has_csm %}
+Whether the org has a CSM assigned
+{% enddocs %}
+
+{% docs deel_hr_deel_hr_activation__has_hris_obm %}
+Whether the org had an OBM assigned for HRIS onboarding
 {% enddocs %}

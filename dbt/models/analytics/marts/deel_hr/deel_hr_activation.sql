@@ -138,11 +138,21 @@ mass_upload_data as (
     qualify row_number() over (partition by organization_id order by first_mass_upload_date asc) = 1
 ),
 
+obms as (
+    select distinct organization_id
+    from {{ ref('int_gainsight_success_plan_by_product') }}
+    where
+        success_plan_type = 'HRIS'
+        and success_plan_status in ('Complete', 'In Progress')
+),
+
 final as (
     select
         org.organization_id,
         org.company_segment,
         to_date(org.deel_hr_access_status_changed_at) as dhr_last_enabled_date,
+        iff(org.csm_email in ('success@deel.com', 'support@deel.com') or org.csm_email is null, false, true) as has_csm,
+        iff(obms.organization_id is null, false, true) as has_hris_obm,
         org.platform_created_at as org_creation_date,
         habit_moments.setup_date,
         habit_moments.aha_date,
@@ -199,6 +209,8 @@ final as (
             on org.organization_id = mud.organization_id
         left join habit_moments
             on org.organization_id = habit_moments.organization_id
+        left join obms
+            on org.organization_id = obms.organization_id
     where org.deel_hr_enabled
 )
 

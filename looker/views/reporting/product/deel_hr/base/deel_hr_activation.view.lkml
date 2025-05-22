@@ -211,6 +211,18 @@ view: deel_hr_activation {
     sql: ${TABLE}."WORKER_DIFF_ON_TERMINATION_DATE" ;;
   }
 
+  dimension: has_hris_obm {
+    type: yesno
+    group_label: "3) Org Data"
+    description: "Whether the org has a CSM assigned"
+    sql: ${TABLE}."HAS_HRIS_OBM" ;;
+  }
+  dimension: has_csm {
+    type: yesno
+    group_label: "3) Org Data"
+    description: "Whether the org had an OBM assigned for HRIS onboarding"
+    sql: ${TABLE}."HAS_CSM" ;;
+  }
   measure: count {
     group_label: "Counts"
     type: count
