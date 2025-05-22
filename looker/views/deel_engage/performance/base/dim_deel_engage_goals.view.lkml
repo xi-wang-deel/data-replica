@@ -217,9 +217,21 @@ view: dim_deel_engage_goals {
     type: string
     sql: ${TABLE}.latest_goal_status ;;
     html:
-    {% if value == 'on-track' %}
+    {% if value == 'completed' %}
     <p style="color: black; background-color: #C2EEB5;">{{ value }}</p>
+    {% elsif value == 'done' %}
+    <p style="color: black; background-color: #C2EEB5;">{{ value }}</p>
+    {% elsif value == 'achieved' %}
+    <p style="color: black; background-color: #C2EEB5;">{{ value }}</p>
+    {% elsif value == 'in progress' %}
+    <p style="color: black; background-color: #FFCF25;">{{ value }}</p>
+    {% elsif value == 'stable / progress' %}
+    <p style="color: black; background-color: #FFCF25;">{{ value }}</p>
     {% elsif value == 'progressing' %}
+    <p style="color: black; background-color: #FFCF25;">{{ value }}</p>
+    {% elsif value == 'doing' %}
+    <p style="color: black; background-color: #FFCF25;">{{ value }}</p>
+    {% elsif value == 'on track' %}
     <p style="color: black; background-color: #FFCF25;">{{ value }}</p>
     {% else %}
     <p style="color: white; background-color: #FFA69B;">{{ value }}</p>
