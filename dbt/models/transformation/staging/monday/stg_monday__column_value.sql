@@ -18,7 +18,7 @@ with final as (
         title as column_title,
         type as column_type
     from {{ source('monday', 'column_value') }}
-    where _fivetran_deleted = false
+    where _fivetran_deleted = false or (_fivetran_deleted = true and board_id = '1726473154')
 )
 
 select *

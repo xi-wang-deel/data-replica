@@ -21,7 +21,7 @@ with final as (
         created_at,
         creator_id
     from {{ source('monday', 'item') }}
-    where _fivetran_deleted = false
+    where _fivetran_deleted = false or (_fivetran_deleted = true and board_id = '1726473154')
 )
 
 select *
