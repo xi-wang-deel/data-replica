@@ -341,7 +341,8 @@ peo_deel_final as (
 ),
 
 safeguard_final as (
-    select date_trunc('month', payroll_cycle_start_date) as month,
+    select
+        date_trunc('month', payroll_cycle_start_date) as month,
         'SafeGuard' as company_name,
         null as subsidiary_name,
         legal_entity_country_code as country,
@@ -350,8 +351,9 @@ safeguard_final as (
         sum(no_of_payslips) as count_employees,
         sum(no_of_payslips) as count_payslips,
         count(distinct contract_id) as count_cycles
-from {{ ref('stg_google_sheets_deel__safeguard_payroll_cycles') }}
-group by all
+    from {{ ref('stg_google_sheets_deel__safeguard_payroll_cycles') }}
+    where date_trunc('month', payroll_cycle_start_date) >= '2025-04-01'
+    group by all
 ),
 
 
