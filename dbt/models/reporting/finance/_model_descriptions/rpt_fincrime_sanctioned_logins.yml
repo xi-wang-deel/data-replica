@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: rpt_fincrime_sanctioned_logins
+    config:
+      group: finance
+    description:  |
+
+      Sensitive data: sanctioned logins 
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("rpt_fincrime_sanctioned_logins__profile_id") }}
+
+      - name: address_city
+        description: |
+          {{ doc("rpt_fincrime_sanctioned_logins__address_city") }}
+
+      - name: address_country
+        description: |
+          {{ doc("rpt_fincrime_sanctioned_logins__address_country") }}
+
+      - name: address_street
+        description: |
+          {{ doc("rpt_fincrime_sanctioned_logins__address_street") }}
+
+      - name: address_zip
+        description: |
+          {{ doc("rpt_fincrime_sanctioned_logins__address_zip") }}
+
+      - name: citizen_country
+        description: |
+          {{ doc("rpt_fincrime_sanctioned_logins__citizen_country") }}
+
+      - name: first_name
+        description: |
+          {{ doc("rpt_fincrime_sanctioned_logins__first_name") }}
+
+      - name: ip_address
+        description: |
+          {{ doc("rpt_fincrime_sanctioned_logins__ip_address") }}
+
+      - name: ip_country
+        description: |
+          {{ doc("rpt_fincrime_sanctioned_logins__ip_country") }}
+
+      - name: ip_region
+        description: |
+          {{ doc("rpt_fincrime_sanctioned_logins__ip_region") }}
+
+      - name: last_name
+        description: |
+          {{ doc("rpt_fincrime_sanctioned_logins__last_name") }}
+
+      - name: month_login
+        description: |
+          {{ doc("rpt_fincrime_sanctioned_logins__month_login") }}
+
+      - name: num_logins
+        description: |
+          {{ doc("rpt_fincrime_sanctioned_logins__num_logins") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("rpt_fincrime_sanctioned_logins__profile_type") }}
+
+      - name: source_login
+        description: |
+          {{ doc("rpt_fincrime_sanctioned_logins__source_login") }}
