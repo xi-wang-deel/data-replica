@@ -199,4 +199,10 @@ explore: peo_contracts {
     sql_on: ${dim_legal_entity.legal_entity_id} = ${fact_us_tax_registrations.legal_entity_id} ;;
   }
 
+  join: fact_peo_garnishments {
+    from: fact_peo_garnishments
+    relationship: one_to_many
+    sql_on: ${peo_contracts.peo_contract_id} = ${fact_peo_garnishments.peo_contract_id} ;;
+  }
+
 }
