@@ -113,7 +113,8 @@ salesforce_enrichment as (
                     'ISRAEL',
                     'UAE',
                     'KOREA',
-                    'ANZ'
+                    'ANZ',
+                    'BENELUX'
                 )
                 then 60
             when account_owner_segment in ('SMB', 'Scale')
