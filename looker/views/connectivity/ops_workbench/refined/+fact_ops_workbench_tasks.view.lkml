@@ -187,11 +187,27 @@ view: +fact_ops_workbench_tasks {
     value_format_name: decimal_0
   }
 
+  measure: avg_handling_time_excluding_escalated_and_on_hold {
+    type: average
+    sql: datediff(minutes, ${assigned_raw}, ${completed_raw}) - coalesce(${time_in_escalated_minutes},0) - coalesce(${time_on_hold_minutes},0);;
+    drill_fields: [drill_details_2*]
+    description: "Time case was first assigned till COMPLETED excluding escalated and on hold time in minutes"
+    value_format_name: decimal_0
+  }
+
   measure: avg_handling_time_from_in_progress {
     type: average
     sql: datediff(minutes, ${moved_in_progress_raw}, ${completed_raw});;
     drill_fields: [drill_details_2*]
     description: "Time case was first moved to IN PROGRESS till DONE status in minutes"
+    value_format_name: decimal_0
+  }
+
+  measure: avg_handling_time_from_in_progress_excluding_escalated_and_on_hold {
+    type: average
+    sql: datediff(minutes, ${moved_in_progress_raw}, ${completed_raw}) - coalesce(${time_in_escalated_minutes},0) - coalesce(${time_on_hold_minutes},0);;
+    drill_fields: [drill_details_2*]
+    description: "Time case was first moved to IN PROGRESS till DONE status excluding escalated and on hold time in minutes"
     value_format_name: decimal_0
   }
 
