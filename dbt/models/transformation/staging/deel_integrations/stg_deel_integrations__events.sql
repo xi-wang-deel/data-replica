@@ -157,7 +157,8 @@ final as (
                 '%user_error%',
                 '%invalid_key_or_ref%',
                 '%account period closed%',
-                '%business validation%'
+                '%business validation%',
+                'validation passed'
             )
         )
 
