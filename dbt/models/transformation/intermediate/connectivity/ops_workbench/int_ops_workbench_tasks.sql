@@ -109,11 +109,12 @@ logs_with_mapped_statuses as ( -- Enrich logs with mapped default statuses
         coalesce(prev_statuses.default_status, logs.previous_value) as combined_previous_status,
         coalesce(current_statuses.default_status, logs.current_value) as combined_current_status,
 
-        -- Timing helpers for calculating time in each status
+        -- helpers for calculating time in each status
         lag(logs.created_at) over (partition by logs.task_id order by logs.created_at) as previous_created_at,
         last_value(coalesce(current_statuses.default_status, logs.current_value)) over (
             partition by logs.task_id order by logs.created_at
-        ) as latest_status
+        ) as latest_status,
+        row_number() over (partition by logs.task_id order by logs.created_at desc) as row_rank
 
     from ops_workbench_task_logs as logs
 
@@ -142,35 +143,35 @@ time_in_status_raw as (  -- Compute time spent in each key status per log span
         combined_current_status,
         latest_status,
 
-        -- Escalation duration: between ESCALATED → next status or still in ESCALATED
+        -- Escalation duration: status changes from ESCALATED or if still ESCALATED on the last row
         case
-            when combined_previous_status = 'ESCALATED'
+            when combined_previous_status = 'ESCALATED' and combined_current_status != 'ESCALATED'
                 then datediff('second', previous_created_at, created_at)
-            when latest_status = 'ESCALATED' and combined_current_status = 'ESCALATED'
+            when combined_current_status = 'ESCALATED' and latest_status = 'ESCALATED' and row_rank = 1
                 then datediff('second', created_at, current_timestamp)
         end as time_in_escalated_seconds,
 
-        -- On-hold duration: same logic for ON_HOLD
+        -- On-hold duration: status changes from ON_HOLD or if still ON_HOLD on the last row
         case
-            when combined_previous_status = 'ON_HOLD'
+            when combined_previous_status = 'ON_HOLD' and combined_current_status != 'ON_HOLD'
                 then datediff('second', previous_created_at, created_at)
-            when latest_status = 'ON_HOLD' and combined_current_status = 'ON_HOLD'
+            when combined_current_status = 'ON_HOLD' and latest_status = 'ON_HOLD' and row_rank = 1
                 then datediff('second', created_at, current_timestamp)
         end as time_on_hold_seconds,
 
-        -- Escalation duration: between ESCALATED → next status or still in ESCALATED in business seconds (excluding weekends)
+        -- Escalation duration: in business seconds (excluding weekends)
         case
-            when combined_previous_status = 'ESCALATED'
+            when combined_previous_status = 'ESCALATED' and combined_current_status != 'ESCALATED'
                 then {{ datediff_seconds_excluding_weekends('previous_created_at', 'created_at') }}
-            when latest_status = 'ESCALATED' and combined_current_status = 'ESCALATED'
+            when combined_current_status = 'ESCALATED' and latest_status = 'ESCALATED' and row_rank = 1
                 then {{ datediff_seconds_excluding_weekends('created_at', 'current_timestamp') }}
         end as time_in_escalated_business_seconds,
 
         -- On-hold duration: same logic for ON_HOLD (excluding weekends)
         case
-            when combined_previous_status = 'ON_HOLD'
+            when combined_previous_status = 'ON_HOLD' and combined_current_status != 'ON_HOLD'
                 then {{ datediff_seconds_excluding_weekends('previous_created_at', 'created_at') }}
-            when latest_status = 'ON_HOLD' and combined_current_status = 'ON_HOLD'
+            when combined_current_status = 'ON_HOLD' and latest_status = 'ON_HOLD' and row_rank = 1
                 then {{ datediff_seconds_excluding_weekends('created_at', 'current_timestamp') }}
         end as time_on_hold_business_seconds
     from logs_with_mapped_statuses

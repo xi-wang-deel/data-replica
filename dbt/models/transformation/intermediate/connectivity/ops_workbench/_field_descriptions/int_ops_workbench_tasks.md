@@ -13,11 +13,11 @@ Task assignee user email.
 {% enddocs %}
 
 {% docs int_ops_workbench_tasks__time_in_escalated_minutes %}
-Time task was in "ESCALATED" status in minutes
+Total time the task remained in "ESCALATED" status in minutes.
 {% enddocs %}
 
 {% docs int_ops_workbench_tasks__time_on_hold_minutes %}
-Time task was in "ON_HOLD" status in minutes
+Total time the task remained in "ON_HOLD" status in minutes.
 {% enddocs %}
 
 {% docs int_ops_workbench_tasks__time_paused_seconds %}
