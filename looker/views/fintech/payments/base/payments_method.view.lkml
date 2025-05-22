@@ -107,6 +107,31 @@ view: payments_method {
     sql: ${TABLE}."COUNTRY_CODE" ;;
     description: "Registered as alpha2 country code."
   }
+  dimension: address_country {
+    type: string
+    sql: ${TABLE}.address_country ;;
+    description: "The country associated with the address for the payment method. This typically indicates the geographical location of the payment method's registered address."
+  }
+  dimension: bic {
+    type: string
+    sql: ${TABLE}.bic ;;
+    description: "The Bank Identifier Code (BIC) or SWIFT code associated with the payment method. This is primarily used for identifying banks in international financial transactions."
+  }
+  dimension: profile_data_country {
+    type: string
+    sql: ${TABLE}.profile_data_country ;;
+    description: "The country specified in the general profile data linked to this payment method. This could be the primary country of the profile holder associated with the payment method."
+  }
+  dimension: profile_data_invoice_country {
+    type: string
+    sql: ${TABLE}.profile_data_invoice_country ;;
+    description: "The country specified in the profile data designated for invoicing purposes related to this payment method. This country may be used to determine tax or regional settings for invoices."
+  }
+  dimension: profile_data_tax_residence {
+    type: string
+    sql: ${TABLE}.profile_data_tax_residence ;;
+    description: "The country of tax residence as indicated in the profile data associated with this payment method. This is important for tax reporting and compliance."
+  }
   dimension: profile_id {
     type: number
     sql: ${TABLE}."PROFILE_ID" ;;
