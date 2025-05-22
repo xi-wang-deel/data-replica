@@ -597,7 +597,6 @@ explore: deel_hr {
     sql_on: ${dim_hris_data_change_policies.organization_id} = ${deel_hr.organization_id} ;;
   }
 
-
   join: modification_reasons {
 
     view_label: "Modification Reasons"
@@ -644,6 +643,14 @@ explore: deel_hr {
     type: left_outer
     relationship: one_to_many
     sql_on: ${fact_hiring_salary_insight_reports.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+  join: dim_deel_hr_platform_plugin_installations {
+
+    view_label: "Plugins - Platform Plugins Integrations"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_deel_hr_platform_plugin_installations.organization_id} = ${deel_hr.organization_id} ;;
   }
 
   ######## 3. VIEWS JOINED AT HRIS PROFILE LEVEL

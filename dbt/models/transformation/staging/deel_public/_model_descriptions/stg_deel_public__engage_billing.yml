@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public__engage_billing
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Orest Tokovenko, Platform Team
-      Slack Channel ID: C053J8H89K2
-
-      DEV Owner: N/A
-
       This staging file is for preparing the deel engage billing data for downstream data modeling.
 
     columns:
