@@ -25,7 +25,7 @@ models:
 
       - name: override_created_date
         description: |
-          {{ doc("stg_salesforce_deel__enrichment_override__override_created_date") }}
+          {{ doc("stg_salesforce_deel__enrichment_override__override_created_at") }}
 
       - name: override_created_by_id
         description: |
@@ -46,10 +46,6 @@ models:
       - name: override_description
         description: |
           {{ doc("stg_salesforce_deel__enrichment_override__override_description") }}
-
-      - name: override_timestamp
-        description: |
-          {{ doc("stg_salesforce_deel__enrichment_override__override_timestamp") }}
 
       - name: override_new_value
         description: |

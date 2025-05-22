@@ -12,7 +12,7 @@ SFDC ID of the person that owns the override
 Name or label of the override entry.
 {% enddocs %}
 
-{% docs stg_salesforce_deel__enrichment_override__override_created_date %}
+{% docs stg_salesforce_deel__enrichment_override__override_created_at %}
 Timestamp when the override record was created.
 {% enddocs %}
 
@@ -34,10 +34,6 @@ SFDC Account ID that is being overriden
 
 {% docs stg_salesforce_deel__enrichment_override__override_description %}
 Detailed description or notes about the override.
-{% enddocs %}
-
-{% docs stg_salesforce_deel__enrichment_override__override_timestamp %}
-Exact date and time when the override took effect.
 {% enddocs %}
 
 {% docs stg_salesforce_deel__enrichment_override__override_new_value %}

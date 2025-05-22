@@ -6,13 +6,13 @@
   )
 }}
 
-{% set tp_sources = ['linkedin','zoominfo', 'cognism', 'duns_and_bradstreet','crunchbase','revops','sfdc_admin'] %}
+{% set tp_sources = ['override','linkedin','zoominfo', 'cognism', 'duns_and_bradstreet','crunchbase','revops','sfdc_admin'] %}
 
 with override_employee_count as (
     select
         override_account_id,
         override_type,
-        max_by(cast(replace(override_new_value, ',', '') as string), override_timestamp) as override_employee_count,
+        max_by(cast(replace(override_new_value, ',', '') as string), override_created_at) as override_employee_count,
         true as is_override
     from {{ ref('stg_salesforce_deel__enrichment_override') }}
     where override_type in ('Employee Count')
@@ -42,8 +42,9 @@ employee_clean_up as (
         case when w.sfdc_crunchbase_domain_match then coalesce(crunchbase_employees_clean, 0) else 0 end as crunchbase_employee_match,
         coalesce(cog.account_employee_count, a.total_workforce, 0) as cognism_employee_match, --cognism does not have a domain to match
         coalesce(a.revops_employees, 0) as revops_employee_match,
+        try_cast(po.override_employee_count as number) as override_employee_match,
         case
-            when po.override_employee_count is not null then try_cast(po.override_employee_count as number) else
+            when override_employee_match is not null then override_employee_match else
                 greatest_ignore_nulls(
                     zoominfo_employee_match,
                     duns_and_bradstreet_employee_match,

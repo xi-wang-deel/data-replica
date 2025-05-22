@@ -29,7 +29,7 @@ with override_country as (
     select
         override_account_id,
         override_type,
-        max_by(override_new_value, override_timestamp) as override_country
+        max_by(override_new_value, override_created_at) as override_country
     from {{ ref('stg_salesforce_deel__enrichment_override') }}
     where override_type in ('Country')
     group by all
