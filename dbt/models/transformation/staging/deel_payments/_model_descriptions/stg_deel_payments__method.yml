@@ -143,3 +143,23 @@ models:
       - name: beneficiary_account_number
         description: |
           {{ doc("stg_deel_payments_method__beneficiary_account_number") }}
+
+      - name: address_country
+        description: |
+          {{ doc("stg_deel_payments_method__address_country") }}
+
+      - name: bic
+        description: |
+          {{ doc("stg_deel_payments_method__bic") }}
+
+      - name: profile_data_country
+        description: |
+          {{ doc("stg_deel_payments_method__profile_data_country") }}
+
+      - name: profile_data_invoice_country
+        description: |
+          {{ doc("stg_deel_payments_method__profile_data_invoice_country") }}
+
+      - name: profile_data_tax_residence
+        description: |
+          {{ doc("stg_deel_payments_method__profile_data_tax_residence") }}

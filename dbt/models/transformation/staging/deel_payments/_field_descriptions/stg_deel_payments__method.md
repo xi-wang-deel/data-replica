@@ -146,3 +146,23 @@ beneficiary_bank_name extracted from data json
 {% docs stg_deel_payments_method__beneficiary_account_number %}
 beneficiary_account_number extracted from data json
 {% enddocs %}
+
+{% docs stg_deel_payments_method__address_country %}
+The country associated with the address for the payment method, extracted from data json.
+{% enddocs %}
+
+{% docs stg_deel_payments_method__bic %}
+The Bank Identifier Code (BIC) or SWIFT code associated with the payment method, extracted from data json.
+{% enddocs %}
+
+{% docs stg_deel_payments_method__profile_data_country %}
+The country specified in the general profile data linked to this payment method, extracted from data json.
+{% enddocs %}
+
+{% docs stg_deel_payments_method__profile_data_invoice_country %}
+The country specified in the profile data designated for invoicing purposes related to this payment method, extracted from data json.
+{% enddocs %}
+
+{% docs stg_deel_payments_method__profile_data_tax_residence %}
+The country of tax residence as indicated in the profile data associated with this payment method, extracted from data json.
+{% enddocs %}

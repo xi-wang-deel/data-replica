@@ -31,6 +31,11 @@ with payments_method as (
         pm.method_name,
         pm.client_type,
         pm.country_code,
+        pm.address_country,
+        pm.bic,
+        pm.profile_data_country,
+        pm.profile_data_invoice_country,
+        pm.profile_data_tax_residence,
         pm.funds_distribution,
         pm.is_default,
         pm.is_active_version,
@@ -58,6 +63,11 @@ final as (
         pm.method_name,
         pm.client_type,
         pm.country_code,
+        pm.address_country,
+        pm.bic,
+        pm.profile_data_country,
+        pm.profile_data_invoice_country,
+        pm.profile_data_tax_residence,
 
         -- Numerics
         pm.funds_distribution,
@@ -96,6 +106,11 @@ final as (
         pm.method_name,
         pm.client_type,
         pm.country_code,
+        pm.address_country,
+        pm.bic,
+        pm.profile_data_country,
+        pm.profile_data_invoice_country,
+        pm.profile_data_tax_residence,
 
         -- Numerics
         pm.funds_distribution,
@@ -135,6 +150,11 @@ final as (
         pm.method_name,
         pm.client_type,
         pm.country_code,
+        pm.address_country,
+        pm.bic,
+        pm.profile_data_country,
+        pm.profile_data_invoice_country,
+        pm.profile_data_tax_residence,
 
         -- Numerics
         pm.funds_distribution,
@@ -176,6 +196,11 @@ final as (
         pm.method_name,
         pm.client_type,
         pm.country_code,
+        pm.address_country,
+        pm.bic,
+        pm.profile_data_country,
+        pm.profile_data_invoice_country,
+        pm.profile_data_tax_residence,
 
         -- Numerics
         pm.funds_distribution,

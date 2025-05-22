@@ -57,6 +57,11 @@ with final as (
             data['Bank'],
             data['bank']
         )::text as beneficiary_bank_name,
+        data['address']['country'] as address_country,
+        data['bic'] as bic,
+        data['profileData']['country'] as profile_data_country,
+        data['profileData']['invoiceCountry'] as profile_data_invoice_country,
+        data['profileData']['taxResidence'] as profile_data_tax_residence,
         -- Numerics
         funds_distribution,
 
