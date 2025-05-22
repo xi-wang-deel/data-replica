@@ -114,13 +114,17 @@ deel_engage_career_ai_generated_career_development_plan as ( -- count of career 
     group by 1, 2
 ),
 
-deel_engage_career_assignments as ( -- count of career assignments
+deel_engage_assignments as (
     select
         a.organization_id,
         a.created_at::date as created_date,
-        count(distinct a.assignment_id) as count_career_assignments
+        count(distinct a.assignment_id) as count_total_assignments,
+        count(distinct case when a.assignment_type = 'career' then a.assignment_id end) as count_career_assignments,
+        count(distinct case when a.assignment_type = 'goal' then a.assignment_id end) as count_goal_assignments,
+        count(distinct case when a.assignment_type = 'journey' then a.assignment_id end) as count_journey_assignments,
+        count(distinct case when a.assignment_type = 'survey' then a.assignment_id end) as count_survey_assignments,
+        count(distinct case when a.assignment_type = 'review' then a.assignment_id end) as count_review_assignments
     from {{ ref('int_deel_engage_assignments') }} as a
-    where a.assignment_type = 'career'
     group by 1, 2
 ),
 
@@ -486,7 +490,6 @@ final as (
         end as is_deel_engage_enabled,
 
         -- career
-        coalesce(deel_engage_career_assignments.count_career_assignments, 0) as count_career_assignments,
         coalesce(deel_engage_career_paths.count_career_paths, 0) as count_career_paths,
         coalesce(deel_engage_career_ai_generated_career_paths.count_ai_created_career_paths, 0) as count_ai_created_career_paths,
         coalesce(deel_engage_career_frameworks.count_career_frameworks, 0) as count_career_frameworks,
@@ -508,6 +511,14 @@ final as (
         coalesce(surveys.count_surveys_with_description, 0) as count_surveys_with_descriptions,
         coalesce(surveys.count_surveys_with_attachments, 0) as count_surveys_with_attachments,
         coalesce(ss.count_survey_submissions, 0) as count_survey_submissions,
+
+        -- assignments
+        coalesce(deel_engage_assignments.count_total_assignments, 0) as count_total_assignments,
+        coalesce(deel_engage_assignments.count_career_assignments, 0) as count_career_assignments,
+        coalesce(deel_engage_assignments.count_goal_assignments, 0) as count_goal_assignments,
+        coalesce(deel_engage_assignments.count_journey_assignments, 0) as count_journey_assignments,
+        coalesce(deel_engage_assignments.count_survey_assignments, 0) as count_survey_assignments,
+        coalesce(deel_engage_assignments.count_review_assignments, 0) as count_review_assignments,
 
         -- misc
         coalesce(hr_suite_active_user_snapshots.total_active_worker_users_count, 0) as total_active_worker_users_count,
@@ -531,10 +542,10 @@ final as (
             on
                 joined_data_spine.reporting_date = engage_survey_locf.reporting_date
                 and joined_data_spine.organization_id = engage_survey_locf.organization_id
-        left join deel_engage_career_assignments
+        left join deel_engage_assignments
             on
-                joined_data_spine.reporting_date = deel_engage_career_assignments.created_date
-                and joined_data_spine.organization_id = deel_engage_career_assignments.organization_id
+                joined_data_spine.reporting_date = deel_engage_assignments.created_date
+                and joined_data_spine.organization_id = deel_engage_assignments.organization_id
         left join deel_engage_career_paths
             on
                 joined_data_spine.reporting_date = deel_engage_career_paths.created_date

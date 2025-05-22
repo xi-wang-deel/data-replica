@@ -119,3 +119,11 @@ The first date when the org is adopted i.e. 30% of committed workers are activat
 {% docs dim_deel_engage_companies__days_first_worker_to_activated %}
 The days between the first worker that is activated and the 30% of workers activated
 {% enddocs %}
+
+{% docs dim_deel_engage_companies__churn_date %}
+The first date the organization disabled Deel Engage.
+{% enddocs %}
+
+{% docs dim_deel_engage_companies__churned_before_success_handoff %}
+Indicates whether the organization churned before completing the "Success Handoff" milestone.
+{% enddocs %}

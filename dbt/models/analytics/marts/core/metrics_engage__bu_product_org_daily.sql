@@ -25,7 +25,6 @@ with final as (
         is_deel_engage_enabled,
 
         -- career
-        count_career_assignments,
         count_career_paths,
         count_ai_created_career_paths,
         count_career_frameworks,
@@ -46,6 +45,13 @@ with final as (
         count_surveys_with_attachments,
         count_survey_submissions,
 
+        -- assignments
+        count_total_assignments,
+        count_career_assignments,
+        count_goal_assignments,
+        count_journey_assignments,
+        count_survey_assignments,
+        count_review_assignments,
 
         -- misc
         total_active_worker_users_count,

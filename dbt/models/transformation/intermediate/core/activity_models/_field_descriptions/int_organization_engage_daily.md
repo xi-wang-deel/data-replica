@@ -36,10 +36,6 @@ The status of the Deel Engage Learning product for the organization
 Indicates whether the Deel Engage product is enabled for the organization
 {% enddocs %}
 
-{% docs int_organization_engage_daily__count_career_assignments %}
-The number of career assignments associated with the organization
-{% enddocs %}
-
 {% docs int_organization_engage_daily__count_career_paths %}
 The number of career paths defined for the organization
 {% enddocs %}
@@ -92,4 +88,26 @@ The number of surveys with a description created by the organization
 The number of surveys with a file or url attachment created by the organization
 {% enddocs %}
 
+{% docs int_organization_engage_daily__count_total_assignments %}
+The total number of assignments associated with the organization
+{% enddocs %}
 
+{% docs int_organization_engage_daily__count_career_assignments %}
+The number of career assignments associated with the organization
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_goal_assignments %}
+The number of goal assignments associated with the organization
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_journey_assignments %}
+The number of journey assignments associated with the organization
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_survey_assignments %}
+The number of survey assignments associated with the organization
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_review_assignments %}
+The number of review assignments associated with the organization
+{% enddocs %}

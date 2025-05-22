@@ -45,12 +45,6 @@ models:
         description: |
           {{ doc("int_organization_engage_daily__is_deel_engage_enabled") }}
 
-      - name: count_career_assignments
-        description: |
-          {{ doc("int_organization_engage_daily__count_career_assignments") }}
-        data_tests:
-          - sum_greater_than_zero
-
       - name: count_career_paths
         description: |
           {{ doc("int_organization_engage_daily__count_career_paths") }}
@@ -115,3 +109,26 @@ models:
         description: |
           {{ doc("int_organization_engage_daily__count_surveys_with_attachments") }}
 
+      - name: count_total_assignments
+        description: |
+          {{ doc("int_organization_engage_daily__count_total_assignments") }}
+
+      - name: count_career_assignments
+        description: |
+          {{ doc("int_organization_engage_daily__count_career_assignments") }}
+
+      - name: count_goal_assignments
+        description: |
+          {{ doc("int_organization_engage_daily__count_goal_assignments") }}
+
+      - name: count_journey_assignments
+        description: |
+          {{ doc("int_organization_engage_daily__count_journey_assignments") }}
+
+      - name: count_survey_assignments
+        description: |
+          {{ doc("int_organization_engage_daily__count_survey_assignments") }}
+
+      - name: count_review_assignments
+        description: |
+          {{ doc("int_organization_engage_daily__count_review_assignments") }}

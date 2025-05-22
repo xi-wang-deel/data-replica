@@ -150,3 +150,11 @@ models:
       - name: days_first_worker_to_activated
         description: |
           {{ doc("dim_deel_engage_companies__days_first_worker_to_activated") }}
+
+      - name: churn_date
+        description: |
+          {{ doc("dim_deel_engage_companies__churn_date") }}
+
+      - name: churned_before_success_handoff
+        description: |
+          {{ doc("dim_deel_engage_companies__churned_before_success_handoff") }}

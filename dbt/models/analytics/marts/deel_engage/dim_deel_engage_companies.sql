@@ -123,6 +123,22 @@ active_orgs as (
 
 ),
 
+churn_events as (
+    select
+        organization_id,
+        min(reporting_date) as churn_date
+    from (
+        select
+            organization_id,
+            reporting_date,
+            is_deel_engage_enabled,
+            lag(is_deel_engage_enabled) over (partition by organization_id order by reporting_date) as prev_enabled
+        from {{ ref('int_organization_engage_daily') }}
+    )
+    where prev_enabled = true and is_deel_engage_enabled = false
+    group by all
+),
+
 final as (
     select
         orgs.organization_id,
@@ -167,7 +183,15 @@ final as (
         datediff(days, engage_enabled.engage_enabled_date, first_assignment.first_journey_assignment_at)
             as days_to_first_journ_assignment,
         datediff(days, engage_enabled.engage_enabled_date, first_assignment.first_survey_assignment_at) as days_to_first_survey_assignment,
-        datediff(days, engage_enabled.engage_enabled_date, first_assignment.first_review_assignment_at) as days_to_first_review_assignment
+        datediff(days, engage_enabled.engage_enabled_date, first_assignment.first_review_assignment_at) as days_to_first_review_assignment,
+        --- churn metrics
+        churn_events.churn_date,
+        case
+            when
+                churn_events.churn_date is not null
+                and success_handoff.success_handoff_date is not null
+                then churn_events.churn_date < success_handoff.success_handoff_date
+        end as churned_before_success_handoff
     from {{ ref('base_organization') }} as orgs
         left join first_assignment
             on orgs.organization_id = first_assignment.organization_id
@@ -194,6 +218,9 @@ final as (
         left join active_orgs
             on
                 orgs.organization_id = active_orgs.organization_id
+        left join churn_events
+            on
+                orgs.organization_id = churn_events.organization_id
 )
 
 select * from final
