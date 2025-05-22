@@ -892,6 +892,16 @@
     cc: <@U08KD726J8Z>
   model: alert_tax_payment_file_without_payment_request_match
 
+- name: alert_usp_alivere
+  owner: finance
+  type: send_query_results
+  schedule_interval: '0 9 * * *'
+  channel: C08S264EUEB
+  message: |
+    Clients with activated US Payroll and not Alivere Approved:
+
+  model: alert_usp_alivere
+
 - name: alert_fintech_child_invoice_missing_description
   owner: finance
   type: send_query_results
