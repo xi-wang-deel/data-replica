@@ -1,14 +1,11 @@
-import os
 import json
 import logging
-from typing import Dict
 from datetime import datetime, timezone
 from airflow.models import TaskInstance, XCom
 
 from airflow.decorators import dag, task
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.os_utils import get_current_folder_name
-from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 from deel_custom_packages.utils.dbt_utils import dbt_post_execution_callback
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
@@ -18,7 +15,8 @@ from maintenance.airflow.airflow_logs.utils import (
     get_task_instances_from_airflow,
     get_xcoms_from_airflow,
     get_xcom_value,
-    load_logs_to_snowflake
+    load_logs_to_snowflake,
+    get_max_record_date_from_snowflake,
 )
 
 default_args = {
@@ -37,46 +35,29 @@ default_args = {
     tags=["maintenance", "airflow"],
 )
 def airflow_logs():
+
     @task
-    def get_min_date() -> Dict[str, str]:
-        table = (
-            os.getenv("SNOWFLAKE_TRANSFORMATION_DB")
-            + ".stg_dbt_internal_metrics.airflow_logs"
+    def load_snowflake() -> str:
+
+        last_loaded_record_date = get_max_record_date_from_snowflake(
+            offset=1
         )
 
-        con = snowflake_connection()
-        qry = f"""
-        select to_varchar(min(execution_date), 'yyyy-mm-ddThh:mm:ssZ')
-        from {table}
-        where state not in ('success', 'removed', 'skipped', 'failed')
-        """
-        try:
-            min_date = con.cursor().execute(qry).fetchone()
-        except Exception as e:
-            logging.error(e)
-            min_date = [None]
-        finally:
-            con.close()
+        last_loaded_record_date = (
+            datetime.strptime(last_loaded_record_date, "%Y-%m-%dT%H:%M:%SZ")
+            .replace(tzinfo=timezone.utc)
+        )
 
-        min_date = min_date[0] if min_date[0] else "2022-01-01T00:00:00Z"
-        logging.info(f"Using min_date as {min_date}")
-
-        return {"min_date": min_date}
-
-    @task
-    def load_snowflake(date: dict) -> str:
-        min_date = datetime.strptime(
-            date.get("min_date"), "%Y-%m-%dT%H:%M:%SZ"
-        ).replace(tzinfo=timezone.utc)
+        logging.info("Last loaded record date: {}".format(last_loaded_record_date))
 
         task_instances: list[TaskInstance] = get_task_instances_from_airflow(
-            date_from=min_date
+            date_from=last_loaded_record_date
         )
 
         logging.info("Processing {} task instances".format(len(task_instances)))
 
         xcoms: list[XCom] = get_xcoms_from_airflow(
-            date_from=min_date,
+            date_from=last_loaded_record_date,
             expected_xcom_key="dbt_invocation_id"
         )
 
@@ -123,8 +104,7 @@ def airflow_logs():
         on_success_callback=dbt_post_execution_callback
     )
 
-    max_date = get_min_date()
-    load_snowflake(max_date) >> dbt_objs
+    load_snowflake() >> dbt_objs
 
 
 dag = airflow_logs()
