@@ -682,6 +682,8 @@ final as (
         salesforce_accounts.mobility_sdr_account_owner,
         salesforce_accounts.mobility_sdr_account_owner_email,
         salesforce_accounts.account_access_email_chain,
+        salesforce_accounts.account_owner_management_email_chain,
+        salesforce_accounts.csm_management_email_chain,
         gs.gs_company_id,
 
         -- Strings

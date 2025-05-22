@@ -1,4 +1,4 @@
--- rpt_order_form_opportunity_product_country_monthly
+-- rpt_order_form_opportunity_product_country_monthly.sql
 
 {{ config(
     materialized = 'table',
@@ -45,14 +45,14 @@ monthly_spine as (
         -- committed_revenue (recurring + one-time) will be calculated downstream
         {% for column in ["committed_monthly_recurring_revenue", "committed_one_time_revenue",
                         "committed_primary_recurring_quantity", "committed_quantity"] %}
-        sum(
-            case
-                when
-                    li.committed_revenue_start_month <= ma.reporting_month
-                    and li.committed_revenue_end_month >= ma.reporting_month then {{ column }}
-            end
-        ) as {{ column }}{% if not loop.last %},{% endif %}
-    {% endfor %}
+            sum(
+                case
+                    when
+                        li.committed_revenue_start_month <= ma.reporting_month
+                        and li.committed_revenue_end_month >= ma.reporting_month then {{ column }}
+                end
+            ) as {{ column }}{% if not loop.last %},{% endif %}
+        {% endfor %}
     from of_line_items as li
         left join month_array as ma
             on
@@ -126,17 +126,17 @@ monthly_change as (
         unique_key,
         {% for column in ["committed_recurring_revenue", "committed_one_time_revenue", "committed_revenue",
                         "committed_primary_recurring_quantity", "committed_quantity"] %}
-        coalesce({{ column }}, 0)
-        - coalesce(
-            lag({{ column }}, 1)
-                over (
-                    partition by organization_id, opportunity_id, primary_product_code, product_code, product_name, country_name
-                    order by reporting_month asc
-                ),
-            0
-        )
-            as net_change_in_{{ column }}{% if not loop.last %},{% endif %}
-    {% endfor %}
+            coalesce({{ column }}, 0)
+            - coalesce(
+                lag({{ column }}, 1)
+                    over (
+                        partition by organization_id, opportunity_id, primary_product_code, product_code, product_name, country_name
+                        order by reporting_month asc
+                    ),
+                0
+            )
+                as net_change_in_{{ column }}{% if not loop.last %},{% endif %}
+        {% endfor %}
     from monthly_spine_calcs
     where reporting_month is not null
 ),

@@ -495,6 +495,18 @@ view: dim_organization {
     sql: ${TABLE}."ACCOUNT_ACCESS_EMAIL_CHAIN" ;;
   }
 
+  dimension: account_owner_management_email_chain {
+  group_label: "1) Organization Dimensions"
+  type: string
+  sql: ${TABLE}.account_owner_management_email_chain ;;
+  }
+
+  dimension: csm_management_email_chain {
+    group_label: "1) Organization Dimensions"
+    type: string
+    sql: ${TABLE}.csm_management_email_chain ;;
+  }
+
   dimension: is_in_current_user_management_route {
     group_label: "1) Organization Dimensions"
     type: yesno

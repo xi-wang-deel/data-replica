@@ -1,4 +1,4 @@
--- int_ba_contract_benefits_history_unified.sql
+-- int_ba_contract_benefits_history_unified
 
 {{ config(
     materialized = 'table',

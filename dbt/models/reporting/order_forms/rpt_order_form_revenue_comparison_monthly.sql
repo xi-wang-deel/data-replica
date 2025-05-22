@@ -1,4 +1,4 @@
--- rpt_order_form_revenue_comparison_monthly.sql
+-- rpt_order_form_revenue_comparison_monthly
 
 {{ config(
     materialized = 'table',
@@ -39,9 +39,9 @@ of_primary_products_rollup as (
         {% for column in ["committed_recurring_revenue", "committed_one_time_revenue", "committed_revenue",
                         "committed_primary_recurring_quantity", "committed_quantity"] %}
             {% set columnloop = loop %}
-        {% for prefix in ["", "net_change_in_"] %}
-            sum({{ prefix ~ column }}) as {{ prefix ~ column }}{% if not (columnloop.last and loop.last) %},{% endif %}
-        {% endfor %}
+            {% for prefix in ["", "net_change_in_"] %}
+                sum({{ prefix ~ column }}) as {{ prefix ~ column }}{% if not (columnloop.last and loop.last) %},{% endif %}
+            {% endfor %}
         {% endfor %}
 
     from of_line_items_monthly
@@ -189,20 +189,20 @@ add_realized_metrics as (
         ) as has_revenue_comparison,
 
         -- two versions: committed revenue and committed recurring revenue
-    {% for prefix in ["", "recurring_"] %}
-        case
-            when has_revenue_comparison
-                then actual_{{ prefix }}revenue
-        end as net_realized_{{ prefix }}commitment,
-        least(committed_{{ prefix }}revenue, net_realized_{{ prefix }}commitment)
-            as gross_realized_{{ prefix }}commitment,
-        greatest(committed_{{ prefix }}revenue - net_realized_{{ prefix }}commitment, 0)
-            as under_realized_{{ prefix }}commitment,
-        greatest(net_realized_{{ prefix }}commitment - committed_{{ prefix }}revenue, 0)
-            as over_realized_{{ prefix }}commitment,
-        case when net_realized_{{ prefix }}commitment is null then committed_{{ prefix }}revenue end
-            as {{ prefix }}committed_no_comparison{% if not loop.last %},{% endif %}
-    {% endfor %}
+        {% for prefix in ["", "recurring_"] %}
+            case
+                when has_revenue_comparison
+                    then actual_{{ prefix }}revenue
+            end as net_realized_{{ prefix }}commitment,
+            least(committed_{{ prefix }}revenue, net_realized_{{ prefix }}commitment)
+                as gross_realized_{{ prefix }}commitment,
+            greatest(committed_{{ prefix }}revenue - net_realized_{{ prefix }}commitment, 0)
+                as under_realized_{{ prefix }}commitment,
+            greatest(net_realized_{{ prefix }}commitment - committed_{{ prefix }}revenue, 0)
+                as over_realized_{{ prefix }}commitment,
+            case when net_realized_{{ prefix }}commitment is null then committed_{{ prefix }}revenue end
+                as {{ prefix }}committed_no_comparison{% if not loop.last %},{% endif %}
+        {% endfor %}
 
     from add_revenue_metrics
 ),
@@ -405,3 +405,5 @@ final as (
 
 select *
 from final
+-- pipeline_error
+qualify row_number() over (partition by unique_key order by reporting_month asc) = 1

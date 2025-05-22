@@ -15,7 +15,7 @@
 
 with salesforce_users as (
     select *
-    from {{ ref('stg_salesforce_deel__users') }}
+    from {{ ref('int_salesforce_users') }}
 ),
 
 account_enriched as (
@@ -72,9 +72,11 @@ denormalized_accounts as (
         account_owners.sub_region as account_owner_sub_region,
         account_owners.segment as account_owner_segment,
         account_owners.manager as account_owner_manager_name,
+        account_owners.access_email_route as account_owner_management_email_chain,
         onboarding_managers.name as sf_onboarding_manager_name,
         csm.name as csm,
         csm.email as csm_email,
+        csm.access_email_route as csm_management_email_chain,
         sdr.name as sdr_owner,
         sdr.email as sdr_owner_email,
         as_accounts.account_name as alliance_account_name,
@@ -187,9 +189,11 @@ final as (
         account_owner_sub_region,
         account_owner_segment,
         account_owner_manager_name,
+        account_owner_management_email_chain,
         sf_onboarding_manager_name,
         csm,
         csm_email,
+        csm_management_email_chain,
         sdr_owner,
         sdr_owner_email,
         deel_it_sdr_owner,
@@ -249,9 +253,11 @@ final as (
         sub_region as account_owner_sub_region,
         account_company_segment as account_owner_segment,
         null as account_owner_manager_name,
+        null as account_owner_management_email_chain,
         null as sf_onboarding_manager_name,
         null as csm,
         null as csm_email,
+        null as csm_management_email_chain,
         null as sdr_owner,
         null as sdr_owner_email,
         null as deel_it_sdr_owner,

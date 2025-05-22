@@ -1,4 +1,4 @@
--- rpt_order_form_dbc_usage.sql
+-- rpt_order_form_dbc_usage
 
 {{ config(
     materialized = 'table',
