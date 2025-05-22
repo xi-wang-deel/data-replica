@@ -13,7 +13,7 @@ with final as (
         -- Primary Key
 
         -- IDs
-        id as process_id,
+        process_id,
 
         -- Strings
         timestamp_target,
