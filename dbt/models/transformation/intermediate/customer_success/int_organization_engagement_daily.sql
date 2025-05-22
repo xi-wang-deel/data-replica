@@ -191,6 +191,7 @@ first_gainsight_snapshot_enriched as (
         gainsight_snapshot.organization_id,
         gainsight_snapshot.csm_client_segment,
         gainsight_snapshot.slack_channel_id,
+        gainsight_snapshot.csm_journey,
         first_gainsight_snapshot.first_partition_date
     from gainsight_snapshot
         inner join first_gainsight_snapshot
@@ -210,7 +211,7 @@ daily_clients as ( -- Joins org daily spine to GS clients history
             when ros.reporting_date < fgs.first_partition_date then fgs.slack_channel_id
             else gch.slack_channel_id
         end is not null as has_slack_channel,
-        gch.csm_journey as csm_journey,
+        coalesce(gch.csm_journey, fgs.csm_journey) as csm_journey,
         coalesce(gch.csm_journey = 'escalations only', false) as is_escalations_only
     from retention_organization_spine as ros
         left join gainsight_snapshot as gch
