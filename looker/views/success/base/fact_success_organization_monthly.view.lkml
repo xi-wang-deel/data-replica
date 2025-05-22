@@ -617,7 +617,7 @@ view: fact_success_organization_monthly {
     label: "MRR At Risk MoM"
     type: number
     sql: ${TABLE}.mrr_at_risk_mom ;;
-    description: "MRR flagged as at risk, indicating revenue from orgs/products at risk compared to the previous month."
+    description: "SaaS MRR flagged as at risk, indicating revenue from orgs/products at risk compared to the previous month."
     value_format_name: usd_0
     hidden: yes
   }
@@ -627,7 +627,7 @@ view: fact_success_organization_monthly {
     label: "MRR Churned MoM"
     type: number
     sql: ${TABLE}.mrr_churned_mom ;;
-    description: "MRR lost due to organizations/products churned, compared to the previous month."
+    description: "SaaS MRR lost due to organizations/products churned, compared to the previous month."
     value_format_name: usd_0
     hidden: yes
   }
@@ -637,7 +637,7 @@ view: fact_success_organization_monthly {
     label: "MRR Contracted MoM"
     type: string
     sql: ${TABLE}.mrr_contracted_mom ;;
-    description: "MRR reduction from current customers compared to the previous month."
+    description: "SaaS MRR reduction from current customers compared to the previous month."
     value_format_name: usd_0
     hidden: yes
   }
@@ -647,7 +647,7 @@ view: fact_success_organization_monthly {
     label: "MRR Expanded MoM"
     type: number
     sql: ${TABLE}.mrr_expanded_mom ;;
-    description: "MRR expansion among existing customers compared to the previous month."
+    description: "SaaS MRR expansion among existing customers compared to the previous month."
     value_format_name: usd_0
     hidden: yes
   }
@@ -657,7 +657,7 @@ view: fact_success_organization_monthly {
     label: "MRR New MoM"
     type: number
     sql: ${TABLE}.mrr_new_mom ;;
-    description: "MRR gained from new business, reflecting revenue from new SaaS orgs/products compared to the previous month."
+    description: "SaaS MRR gained from new business, reflecting revenue from new SaaS orgs/products compared to the previous month."
     value_format_name: usd_0
     hidden: yes
   }
@@ -667,7 +667,7 @@ view: fact_success_organization_monthly {
     label: "MRR Returned MoM"
     type: number
     sql: ${TABLE}.mrr_returned_mom ;;
-    description: "MRR returned, reflecting revenue from organizations/products that returned to active SaaS this month after previously being at risk. Compared to the previous month."
+    description: "SaaS MRR returned, reflecting revenue from organizations/products that returned to active SaaS this month after previously being at risk. Compared to the previous month."
     value_format_name: usd_0
     hidden: yes
   }
@@ -677,7 +677,7 @@ view: fact_success_organization_monthly {
     label: "MRR Won Back MoM"
     type: number
     sql: ${TABLE}.mrr_won_back_mom ;;
-    description: "MRR regained from won-back organizations/products, compared to the previous month."
+    description: "SaaS MRR regained from won-back organizations/products, compared to the previous month."
     value_format_name: usd_0
     hidden: yes
   }
@@ -687,7 +687,7 @@ view: fact_success_organization_monthly {
     label: "MRR Expanded YoY"
     type: number
     sql: ${TABLE}.mrr_expanded_yoy ;;
-    description: "Expanded MRR, reflecting the growth in SaaS revenue from existing customers over the past year. Only applies to organizations generating SaaS Revenue 12 months before the Reporting Month."
+    description: "Expanded SaaS MRR, reflecting the growth in SaaS revenue from existing customers over the past year. Only applies to organizations generating SaaS Revenue 12 months before the Reporting Month."
     value_format_name: usd_0
     hidden: yes
   }
@@ -697,7 +697,7 @@ view: fact_success_organization_monthly {
     label: "MRR Cross-Sell YoY"
     type: number
     sql: ${TABLE}.mrr_cross_sell_yoy ;;
-    description: "Added / Cross-Sell MRR, indicating an increase in SaaS revenue due to the addition of a new primary product from active organizations over the past year. Only applies to organizations generating SaaS Revenue 12 months before the Reporting Month."
+    description: "Added / Cross-Sell SaaS MRR, indicating an increase in SaaS revenue due to the addition of a new primary product from active organizations over the past year. Only applies to organizations generating SaaS Revenue 12 months before the Reporting Month."
     value_format_name: usd_0
     hidden: yes
   }
@@ -717,7 +717,7 @@ view: fact_success_organization_monthly {
     label: "MRR Contracted YoY"
     type: number
     sql: ${TABLE}.mrr_contracted_yoy ;;
-    description: "Contracted MRR, indicating a decrease in SaaS revenue from active organizations/products over the past year. Only applies to organizations generating SaaS Revenue 12 months before the Reporting Month."
+    description: "Contracted SaaS MRR, indicating a decrease in SaaS revenue from active organizations/products over the past year. Only applies to organizations generating SaaS Revenue 12 months before the Reporting Month."
     value_format_name: usd_0
     hidden: yes
   }

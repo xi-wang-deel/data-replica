@@ -567,7 +567,7 @@ view: cs_onboarding {
     type: number
     sql: ${TABLE}.activated_contracts_project_duration ;;
     description: "Number of activated contracts within the success plan scope - by product, during the duration of the project:
-    * GP, PEO, USP: Between Actual Go-Live Date Corrected and Closed Date.
+    * GP, PEO, USP: Between Actual Go-Live Date and Closed Date.
     * Other: Between Sales Expected Go-Live Date and Closed Date."
   }
 
@@ -648,7 +648,7 @@ view: cs_onboarding {
     group_label: "SP Dimensions"
     type: number
     sql: ${TABLE}.days_onboarding_completion ;;
-    description: "Number of days between Active Date and Actual Go-Live Date Corrected."
+    description: "Number of days between Active Date and Actual Go-Live Date."
   }
 
   dimension: days_onboarding_delay_sales {
@@ -663,6 +663,13 @@ view: cs_onboarding {
     type: number
     sql: ${TABLE}.days_onboarding_delay_current ;;
     description: "Number of delayed days (based on Current Expected Go-Live Date)."
+  }
+
+  dimension: days_onboarding_delay_target {
+    group_label: "SP Dimensions"
+    type: number
+    sql: ${TABLE}.days_onboarding_delay_target ;;
+    description: "Number of delayed days (based on Target Go-Live Date)."
   }
 
   dimension: is_created {
@@ -735,11 +742,18 @@ view: cs_onboarding {
     description: "Flag determining whether the success plan should be included in any analysis regarding onboarding delays (based on Current Expected Go-Live Date). Returns TRUE if the Delay Cutoff Date (Current GLD) has already been reached, and if the Success Plan Type is in ('Core', 'COR', 'EOR', 'IC', 'PEO', 'Embedded Payroll', 'Managed USP')."
   }
 
+  dimension: is_included_in_delay_analysis_target {
+    group_label: "SP Flags"
+    type: yesno
+    sql: ${TABLE}.is_included_in_delay_analysis_target ;;
+    description: "Flag determining whether the success plan should be included in any analysis regarding onboarding delays (based on Target Go-Live Date). Returns TRUE if the Delay Cutoff Date (Target GLD) has already been reached, and if the Success Plan Type is in ('Core', 'COR', 'EOR', 'IC', 'PEO', 'Embedded Payroll', 'Managed USP')."
+  }
+
   dimension: is_onboarding_completed {
     group_label: "SP Flags"
     type: yesno
     sql: ${TABLE}.is_onboarding_completed ;;
-    description: "Returns TRUE if Actual Go-Live Date Corrected exists."
+    description: "Returns TRUE if Actual Go-Live Date exists."
   }
 
   dimension: is_completed_on_time {
@@ -747,9 +761,9 @@ view: cs_onboarding {
     type: yesno
     sql: ${TABLE}.is_completed_on_time ;;
     description: "Boolean that determines whether a success plan was completed on time. The evaluation is based on the type of success plan (core, ic, eor, cor, peo, gp, or embedded payroll) and associated milestone dates. The key conditions are:
-    * Core, IC, EOR & COR: Actual Go-Live Date Corrected is within 35 days of Sales Expected Go-Live Date.
-    * PEO: On time if Actual Go-Live Date Corrected is in the same or earlier month as Sales Expected Go-Live Date.
-    * GP/Embedded Payroll: On time if Actual Go-Live Date Corrected is in the same or earlier month as Sales Expected Go-Live Date."
+    * Core, IC, EOR & COR: Actual Go-Live Date is within 35 days of Sales Expected Go-Live Date.
+    * PEO: On time if Actual Go-Live Date is in the same or earlier month as Sales Expected Go-Live Date.
+    * GP/Embedded Payroll: On time if Actual Go-Live Date is in the same or earlier month as Sales Expected Go-Live Date."
   }
 
   dimension: is_completed_on_time_excluding_delays {
@@ -757,9 +771,9 @@ view: cs_onboarding {
     type: yesno
     sql: ${TABLE}.is_completed_on_time_excluding_delays ;;
     description: "Boolean that determines whether a success plan was completed on time, excluding OBM preventable delays. If there is at least 1 JIRA ticket where is_delay_obm_preventable = 'Yes' associated with the organization, it defaults to TRUE. Otherwise, it follows the same logic as is_completed_on_time:
-    * Core, IC, EOR & COR: Actual Go-Live Date Corrected is within 35 days of Sales Expected Go-Live Date.
-    * PEO: On time if Actual Go-Live Date Corrected is in the same or earlier month as Sales Expected Go-Live Date.
-    * GP/Embedded Payroll: On time if Actual Go-Live Date Corrected is in the same or earlier month as Sales Expected Go-Live Date."
+    * Core, IC, EOR & COR: Actual Go-Live Date is within 35 days of Sales Expected Go-Live Date.
+    * PEO: On time if Actual Go-Live Date is in the same or earlier month as Sales Expected Go-Live Date.
+    * GP/Embedded Payroll: On time if Actual Go-Live Date is in the same or earlier month as Sales Expected Go-Live Date."
   }
 
   dimension: is_commitment_delivery {
@@ -767,9 +781,9 @@ view: cs_onboarding {
     type: yesno
     sql: ${TABLE}.is_commitment_delivery ;;
     description: "Boolean that determines whether a success plan counted towards the monthly commitment delivery. The evaluation is based on the type of success plan (core, ic, eor, cor, peo, gp, or embedded payroll) and associated milestone dates. The key conditions are:
-    * Core, IC, EOR & COR: Actual Go-Live Date Corrected is within 35 days of Current Expected Go-Live Date.
-    * PEO: On time if Actual Go-Live Date Corrected is in the same or earlier month as Current Expected Go-Live Date.
-    * GP/Embedded Payroll: On time if Actual Go-Live Date Corrected is in the same or earlier month as Current Expected Go-Live Date."
+    * Core, IC, EOR & COR: Actual Go-Live Date is within 35 days of Current Expected Go-Live Date.
+    * PEO: On time if Actual Go-Live Date is in the same or earlier month as Current Expected Go-Live Date.
+    * GP/Embedded Payroll: On time if Actual Go-Live Date is in the same or earlier month as Current Expected Go-Live Date."
   }
 
   dimension: is_commitment_delivery_excluding_delays {
@@ -777,9 +791,9 @@ view: cs_onboarding {
     type: yesno
     sql: ${TABLE}.is_commitment_delivery_excluding_delays ;;
     description: "Boolean that determines whether a success plan counted towards the monthly commitment delivery, excluding OBM preventable delays. If there is at least 1 JIRA ticket where is_delay_obm_preventable = 'Yes' associated with the organization, it defaults to TRUE. Otherwise, it follows the same logic as is_commitment_delivery:
-    * Core, IC, EOR & COR: Actual Go-Live Date Corrected is within 35 days of Current Expected Go-Live Date.
-    * PEO: On time if Actual Go-Live Date Corrected is in the same or earlier month as Current Expected Go-Live Date.
-    * GP/Embedded Payroll: On time if Actual Go-Live Date Corrected is in the same or earlier month as Current Expected Go-Live Date."
+    * Core, IC, EOR & COR: Actual Go-Live Date is within 35 days of Current Expected Go-Live Date.
+    * PEO: On time if Actual Go-Live Date is in the same or earlier month as Current Expected Go-Live Date.
+    * GP/Embedded Payroll: On time if Actual Go-Live Date is in the same or earlier month as Current Expected Go-Live Date."
   }
 
   dimension: is_onboarding_delayed_sales {
@@ -787,7 +801,7 @@ view: cs_onboarding {
     type: yesno
     sql: ${TABLE}.is_onboarding_delayed_sales ;;
     description: "Depends on the success plan type, and returns TRUE if:
-    * Core, IC, EOR & COR: Actual Go-Live Date Corrected (or Current Date, if it hasn't gone live yet) is more than 35 days beyond Sales Expected Go-Live Date
+    * Core, IC, EOR & COR: Actual Go-Live Date (or Current Date, if it hasn't gone live yet) is more than 35 days beyond Sales Expected Go-Live Date
     * PEO, GP, Embedded Payroll: Actual Go-Live Month Corrected (or Current Month, if it hasn't gone live yet) is later than Sales Expected Go-Live Month"
   }
 
@@ -796,8 +810,21 @@ view: cs_onboarding {
     type: yesno
     sql: ${TABLE}.is_onboarding_delayed_current ;;
     description: "Depends on the success plan type, and returns TRUE if:
-    * Core, IC, EOR & COR: Actual Go-Live Date Corrected (or Current Date, if it hasn't gone live yet) is more than 35 days beyond Current Expected Go-Live Date
+    * Core, IC, EOR & COR: Actual Go-Live Date (or Current Date, if it hasn't gone live yet) is more than 35 days beyond Current Expected Go-Live Date
     * PEO, GP, Embedded Payroll: Actual Go-Live Month Corrected (or Current Month, if it hasn't gone live yet) is later than Current Expected Go-Live Month"
+    link: {
+      label: "View Onboarding Timeline Updates JIRA log"
+      url: "https://deel.cloud.looker.com/looks/11510?f[fact_jira_issues.customfield_16746_onboarding_success_plan_name]= {{ success_plan_name._value }}"
+    }
+  }
+
+  dimension: is_onboarding_delayed_target {
+    group_label: "SP Flags"
+    type: yesno
+    sql: ${TABLE}.is_onboarding_delayed_target ;;
+    description: "Depends on the success plan type, and returns TRUE if:
+    * Core, IC, EOR & COR: Actual Go-Live Date (or Current Date, if it hasn't gone live yet) is more than 35 days beyond Target Go-Live Date
+    * PEO, GP, Embedded Payroll: Actual Go-Live Month Corrected (or Current Month, if it hasn't gone live yet) is later than Target Go-Live Month"
     link: {
       label: "View Onboarding Timeline Updates JIRA log"
       url: "https://deel.cloud.looker.com/looks/11510?f[fact_jira_issues.customfield_16746_onboarding_success_plan_name]= {{ success_plan_name._value }}"
@@ -915,19 +942,6 @@ view: cs_onboarding {
     description: "Date when success plan was closed"
   }
 
-  dimension_group: current_expected_go_live {
-    type: time
-    timeframes: [
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.current_expected_go_live_date ;;
-    description: "Current expected go-live date of the success plan."
-  }
-
   dimension_group: target_first_payment {
     type: time
     timeframes: [
@@ -965,6 +979,32 @@ view: cs_onboarding {
     ]
     sql: ${TABLE}.sales_expected_go_live_date ;;
     description: "Go-live date Sales committed to within the Order Form (same as expected_first_payroll_start_date)."
+  }
+
+  dimension_group: current_expected_go_live {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.current_expected_go_live_date ;;
+    description: "Current expected go-live date of the success plan."
+  }
+
+  dimension_group: target_go_live {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.target_go_live_date ;;
+    description: "Confirmed Target Go-live Date by Onboarding Team at the start of a project."
   }
 
   dimension_group: latest_commitment {
@@ -1008,7 +1048,7 @@ view: cs_onboarding {
     * PEO, GP, USP: After Current Expected Go-Live Month."
   }
 
-  dimension_group: actual_go_live_corrected {
+  dimension_group: delay_cutoff_target {
     type: time
     timeframes: [
       date,
@@ -1017,7 +1057,22 @@ view: cs_onboarding {
       quarter,
       year
     ]
-    sql: ${TABLE}.actual_go_live_date_corrected ;;
+    sql: ${TABLE}.delay_cutoff_date_target ;;
+    description: "This date represents the cutoff point from which a success plan is considered delayed (based on Target Go-Live Date):
+    * Core, IC, EOR & COR: 35+ days after Target Go-Live Date
+    * PEO, GP, USP: After Target Go-Live Month."
+  }
+
+  dimension_group: actual_go_live {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.actual_go_live_date ;;
     description: "This date represents the end of the implementation (and depends on the project type)."
   }
 

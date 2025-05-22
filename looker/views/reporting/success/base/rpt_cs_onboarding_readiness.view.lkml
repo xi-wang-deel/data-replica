@@ -316,6 +316,19 @@ view: rpt_cs_onboarding_readiness {
     description: "Current expected go-live date of the success plan."
   }
 
+  dimension_group: target_go_live {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.target_go_live_date ;;
+    description: "Confirmed Target Go-live Date by Onboarding Team at the start of a project."
+  }
+
   dimension_group: success_plan_due {
     type: time
     timeframes: [

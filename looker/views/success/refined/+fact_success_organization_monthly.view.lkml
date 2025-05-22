@@ -549,7 +549,7 @@ view: +fact_success_organization_monthly {
   ### REVENUE ###
   measure: mrr_at_risk_mom {
     group_label: "Revenue Metrics"
-    label: "Sum MRR At Risk"
+    label: "MRR At Risk"
     description: "MRR flagged as at risk, indicating revenue from orgs/products at risk compared to the previous month."
     sql: ${mrr_at_risk_mom_};;
     type: sum
@@ -558,7 +558,7 @@ view: +fact_success_organization_monthly {
 
   measure: mrr_churned_mom {
     group_label: "Revenue Metrics"
-    label: "Sum MRR Churned"
+    label: "MRR Churned"
     description: "MRR lost due to organizations/products churned, compared to the previous month."
     sql: ${mrr_churned_mom_};;
     type: sum
@@ -567,7 +567,7 @@ view: +fact_success_organization_monthly {
 
   measure: mrr_contracted_mom {
     group_label: "Revenue Metrics"
-    label: "Sum MRR Contracted"
+    label: "MRR Contracted"
     description: "MRR reduction from current customers compared to the previous month."
     sql: ${mrr_contracted_mom_};;
     type: sum
@@ -576,7 +576,7 @@ view: +fact_success_organization_monthly {
 
   measure: mrr_expanded_mom {
     group_label: "Revenue Metrics"
-    label: "Sum MRR Expanded"
+    label: "MRR Expanded"
     description: "MRR expansion among existing customers compared to the previous month."
     sql: ${mrr_expanded_mom_};;
     type: sum
@@ -585,7 +585,7 @@ view: +fact_success_organization_monthly {
 
   measure: mrr_new_mom {
     group_label: "Revenue Metrics"
-    label: "Sum MRR New"
+    label: "MRR New"
     description: "MRR gained from new business, reflecting revenue from new SaaS orgs/products compared to the previous month."
     sql: ${mrr_new_mom_};;
     type: sum
@@ -594,7 +594,7 @@ view: +fact_success_organization_monthly {
 
   measure: mrr_returned_mom {
     group_label: "Revenue Metrics"
-    label: "Sum MRR Returned"
+    label: "MRR Returned"
     description: "MRR returned, reflecting revenue from organizations/products that returned to active SaaS this month after previously being at risk. Compared to the previous month."
     sql: ${mrr_returned_mom_};;
     type: sum
@@ -603,7 +603,7 @@ view: +fact_success_organization_monthly {
 
   measure: mrr_won_back_mom {
     group_label: "Revenue Metrics"
-    label: "Sum MRR Won Back"
+    label: "MRR Won Back"
     description: "MRR regained from won-back organizations/products, compared to the previous month."
     sql: ${mrr_won_back_mom_};;
     type: sum
@@ -612,43 +612,115 @@ view: +fact_success_organization_monthly {
 
   measure: mrr_expanded_yoy {
     group_label: "Revenue Metrics"
-    label: "Sum MRR Expanded YoY"
+    label: "MRR Expanded YoY"
     description: "Expanded MRR, reflecting the growth in SaaS revenue from existing customers over the past year. Only applies to organizations generating SaaS Revenue 12 months before the reprting date"
     sql: ${mrr_expanded_yoy_};;
     type: sum
     value_format_name: usd_0
   }
 
+  measure: perc_mrr_expanded_yoy {
+    group_label: "Revenue Metrics"
+    label: "% MRR Expanded YoY"
+    type: number
+    sql: ${mrr_expanded_yoy} / nullif(${saas_revenue_usd_12m},0)  ;;
+    description: "Percentage of NRR variance attributed to Expansion of existing products."
+    value_format_name: percent_1
+  }
+
   measure: mrr_contracted_yoy {
     group_label: "Revenue Metrics"
-    label: "Sum MRR Contracted YoY"
+    label: "MRR Contracted YoY"
     description: "Expanded MRR, reflecting the growth in SaaS revenue from existing customers over the past year. Only applies to organizations generating SaaS Revenue 12 months before the Reporting Month."
     sql: ${mrr_contracted_yoy_};;
     type: sum
     value_format_name: usd_0
   }
 
+  measure: perc_mrr_contracted_yoy {
+    group_label: "Revenue Metrics"
+    label: "% MRR Contracted YoY"
+    type: number
+    sql: -${mrr_contracted_yoy} / nullif(${saas_revenue_usd_12m},0)  ;;
+    description: "Percentage of NRR variance attributed to Contraction of existing products."
+    value_format_name: percent_1
+  }
+
   measure: mrr_churned_yoy {
     group_label: "Revenue Metrics"
-    label: "Sum MRR Churned YoY"
+    label: "MRR Churned YoY"
     description: "SaaS revenue lost from organizations/products that churned by the end of this month, based on their revenue 12 months ago. Represents MRR churned year-over-year. Only applies to organizations generating SaaS Revenue 12 months before the Reporting Month."
     sql: ${mrr_churned_yoy_};;
     type: sum
     value_format_name: usd_0
   }
 
+  measure: perc_mrr_churned_yoy {
+    group_label: "Revenue Metrics"
+    label: "% MRR Churned YoY"
+    type: number
+    sql: -${mrr_churned_yoy} / nullif(${saas_revenue_usd_12m},0)  ;;
+    description: "Percentage of NRR variance attributed to Churned products."
+    value_format_name: percent_1
+  }
+
   measure: mrr_cross_sell_yoy {
     group_label: "Revenue Metrics"
-    label: "Sum MRR Cross-Sell YoY"
+    label: "MRR Cross-Sell YoY"
     description: "SaaS revenue lost from organizations/products that churned by the end of this month, based on their revenue 12 months ago. Represents MRR churned year-over-year. Only applies to organizations generating SaaS Revenue 12 months before the Reporting Month."
     sql: ${mrr_cross_sell_yoy_};;
     type: sum
     value_format_name: usd_0
   }
 
+  measure: perc_mrr_cross_sell_yoy {
+    group_label: "Revenue Metrics"
+    label: "% MRR Cross-Sell YoY"
+    type: number
+    sql: ${mrr_cross_sell_yoy} / nullif(${saas_revenue_usd_12m},0)  ;;
+    description: "Percentage of NRR variance attributed to Cross-Selling products."
+    value_format_name: percent_1
+  }
+
+  measure: revenue_usd {
+    group_label: "Revenue Metrics"
+    label: "Revenue USD"
+    description: "Total revenue."
+    sql: ${revenue_usd_};;
+    type: sum
+    value_format_name: usd_0
+  }
+
+  measure: revenue_usd_0m {
+    group_label: "Revenue Metrics"
+    label: "Revenue USD 0M"
+    description: "Total revenue in the Reporting Month, for all organizations that had revenue 12 months before."
+    sql: ${revenue_usd_0m_};;
+    type: sum
+    value_format_name: usd_0
+  }
+
+  measure: revenue_usd_12m {
+    group_label: "Revenue Metrics"
+    label: "Revenue USD 12M"
+    description: "Total revenue 12 months prior to the Reporting Month."
+    sql: ${revenue_usd_12m_};;
+    type: sum
+    value_format_name: usd_0
+  }
+
+  measure: saas_revenue_usd {
+    group_label: "Revenue Metrics"
+    label: "SaaS Revenue USD"
+    description: "Total SaaS revenue."
+    sql: ${saas_revenue_usd_};;
+    type: sum
+    value_format_name: usd_0
+  }
+
   measure: saas_revenue_usd_0m {
     group_label: "Revenue Metrics"
-    label: "Sum SaaS Revenue 0M"
+    label: "SaaS Revenue USD 0M"
     description: "Total SaaS revenue in the Reporting Month, for all organizations that had revenue 12 months before."
     sql: ${saas_revenue_usd_0m_};;
     type: sum
@@ -657,7 +729,7 @@ view: +fact_success_organization_monthly {
 
   measure: saas_revenue_usd_12m {
     group_label: "Revenue Metrics"
-    label: "Sum SaaS Revenue 12M"
+    label: "SaaS Revenue USD 12M"
     description: "Total SaaS revenue 12 months prior to the Reporting Month."
     sql: ${saas_revenue_usd_12m_};;
     type: sum
@@ -686,52 +758,25 @@ view: +fact_success_organization_monthly {
   measure: nrr {
     group_label: "Revenue Metrics"
     label: "% NRR"
-    description: "Net revenue retention (NRR) is calculated by comparing the saas revenue at the start of a period with the saas revenue at the end of that period. As our standard version, we use a 12-month window for comparison."
+    description: "Net Revenue Retention (NRR) is calculated by comparing the revenue at the start of a period with the revenue at the end of that period. As our standard version, we use a 12-month window for comparison."
+    sql: ${revenue_usd_0m} / nullif(${revenue_usd_12m},0) ;;
+    type: number
+    value_format_name: percent_1
+  }
+
+  measure: saas_nrr {
+    group_label: "Revenue Metrics"
+    label: "% SaaS NRR"
+    description: "SaaS Net Revenue Retention (SaaS NRR) is calculated by comparing the SaaS revenue at the start of a period with the SaaS revenue at the end of that period. As our standard version, we use a 12-month window for comparison."
     sql: ${saas_revenue_usd_0m} / nullif(${saas_revenue_usd_12m},0) ;;
     type: number
-    value_format_name: percent_1
-  }
-
-  measure: perc_mrr_expanded_yoy {
-    group_label: "Revenue Metrics"
-    label: "% MRR Expanded YoY"
-    type: number
-    sql: ${mrr_expanded_yoy} / nullif(${saas_revenue_usd_12m},0)  ;;
-    description: "Percentage of NRR variance attributed to Expansion of existing products."
-    value_format_name: percent_1
-  }
-
-  measure: perc_mrr_contracted_yoy {
-    group_label: "Revenue Metrics"
-    label: "% MRR Contracted YoY"
-    type: number
-    sql: -${mrr_contracted_yoy} / nullif(${saas_revenue_usd_12m},0)  ;;
-    description: "Percentage of NRR variance attributed to Contraction of existing products."
-    value_format_name: percent_1
-  }
-
-  measure: perc_mrr_churned_yoy {
-    group_label: "Revenue Metrics"
-    label: "% MRR Churned YoY"
-    type: number
-    sql: -${mrr_churned_yoy} / nullif(${saas_revenue_usd_12m},0)  ;;
-    description: "Percentage of NRR variance attributed to Churned products."
-    value_format_name: percent_1
-  }
-
-  measure: perc_mrr_cross_sell_yoy {
-    group_label: "Revenue Metrics"
-    label: "% MRR Cross-Sell YoY"
-    type: number
-    sql: ${mrr_cross_sell_yoy} / nullif(${saas_revenue_usd_12m},0)  ;;
-    description: "Percentage of NRR variance attributed to Cross-Selling products."
     value_format_name: percent_1
   }
 
   measure: arr {
     group_label: "Revenue Metrics"
     label: "ARR"
-    description: "Annual Recurring Revenue - MRR multiplied by 12 (months)."
+    description: "Annual Recurring Revenue -MRR multiplied by 12 (months)."
     sql: ${mrr} * 12;;
     type: number
     value_format_name: usd_0

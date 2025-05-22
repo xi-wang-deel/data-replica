@@ -117,6 +117,14 @@ view: rpt_onboarding_project {
     description: "Number of days between Created Date and Onboarding Assignment Date."
   }
 
+  dimension: hours_since_creation {
+    group_label: "Numeric Dimensions"
+    label: "Days Since Creation"
+    type: number
+    sql: ${TABLE}.hours_since_creation ;;
+    description: "Number of hours between Created Timestamp and Current Timestamp."
+  }
+
   dimension: days_since_creation {
     group_label: "Numeric Dimensions"
     label: "Days Since Creation"
@@ -152,13 +160,14 @@ view: rpt_onboarding_project {
   dimension_group: created {
     type: time
     timeframes: [
+      time,
       date,
       month,
       quarter,
       year
     ]
-    sql: ${TABLE}.created_date ;;
-    description: "Date when the onboarding project was created."
+    sql: ${TABLE}.created_timestamp ;;
+    description: "Timestamp when the onboarding project was created."
   }
 
   dimension_group: onboarding_assignment {

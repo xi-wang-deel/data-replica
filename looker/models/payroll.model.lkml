@@ -1061,6 +1061,18 @@ explore: fact_gp_employments_activity {
     sql_on: ${fact_gp_employments_activity.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
     fields: [dim_legal_entity.has_embedded_managed_experience_enabled]
   }
+
+  join: customer_success_manager {
+    from: salesforce_users
+    view_label: "Customer Success Manager"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_organization.csm_id} = ${customer_success_manager.user_id};;
+    fields: [
+      customer_success_manager.name,
+      customer_success_manager.manager_name
+    ]
+  }
 }
 
 explore: fact_gp_offcycle_payroll_requests {

@@ -55,7 +55,7 @@ view:  +cs_onboarding {
       expected_first_payroll_start_date,
       current_expected_go_live_date,
       latest_commitment_month,
-      actual_go_live_corrected_date,
+      actual_go_live_date,
       is_completed_on_time,
       is_completed_on_time_excluding_delays,
       is_commitment_delivery,
@@ -80,8 +80,9 @@ view:  +cs_onboarding {
       cs_onboarding.days_obm_assigned_to_first_status_movement,
       cs_onboarding.sales_expected_go_live_date,
       cs_onboarding.current_expected_go_live_date,
+      cs_onboarding.target_go_live_date,
       cs_onboarding.days_onboarding_extended,
-      cs_onboarding.actual_go_live_date_corrected,
+      cs_onboarding.actual_go_live_date,
       cs_onboarding.days_onboarding_delay_sales,
       cs_onboarding.days_onboarding_delay_current,
       cs_onboarding.is_client_delay,
@@ -247,6 +248,27 @@ view:  +cs_onboarding {
     sql: ${TABLE}.days_onboarding_delay_current ;;
     filters: [is_onboarding_delayed_current: "Yes"]
     description: "Average number of delayed days (based on Current Expected Go-Live Date). Taking into account only delayed SPs."
+    drill_fields: [success_plan_detail_v3*]
+    value_format_name: decimal_2
+  }
+
+  measure: avg_days_onboarding_delay_target {
+    group_label: "Onboarding Metrics"
+    label: "AVG Days Onboarding Delay (Target)"
+    type: average
+    sql: ${TABLE}.days_onboarding_delay_target ;;
+    description: "Average number of delayed days (based on Target Go-Live Date)."
+    drill_fields: [success_plan_detail_v3*]
+    value_format_name: decimal_2
+  }
+
+  measure: avg_days_onboarding_delay_target_only_delayed {
+    group_label: "Onboarding Metrics"
+    label: "AVG Days Onboarding Delay (Target, only delayed)"
+    type: average
+    sql: ${TABLE}.days_onboarding_delay_target ;;
+    filters: [is_onboarding_delayed_target: "Yes"]
+    description: "Average number of delayed days (based on Target Go-Live Date). Taking into account only delayed SPs."
     drill_fields: [success_plan_detail_v3*]
     value_format_name: decimal_2
   }
@@ -427,10 +449,27 @@ view:  +cs_onboarding {
     sql: ${count_success_plan_delayed_current} / nullif(${count_success_plan},0) ;;
     description: "Percentage of delayed success plans (based on Current Expected Go-Live Date)."
     drill_fields: [success_plan_detail_v3*]
-#    link: {
-#      label: "See delayed Success Plans"
-#      url:"/explore/success/cs_onboarding?fields=cs_onboarding.created_date,cs_onboarding.organization_id,cs_onboarding.success_plan_id,dim_organization.company_name,dim_organization.account_owner,cs_onboarding.obm,cs_onboarding.success_plan_name,cs_onboarding.success_plan_type,cs_onboarding.product,cs_onboarding.sales_expected_go_live_date,cs_onboarding.current_expected_go_live_date,cs_onboarding.days_onboarding_extended,cs_onboarding.actual_go_live_corrected,cs_onboarding.days_onboarding_delay_sales,cs_onboarding.days_onboarding_delay_current,rpt_cs_onboarding_readiness.is_client_readiness_delay_sales_gld,rpt_cs_onboarding_readiness.client_ready_deadline_date_sales_gld,rpt_cs_onboarding_readiness.client_ready_deadline_date_current_gld,rpt_cs_onboarding_readiness.client_ready_date&f[cs_onboarding.created_month]={{ created_month._value }}&f[cs_onboarding.is_onboarding_delayed_current]=Yes&f[cs_onboarding.success_plan_type]=COR,Core,EOR,IC,GP,PEO,Managed%20USP,Embedded%20Payroll&f[rpt_cs_onboarding_readiness.success_plan_id]=-NULL"
-#    }
+    value_format_name: percent_0
+  }
+
+  measure: count_success_plan_delayed_target {
+    group_label: "Onboarding Metrics"
+    label: "Count SPs Delayed (Target)"
+    type: count_distinct
+    sql: ${TABLE}.success_plan_id ;;
+    description: "Count of distinct delayed success plans (based on Target Go-Live Date)."
+    filters: [is_onboarding_delayed_target: "yes"]
+    drill_fields: [success_plan_detail_v3*]
+    value_format_name: decimal_0
+  }
+
+  measure: perc_success_plan_delayed_target {
+    group_label: "Onboarding Metrics"
+    label: "% SPs Delayed (Target)"
+    type: number
+    sql: ${count_success_plan_delayed_target} / nullif(${count_success_plan},0) ;;
+    description: "Percentage of delayed success plans (based on Target Go-Live Date)."
+    drill_fields: [success_plan_detail_v3*]
     value_format_name: percent_0
   }
 
