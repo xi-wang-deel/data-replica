@@ -1,6 +1,6 @@
 insert into TRANSFORMATION.STG_GAINSIGHT_DEEL.STG_GAINSIGHT_DEEL__COMPANY_HISTORY 
    select
-    , md5(cast(coalesce(cast(ORGANIZATION_ID_2_GC as TEXT), '_dbt_utils_surrogate_key_null_') || '-' || coalesce(cast('2025-05-21' as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT)) as UNIQUE_KEY
+    md5(cast(coalesce(cast(ORGANIZATION_ID_2_GC as TEXT), '_dbt_utils_surrogate_key_null_') || '-' || coalesce(cast('2025-05-21' as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT)) as UNIQUE_KEY
     , '2025-05-21' as PARTITION_DATE
     , GSID
     , _FIVETRAN_DELETED
