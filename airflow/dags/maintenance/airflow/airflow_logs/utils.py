@@ -202,15 +202,9 @@ def load_logs_to_snowflake(records: str) -> str:
         using {target_temp_table} as source
         on target.task_id = source.task_id
         and target.dag_id = source.dag_id
-        and target.run_id = source.run_id
         and target.map_index = source.map_index
         and target.execution_date = source.execution_date
-        and target.try_number = source.try_number
-        when matched and (
-            target.end_date >= source.end_date or
-            (target.start_date is null and source.start_date is not null) or
-            (target.start_date is null and source.start_date is null)
-        ) then
+        when matched then
             update set
                 {update_values}
         when not matched then
