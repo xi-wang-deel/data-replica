@@ -39,7 +39,7 @@ default_args = {
 
 @dag(
     dag_id=get_current_folder_name(),  # snowflake_dev_account_objects
-    schedule="55 5 * * *" if is_prod() else None,
+    schedule=None,
     start_date=datetime(2024, 9, 2),
     on_failure_callback=slack.send_dag_failure_alert,
     max_active_runs=1,

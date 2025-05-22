@@ -1,8 +1,9 @@
 from airflow.models.baseoperator import BaseOperator
 from airflow.utils.decorators import apply_defaults
 from datetime import datetime
-from deel_custom_packages.utils.airflow_utils import log
+from deel_custom_packages.utils.airflow_utils import log, run_in_parallel
 from deel_custom_packages.utils.snowflake_utils import sf_prod_conn, sf_dev_conn
+from functools import partial
 import json
 import random
 import re
@@ -76,28 +77,22 @@ class SnowflakeObjectSyncOperator(BaseOperator):
     def execute(self):
         failed_views = []
         ddls = self._get_ddl(self.object_type, self.object_name)
+        target_query_executor = partial(
+            self.target_conn.execute_query, role=self.target_role, warehouse=self.target_warehouse
+        )
 
         if ddls["create_db"]:
-            self.target_conn.execute_query(
-                ddls["create_db"], role=self.target_role, warehouse=self.target_warehouse
-            )
+            run_in_parallel(func=target_query_executor,  args=ddls["create_db"], task_name="Create Database")
 
         if ddls["create_schemas"]:
-            self.target_conn.execute_query(
-                ddls["create_schemas"], role=self.target_role, warehouse=self.target_warehouse
-            )
+            run_in_parallel(func=target_query_executor, args=ddls["create_schemas"], task_name="Create Schema")
 
         if ddls["create_tables"]:
-            self.target_conn.execute_query(
-                ddls["create_tables"], role=self.target_role, warehouse=self.target_warehouse
-            )
+            run_in_parallel(func=target_query_executor, args=ddls["create_tables"], task_name="Create Table")
 
         if ddls["create_views"]:
             try:
-                self.target_conn.execute_query(
-                    ddls["create_views"],
-                    role=self.target_role,
-                    warehouse=self.target_warehouse)
+                run_in_parallel(func=target_query_executor, args=ddls["create_views"], task_name="Create View")
             except Exception as e:
                 log.error(f"Error creating view: {e}")
                 failed_views.append(ddls["create_views"])
@@ -302,8 +297,12 @@ class SnowflakeFakerOperator(BaseOperator):
     def execute(self):
         self.tables = self._get_tables()
         self.table_columns = self._fetch_table_schema()
-        for table in self.tables:
-            self._load_data(full_table_name=table)
+        run_in_parallel(
+            func=self._load_data,
+            args=self.tables,
+            max_workers=10,
+            task_name="Data Load",
+        )
 
     def _get_tables(self) -> list:
         """

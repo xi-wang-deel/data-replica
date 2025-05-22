@@ -1,8 +1,10 @@
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from requests.adapters import HTTPAdapter
 from urllib3.util import Retry
-from typing import Tuple
+from typing import Tuple, Callable, Any, List
 import csv
 import logging
+import math
 import os
 import random
 import requests
@@ -248,3 +250,59 @@ def encrypt_file(file_path: str, public_key_str: str) -> str:
     log.info(f"File {file_path} encrypted successfully, saved as {encrypted_path}.")
 
     return encrypted_path
+
+
+def run_in_parallel(
+    func: Callable,
+    args: List[Any],
+    max_workers: int = 10,
+    show_progress: bool = True,
+    task_name: str = "Task"
+):
+    """
+    Runs a function in parallel over a list of items using a thread pool.
+
+    Args:
+        func (Callable): The function to execute. Must accept one argument (the item).
+        args (List[Any]): List of args to process.
+        max_workers (int): Number of concurrent threads.
+        show_progress (bool): Whether to log.info progress logs.
+        task_name (str): Name to use in logs.
+
+    Returns:
+        List[Any]: List of results from the function (in order of completion).
+    """
+    total_tasks = len(args)
+    total_batches = math.ceil(total_tasks / max_workers)
+    results = []
+
+    if show_progress:
+        log.info(
+            f"Starting {task_name.lower()}s in batches of {max_workers} "
+            f"(Total: {total_tasks}, ~{total_batches} batches)"
+        )
+
+    completed = 0
+    batch = 0
+
+    with ThreadPoolExecutor(max_workers=max_workers) as executor:
+        futures = {executor.submit(func, arg): arg for arg in args}
+
+        for i, future in enumerate(as_completed(futures), start=1):
+            item = futures[future]
+            try:
+                result = future.result()
+                results.append(result)
+                if show_progress:
+                    log.info(f"[{i}/{total_tasks}] {task_name} for {item}")
+            except Exception as e:
+                if show_progress:
+                    log.info(f"[{i}/{total_tasks}] {task_name} for {item} failed: {e}")
+                results.append(None)
+
+            completed += 1
+            if show_progress and (completed % max_workers == 0 or completed == total_tasks):
+                batch += 1
+                log.info(f"\nBatch {batch}/{total_batches} completed.\n")
+
+    return results
