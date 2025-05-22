@@ -265,7 +265,7 @@ view: deel_invoicing_invoice {
     description: "Count of external invoice recipients that already exist in Salesforce as non-closed-won accounts. The pre-existence of the client in Salesforce is inferred by checking that the date of reception of the invoice is after the date of creation of the Salesforce account"
     type: count_distinct
     sql: ${recipient_name} ;;
-    drill_fields: [invoice_id, created_raw, issuer_name, sorted_auth_user.deel_profile_id, recipient_name, salesforce_model.account_name]
+    drill_fields: [invoice_id, created_raw, issuer_name, sorted_auth_user.deel_profile_id, recipient_name]
     filters: [is_non_closed_sf_qualified_lead: "yes"]
   }
 

@@ -3,9 +3,6 @@ connection: "snowflake_analytics"
 
 # Source schema includes
 
-include: "/looker/views/_deprecated_views/salesforce/*/*dim_partnerships_manager.view.lkml"
-include: "/looker/views/_deprecated_views/salesforce/*/*salesforce_model.view.lkml"
-
 include: "/looker/views/revenue/*/*/*.view.lkml"
 include: "/looker/views/revenue/*/*.view.lkml"
 
@@ -72,13 +69,6 @@ explore: revenues {
     fields: [dim_deel_org_chart_relationships.parent_profile_work_email]
   }
 
-  join: salesforce_model {
-    from: salesforce_model
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${salesforce_model.account_id} = ${organization.account_id} ;;
-  }
-
   join: salesforce_accounts {
     type: left_outer
     relationship: many_to_one
@@ -92,60 +82,6 @@ explore: revenues {
     relationship: many_to_one
     sql_on: ${revenues.organization_id} = ${gp_order_forms.organization_id} ;;
     sql_where: ${gp_order_forms.process_type} = 'msa' ;;
-  }
-
-  join: partner_pricebook {
-    from: dim_partnerships_manager
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.partner_ref_code} = ${partner_pricebook.partner_ref_code} and ${partner_pricebook.account_record_type} = 'Partner/Alliance';;
-    fields: [
-      partner_pricebook.account_id,
-      partner_pricebook.account_name,
-      partner_pricebook.account_type,
-      partner_pricebook.account_record_type,
-      partner_pricebook.partner_channel,
-      partner_pricebook.partner_ref_code,
-      partner_pricebook.partner_type,
-      partner_pricebook.partnerships_manager
-    ]
-    sql_where: ${partner_pricebook.partner_ref_code} is not null
-      ;;
-  }
-
-  join: opportunity_team_partnership_manager {
-    from: dim_partnerships_manager
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.account_id} = ${opportunity_team_partnership_manager.account_id} ;;
-    fields: [
-      opportunity_team_partnership_manager.account_id,
-      opportunity_team_partnership_manager.account_name,
-      opportunity_team_partnership_manager.account_type,
-      opportunity_team_partnership_manager.partner_channel,
-      opportunity_team_partnership_manager.partner_ref_code,
-      opportunity_team_partnership_manager.partner_type,
-      opportunity_team_partnership_manager.opportunity_team_partnership_manager,
-      opportunity_team_partnership_manager.partnership_team_opportunity_id
-    ]
-  }
-
-  join: customer_accounts_partner_pricebook {
-    from: dim_partnerships_manager
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${customer_accounts_partner_pricebook.partner_ref_code} = ${partner_pricebook.partner_ref_code} and ${customer_accounts_partner_pricebook.account_record_type} = 'Customer';;
-    fields: [
-      customer_accounts_partner_pricebook.account_id,
-      customer_accounts_partner_pricebook.account_name,
-      customer_accounts_partner_pricebook.account_type,
-      customer_accounts_partner_pricebook.partner_channel,
-      customer_accounts_partner_pricebook.partner_ref_code,
-      customer_accounts_partner_pricebook.partner_type,
-      customer_accounts_partner_pricebook.partnerships_manager
-    ]
-    sql_where: ${customer_accounts_partner_pricebook.partner_ref_code} is not null
-      ;;
   }
 
 

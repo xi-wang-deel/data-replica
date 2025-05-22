@@ -3,7 +3,6 @@ connection: "snowflake_analytics"
 # Source schema includes
 
 include: "/looker/views/_deprecated_views/product/design_system_health_status_change.view.lkml"
-include: "/looker/views/_deprecated_views/salesforce/*/*salesforce_model.view.lkml"
 
 
 
@@ -1145,14 +1144,6 @@ explore: contract {
     sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id}  ;;
   }
 
-    join: salesforce_model {
-      from:  salesforce_model
-      view_label: "SP Salesforce Model"
-      type:  left_outer
-      relationship: one_to_many
-      sql_on:  ${dim_organization.account_id} = ${salesforce_model.account_id};;
-    }
-
     join: metrics_onboarding__product_org_daily {
       view_label: "SP Product Adoption"
       type:  left_outer
@@ -1380,13 +1371,6 @@ explore: contract_doc {
       type: left_outer
       relationship: many_to_one
       sql_on: ${organization.id} = ${dim_legal_entity.organization_id} ;;
-    }
-
-    join: salesforce_model {
-      view_label: "SP Salesforce Model"
-      type:  left_outer
-      relationship: one_to_many
-      sql_on:  ${organization.account_id} = ${salesforce_model.account_id};;
     }
 
   join: dim_profile {
