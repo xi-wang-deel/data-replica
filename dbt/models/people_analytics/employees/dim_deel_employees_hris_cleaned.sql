@@ -148,31 +148,44 @@ tax_info as (
     select
         c.contract_oid as contract_id,
         case
-        {%- for entry in countries_tax_ids %}
-            {%- for doc in entry[1] %}
-            when wi.contract_country_code = '{{ entry[0] }}' and nullif(c.data['additionalInfo']['{{ doc }}']::text, '') is not null then '{{ doc }}'
+            {%- for entry in countries_tax_ids %}
+                {%- for doc in entry[1] %}
+                    when
+                        wi.contract_country_code = '{{ entry[0] }}'
+                        and coalesce(
+                            nullif(c.data['additionalInfo']['{{ doc }}']::text, ''), nullif(c2.data['additionalInfo']['{{ doc }}']::text, '')
+                        ) is not null
+                        then '{{ doc }}'
+                {%- endfor %}
             {%- endfor %}
-        {%- endfor %}
         end as tax_doc_name,
 
         case
-        {%- for entry in countries_tax_ids %}
-         when wi.contract_country_code = '{{ entry[0] }}' then 
-            {% if entry[1] | length == 1 %}
-            {% set doc = entry[1] | replace(',','') | replace ('(', '') | replace (')','') %}
-                c.data['additionalInfo'][{{ doc }}]::text
-            {% else %}
-             coalesce (
-            {%- for doc in entry[1] %} 
-               nullif(c.data['additionalInfo']['{{ doc }}']::text, '') {%- if not loop.last %} , {%- endif %} 
-            {%- endfor %})
-            {% endif %}
-        {%- endfor %}
+            {%- for entry in countries_tax_ids %}
+                when wi.contract_country_code = '{{ entry[0] }}'
+                    then
+                        {% if entry[1] | length == 1 %}
+                            {% set doc = entry[1] | replace(',','') | replace ('(', '') | replace (')','') %}
+                            coalesce(c.data['additionalInfo'][{{ doc }}]::text, c2.data['additionalInfo'][{{ doc }}]::text)
+                        {% else %}
+                            coalesce(
+                                {%- for doc in entry[1] %}
+                                    nullif(c.data['additionalInfo']['{{ doc }}']::text, ''),
+                                    nullif(c2.data['additionalInfo']['{{ doc }}']::text, '') {%- if not loop.last %} , 
+                                    {%- endif %} 
+                                {%- endfor %}
+                            )
+                        {% endif %}
+            {%- endfor %}
 
-        end as tax_doc_number,
+        end as tax_doc_number
     from {{ ref('stg_deel_public__contract') }} as c
-    inner join workers_info as wi
-    on c.contract_oid = wi.contract_id
+        inner join workers_info as wi
+            on c.contract_oid = wi.contract_id
+        left join {{ ref('stg_deel_public__eor_contracts') }} as ec
+            on c.contract_id = ec.contract_id
+        left join {{ ref('stg_deel_public__contract') }} as c2
+            on ec.employee_contract_id = c2.contract_id
 ),
 
 ssn_info as (
