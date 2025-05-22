@@ -52,7 +52,7 @@ final as (
         left join eor_contracts as eor
             on
                 tor.contract_oid = eor.contract_oid
-                or tor.requestor_profile_id = eor.employee_profile_id
+                or tor.recipient_profile_id = eor.employee_profile_id
         left join {{ ref('base_organization') }} as do
             on tor.organization_id = do.organization_id
     where
