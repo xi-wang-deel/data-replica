@@ -219,4 +219,50 @@ view: +metrics_engage__bu_product_org_daily {
     sql: ${TABLE}.total_seats ;;
     description: "The current of seats purchased on the Engage order form by an organization"
   }
+
+  measure: sum_career_assignments {
+    group_label: "Career"
+    type: sum
+    sql: ${TABLE}.count_career_assignments ;;
+    description: "The number of career assignments associated with the organization"
+  }
+
+
+  measure: sum_total_assignments {
+    group_label: "Core Metrics"
+    type: sum
+    sql: ${TABLE}.count_total_assignments ;;
+    description: "The total number of assignments associated with the organization"
+  }
+
+  measure: sum_goal_assignments {
+    group_label: "Performance"
+    type: sum
+    sql: ${TABLE}.count_goal_assignments ;;
+    description: "The number of goal assignments associated with the organization"
+  }
+
+  measure: sum_journey_assignments {
+    group_label: "Learning"
+    type: sum
+    sql: ${TABLE}.count_journey_assignments ;;
+    description: "The number of journey assignments associated with the organization"
+  }
+
+  measure: sum_survey_assignments {
+    group_label: "Surveys"
+    type: sum
+    sql: ${TABLE}.count_survey_assignments ;;
+    description: "The number of survey assignments associated with the organization"
+  }
+
+  measure: sum_review_assignments {
+    group_label: "Performance"
+    type: sum
+    sql: ${TABLE}.count_review_assignments ;;
+    description: "The number of review assignments associated with the organization"
+  }
+
+
+
 }

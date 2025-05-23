@@ -211,6 +211,41 @@ view: metrics_engage__bu_product_org_daily {
     description: "The number of survey submissions created"
   }
 
+  dimension: count_total_assignments {
+    group_label: "Core Metrics"
+    type: number
+    sql: ${TABLE}.count_total_assignments ;;
+    description: "The total number of assignments associated with the organization"
+  }
+
+  dimension: count_goal_assignments {
+    group_label: "Performance"
+    type: number
+    sql: ${TABLE}.count_goal_assignments ;;
+    description: "The number of goal assignments associated with the organization"
+  }
+
+  dimension: count_journey_assignments {
+    group_label: "Learning"
+    type: number
+    sql: ${TABLE}.count_journey_assignments ;;
+    description: "The number of journey assignments associated with the organization"
+  }
+
+  dimension: count_survey_assignments {
+    group_label: "Surveys"
+    type: number
+    sql: ${TABLE}.count_survey_assignments ;;
+    description: "The number of survey assignments associated with the organization"
+  }
+
+  dimension: count_review_assignments {
+    group_label: "Performance"
+    type: number
+    sql: ${TABLE}.count_review_assignments ;;
+    description: "The number of review assignments associated with the organization"
+  }
+
   dimension: total_active_worker_users_count {
     group_label: "Core Metrics"
     type: number

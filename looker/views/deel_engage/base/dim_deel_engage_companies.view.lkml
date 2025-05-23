@@ -428,6 +428,27 @@ dimension_group: first_worker_assigned_date {
     description: "The first date when 30% of committed seats have been activated i.e. 30% of workers activated"
   }
 
+  dimension_group: churn_date {
+    group_label: "Churn Date"
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.churn_date ;;
+    description: "The first date the organization disabled Deel Engage."
+  }
+
+  dimension: churned_before_success_handoff {
+    label: "Churned during Onboarding"
+    type: yesno
+    sql: ${TABLE}.churned_before_success_handoff ;;
+    description: "Indicates whether the organization churned before completing the Success Handoff milestone"
+  }
+
 #}
 
 #{
