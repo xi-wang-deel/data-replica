@@ -207,12 +207,6 @@ view: peo_packages_funding {
     description: "Amount of the invoice included in the package"
   }
 
-  dimension: is_blocked_by_credit_control {
-    type: yesno
-    sql: ${TABLE}.is_blocked_by_credit_control ;;
-    description: "Flags if the package is blocked by credit  control"
-  }
-
 #}
 
 }

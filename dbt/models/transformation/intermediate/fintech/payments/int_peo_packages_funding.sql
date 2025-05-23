@@ -46,10 +46,6 @@ final as (
         pa.payroll_amount_wo_liabilities,
         ci.amount as invoice_amount,
         -- Booleans
-        pp.status in ('NEW')
-        and w.whitelisted_by_user_id is null
-        and pf.payroll_funding_id is not null
-        and ci.invoice_id is not null as is_blocked_by_credit_control,
 
         -- Dates
 

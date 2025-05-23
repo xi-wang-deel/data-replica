@@ -38,7 +38,6 @@ with final as (
         payroll_amount_wo_liabilities,
         invoice_amount,
         -- Booleans
-        is_blocked_by_credit_control,
 
         -- Dates
 
