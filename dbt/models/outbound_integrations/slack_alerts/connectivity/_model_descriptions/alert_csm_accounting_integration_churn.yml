@@ -1,0 +1,8 @@
+version: 2
+
+models:
+  - name: alert_csm_accounting_integration_churn
+    config:
+      group: connectivity
+    description: |
+      Generates Slack alerts for CSMs when an accounting integration is churned or deleted by a client.

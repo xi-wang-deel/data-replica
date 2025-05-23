@@ -5,6 +5,7 @@
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'slack_alerts',
     tags = ['slack_alerts'],
+    enabled = false
 ) }}
 
 with gp_outstanding_errors as (

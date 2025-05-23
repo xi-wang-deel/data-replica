@@ -488,22 +488,6 @@
     Here is the bi-weekly Legalsoft report on IC Withdrawal Fees
   model: alert_ddd_legalsoft_withdrawals
 
-- name: outstanding_errors_daily_alert
-  owner: connectivity
-  type: query_output_to_message
-  schedule_interval: '0 15 * * *'
-  channel: C07ECN04GPK
-  message: ''
-  model: alert_outstanding_errors_daily
-
-- name: csm_outstanding_errors_alert
-  owner: connectivity
-  type: query_output_to_message
-  schedule_interval: '0 14 * * 1,4'
-  channel: C086KAF1Z2R
-  message: ''
-  model: alert_csm_outstanding_errors
-
 - name: negative_deel_ai_conversations
   owner: connectivity
   type: query_output_to_message
@@ -511,6 +495,14 @@
   channel: C089LE11U4T
   message: ''
   model: alert_negative_deel_ai_conversations
+
+- name: alert_csm_accounting_integration_churn
+  owner: connectivity
+  type: query_output_to_message
+  schedule_interval: '0 8 1 * *'
+  channel: C08U9EAREAC
+  message: ''
+  model: alert_csm_accounting_integration_churn
 
 - name: zendesk_abusive_worker_alert
   owner: ops
