@@ -59,6 +59,8 @@ view: +deposit_reconciliations {
         source,
         type,
         invoice_status,
+        deposit_data_source,
+        deposit_data_description,
         refund_source_deposit_status,
         transaction_type,
         ns_created_by_email,

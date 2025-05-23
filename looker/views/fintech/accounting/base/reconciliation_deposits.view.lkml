@@ -106,6 +106,18 @@ view: deposit_reconciliations {
     description: "Status of the invoice"
   }
 
+  dimension: deposit_data_source {
+    type: string
+    sql: ${TABLE}.deposit_data_source ;;
+    description: "Source from which the transaction was derived (e.g. hourly_report, credit_note)"
+  }
+
+  dimension: deposit_data_description {
+    type: string
+    sql: ${TABLE}.deposit_data_description ;;
+    description: "Explains the logic applied to capture deposit/refund event"
+  }
+
   dimension: refund_source_deposit_status {
     type: string
     sql: ${TABLE}.refund_source_deposit_status ;;
