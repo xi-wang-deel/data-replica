@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: rpt_organizations_without_custom_redlines_access
+    config:
+      group: data_platform
+    description: |
+        This table is the S3 outbound_integration of rpt_organizations_without_custom_redlines_access. It's a base table for an S3 dump
+        that will provide CSV files according to the Engineering team needs.
+    columns:
+      - name: organization_id
+        description: |
+          This column contains the organization ids that has no custom redlines access.
+        data_tests:
+          - not_null

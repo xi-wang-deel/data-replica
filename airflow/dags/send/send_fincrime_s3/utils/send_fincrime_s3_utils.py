@@ -87,6 +87,14 @@ TABLES_TO_EXPORT = {
         "compression": "None",
         "schema": "dbt_deel_partner_hub",
     },
+    "rpt_organizations_without_custom_redlines_access": {
+        "s3_path": "external_data/organizations_without_custom_redlines_access",
+        "is_delta": False,
+        "add_date_folder": False,  # adds a date folder to the s3 path (YYYYMMDD)
+        "file_format": "csv_pipe_separated",
+        "compression": "None",
+        "single_file": True
+    }
 }
 
 # TODO: Check possibility of sending file compressed. if so, create a new SF Stage.
@@ -175,7 +183,7 @@ def extract_delta(
         # Added this if because the command removes the file extension for Single file copies
         if single_file:
             csv_file_name = (
-                f"{table_name}" + ".json" if file_format == "json_format" else ".csv"
+                f"{table_name}" + (".json" if file_format == "json_format" else ".csv")
             )
         else:
             csv_file_name = f"{table_name}"
