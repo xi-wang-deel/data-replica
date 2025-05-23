@@ -52,11 +52,32 @@ view: fact_payroll_components {
     description: "Entity mapping status id"
   }
 
+  dimension: payroll_component_category_id {
+    type: string
+    group_label: "IDs"
+    sql: ${TABLE}.payroll_component_category_id ;;
+    description: "ID of the payroll component category"
+  }
+
+  dimension: payroll_component_sub_category_id {
+    type: string
+    group_label: "IDs"
+    sql: ${TABLE}.payroll_component_sub_category_id ;;
+    description: "ID of the payroll component sub category"
+  }
+
   dimension: payroll_component_title {
     type: string
     group_label: "Component Information"
     sql: ${TABLE}.payroll_component_title ;;
     description: "Payroll component title"
+  }
+
+  dimension: unit_of_measure {
+    type: string
+    group_label: "Component Information"
+    sql: ${TABLE}.unit_of_measure ;;
+    description: "The unit of measure of the payroll component"
   }
 
   dimension: legal_entity_name {
@@ -113,6 +134,34 @@ view: fact_payroll_components {
     group_label: "Flags"
     sql: ${TABLE}.is_component_mapped_in_onboarding ;;
     description: "TRUE if the component was created before the first entity parallel cycle"
+  }
+
+  dimension: category_label {
+    type: string
+    group_label: "Category and Sub Category"
+    sql: ${TABLE}.category_label ;;
+    description: "Name of the category"
+  }
+
+  dimension: category_type {
+    type: string
+    group_label: "Category and Sub Category"
+    sql: ${TABLE}.category_type ;;
+    description: "Type of the category"
+  }
+
+  dimension: sub_category_label {
+    type: string
+    group_label: "Category and Sub Category"
+    sql: ${TABLE}.sub_category_label ;;
+    description: "Name of the sub category"
+  }
+
+  dimension: list_allowed_unit_of_measure {
+    type: string
+    group_label: "Category and Sub Category"
+    sql: ${TABLE}.list_allowed_unit_of_measure ;;
+    description: "List of all allowed unit of measure of the payroll component"
   }
 
   dimension_group: payroll_component_created {
