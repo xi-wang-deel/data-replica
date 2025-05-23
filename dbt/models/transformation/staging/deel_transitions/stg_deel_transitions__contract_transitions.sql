@@ -35,7 +35,7 @@ with final as (
     from {{ source('deel_transitions', 'contract_transitions') }}
     where
         _fivetran_deleted = false
-        and id != '5e99029b-a2f8-4283-bbb2-a4d0c7961779' -- TODO: temp fix until dev fix is in place
+        and id not in ('5e99029b-a2f8-4283-bbb2-a4d0c7961779', '167b1abe-d2a0-4a18-9020-8c1b24d95241') -- TODO: temp fix until dev fix is in place
 )
 
 select *

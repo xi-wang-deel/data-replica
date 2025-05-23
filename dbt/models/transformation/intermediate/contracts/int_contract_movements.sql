@@ -90,7 +90,6 @@ final as (
                 and ctr_old.transition_status != 'CANCELLED'
         left join {{ ref('int_contract_transitions') }} as ctr_new
             on oa.contract_id_next = ctr_new.new_contract_id
-    where unique_key != '23bbeb70ea9e73eb13f043a56a1d6d3c' --hotfix for duplicated entry
 
 )
 
