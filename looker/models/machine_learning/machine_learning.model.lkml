@@ -115,3 +115,9 @@ explore: product_complements {
     sql_on: ${product_complements.product_2} = ${dim_product_features_product_2.feature_name} ;;
   }
 }
+
+explore: fincrime_sanctioned_logins {
+  description: "This model displays sanctioned login activity for fincrime analysis"
+  label: "Finance | Fincrime Sanctioned Logins"
+  view_label: "» Finance Fincrime Sanctioned Logins"
+}

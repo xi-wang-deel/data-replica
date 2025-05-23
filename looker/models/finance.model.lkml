@@ -258,12 +258,6 @@ explore: rpt_fintech_revenue_monthly_org_contract {
   view_label: "» Fintech Pay-in Revenue per Org Contract"
 }
 
-explore: fincrime_sanctioned_logins {
-  description: "This model displays sanctioned login activity for fincrime analysis"
-  label: "Finance | Fincrime Sanctioned Logins"
-  view_label: "» Finance Fincrime Sanctioned Logins"
-}
-
 explore: rpt_fintech_revenue_monthly_rev_shift {
   description:
     "
