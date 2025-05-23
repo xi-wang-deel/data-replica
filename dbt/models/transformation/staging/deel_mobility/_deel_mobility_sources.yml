@@ -63,3 +63,5 @@ sources:
       - name: additional_form_requirements
       - name: notes
       - name: petition_ai_reviews
+      - name: case_dates
+      - name: case_agents

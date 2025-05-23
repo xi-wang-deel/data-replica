@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: int_mobility_case_dates
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This intermediate model contains due_date entries added to a case. For example RFE Deadline, Visa appointment due_dates.
+
+    columns:
+      - name: case_date_id
+        description: |
+          {{ doc("stg_deel_mobility__case_dates__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: case_id
+        description: |
+          {{ doc("stg_deel_mobility__case_dates__case_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_mobility__case_dates__organization_id") }}
+
+      - name: case_date_details
+        description: |
+          {{ doc("stg_deel_mobility__case_dates__details") }}
+
+      - name: case_date_name
+        description: |
+          {{ doc("stg_deel_mobility__case_dates__name") }}
+
+      - name: case_date_created_at
+        description: |
+          {{ doc("stg_deel_mobility__case_dates__created_at") }}
+
+      - name: case_date_deleted_at
+        description: |
+          {{ doc("stg_deel_mobility__case_dates__deleted_at") }}
+
+      - name: case_date_due_date
+        description: |
+          {{ doc("stg_deel_mobility__case_dates__due_date") }}
+
+      - name: case_date_updated_at
+        description: |
+          {{ doc("stg_deel_mobility__case_dates__updated_at") }}
