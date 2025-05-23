@@ -60,6 +60,14 @@ view: deposit_reconciliations {
     description: "Journal Entry ID from NetSuite transaction lines"
   }
 
+
+  dimension: contract_id {
+    type: string
+    group_label: " IDs"
+    sql: ${TABLE}.contract_id ;;
+    description: "References publiccontractid"
+  }
+
   dimension: ns_transaction_id {
     type: string
     group_label: " IDs"
@@ -96,6 +104,12 @@ view: deposit_reconciliations {
     type: string
     sql: ${TABLE}.invoice_status ;;
     description: "Status of the invoice"
+  }
+
+  dimension: refund_source_deposit_status {
+    type: string
+    sql: ${TABLE}.refund_source_deposit_status ;;
+    description: "Status of the refund_for_invoice_id"
   }
 
   dimension: deposit_currency {
@@ -169,6 +183,20 @@ view: deposit_reconciliations {
     value_format_name: decimal_0
     sql: ${TABLE}.rn_invoice_filter ;;
     description: "Sometimes the same refund appears in multiple JEs, which makes the sum of deposit_liabilities incorrect. This field will be used to calculate the correct total for deposit_liabilities"
+  }
+
+  dimension: contract_deposit_balance_lc {
+    type: number
+    value_format_name: decimal_0
+    sql: ${TABLE}.contract_deposit_balance_lc ;;
+    description: "Current contract balance in LC, used as a filter to identify negative balance contracts"
+  }
+
+  dimension: contract_deposit_balance_usd {
+    type: number
+    value_format_name: decimal_0
+    sql: ${TABLE}.contract_deposit_balance_usd ;;
+    description: "Current contract balance in usd, used as a filter to identify negative balance contracts"
   }
 
   dimension: close_match {

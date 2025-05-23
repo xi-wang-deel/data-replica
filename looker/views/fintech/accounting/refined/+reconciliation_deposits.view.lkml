@@ -53,11 +53,13 @@ view: +deposit_reconciliations {
   set: detail {
     fields: [
         invoice_id,
+        contract_id,
         ns_journal_entry_id,
         ns_account_number,
         source,
         type,
         invoice_status,
+        refund_source_deposit_status,
         transaction_type,
         ns_created_by_email,
         transaction_type,
@@ -69,8 +71,10 @@ view: +deposit_reconciliations {
         ns_usd_amount,
         diff_lc,
         diff_usd,
+        contract_deposit_balance_usd,
         match_case_description,
         ns_posting_date,
+        transacted_date,
         ns_transaction_date,
         invoice_updated_date
     ]
