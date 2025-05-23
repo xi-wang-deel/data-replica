@@ -355,11 +355,18 @@ class SnowflakeEstuaryPersistenceHook():
                 snowflake_table=snowflake_table
             )
 
-            primary_keys = (
+            table_primary_keys: list = (
                 estuary_collection_primary_keys.get(snowflake_schema.upper(), {}).get(snowflake_table.upper(), [])
             )
 
-            primary_keys_statement: str = ",".join(primary_keys).removeprefix("/").replace("/", ":")
+            primary_keys: str = list(
+                map(
+                    lambda primary_key: f'"{str(primary_key).removeprefix("/").upper()}"',
+                    table_primary_keys
+                )
+            )
+
+            primary_keys_statement: str = ",".join(primary_keys)
 
             if primary_keys_statement == "":
                 raise RuntimeError(
@@ -761,7 +768,7 @@ class SnowflakeEstuaryPersistenceHook():
 
                     primary_keys: str = list(
                         map(
-                            lambda primary_key: str(primary_key).removeprefix("/").replace("/", ":").upper(),
+                            lambda primary_key: str(primary_key).removeprefix("/").upper(),
                             table_primary_keys
                         )
                     )
