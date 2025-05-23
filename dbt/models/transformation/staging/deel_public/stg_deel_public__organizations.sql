@@ -34,6 +34,7 @@ with final as (
         approval_status as contract_creation_approval_policy_status,
         headquarters_country,
         integration_settings,
+        current_onboarding_status,
 
         -- Numbers
         eor_deposit_months,
@@ -82,6 +83,7 @@ with final as (
         eor_early_invoice_enabled_at,
         is_insights_enabled_updated_at as insights_enabled_at,
         white_label_enabled_at as whitelabel_enabled_at,
+        current_onboarding_status_date as current_onboarding_status_updated_at,
         createdat as created_at,
         updatedat as updated_at
     from {{ source('deel_public', 'organizations') }}

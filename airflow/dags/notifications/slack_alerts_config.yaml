@@ -912,3 +912,27 @@
 
     cc: <@UU056J6L9SM8>
   model: alert_fintech_child_invoice_missing_description
+
+- name: nps_monthly_quarterly_survey_audience_clients
+  owner: ops
+  type: send_query_results
+  schedule_interval: '0 7 5 *  *'
+  channel: C07N670A1R7
+  message: |
+    :mag: <@U04GUC9AAR4>
+    
+    Find below the Client audience file for the Quarterly NPS distribution. :deel-speed:
+
+  model: alert_nps_monthly_quarterly_survey_audience_clients
+
+- name: nps_monthly_quarterly_survey_audience_workers
+  owner: ops
+  type: send_query_results
+  schedule_interval: '0 7 5 *  *'
+  channel: C07N670A1R7
+  message: |
+    :mag: <@U04GUC9AAR4>
+    
+    Find below the Workers audience file for the Quarterly NPS distribution. :deel-speed:
+
+  model: alert_nps_monthly_quarterly_survey_audience_workers

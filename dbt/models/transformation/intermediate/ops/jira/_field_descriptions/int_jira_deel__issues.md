@@ -490,6 +490,34 @@ Source: JIRA customfield_15142 -
 Business Owner: abdur.siddiqui@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_12850_sfdc_link %}
+RSD Project: RFP - SFDC Link -
+label: RFP - SFDC Link
+Source: JIRA customfield_12850 -
+Business Owner: sudheer.abbaraju@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_21136_google_drive_link %}
+RSD Project: RFP - Google Drive Link -
+label: RFP - Google Drive Link
+Source: JIRA customfield_21136 -
+Business Owner: sudheer.abbaraju@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_21137_skypher_link %}
+RSD Project: RFP - Skypher Link -
+label: RFP - Skypher Link
+Source: JIRA customfield_21137 -
+Business Owner: sudheer.abbaraju@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_19518_monthly_automation_hours %}
+PSP Project: Monthly Automation Hours -
+label: Monthly Automation Hours
+Source: JIRA customfield_19518 -
+Business Owner: oleksandr.shtanoprud@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__customfield_14454_operational_impact %}
 GTM Project:  Operation Impact
 label: GTM - Release Operation Impact

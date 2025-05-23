@@ -30,6 +30,8 @@ final as (
         b.location,
         b.location_details,
         b.salesforce_opportunity_id,
+        b.problem_statement,
+        b.expected_outcome,
         {{ dbt_utils.generate_surrogate_key(['b.requestor_email_address']) }} as requestor_email_id,
         b.attendees_email_list,
         b.attendees_name_list,

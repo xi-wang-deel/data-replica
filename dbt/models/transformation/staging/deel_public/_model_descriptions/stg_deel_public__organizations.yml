@@ -248,3 +248,11 @@ models:
       - name: integration_settings
         description: |
           {{ doc("deel_public_organization__integration_settings") }}
+
+      - name: current_onboarding_status
+        description: |
+          {{ doc("deel_public_organization__current_onboarding_status") }}
+
+      - name: current_onboarding_status_updated_at
+        description: |
+          {{ doc("deel_public_organization__current_onboarding_status_updated_at") }}

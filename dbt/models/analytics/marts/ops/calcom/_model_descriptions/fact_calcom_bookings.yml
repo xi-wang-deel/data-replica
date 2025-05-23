@@ -69,6 +69,14 @@ models:
         description: |
           {{ doc("stg_api_calcom_deel__bookings__salesforce_opportunity_id") }}
 
+      - name: problem_statement
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__problem_statement") }}
+
+      - name: expected_outcome
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__expected_outcome") }}
+
       - name: requestor_email_id
         description: |
           {{ doc("fact_calcom_bookings__requestor_email_id") }}

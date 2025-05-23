@@ -72,6 +72,14 @@ Specific details of the location, such as a meeting URL or phone number.
 The Salesforce Opportunity ID associated with the booking, if applicable.
 {% enddocs %}
 
+{% docs stg_api_calcom_deel__bookings_v2__problem_statement %}
+This field captures the core issue or user challenge that the booking is intended to address. It reflects the primary reason a user is scheduling a meeting, often related to support, onboarding, or a specific product concern.
+{% enddocs %}
+
+{% docs stg_api_calcom_deel__bookings_v2__expected_outcome %}
+This field describes what the user hopes to achieve or resolve through the meeting. It provides context on user intent and helps assess whether the meeting objectives align with the problem statement.
+{% enddocs %}
+
 {% docs stg_api_calcom_deel__bookings_v2__booking_team_name %}
 The name of the team assigned to the call invite in the booking (currently always null in V2).
 {% enddocs %}

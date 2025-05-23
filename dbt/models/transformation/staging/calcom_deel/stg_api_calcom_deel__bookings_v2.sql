@@ -56,6 +56,8 @@ final as (
             when position('deel--dealhub.' in parsed_responses ['salesforceopp']::string) > 0
                 then regexp_substr(parsed_responses['salesforceopp']::string, 'opportunityId=([A-Za-z0-9]+)&isdtp=', 1, 1, 'e', 1)
         end as salesforce_opportunity_id,
+        parsed_responses:probstatement::string as problem_statement,
+        parsed_responses:expoutcome::string as expected_outcome,
         parse_json(eventtype):slug::string as event_type_slug,
         null as booking_team_name,  -- Placeholder
 

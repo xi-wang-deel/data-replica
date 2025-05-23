@@ -234,3 +234,14 @@ headquarters country code given by the client during signup
 {% docs deel_public_organization__integration_settings %}
 JSON object containing all the integrations linked to an organization. These can be enabled, disabled or requested.
 {% enddocs %}
+
+{% docs deel_public_organization__current_onboarding_status %}
+Indicates the latest known onboarding status of an organization in the Deel platform.  
+Possible values include statuses such as'in_progress', 'completed', and 'null'.  
+This field reflects the current state of the onboarding process and helps track an organization's progress through the onboarding pipeline.
+{% enddocs %}
+
+{% docs deel_public_organization__current_onboarding_status_updated_at %}
+Timestamp indicating the last time the `current_onboarding_status` field was updated.  
+Useful for understanding when the onboarding status last changed and for tracking recent activity or delays in the onboarding process.
+{% enddocs %}

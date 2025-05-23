@@ -461,6 +461,22 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_15142_number_of_questions_escalated") }}
 
+      - name: customfield_12850_sfdc_link
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_12850_sfdc_link") }}
+
+      - name: customfield_21136_google_drive_link
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_21136_google_drive_link") }}
+
+      - name: customfield_21137_skypher_link
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_21137_skypher_link") }}
+
+      - name: customfield_19518_monthly_automation_hours
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19518_monthly_automation_hours") }}
+
       - name: customfield_14454_operational_impact
         description: |
           {{ doc("int_jira_deel_issues__customfield_14454_operational_impact") }}
