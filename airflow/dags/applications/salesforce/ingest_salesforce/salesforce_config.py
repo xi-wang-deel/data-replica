@@ -23,6 +23,7 @@ MODELS_CONFIG = {
         "schedule_interval": "0 */6 * * *",
         "salesforce_object": "Account",
         "ingestion_type": "upsert",
+        "skip_old_failed": True,
         "column_mappings": {
             "ACCOUNT_ID": "ID",
             "DEEL_SURVEY_ANSWER_ACCOUNTING": "Deel_Survey_Answer_Accounting__c",
@@ -44,6 +45,12 @@ MODELS_CONFIG = {
             "sub_region_enriched": "sub_region_data_vendor__c",
             "segment_enriched": "segment_data_vendor__c",
             "num_employees_enriched": "employee_count_data_vendor__c",
+            "account_industry": "industry_data_vendor__c",
+            "region_enriched": "region_data_vendor__c",
+            "hq_country_iso_2_enriched_source": "country_source_data_vendor__c",
+            "hq_country_iso_2_enriched_sources_list": "country_all_data_vendors__c",
+            "num_employees_enriched_source": "employee_count_source_data_vendor__c",
+            "num_employees_sources_list": "employee_count_all_data_vendors__c",
         },
     },
     "cross_sell_eligibility": {
@@ -55,6 +62,7 @@ MODELS_CONFIG = {
         "column_mappings": {
             "account_id": "Account__c",
             "product_name_id": "Product__c",
+            "last_saas_revenue_date": "LastPaidDate__c",
         },
     },
     "referral": {
