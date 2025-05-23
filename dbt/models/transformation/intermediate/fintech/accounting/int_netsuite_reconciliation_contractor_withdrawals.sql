@@ -140,6 +140,7 @@ payout_withdrawals as (  /* source: payout_withdrawals -  contractor withdrawals
         b.transaction_id,
         b.profile_id,
         b.tms_reconciliation_id,
+        null as failed_payout_financial_transaction_id,
         ns.ns_journal_entry_id,
         ns.ns_profile_id,
         null as ns_transaction_id,
@@ -193,6 +194,7 @@ payout_client_refund as ( /* source: payout_client_refund - refunds joined with 
         b.transaction_id,
         b.profile_id,
         b.tms_reconciliation_id,
+        null as failed_payout_financial_transaction_id,
         ns.ns_journal_entry_id,
         ns.ns_profile_id,
         ns.ns_transaction_id,
@@ -250,6 +252,7 @@ early_payout_revenue as ( /* source: early_payout_revenues -  */
         b.transaction_id,
         b.profile_id,
         b.tms_reconciliation_id,
+        null as failed_payout_financial_transaction_id,
         ns.ns_journal_entry_id,
         ns.ns_profile_id,
         ns.ns_transaction_id,
@@ -302,6 +305,7 @@ deel_advance_payout_and_fee as ( /* source: deel_advance_payout_and_fee -  */
         b.transaction_id,
         b.profile_id,
         b.tms_reconciliation_id,
+        null as failed_payout_financial_transaction_id,
         ns.ns_journal_entry_id,
         ns.ns_profile_id,
         null as ns_transaction_id,
@@ -353,6 +357,7 @@ payout_null_subtype as ( /* source: payout_null_subtype  */
         b.transaction_id,
         b.profile_id,
         b.tms_reconciliation_id,
+        null as failed_payout_financial_transaction_id,
         null as ns_journal_entry_id,
         null as ns_profile_id,
         null as ns_transaction_id,
@@ -405,6 +410,7 @@ lc_pair_advance_out as ( /* source: lc_pair_advance_out  */
         b.transaction_id,
         b.profile_id,
         b.tms_reconciliation_id,
+        null as failed_payout_financial_transaction_id,
         null as ns_journal_entry_id,
         null as ns_profile_id,
         null as ns_transaction_id,
@@ -476,6 +482,7 @@ payout_transaction_not_implemented as (
         b.transaction_id,
         b.profile_id,
         b.tms_reconciliation_id,
+        null as failed_payout_financial_transaction_id,
         null as ns_journal_entry_id,
         null as ns_profile_id,
         null as ns_transaction_id,
@@ -555,6 +562,7 @@ transaction_netsuite_only as (
         null as transaction_id,
         null as profile_id,
         ns.reconciliation_id as tms_reconciliation_id,
+        pfr.financial_transaction_id_payout as failed_payout_financial_transaction_id,
         ns.journal_entry_id as ns_journal_entry_id,
         ns.profile_id as ns_profile_id,
         ns.transaction_id as ns_transaction_id,
@@ -607,6 +615,9 @@ transaction_netsuite_only as (
             on
                 ns.external_id like 'CONTRACTOR_WITHDRAWAL:%'
                 and ns.reconciliation_id = fw.withdrawal_reconciliation_id
+        left join {{ ref('int_fintech_payout_failed_and_returned') }} as pfr
+            on
+                ns.reconciliation_id = pfr.reconciliation_id_payout
     where
         t.ns_transaction_id is null
         and ns.usd_amount < 0
@@ -635,11 +646,19 @@ joined_platform_profile_id as (
     left join unique_contractor_profile as p on p.profile_id=u.ns_profile_id
 ),
 
+filter_transactions as (
+    select
+        *
+    from joined_platform_profile_id
+    where source != 'lc_pair_advance_out'
+),
+
 final as ( /* final table */
     select
         -- IDs
         {{ dbt_utils.generate_surrogate_key(['transaction_id',
                                             'tms_reconciliation_id',
+                                            'failed_payout_financial_transaction_id',
                                             'ns_repayment_id',
                                             'ns_transaction_id',
                                             'ns_transaction_line_id',
@@ -650,6 +669,7 @@ final as ( /* final table */
         transaction_id,
         profile_id,
         tms_reconciliation_id,
+        failed_payout_financial_transaction_id,
         ns_journal_entry_id,
         ns_profile_id,
         ns_transaction_id,
@@ -708,6 +728,7 @@ final as ( /* final table */
                 then 'Case 13: Possible failed withdrawal un-matched'
             when ns_external_id like 'CARD_ORDERED:%' then 'Case 14: Card ordered transaction'
             when is_netsuite_profile_in_contractor_balance = false then 'Case 15: Netsuite profile_id not in contractor balance'
+            when source = 'netsuite_only' and failed_payout_financial_transaction_id is not null then 'Case 16: Failed withdrawal match'
             else 'Case 99: other'
         end as match_case_description,
 
@@ -736,7 +757,7 @@ final as ( /* final table */
 
         -- Semi-structured data
 
-    from joined_platform_profile_id
+    from filter_transactions
 )
 
 select *

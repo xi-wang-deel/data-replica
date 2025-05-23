@@ -823,6 +823,13 @@ joined_platform_profile_id as (
     left join unique_contractor_profile as p on p.profile_id=u.ns_profile_id
 ),
 
+filter_transactions as (
+    select
+        *
+    from joined_platform_profile_id
+    where source != 'lc_pair_advance_in'
+),
+
 final as (
     select
         -- IDs
@@ -922,7 +929,7 @@ final as (
 
         -- Semi-structured data
 
-    from joined_platform_profile_id
+    from filter_transactions
 )
 
 select *

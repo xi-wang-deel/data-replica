@@ -48,6 +48,10 @@ Contractor profile ID
 Treasury financial transaction reconciliation -id
 {% enddocs %}
 
+{% docs int_netsuite_reconciliation_contractor_withdrawals__failed_payout_financial_transaction_id %}
+Reconciliation id for failed payout
+{% enddocs %}
+
 {% docs int_netsuite_reconciliation_contractor_withdrawals__transaction_id %}
 Platform Transaction ID
 {% enddocs %}
