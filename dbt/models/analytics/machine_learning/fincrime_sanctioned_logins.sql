@@ -1,4 +1,4 @@
--- rpt_fincrime_sanctioned_logins.sql
+-- fincrime_sanctioned_logins.sql
 
 {{ config(
     materialized = 'table',

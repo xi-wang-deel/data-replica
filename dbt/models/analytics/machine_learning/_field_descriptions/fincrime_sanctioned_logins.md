@@ -1,4 +1,4 @@
-# rpt_fincrime_sanctioned_logins
+# fincrime_sanctioned_logins
 
 {% docs rpt_fincrime_sanctioned_logins__profile_id %}
 Link to profile table

@@ -24,7 +24,6 @@ include: "/looker/views/reporting/finance/*/*rpt_fintech_revenue_monthly_rev_str
 include: "/looker/views/reporting/finance/*/*rpt_fintech_revenue_monthly_org_contract.view.lkml"
 include: "/looker/views/reporting/finance/*/*rpt_fintech_revenue_monthly_rev_shift.view.lkml"
 include: "/looker/views/reporting/revenue_reconciliation/*/*rpt_open_invoice_reconciliation.view.lkml"
-include: "/looker/views/reporting/finance/*/*rpt_fincrime_sanctioned_logins.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -259,7 +258,7 @@ explore: rpt_fintech_revenue_monthly_org_contract {
   view_label: "» Fintech Pay-in Revenue per Org Contract"
 }
 
-explore: rpt_fincrime_sanctioned_logins {
+explore: fincrime_sanctioned_logins {
   description: "This model displays sanctioned login activity for fincrime analysis"
   label: "Finance | Fincrime Sanctioned Logins"
   view_label: "» Finance Fincrime Sanctioned Logins"

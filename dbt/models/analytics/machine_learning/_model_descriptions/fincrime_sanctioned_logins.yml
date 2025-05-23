@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: rpt_fincrime_sanctioned_logins
+  - name: fincrime_sanctioned_logins
     config:
       group: finance
     description:  |

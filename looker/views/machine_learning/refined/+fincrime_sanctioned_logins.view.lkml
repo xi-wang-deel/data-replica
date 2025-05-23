@@ -1,9 +1,9 @@
-include: "../base/rpt_fincrime_sanctioned_logins.view.lkml"
+include: "../base/fincrime_sanctioned_logins.view.lkml"
 
-view: +rpt_fincrime_sanctioned_logins {
+view: +fincrime_sanctioned_logins {
   sql_table_name:
-    -- if dev -- dev_analytics.rpt_finance.rpt_fincrime_sanctioned_logins
-    -- if prod -- analytics.rpt_finance.rpt_fincrime_sanctioned_logins
+    -- if dev -- dev_analytics.dbt_machine_learning.fincrime_sanctioned_logins
+    -- if prod -- analytics.dbt_machine_learning.fincrime_sanctioned_logins
     ;;
   
 ##################
