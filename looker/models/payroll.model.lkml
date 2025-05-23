@@ -76,6 +76,8 @@ include: "/looker/views/deel_growth/sales/*/*.view.lkml"
 
 include: "/looker/views/reporting/payroll/*/*"
 
+include: "/looker/views/fintech/payments/*/*template_mappings.view.lkml"
+
 
 ################
 #---EXPLORES---#
@@ -817,6 +819,14 @@ explore: dim_gp_employments {
     relationship: many_to_one
     sql_on: ${dim_gp_employments.payroll_settings_id} = ${dim_payroll_settings.payroll_settings_id};;
   }
+
+  join: template_mappings {
+    view_label: "Template Mappings"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${template_mappings.legal_entity_id} ;;
+  }
+
 
   join: dim_legal_entity {
     view_label: "Legal Entities"
