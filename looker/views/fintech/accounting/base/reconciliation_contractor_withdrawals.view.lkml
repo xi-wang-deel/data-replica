@@ -52,6 +52,13 @@ view: reconciliation_contractor_withdrawals {
     description: "Treasury financial transaction reconciliation -id"
   }
 
+  dimension: failed_payout_financial_transaction_id {
+    type: string
+    group_label: " IDs"
+    sql: ${TABLE}.failed_payout_financial_transaction_id ;;
+    description: "Financial transaction id for failed payout"
+  }
+
   dimension: ns_journal_entry_id {
     type: string
     group_label: " IDs"
