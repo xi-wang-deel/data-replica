@@ -60,6 +60,20 @@ product_interest as (
     group by 1
 ),
 
+-- Fix for DR-24573
+orgs_to_exclude as (
+    select org.organization_id
+    from {{ ref('stg_deel_public__organizations') }} as org
+        inner join {{ ref('stg_deel_onboarding__entities') }} as e1
+            on org.organization_id = e1.external_id and e1.type = 'ORGANIZATION'
+        inner join {{ ref('stg_deel_onboarding__active_products') }} as ap
+            on e1.entity_id = ap.entity_id
+        inner join {{ ref('stg_deel_onboarding__products') }} as p
+            on ap.product_id = p.product_id and p.product_slug <> 'hris_activation_list'
+    group by all
+    having count(distinct ap.product_id) > 1
+),
+
 final as (
     select
         onb.organization_id,
@@ -114,6 +128,9 @@ final as (
 
         -- these dimensions are for AB testing, will get deleted
         case
+            when
+                onb.organization_id in (select ox.organization_id from orgs_to_exclude as ox) and onb.organization_created_at < '2025-05-23'
+                then false
             when is_eor_ic_onboarding and onb.organization_created_at > '2025-04-29' and org.salesforce_lead_id is null then true
             when is_eor_ic_onboarding and onb.organization_created_at > '2025-05-12' then true
             else false

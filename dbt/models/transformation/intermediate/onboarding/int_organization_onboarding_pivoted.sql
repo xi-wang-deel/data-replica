@@ -13,6 +13,8 @@
         default=['None']
 ) %}
 
+{% set steps = steps | reject('equalto', 'basic_create_client_account') | list %}
+
 {% set checklist_types = dbt_utils.get_column_values(
         table=ref('int_organization_onboarding_steps'),
         column='checklist_type',
@@ -33,7 +35,10 @@ base_steps as (
     select
         product.product_slug as checklist_type,
         entity_data.organization_id,
-        step.completed_at as step_completed_at,
+        case
+            when step.description = 'step.basic_create_client_account.description' then step.created_at
+            else step.completed_at
+        end as step_completed_at,
         de_step.is_dismissible,
         checklist.created_at
     from {{ ref('stg_deel_onboarding__checklists') }} as checklist
@@ -129,7 +134,10 @@ pivot_steps as (
         {% for step in steps %}
             {{ step }}_step_at is not null as is_{{ step }}_step_completed,
         {% endfor %}
-        max(case when current_step = 'first_profile_completed' then current_step_completed_at end) as first_profile_completed_at
+        max(case when current_step = 'first_profile_completed' then current_step_completed_at end) as first_profile_completed_at,
+        -- Override 'basic_create_client_account' step logic
+        organization_created_at as basic_create_client_account_step_at,
+        basic_create_client_account_step_at is not null as is_basic_create_client_account_step_completed
     from
         {{ ref('int_organization_onboarding_steps') }}
     group by
@@ -158,16 +166,18 @@ pre_final as (
         --    or onboarding step in their profile onboarding funnel
         coalesce(pivot_steps.first_profile_completed_at, at_least_one_client.at_least_one_client_completed_at) as signup_completed_at,
         invoice_data_orgs.first_paid_invoice_at,
+        pivot_steps.basic_create_client_account_step_at,
+        pivot_steps.is_basic_create_client_account_step_completed,
         {% for checklist_type in checklist_types %}
             pivot_checklist_completions.{{ checklist_type }}_completed_at,
         {% endfor %}
         {% for checklist_type in checklist_types %}
             pivot_checklist_completions.{{ checklist_type }}_completed_at is not null as is_{{ checklist_type }}_completed,
         {% endfor %}
-        {% for step in steps %}
+    {% for step in steps %}
             pivot_steps.{{ step }}_step_at,
         {% endfor %}
-        {% for step in steps %}
+    {% for step in steps %}
             pivot_steps.is_{{ step }}_step_completed
         {% if not loop.last %}, {% endif %}
         {% endfor %}

@@ -55,3 +55,7 @@ Timestamp of when the organization was created
 {% docs dim_signup_and_onboarding_organization_steps__previous_step_completed_at %}
 Timestamp of when the previous step was completed
 {% enddocs %}
+
+{% docs dim_signup_and_onboarding_organization_steps__minutes_spent_since_org_creation %}
+Minutes spent between Org creation and current step completion. 
+{% enddocs %}

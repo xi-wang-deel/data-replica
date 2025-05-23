@@ -35,7 +35,10 @@ new_onboarding_framework_org_events as ( -- obtaining the onboarding steps from 
     select
         entity.external_id as organization_id,
         default_step.slug as current_step,
-        step.completed_at::timestamp as current_step_completed_at,
+        case
+            when step.description = 'step.basic_create_client_account.description' then step.created_at
+            else step.completed_at::timestamp
+        end as current_step_completed_at,
         product.product_slug as checklist_type
     from {{ ref('stg_deel_onboarding__checklists') }} as checklist
         inner join {{ ref('stg_deel_onboarding__steps') }} as step
@@ -50,7 +53,10 @@ new_onboarding_framework_org_events as ( -- obtaining the onboarding steps from 
             on active_product.product_id = product.product_id
     where
         lower(step.status) = 'done'
-        and step.completed_at::timestamp is not null
+        and (
+            step.completed_at::timestamp is not null
+            or (step.completed_at::timestamp is null and step.description = 'step.basic_create_client_account.description')
+        )
         and lower(entity.type) = 'organization'
         and step.visible
     -- fetching the most recent checklist (temporary until product finds solution)

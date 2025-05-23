@@ -37,6 +37,7 @@ final as (
         checklist_type,
         current_step_completed_at,
         organization_created_at,
+        datediff(minute, organization_created_at, current_step_completed_at) as minutes_spent_since_org_creation,
         profile_type,
         previous_step,
         previous_step_completed_at,

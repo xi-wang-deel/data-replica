@@ -67,3 +67,7 @@ models:
       - name: previous_step_completed_at
         description: |
           {{ doc("dim_signup_and_onboarding_organization_steps__previous_step_completed_at") }}
+        
+      - name: minutes_spent_since_org_creation
+        description: |
+          {{ doc("dim_signup_and_onboarding_organization_steps__minutes_spent_since_org_creation") }}
