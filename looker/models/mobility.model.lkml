@@ -260,6 +260,22 @@ explore:  deel_mobility_visa_applicants {
     sql_on: ${cases.case_id} = ${cases_tags.case_id};;
   }
 
+  join: case_dates {
+    from: fact_mobility_case_dates
+    view_label: "MBP Case Dates"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${cases.case_id} = ${case_dates.case_id};;
+  }
+
+  join: case_teams {
+    from: fact_mobility_case_agents
+    view_label: "MBP Case Teams"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${cases.case_id} = ${case_teams.case_id};;
+  }
+
   join: linked_cases {
     from: fact_mobility_cases
     view_label: "MBP Linked Cases"

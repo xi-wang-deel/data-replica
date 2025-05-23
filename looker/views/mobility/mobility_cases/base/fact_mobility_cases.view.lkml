@@ -440,6 +440,12 @@ view: fact_mobility_cases {
     description: "The last time the client received an update from the team by means of an external note"
   }
 
+  dimension: last_external_note {
+    type: string
+    sql: ${TABLE}.last_external_note ;;
+    description: "Last note sent to the client for the case"
+  }
+
   dimension_group: created_at {
     type: time
     timeframes: [
@@ -624,6 +630,12 @@ view: fact_mobility_cases {
     type: string
     sql: ${TABLE}.current_process_status ;;
     description: "Status of the current case process"
+  }
+
+  dimension: current_process_description {
+    type: string
+    sql: ${TABLE}.current_process_description ;;
+    description: "Reason/purpose of the current process"
   }
 
   dimension: shipping_agent_name {

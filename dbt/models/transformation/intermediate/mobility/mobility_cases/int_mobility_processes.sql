@@ -95,6 +95,7 @@ final as (
         process.rfe_deadline_date is not null as has_rfe,
         is_closed and process.updated_at < process.expected_completion_date as is_completed_before_eta,
         process.purpose,
+        process.description,
 
         -- process status duration data
         {% for status in statuses %}

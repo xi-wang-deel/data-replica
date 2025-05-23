@@ -154,6 +154,12 @@ view: fact_mobility_processes {
     description: "Process Status kind"
   }
 
+  dimension: description {
+    type: string
+    sql: ${TABLE}.description ;;
+    description: "Process Purpose/reason"
+  }
+
   dimension: process_status_order {
     type: number
     sql: ${TABLE}.process_status_order ;;

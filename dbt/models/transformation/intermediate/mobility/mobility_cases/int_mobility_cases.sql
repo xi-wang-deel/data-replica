@@ -173,7 +173,8 @@ last_public_note as (
 -- we get the last note added for the client to see, this will tell us the last time they were updated
     select
         pr.case_id,
-        nt.created_at
+        nt.created_at,
+        nt.message
     from
         {{ ref('int_mobility_notes') }} as nt
         left join {{ ref('stg_deel_mobility__processes') }} as pr
@@ -226,6 +227,7 @@ final as (
         process.process_status_name as current_process_status,
         process.agent as current_process_assignee,
         process.last_status_change_at as current_process_last_status_change_at,
+        process.description as current_process_description,
 
         -- other case data
         cases.status,
@@ -263,6 +265,7 @@ final as (
         lpn.created_at is not null as has_external_note,
         purpose.case_purposes,
         psad.number_of_awaiting_documents_statuses,
+        lpn.message as last_external_note,
 
         -- slas data
         cases.expected_completion_date,
