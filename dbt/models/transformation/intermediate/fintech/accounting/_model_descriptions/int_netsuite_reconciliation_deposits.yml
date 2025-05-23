@@ -27,6 +27,10 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_deposits__ns_journal_entry_id") }}
 
+      - name: contract_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__contract_id") }}          
+
       - name: ns_created_by_email
         description: |
           {{ doc("int_netsuite_transaction_lines__created_by_email") }}          
@@ -50,6 +54,14 @@ models:
       - name: diff_usd
         description: |
           {{ doc("int_netsuite_reconciliation_deposits__diff_usd") }}
+
+      - name: contract_deposit_balance_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__contract_deposit_balance_lc") }}
+
+      - name: contract_deposit_balance_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__contract_deposit_balance_usd") }}          
 
       - name: rn_invoice_filter
         description: |
@@ -102,6 +114,18 @@ models:
       - name: source
         description: |
           {{ doc("int_netsuite_reconciliation_deposits__source") }}
+
+      - name: refund_source_deposit_status
+        description: |
+          {{ doc("int_deposits__refund_source_deposit_status") }}
+
+      - name: deposit_data_source
+        description: |
+          {{ doc("int_deposits__data_source") }}
+
+      - name: deposit_data_description
+        description: |
+          {{ doc("int_deposits__data_description") }}   
 
       - name: transaction_type
         description: |

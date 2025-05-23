@@ -27,6 +27,10 @@ models:
         description: |
           {{ doc("int_deposits__parent_invoice_id") }}
 
+      - name: refund_for_invoice_id
+        description: |
+          {{ doc("int_deposits__refund_for_invoice_id") }}          
+
       - name: organization_id
         description: |
           {{ doc("int_deposits__organization_id") }}
@@ -42,6 +46,10 @@ models:
       - name: data_source
         description: |
           {{ doc("int_deposits__data_source") }}
+
+      - name: data_description
+        description: |
+          {{ doc("int_deposits__data_description") }}          
 
       - name: transaction_type
         description: |
@@ -67,6 +75,10 @@ models:
         description: |
           {{ doc("int_deposits__status") }}
 
+      - name: refund_source_deposit_status
+        description: |
+          {{ doc("int_deposits__refund_source_deposit_status") }}          
+
       - name: amount
         description: |
           {{ doc("int_deposits__amount") }}
@@ -86,3 +98,7 @@ models:
       - name: paid_at
         description: |
           {{ doc("int_deposits__paid_at") }}
+
+      - name: transacted_date
+        description: |
+          {{ doc("int_deposits__transacted_date") }}          

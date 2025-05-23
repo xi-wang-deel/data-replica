@@ -246,7 +246,7 @@ final as (
                 or (c.shield_status = 'failed' and c.status = 'refunded')
                 or (c.shield_status = 'refunded' and c.status = 'refunded')
                 then 'deposit_status'
-        end as refund_source,
+        end as deposit_refund_source,
         -- Numerics
         c.shield_amount,
         c.shield_amount_usd,
@@ -264,7 +264,7 @@ final as (
 
         -- Booleans
         sdr.refunded_off_platform,
-        refund_source is not null as is_refunded,
+        deposit_refund_source is not null as has_deposit_refund,
         -- Dates
         -- Timestamps
         fi.issued_at,

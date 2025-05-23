@@ -16,6 +16,10 @@ Identifier of the contract related to the deposit or refund
 Parent invoice associated with the current invoice, when applicable
 {% enddocs %}
 
+{% docs int_deposits__refund_for_invoice_id %}
+Deposit invoice_id of the refund
+{% enddocs %}
+
 {% docs int_deposits__organization_id %}
 Identifier for the organization responsible for the invoice
 {% enddocs %}
@@ -30,6 +34,10 @@ Type of deposit or refund (e.g. eor, gp, shield)
 
 {% docs int_deposits__data_source %}
 Source from which the transaction was derived (e.g. hourly_report, credit_note)
+{% enddocs %}
+
+{% docs int_deposits__data_description %}
+Explains the logic applied to capture deposit/refund event
 {% enddocs %}
 
 {% docs int_deposits__transaction_type %}
@@ -50,6 +58,10 @@ Currency in which the payment was made
 
 {% docs int_deposits__status %}
 Status of the invoice related to the deposit or refund
+{% enddocs %}
+
+{% docs int_deposits__refund_source_deposit_status %}
+Status of the refund_for_invoice_id
 {% enddocs %}
 
 {% docs int_deposits__contract_status %}
@@ -74,4 +86,8 @@ Timestamp when the invoice was issued
 
 {% docs int_deposits__paid_at %}
 Timestamp when the invoice was paid
+{% enddocs %}
+
+{% docs int_deposits__transacted_date %}
+Date used in NS for the posting date
 {% enddocs %}

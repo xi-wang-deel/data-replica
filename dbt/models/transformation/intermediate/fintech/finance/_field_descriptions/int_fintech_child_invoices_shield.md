@@ -38,7 +38,7 @@ Status of the shield invoice (e.g. paid, refunded, processing)
 Status of the refund invoice for shield deposits
 {% enddocs %}
 
-{% docs int_fintech_child_invoices_shield__refund_source %}
+{% docs int_fintech_child_invoices_shield__deposit_refund_source %}
 Source that the model uses to define the refund: credit note, off-platform or deposit status
 {% enddocs %}
 
@@ -114,7 +114,7 @@ This is the amount in USD corresponding to the amount being charged extra.
 Indicates if the refund was processed off-platform
 {% enddocs %}
 
-{% docs int_fintech_child_invoices_shield__is_refunded %}
+{% docs int_fintech_child_invoices_shield__has_deposit_refund %}
 Boolean flag indicating if the invoice is considered refunded
 {% enddocs %}
 

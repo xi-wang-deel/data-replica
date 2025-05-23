@@ -16,16 +16,19 @@ with final as (
         invoice_id,
         contract_id,
         parent_invoice_id,
+        refund_for_invoice_id,
         organization_id,
         recipient_legal_entity_id,
         -- Strings
         type,
         data_source,
+        data_description,
         transaction_type,
         deposit_type,
         currency,
         payment_currency,
         status,
+        refund_source_deposit_status,
         contract_status,
         -- Numerics
         amount,
@@ -34,7 +37,8 @@ with final as (
         is_refunded_off_platform,
         -- Dates
         -- Timestamps
-        issued_at
+        issued_at,
+        transacted_date
         -- Semi-structured data
     from {{ ref('int_deposits') }}
 )

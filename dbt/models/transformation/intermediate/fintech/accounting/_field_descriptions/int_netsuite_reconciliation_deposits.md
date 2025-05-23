@@ -63,6 +63,14 @@ Indicates whether the difference between usd_amount and ns_usd_amount is less th
 Local currency amount from the deposit
 {% enddocs %}
 
+{% docs int_netsuite_reconciliation_deposits__contract_deposit_balance_lc %}
+Current contract balance in LC, used as a filter to identify negative balance contracts
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_deposits__contract_deposit_balance_usd %}
+Current contract balance in usd, used as a filter to identify negative balance contracts
+{% enddocs %}
+
 {% docs int_netsuite_reconciliation_deposits__rn_invoice_filter %}
 Sometimes the same refund appears in multiple JEs, which makes the sum of deposit_liabilities incorrect
 This field will be used to calculate the correct total for deposit_liabilities

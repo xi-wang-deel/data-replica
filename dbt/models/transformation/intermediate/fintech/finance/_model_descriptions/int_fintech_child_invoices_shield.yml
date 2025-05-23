@@ -76,9 +76,9 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices_shield__refund_status") }}
 
-      - name: refund_source
+      - name: deposit_refund_source
         description: |
-          {{ doc("int_fintech_child_invoices_shield__refund_source") }}
+          {{ doc("int_fintech_child_invoices_shield__deposit_refund_source") }}
 
       - name: shield_amount
         description: |
@@ -136,9 +136,9 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices_shield__refunded_off_platform") }}
 
-      - name: is_refunded
+      - name: has_deposit_refund
         description: |
-          {{ doc("int_fintech_child_invoices_shield__is_refunded") }}
+          {{ doc("int_fintech_child_invoices_shield__has_deposit_refund") }}
 
       - name: issued_at
         description: |
