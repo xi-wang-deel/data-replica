@@ -91,6 +91,12 @@ view: rpt_country_manager_benefits_report_thanksben_allianz {
     description: "Invoiced cost for the health allowance plan, adjusted to 95% of the original total"
   }
 
+  dimension: eor_legal_name {
+    type: string
+    sql: ${TABLE}.eor_legal_name ;;
+    description: "EOR legal name"
+  }
+
   dimension_group: ref_ {
     type: time
     timeframes: [
