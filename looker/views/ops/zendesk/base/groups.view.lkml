@@ -28,6 +28,8 @@ view: groups {
 
   dimension: id {
     primary_key: yes
+    label: "Group ID"
+    group_label: "Group"
     type: number
     sql: ${TABLE}.group_id ;;
     description: "Automatically assigned when creating groups"
@@ -35,6 +37,7 @@ view: groups {
 
 
   dimension_group: created {
+    hidden: yes
     type: time
     timeframes: [
       raw,
@@ -56,30 +59,39 @@ view: groups {
   # }
 
   dimension: name {
+    label: "Group Name"
+    group_label: "Group"
     type: string
     sql: ${TABLE}.name ;;
     description: "The name of the group"
   }
 
   dimension: group_category {
+    label: "Group Category"
+    group_label: "Group"
     type: string
     sql: ${TABLE}.group_category ;;
     description: "The Custom Category assigned to the group"
   }
 
   dimension: group_subcategory {
+    label: "Group Subcategory"
+    group_label: "Group"
     type: string
     sql: ${TABLE}.group_subcategory ;;
     description: "The Custom Subcategory assigned to the group"
   }
 
   dimension: group_level {
+    label: "Group Level"
+    group_label: "Group"
     type: string
     sql: ${TABLE}.group_level ;;
     description: "The Custom Level assigned to the group"
   }
 
   dimension_group: updated {
+    hidden: yes
     type: time
     timeframes: [
       raw,

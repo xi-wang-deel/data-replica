@@ -115,6 +115,22 @@ view: fact_calcom_bookings {
     description: " The Salesforce Opportunity associated with the call, primarily used by the Deal Desk team."
   }
 
+  dimension: problem_statement {
+    label: "Problem Statement"
+    group_label: "1 - Booking Details"
+    type: string
+    sql: ${TABLE}.problem_statement ;;
+    description: " This field captures the core issue or user challenge that the booking is intended to address. It reflects the primary reason a user is scheduling a meeting, often related to support, onboarding, or a specific product concern.."
+  }
+
+  dimension: expected_outcome {
+    label: "Expected Outcome"
+    group_label: "1 - Booking Details"
+    type: string
+    sql: ${TABLE}.expected_outcome ;;
+    description: " This field describes what the user hopes to achieve or resolve through the meeting. It provides context on user intent and helps assess whether the meeting objectives align with the problem statement.."
+  }
+
   dimension: attendees_email_list {
     group_label: "3 - Attendees Details"
     type: string

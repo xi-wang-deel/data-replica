@@ -4021,7 +4021,7 @@ dimension_group: sla_starting_timer{
 
 
   dimension: number_of_questions_processed {
-    label: "Number of Questions Processed "
+    label: "RFP - Number of Questions Processed "
     type: number
     sql: ${TABLE}.number_of_questions_processed;;
     description: "RSD Project: Number of Questions Processed -
@@ -4032,6 +4032,7 @@ dimension_group: sla_starting_timer{
 
   dimension: number_of_questions_in_questionnaire {
     label: "RFP - Number of questions in questionnaire "
+    group_label: "RSD"
     type: number
     sql: ${TABLE}.number_of_questions_in_questionnaire;;
     description: "RSD Project: RFP - Number of questions in questionnaire -
@@ -4041,13 +4042,61 @@ dimension_group: sla_starting_timer{
   }
 
   dimension: customfield_15142_number_of_questions_escalated {
-    label: "RSD Project: RFP - Number of questions Escalated "
+    label: "RFP - Number of questions Escalated "
+    group_label: "RSD"
     type: number
     sql: ${TABLE}.customfield_15142_number_of_questions_escalated;;
     description: "RSD Project: RFP - Number of questions Escalated -
     label: RFP - Number of questions Escalated
     Source: JIRA customfield_15142 -
     Business Owner: abdur.siddiqui@deel.com."
+  }
+
+  dimension: customfield_12850_sfdc_link {
+    label: "RFP - SFDC Link "
+    group_label: "RSD"
+    type: string
+    sql: ${TABLE}.customfield_12850_sfdc_link;;
+    html: <a href="{{ value }}" target="_blank">🔗 {{ value }}</a> ;;
+    description: "RSD Project: RFP - SFDC Link -
+    label: RFP - SFDC Link
+    Source: JIRA customfield_12850 -
+    Business Owner: sudheer.abbaraju@deel.com."
+  }
+
+  dimension: customfield_21136_google_drive_link {
+    label: "RFP - Google Drive Link "
+    group_label: "RSD"
+    type: string
+    sql: ${TABLE}.customfield_21136_google_drive_link;;
+    html: <a href="{{ value }}" target="_blank">🔗 {{ value }}</a> ;;
+    description: "RSD Project: RFP - Google Drive Link -
+    label: RFP - Google Drive Link
+    Source: JIRA customfield_21136 -
+    Business Owner: sudheer.abbaraju@deel.com."
+  }
+
+  dimension: customfield_21137_skypher_link {
+    label: "RFP - Skypher Link "
+    group_label: "RSD"
+    type: string
+    sql: ${TABLE}.customfield_21137_skypher_link;;
+    html: <a href="{{ value }}" target="_blank">🔗 {{ value }}</a> ;;
+    description: "RSD Project: RFP - Skypher Link -
+    label: RFP - Skypher Link
+    Source: JIRA customfield_21137 -
+    Business Owner: sudheer.abbaraju@deel.com."
+  }
+
+  dimension: customfield_19518_monthly_automation_hours {
+    label: "Monthly Automation Hours "
+    group_label: "PSP"
+    type: string
+    sql: ${TABLE}.customfield_19518_monthly_automation_hours;;
+    description: "PSP Project: Monthly Automation Hours -
+    label: Monthly Automation Hours
+    Source: JIRA customfield_19518 -
+    Business Owner: oleksandr.shtanoprud@deel.com."
   }
 
   dimension: gtm_stakeholder_governance_closed_tickets {

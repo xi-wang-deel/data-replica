@@ -74,7 +74,8 @@ view: +fact_jira_issues {
 
   set: issues_view_pure_set {
     fields: [created_at_raw,created_at_date, sla_starting_timer_raw, first_response_time_raw , first_assigned_at_raw , resolved_at_raw , due_date_raw , project_key, jira_issue_link , jira_epic_link, issue_key, project_name, label_tag, priority, priority_order, project_category, status_category, status_sop_category, epic_name, epic_key, top_epic_name, top_epic_key, top_epic_issue_id, epic_issue_id, team_handling, team_handling_group, status_name, issue_type, resolution, assignee_name, assignee_email, lead_name, project_name, issue_type_is_task, issue_type_is_bug, issue_type_is_task_subtask, issue_category, issue_description, issue_summary, bug_discovered_on, has_code_changes, was_escalated, story_points, times_reopened, is_reopened, issue_reopened, is_cs_dev_bug, hours_to_resolution, client_name_requester, legal_request_type, days_open, assigned_region_legal, created_date_category, sla_starting_timer_category, contractor_email, ops_service_help_desk_subgroup, team_owning_the_request, number_of_assignees, number_of_comments, oshd_number_of_escalated_tickets, oshd_duration_min_of_escalated_tickets , oshd_duration_hours_of_escalated_tickets, last_comment_date_raw, last_field_update_date_raw, oshd_tier, oshd_subcategory, oshd_request_type2, oshd_gap_type, oshd_is_bug, fintech_and_connectivity_team, fintech_and_connectivity_oshd_tier, incorrectly_requested, is_incorrectly_requested, corresponding_type_of_this_request, decline_reason, assignees, reporter_name, reporter_groups, employment_country, withdrawal_provider, eor_main_category, withdrawal_currency, what_is_lacking_escalation_reason, what_is_lacking_author_name, what_type_of_access_is_required, what_type_of_access_is_required_author_name, reasons_for_handover, reasons_for_handover_author_name, payroll_product_area, global_payroll_area, does_the_fix_require_deployment, label_was_escalated_to_engineering, label_was_escalated_to_fintechops, label_was_escalated_to_techops, contractor_name, amount_to_be_refunded, deel_user_profile_id, admin_link_to_the_profile, product_line_assignment, payroll_month, was_this_false_alarm, zd_escalator,zd_escalator_team, zd_escalator_pod, zd_escalator_age, current_release_date, release_pm, product_ops, release_tier, gtm_product_team, release_type, gtm_item, financial_implications, caused_by_issue_financial_implications, gtm_stakeholders, caused_by_issue_ids, caused_by_issue_keys, caused_by_issue_statuses, ea_redlines, customer_tier, redlining_type, ea_redlining_organization_id, ea_redlining_contract_oid,admin_contract_link, contract_oid, issue_domain, is_l3_escalated, gtm_issue_link, all_countries, is_customer_request, is_coreops_sla_response_breached,is_coreops_sla_resolution_breached,is_any_coreops_sla_breached, is_this_for_eor_or_gp, escalation_onhold_on_other_team, sla_target_end_raw,is_resolved_before_target_end, onhold_on_other_team,was_ever_onhold_on_3rd_party,was_ever_on_3rd_party_enquiry_status, form_name, ticket_size, manual_redlines_ea_change_required, off_platform_redlining_level,l2_and_l3_main_or_sub_category, sop_team, sop_escalate_to,cxaa_request_type, cxaa_root_cause, cxaa_root_cause_comment,count_linked_hoesd_issues, has_linked_hoesd_issues
-      ,gm_contract_id, gm_country, gm_visa_type_array, gm_internal_visa,gm_visa_issuance_date_raw, gm_visa_expiration_date_raw,gm_pa_fee_invoice_issued_date_raw,gm_dep_fee_invoice_issued_date_raw, gm_doc_fee_invoice_issued_date_raw,gm_cancellation_fee_invoice_issued_date_raw,days_gm_days_until_visa_expiration, rr_department, rr_what_kind_of_op_risk, rr_data_breach_has_occured , rr_kind_of_third_party_risk, rr_kind_of_tech_risk, rr_kind_of_data_risk,rr_kind_of_regulotaroy_risk, rr_kind_of_data_breach,rr_description_of_impact, rr_usd_amount_financial_impact,rr_number_of_users_affected, rr_impact_type, rr_risk_severity , rr_risk_probability, rr_actions_taken_to_remedy, rr_describe_actions_taken,rr_describe_planned_actions, rr_final_risk_event_score,rr_risk_manager_name, rr_risk_owner_name, rr_mass_terminations, rr_risk_type, rr_product_area, rr_team, rr_slack_channel, rr_due_date, pf_client,pf_client_admin_link, pf_client_tier, pf_client_arr, pf_churn_risk_score,pf_churn_risk_justification, pf_description, pf_desired_solution,pf_csm_priority_score, pf_csm_priority_justification, pf_product_vertical, pf_business_unit, pf_feature_location, pf_possible_disadvantages, pf_jira_zd_link,pf_growth_opp, pf_due_date_raw, pf_timestamp_raw, pf_product_category, pf_reporter_team, pf_status_grouping, opsf_business_unit, opsf_churn_risk_score, opsf_type_of_issue, opsf_issue_manager, opsf_issue_owner, opsf_program, opsf_simplesat_id , opsf_nps_issue_type, opsf_nps_score, opsf_nps_status, opsf_nps_user_comment,psd_payroll_root_cause, psd_initial_ticket_quality,psd_quality_label_reason, days_time_since_created ,custom_cx_level_category, days_time_since_assigned, status_category_modified,created_month_half, is_resolved_before_due_date, is_resolved_before_or_on_due_date, hrx_daily_tasks_category, total_story_points, count_is_any_coreops_sla_breached,count_is_coreops_sla_response_breached, count_is_coreops_sla_resolution_breached, count_and_percentage_hovering, number_of_open_issues, number_of_closed_issues, distinct_issues , count_l3_escalated,count, cxaa_system, cxaa_size_workload, sum_size_workload, opsf_nps_first_call_result, opsf_nps_first_email_result, opsf_nps_second_call_result, opsf_nps_issue_type, opsf_nps_user_turned_promoter, status_category, opsf_churn_risk_score, opsf_client_name, deel_payroll_product_line
+      ,gm_contract_id, gm_country, gm_visa_type_array, gm_internal_visa,gm_visa_issuance_date_raw, gm_visa_expiration_date_raw,gm_pa_fee_invoice_issued_date_raw,gm_dep_fee_invoice_issued_date_raw, gm_doc_fee_invoice_issued_date_raw,gm_cancellation_fee_invoice_issued_date_raw,days_gm_days_until_visa_expiration, rr_department, rr_what_kind_of_op_risk, rr_data_breach_has_occured , rr_kind_of_third_party_risk, rr_kind_of_tech_risk, rr_kind_of_data_risk,rr_kind_of_regulotaroy_risk, rr_kind_of_data_breach,rr_description_of_impact, rr_usd_amount_financial_impact,rr_number_of_users_affected, rr_impact_type, rr_risk_severity , rr_risk_probability, rr_actions_taken_to_remedy, rr_describe_actions_taken,rr_describe_planned_actions, rr_final_risk_event_score,rr_risk_manager_name, rr_risk_owner_name, rr_mass_terminations, rr_risk_type, rr_product_area, rr_team, rr_slack_channel, rr_due_date, pf_client,pf_client_admin_link, pf_client_tier, pf_client_arr, pf_churn_risk_score,pf_churn_risk_justification, pf_description, pf_desired_solution,pf_csm_priority_score, pf_csm_priority_justification, pf_product_vertical, pf_business_unit, pf_feature_location, pf_possible_disadvantages, pf_jira_zd_link,pf_growth_opp, pf_due_date_raw, pf_timestamp_raw, pf_product_category, pf_reporter_team, pf_status_grouping, opsf_business_unit, opsf_churn_risk_score, opsf_type_of_issue, opsf_issue_manager, opsf_issue_owner, opsf_program, opsf_simplesat_id , opsf_nps_issue_type, opsf_nps_score, opsf_nps_status, opsf_nps_user_comment,psd_payroll_root_cause, psd_initial_ticket_quality,psd_quality_label_reason, days_time_since_created ,custom_cx_level_category, days_time_since_assigned, status_category_modified,created_month_half, is_resolved_before_due_date, is_resolved_before_or_on_due_date, hrx_daily_tasks_category, total_story_points, count_is_any_coreops_sla_breached,count_is_coreops_sla_response_breached, count_is_coreops_sla_resolution_breached, count_and_percentage_hovering, number_of_open_issues, number_of_closed_issues, distinct_issues , count_l3_escalated,count, cxaa_system, cxaa_size_workload, sum_size_workload, opsf_nps_first_call_result, opsf_nps_first_email_result, opsf_nps_second_call_result, opsf_nps_issue_type, opsf_nps_user_turned_promoter, status_category, opsf_churn_risk_score, opsf_client_name, deel_payroll_product_line,
+      assignee_direct_manager_email, reporter_direct_manager_email, days_since_last_update
     ]
   }
 
@@ -1602,6 +1603,30 @@ measure: count_cs_dev_tickets {
     Business Owner: olga.pastuszak@deel.com."
   }
 
+  measure: total_deduction_claim_in_hours {
+    group_label: "GOISD"
+    label: "Total Deduction Claim (in hs)"
+    type: sum
+    value_format: "0.00"
+    sql: ${customfield_19978_deduction_claim_in_mins}/60 ;;
+    description: "GOISD Service Desk: Total deduction claim (sum) in hs -
+    Label: GOISD - Total Deduction Claim (in hs) -
+    Source: JIRA - customfield_19978 -
+    Business Owner: olga.pastuszak@deel.com."
+  }
+
+  measure: avg_deduction_claim_in_hours {
+    group_label: "GOISD"
+    label: "Average Deduction Claim (in hs)"
+    type: average
+    value_format: "0.00"
+    sql: ${customfield_19978_deduction_claim_in_mins}/60 ;;
+    description: "GOISD Service Desk: Average deduction claim (in hs) -
+    Label: GOISD - Average Deduction Claim (in hs) -
+    Source: JIRA - customfield_19978 -
+    Business Owner: olga.pastuszak@deel.com."
+  }
+
 
   measure: count_created_mtd {
     type: count_distinct
@@ -2105,6 +2130,25 @@ measure: count_cs_dev_tickets {
     sql: ${customfield_15142_number_of_questions_escalated};;
     drill_fields: [issue_detail*, customfield_15142_number_of_questions_escalated]
     description: "Displays the Total Sum of questions Escalated for the aggregated JIRA Issues"
+  }
+
+  measure: sum_of_monthly_automation_hours {
+    label: "Monthly Automation Hours Total"
+    group_label: "PSP"
+    type: sum
+    sql: ${customfield_19518_monthly_automation_hours};;
+    drill_fields: [issue_detail*, customfield_19518_monthly_automation_hours]
+    description: "Sum of customfield_19518_monthly_automation_hours"
+  }
+
+  measure: avg_of_monthly_automation_hours {
+    label: "Monthly Automation Hours Avg"
+    group_label: "PSP"
+    type: average
+    value_format: "0.00"
+    sql: ${customfield_19518_monthly_automation_hours};;
+    drill_fields: [issue_detail*, customfield_19518_monthly_automation_hours]
+    description: "Average of customfield_19518_monthly_automation_hours"
   }
 
   measure: count_onboarding_escalations {

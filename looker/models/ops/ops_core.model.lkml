@@ -6,10 +6,12 @@ connection: "snowflake_analytics"
 include: "/looker/views/ops/ops/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
-
+include: "/looker/views/ops/zendesk/*/*groups.view.lkml"
 include: "/looker/views/ops/zendesk/*/*tickets.view.lkml"
+include: "/looker/views/ops/zendesk/*/*tickets_history_fact.view.lkml"
 include: "/looker/views/ops/zendesk/*/*users.view.lkml"
 
+include: "/looker/views/ops/jira/*/*fact_jira_issues.view.lkml"
 
 
 ################
@@ -33,15 +35,66 @@ explore: fact_ops_agent_activity_daily {
 
 explore: fact_ops_support_cases {
   label: "Ops Support Cases"
-  view_label: "» Ops Support Cases"
+  view_label: "a. Ops Support Cases"
 
   join: root_ticket {
     from: tickets
-    view_label: "Root Ticket"
+    view_label: "b. Root Ticket"
     sql_on: ${fact_ops_support_cases.root_ticket_id} = ${root_ticket.id} ;;
     relationship: one_to_one
     fields: [tickets_view_pure_set*]
   }
+
+  join: root_ticket_assignee {
+    from: users
+    view_label: "b. Root Ticket"
+    sql_on: ${root_ticket.assignee_id} = ${root_ticket_assignee.id} ;;
+    relationship: one_to_one
+    fields: [root_ticket_assignee.email, root_ticket_assignee.agent_direct_manager_email]
+  }
+
+  join: root_ticket_group {
+    from: groups
+    view_label: "b. Root Ticket"
+    sql_on: ${root_ticket.group_id} = ${root_ticket_group.id} ;;
+    relationship: many_to_one
+    type: left_outer
+  }
+
+  join: final_linked_ticket {
+    from: tickets
+    view_label: "c. Final Linked  ZD Ticket (if applicable)"
+    sql_on: ${fact_ops_support_cases.final_linked_id} = ${final_linked_ticket.id} ;;
+    relationship: one_to_one
+    type: left_outer
+    fields: [tickets_view_pure_set*]
+  }
+
+  join: final_linked_ticket_group {
+    from: groups
+    view_label: "c. Final Linked  ZD Ticket (if applicable)"
+    sql_on: ${final_linked_ticket.group_id} = ${final_linked_ticket_group.id} ;;
+    relationship: many_to_one
+    type: left_outer
+  }
+
+  join: final_linked_ticket_assignee {
+    from: users
+    view_label: "c. Final Linked  ZD Ticket (if applicable)"
+    sql_on: ${final_linked_ticket.assignee_id} = ${final_linked_ticket_assignee.id} ;;
+    relationship: one_to_one
+    fields: [final_linked_ticket_assignee.email, final_linked_ticket_assignee.agent_direct_manager_email]
+  }
+
+  join: final_linked_jira_issue {
+    from: fact_jira_issues
+    view_label: "c. Final Linked JIRA Issue (if applicable)"
+    sql_on: ${fact_ops_support_cases.final_linked_id} = ${final_linked_jira_issue.issue_key} ;;
+    relationship: one_to_one
+    type: left_outer
+    fields: [issues_view_pure_set*]
+  }
+
 }
 
 explore: fact_ops_workload_tasks {

@@ -63,7 +63,7 @@ view: +tickets {
 
 
   set: tickets_view_pure_set {
-    fields: [created_date, created_month, priority, custom_root_cause_support, escalated_from_ticket_id, was_resolution_time_sla_breached, was_requester_wait_time_sla_breached, was_first_reply_time_sla_breached,
+    fields: [created_date, created_month, created_quarter,created_year, priority, custom_root_cause_support, escalated_from_ticket_id, was_resolution_time_sla_breached, was_requester_wait_time_sla_breached, was_first_reply_time_sla_breached,
       was_resolution_or_frt_breached, was_next_reply_time_sla_breached, average_business_minutes_first_reply_time, average_business_minutes_next_reply_time, resolution_time_breached_at_raw, requester_wait_time_breached_at_raw, domain, domain_product_team, custom_employee_country, standardised_custom_employee_country, days_since_updated,
       group_id, last_updated_raw, organization_id, priority_raw, priority_rank, recipient, status, subject, submitter_name, ticket_form_id, ticket_link, type, updated_raw, via_channel, via_channel_category, first_group_ever, second_group_ever, last_group_ever, form_name, request_type,
       last_agent_comment_created_at_raw, last_requester_comment_created_at_raw, hours_since_last_agent_public_comment, last_hrx_public_comment_created_at_raw, last_payroll_public_comment_created_at_raw, last_cx_public_comment_created_at_raw, last_hrx_or_payroll_public_comment_created_at_raw, number_of_public_comments, number_of_hrx_public_comments, times_reopened,

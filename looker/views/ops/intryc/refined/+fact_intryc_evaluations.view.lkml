@@ -21,7 +21,7 @@ view: +fact_intryc_evaluations {
 #{
 
   set: detail {
-    fields: [intryc_ticket_id, zendesk_ticket_id, evaluation_status, completed_evaluation_status , workload_name, scorecard_name, evaluator_name, reviewee_name, score, is_passed, completed_at_date,               evaluation_duration_in_minutes, evaluation_product_question_comment, evaluation_process_question_comment, evaluation_infra_question_comment, evaluation_knowledge_question_comment, evaluation_qa_question_comment, evaluation_other_question_comment]
+    fields: [intryc_ticket_id, zendesk_ticket_id, evaluation_status, completed_evaluation_status , workload_name, sampling_rule_name, scorecard_name, evaluator_name, reviewee_name, score, is_passed, completed_at_date,               evaluation_duration_in_minutes, evaluation_product_question_comment, evaluation_process_question_comment, evaluation_infra_question_comment, evaluation_knowledge_question_comment, evaluation_qa_question_comment, evaluation_other_question_comment]
   }
 
 
