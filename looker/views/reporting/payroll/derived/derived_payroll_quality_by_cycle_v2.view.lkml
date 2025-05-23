@@ -20,16 +20,35 @@ view: derived_payroll_quality_by_cycle_v2 {
               qualify row_number() over (partition by payroll_event_id order by quality_pct desc) = 1
             ),
 
+            cycle_order_join as (
+            select
+                   pc.payroll_event_id,
+                   pc.payroll_legal_entity_id,
+                   pc.organization_id,
+                   pc.cycle_start_date,
+                   pc.cycle_end_date,
+                   pc.is_first_regular_cycle_approved,
+                   max(ql.count_g2n_content_changed) as count_g2n_content_changed
+                   from ANALYTICS.payroll.fact_payroll_cycles pc
+                   left join ANALYTICS.rpt_payroll.rpt_payroll_quality_by_contract ql
+                   on pc.payroll_event_id = ql.payroll_event_id
+                   where pc.payroll_event_type != 'PARALLEL'
+                   group by all
+            ),
+
             cycle_order as (
-            select payroll_event_id,
+            select
+                   payroll_event_id,
                    payroll_legal_entity_id,
+                   organization_id,
                    cycle_start_date,
                    cycle_end_date,
                    is_first_regular_cycle_approved,
+                   count_g2n_content_changed,
                    row_number() over (partition by payroll_legal_entity_id order by cycle_start_date asc) as cycle_order
-                   from ANALYTICS.payroll.fact_payroll_cycles
-                   where payroll_event_type != 'PARALLEL'
+                   from cycle_order_join
             ),
+
 
             pim_v2 as (
             select entity_id,
@@ -50,7 +69,9 @@ view: derived_payroll_quality_by_cycle_v2 {
 
             quality_join as (
             select qc.*,
+                   co.organization_id,
                    co.is_first_regular_cycle_approved,
+                   co.count_g2n_content_changed,
                    co.cycle_order,
                    coalesce(p2.assigned_email ,pim.assigned_email) as pim_assigned_email
             from quality_cycle qc
@@ -61,15 +82,29 @@ view: derived_payroll_quality_by_cycle_v2 {
             left join pim
             on co.payroll_legal_entity_id = pim.legal_entity_id
             and co.cycle_end_date = pim.calendar_activity_date
+            ),
+
+            sup_ops as (
+            select
+                  payroll_event_id,
+                  organization_id,
+                  count(distinct support_case_id) as count_support_cases,
+                  count(distinct case when is_outbound = false then support_case_id end) as count_inbound_support_cases
+            from analytics.ops.fact_ops_support_cases
+            group by 1, 2
             )
 
             select qj.*,
-                   d.preferred_name as pim_assigned_full_name
+                   d.preferred_name as pim_assigned_full_name,
+                   so.count_support_cases,
+                   so.count_inbound_support_cases
 
             from quality_join qj
             left join ANALYTICS.data_internal.dim_deelers_categorization d
             on qj.pim_assigned_email = d.work_email
-
+            left join sup_ops so
+            on qj.payroll_event_id = so.payroll_event_id
+            and qj.organization_id = so.organization_id
               ;;
     }
 
@@ -102,6 +137,7 @@ view: derived_payroll_quality_by_cycle_v2 {
 
   dimension: payroll_event_id {
       type: string
+      primary_key: yes
       sql: ${TABLE}."PAYROLL_EVENT_ID" ;;
   }
 
@@ -122,6 +158,23 @@ view: derived_payroll_quality_by_cycle_v2 {
     description: "Boolean indicates whether the cycle is the first regular cycle that was approved"
   }
 
+  dimension: count_g2n_content_changed {
+    type: number
+    sql: ${TABLE}.count_g2n_content_changed ;;
+    description: "Number of g2n content changed in that cycle"
+  }
+
+  dimension: g2n_content_changed_bucket {
+    type: string
+    sql: case
+          when ${count_g2n_content_changed} = 1 then '1'
+          when ${count_g2n_content_changed} = 2 then '2'
+          when ${count_g2n_content_changed} >= 3 then '2+'
+          else cast(${count_g2n_content_changed} as varchar)
+       end ;;
+    description: "Bucketing the number of G2N content changes in that cycle"
+  }
+
   # dimension: pim_assigned_user_id {
   #   type: string
   #   sql: ${TABLE}.pim_assigned_user_id ;;
@@ -138,6 +191,18 @@ view: derived_payroll_quality_by_cycle_v2 {
     type: string
     sql: ${TABLE}.pim_assigned_full_name ;;
     description: "Full name of the PIM assigned to the first regular cycle"
+  }
+
+  dimension: count_support_cases {
+    type: number
+    sql: ${TABLE}.count_support_cases ;;
+    description: "Count distinct number of support cases"
+  }
+
+  dimension: count_inbound_support_cases {
+    type: number
+    sql: ${TABLE}.count_inbound_support_cases ;;
+    description: "Count distinct number of inbound support cases"
   }
 
   measure: count_cycles {
@@ -201,6 +266,22 @@ view: derived_payroll_quality_by_cycle_v2 {
     description: "Distinct count of first regular cycles"
     group_label: "PIM Scorecard"
     drill_fields: [payroll_event_id, rpt_payroll_quality_by_contract.cycle_start_date, rpt_payroll_quality_by_contract.cycle_end_date, rpt_payroll_quality_by_contract.payroll_legal_entity_id, rpt_payroll_quality_by_contract.payroll_legal_entity_name, payroll_cycle_quality,rpt_payroll_quality_by_contract.payroll_legal_entity_country_code ,pim_assigned_full_name, pim_assigned_email]
+  }
+
+  measure: avg_support_cases{
+    type: average
+    sql: ${count_support_cases} ;;
+    value_format: "0.00"
+    group_label: "Payroll Quality Metrics"
+    description: "Avg number of the Support Cases"
+  }
+
+  measure: avg_inbound_support_cases{
+    type: average
+    sql: ${count_inbound_support_cases} ;;
+    value_format: "0.00"
+    group_label: "Payroll Quality Metrics"
+    description: "Avg number of the inbound Support Cases"
   }
 
   }

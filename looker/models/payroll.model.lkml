@@ -2224,6 +2224,14 @@ explore: rpt_payroll_quality_by_contract {
     fields: [is_pay_group, fact_admin_tags.is_tlc_client]
   }
 
+  join: fact_ops_support_cases {
+    view_label: "Support Cases"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_ops_support_cases.payroll_event_id}
+      and ${dim_organization.organization_id} = ${fact_ops_support_cases.organization_id};;
+  }
+
 }
 
 explore: fact_paygroup_entity_data {
