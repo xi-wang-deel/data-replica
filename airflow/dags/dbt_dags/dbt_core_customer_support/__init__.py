@@ -148,7 +148,7 @@ tags = " tag:".join(["zendesk_support", "zendesk_api_audits", "zendesk_api_links
 
 dbt_build = DbtCoreOperator(
     dag=dag,
-    execution_timeout=timedelta(minutes=90),
+    execution_timeout=timedelta(minutes=120),
     task_id="dbt_build",
     dbt_command=f"dbt --use-experimental-parser build -s tag:{tags} {DBT_CONFIG} --target {TARGET_WAREHOUSE}",
     on_failure_callback=dbt_post_execution_callback,
