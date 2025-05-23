@@ -19,9 +19,9 @@ with status as (
         updates.updated_at,
         updates.due_date,
         updates.sla_days,
-        lag(status.process_status_name, 1) over (partition by updates.process_id order by updates.updated_at desc) as next_status,
-        lag(updates.updated_at, 1) over (partition by updates.process_id order by updates.updated_at desc) as next_status_updated_at,
-        datediff('minutes', updates.updated_at, coalesce(next_status_updated_at, current_timestamp)) as minutes_in_status,
+        lag(status.process_status_name, 1) over (partition by updates.process_id order by updates.created_at desc) as next_status,
+        lag(updates.created_at, 1) over (partition by updates.process_id order by updates.created_at desc) as next_status_updated_at, -- 23-05-2025 changed to using created_at. Future: change field_name
+        datediff('minutes', updates.created_at, coalesce(next_status_updated_at, current_timestamp)) as minutes_in_status,
         coalesce(next_status_updated_at is null and updates.due_date < current_date, false) as is_sla_breached
     from {{ ref('stg_deel_mobility__process_status_updates') }} as updates
         inner join {{ ref('stg_deel_mobility__process_statuses') }} as status
@@ -60,10 +60,11 @@ joined as (
         activity_events.processing_agent_name
     from status
         left join agent_activity_events as activity_events
-            on status.process_id = activity_events.process_id
-                and activity_events.created_date >= status.created_at
+            on
+                status.process_id = activity_events.process_id
+                and status.created_at <= activity_events.created_date
                 and (
-                    activity_events.created_date < status.next_status_updated_at
+                    status.next_status_updated_at > activity_events.created_date
                     or status.next_status_updated_at is null
                 )
 
