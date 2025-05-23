@@ -8,11 +8,11 @@ view: +gainsight_success_plan {
 
 #{
 
-  measure: sum_days_onboarding_extended {
+  measure: sum_target_gld_delta {
     group_label: "SP Onboarding Measures"
     type: sum
-    sql: ${TABLE}.days_onboarding_extended ;;
-    description: "Sum of the number of days between the Sales Expected Go-Live Date and Current Expected Go-Live Date for a CS Success Plan Onboarding."
+    sql: ${TABLE}.target_gld_delta ;;
+    description: "Sum of the number of days between the Sales Expected Go-Live Date and Target Go-Live Date for a CS Success Plan Onboarding."
   }
 
   measure: sum_objective_closed_won {

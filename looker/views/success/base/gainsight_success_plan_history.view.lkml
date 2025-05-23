@@ -287,19 +287,11 @@ view: gainsight_success_plan_history {
     description: "The number of Tasks that are closed in a success plan (Closed tasks from all objectives in a success plan)"
   }
 
-  dimension: percent_complete {
-    group_label: "Success Plan Dimensions"
-    type: number
-    value_format_name: percent_0
-    sql: ${TABLE}.percent_complete ;;
-    description: "Percentage of project completion"
-  }
-
-  dimension: days_onboarding_extended {
+  dimension: target_gld_delta {
     group_label: "SP Onboarding Dimensions"
     type: number
-    sql: ${TABLE}.days_onboarding_extended ;;
-    description: "Number of days between the Sales Expected Go-Live Date and Current Expected Go-Live Date for a CS Success Plan Onboarding."
+    sql: ${TABLE}.target_gld_delta ;;
+    description: "Number of days between the Sales Expected Go-Live Date and Target Go-Live Date for a CS Success Plan Onboarding."
   }
 
   dimension: days_onboarding_closure {
@@ -533,20 +525,6 @@ view: gainsight_success_plan_history {
     description: "Returns TRUE if the Success Plan not closed on the current day"
   }
 
-  dimension: is_due {
-    group_label: "Success Plan Booleans"
-    type: yesno
-    sql: ${TABLE}.is_due ;;
-    description: "Returns TRUE if the Success Plan was due on the current day"
-  }
-
-  dimension: is_overdue {
-    group_label: "Success Plan Booleans"
-    type: yesno
-    sql: ${TABLE}.is_overdue ;;
-    description: "Returns TRUE if the Success Plan was past its due date on the current day"
-  }
-
   dimension: is_cancelled {
     group_label: "Success Plan Booleans"
     type: yesno
@@ -561,11 +539,11 @@ view: gainsight_success_plan_history {
     description: "Returns TRUE if the Success Plan was closed on the current day or prior"
   }
 
-  dimension: is_onboarding_extended {
+  dimension: has_target_gld_delta {
     group_label: "Success Plan Booleans"
     type: yesno
-    sql: ${TABLE}.is_onboarding_extended ;;
-    description: "Returns TRUE when Current Expected Go-Live Date is greater than Sales Expected Go-Live Date."
+    sql: ${TABLE}.has_target_gld_delta ;;
+    description: "Returns TRUE when Target Go-Live Date is greater than Sales Expected Go-Live Date."
   }
 
   dimension: has_payroll_parallel_run {
@@ -608,13 +586,6 @@ view: gainsight_success_plan_history {
     type: date
     sql: ${TABLE}.start_date ;;
     description: "The date that the success plan started."
-  }
-
-  dimension: due_date {
-    group_label: "Success Plan Dates"
-    type: date
-    sql: ${TABLE}.due_date ;;
-    description: "The due date of a success plan"
   }
 
   dimension: created_date {

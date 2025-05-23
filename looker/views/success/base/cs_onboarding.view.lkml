@@ -241,13 +241,6 @@ view: cs_onboarding {
     description: "Value selected for the Success Plan status."
   }
 
-  dimension: current_status {
-    group_label: "SP Dimensions"
-    type: string
-    sql: ${TABLE}.current_status ;;
-    description: "Name of the CTA record."
-  }
-
   dimension: entity_name {
     group_label: "SP Dimensions"
     type: string
@@ -608,14 +601,6 @@ view: cs_onboarding {
     description: "Complexity Score of the OB Project (pulled from SFDC)."
   }
 
-  dimension: percent_complete {
-    group_label: "SP Dimensions"
-    type: number
-    value_format_name: percent_0
-    sql: ${TABLE}.percent_complete ;;
-    description: "Percentage of project completion"
-  }
-
   dimension: days_obm_assigned_to_first_status_movement {
     group_label: "SP Dimensions"
     type: number
@@ -630,11 +615,11 @@ view: cs_onboarding {
     description: "Number of days between Created Date and Active Date."
   }
 
-  dimension: days_onboarding_extended {
+  dimension: target_gld_delta {
     group_label: "SP Dimensions"
     type: number
-    sql: ${TABLE}.days_onboarding_extended ;;
-    description: "Number of days between the Sales Expected Go-Live Date and Current Expected Go-Live Date for a CS Success Plan Onboarding."
+    sql: ${TABLE}.target_gld_delta ;;
+    description: "Number of days between the Sales Expected Go-Live Date and Target Go-Live Date for a CS Success Plan Onboarding."
   }
 
   dimension: days_onboarding_closure {
@@ -651,25 +636,18 @@ view: cs_onboarding {
     description: "Number of days between Active Date and Actual Go-Live Date."
   }
 
-  dimension: days_onboarding_delay_sales {
+  dimension: days_onboarding_delay {
     group_label: "SP Dimensions"
     type: number
-    sql: ${TABLE}.days_onboarding_delay_sales ;;
-    description: "Number of delayed days (based on Sales Expected Go-Live Date)."
-  }
-
-  dimension: days_onboarding_delay_current {
-    group_label: "SP Dimensions"
-    type: number
-    sql: ${TABLE}.days_onboarding_delay_current ;;
-    description: "Number of delayed days (based on Current Expected Go-Live Date)."
-  }
-
-  dimension: days_onboarding_delay_target {
-    group_label: "SP Dimensions"
-    type: number
-    sql: ${TABLE}.days_onboarding_delay_target ;;
+    sql: ${TABLE}.days_onboarding_delay ;;
     description: "Number of delayed days (based on Target Go-Live Date)."
+  }
+
+  dimension: days_onboarding_delay_forecast {
+    group_label: "SP Dimensions"
+    type: number
+    sql: ${TABLE}.days_onboarding_delay_forecast ;;
+    description: "Predicted number of delayed days (based on Current Expected Go-Live Date being after Delay Cutoff Date)."
   }
 
   dimension: is_created {
@@ -684,20 +662,6 @@ view: cs_onboarding {
     type: yesno
     sql: ${TABLE}.is_open ;;
     description: "Returns TRUE if the Success Plan is still open on the current date."
-  }
-
-  dimension: is_due {
-    group_label: "SP Flags"
-    type: yesno
-    sql: ${TABLE}.is_due ;;
-    description: "Returns TRUE if the Success Plan is due on the current date."
-  }
-
-  dimension: is_overdue {
-    group_label: "SP Flags"
-    type: yesno
-    sql: ${TABLE}.is_overdue ;;
-    description: "Returns TRUE if the Success Plan is past its due date on the current date."
   }
 
   dimension: is_cancelled {
@@ -721,31 +685,17 @@ view: cs_onboarding {
     description: "A High Potential Account is an account that has been identified as having significant potential for growth and is therefore given special attention during onboarding and CS processes."
   }
 
-  dimension: is_onboarding_extended {
+  dimension: has_target_gld_delta {
     group_label: "SP Flags"
     type: yesno
-    sql: ${TABLE}.is_onboarding_extended ;;
-    description: "Returns TRUE when Current Expected Go-Live Date is greater than Sales Expected Go-Live Date."
+    sql: ${TABLE}.has_target_gld_delta ;;
+    description: "Returns TRUE when Target Go-Live Date is greater than Sales Expected Go-Live Date."
   }
 
-  dimension: is_included_in_delay_analysis_sales {
+  dimension: is_included_in_delay_analysis {
     group_label: "SP Flags"
     type: yesno
-    sql: ${TABLE}.is_included_in_delay_analysis_sales ;;
-    description: "Flag determining whether the success plan should be included in any analysis regarding onboarding delays (based on Sales Expected Go-Live Date). Returns TRUE if the Delay Cutoff Date (Sales GLD) has already been reached, and if the Success Plan Type is in ('Core', 'COR', 'EOR', 'IC', 'PEO', 'Embedded Payroll', 'Managed USP')."
-  }
-
-  dimension: is_included_in_delay_analysis_current {
-    group_label: "SP Flags"
-    type: yesno
-    sql: ${TABLE}.is_included_in_delay_analysis_current ;;
-    description: "Flag determining whether the success plan should be included in any analysis regarding onboarding delays (based on Current Expected Go-Live Date). Returns TRUE if the Delay Cutoff Date (Current GLD) has already been reached, and if the Success Plan Type is in ('Core', 'COR', 'EOR', 'IC', 'PEO', 'Embedded Payroll', 'Managed USP')."
-  }
-
-  dimension: is_included_in_delay_analysis_target {
-    group_label: "SP Flags"
-    type: yesno
-    sql: ${TABLE}.is_included_in_delay_analysis_target ;;
+    sql: ${TABLE}.is_included_in_delay_analysis ;;
     description: "Flag determining whether the success plan should be included in any analysis regarding onboarding delays (based on Target Go-Live Date). Returns TRUE if the Delay Cutoff Date (Target GLD) has already been reached, and if the Success Plan Type is in ('Core', 'COR', 'EOR', 'IC', 'PEO', 'Embedded Payroll', 'Managed USP')."
   }
 
@@ -796,32 +746,10 @@ view: cs_onboarding {
     * GP/Embedded Payroll: On time if Actual Go-Live Date is in the same or earlier month as Current Expected Go-Live Date."
   }
 
-  dimension: is_onboarding_delayed_sales {
+  dimension: is_onboarding_delayed {
     group_label: "SP Flags"
     type: yesno
-    sql: ${TABLE}.is_onboarding_delayed_sales ;;
-    description: "Depends on the success plan type, and returns TRUE if:
-    * Core, IC, EOR & COR: Actual Go-Live Date (or Current Date, if it hasn't gone live yet) is more than 35 days beyond Sales Expected Go-Live Date
-    * PEO, GP, Embedded Payroll: Actual Go-Live Month Corrected (or Current Month, if it hasn't gone live yet) is later than Sales Expected Go-Live Month"
-  }
-
-  dimension: is_onboarding_delayed_current {
-    group_label: "SP Flags"
-    type: yesno
-    sql: ${TABLE}.is_onboarding_delayed_current ;;
-    description: "Depends on the success plan type, and returns TRUE if:
-    * Core, IC, EOR & COR: Actual Go-Live Date (or Current Date, if it hasn't gone live yet) is more than 35 days beyond Current Expected Go-Live Date
-    * PEO, GP, Embedded Payroll: Actual Go-Live Month Corrected (or Current Month, if it hasn't gone live yet) is later than Current Expected Go-Live Month"
-    link: {
-      label: "View Onboarding Timeline Updates JIRA log"
-      url: "https://deel.cloud.looker.com/looks/11510?f[fact_jira_issues.customfield_16746_onboarding_success_plan_name]= {{ success_plan_name._value }}"
-    }
-  }
-
-  dimension: is_onboarding_delayed_target {
-    group_label: "SP Flags"
-    type: yesno
-    sql: ${TABLE}.is_onboarding_delayed_target ;;
+    sql: ${TABLE}.is_onboarding_delayed ;;
     description: "Depends on the success plan type, and returns TRUE if:
     * Core, IC, EOR & COR: Actual Go-Live Date (or Current Date, if it hasn't gone live yet) is more than 35 days beyond Target Go-Live Date
     * PEO, GP, Embedded Payroll: Actual Go-Live Month Corrected (or Current Month, if it hasn't gone live yet) is later than Target Go-Live Month"
@@ -862,19 +790,6 @@ view: cs_onboarding {
     ]
     sql: ${TABLE}.actual_start_date ;;
     description: "The actual date when the OBM or PIM completed the first task in the success plan"
-  }
-
-  dimension_group: due {
-    type: time
-    timeframes: [
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.due_date ;;
-    description: "The due date of a success plan."
   }
 
   dimension_group: created {
