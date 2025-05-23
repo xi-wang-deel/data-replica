@@ -80,16 +80,11 @@ final as (
         event_properties['campaign_name']::varchar as campaign_name,
         event_properties['details']::varchar as details,
         event_properties['type_of_worker']::varchar as type_of_worker,
-        -- remove [] and replace the commas with semicolons
-        nullif(translate(event_properties['page_product']::varchar, ',[]"', ';'), '') as page_product,
-        replace(parse_url(page_url, 1):parameters:utm_source::string, '%20', ' ') as utm_source,
-        replace(parse_url(page_url, 1):parameters:utm_medium::string, '%20', ' ') as utm_medium,
-        replace(parse_url(page_url, 1):parameters:utm_campaign::string, '%20', ' ') as utm_campaign,
-        replace(parse_url(page_url, 1):parameters:utm_content::string, '%20', ' ') as utm_content,
-        replace(parse_url(page_url, 1):parameters:utm_term::string, '%20', ' ') as utm_term,
-        replace(parse_url(page_url, 1):parameters:utm_place::string, '%20', ' ') as utm_place,
         user_properties['referrer']::varchar as referrer,
         user_properties['account']::varchar as account_type,
+        -- remove [] and replace the commas with semicolons
+        nullif(translate(event_properties['page_product']::varchar, ',[]"', ';'), '') as page_product,
+        -- mapping referral traffic
         iff(
             page_domain = 'www.deel.com' and event_type = 'Page View'
             and referrer ilike any {{ organic_referrer_channels }}, 'organic', null
@@ -102,6 +97,13 @@ final as (
             {% endfor %}
             when referrer is null then 'direct'
         end as organic_source,
+        -- fallback to the referral traffic if utms are null
+        lower(coalesce(replace(parse_url(page_url, 1):parameters:utm_source::string, '%20', ' '), organic_source)) as utm_source,
+        lower(coalesce(replace(parse_url(page_url, 1):parameters:utm_medium::string, '%20', ' '), organic_medium)) as utm_medium,
+        lower(replace(parse_url(page_url, 1):parameters:utm_campaign::string, '%20', ' ')) as utm_campaign,
+        lower(replace(parse_url(page_url, 1):parameters:utm_content::string, '%20', ' ')) as utm_content,
+        lower(replace(parse_url(page_url, 1):parameters:utm_term::string, '%20', ' ')) as utm_term,
+        lower(replace(parse_url(page_url, 1):parameters:utm_place::string, '%20', ' ')) as utm_place,
         event_properties['payroll_product']::varchar as payroll_product,
         event_properties['optimizely_experiment_name']::varchar as optimizely_experiment_name,
         event_properties['optimizely_variation_name']::varchar as optimizely_variation_name,

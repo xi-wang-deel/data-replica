@@ -10,11 +10,8 @@ with contacts as (
     select * from {{ ref('stg_salesforce_deel__contacts') }}
 ),
 
-attribution_touchpoints as (
-    select
-        *,
-        split_part(utm_content, '_', 2) as utm_content_product
-    from {{ ref('int_attribution_touchpoints') }}
+attribution_touchpoints_base as (
+    select * from {{ ref('int_attribution_touchpoints') }}
 ),
 
 marketing_campaigns as (
@@ -27,6 +24,10 @@ marketing_ads as (
 
 ad_product_mapping as (
     select * from {{ ref('business_unit_campaign_category_mapping') }}
+),
+
+keyword_product_mapping as (
+    select * from {{ ref('stg_google_sheets_deel__search_keywords_product_code_mapping') }}
 ),
 
 opportunities as (
@@ -48,6 +49,19 @@ account_contacts as (
     group by 1
 ),
 
+attribution_touchpoints as (
+    select
+        atp.*,
+        split_part(utm_content, '_', 2) as utm_content_product,
+        coalesce(apm.primary_product_code, nullif(kpm.primary_product_code, 'other')) as primary_product_code,
+        coalesce(apm.business_unit, nullif(kpm.business_unit, 'other')) as business_unit
+    from attribution_touchpoints_base as atp
+        left join ad_product_mapping as apm
+            on utm_content_product = apm.domain_product_name
+        left join keyword_product_mapping as kpm
+            on atp.utm_term = kpm.keyword
+),
+
 -- Gather all products that each account has interacted with ads for (first aim to match utm_campaign, if no match
 -- utm_content)
 account_campaigns as (
@@ -55,14 +69,12 @@ account_campaigns as (
         contacts.account_id,
         coalesce(
             nullif(marketing_ads.ad_primary_product_code, 'no_primary_product_attributed'),
-            content_product.primary_product_code,
-            attribution_touchpoints.utm_term_product,
+            attribution_touchpoints.primary_product_code,
             marketing_campaigns.primary_product_code
         ) as primary_product_code,
         coalesce(
             nullif(marketing_ads.ad_business_unit, 'no_business_unit_attributed'),
-            content_product.business_unit,
-            attribution_touchpoints.utm_term_business_unit,
+            attribution_touchpoints.business_unit,
             marketing_campaigns.business_unit
         ) as business_unit
     from
@@ -77,15 +89,10 @@ account_campaigns as (
                 attribution_touchpoints.utm_campaign = marketing_ads.campaign_join_key
                 and attribution_touchpoints.utm_source = marketing_ads.utm_source
                 and attribution_touchpoints.utm_content = marketing_ads.ad_name
-        -- marketing_ads covers only paid ad networks, use seed for extra coverage
-        left join ad_product_mapping as content_product
-            on
-                attribution_touchpoints.utm_content_product = content_product.domain_product_name
     where
         marketing_campaigns.primary_product_code is not null
-        or content_product.domain_product_name is not null
         or marketing_ads.ad_primary_product_code is not null
-        or attribution_touchpoints.utm_term_product is not null
+        or attribution_touchpoints.primary_product_code is not null
 ),
 
 -- Generate one row for each of accounts' products of interest, and pad each row with all milestone dates

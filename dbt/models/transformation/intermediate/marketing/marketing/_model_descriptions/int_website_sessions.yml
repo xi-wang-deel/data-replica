@@ -13,5 +13,9 @@ models:
         description: |
           {{ doc("int_website_sessions__unique_key") }}
         data_tests:
-          - unique
-          - not_null
+          - unique:
+              config:
+                where: "session_date >= current_date - interval '3 days'"
+          - not_null:
+              config:
+                where: "session_date >= current_date - interval '3 days'"

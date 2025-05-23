@@ -1,6 +1,8 @@
+-- stg_braze__email_click
+
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'braze_deel',
     tags = ['salesforce']
   )

@@ -19,17 +19,20 @@ with events as (
     {% endif %} --noqa
 ),
 
-sessions as (
+-- Get the first session event
+first_sessions as (
     select
-        {{ dbt_utils.generate_surrogate_key(['utm_campaign', 'utm_source']) }} as marketing_campaign_unique_key,
-        *
+        session_id,
+        min_by(utm_campaign, session_started_at) as campaign_join_key,
+        min_by(utm_source, session_started_at) as traffic_source,
+        {{ dbt_utils.generate_surrogate_key(['campaign_join_key', 'traffic_source']) }} as marketing_campaign_unique_key
     from {{ ref('int_amplitude_sessions') }}
     where
         session_started_at::date <= current_date
     {% if is_incremental() %} --noqa
         and session_started_at >= ((select max(event_date) from {{ this }})) --noqa
     {% endif %} --noqa
-    qualify row_number() over (partition by session_id order by session_started_at asc) = 1
+    group by 1
 ),
 
 marketing_campaigns as (
@@ -51,13 +54,13 @@ business_units as (
 -- Get marketing team/program info for the session
 sessions_programs as (
     select
-        s.session_id,
-        s.utm_source as traffic_source,
+        fs.session_id,
+        fs.traffic_source,
         mc.marketing_program,
         mc.marketing_team
-    from sessions as s
+    from first_sessions as fs
         left join marketing_campaigns as mc
-            on s.marketing_campaign_unique_key = mc.unique_key
+            on fs.marketing_campaign_unique_key = mc.unique_key
 ),
 
 aggregated as (
@@ -81,7 +84,6 @@ aggregated as (
         max(ep.event_type = 'Resources - Download Now') as has_resource_download,
         count(*) as num_events,
         count(distinct ep.page_path) as num_pages_viewed
-
     from events as ep
         left join countries as c
             on ep.country = c.name

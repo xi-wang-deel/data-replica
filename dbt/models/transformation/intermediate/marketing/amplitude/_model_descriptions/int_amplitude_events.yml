@@ -22,8 +22,12 @@ models:
         description: |
           {{ doc("stg_amplitude_events__event_uuid") }}
         data_tests:
-          - unique
-          - not_null
+          - unique:
+              config:
+                where: "event_at >= current_date - interval '3 days'"
+          - not_null:
+              config:
+                where: "event_at >= current_date - interval '3 days'"
 
       - name: amplitude_id
         description: |

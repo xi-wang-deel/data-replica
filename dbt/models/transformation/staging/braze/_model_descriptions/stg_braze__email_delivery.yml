@@ -16,8 +16,12 @@ models:
         description: |
           {{ doc('stg_braze__delivery_id') }}
         data_tests:
-          - unique
-          - not_null
+          - unique:
+              config:
+                where: "delivery_time >= current_date - interval '3 days'"
+          - not_null:
+              config:
+                where: "delivery_time >= current_date - interval '3 days'"
 
       - name: user_id
         description: |

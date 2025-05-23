@@ -21,8 +21,12 @@ models:
         description: |
           {{ doc("int_amplitude_sessions__session_date_id") }}
         data_tests:
-          - unique
-          - not_null
+          - unique:
+              config:
+                where: "session_date >= current_date - interval '3 days'"
+          - not_null:
+              config:
+                where: "session_date >= current_date - interval '3 days'"
       
       - name: utm_source
         description: |

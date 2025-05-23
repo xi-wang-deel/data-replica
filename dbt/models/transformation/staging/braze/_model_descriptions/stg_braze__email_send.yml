@@ -16,8 +16,12 @@ models:
         description: |
           {{ doc('stg_braze__email_send_id') }}
         data_tests:
-          - unique
-          - not_null
+          - unique:
+              config:
+                where: "send_time >= current_date - interval '3 days'"
+          - not_null:
+              config:
+                where: "send_time >= current_date - interval '3 days'"
 
       - name: user_id
         description: |

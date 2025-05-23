@@ -1,6 +1,7 @@
+-- stg_braze__email_unsubscribe
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'braze_deel',
     tags = ['salesforce']
   )

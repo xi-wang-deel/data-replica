@@ -1,6 +1,8 @@
+-- stg_braze__email_delivery
+
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'braze_deel',
     tags = ['salesforce']
   )

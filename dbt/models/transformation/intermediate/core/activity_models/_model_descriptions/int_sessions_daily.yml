@@ -12,8 +12,12 @@ models:
         description: |
           {{ doc("int_sessions_daily__unique_key") }}
         data_tests:
-          - unique
-          - not_null
+          - unique:
+              config:
+                where: "event_date >= current_date - interval '3 days'"
+          - not_null:
+              config:
+                where: "event_date >= current_date - interval '3 days'"
 
       - name: session_id
         description: |

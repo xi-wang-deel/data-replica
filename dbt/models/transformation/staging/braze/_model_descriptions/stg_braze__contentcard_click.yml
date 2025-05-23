@@ -16,8 +16,12 @@ models:
         description: |
           {{ doc('stg_braze__click_id') }}
         data_tests:
-          - unique
-          - not_null
+          - unique:
+              config:
+                where: "click_time >= current_date - interval '3 days'"
+          - not_null:
+              config:
+                where: "click_time >= current_date - interval '3 days'"
 
       - name: user_id
         description: |

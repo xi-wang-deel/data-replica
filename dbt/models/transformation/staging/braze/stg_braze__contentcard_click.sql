@@ -1,6 +1,8 @@
+-- stg_braze__contentcard_click
+
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'braze_deel',
     tags = ['salesforce']
   )
