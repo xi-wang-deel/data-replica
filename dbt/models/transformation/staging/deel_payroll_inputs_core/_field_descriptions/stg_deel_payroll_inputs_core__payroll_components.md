@@ -36,8 +36,8 @@ Metadata
 Payroll treatment description
 {% enddocs %}
 
-{% docs stg_deel_payroll_inputs_core__payroll_components__source %}
-Source of payroll component
+{% docs stg_deel_payroll_inputs_core__payroll_components__payroll_component_type %}
+The type of payroll component created
 {% enddocs %}
 
 {% docs stg_deel_payroll_inputs_core__payroll_components__title %}
@@ -54,4 +54,8 @@ Payroll component's created at timestamp
 
 {% docs stg_deel_payroll_inputs_core__payroll_components__updated_at %}
 Payroll component's updated at timestamp
+{% enddocs %}
+
+{% docs stg_deel_payroll_inputs_core__payroll_component_sub_category_id %}
+FK to payroll component sub category database
 {% enddocs %}

@@ -15,12 +15,13 @@ with final as (
         organization_id,
         legal_entity_id,
         g2n_input_column_id,
+        payroll_component_sub_category_id::string as payroll_component_sub_category_id,
 
         -- Strings
         title,
         unit_of_measure,
         payroll_treatment_description,
-        source,
+        source::string as payroll_component_type,
 
         -- Numerics
         -- Booleans

@@ -6,3 +6,6 @@ sources:
     tables:
       - name: payroll_components
       - name: legal_entity_mapping_statuses
+      - name: payroll_component_categories
+      - name: payroll_component_sub_categories
+      - name: payroll_component_category_units

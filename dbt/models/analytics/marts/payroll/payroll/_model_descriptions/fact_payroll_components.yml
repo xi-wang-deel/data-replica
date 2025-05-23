@@ -75,3 +75,35 @@ models:
       - name: entity_mapped_at
         description: |
           {{ doc("fact_payroll_components__entity_mapped_at") }}
+
+      - name: payroll_component_type
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_components__payroll_component_type") }}
+
+      - name: payroll_component_category_id
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_component_categories__payroll_component_category_id") }}
+
+      - name: payroll_component_sub_category_id
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_component_sub_categories__payroll_component_sub_category_id") }}
+
+      - name: category_label
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_component_categories__category_label") }}
+
+      - name: category_type
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_component_categories__category_type") }}
+
+      - name: sub_category_label
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_component_sub_categories__sub_category_label") }}
+
+      - name: unit_of_measure
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_components__unit_of_measure") }}          
+
+      - name: list_allowed_unit_of_measure
+        description: |
+          {{ doc("fact_payroll_components__list_allowed_unit_of_measure") }}

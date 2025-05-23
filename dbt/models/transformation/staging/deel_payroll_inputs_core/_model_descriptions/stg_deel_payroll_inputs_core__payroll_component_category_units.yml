@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_deel_payroll_inputs_core__payroll_component_category_units
+    config:
+      group: payroll
+    description:  |
+
+      Units of measure allowed for each Payroll Component category
+
+    columns:
+      - name: payroll_component_category_unit_id
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_component_category_units__payroll_component_category_unit_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: payroll_component_sub_category_id
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_component_category_units__payroll_component_sub_category_id") }}
+
+      - name: allowed_unit_of_measure
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_component_category_units__allowed_unit_of_measure") }}

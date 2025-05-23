@@ -49,6 +49,22 @@ first_payroll_component as (
     group by 1
 ),
 
+categories_enriched as (
+    select
+        sub.payroll_component_sub_category_id,
+        sub.sub_category_label,
+        cat.payroll_component_category_id,
+        cat.category_label,
+        cat.category_type,
+        array_agg(catu.allowed_unit_of_measure) within group (order by catu.allowed_unit_of_measure asc) as list_allowed_unit_of_measure
+    from {{ ref('stg_deel_payroll_inputs_core__payroll_component_sub_categories') }} as sub
+        left join {{ ref('stg_deel_payroll_inputs_core__payroll_component_categories') }} as cat
+            on sub.payroll_component_category_id = cat.payroll_component_category_id
+        left join {{ ref('stg_deel_payroll_inputs_core__payroll_component_category_units') }} as catu
+            on sub.payroll_component_sub_category_id = catu.payroll_component_sub_category_id
+    group by all
+),
+
 final as (
     select
         -- IDs
@@ -56,6 +72,8 @@ final as (
         pc.payroll_component_id,
         le.legal_entity_id as payroll_legal_entity_id,
         lems.entity_mapping_status_id,
+        ce.payroll_component_category_id,
+        ce.payroll_component_sub_category_id,
 
         -- Strings
         le.legal_entity_name,
@@ -67,6 +85,12 @@ final as (
         end as entity_mapping_status,
         pc.title as payroll_component_title,
         pc.payroll_treatment_description,
+        pc.payroll_component_type,
+        ce.category_label,
+        ce.category_type,
+        ce.sub_category_label,
+        pc.unit_of_measure,
+        ce.list_allowed_unit_of_measure,
 
         -- Booleans
         coalesce(lems.is_legal_entity_mapped, false) as is_legal_entity_mapped, -- not all entities have a record in datasource
@@ -105,6 +129,8 @@ final as (
             on le.legal_entity_id = frc.payroll_legal_entity_id
         left join first_payroll_component as first_comp
             on le.legal_entity_id = first_comp.legal_entity_id
+        left join categories_enriched as ce
+            on pc.payroll_component_sub_category_id = ce.payroll_component_sub_category_id
 )
 
 select *

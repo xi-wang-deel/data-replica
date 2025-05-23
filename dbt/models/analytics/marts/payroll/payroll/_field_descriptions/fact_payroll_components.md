@@ -69,3 +69,7 @@ and therefore the flag is created comparing the first payroll component date and
 Timestamp when the entity was mapped to payroll components. 
 Don't have the timestamp of the actual mapping so the field is considering the creation date in the entity mapping data source
 {% enddocs %}
+
+{% docs fact_payroll_components__list_allowed_unit_of_measure %}
+List of allowed units for a specific payroll component
+{% enddocs %}
