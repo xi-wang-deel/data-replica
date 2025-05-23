@@ -8,6 +8,10 @@ Public contract identification
 Public contract identification
 {% enddocs %}
 
+{% docs rpt_country_manager_benefits_report_thanksben_allianz__eor_legal_name %}
+EOR legal name
+{% enddocs %}
+
 {% docs rpt_country_manager_benefits_report_thanksben_allianz__benefits_status %}
 Enrollment status of the benefit during the relevant period
 {% enddocs %}

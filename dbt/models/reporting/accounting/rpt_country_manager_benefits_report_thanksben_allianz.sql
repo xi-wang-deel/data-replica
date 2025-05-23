@@ -42,6 +42,7 @@ base_g2n_deel as (
         g2ni.contract_oid,
         g2ni.contract_id,
         dee.country_code,
+        c.eor_legal_name,
 
         fbb.client_selected_plan_name_array,
         fbb.client_selected_plan_name,
@@ -61,6 +62,8 @@ base_g2n_deel as (
             on g2nr.client_legal_entity_id = dee.payroll_legal_entity_id
         left join fact_ba_benefits as fbb
             on g2ni.contract_id = fbb.contract_id
+        left join {{ref('dim_eor_contracts')}} as c
+            on g2ni.contract_oid = c.contract_oid
     group by all
     having
         abs(g2n) > 0
@@ -96,6 +99,7 @@ final as (
         d.contract_oid,
         d.contract_id,
         -- Strings
+        d.eor_legal_name,
         d.country_code,
         d.client_selected_plan_name,
         d.benefits_status,

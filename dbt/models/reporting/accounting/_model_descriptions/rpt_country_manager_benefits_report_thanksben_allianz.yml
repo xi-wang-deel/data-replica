@@ -24,6 +24,10 @@ models:
         description: |
           {{ doc("rpt_country_manager_benefits_report_thanksben_allianz__contract_id") }}          
 
+      - name: eor_legal_name
+        description: |
+          {{ doc("rpt_country_manager_benefits_report_thanksben_allianz__eor_legal_name") }}          
+
       - name: benefits_status
         description: |
           {{ doc("rpt_country_manager_benefits_report_thanksben_allianz__benefits_status") }}
