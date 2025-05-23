@@ -359,7 +359,7 @@ class SnowflakeEstuaryPersistenceHook():
                 estuary_collection_primary_keys.get(snowflake_schema.upper(), {}).get(snowflake_table.upper(), [])
             )
 
-            primary_keys: str = list(
+            primary_keys: list = list(
                 map(
                     lambda primary_key: f'"{str(primary_key).removeprefix("/").upper()}"',
                     table_primary_keys
@@ -379,6 +379,11 @@ class SnowflakeEstuaryPersistenceHook():
                 )
 
             landing_column_types: dict = eval(landing_columns[0]["COLUMN_TYPES"])
+
+            landing_column_types = {
+                column_type[0]: column_type[1]
+                for column_type in landing_column_types.items() if column_type[0] not in table_primary_keys
+            }
 
             landing_column_types.pop("_meta/op", None)
             landing_column_types.pop("FLOW_PUBLISHED_AT", None)
@@ -412,6 +417,7 @@ class SnowflakeEstuaryPersistenceHook():
                 ),
                 full_content as (
                     select
+                        {primary_keys_statement},
                         {raw_columns_statement},
                         "_meta/op",
                         "FLOW_PUBLISHED_AT",
@@ -420,6 +426,7 @@ class SnowflakeEstuaryPersistenceHook():
                     from {self.snowflake_raw_database}.{snowflake_schema}.{snowflake_table}
                     union all
                     select
+                        {primary_keys_statement},
                         {landing_columns_statement},
                         "_meta/op",
                         "FLOW_PUBLISHED_AT",
@@ -757,14 +764,20 @@ class SnowflakeEstuaryPersistenceHook():
                     table_schema = landing_table.get("TABLE_SCHEMA", "").upper()
                     table_name = landing_table.get("TABLE_NAME", "").upper()
 
-                    table_columns_type: dict = eval(landing_table.get("COLUMN_TYPES", "{}"))
-                    table_columns_type.pop("FLOW_DOCUMENT", None)
-                    table_columns_type.pop("FLOW_PUBLISHED_AT", None)
-                    table_columns_type.pop("_meta/op", None)
-
                     table_primary_keys = (
                         estuary_collection_primary_keys.get(table_schema, {}).get(table_name, [])
                     )
+
+                    table_columns_type: dict = eval(landing_table.get("COLUMN_TYPES", "{}"))
+
+                    table_columns_type = {
+                        column_type[0]: column_type[1]
+                        for column_type in table_columns_type.items() if column_type[0] not in table_primary_keys
+                    }
+
+                    table_columns_type.pop("FLOW_DOCUMENT", None)
+                    table_columns_type.pop("FLOW_PUBLISHED_AT", None)
+                    table_columns_type.pop("_meta/op", None)
 
                     primary_keys: str = list(
                         map(
@@ -791,6 +804,11 @@ class SnowflakeEstuaryPersistenceHook():
                         table_column_type_items
                     )
 
+                    insert_primary_keys_values_statement = map(
+                        lambda primary_key: f'source."{primary_key}"',
+                        table_primary_keys
+                    )
+
                     insert_values_statement = map(
                         lambda column: f'get_ignore_case(source.flow_document, \'{column[0]}\')::{column[1]}',
                         table_column_type_items
@@ -802,6 +820,7 @@ class SnowflakeEstuaryPersistenceHook():
                     )
 
                     update_values_statement = ",".join(update_values_statement)
+                    insert_primary_keys_values_statement = ",".join(insert_primary_keys_values_statement)
                     insert_values_statement = ",".join(insert_values_statement)
                     source_columns_statement = ",".join(source_columns_statement)
 
@@ -825,7 +844,7 @@ class SnowflakeEstuaryPersistenceHook():
                                 or ((source.flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz is not null and (target.flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz is null)
                             )
                         then update set {update_values_statement}, target.flow_document = source.flow_document, target._record_merged_at = current_timestamp(), target.flow_published_at = source.flow_published_at, target."_meta/op" = source."_meta/op"
-                        when not matched then insert ({table_columns_statement}, flow_document, flow_published_at, "_meta/op", _record_merged_at) values ({insert_values_statement}, source.flow_document, source.flow_published_at, source."_meta/op", current_timestamp())
+                        when not matched then insert ({primary_keys_statement}, {table_columns_statement}, flow_document, flow_published_at, "_meta/op", _record_merged_at) values ({insert_primary_keys_values_statement}, {insert_values_statement}, source.flow_document, source.flow_published_at, source."_meta/op", current_timestamp())
                     """  # noqa: E501
 
                     executor_tasks.append(
