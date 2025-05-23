@@ -63,3 +63,7 @@ Time when pricing plan was created
 {% docs stg_deel_public__pricing__updated_at %}
 Last updated date when pricing plan was created
 {% enddocs %}
+
+{% docs stg_deel_public__pricing__minimum_seats %}
+The minimum seats agreed by the organisation for the Deel Engage contract
+{% enddocs %}

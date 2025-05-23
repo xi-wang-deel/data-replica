@@ -111,3 +111,11 @@ The number of survey assignments associated with the organization
 {% docs int_organization_engage_daily__count_review_assignments %}
 The number of review assignments associated with the organization
 {% enddocs %}
+
+{% docs int_organization_engage_daily__invoice_month %}
+The invoice month on a given date
+{% enddocs %}
+
+{% docs int_organization_engage_daily__invoiced_users %}
+The number of users that the organisation will be billed for in the invoice month
+{% enddocs %}

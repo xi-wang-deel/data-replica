@@ -36,6 +36,10 @@ models:
         description: |
           {{ doc("stg_deel_public__pricing__pricing_plan_fee") }}
 
+      - name: minimum_seats
+        description: |
+          {{ doc("stg_deel_public__pricing__minimum_seats") }}
+
       - name: fee_type
         description: |
           {{ doc("stg_deel_public__pricing__fee_type") }}

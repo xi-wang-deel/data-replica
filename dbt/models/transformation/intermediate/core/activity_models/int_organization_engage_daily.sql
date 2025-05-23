@@ -219,6 +219,25 @@ survey_submissions as ( -- count of surveys submissions
     group by 1, 2
 ),
 
+engage_invoices as (
+
+    select
+        active_user_snapshot.organization_id,
+        active_user_snapshot.created_at::date as created_date,
+        --- Since April 2025, invoice billing month has changed to 25th - 25th from 1st to 1st
+        to_char(
+            case
+                when day(active_user_snapshot.recorded_at) >= 25 and month(active_user_snapshot.recorded_at) >= 4
+                    then dateadd(month, 1, active_user_snapshot.recorded_at)
+                else active_user_snapshot.recorded_at
+            end, 'YYYY-MM'
+        ) as invoice_month, --- the invoice billing month
+        max(active_user_snapshot.total_active_worker_users_count) as invoiced_users ---the max number of users to bill in invoice month
+    from {{ ref('stg_deel_public__hr_suite_active_user_snapshots') }} as active_user_snapshot
+    group by 1, 2, 3
+
+),
+
 hr_suite_active_user_snapshots as (
     select
         active_user_snapshot.organization_id,
@@ -239,7 +258,8 @@ order_form_seats as ( --- the number of seats purchased by the organization at t
 engage_pricing as ( -- fetching the pricing plan fee for each organization
     select
         pricing.pricing_plan_fee,
-        pricing_applied.organization_id
+        pricing_applied.organization_id,
+        minimum_seats
     from {{ ref('stg_deel_public__pricing_applied') }} as pricing_applied
         inner join {{ ref('stg_deel_public__pricing') }} as pricing
             on pricing_applied.pricing_id = pricing.pricing_id
@@ -401,7 +421,7 @@ engage_performance_locf as ( -- last observation carried forward for performance
             from engage_event_data
             where product = 'deel_engage_performance'
         ) as engage_performance_data
-            match_condition (joined_data_spine.reporting_date >= engage_performance_data.created_at)
+            match_condition(joined_data_spine.reporting_date >= engage_performance_data.created_at)
             on joined_data_spine.organization_id = engage_performance_data.organization_id
 ),
 
@@ -416,7 +436,7 @@ engage_career_locf as ( -- last observation carried forward for career product
             from engage_event_data
             where product = 'deel_engage_career'
         ) as engage_career_data
-            match_condition (joined_data_spine.reporting_date >= engage_career_data.created_at)
+            match_condition(joined_data_spine.reporting_date >= engage_career_data.created_at)
             on joined_data_spine.organization_id = engage_career_data.organization_id
 ),
 
@@ -431,7 +451,7 @@ engage_learning_locf as ( -- last observation carried forward for learning produ
             from engage_event_data
             where product = 'deel_engage_learning'
         ) as engage_learning_data
-            match_condition (joined_data_spine.reporting_date >= engage_learning_data.created_at)
+            match_condition(joined_data_spine.reporting_date >= engage_learning_data.created_at)
             on joined_data_spine.organization_id = engage_learning_data.organization_id
 ),
 
@@ -446,7 +466,7 @@ engage_survey_locf as ( -- last observation carried forward for surveys product
             from engage_event_data
             where product = 'deel_engage_surveys'
         ) as engage_survey_data
-            match_condition (joined_data_spine.reporting_date >= engage_survey_data.created_at)
+            match_condition(joined_data_spine.reporting_date >= engage_survey_data.created_at)
             on joined_data_spine.organization_id = engage_survey_data.organization_id
 ),
 
@@ -524,6 +544,9 @@ final as (
         coalesce(hr_suite_active_user_snapshots.total_active_worker_users_count, 0) as total_active_worker_users_count,
         coalesce(order_form_seats.total_seats, 0) as total_seats,
         engage_pricing.pricing_plan_fee,
+        engage_pricing.minimum_seats,
+        ei.invoice_month,
+        ei.invoiced_users,
         coalesce(deel_engage_automations.count_automations, 0) as count_automations
     from joined_data_spine
         left join engage_performance_locf
@@ -614,6 +637,11 @@ final as (
             on
                 joined_data_spine.reporting_date = cc.created_date
                 and joined_data_spine.organization_id = cc.organization_id
+        left join engage_invoices as ei
+            on
+                joined_data_spine.reporting_date = ei.created_date
+                and joined_data_spine.organization_id = ei.organization_id
+
 )
 
 

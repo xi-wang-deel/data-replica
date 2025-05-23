@@ -132,3 +132,15 @@ models:
       - name: count_review_assignments
         description: |
           {{ doc("int_organization_engage_daily__count_review_assignments") }}
+
+      - name: minimum_seats
+        description: |
+          {{ doc("stg_deel_public__pricing__minimum_seats") }}
+
+      - name: invoice_month
+        description: |
+          {{ doc("int_organization_engage_daily__invoice_month") }}
+
+      - name: invoiced_users
+        description: |
+          {{ doc("int_organization_engage_daily__invoiced_users") }}

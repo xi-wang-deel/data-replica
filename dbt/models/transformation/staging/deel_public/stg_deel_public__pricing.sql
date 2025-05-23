@@ -25,6 +25,7 @@ with final as (
 
         -- Numerics
         fee as pricing_plan_fee,
+        minimum_seats,
         salary_fee,
         expires_after,
         trial_expires_after,
