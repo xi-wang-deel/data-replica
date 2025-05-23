@@ -225,6 +225,27 @@ view: metrics_engage__bu_product_org_daily {
     description: "The pricing for Deel Engage in dollars"
   }
 
+  dimension: minimum_seats {
+    group_label: "Core Metrics"
+    type: number
+    sql: ${TABLE}.minimum_seats ;;
+    description: "The minimum seats agreed by the organisation for the Deel Engage contract"
+  }
+
+  dimension: invoiced_users {
+    group_label: "Core Metrics"
+    type: number
+    sql: ${TABLE}.invoiced_users ;;
+    description: "The number of users that the organisation will be billed for in the invoice month"
+  }
+
+  dimension: invoice_month {
+    group_label: "Core Metrics"
+    type: string
+    sql: ${TABLE}.invoice_month ;;
+    description: "The invoice month on a given date"
+  }
+
 
  ###### ###### ###### ######
 ###### MEASURES ######
