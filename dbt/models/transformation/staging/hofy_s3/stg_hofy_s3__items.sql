@@ -112,7 +112,10 @@ final as (
         "dlm_enrollment_date" as dlm_enrollment_date,
         "dlm_enrollment_initial_duration" as dlm_enrollment_initial_duration,
         "dlm_remaining_months" as dlm_remaining_months,
-        "device_age_months" as device_age_months
+
+        -- pipeline_error fix
+        null as device_age_months
+    --         "device_age_months" as device_age_months
     from source
 
 )
