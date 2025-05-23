@@ -72,3 +72,7 @@ models:
       - name: no_of_payslips
         description: |
           {{ doc("stg_google_sheets_deel__safeguard_payroll_cycles__no_of_payslips") }}
+
+      - name: reporting_month
+        description: |
+          {{ doc("stg_google_sheets_deel__safeguard_payroll_cycles__reporting_month") }}

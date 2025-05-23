@@ -63,3 +63,7 @@ Person responsible for processing the payroll.
 {% docs stg_google_sheets_deel__safeguard_payroll_cycles__no_of_payslips %}
 Number of employees processed in the individual payroll run
 {% enddocs %}
+
+{% docs stg_google_sheets_deel__safeguard_payroll_cycles__reporting_month %}
+Reporting month
+{% enddocs %}
