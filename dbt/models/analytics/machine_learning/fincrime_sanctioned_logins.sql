@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'finance',
+    schema = 'machine_learning',
     tags = ['daily']
 ) }}
 
@@ -90,7 +90,7 @@ ips_geo_location_enriched as (
         ip.country as ip_country,
         ip.region as ip_region
     from unique_ips
-        left join table(ip_info_share.public.ip_location(ip_address)) as ip
+        left join table(ip_info_share.public.ip_location(ip_address)) as ip --noqa
 ),
 
 
