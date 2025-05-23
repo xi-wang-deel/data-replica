@@ -57,16 +57,16 @@ with final as (
             data['Bank'],
             data['bank']
         )::text as beneficiary_bank_name,
-        data['address']['country'] as address_country,
-        data['bic'] as bic,
-        data['profileData']['country'] as profile_data_country,
-        data['profileData']['invoiceCountry'] as profile_data_invoice_country,
-        data['profileData']['taxResidence'] as profile_data_tax_residence,
+        data['address']['country']::text as address_country,
+        trim(upper(data['bic']))::text as bic,
+        data['profileData']['country']::text as profile_data_country,
+        data['profileData']['invoiceCountry']::text as profile_data_invoice_country,
+        data['profileData']['taxResidence']::text as profile_data_tax_residence,
         -- Numerics
         funds_distribution,
 
         -- Booleans
-        "DEFAULT"::boolean as is_default,
+        "DEFAULT" as is_default, --noqa
         is_active_version,
 
         -- Dates
