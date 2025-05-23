@@ -12,6 +12,11 @@ view: dim_revenue_stream {
     sql: ${TABLE}."REVENUE_STREAM_ID" ;;
   }
 
+  dimension: revenue_stream_code {
+    type: string
+    sql: ${TABLE}."REVENUE_STREAM_CODE" ;;
+  }
+
   dimension: revenue_type {
     type: string
     sql: ${TABLE}."REVENUE_TYPE" ;;
