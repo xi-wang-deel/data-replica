@@ -116,10 +116,8 @@
 # Ops
 /dbt/models/transformation/intermediate/ops @letsdeel/ops-analytics-data-team
 /dbt/models/analytics/marts/ops @letsdeel/ops-analytics-data-team
-/looker/views/ops/jira/ @letsdeel/ops-analytics-data-team
-/looker/models/jira.model.lkml @letsdeel/ops-analytics-data-team
-/looker/views/ops/zendesk/ @javier-gamboa-deel @hannah-webb-deel @ignacio-chaia-deel
-/looker/models/zendesk.model.lkml @javier-gamboa-deel @hannah-webb-deel @ignacio-chaia-deel
+/looker/views/ops @letsdeel/ops-analytics-data-team
+/looker/models/ops @letsdeel/ops-analytics-data-team
 
 # Payroll
 /dbt/models/transformation/intermediate/payroll @letsdeel/payroll-analytics-data-team
