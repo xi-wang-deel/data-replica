@@ -195,6 +195,14 @@ class SnowflakeEstuaryPersistenceHook():
                 from {self.snowflake_landing_database}.information_schema.columns
                 where upper(table_schema) = upper('{snowflake_schema}')
                 and upper(table_name) = upper('{snowflake_table}')
+                and column_name not in (
+                    'FLOW_DOCUMENT',
+                    'FLOW_PUBLISHED_AT',
+                    '_meta/op',
+                    '_meta/source/loc/0',
+                    '_meta/source/loc/1',
+                    '_meta/source/loc/2'
+                )
             )
             select
                 landing_tables.table_database,
@@ -245,6 +253,14 @@ class SnowflakeEstuaryPersistenceHook():
                 object_agg(column_name::varchar, data_type::variant) as column_types
             from {self.snowflake_landing_database}.information_schema.columns
             where table_schema ilike '{snowflake_schema_pattern}' ESCAPE '\\\\'
+            and column_name not in (
+                'FLOW_DOCUMENT',
+                'FLOW_PUBLISHED_AT',
+                '_meta/op',
+                '_meta/source/loc/0',
+                '_meta/source/loc/1',
+                '_meta/source/loc/2'
+            )
             group by table_database, table_schema, table_name
         """
 
@@ -359,16 +375,7 @@ class SnowflakeEstuaryPersistenceHook():
                 estuary_collection_primary_keys.get(snowflake_schema.upper(), {}).get(snowflake_table.upper(), [])
             )
 
-            primary_keys: list = list(
-                map(
-                    lambda primary_key: f'"{str(primary_key).removeprefix("/").upper()}"',
-                    table_primary_keys
-                )
-            )
-
-            primary_keys_statement: str = ",".join(primary_keys)
-
-            if primary_keys_statement == "":
+            if len(table_primary_keys) == 0:
                 raise RuntimeError(
                     f"There were no primary keys found for the table {snowflake_schema}.{snowflake_table}."
                 )
@@ -378,16 +385,23 @@ class SnowflakeEstuaryPersistenceHook():
                     f"No landing columns found for table {snowflake_schema}.{snowflake_table}."
                 )
 
+            table_primary_keys = map(
+                lambda primary_key: f'{str(primary_key).removeprefix("/")}', table_primary_keys
+            )
+
+            table_primary_keys = list(
+                map(
+                    lambda primary_key: str(primary_key).lower() if "/" in str(primary_key) else str(primary_key).upper(),  # noqa: E501
+                    table_primary_keys
+                )
+            )
+
             landing_column_types: dict = eval(landing_columns[0]["COLUMN_TYPES"])
 
             landing_column_types = {
                 column_type[0]: column_type[1]
                 for column_type in landing_column_types.items() if column_type[0] not in table_primary_keys
             }
-
-            landing_column_types.pop("_meta/op", None)
-            landing_column_types.pop("FLOW_PUBLISHED_AT", None)
-            landing_column_types.pop("FLOW_DOCUMENT", None)
 
             landing_columns = landing_column_types.keys()
 
@@ -397,6 +411,12 @@ class SnowflakeEstuaryPersistenceHook():
                 lambda column: f'get_ignore_case(flow_document, \'{column}\')::{landing_column_types[column]} as "{column}"',  # noqa: E501
                 landing_columns
             )
+
+            table_primary_keys = list(
+                map(lambda primary_key: f'"{primary_key}"', table_primary_keys)
+            )
+
+            primary_keys_statement: str = ",".join(table_primary_keys)
 
             raw_columns_statement = ", ".join(raw_columns)
             landing_columns_statement = ", ".join(landing_columns_typed)
@@ -768,29 +788,33 @@ class SnowflakeEstuaryPersistenceHook():
                         estuary_collection_primary_keys.get(table_schema, {}).get(table_name, [])
                     )
 
-                    table_columns_type: dict = eval(landing_table.get("COLUMN_TYPES", "{}"))
+                    table_primary_keys = map(
+                        lambda primary_key: f'{str(primary_key).removeprefix("/")}', table_primary_keys
+                    )
 
-                    table_columns_type = {
-                        column_type[0]: column_type[1]
-                        for column_type in table_columns_type.items() if column_type[0] not in table_primary_keys
-                    }
-
-                    table_columns_type.pop("FLOW_DOCUMENT", None)
-                    table_columns_type.pop("FLOW_PUBLISHED_AT", None)
-                    table_columns_type.pop("_meta/op", None)
-
-                    primary_keys: str = list(
+                    table_primary_keys = list(
                         map(
-                            lambda primary_key: str(primary_key).removeprefix("/").upper(),
+                            lambda primary_key: str(primary_key).lower() if "/" in str(primary_key) else str(primary_key).upper(),  # noqa: E501
                             table_primary_keys
                         )
                     )
 
-                    primary_keys_statement = ",".join(primary_keys)
+                    table_columns_type: dict = eval(landing_table.get("COLUMN_TYPES", "{}"))
+
+                    table_columns_type = {
+                        column_type[0]: column_type[1]
+                        for column_type in table_columns_type.items() if column_type[0] not in table_primary_keys  # noqa: E501
+                    }
+
+                    table_primary_keys = list(
+                        map(lambda primary_key: f'"{primary_key}"', table_primary_keys)
+                    )
+
+                    primary_keys_statement: str = ",".join(table_primary_keys)
 
                     primary_keys_filter_statement = (
                         " and ".join(
-                            map(lambda primary_key: f'source."{primary_key}" = target."{primary_key}"', primary_keys)
+                            map(lambda primary_key: f'source.{primary_key} = target.{primary_key}', table_primary_keys)  # noqa: E501
                         )
                     )
 
@@ -805,7 +829,7 @@ class SnowflakeEstuaryPersistenceHook():
                     )
 
                     insert_primary_keys_values_statement = map(
-                        lambda primary_key: f'source."{primary_key}"',
+                        lambda primary_key: f'source.{primary_key}',
                         table_primary_keys
                     )
 
