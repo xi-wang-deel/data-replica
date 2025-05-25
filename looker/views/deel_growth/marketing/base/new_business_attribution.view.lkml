@@ -399,7 +399,7 @@ dimension: d_touched_date {
   ##########
 
   set: drill_set {
-    fields: [opportunity_id, opportunity_type_gtm, marketing_team, marketing_program, utm_medium, utm_source, marketing_campaigns.campaign_name, funnel_stage, business_unit, primary_product_code, qualifying_source_category, opportunity_owner_region, opportunity_owner_sub_region, opportunity_owner_segment, touched_date, sales_qualified_date, opportunities_sales_qualified, opportunities_sales_qualified_marketing_direct, opportunities_sales_qualified_marketing_influenced]
+    fields: [opportunity_id, opportunity_type_gtm, marketing_team, marketing_program, utm_medium, utm_source, tmp_marketing_campaigns.campaign_name, funnel_stage, business_unit, primary_product_code, qualifying_source_category, opportunity_owner_region, opportunity_owner_sub_region, opportunity_owner_segment, touched_date, sales_qualified_date, opportunities_sales_qualified, opportunities_sales_qualified_marketing_direct, opportunities_sales_qualified_marketing_influenced]
   }
 
 ##################

@@ -808,8 +808,13 @@ view: salesforce_prospects {
       marketing_qualified_time,
       first_demo_occurred_date,
       sales_working_time,
-      first_demo_occurred_date
-
+      first_demo_occurred_date,
+      marketing_team,
+      marketing_program,
+      utm_medium,
+      utm_source,
+      tmp_marketing_campaigns.campaign_name,
+      tmp_marketing_campaigns.paid_pl_grouping
     ]
   }
 
