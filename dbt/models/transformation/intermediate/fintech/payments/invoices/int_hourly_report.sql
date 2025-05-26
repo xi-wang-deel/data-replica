@@ -66,6 +66,7 @@ select
     hr.invoice_report_category_id,
     hr.service_report_id,
     hr.approval_request_id,
+    mass_uploads.mass_upload_history_id,
 
     -- Strings
     hr.description,

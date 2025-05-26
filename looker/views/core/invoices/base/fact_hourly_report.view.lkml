@@ -81,6 +81,12 @@ view: fact_hourly_report {
     sql: ${TABLE}."HOURLY_REPORT_ID" ;;
   }
 
+  dimension: mass_upload_history_id {
+    type: number
+    sql: ${TABLE}."mass_upload_history_id" ;;
+    description: "Id of the mass hourly report upload. FK to mass_upload_history table."
+  }
+
   dimension: invoice_id {
     type: number
     sql: ${TABLE}."INVOICE_ID" ;;

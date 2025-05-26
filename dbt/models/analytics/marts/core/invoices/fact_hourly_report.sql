@@ -22,6 +22,7 @@ select
     recurring_report_id,
     invoice_report_category_id,
     service_report_id,
+    mass_upload_history_id,
 
     -- Strings
     description,

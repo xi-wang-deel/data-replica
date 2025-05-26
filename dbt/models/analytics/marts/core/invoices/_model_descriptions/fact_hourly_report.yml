@@ -157,3 +157,7 @@ models:
         description: |
           {{ doc("int_hourly_report__is_via_mass_upload") }}
 
+      - name: mass_upload_history_id
+        description: |
+          {{ doc("int_hourly_report__mass_upload_history_id") }}
+
