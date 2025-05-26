@@ -19,7 +19,8 @@ with final as (
         updated_at,
         state,
         created_at,
-        creator_id
+        creator_id,
+        _fivetran_deleted
     from {{ source('monday', 'item') }}
     where _fivetran_deleted = false or (_fivetran_deleted = true and board_id = '1726473154')
 )

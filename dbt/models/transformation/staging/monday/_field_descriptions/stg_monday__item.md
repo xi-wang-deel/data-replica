@@ -43,3 +43,7 @@ The item's creation date.
 {% docs stg_monday__item__creator_id %}
 The unique identifier of the item's creator. Returns null if the item was created by default on the board.
 {% enddocs %}
+
+{% docs stg_monday__item___fivetran_deleted %}
+Boolean flag provided by fivetran whenever a field is deleted from the source.
+{% enddocs %}

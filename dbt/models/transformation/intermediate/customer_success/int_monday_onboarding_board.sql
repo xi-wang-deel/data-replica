@@ -60,37 +60,42 @@ with items as (
 ),
 
 column_values as (
-    select
-        *,
-        {{ dbt_utils.generate_surrogate_key(['board_id', 'item_id']) }} as unique_id
+    select *
     from {{ ref('stg_monday__column_value') }}
 ),
 
 onboarding_column_values as (
     select
         items.board_id,
+        items.item_id,
+        {{ dbt_utils.generate_surrogate_key(['items.board_id', 'items.item_id']) }} as unique_key,
         items.item_name as plan_name,
         -- Loop through each key-value pair in the `column_name_map` dictionary defined on top.
         -- `column_title` is the key (e.g., specific title of a custom column in a Monday board), `column_name` is the alias of the final column.
-    {% for column_title, column_name in column_name_map.items() %}
-        -- Selects the maximum value of `cv.column_text` where the `cv.column_title` matches the current `column_title`
-        max(
-            case
-                when cv.column_title = {{ column_title | tojson | replace('"', "'") }} then cv.column_text
-            end
-        ) as {{ column_name }}{% if not loop.last %},{% endif %}
-    {% endfor %}
+        {% for column_title, column_name in column_name_map.items() %}
+            -- Selects the maximum value of `cv.column_text` where the `cv.column_title` matches the current `column_title`
+            max(
+                case
+                    when cv.column_title = {{ column_title | tojson | replace('"', "'") }} then cv.column_text
+                end
+            ) as {{ column_name }}{% if not loop.last %},{% endif %}
+        {% endfor %}
     from items
         left join column_values as cv
-            on items.unique_key = cv.unique_id
+            on
+                items.board_id = cv.board_id
+                and items.item_id = cv.item_id
     -- onboarding board id 
-    where items.board_id = '1726473154'
-    group by 1, 2
+    where
+        items.board_id = '1726473154'
+        and items._fivetran_deleted = false
+    group by 1, 2, 3, 4
 ),
 
 milestone_status as (
     select
         items.board_id,
+        items.item_id,
         items.item_name as plan_name,
         max(
             case when column_values.column_title = 'Status' then column_values.column_text end
@@ -100,8 +105,10 @@ milestone_status as (
         ) as milestone_tracking
     from items
         left join column_values
-            on items.unique_key = column_values.unique_id
-    group by 1, 2
+            on
+                items.board_id = column_values.board_id
+                and items.item_id = column_values.item_id
+    group by 1, 2, 3
 ),
 
 milestone_gs_mapping as (
@@ -122,14 +129,14 @@ final as (
         ocv.*,
         -- Loop through each key-value pair in the `milestone_name_map` dictionary defined on top.
         -- `milestone` is the key (e.g., the name of a milestone), `column_name` is the value (e.g., the alias for the column)
-    {% for milestone, column_name in milestone_name_map.items() %}
-        -- Selects the maximum `status` value for each milestone where the milestone_tracking matches the current milestone.
-        max(
-            case
-                when milestone_gs_mapping.milestone_tracking = '{{ milestone }}' then milestone_gs_mapping.status
-            end
-        ) as {{ column_name }}{% if not loop.last %},{% endif %}
-    {% endfor %}
+        {% for milestone, column_name in milestone_name_map.items() %}
+            -- Selects the maximum `status` value for each milestone where the milestone_tracking matches the current milestone.
+            max(
+                case
+                    when milestone_gs_mapping.milestone_tracking = '{{ milestone }}' then milestone_gs_mapping.status
+                end
+            ) as {{ column_name }}{% if not loop.last %},{% endif %}
+        {% endfor %}
     from onboarding_column_values as ocv
         left join milestone_gs_mapping
             on ocv.board_plan_id = milestone_gs_mapping.board_id
@@ -138,7 +145,7 @@ final as (
 
 select
     -- ids
-    {{ dbt_utils.generate_surrogate_key(['board_plan_id', 'plan_name']) }} as unique_key,
+    unique_key,
     board_plan_id,
     workspace_id,
     gsid,

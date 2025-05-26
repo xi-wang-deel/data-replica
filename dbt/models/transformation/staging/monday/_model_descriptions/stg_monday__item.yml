@@ -54,3 +54,7 @@ models:
       - name: creator_id
         description: |
           {{ doc("stg_monday__item__creator_id") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_monday__item___fivetran_deleted") }}
