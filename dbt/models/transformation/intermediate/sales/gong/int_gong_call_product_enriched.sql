@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     schema = 'sales',
-    tags = ['salesforce']
+    tags = ['bi_daily']
 ) }}
 
 -- add tracker mapping by tracker name and then aggregate on the tracker mapping to get the total by 9 primary product codes

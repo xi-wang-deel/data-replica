@@ -587,11 +587,6 @@ explore: sales_activities_daily {
       and ${sales_activities_daily.activity_join_date} = ${salesforce_users_daily.partition_date} ;;
   }
 
-  join: sales_attainment_quotas {
-    relationship: one_to_one
-    sql_on: ${sales_activities_daily.owner_id} = ${sales_attainment_quotas.user_id}
-      and ${sales_activities_daily.activity_date} = ${sales_attainment_quotas.quota_date} ;;
-  }
 }
 
 explore: salesforce_referrals {

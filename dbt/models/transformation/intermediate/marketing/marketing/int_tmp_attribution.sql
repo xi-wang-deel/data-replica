@@ -1,4 +1,4 @@
--- int_tmp_attribution.sql
+-- int_tmp_attribution
 
 {{ config(
    schema = 'marketing',

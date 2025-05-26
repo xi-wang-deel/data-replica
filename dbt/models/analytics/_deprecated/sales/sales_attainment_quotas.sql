@@ -4,7 +4,7 @@
     schema = 'sales',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = 'table',
-    tags = ['salesforce']
+    enabled = false
 ) }}
 
 with date_spine as (
@@ -21,6 +21,7 @@ quotas as (
 
 final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['ds.quota_date', 'q.user_id']) }} as unique_key,
         ds.quota_date,
         q.user_id,
         q.user_name,

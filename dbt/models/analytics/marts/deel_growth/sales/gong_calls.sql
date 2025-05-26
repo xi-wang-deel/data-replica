@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'sales',
-    tags = ['salesforce']
+    tags = ['bi_daily']
 ) }}
 
 with calls_enriched as (

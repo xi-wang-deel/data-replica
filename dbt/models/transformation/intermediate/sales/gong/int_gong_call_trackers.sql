@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     schema = 'sales',
-    tags = ['salesforce']
+    tags = ['bi_daily']
 ) }}
 
 with gong_calls as (select * from {{ ref('int_gong_calls') }}),

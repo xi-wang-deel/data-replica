@@ -2,20 +2,29 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'incremental',
+    transient = false,
+    unique_key = 'unique_key',
+    on_schema_change = 'sync_all_columns',
     schema = 'marketing',
     tags = ['salesforce']
   )
 }}
 
 with lists as (
-    select * from {{ ref('stg_hubspot_deel__lists') }}
+    select * -- noqa
+    from {{ ref('stg_hubspot_deel__lists') }}
+    where list_id in (27727, 27726)
 ),
 
 list_memberships as (
-    select * from {{ ref('stg_hubspot_deel__list_memberships') }}
+    select * from {{ ref('stg_hubspot_deel__list_memberships') }} -- noqa
     -- Filter out dirty events from the future, so that they don't throw off max(event_at) in the next step
-    where added_at::date <= current_date
+    where
+        added_at::date <= current_date
+    {% if is_incremental() %}
+        and added_at >= (select max(a.event_at) from {{ this }} as a) -- noqa
+    {% endif %}
 ),
 
 final as (
@@ -28,10 +37,10 @@ final as (
         -- Strings
         l.list_name as event_label,
         case
-          when l.list_name = 'lead buy list uploaded for lead scoring'
-            then 'list_uploaded'
-          when l.list_name = 'content syndication engaged'
-            then 'content_syndication_engaged'
+            when l.list_name = 'lead buy list uploaded for lead scoring'
+                then 'list_uploaded'
+            when l.list_name = 'content syndication engaged'
+                then 'content_syndication_engaged'
         end as event_action,
         iff(l.list_name = 'lead buy list uploaded for lead scoring', 'leadbuy', null) as event_category,
 

@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     schema = 'core',
-    tags = ['salesforce'],
+    tags = ['bi_daily'],
     cluster_by = ['reporting_month'],
 ) }}
 

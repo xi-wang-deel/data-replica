@@ -1,13 +1,13 @@
 -- int_gong_call_opp_conversion.sql
 
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'sales',
-    tags = ['daily']
+    tags = ['bi_daily']
 ) }}
 
 with gong_calls as (
-    select *
+    select * exclude (unique_key)
     from {{ ref('int_gong_calls_enriched') }}
 ),
 

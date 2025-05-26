@@ -3,7 +3,7 @@
 {{ config(
     schema = 'salesforce',
     materialized = 'table',
-    tags = ['salesforce']
+    tags = ['bi_daily']
 ) }}
 
 with leads as (

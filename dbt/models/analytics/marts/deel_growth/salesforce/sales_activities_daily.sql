@@ -4,7 +4,7 @@
     schema = 'sales',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = 'table',
-    tags = ['salesforce']
+    tags = ['bi_daily']
 ) }}
 
 {% set product_codes = ['eor', 'ic', 'shd', 'gp', 'usp', 'dhr', 'eng', 'peo', 'mob'] %}
