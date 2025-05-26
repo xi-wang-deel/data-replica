@@ -32,97 +32,44 @@ models:
               organization_column: organization_id
               date_column: reporting_date
 
-      - name: daily_sum_features_used
-        description: |
-          {{ doc("int_deel_hr_activation__daily_sum_features_used") }}
-
       - name: sum_habit_features_adopted_30d
         description: |
           {{ doc("int_deel_hr_activation__sum_habit_features_adopted_30d") }}
+        data_tests:
+          - accepted_values:
+              values: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
 
-      - name: count_custom_data_reports
+      - name: is_deel_hr_active_on_date
         description: |
-          {{ doc("int_deel_hr_activation__count_custom_data_reports") }}
+          {{ doc("int_deel_hr_activation__is_deel_hr_active_on_date") }}
 
-      - name: count_custom_fields_used
+      - name: has_workforce_data
         description: |
-          {{ doc("int_deel_hr_activation__count_custom_fields_used") }}
+          {{ doc("int_deel_hr_activation__has_workforce_data") }}
 
-      - name: count_dashboards
+      - name: cognism_workforce_size
         description: |
-          {{ doc("int_deel_hr_activation__count_dashboards") }}
+          {{ doc("int_deel_hr_activation__cognism_workforce_size") }}
 
-      - name: count_direct_employees_logged_in
+      - name: user_workforce_size
         description: |
-          {{ doc("int_deel_hr_activation__count_direct_employees_logged_in") }}
+          {{ doc("int_deel_hr_activation__user_workforce_size") }}
 
-      - name: count_direct_employees_offboarded
+      - name: csm_edited_workforce_size
         description: |
-          {{ doc("int_deel_hr_activation__count_direct_employees_offboarded") }}
+          {{ doc("int_deel_hr_activation__csm_edited_workforce_size") }}
 
-      - name: count_direct_employees_onboarded
+      - name: total_workforce
         description: |
-          {{ doc("int_deel_hr_activation__count_direct_employees_onboarded") }}
+          {{ doc("int_deel_hr_activation__total_workforce") }}
 
-      - name: count_mass_edits
+      - name: active_count
         description: |
-          {{ doc("int_deel_hr_activation__count_mass_edits") }}
+          {{ doc("int_deel_hr_activation__active_count") }}
 
-      - name: count_org_chart
+      - name: earliest_time_off_approved_date
         description: |
-          {{ doc("int_deel_hr_activation__count_org_chart") }}
-
-      - name: count_time_offs
-        description: |
-          {{ doc("int_deel_hr_activation__count_time_offs") }}
-
-      - name: count_workflows_used
-        description: |
-          {{ doc("int_deel_hr_activation__count_workflows") }}
-
-      - name: are_direct_employees_logged_in_on_date
-        description: |
-          {{ doc("int_deel_hr_activation__are_direct_employees_logged_in_on_date") }}
-
-      - name: are_direct_employees_offboarded_on_date
-        description: |
-          {{ doc("int_deel_hr_activation__are_direct_employees_offboarded_on_date") }}
-
-      - name: are_direct_employees_onboarded_on_date
-        description: |
-          {{ doc("int_deel_hr_activation__are_direct_employees_onboarded_on_date") }}
-
-      - name: is_custom_data_reports_used_on_date
-        description: |
-          {{ doc("int_deel_hr_activation__is_custom_data_reports_used_on_date") }}
-
-      - name: is_custom_fields_used_on_date
-        description: |
-          {{ doc("int_deel_hr_activation__is_custom_fields_used_on_date") }}
-
-      - name: is_dashboards_used_on_date
-        description: |
-          {{ doc("int_deel_hr_activation__is_dashboards_used_on_date") }}
-
-      - name: is_deel_hr_feature_active_on_date
-        description: |
-          {{ doc("int_deel_hr_activation__is_deel_hr_feature_active_on_date") }}
-
-      - name: is_mass_edits_used_on_date
-        description: |
-          {{ doc("int_deel_hr_activation__is_mass_edits_used_on_date") }}
-
-      - name: is_org_chart_used_on_date
-        description: |
-          {{ doc("int_deel_hr_activation__is_org_chart_used_on_date") }}
-
-      - name: is_time_offs_used_on_date
-        description: |
-          {{ doc("int_deel_hr_activation__is_time_offs_used_on_date") }}
-
-      - name: is_workflow_used_on_date
-        description: |
-          {{ doc("int_deel_hr_activation__is_workflow_used_on_date") }}
+          {{ doc("int_deel_hr_activation__earliest_time_off_approved_date") }}
 
       - name: has_setup_moment_on_date
         description: |

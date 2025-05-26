@@ -96,7 +96,7 @@ custom_field_data as (
         organization_id,
         date_trunc(day, custom_field_created_at) as created_at
     from {{ ref('deel_hr_custom_field_usage') }}
-    qualify row_number() over (partition by organization_id order by created_at asc) = 1
+    qualify row_number() over (partition by organization_id order by custom_field_created_at asc) = 1
 ),
 
 org_chart_transform as (
@@ -135,7 +135,7 @@ mass_upload_data as (
         date_trunc(day, created_at) as first_mass_upload_date
     from {{ ref('int_contracts') }}
     where was_in_mass_upload
-    qualify row_number() over (partition by organization_id order by first_mass_upload_date asc) = 1
+    qualify row_number() over (partition by organization_id order by created_at asc) = 1
 ),
 
 obms as (

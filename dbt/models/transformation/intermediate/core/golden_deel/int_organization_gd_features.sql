@@ -366,8 +366,8 @@ organizations_deel_hr_setup as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_month = (select max_month from max_reporting_month)
-                and opud.metric_category = 'adoption'
-                and opud.feature_name = 'deel_hr_setup'
+                and opud.metric_category = 'enablement'
+                and opud.feature_name = 'deel_hr'
         left join {{ ref('int_product_features') }} as pf
             on opud.feature_name = pf.feature_name and pf.is_golden_deel_feature = true
 ),

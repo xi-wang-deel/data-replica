@@ -1,11 +1,13 @@
 version: 2
 models:
-- name: int_pdh_feature_deel_hr_setup
+- name: int_pdh_feature_deel_hr
   config:
     group: deelhr_engage_onboarding
     contract:
       enforced: true
-  description: TBD
+  description: |
+    This model is part of the Deel HR data hub and contains feature data related to Deel's HR platform.
+    The model includes information on the status of each feature metric such as Enablement (Setup), Adoption (Aha) and Activation (Habit) and whether it has been observed / met the criteria.
   columns:
   - name: unique_key
     data_type: string

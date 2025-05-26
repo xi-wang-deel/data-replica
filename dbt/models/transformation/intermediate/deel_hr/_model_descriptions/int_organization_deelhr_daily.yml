@@ -17,7 +17,7 @@ models:
 
       - name: daily_sum_features_used
         description: |
-          {{ doc("int_deel_hr_activation__daily_sum_features_used") }}
+          {{ doc("int_organization_deelhr_daily__daily_sum_features_used") }}
 
       - name: sum_features_used_28d
         description: |
@@ -25,87 +25,87 @@ models:
 
       - name: count_custom_data_reports
         description: |
-          {{ doc("int_deel_hr_activation__count_custom_data_reports") }}
+          {{ doc("int_organization_deelhr_daily__count_custom_data_reports") }}
 
       - name: count_custom_fields_used
         description: |
-          {{ doc("int_deel_hr_activation__count_custom_fields_used") }}
+          {{ doc("int_organization_deelhr_daily__count_custom_fields_used") }}
 
       - name: count_dashboards
         description: |
-          {{ doc("int_deel_hr_activation__count_dashboards") }}
+          {{ doc("int_organization_deelhr_daily__count_dashboards") }}
 
       - name: count_direct_employees_logged_in
         description: |
-          {{ doc("int_deel_hr_activation__count_direct_employees_logged_in") }}
+          {{ doc("int_organization_deelhr_daily__count_direct_employees_logged_in") }}
 
       - name: count_direct_employees_offboarded
         description: |
-          {{ doc("int_deel_hr_activation__count_direct_employees_offboarded") }}
+          {{ doc("int_organization_deelhr_daily__count_direct_employees_offboarded") }}
 
       - name: count_direct_employees_onboarded
         description: |
-          {{ doc("int_deel_hr_activation__count_direct_employees_onboarded") }}
+          {{ doc("int_organization_deelhr_daily__count_direct_employees_onboarded") }}
 
       - name: count_mass_edits
         description: |
-          {{ doc("int_deel_hr_activation__count_mass_edits") }}
+          {{ doc("int_organization_deelhr_daily__count_mass_edits") }}
 
       - name: count_org_chart
         description: |
-          {{ doc("int_deel_hr_activation__count_org_chart") }}
+          {{ doc("int_organization_deelhr_daily__count_org_chart") }}
 
       - name: count_time_offs
         description: |
-          {{ doc("int_deel_hr_activation__count_time_offs") }}
+          {{ doc("int_organization_deelhr_daily__count_time_offs") }}
 
       - name: count_workflows
         description: |
-          {{ doc("int_deel_hr_activation__count_workflows") }}
+          {{ doc("int_organization_deelhr_daily__count_workflows") }}
 
       - name: are_direct_employees_logged_in_on_date
         description: |
-          {{ doc("int_deel_hr_activation__are_direct_employees_logged_in_on_date") }}
+          {{ doc("int_organization_deelhr_daily__are_direct_employees_logged_in_on_date") }}
 
       - name: are_direct_employees_offboarded_on_date
         description: |
-          {{ doc("int_deel_hr_activation__are_direct_employees_offboarded_on_date") }}
+          {{ doc("int_organization_deelhr_daily__are_direct_employees_offboarded_on_date") }}
 
       - name: are_direct_employees_onboarded_on_date
         description: |
-          {{ doc("int_deel_hr_activation__are_direct_employees_onboarded_on_date") }}
+          {{ doc("int_organization_deelhr_daily__are_direct_employees_onboarded_on_date") }}
 
       - name: is_custom_data_reports_used_on_date
         description: |
-          {{ doc("int_deel_hr_activation__is_custom_data_reports_used_on_date") }}
+          {{ doc("int_organization_deelhr_daily__is_custom_data_reports_used_on_date") }}
 
       - name: is_custom_fields_used_on_date
         description: |
-          {{ doc("int_deel_hr_activation__is_custom_fields_used_on_date") }}
+          {{ doc("int_organization_deelhr_daily__is_custom_fields_used_on_date") }}
 
       - name: is_dashboards_used_on_date
         description: |
-          {{ doc("int_deel_hr_activation__is_dashboards_used_on_date") }}
+          {{ doc("int_organization_deelhr_daily__is_dashboards_used_on_date") }}
 
       - name: is_deel_hr_feature_active_on_date
         description: |
-          {{ doc("int_deel_hr_activation__is_deel_hr_feature_active_on_date") }}
+          {{ doc("int_organization_deelhr_daily__is_deel_hr_feature_active_on_date") }}
 
       - name: is_mass_edits_used_on_date
         description: |
-          {{ doc("int_deel_hr_activation__is_mass_edits_used_on_date") }}
+          {{ doc("int_organization_deelhr_daily__is_mass_edits_used_on_date") }}
 
       - name: is_org_chart_used_on_date
         description: |
-          {{ doc("int_deel_hr_activation__is_org_chart_used_on_date") }}
+          {{ doc("int_organization_deelhr_daily__is_org_chart_used_on_date") }}
 
       - name: is_time_offs_used_on_date
         description: |
-          {{ doc("int_deel_hr_activation__is_time_offs_used_on_date") }}
+          {{ doc("int_organization_deelhr_daily__is_time_offs_used_on_date") }}
 
       - name: is_workflow_used_on_date
         description: |
-          {{ doc("int_deel_hr_activation__is_workflow_used_on_date") }}
+          {{ doc("int_organization_deelhr_daily__is_workflow_used_on_date") }}
 
       - name: has_setup_moment_on_date
         description: |
@@ -113,11 +113,11 @@ models:
 
       - name: has_aha_moment_on_date
         description: |
-          {{ doc('int_deel_hr_activation__has_aha_moment_on_date') }}
+          {{ doc("int_deel_hr_activation__has_aha_moment_on_date") }}
 
       - name: has_habit_moment_on_date
         description: |
-          {{ doc('int_deel_hr_activation__has_habit_moment_on_date') }}
+          {{ doc("int_deel_hr_activation__has_habit_moment_on_date") }}
 
       - name: organization_id
         description: |
@@ -218,98 +218,6 @@ models:
       - name: has_time_off_sync_last_90d
         description: |
           {{ doc("int_organization_deelhr_daily__has_time_off_sync_last_90d") }}
-
-      - name: count_demographic_fields_enabled_to_date
-        description: |
-          {{ doc('int_deel_hr__hris_organization_demographics_daily__count_demographic_fields_enabled_to_date') }}
-
-      - name: count_demographic_fields_disabled_to_date
-        description: |
-          {{ doc('int_deel_hr__hris_organization_demographics_daily__count_demographic_fields_disabled_to_date') }}
-
-      - name: count_demographic_fields_filled_on_date
-        description: |
-          {{ doc('int_deel_hr__hris_organization_demographics_daily__count_filled_demographic_fields_on_date') }}
-
-      - name: count_demographic_fields_filled_to_date
-        description: |
-          {{ doc('int_deel_hr__hris_organization_demographics_daily__count_filled_demographic_fields_to_date') }}
-
-      - name: count_workers_eligible_for_demographic_fields
-        description: |
-          {{ doc('int_deel_hr__hris_organization_demographics_daily__count_workers_eligible_for_demographic_fields') }}
-
-      - name: count_gender_fields_filled_to_date
-        description: |
-          {{ doc('int_deel_hr__hris_organization_demographics_daily__count_gender_fields_filled_to_date') }}
-
-      - name: count_workers_eligible_for_gender_field
-        description: |
-          {{ doc('int_deel_hr__hris_organization_demographics_daily__count_workers_eligible_for_gender_field') }}
-
-      - name: count_ethnicity_fields_filled_to_date
-        description: |
-          {{ doc('int_deel_hr__hris_organization_demographics_daily__count_ethnicity_fields_filled_to_date') }}
-
-      - name: count_workers_eligible_for_ethnicity_field
-        description: |
-          {{ doc('int_deel_hr__hris_organization_demographics_daily__count_workers_eligible_for_ethnicity_field') }}
-
-      - name: count_lightweight_profiles
-        description: |
-          {{ doc('int_organization_deelhr_daily__count_lightweight_profiles') }}
-
-      - name: count_lightweight_profiles_offboarded
-        description: |
-          {{ doc('int_organization_deelhr_daily__count_lightweight_profiles_offboarded') }}
-
-      - name: are_lightweight_profiles_offboarded_on_date
-        description: |
-          {{ doc('int_organization_deelhr_daily__are_lightweight_profiles_offboarded_on_date') }}
-
-      - name: count_lightweight_profiles_onboarded
-        description: |
-          {{ doc('int_organization_deelhr_daily__count_lightweight_profiles_onboarded') }}
-
-      - name: are_lightweight_profiles_onboarded_on_date
-        description: |
-          {{ doc('int_organization_deelhr_daily__are_lightweight_profiles_onboarded_on_date') }}
-          
-      - name: count_time_off_policies_created_to_date
-        description: |
-          {{ doc('int_organization_deelhr_daily__count_time_off_policies_created_to_date') }}
-
-      - name: count_time_off_policies_assigned_to_date
-        description: |
-          {{ doc('int_organization_deelhr_daily__count_time_off_policies_assigned_to_date') }}
-
-      - name: count_number_of_workers_mass_edited
-        description: |
-          {{ doc('int_organization_deelhr_daily__count_number_of_workers_mass_edited') }}
-
-      - name: count_relationships_assigned
-        description: |
-          {{ doc('int_organization_deelhr_daily__count_relationships_assigned') }}
-
-      - name: has_majority_worker_relationships
-        description: |
-          {{ doc('int_organization_deelhr_daily__has_majority_worker_relationships') }}
-
-      - name: count_teams_created
-        description: |
-          {{ doc('int_organization_deelhr_daily__count_teams_created') }}
-
-      - name: count_teams_created
-        description: |
-          {{ doc('int_organization_deelhr_daily__count_teams_created') }}
-
-      - name: count_workers_with_assigned_relationships_to_date
-        description: |
-          {{ doc('int_organization_deelhr_daily__count_workers_with_assigned_relationships_to_date') }}
-
-      - name: count_workers_with_assigned_manager_to_date
-        description: |
-          {{ doc('int_organization_deelhr_daily__count_workers_with_assigned_manager_to_date') }}
 
       - name: count_workers_with_assigned_other_relationships_to_date
         description: |

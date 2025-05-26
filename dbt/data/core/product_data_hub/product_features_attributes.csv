@@ -45,7 +45,7 @@ deel_hr_org_chart_relationships,hr,feature,"Deel HR, Engage & Onboarding",TRUE,T
 eor_hourly_contracts,contract_type,feature,EOR Data Analytics,FALSE,TRUE,FALSE,sales,adopted: at least 1 active eor_hourly contract
 hris_contracts,contract_type,product,"Deel HR, Engage & Onboarding",TRUE,TRUE,FALSE,sales,adopted: at least 1 active hris contract
 misclassification_assessment,connectivity,feature,Connectivity Data Team,TRUE,TRUE,FALSE,,% of active profiles (IC) with misclassification assessment in the last 12 months; no_adoption 0%; early_adoption <10%; adopted >=10%
-deel_hr_setup,hr,product,"Deel HR, Engage & Onboarding",FALSE,TRUE,FALSE,,"If an org has active contracts and deel HR setup date is in place, we consider it as adopted."
+deel_hr,hr,product,"Deel HR, Engage & Onboarding",FALSE,TRUE,FALSE,,Contains 3 metric categories: Enablement=Setup Adoption=Aha Activation=Habit
 deel_hr_custom_fields,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,FALSE,,% of active contracts with at least one custom field value applied; no_adoption =0%; early_adoption <10%; adopted >=10%
 documents_engagement,hr,feature,"Deel HR, Engage & Onboarding",FALSE,TRUE,FALSE,,"number of Documents team features adopted; no_adoption: 0 adopted: 1"
 peo_autopayroll,peo,feature,PEO Analytics,TRUE,TRUE,FALSE,csm,"0 if it's not adopted, 1 if it's adopted"

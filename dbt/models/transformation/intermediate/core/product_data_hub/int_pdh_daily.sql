@@ -53,7 +53,7 @@
 'deel_hr_org_chart_usage',
 'deel_hr_org_structure_adoption',
 'deel_hr_org_structure_usage',
-'deel_hr_setup',
+'deel_hr',
 'deel_hr_time_off',
 'deel_hr_time_off_usage',
 'deel_hr_time_tracking',
