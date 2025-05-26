@@ -19,11 +19,6 @@ from deel_custom_packages.utils.dbt_utils import (
 )
 
 CONFIG = {
-    "admin_panel_sales_crediting_arr": {
-        "s3_path": "external_data/admin_panel/admin_panel_sales_crediting_arr",
-        "file_format": "csv_format",
-        "schema": "dbt_deel_admin_panel",
-    },
     "admin_panel_sales_crediting_bookings": {
         "s3_path": "external_data/admin_panel/admin_panel_sales_crediting_bookings",
         "file_format": "csv_format",
