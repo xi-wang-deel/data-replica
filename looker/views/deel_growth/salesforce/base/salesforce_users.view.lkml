@@ -124,6 +124,12 @@ view: salesforce_users {
     sql: ${TABLE}."ROLE" ;;
   }
 
+  dimension: sales_role {
+    group_label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %}"
+    type: string
+    sql: ${TABLE}."SALES_ROLE" ;;
+  }
+
   dimension: sales_lead {
     group_label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %}"
     type: string

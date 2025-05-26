@@ -237,4 +237,8 @@ models:
 
       - name: cognism_id
         description: |
-          {{ doc("stg_salesforce_deel_contacts__cognism_id") }}    
+          {{ doc("stg_salesforce_deel_contacts__cognism_id") }}
+
+      - name: sales_accepted_date
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__sales_accepted_date") }}

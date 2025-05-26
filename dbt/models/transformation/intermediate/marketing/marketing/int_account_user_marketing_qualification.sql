@@ -1,4 +1,4 @@
--- int_account_user_property_assignment
+-- int_account_user_marketing_qualification
 
 {{ config(
    materialized = 'table',
@@ -48,20 +48,17 @@ with_previous_events as (
     select
         current_event.account_user_id,
         current_event.utm_campaign,
-        current_event.utm_medium,
         current_event.utm_source,
-        current_event.utm_content,
-        current_event.utm_term,
-        current_event.utm_place,
         current_event.event_category,
         current_event.event_label,
         current_event.event_products_of_interest,
         current_event.event_lifecycle_status,
         current_event.event_score,
-        current_event.event_at,
+        current_event.event_at as marketing_qualified_at,
         current_event.marketing_qualified_reason,
         sum(coalesce(previous_events.event_score, 0)) as prev_events_score,
-        prev_events_score < {{ marketing_qualified_score_threshold }} and (current_event.event_score + prev_events_score) >= {{ marketing_qualified_score_threshold }} as is_mql,
+        prev_events_score < {{ marketing_qualified_score_threshold }}
+        and (current_event.event_score + prev_events_score) >= {{ marketing_qualified_score_threshold }} as is_mql,
         -- get the most-recent non-NULL reason and event attributes within the window, to be used later
         max_by(previous_events.marketing_qualified_reason, previous_events.valid_reason_at) as last_qualifying_marketing_qualified_reason,
         max_by(previous_events.event_category, previous_events.valid_reason_at) as last_qualifying_event_category,
@@ -69,43 +66,29 @@ with_previous_events as (
         max_by(previous_events.event_label, previous_events.valid_reason_at) as last_qualifying_event_label
     from events_lookback_window as current_event
         left join events_lookback_window as previous_events
-            on current_event.account_user_id = previous_events.account_user_id
-            and previous_events.event_at > dateadd(day, -current_event.lookback_days, current_event.event_at)
-            and previous_events.event_at < current_event.event_at
+            on
+                current_event.account_user_id = previous_events.account_user_id
+                and previous_events.event_at > dateadd(day, -current_event.lookback_days, current_event.event_at)
+                and current_event.event_at > previous_events.event_at
     group by all
-),
-
-property_flagged as (
-    select
-        *,
-        -- check if the event is a candidate for MQL
-        iff(is_mql = true, 'marketing_qualified_reason', null) as property
-    from with_previous_events
 ),
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['account_user_id', 'event_at', 'property']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['account_user_id', 'marketing_qualified_at']) }} as unique_key,
         account_user_id,
         utm_campaign,
-        utm_medium,
         utm_source,
-        utm_content,
-        utm_term,
-        utm_place,
         event_lifecycle_status,
-        property,
-        event_at as property_assigned_at,
+        marketing_qualified_at,
         -- if the last event doesn't have a direct associated marketing_qualified_reason, fallback to the last one
-        coalesce(marketing_qualified_reason, last_qualifying_marketing_qualified_reason) as property_value,
+        coalesce(marketing_qualified_reason, last_qualifying_marketing_qualified_reason) as marketing_qualified_reason,
         iff(marketing_qualified_reason is null, last_qualifying_event_category, event_category) as event_category,
         iff(marketing_qualified_reason is null, last_qualifying_event_label, event_label) as event_label,
-        iff(marketing_qualified_reason is null, last_qualifying_event_products_of_interest, event_products_of_interest) as products_of_interest, -- for funnel view
-    from property_flagged
+        iff(marketing_qualified_reason is null, last_qualifying_event_products_of_interest, event_products_of_interest) as products_of_interest -- for funnel view
+    from with_previous_events
     -- only records with property assignments
-    where
-        property is not null
-        and property_value is not null
+    where is_mql = true and marketing_qualified_reason is not null
 )
 
 select * from final

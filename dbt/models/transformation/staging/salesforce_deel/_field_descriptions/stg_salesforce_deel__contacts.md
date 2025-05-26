@@ -275,3 +275,7 @@ URL to the user's LinkedIn profile
 {% docs stg_salesforce_deel_contacts__cognism_id %}
 Cognism Id of the lead
 {% enddocs %}
+
+{% docs stg_salesforce_deel_contacts__sales_accepted_date %}
+The date when the contact had its first activity with our sales team after being marketing qualified 
+{% enddocs %}

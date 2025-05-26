@@ -23,6 +23,10 @@ models:
         description: |
           {{ doc("int_client_intelligence_account_users__account_user_last_marketing_qualified_at") }}
 
+      - name: sales_accepted_date
+        description: |
+          {{ doc("int_account_user_conversions__first_sales_activity_at") }}
+
       - name: last_marketing_qualified_reason_details
         description: |
           {{ doc("int_client_intelligence_account_users__account_user_event_history") }}

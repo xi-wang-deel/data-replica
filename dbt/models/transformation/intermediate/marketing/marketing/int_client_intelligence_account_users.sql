@@ -18,8 +18,7 @@ account_users_enriched as (
 ),
 
 property_assignments as (
-    select * from {{ ref('int_account_user_property_assignment') }}
-    where property = 'marketing_qualified_reason'
+    select * from {{ ref('int_account_user_marketing_qualification') }}
 ),
 
 events as (
@@ -59,9 +58,9 @@ events_history as (
 last_propery_record as (
     select
         account_user_id,
-        max(property_assigned_at) as account_user_last_marketing_qualified_at,
-        max_by(property_value, property_assigned_at) as account_user_last_marketing_qualified_reason,
-        max_by(products_of_interest, property_assigned_at) as account_user_last_product_of_interest
+        max(marketing_qualified_at) as account_user_last_marketing_qualified_at,
+        max_by(marketing_qualified_reason, marketing_qualified_at) as account_user_last_marketing_qualified_reason,
+        max_by(products_of_interest, marketing_qualified_at) as account_user_last_product_of_interest
     from property_assignments
     group by 1
 ),

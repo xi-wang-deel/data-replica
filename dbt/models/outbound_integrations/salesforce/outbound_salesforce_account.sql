@@ -143,7 +143,8 @@ enrichment as (
         hq_country_iso_2_enriched_sources_list,
         num_employees_enriched_source,
         num_employees_sources_list,
-        {{ dbt_utils.generate_surrogate_key(['account_id', 'hq_country_name_enriched', 'num_employees_enriched']) }} as enrichment_id
+        {{ dbt_utils.generate_surrogate_key(['account_id', 'hq_country_name_enriched', 'num_employees_enriched', 'account_industry',
+            ]) }} as enrichment_id
     from {{ ref('int_client_intelligence_account') }}
 ),
 
@@ -160,13 +161,13 @@ enrichment_delta as (
 
 account_spine as ( -- Spine for all orgs that should be sent as part of the current push
     select account_id from organizations
-    union
+    union distinct
     select account_id from survey_answers
-    union
+    union distinct
     select account_id from crediting_windows_delta
-    union
+    union distinct
     select account_id from overdue_invoices_delta
-    union
+    union distinct
     select account_id from enrichment_delta
 ),
 

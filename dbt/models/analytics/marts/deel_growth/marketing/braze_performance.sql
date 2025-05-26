@@ -28,14 +28,14 @@ sqos as (
 
 mqls as (
     select
-        {{ dbt_utils.generate_surrogate_key(['property_assigned_at::date', 'utm_campaign']) }} as unique_key,
-        property_assigned_at::date reporting_date,
+        {{ dbt_utils.generate_surrogate_key(['marketing_qualified_at::date', 'utm_campaign']) }} as unique_key,
+        marketing_qualified_at::date as reporting_date,
         utm_campaign as campaign_join_key,
-        count(property_assigned_at) as demo_requests
-    from {{ ref('int_account_user_property_assignment') }}
+        count(marketing_qualified_at) as demo_requests
+    from {{ ref('int_account_user_marketing_qualification') }}
     where
         utm_source = 'braze'
-        and property_value in ('Website Direct Demo', 'Partner Demo')
+        and marketing_qualified_reason in ('Website Direct Demo', 'Partner Demo')
     group by all
 ),
 
@@ -48,7 +48,7 @@ conversions_base as (
         coalesce(s.opportunities_sales_qualified, 0) as opportunities_sales_qualified
     from mqls as m
         full outer join sqos as s
-        on m.unique_key = s.unique_key
+            on m.unique_key = s.unique_key
 ),
 
 final as (

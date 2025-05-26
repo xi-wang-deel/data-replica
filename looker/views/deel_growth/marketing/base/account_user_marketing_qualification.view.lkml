@@ -1,7 +1,7 @@
 view: account_user_marketing_qualification {
   sql_table_name:
-   -- if dev -- dev_analytics.marketing.account_user_marketing_qualification
-   -- if prod -- analytics.marketing.account_user_marketing_qualification
+   -- if dev -- dev_analytics.marketing.account_user_conversions
+   -- if prod -- analytics.marketing.account_user_conversions
    ;;
 
 ##################
