@@ -12,7 +12,9 @@ with accounting_integrations_churn as (
     select
         integration_id,
         organization_id,
-        initcap(integration_name) as integration_name,
+        iff(
+            integration_name = 'xero_v2', 'Xero 2.0', initcap(integration_name)
+        ) as integration_name,
         is_accounting_integration_churned,
         deleted_month
     from {{ ref('fact_integration_monthly_activity') }}
@@ -75,17 +77,25 @@ final as (  -- Combine messages for each Slack user
         csm,
         -- noqa: disable=all
         listagg(
-            'Hey ' || coalesce('<@' || slack_user_id || '>', '<@U05M68KB188> and <@U08C70ZFSL8>') || ', your client ' || org_name || ' has churned from their ' || integration_name ||
-            ' integration. It means they either disconnected the integration altogether or haven’t synced anything since the last 3 months. ' ||
+            ':warning: **Accounting Integration Churn Detected**\n\n' ||
+
+            'Hey ' || coalesce('<@' || slack_user_id || '>', '<@U12345678> and <@U87654321>') ||
+            ', your client **' || org_name || '** has churned from their **' || integration_name || '** integration.\n' ||
+            ' It means they either disconnected the integration altogether or haven’t synced anything since the last 3 months. ' ||
             'If this is not a Deel churn, please reach out to your POCs via Slack or email with the following message:\n\n' ||
-            'Hi ' || poc_last_name || ' ' || poc_first_name || ',\n\n' ||
-            'I saw that you recently stopped using the ' || integration_name || ' accounting integration, and I''d really appreciate a minute of your time to understand why. Could you share:\n\n' ||
-            '• What was the main reason for disconnecting?\n' ||
-            '• Are you by any chance switching to a different bookkeeping platform?\n' ||
-            '• Was there a feature or workflow missing that made it difficult to continue?\n\n' ||
-            'Your input is invaluable for us.\nBest,\n\n' ||
-            'If you plan to reach out via email, please cc accounting-integrations@deel.com. If Slack, please tag <@U05M68KB188> and <@U08C70ZFSL8>.',
-            '\n\n---\n\n'
+            '> Hi ' || poc_last_name || ' ' || poc_first_name || ',\n' ||
+            '> \n' ||
+            '> I saw that you recently stopped using the ' || integration_name || ' accounting integration, and I''d really appreciate a minute of your time to understand why. Could you share:\n' ||
+            '> \n' ||
+            '> • What was the main reason for disconnecting?\n' ||
+            '> • Are you by any chance switching to a different bookkeeping platform?\n' ||
+            '> • Was there a feature or workflow missing that made it difficult to continue?\n' ||
+            '> \n' ||
+            '> Your input is invaluable for us.\n' ||
+            '> Best,\n\n' ||
+
+            'If you plan to reach out via email, please cc accounting-integrations@deel.com.  ' ||
+            'If Slack, please tag <@U05M68KB188> and <@U08C70ZFSL8>.'
         ) as message
     from dedupped_alerts
     group by 1, 2
