@@ -1,17 +1,7 @@
-include: "../base/rpt_sales_crediting_arr.view.lkml"
+include: "../base/sales_crediting_arr.view.lkml"
 
 
-view: +rpt_sales_crediting_arr {
-
-dimension: audit_source {
-  group_label: "Crediting Details"
-  type: string
-  sql: case when ${audit_file_row} is not null and ${is_audit_override} then 'My Sales'
-  when ${is_audit_override} then 'Gsheet'
-  else 'Not Audited' end;;
-  description: "Describes if the row was audited in My Sales or in a Google Sheet."
-}
-
+view: +sales_crediting_arr {
 
  ################
  #     SUM      #
@@ -31,9 +21,9 @@ dimension: audit_source {
     group_label: "Sum"
     type: sum
     sql: ${credited_arr}  ;;
-    filters:  [credit_status: "Expansion"]
+    filters:  [credit_status: "expansion"]
     value_format_name: usd
-    description: "Sum of Credited ARR, where Credit Status = 'Expansion'"
+    description: "Sum of Credited ARR, where Credit Status = 'expansion'"
     drill_fields: [detail*]
   }
 
@@ -41,7 +31,7 @@ dimension: audit_source {
     group_label: "Sum"
     type: sum
     sql: ${credited_arr}  ;;
-    filters:  [credit_status: "New"]
+    filters:  [credit_status: "new"]
     value_format_name: usd
     description: "Sum of Credited ARR, where Credit Status = 'New Business'"
     drill_fields: [detail*]
@@ -51,9 +41,9 @@ dimension: audit_source {
     group_label: "Sum"
     type: sum
     sql: ${credited_arr}  ;;
-    filters:  [credit_status: "-New, '-Expansion"]
+    filters:  [credit_status: "-new, '-expansion"]
     value_format_name: usd
-    description: "Sum of Credited ARR, where Credit Status is not 'Expansion' nor 'New Business"
+    description: "Sum of Credited ARR, where Credit Status is not 'expansion' nor 'New Business"
     drill_fields: [detail*]
   }
 
@@ -76,9 +66,9 @@ dimension: audit_source {
     group_label: "Average"
     type: average
     sql: ${credited_arr}  ;;
-    filters:  [credit_status: "Expansion"]
+    filters:  [credit_status: "expansion"]
     value_format_name: usd
-    description: "Average of Credited ARR, where Credit Status = 'Expansion'"
+    description: "Average of Credited ARR, where Credit Status = 'expansion'"
     drill_fields: [detail*]
   }
 
@@ -86,7 +76,7 @@ dimension: audit_source {
     group_label: "Average"
     type: average
     sql: ${credited_arr}  ;;
-    filters:  [credit_status: "New"]
+    filters:  [credit_status: "new"]
     value_format_name: usd
     description: "Average of Credited ARR, where Credit Status = 'New Business'"
     drill_fields: [detail*]
@@ -96,9 +86,9 @@ dimension: audit_source {
     group_label: "Average"
     type: average
     sql: ${credited_arr}  ;;
-    filters:  [credit_status: "-New, '-Expansion"]
+    filters:  [credit_status: "-new, '-expansion"]
     value_format_name: usd
-    description: "Average of Credited ARR, where Credit Status is not 'Expansion' nor 'New Business"
+    description: "Average of Credited ARR, where Credit Status is not 'expansion' nor 'New Business"
     drill_fields: [detail*]
   }
 
@@ -121,9 +111,9 @@ dimension: audit_source {
     group_label: "Median"
     type: median
     sql: ${credited_arr}  ;;
-    filters:  [credit_status: "Expansion"]
+    filters:  [credit_status: "expansion"]
     value_format_name: usd
-    description: "Median of Credited ARR, where Credit Status = 'Expansion'"
+    description: "Median of Credited ARR, where Credit Status = 'expansion'"
     drill_fields: [detail*]
   }
 
@@ -131,7 +121,7 @@ dimension: audit_source {
     group_label: "Median"
     type: median
     sql: ${credited_arr}  ;;
-    filters:  [credit_status: "New"]
+    filters:  [credit_status: "new"]
     value_format_name: usd
     description: "Median of Credited ARR, where Credit Status = 'New Business'"
     drill_fields: [detail*]
@@ -141,9 +131,9 @@ dimension: audit_source {
     group_label: "Median"
     type: median
     sql: ${credited_arr}  ;;
-    filters:  [credit_status: "-New, '-Expansion"]
+    filters:  [credit_status: "-new, '-expansion"]
     value_format_name: usd
-    description: "Median of Credited ARR, where Credit Status is not 'Expansion' nor 'New Business"
+    description: "Median of Credited ARR, where Credit Status is not 'expansion' nor 'New Business"
     drill_fields: [detail*]
   }
 

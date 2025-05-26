@@ -28,6 +28,7 @@ include: "/looker/views/deel_growth/salesforce/*/*salesforce_users_daily.view.lk
 include: "/looker/views/deel_growth/revops/*/*dim_sales_quotas.view.lkml"
 include: "/looker/views/deel_growth/revops/*/*fact_quotas_attainment.view.lkml"
 include: "/looker/views/deel_growth/revops/*/*revops_comission_calculation.view.lkml"
+include: "/looker/views/deel_growth/sales/*/*sales_crediting_arr.view.lkml"
 
 include: "/looker/views/fintech/payments/*/*prepaid_billing_client_contracts.view.lkml"
 include: "/looker/views/fintech/payments/*/*prepaid_billing_periods.view.lkml"
@@ -35,7 +36,6 @@ include: "/looker/views/fintech/payments/*/*prepaid_billing_periods.view.lkml"
 include: "/looker/views/platform/*/*fact_admin_tags.view.lkml"
 
 include: "/looker/views/reporting/commissions/*/*sales_crediting_bookings.view.lkml"
-include: "/looker/views/reporting/commissions/*/*sales_crediting_arr.view.lkml"
 include: "/looker/views/reporting/commissions/*/*rpt_sales_users_comp_by_day.view.lkml"
 include: "/looker/views/reporting/order_forms/*/*rpt_order_form_line_items.view.lkml"
 include: "/looker/views/reporting/order_forms/*/*order_form_line_items_monthly.view.lkml"
@@ -236,7 +236,7 @@ explore: sales_crediting_bookings {
 explore: sales_crediting_arr {
   view_label: "> 1. Sales Crediting ARR"
   view_name: sales_crediting_arr
-  from: rpt_sales_crediting_arr {
+  from: sales_crediting_arr {
   }
 
   join: salesforce_user {

@@ -1,4 +1,4 @@
-view: rpt_sales_crediting_arr {
+view: sales_crediting_arr {
   sql_table_name:
    -- if dev -- dev_analytics.sales.sales_crediting_arr
    -- if prod -- analytics.sales.sales_crediting_arr
@@ -24,7 +24,7 @@ view: rpt_sales_crediting_arr {
 #{
 
   set: detail {
-    fields: [id, account_id, organization_id, company_name, revenue_stream.new_revenue_stream, credited_date, credit_status, credited_mrr,credited_arr, credited_owner_name]
+    fields: [my_sales_arr_id, account_id, organization_id, company_name, revenue_stream.new_revenue_stream, credited_date, credit_status, credited_mrr,credited_arr, credited_owner_name]
   }
 
 #}
@@ -35,18 +35,11 @@ view: rpt_sales_crediting_arr {
 
 #{
 
-  dimension: id {
-    hidden: yes
-    type: number
-    sql: ${TABLE}.id ;;
-    description: "Ordered ID used for sorting and filtering in Deel Admin"
-  }
-
   dimension: uid {
     primary_key: yes
     hidden: yes
     type: string
-    sql: ${TABLE}.uid ;;
+    sql: ${TABLE}.credit_id ;;
     description: "Unique ID created in DBT"
   }
 
@@ -78,7 +71,7 @@ view: rpt_sales_crediting_arr {
   dimension: credited_owner_id {
     group_label: "IDs"
     type: string
-    sql: ${TABLE}.crediting_owner_id ;;
+    sql: ${TABLE}.credited_owner_id ;;
     description: "SFDC User ID of the credited owner. Assigned Account owner at the date of the crediting event."
   }
 
@@ -146,35 +139,35 @@ view: rpt_sales_crediting_arr {
   dimension: credited_mrr {
     hidden: yes
     type: string
-    sql: ${TABLE}.crediting_mrr ;;
+    sql: ${TABLE}.credited_mrr ;;
     description: "The total credited MRR"
   }
 
   dimension: credited_arr {
     hidden: yes
     type: string
-    sql: ${TABLE}.crediting_arr ;;
+    sql: ${TABLE}.credited_arr ;;
     description: "The total credited ARR (MRR * 12)"
   }
 
   dimension: credited_owner_name {
     group_label: "> Sales Rep"
     type: string
-    sql: ${TABLE}.crediting_owner_name ;;
+    sql: ${TABLE}.credited_owner_name ;;
     description: "Name of the assigned crediting owner in SFDC"
   }
 
   dimension: credited_owner_email {
     hidden: yes
     type: string
-    sql: ${TABLE}.crediting_owner_email ;;
+    sql: ${TABLE}.credited_owner_email ;;
     description: "Email of the assigned crediting owner in SFDC"
   }
 
   dimension: credited_owner_manager {
     group_label: "> Sales Rep"
     type: string
-    sql: ${TABLE}.crediting_owner_manager ;;
+    sql: ${TABLE}.credited_owner_manager ;;
     description: "Name of the assigned crediting owner Manager in SFDC"
   }
 
@@ -188,7 +181,7 @@ view: rpt_sales_crediting_arr {
   dimension: credited_owner_job_title {
     group_label: "> Sales Rep"
     type: string
-    sql: ${TABLE}.crediting_owner_job_title ;;
+    sql: ${TABLE}.credited_owner_job_title ;;
     description: "Job title of the assigned crediting owner in DeelHR"
   }
 
@@ -203,7 +196,7 @@ view: rpt_sales_crediting_arr {
   dimension: credit_status {
     group_label: "Crediting Details"
     type: string
-    sql: ${TABLE}.crediting_status ;;
+    sql: ${TABLE}.credit_status ;;
     description: "Defines if it's new business or expansion"
   }
 
@@ -214,39 +207,11 @@ view: rpt_sales_crediting_arr {
     description: "Calculated in the code for all additions data. It takes the salesforce field ae_territory_designation to return a boolean of if this account is primary territory or not. It's needed as reps can 'babysit' other territories but they wont be compensated for these"
   }
 
-  dimension: snapshot_date {
-    hidden: yes
-    type: date
-    sql: ${TABLE}.snapshot_date ;;
-    description: "Date of the snapshot."
-  }
-
-  dimension: is_live {
-    group_label: "Booleans"
-    type: yesno
-    sql: ${TABLE}.is_live ;;
-    description: "Defines if the credit is already live or not."
-  }
-
   dimension: is_audit_override {
     group_label: "Booleans"
     type: yesno
-    sql: ${TABLE}.is_audit_override ;;
+    sql: ${TABLE}.is_audited ;;
     description: "Defines if the row is coming from the Audit File."
-  }
-
-  dimension: audit_file_row {
-    group_label: "Crediting Details"
-    type: number
-    sql: ${TABLE}.audit_file_row ;;
-    description: "Describes the row in the audit file that relates to the credit row."
-  }
-
-  dimension: is_credit_status_due {
-    group_label: "Booleans"
-    type: yesno
-    sql: ${TABLE}.is_credit_status_due ;;
-    description: "Compares credit role and credit status. If they don't match, then its false."
   }
 
   dimension: is_credited {
@@ -255,6 +220,15 @@ view: rpt_sales_crediting_arr {
     sql:  ${TABLE}.is_credited ='true'  ;;
     description: "Defines if the credit was already paid."
   }
+
+  dimension: my_sales_arr_id {
+    group_label: "IDs"
+    type: string
+    sql:  ${TABLE}.my_sales_arr_id   ;;
+    description: "My Sales ID"
+  }
+
+
 
 #}
 
