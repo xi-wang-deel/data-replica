@@ -383,3 +383,31 @@ How many months left on the DLM enrollment, zero if gone over.
 {% docs fact_deel_it_items__device_age_months %}
 Age of the device, including if it was enrolled straight to DLM.
 {% enddocs %}
+
+{% docs fact_deel_it_items__asset_tracker_organization_id %}
+organization id for asset tracker
+{% enddocs %}
+
+{% docs fact_deel_it_items__asset_tracker_organization_name %}
+organization name for asset tracker
+{% enddocs %}
+
+{% docs fact_deel_it_items__asset_tracker_uploaded_at %}
+timestamp when the asset record was uploaded to the tracker
+{% enddocs %}
+
+{% docs fact_deel_it_items__asset_tracker_purchased_at %}
+date when the asset was purchased
+{% enddocs %}
+
+{% docs fact_deel_it_items__asset_tracker_end_of_life_on %}
+expected end-of-life date for the asset
+{% enddocs %}
+
+{% docs fact_deel_it_items__asset_tracker_purchase_value_amount %}
+purchase value amount of the asset
+{% enddocs %}
+
+{% docs fact_deel_it_items__asset_tracker_purchase_value_currency %}
+currency used for the asset purchase value
+{% enddocs %}

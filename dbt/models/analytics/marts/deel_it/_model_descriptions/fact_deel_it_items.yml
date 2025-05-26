@@ -68,6 +68,10 @@ models:
         description: |
           {{ doc("fact_deel_it_items__variant_id") }}
 
+      - name: asset_tracker_organization_id
+        description: |
+          {{ doc("fact_deel_it_items__asset_tracker_organization_id") }}
+
       - name: assigned_hofy_warehouse_bin_identifier
         description: |
           {{ doc("fact_deel_it_items__assigned_hofy_warehouse_bin_identifier") }}
@@ -395,3 +399,27 @@ models:
       - name: device_age_months
         description: |
           {{ doc("fact_deel_it_items__device_age_months") }}
+
+      - name: asset_tracker_organization_name
+        description: |
+          {{ doc("fact_deel_it_items__asset_tracker_organization_name") }}
+
+      - name: asset_tracker_uploaded_at
+        description: |
+          {{ doc("fact_deel_it_items__asset_tracker_uploaded_at") }}
+
+      - name: asset_tracker_purchased_at
+        description: |
+          {{ doc("fact_deel_it_items__asset_tracker_purchased_at") }}
+
+      - name: asset_tracker_end_of_life_on
+        description: |
+          {{ doc("fact_deel_it_items__asset_tracker_end_of_life_on") }}
+
+      - name: asset_tracker_purchase_value_amount
+        description: |
+          {{ doc("fact_deel_it_items__asset_tracker_purchase_value_amount") }}
+
+      - name: asset_tracker_purchase_value_currency
+        description: |
+          {{ doc("fact_deel_it_items__asset_tracker_purchase_value_currency") }}

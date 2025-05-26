@@ -26,6 +26,7 @@ with final as (
         purchase_order_item_id,
         supplier_id,
         variant_id,
+        asset_tracker_organization_id,
 
         -- strings
         assigned_hofy_warehouse_bin_identifier,
@@ -79,6 +80,8 @@ with final as (
         valuation_initial_cost_currency,
         valuation_initial_cost_source,
         dlm_enrollment_subcontract_type,
+        asset_tracker_organization_name,
+        asset_tracker_purchase_value_currency,
 
         -- numerics
         clearance_quote_amount,
@@ -90,6 +93,7 @@ with final as (
         dlm_enrollment_initial_duration,
         dlm_remaining_months,
         device_age_months,
+        asset_tracker_purchase_value_amount,
 
         -- booleans
         assigned_user_country_is_core,
@@ -115,7 +119,10 @@ with final as (
         purchased_at,
         received_on,
         updated_at,
-        dlm_enrollment_date
+        dlm_enrollment_date,
+        asset_tracker_uploaded_at,
+        asset_tracker_purchased_at,
+        asset_tracker_end_of_life_on
 
     from {{ ref('stg_hofy_s3__items') }}
 

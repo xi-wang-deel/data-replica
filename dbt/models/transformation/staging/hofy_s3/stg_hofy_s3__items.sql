@@ -112,6 +112,13 @@ final as (
         "dlm_enrollment_date" as dlm_enrollment_date,
         "dlm_enrollment_initial_duration" as dlm_enrollment_initial_duration,
         "dlm_remaining_months" as dlm_remaining_months,
+        "asset_tracker_organization_id" as asset_tracker_organization_id,
+        "asset_tracker_organization_name" as asset_tracker_organization_name,
+        "asset_tracker_uploaded_at" as asset_tracker_uploaded_at,
+        "asset_tracker_purchased_at" as asset_tracker_purchased_at,
+        "asset_tracker_end_of_life_on" as asset_tracker_end_of_life_on,
+        "asset_tracker_purchase_value_amount" as asset_tracker_purchase_value_amount,
+        "asset_tracker_purchase_value_currency" as asset_tracker_purchase_value_currency,
 
         -- pipeline_error fix
         null as device_age_months
