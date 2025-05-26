@@ -56,6 +56,30 @@ first_campaign_click_agg as (
         all
 ),
 
+first_campaign_send as (
+    select
+        min(send_time) as send_time,
+        campaign_id,
+        canvas_step_id,
+        user_id
+    from
+        {{ ref('stg_braze__contentcard_send') }}
+    group by
+        all
+),
+
+first_campaign_send_agg as (
+    select
+        date_trunc('day', date(send_time)) as traffic_date,
+        coalesce(campaign_id, 'no_campaign_id') as campaign_id,
+        coalesce(canvas_step_id, 'no_canvas_step_id') as canvas_step_id,
+        count(distinct user_id) as unique_banner_sends_in_campaign_all_time
+    from
+        first_campaign_send
+    group by
+        all
+),
+
 send as (
     select
         date_trunc('day', date(send_time)) as traffic_date,
@@ -66,11 +90,34 @@ send as (
         null as unique_banner_impressions_in_campaign_all_time,
         null as number_of_dismissals,
         null as number_of_clicks,
-        null as unique_banner_clicks_in_campaign_all_time
+        null as unique_banner_clicks_in_campaign_all_time,
+        null as unique_banner_sends_in_campaign_all_time
     from
         {{ ref('stg_braze__contentcard_send') }}
     group by
         all
+),
+
+send_with_unique as (
+    select
+        send.traffic_date,
+        send.campaign_id,
+        send.canvas_step_id,
+        send.number_of_sends,
+        send.number_of_impressions,
+        send.unique_banner_impressions_in_campaign_all_time,
+        send.number_of_dismissals,
+        send.number_of_clicks,
+        send.unique_banner_clicks_in_campaign_all_time,
+        first_campaign_send_agg.unique_banner_sends_in_campaign_all_time
+    from
+        send
+        left join
+            first_campaign_send_agg
+            on
+                send.traffic_date = first_campaign_send_agg.traffic_date
+                and send.campaign_id = first_campaign_send_agg.campaign_id
+                and send.canvas_step_id = first_campaign_send_agg.canvas_step_id
 ),
 
 impression as (
@@ -83,7 +130,8 @@ impression as (
         null as unique_banner_impressions_in_campaign_all_time,
         null as number_of_dismissals,
         null as number_of_clicks,
-        null as unique_banner_clicks_in_campaign_all_time
+        null as unique_banner_clicks_in_campaign_all_time,
+        null as unique_banner_sends_in_campaign_all_time
     from
         {{ ref('stg_braze__contentcard_impression') }}
     group by
@@ -100,7 +148,8 @@ impression_with_unique as (
         first_campaign_impression_agg.unique_banner_impressions_in_campaign_all_time,
         impression.number_of_dismissals,
         impression.number_of_clicks,
-        impression.unique_banner_clicks_in_campaign_all_time
+        impression.unique_banner_clicks_in_campaign_all_time,
+        impression.unique_banner_sends_in_campaign_all_time
     from
         impression
         left join
@@ -121,7 +170,8 @@ dismissal as (
         null as unique_banner_impressions_in_campaign_all_time,
         count(dismiss_id) as number_of_dismissals,
         null as number_of_clicks,
-        null as unique_banner_clicks_in_campaign_all_time
+        null as unique_banner_clicks_in_campaign_all_time,
+        null as unique_banner_sends_in_campaign_all_time
     from
         {{ ref('stg_braze__contentcard_dismiss') }}
     group by
@@ -138,7 +188,8 @@ click as (
         null as unique_banner_impressions_in_campaign_all_time,
         null as number_of_dismissals,
         count(click_id) as number_of_clicks,
-        null as unique_banner_clicks_in_campaign_all_time
+        null as unique_banner_clicks_in_campaign_all_time,
+        null as unique_banner_sends_in_campaign_all_time
     from
         {{ ref('stg_braze__contentcard_click') }}
     group by
@@ -155,7 +206,8 @@ click_with_unique as (
         click.unique_banner_impressions_in_campaign_all_time,
         click.number_of_dismissals,
         click.number_of_clicks,
-        first_campaign_click_agg.unique_banner_clicks_in_campaign_all_time
+        first_campaign_click_agg.unique_banner_clicks_in_campaign_all_time,
+        click.unique_banner_sends_in_campaign_all_time
     from
         click
         left join
@@ -167,7 +219,7 @@ click_with_unique as (
 ),
 
 combined as (
-    select * from send
+    select * from send_with_unique
     union all
     select * from impression_with_unique
     union all
@@ -188,7 +240,8 @@ final as (
         sum(unique_banner_impressions_in_campaign_all_time) as unique_banner_impressions_in_campaign_all_time,
         sum(number_of_dismissals) as number_of_dismissals,
         sum(number_of_clicks) as number_of_clicks,
-        sum(unique_banner_clicks_in_campaign_all_time) as unique_banner_clicks_in_campaign_all_time
+        sum(unique_banner_clicks_in_campaign_all_time) as unique_banner_clicks_in_campaign_all_time,
+        sum(unique_banner_sends_in_campaign_all_time) as unique_banner_sends_in_campaign_all_time
     from
         combined
     group by

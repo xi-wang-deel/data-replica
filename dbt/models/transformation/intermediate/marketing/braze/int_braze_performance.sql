@@ -34,6 +34,7 @@ combine_email_banner as (
         coalesce(emails.unique_email_clicks_in_campaign_all_time, 0) as unique_email_clicks_in_campaign_all_time,
         coalesce(emails.number_of_unsubscribes, 0) as email_unsubscribes,
         coalesce(banners.number_of_sends, 0) as banner_sends,
+        coalesce(banners.unique_banner_sends_in_campaign_all_time, 0) as unique_banner_sends_in_campaign_all_time,
         coalesce(banners.number_of_impressions, 0) as banner_impressions,
         coalesce(banners.unique_banner_impressions_in_campaign_all_time, 0) as unique_banner_impressions_in_campaign_all_time,
         coalesce(banners.number_of_clicks, 0) as banner_total_clicks,

@@ -43,3 +43,7 @@ Number of banner clicks
 {% docs int_braze_banners__unique_banner_clicks_in_campaign_all_time %}
 Number of unique banner clicks over the course of a campaign. A click is only counted on a given day if it is the user's first click on that campaign.
 {% enddocs %}
+
+{% docs int_braze_banners__unique_banner_sends_in_campaign_all_time %}
+Number of unique banner sends over the course of a campaign. A send is only counted on a given day if it is the user's first send on that campaign.
+{% enddocs %}

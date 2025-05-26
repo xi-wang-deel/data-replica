@@ -73,6 +73,10 @@ models:
         description: |
           {{ doc('braze_performance__banner_sends') }}
 
+      - name: unique_banner_sends_in_campaign_all_time
+        description: |
+          {{ doc('int_braze_banners__unique_banner_sends_in_campaign_all_time') }}
+
       - name: banner_impressions
         description: |
           {{ doc('braze_performance__banner_impressions') }}

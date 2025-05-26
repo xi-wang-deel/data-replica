@@ -69,6 +69,7 @@ final as (
         coalesce(bs.unique_email_clicks_in_campaign_all_time, 0) as unique_email_clicks_in_campaign_all_time,
         coalesce(bs.email_unsubscribes, 0) as email_unsubscribes,
         coalesce(bs.banner_sends, 0) as banner_sends,
+        coalesce(bs.unique_banner_sends_in_campaign_all_time, 0) as unique_banner_sends_in_campaign_all_time,
         coalesce(bs.banner_impressions, 0) as banner_impressions,
         coalesce(bs.unique_banner_impressions_in_campaign_all_time, 0) as unique_banner_impressions_in_campaign_all_time,
         coalesce(bs.banner_total_clicks, 0) as banner_total_clicks,
