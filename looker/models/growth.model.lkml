@@ -779,7 +779,6 @@ explore: braze_performance {
 
 explore: rpt_paid_marketing_abm_performance {
   view_label: "ABM Performance"
-  hidden: yes
   join: rpt_d_abm_target_accounts {
     view_label: "ABM Performance"
     type: full_outer

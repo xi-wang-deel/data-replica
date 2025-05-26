@@ -4,38 +4,46 @@ view: rpt_paid_marketing_abm_performance {
     -- if prod -- analytics.rpt_marketing.rpt_paid_marketing_abm_performance
     ;;
 
-  dimension_group: traffic {
+  dimension_group: reporting {
     type: time
-    group_label: "Date: Traffic"
+    group_label: "Date: Reporting"
     timeframes: [raw,date,week,month,quarter,year]
     convert_tz: no
     datatype: date
-    sql: ${TABLE}."TRAFFIC_DATE" ;;
+    sql: ${TABLE}.reporting_date ;;
   }
 
-  dimension: utm_medium {
-    group_label: "Campaign Identifiers | UTM Params"
+  dimension: unique_key {
+    primary_key: yes
+    hidden: yes
     type: string
-    sql: ${TABLE}."UTM_MEDIUM" ;;
+    sql: ${TABLE}.unique_key ;;
   }
 
-  dimension: utm_source {
-    group_label: "Campaign Identifiers | UTM Params"
+  dimension: marketing_program {
+    group_label: "Campaign Identifiers"
     type: string
-    sql: ${TABLE}."UTM_SOURCE" ;;
+    sql: ${TABLE}.marketing_program ;;
   }
 
-  dimension: utm_campaign {
-    group_label: "Campaign Identifiers | UTM Params"
+  dimension: traffic_source {
+    group_label: "Campaign Identifiers"
     type: string
-    sql: ${TABLE}."UTM_CAMPAIGN" ;;
+    sql: ${TABLE}.traffic_source ;;
+  }
+
+  dimension: campaign_join_key {
+    group_label: "Campaign Identifiers"
+    label: "Campaign Name"
+    type: string
+    sql: ${TABLE}.campaign_join_key ;;
   }
 
   dimension: company_name {
     group_label: "Account Details"
     hidden: yes
     type: string
-    sql: ${TABLE}."COMPANY_NAME" ;;
+    sql: ${TABLE}.account_name ;;
   }
 
   dimension: account_company_size_segment {
@@ -92,28 +100,22 @@ view: rpt_paid_marketing_abm_performance {
     sql: ${TABLE}."NUM_CLICKS" ;;
   }
 
-  dimension: num_touchpoints_d {
+  dimension: prospects_d {
     hidden: yes
     type: number
-    sql: ${TABLE}."NUM_TOUCHPOINTS" ;;
+    sql: ${TABLE}.prospects ;;
   }
 
-  dimension: num_prospects_d {
+  dimension: prospects_demo_occurred_d {
     hidden: yes
     type: number
-    sql: ${TABLE}."NUM_PROSPECTS" ;;
+    sql: ${TABLE}.prospects_demo_occurred ;;
   }
 
-  dimension: num_demo_occurred_d {
+  dimension: opportunities_sales_qualified_d {
     hidden: yes
     type: number
-    sql: ${TABLE}."NUM_DEMO_OCCURRED" ;;
-  }
-
-  dimension: num_sales_qualified_d {
-    hidden: yes
-    type: number
-    sql: ${TABLE}."NUM_SALES_QUALIFIED" ;;
+    sql: ${TABLE}.opportunities_sales_qualified ;;
   }
 
   ################
@@ -144,53 +146,70 @@ view: rpt_paid_marketing_abm_performance {
     value_format_name: usd_0
   }
 
-  measure: num_touchpoints {
+  measure: prospects {
     group_label: "Conversion KPIs"
-    label: "Touchpoints"
-    description: "Touchpoint is Website Session or Form Submission attributed to ABM campaign."
+    label: "# Prospects"
     type: sum
-    sql: ${TABLE}."NUM_TOUCHPOINTS";;
+    sql: ${TABLE}.prospects;;
     value_format_name: decimal_1
   }
 
-  measure: num_prospects {
+  measure: prospects_demo_occurred {
     group_label: "Conversion KPIs"
-    description: "Prospects"
+    label: "# Demos"
     type: sum
-    sql: ${TABLE}."NUM_PROSPECTS";;
+    sql: ${TABLE}.prospects_demo_occurred;;
     value_format_name: decimal_1
   }
 
-  measure: num_marketing_qualified {
+  measure: prospects_sales_ready {
     group_label: "Conversion KPIs"
-    label: "MQL"
+    label: "# Sales Ready"
     type: sum
-    sql: ${TABLE}."NUM_MARKETING_QUALIFIED";;
+    sql: ${TABLE}.prospects_sales_ready;;
     value_format_name: decimal_1
   }
 
-  measure: num_demo_occurred {
+  measure: prospects_sales_working {
     group_label: "Conversion KPIs"
-    label: "Demos"
+    label: "# Sales Working"
     type: sum
-    sql: ${TABLE}."NUM_DEMO_OCCURRED";;
+    sql: ${TABLE}.prospects_sales_working;;
     value_format_name: decimal_1
   }
 
-  measure: num_closed_won {
+  measure: opportunities_closed_won {
     group_label: "Conversion KPIs"
-    label: "Closed Won"
+    label: "# Closed Won"
     type: sum
-    sql: ${TABLE}."NUM_CLOSED_WON";;
+    sql: ${TABLE}.opportunities_closed_won;;
     value_format_name: decimal_1
   }
 
-  measure: num_sales_qualified {
+  measure: opportunities_sales_qualified {
     group_label: "Conversion KPIs"
-    label: "SQOs"
+    label: "# SQOs"
     type: sum
-    sql: ${TABLE}."NUM_SALES_QUALIFIED";;
+    sql: ${TABLE}.opportunities_sales_qualified;;
     value_format_name: decimal_1
+  }
+
+  measure: pipeline_mrr {
+    group_label: "Conversion KPIs"
+    description: "MRR [$]"
+    label: "MRR [$]"
+    type: sum
+    sql: ${TABLE}.pipeline_mrr ;;
+    value_format_name: usd_0
+  }
+
+  measure: estimated_arr_forecast {
+    group_label: "Conversion KPIs"
+    description: "Forecasted ARR [$]"
+    label: "ARR [$]"
+    type: sum
+    sql: ${TABLE}.estimated_arr_forecast ;;
+    value_format_name: usd_0
   }
 
   measure: ctr {
@@ -254,21 +273,12 @@ view: rpt_paid_marketing_abm_performance {
     value_format_name: decimal_0
   }
 
-  measure: number_of_accounts_with_touchpoints {
-    group_label: "Account Level KPIs"
-    label: "Accounts: w. Touchpoint"
-    type: count_distinct
-    sql: ${account_name_merged} ;;
-    filters: [num_touchpoints_d: ">0"]
-    value_format_name: decimal_0
-  }
-
   measure: number_of_accounts_with_prospect {
     group_label: "Account Level KPIs"
     label: "Accounts: w. Prospect"
     type: count_distinct
     sql: ${account_name_merged} ;;
-    filters: [num_prospects_d: ">0"]
+    filters: [prospects_d: ">0"]
     value_format_name: decimal_0
   }
 
@@ -277,7 +287,7 @@ view: rpt_paid_marketing_abm_performance {
     label: "Accounts: w. Demo"
     type: count_distinct
     sql: ${account_name_merged} ;;
-    filters: [num_demo_occurred_d:">0"]
+    filters: [prospects_demo_occurred_d:">0"]
     value_format_name: decimal_0
   }
 
@@ -286,7 +296,7 @@ view: rpt_paid_marketing_abm_performance {
     label: "Accounts: w. SQO"
     type: count_distinct
     sql: ${account_name_merged} ;;
-    filters: [num_sales_qualified_d: ">0"]
+    filters: [opportunities_sales_qualified_d: ">0"]
     value_format_name: decimal_0
   }
 
@@ -303,14 +313,6 @@ view: rpt_paid_marketing_abm_performance {
     label: "Accounts: w. Click [%]"
     type: number
     sql: ${number_of_accounts_with_click} / ${number_of_accounts};;
-    value_format_name: percent_1
-  }
-
-  measure: pct_of_accounts_with_touchpoint {
-    group_label: "Account Level KPIs"
-    label: "Accounts: w. Touchpoint [%]"
-    type: number
-    sql: ${number_of_accounts_with_touchpoints} / ${number_of_accounts};;
     value_format_name: percent_1
   }
 
