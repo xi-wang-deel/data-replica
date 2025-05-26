@@ -12,6 +12,7 @@ include: "/looker/views/contracts/extra/base/fact_anon_report_replies.view.lkml"
 include: "/looker/views/contracts/extra/*/*fact_requisition_activity.view.lkml"
 include: "/looker/views/contracts/extra/base/fact_talent_partners.view.lkml"
 include: "/looker/views/contracts/extra/base/ic_health_insurance.view.lkml"
+include: "/looker/views/contracts/extra/base/dim_equity_onboarding_tracker.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 include: "/looker/views/core/base/dim_contracts.view.lkml"
@@ -153,6 +154,11 @@ explore: ic_health_insurance {
   }
 }
 
+
+explore: dim_equity_onboarding_tracker {
+  view_label: "» Equity Onboarding Tracker"
+}
+
 explore: dim_anon_report_organizations {
   label: "Anonymous Reporting"
   from: dim_anon_report_organizations
@@ -179,5 +185,6 @@ explore: dim_anon_report_organizations {
     relationship: one_to_one
     sql_on: ${dim_anon_report_organizations.organization_id} = ${organization.id} ;;
   }
+
 
 }
