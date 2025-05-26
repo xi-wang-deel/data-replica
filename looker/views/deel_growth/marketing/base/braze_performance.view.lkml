@@ -118,6 +118,13 @@ view: braze_performance {
     description: "The number of banners sent."
   }
 
+  measure: banner_unique_sends {
+    label: "# Unique Banner Sends"
+    type: sum
+    sql: ${TABLE}.unique_banner_sends_in_campaign_all_time ;;
+    description: "The number of unique banner sends over the lifetime of the campaign. Should not be viewed using a time dimension."
+  }
+
   measure: banner_impressions {
     label: "# Banner Impressions"
     type: sum
