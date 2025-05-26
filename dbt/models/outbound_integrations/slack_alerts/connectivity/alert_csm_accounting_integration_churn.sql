@@ -77,10 +77,10 @@ final as (  -- Combine messages for each Slack user
         csm,
         -- noqa: disable=all
         listagg(
-            ':warning: **Accounting Integration Churn Detected**\n\n' ||
+            ':warning: *Accounting Integration Churn Detected*\n\n' ||
 
             'Hey ' || coalesce('<@' || slack_user_id || '>', '<@U12345678> and <@U87654321>') ||
-            ', your client **' || org_name || '** has churned from their **' || integration_name || '** integration.\n' ||
+            ', your client *' || org_name || '* has churned from their *' || integration_name || '* integration.\n' ||
             ' It means they either disconnected the integration altogether or haven’t synced anything since the last 3 months. ' ||
             'If this is not a Deel churn, please reach out to your POCs via Slack or email with the following message:\n\n' ||
             '> Hi ' || poc_last_name || ' ' || poc_first_name || ',\n' ||
