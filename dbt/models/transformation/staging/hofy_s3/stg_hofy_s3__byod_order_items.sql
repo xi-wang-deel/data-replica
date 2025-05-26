@@ -54,13 +54,13 @@ with final as (
         "deel_it_ready" as is_deel_it_ready,
 
         -- Timestamps
-        "created_at" as created_at,
-        "completed_at" as completed_at,
-        "updated_at" as updated_at,
-        "estimated_receive_on" as estimated_receive_on,
-        "partially_received_at" as partially_received_at,
-        "with_courier_at" as with_courier_at,
-        "deel_last_updated_at" as deel_last_updated_at
+        "created_at"::timestamp as created_at,
+        "completed_at"::timestamp as completed_at,
+        "updated_at"::timestamp as updated_at,
+        "estimated_receive_on"::timestamp as estimated_receive_on,
+        "partially_received_at"::timestamp as partially_received_at,
+        "with_courier_at"::timestamp as with_courier_at,
+        "deel_last_updated_at"::timestamp as deel_last_updated_at
 
     from {{ source('hofy_s3', 'fct_byod_order_items') }}
 
