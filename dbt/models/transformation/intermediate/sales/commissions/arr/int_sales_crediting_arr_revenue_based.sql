@@ -21,12 +21,23 @@ with revenue as (
 
         cv.contract_category,
         cv.is_payment_credit_date,
-        coalesce(revenue_stream_type_adjusted, cv.crediting_value_rule) as crediting_value_rule_adjusted
+        coalesce(revenue_stream_type_adjusted, cv.crediting_value_rule) as crediting_value_rule_adjusted,
+
+        -- boolean flags per eor contract to track whether the benefit is mandatory or not, default is not mandatory
+        e.is_healthcare_benefit_mandatory,
+        e.is_life_benefit_mandatory,
+        e.is_pension_benefit_mandatory,
+        e.is_meal_voucher_benefit_mandatory,
+        e.is_mental_health_benefit_mandatory,
+        e.is_fertility_benefit_mandatory
 
     from {{ ref('fact_revenues_base') }} as r
 
         left join {{ ref('crediting_value_rev_streams') }} as cv
             on r.revenue_stream_id = cv.revenue_stream_id
+
+        left join {{ ref('int_eor_contracts') }} as e
+            on r.contract_id = e.contract_id
 
     where
         r.revenue_stream_id in (10, 111, 44, 81, 82, 84, 48, 85, 114, 132, 140, 141) --removing equity_annual_subscription_fee
@@ -48,9 +59,31 @@ revenue_credits_working as (
         isd.time_to_pay_hours,
         iff(r.is_payment_credit_date and not isd.is_within_payment_window and not isd.is_paid_within_x_hours, isd.money_received_at, r.sales_revenue_date) as crediting_date, -- this is to ensure we are only crediting when the money has been recieved by Deel.
         r.revenue_in_usd,
+
+        -- credit up to $15 for each type in eor_benefits, eor_meal_voucher, eor_mental_health, and eor_fertility_fee, but only if it is not mandatory
         case
-            when r.revenue_stream_id in (10, 132, 140, 141) then least_ignore_nulls(r.revenue_in_usd, 15) --we credit up to $15 for eor_benefits, eor_meal_voucher, eor_mental_health, eor_fertility_fee
-            when r.revenue_stream_id in (29, 81, 84, 85, 111) then r.revenue_in_usd / 12 -- contractor services, equity implementation fees & entity_setup
+            -- revenue_stream_id=10 needs to be split
+            when r.revenue_stream_type_adjusted = 'eor_health_fee'
+                then r.is_healthcare_benefit_mandatory
+            when r.revenue_stream_type_adjusted = 'eor_life_insurance_fee'
+                then r.is_life_benefit_mandatory
+            when r.revenue_stream_type_adjusted = 'eor_pension_fee'
+                then r.is_pension_benefit_mandatory
+            when r.revenue_stream_id = 132
+                then r.is_meal_voucher_benefit_mandatory
+            when r.revenue_stream_id = 140
+                then r.is_mental_health_benefit_mandatory
+            when r.revenue_stream_id = 141
+                then r.is_fertility_benefit_mandatory
+            else false -- default is not mandatory
+        end as is_benefit_mandatory,
+
+        -- setting crediting_mrr
+        case
+            when r.revenue_stream_id in (10, 132, 140, 141)
+                then iff(is_benefit_mandatory = true, 0, least_ignore_nulls(r.revenue_in_usd, 15))
+            -- contractor services, equity implementation fees & entity_setup
+            when r.revenue_stream_id in (29, 81, 84, 85, 111) then r.revenue_in_usd / 12
             else r.revenue_in_usd
         end as crediting_mrr,
         row_number()
