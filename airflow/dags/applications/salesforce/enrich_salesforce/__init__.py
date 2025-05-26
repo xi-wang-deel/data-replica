@@ -33,7 +33,7 @@ def main():
 
     @task
     def start():
-        logging.info("Stating Salesforce Data Enrichment Workflow")
+        logging.info("Starting Salesforce Data Enrichment Workflow")
 
     @task
     def enrich_salesforce_accounts(**kwargs):
