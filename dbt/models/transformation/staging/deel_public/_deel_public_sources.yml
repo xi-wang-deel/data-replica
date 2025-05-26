@@ -418,3 +418,4 @@ sources:
       - name: hris_job_position_integrations
       - name: contract_work_location_addresses
       - name: mass_upload_history_items
+      - name: equity_onboarding_trackers

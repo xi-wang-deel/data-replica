@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: dim_equity_onboarding_tracker
+    config:
+      group: contractors
+    description: |
+
+      DEV Owner: Fabio Percivaldi, Equity & Contracts Extra
+
+      Final model for equity_onboarding_trackers.
+
+    columns:
+      - name: equity_onboarding_tracker_id
+        description: |
+          {{ doc("stg_deel_public__equity_onboarding_trackers__equity_onboarding_tracker_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: created_by_profile_id
+        description: |
+          {{ doc("stg_deel_public__equity_onboarding_trackers__created_by_profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__equity_onboarding_trackers__organization_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__equity_onboarding_trackers__contract_id") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__equity_onboarding_trackers__status") }}
+
+      - name: current_step
+        description: |
+          {{ doc("stg_deel_public__equity_onboarding_trackers__current_step") }}
+
+      - name: complexity_level
+        description: |
+          {{ doc("stg_deel_public__equity_onboarding_trackers__complexity_level") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__equity_onboarding_trackers__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__equity_onboarding_trackers__updated_at") }}
+
+      - name: selected_signatories
+        description: |
+          {{ doc("stg_deel_public__equity_onboarding_trackers__selected_signatories") }}
+
+      - name: selected_workers
+        description: |
+          {{ doc("stg_deel_public__equity_onboarding_trackers__selected_workers") }}
+
+      - name: call_scheduled_at
+        description: |
+          {{ doc("stg_deel_public__equity_onboarding_trackers__call_scheduled_at") }}
+
+      - name: is_eor_onboarded
+        description: |
+          {{ doc("dim_equity_onboarding_tracker__is_eor_onboarded") }}
