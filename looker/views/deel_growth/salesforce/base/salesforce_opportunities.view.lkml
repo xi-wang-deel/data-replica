@@ -1182,6 +1182,15 @@ This represents the latest date the client that the client can give Deel notice 
     description: "Check if at least three MEDDIC field is populated"
   }
 
+  dimension: in_quarter {
+    type: string
+    description: "In quarter is an opportunity that is created and closed within the same quarter"
+    sql:  case when ${opportunity_created_quarter}=${opportunity_close_quarter}
+    then 'In Quarter' else 'Not in Quarter' end ;;
+
+
+  }
+
   ##########################
   #---DYNAMIC DIMENSIONS---#
   ##########################
@@ -1486,26 +1495,31 @@ This represents the latest date the client that the client can give Deel notice 
     type: sum
     sql:${TABLE}."EXPECTED_MRR" ;;
     value_format_name: usd_0
+    drill_fields: [drill_set*]
   }
 
   measure: expected_mrr_new_logo {
     type: sum
     label: "$ Expected MRR - New Logo"
+    group_label: "MRR / ARR / Forecasts"
     sql: ${TABLE}."EXPECTED_MRR" ;;
     filters: [
       opportunity_type_gtm: "new_logo"
     ]
     value_format_name: usd_0
+    drill_fields: [drill_set*]
   }
 
   measure: expected_mrr_cross_sell {
     type: sum
     label: "$ Expected MRR - Cross-Sell"
+    group_label: "MRR / ARR / Forecasts"
     sql: ${TABLE}."EXPECTED_MRR" ;;
     filters: [
       opportunity_type_gtm: "cross_sell"
     ]
     value_format_name: usd_0
+    drill_fields: [drill_set*]
   }
 
   measure: num_sqo_new_logo {
@@ -1516,6 +1530,7 @@ This represents the latest date the client that the client can give Deel notice 
       opportunity_type_gtm: "new_logo"
     ]
     description: "Count of sales qualified new logo opportunities"
+    drill_fields: [drill_set*]
   }
 
   measure: num_sqo_cross_sell {
@@ -1526,6 +1541,7 @@ This represents the latest date the client that the client can give Deel notice 
       opportunity_type_gtm: "cross_sell"
     ]
     description: "Count of sales qualified cross-sell opportunities"
+    drill_fields: [drill_set*]
   }
 
   measure: tcv_usd {
@@ -1534,6 +1550,7 @@ This represents the latest date the client that the client can give Deel notice 
     type: sum
     sql:${TABLE}.tcv_usd ;;
     value_format_name: usd_0
+    drill_fields: [drill_set*]
   }
 
 
@@ -1544,6 +1561,7 @@ This represents the latest date the client that the client can give Deel notice 
     type: number
     sql: ${expected_mrr}*12;;
     value_format_name: usd_0
+    drill_fields: [drill_set*]
   }
 
   measure: mrr_per_sqo {
@@ -1561,6 +1579,7 @@ This represents the latest date the client that the client can give Deel notice 
     type: sum
     sql: ${TABLE}."PIPELINE_ARR_GENERATED" ;;
     value_format_name: usd_0
+    drill_fields: [drill_set*]
   }
 
   measure: pipeline_arr_open{
@@ -1570,6 +1589,7 @@ This represents the latest date the client that the client can give Deel notice 
     type: sum
     sql: ${TABLE}."PIPELINE_ARR_OPEN" ;;
     value_format_name: usd_0
+    drill_fields: [drill_set*]
   }
 
   measure: closed_won_arr_forecast{
@@ -1579,6 +1599,7 @@ This represents the latest date the client that the client can give Deel notice 
     type: sum
     sql: ${TABLE}."CLOSED_WON_ARR_FORECAST" ;;
     value_format_name: usd_0
+    drill_fields: [drill_set*]
   }
 
   measure: closed_lost_arr_forecast{
@@ -1588,6 +1609,7 @@ This represents the latest date the client that the client can give Deel notice 
     type: sum
     sql: ${TABLE}."CLOSED_LOST_ARR_FORECAST" ;;
     value_format_name: usd_0
+    drill_fields: [drill_set*]
   }
 
   measure: realized_revenue {
@@ -1596,6 +1618,7 @@ This represents the latest date the client that the client can give Deel notice 
     type: sum
     sql: ${TABLE}."REALIZED_REVENUE" ;;
     value_format_name: usd_0
+    drill_fields: [drill_set*]
   }
 
   measure: estimated_sqo_arr_forecast {
@@ -1605,6 +1628,7 @@ This represents the latest date the client that the client can give Deel notice 
     type: sum
     sql: ${TABLE}."ESTIMATED_SQO_ARR_FORECAST" ;;
     value_format_name: usd_0
+    drill_fields: [drill_set*]
   }
 
   measure: arr_fulfillment_ratio {
@@ -1653,6 +1677,8 @@ This represents the latest date the client that the client can give Deel notice 
       {% endif %};;
     drill_fields: [drill_set*]
   }
+
+
 
   ########################
   #---   PARAMETERS   ---#
@@ -1861,7 +1887,8 @@ This represents the latest date the client that the client can give Deel notice 
       closed_won_details,
       loyalty_credits,
       partner_credits,
-      partnership_sub_type
+      partnership_sub_type,
+      in_quarter
     ]
   }
 

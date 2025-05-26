@@ -6,6 +6,7 @@ view: dim_account_enriched {
 
   dimension: account_id {
     type: string
+    primary_key: yes
     hidden: yes
     sql: ${TABLE}.account_id ;;
   }
@@ -58,7 +59,7 @@ view: dim_account_enriched {
     group_label: "Company Location"
     sql: ${TABLE}.sub_region_enriched ;;
   }
-  
+
   dimension: industry {
     label: "Industry"
     type: string
@@ -81,7 +82,7 @@ view: dim_account_enriched {
     value_format_name: usd
     sql: ${TABLE}.latest_funding_amount_enriched ;;
   }
-  
+
   dimension_group: latest_funding_date {
     label: "Latest Funding Date"
     type: time
@@ -113,7 +114,7 @@ view: dim_account_enriched {
 
   dimension: annual_revenue {
     label: "Annual Revenue"
-    type: string
+    type: number
     group_label: "Company Information"
     value_format_name: usd
     sql: ${TABLE}.annual_revenue_enriched ;;
