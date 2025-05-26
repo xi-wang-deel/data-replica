@@ -13,7 +13,7 @@ with
 rev_streams_ids as ( -- Removes crediitng rule duplicates
     select *
     from {{ ref('crediting_value_rev_streams') }}
-    qualify row_number() over(partition by crediting_value_rule order by revenue_stream_id) = 1
+    qualify row_number() over (partition by crediting_value_rule order by revenue_stream_id) = 1
 ),
 
 final as (
@@ -21,7 +21,7 @@ final as (
         arrs.my_sales_arr_id,
         arrs.credit_id,
         arrs.credit_at::date as crediting_date,
-        arrs.crediting_month,
+        arrs.crediting_month::date as crediting_month,
         arrs.company_name,
         arrs.organization_id,
         sc.sf_account_id as account_id,

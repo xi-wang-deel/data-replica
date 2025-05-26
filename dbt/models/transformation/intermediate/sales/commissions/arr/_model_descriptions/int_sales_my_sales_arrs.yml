@@ -6,26 +6,26 @@ models:
     columns:
       - name: my_sales_arr_id
         description: |
-          { { doc("stg_deel_public__my_sales_arrs__my_sales_arr_id") } }
+          {{ doc("stg_deel_public__my_sales_arrs__my_sales_arr_id") }}
         data_tests:
           - unique
           - not_null
 
       - name: credit_id
         description: |
-          { { doc("stg_deel_public__my_sales_arrs__credit_id") } }
+          {{ doc("stg_deel_public__my_sales_arrs__credit_id") }}
 
       - name: crediting_date
         description: |
-          { { doc("stg_deel_public__my_sales_arrs__credit_at") } }
+          {{ doc("stg_deel_public__my_sales_arrs__credit_at") }}
 
       - name: crediting_month
         description: |
-          { { doc("stg_deel_public__my_sales_arrs__crediting_month") } }
+          {{ doc("stg_deel_public__my_sales_arrs__crediting_month") }}
 
       - name: company_name
         description: |
-          { { doc("stg_deel_public__my_sales_arrs__company_- name") } }
+          {{ doc("stg_deel_public__my_sales_arrs__company_name") }}
 
       - name: organization_id
         description: |
@@ -37,81 +37,81 @@ models:
 
       - name: contract_id
         description: |
-          { { doc("stg_deel_public__my_sales_arrs__contract_id") } }
+          {{ doc("stg_deel_public__my_sales_arrs__contract_id") }}
 
       - name: contract_category
         description: |
-          { { doc("stg_deel_public__my_sales_arrs__contract_category") } }
+          {{ doc("stg_deel_public__my_sales_arrs__contract_category") }}
       
       - name: crediting_value_rule
         description: |
-          { { doc("stg_deel_public__my_sales_arrs__crediting_value_rule") } }
+          {{ doc("stg_deel_public__my_sales_arrs__crediting_value_rule") }}
       
       - name: revenue_stream_id
         description: |
-          { { doc("stg_deel_public__my_sales_arrs__revenue_stream_id") } }
+          {{ doc("stg_deel_public__my_sales_arrs__revenue_stream_id") }}
       
       - name: crediting_window_start
         description: |
-          { { doc("stg_deel_public__my_sales_arrs__crediting_window_start") } }
+          {{ doc("stg_deel_public__my_sales_arrs__crediting_window_start") }}
       
       - name: crediting_window_end
         description: |
-          { { doc("stg_deel_public__my_sales_arrs__crediting_window_end") } }
+          {{ doc("stg_deel_public__my_sales_arrs__crediting_window_end") }}
       
       - name: credited_mrr
         description: |
-          { { doc("stg_deel_public__my_sales_arrs__credited_mrr") } }
+          {{ doc("stg_deel_public__my_sales_arrs__credited_mrr") }}
       
       - name: credited_arr
         description: |
-         { { doc("stg_deel_public__my_sales_arrs__credited_arr") } }
+          {{ doc("stg_deel_public__my_sales_arrs__credited_arr") }}
 
       - name: credited_owner_id
         description: |
-          { { doc("int_sales_crediting_arr_pre_audit__crediting_owner_id") } }
+          {{ doc("int_sales_crediting_arr_pre_audit__crediting_owner_id") }}
       
       - name: credited_owner_name
         description: |
-          { { doc("stg_deel_public__my_sales_arrs__credited_owner_- name") } }
+          {{ doc("stg_deel_public__my_sales_arrs__credited_owner_name") }}
       
       - name: credited_owner_email
         description: |
-          { { doc("stg_deel_public__my_sales_arrs__credited_owner_email") } }
+          {{ doc("stg_deel_public__my_sales_arrs__credited_owner_email") }}
       
       - name: credited_owner_manager
         description: |
-          { { doc("stg_deel_public__my_sales_arrs__credited_owner_manager") } }
+          {{ doc("stg_deel_public__my_sales_arrs__credited_owner_manager") }}
       
       - name: credited_owner_job_title
         description: |
-          { { doc("stg_deel_public__my_sales_arrs__credited_owner_job_title") } }
+          {{ doc("stg_deel_public__my_sales_arrs__credited_owner_job_title") }}
       
       - name: crediting_role
         description: |
-          { { doc("stg_deel_public__my_sales_arrs__crediting_role") } }
+          {{ doc("stg_deel_public__my_sales_arrs__crediting_role") }}
       
       - name: credit_status
         description: |
-          { { doc("stg_deel_public__my_sales_arrs__credit_status") } }
+          {{ doc("stg_deel_public__my_sales_arrs__credit_status") }}
       
       - name: is_credited
         description: |
-          { { doc("stg_deel_public__my_sales_arrs__is_credited") } }
+          {{ doc("stg_deel_public__my_sales_arrs__is_credited") }}
       
       - name: is_primary_territory
         description: |
-          { { doc("stg_deel_public__my_sales_arrs__is_primary_territory") } }
+          {{ doc("stg_deel_public__my_sales_arrs__is_primary_territory") }}
       
       - name: is_audited
         description: |
-          { { doc("stg_deel_public__my_sales_arrs__is_audited") } }
+          {{ doc("stg_deel_public__my_sales_arrs__is_audited") }}
       
       - name: created_at
         description: |
-          { { doc("stg_deel_public__my_sales_arrs__created_at") } }
+          {{ doc("stg_deel_public__my_sales_arrs__created_at") }}
       
       - name: updated_at
         description: |
-         { { doc("stg_deel_public__my_sales_arrs__updated_at") } }
+          {{ doc("stg_deel_public__my_sales_arrs__updated_at") }}
 

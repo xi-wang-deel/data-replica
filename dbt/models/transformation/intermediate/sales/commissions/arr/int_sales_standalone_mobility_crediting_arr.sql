@@ -44,8 +44,8 @@ paid_quotes as (
 eor_mob_fees as (
     select
         contract_id::string as contract_id,
-        max(crediting_arr) as max_crediting_arr
-    from {{ ref('int_sales_crediting_arr') }}
+        max(credited_arr) as max_crediting_arr
+    from {{ ref('int_sales_my_sales_arrs') }}
     where
         crediting_value_rule = 'eor_mobility'
         and is_credited
@@ -96,7 +96,7 @@ working as (
             on ip.email = su.email
 
         left join eor_mob_fees as emb
-            on c.contract_id = emb.contract_id
+            on c.contract_id::string = emb.contract_id
     where crediting_date is not null
 
 ),

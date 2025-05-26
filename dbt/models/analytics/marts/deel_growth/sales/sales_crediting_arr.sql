@@ -7,7 +7,7 @@
 ) }}
 
 with final as (
-    select * from {{ ref('int_sales_crediting_arr') }}
+    select * from {{ ref('int_sales_my_sales_arrs') }}
 )
 
 select * from final

@@ -4,9 +4,9 @@ models:
     config:
       group: sales
     columns:
-      - name: uid
+      - name: credit_id
         description: |
-          {{ doc("int_sales_crediting_arr__uid") }}
+          {{ doc("stg_deel_public__my_sales_arrs__credit_id") }}
         data_tests:
           - unique
           - not_null
@@ -21,112 +21,103 @@ models:
 
       - name: company_name
         description: |
-          {{ doc("stg_salesforce_deel_accounts__account_name") }}
+          {{ doc("stg_deel_public__my_sales_arrs__company_name") }}
 
-      - name: is_credit_within_exception
-        description: |
-          {{ doc("int_sales_crediting_arr_pre_audit__is_credit_within_exception") }}
-
-      - name: crediting_owner_id
+      - name: credited_owner_id
         description: |
           {{ doc("int_sales_crediting_arr_pre_audit__crediting_owner_id") }}
 
       - name: contract_id
         description: |
-          {{ doc("int_sales_crediting_arr_contract_based__contract_id") }}
+          {{ doc("stg_deel_public__my_sales_arrs__contract_id") }}
 
       - name: crediting_date
         description: |
-          {{ doc("int_sales_crediting_arr_contract_based__crediting_date") }}
+          {{ doc("stg_deel_public__my_sales_arrs__credit_at") }}
 
+      - name: crediting_month
+        description: |
+          {{ doc("stg_deel_public__my_sales_arrs__crediting_month") }}
+
+      - name: credited_arr
+        description: |
+          {{ doc("stg_deel_public__my_sales_arrs__credited_arr") }}
+      
       - name: contract_category
         description: |
-          {{ doc("int_sales_crediting_arr_contract_based__contract_category") }}
+          {{ doc("stg_deel_public__my_sales_arrs__contract_category") }}
 
       - name: revenue_stream_id
         description: |
-          {{ doc("int_sales_crediting_arr_contract_based__revenue_stream_id") }}
+          {{ doc("stg_deel_public__my_sales_arrs__revenue_stream_id") }}
 
       - name: crediting_value_rule
         description: |
-          {{ doc("int_sales_crediting_arr_contract_based__crediting_value_rule") }}
+          {{ doc("stg_deel_public__my_sales_arrs__crediting_value_rule") }}
 
-      - name: crediting_mrr
+      - name: credited_mrr
         description: |
-          {{ doc("int_sales_crediting_arr_contract_based__crediting_mrr") }}
+          {{ doc("stg_deel_public__my_sales_arrs__credited_mrr") }}
 
       - name: crediting_window_start
         description: |
-          {{ doc("int_organization_sales_crediting_windows__crediting_window_start") }}
+          {{ doc("stg_deel_public__my_sales_arrs__crediting_window_start") }}
 
       - name: crediting_window_end
         description: |
-          {{ doc("int_organization_sales_crediting_windows__crediting_window_end") }}
+          {{ doc("stg_deel_public__my_sales_arrs__crediting_window_end") }}
 
       - name: is_primary_territory
         description: |
-          {{ doc("int_sales_crediting_arr_live__is_primary_territory") }}
+          {{ doc("stg_deel_public__my_sales_arrs__is_primary_territory") }}
 
-      - name: crediting_owner_email
+      - name: credited_owner_email
         description: |
-          {{ doc("stg_salesforce_deel_users__email") }}
+          {{ doc("stg_deel_public__my_sales_arrs__credited_owner_email") }}
 
-      - name: crediting_owner_name
+      - name: credited_owner_name
         description: |
-          {{ doc("stg_salesforce_deel_users__name") }}
+          {{ doc("stg_deel_public__my_sales_arrs__credited_owner_name") }}
 
       - name: crediting_role
         description: |
-          {{ doc("int_sales_crediting_arr_pre_audit__crediting_role") }}
+          {{ doc("stg_deel_public__my_sales_arrs__crediting_role") }}
 
-      - name: crediting_owner_job_title
+      - name: credited_owner_job_title
         description: |
-          {{ doc("stg_salesforce_deel_users__role") }}
+          {{ doc("stg_deel_public__my_sales_arrs__credited_owner_job_title") }}
 
-      - name: crediting_owner_manager
+      - name: credited_owner_manager
         description: |
-          {{ doc("salesforce_users__manager_name") }}
+          {{ doc("stg_deel_public__my_sales_arrs__credited_owner_manager") }}
 
-      - name: segment
+      - name: credit_status
         description: |
-          {{ doc("stg_salesforce_deel_users__segment") }}
-
-      - name: region
-        description: |
-          {{ doc("stg_salesforce_deel_users__region") }}
-
-      - name: sub_region
-        description: |
-          {{ doc("stg_salesforce_deel_users__sub_region") }}
-
-      - name: crediting_status
-        description: |
-          {{ doc("int_sales_crediting_arr_pre_audit__crediting_status") }}
+          {{ doc("stg_deel_public__my_sales_arrs__credit_status") }}
 
       - name: is_primary_territory
         description: |
-          {{ doc("int_sales_crediting_arr_live__is_primary_territory") }}
+          {{ doc("stg_deel_public__my_sales_arrs__is_primary_territory") }}
 
-      - name: is_admin_synced
+      - name: is_audited
         description: |
-          {{ doc("int_sales_crediting_arr_live__is_admin_synced") }}
+          {{ doc("stg_deel_public__my_sales_arrs__is_audited") }}
 
-      - name: is_window_exception
+      - name: is_credited
         description: |
-          {{ doc("int_sales_crediting_arr_pre_audit__is_window_exception") }}
+          {{ doc("stg_deel_public__my_sales_arrs__is_credited") }}
 
-      - name: requested_exception_days
+      - name: my_sales_arr_id
         description: |
-          {{ doc("stg_deel_public__sales_exception_requests__exception_days") }}
+          {{ doc("stg_deel_public__my_sales_arrs__my_sales_arr_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__my_sales_arrs__updated_at") }}
 
-      - name: is_audit_override
+      - name: created_at
         description: |
-          {{ doc("int_sales_crediting_arr_pre_audit__is_audit_override") }}
-
-      - name: audit_row_file
-        description: |
-          {{ doc("int_sales_crediting_arr_pre_audit__audit_row_file") }}
-
-      - name: is_credit_status_due
-        description: |
-          {{ doc("int_sales_crediting_arr_pre_audit__is_credit_status_due") }}
+          {{ doc("stg_deel_public__my_sales_arrs__created_at") }}
