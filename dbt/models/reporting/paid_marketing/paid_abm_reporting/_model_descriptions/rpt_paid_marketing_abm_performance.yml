@@ -12,32 +12,32 @@ models:
       marketing channels, as well as attributed conversion data relevant to ABM marketing efforts.
 
     columns:
-      - name: date_campaign_account_id
+      - name: unique_key
         description: |
-          {{ doc("reporting_paid_marketing_rpt_paid_marketing_abm_performance__date_campaign_account_id") }}
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__unique_key") }}
         data_tests:
           - unique
           - not_null
 
-      - name: traffic_date
+      - name: reporting_date
         description: |
-          {{ doc("reporting_paid_marketing_rpt_paid_marketing_abm_performance__traffic_date") }}
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__reporting_date") }}
 
-      - name: campaign_name
+      - name: campaign_join_key
         description: |
-          {{ doc("reporting_paid_marketing_rpt_paid_marketing_abm_performance__campaign_name") }}
+          {{ doc("reporting_paid_marketing_rpt_paid_marketing_abm_performance__campaign_join_key") }}
 
-      - name: platform_source
+      - name: traffic_source
         description: |
-          {{ doc("reporting_paid_marketing_rpt_paid_marketing_abm_performance__platform_source") }}
+          {{ doc("reporting_paid_marketing_rpt_paid_marketing_abm_performance__traffic_source") }}
 
-      - name: platform_medium
+      - name: marketing_program
         description: |
-          {{ doc("reporting_paid_marketing_rpt_paid_marketing_abm_performance__platform_medium") }}
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__marketing_program") }}
 
-      - name: company_name
+      - name: account_name
         description: |
-          {{ doc("reporting_paid_marketing_rpt_paid_marketing_abm_performance__company_name") }}
+          {{ doc("reporting_paid_marketing_rpt_paid_marketing_abm_performance__account_name") }}
 
       - name: num_engagements
         description: |

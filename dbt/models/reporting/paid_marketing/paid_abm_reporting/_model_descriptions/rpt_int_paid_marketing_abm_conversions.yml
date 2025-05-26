@@ -10,9 +10,9 @@ models:
       This model stores conversions from our paid channels, to be joined into paid_marketing_performance to calculate ROI
 
     columns:
-      - name: date_campaign_account_id
+      - name: unique_key
         description: |
-          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__date_campaign_account_id") }}
+          {{ doc("reporting_paid_marketing_rpt_int_paid_marketing_abm_conversions__unique_key") }}
         data_tests:
           - unique
           - not_null

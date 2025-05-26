@@ -91,7 +91,6 @@ touchpoints_opportunities as (
                 and twoi.touched_at::date between dateadd('days', -180, o.sales_qualified_date) and o.sales_qualified_date
 ),
 
-
 touchpoints_conversions as (
     select
         -- IDs
@@ -101,6 +100,7 @@ touchpoints_conversions as (
         topp.opportunity_id,
 
         -- Strings
+        ac.account_name,
         coalesce(ac.account_country_iso_code, 'no_country_attributed') as country_code,
         topp.utm_medium,
         coalesce(topp.utm_source, 'no_traffic_source_attributed') as utm_source,

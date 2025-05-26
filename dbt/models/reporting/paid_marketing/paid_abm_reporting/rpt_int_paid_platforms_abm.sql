@@ -15,7 +15,6 @@ with linkedin_account_data as (
         account_id,
         account_name,
         platform_source,
-        platform_medium,
         num_engagements,
         num_clicks,
         num_lp_clicks,
@@ -32,7 +31,6 @@ demandbase_account_data as (
         account_id,
         account_name,
         platform_source,
-        platform_medium,
         null as num_engagements,
         num_clicks,
         null as num_lp_clicks,
@@ -43,17 +41,19 @@ demandbase_account_data as (
 
 platform_data_unioned as (
     select * from linkedin_account_data
+
     union all
+
     select * from demandbase_account_data
 ),
 
 platform_data_agg as (
     select
-        traffic_date,
-        lower(campaign_name) as campaign_name,
+        traffic_date as reporting_date,
+        lower(campaign_name) as campaign_join_key,
         lower(account_name) as account_name,
-        platform_source,
-        platform_medium,
+        platform_source as traffic_source,
+        'abm' as marketing_program,
         sum(num_engagements) as num_engagements,
         sum(num_clicks) as num_clicks,
         sum(num_lp_clicks) as num_lp_clicks,
@@ -65,13 +65,7 @@ platform_data_agg as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['traffic_date',
-                                    'platform_source',
-                                    'platform_medium',
-                                    'campaign_name',
-                                    'account_name'
-                                    ]
-                                      ) }} as date_campaign_account_id,
+        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'marketing_program', 'traffic_source', 'campaign_join_key', 'account_name']) }} as unique_key,
         *
     from platform_data_agg
 )

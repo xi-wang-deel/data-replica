@@ -2,7 +2,6 @@
 
 {{ config(
     schema = 'marketing',
-    unique_key = 'date_campaign_account_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = 'table',
     tags = ['daily']
@@ -18,55 +17,31 @@ conversions_abm as (
 
 final as (
     select
-        coalesce(
-            platform_stats_abm.date_campaign_account_id,
-            conversions_abm.date_campaign_account_id
-        ) as date_campaign_account_id,
-        coalesce(
-            platform_stats_abm.traffic_date,
-            conversions_abm.touched_date
-        ) as traffic_date,
-        coalesce(
-            platform_stats_abm.campaign_name,
-            conversions_abm.utm_campaign
-        ) as utm_campaign,
-        coalesce(
-            platform_stats_abm.platform_source,
-            conversions_abm.utm_source
-        ) as utm_source,
-        coalesce(
-            platform_stats_abm.platform_medium,
-            conversions_abm.utm_medium
-        ) as utm_medium,
-        coalesce(
-            platform_stats_abm.account_name,
-            conversions_abm.prospect_company
-        ) as company_name,
-        platform_stats_abm.num_engagements,
-        platform_stats_abm.num_clicks,
-        platform_stats_abm.num_lp_clicks,
-        platform_stats_abm.num_impressions,
-        platform_stats_abm.cost,
-        conversions_abm.num_touchpoints,
-        conversions_abm.num_prospects,
-        conversions_abm.num_marketing_qualified,
-        conversions_abm.num_sales_ready,
-        conversions_abm.num_demo_occurred,
-        conversions_abm.num_sales_working,
-        conversions_abm.num_downloads,
-        conversions_abm.num_opportinities,
-        conversions_abm.num_sales_qualified,
-        conversions_abm.num_closed_won,
-        conversions_abm.pipeline_arr_generated,
-        conversions_abm.pipeline_arr_open,
-        conversions_abm.closed_won_arr_forecast,
-        conversions_abm.realized_revenue,
-        conversions_abm.estimated_sqo_arr_forecast
-
+        coalesce(platform_stats_abm.unique_key, conversions_abm.unique_key) as unique_key,
+        coalesce(platform_stats_abm.reporting_date, conversions_abm.reporting_date) as reporting_date,
+        coalesce(platform_stats_abm.campaign_join_key, conversions_abm.campaign_join_key) as campaign_join_key,
+        coalesce(platform_stats_abm.traffic_source, conversions_abm.traffic_source) as traffic_source,
+        coalesce(platform_stats_abm.marketing_program, conversions_abm.marketing_program) as marketing_program,
+        coalesce(platform_stats_abm.account_name, conversions_abm.account_name) as account_name,
+        coalesce(platform_stats_abm.num_engagements, 0) as num_engagements,
+        coalesce(platform_stats_abm.num_clicks , 0) as num_clicks,
+        coalesce(platform_stats_abm.num_lp_clicks, 0) as num_lp_clicks,
+        coalesce(platform_stats_abm.num_impressions, 0) as num_impressions,
+        coalesce(platform_stats_abm.cost, 0) as cost,
+        coalesce(conversions_abm.prospects, 0) as prospects,
+        coalesce(conversions_abm.prospects_sales_ready, 0) as prospects_sales_ready,
+        coalesce(conversions_abm.prospects_demo_occurred, 0) as prospects_demo_occurred,
+        coalesce(conversions_abm.prospects_sales_working, 0) as prospects_sales_working,
+        coalesce(conversions_abm.opportunities, 0) as opportunities,
+        coalesce(conversions_abm.opportunities_sales_qualified, 0) as opportunities_sales_qualified,
+        coalesce(conversions_abm.opportunities_closed_won, 0) as opportunities_closed_won,
+        coalesce(conversions_abm.pipeline_mrr, 0) as pipeline_mrr,
+        coalesce(conversions_abm.closed_won_arr, 0) as closed_won_arr,
+        coalesce(conversions_abm.estimated_arr_forecast , 0) as estimated_arr_forecast
     from
         platform_stats_abm
         full outer join conversions_abm
-            on platform_stats_abm.date_campaign_account_id = conversions_abm.date_campaign_account_id
+            on platform_stats_abm.unique_key = conversions_abm.unique_key
 )
 
 select * from final

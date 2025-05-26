@@ -11,32 +11,32 @@ models:
       and country 
 
     columns:
-      - name: date_campaign_account_id
+      - name: unique_key
         description: |
-          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__date_campaign_account_id") }}
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__unique_key") }}
         data_tests:
           - unique
           - not_null
 
-      - name: traffic_date
+      - name: reporting_date
         description: |
-          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__traffic_date") }}
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__reporting_date") }}
 
-      - name: campaign_name
+      - name: campaign_join_key
         description: |
-          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__campaign_name") }}
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__campaign_join_key") }}
 
-      - name: company_name
+      - name: account_name
         description: |
           {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__account_name") }}
 
-      - name: platform_source
+      - name: traffic_source
         description: |
-          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__platform_source") }}
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__traffic_source") }}
 
-      - name: platform_medium
+      - name: marketing_program
         description: |
-          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__platform_medium") }}
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__marketing_program") }}
 
       - name: num_engagements
         description: |

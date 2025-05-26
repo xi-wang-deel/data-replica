@@ -1,14 +1,14 @@
 # rpt_int_paid_platforms_abm
-{% docs reporting_paid_marketing_rpt_int_paid_platforms_abm__date_campaign_account_id %}
-Surrogate key of date, source, medium, campaign join key (name or ID), and company, to test uniqueness of the 
+{% docs reporting_paid_marketing_rpt_int_paid_platforms_abm__unique_key%}
+Surrogate key of date, source, program, campaign join key (name or ID), and account name, to test uniqueness of the 
 int_paid_platforms_abm table 
 {% enddocs %}
 
-{% docs reporting_paid_marketing_rpt_int_paid_platforms_abm__traffic_date %}
+{% docs reporting_paid_marketing_rpt_int_paid_platforms_abm__reporting_date %}
 Traffic date corresponds to the date the add was shown / date the cost was booked
 {% enddocs %}
 
-{% docs reporting_paid_marketing_rpt_int_paid_platforms_abm__campaign_name %}
+{% docs reporting_paid_marketing_rpt_int_paid_platforms_abm__campaign_join_key %}
 Name of the marketing campaign
 {% enddocs %}
 
@@ -16,11 +16,11 @@ Name of the marketing campaign
 Name of the company
 {% enddocs %}
 
-{% docs reporting_paid_marketing_rpt_int_paid_platforms_abm__platform_medium %}
-Platform medium of the marketing campaign
+{% docs reporting_paid_marketing_rpt_int_paid_platforms_abm__marketing_program %}
+The marketing program the campaign belongs to
 {% enddocs %}
 
-{% docs reporting_paid_marketing_rpt_int_paid_platforms_abm__platform_source %}
+{% docs reporting_paid_marketing_rpt_int_paid_platforms_abm__traffic_source %}
 Platform source of the marketing campaign
 {% enddocs %}
 

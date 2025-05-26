@@ -7,54 +7,142 @@
     tags = ['daily']
 ) }}
 
-with attribution as (
-    select * from {{ ref('int_attribution') }}
+with date_base as (
+    select date
+    from {{ ref('int_date') }}
+    where date <= current_date()
 ),
 
-aggregated as (
+opportunity_attribution as (
     select
-        touched_at::date as touched_date,
-        utm_medium,
-        utm_source,
-        lower(prospect_company) as prospect_company,
-        lower(utm_campaign) as utm_campaign,
-        count(touchpoint_id) as num_touchpoints,
-        sum(prospect_multiplier) as num_prospects,
-        sum(prospect_multiplier * marketing_qualified) as num_marketing_qualified,
-        sum(prospect_multiplier * sales_ready) as num_sales_ready,
-        sum(prospect_multiplier * demo_occurred) as num_demo_occurred,
-        sum(prospect_multiplier * sales_working) as num_sales_working,
-        sum(downloads) as num_downloads,
+        * exclude(account_name),
+        lower(account_name) as account_name
+    from {{ ref('int_tmp_attribution') }}
+    where marketing_program = 'abm'
+        and account_name not in ('[not provided]', 'na', 'n/a', '-')
+),
 
-        sum(opportunity_multiplier) as num_opportinities,
-        sum(opportunity_multiplier * sales_qualified) as num_sales_qualified,
-        sum(opportunity_multiplier * closed_won) as num_closed_won,
-        sum(opportunity_multiplier * pipeline_arr_generated) as pipeline_arr_generated,
-        sum(opportunity_multiplier * pipeline_arr_open) as pipeline_arr_open,
-        sum(opportunity_multiplier * closed_won_arr_forecast) as closed_won_arr_forecast,
-        sum(opportunity_multiplier * realized_revenue) as realized_revenue,
-        sum(opportunity_multiplier * estimated_sqo_arr_forecast) as estimated_sqo_arr_forecast
-    from
-        attribution
-    where
-        utm_source = 'linkedin'
-        and utm_medium = 'paid-social'
-        and prospect_company not in ('[not provided]', 'NA', 'N/A', '-')
-        and lower(utm_campaign) like '%abm%'
+-- pre-opportunity attribution
+prospect_attribution as (
+    select
+        * exclude(prospect_company),
+        lower(prospect_company) as account_name
+    from {{ ref('int_salesforce_prospects') }}
+    where marketing_program = 'abm'
+       and account_name not in ('[not provided]', 'na', 'n/a', '-')
+),
+
+-- Aggregate opportunity metrics on the model's grain
+opportunity_conversions as (
+    select
+        touched_at::date as reporting_date,
+        marketing_program,
+        account_name,
+        utm_source as traffic_source,
+        utm_campaign as campaign_join_key,
+        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'marketing_program', 'traffic_source', 'campaign_join_key', 'account_name']) }} as unique_key,
+        sum(opportunity_multiplier * product_opportunity_multiplier) as opportunities,
+        sum(sales_qualified * opportunity_multiplier * product_opportunity_multiplier) as opportunities_sales_qualified,
+        sum(closed_won * opportunity_multiplier * product_opportunity_multiplier) as opportunities_closed_won,
+        sum(pipeline_mrr_generated * sales_qualified * opportunity_multiplier) as pipeline_mrr,
+        sum(estimated_arr_forecast * sales_qualified * opportunity_multiplier) as estimated_arr_forecast,
+        sum(closed_won_arr * sales_qualified * opportunity_multiplier) as closed_won_arr
+    from opportunity_attribution
     group by all
 ),
 
-final as (
+-- Aggregate lead metrics on the model's grain
+prospect_conversions as (
     select
-        {{ dbt_utils.generate_surrogate_key(['touched_date',
-                                    'utm_source',
-                                    'utm_medium',
-                                    'utm_campaign',
-                                    'prospect_company'
-                                    ]
-                                    ) }} as date_campaign_account_id,
-        *
-    from aggregated
+        prospect_created_at::date as reporting_date,
+        marketing_program,
+        account_name,
+        coalesce(utm_source, 'no_traffic_source_attributed') as traffic_source,
+        coalesce(utm_campaign, 'no_campaign_attributed') as campaign_join_key,
+        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'marketing_program', 'traffic_source', 'campaign_join_key', 'account_name']) }} as unique_key,
+        count(prospect_id) as prospects,
+        count(iff(sales_working_at is not null, prospect_id, null)) as prospects_sales_working,
+        count(iff(first_demo_occurred_date is not null, prospect_id, null)) as prospects_demo_occurred,
+        count(iff(sales_ready_date is not null, prospect_id, null)) as prospects_sales_ready
+    from prospect_attribution
+    group by all
+),
+
+unioned as (
+select
+        account_name,
+        marketing_program,
+        traffic_source,
+        campaign_join_key,
+        min(reporting_date) as start_date,
+        max(reporting_date) as end_date
+    from opportunity_conversions
+    group by all
+    
+    union all
+    
+    select
+        account_name,
+        marketing_program,
+        traffic_source,
+        campaign_join_key,
+        min(reporting_date) as start_date,
+        max(reporting_date) as end_date
+    from prospect_conversions
+    group by all
+),
+
+-- Extract start/end date for each combination
+ranges as (
+    select
+        account_name,
+        marketing_program,
+        traffic_source,
+        campaign_join_key,
+        min(start_date) as start_date,
+        max(end_date) as end_date
+    from unioned
+    group by all
+),
+
+date_spine as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['d.date', 'r.marketing_program', 'r.traffic_source', 'r.campaign_join_key', 'r.account_name']) }} as unique_key,
+        d.date as reporting_date,
+        r.marketing_program,
+        r.traffic_source,
+        r.campaign_join_key,
+        r.account_name
+    from
+        date_base as d
+        inner join ranges as r
+            on d.date::date between r.start_date::date and r.end_date::date
+),
+
+final as (
+   select
+        ds.unique_key,
+        ds.reporting_date,
+        ds.marketing_program,
+        ds.traffic_source,
+        ds.campaign_join_key,
+        ds.account_name,
+        pc.prospects,
+        pc.prospects_sales_ready,
+        pc.prospects_sales_working,
+        pc.prospects_demo_occurred,
+        oc.opportunities,
+        oc.opportunities_sales_qualified,
+        oc.opportunities_closed_won,
+        oc.pipeline_mrr,
+        oc.estimated_arr_forecast,
+        oc.closed_won_arr
+   from
+        date_spine as ds
+        left join opportunity_conversions as oc
+            on ds.unique_key = oc.unique_key
+        left join prospect_conversions as pc
+            on ds.unique_key = pc.unique_key
 )
 
 select * from final
