@@ -1,3 +1,5 @@
+# stg_hofy_s3__invoice_entries
+
 {% docs stg_hofy_s3__invoice_entries__billing_entity_id %}
 UUID for the legal entity buying the contract
 {% enddocs %}
@@ -224,4 +226,24 @@ Date on which the exchange rate was calculated
 
 {% docs stg_hofy_s3__invoice_entries__invoice_date %}
 Date on which the invoice was sent to the customer, same as invoice_time 
+{% enddocs %}
+
+{% docs stg_hofy_s3__invoice_entries__deel_invoice_id %}
+This invoice ID field is populated if the invoices were invoiced on Deel rather than Hofy 
+{% enddocs %}
+
+{% docs stg_hofy_s3__invoice_entries__invoicing_subsidiary_id %}
+The related subsidiary ID field from deel_invoice_id. Is populated if the invoices are invoiced on Deel rather than Hofy. 
+{% enddocs %}
+
+{% docs stg_hofy_s3__invoice_entries__invoicing_subsidiary_currency %}
+The currency for the invoices are invoiced on Deel rather than Hofy. 
+{% enddocs %}
+
+{% docs stg_hofy_s3__invoice_entries__invoicing_subsidiary_exchange_rate %}
+The exchange rate for the invoices are invoiced on Deel rather than Hofy. 
+{% enddocs %}
+
+{% docs stg_hofy_s3__invoice_entries__has_overlap_at_deel_invoices %}
+Is True when (1) invoicing_subsidiary_id is not null, and (2) the invoice is generated after April 1st 2025
 {% enddocs %}

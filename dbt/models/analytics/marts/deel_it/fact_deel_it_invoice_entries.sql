@@ -23,6 +23,8 @@ with final as (
         purchase_contract_id,
         rental_contract_id,
         repayment_plan_id,
+        deel_invoice_id,
+        invoicing_subsidiary_id,
 
         -- strings
         billing_entity_address_state,
@@ -52,6 +54,7 @@ with final as (
         tax_code,
         tax_vat_code,
         vat_number,
+        invoicing_subsidiary_currency,
 
         -- numerics
         exchange_rate_from_local_currency_to_eur,
@@ -65,12 +68,14 @@ with final as (
         revenue_usd,
         tax_amount,
         tax_rate,
+        invoicing_subsidiary_exchange_rate,
 
         -- booleans
         is_billing_entity_country_core,
         is_end_user_country_core,
         is_invoiced,
         is_two_invoice,
+        has_overlap_at_deel_invoices,
 
         -- dates
         created_at,

@@ -240,3 +240,22 @@ models:
         description: |
           {{ doc("stg_hofy_s3__invoice_entries__invoice_date") }}
 
+      - name: deel_invoice_id
+        description: |
+          {{ doc("stg_hofy_s3__invoice_entries__deel_invoice_id") }}
+
+      - name: invoicing_subsidiary_id
+        description: |
+          {{ doc("stg_hofy_s3__invoice_entries__invoicing_subsidiary_id") }}
+          
+      - name: invoicing_subsidiary_currency
+        description: |
+          {{ doc("stg_hofy_s3__invoice_entries__invoicing_subsidiary_currency") }}
+      
+      - name:  invoicing_subsidiary_exchange_rate
+        description: |
+          {{ doc("stg_hofy_s3__invoice_entries__invoicing_subsidiary_exchange_rate") }}
+
+      - name: has_overlap_at_deel_invoices
+        description: |
+          {{ doc("stg_hofy_s3__invoice_entries__has_overlap_at_deel_invoices") }}
