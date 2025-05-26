@@ -14,11 +14,14 @@
 with lists as (
     select * -- noqa
     from {{ ref('stg_hubspot_deel__lists') }}
+    -- For lead scoring we are only looking at two specific lists which are relatively small, narrowing down to just these
+    -- to avoid pulling in the whole object (100m rows)
     where list_id in (27727, 27726)
 ),
 
 list_memberships as (
-    select * from {{ ref('stg_hubspot_deel__list_memberships') }} -- noqa
+    select *
+    from {{ ref('stg_hubspot_deel__list_memberships') }}
     -- Filter out dirty events from the future, so that they don't throw off max(event_at) in the next step
     where
         added_at::date <= current_date
