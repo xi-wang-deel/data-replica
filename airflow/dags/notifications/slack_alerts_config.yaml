@@ -928,3 +928,12 @@
     Find below the Workers audience file for the Quarterly NPS distribution. :deel-speed:
 
   model: alert_nps_monthly_quarterly_survey_audience_workers
+
+- name: new_source_columns
+  owner: people
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C08TUNW71JP
+  message: |
+    The following columns were added to the People models sources
+  model: alert_new_source_columns

@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: alert_new_source_columns
+    config:
+      group: people
+    description: |
+      This alert sends a list of new columns of the People's models sources
+    columns:
+      - name: source
+        description: |
+          {{ doc("alert_new_source_columns__source") }}
+          
+      - name: new_columns
+        description: |
+          {{ doc("alert_new_source_columns__new_columns") }}
