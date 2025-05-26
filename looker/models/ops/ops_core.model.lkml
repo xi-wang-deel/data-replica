@@ -64,7 +64,8 @@ explore: fact_ops_support_cases {
   join: final_linked_ticket {
     from: tickets
     view_label: "c. Final Linked  ZD Ticket (if applicable)"
-    sql_on: ${fact_ops_support_cases.final_linked_id} = ${final_linked_ticket.id} ;;
+    sql_on: ${fact_ops_support_cases.final_linked_id} = cast(${final_linked_ticket.id} as string)
+        and ${fact_ops_support_cases.final_tool} = 'zendesk';;
     relationship: one_to_one
     type: left_outer
     fields: [tickets_view_pure_set*]
@@ -89,7 +90,8 @@ explore: fact_ops_support_cases {
   join: final_linked_jira_issue {
     from: fact_jira_issues
     view_label: "c. Final Linked JIRA Issue (if applicable)"
-    sql_on: ${fact_ops_support_cases.final_linked_id} = ${final_linked_jira_issue.issue_key} ;;
+    sql_on: ${fact_ops_support_cases.final_linked_id} = ${final_linked_jira_issue.issue_key}
+      and ${fact_ops_support_cases.final_tool} = 'jira';;
     relationship: one_to_one
     type: left_outer
     fields: [issues_view_pure_set*]

@@ -27,6 +27,7 @@ view: +fact_ops_support_cases {
     fields: [
       root_ticket_id,
       created_at_date,
+      requester_email,
       support_case_initiated_with,
       support_case_closed_by,
       support_case_status,
