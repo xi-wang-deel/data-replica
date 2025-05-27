@@ -37,16 +37,26 @@ with final as (
         warehouse_country_name,
         warehouse_country_region,
         warehouse_name,
+        sku,
+        variant_style,
+        availability,
+        product_name,
+        product_category,
+        manufacturer_part_code,
+        recommended_retail_price_currency,
 
         -- numerics
         current_value_amount,
         current_value_amount_gbp,
         initial_cost_amount,
         initial_cost_amount_gbp,
+        recommended_retail_price_amount,
+
 
         -- booleans
         is_last_day_of_month,
         is_main_hofy_warehouse,
+        is_active,
 
         -- dates
         created_at,

@@ -48,7 +48,16 @@ renamed as (
         "warehouse_country_code" as warehouse_country_code,
         "warehouse_country_name" as warehouse_country_name,
         "warehouse_country_region" as warehouse_country_region,
-        "warehouse_name" as warehouse_name
+        "warehouse_name" as warehouse_name,
+        "sku" as sku,
+        "variant_style" as variant_style,
+        "is_active" as is_active,
+        "availability" as availability,
+        "product_name" as product_name,
+        "product_category" as product_category,
+        "manufacturer_part_code" as manufacturer_part_code,
+        "recommended_retail_price_amount" as recommended_retail_price_amount,
+        "recommended_retail_price_currency" as recommended_retail_price_currency
 
     from source
 

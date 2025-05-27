@@ -1,3 +1,5 @@
+# fact_deel_it_inventory_daily
+
 {% docs fact_deel_it_inventory_daily__assigned_warehouse_id %}
 UUID of the warehouse where the item is currently located
 {% enddocs %}
@@ -126,3 +128,38 @@ Date the inventory record was created by the system, not very meaning full. See 
 When the item was first shipped to a user. Null for new items.
 {% enddocs %}
 
+{% docs fact_deel_it_inventory_daily__sku %}
+stock keeping unit identifier for the inventory item
+{% enddocs %}
+
+{% docs fact_deel_it_inventory_daily__variant_style %}
+style or variation of the inventory product
+{% enddocs %}
+
+{% docs fact_deel_it_inventory_daily__availability %}
+current availability status of the inventory item
+{% enddocs %}
+
+{% docs fact_deel_it_inventory_daily__product_name %}
+name of the inventory product
+{% enddocs %}
+
+{% docs fact_deel_it_inventory_daily__product_category %}
+category of the inventory product
+{% enddocs %}
+
+{% docs fact_deel_it_inventory_daily__manufacturer_part_code %}
+manufacturer-specific part code for the product
+{% enddocs %}
+
+{% docs fact_deel_it_inventory_daily__recommended_retail_price_currency %}
+currency used for the recommended retail price
+{% enddocs %}
+
+{% docs fact_deel_it_inventory_daily__recommended_retail_price_amount %}
+amount of the recommended retail price
+{% enddocs %}
+
+{% docs fact_deel_it_inventory_daily__is_active %}
+flag indicating whether the inventory item is currently active
+{% enddocs %}

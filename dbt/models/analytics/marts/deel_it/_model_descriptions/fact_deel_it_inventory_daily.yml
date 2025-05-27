@@ -143,3 +143,39 @@ models:
         description: |
           {{ doc("fact_deel_it_inventory_daily__first_shipped_date") }}
 
+      - name: sku
+        description: |
+          {{ doc("fact_deel_it_inventory_daily__sku") }}
+
+      - name: variant_style
+        description: |
+          {{ doc("fact_deel_it_inventory_daily__variant_style") }}
+
+      - name: availability
+        description: |
+          {{ doc("fact_deel_it_inventory_daily__availability") }}
+
+      - name: product_name
+        description: |
+          {{ doc("fact_deel_it_inventory_daily__product_name") }}
+
+      - name: product_category
+        description: |
+          {{ doc("fact_deel_it_inventory_daily__product_category") }}
+
+      - name: manufacturer_part_code
+        description: |
+          {{ doc("fact_deel_it_inventory_daily__manufacturer_part_code") }}
+
+      - name: recommended_retail_price_currency
+        description: |
+          {{ doc("fact_deel_it_inventory_daily__recommended_retail_price_currency") }}
+
+      - name: recommended_retail_price_amount
+        description: |
+          {{ doc("fact_deel_it_inventory_daily__recommended_retail_price_amount") }}
+
+      - name: is_active
+        description: |
+          {{ doc("fact_deel_it_inventory_daily__is_active") }}
+
