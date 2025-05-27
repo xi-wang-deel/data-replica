@@ -240,6 +240,13 @@ view: dim_payroll_entities {
     drill_fields: [detail*]
   }
 
+  measure: count_payroll_entities {
+    type: count_distinct
+    sql: ${payroll_legal_entity_id} ;;
+    description: "Count the distinct number of payroll entities"
+    drill_fields: [detail*]
+  }
+
 #}
 
 }

@@ -2532,6 +2532,14 @@ explore: fact_third_party_entity_mappings {
     sql_on: ${fact_third_party_g2n_mapping_groups.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 
+  join: dim_payroll_entities {
+    view_label: "Payroll Entities"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${fact_third_party_entity_mappings.legal_entity_country_code} = ${dim_payroll_entities.country_code} ;;
+    fields: [dim_payroll_entities.country_code, dim_payroll_entities.count_payroll_entities]
+  }
+
 }
 
 explore: fact_parallel_run {
