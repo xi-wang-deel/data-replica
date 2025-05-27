@@ -11,7 +11,6 @@ include: "/looker/views/data/*/*dim_deel_org_chart_relationships.view.lkml"
 
 
 include: "/looker/views/contracts/eor/personal_information/*/*dim_employee_contract_additional_info.view.lkml"
-include: "/looker/views/contracts/eor/payroll/*/*eor_offcycle_payroll_requests.view.lkml"
 include: "/looker/views/contracts/eor/payroll/*/*eor_adjustment_requests.view.lkml"
 
 include: "/looker/views/contracts/eor/base/*dim_eor_contracts.view.lkml"
