@@ -14,20 +14,23 @@ with product_data_hub as (
     select
         reporting_date,
         organization_id,
-        case when metric_name = 'sum_habit_features_adopted_30d' then metric_value end as sum_habit_features_adopted_30d,
-        case when metric_category = 'enablement' then is_observed end as has_setup_moment_on_date,
-        case when metric_category = 'adoption' then is_observed end as has_aha_moment_on_date,
-        case when metric_category = 'activation' then is_observed end as has_habit_moment_on_date
+        max(case when metric_name = 'sum_habit_features_adopted_30d' then metric_value end) as sum_habit_features_adopted_30d,
+        max(case when metric_category = 'enablement' then is_observed end) as has_setup_moment_on_date,
+        max(case when metric_category = 'adoption' then is_observed end) as has_aha_moment_on_date,
+        max(case when metric_category = 'activation' then is_observed end) as has_habit_moment_on_date
 
     from {{ ref('int_pdh_daily') }}
     where
         feature_category = 'hr'
         and feature_name = 'deel_hr'
+    group by
+        reporting_date,
+        organization_id
 ),
 
 legacy_first_time_offs as ( -- calculating the first time off event for each organization
     select
-        profiles.organization_id as organization_id,
+        profiles.organization_id,
         min(iff(lower(time_offs.status) in ('approved', 'used'), time_offs.updated_at::date, null)) as earliest_time_off_approved_date
     from {{ ref('stg_deel_time_off__time_offs') }} as time_offs
         inner join {{ ref('stg_deel_time_off__time_off_approvals') }} as approvals
@@ -81,7 +84,6 @@ aggregated_results as (
         left join legacy_first_time_offs as time_off
             on
                 pdh.organization_id = time_off.organization_id
-                and pdh.reporting_date = setup.reporting_date
 ),
 
 final as (
