@@ -12,7 +12,7 @@ with final as (
     select
         a.organization_id,
         au.account_user_id as organization_profile_id,
-        concat(au.first_name_enriched,' ',au.last_name_enriched) as profile_name,
+        concat(au.first_name_enriched, ' ', au.last_name_enriched) as profile_name,
         au.account_user_email as profile_email,
         au.job_title_enriched as profile_job_title,
         au.department_enriched as profile_department,
@@ -22,7 +22,7 @@ with final as (
         au.country_enriched as profile_country
     from {{ ref('int_account_user_enriched') }} as au
         left join {{ ref('stg_deel_public__salesforce_accounts') }} as a
-            on au.account_id = cast(a.salesforce_accounts_id as string)
+            on au.account_id = cast(a.sf_account_id as string)
     where au.admin_role_enriched = 'ORGANIZATION_ADMIN'
 )
 
