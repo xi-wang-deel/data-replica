@@ -509,9 +509,17 @@
   owner: connectivity
   type: query_output_to_message
   schedule_interval: '0 8 1 * *'
-  channel: C08U9EAREAC
+  channel: C08UQ6KRQCQ
   message: ''
   model: alert_csm_accounting_integration_churn
+
+- name: alert_accounting_integration_not_activated
+  owner: connectivity
+  type: query_output_to_message
+  schedule_interval: '@weekly'
+  channel: C08UQ6KRQCQ
+  message: ''
+  model: alert_accounting_integration_not_activated
 
 - name: zendesk_abusive_worker_alert
   owner: ops
