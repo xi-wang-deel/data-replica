@@ -56,6 +56,10 @@ models:
         description: |
           {{ doc("int_payment_requests__assignee_per_country_user_id") }}
 
+      - name: assignee_id
+        description: |
+          {{ doc("int_payment_requests__assignee_id") }}
+
       - name: manual_psp
         description: |
           {{ doc("stg_deel_payments__payment__manual_provider") }}

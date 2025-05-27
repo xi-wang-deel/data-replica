@@ -6,3 +6,4 @@ sources:
     tables:
       - name: payments_transaction_info
       - name: profilenotes
+      - name: assignments

@@ -56,3 +56,7 @@ when debit confirmations data has the payment_id then it is confirmed
 {% docs int_payment_requests__is_automation_triggered %}
 when automation data has the payment_id then it is triggered
 {% enddocs %}
+
+{% docs int_payment_requests__assignee_id %}
+assignee_id that is added from assignments table
+{% enddocs %}

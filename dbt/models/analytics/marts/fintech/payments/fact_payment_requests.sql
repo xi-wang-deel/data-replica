@@ -22,6 +22,7 @@ select
     treasury_id,
     assignee_per_country_user_id,
     method_client_ref,
+    assignee_id,
     -- Strings
     manual_psp,
     legal_entity_name,

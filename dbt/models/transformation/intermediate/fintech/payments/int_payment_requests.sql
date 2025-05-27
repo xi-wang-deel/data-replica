@@ -168,6 +168,14 @@ earned_wage_access_withdrawals as (
     from {{ ref('stg_deel_earned_wage_access__withdrawals') }}
 ),
 
+assignments as (
+    select
+        assignee_id,
+        entity_id
+    from {{ ref('stg_deel_admin__assignments') }}
+    where entity_type = 'PAYMENT_REQUEST'
+),
+
 -- we bring the payment request id from payout requests, so that we can join on it and bring the invoice id of the payout request
 payout_to_payment_request as (
     select
@@ -232,6 +240,7 @@ final as (
         prp.last_automation_result_error_code,
         prp.first_automation_result,
         prp.last_automation_result,
+        assg.assignee_id,
 
         -- Numerics
         prs.amount,
@@ -289,6 +298,8 @@ final as (
             on prs.source_country = apc.country
         left join earned_wage_access_withdrawals as ewa
             on prs.client_ref = ewa.payment_request_id
+        left join assignments as assg
+            on prs.payment_request_id = assg.entity_id
         left join conversion as c
             on
                 prs.currency = c.to_currency
