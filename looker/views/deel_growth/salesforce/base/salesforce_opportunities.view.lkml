@@ -411,22 +411,6 @@ This represents the latest date the client that the client can give Deel notice 
     sql: ${TABLE}.opportunity_decided_date ;;
   }
 
-  dimension_group: opportunity_signed {
-    hidden: yes
-    label: "Opportunity Signed"
-    type: time
-    description: "The date when the opportunity was signed: first onboarding date, if blank, opportunity close date"
-    timeframes: [
-      date,
-      day_of_month,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: COALESCE(${TABLE}."ONBOARDING_DATE" , ${TABLE}."OPPORTUNITY_CLOSE_DATE" ) ;;
-  }
-
   dimension_group: first_quote_approval {
     type: time
     view_label: "Quotes/Order Forms"
@@ -1848,11 +1832,11 @@ This represents the latest date the client that the client can give Deel notice 
       evaluation_month,
       evaluation_quarter,
       evaluation_year,
-      opportunity_signed_date,
-      opportunity_signed_week,
-      opportunity_signed_month,
-      opportunity_signed_quarter,
-      opportunity_signed_year,
+      opportunity_won_date,
+      opportunity_won_week,
+      opportunity_won_month,
+      opportunity_won_quarter,
+      opportunity_won_year,
       order_form_start_date,
       order_form_start_day_of_month,
       order_form_start_week,
