@@ -14,3 +14,10 @@ models:
         data_tests:
           - unique
           - not_null
+      - name: from_department
+        description: |
+          {{ doc('fact_department_change_logs__from_department') }}
+        data_tests:
+          - not_null:
+              severity: warn
+              meta: {'slack_channel_id': 'C08UCT8NFU1'}
