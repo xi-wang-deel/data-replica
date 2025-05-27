@@ -231,7 +231,7 @@ final as (
             as payment_conversion_rate,
         round(i.amount / conversion_rate, 2) as amount_usd,
         i.payment_amount / payment_conversion_rate as payment_amount_usd,
-        round(i.fx_exchange_fee_local_currency / conversion_rate, 2) as fx_exchange_fee_usd,
+        round(i.fx_exchange_fee_local_currency / payment_conversion_rate, 2) as fx_exchange_fee_usd,
         i.reconciled_amount,
         i.actual_amount_paid,
         i.exchange_fee,
