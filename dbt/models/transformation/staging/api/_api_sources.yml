@@ -74,6 +74,8 @@ sources:
       - name: cal_group_event_types
       - name: cal_slots
       - name: cal_user_event_types
+      - name: cal_routing_forms
+      - name: cal_routing_form_responses
       - name: looker_views_sql_table_mapping
       - name: pyg_management_operations_report
       - name: captivateiq_assumptions

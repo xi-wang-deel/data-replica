@@ -1,4 +1,4 @@
--- int_calcom_bookings.sql
+-- int_calcom_bookings
 
 {{
   config(
@@ -33,6 +33,7 @@ final as (
     select
         -- IDs
         b.booking_id,
+        b.booking_uid,
         b.event_id,
         b.calcom_user_id,
         try_to_number(split_part(b.title, '- #', 2)) as zendesk_ticket_id,

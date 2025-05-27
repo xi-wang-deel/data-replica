@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_api_calcom_deel__routing_form_responses
+    config:
+      group: ops
+    description: |
+      This model stores the responses to routing forms from the Cal.com API.
+
+    columns:
+      - name: form_response_id
+        description: |
+          {{ doc("stg_api_calcom_deel__routing_form_responses__form_response_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: form_id
+        description: |
+          {{ doc("stg_api_calcom_deel__routing_forms__form_id") }}
+
+      - name: form_filler_id
+        description: |
+          {{ doc("stg_api_calcom_deel__routing_form_responses__form_filler_id") }}
+
+      - name: routed_to_booking_uid
+        description: |
+          {{ doc("stg_api_calcom_deel__routing_form_responses__routed_to_booking_uid") }}
+
+      - name: form_response
+        description: |
+          {{ doc("stg_api_calcom_deel__routing_form_responses__form_response") }}
+
+      - name: submitted_at
+        description: |
+          {{ doc("stg_api_calcom_deel__routing_form_responses__submitted_at") }}

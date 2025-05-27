@@ -27,6 +27,7 @@ final as (
     select
         -- IDs
         id as booking_id,
+        uid as booking_uid,
         eventtypeid as event_id,
         try_cast(parsed_hosts[0]:id::string as int) as calcom_user_id,
         recurringbookinguid as recurring_booking_id,

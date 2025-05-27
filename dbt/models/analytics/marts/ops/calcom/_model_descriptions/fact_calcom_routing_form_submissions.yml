@@ -1,0 +1,125 @@
+version: 2
+
+models:
+  - name: fact_calcom_routing_form_submissions
+    config:
+      group: ops
+    description: |
+      This table stores routing form submissions from cal.com.
+      Each form field is stored in a separate column, allowing for easy querying and analysis of the data.
+
+    columns:
+      - name: form_submission_id
+        description: |
+          {{ doc("stg_api_calcom_deel__routing_form_responses__form_response_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: form_id
+        description: |
+          {{ doc("stg_api_calcom_deel__routing_forms__form_id") }}
+
+      - name: form_name
+        description: |
+          {{ doc("stg_api_calcom_deel__routing_forms__form_name") }}
+
+      - name: routed_to_booking_uid
+        description: |
+          {{ doc("stg_api_calcom_deel__routing_form_responses__routed_to_booking_uid") }}
+
+      - name: submitted_at
+        description: |
+          {{ doc("stg_api_calcom_deel__routing_form_responses__submitted_at") }}
+
+      - name: who_would_you_like_to_speak_with
+        description: |
+          {{ doc("int_calcom_routing_form_submissions__who_would_you_like_to_speak_with") }}
+
+      - name: which_country_do_you_need_a_visa_in
+        description: |
+          {{ doc("int_calcom_routing_form_submissions__which_country_do_you_need_a_visa_in") }}
+
+      - name: what_is_the_primary_reason_for_your_inquiry
+        description: |
+          {{ doc("int_calcom_routing_form_submissions__what_is_the_primary_reason_for_your_inquiry") }}
+
+      - name: timeline
+        description: |
+          {{ doc("int_calcom_routing_form_submissions__timeline") }}
+
+      - name: select_your_employment_situation
+        description: |
+          {{ doc("int_calcom_routing_form_submissions__select_your_employment_situation") }}
+
+      - name: role
+        description: |
+          {{ doc("int_calcom_routing_form_submissions__role") }}
+
+      - name: products_of_interest
+        description: |
+          {{ doc("int_calcom_routing_form_submissions__products_of_interest") }}
+
+      - name: please_select_what_your_issue_is_related_to
+        description: |
+          {{ doc("int_calcom_routing_form_submissions__please_select_what_your_issue_is_related_to") }}
+
+      - name: please_select_the_employment_country_the_inquiry_is_about
+        description: |
+          {{ doc("int_calcom_routing_form_submissions__please_select_the_employment_country_the_inquiry_is_about") }}
+
+      - name: please_give_as_much_details_as_possible
+        description: |
+          {{ doc("int_calcom_routing_form_submissions__please_give_as_much_details_as_possible") }}
+
+      - name: not_ready_to_book_a_call
+        description: |
+          {{ doc("int_calcom_routing_form_submissions__not_ready_to_book_a_call") }}
+
+      - name: linkedin_url
+        description: |
+          {{ doc("int_calcom_routing_form_submissions__linkedin_url") }}
+
+      - name: lead_source
+        description: |
+          {{ doc("int_calcom_routing_form_submissions__lead_source") }}
+
+      - name: how_urgent_is_this
+        description: |
+          {{ doc("int_calcom_routing_form_submissions__how_urgent_is_this") }}
+
+      - name: headquarters
+        description: |
+          {{ doc("int_calcom_routing_form_submissions__headquarters") }}
+
+      - name: email_of_sdr_as_guest
+        description: |
+          {{ doc("int_calcom_routing_form_submissions__email_of_sdr_as_guest") }}
+
+      - name: email_id
+        description: |
+          {{ doc("int_calcom_routing_form_submissions__email_id") }}
+
+      - name: country
+        description: |
+          {{ doc("int_calcom_routing_form_submissions__country") }}
+
+      - name: company_website
+        description: |
+          {{ doc("int_calcom_routing_form_submissions__company_website") }}
+
+      - name: company_size
+        description: |
+          {{ doc("int_calcom_routing_form_submissions__company_size") }}
+
+      - name: company_name
+        description: |
+          {{ doc("int_calcom_routing_form_submissions__company_name") }}
+
+      - name: choose_your_account_type_on_deel
+        description: |
+          {{ doc("int_calcom_routing_form_submissions__choose_your_account_type_on_deel") }}
+
+      - name: any_other_info_you_would_like_to_share
+        description: |
+          {{ doc("int_calcom_routing_form_submissions__any_other_info_you_would_like_to_share") }}

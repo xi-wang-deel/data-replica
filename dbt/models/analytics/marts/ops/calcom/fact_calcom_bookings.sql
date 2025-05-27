@@ -1,4 +1,4 @@
--- fact_calcom_bookings.sql
+-- fact_calcom_bookings
 
 {{ config(
     materialized = 'table',
@@ -17,6 +17,7 @@ final as (
 
         -- IDs
         b.booking_id,
+        b.booking_uid,
         b.event_id,
         b.calcom_user_id,
         b.zendesk_ticket_id,

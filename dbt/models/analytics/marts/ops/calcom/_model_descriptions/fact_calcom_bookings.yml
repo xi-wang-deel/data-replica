@@ -21,6 +21,10 @@ models:
           - not_null
           - unique
 
+      - name: booking_uid
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings_v2__booking_uid") }}
+
       - name: event_type_id
         description: |
           {{ doc("stg_api_calcom_deel__bookings__event_id") }}

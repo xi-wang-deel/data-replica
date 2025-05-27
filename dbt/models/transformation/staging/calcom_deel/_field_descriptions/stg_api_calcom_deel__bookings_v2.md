@@ -4,6 +4,10 @@
 The unique identifier for each booking record.
 {% enddocs %}
 
+{% docs stg_api_calcom_deel__bookings_v2__booking_uid %}
+The universal unique identifier of the booking.
+{% enddocs %}
+
 {% docs stg_api_calcom_deel__bookings_v2__event_id %}
 The identifier that links the booking to a specific event.
 {% enddocs %}
