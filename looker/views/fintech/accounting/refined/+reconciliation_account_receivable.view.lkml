@@ -60,6 +60,7 @@ view: +reconciliation_account_receivable {
     fields: [
         invoice_id,
         netsuite_invoice_id,
+        netsuite_array_journal_entry_id,
         contract_id,
         organization_id,
         sender_legal_entity_id,

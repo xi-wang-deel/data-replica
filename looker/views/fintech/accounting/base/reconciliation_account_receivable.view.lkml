@@ -43,6 +43,13 @@ view: reconciliation_account_receivable {
       description: "Adjusted invoice id from int_netsuite_invoice_mapping model. Can be filled with other value than invoice ID."
     }
 
+    dimension: netsuite_array_journal_entry_id {
+      type: string
+      group_label: "IDs"
+      sql: ${TABLE}.netsuite_array_journal_entry_id ;;
+      description: "Array of journal entries from netsuite."
+    }
+
     dimension: netsuite_invoice_type {
       type: string
       group_label: "Netsuite - Transaction attributes"
