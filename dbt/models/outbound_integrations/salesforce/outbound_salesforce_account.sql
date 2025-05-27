@@ -31,7 +31,7 @@ current_field_values_salesforce as ( -- current values for fields to be pushed, 
             'adjusted_crediting_window_end_date']) }} as crediting_dates_id,
         {{ dbt_utils.generate_surrogate_key(['account_id', 'total_overdue_eor_work_invoices_usd',
             'overdue_eor_invoice_expected_payment_date']) }} as overdue_invoices_id,
-        {{ dbt_utils.generate_surrogate_key(['account_id', 'vendor_country', 'vendor_employees']) }} as enrichment_id
+        {{ dbt_utils.generate_surrogate_key(['account_id', 'vendor_country', 'vendor_employees', 'vendor_industry']) }} as enrichment_id
     from {{ ref('stg_salesforce_deel__accounts') }}
 ),
 
