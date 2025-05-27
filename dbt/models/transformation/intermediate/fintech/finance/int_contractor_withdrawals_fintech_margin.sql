@@ -278,7 +278,7 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['w.withdrawal_id', 't.financial_transaction_id', 'c.contractor_profile_id']) }} as unique_key,
         w.withdrawal_id,
         w.transaction_id,
-        c.contractor_profile_id,
+        w.withdrawer_profile_id as contractor_profile_id,
         t.financial_transaction_id as tms_financial_transaction_id,
         t.reconciliation_id as tms_reconciliation_id,
         t.financial_account_id as tms_financial_account_id,

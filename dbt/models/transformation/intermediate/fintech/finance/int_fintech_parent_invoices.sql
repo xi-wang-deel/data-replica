@@ -354,7 +354,40 @@ financial_transaction_relationship as (
     select
         financial_transaction_id,
         count(distinct invoice_id) as count_invoices
-    from int_invoice_payments_allocation
+    from int_reconciliation_invoices
+    group by all
+),
+
+invoice_relationship as (
+    select
+        invoice_id,
+        count(distinct financial_transaction_id) as count_financial_transactions
+    from int_reconciliation_invoices
+    group by all
+),
+
+invoice_financial_transaction_relationship as (
+    /*
+        This defines the client_payment_invoice_type with a many-to-many relationship:
+        many invoices many transactions might be 2 different cases:
+           - direct multiple invoices being paid by multiple transactions.
+           - l4_financial_transaction_count &  l4_invoice_count are used when
+             an invoice has a single payment, but this payment is part of a many-to-many relationship
+             (Example: invoice_id = 16770735, financial_transaction_id = 260386833)
+    */
+    select
+        r1.invoice_id,
+        r1.financial_transaction_id,
+        count(distinct r3.financial_transaction_id) as l4_financial_transaction_count,
+        count(distinct r4.invoice_id) as l4_invoice_count
+
+    from int_reconciliation_invoices as r1
+        left join int_reconciliation_invoices as r2
+            on r1.financial_transaction_id = r2.financial_transaction_id
+        left join int_reconciliation_invoices as r3
+            on r2.invoice_id = r3.invoice_id
+        left join int_reconciliation_invoices as r4
+            on r3.financial_transaction_id = r4.financial_transaction_id
     group by all
 ),
 
@@ -386,11 +419,7 @@ tms_base_table as (
         tmt.invoice_payment_amount,
         tmt.deel_platform_type,
         tmt.count_currency,
-        case
-            when tmt.deel_platform_type = 'Invoice' then 1
-            when tmt.deel_platform_type = 'InvoicePaymentTransaction' then 99 /*IPT are always many transactions */
-            when tmt.deel_platform_type = 'InvoicePaymentsAllocation' then fr.count_invoices
-        end as count_invoices,
+        fr.count_invoices,
         tmt.reconciliation_approach,
         ria.provider,
         tmt.count_financial_accounts,
@@ -399,6 +428,9 @@ tms_base_table as (
         tmt.tms_cashin_usd,
         tmt.tms_cashout,
         tmt.tms_cashout_usd,
+        if.l4_financial_transaction_count,
+        if.l4_invoice_count,
+        if.l4_financial_transaction_count > 1 and if.l4_invoice_count > 1 as is_many_to_many,
         i.net_payment_amount,
         i.net_payment_amount_usd,
         sum(i.net_payment_amount) over (partition by tmt.deel_platform_id, tmt.deel_platform_type) as total_invoice_payment_amount,
@@ -429,6 +461,10 @@ tms_base_table as (
             on ria.financial_account_id = a.financial_account_id
         left join financial_transaction_relationship as fr
             on ria.financial_transaction_id = fr.financial_transaction_id
+        left join invoice_financial_transaction_relationship as if
+            on
+                tmt.invoice_id = if.invoice_id
+                and ria.financial_transaction_id = if.financial_transaction_id
     where
         tmt.invoice_id is not null
 ),
@@ -461,6 +497,13 @@ final as (
         end as reconciliation_approach,
         t.deel_platform_type,
         case
+            when t.is_many_to_many and t.count_financial_accounts = 1 and t.count_currency = 1 then 'many invoices many transaction'
+            when
+                t.is_many_to_many and t.count_financial_accounts > 1 and t.count_currency = 1
+                then 'many invoices many transactions - same currency multiple accounts'
+            when
+                t.is_many_to_many and t.count_financial_accounts > 1 and t.count_currency = 1
+                then 'many invoices many transaction - multiple currencies'
             when
                 t.count_invoices = 1 and t.total_financial_transactions = 1 and t.count_financial_accounts = 1 and t.count_currency = 1
                 then 'one invoice one transaction'
@@ -476,15 +519,6 @@ final as (
             when
                 t.count_invoices > 1 and t.total_financial_transactions = 1 and t.count_financial_accounts = 1 and t.count_currency = 1
                 then 'many invoices one transaction'
-            when
-                t.count_invoices > 1 and t.total_financial_transactions > 1 and t.count_financial_accounts = 1 and t.count_currency = 1
-                then 'many invoices many transaction'
-            when
-                t.count_invoices > 1 and t.total_financial_transactions > 1 and t.count_financial_accounts > 1 and t.count_currency = 1
-                then 'many invoices many transactions - same currency multiple accounts'
-            when
-                t.count_invoices > 1 and t.total_financial_transactions > 1 and t.count_financial_accounts > 1 and t.count_currency > 1
-                then 'many invoices many transaction - multiple currencies'
             when t.financial_account_id is null then 'not paired tms transaction'
         end as client_payment_invoice_type,
         i.deel_organization_type,
