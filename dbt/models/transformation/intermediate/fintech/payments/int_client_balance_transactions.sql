@@ -26,6 +26,10 @@ with client_balance_transactions as (
         cancelled_at
 
     from {{ ref('stg_deel_public__client_balance_transactions') }}
+    -- this org is currently not included in test orgs because it's missing creator id field, so we add it manually
+    where
+        organization_id != 6810
+        and {{ filter_out_test_org_id('organization_id') }}
 ),
 
 int_credit_notes as (

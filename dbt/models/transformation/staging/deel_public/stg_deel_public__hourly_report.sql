@@ -65,6 +65,7 @@ with final as (
     where
         _fivetran_deleted = false
         and deleted_at is null
+        and {{ filter_out_test_contract_id('contract_id') }}
 )
 
 select *
