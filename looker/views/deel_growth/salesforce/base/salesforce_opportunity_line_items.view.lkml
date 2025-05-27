@@ -50,6 +50,7 @@ view: salesforce_opportunity_line_items {
   }
 
   dimension_group: sales_qualified {
+    hidden: yes
     view_label: "Pipeline Timing"
     type: time
     timeframes: [

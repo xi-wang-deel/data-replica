@@ -86,7 +86,7 @@ opportunity_qualifying_source_category as (
 
 booleans as (
     select true as boolean_value
-    union
+    union distinct
     select false as boolean_value
 ),
 
@@ -341,6 +341,8 @@ final as (
             when has_quote and opportunities.deal_room_status = 'WON' then opportunities.order_form_signed_date
             when opportunities.stage_name = 'Closed Won' then opportunities.opportunity_close_date
         end as opportunity_won_date,
+        case when opportunities.stage_name = 'Closed Lost' then opportunities.opportunity_close_date end as opportunity_lost_date,
+        coalesce(opportunity_won_date, opportunity_lost_date) as opportunity_decided_date,
         case
             when opportunities.stage_name = 'Closed Won'
                 then opportunities.opportunity_close_date

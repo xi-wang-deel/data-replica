@@ -396,6 +396,21 @@ This represents the latest date the client that the client can give Deel notice 
     sql: ${TABLE}.opportunity_won_date ;;
   }
 
+  dimension_group: opportunity_decided {
+    label: "Opportunity Decided"
+    type: time
+    description: "The date when the opportunity was decidedly won or lost, for Won opportunities the day the order form was signed, for lost the day the opportunity moved to the Closed Lost stage"
+    timeframes: [
+      date,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.opportunity_decided_date ;;
+  }
+
   dimension_group: opportunity_signed {
     hidden: yes
     label: "Opportunity Signed"
@@ -1254,6 +1269,7 @@ This represents the latest date the client that the client can give Deel notice 
 
   measure: num_closed_opportunities {
     type: count
+    hidden: yes
     label: "# Closed Opportunity"
     description: "Count of Opportunities closed"
     group_label: "Counts"
@@ -1262,8 +1278,27 @@ This represents the latest date the client that the client can give Deel notice 
       stage_name: "Close%"]
   }
 
+  measure: num_decided_opportunities {
+    type: count
+    label: "# Decided Opportunity"
+    description: "Count of Opportunities with a won/lost result"
+    group_label: "Counts"
+    drill_fields: [drill_set*]
+    filters: [opportunity_decided_date: "-NULL"]
+  }
+
+  measure: num_won_opportunities {
+    type: count
+    label: "# Won Opportunity"
+    description: "Count of Opportunities with a Won order form"
+    group_label: "Counts"
+    drill_fields: [drill_set*]
+    filters: [opportunity_won_date: "-NULL"]
+  }
+
   measure: num_closed_won_opportunities {
     type: count
+    hidden: yes
     label: "# Closed Won Opportunity"
     description: "Count of Opportunities closed as Won"
     group_label: "Counts"
@@ -1290,11 +1325,9 @@ This represents the latest date the client that the client can give Deel notice 
       sqo_to_closed_date_diff_d: "<= 30"]
   }
 
-
-
   measure: num_closed_lost_opportunities {
     type: count
-    label: "# Closed Lost Opportunity"
+    label: "# Lost Opportunity"
     description: "Count of Opportunities closed as Lost"
     group_label: "Counts"
     drill_fields: [drill_set*]
@@ -1304,6 +1337,7 @@ This represents the latest date the client that the client can give Deel notice 
 
   measure: num_opportunities_mtd {
     type: count
+    hidden: yes
     label: "# Opportunity MtD"
     description: "Count of Opportunities created, month to date"
     group_label: "Counts"
@@ -1313,6 +1347,7 @@ This represents the latest date the client that the client can give Deel notice 
 
   measure: num_closed_opportunities_mtd {
     type: count
+    hidden: yes
     label: "# Closed Opportunity MtD"
     description: "Count of Opportunities closed, month to date"
     group_label: "Counts"
@@ -1324,6 +1359,7 @@ This represents the latest date the client that the client can give Deel notice 
 
   measure: num_closed_won_opportunities_mtd {
     type: count
+    hidden: yes
     label: "# Closed Won Opportunity MtD"
     description: "Count of Opportunities closed as Won, month to date"
     group_label: "Counts"
@@ -1347,6 +1383,7 @@ This represents the latest date the client that the client can give Deel notice 
 
   measure: num_sales_qualified_opportunities_mtd {
     type: count
+    hidden: yes
     label: "# SQO MtD"
     description: "Count of sales qualified Opportunities, month to date"
     group_label: "Counts"
