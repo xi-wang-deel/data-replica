@@ -28,6 +28,14 @@ New value of Prism Contract Status
 New value of State
 {% enddocs %}
 
+{% docs int_peo_contract_changelog__new_first_name %}
+New value of First Name
+{% enddocs %}
+
+{% docs int_peo_contract_changelog__new_last_name %}
+New value of Last Name
+{% enddocs %}
+
 {% docs int_peo_contract_changelog__previous_address %}
 Previous value of Address
 {% enddocs %}
@@ -42,6 +50,14 @@ Previous value of Status
 
 {% docs int_peo_contract_changelog__previous_state %}
 Previous value of State
+{% enddocs %}
+
+{% docs int_peo_contract_changelog__previous_first_name %}
+Previous value of First Name
+{% enddocs %}
+
+{% docs int_peo_contract_changelog__previous_last_name %}
+Previous value of Last Name
 {% enddocs %}
 
 {% docs int_peo_contract_changelog__updated_at %}

@@ -89,6 +89,30 @@ view: fact_peo_contract_changelog {
     description: "New value of State"
   }
 
+  dimension: previous_first_name {
+    type: string
+    sql: ${TABLE}.previous_first_name ;;
+    description: "Previous value of First Name"
+  }
+
+  dimension: new_first_name {
+    type: string
+    sql: ${TABLE}.new_first_name ;;
+    description: "New value of First Name"
+  }
+
+  dimension: previous_last_name {
+    type: string
+    sql: ${TABLE}.previous_last_name ;;
+    description: "Previous value of Last Name"
+  }
+
+  dimension: new_last_name {
+    type: string
+    sql: ${TABLE}.new_last_name ;;
+    description: "New value of Last Name"
+  }
+
   dimension_group: updated_at {
     type: time
     timeframes: [

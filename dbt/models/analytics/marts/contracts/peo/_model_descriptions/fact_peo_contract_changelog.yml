@@ -43,6 +43,14 @@ models:
         description: |
           {{ doc("int_peo_contract_changelog__new_state") }}
 
+      - name: new_first_name
+        description: |
+          {{ doc("int_peo_contract_changelog__new_first_name") }}
+
+      - name: new_last_name
+        description: |
+          {{ doc("int_peo_contract_changelog__new_last_name") }}
+
       - name: previous_address
         description: |
           {{ doc("int_peo_contract_changelog__previous_address") }}
@@ -58,6 +66,14 @@ models:
       - name: previous_state
         description: |
           {{ doc("int_peo_contract_changelog__previous_state") }}
+
+      - name: previous_first_name
+        description: |
+          {{ doc("int_peo_contract_changelog__previous_first_name") }}
+
+      - name: previous_last_name
+        description: |
+          {{ doc("int_peo_contract_changelog__previous_last_name") }}
 
       - name: updated_at
         description: |

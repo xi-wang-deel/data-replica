@@ -33,12 +33,17 @@ hris_profile_history as (
 
 final as (
 
-    -- PEO Prism Contract Statuses
+    -- PEO Prism Contract Statuses, First Names, and Last Names
+    -- Note: From analysis, PEO Contract data is the best source-of-truth for names. For now, no need to coalesce with HRIS Profile data
     select
         deel_contract_id as contract_id,
         'prism_contract_status' as field_changed,
         lag(peo_contract_status) over (partition by deel_contract_id order by dbt_updated_at) as previous_prism_contract_status,
         peo_contract_status as new_prism_contract_status,
+        lag(first_name) over (partition by deel_contract_id order by dbt_updated_at) as previous_first_name,
+        first_name as new_first_name,
+        lag(last_name) over (partition by deel_contract_id order by dbt_updated_at) as previous_last_name,
+        first_name as new_last_name,
         null as previous_job_title,
         null as new_job_title,
         null as previous_address,
@@ -47,7 +52,10 @@ final as (
         null as new_state,
         to_timestamp_ntz(dbt_updated_at) as updated_at
     from {{ ref('deel_peo__peo_contracts_snapshot') }}
-    qualify lower(previous_prism_contract_status) != lower(new_prism_contract_status)
+    qualify
+        lower(previous_prism_contract_status) != lower(new_prism_contract_status)
+        or lower(previous_first_name) != new_first_name
+        or lower(previous_last_name) != new_last_name
 
     union all
 
@@ -57,6 +65,10 @@ final as (
         'job_title' as field_changed,
         null as previous_prism_contract_status,
         null as new_prism_contract_status,
+        null as previous_first_name,
+        null as new_first_name,
+        null as previous_last_name,
+        null as new_last_name,
         lag(job_title_name) over (partition by contract_id order by dbt_updated_at) as previous_job_title,
         job_title_name as new_job_title,
         null as previous_address,
@@ -76,6 +88,10 @@ final as (
         'address' as field_changed,
         null as previous_prism_contract_status,
         null as new_prism_contract_status,
+        null as previous_first_name,
+        null as new_first_name,
+        null as previous_last_name,
+        null as new_last_name,
         null as previous_job_title,
         null as new_job_title,
         lag(address) over (partition by contract_id order by dbt_updated_at) as previous_address,
@@ -94,6 +110,10 @@ final as (
         'state' as field_changed,
         null as previous_prism_contract_status,
         null as new_prism_contract_status,
+        null as previous_first_name,
+        null as new_first_name,
+        null as previous_last_name,
+        null as new_last_name,
         null as previous_job_title,
         null as new_job_title,
         null as previous_address,

@@ -5,7 +5,7 @@
     target_schema = 'deel_public',
     unique_key = 'id',
     strategy = 'check',
-    check_cols = ['address', 'peo_contract_status'],
+    check_cols = 'all',
   )
 }}
 
@@ -23,6 +23,8 @@ select
     zip_code,
     address,
     city,
+    first_name,
+    last_name,
 
     -- Timestamps
     created_at,
