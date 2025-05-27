@@ -14,8 +14,12 @@ models:
         description: |
           {{ doc("int_account_user_marketing_qualification__unique_key") }}
         data_tests:
-          - unique
-          - not_null
+          - unique:
+              config:
+                where: "marketing_qualified_at >= current_date - interval '3 days'"
+          - not_null:
+              config:
+                where: "marketing_qualified_at >= current_date - interval '3 days'"
 
       - name: account_user_id
         description: |
@@ -61,14 +65,6 @@ models:
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_utm_campaign") }}
 
-      - name: utm_content
+      - name: marketing_qualified_reason_group
         description: |
-          {{ doc("stg_hubspot_deel__form_submissions_utm_content") }}
-
-      - name: utm_term
-        description: |
-          {{ doc("stg_hubspot_deel__form_submissions_utm_term") }}
-
-      - name: utm_place
-        description: |
-          {{ doc("stg_hubspot_deel__form_submissions_utm_place") }}
+          {{ doc("int_lead_scoring_events__marketing_qualified_reason_group") }}

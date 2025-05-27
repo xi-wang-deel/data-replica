@@ -129,6 +129,7 @@ final as (
         me.event_lifecycle_status as lifecycle_status,
         me.products_of_interest,
         me.marketing_qualified_reason,
+        me.marketing_qualified_reason_group,
         me.event_category as qualifying_event_category,
         me.event_label as qualifying_event_label,
         me.utm_campaign,

@@ -56,11 +56,13 @@ with_previous_events as (
         current_event.event_score,
         current_event.event_at as marketing_qualified_at,
         current_event.marketing_qualified_reason,
+        current_event.marketing_qualified_reason_group,
         sum(coalesce(previous_events.event_score, 0)) as prev_events_score,
         prev_events_score < {{ marketing_qualified_score_threshold }}
         and (current_event.event_score + prev_events_score) >= {{ marketing_qualified_score_threshold }} as is_mql,
         -- get the most-recent non-NULL reason and event attributes within the window, to be used later
         max_by(previous_events.marketing_qualified_reason, previous_events.valid_reason_at) as last_qualifying_marketing_qualified_reason,
+        max_by(previous_events.marketing_qualified_reason_group, previous_events.valid_reason_at) as last_qualifying_marketing_qualified_reason_group,
         max_by(previous_events.event_category, previous_events.valid_reason_at) as last_qualifying_event_category,
         max_by(previous_events.event_products_of_interest, previous_events.valid_reason_at) as last_qualifying_event_products_of_interest,
         max_by(previous_events.event_label, previous_events.valid_reason_at) as last_qualifying_event_label
@@ -83,12 +85,15 @@ final as (
         marketing_qualified_at,
         -- if the last event doesn't have a direct associated marketing_qualified_reason, fallback to the last one
         coalesce(marketing_qualified_reason, last_qualifying_marketing_qualified_reason) as marketing_qualified_reason,
+        coalesce(marketing_qualified_reason_group, last_qualifying_marketing_qualified_reason_group) as marketing_qualified_reason_group,
         iff(marketing_qualified_reason is null, last_qualifying_event_category, event_category) as event_category,
         iff(marketing_qualified_reason is null, last_qualifying_event_label, event_label) as event_label,
         iff(marketing_qualified_reason is null, last_qualifying_event_products_of_interest, event_products_of_interest) as products_of_interest -- for funnel view
     from with_previous_events
     -- only records with property assignments
-    where is_mql = true and marketing_qualified_reason is not null
+    where
+        is_mql = true
+        and coalesce(marketing_qualified_reason, last_qualifying_marketing_qualified_reason) is not null
 )
 
 select * from final

@@ -117,7 +117,8 @@ events_scored as (
         coalesce(
             iff(event_lifecycle_status = 'existing', s.existing_business_event_score, s.event_score), 0
         ) as event_score,
-        mql.marketing_qualified_reason
+        mql.marketing_qualified_reason,
+        mql.marketing_qualified_reason_group
     from events_base as eb
         inner join scores as s
             on eb.event_unique_key = s.unique_key
@@ -147,6 +148,7 @@ final as (
         event_engagement_level,
         event_products_of_interest,
         marketing_qualified_reason,
+        marketing_qualified_reason_group,
         event_lifecycle_status,
 
         -- Numerics

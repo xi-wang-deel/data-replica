@@ -122,3 +122,7 @@ models:
       - name: opportunities_closed_won_for_total
         description: |
           {{ doc('int_acquisition_marketing_conversions__opportunities_closed_won_marketing_direct_for_total') }}
+
+      - name: marketing_qualified_reason_group
+        description: |
+          {{ doc("int_lead_scoring_events__marketing_qualified_reason_group") }}

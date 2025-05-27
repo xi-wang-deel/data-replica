@@ -63,9 +63,8 @@ attendances as (
 
         -- Strings
         case
-            when event_type = 'partner_webinar' and event_status in ('registered', 'attended')
+            when event_status in ('registered', 'attended')
                 then concat('event_', event_status)
-            else 'event_attended'
         end as event_action,
         event_type as event_category,
         iff(event_type != 'partner_webinar', event_engagement_level, null) as event_engagement_level,
