@@ -175,12 +175,42 @@ tax_info as (
                     then
                         {% if entry[1] | length == 1 %}
                             {% set doc = entry[1] | replace(',','') | replace ('(', '') | replace (')','') %}
-                            coalesce(c.data['additionalInfo'][{{ doc }}]::text, c2.data['additionalInfo'][{{ doc }}]::text)
+                            coalesce(
+                                case
+                                    when
+                                        c.data['additionalInfo'][{{ doc }}]::text = ''
+                                        or contains(lower(c.data['additionalInfo'][{{ doc }}]::text), 'skipreason')
+                                        then null
+                                    else c.data['additionalInfo'][{{ doc }}]::text
+                                end,
+                                case
+                                    when
+                                        c2.data['additionalInfo'][{{ doc }}]::text = ''
+                                        or contains(lower(c2.data['additionalInfo'][{{ doc }}]::text), 'skipreason')
+                                        then null
+                                    else c2.data['additionalInfo'][{{ doc }}]::text
+                                end
+                            )
+
                         {% else %}
                             coalesce(
                                 {%- for doc in entry[1] %}
-                                    nullif(c.data['additionalInfo']['{{ doc }}']::text, ''),
-                                    nullif(c2.data['additionalInfo']['{{ doc }}']::text, '') {%- if not loop.last %} , 
+                                    case
+                                        when
+                                            c.data['additionalInfo']['{{ doc }}']::text = ''
+                                            or contains(lower(c.data['additionalInfo']['{{ doc }}']::text), 'skipreason')
+                                            then null
+                                        else c.data['additionalInfo']['{{ doc }}']::text
+                                    end,
+                                    case
+                                        when
+                                            c2.data['additionalInfo']['{{ doc }}']::text = ''
+                                            or contains(lower(c2.data['additionalInfo']['{{ doc }}']::text), 'skipreason')
+                                            then null
+                                        else c2.data['additionalInfo']['{{ doc }}']::text
+                                    end
+
+                                    {% if not loop.last %} , 
                                     {%- endif %} 
                                 {%- endfor %}
                             )
