@@ -148,3 +148,6 @@ models:
         description: |
           {{ doc("fact_deel_it_purchase_order_items__warranty") }}
 
+      - name: receipt_status
+        description: |
+          {{ doc("fact_deel_it_purchase_order_items__receipt_status") }}

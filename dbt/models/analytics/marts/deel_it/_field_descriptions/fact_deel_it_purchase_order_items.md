@@ -1,3 +1,5 @@
+# fact_deel_it_purchase_order_items
+
 {% docs fact_deel_it_purchase_order_items__hofy_subsidiary_id %}
 UUID for the hofy legal entity that is procuring the item
 {% enddocs %}
@@ -134,3 +136,6 @@ Name of the warehouse the item is being procured to
 Warranty status of the items being procured
 {% enddocs %}
 
+{% docs fact_deel_it_purchase_order_items__receipt_status %}
+status of the receipt for the order item (e.g., received, pending, not_required)
+{% enddocs %}

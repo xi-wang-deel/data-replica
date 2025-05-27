@@ -1,4 +1,4 @@
--- fact_deel_it__purchase_order_items.sql
+-- fact_deel_it_purchase_order_items.sql
 
 {{ config(
     materialized = 'view',
@@ -39,6 +39,7 @@ with final as (
         warehouse_country_region,
         warehouse_name,
         warranty,
+        receipt_status,
 
         -- numerics
         price_amount,

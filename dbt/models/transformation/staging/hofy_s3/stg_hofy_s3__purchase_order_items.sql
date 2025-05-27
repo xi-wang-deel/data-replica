@@ -50,7 +50,8 @@ final as (
         "warehouse_country_region" as warehouse_country_region,
         "warehouse_id" as warehouse_id,
         "warehouse_name" as warehouse_name,
-        "warranty" as warranty
+        "warranty" as warranty,
+        "receipt_status" as receipt_status
 
     from source
 
