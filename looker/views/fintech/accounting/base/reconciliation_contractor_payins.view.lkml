@@ -43,6 +43,13 @@ view: reconciliation_contractor_payins {
     description: "TMS Reconciliation ID"
   }
 
+  dimension: return_financial_transaction_id {
+    type: string
+    group_label: " IDs"
+    sql: ${TABLE}.return_financial_transaction_id ;;
+    description: "Financial transaction id for returned payin"
+  }
+
   dimension: profile_id {
     type: string
     sql: ${TABLE}.profile_id ;;
