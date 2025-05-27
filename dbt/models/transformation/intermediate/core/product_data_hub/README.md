@@ -27,6 +27,7 @@ that contains all the attributes information of the features.
 5. Once this second PR is merged and deployed, run the airflow adhoc dag to reload:
    * The feature’s model you just created 
    * `int_pdh_daily` model <br>  
+   * `int_product_features` model <br>  
    **Make sure to use the `–full-refresh` argument** (otherwise the feature’s past dates won’t be generated in int_pdh_daily)
 
 
@@ -37,6 +38,7 @@ that contains all the attributes information of the features.
 5. Once this second PR is merged and deployed, run the airflow adhoc dag to reload: 
    * The models you edited
    * `int_pdh_daily` model  
+   * `int_product_features` model
    **Make sure to use the `–full-refresh` argument**
 
      
