@@ -20,6 +20,9 @@ with final as (
     where
         not is_deleted
         and not _fivetran_deleted
+
+        --pipeline_error fix
+        and not (user_id = '005Vw000002WPq9IAG' and opportunity_id = '006Vw00000EEU2zIAH')
 )
 
 select * from final
