@@ -2,7 +2,8 @@
 {{ config(
     materialized = 'table',
     schema = 'sales',
-    tags = 'hourly'
+    tags = 'hourly',
+    enabled = false
 ) }}
 
 with audits as (
@@ -50,7 +51,7 @@ credit_logic as (
     select * exclude (id, current_date_crediting_date)
     from pre_audit
     where
-        uid not in (select uid from audits)
+        uid not in (select audits.uid from audits)
 ),
 
 historical_data as (
@@ -85,7 +86,8 @@ historical_data as (
         is_credit_status_due,
         is_credited
     from {{ ref('stg_deel_historical_data__rpt_sales_crediting_arr') }}
-    where uid not in (select uid from pre_audit) -- needed to remove credits where the invoice failed and then repaid so the credit appears in the old snapshot and the new data
+    -- needed to remove credits where the invoice failed and then repaid so the credit appears in the old snapshot and the new data
+    where uid not in (select pre_audit.uid from pre_audit)
 ),
 
 unioned as (

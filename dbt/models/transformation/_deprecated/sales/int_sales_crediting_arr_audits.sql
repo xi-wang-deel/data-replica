@@ -2,7 +2,8 @@
 {{ config(
     materialized = 'table',
     schema = 'sales',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
 ) }}
 
 
@@ -324,11 +325,13 @@ split_addition_then_overwrite as ( -- we need this as an audit can be split then
 ),
 
 final as (
-    select * exclude (unique_key) from audit_overwrites where split_credit_rank = 1 and uid not in (select uid from split_addition_then_overwrite)
+    select * exclude (unique_key)
+    from audit_overwrites
+    where split_credit_rank = 1 and uid not in (select split_addition_then_overwrite.uid from split_addition_then_overwrite)
 
     union all
 
-    select * from unioned_addition_overwrite where uid not in (select uid from split_addition_then_overwrite)
+    select * from unioned_addition_overwrite where uid not in (select split_addition_then_overwrite.uid from split_addition_then_overwrite)
 
     union all
 

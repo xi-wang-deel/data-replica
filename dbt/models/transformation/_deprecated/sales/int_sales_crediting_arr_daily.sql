@@ -6,7 +6,8 @@
     full_refresh = false,
     on_schema_change = 'sync_all_columns',
     schema = 'sales',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
 ) }}
 
 with final as (
