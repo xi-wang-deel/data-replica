@@ -136,3 +136,7 @@ Id of the tms reconciliation
 {% docs int_netsuite_reconciliation_contractor_payins__tms_transaction_date %}
 Date of the transaction creation in tms
 {% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_payins__return_financial_transaction_id %}
+Id from return financial transaction
+{% enddocs %}

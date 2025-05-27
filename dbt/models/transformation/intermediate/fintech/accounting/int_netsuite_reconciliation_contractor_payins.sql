@@ -149,6 +149,8 @@ payin_invoice as (
         b.profile_id,
         b.invoice_id,
         null as tms_reconciliation_id,
+        null as failed_payout_financial_transaction_id,
+        null as return_financial_transaction_id,
         ns.ns_journal_entry_id,
         ns.ns_profile_id,
         null as ns_transaction_id,
@@ -205,6 +207,8 @@ payin_invoice_reconciled_by_transaction as (
         b.profile_id,
         b.invoice_id,
         null as tms_reconciliation_id,
+        null as failed_payout_financial_transaction_id,
+        null as return_financial_transaction_id,
         ns.ns_journal_entry_id,
         ns.ns_profile_id,
         null as ns_transaction_id,
@@ -262,6 +266,8 @@ pay_in_commission_microverse as (
         b.profile_id,
         b.invoice_id,
         null as tms_reconciliation_id,
+        null as failed_payout_financial_transaction_id,
+        null as return_financial_transaction_id,
         ns.ns_journal_entry_id,
         ns.ns_profile_id,
         ns.ns_transaction_id,
@@ -317,6 +323,8 @@ payin_deel_advance as (
         b.profile_id,
         b.invoice_id,
         null as tms_reconciliation_id,
+        null as failed_payout_financial_transaction_id,
+        null as return_financial_transaction_id,
         ns.ns_journal_entry_id,
         ns.ns_profile_id,
         null as ns_transaction_id,
@@ -371,6 +379,8 @@ payin_funding_transaction as (
         b.profile_id,
         b.invoice_id,
         b.tms_reconciliation_id,
+        null as failed_payout_financial_transaction_id,
+        null as return_financial_transaction_id,
         ns.ns_journal_entry_id,
         ns.ns_profile_id,
         null as ns_transaction_id,
@@ -422,6 +432,8 @@ payin_deel_advance as (
         b.profile_id,
         b.invoice_id,
         null as tms_reconciliation_id,
+        null as failed_payout_financial_transaction_id,
+        null as return_financial_transaction_id,
         ns.ns_journal_entry_id,
         ns.ns_profile_id,
         null as ns_transaction_id,
@@ -477,6 +489,8 @@ payin_null_subtype as (
         b.profile_id,
         b.invoice_id,
         null as tms_reconciliation_id,
+        null as failed_payout_financial_transaction_id,
+        null as return_financial_transaction_id,
         null as ns_journal_entry_id,
         null as ns_profile_id,
         null as ns_transaction_id,
@@ -530,6 +544,8 @@ lc_pair_advance_in as (
         b.profile_id,
         b.invoice_id,
         null as tms_reconciliation_id,
+        null as failed_payout_financial_transaction_id,
+        null as return_financial_transaction_id,
         null as ns_journal_entry_id,
         null as ns_profile_id,
         null as ns_transaction_id,
@@ -584,6 +600,8 @@ pay_in_refund_to_contractor as (
         b.profile_id,
         b.invoice_id,
         null as tms_reconciliation_id,
+        null as failed_payout_financial_transaction_id,
+        null as return_financial_transaction_id,
         null as ns_journal_entry_id,
         null as ns_profile_id,
         null as ns_transaction_id,
@@ -663,6 +681,8 @@ payin_transaction_not_implemented as (
         b.profile_id,
         b.invoice_id,
         null as tms_reconciliation_id,
+        null as failed_payout_financial_transaction_id,
+        null as return_financial_transaction_id,
         null as ns_journal_entry_id,
         null as ns_profile_id,
         null as ns_transaction_id,
@@ -744,6 +764,8 @@ transaction_netsuite_only as (
         null as profile_id,
         null as invoice_id,
         ns.reconciliation_id as tms_reconciliation_id,
+        pfr.financial_transaction_id_payout as failed_payout_financial_transaction_id,
+        pfr.financial_transaction_id_return as return_financial_transaction_id,
         ns.journal_entry_id as ns_journal_entry_id,
         ns.profile_id as ns_profile_id,
         ns.transaction_id as ns_transaction_id,
@@ -795,6 +817,9 @@ transaction_netsuite_only as (
                 = iff(ns.external_id like 'CONTRACTOR_WITHDRAWAL_FAILED_PAYMENT_FEES_RECOGNITION:%', regexp_substr(ns.external_id, '[0-9]+'), null)
         left join netsuite_withdrawals as w
             on ns.external_id like 'CONTRACTOR_WITHDRAWAL_FAILED_PAYMENT:%' and ns.reconciliation_id = w.failed_withdrawal_reconciliation_id
+        left join {{ ref('int_fintech_payout_failed_and_returned') }} as pfr
+            on
+                ns.reconciliation_id = pfr.reconciliation_id_return
     where
         t.ns_transaction_id is null
         and ns.usd_amount > 0
@@ -836,6 +861,8 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['transaction_id',
                                             'invoice_id',
                                             'tms_reconciliation_id',
+                                            'failed_payout_financial_transaction_id',
+                                            'return_financial_transaction_id',
                                             'ns_transaction_line_id',
                                             'ns_journal_entry_id',
                                             'ns_transaction_date',
@@ -844,6 +871,8 @@ final as (
         profile_id,
         invoice_id,
         tms_reconciliation_id,
+        failed_payout_financial_transaction_id,
+        return_financial_transaction_id,
         ns_journal_entry_id,
         ns_profile_id,
         ns_transaction_id,
@@ -899,6 +928,7 @@ final as (
                 ns_external_id like 'CONTRACTOR_WITHDRAWAL_FEES_RECOGNITION:%' or ns_external_id like 'CONTRACTOR_WITHDRAWAL:%'
                 then 'Case 13: Possible failed withdrawal un-matched'
             when is_netsuite_profile_in_contractor_balance = false then 'Case 14: Netsuite profile_id not in contractor balance'
+            when source = 'netsuite_only' and return_financial_transaction_id is not null then 'Case 15: Failed withdrawal match'
             else 'Case 99: other'
         end as match_case_description,
 

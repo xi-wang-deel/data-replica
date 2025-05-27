@@ -166,3 +166,7 @@ models:
       - name: report_type
         description: |
           {{ doc("reconciliation_account_receivable__report_type") }}      
+
+      - name: return_financial_transaction_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__return_financial_transaction_id") }}

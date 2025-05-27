@@ -152,3 +152,7 @@ models:
       - name: tms_reconciliation_id
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_payins__tms_reconciliation_id") }}
+
+      - name: return_financial_transaction_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__return_financial_transaction_id") }}
