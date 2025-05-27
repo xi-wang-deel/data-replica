@@ -77,6 +77,8 @@ final as (
         contract_type,
         type_of_worker,
         feature,
+        widget_name,
+        menu_button,
         upsell_product,
         campaign_name,
         cta_name,

@@ -73,6 +73,8 @@ final as (
         event_properties['organization_id']::varchar as organization_id,
         event_properties['feature']::varchar as feature,
         event_properties['product_key']::varchar as product_key,
+        event_properties['widget_name']::varchar as widget_name,
+        event_properties['menu_button']::varchar as menu_button,
         -- the cta name property is used to describe different instances (call to actions_ of the same event
         event_properties['cta_name']::varchar as cta_name,
         to_timestamp_ntz(event_properties['csm_call_time']::text) as csm_call_time,
