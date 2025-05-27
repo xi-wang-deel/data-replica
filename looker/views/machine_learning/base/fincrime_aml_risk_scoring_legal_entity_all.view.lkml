@@ -11,7 +11,7 @@ view: fincrime_aml_risk_scoring_legal_entity_all {
 
   ## Owner: Panayiotis Kattides
   ## Created date: 2025-05-08
-  ## Updated date: 2025-05-08
+  ## Updated date: 2025-05-26
   ## Description: View to showcase the calculated financial crime risk scoring for legal entities (full means not based on new cdd flow - includes all entities).
 
   ############
@@ -66,15 +66,34 @@ view: fincrime_aml_risk_scoring_legal_entity_all {
     description: "Risk score associated with the legal entity's industry."
     sql: ${TABLE}.score_industry ;;
   }
-  dimension: score_recently_incorporated { # Typo from SQL, keeping for consistency unless SQL is changed
+  dimension: score_has_active_ic_contract {
     type: number
-    description: "Risk score if the legal entity was recently incorporated."
-    sql: ${TABLE}.score_recently_incorporated ;;
+    description: "Risk score if the legal entity has active IC contracts."
+    sql: ${TABLE}.score_has_active_ic_contract ;;
   }
-  dimension: score_adverse_media {
-    type: number
-    description: "Risk score based on adverse media findings for the legal entity."
-    sql: ${TABLE}.score_adverse_media ;;
+  
+  dimension: legal_entity_registration_country_code {
+    type: string
+    description: "Country code where the legal entity is registered."
+    sql: ${TABLE}.legal_entity_registration_country_code ;;
+  }
+  
+  dimension: legal_entity_operation_country_code {
+    type: string
+    description: "Country code where the legal entity operates."
+    sql: ${TABLE}.legal_entity_operation_country_code ;;
+  }
+  
+  dimension: legal_entity_industry {
+    type: string
+    description: "The industry of the legal entity."
+    sql: ${TABLE}.legal_entity_industry ;;
+  }
+  
+  dimension: has_active_ic_contract {
+    type: yesno
+    description: "Whether the legal entity has any active IC contracts."
+    sql: ${TABLE}.has_active_ic_contract ;;
   }
   #}
 

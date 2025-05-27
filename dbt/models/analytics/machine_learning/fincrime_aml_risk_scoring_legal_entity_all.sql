@@ -8,11 +8,10 @@
 ) }}
 
 -- Define the Weights of the scores
-{% set weight_registration_country = 0.20 %}
-{% set weight_operation_country = 0.20 %}
+{% set weight_registration_country = 0.25 %}
+{% set weight_operation_country = 0.25 %}
 {% set weight_industry = 0.25 %}
-{% set weight_recently_incorporated = 0.15 %}
-{% set weight_adverse_media = 0.20 %}
+{% set weight_has_active_ic_contract = 0.25 %}
 
 
 -- Define the scoring column names
@@ -22,8 +21,7 @@
         "score_registration_country",
         "score_operation_country",
         "score_industry",
-        "score_recently_incorporated",
-        "score_adverse_media"
+        "score_has_active_ic_contract"
     ]
 %}
 
@@ -37,12 +35,15 @@ with signals as (
         legal_entity_name,
         organization_id,
         legal_company_name,
+        legal_entity_registration_country_code,
+        legal_entity_operation_country_code,
+        legal_entity_industry,
+        has_active_ic_contract,
         -- weight * score
         ({{ weight_registration_country }} * (case when legal_entity_registration_country_risk = 0 then 1 else 2 * legal_entity_registration_country_risk - 1 end)) as score_registration_country, -- transform 0,1,2,3 to 1,1,3,5
         ({{ weight_operation_country }} * (case when legal_entity_operation_country_risk = 0 then 1 else 2 * legal_entity_operation_country_risk - 1 end)) as score_operation_country, -- transform 0,1,2,3 to 1,1,3,5
         ({{ weight_industry }} * (case when high_risk_industry = true then 5 else 1 end)) as score_industry,
-        ({{ weight_recently_incorporated }} * (case when is_recently_incorporated = true then 5 else 1 end)) as score_recently_incorporated,
-        ({{ weight_adverse_media }} * (case when number_of_adverse_media > 0 then 5 else 1 end)) as score_adverse_media
+        ({{ weight_has_active_ic_contract }} * (case when has_active_ic_contract = true then 5 else 1 end)) as score_has_active_ic_contract
     from
         {{ ref('aml_legal_entity_risk_scoring_features_all') }}
 )
@@ -54,6 +55,10 @@ select
     legal_entity_name,
     organization_id,
     legal_company_name,
+    legal_entity_registration_country_code,
+    legal_entity_operation_country_code,
+    legal_entity_industry,
+    has_active_ic_contract,
     {{ columns_string }},
     {{ normalized_sum_of_columns(scoring_columns, 'normalized_risk_score') }},
     {{ columns_sum }} as risk_score

@@ -298,6 +298,7 @@ final as (
         dec.is_expense_card_enabled,
         le.has_embedded_managed_experience_enabled,
         le.product_codes,
+        le.is_use_address_as_business_address,
         cpr.has_cor,
         cpr.has_mob,
         cpr.has_eor,
