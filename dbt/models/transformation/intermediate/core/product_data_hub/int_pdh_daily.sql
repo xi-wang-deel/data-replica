@@ -129,7 +129,6 @@
 'sales_deel_us_payroll',
 'sales_deel_peo',
 'sales_deel_cor',
-'sales_deel_cor_lite',
 'sales_deel_premium',
 'sales_deel_gp_treasury_services',
 'sales_deel_payroll_connect',

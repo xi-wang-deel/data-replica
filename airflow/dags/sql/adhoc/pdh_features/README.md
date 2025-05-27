@@ -32,3 +32,14 @@ set product_item_name = $new_name
 where product_item_name = $current_name
 ;
 ```
+
+
+### Removing a feature
+* create a .sql file in the `airflow/dags/sql/adhoc/pdh_features` directory (e.g. `remove_feature_xyz.sql`)
+* paste the code snipped below into the file, and make sure to replace `name` with the feature name.
+
+
+```sql
+delete from raw.data_team.manual_product_feature_ssot where product_item_name = 'name';
+;
+```
