@@ -125,6 +125,8 @@ base_outstanding_balance as (/* Calculate the % of outstanding balances to each 
         sum(ob.invoice_outstanding_balance_payment) over (partition by ir.financial_transaction_id) as sum_outstanding_balance_payment,
         sum_outstanding_balance_payment * ratio as outstanding_balance_payment_fixed,
         case
+            when pa.amount is not null
+                then pa.amount
             when
                 ir.deel_platform_type = 'InvoicePaymentTransaction' and ir.reconciliation_approach = 'tms_only'
                 then outstanding_balance_payment_fixed
@@ -138,6 +140,8 @@ base_outstanding_balance as (/* Calculate the % of outstanding balances to each 
             on ir.invoice_id = ob.outstanding_balance_invoice_id
         left join int_invoice_payments_allocation as ipa
             on ir.invoice_id = ipa.invoice_id
+        left join {{ ref('stg_deel_public__payment_adjustment') }} as pa
+            on ir.invoice_id = pa.originating_invoice_id
     where
         ir.direction = 'INCOMING'
     qualify
