@@ -1358,6 +1358,13 @@ explore: fact_payroll_cycles {
       and ${dim_organization_client.organization_id} = ${fact_ops_support_cases.organization_id};;
   }
 
+  join: fact_payroll_cycle_documents {
+    view_label: "Payroll Cycle Documents"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_payroll_cycle_documents.payroll_event_external_id} ;;
+  }
+
 }
 
 explore: dim_gp_countries {
