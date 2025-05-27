@@ -49,6 +49,7 @@ parent_with_count_child as (
 transaction_line_with_categories as (
     select
         tl.transaction_line_id,
+        tl.journal_entry_id,
         tl.invoice_id,
         case
             when tl.invoice_id is null then 'je_invoice_id_null | je_invoice_id_null | null | unknown'
@@ -103,6 +104,7 @@ final as (
         transaction_line_id,
         invoice_id,
         adjusted_invoice_id,
+        journal_entry_id,
 
         -- Strings
         transaction_line_categories,

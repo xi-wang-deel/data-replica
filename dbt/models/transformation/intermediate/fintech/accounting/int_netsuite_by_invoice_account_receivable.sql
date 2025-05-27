@@ -15,15 +15,20 @@ with group_by_invoice as (
     select
         coalesce(adjusted_invoice_id, '-1') as invoice_id,
         invoice_type,
+        array_to_string(array_slice(array_agg(distinct journal_entry_id), 0, 5), ',') as netsuite_array_journal_entry_id,
         {% for line in list_months %}
-            boolor_agg(posting_date < '{{ line[2] }}' and (reversal_date is null or reversal_date >= '{{ line[2] }}')) as has_netsuite_transaction_before_{{ line[1] }},
-            sum(coalesce(iff(posting_date < '{{ line[2] }}' and (reversal_date is null or reversal_date >= '{{ line[2] }}'), usd_amount, null), 0)) as netsuite_amount_{{ line[1] }}_usd,
-            sum(coalesce(iff(posting_date < '{{ line[2] }}' and (reversal_date is null or reversal_date >= '{{ line[2] }}'), lc_amount, null), 0)) as netsuite_amount_{{ line[1] }}_lc,
+            boolor_agg(posting_date < '{{ line[2] }}' and (reversal_date is null or reversal_date >= '{{ line[2] }}'))
+                as has_netsuite_transaction_before_{{ line[1] }},
+            sum(coalesce(iff(posting_date < '{{ line[2] }}' and (reversal_date is null or reversal_date >= '{{ line[2] }}'), usd_amount, null), 0))
+                as netsuite_amount_{{ line[1] }}_usd,
+            sum(coalesce(iff(posting_date < '{{ line[2] }}' and (reversal_date is null or reversal_date >= '{{ line[2] }}'), lc_amount, null), 0))
+                as netsuite_amount_{{ line[1] }}_lc {%- if loop.index != list_months|length -%} , {% endif %}
         {% endfor %}
 
     from {{ ref('int_netsuite_invoice_mapping') }}
     group by all
 ),
+
 final as (
     select
         -- IDs
@@ -31,6 +36,7 @@ final as (
 
         -- Strings
         invoice_type as netsuite_invoice_type,
+        netsuite_array_journal_entry_id,
 
         -- Numerics
         has_netsuite_transaction_before_2023_01_01,
@@ -125,4 +131,6 @@ final as (
 
     from group_by_invoice
 )
-select * from final
+
+select *
+from final

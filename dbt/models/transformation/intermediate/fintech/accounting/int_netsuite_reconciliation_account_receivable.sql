@@ -53,6 +53,7 @@ final as (
         -- Strings
         invoice_id_source,
         netsuite_invoice_type,
+        netsuite_array_journal_entry_id,
         status,
         currency,
         invoice_type,
@@ -208,4 +209,6 @@ final as (
 
     from joined_data
 )
-select * from final
+
+select *
+from final
