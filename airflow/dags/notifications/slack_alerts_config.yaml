@@ -80,6 +80,15 @@
     Please investigate!
   model: alert_empty_utm_mediums
 
+- name: braze_freshness
+  owner: marketing
+  type: send_if_true
+  schedule_interval: '0 6 * * *'
+  channel: C04SEHYPA85
+  message: |
+    Braze hasn't updated in 28 hours, <@D076TBY90M9> <@D04JZ6SSXV0> get in!!
+  model: alert_braze_freshness
+
 - name: zd_audit_log_changes
   owner: ops
   type: send_query_results
