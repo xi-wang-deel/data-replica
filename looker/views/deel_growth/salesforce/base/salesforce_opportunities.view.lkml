@@ -127,7 +127,7 @@ For a co-term opportunity, this would be the opportunity that is being co-termed
   dimension: sales_cycle_days {
     hidden: yes
     type: number
-    sql: datediff(days, ${opportunity_created_date}, ${opportunity_close_date}) ;;
+    sql: datediff(days, ${opportunity_created_date}, ${opportunity_decided_date}) ;;
   }
 
   dimension: opportunity_owner_region {
@@ -1498,7 +1498,7 @@ This represents the latest date the client that the client can give Deel notice 
     label: "Win Ratio %"
     group_label: "Ratios"
     type: number
-    sql: 1.0 * ${num_closed_won_opportunities} / nullif(${num_closed_opportunities}, 0) ;;
+    sql: 1.0 * ${num_won_opportunities} / nullif(${num_decided_opportunities}, 0) ;;
     value_format_name: percent_1
   }
 
@@ -1797,6 +1797,11 @@ This represents the latest date the client that the client can give Deel notice 
       opportunity_close_month,
       opportunity_close_quarter,
       opportunity_close_year,
+      opportunity_decided_date,
+      opportunity_decided_week,
+      opportunity_decided_month,
+      opportunity_decided_quarter,
+      opportunity_decided_year,
       first_invoice_date,
       first_invoice_week,
       first_invoice_month,
@@ -1941,6 +1946,11 @@ This represents the latest date the client that the client can give Deel notice 
       opportunity_close_month,
       opportunity_close_quarter,
       opportunity_close_year,
+      opportunity_decided_date,
+      opportunity_decided_week,
+      opportunity_decided_month,
+      opportunity_decided_quarter,
+      opportunity_decided_year,
       opportunity_created_raw,
       opportunity_created_date,
       opportunity_created_week,
