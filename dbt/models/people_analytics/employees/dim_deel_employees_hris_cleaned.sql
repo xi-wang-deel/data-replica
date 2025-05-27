@@ -603,10 +603,35 @@ genders as (
         left join {{ ref('stg_deel_public__contract') }} as c2 on ec.employee_contract_id = c2.contract_id
 ),
 
+job_changes as (
+    select
+        wi.worker_id,
+        s.changed_at as role_change_date
+
+    from {{ ref('fact_worker_change_logs_source') }} as s
+        inner join workers_info as wi
+            on s.deel_people_id = wi.deel_people_id
+    where
+        s.field_name = 'Job Title'
+        and s.old_value is not null
+        and s.old_value != ''
+    qualify row_number() over (partition by wi.worker_id order by s.changed_at desc) = 1
+),
+
 final as (
     select
         wi.* exclude gender,
         sf.sfdc_user_id,
+        jc.role_change_date,
+        datediff(day, coalesce(jc.role_change_date, wi.contract_start_date ), current_date()) as days_in_current_role,
+        datediff(month, coalesce(jc.role_change_date, wi.contract_start_date ), current_date()) as months_in_current_role,
+        datediff(year, coalesce(jc.role_change_date, wi.contract_start_date ), current_date()) as years_in_current_role,
+        case
+            when datediff(month, coalesce(jc.role_change_date, wi.contract_start_date ), current_date()) < 6 then 'Under 6 months'
+            when datediff(month, coalesce(jc.role_change_date, wi.contract_start_date ), current_date()) < 12 then '6-12 months'
+            when datediff(month, coalesce(jc.role_change_date, wi.contract_start_date ), current_date()) < 24 then '1-2 years'
+            else 'Over 2 years'
+        end as time_in_role_bucket,
         (sf.sfdc_user_id is not null) as is_salesforce_user,
         sf.sfdc_team,
         sf.sfdc_products,
@@ -718,7 +743,7 @@ final as (
         ti.tax_doc_name,
         ti.tax_doc_number,
         si.ssn,
-        (wi.contract_start_date > current_date) as is_future_contract,
+        (coalesce(wi.contract_start_date, wi.worker_start_date) > current_date) as is_future_contract,
         case when ci.contract_type_main != 'ic' then cr.worker_flc_multiplier else 1 end as flc_multiplier,
         case when ci.contract_type_main != 'ic' then cr.annual_benefits_plan_cost_usd else 0 end as annual_benefits_plan_cost,
         round((ote_usd * flc_multiplier + annual_benefits_plan_cost), 2) as annual_worker_cost_usd_estimated,
@@ -765,6 +790,8 @@ final as (
             on wi.worker_id = jp.worker_id
         left join genders as g
             on wi.contract_id = g.contract_id
+        left join job_changes as jc
+            on wi.worker_id = jc.worker_id
     where
         wi.contract_status not in ('cancelled', 'rejected')
         and coalesce(ci.actual_end_date > wi.contract_start_date, true)

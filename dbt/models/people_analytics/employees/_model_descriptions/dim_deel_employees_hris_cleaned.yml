@@ -655,3 +655,19 @@ models:
       - name: is_eligible_for_rehire
         description: |
           {{ doc("ddd_int_terminations__is_eligible_for_rehire") }}
+
+      - name: days_in_current_role
+        description: |
+          {{ doc('dim_deel_employees_hris_cleaned__days_in_current_role') }}
+
+      - name: months_in_current_role
+        description: |
+          {{ doc('dim_deel_employees_hris_cleaned__months_in_current_role') }}
+
+      - name: years_in_current_role
+        description: |
+          {{ doc('dim_deel_employees_hris_cleaned__years_in_current_role') }}
+
+      - name: time_in_role_bucket
+        description: |
+          {{ doc('dim_deel_employees_hris_cleaned__time_in_role_bucket') }}

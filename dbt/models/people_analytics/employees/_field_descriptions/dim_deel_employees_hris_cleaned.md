@@ -43,3 +43,20 @@ The name of the document used for tax purposes
 {% docs dim_deel_employees_hris_cleaned__tax_doc_number %}
 The number of the document in the tax doc name field
 {% enddocs %}
+
+
+{% docs dim_deel_employees_hris_cleaned__days_in_current_role %}
+How many days the worker is in the current role
+{% enddocs %}
+
+{% docs dim_deel_employees_hris_cleaned__months_in_current_role %}
+How many months the worker is in the current role
+{% enddocs %}
+
+{% docs dim_deel_employees_hris_cleaned__years_in_current_role %}
+How many years the worker is in the current role
+{% enddocs %}
+
+{% docs dim_deel_employees_hris_cleaned__time_in_role_bucket %}
+The category of the time in role
+{% enddocs %}
