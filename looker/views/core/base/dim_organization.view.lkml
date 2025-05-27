@@ -513,6 +513,19 @@ view: dim_organization {
     sql: contains(${account_access_email_chain}, '{{ _user_attributes["email"] }}') ;;
   }
 
+  dimension: is_account_owner_in_current_user_management_route {
+    group_label: "1) Organization Dimensions"
+    type: yesno
+    sql: contains(${account_owner_management_email_chain}, '{{ _user_attributes["email"] }}') ;;
+  }
+
+  dimension: is_csm_in_current_user_management_route {
+    group_label: "1) Organization Dimensions"
+    type: yesno
+    sql: contains(${csm_management_email_chain}, '{{ _user_attributes["email"] }}') ;;
+  }
+
+
   dimension: netx_description {
     group_label: "1) Organization Dimensions"
     type: string
