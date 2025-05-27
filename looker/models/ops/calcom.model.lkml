@@ -19,6 +19,29 @@ include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
 
 #{
 
+explore: fact_calcom_routing_form_submissions {
+  label: "Form Submissions"
+  description: "This explore contains form submissions data from cal.com"
+
+
+  from: fact_calcom_routing_form_submissions
+  view_label: "1. Form Submissions"
+
+  join: fact_calcom_bookings {
+    view_label: "2. Bookings"
+    relationship: one_to_one
+    sql_on: ${fact_calcom_routing_form_submissions.routed_to_booking_uid} = ${fact_calcom_bookings.booking_uid} ;;
+  }
+
+  join: salesforce_prospects {
+    view_label: "3. Salesforce Prospects"
+    fields: [salesforce_prospects.prospect_dims*]
+    relationship: many_to_one
+    sql_on: ${fact_calcom_routing_form_submissions.email_id} = ${salesforce_prospects.prospect_email_id} ;;
+  }
+}
+
+
 explore: fact_calcom_bookings {
   label: "Bookings"
   description: "This Explore measures the bookings by users"

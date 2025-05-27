@@ -30,6 +30,15 @@ view: fact_calcom_bookings {
     description: "Unique identifier for each booking."
   }
 
+  dimension: booking_uid {
+    hidden: yes
+    group_label: "1 - Booking Details"
+    label: "Submission Booking ID"
+    type: string
+    sql: ${TABLE}.booking_uid ;;
+    description: "The booking ID the form submission is linked to."
+  }
+
   dimension: event_type_id {
     group_label: "1 - Booking Details"
     type: number
