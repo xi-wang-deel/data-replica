@@ -20,7 +20,7 @@ with final as (
         try_parse_json(response) as form_response,
 
         -- Timestamps
-        createdat as submitted_at
+        createdat::timestamp as submitted_at
     from {{ source('api', 'cal_routing_form_responses') }}
 )
 
