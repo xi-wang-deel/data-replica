@@ -23,17 +23,17 @@ models:
         description: |
           {{ doc("stg_amplitude_events__optimizely_variation_id") }}
 
-      - name: user_id
-        description: |
-          {{ doc("stg_amplitude_events__user_id") }}
-
       - name: profile_id
         description: |
           {{ doc("stg_amplitude_events__profile_id") }}
 
-      - name: client_profile_uuid
+      - name: profile_uuid
         description: |
-          {{ doc("int_amplitude_events__client_profile_uuid") }}
+          {{ doc("int_optimizely_experiments__profile_uuid") }}
+
+      - name: profile_category
+        description: |
+          {{ doc("stg_deel_public__profile__profile_category") }}
 
       - name: optimizely_experiment_name
         description: |

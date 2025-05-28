@@ -14,9 +14,10 @@ with final as (
         optimizely_experiment_id,
         optimizely_variation_id,
         profile_id,
-        client_profile_uuid,
+        profile_uuid,
         optimizely_experiment_name,
         optimizely_variation_name,
+        profile_category,
         experiment_entry_at
     from {{ ref('int_optimizely_experiments') }}
 
