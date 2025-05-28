@@ -157,12 +157,20 @@ TBD
 TBD
 {% enddocs %}
 
+{% docs int_eor_adjustment_requests__business_hours_from_client_review_to_first_bop_verification %}
+Hours excluding weekend from the moment the client reviewed the adjustment, until the Back Office Processing team first reviewed it.
+{% enddocs %}
+
 {% docs int_eor_adjustment_requests__hours_from_client_review_to_last_bop_verification %}
 TBD
 {% enddocs %}
 
 {% docs int_eor_adjustment_requests__hours_from_ready_to_followup_review_to_approval_or_now %}
 TBD
+{% enddocs %}
+
+{% docs int_eor_adjustment_requests__business_hours_from_ready_to_followup_review_to_approval_or_now %}
+Hours excluding weekend from the moment that the adjustment request was ready for a followup review, until it was approved (or until now)
 {% enddocs %}
 
 {% docs int_eor_adjustment_requests__is_awaiting_1st_review %}

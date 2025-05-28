@@ -41,4 +41,20 @@ models:
       - name: proposed_adherence_target
         description: |
           {{ doc("stg_google_sheets_deel__gsheet_ops_slas_targets__proposed_adherence_target") }}
+
+      - name: sla_value_target
+        description: |
+          {{ doc("stg_google_sheets_deel__gsheet_ops_slas_targets__sla_value_target") }}
+
+      - name: sla_target_seconds
+        description: |
+          {{ doc("stg_google_sheets_deel__gsheet_ops_slas_targets__sla_target_seconds") }}
+
+      - name: sla_value_unit
+        description: |
+          {{ doc("stg_google_sheets_deel__gsheet_ops_slas_targets__sla_value_unit") }}
+
+      - name: is_sla_in_business_hours
+        description: |
+          {{ doc("stg_google_sheets_deel__gsheet_ops_slas_targets__is_sla_in_business_hours") }}
       

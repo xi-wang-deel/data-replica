@@ -215,8 +215,15 @@ final as (
             when
                 ar.reviewed_at is not null
                 and fba.bop_first_verified_at is not null
-                then datediff(minute, ar.reviewed_at, fba.bop_first_verified_at) / 60
+                then datediff(second, ar.reviewed_at, fba.bop_first_verified_at) / 3600
         end as hours_from_client_review_to_first_bop_verification,
+
+        case
+            when
+                ar.reviewed_at is not null
+                and fba.bop_first_verified_at is not null
+                then {{ datediff_seconds_excluding_weekends('ar.reviewed_at', 'fba.bop_first_verified_at') }} / 3600
+        end as business_hours_from_client_review_to_first_bop_verification,
 
         case
             when
@@ -249,7 +256,7 @@ final as (
                 and one_off_payment_id is null -- is not ODP
                 and ar.reviewed_at is not null
                 and coalesce(hv.count_requires_clarification, 0) > 0
-                then datediff(minute, lar.last_awaiting_review_verified_at, lv.last_verified_at) / 60
+                then datediff(second, lar.last_awaiting_review_verified_at, lv.last_verified_at) / 3600
             -- when followup review hasn't happened yet but adjustment is in progress
             when
                 ar.status = 'APPROVED' -- approved by client
@@ -257,8 +264,27 @@ final as (
                 and one_off_payment_id is null -- is not ODP
                 and ar.reviewed_at is not null
                 and coalesce(hv.count_requires_clarification, 0) > 0
-                then datediff(minute, lar.last_awaiting_review_verified_at, current_timestamp()) / 60
+                then datediff(second, lar.last_awaiting_review_verified_at, current_timestamp()) / 3600
         end as hours_from_ready_to_followup_review_to_approval_or_now,
+
+        case
+            -- when followup review happened
+            when
+                ar.status = 'APPROVED' -- approved by client
+                and ar.payroll_verification_status = 'APPROVED' --approved by BOP
+                and one_off_payment_id is null -- is not ODP
+                and ar.reviewed_at is not null
+                and coalesce(hv.count_requires_clarification, 0) > 0
+                then {{ datediff_seconds_excluding_weekends('lar.last_awaiting_review_verified_at', 'lv.last_verified_at') }} / 3600
+            -- when followup review hasn't happened yet but adjustment is in progress
+            when
+                ar.status = 'APPROVED' -- approved by client
+                and ar.payroll_verification_status = 'AWAITING_REVIEW' --awaiting review by BOP
+                and one_off_payment_id is null -- is not ODP
+                and ar.reviewed_at is not null
+                and coalesce(hv.count_requires_clarification, 0) > 0
+                then {{ datediff_seconds_excluding_weekends('lar.last_awaiting_review_verified_at', 'current_timestamp()') }} / 3600
+        end as business_hours_from_ready_to_followup_review_to_approval_or_now,
 
 
         -- Boolean

@@ -9,8 +9,8 @@
 {% set get_wb_task_mapping %}
      select
         cleaned_process_name,
-        task_type_name,
-        workbench_team_name,
+        trim(task_type_name) as task_type_name,
+        trim(workbench_team_name) as workbench_team_name,
         task_type_comparison,
         operational_unit,
      from {{ ref('stg_google_sheets_deel__gsheet_ops_workbench_tasks') }}
@@ -50,13 +50,16 @@ tasks_from_google_sheet as (
         case
             {% for row in task_mapping %}
                 {% if row[3] == 'equals' %}
-                    when team_name = '{{ row[2] }}' and task_type_name = '{{ row[1] }}'
+                    when team_name_cleaned = '{{ row[2] }}' and task_type_name = '{{ row[1] }}'
                         then '{{ row[4] }}'
                 {% elif row[3] == 'contains' %}
-                    when team_name = '{{ row[2] }}' and task_type_name ilike '%{{ row[1] | replace("'", "") }}%'
+                    when team_name_cleaned = '{{ row[2] }}' and task_type_name ilike '%{{ row[1] | replace("'", "") }}%'
                         then '{{ row[4] }}'
                 {% elif row[3] == 'list' %}
-                    when team_name = '{{ row[2] }}' and task_type_name in {{ row[1] }}
+                    when team_name_cleaned = '{{ row[2] }}' and task_type_name in {{ row[1] }}
+                        then '{{ row[4] }}'
+                {% elif row[3] == 'any' %}
+                    when team_name_cleaned = '{{ row[2] }}'
                         then '{{ row[4] }}'
                 {% endif %}
             {% endfor %}
@@ -64,13 +67,16 @@ tasks_from_google_sheet as (
         case
             {% for row in task_mapping %}
                 {% if row[3] == 'equals' %}
-                    when team_name = '{{ row[2] }}' and task_type_name = '{{ row[1] }}'
+                    when team_name_cleaned = '{{ row[2] }}' and task_type_name = '{{ row[1] }}'
                         then '{{ row[0] }}'
                 {% elif row[3] == 'contains' %}
-                    when team_name = '{{ row[2] }}' and task_type_name ilike '%{{ row[1] | replace("'", "") }}%'
+                    when team_name_cleaned = '{{ row[2] }}' and task_type_name ilike '%{{ row[1] | replace("'", "") }}%'
                         then '{{ row[0] }}'
                 {% elif row[3] == 'list' %}
-                    when team_name = '{{ row[2] }}' and task_type_name in {{ row[1] }}
+                    when team_name_cleaned = '{{ row[2] }}' and task_type_name in {{ row[1] }}
+                        then '{{ row[0] }}'
+                {% elif row[3] == 'any' %}
+                    when team_name_cleaned = '{{ row[2] }}'
                         then '{{ row[0] }}'
                 {% endif %}
             {% endfor %}
