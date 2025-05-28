@@ -108,6 +108,11 @@ final as (
         is_revenue_recognizable = true
         and ci.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE')
         and revenue_date < current_date()
+        -- prepaid_billing_expired_credits we only want positive values to match fact_revenues
+        and (
+            ci.type != 'PREPAID_BILLING_EXPIRED_CREDITS'
+            or (ci.type = 'PREPAID_BILLING_EXPIRED_CREDITS' and li.total > 0)
+        )
     group by all
 )
 
