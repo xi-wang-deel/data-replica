@@ -220,6 +220,12 @@ Synced date identifies the date when the contract was synced in the vendor softw
     sql: max(${TABLE}.employment_created_at) ;;
   }
 
+  measure: max_dl_created_date {
+    type: date
+    description: "Last time when employment created with Deel Local onboarding"
+    sql: max(case when ${vendor} = 'PAYSPACE' then ${TABLE}.employment_created_at end) ;;
+  }
+
   measure: min_created_date {
     type: date
     description: "First time when employment created"

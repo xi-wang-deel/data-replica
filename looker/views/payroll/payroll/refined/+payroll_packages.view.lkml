@@ -29,4 +29,10 @@ view: +payroll_packages {
     type: sum
     sql: ${TABLE}."NUMBER_OF_PAYSLIPS" ;;
   }
+
+  measure: last_dl_payslip_created_date {
+    description: "The last date of payslip payroll package creation"
+    type: date
+    sql: max(case when ${vendor} = 'PAYSPACE' then ${created_date} end) ;;
+  }
 }

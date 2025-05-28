@@ -571,6 +571,12 @@ view: fact_payroll_processing {
     description: "The payout request amount in local currency"
   }
 
+  measure: max_payslip_date {
+    type: date
+    sql: max(${last_payslip_created_date}) ;;
+  }
+
+
 #}
 
 }

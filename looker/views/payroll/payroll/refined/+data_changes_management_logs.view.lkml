@@ -26,6 +26,12 @@ view: +data_changes_management_logs {
     sql: max(${TABLE}.created_at) ;;
   }
 
+  measure: max_dl_created_date {
+    type: date
+    description: "Last data change created with Deel Local integration"
+    sql: max(case when ${vendor} = 'PAYSPACE' then ${TABLE}.created_at end) ;;
+  }
+
   measure: min_created_date {
     type: date
     description: "First data change created"
