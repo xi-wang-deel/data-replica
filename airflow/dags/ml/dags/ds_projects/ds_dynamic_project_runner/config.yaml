@@ -35,6 +35,11 @@
 #   schedule_interval: "0 15 * * *"
 #   description: "Runs the product recommender project"
 
+# Daily projects (at 23:00 UTC)
+- name: conversation_summarisation
+  schedule_interval: "0 23 * * *"
+  description: "Runs the conversation summarisation project"
+
 # Weekly projects (Mondays at 00:00 UTC)
 - name: knowledge_gaps_sop
   schedule_interval: "0 0 * * 1"
