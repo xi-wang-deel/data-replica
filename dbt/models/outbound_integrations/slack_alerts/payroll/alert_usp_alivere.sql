@@ -25,3 +25,6 @@ where
     gp.first_regular_payroll_cycle_completed_at < current_date + 10
     and
     gp.first_regular_payroll_cycle_completed_at > current_date
+    and
+    gp.first_regular_payroll_approved_at is not null
+order by 1
