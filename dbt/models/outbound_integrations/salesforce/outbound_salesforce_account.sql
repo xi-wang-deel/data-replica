@@ -35,47 +35,15 @@ current_field_values_salesforce as ( -- current values for fields to be pushed, 
     from {{ ref('stg_salesforce_deel__accounts') }}
 ),
 
-dim_survey_answers as (
-    select * from {{ ref('dim_integration_survey_answer_items') }}
-),
-
--- Grab all survey answers since last DAG run
-fact_survey_answers as (
-    select *
-    from {{ ref('fact_integration_survey_answers') }}
-    {% if is_incremental() %} --noqa
-        where created_at::date >= (select max(updated_at::date) from {{ this }}) --noqa
-    {% endif %} --noqa
-),
-
-survey_answers as ( -- Pivot survey answers to two columns per answer (option + free text)
-    select
-        fsa.organization_id,
-        o.account_id,
-        max(case when dsa.category_value = 'ACCOUNTING' then dsa.selected_option_value end) as deel_survey_answer_accounting,
-        max(case when dsa.category_value = 'ACCOUNTING' then dsa.selected_option_free_text end) as deel_survey_free_text_accounting,
-        max(case when dsa.category_value = 'PAYROLL' then dsa.selected_option_value end) as deel_survey_answer_payroll,
-        max(case when dsa.category_value = 'PAYROLL' then dsa.selected_option_free_text end) as deel_survey_free_text_payroll,
-        max(case when dsa.category_value = 'APPLICANT_TRACKING' then dsa.selected_option_value end) as deel_survey_answer_applicant_tracking,
-        max(case when dsa.category_value = 'APPLICANT_TRACKING' then dsa.selected_option_free_text end) as deel_survey_free_text_applicant_tracking,
-        max(case when dsa.category_value = 'HRIS' then dsa.selected_option_value end) as deel_survey_answer_hris,
-        max(case when dsa.category_value = 'HRIS' then dsa.selected_option_free_text end) as deel_survey_free_text_hris
-    from dim_survey_answers as dsa
-        inner join fact_survey_answers as fsa on dsa.answer_id = fsa.answer_id
-        inner join {{ ref('base_organization') }} as o on fsa.organization_id = o.organization_id
-    where o.account_id is not null
-    group by 1, 2
-),
-
 crediting_windows as ( -- crediting windows per account in admin
     select
         account_id,
         organization_id,
         {{ dbt_utils.generate_surrogate_key(['account_id', 'crediting_window_start', 'crediting_window_end_original',
             'crediting_window_end']) }} as crediting_dates_id,
-        crediting_window_start,
-        crediting_window_end_original,
-        crediting_window_end
+        crediting_window_start as deel_crediting_window_start_date,
+        crediting_window_end_original as deel_crediting_window_end_date,
+        crediting_window_end as deel_adjusted_crediting_window_end_date
     from {{ ref('base_organization') }}
 ),
 
@@ -83,9 +51,9 @@ crediting_windows_delta as ( -- crediting windows that differ in admin vs Salesf
     select
         cwa.account_id,
         cwa.organization_id,
-        cwa.crediting_window_start as deel_crediting_window_start_date,
-        cwa.crediting_window_end_original as deel_crediting_window_end_date,
-        cwa.crediting_window_end as deel_adjusted_crediting_window_end_date
+        cwa.deel_crediting_window_start_date,
+        cwa.deel_crediting_window_end_date,
+        cwa.deel_adjusted_crediting_window_end_date
     from
         crediting_windows as cwa
         left join current_field_values_salesforce as cws
@@ -162,8 +130,6 @@ enrichment_delta as (
 account_spine as ( -- Spine for all orgs that should be sent as part of the current push
     select account_id from organizations
     union distinct
-    select account_id from survey_answers
-    union distinct
     select account_id from crediting_windows_delta
     union distinct
     select account_id from overdue_invoices_delta
@@ -171,21 +137,21 @@ account_spine as ( -- Spine for all orgs that should be sent as part of the curr
     select account_id from enrichment_delta
 ),
 
-final as ( -- Final dataset to sync to Salesforce. Only include accounts which have either surveys or payments since last DAG run
+final as (
     select
         -- IDs
-        coalesce(o.organization_id, sa.organization_id, cwd.organization_id, oid.organization_id, ed.organization_id)::integer as organization_id,
+        coalesce(o.organization_id, cwd.organization_id, oid.organization_id, ed.organization_id)::integer as organization_id,
         acs.account_id,
 
         -- Strings
-        sa.deel_survey_answer_accounting,
-        sa.deel_survey_free_text_accounting,
-        sa.deel_survey_answer_payroll,
-        sa.deel_survey_free_text_payroll,
-        sa.deel_survey_answer_applicant_tracking,
-        sa.deel_survey_free_text_applicant_tracking,
-        sa.deel_survey_answer_hris,
-        sa.deel_survey_free_text_hris,
+        null as deel_survey_answer_accounting,
+        null as deel_survey_free_text_accounting,
+        null as deel_survey_answer_payroll,
+        null as deel_survey_free_text_payroll,
+        null as deel_survey_answer_applicant_tracking,
+        null as deel_survey_free_text_applicant_tracking,
+        null as deel_survey_answer_hris,
+        null as deel_survey_free_text_hris,
         ed.account_industry,
         ed.hq_country_name_enriched,
         ed.sub_region_enriched,
@@ -213,13 +179,11 @@ final as ( -- Final dataset to sync to Salesforce. Only include accounts which h
     from account_spine as acs
         left join organizations as o
             on acs.account_id = o.account_id
-        left join survey_answers as sa
-            on acs.account_id = sa.account_id
-        left join crediting_windows_delta as cwd
+        left join crediting_windows as cwd
             on acs.account_id = cwd.account_id
-        left join overdue_invoices_delta as oid
+        left join overdue_invoices as oid
             on acs.account_id = oid.account_id
-        left join enrichment_delta as ed
+        left join enrichment as ed
             on acs.account_id = ed.account_id
     where acs.account_id is not null
 )
