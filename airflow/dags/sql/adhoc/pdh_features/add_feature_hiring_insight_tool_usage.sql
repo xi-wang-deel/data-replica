@@ -1,4 +1,4 @@
-set product_feature_name = 'eor_hiring_insight_tool_usage';
+set product_feature_name = 'hiring_insight_tool_usage';
 merge into raw.data_team.manual_product_feature_ssot as target
     using (
         select UUID_STRING() as feature_uuid, $product_feature_name as product_item_name
