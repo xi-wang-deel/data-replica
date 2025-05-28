@@ -142,6 +142,12 @@ view: fact_calcom_routing_form_submissions {
     description: "Specific products and/or services that interest the user."
   }
 
+  dimension: lead_source {
+    group_label: "Form Fields"
+    type: string
+    sql: ${TABLE}.lead_source ;;
+  }
+
   dimension: please_select_what_your_issue_is_related_to {
     group_label: "Form Fields"
     label: "Issue Related To"
