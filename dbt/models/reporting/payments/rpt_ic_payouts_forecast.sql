@@ -66,7 +66,13 @@ ic_contracts as (
         and c.activated_at is not null
         and ((c.start_date <= c.end_date) or c.end_date is null)
         and c.compensation_rate_usd > 0
-        and (c.last_payment_at::date >= dateadd(day, -90, current_date) or date_trunc(month, start_date) >= date_trunc(month, current_date))
+        -- This filter excludes dormant contract using check if contract was paid in the last 90 day,
+        -- or contract start date for contract_type = pay_as_you_go_time_based, payg_tasks is on or after forecasted month
+        -- OR for contract_type = ongoing_time_based we expect them to always be paid even if start is before forecasted month and it was never paid (exception for migration of contracts from other vendors to Deel)
+        and (
+            c.last_payment_at::date >= dateadd(day, -90, current_date)
+            or (date_trunc(month, start_date) >= date_trunc(month, current_date) or c.contract_type = 'ongoing_time_based')
+        )
 ),
 
 cycles_and_ic_contracts as (
@@ -78,6 +84,7 @@ cycles_and_ic_contracts as (
         ic.contract_type,
         ic.payment_cycle_scale,
         c.payment_due_date,
+        c.start_at::date as cycle_start_date,
         ic.compensation_scale,
         ic.compensation_rate_usd
     from due_payment_with_synthetic_date as c
@@ -96,6 +103,7 @@ final as (
         contract_type,
         payment_cycle_scale,
         payment_due_date,
+        cycle_start_date,
         compensation_scale,
         case
             when compensation_scale = 'hourly' then compensation_rate_usd * 8

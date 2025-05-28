@@ -17,9 +17,10 @@ with payroll_predict as (
         count(distinct iff(contract_type_main = 'eor', contract_id, null)) as count_eor_contracts,
         count(distinct iff(contract_type_main = 'gp', contract_id, null)) as count_gp_contracts,
         count(distinct iff(contract_type_main = 'peo', contract_id, null)) as count_peo_contracts,
-        sum(iff(contract_type_main = 'eor', gross_pay_predict_usd, 0)) as sum_eor_gross_pay_next_month_predict_usd,
-        sum(iff(contract_type_main = 'gp', gross_pay_predict_usd, 0)) as sum_gp_gross_pay_next_month_predict_usd,
-        sum(iff(contract_type_main = 'peo', gross_pay_predict_usd, 0)) as sum_peo_gross_pay_next_month_predict_usd
+        -- Using base_salary_predict_usd instead of sum_eor_gross_pay_predict_usd to exclude bonuses from payroll per Dor request
+        sum(iff(contract_type_main = 'eor', base_salary_predict_usd, 0)) as sum_eor_gross_pay_next_month_predict_usd,
+        sum(iff(contract_type_main = 'gp', base_salary_predict_usd, 0)) as sum_gp_gross_pay_next_month_predict_usd,
+        sum(iff(contract_type_main = 'peo', base_salary_predict_usd, 0)) as sum_peo_gross_pay_next_month_predict_usd
     from {{ ref('rpt_payroll_forecast') }}
     where organization_id is not null
     group by all
@@ -27,7 +28,7 @@ with payroll_predict as (
 
 ic_predict as (
     select
-        date_trunc(month, payment_due_date)::date as payment_due_month,
+        date_trunc(month, cycle_start_date)::date as cycle_start_month,
         organization_id,
         count(distinct contract_id) as count_ic_contracts,
         sum(compensation_rate_usd) as sum_ic_gross_pay_next_month_predict_usd
@@ -86,10 +87,10 @@ max_l6m_month_pay_ins as (
 final as (
     select
         {{ dbt_utils.generate_surrogate_key([
-            'coalesce(p.active_month, ic.payment_due_month, icm.analysed_month)',
+            'coalesce(p.active_month, ic.cycle_start_month, icm.analysed_month)',
             'coalesce(p.organization_id, ic.organization_id, icm.organization_id)'
         ]) }} as unique_key,
-        coalesce(p.active_month, ic.payment_due_month, icm.analysed_month)::date as forecasted_month,
+        coalesce(p.active_month, ic.cycle_start_month, icm.analysed_month)::date as forecasted_month,
         coalesce(p.organization_id, ic.organization_id, icm.organization_id) as org_id,
         o.name as company_name,
         'https://admin.deel.network/organizations/'
@@ -130,22 +131,22 @@ final as (
         full outer join ic_predict as ic
             on
                 p.organization_id = ic.organization_id
-                and p.active_month = ic.payment_due_month
+                and p.active_month = ic.cycle_start_month
         full outer join ic_milestones_predict as icm
             on
                 coalesce(p.organization_id, ic.organization_id) = icm.organization_id
-                and coalesce(p.active_month, ic.payment_due_month) = icm.analysed_month
+                and coalesce(p.active_month, ic.cycle_start_month) = icm.analysed_month
         left join {{ ref('dim_organization') }} as o
             on coalesce(p.organization_id, ic.organization_id, icm.organization_id) = o.organization_id
         left join prev_month_pay_ins as pm
             on
                 coalesce(p.organization_id, ic.organization_id, icm.organization_id) = pm.organization_id
-                and dateadd(month, -1, coalesce(p.active_month, ic.payment_due_month, icm.analysed_month)::date) = pm.issued_month
+                and dateadd(month, -1, coalesce(p.active_month, ic.cycle_start_month, icm.analysed_month)::date) = pm.issued_month
         left join max_l6m_month_pay_ins as max_l6m
             on
                 coalesce(p.organization_id, ic.organization_id, icm.organization_id) = max_l6m.organization_id
-                and dateadd(month, -1, coalesce(p.active_month, ic.payment_due_month, icm.analysed_month)::date) = max_l6m.issued_month
-    where coalesce(p.active_month, ic.payment_due_month, icm.analysed_month)::date <= add_months(date_trunc(month, current_date), 3)
+                and dateadd(month, -1, coalesce(p.active_month, ic.cycle_start_month, icm.analysed_month)::date) = max_l6m.issued_month
+    where coalesce(p.active_month, ic.cycle_start_month, icm.analysed_month)::date <= add_months(date_trunc(month, current_date), 3)
     group by all
 )
 
