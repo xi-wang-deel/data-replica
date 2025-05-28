@@ -94,6 +94,13 @@ TABLES_TO_EXPORT = {
         "file_format": "csv_pipe_separated",
         "compression": "None",
         "single_file": True
+    },
+    "amplitude_homepage_user_actions": {
+        "s3_path": "external_data/amplitude_events/amplitude_homepage_user_actions",
+        "is_delta": False,
+        "add_date_folder": False,
+        "file_format": "json_format",
+        "compression": "None"
     }
 }
 

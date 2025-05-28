@@ -9,37 +9,8 @@ models:
       Actions include both widget and menu interactions, ranked by occurrences.
 
     columns:
-      - name: unique_key
+      - name: data
         description: |
-          A surrogate key generated from the combination of user_id, profile_id and rank_within_user_profile.
+          A json column containing the data from amplitude_homepage_user_actions table.
         data_tests:
-          - unique
           - not_null
-
-      - name: user_id
-        description: |
-          {{ doc("stg_amplitude_events__user_id") }}
-
-      - name: profile_id
-        description: |
-          {{ doc("stg_amplitude_events__profile_id") }}
-
-      - name: action
-        description: |
-          The name of the action the user interacted with after visiting the homepage.
-          For 'Todo' widgets, this includes the CTA (e.g., "Todo - Submit document").
-
-      - name: action_type
-        description: |
-          Describes the type of interaction:
-          - Widget for standard homepage widgets
-          - For You Today for Todo widget CTAs
-          - Menu for menu button clicks
-
-      - name: action_count
-        description: |
-          The number of times the specific action was taken by the user-profile combination after homepage visits within the time window.
-
-      - name: rank_within_user_profile
-        description: |
-          Ranking of the action for each user-profile based on its frequency, from 1 (most frequent) to 5.

@@ -115,5 +115,5 @@ final as (
     where rank_within_user_profile <= 5
 )
 
-select *
+select object_construct(*) as data
 from final
