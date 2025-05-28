@@ -1,10 +1,13 @@
--- int_background_checks_daily_adoption
+-- int_background_checks_daily_adoption.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'incremental',
     schema = 'onboarding',
     unique_key = ['unique_key'],
-    tags = ['daily']
+    tags = ['daily'],
+    incremental_strategy = 'delete+insert',
+    on_schema_change = 'fail',
+    transient = false
 ) }}
 
 with base_date as (
@@ -12,12 +15,16 @@ with base_date as (
     from {{ ref('int_date') }}
     where
         date <= current_date
-        and date >= '2019-01-16' -- this is the first date available in the model output prior to adding this filter
+        and date >= '2019-01-16'
+    {% if is_incremental() %}
+        and date >= dateadd(day, -7, current_date)
+    {% endif %}
 ),
 
 contracts as (
     select
         contracts.contract_oid,
+        contracts.created_at as created_at_timestamp,
         contracts.created_at::date as created_at,
         contracts.organization_id
     from {{ ref('int_contracts') }} as contracts
@@ -36,6 +43,7 @@ contract_spine as (
         dat.date,
         contracts.contract_oid,
         contracts.created_at,
+        contracts.created_at_timestamp,
         contracts.organization_id
     from
         base_date as dat
@@ -84,7 +92,7 @@ bgc_types_spine as (
                 ic.date >= bgc.created_date
                 and
                 bgc_types.bgc_type = bgc.bgc_type
-    qualify row_number() over (partition by ic.organization_id, ic.date, bgc_types.bgc_type order by ic.created_at desc) < 4
+    qualify row_number() over (partition by ic.organization_id, ic.date, bgc_types.bgc_type order by ic.created_at_timestamp desc) < 4
 ),
 
 bgc_spine as (
@@ -93,7 +101,7 @@ bgc_spine as (
         ic.organization_id,
         ic.contract_oid,
         ic.date,
-        'background_checks' as name,
+        'background_checks' as bgc_type,
         bgc.contract_oid is not null as has_background_check
     from
         contract_spine as ic
@@ -102,7 +110,7 @@ bgc_spine as (
                 ic.contract_oid = bgc.contract_oid
                 and
                 ic.date >= bgc.created_date
-    qualify row_number() over (partition by ic.organization_id, ic.date order by ic.created_at desc) < 4
+    qualify row_number() over (partition by ic.organization_id, ic.date order by ic.created_at_timestamp desc) < 4
 ),
 
 bgc_unions as (
