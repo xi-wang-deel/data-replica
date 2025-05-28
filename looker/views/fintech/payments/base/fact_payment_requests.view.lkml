@@ -135,6 +135,12 @@ view: fact_payment_requests {
     description: "Most recent assignee user id for a given employment_country derived from assignment_rules"
   }
 
+  dimension: assignee_id {
+    type: number
+    sql: ${TABLE}."ASSIGNEE_ID" ;;
+    description: "Most recent assignee id for a given entity derived from assignment table"
+  }
+
   dimension_group: payout_package_due {
     type: time
     timeframes: [
