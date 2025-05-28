@@ -229,7 +229,7 @@ measure: count_workbench_tasks {
 }
 
 measure: count_trt_sla_breached_tasks {
-  group_label: "SLAs"
+  group_label: "SLAs - TRT"
   group_item_label: "TRT breaches"
   sql: ${unique_key} ;;
   filters: [is_resolution_time_sla_breached: "yes"]
@@ -239,7 +239,7 @@ measure: count_trt_sla_breached_tasks {
 }
 
 measure: count_tpt_sla_breached_tasks {
-  group_label: "SLAs"
+  group_label: "SLAs - TPT"
   group_item_label: "TPT breaches"
   sql: ${unique_key} ;;
   filters: [is_processing_time_sla_breached: "yes"]
@@ -249,7 +249,7 @@ measure: count_tpt_sla_breached_tasks {
 }
 
 measure: count_trt_sla_tasks {
-  group_label: "SLAs"
+  group_label: "SLAs - TRT"
   group_item_label: "TRT instances"
   sql: ${unique_key} ;;
   filters: [resolution_time_sla_target_hours: "not null"]
@@ -259,7 +259,7 @@ measure: count_trt_sla_tasks {
 }
 
 measure: count_tpt_sla_tasks {
-  group_label: "SLAs"
+  group_label: "SLAs - TPT"
   group_item_label: "TPT instances"
   sql: ${unique_key} ;;
   filters: [processing_time_sla_target_hours: "not null"]
@@ -270,7 +270,7 @@ measure: count_tpt_sla_tasks {
 
 measure: pct_trt_sla_breached_tasks {
   label: "% TRT SLA breached tasks"
-  group_label: "SLAs"
+  group_label: "SLAs - TRT"
   group_item_label: "% TRT breached tasks"
   sql: ${count_trt_sla_breached_tasks}/nullif(${count_trt_sla_tasks}, 0) ;;
   type: number
@@ -281,7 +281,7 @@ measure: pct_trt_sla_breached_tasks {
 
 measure: pct_tpt_sla_breached_tasks {
   label: "% TPT SLA breached tasks"
-  group_label: "SLAs"
+  group_label: "SLAs - TPT"
   group_item_label: "% TPT breached tasks"
   sql: ${count_tpt_sla_breached_tasks}/nullif(${count_tpt_sla_tasks}, 0) ;;
   type: number
@@ -292,7 +292,7 @@ measure: pct_tpt_sla_breached_tasks {
 
 measure: pct_tasks_with_trt_sla {
   label: "% Tasks with TRT SLA"
-  group_label: "SLAs"
+  group_label: "SLAs - TRT"
   sql: ${count_trt_sla_tasks}/nullif(${count_tasks}, 0) ;;
   type: number
   description: "Percentage of tasks with a TRT SLA applied"
@@ -302,20 +302,392 @@ measure: pct_tasks_with_trt_sla {
 
 measure: pct_tasks_with_tpt_sla {
   label: "% Tasks with TPT SLA"
-  group_label: "SLAs"
+  group_label: "SLAs - TPT"
   sql: ${count_tpt_sla_tasks}/nullif(${count_tasks}, 0) ;;
   type: number
   description: "Percentage of tasks with a TPT SLA applied"
   drill_fields: [task_details*]
   value_format_name: percent_2
 }
-#}
 
-#########################################
-#---DUMMY MEASURES - FOR DRILL DOWN SETS---#
-#########################################
+######################################################
+#  Calendar Days - Averages
+######################################################
+measure: avg_tpt_calendar_days {
+  label: "Average TPT Calendar Days"
+  description: "Avg. processing time in calendar days"
+  group_label: "SLAs - TPT"
+  group_item_label: "Average Calendar Days"
+  type: average
+  sql: ${processing_time_calendar_days} ;;
+  value_format_name: decimal_1
+  drill_fields: [task_details*]
+}
 
-#{
+measure: avg_time_to_complete_calendar_days {
+  label: "Average Time to Close Calendar Days"
+  description: "Avg. time to complete in calendar days"
+  group_label: "SLAs - TTC"
+  group_item_label: "Average Calendar Days"
+  type: average
+  sql: ${time_to_complete_calendar_days} ;;
+  value_format_name: decimal_1
+  drill_fields: [task_details*]
+}
+
+measure: avg_trt_calendar_days {
+  label: "Average TRT Calendar Days"
+  description: "Avg. resolution time in calendar days"
+  group_label: "SLAs - TRT"
+  group_item_label: "Average Calendar Days"
+  type: average
+  sql: ${resolution_time_calendar_days} ;;
+  value_format_name: decimal_1
+  drill_fields: [task_details*]
+}
+
+######################################################
+#  Calendar Days - Medians
+######################################################
+measure: median_tpt_calendar_days {
+  label: "Median TPT Calendar Days"
+  description: "Median processing time in calendar days"
+  group_label: "SLAs - TPT"
+  group_item_label: "Median Calendar Days"
+  type: median
+  sql: ${processing_time_calendar_days} ;;
+  value_format_name: decimal_1
+  drill_fields: [task_details*]
+}
+
+measure: median_time_to_complete_calendar_days {
+  label: "Median Time to Close Calendar Days"
+  description: "Median time to complete in calendar days"
+  group_label: "SLAs - TTC"
+  group_item_label: "Median Calendar Days"
+  type: median
+  sql: ${time_to_complete_calendar_days} ;;
+  value_format_name: decimal_1
+  drill_fields: [task_details*]
+}
+
+measure: median_trt_calendar_days {
+  label: "Median TRT Calendar Days"
+  description: "Median resolution time in calendar days"
+  group_label: "SLAs - TRT"
+  group_item_label: "Median Calendar Days"
+  type: median
+  sql: ${resolution_time_calendar_days} ;;
+  value_format_name: decimal_1
+  drill_fields: [task_details*]
+}
+
+######################################################
+#  Business Days - Averages
+######################################################
+measure: avg_tpt_business_days {
+  label: "Average TPT Business Days"
+  description: "Avg. processing time in business days"
+  group_label: "SLAs - TPT"
+  group_item_label: "Average Business Days"
+  type: average
+  sql: ${processing_time_business_days} ;;
+  value_format_name: decimal_1
+  drill_fields: [task_details*]
+}
+
+measure: avg_trt_business_days {
+  label: "Average TRT Business Days"
+  description: "Avg. resolution time in business days"
+  group_label: "SLAs - TRT"
+  group_item_label: "Average Business Days"
+  type: average
+  sql: ${resolution_time_business_days} ;;
+  value_format_name: decimal_1
+  drill_fields: [task_details*]
+}
+
+######################################################
+#  Business Days - Medians
+######################################################
+measure: median_tpt_business_days {
+  label: "Median TPT Business Days"
+  description: "Median processing time in business days"
+  group_label: "SLAs - TPT"
+  group_item_label: "Median Business Days"
+  type: median
+  sql: ${processing_time_business_days} ;;
+  value_format_name: decimal_1
+  drill_fields: [task_details*]
+}
+
+measure: median_trt_business_days {
+  label: "Median TRT Business Days"
+  description: "Median resolution time in business days"
+  group_label: "SLAs - TRT"
+  group_item_label: "Median Business Days"
+  type: median
+  sql: ${resolution_time_business_days} ;;
+  value_format_name: decimal_1
+  drill_fields: [task_details*]
+}
+
+######################################################
+#  Calendar Hours - Averages
+######################################################
+measure: avg_tpt_calendar_hours {
+  label: "Average TPT Calendar Hours"
+  description: "Avg. processing time in calendar hours"
+  group_label: "SLAs - TPT"
+  group_item_label: "Average Calendar Hours"
+  type: average
+  sql: ${processing_time_calendar_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [task_details*]
+}
+
+measure: avg_time_to_complete_calendar_hours {
+  label: "Average Time to Close Calendar Hours"
+  description: "Avg. time to complete in calendar hours"
+  group_label: "SLAs - TTC"
+  group_item_label: "Average Calendar Hours"
+  type: average
+  sql: ${time_to_complete_calendar_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [task_details*]
+}
+
+measure: avg_trt_calendar_hours {
+  label: "Average TRT Calendar Hours"
+  description: "Avg. resolution time in calendar hours"
+  group_label: "SLAs - TRT"
+  group_item_label: "Average Calendar Hours"
+  type: average
+  sql: ${resolution_time_calendar_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [task_details*]
+}
+
+######################################################
+#  Calendar Hours - Medians
+######################################################
+measure: median_tpt_calendar_hours {
+  label: "Median TPT Calendar Hours"
+  description: "Median processing time in calendar hours"
+  group_label: "SLAs - TPT"
+  group_item_label: "Median Calendar Hours"
+  type: median
+  sql: ${processing_time_calendar_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [task_details*]
+}
+
+measure: median_time_to_complete_calendar_hours {
+  label: "Median Time to Close Calendar Hours"
+  description: "Median time to complete in calendar hours"
+  group_label: "SLAs - TTC"
+  group_item_label: "Median Calendar Hours"
+  type: median
+  sql: ${time_to_complete_calendar_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [task_details*]
+}
+
+measure: median_trt_calendar_hours {
+  label: "Median TRT Calendar Hours"
+  description: "Median resolution time in calendar hours"
+  group_label: "SLAs - TRT"
+  group_item_label: "Median Calendar Hours"
+  type: median
+  sql: ${resolution_time_calendar_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [task_details*]
+}
+
+######################################################
+#  Business Hours - Averages
+######################################################
+measure: avg_tpt_business_hours {
+  label: "Average TPT Business Hours"
+  description: "Avg. processing time in business hours"
+  group_label: "SLAs - TPT"
+  group_item_label: "Average Business Hours"
+  type: average
+  sql: ${processing_time_business_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [task_details*]
+}
+
+
+measure: avg_trt_business_hours {
+  label: "Average TRT Business Hours"
+  description: "Avg. resolution time in business hours"
+  group_label: "SLAs - TRT"
+  group_item_label: "Average Business Hours"
+  type: average
+  sql: ${resolution_time_business_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [task_details*]
+}
+
+######################################################
+#  Business Hours - Medians
+######################################################
+measure: median_tpt_business_hours {
+  label: "Median TPT Business Hours"
+  description: "Median processing time in business hours"
+  group_label: "SLAs - TPT"
+  group_item_label: "Median Business Hours"
+  type: median
+  sql: ${processing_time_business_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [task_details*]
+}
+
+measure: median_trt_business_hours {
+  label: "Median TRT Business Hours"
+  description: "Median resolution time in business hours"
+  group_label: "SLAs - TRT"
+  group_item_label: "Median Business Hours"
+  type: median
+  sql: ${resolution_time_business_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [task_details*]
+}
+
+######################################################
+#  Calendar Days - P95
+######################################################
+measure: p95_tpt_calendar_days {
+  label: "TPT p95 Calendar Days"
+  description: "95th percentile of processing time (calendar days)"
+  group_label: "SLAs - TPT"
+  group_item_label: "P95 Calendar Days"
+  type: percentile
+  percentile: 95
+  sql: ${processing_time_calendar_days} ;;
+  value_format_name: decimal_2
+  drill_fields: [task_details*]
+}
+
+measure: p95_time_to_complete_calendar_days {
+  label: "Time to Close p95 Calendar Days"
+  description: "95th percentile of completion time (calendar days)"
+  group_label: "SLAs - TTC"
+  group_item_label: "P95 Calendar Days"
+  type: percentile
+  percentile: 95
+  sql: ${time_to_complete_calendar_days} ;;
+  value_format_name: decimal_2
+  drill_fields: [task_details*]
+}
+
+measure: p95_trt_calendar_days {
+  label: "TRT p95 Calendar Days"
+  description: "95th percentile of resolution time (calendar days)"
+  group_label: "SLAs - TRT"
+  group_item_label: "P95 Calendar Days"
+  type: percentile
+  percentile: 95
+  sql: ${resolution_time_calendar_days} ;;
+  value_format_name: decimal_2
+  drill_fields: [task_details*]
+}
+
+######################################################
+#  Business Days - P95
+######################################################
+measure: p95_tpt_business_days {
+  label: "TPT p95 Business Days"
+  description: "95th percentile of processing time (business days)"
+  group_label: "SLAs - TPT"
+  group_item_label: "P95 Business Days"
+  type: percentile
+  percentile: 95
+  sql: ${processing_time_business_days} ;;
+  value_format_name: decimal_2
+  drill_fields: [task_details*]
+}
+
+measure: p95_trt_business_days {
+  label: "TRT p95 Business Days"
+  description: "95th percentile of resolution time (business days)"
+  group_label: "SLAs - TRT"
+  group_item_label: "P95 Business Days"
+  type: percentile
+  percentile: 95
+  sql: ${resolution_time_business_days} ;;
+  value_format_name: decimal_2
+  drill_fields: [task_details*]
+}
+
+######################################################
+#  Calendar Hours - P95
+######################################################
+measure: p95_tpt_calendar_hours {
+  label: "TPT p95 Calendar Hours"
+  description: "95th percentile of processing time (calendar hours)"
+  group_label: "SLAs - TPT"
+  group_item_label: "P95 Calendar Hours"
+  type: percentile
+  percentile: 95
+  sql: ${processing_time_calendar_hours} ;;
+  value_format_name: decimal_2
+  drill_fields: [task_details*]
+}
+
+measure: p95_time_to_complete_calendar_hours {
+  label: "Time to Close p95 Calendar Hours"
+  description: "95th percentile of completion time (calendar hours)"
+  group_label: "SLAs - TTC"
+  group_item_label: "P95 Calendar Hours"
+  type: percentile
+  percentile: 95
+  sql: ${time_to_complete_calendar_hours} ;;
+  value_format_name: decimal_2
+  drill_fields: [task_details*]
+}
+
+measure: p95_trt_calendar_hours {
+  label: "TRT p95 Calendar Hours"
+  description: "95th percentile of resolution time (calendar hours)"
+  group_label: "SLAs - TRT"
+  group_item_label: "P95 Calendar Hours"
+  type: percentile
+  percentile: 95
+  sql: ${resolution_time_calendar_hours} ;;
+  value_format_name: decimal_2
+  drill_fields: [task_details*]
+}
+
+######################################################
+#  Business Hours - P95
+######################################################
+measure: p95_tpt_business_hours {
+  label: "TPT p95 Business Hours"
+  description: "95th percentile of processing time (business hours)"
+  group_label: "SLAs - TPT"
+  group_item_label: "P95 Business Hours"
+  type: percentile
+  percentile: 95
+  sql: ${processing_time_business_hours} ;;
+  value_format_name: decimal_2
+  drill_fields: [task_details*]
+}
+
+measure: p95_trt_business_hours {
+  label: "TRT p95 Business Hours"
+  description: "95th percentile of resolution time (business hours)"
+  group_label: "SLAs - TRT"
+  group_item_label: "P95 Business Hours"
+  type: percentile
+  percentile: 95
+  sql: ${resolution_time_business_hours} ;;
+  value_format_name: decimal_2
+  drill_fields: [task_details*]
+}
+
+
 #}
 
 }

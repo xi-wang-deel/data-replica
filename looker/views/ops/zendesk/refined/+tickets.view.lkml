@@ -76,7 +76,7 @@ view: +tickets {
   }
 
   set: ticket_detail {
-    fields: [ticket_link, created_date, solved_date, status, via_channel, requester.name, subject, assignee.name, groups.name, custom_root_cause_support ]
+    fields: [ticket_link, created_date, solved_date, status, via_channel, requester.name, subject, assignee.name, groups.name, domain, custom_root_cause_support ]
   }
 
   set: first_solved_detail_hs {
