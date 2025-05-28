@@ -83,7 +83,7 @@ view: fact_hourly_report {
 
   dimension: mass_upload_history_id {
     type: number
-    sql: ${TABLE}."mass_upload_history_id" ;;
+    sql: ${TABLE}."MASS_UPLOAD_HISTORY_ID" ;;
     description: "Id of the mass hourly report upload. FK to mass_upload_history table."
   }
 
@@ -215,7 +215,7 @@ view: fact_hourly_report {
 
   dimension: is_via_mass_upload {
     type: yesno
-    sql: ${TABLE}.is_via_mass_upload ;;
+    sql: ${TABLE}.IS_VIA_MASS_UPLOAD ;;
     description: "Flags if an hourly report was uploaded via mass upload feature"
   }
 
