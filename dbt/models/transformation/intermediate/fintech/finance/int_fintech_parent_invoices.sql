@@ -125,7 +125,7 @@ base_outstanding_balance as (/* Calculate the % of outstanding balances to each 
         sum(ob.invoice_outstanding_balance_payment) over (partition by ir.financial_transaction_id) as sum_outstanding_balance_payment,
         sum_outstanding_balance_payment * ratio as outstanding_balance_payment_fixed,
         case
-            when pa.amount is not null
+            when pa.amount is not null and pa.settlement_invoice_id is not null
                 then pa.amount
             when
                 ir.deel_platform_type = 'InvoicePaymentTransaction' and ir.reconciliation_approach = 'tms_only'
@@ -362,13 +362,6 @@ financial_transaction_relationship as (
     group by all
 ),
 
-invoice_relationship as (
-    select
-        invoice_id,
-        count(distinct financial_transaction_id) as count_financial_transactions
-    from int_reconciliation_invoices
-    group by all
-),
 
 invoice_financial_transaction_relationship as (
     /*
