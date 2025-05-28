@@ -38,6 +38,7 @@ create table if not exists {{ evaluation_scores_table }}
     selected_rating_name varchar,
     selected_rating_score varchar,
     comment varchar,
+    selected_root_causes varchar,
     run_id varchar,
     run_timestamp timestamp_ltz default current_timestamp,
     metadata_file_last_modified timestamp_ltz,
