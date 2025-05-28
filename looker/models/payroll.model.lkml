@@ -2318,9 +2318,9 @@ explore: dim_payroll_entities {
 }
 
 explore: dim_organization {
-  label: "Organizations"
-  view_label: "» Organizations"
-  description: "Explore with all organizations (clients) and the payroll related data"
+  label: "Christmas Early Payout"
+  view_label: "» Dim Organizations"
+  description: "Explore with all organizations (clients) and the Christmas Early Payout data"
 
   join: dim_legal_entity {
     view_label: "Entities"
