@@ -91,3 +91,7 @@ models:
       - name: country_active_contracts
         description: |
           {{ doc("rpt_payroll_processing_time_spent_per_cycle__country_maturity") }}
+      
+      - name: time_to_complete_weekdays
+        description: |
+          {{ doc("rpt_payroll_processing_time_spent_per_cycle__time_to_complete_weekdays") }}

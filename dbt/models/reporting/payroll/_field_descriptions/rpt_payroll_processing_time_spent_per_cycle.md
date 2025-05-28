@@ -79,3 +79,7 @@ The number of active countracts aggregated by country, by cycle month and experi
 {% docs rpt_payroll_processing_time_spent_per_cycle__country_maturity %}
 The country maturity level defined by the country active contracts. E.g, 'Mature'.
 {% enddocs %}
+
+{% docs rpt_payroll_processing_time_spent_per_cycle__time_to_complete_weekdays %}
+Time to complete the tasks in days minus the weekend (if applicable)
+{% enddocs %}
