@@ -56,6 +56,14 @@ FK for the supplier that Deel bought the item from
 The variant ID for this item
 {% enddocs %}
 
+{% docs stg_hofy_s3__items__variant_style %}
+The variant style for this device, if applicable. Usually applies to laptops. 
+{% enddocs %}
+
+{% docs stg_hofy_s3__items__os %}
+The operating system for this device, if applicable. 
+{% enddocs %}
+
 {% docs stg_hofy_s3__items__assigned_hofy_warehouse_bin_identifier %}
 If currently in the warehouse, which Bin is it in.
 {% enddocs %}

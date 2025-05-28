@@ -68,6 +68,14 @@ models:
         description: |
           {{ doc("fact_deel_it_items__variant_id") }}
 
+      - name: variant_style
+        description: |
+          {{ doc("stg_hofy_s3__items__variant_style") }}
+
+      - name: os
+        description: |
+          {{ doc("stg_hofy_s3__items__os") }}
+
       - name: asset_tracker_organization_id
         description: |
           {{ doc("fact_deel_it_items__asset_tracker_organization_id") }}

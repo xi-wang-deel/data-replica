@@ -106,6 +106,8 @@ final as (
         "valuation_initial_cost_currency" as valuation_initial_cost_currency,
         "valuation_initial_cost_source" as valuation_initial_cost_source,
         "variant_id" as variant_id,
+        "variant_style" as variant_style,
+        "os" as os,
         "is_device_locked" as is_device_locked,
         "is_dlm_enrolled" as is_dlm_enrolled,
         "dlm_enrollment_subcontract_type" as dlm_enrollment_subcontract_type,
@@ -119,6 +121,7 @@ final as (
         "asset_tracker_end_of_life_on" as asset_tracker_end_of_life_on,
         "asset_tracker_purchase_value_amount" as asset_tracker_purchase_value_amount,
         "asset_tracker_purchase_value_currency" as asset_tracker_purchase_value_currency,
+
 
         -- pipeline_error fix
         null as device_age_months

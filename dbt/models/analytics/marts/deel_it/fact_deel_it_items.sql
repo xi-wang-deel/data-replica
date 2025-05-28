@@ -82,6 +82,8 @@ with final as (
         dlm_enrollment_subcontract_type,
         asset_tracker_organization_name,
         asset_tracker_purchase_value_currency,
+        variant_style,
+        os,
 
         -- numerics
         clearance_quote_amount,

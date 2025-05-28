@@ -68,6 +68,14 @@ models:
         description: |
           {{ doc("stg_hofy_s3__items__variant_id") }}
 
+      - name: variant_style
+        description: |
+          {{ doc("stg_hofy_s3__items__variant_style") }}
+
+      - name: os
+        description: |
+          {{ doc("stg_hofy_s3__items__os") }}
+
       - name: assigned_hofy_warehouse_bin_identifier
         description: |
           {{ doc("stg_hofy_s3__items__assigned_hofy_warehouse_bin_identifier") }}
