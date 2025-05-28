@@ -66,7 +66,8 @@ final as (
                     'deel_shield_monthly_fee',
                     'shield_unrealized_commitment_fee',
                     'contractor_unrealized_commitment_fee',
-                    'eor_unrealized_commitment_fee'
+                    'eor_unrealized_commitment_fee',
+                    'gp_unrealized_commitment_fee'
                 )
                 then coalesce(rp.service_period, ci.issued_at)::date
             else coalesce(gpi.inv_cycle_end_date, ci.issued_at)::date
