@@ -50,7 +50,7 @@ event_registered,partner_hosted_event,booth_conversation,Partner Hosted Event,Pa
 event_registered,partner_hosted_event,event_demo,Partner Hosted Event,Partner
 event_registered,partner_hosted_event,hot_lead,Partner Hosted Event,Partner
 event_registered,partner_webinar,,Partner Hosted Webinar,Partner
-event_attended,partner_webinar,,Partner Hosted WebinarPartner
+event_attended,partner_webinar,,Partner Hosted Webinar,Partner
 event_attended,tradeshow,,Tradeshow,Marketing Influenced
 event_attended,tradeshow,attended_event,Tradeshow,Marketing Influenced
 event_attended,tradeshow,breakout_session,Tradeshow,Marketing Influenced

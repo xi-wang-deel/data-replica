@@ -10,6 +10,7 @@
 -- The date scoring is starting from
 {% set start_date = '2025-03-10' %}
 
+
 with account_user_events as (
     select * from {{ ref('int_account_user_events') }}
     where event_at >= '{{ start_date }}'
