@@ -103,3 +103,7 @@ Market tier classification for the request.
 {% docs stg_deel__hcp_requests___fivetran_synced %}
 Timestamp when the record was last synced by Fivetran.
 {% enddocs %}
+
+{% docs stg_deel__hcp_requests__reason_for_role %}
+The reason for the role opening
+{% enddocs %}

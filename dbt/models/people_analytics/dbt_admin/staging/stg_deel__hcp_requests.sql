@@ -38,6 +38,7 @@ with final as (
         job_title,
         country,
         sales_segment_text_ as sales_segment,
+        reason_for_role,
 
         -- Numerics
         number_of_headcount_requested,

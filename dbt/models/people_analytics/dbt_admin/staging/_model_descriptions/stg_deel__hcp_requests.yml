@@ -114,3 +114,7 @@ models:
         description: |
           {{ doc("stg_deel__hcp_requests___fivetran_synced") }}
       
+      - name: reason_for_role
+        description: |
+          {{ doc("stg_deel__hcp_requests__reason_for_role") }}
+      
