@@ -1,4 +1,5 @@
 import os
+import logging
 from airflow.exceptions import AirflowException
 from airflow.providers.amazon.aws.operators.s3 import (
     S3DeleteObjectsOperator,
@@ -7,6 +8,7 @@ from airflow.providers.amazon.aws.operators.s3 import (
 from deel_custom_packages.utils.snowflake_utils import execute_query
 from deel_custom_packages.utils.airflow_utils import exe_cmd
 
+log = logging.getLogger("airflow.task")
 
 TABLES_TO_EXPORT = {
     "fincrime_duplicate_profiles_delta": {
@@ -77,7 +79,7 @@ TABLES_TO_EXPORT = {
         "is_delta": False,
         "add_date_folder": True,  # adds a date folder to the s3 path (YYYYMMDD)
         "file_format": "json_format",
-        "compression": "None"
+        "compression": "None",
     },
     "admin_panel_sales_crediting_partner_hub": {
         "s3_path": "external_data/deel_partner_hub/admin_panel_sales_crediting_partner_hub",
@@ -93,20 +95,36 @@ TABLES_TO_EXPORT = {
         "add_date_folder": False,  # adds a date folder to the s3 path (YYYYMMDD)
         "file_format": "csv_pipe_separated",
         "compression": "None",
-        "single_file": True
+        "single_file": True,
     },
     "amplitude_homepage_user_actions": {
         "s3_path": "external_data/amplitude_events/amplitude_homepage_user_actions",
         "is_delta": False,
         "add_date_folder": False,
         "file_format": "json_format",
-        "compression": "None"
-    }
+        "compression": "None",
+    },
 }
 
 # TODO: Check possibility of sending file compressed. if so, create a new SF Stage.
 # TODO: Group Delta models and non-delta models into 2 different tasks rather than executing on dbt run for each model.
 #       or separate into different dags??
+
+
+def add_date_folder_to_s3_path(s3_path, start_date):
+    """
+    Function to add a date folder to the S3 path based on the provided start date.
+
+    Args:
+        s3_path (str): The original S3 path.
+        start_date (str): The start date in 'YYYY-MM-DD' format. (use the `data_interval_start` macro)
+
+    Returns:
+        str: The updated S3 path with the date folder added.
+    """
+    if not s3_path.endswith("/"):
+        s3_path += "/"
+    return f"{s3_path}{start_date.replace('-', '')}"
 
 
 def clean_s3_location(s3_path, table_name, dag=None, **context):
@@ -130,11 +148,18 @@ def clean_s3_location(s3_path, table_name, dag=None, **context):
                      where "property" = 'URL'
                   """,
     ]
+    start_date = context["dag_run"].data_interval_start.date().strftime("%Y-%m-%d")
+
+    if TABLES_TO_EXPORT[table_name].get("add_date_folder", False):
+        s3_path = add_date_folder_to_s3_path(s3_path, start_date)
+
     res = execute_query(query_list, returns_results=True)
     parsed_stage_url = urlparse(res[1][0]["URL"])
     bucket_name = parsed_stage_url.netloc
     path = parsed_stage_url.path.lstrip("/")
     prefix = path + s3_path + "/" + table_name
+
+    log.info(f"Cleaning S3 location: {prefix}")
 
     files_to_delete = S3ListOperator(
         task_id=f"list_s3_files_{table_name}",
@@ -169,7 +194,9 @@ def extract_delta(
     file_format = TABLES_TO_EXPORT[table_name].get("file_format", "csv_pipe_separated")
     schema = TABLES_TO_EXPORT[table_name].get("schema", "dbt_s3_unload")
     raw_db = os.getenv("SNOWFLAKE_RAW_DB", "DEV_RAW")
-    outbound_integrations_db = os.getenv("SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB", "DEV_OUTBOUND_INTEGRATIONS")
+    outbound_integrations_db = os.getenv(
+        "SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB", "DEV_OUTBOUND_INTEGRATIONS"
+    )
     add_date_folder = TABLES_TO_EXPORT[table_name].get("add_date_folder", False)
     compression = TABLES_TO_EXPORT[table_name].get("compression", "NONE")
     logging.info(f"Extracting: {table_name}")
@@ -189,15 +216,14 @@ def extract_delta(
 
         # Added this if because the command removes the file extension for Single file copies
         if single_file:
-            csv_file_name = (
-                f"{table_name}" + (".json" if file_format == "json_format" else ".csv")
+            csv_file_name = f"{table_name}" + (
+                ".json" if file_format == "json_format" else ".csv"
             )
         else:
             csv_file_name = f"{table_name}"
 
-    # max file size = 100 MB
     if add_date_folder:
-        s3_path = f"{s3_path}/{start_date.replace('-', '')}"
+        s3_path = add_date_folder_to_s3_path(s3_path, start_date)
 
     unload_sql = f"""
         USE SCHEMA {raw_db}.API;

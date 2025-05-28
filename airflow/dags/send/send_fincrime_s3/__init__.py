@@ -75,6 +75,7 @@ for table, configs in TABLES_TO_EXPORT.items():
                     "table_name": table,
                 },
                 dag=dag,
+                provide_context=True,
             )
             extract_delta_table >> cleanup_s3 >> unload_to_s3
         else:
