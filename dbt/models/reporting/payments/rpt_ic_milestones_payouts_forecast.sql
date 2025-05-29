@@ -17,7 +17,7 @@ with contract_paid_invoices_history as (
         ci.amount_usd
     from {{ ref('dim_child_invoices') }} as ci
     where
-        ci.contract_type = 'payg_milestones'
+        ci.contract_type in ('payg_milestones', 'pay_as_you_go_time_based', 'payg_tasks')
         and ci.status = 'paid'
         and date_trunc(month, ci.paid_at)::date <= date_trunc(month, current_date)
 ),
@@ -29,7 +29,7 @@ monthly_milestones_contracts_paid_statistics as (
         sum(amount_usd) as total_sum_amount_usd,
         -- L3M average calculation: current month and 2 preceding months
         avg(sum(amount_usd))
-            over (partition by contract_id order by date_trunc(month, paid_at)::date asc rows between 3 preceding and 1 preceding)
+            over (partition by contract_id order by date_trunc(month, paid_at)::date asc rows between 3 preceding and current row)
             as l3m_avg_sum_amount_usd
     from contract_paid_invoices_history
     group by 1, 2
@@ -40,6 +40,13 @@ months_spine as (
     from {{ ref('dim_date') }}
     where date >= '2023-09-01' and date < dateadd(day, 180, date_trunc(month, current_date()))
     group by 1 -- Equivalent to grouping by the SELECTed column
+),
+
+contracts_compensation as (
+    select
+        contract_id,
+        compensation_rate_usd
+    from {{ ref('int_contracts') }}
 ),
 
 montly_contract_activity as (
@@ -56,8 +63,11 @@ montly_contract_activity as (
         max(ca.end_date)::date as contract_end_date,
         max(ca.created_at)::date as created_date
     from {{ ref('fact_contracts_activity') }} as ca
+        left join contracts_compensation as cc
+            on ca.contract_id = cc.contract_id
     where
-        ca.contract_type = 'payg_milestones'
+        ca.contract_type in ('payg_milestones', 'pay_as_you_go_time_based', 'payg_tasks')
+        and coalesce(cc.compensation_rate_usd, 0) = 0 -- Taking contracts w/o compensation data to avoid duplication w/ IC forecast
         and ca.is_active_on_date -- Assuming this is a boolean flag in your source
         and ca.worker_signed_at is not null
         and ca.client_signed_at is not null
