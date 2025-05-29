@@ -226,13 +226,12 @@ final as (
         success_plan.is_benefit_included,
 
         -- Dates
-        success_plan.start_date,
         success_plan.actual_start_date,
         success_plan.created_date,
         success_plan.active_date,
         iff(is_cancelled = true, coalesce(ocm.onboarding_cancelled_activity_date, success_plan.closed_date), null) as cancelled_date, -- we began tracking these events at a given point, use a coalesce to backfill with closed_date
         success_plan.closed_date,
-        success_plan.sales_expected_go_live_date,
+        success_plan.of_expected_go_live_date,
         success_plan.current_expected_go_live_date,
         success_plan.target_go_live_date,
         success_plan.target_first_payment_date,

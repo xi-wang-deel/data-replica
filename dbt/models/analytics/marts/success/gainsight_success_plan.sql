@@ -88,11 +88,10 @@ final as (
         is_high_potential_account,
 
         -- Dates
-        start_date,
         created_date,
         closed_date,
         cancelled_date,
-        sales_expected_go_live_date,
+        of_expected_go_live_date,
         current_expected_go_live_date,
         target_go_live_date,
         target_start_date,

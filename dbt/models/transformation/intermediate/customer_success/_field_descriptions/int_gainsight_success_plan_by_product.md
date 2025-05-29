@@ -17,7 +17,7 @@ Sales price in the first year from CPQ. Auto-populated from Salesforce. Unpivote
 {% enddocs %}
 
 {% docs int_gainsight_success_plan_by_product__sales_expected_first_pay_cycle_quantity %}
-First paycycle expected sales quantity. Auto-populated from Salesforce. Unpivoted from product specific total expected sales quantities.
+First pay-cycle expected based on Order Form commitment. Auto-populated from Salesforce. Unpivoted from product specific total expected sales quantities.
 {% enddocs %}
 
 

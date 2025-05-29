@@ -340,9 +340,9 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__days_onboarding_closure") }}
 
-      - name: days_onboarding_completion
+      - name: days_onboarding_go_live
         description: |
-          {{ doc("cs_onboarding__days_onboarding_completion") }}
+          {{ doc("cs_onboarding__days_onboarding_go_live") }}
 
       - name: days_onboarding_delay
         description: |
@@ -408,10 +408,6 @@ models:
         description: |
           {{ doc("cs_onboarding__is_client_delay") }}
 
-      - name: start_date
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__start_date") }}
-
       - name: actual_start_date 
         description: |
           {{ doc("stg_gainsight_deel__success_plan__actual_start_date") }}
@@ -440,9 +436,9 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__target_first_payment_date") }}
 
-      - name: sales_expected_go_live_date 
+      - name: of_expected_go_live_date 
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__sales_expected_go_live_date") }}
+          {{ doc("stg_gainsight_deel__success_plan__of_expected_go_live_date") }}
 
       - name: current_expected_go_live_date
         description: |

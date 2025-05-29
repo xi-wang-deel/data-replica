@@ -92,10 +92,6 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__created_date") }}
 
-      - name: success_plan_start_date
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__start_date") }}
-
       - name: employee_onboarding_step_completion_date
         description: |
           {{ doc("rpt_cs_onboarding_readiness__employee_onboarding_step_completion_date") }}
@@ -104,13 +100,17 @@ models:
         description: |
           {{ doc("rpt_cs_onboarding_readiness__client_ready_date") }}
 
-      - name: client_ready_deadline_date_sales_gld
+      - name: client_ready_deadline_date_of_gld
         description: |
-          {{ doc("rpt_cs_onboarding_readiness__client_ready_deadline_date_sales_gld") }}
+          {{ doc("rpt_cs_onboarding_readiness__client_ready_deadline_date_of_gld") }}
 
       - name: client_ready_deadline_date_current_gld
         description: |
           {{ doc("rpt_cs_onboarding_readiness__client_ready_deadline_date_current_gld") }}
+
+      - name: client_ready_deadline_date_target_gld
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__client_ready_deadline_date_target_gld") }}
           
       - name: order_form_signed_date
         description: |
@@ -120,9 +120,9 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_start_date") }}
 
-      - name: sales_expected_go_live_date 
+      - name: of_expected_go_live_date 
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__sales_expected_go_live_date") }}
+          {{ doc("stg_gainsight_deel__success_plan__of_expected_go_live_date") }}
 
       - name: current_expected_go_live_date
         description: |
@@ -160,13 +160,17 @@ models:
         description: |
           {{ doc("rpt_cs_onboarding_readiness__is_client_ready") }}
 
-      - name: is_client_readiness_delay_sales_gld
+      - name: is_client_readiness_delay_of_gld
         description: |
-          {{ doc("rpt_cs_onboarding_readiness__is_client_readiness_delay_sales_gld") }}
+          {{ doc("rpt_cs_onboarding_readiness__is_client_readiness_delay_of_gld") }}
       
       - name: is_client_readiness_delay_current_gld
         description: |
           {{ doc("rpt_cs_onboarding_readiness__is_client_readiness_delay_current_gld") }}
+      
+      - name: is_client_readiness_delay_target_gld
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__is_client_readiness_delay_target_gld") }}
 
       - name: is_onboarding_before_order_form
         description: |
@@ -232,10 +236,14 @@ models:
         description: |
           {{ doc("rpt_cs_onboarding_readiness__count_total_contracts_created") }}
 
-      - name: onboarding_days_sales_gld
+      - name: onboarding_days_of_gld
         description: |
-          {{ doc("rpt_cs_onboarding_readiness__onboarding_days_sales_gld") }}
+          {{ doc("rpt_cs_onboarding_readiness__onboarding_days_of_gld") }}
 
       - name: onboarding_days_current_gld
         description: |
           {{ doc("rpt_cs_onboarding_readiness__onboarding_days_current_gld") }}
+
+      - name: onboarding_days_target_gld
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__onboarding_days_target_gld") }}

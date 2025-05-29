@@ -147,13 +147,12 @@ final as (
         success_plan.has_target_gld_delta,
 
         -- Timestamps
-        success_plan.start_date,
         success_plan.actual_start_date,
         success_plan.created_date,
         success_plan.active_date,
         success_plan.cancelled_date,
         success_plan.closed_date,
-        success_plan.sales_expected_go_live_date,
+        success_plan.of_expected_go_live_date,
         success_plan.current_expected_go_live_date,
         success_plan.target_go_live_date,
         success_plan.target_first_payment_date,

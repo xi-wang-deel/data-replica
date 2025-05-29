@@ -387,6 +387,14 @@ models:
         description: |
           {{ doc("int_golden_deel__golden_threshold") }}
 
+      - name: avg_csat_score
+        description: |
+          {{ doc("fact_success_organization_monthly__avg_csat_score") }}
+
+      - name: avg_csat_score_2m
+        description: |
+          {{ doc("fact_success_organization_monthly__avg_csat_score_2m") }}
+
       - name: num_saas_generating_primary_products
         description: |
           {{ doc("fact_success_organization_monthly__num_saas_generating_primary_products") }}

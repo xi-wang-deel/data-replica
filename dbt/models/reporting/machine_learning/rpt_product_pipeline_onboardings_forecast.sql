@@ -60,7 +60,7 @@ cs_onboarding as (
         coalesce(
             co.actual_go_live_date,
             co.current_expected_go_live_date,
-            co.sales_expected_go_live_date
+            co.of_expected_go_live_date
         ) as coalesced_go_live_date
     from {{ ref('cs_onboarding') }} as co
     group by all

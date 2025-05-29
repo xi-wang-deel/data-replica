@@ -119,7 +119,7 @@ with success_plan_history as (
         actual_start_date_gc::date as actual_start_date,
         created_date::date as created_date,
         closed_date::date as closed_date,
-        expected_first_payroll_start_date_gc::date as sales_expected_go_live_date,
+        expected_first_payroll_start_date_gc::date as of_expected_go_live_date,
         actual_go_live_date_gc::date as current_expected_go_live_date,
         target_go_live_date_gc::date as target_go_live_date,
         target_first_payment_date_gc::date as target_first_payment_date,
@@ -269,11 +269,10 @@ final as (
         success_plan.is_benefit_included,
 
         -- Dates
-        success_plan.start_date,
         success_plan.actual_start_date,
         success_plan.created_date,
         success_plan.closed_date,
-        success_plan.sales_expected_go_live_date,
+        success_plan.of_expected_go_live_date,
         success_plan.current_expected_go_live_date,
         success_plan.target_go_live_date,
         success_plan.target_first_payment_date,

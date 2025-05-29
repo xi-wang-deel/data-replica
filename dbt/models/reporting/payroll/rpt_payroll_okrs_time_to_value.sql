@@ -12,14 +12,14 @@ with gainsight_start_date as (
     select
         gpe.payroll_legal_entity_id,
         gpe.legal_entity_name,
-        sp.start_date as onboarding_start_date
+        sp.actual_start_date as onboarding_start_date
     from {{ ref('int_gainsight_success_plan') }} as sp
         inner join {{ ref('dim_gp_entities') }} as gpe
             on sp.entity_id = gpe.payroll_legal_entity_id
     where
         sp.success_plan_status = 'Complete'
         and gpe.is_payroll_entity_setting_active = true
-    qualify row_number() over (partition by sp.entity_id order by sp.start_date) = 1
+    qualify row_number() over (partition by sp.entity_id order by sp.actual_start_date) = 1
 ),
 
 invoices as (

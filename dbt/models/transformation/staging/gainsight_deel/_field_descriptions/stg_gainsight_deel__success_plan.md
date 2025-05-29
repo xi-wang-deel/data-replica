@@ -238,7 +238,7 @@ Number of days between Created Date and Active Date.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__target_gld_delta %}
-Number of days between the Sales Expected Go-Live Date and Target Go-Live Date for a CS Success Plan Onboarding.
+Number of days between the OF Expected Go-Live Date and Target Go-Live Date for a CS Success Plan Onboarding.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__days_onboarding_closure %}
@@ -254,7 +254,7 @@ Returns TRUE if the Success Plan is closed as of the current date.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__has_target_gld_delta %}
-Returns TRUE when Target Go-Live Date is greater than Sales Expected Go-Live Date.
+Returns TRUE when Target Go-Live Date is greater than OF Expected Go-Live Date.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__is_open %}
@@ -298,11 +298,7 @@ Date when the success plan was closed.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__current_expected_go_live_date %}
-Current expected go-live date of the success plan.D efaults to Sales Expected Go-Live Date if it doesn't exist.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__start_date %}
-The date when the success plan started. 
+Current expected go-live date of the success plan. Defaults to OF Expected Go-Live Date if it doesn't exist.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__actual_start_date %}
@@ -317,8 +313,8 @@ Target first payment date as confirmed by the OBM with the client at the commenc
 Start date coming from the opportunity product which is linked to the onboarding project.
 {% enddocs %}
 
-{% docs stg_gainsight_deel__success_plan__sales_expected_go_live_date %}
-Go-live date Sales committed to within the Order Form (same as expected_first_payroll_start_date).
+{% docs stg_gainsight_deel__success_plan__of_expected_go_live_date %}
+Go-live date Sales committed to within the Order Form.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__updated_at %}

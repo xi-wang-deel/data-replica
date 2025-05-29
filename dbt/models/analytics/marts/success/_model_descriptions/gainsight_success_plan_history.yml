@@ -247,9 +247,9 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__closed_date") }}
 
-      - name: sales_expected_go_live_date 
+      - name: of_expected_go_live_date 
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__sales_expected_go_live_date") }}
+          {{ doc("stg_gainsight_deel__success_plan__of_expected_go_live_date") }}
 
       - name: current_expected_go_live_date
         description: |
@@ -258,10 +258,6 @@ models:
       - name: target_go_live_date
         description: |
           {{ doc("stg_gainsight_deel__success_plan__target_go_live_date") }}
-
-      - name: start_date
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__start_date") }}
 
       - name: actual_start_date 
         description: |

@@ -180,6 +180,14 @@ Score for the CSM's tech stack consolidation efforts. 1 point is attributed if t
 Final tech stack score, consisting of the sum of the data_score and risk_score, 2 months prior to the Reporting Month.
 {% enddocs %}
 
+{% docs fact_success_organization_monthly__avg_csat_score %}
+Rolling average (12 months) CSAT score (1 - 5) for the organization, based on all survey answers submitted up to the Reporting Month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__avg_csat_score_2m %}
+Rolling average (12 months) CSAT score (1 - 5) for the organization, based on all survey answers submitted up to 2 months prior to the Reporting Month
+{% enddocs %}
+
 {% docs fact_success_organization_monthly__num_saas_generating_primary_products %}
 Number of SaaS revenue generating primary products increased when compared with 12 months before OR the first SaaS month if it has happened in less than 12 months.
 {% enddocs %}

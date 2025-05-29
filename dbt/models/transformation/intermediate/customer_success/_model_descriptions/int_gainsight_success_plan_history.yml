@@ -306,10 +306,6 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__current_expected_go_live_date") }}
 
-      - name: start_date
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__start_date") }}
-
       - name: actual_start_date 
         description: |
           {{ doc("stg_gainsight_deel__success_plan__actual_start_date") }}
@@ -318,9 +314,9 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__target_first_payment_date") }}
 
-      - name: expected_first_payroll_start_date 
+      - name: of_expected_go_live_date 
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__expected_first_payroll_start_date") }}
+          {{ doc("stg_gainsight_deel__success_plan__of_expected_go_live_date") }}
 
       - name: updated_at
         description: |

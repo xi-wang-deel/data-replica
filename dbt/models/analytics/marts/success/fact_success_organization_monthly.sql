@@ -278,6 +278,28 @@ int_retention_worker_monthly as (
     group by all
 ),
 
+-- Retrieve rolling CSAT score
+csat_typeform as (
+    select
+        ct.organization_id,
+        date_trunc(month, dd.date) as reporting_month,
+        avg(ct.answer_value) as avg_csat_score
+
+    from
+        dim_date as dd
+        left join {{ ref('csat_typeform') }} as ct
+            on ct.submitted_at::date between 
+                dateadd(month, -12, date_trunc(month, reporting_month)) 
+                and date_trunc(month, reporting_month)
+
+    where
+        answer_type = 'opinion_scale'
+        and answer_type_category = 'number'
+
+    group by
+        1,2
+),
+
 /**********************************************************************
 **                         CALCULATION CTEs                          **
 **********************************************************************/
@@ -325,7 +347,8 @@ irom_enriched as (
         lower(su4.sales_role) as sales_role_account_owner_current,
         gd.is_golden_organization,
         gd.total_golden_points,
-        gd.golden_threshold
+        gd.golden_threshold,
+        ct.avg_csat_score
 
     from
         int_retention_organization_monthly as irom
@@ -358,6 +381,10 @@ irom_enriched as (
             on
                 irom.organization_id = gd.organization_id
                 and irom.reporting_month = gd.reporting_month
+        left join csat_typeform as ct
+            on 
+                irom.organization_id = ct.organization_id
+                and irom.reporting_month = ct.reporting_month
 ),
 
 -- Retrieve revenue for previous months
@@ -381,7 +408,8 @@ irome_lagged as (
         lag(consolidation_score, 2, null) over (partition by organization_id order by reporting_month asc) as consolidation_score_2m,
         lag(tech_stack_score, 2, null) over (partition by organization_id order by reporting_month asc) as tech_stack_score_2m,
         lag(csm_client_segment, 12, null) over (partition by organization_id order by reporting_month asc) as csm_client_segment_12m,
-        lag(is_golden_organization, 12, null) over (partition by organization_id order by reporting_month asc) as is_golden_organization_12m
+        lag(is_golden_organization, 12, null) over (partition by organization_id order by reporting_month asc) as is_golden_organization_12m,
+        lag(avg_csat_score, 2, null) over (partition by organization_id order by reporting_month asc) as avg_csat_score_2m,
 
     from
         irom_enriched
@@ -493,6 +521,8 @@ final as (
         iromel.tech_stack_score_2m,
         iromel.total_golden_points,
         iromel.golden_threshold,
+        iromel.avg_csat_score,
+        iromel.avg_csat_score_2m,
         mp.num_saas_generating_primary_products,
         icoi.overdue_invoices_count,
         icoi.overdue_invoices_amount,

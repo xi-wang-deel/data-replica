@@ -85,11 +85,10 @@ cso_enriched as (
         so.onboarding_date,
         cso.created_date as success_plan_created_date,
         cso.actual_start_date,
-        cso.start_date as success_plan_start_date,
         so.order_form_signed_date,
         soli.order_form_start_date,
         soli.count_parallel_runs,
-        cso.sales_expected_go_live_date,
+        cso.of_expected_go_live_date,
         cso.current_expected_go_live_date,
         cso.target_go_live_date,
         cso.actual_go_live_date,
@@ -101,21 +100,21 @@ cso_enriched as (
         min(c1.contract_creation_date) as min_cor_contract_creation_date,
         min(
             case
-                when date_trunc(month, c1.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date) then c1.contract_creation_date
+                when date_trunc(month, c1.contract_start_date) = date_trunc(month, cso.of_expected_go_live_date) then c1.contract_creation_date
             end
         ) as min_cor_contract_creation_date_within_first_cycle,
         min(c1.contract_start_date) as min_cor_contract_start_date,
         count(
             distinct
             case
-                when date_trunc(month, c1.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date) then c1.contract_id
+                when date_trunc(month, c1.contract_start_date) = date_trunc(month, cso.of_expected_go_live_date) then c1.contract_id
             end
         ) as count_cor_contracts_created_within_first_cycle,
         count(
             distinct
             case
                 when
-                    date_trunc(month, c1.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
+                    date_trunc(month, c1.contract_start_date) >= date_trunc(month, cso.of_expected_go_live_date)
                     and c1.contract_start_date <= coalesce(cso.closed_date, '9999-12-31')
                     then c1.contract_id
             end
@@ -123,21 +122,21 @@ cso_enriched as (
         min(c2.contract_creation_date) as min_eor_contract_creation_date,
         min(
             case
-                when date_trunc(month, c2.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date) then c2.contract_creation_date
+                when date_trunc(month, c2.contract_start_date) = date_trunc(month, cso.of_expected_go_live_date) then c2.contract_creation_date
             end
         ) as min_eor_contract_creation_date_within_first_cycle,
         min(c2.contract_start_date) as min_eor_contract_start_date,
         count(
             distinct
             case
-                when date_trunc(month, c2.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date) then c1.contract_id
+                when date_trunc(month, c2.contract_start_date) = date_trunc(month, cso.of_expected_go_live_date) then c1.contract_id
             end
         ) as count_eor_contracts_created_within_first_cycle,
         count(
             distinct
             case
                 when
-                    date_trunc(month, c2.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
+                    date_trunc(month, c2.contract_start_date) >= date_trunc(month, cso.of_expected_go_live_date)
                     and c2.contract_start_date <= coalesce(cso.closed_date, '9999-12-31')
                     then c2.contract_id
             end
@@ -145,21 +144,21 @@ cso_enriched as (
         min(c3.contract_creation_date) as min_ic_contract_creation_date,
         min(
             case
-                when date_trunc(month, c3.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date) then c3.contract_creation_date
+                when date_trunc(month, c3.contract_start_date) = date_trunc(month, cso.of_expected_go_live_date) then c3.contract_creation_date
             end
         ) as min_ic_contract_creation_date_within_first_cycle,
         min(c3.contract_start_date) as min_ic_contract_start_date,
         count(
             distinct
             case
-                when date_trunc(month, c3.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date) then c3.contract_id
+                when date_trunc(month, c3.contract_start_date) = date_trunc(month, cso.of_expected_go_live_date) then c3.contract_id
             end
         ) as count_ic_contracts_created_within_first_cycle,
         count(
             distinct
             case
                 when
-                    date_trunc(month, c3.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
+                    date_trunc(month, c3.contract_start_date) >= date_trunc(month, cso.of_expected_go_live_date)
                     and c3.contract_start_date <= coalesce(cso.closed_date, '9999-12-31')
                     then c3.contract_id
             end
@@ -167,14 +166,14 @@ cso_enriched as (
         count(
             distinct
             case
-                when date_trunc(month, c4.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date) then c4.contract_id
+                when date_trunc(month, c4.contract_start_date) = date_trunc(month, cso.of_expected_go_live_date) then c4.contract_id
             end
         ) as count_gp_contracts_created_within_first_cycle,
         count(
             distinct
             case
                 when
-                    date_trunc(month, c4.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
+                    date_trunc(month, c4.contract_start_date) >= date_trunc(month, cso.of_expected_go_live_date)
                     and c4.contract_start_date <= coalesce(cso.closed_date, '9999-12-31')
                     then c4.contract_id
             end
@@ -182,14 +181,14 @@ cso_enriched as (
         count(
             distinct
             case
-                when date_trunc(month, c5.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date) then c5.contract_id
+                when date_trunc(month, c5.contract_start_date) = date_trunc(month, cso.of_expected_go_live_date) then c5.contract_id
             end
         ) as count_peo_contracts_created_within_first_cycle,
         count(
             distinct
             case
                 when
-                    date_trunc(month, c5.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
+                    date_trunc(month, c5.contract_start_date) >= date_trunc(month, cso.of_expected_go_live_date)
                     and c5.contract_start_date <= coalesce(cso.closed_date, '9999-12-31')
                     then c5.contract_id
             end
@@ -197,14 +196,14 @@ cso_enriched as (
         count(
             distinct
             case
-                when date_trunc(month, c6.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date) then c6.contract_id
+                when date_trunc(month, c6.contract_start_date) = date_trunc(month, cso.of_expected_go_live_date) then c6.contract_id
             end
         ) as count_usp_contracts_created_within_first_cycle,
         count(
             distinct
             case
                 when
-                    date_trunc(month, c6.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
+                    date_trunc(month, c6.contract_start_date) >= date_trunc(month, cso.of_expected_go_live_date)
                     and c6.contract_start_date <= coalesce(cso.closed_date, '9999-12-31')
                     then c6.contract_id
             end
@@ -228,37 +227,37 @@ cso_enriched as (
                 cso.organization_id = c1.organization_id
                 and cso.product in ('cor', 'shield', 'core', 'shd')
                 and c1.primary_product_code in ('shd')
-                and date_trunc(month, c1.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
+                and date_trunc(month, c1.contract_start_date) >= date_trunc(month, cso.of_expected_go_live_date)
         left join contracts as c2
             on
                 cso.organization_id = c2.organization_id
                 and cso.product in ('eor', 'core')
                 and c2.primary_product_code = 'eor'
-                and date_trunc(month, c2.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
+                and date_trunc(month, c2.contract_start_date) >= date_trunc(month, cso.of_expected_go_live_date)
         left join contracts as c3
             on
                 cso.organization_id = c3.organization_id
                 and cso.product in ('ic', 'core')
                 and c3.primary_product_code = ('ic')
-                and date_trunc(month, c3.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
+                and date_trunc(month, c3.contract_start_date) >= date_trunc(month, cso.of_expected_go_live_date)
         left join contracts as c4
             on
                 cso.organization_id = c4.organization_id
                 and cso.product in ('gp')
                 and c4.primary_product_code = 'gp'
-                and date_trunc(month, c4.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
+                and date_trunc(month, c4.contract_start_date) >= date_trunc(month, cso.of_expected_go_live_date)
         left join contracts as c5
             on
                 cso.organization_id = c5.organization_id
                 and cso.product in ('peo')
                 and c5.primary_product_code = 'peo'
-                and date_trunc(month, c5.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
+                and date_trunc(month, c5.contract_start_date) >= date_trunc(month, cso.of_expected_go_live_date)
         left join contracts as c6
             on
                 cso.organization_id = c6.organization_id
                 and cso.product in ('usp')
                 and c6.primary_product_code = 'usp'
-                and date_trunc(month, c6.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
+                and date_trunc(month, c6.contract_start_date) >= date_trunc(month, cso.of_expected_go_live_date)
 
     where
         -- List of products to be included in the report
@@ -333,11 +332,10 @@ csoe_transformed as (
         min(csoe.onboarding_date) as onboarding_date,
         min(csoe.success_plan_created_date) as success_plan_created_date,
         min(csoe.actual_start_date) as actual_start_date,
-        min(csoe.success_plan_start_date) as success_plan_start_date,
         min(csoe.order_form_signed_date) as order_form_signed_date,
         min(csoe.order_form_start_date) as order_form_start_date,
         min(csoe.count_parallel_runs) as count_parallel_runs,
-        min(csoe.sales_expected_go_live_date) as sales_expected_go_live_date,
+        min(csoe.of_expected_go_live_date) as of_expected_go_live_date,
         min(csoe.current_expected_go_live_date) as current_expected_go_live_date,
         min(csoe.target_go_live_date) as target_go_live_date,
         min(csoe.actual_go_live_date) as actual_go_live_date,
@@ -401,7 +399,6 @@ csoet_enhanced as (
         onboarding_project_id,
         onboarding_date,
         success_plan_created_date,
-        success_plan_start_date,
         case
             when success_plan_product in ('cor', 'shield')
                 then min_cor_contract_start_date
@@ -437,18 +434,18 @@ csoet_enhanced as (
         end as client_ready_date,
         case
             when success_plan_product in ('cor', 'core', 'eor', 'ic', 'shield')
-                then dateadd(day, -5, sales_expected_go_live_date)
+                then dateadd(day, -5, of_expected_go_live_date)
             when success_plan_product = 'gp'
                 then iff(
                     is_specialized_gp,
-                    dateadd(day, -40, sales_expected_go_live_date),
-                    dateadd(day, -10, sales_expected_go_live_date)
+                    dateadd(day, -40, of_expected_go_live_date),
+                    dateadd(day, -10, of_expected_go_live_date)
                 )
             when success_plan_product = 'peo'
-                then dateadd(day, -30, sales_expected_go_live_date)
+                then dateadd(day, -30, of_expected_go_live_date)
             when success_plan_product = 'usp'
-                then dateadd(day, -15, sales_expected_go_live_date)
-        end as client_ready_deadline_date_sales_gld,
+                then dateadd(day, -15, of_expected_go_live_date)
+        end as client_ready_deadline_date_of_gld,
         case
             when success_plan_product in ('cor', 'core', 'eor', 'ic', 'shield')
                 then dateadd(day, -5, current_expected_go_live_date)
@@ -463,16 +460,30 @@ csoet_enhanced as (
             when success_plan_product = 'usp'
                 then dateadd(day, -15, current_expected_go_live_date)
         end as client_ready_deadline_date_current_gld,
+        case
+            when success_plan_product in ('cor', 'core', 'eor', 'ic', 'shield')
+                then dateadd(day, -5, target_go_live_date)
+            when success_plan_product = 'gp'
+                then iff(
+                    is_specialized_gp,
+                    dateadd(day, -40, target_go_live_date),
+                    dateadd(day, -10, target_go_live_date)
+                )
+            when success_plan_product = 'peo'
+                then dateadd(day, -30, target_go_live_date)
+            when success_plan_product = 'usp'
+                then dateadd(day, -15, target_go_live_date)
+        end as client_ready_deadline_date_target_gld,
         order_form_signed_date,
         order_form_start_date,
         count_parallel_runs,
-        sales_expected_go_live_date,
+        of_expected_go_live_date,
         current_expected_go_live_date,
         target_go_live_date,
         actual_go_live_date,
         gp_upload_documents_step_date,
         iff(
-            sales_expected_go_live_date is null
+            of_expected_go_live_date is null
             or (
                 success_plan_product in ('gp', 'peo', 'usp')
                 and (
@@ -488,14 +499,14 @@ csoet_enhanced as (
             when not is_data_complete then
                 case
                     when
-                        sales_expected_go_live_date is null
+                        of_expected_go_live_date is null
                         and (
                             success_plan_product in ('gp', 'peo', 'usp')
                             and entity_id is null
                         )
                         then 'missing sales expected go live date | missing entity'
                     when
-                        sales_expected_go_live_date is null
+                        of_expected_go_live_date is null
                         and (
                             success_plan_product in ('gp', 'peo', 'usp')
                             and entity_id is not null
@@ -503,14 +514,14 @@ csoet_enhanced as (
                         )
                         then 'missing sales expected go live date | fake entity'
                     when
-                        sales_expected_go_live_date is not null
+                        of_expected_go_live_date is not null
                         and (
                             success_plan_product in ('gp', 'peo', 'usp')
                             and entity_id is null
                         )
                         then 'missing entity'
                     when
-                        sales_expected_go_live_date is not null
+                        of_expected_go_live_date is not null
                         and (
                             success_plan_product in ('gp', 'peo', 'usp')
                             and entity_id is not null
@@ -518,7 +529,7 @@ csoet_enhanced as (
                         )
                         then 'fake entity'
                     when
-                        sales_expected_go_live_date is null
+                        of_expected_go_live_date is null
                         and (
                             success_plan_product not in ('gp', 'peo', 'usp')
                             or (
@@ -536,13 +547,13 @@ csoet_enhanced as (
             false
         ) as is_client_ready,
         coalesce(
-            client_ready_date > client_ready_deadline_date_sales_gld
+            client_ready_date > client_ready_deadline_date_of_gld
             or (
                 client_ready_date is null
-                and current_date > client_ready_deadline_date_sales_gld
+                and current_date > client_ready_deadline_date_of_gld
             ),
             false
-        ) as is_client_readiness_delay_sales_gld,
+        ) as is_client_readiness_delay_of_gld,
         coalesce(
             client_ready_date > client_ready_deadline_date_current_gld
             or (
@@ -551,6 +562,14 @@ csoet_enhanced as (
             ),
             false
         ) as is_client_readiness_delay_current_gld,
+        coalesce(
+            client_ready_date > client_ready_deadline_date_target_gld
+            or (
+                client_ready_date is null
+                and current_date > client_ready_deadline_date_target_gld
+            ),
+            false
+        ) as is_client_readiness_delay_target_gld,
         coalesce(
             onboarding_date < order_form_signed_date
             and onboarding_date is not null
@@ -585,8 +604,9 @@ csoet_enhanced as (
             + count_peo_contracts_created
             + count_usp_contracts_created
         ) as count_total_contracts_created,
-        datediff(day, onboarding_date, sales_expected_go_live_date) as onboarding_days_sales_gld,
-        datediff(day, onboarding_date, current_expected_go_live_date) as onboarding_days_current_gld
+        datediff(day, onboarding_date, of_expected_go_live_date) as onboarding_days_of_gld,
+        datediff(day, onboarding_date, current_expected_go_live_date) as onboarding_days_current_gld,
+        datediff(day, onboarding_date, target_go_live_date) as onboarding_days_target_gld
 
     from
         csoe_transformed
@@ -619,14 +639,14 @@ final as (
         -- Dates --
         onboarding_date,
         success_plan_created_date,
-        success_plan_start_date,
         employee_onboarding_step_completion_date,
         client_ready_date,
-        client_ready_deadline_date_sales_gld,
+        client_ready_deadline_date_of_gld,
         client_ready_deadline_date_current_gld,
+        client_ready_deadline_date_target_gld,
         order_form_signed_date,
         order_form_start_date,
-        sales_expected_go_live_date,
+        of_expected_go_live_date,
         current_expected_go_live_date,
         target_go_live_date,
         actual_go_live_date,
@@ -638,8 +658,9 @@ final as (
         is_data_complete,
         is_onboarding_delayed,
         is_client_ready,
-        is_client_readiness_delay_sales_gld,
+        is_client_readiness_delay_of_gld,
         is_client_readiness_delay_current_gld,
+        is_client_readiness_delay_target_gld,
         is_onboarding_before_order_form,
 
         -- Numbers --
@@ -658,8 +679,9 @@ final as (
         count_usp_contracts_created,
         count_total_contracts_created_within_first_cycle,
         count_total_contracts_created,
-        onboarding_days_sales_gld,
-        onboarding_days_current_gld
+        onboarding_days_of_gld,
+        onboarding_days_current_gld,
+        onboarding_days_target_gld
 
     from
         csoet_enhanced

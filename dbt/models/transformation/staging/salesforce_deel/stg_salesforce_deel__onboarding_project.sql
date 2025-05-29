@@ -33,6 +33,9 @@ final as (
         onboarding_assignment_date_c::date as onboarding_assignment_date
 
     from {{ source('salesforce', 'onboarding_project_c') }}
+
+    where
+        not is_deleted
 )
 
 select *
