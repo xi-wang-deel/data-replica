@@ -17,14 +17,14 @@ with source as (
 final as (
 
     select
-        "estimated_receive_on" as estimated_receive_on,
+        "estimated_receive_on"::date as estimated_receive_on,
         "hofy_subsidiary_id" as hofy_subsidiary_id,
         "hofy_subsidiary_name" as hofy_subsidiary_name,
         "id" as id,
         "is_dropship" as is_dropship,
         "is_main_hofy_warehouse" as is_main_hofy_warehouse,
         "is_warehouse_in_core_country" as is_warehouse_in_core_country,
-        "ordered_on" as ordered_on,
+        "ordered_on"::date as ordered_on,
         "parent_product_category" as parent_product_category,
         "price_amount" as price_amount,
         "product_brand" as product_brand,
