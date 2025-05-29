@@ -60,12 +60,32 @@ view: deposit_reconciliations {
     description: "Journal Entry ID from NetSuite transaction lines"
   }
 
-
   dimension: contract_id {
     type: string
     group_label: " IDs"
     sql: ${TABLE}.contract_id ;;
     description: "References publiccontractid"
+  }
+
+  dimension: invoice_id_array {
+    type: string
+    group_label: " IDs"
+    sql: ${TABLE}.invoice_id_array ;;
+    description: "Array of invoice_id (child_invoice or credit note)"
+  }
+
+  dimension: organization_id {
+    type: string
+    group_label: " IDs"
+    sql: ${TABLE}.organization_id ;;
+    description: "Identifier for the organization responsible for the invoice"
+  }
+
+  dimension: recipient_legal_entity_id {
+    type: string
+    group_label: " IDs"
+    sql: ${TABLE}.recipient_legal_entity_id ;;
+    description: "ID of the legal entity that received the deposit or refund"
   }
 
   dimension: ns_transaction_id {
@@ -363,6 +383,48 @@ view: deposit_reconciliations {
     description: "Invoice updated at"
   }
 
+  dimension_group: dbt_valid_from {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date
+    ]
+    sql: ${TABLE}.dbt_valid_from ;;
+    group_label: "Snapshot Timestamps"
+    description: "First date from which this record is valid from in the snapshots"
+  }
+
+  dimension_group: dbt_valid_to {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date
+    ]
+    sql: ${TABLE}.dbt_valid_to ;;
+    group_label: "Snapshot Timestamps"
+    description: "First date from which this record is valid until in the snapshots. If null, still valid"
+  }
+
+  dimension_group: dbt_updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date
+    ]
+    sql: ${TABLE}.dbt_updated_at ;;
+    group_label: "Snapshot Timestamps"
+    description: "Time at which the record was updated in the snapshots"
+  }
+
+  dimension: report_type {
+    type: string
+    sql: ${TABLE}.report_type ;;
+    group_label: "Snapshot"
+    description: "Indicates if the data is coming from snapshot or live."
+  }
 #}
 
 }

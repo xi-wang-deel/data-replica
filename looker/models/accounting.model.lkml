@@ -6,10 +6,11 @@ include: "/looker/views/fintech/accounting/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
+include: "/looker/views/core/*/*dim_organization.view.lkml"
+include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
 include: "/looker/views/reporting/accounting/*/*rpt_accounting_invoice_events.view.lkml"
 include: "/looker/views/reporting/accounting/*/*rpt_accounting_invoice_events.view.lkml"
 include: "/looker/views/reporting/accounting/*/*rpt_country_manager_benefits_report_thanksben_allianz.view.lkml"
-
 
 ################
 #---EXPLORES---#
@@ -19,6 +20,18 @@ explore: deposit_reconciliations {
   description: "This table reconciles deposit data with NetSuite transaction lines, providing transactio details, currency, and amount comparisons to identify discrepancies and ensure data consistency"
   label: "NetSuite | Deposit Reconciliations"
   view_label: "» Deposit Reconciliations"
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${deposit_reconciliations.organization_id} = ${organization.id} ;;
+  }
+  join: recipient_legal_entity_details {
+    from: dim_legal_entity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${deposit_reconciliations.recipient_legal_entity_id} = ${recipient_legal_entity_details.legal_entity_id} ;;
+  }
 }
 
 explore: reconciliation_account_receivable {
