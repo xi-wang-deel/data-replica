@@ -143,6 +143,14 @@ view: +fact_success_organization_monthly {
       label: "CSM Manager (Current Date)"
       value: "csm_manager_name_current"
     }
+    allowed_value: {
+      label: "Golden Status (Reporting Date)"
+      value: "golden_status"
+    }
+    allowed_value: {
+      label: "Golden Status (12M)"
+      value: "golden_status_12m"
+    }
     default_value: "account_owner_region"
     description: "Select a dimension for the chart breakdowns."
   }
@@ -364,6 +372,8 @@ view: +fact_success_organization_monthly {
         when '{% parameter breakdown_dimension_parameter %}' = 'csm_name_current' then ${fact_success_organization_monthly.csm_name_current}
         when '{% parameter breakdown_dimension_parameter %}' = 'csm_manager_name' then ${fact_success_organization_monthly.csm_manager_name}
         when '{% parameter breakdown_dimension_parameter %}' = 'csm_manager_name_current' then ${fact_success_organization_monthly.csm_manager_name_current}
+        when '{% parameter breakdown_dimension_parameter %}' = 'golden_status' then ${fact_success_organization_monthly.is_golden_organization}
+        when '{% parameter breakdown_dimension_parameter %}' = 'golden_status_12m' then ${fact_success_organization_monthly.is_golden_organization_12m}
       end
     ;;
   }
@@ -954,6 +964,24 @@ view: +fact_success_organization_monthly {
     sql: ${total_time_to_close_escalations} / nullif(${count_closed_escalations},0);;
     type: number
     value_format_name: decimal_1
+  }
+
+  measure: avg_csat_score {
+    group_label: "CS Metrics"
+    label: "AVG CSAT Score"
+    description: "Rolling average (12 months) CSAT score (1 - 5) for the organization, based on all survey answers submitted up to the Reporting Month."
+    sql: ${avg_csat_score_} ;;
+    type: average
+    value_format_name: decimal_0
+  }
+
+  measure: avg_csat_score_2m {
+    group_label: "CS Metrics"
+    label: "AVG CSAT Score 2M"
+    description: "Rolling average (12 months) CSAT score (1 - 5) for the organization, based on all survey answers submitted up to 2 months prior to the Reporting Month."
+    sql: ${avg_csat_score_2m_} ;;
+    type: average
+    value_format_name: decimal_0
   }
 
 #}

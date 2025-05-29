@@ -1406,6 +1406,28 @@ measure: count_cs_dev_tickets {
       description: "% of Issues with L3_escalated tag Over total"
     }
 
+    measure: count_issues_created {
+      label: "Count Issues Created"
+      group_label: "General Measures"
+      type: number
+      value_format_name: decimal_0
+      sql:
+        count(distinct case when ${created_at_date} is not null then ${issue_id} end)
+      ;;
+      description: "Count of issues created."
+    }
+
+  measure: count_issues_resolved {
+    label: "Count Issues Resolved"
+    group_label: "General Measures"
+    type: number
+    value_format_name: decimal_0
+    sql:
+        count(distinct case when ${resolved_at_date} is not null then ${issue_id} end)
+      ;;
+    description: "Count of issues resolved."
+  }
+
   measure: count_declined {
     label: "Count Declined"
     type: count_distinct

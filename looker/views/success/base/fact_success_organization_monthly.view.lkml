@@ -1059,6 +1059,24 @@ view: fact_success_organization_monthly {
     value_format_name: usd_0
   }
 
+  dimension: avg_csat_score_ {
+    group_label: "Organization Dimensions"
+    label: "AVG CSAT Score"
+    type: number
+    sql: ${TABLE}.avg_csat_score ;;
+    description: "Rolling average (6 months) CSAT score (1 - 5) for the organization, based on all survey answers submitted up to the Reporting Month."
+    value_format_name: decimal_0
+  }
+
+  dimension: avg_csat_score_2m_ {
+    group_label: "Organization Dimensions"
+    label: "AVG CSAT Score 2M"
+    type: number
+    sql: ${TABLE}.avg_csat_score_2m ;;
+    description: "Rolling average (6 months) CSAT score (1 - 5) for the organization, based on all survey answers submitted up to 2 months prior to the Reporting Month."
+    value_format_name: decimal_0
+  }
+
 #}
 
 }

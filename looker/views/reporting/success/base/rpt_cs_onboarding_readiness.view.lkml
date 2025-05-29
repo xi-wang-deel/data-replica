@@ -175,19 +175,6 @@ view: rpt_cs_onboarding_readiness {
     description: "Creation date of the success plan"
   }
 
-  dimension_group: success_plan_start {
-    type: time
-    timeframes: [
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.success_plan_start_date ;;
-    description: "The date that the success plan started."
-  }
-
   dimension_group: employee_onboarding_step_completion {
     type: time
     timeframes: [
@@ -199,10 +186,10 @@ view: rpt_cs_onboarding_readiness {
     ]
     sql: ${TABLE}.employee_onboarding_step_completion_date ;;
     description: "Date when the client onboarded their employee(s):
-    * COR / Shield: Earliest Start Date of the organization's first shielded IC contract, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan.
-    * EOR: Earliest Start Date of the organization's first EOR contract, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan.
+    * COR / Shield: Earliest Start Date of the organization's first shielded IC contract, with a Start Date set on the same month as the OF Expected Go-Live Date for the Success Plan.
+    * EOR: Earliest Start Date of the organization's first EOR contract, with a Start Date set on the same month as the OF Expected Go-Live Date for the Success Plan.
     * GP: Date when the client added employees.
-    * IC: Earliest Start Date of the organization's first non-shielded IC contract, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan.
+    * IC: Earliest Start Date of the organization's first non-shielded IC contract, with a Start Date set on the same month as the OF Expected Go-Live Date for the Success Plan.
     * PEO: Date when the client added employees.
     * USP: Date when the client added employees."
   }
@@ -218,15 +205,15 @@ view: rpt_cs_onboarding_readiness {
     ]
     sql: ${TABLE}.client_ready_date ;;
     description: "Date from which the client is considered ready to be onboarded:
-    * COR / Shield: Earliest Creation Date of the organization's first shielded IC contract, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan.
-    * EOR: Earliest Creation Date of the organization's first EOR contract, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan.
+    * COR / Shield: Earliest Creation Date of the organization's first shielded IC contract, with a Start Date set on the same month as the OF Expected Go-Live Date for the Success Plan.
+    * EOR: Earliest Creation Date of the organization's first EOR contract, with a Start Date set on the same month as the OF Expected Go-Live Date for the Success Plan.
     * GP: Date when the organization uploaded the documents required for onboarding.
-    * IC: Earliest Creation Date of the organization's first non-shielded IC contract, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan.
+    * IC: Earliest Creation Date of the organization's first non-shielded IC contract, with a Start Date set on the same month as the OF Expected Go-Live Date for the Success Plan.
     * PEO: Date when an OBM was assigned to the Onboarding Project.
     * USP: Date when the organization uploaded the documents required for onboarding."
   }
 
-  dimension_group: client_ready_deadline_sales_gld {
+  dimension_group: client_ready_deadline_of_gld {
     type: time
     timeframes: [
       date,
@@ -235,14 +222,14 @@ view: rpt_cs_onboarding_readiness {
       quarter,
       year
     ]
-    sql: ${TABLE}.client_ready_deadline_date_sales_gld ;;
-    description: "Deadline date for the client to be ready to be onboarded, based on the Sales Expected Go Live Date - is the client is not ready by this date, the Onboarding teams should not be held accountable for any eventual onboarding delays:
-    * COR / Shield: 5 days prior to the Sales Expected Go Live Date.
-    * EOR: 5 days prior to the Sales Expected Go Live Date.
-    * GP: 10 days prior to the Sales Expected Go Live Date (or 40, in case of a specialized success plan - see is_specialized_gp flag).
-    * IC: 5 days prior to the Sales Expected Go Live Date.
-    * PEO: 30 days prior to the Sales Expected Go Live Date (or 30 business days in case the Success Plan also includes benefits).
-    * USP: 15 days prior to the Sales Expected Go Live Date."
+    sql: ${TABLE}.client_ready_deadline_date_of_gld ;;
+    description: "Deadline date for the client to be ready to be onboarded, based on the OF Expected Go-Live Date - is the client is not ready by this date, the Onboarding teams should not be held accountable for any eventual onboarding delays:
+    * COR / Shield: 5 days prior to the OF Expected Go-Live Date.
+    * EOR: 5 days prior to the OF Expected Go-Live Date.
+    * GP: 10 days prior to the OF Expected Go-Live Date (or 40, in case of a specialized success plan - see is_specialized_gp flag).
+    * IC: 5 days prior to the OF Expected Go-Live Date.
+    * PEO: 30 days prior to the OF Expected Go-Live Date (or 30 business days in case the Success Plan also includes benefits).
+    * USP: 15 days prior to the OF Expected Go-Live Date."
   }
 
   dimension_group: client_ready_deadline_current_gld {
@@ -255,13 +242,32 @@ view: rpt_cs_onboarding_readiness {
       year
     ]
     sql: ${TABLE}.client_ready_deadline_date_current_gld ;;
-    description: "Deadline date for the client to be ready to be onboarded, based on the Current Expected Go Live Date - is the client is not ready by this date, the Onboarding teams should not be held accountable for any eventual onboarding delays:
-    * COR / Shield: 5 days prior to the Current Expected Go Live Date.
-    * EOR: 5 days prior to the Current Expected Go Live Date.
-    * GP: 10 days prior to the Current Expected Go Live Date (or 40, in case of a specialized success plan - see is_specialized_gp flag).
-    * IC: 5 days prior to the Current Expected Go Live Date.
-    * PEO: 30 days prior to the Current Expected Go Live Date (or 30 business days in case the Success Plan also includes benefits).
-    * USP: 15 days prior to the Current Expected Go Live Date."
+    description: "Deadline date for the client to be ready to be onboarded, based on the Current Expected Go-Live Date - is the client is not ready by this date, the Onboarding teams should not be held accountable for any eventual onboarding delays:
+    * COR / Shield: 5 days prior to the Current Expected Go-Live Date.
+    * EOR: 5 days prior to the Current Expected Go-Live Date.
+    * GP: 10 days prior to the Current Expected Go-Live Date (or 40, in case of a specialized success plan - see is_specialized_gp flag).
+    * IC: 5 days prior to the Current Expected Go-Live Date.
+    * PEO: 30 days prior to the Current Expected Go-Live Date (or 30 business days in case the Success Plan also includes benefits).
+    * USP: 15 days prior to the Current Expected Go-Live Date."
+  }
+
+  dimension_group: client_ready_deadline_target_gld {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.client_ready_deadline_date_target_gld ;;
+    description: "Deadline date for the client to be ready to be onboarded, based on the Target Go-Live Date - is the client is not ready by this date, the Onboarding teams should not be held accountable for any eventual onboarding delays:
+    * COR / Shield: 5 days prior to the Target Go-Live Date.
+    * EOR: 5 days prior to the Target Go-Live Date.
+    * GP: 10 days prior to the Target Go-Live Date (or 40, in case of a specialized success plan - see is_specialized_gp flag).
+    * IC: 5 days prior to the Target Go-Live Date.
+    * PEO: 30 days prior to the Target Go-Live Date (or 30 business days in case the Success Plan also includes benefits).
+    * USP: 15 days prior to the Target Go-Live Date."
   }
 
   dimension_group: order_form_signed {
@@ -290,7 +296,7 @@ view: rpt_cs_onboarding_readiness {
     description: "The first date for which the deal is active"
   }
 
-  dimension_group: sales_expected_go_live {
+  dimension_group: of_expected_go_live {
     type: time
     timeframes: [
       date,
@@ -299,8 +305,8 @@ view: rpt_cs_onboarding_readiness {
       quarter,
       year
     ]
-    sql: ${TABLE}.sales_expected_go_live_date ;;
-    description: "Go-live date Sales committed to within the Order Form (same as expected_first_payroll_start_date)."
+    sql: ${TABLE}.of_expected_go_live_date ;;
+    description: "Go-live date Sales committed to within the Order Form."
   }
 
   dimension_group: current_expected_go_live {
@@ -391,7 +397,7 @@ view: rpt_cs_onboarding_readiness {
     sql: ${TABLE}.is_data_complete ;;
     description: "Flag that determines whether or not the record can be considered complete from a data availability standpoint - in order to be considered complete, the record must:
     * Have an Entity ID, if the product is GP, PEO or USP
-    * Have a Sales Expected Go Live Date"
+    * Have a OF Expected Go-Live Date"
     html:
     {% if value == 'No' %}
     <p style="color: white; background-color: #F03F3F;">{{ value }}</p>
@@ -405,7 +411,9 @@ view: rpt_cs_onboarding_readiness {
     group_label: "Flags"
     type: yesno
     sql: ${TABLE}.is_onboarding_delayed ;;
-    description: "Flag that determines whether or not the onboarding is delayed for the Success Plan + Product combination, based on the comparison between Actual Go Live Date Corrected (or lack of one) and Sales Expected Go Live Date."
+    description: "Depends on the success plan type, and returns TRUE if:
+    * Core, IC, EOR & COR: Actual Go-Live Date (or Current Date, if it hasn't gone live yet) is more than 35 days beyond Target Go-Live Date.
+    * PEO, GP, Embedded Payroll, Managed USP: Actual Go-Live Month (or Current Month, if it hasn't gone live yet) is later than Target Go-Live Month."
     html:
     {% if value == 'Yes' %}
     <p style="color: white; background-color: #F03F3F;">{{ value }}</p>
@@ -429,11 +437,11 @@ view: rpt_cs_onboarding_readiness {
     ;;
   }
 
-  dimension: is_client_readiness_delay_sales_gld {
+  dimension: is_client_readiness_delay_of_gld {
     group_label: "Flags"
     type: yesno
-    sql: ${TABLE}.is_client_readiness_delay_sales_gld ;;
-    description: "Flag that determines whether or not the client's not ready for onboarding on time, based on the Sales Expected Go Live Date (comparison between Client Ready Date and Client Ready Deadline Date Sales GLD)."
+    sql: ${TABLE}.is_client_readiness_delay_of_gld ;;
+    description: "Flag that determines whether or not the client's not ready for onboarding on time, based on the OF Expected Go-Live Date (comparison between Client Ready Date and Client Ready Deadline Date Sales GLD)."
     html:
     {% if value == 'Yes' %}
     <p style="color: white; background-color: #F03F3F;">{{ value }}</p>
@@ -447,7 +455,21 @@ view: rpt_cs_onboarding_readiness {
     group_label: "Flags"
     type: yesno
     sql: ${TABLE}.is_client_readiness_delay_current_gld ;;
-    description: "Flag that determines whether or not the client's not ready for onboarding on time, based on the Current Expected Go Live Date (comparison between Client Ready Date and Client Ready Deadline Date Current GLD)."
+    description: "Flag that determines whether or not the client's not ready for onboarding on time, based on the Current Expected Go-Live Date (comparison between Client Ready Date and Client Ready Deadline Date Current GLD)."
+    html:
+    {% if value == 'Yes' %}
+    <p style="color: white; background-color: #F03F3F;">{{ value }}</p>
+    {% elsif value == 'No' %}
+    <p style="color: black;">{{ value }}</p>
+    {% endif %}
+    ;;
+  }
+
+  dimension: is_client_readiness_delay_target_gld {
+    group_label: "Flags"
+    type: yesno
+    sql: ${TABLE}.is_client_readiness_delay_target_gld ;;
+    description: "Flag that determines whether or not the client's not ready for onboarding on time, based on the Target Go-Live Date (comparison between Client Ready Date and Client Ready Deadline Date Target GLD)."
     html:
     {% if value == 'Yes' %}
     <p style="color: white; background-color: #F03F3F;">{{ value }}</p>
@@ -483,7 +505,7 @@ view: rpt_cs_onboarding_readiness {
     group_label: "Metrics"
     type: string
     sql: ${TABLE}.count_cor_contracts_created_within_first_cycle ;;
-    description: "Count of shielded IC contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
+    description: "Count of shielded IC contracts created, with a Start Date set on the same month as the OF Expected Go-Live Date for the Success Plan or after."
     hidden: yes
   }
 
@@ -491,7 +513,7 @@ view: rpt_cs_onboarding_readiness {
     group_label: "Metrics"
     type: string
     sql: ${TABLE}.count_cor_contracts_created ;;
-    description: "Count of shielded IC contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
+    description: "Count of shielded IC contracts created, with a Start Date set on the same month as the OF Expected Go-Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
     hidden: yes
   }
 
@@ -499,7 +521,7 @@ view: rpt_cs_onboarding_readiness {
     group_label: "Metrics"
     type: string
     sql: ${TABLE}.count_eor_contracts_created_within_first_cycle ;;
-    description: "Count of EOR contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
+    description: "Count of EOR contracts created, with a Start Date set on the same month as the OF Expected Go-Live Date for the Success Plan or after."
     hidden: yes
   }
 
@@ -507,7 +529,7 @@ view: rpt_cs_onboarding_readiness {
     group_label: "Metrics"
     type: string
     sql: ${TABLE}.count_eor_contracts_created ;;
-    description: "Count of EOR contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
+    description: "Count of EOR contracts created, with a Start Date set on the same month as the OF Expected Go-Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
     hidden: yes
   }
 
@@ -515,7 +537,7 @@ view: rpt_cs_onboarding_readiness {
     group_label: "Metrics"
     type: string
     sql: ${TABLE}.count_ic_contracts_created_within_first_cycle ;;
-    description: "Count of non-shielded IC contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
+    description: "Count of non-shielded IC contracts created, with a Start Date set on the same month as the OF Expected Go-Live Date for the Success Plan or after."
     hidden: yes
   }
 
@@ -523,7 +545,7 @@ view: rpt_cs_onboarding_readiness {
     group_label: "Metrics"
     type: string
     sql: ${TABLE}.count_ic_contracts_created ;;
-    description: "Count of non-shielded IC contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
+    description: "Count of non-shielded IC contracts created, with a Start Date set on the same month as the OF Expected Go-Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
     hidden: yes
   }
 
@@ -531,7 +553,7 @@ view: rpt_cs_onboarding_readiness {
     group_label: "Metrics"
     type: string
     sql: ${TABLE}.count_gp_contracts_created_within_first_cycle ;;
-    description: "Count of GP contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
+    description: "Count of GP contracts created, with a Start Date set on the same month as the OF Expected Go-Live Date for the Success Plan or after."
     hidden: yes
   }
 
@@ -539,7 +561,7 @@ view: rpt_cs_onboarding_readiness {
     group_label: "Metrics"
     type: string
     sql: ${TABLE}.count_gp_contracts_created ;;
-    description: "Count of GP contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
+    description: "Count of GP contracts created, with a Start Date set on the same month as the OF Expected Go-Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
     hidden: yes
   }
 
@@ -547,7 +569,7 @@ view: rpt_cs_onboarding_readiness {
     group_label: "Metrics"
     type: string
     sql: ${TABLE}.count_peo_contracts_created_within_first_cycle ;;
-    description: "Count of PEO contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
+    description: "Count of PEO contracts created, with a Start Date set on the same month as the OF Expected Go-Live Date for the Success Plan or after."
     hidden: yes
   }
 
@@ -555,7 +577,7 @@ view: rpt_cs_onboarding_readiness {
     group_label: "Metrics"
     type: string
     sql: ${TABLE}.count_peo_contracts_created ;;
-    description: "Count of PEO contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
+    description: "Count of PEO contracts created, with a Start Date set on the same month as the OF Expected Go-Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
     hidden: yes
   }
 
@@ -563,7 +585,7 @@ view: rpt_cs_onboarding_readiness {
     group_label: "Metrics"
     type: string
     sql: ${TABLE}.count_usp_contracts_created_within_first_cycle ;;
-    description: "Count of USP contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
+    description: "Count of USP contracts created, with a Start Date set on the same month as the OF Expected Go-Live Date for the Success Plan or after."
     hidden: yes
   }
 
@@ -571,7 +593,7 @@ view: rpt_cs_onboarding_readiness {
     group_label: "Metrics"
     type: string
     sql: ${TABLE}.count_usp_contracts_created ;;
-    description: "Count of USP contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
+    description: "Count of USP contracts created, with a Start Date set on the same month as the OF Expected Go-Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
     hidden: yes
   }
 
@@ -579,7 +601,7 @@ view: rpt_cs_onboarding_readiness {
     group_label: "Metrics"
     type: string
     sql: ${TABLE}.count_total_contracts_created_within_first_cycle ;;
-    description: "Count of total COR (SHD), EOR, IC, GP, PEO and USP contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after."
+    description: "Count of total COR (SHD), EOR, IC, GP, PEO and USP contracts created, with a Start Date set on the same month as the OF Expected Go-Live Date for the Success Plan or after."
     hidden: yes
   }
 
@@ -587,15 +609,15 @@ view: rpt_cs_onboarding_readiness {
     group_label: "Metrics"
     type: string
     sql: ${TABLE}.count_total_contracts_created ;;
-    description: "Count of COR (SHD), EOR, IC, GP, PEO and USP contracts created, with a Start Date set on the same month as the Sales Expected Go Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
+    description: "Count of COR (SHD), EOR, IC, GP, PEO and USP contracts created, with a Start Date set on the same month as the OF Expected Go-Live Date for the Success Plan or after, and before the Success Plan Closed Date (if it exists)."
     hidden: yes
   }
 
-  dimension: onboarding_days_sales_gld_ {
+  dimension: onboarding_days_of_gld_ {
     group_label: "Metrics"
     type: string
-    sql: ${TABLE}.onboarding_days_sales_gld ;;
-    description: "Number of days between Onboarding Date and Sales Expected Go Live Date."
+    sql: ${TABLE}.onboarding_days_of_gld ;;
+    description: "Number of days between Onboarding Date and OF Expected Go-Live Date."
     hidden: yes
   }
 
@@ -603,7 +625,15 @@ view: rpt_cs_onboarding_readiness {
     group_label: "Metrics"
     type: string
     sql: ${TABLE}.onboarding_days_current_gld ;;
-    description: "Number of days between Onboarding Date and Current Expected Go Live Date."
+    description: "Number of days between Onboarding Date and Current Expected Go-Live Date."
+    hidden: yes
+  }
+
+  dimension: onboarding_days_target_gld_ {
+    group_label: "Metrics"
+    type: string
+    sql: ${TABLE}.onboarding_days_target_gld ;;
+    description: "Number of days between Onboarding Date and Target Go-Live Date."
     hidden: yes
   }
 #}

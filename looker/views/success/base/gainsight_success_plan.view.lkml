@@ -258,7 +258,7 @@ view: gainsight_success_plan {
     group_label: "SP Onboarding Dimensions"
     type: number
     sql: ${TABLE}.target_gld_delta ;;
-    description: "Number of days between the Sales Expected Go-Live Date and Target Go-Live Date for a CS Success Plan Onboarding."
+    description: "Number of days between the OF Expected Go-Live Date and Target Go-Live Date for a CS Success Plan Onboarding."
   }
 
   dimension: days_onboarding_closure {
@@ -289,11 +289,11 @@ view: gainsight_success_plan {
     description: "Expected # of offboardings as confirmed by the OBM with the client at the commencement of mass termination."
   }
 
-  dimension: expected_first_payroll_start_date {
+  dimension: of_expected_go_live_date {
     group_label: "Success Plan Dates"
     type: date
-    sql: ${TABLE}.expected_first_payroll_start_date ;;
-    description: "Expected start date coming from the opportunity product which is linked to the onboarding project"
+    sql: ${TABLE}.of_expected_go_live_date ;;
+    description: "Go-live date Sales committed to within the Order Form.."
   }
 
   dimension: mutual_action_plan {
@@ -454,14 +454,7 @@ view: gainsight_success_plan {
     group_label: "SP Onboarding Dimensions"
     type: yesno
     sql: ${TABLE}.has_target_gld_delta ;;
-    description: "Returns TRUE when Target Go-Live Date is greater than Sales Expected Go-Live Date."
-  }
-
-  dimension: start_date {
-    group_label: "Success Plan Dates"
-    type: date
-    sql: ${TABLE}.start_date ;;
-    description: "The date that the success plan actually started"
+    description: "Returns TRUE when Target Go-Live Date is greater than OF Expected Go-Live Date."
   }
 
   dimension: closed_date {

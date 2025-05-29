@@ -52,7 +52,7 @@ view:  +cs_onboarding {
       success_plan_name,
       obm,
       success_plan_type,
-      sales_expected_go_live_date,
+      of_expected_go_live_date,
       current_expected_go_live_date,
       latest_commitment_month,
       actual_go_live_date,
@@ -78,7 +78,7 @@ view:  +cs_onboarding {
       cs_onboarding.success_plan_type,
       cs_onboarding.product,
       cs_onboarding.days_obm_assigned_to_first_status_movement,
-      cs_onboarding.sales_expected_go_live_date,
+      cs_onboarding.of_expected_go_live_date,
       cs_onboarding.current_expected_go_live_date,
       cs_onboarding.target_go_live_date,
       cs_onboarding.target_gld_delta,
@@ -127,7 +127,7 @@ view:  +cs_onboarding {
     type: count_distinct
     sql: ${TABLE}.success_plan_id ;;
     filters: [gainsight_activity_timeline.is_client_readiness_delay: "No"]
-    description: "Count distinct success plans that are not affected by client delays."
+    description: "Count distinct success plans where no Client related timeline update activity (aka Delay) is logged."
     value_format_name: decimal_0
     drill_fields: [success_plan_detail_v3*]
   }
@@ -252,7 +252,9 @@ view:  +cs_onboarding {
     label: "Count SPs Completed On Time"
     type: count_distinct
     sql: ${TABLE}.success_plan_id ;;
-    description: "Count distinct success plans completed on time."
+    description: "Count distinct success plans completed on time.
+    * Core, IC, EOR & COR: Actual Go-Live Date is within 35 days of Target Go-Live Date.
+    * PEO, GP, Embedded Payroll, Managed USP: On time if Actual Go-Live Date is in the same or earlier month as Target Go-Live Date."
     filters: [is_completed_on_time: "yes"]
     drill_fields: [success_plan_detail_v3*]
     value_format_name: decimal_0
@@ -263,7 +265,9 @@ view:  +cs_onboarding {
     label: "% SPs Completed On Time"
     type: number
     sql: ${count_success_plan_completed_on_time} / nullif(${count_success_plan},0) ;;
-    description: "Percentage of success plans completed on time."
+    description: "Percentage of success plans completed on time.
+    * Core, IC, EOR & COR: Actual Go-Live Date is within 35 days of Target Go-Live Date.
+    * PEO, GP, Embedded Payroll, Managed USP: On time if Actual Go-Live Date is in the same or earlier month as Target Go-Live Date."
     drill_fields: [success_plan_detail_v3*]
     value_format_name: percent_0
   }
@@ -273,7 +277,9 @@ view:  +cs_onboarding {
     label: "Count SPs Completed On Time (exc. delays)"
     type: count_distinct
     sql: ${TABLE}.success_plan_id ;;
-    description: "Count distinct success plans completed on time, excluding OBM preventable delays."
+    description: "Count distinct success plans completed on time, excluding OBM preventable delays.
+    * Core, IC, EOR & COR: Actual Go-Live Date is within 35 days of Target Go-Live Date.
+    * PEO, GP, Embedded Payroll, Managed USP: On time if Actual Go-Live Date is in the same or earlier month as Target Go-Live Date."
     filters: [is_completed_on_time_excluding_delays: "yes"]
     drill_fields: [success_plan_detail_v3*]
     value_format_name: decimal_0
@@ -284,7 +290,9 @@ view:  +cs_onboarding {
     label: "% SPs Completed On Time (exc. delays)"
     type: number
     sql: ${count_success_plan_completed_on_time_excluding_delays} / nullif(${count_success_plan},0) ;;
-    description: "Percentage of success plans completed on time, excluding OBM preventable delays."
+    description: "Percentage of success plans completed on time, excluding OBM preventable delays.
+    * Core, IC, EOR & COR: Actual Go-Live Date is within 35 days of Target Go-Live Date.
+    * PEO, GP, Embedded Payroll, Managed USP: On time if Actual Go-Live Date is in the same or earlier month as Target Go-Live Date."
     drill_fields: [success_plan_detail_v3*]
     value_format_name: percent_0
   }
@@ -294,7 +302,9 @@ view:  +cs_onboarding {
     label: "Count SPs Commitment Delivery"
     type: count_distinct
     sql: ${TABLE}.success_plan_id ;;
-    description: "Count distinct success plans counting towards the commitment delivery."
+    description: "Count distinct success plans counting towards the commitment delivery.
+    * Core, IC, EOR & COR: Actual Go-Live Date is within 35 days of Current Expected Go-Live Date.
+    * PEO, GP, Embedded Payroll, Managed USP: On time if Actual Go-Live Date is in the same or earlier month as Current Expected Go-Live Date."
     filters: [is_commitment_delivery: "yes"]
     drill_fields: [success_plan_detail_v3*]
     value_format_name: decimal_0
@@ -305,7 +315,9 @@ view:  +cs_onboarding {
     label: "% SPs Commitment Delivery"
     type: number
     sql: ${count_success_plan_commitment_delivery} / nullif(${count_success_plan},0) ;;
-    description: "Percentage of success plans counting towards the commitment delivery."
+    description: "Percentage of success plans counting towards the commitment delivery.
+    * Core, IC, EOR & COR: Actual Go-Live Date is within 35 days of Current Expected Go-Live Date.
+    * PEO, GP, Embedded Payroll, Managed USP: On time if Actual Go-Live Date is in the same or earlier month as Current Expected Go-Live Date."
     drill_fields: [success_plan_detail_v3*]
     value_format_name: percent_0
   }
@@ -315,7 +327,9 @@ view:  +cs_onboarding {
     label: "Count SPs Commitment Delivery (exc. delays)"
     type: count_distinct
     sql: ${TABLE}.success_plan_id ;;
-    description: "Count distinct success plans counting towards the commitment delivery, excluding OBM preventable delays."
+    description: "Count distinct success plans counting towards the commitment delivery, excluding OBM preventable delays.
+    * Core, IC, EOR & COR: Actual Go-Live Date is within 35 days of Current Expected Go-Live Date.
+    * PEO, GP, Embedded Payroll, Managed USP: On time if Actual Go-Live Date is in the same or earlier month as Current Expected Go-Live Date."
     filters: [is_commitment_delivery_excluding_delays: "yes"]
     drill_fields: [success_plan_detail_v3*]
     value_format_name: decimal_0
@@ -326,7 +340,9 @@ view:  +cs_onboarding {
     label: "% SPs Commitment Delivery (exc. delays)"
     type: number
     sql: ${count_success_plan_commitment_delivery_excluding_delays} / nullif(${count_success_plan},0) ;;
-    description: "Percentage of success plans counting towards the commitment delivery, excluding OBM preventable delays."
+    description: "Percentage of success plans counting towards the commitment delivery, excluding OBM preventable delays.
+    * Core, IC, EOR & COR: Actual Go-Live Date is within 35 days of Current Expected Go-Live Date.
+    * PEO, GP, Embedded Payroll, Managed USP: On time if Actual Go-Live Date is in the same or earlier month as Current Expected Go-Live Date."
     drill_fields: [success_plan_detail_v3*]
     value_format_name: percent_0
   }
@@ -445,7 +461,7 @@ view:  +cs_onboarding {
     group_label: "Contract Metrics"
     type: sum
     sql: ${TABLE}.sales_expected_first_pay_cycle_quantity ;;
-    description: "Sum of the first pay-cycle expected sales quantity"
+    description: "First pay-cycle expected based on Order Form commitment. Auto-populated from Salesforce. Unpivoted from product specific total expected sales quantities."
     drill_fields: [detail*]
   }
 
@@ -467,9 +483,9 @@ view:  +cs_onboarding {
     group_label: "Contract Metrics"
     type: sum
     sql: ${TABLE}.activated_contracts ;;
-    description: "Number of activated contracts within the success plan scope - by product:
-    * GP, PEO, USP: Between Actual Go-Live Month Corrected and Closed Month + 3 months.
-    * Other: Between Sales Expected Go-Live Month and Closed Month + 3 months."
+    description: "Number of activated contracts contracts with first generated invoice within the success plan scope (by product). In case there are no generated invoices, default to First Revenue Date / Activation Date / Creation Date - in this order:
+    * GP, PEO, USP: Between Actual Go-Live Month (or Current Expected Go-Live Month) and Closed Month + 3 months.
+    * Other: Between Current Expected Go-Live Month / OF Go-Live Month and Closed Month + 3 months."
     drill_fields: [detail*]
   }
 
@@ -477,9 +493,9 @@ view:  +cs_onboarding {
     group_label: "Contract Metrics"
     type: sum
     sql: ${TABLE}.activated_contracts_project_duration ;;
-    description: "Number of activated contracts within the success plan scope - by product, during the duration of the project:
-    * GP, PEO, USP: Between Actual Go-Live Date Corrected and Closed Date.
-    * Other: Between Sales Expected Go-Live Date and Closed Date."
+    description: "Number of activated contracts contracts with first generated invoice within the duration of the success plan (by product). In case there are no generated invoices, default to First Revenue Date / Activation Date / Creation Date - in this order:
+    * GP, PEO, USP: Between Actual Go-Live Date (or Current Expected Go-Live Date) and Closed Date.
+    * Other: Between Current Expected Go-Live Date / OF Expected Go-Live Date and Closed Date."
     drill_fields: [detail*]
   }
 
@@ -487,9 +503,9 @@ view:  +cs_onboarding {
     group_label: "Contract Metrics"
     type: sum
     sql: ${TABLE}.activated_contracts_first_cycle ;;
-    description: "SNumber of activated contracts within the success plan scope - by product:
-    * GP, PEO, USP: Within Actual Go-Live Month Corrected.
-    * Other: Within Sales Expected Go-Live Month."
+    description: "Number of activated contracts contracts with first generated invoice within the first cycle of the success plan (by product). In case there are no generated invoices, default to First Revenue Date / Activation Date / Creation Date - in this order:
+    * GP, PEO, USP: Within Actual Go-Live Month (or Current Expected Go-Live Month / OF Expected Go-Live Month).
+    * Other: Within Current Expected Go-Live Month."
     drill_fields: [detail*]
   }
 

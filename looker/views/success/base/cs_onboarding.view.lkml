@@ -61,12 +61,12 @@ view: cs_onboarding {
     description: "GS unique ID for the success plan object."
   }
 
-  dimension: gs_creator_id {
-    group_label: "SP FKs"
-    type: string
-    sql: ${TABLE}.gs_creator_id ;;
-    description: "GS User ID for the user that created the success plan."
-  }
+#  dimension: gs_creator_id {
+#    group_label: "SP FKs"
+#    type: string
+#    sql: ${TABLE}.gs_creator_id ;;
+#    description: "GS User ID for the user that created the success plan."
+#  }
 
   dimension: sf_owner_id {
     group_label: "SP FKs"
@@ -75,40 +75,40 @@ view: cs_onboarding {
     description: "Identifier for a user (Deel employee) in Salesforce."
   }
 
-  dimension: gs_owner_id {
-    group_label: "SP FKs"
-    type: string
-    sql: ${TABLE}.gs_owner_id ;;
-    description: "Identifier for the owner of the success plan, usually the OBM."
-  }
+#  dimension: gs_owner_id {
+#    group_label: "SP FKs"
+#    type: string
+#    sql: ${TABLE}.gs_owner_id ;;
+#    description: "Identifier for the owner of the success plan, usually the OBM."
+#  }
 
-  dimension: pim_id {
-    group_label: "SP FKs"
-    type: string
-    sql: ${TABLE}.pim_id ;;
-    description: "Payroll Implementation Manager ID."
-  }
+#  dimension: pim_id {
+#    group_label: "SP FKs"
+#    type: string
+#    sql: ${TABLE}.pim_id ;;
+#    description: "Payroll Implementation Manager ID."
+#  }
 
-  dimension: gs_manager_id {
-    group_label: "SP FKs"
-    type: string
-    sql: ${TABLE}.gs_manager_id ;;
-    description: "Identifier for the manager of the success plan owner."
-  }
+#  dimension: gs_manager_id {
+#    group_label: "SP FKs"
+#    type: string
+#    sql: ${TABLE}.gs_manager_id ;;
+#    description: "Identifier for the manager of the success plan owner."
+#  }
 
-  dimension: success_plan_type_id {
-    group_label: "SP FKs"
-    type: string
-    sql: ${TABLE}.success_plan_type_id ;;
-    description: "GS type ID for the success plan."
-  }
+#  dimension: success_plan_type_id {
+#    group_label: "SP FKs"
+#    type: string
+#    sql: ${TABLE}.success_plan_type_id ;;
+#    description: "GS type ID for the success plan."
+#  }
 
-  dimension: gs_company_id {
-    group_label: "SP FKs"
-    type: string
-    sql: ${TABLE}.gs_company_id ;;
-    description: "GS company ID associated with the success plan."
-  }
+#  dimension: gs_company_id {
+#    group_label: "SP FKs"
+#    type: string
+#    sql: ${TABLE}.gs_company_id ;;
+#    description: "GS company ID associated with the success plan."
+#  }
 
   dimension: organization_id {
     group_label: "SP FKs"
@@ -131,12 +131,12 @@ view: cs_onboarding {
     description: "Entity number - this is sourced from the GS field: vitaly_entity_id_gc."
   }
 
-  dimension: status_id {
-    group_label: "SP FKs"
-    type: string
-    sql: ${TABLE}.status_id ;;
-    description: "GS status ID associated with the success plan."
-  }
+#  dimension: status_id {
+#    group_label: "SP FKs"
+#    type: string
+#    sql: ${TABLE}.status_id ;;
+#    description: "GS status ID associated with the success plan."
+#  }
 
   dimension: sf_opportunity_id {
     group_label: "SP FKs"
@@ -529,7 +529,7 @@ view: cs_onboarding {
     group_label: "Revenue Dimensions"
     type: number
     sql: ${TABLE}.sales_expected_first_pay_cycle_quantity ;;
-    description: "First pay-cycle expected sales quantity"
+    description: "First pay-cycle expected based on Order Form commitment. Auto-populated from Salesforce. Unpivoted from product specific total expected sales quantities."
   }
 
   dimension: employees_onboarded {
@@ -550,27 +550,27 @@ view: cs_onboarding {
     group_label: "Contract Dimensions"
     type: number
     sql: ${TABLE}.activated_contracts ;;
-    description: "Number of activated contracts within the success plan scope - by product:
-    * GP, PEO, USP: Between Actual Go-Live Month Corrected and Closed Month + 3 months.
-    * Other: Between Sales Expected Go-Live Month and Closed Month + 3 months."
+    description: "Number of activated contracts contracts with first generated invoice within the success plan scope (by product). In case there are no generated invoices, default to First Revenue Date / Activation Date / Creation Date - in this order::
+    * GP, PEO, USP: Between Actual Go-Live Month and Closed Month + 3 months.
+    * Other: Between Current Expected Go-Live Month / OF Expected Go-Live Month and Closed Month + 3 months."
   }
 
   dimension: activated_contracts_project_duration {
     group_label: "Contract Dimensions"
     type: number
     sql: ${TABLE}.activated_contracts_project_duration ;;
-    description: "Number of activated contracts within the success plan scope - by product, during the duration of the project:
+    description: "Number of activated contracts contracts with first generated invoice within the duration of the success plan (by product). In case there are no generated invoices, default to First Revenue Date / Activation Date / Creation Date - in this order::
     * GP, PEO, USP: Between Actual Go-Live Date and Closed Date.
-    * Other: Between Sales Expected Go-Live Date and Closed Date."
+    * Other: Between Current Expected Go-Live Date / OF Expected Go-Live Date and Closed Date."
   }
 
   dimension: activated_contracts_first_cycle {
     group_label: "Contract Dimensions"
     type: number
     sql: ${TABLE}.activated_contracts_first_cycle ;;
-    description: "Number of activated contracts within the success plan scope - by product:
-    * GP, PEO, USP: Within Actual Go-Live Month Corrected.
-    * Other: Within Sales Expected Go-Live Month."
+    description: "Number of activated contracts contracts with first generated invoice within the first cycle of the success plan (by product). In case there are no generated invoices, default to First Revenue Date / Activation Date / Creation Date - in this order:
+    * GP, PEO, USP: Within Actual Go-Live Month.
+    * Other: Within Current Expected Go-Live Month / OF Expected Go-Live Month."
   }
 
   dimension: initial_mrr_sales {
@@ -619,7 +619,7 @@ view: cs_onboarding {
     group_label: "SP Dimensions"
     type: number
     sql: ${TABLE}.target_gld_delta ;;
-    description: "Number of days between the Sales Expected Go-Live Date and Target Go-Live Date for a CS Success Plan Onboarding."
+    description: "Number of days between the OF Expected Go-Live Date and Target Go-Live Date for a CS Success Plan Onboarding."
   }
 
   dimension: days_onboarding_closure {
@@ -629,10 +629,10 @@ view: cs_onboarding {
     description: "Number of days between Active Date and Closed Date for a CS Success Plan Onboarding."
   }
 
-  dimension: days_onboarding_completion {
+  dimension: days_onboarding_go_live {
     group_label: "SP Dimensions"
     type: number
-    sql: ${TABLE}.days_onboarding_completion ;;
+    sql: ${TABLE}.days_onboarding_go_live ;;
     description: "Number of days between Active Date and Actual Go-Live Date."
   }
 
@@ -689,7 +689,7 @@ view: cs_onboarding {
     group_label: "SP Flags"
     type: yesno
     sql: ${TABLE}.has_target_gld_delta ;;
-    description: "Returns TRUE when Target Go-Live Date is greater than Sales Expected Go-Live Date."
+    description: "Returns TRUE when Target Go-Live Date is greater than OF Expected Go-Live Date."
   }
 
   dimension: is_included_in_delay_analysis {
@@ -711,9 +711,8 @@ view: cs_onboarding {
     type: yesno
     sql: ${TABLE}.is_completed_on_time ;;
     description: "Boolean that determines whether a success plan was completed on time. The evaluation is based on the type of success plan (core, ic, eor, cor, peo, gp, or embedded payroll) and associated milestone dates. The key conditions are:
-    * Core, IC, EOR & COR: Actual Go-Live Date is within 35 days of Sales Expected Go-Live Date.
-    * PEO: On time if Actual Go-Live Date is in the same or earlier month as Sales Expected Go-Live Date.
-    * GP/Embedded Payroll: On time if Actual Go-Live Date is in the same or earlier month as Sales Expected Go-Live Date."
+    * Core, IC, EOR & COR: Actual Go-Live Date is within 35 days of Target Go-Live Date.
+    * PEO, GP, Embedded Payroll, Managed USP: On time if Actual Go-Live Date is in the same or earlier month as Target Go-Live Date."
   }
 
   dimension: is_completed_on_time_excluding_delays {
@@ -721,9 +720,8 @@ view: cs_onboarding {
     type: yesno
     sql: ${TABLE}.is_completed_on_time_excluding_delays ;;
     description: "Boolean that determines whether a success plan was completed on time, excluding OBM preventable delays. If there is at least 1 JIRA ticket where is_delay_obm_preventable = 'Yes' associated with the organization, it defaults to TRUE. Otherwise, it follows the same logic as is_completed_on_time:
-    * Core, IC, EOR & COR: Actual Go-Live Date is within 35 days of Sales Expected Go-Live Date.
-    * PEO: On time if Actual Go-Live Date is in the same or earlier month as Sales Expected Go-Live Date.
-    * GP/Embedded Payroll: On time if Actual Go-Live Date is in the same or earlier month as Sales Expected Go-Live Date."
+    * Core, IC, EOR & COR: Actual Go-Live Date is within 35 days of Target Go-Live Date.
+    * PEO, GP, Embedded Payroll, Managed USP: On time if Actual Go-Live Date is in the same or earlier month as Target Go-Live Date."
   }
 
   dimension: is_commitment_delivery {
@@ -732,8 +730,7 @@ view: cs_onboarding {
     sql: ${TABLE}.is_commitment_delivery ;;
     description: "Boolean that determines whether a success plan counted towards the monthly commitment delivery. The evaluation is based on the type of success plan (core, ic, eor, cor, peo, gp, or embedded payroll) and associated milestone dates. The key conditions are:
     * Core, IC, EOR & COR: Actual Go-Live Date is within 35 days of Current Expected Go-Live Date.
-    * PEO: On time if Actual Go-Live Date is in the same or earlier month as Current Expected Go-Live Date.
-    * GP/Embedded Payroll: On time if Actual Go-Live Date is in the same or earlier month as Current Expected Go-Live Date."
+    * PEO, GP, Embedded Payroll, Managed USP: On time if Actual Go-Live Date is in the same or earlier month as Current Expected Go-Live Date."
   }
 
   dimension: is_commitment_delivery_excluding_delays {
@@ -742,8 +739,7 @@ view: cs_onboarding {
     sql: ${TABLE}.is_commitment_delivery_excluding_delays ;;
     description: "Boolean that determines whether a success plan counted towards the monthly commitment delivery, excluding OBM preventable delays. If there is at least 1 JIRA ticket where is_delay_obm_preventable = 'Yes' associated with the organization, it defaults to TRUE. Otherwise, it follows the same logic as is_commitment_delivery:
     * Core, IC, EOR & COR: Actual Go-Live Date is within 35 days of Current Expected Go-Live Date.
-    * PEO: On time if Actual Go-Live Date is in the same or earlier month as Current Expected Go-Live Date.
-    * GP/Embedded Payroll: On time if Actual Go-Live Date is in the same or earlier month as Current Expected Go-Live Date."
+    * PEO, GP, Embedded Payroll, Managed USP: On time if Actual Go-Live Date is in the same or earlier month as Current Expected Go-Live Date."
   }
 
   dimension: is_onboarding_delayed {
@@ -752,7 +748,7 @@ view: cs_onboarding {
     sql: ${TABLE}.is_onboarding_delayed ;;
     description: "Depends on the success plan type, and returns TRUE if:
     * Core, IC, EOR & COR: Actual Go-Live Date (or Current Date, if it hasn't gone live yet) is more than 35 days beyond Target Go-Live Date
-    * PEO, GP, Embedded Payroll: Actual Go-Live Month Corrected (or Current Month, if it hasn't gone live yet) is later than Target Go-Live Month"
+    * PEO, GP, Embedded Payroll: Actual Go-Live Month (or Current Month, if it hasn't gone live yet) is later than Target Go-Live Month"
     link: {
       label: "View Onboarding Timeline Updates JIRA log"
       url: "https://deel.cloud.looker.com/looks/11510?f[fact_jira_issues.customfield_16746_onboarding_success_plan_name]= {{ success_plan_name._value }}"
@@ -766,18 +762,6 @@ view: cs_onboarding {
     description: "Flag indicating whether the success plan experienced any delays on the client's side."
   }
 
-  dimension_group: start {
-    type: time
-    timeframes: [
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.start_date ;;
-    description: "The date when the success plan started."
-  }
 
   dimension_group: actual_start {
     type: time
@@ -883,7 +867,7 @@ view: cs_onboarding {
     description: "Expected start date coming from the opportunity product which is linked to the onboarding project."
   }
 
-  dimension_group: sales_expected_go_live {
+  dimension_group: of_expected_go_live {
     type: time
     timeframes: [
       date,
@@ -892,8 +876,8 @@ view: cs_onboarding {
       quarter,
       year
     ]
-    sql: ${TABLE}.sales_expected_go_live_date ;;
-    description: "Go-live date Sales committed to within the Order Form (same as expected_first_payroll_start_date)."
+    sql: ${TABLE}.of_expected_go_live_date ;;
+    description: "Go-live date Sales committed to within the Order Form."
   }
 
   dimension_group: current_expected_go_live {
@@ -906,7 +890,7 @@ view: cs_onboarding {
       year
     ]
     sql: ${TABLE}.current_expected_go_live_date ;;
-    description: "Current expected go-live date of the success plan."
+    description: "Current expected go-live date of the success plan. Defaults to OF Expected Go-Live Date if it doesn't exist."
   }
 
   dimension_group: target_go_live {
@@ -943,9 +927,9 @@ view: cs_onboarding {
       year
     ]
     sql: ${TABLE}.delay_cutoff_date_sales ;;
-    description: "This date represents the cutoff point from which a success plan is considered delayed (based on Sales Expected Go-Live Date):
-    * Core, IC, EOR & COR: 35+ days after Sales Expected Go-Live Date
-    * PEO, GP, USP: After Sales Expected Go-Live Month."
+    description: "This date represents the cutoff point from which a success plan is considered delayed (based on OF Expected Go-Live Date):
+    * Core, IC, EOR & COR: 35+ days after OF Expected Go-Live Date
+    * PEO, GP, USP: After OF Expected Go-Live Month."
   }
 
   dimension_group: delay_cutoff_current {
@@ -988,7 +972,10 @@ view: cs_onboarding {
       year
     ]
     sql: ${TABLE}.actual_go_live_date ;;
-    description: "This date represents the end of the implementation (and depends on the project type)."
+    description: "True Go-live Date marked by product-specific indicators confirming client is live with intended scope:
+    * Core, IC, EOR & COR: Closed Date.
+    * PEO: First PEO Regular Cycle Start Date.
+    * GP, Embedded Payroll, Managed USP: First Regular Approved Cycle Start Date."
   }
 
   dimension_group: gainsight_latest_activity {
