@@ -22,6 +22,7 @@ include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_organization_settings.view.lkml"
 include: "/looker/views/core/*/*dim_user.view.lkml"
+include: "/looker/views/success/*/*cs_tech_stack.view.lkml"
 include: "/looker/views/core/utilities/base/dim_date.view.lkml"
 include: "/looker/views/core/utilities/base/dim_country.view.lkml"
 
@@ -509,6 +510,22 @@ explore: deel_hr {
     sql_on: ${deel_hr_usage.organization_id} = ${deel_hr.organization_id} ;;
   }
 
+  join: cs_tech_stack {
+    from: cs_tech_stack
+    view_label: ">> Organizations - Main HRIS"
+    type: left_outer
+    relationship: one_to_many
+    fields: [organization_id,
+        hris_provider_final_clean_aggregated,
+        is_last_hris_provider_update_more_than_6_months_old_or_missing,
+        is_hris_provider_deel,
+        last_hris_provider_update_date,
+        last_hris_provider_update_month,
+        days_since_last_hris_provider_update,
+        csm_journey]
+    sql_on: ${cs_tech_stack.organization_id} = ${deel_hr.organization_id} AND ${cs_tech_stack.is_last_available_reporting_date} = true ;;
+  }
+
   join: time_off_policies {
 
     view_label: "Time Off Policies"
@@ -768,6 +785,23 @@ explore: deel_hr {
     fields: [dim_date.is_month_last_day_or_now]
     sql_on: ${metrics_deelhr__bu_product_org_daily.reporting_date} = ${dim_date.date} ;;
   }
+  join: cs_tech_stack_daily {
+    from: cs_tech_stack
+    view_label: ">> Deel HR - Daily KPIs - Main HRIS"
+    type: left_outer
+    relationship: one_to_one
+    fields: [organization_id,
+        hris_provider_final_clean_aggregated,
+        is_last_hris_provider_update_more_than_6_months_old_or_missing,
+        is_hris_provider_deel,
+        last_hris_provider_update_date,
+        last_hris_provider_update_month,
+        days_since_last_hris_provider_update,
+        csm_journey]
+    sql_on: ${cs_tech_stack.organization_id} = ${metrics_deelhr__bu_product_org_daily.organization_id}
+            and ${cs_tech_stack.reporting_date} = ${metrics_deelhr__bu_product_org_daily.reporting_date};;
+  }
+
   join: fact_organization_monthly {
     view_label: ">> Deel HR - Monthly KPIs - Organization Monthly Facts"
     type: left_outer
