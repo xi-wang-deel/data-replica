@@ -119,3 +119,11 @@ The invoice month on a given date
 {% docs int_organization_engage_daily__invoiced_users %}
 The number of users that the organisation will be billed for in the invoice month
 {% enddocs %}
+
+{% docs int_organization_engage_daily__count_ai_created_career_competencies %}
+The number of AI-created career competencies for the organization
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_ai_created_career_development_plan %}
+The number of AI-created development plans for the organization
+{% enddocs %}

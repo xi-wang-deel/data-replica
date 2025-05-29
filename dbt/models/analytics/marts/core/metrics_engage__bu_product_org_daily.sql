@@ -27,6 +27,8 @@ with final as (
         -- career
         count_career_paths,
         count_ai_created_career_paths,
+        count_ai_created_career_development_plan,
+        count_ai_created_career_competencies,
         count_career_frameworks,
         count_career_competencies,
         count_career_career_level_resources,

@@ -144,3 +144,7 @@ models:
       - name: invoiced_users
         description: |
           {{ doc("int_organization_engage_daily__invoiced_users") }}
+
+      - name: count_ai_created_career_development_plan
+        description: |
+          {{ doc("int_organization_engage_daily__count_ai_created_career_development_plan") }}
