@@ -1,4 +1,4 @@
--- dim_deel_employees_hris_cleaned.sql
+-- dim_deel_employees_hris_cleaned.sql 
 
 {{
   config(
@@ -623,13 +623,22 @@ final as (
         wi.* exclude gender,
         sf.sfdc_user_id,
         jc.role_change_date,
-        datediff(day, coalesce(jc.role_change_date, wi.contract_start_date ), current_date()) as days_in_current_role,
-        datediff(month, coalesce(jc.role_change_date, wi.contract_start_date ), current_date()) as months_in_current_role,
-        datediff(year, coalesce(jc.role_change_date, wi.contract_start_date ), current_date()) as years_in_current_role,
         case
-            when datediff(month, coalesce(jc.role_change_date, wi.contract_start_date ), current_date()) < 6 then 'Under 6 months'
-            when datediff(month, coalesce(jc.role_change_date, wi.contract_start_date ), current_date()) < 12 then '6-12 months'
-            when datediff(month, coalesce(jc.role_change_date, wi.contract_start_date ), current_date()) < 24 then '1-2 years'
+            when wi.contract_start_date > current_date or wi.contract_start_date is null then 0
+            when
+                coalesce(ci.actual_end_date, t.termination_end_date) is null
+                or coalesce(ci.actual_end_date, t.termination_end_date) > current_date
+                then datediff(day, coalesce(jc.role_change_date, wi.contract_start_date), current_date)
+            when
+                coalesce(ci.actual_end_date, t.termination_end_date) <= current_date
+                then datediff(day, coalesce(jc.role_change_date, wi.contract_start_date), coalesce(ci.actual_end_date, t.termination_end_date))
+        end as days_in_current_role,
+        floor(days_in_current_role / 30) as months_in_current_role,
+        floor(days_in_current_role / 365) as years_in_current_role,
+        case
+            when months_in_current_role < 6 then 'Under 6 months'
+            when months_in_current_role < 12 then '6-12 months'
+            when months_in_current_role < 24 then '1-2 years'
             else 'Over 2 years'
         end as time_in_role_bucket,
         (sf.sfdc_user_id is not null) as is_salesforce_user,
@@ -792,6 +801,7 @@ final as (
             on wi.contract_id = g.contract_id
         left join job_changes as jc
             on wi.worker_id = jc.worker_id
+
     where
         wi.contract_status not in ('cancelled', 'rejected')
         and coalesce(ci.actual_end_date > wi.contract_start_date, true)
