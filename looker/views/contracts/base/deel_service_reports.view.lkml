@@ -155,13 +155,14 @@ view: deel_service_reports {
     drill_fields: [servicereports_id, created_raw, contract_id, description, deleted_raw]
   }
 
-  measure: sum_amount_usd {
-    description: "The sum of the amount in USD"
-    type: sum
-    value_format_name: usd
-    sql: div0(${amount}, ${fact_invoices.fx_rate}) ;;
-    drill_fields: [servicereports_id, created_raw, contract_id, description, deleted_raw]
-  }
+  # we need to add this in dbt
+  # measure: sum_amount_usd {
+  #   description: "The sum of the amount in USD"
+  #   type: sum
+  #   value_format_name: usd
+  #   sql: div0(${amount}, ${child_invoices.fx_rate}) ;;
+  #   drill_fields: [servicereports_id, created_raw, contract_id, description, deleted_raw]
+  # }
 
   measure: count_distinct_organizations {
     description: "Count distinct organizations"

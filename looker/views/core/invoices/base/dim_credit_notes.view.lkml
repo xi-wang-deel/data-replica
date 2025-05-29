@@ -25,6 +25,7 @@ view: dim_credit_notes {
 
   dimension: invoice_id {
     type: number
+    group_label: "IDs"
     primary_key: yes
     sql: ${TABLE}.invoice_id ;;
     description: "Primary key"
@@ -32,24 +33,28 @@ view: dim_credit_notes {
 
   dimension: contract_id {
     type: number
+    group_label: "IDs"
     sql: ${TABLE}.contract_id ;;
     description: "References public.contract.id"
   }
 
   dimension: contractor_profile_id {
     type: number
+    group_label: "IDs"
     sql: ${TABLE}.contractor_profile_id ;;
     description: "References public.profile.id for contractor profile type"
   }
 
   dimension: profile_id {
     type: number
+    group_label: "IDs"
     sql: ${TABLE}.profile_id ;;
     description: "References public.profile.id"
   }
 
   dimension: parent_invoice_id {
     type: number
+    group_label: "IDs"
     sql: ${TABLE}.parent_invoice_id ;;
     description: "When not null, this is the root invoice when part of a mass-payment invoice.
 
@@ -62,108 +67,126 @@ view: dim_credit_notes {
 
   dimension: transaction_id {
     type: number
+    group_label: "IDs"
     sql: ${TABLE}.transaction_id ;;
     description: "Reference to transaction table (incoming transaction for client balance), public.transaction.id"
   }
 
   dimension: contractor_tx_id {
     type: number
+    group_label: "IDs"
     sql: ${TABLE}.contractor_tx_id ;;
     description: "Reference to transaction table (outgoing transaction to contractor balance), public.transaction.id"
   }
 
   dimension: organization_id {
     type: number
+    group_label: "IDs"
     sql: ${TABLE}.organization_id ;;
     description: "References public.organization.id"
   }
 
   dimension: team_id {
     type: number
+    group_label: "IDs"
     sql: ${TABLE}.team_id ;;
     description: "References public.teams.id"
   }
 
   dimension: eor_team_id {
     type: number
+    group_label: "IDs"
     sql: ${TABLE}.eor_team_id ;;
     description: "References public.teams.id"
   }
 
   dimension: payment_method_id {
     type: number
+    group_label: "IDs"
     sql: ${TABLE}.payment_method_id ;;
     description: "References public.paymentmethods.id"
   }
 
   dimension: organization_payment_terms_id {
     type: number
+    group_label: "IDs"
     sql: ${TABLE}.organization_payment_terms_id ;;
     description: "referencing the organization payment terms used to calculate the statement due date, public.organization_payment_terms.id"
   }
 
   dimension: reactivated_invoice_id {
     type: number
+    group_label: "IDs"
     sql: ${TABLE}.reactivated_invoice_id ;;
     description: "id of new invoice created on reactivation"
   }
 
   dimension: automation_rule_id {
     type: number
+    group_label: "IDs"
     sql: ${TABLE}.automation_rule_id ;;
     description: "References public.automationrules.id"
   }
 
   dimension: autopay_rule_id {
     type: number
+    group_label: "IDs"
     sql: ${TABLE}.autopay_rule_id ;;
     description: "References public.automationrules.id"
   }
 
   dimension: invoice_oid {
     type: string
+    group_label: "IDs"
     sql: ${TABLE}.invoice_oid ;;
     description: "alphanumeric id (also used as slug name for invoice)"
   }
 
   dimension: autopilot_root_invoice_id {
     type: number
+    group_label: "IDs"
     sql: ${TABLE}.autopilot_root_invoice_id ;;
     description: ""
   }
 
   dimension: recipient_legal_entity_id {
     type: number
+    group_label: "IDs"
     sql: ${TABLE}.recipient_legal_entity_id ;;
     description: "Legal entity id of invoice recipient, public.legalentities.id"
   }
 
   dimension: moved_to_processing_by_user_id {
     type: number
+    group_label: "IDs"
     sql: ${TABLE}.moved_to_processing_by_user_id ;;
     description: "References public.users.id"
   }
 
   dimension: sender_legal_entity_id {
     type: number
+    group_label: "IDs"
     sql: ${TABLE}.sender_legal_entity_id ;;
     description: "Legal entity id of invoice sender, public.legalentities.id"
   }
 
   dimension: proof_of_payment_file_id {
     type: number
+    group_label: "IDs"
     sql: ${TABLE}.proof_of_payment_file_id ;;
     description: "References public.files.id"
   }
 
   dimension: shield_msa_invoice_id {
     type: number
+    group_label: "IDs"
     sql: ${TABLE}.shield_msa_invoice_id ;;
     description: "Shield msa invoice id. References public.invoice.id."
   }
 
   dimension: external_transaction_id {
     type: string
+    group_label: "IDs"
     sql: ${TABLE}.external_transaction_id ;;
     description: "External payment system transaction id from stripe | paypal | wire transfer ref"
   }

@@ -65,6 +65,9 @@ include: "/looker/views/core/*/*dim_shareholders.view.lkml"
 include: "/looker/views/core/*/*dim_user.view.lkml"
 include: "/looker/views/core/*/*dim_feedbacks.view.lkml"
 include: "/looker/views/core/invoices/*/*dim_child_invoices.view.lkml"
+include: "/looker/views/core/invoices/*/*dim_payment_statements.view.lkml"
+include: "/looker/views/core/invoices/*/*dim_refund_statements.view.lkml"
+include: "/looker/views/core/invoices/*/*dim_credit_notes.view.lkml"
 include: "/looker/views/core/invoices/*/*fact_invoice_line_item.view.lkml"
 include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 include: "/looker/views/core/utilities/*/*dim_date.view.lkml"
@@ -257,8 +260,8 @@ explore: contractor_balances {
 }
 
 explore: child_invoices {
-  from: fact_invoices
-  sql_always_where: ${child_invoices.is_parent_invoice} = false;;
+  from: dim_child_invoices
+  view_label: "» Child Invoices"
   join: parent_invoices {
     from: fact_invoices
     type: full_outer
@@ -433,6 +436,103 @@ explore: child_invoices {
     relationship: many_to_one
   }
 
+  join: credit_notes {
+    from: fact_invoices # Assuming you want to join to the same view 'fact_invoices', aliased as 'credit_notes'
+    view_label: "Credit Notes (Invoices)"
+    type: left_outer
+    relationship: one_to_many
+    # Modified sql_on:
+    sql_on: ${child_invoices.invoice_id} = ${credit_notes.refund_for} ;;
+  }
+
+  join: child_contractor_country {
+    from: dim_country
+    type: left_outer
+    view_label: "Child Contractor Country"
+    # No change needed in sql_on as it doesn't reference the base explore table.
+    # Depends on 'child_contractor' join (which IS present in child_invoices).
+    sql_on: ${child_contractor.country} = ${child_contractor_country.alpha_2} ;;
+    relationship: many_to_one
+  }
+
+  join: cor_contracts {
+    from:  dim_contracts
+    view_label: "COR Contracts"
+    type: left_outer
+    relationship: many_to_one
+    # No change needed in sql_on as it doesn't reference the base explore table.
+    # Depends on 'fact_hourly_report' join (which IS present in child_invoices).
+    sql_on: ${fact_hourly_report.shield_source_contract_id} = ${cor_contracts.contract_id} ;;
+    fields: [ # Check if you need these specific fields
+      cor_contracts.contract_oid,
+      cor_contracts.contract_type_main,
+      cor_contracts.contract_type_group,
+      cor_contracts.state
+    ]
+  }
+
+  join: deel_service_reports {
+    # from: deel_service_reports # Implied if 'from' is omitted
+    view_label: "Service Reports"
+    type: left_outer
+    # Modified sql_on:
+    sql_on: ${child_invoices.invoice_id} = ${deel_service_reports.invoice_id} ;;
+    relationship: one_to_many
+  }
+
+  join: fact_invoices_payment_cycles {
+    # from: fact_invoices_payment_cycles # Implied if 'from' is omitted
+    type: left_outer
+    # Modified sql_on:
+    sql_on: ${child_invoices.invoice_id} = ${fact_invoices_payment_cycles.invoice_id} ;;
+    relationship: one_to_many
+    # *** WARNING: This join is required by 'fact_payment_cycle' below. ***
+  }
+
+  join: fact_payment_cycle {
+    # from: fact_payment_cycle # Implied if 'from' is omitted
+    type: left_outer
+    # No change needed in sql_on as it doesn't reference the base explore table.
+    # *** WARNING: This join depends on 'fact_invoices_payment_cycles' (above), which is also missing from the original child_invoices explore. Add 'fact_invoices_payment_cycles' first for this to work. ***
+    sql_on: ${fact_invoices_payment_cycles.payment_cycle_id} = ${fact_payment_cycle.payment_cycle_id} ;;
+    relationship: one_to_many
+  }
+
+  join: dim_invoicing_service_invoices {
+    view_label: "Invoicing Service Migration"
+    type: left_outer
+    # Modified sql_on:
+    sql_on: ${child_invoices.invoice_id} = ${dim_invoicing_service_invoices.invoice_id} ;;
+    relationship: one_to_one
+  }
+
+  join: legal_entity_country_details {
+    from: dim_country
+    type: left_outer
+    relationship: many_to_one
+    # No change needed in sql_on as it doesn't reference the base explore table.
+    # Depends on 'organization' join (which IS present in child_invoices).
+    sql_on: ${organization.legal_entity_country_code} = ${legal_entity_country_details.alpha_2} ;;
+  }
+
+  join: fact_eor_off_cycles {
+    view_label: " Fact EOR Off Cycles"
+    type: left_outer
+    relationship: one_to_one
+    # Modified sql_on:
+    sql_on: ${child_invoices.invoice_id} = ${fact_eor_off_cycles.invoice_id} ;;
+    # *** WARNING: This join is required by 'fact_payroll_cycles' below. ***
+  }
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    # No change needed in sql_on as it doesn't reference the base explore table.
+    # *** WARNING: This join depends on 'fact_eor_off_cycles' (above), which is also missing from the original child_invoices explore. Add 'fact_eor_off_cycles' first for this to work. ***
+    sql_on: ${fact_eor_off_cycles.payroll_event_external_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
 }
 
 explore: fact_payment_requests {
@@ -501,14 +601,14 @@ explore: payment_requests_joined {}
 
 explore: payout_packages {}
 
-explore: parent_invoices {
-  from: fact_invoices
-  sql_always_where: ${parent_invoices.is_parent_invoice} = true ;;
+explore: payment_statements {
+  from: dim_payment_statements
+  view_label: "» Payment Statements"
   join: child_invoices {
     from: fact_invoices
     type: left_outer
     relationship: many_to_one
-    sql_on: ${child_invoices.parent_invoice_id} = ${parent_invoices.invoice_id} ;;
+    sql_on: ${child_invoices.parent_invoice_id} = ${payment_statements.invoice_id} ;;
     sql_where: ${child_invoices.is_parent_invoice} = false ;;
   }
 
@@ -517,7 +617,7 @@ explore: parent_invoices {
     from: dim_invoice_attributes
     type: left_outer
     relationship: one_to_one
-    sql_on: ${parent_invoices.invoice_id} = ${invoice_attributes.invoice_id} ;;
+    sql_on: ${payment_statements.invoice_id} = ${invoice_attributes.invoice_id} ;;
   }
 
   join: child_invoice_attributes {
@@ -567,14 +667,14 @@ explore: parent_invoices {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${parent_invoices.organization_id} = ${parent_organization.id} ;;
+    sql_on: ${payment_statements.organization_id} = ${parent_organization.id} ;;
   }
 
   join: client {
     from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${parent_invoices.client_profile_id} = ${client.profile_id} ;;
+    sql_on: ${payment_statements.profile_id} = ${client.profile_id} ;;
   }
 
   join: child_client {
@@ -595,14 +695,14 @@ explore: parent_invoices {
     from: dim_automation_rule
     type: left_outer
     relationship: many_to_one
-    sql_on: ${parent_invoices.automation_rule_id} = ${automation_rules.automation_rule_id} ;;
+    sql_on: ${payment_statements.automation_rule_id} = ${automation_rules.automation_rule_id} ;;
   }
 
   join: invoice_payments_transactions {
     from: fact_invoice_payments_transactions
     type: left_outer
     relationship: one_to_many
-    sql_on: ${parent_invoices.invoice_id} = ${invoice_payments_transactions.invoice_id} ;;
+    sql_on: ${payment_statements.invoice_id} = ${invoice_payments_transactions.invoice_id} ;;
   }
 
   join: payment_transactions {
@@ -612,27 +712,532 @@ explore: parent_invoices {
     sql_on: ${invoice_payments_transactions.payments_transaction_id} = ${payment_transactions.payment_transaction_id} ;;
   }
 
-  # join: derived_invoice_payment_transaction_amount {
-  #   view_label: "Invoice Payments Transactions Total"
-  #   from: derived_invoice_payment_transaction_amount
-  #   type: left_outer
-  #   relationship: many_to_one
-  #   sql_on: ${parent_invoices.invoice_id} = ${derived_invoice_payment_transaction_amount.parent_invoice_id} ;;
-  #}
-
   join: sender_legal_entity_details {
     from: dim_legal_entity
     type: left_outer
     relationship: many_to_one
-    sql_on: ${parent_invoices.sender_legal_entity_id} = ${sender_legal_entity_details.legal_entity_id} ;;
+    sql_on: ${payment_statements.sender_legal_entity_id} = ${sender_legal_entity_details.legal_entity_id} ;;
   }
 
   join: recipient_legal_entity_details {
     from: dim_legal_entity
     type: left_outer
     relationship: many_to_one
-    sql_on: ${parent_invoices.recipient_legal_entity_id} = ${recipient_legal_entity_details.legal_entity_id} ;;
+    sql_on: ${payment_statements.recipient_legal_entity_id} = ${recipient_legal_entity_details.legal_entity_id} ;;
   }
+
+  join: child_contractor_country {
+    from: dim_country
+    type: left_outer
+    view_label: "Child Contractor Country"
+    # No change needed in sql_on as it doesn't reference the base explore table.
+    # Depends on 'child_contractor' join (which IS present in parent_invoices).
+    sql_on: ${child_contractor.country} = ${child_contractor_country.alpha_2} ;;
+    relationship: many_to_one
+  }
+
+  join: fact_transactions {
+    from: fact_transactions # Assuming you join to the view 'fact_transactions'
+    type: left_outer
+    relationship: many_to_one
+    # Modified sql_on:
+    sql_on: ${fact_transactions.transaction_id} = ${payment_statements.transaction_id} ;;
+    # Note: parent_invoices already joins 'invoice_payments_transactions' and 'payment_transactions'.
+    # Adding this join might be redundant or conflict depending on your data model. Review carefully.
+  }
+
+  join: fintech__margin_payin {
+    from: fintech__margin_payin
+    view_label: "Parent Invoice - fintech pay-in" # Consider if this label is appropriate for parent_invoices
+    type: left_outer
+    relationship: many_to_one
+    sql_on:  ${payment_statements.parent_invoice_id} = ${fintech__margin_payin.invoice_id}
+      and ${fintech__margin_payin.unique_invoice_filter} = true ;;
+    fields: [provider] # Check if you need these specific fields
+  }
+
+  join: saas_fees_details {
+    from: fact_saas_fees
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${team.team_id} = ${saas_fees_details.team_id} ;;
+  }
+
+  join: deel_service_reports {
+    view_label: "Service Reports"
+    type: left_outer
+    sql_on: ${payment_statements.invoice_id} = ${deel_service_reports.invoice_id} ;;
+    relationship: one_to_many
+  }
+
+  join: fact_invoices_payment_cycles {
+    type: left_outer
+    sql_on: ${payment_statements.invoice_id} = ${fact_invoices_payment_cycles.invoice_id} ;;
+    relationship: one_to_many
+  }
+
+  join: fact_payment_cycle {
+    type: left_outer
+    sql_on: ${fact_invoices_payment_cycles.payment_cycle_id} = ${fact_payment_cycle.payment_cycle_id} ;;
+    relationship: one_to_many
+  }
+
+  join: dim_invoicing_service_invoices {
+    view_label: "Invoicing Service Migration"
+    type: left_outer
+    sql_on: ${payment_statements.invoice_id} = ${dim_invoicing_service_invoices.invoice_id} ;;
+    relationship: one_to_one
+  }
+
+  join: legal_entity_country_details {
+    from: dim_country
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.legal_entity_country_code} = ${legal_entity_country_details.alpha_2} ;;
+  }
+
+  join: fact_eor_off_cycles {
+    view_label: " Fact EOR Off Cycles"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${payment_statements.invoice_id} = ${fact_eor_off_cycles.invoice_id} ;;
+  }
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_eor_off_cycles.payroll_event_external_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
+  join: customer_success_manager {
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id} ;;
+  }
+
+
+}
+
+explore: credit_notes {
+  from: dim_credit_notes
+
+  join: credit_notes_attributes {
+    from: dim_invoice_attributes
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${credit_notes.invoice_id} = ${credit_notes.invoice_id} ;;
+  }
+
+  join: team {
+    from: dim_team
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${credit_notes.team_id} = ${team.team_id} ;;
+  }
+
+  join: dim_contracts {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${credit_notes.contract_id} = ${dim_contracts.contract_id} ;;
+  }
+
+  join: dim_eor_contracts {
+    from: dim_eor_contracts
+    fields: [dim_eor_contracts.eor_id]
+    type: left_outer
+    relationship: one_to_one
+    sql_on:  ${dim_eor_contracts.contract_id} = ${dim_contracts.contract_id};;
+  }
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${team.organization_id} = ${organization.id} ;;
+  }
+
+  join: account_owner {
+    from: salesforce_users
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
+  }
+
+  join: parent_organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${credit_notes.organization_id} = ${parent_organization.id} ;;
+  }
+
+  join: client {
+    from: dim_profile
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${credit_notes.profile_id} = ${client.profile_id} ;;
+  }
+
+  join: child_client {
+    from: dim_profile
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${credit_notes.profile_id} = ${child_client.profile_id} ;;
+  }
+
+  join: child_contractor {
+    from: dim_profile
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${credit_notes.contractor_profile_id} = ${child_contractor.profile_id} ;;
+  }
+
+  join: automation_rules {
+    from: dim_automation_rule
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${credit_notes.automation_rule_id} = ${automation_rules.automation_rule_id} ;;
+  }
+
+  join: invoice_payments_transactions {
+    from: fact_invoice_payments_transactions
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${credit_notes.invoice_id} = ${invoice_payments_transactions.invoice_id} ;;
+  }
+
+  join: payment_transactions {
+    from: fact_payment_transactions
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${invoice_payments_transactions.payments_transaction_id} = ${payment_transactions.payment_transaction_id} ;;
+  }
+
+  join: sender_legal_entity_details {
+    from: dim_legal_entity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${credit_notes.sender_legal_entity_id} = ${sender_legal_entity_details.legal_entity_id} ;;
+  }
+
+  join: recipient_legal_entity_details {
+    from: dim_legal_entity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${credit_notes.recipient_legal_entity_id} = ${recipient_legal_entity_details.legal_entity_id} ;;
+  }
+
+  join: child_contractor_country {
+    from: dim_country
+    type: left_outer
+    view_label: "Child Contractor Country"
+    # No change needed in sql_on as it doesn't reference the base explore table.
+    # Depends on 'child_contractor' join (which IS present in parent_invoices).
+    sql_on: ${child_contractor.country} = ${child_contractor_country.alpha_2} ;;
+    relationship: many_to_one
+  }
+
+  join: fact_transactions {
+    from: fact_transactions # Assuming you join to the view 'fact_transactions'
+    type: left_outer
+    relationship: many_to_one
+    # Modified sql_on:
+    sql_on: ${fact_transactions.transaction_id} = ${credit_notes.transaction_id} ;;
+    # Note: parent_invoices already joins 'invoice_payments_transactions' and 'payment_transactions'.
+    # Adding this join might be redundant or conflict depending on your data model. Review carefully.
+  }
+
+  join: saas_fees_details {
+    from: fact_saas_fees
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${team.team_id} = ${saas_fees_details.team_id} ;;
+  }
+
+  join: fact_hourly_report {
+    view_label: "Hourly Reports"
+    type: left_outer
+    sql_on: ${credit_notes.invoice_id} = ${fact_hourly_report.invoice_id} ;;
+    relationship: one_to_many
+  }
+
+  join: cor_contracts {
+    from:  dim_contracts
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_hourly_report.shield_source_contract_id} = ${cor_contracts.contract_id} ;;
+    fields: [ # Check if you need these specific fields
+      cor_contracts.contract_oid,
+      cor_contracts.contract_type_main,
+      cor_contracts.contract_type_group,
+      cor_contracts.state
+    ]
+  }
+
+  join: deel_service_reports {
+    view_label: "Service Reports"
+    type: left_outer
+    sql_on: ${credit_notes.invoice_id} = ${deel_service_reports.invoice_id} ;;
+    relationship: one_to_many
+  }
+
+  join: fact_invoices_payment_cycles {
+    type: left_outer
+    sql_on: ${credit_notes.invoice_id} = ${fact_invoices_payment_cycles.invoice_id} ;;
+    relationship: one_to_many
+  }
+
+  join: fact_payment_cycle {
+    type: left_outer
+    sql_on: ${fact_invoices_payment_cycles.payment_cycle_id} = ${fact_payment_cycle.payment_cycle_id} ;;
+    relationship: one_to_many
+  }
+
+  join: dim_invoicing_service_invoices {
+    view_label: "Invoicing Service Migration"
+    type: left_outer
+    sql_on: ${credit_notes.invoice_id} = ${dim_invoicing_service_invoices.invoice_id} ;;
+    relationship: one_to_one
+  }
+
+  join: legal_entity_country_details {
+    from: dim_country
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.legal_entity_country_code} = ${legal_entity_country_details.alpha_2} ;;
+  }
+
+  join: fact_eor_off_cycles {
+    view_label: " Fact EOR Off Cycles"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${credit_notes.invoice_id} = ${fact_eor_off_cycles.invoice_id} ;;
+  }
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_eor_off_cycles.payroll_event_external_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
+  join: customer_success_manager {
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id} ;;
+  }
+
+}
+
+explore: refund_statements {
+  from: dim_credit_notes
+
+  join: refund_statements_attributes {
+    from: dim_invoice_attributes
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${refund_statements.invoice_id} = ${refund_statements.invoice_id} ;;
+  }
+
+  join: team {
+    from: dim_team
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${refund_statements.team_id} = ${team.team_id} ;;
+  }
+
+  join: dim_contracts {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${refund_statements.contract_id} = ${dim_contracts.contract_id} ;;
+  }
+
+  join: dim_eor_contracts {
+    from: dim_eor_contracts
+    fields: [dim_eor_contracts.eor_id]
+    type: left_outer
+    relationship: one_to_one
+    sql_on:  ${dim_eor_contracts.contract_id} = ${dim_contracts.contract_id};;
+  }
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${team.organization_id} = ${organization.id} ;;
+  }
+
+  join: account_owner {
+    from: salesforce_users
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
+  }
+
+  join: parent_organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${refund_statements.organization_id} = ${parent_organization.id} ;;
+  }
+
+  join: client {
+    from: dim_profile
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${refund_statements.profile_id} = ${client.profile_id} ;;
+  }
+
+  join: child_client {
+    from: dim_profile
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${refund_statements.profile_id} = ${child_client.profile_id} ;;
+  }
+
+  join: child_contractor {
+    from: dim_profile
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${refund_statements.contractor_profile_id} = ${child_contractor.profile_id} ;;
+  }
+
+  join: automation_rules {
+    from: dim_automation_rule
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${refund_statements.automation_rule_id} = ${automation_rules.automation_rule_id} ;;
+  }
+
+  join: invoice_payments_transactions {
+    from: fact_invoice_payments_transactions
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${refund_statements.invoice_id} = ${invoice_payments_transactions.invoice_id} ;;
+  }
+
+  join: payment_transactions {
+    from: fact_payment_transactions
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${invoice_payments_transactions.payments_transaction_id} = ${payment_transactions.payment_transaction_id} ;;
+  }
+
+  join: sender_legal_entity_details {
+    from: dim_legal_entity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${refund_statements.sender_legal_entity_id} = ${sender_legal_entity_details.legal_entity_id} ;;
+  }
+
+  join: recipient_legal_entity_details {
+    from: dim_legal_entity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${refund_statements.recipient_legal_entity_id} = ${recipient_legal_entity_details.legal_entity_id} ;;
+  }
+
+  join: child_contractor_country {
+    from: dim_country
+    type: left_outer
+    view_label: "Child Contractor Country"
+    # No change needed in sql_on as it doesn't reference the base explore table.
+    # Depends on 'child_contractor' join (which IS present in parent_invoices).
+    sql_on: ${child_contractor.country} = ${child_contractor_country.alpha_2} ;;
+    relationship: many_to_one
+  }
+
+  join: fact_transactions {
+    from: fact_transactions # Assuming you join to the view 'fact_transactions'
+    type: left_outer
+    relationship: many_to_one
+    # Modified sql_on:
+    sql_on: ${fact_transactions.transaction_id} = ${refund_statements.transaction_id} ;;
+    # Note: parent_invoices already joins 'invoice_payments_transactions' and 'payment_transactions'.
+    # Adding this join might be redundant or conflict depending on your data model. Review carefully.
+  }
+
+  join: saas_fees_details {
+    from: fact_saas_fees
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${team.team_id} = ${saas_fees_details.team_id} ;;
+  }
+
+  join: fact_hourly_report {
+    view_label: "Hourly Reports"
+    type: left_outer
+    sql_on: ${refund_statements.invoice_id} = ${fact_hourly_report.invoice_id} ;;
+    relationship: one_to_many
+  }
+
+  join: cor_contracts {
+    from:  dim_contracts
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_hourly_report.shield_source_contract_id} = ${cor_contracts.contract_id} ;;
+    fields: [ # Check if you need these specific fields
+      cor_contracts.contract_oid,
+      cor_contracts.contract_type_main,
+      cor_contracts.contract_type_group,
+      cor_contracts.state
+    ]
+  }
+
+  join: deel_service_reports {
+    view_label: "Service Reports"
+    type: left_outer
+    sql_on: ${refund_statements.invoice_id} = ${deel_service_reports.invoice_id} ;;
+    relationship: one_to_many
+  }
+
+  join: fact_invoices_payment_cycles {
+    type: left_outer
+    sql_on: ${refund_statements.invoice_id} = ${fact_invoices_payment_cycles.invoice_id} ;;
+    relationship: one_to_many
+  }
+
+  join: fact_payment_cycle {
+    type: left_outer
+    sql_on: ${fact_invoices_payment_cycles.payment_cycle_id} = ${fact_payment_cycle.payment_cycle_id} ;;
+    relationship: one_to_many
+  }
+
+  join: dim_invoicing_service_invoices {
+    view_label: "Invoicing Service Migration"
+    type: left_outer
+    sql_on: ${refund_statements.invoice_id} = ${dim_invoicing_service_invoices.invoice_id} ;;
+    relationship: one_to_one
+  }
+
+  join: legal_entity_country_details {
+    from: dim_country
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.legal_entity_country_code} = ${legal_entity_country_details.alpha_2} ;;
+  }
+
+  join: fact_eor_off_cycles {
+    view_label: " Fact EOR Off Cycles"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${refund_statements.invoice_id} = ${fact_eor_off_cycles.invoice_id} ;;
+  }
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_eor_off_cycles.payroll_event_external_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
+  join: customer_success_manager {
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id} ;;
+  }
+
+
 }
 
 explore: clients {

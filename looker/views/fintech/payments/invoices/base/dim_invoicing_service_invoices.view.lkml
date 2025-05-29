@@ -104,30 +104,6 @@ view: dim_invoicing_service_invoices {
     description: "The number of invoices issued via Invoicing interface"
   }
 
-  measure: pct_created_via_interface {
-    type: number
-    sql: div0(${count_created_via_interface}, ${fact_invoices.count}) ;;
-    value_format_name: percent_2
-    drill_fields: [detail*]
-    description: "The share of invoices created via Invoicing interface"
-  }
-
-  measure: pct_issued_via_interface {
-    type: number
-    sql: div0(${count_issued_via_interface}, ${fact_invoices.count}) ;;
-    value_format_name: percent_2
-    drill_fields: [detail*]
-    description: "The share of invoices issued via Invoicing interface"
-  }
-
-  measure: pct_existing_in_invoicing_db {
-    type: number
-    sql: div0(${count_existing_in_invoicing_db}, ${fact_invoices.count}) ;;
-    value_format_name: percent_2
-    drill_fields: [detail*]
-    description: "The share of invoices that exist in the invoicing db"
-  }
-
 #}
 
 }
