@@ -83,7 +83,7 @@ csm_scoring as (
             and product_hub.deel_ai_usage_level = 'adopted'
             and product_hub.time_off_usage_level = 'adopted'
             and product_hub.org_chart_usage_level = 'adopted'
-            and product_hub.deel_hr_usage_level = 'adopted',
+            and product_hub.deel_hr_usage_level = 'enabled',
             1,
             0
         ) as points_ic_bundle,
