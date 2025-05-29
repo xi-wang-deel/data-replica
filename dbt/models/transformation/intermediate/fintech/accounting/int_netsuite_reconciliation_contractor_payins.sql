@@ -170,8 +170,8 @@ payin_invoice as (
         b.amount_usd,
         ns.ns_amount_lc,
         ns.ns_amount_usd,
-        abs(round(coalesce(b.amount_local_currency, 0) - coalesce(ns.ns_amount_lc, 0), 2)) as diff_lc,
-        diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
+        round(coalesce(b.amount_local_currency, 0) - coalesce(ns.ns_amount_lc, 0), 2) as diff_lc,
+        round(coalesce(b.amount_usd, 0) - coalesce(ns.ns_amount_usd, 0), 2) as diff_usd,
 
         -- Booleans
         b.is_contractor_blocked,
@@ -228,8 +228,8 @@ payin_invoice_reconciled_by_transaction as (
         b.amount_usd,
         ns.ns_amount_lc,
         ns.ns_amount_usd,
-        abs(round(coalesce(b.amount_local_currency, 0) - coalesce(ns.ns_amount_lc, 0), 2)) as diff_lc,
-        diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
+        round(coalesce(b.amount_local_currency, 0) - coalesce(ns.ns_amount_lc, 0), 2) as diff_lc,
+        round(coalesce(b.amount_usd, 0) - coalesce(ns.ns_amount_usd, 0), 2) as diff_usd,
 
         -- Booleans
         b.is_contractor_blocked,
@@ -287,8 +287,8 @@ pay_in_commission_microverse as (
         b.amount_usd,
         ns.ns_amount_lc,
         ns.ns_amount_usd,
-        abs(round(coalesce(b.amount_local_currency, 0) - coalesce(ns.ns_amount_lc, 0), 2)) as diff_lc,
-        diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
+        round(coalesce(b.amount_local_currency, 0) - coalesce(ns.ns_amount_lc, 0), 2) as diff_lc,
+        round(coalesce(b.amount_usd, 0) - coalesce(ns.ns_amount_usd, 0), 2) as diff_usd,
 
         -- Booleans
         b.is_contractor_blocked,
@@ -344,8 +344,8 @@ payin_deel_advance as (
         b.amount_usd,
         ns.ns_amount_lc,
         ns.ns_amount_usd,
-        abs(round(coalesce(b.amount_local_currency, 0) - coalesce(ns.ns_amount_lc, 0), 2)) as diff_lc,
-        diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
+        round(coalesce(b.amount_local_currency, 0) - coalesce(ns.ns_amount_lc, 0), 2) as diff_lc,
+        round(coalesce(b.amount_usd, 0) - coalesce(ns.ns_amount_usd, 0), 2) as diff_usd,
 
         -- Booleans
         b.is_contractor_blocked,
@@ -400,8 +400,8 @@ payin_funding_transaction as (
         b.amount_usd,
         ns.ns_amount_lc,
         ns.ns_amount_usd,
-        abs(round(coalesce(b.amount_local_currency, 0) - coalesce(ns.ns_amount_lc, 0), 2)) as diff_lc,
-        diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
+        round(coalesce(b.amount_local_currency, 0) - coalesce(ns.ns_amount_lc, 0), 2) as diff_lc,
+        round(coalesce(b.amount_usd, 0) - coalesce(ns.ns_amount_usd, 0), 2) as diff_usd,
 
         -- Booleans
         b.is_contractor_blocked,
@@ -454,8 +454,8 @@ payin_deel_advance as (
         b.amount_usd,
         ns.ns_amount_lc,
         ns.ns_amount_usd,
-        abs(round(coalesce(b.amount_local_currency, 0) - coalesce(ns.ns_amount_lc, 0), 2)) as diff_lc,
-        diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
+        round(coalesce(b.amount_local_currency, 0) - coalesce(ns.ns_amount_lc, 0), 2) as diff_lc,
+        round(coalesce(b.amount_usd, 0) - coalesce(ns.ns_amount_usd, 0), 2) as diff_usd,
 
         -- Booleans
         b.is_contractor_blocked,
@@ -893,16 +893,16 @@ final as (
                 then -- Compares USD & LC amount
                     case
                     -- LC Amount not matching
-                        when abs(diff_lc) > 1 and has_same_profile_id = true then 'Case 03: LC Amount Not Matching | Currency matching | Same profile'
+                        when abs(diff_lc) > 10 and has_same_profile_id = true then 'Case 03: LC Amount Not Matching | Currency matching | Same profile'
                         when
-                            abs(diff_lc) > 1 and has_same_profile_id = false
+                            abs(diff_lc) > 10 and has_same_profile_id = false
                             then 'Case 04: LC Amount Not Matching | Currency matching | Not matching profile'
                         -- LC Amount Matching - USD Amount Not Matching
                         when
-                            abs(diff_usd) > 1 and has_same_profile_id = true
+                            abs(diff_usd) > 10 and has_same_profile_id = true
                             then 'Case 05: LC Amount Matching & USD Amount Not Matching | Currency matching | Same profile'
                         when
-                            abs(diff_usd) > 1 and has_same_profile_id = false
+                            abs(diff_usd) > 10 and has_same_profile_id = false
                             then 'Case 06: LC Amount Matching & USD Amount Not Matching | Currency matching | Not matching profile'
                         -- LC Amount Matching - USD Matching
                         when has_same_profile_id = true then 'Case 07: LC Amount Matching & USD Amount Matching | Currency matching | Same profile'
@@ -915,10 +915,10 @@ final as (
                     case
                     -- USD Amount Not Matching
                         when
-                            abs(diff_usd) > 1 and has_same_profile_id = true
+                            abs(diff_usd) > 10 and has_same_profile_id = true
                             then 'Case 09: USD Amount Not Matching | Currency not matching | Same profile'
                         when
-                            abs(diff_usd) > 1 and has_same_profile_id = false
+                            abs(diff_usd) > 10 and has_same_profile_id = false
                             then 'Case 10: USD Amount Not Matching | Currency not matching | Not matching profile'
                         -- USD Amount matching
                         when has_same_profile_id = true then 'Case 11: USD Amount Matching | Currency not matching | Same profile'

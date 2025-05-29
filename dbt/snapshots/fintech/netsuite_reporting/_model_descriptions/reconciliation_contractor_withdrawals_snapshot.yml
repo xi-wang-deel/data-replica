@@ -102,6 +102,10 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__is_withdrawal_with_many_reconciliations") }}
 
+      - name: is_netsuite_only_with_existing_reconciliation
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__is_netsuite_only_with_existing_reconciliation") }}
+
       - name: match_case_description
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__match_case_description") }}

@@ -161,8 +161,8 @@ payout_withdrawals as (  /* source: payout_withdrawals -  contractor withdrawals
         b.amount_usd,
         ns.ns_amount_lc,
         ns.ns_amount_usd,
-        abs(round(coalesce(b.amount_local_currency, 0) - coalesce(ns.ns_amount_lc, 0), 2)) as diff_lc,
-        diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
+        round(coalesce(b.amount_local_currency, 0) - coalesce(ns.ns_amount_lc, 0), 2) as diff_lc,
+        round(coalesce(b.amount_usd, 0) - coalesce(ns.ns_amount_usd, 0), 2) as diff_usd,
 
         -- Booleans
         b.is_contractor_blocked,
@@ -171,6 +171,7 @@ payout_withdrawals as (  /* source: payout_withdrawals -  contractor withdrawals
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
         coalesce(ns.ns_transaction_date::date = b.tms_transaction_date::date, false) as is_date_match,
         iff(count(distinct b.tms_reconciliation_id) over (partition by b.transaction_id) > 1, true, false) as is_withdrawal_with_many_reconciliations,
+        null as is_netsuite_only_with_existing_reconciliation,
 
         -- Dates
         ns.ns_transaction_date,
@@ -215,8 +216,8 @@ payout_client_refund as ( /* source: payout_client_refund - refunds joined with 
         b.amount_usd,
         ns.ns_amount_lc,
         ns.ns_amount_usd,
-        abs(round(coalesce(b.amount_local_currency, 0) - coalesce(ns.ns_amount_lc, 0), 2)) as diff_lc,
-        diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
+        round(coalesce(b.amount_local_currency, 0) - coalesce(ns.ns_amount_lc, 0), 2) as diff_lc,
+        round(coalesce(b.amount_usd, 0) - coalesce(ns.ns_amount_usd, 0), 2) as diff_usd,
 
         -- Booleans
         b.is_contractor_blocked,
@@ -225,6 +226,7 @@ payout_client_refund as ( /* source: payout_client_refund - refunds joined with 
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
         coalesce(ns.ns_transaction_date::date = b.paid_at::date, false) as is_date_match,
         false as is_withdrawal_with_many_reconciliations,
+        null as is_netsuite_only_with_existing_reconciliation,
 
         -- Dates
         ns.ns_transaction_date,
@@ -273,8 +275,8 @@ early_payout_revenue as ( /* source: early_payout_revenues -  */
         b.amount_usd,
         ns.ns_amount_lc,
         ns.ns_amount_usd,
-        abs(round(coalesce(b.amount_local_currency, 0) - coalesce(ns.ns_amount_lc, 0), 2)) as diff_lc,
-        diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
+        round(coalesce(b.amount_local_currency, 0) - coalesce(ns.ns_amount_lc, 0), 2) as diff_lc,
+        round(coalesce(b.amount_usd, 0) - coalesce(ns.ns_amount_usd, 0), 2) as diff_usd,
 
         -- Booleans
         b.is_contractor_blocked,
@@ -283,6 +285,7 @@ early_payout_revenue as ( /* source: early_payout_revenues -  */
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
         coalesce(ns.ns_transaction_date::date = b.paid_at::date, false) as is_date_match,
         false as is_withdrawal_with_many_reconciliations,
+        null as is_netsuite_only_with_existing_reconciliation,
 
         -- Dates
         ns.ns_transaction_date,
@@ -326,8 +329,8 @@ deel_advance_payout_and_fee as ( /* source: deel_advance_payout_and_fee -  */
         b.deel_advance_payout_and_fee_amount_usd as amount_usd,
         ns.ns_amount_lc,
         ns.ns_amount_usd,
-        abs(round(b.deel_advance_payout_and_fee_amount - coalesce(ns.ns_amount_lc, 0), 2)) as diff_lc,
-        diff_lc * b.deel_advance_payout_and_fee_amount_usd / b.amount_local_currency as diff_usd,
+        round(b.deel_advance_payout_and_fee_amount - coalesce(ns.ns_amount_lc, 0), 2) as diff_lc,
+        round(b.deel_advance_payout_and_fee_amount_usd - coalesce(ns.ns_amount_usd, 0), 2) as diff_usd,
 
         -- Booleans
         b.is_contractor_blocked,
@@ -336,6 +339,7 @@ deel_advance_payout_and_fee as ( /* source: deel_advance_payout_and_fee -  */
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
         coalesce(ns.ns_transaction_date::date = b.paid_at::date, false) as is_date_match,
         false as is_withdrawal_with_many_reconciliations,
+        null as is_netsuite_only_with_existing_reconciliation,
 
         -- Dates
         ns.ns_transaction_date,
@@ -388,6 +392,7 @@ payout_null_subtype as ( /* source: payout_null_subtype  */
         false as is_amount_consistent,
         false as is_date_match,
         false as is_withdrawal_with_many_reconciliations,
+        null as is_netsuite_only_with_existing_reconciliation,
 
         -- Dates
         null as ns_transaction_date,
@@ -441,6 +446,7 @@ lc_pair_advance_out as ( /* source: lc_pair_advance_out  */
         false as is_amount_consistent,
         false as is_date_match,
         false as is_withdrawal_with_many_reconciliations,
+        null as is_netsuite_only_with_existing_reconciliation,
 
         -- Dates
         null as ns_transaction_date,
@@ -513,6 +519,7 @@ payout_transaction_not_implemented as (
         false as is_amount_consistent,
         false as is_date_match,
         false as is_withdrawal_with_many_reconciliations,
+        null as is_netsuite_only_with_existing_reconciliation,
 
         -- Dates
         null as ns_transaction_date,
@@ -594,6 +601,7 @@ transaction_netsuite_only as (
         null as is_amount_consistent,
         null as is_date_match,
         false as is_withdrawal_with_many_reconciliations,
+        iff(r.reconciliation_id is not null, true, false) as is_netsuite_only_with_existing_reconciliation,
 
         -- Dates
         ns.transaction_date as ns_transaction_date,
@@ -618,6 +626,9 @@ transaction_netsuite_only as (
         left join {{ ref('int_fintech_payout_failed_and_returned') }} as pfr
             on
                 ns.reconciliation_id = pfr.reconciliation_id_payout
+        left join {{ ref('int_treasury_reconciliations') }} as r
+            on
+                ns.reconciliation_id = r.reconciliation_id
     where
         t.ns_transaction_id is null
         and ns.usd_amount < 0
@@ -692,16 +703,16 @@ final as ( /* final table */
                 then -- Compares USD & LC amount
                     case
                     -- LC Amount not matching
-                        when abs(diff_lc) > 1 and has_same_profile_id = true then 'Case 03: LC Amount Not Matching | Currency matching | Same profile'
+                        when abs(diff_lc) > 10 and has_same_profile_id = true then 'Case 03: LC Amount Not Matching | Currency matching | Same profile'
                         when
-                            abs(diff_lc) > 1 and has_same_profile_id = false
+                            abs(diff_lc) > 10 and has_same_profile_id = false
                             then 'Case 04: LC Amount Not Matching | Currency matching | Not matching profile'
                         -- LC Amount Matching - USD Amount Not Matching
                         when
-                            abs(diff_usd) > 1 and has_same_profile_id = true
+                            abs(diff_usd) > 10 and has_same_profile_id = true
                             then 'Case 05: LC Amount Matching & USD Amount Not Matching | Currency matching | Same profile'
                         when
-                            abs(diff_usd) > 1 and has_same_profile_id = false
+                            abs(diff_usd) > 10 and has_same_profile_id = false
                             then 'Case 06: LC Amount Matching & USD Amount Not Matching | Currency matching | Not matching profile'
                         -- LC Amount Matching - USD Matching
                         when has_same_profile_id = true then 'Case 07: LC Amount Matching & USD Amount Matching | Currency matching | Same profile'
@@ -714,10 +725,10 @@ final as ( /* final table */
                     case
                     -- USD Amount Not Matching
                         when
-                            abs(diff_usd) > 1 and has_same_profile_id = true
+                            abs(diff_usd) > 10 and has_same_profile_id = true
                             then 'Case 09: USD Amount Not Matching | Currency not matching | Same profile'
                         when
-                            abs(diff_usd) > 1 and has_same_profile_id = false
+                            abs(diff_usd) > 10 and has_same_profile_id = false
                             then 'Case 10: USD Amount Not Matching | Currency not matching | Not matching profile'
                         -- USD Amount matching
                         when has_same_profile_id = true then 'Case 11: USD Amount Matching | Currency not matching | Same profile'
@@ -729,6 +740,7 @@ final as ( /* final table */
             when ns_external_id like 'CARD_ORDERED:%' then 'Case 14: Card ordered transaction'
             when is_netsuite_profile_in_contractor_balance = false then 'Case 15: Netsuite profile_id not in contractor balance'
             when source = 'netsuite_only' and failed_payout_financial_transaction_id is not null then 'Case 16: Failed withdrawal match'
+            when source = 'netsuite_only' and is_netsuite_only_with_existing_reconciliation = false then 'Case 17: Un-valid tms reconciliation_id'
             else 'Case 99: other'
         end as match_case_description,
 
@@ -747,6 +759,7 @@ final as ( /* final table */
         is_tms_reconciled,
         is_date_match,
         is_withdrawal_with_many_reconciliations,
+        is_netsuite_only_with_existing_reconciliation,
 
         -- Dates
         ns_transaction_date,
