@@ -75,8 +75,18 @@ first_time_offs as ( -- calculating the first time off event for each organizati
     group by profiles.organization_id
 ),
 
-adopted_metric as (
+first_adoption_date as (
+    select
+        organization_id,
+        min(reporting_date) as first_adoption_date
+    from {{ this }}
+    where
+        metric_category = 'adoption'
+        and is_observed = true
+    group by organization_id
+),
 
+adopted_metric as (
     select
         joined.reporting_date,
         joined.organization_id,
@@ -84,11 +94,44 @@ adopted_metric as (
         pf.feature_name,
         'adoption' as metric_category,
         'count_orgs_w_deel_hr_aha_date' as metric_name,
-        coalesce(iff(em.is_observed = true and fto.earliest_time_off_approved_date <= joined.reporting_date, 1, 0), 0) as metric_value,
-        coalesce(
-            iff(em.is_observed = true and fto.earliest_time_off_approved_date <= joined.reporting_date, 'adopted', 'no_adoption'), 'no_adoption'
-        ) as feature_metric_status,
-        coalesce(iff(em.is_observed = true and fto.earliest_time_off_approved_date <= joined.reporting_date, true, false), false) as is_observed
+
+        -- Enforce immutability: prioritize first_adoption_date, fallback to regular logic
+        case
+            when
+                fad.first_adoption_date is not null
+                and joined.reporting_date >= fad.first_adoption_date
+                then 1
+            when
+                em.is_observed = true
+                and fto.earliest_time_off_approved_date <= joined.reporting_date
+                then 1
+            else 0
+        end as metric_value,
+
+        case
+            when
+                fad.first_adoption_date is not null
+                and joined.reporting_date >= fad.first_adoption_date
+                then 'adopted'
+            when
+                em.is_observed = true
+                and fto.earliest_time_off_approved_date <= joined.reporting_date
+                then 'adopted'
+            else 'no_adoption'
+        end as feature_metric_status,
+
+        case
+            when
+                fad.first_adoption_date is not null
+                and joined.reporting_date >= fad.first_adoption_date
+                then true
+            when
+                em.is_observed = true
+                and fto.earliest_time_off_approved_date <= joined.reporting_date
+                then true
+            else false
+        end as is_observed
+
     from joined
         inner join {{ ref('int_product_features') }} as pf
             on pf.feature_name = 'deel_hr'
@@ -99,6 +142,9 @@ adopted_metric as (
         left join first_time_offs as fto
             on
                 em.organization_id = fto.organization_id
+        left join first_adoption_date as fad
+            on
+                joined.organization_id = fad.organization_id
 ),
 
 habit_features_union as (
@@ -176,17 +222,33 @@ habit_features as (
 
 first_activation_date as (
     select
-        adopted_metric.organization_id,
-        min(habit_features.reporting_date) as first_habit_date
+        organization_id,
+        min(reporting_date) as first_habit_date
 
-    from adopted_metric
-        left join habit_features
-            on
-                adopted_metric.organization_id = habit_features.organization_id
-    where
-        adopted_metric.is_observed = true
-        and habit_features.sum_habit_features_adopted_30d >= 4  -- only include organizations that have adopted at least 4 habit features in the last 30 days
-    group by adopted_metric.organization_id
+    from ( --subquery to ensure immutability
+        -- Use historical data from {{ this }} for immutability
+        select
+            organization_id,
+            reporting_date
+        from {{ this }}
+        where
+            metric_category = 'activation'
+            and is_observed = true
+
+        union all
+
+        -- Fallback to current logic if no previous true status exists
+        select
+            adopted_metric.organization_id,
+            adopted_metric.reporting_date
+        from adopted_metric
+            left join habit_features
+                on adopted_metric.organization_id = habit_features.organization_id
+        where
+            adopted_metric.is_observed = true
+            and habit_features.sum_habit_features_adopted_30d >= 4  -- only include organizations that have adopted at least 4 habit features in the last 30 days
+    ) as combined
+    group by organization_id
 ),
 
 activation_metric as (
@@ -198,23 +260,38 @@ activation_metric as (
         pf.feature_name,
         'activation' as metric_category,
         'sum_habit_features_adopted_30d' as metric_name,
+
+        -- Enforce immutability: prioritize first_activation_date, fallback to existing logic
         case
             when
-                am.is_observed = true
+                first_activation_date.first_habit_date is not null
                 and joined.reporting_date >= first_activation_date.first_habit_date
+                then habit_features.sum_habit_features_adopted_30d
+            when
+                am.is_observed = true
+                and habit_features.sum_habit_features_adopted_30d >= 4
                 then habit_features.sum_habit_features_adopted_30d
             else 0
         end as metric_value,
+
         case
             when
-                am.is_observed = true
+                first_activation_date.first_habit_date is not null
                 and joined.reporting_date >= first_activation_date.first_habit_date
+                then 'activated'
+            when
+                am.is_observed = true
+                and habit_features.sum_habit_features_adopted_30d >= 4
                 then 'activated'
             else 'no_activation'
         end as feature_metric_status,
+
         coalesce(
+            first_activation_date.first_habit_date is not null
+            and joined.reporting_date >= first_activation_date.first_habit_date,
             am.is_observed = true
-            and joined.reporting_date >= first_activation_date.first_habit_date, false
+            and habit_features.sum_habit_features_adopted_30d >= 4,
+            false
         ) as is_observed
 
     from joined
@@ -225,11 +302,11 @@ activation_metric as (
                 joined.organization_id = am.organization_id
                 and joined.reporting_date = am.reporting_date
         left join first_activation_date
-            on am.organization_id = first_activation_date.organization_id
+            on joined.organization_id = first_activation_date.organization_id
         left join habit_features
             on
-                am.organization_id = habit_features.organization_id
-                and am.reporting_date = habit_features.reporting_date
+                joined.organization_id = habit_features.organization_id
+                and joined.reporting_date = habit_features.reporting_date
 ),
 
 unioned_metrics as (
