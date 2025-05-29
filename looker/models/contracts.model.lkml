@@ -37,6 +37,7 @@ include: "/looker/views/core/invoices/base/fact_invoices.view.lkml"
 include: "/looker/views/core/base/fact_saas_fees.view.lkml"
 include: "/looker/views/core/base/fact_work_statements.view.lkml"
 include: "/looker/views/core/utilities/base/dim_country.view.lkml"
+include: "/looker/views/deel_growth/marketing/base/dim_optimizely_experiments.view.lkml"
 include: "/looker/views/fintech/finance/base/contract_deposits.view.lkml"
 include: "/looker/views/fintech/payments/base/fact_payment_cycle.view.lkml"
 include: "/looker/views/ops/admin/base/dim_country_assignments.view.lkml"
@@ -281,7 +282,20 @@ explore: dim_contracts {
     type: left_outer
     sql_on: ${dim_contracts.contract_id} = ${contract_personal_information.contract_id} ;;
     relationship: one_to_one
-
+  }
+  join: dim_optimizely_experiments_worker {
+    from: dim_optimizely_experiments
+    view_label: "Optimizely Experiments - Workers"
+    type: left_outer
+    sql_on: ${dim_contracts.worker_profile_id} = ${dim_optimizely_experiments_worker.profile_id} and ${dim_optimizely_experiments_worker.profile_category} = 'worker';;
+    relationship: one_to_one
+  }
+  join: dim_optimizely_experiments_clients {
+    from: dim_optimizely_experiments
+    view_label: "Optimizely Experiments - Clients"
+    type: left_outer
+    sql_on: ${dim_contracts.client_profile_id} = ${dim_optimizely_experiments_clients.profile_id} and ${dim_optimizely_experiments_clients.profile_category} = 'client' ;;
+    relationship: one_to_one
   }
 }
 

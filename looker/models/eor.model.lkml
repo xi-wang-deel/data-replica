@@ -33,6 +33,7 @@ include: "/looker/views/deel_hr/time_off/*/*time_off_policies.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_accounts.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_opportunities.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
+include: "/looker/views/deel_growth/marketing/*/*dim_optimizely_experiments.view.lkml"
 
 include: "/looker/views/fintech/finance/*/*contract_deposits.view.lkml"
 include: "/looker/views/fintech/payments/invoices/*/*fact_invoices_payment_cycles.view.lkml"
@@ -848,6 +849,20 @@ explore: eor_contracts {
     type: left_outer
     relationship: one_to_many
     sql_on: ${eor_contracts_base.eor_contract_id} = ${dim_admin_profile_eor_contracts.eor_contract_id} ;;
+  }
+  join: dim_optimizely_experiments_worker {
+    from: dim_optimizely_experiments
+    view_label: "Optimizely Experiments - Workers"
+    type: left_outer
+    sql_on: ${contract.worker_profile_id} = ${dim_optimizely_experiments_worker.profile_id} and ${dim_optimizely_experiments_worker.profile_category} = 'worker';;
+    relationship: one_to_one
+  }
+  join: dim_optimizely_experiments_clients {
+    from: dim_optimizely_experiments
+    view_label: "Optimizely Experiments - Clients"
+    type: left_outer
+    sql_on: ${contract.client_profile_id} = ${dim_optimizely_experiments_clients.profile_id} and ${dim_optimizely_experiments_clients.profile_category} = 'client' ;;
+    relationship: one_to_one
   }
 }
 
