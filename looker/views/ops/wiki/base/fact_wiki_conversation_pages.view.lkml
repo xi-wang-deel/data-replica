@@ -47,6 +47,22 @@ view: fact_wiki_conversation_pages {
     description: "ID of the conversation, linked to the conversations table."
   }
 
+  dimension: zendesk_ticket_link {
+    type: string
+    group_label: "7 - HyperLinks"
+    sql: ${TABLE}.ticket_ids[0] ;;
+    html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico" height=16 width=16> {{ value }}</a> ;;
+    description: "first Zendesk ticket id associated with the chat support conversation."
+  }
+
+  dimension: opendeel_link {
+    type: string
+    group_label: "7 - HyperLinks"
+    sql: ${TABLE}.conversation_id ;;
+    html: <a href="https://wiki.deel.network/a/ai-conversations/{{ value }}" target="_blank"><img src="https://d2dw2jrcgspv9t.cloudfront.net/c629f23c-5bc2-40fa-8a1b-a8dc9ca590cc.svg" height=16 width=16> {{ value }}</a> ;;
+    description: "Open Deel link to the Deel AI conversations"
+  }
+
   dimension: page_id {
     hidden: yes
     type: number
