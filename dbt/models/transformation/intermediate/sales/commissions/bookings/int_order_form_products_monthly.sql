@@ -193,7 +193,11 @@ final as (
         sum(past_usd) as total_past_usd,
         sum(current_usd) as total_current_usd,
         max(run_rate_usd) as total_run_rate_usd,
-        total_current_usd - total_past_usd - total_run_rate_usd as total_incremental_usd
+        total_current_usd
+        - total_past_usd
+        -- In the case of a renewal, the Run Rate discount should not exceed the total_current_usd
+        - iff(total_run_rate_usd is not null, least_ignore_nulls(total_run_rate_usd, total_current_usd), 0)
+            as total_incremental_usd
     from monthly_products
     group by all
 )
