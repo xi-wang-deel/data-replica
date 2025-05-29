@@ -281,6 +281,11 @@ view: fact_ba_benefits {
     type: yesno
     sql: ${TABLE}."IS_ADMIN_BENEFIT_CHANGE_PRE_CONTRACT_START_DATE" ;;
   }
+  dimension: is_benefit_exception {
+    type: yesno
+    sql: ${TABLE}.is_benefit_exception ;;
+    description: "Indicates if the benefit was offered by an org with discrimination on, i.e. an org that is not required to offer the same benefit to all employees."
+  }
   # dimension: is_employee_tobacco_user {
   #   type: yesno
   #   sql: ${TABLE}."IS_EMPLOYEE_TOBACCO_USER" ;;

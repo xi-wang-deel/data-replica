@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: stg_deel_benefits__benefit_exceptions
+    config:
+      group: eor
+    description:  |
+
+      Table containing Benefit Exceptions per org per country per Benefit type
+
+    columns:
+
+      - name: unique_key
+        description: |
+          {{ doc("stg_deel_benefits__benefit_exceptions__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: benefit_id
+        description: |
+          {{ doc("stg_deel_benefits__benefit_exceptions__benefit_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_benefits__benefit_exceptions__organization_id") }}
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_benefits__benefit_exceptions__country_code") }}
+
+      - name: from_work_hours_per_week
+        description: |
+          {{ doc("stg_deel_benefits__benefit_exceptions__from_work_hours_per_week") }}
+
+      - name: is_skip_discrimination_enabled
+        description: |
+          {{ doc("stg_deel_benefits__benefit_exceptions__is_skip_discrimination_enabled") }}
+
+      - name: participation
+        description: |
+          {{ doc("stg_deel_benefits__benefit_exceptions__participation") }}
+
+      - name: to_work_hours_per_week
+        description: |
+          {{ doc("stg_deel_benefits__benefit_exceptions__to_work_hours_per_week") }}

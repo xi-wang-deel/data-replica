@@ -89,7 +89,8 @@ with final as (
         is_ben_admin,
         eligibility_start_date,
         eligibility_end_date,
-        is_benefit_mandatory
+        is_benefit_mandatory,
+        is_benefit_exception
 
     from {{ ref('int_ba_benefits') }}
 )

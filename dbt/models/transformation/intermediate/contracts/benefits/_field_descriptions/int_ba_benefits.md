@@ -344,3 +344,8 @@ This is created using a combo of contract_id, benefit_id, and offered_at
 More reliable estimate of when the contract enrolled to the benefit. 
 This is obtained by getting the first historical timestamp when the benefit had status = 'ENROLLED'
 {% enddocs %}
+
+{% docs int_ba_benefits__is_benefit_exception %}
+Indicates if the benefit was offered by an org with discrimination on, i.e. an org that is not required to offer the 
+same benefit to all employees.
+{% enddocs %}

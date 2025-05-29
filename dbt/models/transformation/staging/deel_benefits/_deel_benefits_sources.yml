@@ -6,6 +6,7 @@ sources:
     tables:
       - name: benefits
       - name: benefit_dependents
+      - name: benefit_exceptions
       - name: benefit_providers
       - name: benefit_provider_plans
       - name: benefit_provider_plan_contribution_rules

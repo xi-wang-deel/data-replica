@@ -119,9 +119,11 @@ contracts as (
     select
         contract.contract_id,
         eor_contract.eor_contract_id,
+        org.organization_id,
         contract.effective_date as contract_effective_date,
         mile.first_work_date as actual_start_date,
         contract.status,
+        contract.country,
         mile.actual_end_date,
         mile.client_signed_at as client_sign_sow_at,
         eor_contract.eor_signed_sow_at as deel_sign_sow_at,
@@ -338,7 +340,9 @@ final as (
             else false
         end as is_benefit_mandatory,
         cbs.participation,
-        ebs.participation as employee_participation
+        ebs.participation as employee_participation,
+
+        coalesce(be.is_skip_discrimination_enabled, false) as is_benefit_exception
 
     from ba_contract_benefits
         left join ba_benefit_providers as csp
@@ -366,6 +370,12 @@ final as (
                 and contracts.is_part_time = ebs.is_for_part_time_contracts
                 and contracts.work_hours_per_week between ebs.from_work_hours_per_week and ebs.to_work_hours_per_week
                 and ebs.participation != 'DISABLED'
+    left join {{ ref('stg_deel_benefits__benefit_exceptions') }} as be
+            on contracts.organization_id = be.organization_id
+                and ba_contract_benefits.benefit_id = be.benefit_id
+                and contracts.country = be.country_code
+                and contracts.work_hours_per_week between be.from_work_hours_per_week and be.to_work_hours_per_week
+                and be.is_skip_discrimination_enabled = true
 )
 
 select *

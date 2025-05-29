@@ -358,3 +358,7 @@ models:
       - name: estimated_enrolled_at
         description: |
           {{ doc("int_ba_benefits__estimated_enrolled_at") }}
+
+      - name: is_benefit_exception
+        description: |
+          {{ doc("int_ba_benefits__is_benefit_exception") }}
