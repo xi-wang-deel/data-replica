@@ -359,7 +359,7 @@ organizations_deel_hr_setup as (
     select
         ob.organization_id,
         pf.adoption_threshold_definition as deel_hr_threshold_definition,
-        coalesce(opud.adoption_status, 'no_adoption') as deel_hr_usage_level,
+        coalesce(opud.adoption_status, 'no_enablement') as deel_hr_usage_level,
         coalesce(opud.is_adopted, false) as is_deel_hr_adopted
     from organizations_base as ob
         left join {{ ref('int_organization_product_features_usage_monthly') }} as opud

@@ -40,6 +40,7 @@ joined as (
             on
                 spine.organization_id = setup_date.organization_id
                 and spine.reporting_date between setup_date.start_date and current_date
+    where spine.total_contracts_active > 0
     group by spine.reporting_date, spine.organization_id
 ),
 
