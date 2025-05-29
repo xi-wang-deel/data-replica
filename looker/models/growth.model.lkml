@@ -850,6 +850,12 @@ explore: fact_growth_leads {
     relationship: many_to_many
   }
 
+  join: salesforce_opportunities {
+    type: left_outer
+    sql_on: ${salesforce_prospects.opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
+    relationship: many_to_many
+  }
+
   join: dim_country {
     type: left_outer
     sql_on: ${salesforce_prospects.prospect_country_name} = ${dim_country.country} ;;

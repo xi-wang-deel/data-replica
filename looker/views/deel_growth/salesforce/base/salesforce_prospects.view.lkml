@@ -219,6 +219,12 @@ view: salesforce_prospects {
     sql: ${TABLE}."OPPORTUNITY_TYPE" ;;
   }
 
+  dimension: opportunity_id {
+    group_label: "Opportunity Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_ID" ;;
+  }
+
   dimension: is_won {
     group_label: "Opportunity Details"
     type: string
