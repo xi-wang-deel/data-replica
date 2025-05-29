@@ -45,6 +45,7 @@ load_fintech_parent_invoice as (
 fintech_parent_invoices_dedup as (
     select
         invoice_id,
+        client_payment_invoice_type,
         min(transaction_created_at) as transaction_created_at,
         min(deel_organization_type) as deel_organization_type,
         min(status) as status,
@@ -136,6 +137,7 @@ child_invoices_joined as (
          parent_fin.deel_organization_type as parent_deel_organization_type,
          parent_fin.status as parent_status,
          parent_fin.fintech_invoice_payment_status as parent_fintech_invoice_payment_status,
+         parent_fin.client_payment_invoice_type as parent_fintech_client_payment_invoice_type,
          parent_fin.paid_at as parent_paid_at,
 
          -- Joined using adjusted_parent_invoice_id
@@ -143,6 +145,7 @@ child_invoices_joined as (
          parent_fin_adjusted.deel_organization_type as adjusted_parent_deel_organization_type,
          parent_fin_adjusted.status as adjusted_parent_status,
          parent_fin_adjusted.fintech_invoice_payment_status as adjusted_parent_fintech_invoice_payment_status,
+         parent_fin_adjusted.client_payment_invoice_type as adjusted_parent_fintech_client_payment_invoice_type,
          parent_fin_adjusted.paid_at as adjusted_parent_paid_at
 
 
@@ -186,9 +189,11 @@ final as (
         parent_deel_organization_type,
         parent_status,
         parent_fintech_invoice_payment_status,
+        parent_fintech_client_payment_invoice_type,
         adjusted_parent_deel_organization_type,
         adjusted_parent_status,
         adjusted_parent_fintech_invoice_payment_status,
+        adjusted_parent_fintech_client_payment_invoice_type,
 
         -- Numerics
         platform_amount_usd,

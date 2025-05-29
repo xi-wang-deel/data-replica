@@ -36,6 +36,14 @@ Invoice status
 Invoice currency
 {% enddocs %}
 
+{% docs int_platform_invoice_enriched_account_receivable__parent_fintech_client_payment_invoice_type %}
+Parent Fintech client payment invoice type
+{% enddocs %}
+
+{% docs int_platform_invoice_enriched_account_receivable__adjusted_parent_fintech_client_payment_invoice_type %}
+Adjusted Parent Fintech client payment invoice type
+{% enddocs %}
+
 {% docs int_platform_invoice_enriched_account_receivable__invoice_type %}
 Invoice type
 {% enddocs %}

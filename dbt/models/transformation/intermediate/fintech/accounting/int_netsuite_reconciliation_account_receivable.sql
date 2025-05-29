@@ -69,9 +69,11 @@ final as (
         parent_deel_organization_type,
         parent_status,
         parent_fintech_invoice_payment_status,
+        parent_fintech_client_payment_invoice_type,
         adjusted_parent_deel_organization_type,
         adjusted_parent_status,
         adjusted_parent_fintech_invoice_payment_status,
+        adjusted_parent_fintech_client_payment_invoice_type,
 
         -- Numerics
         platform_amount_usd,
