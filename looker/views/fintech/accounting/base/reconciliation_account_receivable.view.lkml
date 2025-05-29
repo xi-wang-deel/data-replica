@@ -162,6 +162,20 @@ view: reconciliation_account_receivable {
       description: "Contract type main"
     }
 
+    dimension: parent_fintech_client_payment_invoice_type {
+      type: string
+      group_label: "Platform - Invoice attributes"
+      sql: ${TABLE}.parent_fintech_client_payment_invoice_type ;;
+      description: "Parent Fintech client payment invoice type"
+    }
+
+    dimension: adjusted_parent_fintech_client_payment_invoice_type {
+      type: string
+      group_label: "Platform - Invoice attributes"
+      sql: ${TABLE}.adjusted_parent_fintech_client_payment_invoice_type ;;
+      description: "Adjusted Parent Fintech client payment invoice type"
+    }
+
     dimension: contract_owning_legal_entity_country {
       type: string
       group_label: "Platform - Invoice attributes"

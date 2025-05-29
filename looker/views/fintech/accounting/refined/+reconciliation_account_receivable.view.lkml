@@ -84,6 +84,7 @@ view: +reconciliation_account_receivable {
         parent_deel_organization_type,
         parent_status,
         parent_fintech_invoice_payment_status,
+        parent_fintech_client_payment_invoice_type,
         adjusted_parent_deel_organization_type,
         adjusted_parent_status,
         adjusted_parent_fintech_invoice_payment_status,
@@ -452,19 +453,19 @@ view: +reconciliation_account_receivable {
     drill_fields: [detail*]
   }
 
-  dimension: is_usd_amount_03_percent_match {
+  dimension: is_usd_amount_1_percent_match {
     type: yesno
     group_label: "Comparative metrics"
-    description: "Boolean indicating if both invoice and platform have a difference lower than 0.3%"
-    sql: div0(${abs_diff_platform_minus_netsuite_max_date_usd}, abs(${platform_amount_usd})) <= 0.003 ;;
+    description: "Boolean indicating if both invoice and platform have a difference lower than 1%"
+    sql: div0(${abs_diff_platform_minus_netsuite_max_date_usd}, abs(${platform_amount_usd})) <= 0.01 ;;
     drill_fields: [detail*]
   }
 
-  dimension: is_usd_amount_3_percent_match {
+  dimension: is_usd_amount_10_percent_match {
     type: yesno
     group_label: "Comparative metrics"
-    description: "Boolean indicating if both invoice and platform have a difference lower than 3%"
-    sql: div0(${abs_diff_platform_minus_netsuite_max_date_usd}, abs(${platform_amount_usd})) <= 0.03 ;;
+    description: "Boolean indicating if both invoice and platform have a difference lower than 10%"
+    sql: div0(${abs_diff_platform_minus_netsuite_max_date_usd}, abs(${platform_amount_usd})) <= 0.1 ;;
     drill_fields: [detail*]
   }
 
@@ -497,29 +498,35 @@ view: +reconciliation_account_receivable {
                         then 'Case 1: Platform Only | Difference explainable | Sender legal entity PayG'
                     else 'Case 1: Platform Only | Unexplained difference'
                 end
-            when ${is_usd_amount_3_percent_match} = false then
+            when ${is_usd_amount_10_percent_match} = false then
                 case
                     when ${sender_organization_id} in (37295, 25271, 50552, 3677, 37294, 25267, 37307)
-                         then 'Case 2: USD amount not matching (diff > 3%) | Difference explainable | Partners'
+                         then 'Case 2: USD amount not matching (diff > 10%) | Difference explainable | Partners'
                     when ${is_written_off} = True  -- Write offs
-                        then 'Case 2: USD amount not matching (diff > 3%) | Difference explainable | Write Off'
+                        then 'Case 2: USD amount not matching (diff > 10%) | Difference explainable | Write Off'
                     when coalesce(${parent_transaction_created_raw}, ${adjusted_parent_transaction_created_raw}) <= {% parameter max_date_parameter %}
-                        then 'Case 2: USD amount not matching (diff > 3%) | Difference explainable | Reconciliation error, money max date'
+                        then 'Case 2: USD amount not matching (diff > 10%) | Difference explainable | Reconciliation error, money max date'
                     when ${sender_organization_id} is null
-                        then 'Case 2: USD amount not matching (diff > 3%) | Difference explainable | Sender organization ID null'
-                    else 'Case 2: USD amount not matching (diff > 3%) | Unexplained difference'
+                        then 'Case 2: USD amount not matching (diff > 10%) | Difference explainable | Sender organization ID null'
+                    when ${parent_fintech_client_payment_invoice_type} in ('one invoice many transactions - same currency multiple accounts',
+                                                                                'one invoice many transactions - same account',
+                                                                                'many invoices many transaction',
+                                                                                'one invoice many transactions - multiple currencies',
+                                                                                'many invoices many transactions - same currency multiple accounts')
+                        then 'Case 2: USD amount not matching (diff > 10%) | Difference explainable | Many to many payments'
+                    else 'Case 2: USD amount not matching (diff > 10%) | Unexplained difference'
                 end
-            when ${is_usd_amount_03_percent_match} = false then
+            when ${is_usd_amount_1_percent_match} = false then
                 case
                     when ${sender_organization_id} in (37295, 25271, 50552, 3677, 37294, 25267, 37307)
-                         then 'Case 2: USD amount not matching (3% > diff > 0.3%) | Difference explainable | Partners'
+                         then 'Case 2: USD amount not matching (10% > diff > 1%) | Difference explainable | Partners'
                     when ${is_written_off} = True  -- Write offs
-                        then 'Case 2: USD amount not matching (3% > diff > 0.3%) | Difference explainable | Write Off'
+                        then 'Case 2: USD amount not matching (10% > diff > 1%) | Difference explainable | Write Off'
                     when coalesce(${parent_transaction_created_raw}, ${adjusted_parent_transaction_created_raw}) <= {% parameter max_date_parameter %}
-                        then 'Case 2: USD amount not matching (3% > diff > 0.3%) | Difference explainable | Reconciliation error, money max date'
+                        then 'Case 2: USD amount not matching (10% > diff > 1%) | Difference explainable | Reconciliation error, money max date'
                     when ${sender_organization_id} is null
-                        then 'Case 2: USD amount not matching (3% > diff > 0.3%) | Difference explainable | Sender organization ID null'
-                    else 'Case 2: USD amount not matching (3% > diff > 0.3%) | Unexplained difference'
+                        then 'Case 2: USD amount not matching (10% > diff > 1%) | Difference explainable | Sender organization ID null'
+                    else 'Case 2: USD amount not matching (10% > diff > 1%) | Unexplained difference'
                 end
             else 'Case 4: USD amount matching'
         end ;;
