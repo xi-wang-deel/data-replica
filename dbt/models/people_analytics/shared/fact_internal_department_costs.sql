@@ -19,11 +19,13 @@ with monthly_base as (
         nationality,
         is_manager,
         job_title,
+        simplified_job_title,
         department_top_level,
         business_control,
         parent_department,
         department,
         finance_department,
+        ops_department,
         department_tier_2,
         department_tier_3,
         department_tier_4,
@@ -61,36 +63,13 @@ base as (
     select
         base_month,
         department_top_level,
+        ops_department,
         department_tier_2,
         department_tier_3,
         department_tier_4,
         contract_country,
         job_title,
-        initcap(lower(trim(
-        /* 4) collapse multiple spaces to one */
-            regexp_replace(
-            /* 3) remove all commas */
-                regexp_replace(
-                /* 2) replace '&' with 'and' */
-                    regexp_replace(
-                    /* 1) remove unwanted tokens */
-                        job_title,
-                        '(\\b(Senior|Junior|I|II|lI|l|APAC|EMEA|Americas|NAM|US|MM|SMB|ENT|Ghostbuster|Associate|/|Enterprise)\\b)',
-                        '',
-                        1,
-                        0,
-                        'i'
-                    ),
-                    '&',
-                    'and',
-                    1,
-                    0,
-                    'i'
-                ),
-                ',',
-                ''
-            )
-        ))) as simplified_job_title,
+        simplified_job_title,
         sum(total_active_workers) as headcount,
         sum(total_worker_cost_usd_estimated) as worker_cost_usd,
         sum(total_hired_workers) as starters,
@@ -107,6 +86,7 @@ final as (
             'department_tier_3', 'department_tier_4', 'contract_country', 'job_title']) }} as unique_key,
         base_month,
         department_top_level,
+        ops_department,
         department_tier_2,
         department_tier_3,
         department_tier_4,

@@ -104,6 +104,31 @@ final as (
         d.base_quarter,
         d.base_year,
         dd.*,
+        initcap(lower(trim(
+        /* 4) collapse multiple spaces to one */
+            regexp_replace(
+            /* 3) remove all commas */
+                regexp_replace(
+                /* 2) replace '&' with 'and' */
+                    regexp_replace(
+                    /* 1) remove unwanted tokens */
+                        dd.job_title,
+                        '(\\b(Senior|Junior|I|II|lI|l|APAC|EMEA|Americas|NAM|US|MM|SMB|ENT|Ghostbuster|Associate|/|Enterprise)\\b)',
+                        '',
+                        1,
+                        0,
+                        'i'
+                    ),
+                    '&',
+                    'and',
+                    1,
+                    0,
+                    'i'
+                ),
+                ',',
+                ''
+            )
+        ))) as simplified_job_title,
         org.department_top_level,
         ddl.parent_department,
         org.department,
@@ -114,6 +139,15 @@ final as (
         org.department_tier_5,
         org.department_tier_6,
         org.department_route,
+        case
+            when org.department_tier_3 = 'FinTech Operations'
+                then coalesce(nullif(org.department_tier_4, ''), 'FinTech Other')
+            when org.department_tier_2 in ('Customer Operations', 'Operations')
+                then nullif(org.department_tier_3, '')
+            when org.department_tier_2 in ('Safeguard Global', 'Safeguard Pay')
+                then 'Payroll Operations'
+            else nullif(org.department_tier_2, '')
+        end as ops_department,
         ddl.control_mapping as business_control,
         mi.manager_route,
         coalesce(d.base_date = coalesce(dd.completion_date, dd.termination_end_date), false) as was_terminated_this_day,

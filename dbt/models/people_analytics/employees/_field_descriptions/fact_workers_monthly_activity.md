@@ -8,6 +8,14 @@ The unique key of the model. It's comprised by the following fields: base_month,
 The month being evaluated
 {% enddocs %}
 
+{% docs fact_workers_monthly_activity__ops_department %}
+The ops department - created using various department tiers.
+{% enddocs %}
+
+{% docs fact_workers_monthly_activity__simplified_job_title %}
+Cleaned job title. This means that seniority, country/region specifics and any difference in capitalisation etc has been cleaned.
+{% enddocs %}
+
 {% docs fact_workers_monthly_activity__total_monthly_compensation_estimated_usd %}
 The estimated total compensation, in USD, of a given month
 {% enddocs %}

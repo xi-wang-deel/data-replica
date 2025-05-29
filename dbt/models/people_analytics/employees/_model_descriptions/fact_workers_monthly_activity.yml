@@ -72,6 +72,10 @@ models:
         description: |
           {{ doc('dim_deel_employees_hris__finance_department') }}
 
+      - name: ops_department
+        description: |
+          {{ doc('fact_workers_monthly_activity__ops_department') }}
+
       - name: department_tier_2
         description: |
           {{ doc('dim_deel_employees_hris__department_tier_2') }}
@@ -147,3 +151,7 @@ models:
       - name: job_title
         description: |
           {{ doc('stg_deel_public__hris_employments__job_title') }}
+
+      - name: simplified_job_title
+        description: |
+          {{ doc('fact_workers_monthly_activity__simplified_job_title') }}

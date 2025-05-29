@@ -35,15 +35,7 @@
 with internal_department_costs as (
     select
         *,
-        case
-            when department_tier_3 = 'FinTech Operations'
-                then coalesce(nullif(department_tier_4, ''), 'FinTech Other')
-            when department_tier_2 in ('Customer Operations', 'Operations')
-                then nullif(department_tier_3, '')
-            when department_tier_2 in ('Safeguard Global', 'Safeguard Pay')
-                then 'Payroll Operations'
-            else nullif(department_tier_2, '')
-        end as department, -- refactor department to take the org restructure into account
+        ops_department as department, -- refactor department to take the org restructure into account
         sum(headcount) over (partition by department, simplified_job_title, base_month) as monthly_role_type_count,
         case
             -- this should obscure any role titles that have less than 3 people working in them by grouping together as "other".
