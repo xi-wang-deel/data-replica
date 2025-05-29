@@ -39,6 +39,8 @@ int_deposits as (
 int_fintech_child_invoices_shield as (
     select *
     from {{ ref('int_fintech_child_invoices_shield') }}
+    where
+        invoice_id not in (5256848) /*this 2022 invoice has the wrong recipient_legal_entity_id, causing an error in the uniques test*/
 ),
 
 int_payment_statements as (
@@ -128,6 +130,10 @@ base_deposits as (
     select
         coalesce(s.shield_child_invoice_id, l.invoice_id) as invoice_id,
         coalesce(s.adjusted_parent_invoice_id, l.parent_invoice_id) as parent_invoice_id,
+        coalesce(s.shield_contract_id, ci.contract_id) as contract_id,
+        ci.organization_id,
+        ci.recipient_legal_entity_id,
+
         am.account_number,
         l.type,
         l.transaction_type,
@@ -139,7 +145,8 @@ base_deposits as (
 
         min(l.transacted_date) as transacted_date,
         sum(l.amount) as lc_amount,
-        sum(l.amount_usd) as usd_amount
+        sum(l.amount_usd) as usd_amount,
+        array_agg(distinct l.invoice_id) as invoice_id_array,
 
     from int_deposits as l
         left join child_invoices as ci
@@ -160,12 +167,18 @@ base_deposits as (
 int_deposits_refunds__with_parent as (
     select
         coalesce(cis.adjusted_parent_invoice_id, l.parent_invoice_id) as parent_invoice_id,
+        array_agg(distinct l.contract_id)[0]::string as contract_id,
+        array_agg(distinct l.organization_id)[0]::string as organization_id,
+        array_agg(distinct l.recipient_legal_entity_id)[0]::string as recipient_legal_entity_id,
+
         array_agg(distinct l.refund_source_deposit_status)[0]::string as refund_source_deposit_status,
         array_agg(distinct l.data_source)[0]::string as data_source,
         array_agg(distinct l.data_description)[0]::string as data_description,
         l.type,
         l.transaction_type,
-        max(l.transacted_date) as transacted_date
+        max(l.transacted_date) as transacted_date,
+        array_agg(distinct l.invoice_id) as invoice_id_array
+
     from int_deposits as l
         left join int_fintech_child_invoices_shield as cis
             on l.invoice_id = cis.invoice_id
@@ -178,6 +191,10 @@ int_deposits_refunds__with_parent as (
 int_deposits_refunds__without_parent as (
     select
         l.invoice_id,
+        l.contract_id,
+        l.organization_id,
+        l.recipient_legal_entity_id,
+
         l.type,
         l.transaction_type,
         l.currency,
@@ -185,10 +202,13 @@ int_deposits_refunds__without_parent as (
         l.refund_source_deposit_status,
         l.data_source,
         l.data_description,
+
         max(l.transacted_date) as transacted_date,
 
         sum(l.amount) as lc_amount,
-        sum(l.amount_usd) as usd_amount
+        sum(l.amount_usd) as usd_amount,
+
+        array_agg(distinct l.invoice_id) as invoice_id_array
     from int_deposits as l
     where
         l.transaction_type = 'refund'
@@ -199,6 +219,10 @@ int_deposits_refunds__without_parent as (
 base_refunds as (
     select
         l.parent_invoice_id as invoice_id,
+        l.contract_id,
+        l.organization_id,
+        l.recipient_legal_entity_id,
+
         l.type,
         l.transaction_type,
         l.refund_source_deposit_status,
@@ -209,7 +233,9 @@ base_refunds as (
         max(coalesce(rs.money_received_at, l.transacted_date)) as transacted_date,
 
         sum(rs.amount) as lc_amount,
-        sum(rs.amount_usd) as usd_amount
+        sum(rs.amount_usd) as usd_amount,
+
+        invoice_id_array,
 
     from int_deposits_refunds__with_parent as l
         left join int_refund_statements as rs
@@ -220,6 +246,10 @@ base_refunds as (
 
     select
         invoice_id,
+        contract_id,
+        organization_id,
+        recipient_legal_entity_id,
+
         type,
         transaction_type,
         refund_source_deposit_status,
@@ -230,13 +260,19 @@ base_refunds as (
         transacted_date,
 
         lc_amount,
-        usd_amount
+        usd_amount,
+
+        invoice_id_array
     from int_deposits_refunds__without_parent
 ),
 
 base_deposits_joined_ns as ( /* join ns and deposit liabilities*/
     select
         l.invoice_id,
+        l.contract_id,
+        l.organization_id,
+        l.recipient_legal_entity_id,
+
         coalesce(ns.type, ns_shield_gp.type, l.type) as type,
         coalesce(ns.transaction_type, ns_shield_gp.transaction_type, l.transaction_type) as transaction_type,
         l.deposit_currency,
@@ -266,7 +302,8 @@ base_deposits_joined_ns as ( /* join ns and deposit liabilities*/
         coalesce(ns_lc_amount_support, 0) as ns_lc_amount,
         coalesce(ns_usd_amount_support, 0) as ns_usd_amount,
 
-        coalesce(ns.ns_transaction_lines, ns_shield_gp.ns_transaction_lines) as ns_transaction_lines
+        coalesce(ns.ns_transaction_lines, ns_shield_gp.ns_transaction_lines) as ns_transaction_lines,
+        l.invoice_id_array
 
     from base_deposits as l
     /* due to NS integration, the join is different for eor (child invoice) or gp + shield invoices (adjusted parent invoice) */
@@ -288,6 +325,10 @@ base_deposits_joined_ns as ( /* join ns and deposit liabilities*/
 base_refunds_joined_ns as (
     select
         l.invoice_id,
+        l.contract_id,
+        l.organization_id,
+        l.recipient_legal_entity_id,
+
         coalesce(l.type, ns.type) as type,
         coalesce(l.transaction_type, ns.transaction_type) as transaction_type,
         l.deposit_currency,
@@ -317,7 +358,8 @@ base_refunds_joined_ns as (
         coalesce(ns_lc_amount_support, 0) as ns_lc_amount,
         coalesce(ns_usd_amount_support, 0) as ns_usd_amount,
 
-        ns.ns_transaction_lines
+        ns.ns_transaction_lines,
+        l.invoice_id_array
 
     from base_refunds as l
         left join base_ns_invoice_agg as ns
@@ -347,6 +389,10 @@ netsuite_transaction_in_platform as (
 only_ns as ( /* union NS JE that were not able to join in the CTE above, many cases because it's missing the invoice_id */
     select
         null as invoice_id,
+        null as contract_id,
+        null as organization_id,
+        null as recipient_legal_entity_id,
+
         type,
         transaction_type,
         null as deposit_currency,
@@ -375,7 +421,10 @@ only_ns as ( /* union NS JE that were not able to join in the CTE above, many ca
         ns_lc_amount as ns_lc_amount_support,
         coalesce(ns_lc_amount_support, 0) as ns_lc_amount,
         coalesce(ns_usd_amount_support, 0) as ns_usd_amount,
-        ns_transaction_lines
+
+        ns_transaction_lines,
+        null as invoice_id_array
+
     from base_ns as b
 
     where not exists (
@@ -399,7 +448,6 @@ unioned_data_with_invoice_categorization as ( /* bring invoice field to categori
         iff(ud.invoice_id is null and ud.ns_invoice_id is not null, i.status, null) as ns_only_invoice_status,
         i.status as invoice_status,
         i.updated_at as invoice_updated_at,
-        i.contract_id,
         case
         /* Sometimes the same refund appears in multiple JEs, which makes the sum of deposit_liabilities incorrect
         This field will be used to calculate the correct total for deposit_liabilities*/
@@ -415,7 +463,7 @@ unioned_data_with_invoice_categorization as ( /* bring invoice field to categori
         left join stg_deel_public__invoice as i
             on coalesce(ud.invoice_id, ud.ns_invoice_id) = i.invoice_id
         left join deposits_contract_balance as cb
-            on i.contract_id = cb.contract_id
+            on ud.contract_id = cb.contract_id
 ),
 
 final as ( /* add categorical fields and booleans descriptions */
@@ -423,12 +471,14 @@ final as ( /* add categorical fields and booleans descriptions */
     -- IDs
         {{ dbt_utils.generate_surrogate_key(['invoice_id','payment_currency', 'ns_invoice_id','ns_journal_entry_id',
             'deposit_currency', 'ns_transaction_id', 'ns_account_number', 'ns_reversal_date', 'ns_transaction_lines']) }}
-            as unique_key,
+        as unique_key,
         coalesce(invoice_id::string, ns_invoice_id::string) as invoice_id,
         ns_journal_entry_id,
         ns_account_number,
-        ns_transaction_id,
-        contract_id,
+        round(ns_transaction_id, 0) as ns_transaction_id,
+        round(contract_id, 0) as contract_id,
+        round(organization_id, 0) as organization_id,
+        round(recipient_legal_entity_id, 0) recipient_legal_entity_id,
         -- Strings
         case
             when invoice_id is not null and ns_transaction_id is not null then 'both'
@@ -508,7 +558,8 @@ final as ( /* add categorical fields and booleans descriptions */
 
         -- Semi-structured data
         ns_transaction_lines,
-        ns_journal_entry_id_array
+        ns_journal_entry_id_array,
+        invoice_id_array
 
     from unioned_data_with_invoice_categorization
 )

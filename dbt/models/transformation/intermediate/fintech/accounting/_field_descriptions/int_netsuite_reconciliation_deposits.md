@@ -139,3 +139,7 @@ Date which is derived from money_received_at
 {% docs int_netsuite_reconciliation_deposits__ns_transaction_lines %}
 Transaction lines that are included in the transaction aggregations
 {% enddocs %}
+
+{% docs int_netsuite_reconciliation_deposits__invoice_id_array %}
+Array of invoice_id (child_invoice or credit note)
+{% enddocs %}

@@ -21,7 +21,7 @@ models:
 
       - name: contract_id
         description: |
-          {{ doc("int_deposits__contract_id") }}
+          {{ doc("int_deposits__contract_id") }}      
 
       - name: parent_invoice_id
         description: |
@@ -102,3 +102,7 @@ models:
       - name: transacted_date
         description: |
           {{ doc("int_deposits__transacted_date") }}          
+
+      - name: invoice_id_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__invoice_id_array") }}

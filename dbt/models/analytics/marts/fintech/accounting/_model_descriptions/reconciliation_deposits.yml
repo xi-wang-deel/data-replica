@@ -23,6 +23,14 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_deposits__invoice_id") }}          
 
+      - name: organization_id
+        description: |
+          {{ doc("int_deposits__organization_id") }}
+
+      - name: recipient_legal_entity_id
+        description: |
+          {{ doc("int_deposits__recipient_legal_entity_id") }}
+
       - name: ns_journal_entry_id
         description: |
           {{ doc("int_netsuite_reconciliation_deposits__ns_journal_entry_id") }}

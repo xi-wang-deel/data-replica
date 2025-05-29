@@ -31,6 +31,14 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_deposits__contract_id") }}          
 
+      - name: organization_id
+        description: |
+          {{ doc("int_deposits__organization_id") }}
+
+      - name: recipient_legal_entity_id
+        description: |
+          {{ doc("int_deposits__recipient_legal_entity_id") }}
+
       - name: ns_created_by_email
         description: |
           {{ doc("int_netsuite_transaction_lines__created_by_email") }}          
@@ -170,4 +178,8 @@ models:
       - name: ns_transaction_lines
         description: |
           {{ doc("stg_netsuite_deel__accounting_period__posting_date") }}
+
+      - name: invoice_id_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_deposits__invoice_id_array") }}          
 
