@@ -245,13 +245,6 @@ Total (LC) from invoice hourly report, types in ('allowance') and without a depo
 Total (USD) from invoice hourly report, types in ('allowance') and without a deposit_id
 {% enddocs %}
 
-{% docs int_fintech_child_invoices__eor_health_allowance_lc %}
-Total (LC) from invoice hourly report, types in ('life_insurance', 'health_benefit', 'mental_health', 'health_allowance','life_insurance_plan_cost', 'health_allowance_plan_cost', 'mental_health_plan_cost')
-{% enddocs %}
- 
-{% docs int_fintech_child_invoices__eor_health_allowance_usd %}
-Total (USD) from invoice hourly report, types in ('life_insurance', 'health_benefit', 'mental_health', 'health_allowance','life_insurance_plan_cost', 'health_allowance_plan_cost', 'mental_health_plan_cost')
-{% enddocs %}
 
 {% docs int_fintech_child_invoices__eor_extra_month_lc %}
 Total (LC) from invoice hourly report, types in ('13th_14th_month_salary') and without a deposit_id

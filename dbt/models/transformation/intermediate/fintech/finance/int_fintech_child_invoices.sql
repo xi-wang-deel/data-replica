@@ -128,8 +128,7 @@ fact_invoice_line_item as (/* child invoice line item amount explanation */
                 when li.type = 'PEO_PAYROLL_COST' then li.total
                 else 0
             end
-        ) as peo_payroll_cost_lc,
-        sum(iff(li.markup_percentage is not null, div0(li.total, (1 + li.markup_percentage)), 0)) as invoice_line_item_eor_health_allowance
+        ) as peo_payroll_cost_lc
     from {{ ref('stg_deel_public__invoice_line_item') }} as li
         left join int_child_invoices as ci
             on li.invoice_id = ci.invoice_id
@@ -438,8 +437,7 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
 
         /* extra, already in revenue_lc/usd */
         sum(iff(is_revenue_management_fee, total, 0)) as management_fee_revenue_lc, /* to calculate eor_exclusivity_fee_lc */
-        sum(iff(is_revenue_management_fee, total_usd, 0)) as management_fee_revenue_usd,
-        sum(iff(is_eor_health_allowance, total, 0)) as hourly_report_eor_health_allowance_lc
+        sum(iff(is_revenue_management_fee, total_usd, 0)) as management_fee_revenue_usd
 
     from base_hourly_report
     group by all
@@ -612,13 +610,6 @@ child_invoices as ( /* select child invoices */
         coalesce(h.eor_bonus_usd, 0) as eor_bonus_usd,
         coalesce(h.eor_allowance_lc, 0) as eor_allowance_lc,
         coalesce(h.eor_allowance_usd, 0) as eor_allowance_usd,
-        case
-            when bc.contract_country in ('CA', 'US') then 0
-            when abs(li.invoice_line_item_eor_health_allowance) > 0 then li.invoice_line_item_eor_health_allowance
-            else coalesce(h.hourly_report_eor_health_allowance_lc, 0)
-        end
-            as eor_health_allowance_lc,
-        eor_health_allowance_lc / i.conversion_rate as eor_health_allowance_usd,
         coalesce(h.eor_extra_month_lc, 0) as eor_extra_month_lc,
         coalesce(h.eor_extra_month_usd, 0) as eor_extra_month_usd,
         coalesce(h.total_amount_lc, 0) as total_amount_lc,
@@ -809,8 +800,6 @@ final as (
         i.eor_bonus_usd,
         i.eor_allowance_lc,
         i.eor_allowance_usd,
-        i.eor_health_allowance_lc,
-        i.eor_health_allowance_usd,
         i.eor_extra_month_lc,
         i.eor_extra_month_usd,
         i.deposit_lc,
@@ -956,7 +945,6 @@ final as (
             + coalesce(r.eor_management_fee_lc, 0)
             + coalesce(r.eor_benefits_admin_lc, 0)
             + coalesce(r.eor_benefits_share_lc, 0)
-            + coalesce(i.eor_health_allowance_lc, 0)
             + coalesce(r.eor_benefit_premium_lc, 0)
             + coalesce(r.eor_offboarding_fee_lc, 0)
 
@@ -1020,7 +1008,6 @@ final as (
             + coalesce(r.eor_management_fee_usd, 0)
             + coalesce(r.eor_benefits_admin_usd, 0)
             + coalesce(r.eor_benefits_share_usd, 0)
-            + coalesce(i.eor_health_allowance_usd, 0)
             + coalesce(r.eor_benefit_premium_usd, 0)
             + coalesce(r.eor_offboarding_fee_usd, 0)
             + coalesce(r.other_eor_revenue_usd, 0)

@@ -55,8 +55,6 @@ with final as (
         eor_bonus_usd,
         eor_allowance_lc,
         eor_allowance_usd,
-        eor_health_allowance_lc,
-        eor_health_allowance_usd,
         eor_extra_month_lc,
         eor_extra_month_usd,
         deposit_lc,

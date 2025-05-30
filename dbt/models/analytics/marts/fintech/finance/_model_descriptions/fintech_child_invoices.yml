@@ -372,14 +372,6 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices__eor_allowance_usd") }}
 
-      - name: eor_health_allowance_lc
-        description: |
-          {{ doc("int_fintech_child_invoices__eor_health_allowance_lc") }}
-
-      - name: eor_health_allowance_usd
-        description: |
-          {{ doc("int_fintech_child_invoices__eor_health_allowance_usd") }}
-
       - name: eor_extra_month_lc
         description: |
           {{ doc("int_fintech_child_invoices__eor_extra_month_lc") }}                    
