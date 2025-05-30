@@ -296,6 +296,7 @@ explore: eor_contracts {
     , -payrolls.eor_contract_id
     , -payslips.eor_contract_id
     , -eor_employee_post_onboarding_tasks.eor_contract_id
+    , -fact_eor_employee_onboarding_flows.eor_contract_id
 
     , -contract.organization_id
     , -contract_invoice.organization_id
@@ -863,6 +864,13 @@ explore: eor_contracts {
     type: left_outer
     sql_on: ${contract.client_profile_id} = ${dim_optimizely_experiments_clients.profile_id} and ${dim_optimizely_experiments_clients.profile_category} = 'client' ;;
     relationship: one_to_one
+  }
+  join: fact_eor_employee_onboarding_flows {
+    from: fact_eor_employee_onboarding_flows
+    view_label: "EOR Employee Onboarding Flows"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${eor_contracts_base.eor_contract_id} = ${fact_eor_employee_onboarding_flows.eor_contract_id} ;;
   }
 }
 
