@@ -86,6 +86,7 @@ with final as (
         bank_information_tax_id_type,
         bank_information_tax_id,
         finnish_personal_id_number,
+        ae_emirates_id_number,
         bank_info_updated_at
     from {{  source('sensitive_internal', 'contract_personal_information_sv') }}
 )

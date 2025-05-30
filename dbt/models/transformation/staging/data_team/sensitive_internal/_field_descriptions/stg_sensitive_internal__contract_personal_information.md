@@ -314,3 +314,7 @@ Cleaned-up version of gender data
 {% docs stg_sensitive_internal__contract_personal_information__finnish_personal_id_number %}
 Finnish Personal ID Number
 {% enddocs %}
+
+{% docs stg_sensitive_internal__contract_personal_information__ae_emirates_id_number %}
+AE Emirates ID Number
+{% enddocs %}

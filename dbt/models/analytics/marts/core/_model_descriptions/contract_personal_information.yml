@@ -329,3 +329,7 @@ models:
       - name: finnish_personal_id_number
         description: |
           {{ doc("stg_sensitive_internal__contract_personal_information__finnish_personal_id_number") }}
+
+      - name: ae_emirates_id_number
+        description: |
+          {{ doc("stg_sensitive_internal__contract_personal_information__ae_emirates_id_number") }}

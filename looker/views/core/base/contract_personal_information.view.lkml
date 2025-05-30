@@ -124,6 +124,13 @@ view: contract_personal_information {
     sql: ${TABLE}.finnish_personal_id_number  ;;
   }
 
+  dimension: ae_emirates_id_number {
+    group_label: "Worker info"
+    description: "Worker's AE Emirates ID number"
+    type: string
+    sql: ${TABLE}.ae_emirates_id_number  ;;
+  }
+
   dimension: id_validity_date {
     group_label: "Worker info"
     description: "Worker's ID validity date"
