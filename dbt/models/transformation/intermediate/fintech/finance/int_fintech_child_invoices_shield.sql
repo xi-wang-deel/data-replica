@@ -59,6 +59,7 @@ base_shield_hr as ( --all invoices with an shield_source_invoice_id
 base_shield_hr_amount_new_logic as ( -- for each invoice and contract, split in columns the shield hourly report types
     select
         ihr.invoice_id,
+        ci.status,
         ihr.shield_source_invoice_id,
         ihr.shield_source_contract_id,
         round(sum(iff(ihr.type in ('shield_service'), ihr.total_usd, 0)), 2) as total_shield_service_usd,
@@ -69,9 +70,14 @@ base_shield_hr_amount_new_logic as ( -- for each invoice and contract, split in 
         round(sum(iff(ihr.type in ('refund'), ihr.total, 0)), 2) as total_shield_refund_lc,
         round(sum(iff(ihr.type in ('management_fee'), ihr.total_usd, 0)), 2) as total_shield_management_fee_usd,
         round(sum(iff(ihr.type in ('management_fee'), ihr.total, 0)), 2) as total_shield_management_fee_lc,
+        round(sum(iff(ihr.type not in ('shield_service', 'deposit', 'refund', 'management_fee'), ihr.total_usd, 0)), 2) as others_hourly_amount_usd,
+        round(sum(iff(ihr.type not in ('shield_service', 'deposit', 'refund', 'management_fee'), ihr.total, 0)), 2) as others_hourly_amount_lc,
+
         count(*) as count_hr_report_id,
         count_hr_report_id = 1 and total_shield_management_fee_usd > 0 as is_extra_management_fee
     from int_hourly_report as ihr
+        left join int_child_invoices as ci
+            on ihr.invoice_id = ci.invoice_id
     where
         exists (
             select 1
@@ -79,6 +85,19 @@ base_shield_hr_amount_new_logic as ( -- for each invoice and contract, split in 
             where bshr.invoice_id = ihr.invoice_id
         )
     group by all
+),
+
+base_shield_hr_amount_old_logic_filtered as (
+    select
+        /* For the old logic, when the shield_source_invoice_id has to two or more invoices, we need to filter out the cancelled invoices to not double counting the deposit amount */
+        *,
+        count(*) over (partition by shield_source_invoice_id) as count_shield_source_invoice_id,
+        case
+            when count_shield_source_invoice_id = 1 then true
+            when count_shield_source_invoice_id > 1 and status = 'cancelled' then false
+            else true
+        end as shield_old_logic_filter
+    from base_shield_hr_amount_new_logic
 ),
 
 base_shield_hr_amount_old_logic as ( -- old logic aggregates using only shield_source_invoice_id and shield_source_contract_id
@@ -92,8 +111,13 @@ base_shield_hr_amount_old_logic as ( -- old logic aggregates using only shield_s
         sum(total_shield_refund_usd) as total_shield_refund_usd,
         sum(total_shield_refund_lc) as total_shield_refund_lc,
         sum(total_shield_management_fee_usd) as total_shield_management_fee_usd,
-        sum(total_shield_management_fee_lc) as total_shield_management_fee_lc
-    from base_shield_hr_amount_new_logic
+        sum(total_shield_management_fee_lc) as total_shield_management_fee_lc,
+        sum(others_hourly_amount_usd) as others_hourly_amount_usd,
+        sum(others_hourly_amount_lc) as others_hourly_amount_lc
+
+    from base_shield_hr_amount_old_logic_filtered
+    where
+        shield_old_logic_filter = true
     group by all
 ),
 
@@ -128,6 +152,9 @@ base_new_shield as ( --new shield design from 2023-10 where the internal invoice
         round(sha.total_shield_refund_usd, 2) as total_shield_refund_usd,
         round(sha.total_shield_refund_lc, 2) as total_shield_refund_lc,
         round(sha.total_shield_management_fee_usd, 2) as total_shield_management_fee_usd,
+        round(sha.others_hourly_amount_usd, 2) as others_hourly_amount_usd,
+        round(sha.others_hourly_amount_lc, 2) as others_hourly_amount_lc,
+
         0 as extra_shield_source_contract_id
 
     from int_hourly_report as hr
@@ -177,6 +204,8 @@ base_old_shield as ( -- old shield logic (before 2023-10), using the shield_msa_
         coalesce(round(sha.total_shield_refund_usd, 2), 0) as total_shield_refund_usd,
         coalesce(round(sha.total_shield_refund_lc, 2), 0) as total_shield_refund_lc,
         coalesce(round(sha.total_shield_management_fee_usd, 2), 0) as total_shield_management_fee_usd,
+        coalesce(round(sha.others_hourly_amount_usd, 2), 0) as others_hourly_amount_usd,
+        coalesce(round(sha.others_hourly_amount_lc, 2), 0) as others_hourly_amount_lc,
         extra_sha.shield_source_contract_id as extra_shield_source_contract_id
 
     from int_child_invoices as i --child internal invoice
@@ -184,8 +213,6 @@ base_old_shield as ( -- old shield logic (before 2023-10), using the shield_msa_
             on i.parent_invoice_id = p.invoice_id
         left join int_child_invoices as fi --msa invoice
             on p.shield_msa_invoice_id = fi.invoice_id
-        left join base_new_shield as bsh
-            on i.invoice_id = bsh.invoice_id
         left join base_shield_hr_amount_old_logic as sha
             on
                 i.invoice_id = sha.shield_source_invoice_id
@@ -198,7 +225,11 @@ base_old_shield as ( -- old shield logic (before 2023-10), using the shield_msa_
     where
         i.is_parent_invoice = false
         and i.payment_method = 'internal'
-        and bsh.invoice_id is null
+        and not exists (
+            select 1
+            from base_new_shield as bns
+            where i.invoice_id = bns.invoice_id
+        )
 ),
 
 int_shield_child_invoices as ( -- union old and new shield invoices
@@ -256,6 +287,8 @@ final as (
         c.total_shield_deposit_lc,
         c.total_shield_refund_usd,
         c.total_shield_refund_lc,
+        c.others_hourly_amount_usd,
+        c.others_hourly_amount_lc,
         coalesce(sf.deel_shield_fee_lc, 0) as deel_shield_fee_lc,
         coalesce(sf.deel_shield_fee_usd, 0) as deel_shield_fee_usd,
         count(*) over (partition by c.shield_child_invoice_id) as count_shield_child_invoice,
@@ -277,6 +310,11 @@ final as (
     from int_shield_child_invoices as c
         left join int_child_invoices as fi
             on c.invoice_id = fi.invoice_id
+        left join int_credit_notes_refund_for as cn
+            on c.invoice_id = cn.refund_for
+
+        left join int_child_invoices as fi2 ---- join to retrieve issued and paid timestamps
+            on c.shield_child_invoice_id = fi2.invoice_id
         left join shield_revenue as sf
             on
                 c.shield_child_invoice_id = sf.invoice_id
@@ -287,12 +325,10 @@ final as (
                 c.shield_child_invoice_id = sf_extra.invoice_id
                 and c.extra_shield_source_contract_id = sf_extra.contract_id
                 and c.invoice_rn = 1  --if invoice has many shield_child_invoice_id, revenue will be join with the highest amount
-        left join int_child_invoices as fi2 ---- join to retrieve issued and paid timestamps
-            on c.shield_child_invoice_id = fi2.invoice_id
+
         left join shield_deposit_refunds as sdr
             on c.contract_id = sdr.contract_id
-        left join int_credit_notes_refund_for as cn
-            on c.invoice_id = cn.refund_for
+
     where
         fi.status in ('paid', 'processing', 'refunded', 'credited', 'failed')
 )
