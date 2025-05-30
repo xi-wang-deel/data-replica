@@ -1,9 +1,3 @@
-- name: bi_daily
-  owner: Data Platform
-  schedule_interval: "0 */12 * * *"
-  dbt_models_tags: bi_daily
-  description: "Runs models twice per day at 1200 UTC and 0000 UTC"
-
 - name: weekly
   owner: Data Platform
   schedule_interval: "@weekly"

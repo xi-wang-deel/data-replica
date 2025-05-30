@@ -31,12 +31,8 @@ default_args = {
 
 fivetran_ids = {
     "salesforce": "fairer_aviation",
-    "google": "subdivision_configuration",
-    # 'linkedin': 'sandworm_swab',
-    "facebook": "accompaniment_reversible",
-    "bing": "unsoiled_luckily",
-    "twitter": "helper_humorous",
 }
+
 
 # Week day must be added in the ISO format (1-Monday and 7-Sunday)
 source_skip_days = {"hubspot": [6]}
@@ -47,7 +43,7 @@ dag = DAG(
     dag_id=get_current_folder_name(),  # dbt_attribution_model
     default_args=default_args,
     schedule_interval="30 * * * *",
-    tags=["sales", "fivetran", "dbt"],
+    tags=["sales", "fivetran", "dbt", "salesforce"],
     description="Load and transform sales data",
     sla_miss_callback=slack.send_miss_sla,
     catchup=False,
@@ -63,21 +59,6 @@ download_manifest = PythonOperator(
     python_callable=download_latest_manifest,
 )
 
-dbt_build_attribution = DbtCoreOperator(
-    dag=dag,
-    task_id="dbt_build_attribution",
-    dbt_command=f"dbt --use-experimental-parser build -s tag:attribution_model {DBT_CONFIG}",
-    on_failure_callback=dbt_post_execution_callback,
-    on_success_callback=dbt_post_execution_callback,
-)
-
-dbt_build_linkedin = DbtCoreOperator(
-    dag=dag,
-    task_id="dbt_build_linkedin",
-    dbt_command=f"dbt --use-experimental-parser build -s tag:linkedin {DBT_CONFIG}",
-    on_failure_callback=dbt_post_execution_callback,
-    on_success_callback=dbt_post_execution_callback,
-)
 
 for source, conn_id in fivetran_ids.items():
 
@@ -121,23 +102,14 @@ for source, conn_id in fivetran_ids.items():
         trigger_rule=TriggerRule.NONE_FAILED,
     )
 
-    start_task >> download_manifest
-
     if source in source_skip_days.keys():
         (
-            download_manifest
+            start_task
+            >> download_manifest
             >> skip_fivetran_today(fivetran_source=source)
             >> call_fivetran
+            >> dbt_build
+            >> end_task
         )
     else:
-        download_manifest >> call_fivetran
-
-    call_fivetran >> dbt_build >> dbt_build_attribution >> end_task
-
-(
-    start_task
-    >> download_manifest
-    >> dbt_build_linkedin
-    >> dbt_build_attribution
-    >> end_task
-)
+        (start_task >> download_manifest >> call_fivetran >> dbt_build >> end_task)
