@@ -2100,7 +2100,7 @@ explore: fact_payroll_processing {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_payroll_processing.contract_oid} = ${dim_contracts.contract_oid}  ;;
-    fields: [dim_contracts.contract_oid, dim_contracts.is_active_now, dim_contracts.activated_at_date, dim_contracts.deactivated_at_date, dim_contracts.compensation_currency]
+    fields: [dim_contracts.contract_oid, dim_contracts.is_active_now, dim_contracts.activated_at_date, dim_contracts.deactivated_at_date, dim_contracts.compensation_currency, dim_contracts.employment_country]
   }
 
   join:  fact_payroll_adjustments {
@@ -2115,7 +2115,7 @@ explore: fact_payroll_processing {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_payroll_processing.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
-    fields: [fact_payroll_cycles.has_payroll_vendor_integration, fact_payroll_cycles.is_payspace_active, fact_payroll_cycles.vendor, fact_payroll_cycles.has_rtp_enabled, fact_payroll_cycles.rtp_integration_created_date, fact_payroll_cycles.rtp_integration_created_month]
+    fields: [fact_payroll_cycles.has_payroll_vendor_integration, fact_payroll_cycles.is_payspace_active, fact_payroll_cycles.vendor, fact_payroll_cycles.has_rtp_enabled, fact_payroll_cycles.rtp_integration_created_date, fact_payroll_cycles.rtp_integration_created_month, fact_payroll_cycles.vendor_entity_created_date, fact_payroll_cycles.vendor_entity_created_month, fact_payroll_cycles.vendor_entity_created_week]
   }
 
   join: dim_payroll_employments {
@@ -2123,7 +2123,7 @@ explore: fact_payroll_processing {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_payroll_processing.contract_oid} = ${dim_payroll_employments.contract_oid} ;;
-    fields: [dim_payroll_employments.vendor, dim_payroll_employments.contract_oid, dim_payroll_employments.is_migrated_from_previous_payroll_provider, dim_payroll_employments.employment_created_date, dim_payroll_employments.employment_created_month, dim_payroll_employments.is_onboarding_integrated_api, dim_payroll_employments.is_payspace_active, dim_payroll_employments.max_created_date, dim_payroll_employments.payroll_legal_entity_id, dim_payroll_employments.max_dl_created_date]
+    fields: [dim_payroll_employments.vendor, dim_payroll_employments.contract_oid, dim_payroll_employments.is_migrated_from_previous_payroll_provider, dim_payroll_employments.employment_created_date, dim_payroll_employments.employment_created_month, dim_payroll_employments.is_onboarding_integrated_api, dim_payroll_employments.is_payspace_active, dim_payroll_employments.max_created_date, dim_payroll_employments.payroll_legal_entity_id, dim_payroll_employments.max_dl_created_date, dim_payroll_employments.country]
   }
 
   join: data_changes_management_logs {

@@ -1408,6 +1408,21 @@ The roles considered as PIM are: PIM, PIM Backup and PIM Team Lead"
     group_label: "RTP Timestamps"
   }
 
+  dimension_group: vendor_entity_created {
+    type: time
+    datatype: datetime
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.vendor_entity_created_at ;;
+    description: "Date and time when entity has been migrated to the vendor"
+    group_label: "Payroll Information"
+  }
+
 
   dimension: funding_amount {
     type: number
