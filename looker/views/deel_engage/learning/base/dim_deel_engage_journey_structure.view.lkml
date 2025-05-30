@@ -115,7 +115,7 @@ view: dim_deel_engage_journey_structure {
 
   dimension: task_id {
     type: string
-    sql: ${TABLE}.step_title ;;
+    sql: ${TABLE}.task_id ;;
     description: "Journey step task"
   }
 

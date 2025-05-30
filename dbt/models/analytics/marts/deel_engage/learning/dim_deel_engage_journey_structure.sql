@@ -23,8 +23,8 @@ with final as (
         description,
         step_id,
         step_title,
-        step_created_at
-            as task_id,
+        step_created_at,
+        task_id,
         task_type,
         task_created_at
     from {{ ref('int_deel_engage_journey_structure') }}
