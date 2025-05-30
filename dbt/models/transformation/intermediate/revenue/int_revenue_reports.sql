@@ -26,7 +26,7 @@ with final as (
         null as mobility_fee_usd
     from {{ ref('int_hourly_report') }}
     where
-        status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
+        status in ('pending', 'preprocessing', 'processing', 'paid', 'open', 'approved')
         and type not in ('expense', 'bonus', 'allowance', 'work')
 
     union all

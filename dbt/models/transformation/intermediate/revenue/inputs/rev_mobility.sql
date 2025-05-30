@@ -6,7 +6,7 @@
     tags = ['hourly', 'revenue']
 ) }}
 
--- Mobility Report Types
+-- Mobility Report Types --
 
 {% set mobility_services = ('mobility_notification_general','mobility_notification_prefecture_notification',
     'mobility_document_issuance','mobility_document_management','mobility_document_review', 'mobility_immigration_dependant',
