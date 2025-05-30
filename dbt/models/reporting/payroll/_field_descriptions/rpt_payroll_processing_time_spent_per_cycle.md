@@ -83,3 +83,7 @@ The country maturity level defined by the country active contracts. E.g, 'Mature
 {% docs rpt_payroll_processing_time_spent_per_cycle__time_to_complete_weekdays %}
 Time to complete the tasks in days minus the weekend (if applicable)
 {% enddocs %}
+
+{% docs rpt_payroll_processing_time_spent_per_cycle__time_to_complete_weekday_hours %}
+Time to complete the tasks in hours minus the weekend (if applicable)
+{% enddocs %}

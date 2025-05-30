@@ -95,3 +95,7 @@ models:
       - name: time_to_complete_weekdays
         description: |
           {{ doc("rpt_payroll_processing_time_spent_per_cycle__time_to_complete_weekdays") }}
+      
+      - name: time_to_complete_weekday_hours
+        description: |
+          {{ doc("rpt_payroll_processing_time_spent_per_cycle__time_to_complete_weekday_hours") }}

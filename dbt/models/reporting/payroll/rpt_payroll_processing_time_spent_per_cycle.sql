@@ -139,6 +139,31 @@ gp_final as (
                 datediff(hour, previous_completed_task_at, task_completed_at)
         end as time_to_complete_hours,
         case
+            when task_name_ed = '0. Download Client Report' then
+                (
+                datediff(minute, last_payroll_submitted_at, task_completed_at) / 60.0
+                - 2 * floor(datediff(day, last_payroll_submitted_at, task_completed_at) / 7) * 24
+                - case when date_part('dow', task_completed_at) = 0 and date_part('dow', last_payroll_submitted_at) != 0 then 24 else 0 end
+                + case when date_part('dow', last_payroll_submitted_at) = 6 and date_part('dow', task_completed_at) != 6 then 24 else 0 end
+                )
+
+            when task_name_ed = '1. Generate Deel G2N' then
+                (
+                datediff(minute, coalesce(previous_completed_task_at, last_payroll_submitted_at), task_completed_at) / 60.0
+                - 2 * floor(datediff(day, coalesce(previous_completed_task_at, last_payroll_submitted_at), task_completed_at) / 7) * 24
+                - case when date_part('dow', task_completed_at) = 0 and date_part('dow', coalesce(previous_completed_task_at, last_payroll_submitted_at)) != 0 then 24 else 0 end
+                + case when date_part('dow', coalesce(previous_completed_task_at, last_payroll_submitted_at)) = 6 and date_part('dow', task_completed_at) != 6 then 24 else 0 end
+                )
+
+            else
+                (
+                datediff(minute, previous_completed_task_at, task_completed_at) / 60.0
+                - 2 * floor(datediff(day, previous_completed_task_at, task_completed_at) / 7) * 24
+                - case when date_part('dow', task_completed_at) = 0 and date_part('dow', previous_completed_task_at) != 0 then 24 else 0 end
+                + case when date_part('dow', previous_completed_task_at) = 6 and date_part('dow', task_completed_at) != 6 then 24 else 0 end
+                )
+            end as time_to_complete_weekday_hours,
+        case
             when task_name_ed = '0. Download Client Report' then datediff(day, last_payroll_submitted_at, task_completed_at)
             when
                 task_name_ed = '1. Generate Deel G2N'
@@ -147,35 +172,29 @@ gp_final as (
                 datediff(day, previous_completed_task_at, task_completed_at)
         end as time_to_complete_days,
         case
-            when task_name_ed = '0. Download Client Report'
-                then
-                    datediff(day, last_payroll_submitted_at, task_completed_at)
-                    - 2 * floor(datediff(day, last_payroll_submitted_at, task_completed_at) / 7)
-                    - case when date_part('dow', task_completed_at) = 0 and date_part('dow', last_payroll_submitted_at) != 0 then 1 else 0 end
-                    + case when date_part('dow', last_payroll_submitted_at) = 6 and date_part('dow', task_completed_at) != 6 then 1 else 0 end
-            when task_name_ed = '1. Generate Deel G2N'
-                then
-                    datediff(day, coalesce(previous_completed_task_at, last_payroll_submitted_at), task_completed_at)
-                    - 2 * floor(datediff(day, coalesce(previous_completed_task_at, last_payroll_submitted_at), task_completed_at) / 7)
-                    - case
-                        when
-                            date_part('dow', task_completed_at) = 0
-                            and date_part('dow', coalesce(previous_completed_task_at, last_payroll_submitted_at)) != 0
-                            then 1
-                        else 0
-                    end
-                    + case
-                        when
-                            date_part('dow', coalesce(previous_completed_task_at, last_payroll_submitted_at)) = 6
-                            and date_part('dow', task_completed_at) != 6
-                            then 1
-                        else 0
-                    end
+            when task_name_ed = '0. Download Client Report' then
+                (
+                datediff(minute, last_payroll_submitted_at, task_completed_at) / 1440.0
+                - 2 * floor(datediff(day, last_payroll_submitted_at, task_completed_at) / 7)
+                - case when date_part('dow', task_completed_at) = 0 and date_part('dow', last_payroll_submitted_at) != 0 then 1 else 0 end
+                + case when date_part('dow', last_payroll_submitted_at) = 6 and date_part('dow', task_completed_at) != 6 then 1 else 0 end
+                )
+            
+            when task_name_ed = '1. Generate Deel G2N' then
+                (
+                datediff(minute, coalesce(previous_completed_task_at, last_payroll_submitted_at), task_completed_at) / 1440.0
+                - 2 * floor(datediff(day, coalesce(previous_completed_task_at, last_payroll_submitted_at), task_completed_at) / 7)
+                - case when date_part('dow', task_completed_at) = 0 and date_part('dow', coalesce(previous_completed_task_at, last_payroll_submitted_at)) != 0 then 1 else 0 end
+                + case when date_part('dow', coalesce(previous_completed_task_at, last_payroll_submitted_at)) = 6 and date_part('dow', task_completed_at) != 6 then 1 else 0 end
+                )
+
             else
-                datediff(day, previous_completed_task_at, task_completed_at)
+                (
+                datediff(minute, previous_completed_task_at, task_completed_at) / 1440.0
                 - 2 * floor(datediff(day, previous_completed_task_at, task_completed_at) / 7)
                 - case when date_part('dow', task_completed_at) = 0 and date_part('dow', previous_completed_task_at) != 0 then 1 else 0 end
                 + case when date_part('dow', previous_completed_task_at) = 6 and date_part('dow', task_completed_at) != 6 then 1 else 0 end
+                )
         end as time_to_complete_weekdays
     from prev_task
     order by payroll_event_id asc, task_name_ed asc
@@ -251,19 +270,32 @@ eor_final as (
         {{ dbt_utils.generate_surrogate_key(['payroll_event_id','task_template_id']) }} as unique_key,
         datediff(hour, previous_completed_task_at, task_completed_at)
             as time_to_complete_hours,
-        datediff(day, previous_completed_task_at, task_completed_at)
-            as time_to_complete_days,
-        datediff(day, previous_completed_task_at, task_completed_at)
-        - 2 * floor(datediff(day, previous_completed_task_at, task_completed_at) / 7)
+        (
+        datediff(minute, previous_completed_task_at, task_completed_at) / 60.0
+        - 2 * floor(datediff(day, previous_completed_task_at, task_completed_at) / 7) * 24
         - case
-            when date_part('dow', task_completed_at) = 0 and date_part('dow', previous_completed_task_at) != 0 then 1
+            when date_part('dow', task_completed_at) = 0 and date_part('dow', previous_completed_task_at) != 0 then 24
             else 0
         end
         + case
-            when date_part('dow', previous_completed_task_at) = 6 and date_part('dow', task_completed_at) != 6 then 1
+            when date_part('dow', previous_completed_task_at) = 6 and date_part('dow', task_completed_at) != 6 then 24
             else 0
         end
-            as time_to_complete_weekdays
+        ) as time_to_complete_weekday_hours,
+        datediff(day, previous_completed_task_at, task_completed_at)
+            as time_to_complete_days,
+        (
+            datediff(minute, previous_completed_task_at, task_completed_at) / 1440.0
+            - 2 * floor(datediff(day, previous_completed_task_at, task_completed_at) / 7)
+            - case
+                when date_part('dow', task_completed_at) = 0 and date_part('dow', previous_completed_task_at) != 0 then 1
+                else 0
+            end
+            + case
+                when date_part('dow', previous_completed_task_at) = 6 and date_part('dow', task_completed_at) != 6 then 1
+                else 0
+            end
+        ) as time_to_complete_weekdays
     from eor_prev_task
     where task_name_ed != '0. Payroll Report'
     order by payroll_event_id asc, task_name_ed asc
