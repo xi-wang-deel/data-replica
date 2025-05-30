@@ -23,6 +23,41 @@ latest_attribution_date as (
     from account_attribution
 ),
 
+-- ==========================
+-- Core and Spec Attribution
+-- ==========================
+
+-- The spec comp should apply to deals signed in 2025 or later
+spec_year_filter as (
+    select
+        bo.organization_id,
+        oli.primary_product_code,
+        min(opp.order_form_signed_date)::date as first_order_form_signed_date
+    from {{ ref('int_salesforce_opportunity_line_items') }} as oli
+        left join {{ ref('int_salesforce_opportunities') }} as opp
+            on oli.opportunity_id = opp.opportunity_id
+        left join {{ ref('base_organization') }} as bo
+            on opp.account_id = bo.account_id
+    where oli.primary_product_code in ('gp', 'eng') -- This should be revisited when updating or extending the Spec comp
+    group by all
+    having first_order_form_signed_date >= '2025-01-01'
+),
+
+credits_validation as (
+    select
+        cr.*,
+        iff(syf.primary_product_code is not null, true, false) as is_valid_deal
+    from credits as cr
+        left join spec_year_filter as syf
+            on
+                cr.organization_id = syf.organization_id
+                and (case
+                    when cr.contract_category = 'gp' then 'gp'
+                    when cr.crediting_value_rule = 'engage' then 'eng'
+                end) = syf.primary_product_code
+),
+
+-- This stacks all Core cases with the filtered Spec cases
 credits_core_sc as (
     select
         'CORE' as crediting_owner_type,
@@ -30,7 +65,7 @@ credits_core_sc as (
         uid,
         * exclude (uid),
         null as core_credit_id
-    from credits
+    from credits_validation
 
     union all
 
@@ -40,10 +75,11 @@ credits_core_sc as (
         {{ dbt_utils.generate_surrogate_key(['uid', 'crediting_owner_type', 'crediting_owner_subtype']) }} as uid,
         * exclude (uid),
         uid as core_credit_id
-    from credits
+    from credits_validation
     where
         contract_category = 'gp'
         and t_crediting_date >= '2025-04-01' -- Policy only started on April 2025
+        and is_valid_deal = true
 
     union all
 
@@ -53,12 +89,17 @@ credits_core_sc as (
         {{ dbt_utils.generate_surrogate_key(['uid', 'crediting_owner_type', 'crediting_owner_subtype']) }} as uid,
         * exclude (uid),
         uid as core_credit_id
-    from credits
+    from credits_validation
     where
         crediting_value_rule = 'engage'
         and t_crediting_date >= '2025-04-01' -- Policy only started on April 2025
+        and is_valid_deal = true
 ),
 
+-- ======================================
+-- DATA ENRICHMENT AND FINAL CALCULATIONS
+-- ======================================
+-- Adds account and crediting window details to calculate final values
 final as (
     select
         -- ids
