@@ -263,6 +263,20 @@ view: +metrics_engage__bu_product_org_daily {
     description: "The number of review assignments associated with the organization"
   }
 
+  measure: sum_ai_created_competencies {
+    group_label: "Career"
+    type: sum
+    sql: ${TABLE}.count_ai_created_career_competencies ;;
+    description: "The number of AI-created career competencies for the organization"
+  }
+
+  measure: sum_ai_created_development_plans {
+    group_label: "Career"
+    type: sum
+    sql: ${TABLE}.count_ai_created_career_development_plan ;;
+    description: "The number of AI-created development plans for the organization"
+  }
+
 
 
 }

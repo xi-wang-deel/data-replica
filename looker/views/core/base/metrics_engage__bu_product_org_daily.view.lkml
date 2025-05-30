@@ -67,6 +67,14 @@ view: metrics_engage__bu_product_org_daily {
   dimension: engage_performance_status {
     group_label: "Status"
     type: string
+    html:
+    {% if value == 'activated' %}
+    <p style="color: black; background-color: #C2EEB5;">{{ value }}</p>
+    {% elsif value == 'not_yet_activated' %}
+    <p style="color: black; background-color: #FFCF25;">{{ value }}</p>
+    {% else %}
+    <p style="color: white; background-color: #FFA69B;">{{ value }}</p>
+    {% endif %} ;;
     sql: ${TABLE}.engage_performance_status ;;
     description: "The status of the Deel Engage Performance product for the organization"
   }
@@ -74,6 +82,14 @@ view: metrics_engage__bu_product_org_daily {
   dimension: engage_career_status {
     group_label: "Status"
     type: string
+    html:
+    {% if value == 'activated' %}
+    <p style="color: black; background-color: #C2EEB5;">{{ value }}</p>
+    {% elsif value == 'not_yet_activated' %}
+    <p style="color: black; background-color: #FFCF25;">{{ value }}</p>
+    {% else %}
+    <p style="color: white; background-color: #FFA69B;">{{ value }}</p>
+    {% endif %} ;;
     sql: ${TABLE}.engage_career_status ;;
     description: "The status of the Deel Engage Career product for the organization"
   }
@@ -81,6 +97,14 @@ view: metrics_engage__bu_product_org_daily {
   dimension: engage_learning_status {
     group_label: "Status"
     type: string
+    html:
+    {% if value == 'activated' %}
+    <p style="color: black; background-color: #C2EEB5;">{{ value }}</p>
+    {% elsif value == 'not_yet_activated' %}
+    <p style="color: black; background-color: #FFCF25;">{{ value }}</p>
+    {% else %}
+    <p style="color: white; background-color: #FFA69B;">{{ value }}</p>
+    {% endif %} ;;
     sql: ${TABLE}.engage_learning_status ;;
     description: "The status of the Deel Engage Learning product for the organization"
   }
@@ -88,6 +112,14 @@ view: metrics_engage__bu_product_org_daily {
   dimension: engage_survey_status {
     group_label: "Status"
     type: string
+    html:
+    {% if value == 'activated' %}
+    <p style="color: black; background-color: #C2EEB5;">{{ value }}</p>
+    {% elsif value == 'not_yet_activated' %}
+    <p style="color: black; background-color: #FFCF25;">{{ value }}</p>
+    {% else %}
+    <p style="color: white; background-color: #FFA69B;">{{ value }}</p>
+    {% endif %} ;;
     sql: ${TABLE}.engage_survey_status ;;
     description: "The status of the Deel Engage Survey product for the organization"
   }
