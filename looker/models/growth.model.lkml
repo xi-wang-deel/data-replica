@@ -566,15 +566,15 @@ explore: account_user_marketing_qualification {
     relationship: many_to_one
     sql_on: ${account_user_marketing_qualification.owner_id} = ${prospect_owner.user_id} ;;
   }
-  join: account_users {
+  join: dim_account_user_enriched {
     view_label: "Enrichment: Account Users"
     relationship: many_to_one
-    sql_on: ${account_user_marketing_qualification.account_user_id} = ${account_users.account_user_id} ;;
+    sql_on: ${account_user_marketing_qualification.account_user_id} = ${dim_account_user_enriched.account_user_id} ;;
   }
   join: dim_account_enriched {
     view_label: "Enrichment: Account"
     relationship: many_to_one
-    sql_on: ${account_users.account_id} = ${dim_account_enriched.account_id} ;;
+    sql_on: ${dim_account_user_enriched.account_id} = ${dim_account_enriched.account_id} ;;
   }
 }
 
@@ -796,13 +796,8 @@ explore: rpt_paid_marketing_abm_performance {
   }
 }
 
-explore: account_users {
-  view_label: "Account Users"
-
-  join: account_user_event_history {
-    sql: , lateral flatten(input => parse_json(concat('[', account_users.account_user_event_history, ']'))) account_user_event_history ;;
-    relationship: one_to_one
-  }
+explore: account_user_lead_scoring_events {
+  view_label: "Account Users Lead Scoring Events"
 }
 
 explore: paid_channels_subregion_sqo_targets {
