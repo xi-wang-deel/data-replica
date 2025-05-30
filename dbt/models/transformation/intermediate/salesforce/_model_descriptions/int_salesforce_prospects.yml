@@ -283,7 +283,7 @@ models:
 
       - name: prospect_lifecycle_status
         description: |
-          {{ doc("int_client_intelligence_account_users__account_user_lifecycle_status") }}
+          {{ doc("int_account_enriched__account_user_lifecycle_status") }}
 
       - name: has_excluded_email_domain
         description: |

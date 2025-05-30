@@ -1,0 +1,90 @@
+version: 2
+
+models:
+  - name: account_user_lead_scoring_events
+    config:
+      group: marketing
+    description: |
+
+      This model stores all user interactions tracked by Deel's lead scoring system.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_account_user_events__unique_key") }}
+        data_tests:
+          - unique:
+              config:
+                where: "event_at >= current_date - interval '3 days'"
+          - not_null:
+              config:
+                where: "event_at >= current_date - interval '3 days'"
+
+      - name: account_user_id
+        description: |
+          {{ doc("int_account_users__account_user_id") }}
+
+      - name: event_category
+        description: |
+          {{ doc("int_account_user_events__event_category") }}
+
+      - name: event_action
+        description: |
+          {{ doc("int_account_user_events__event_action") }}
+        data_tests:
+          - not_null
+
+      - name: event_at
+        description: |
+          {{ doc("int_account_user_events__event_at") }}
+        data_tests:
+          - not_null
+
+      - name: event_label
+        description: |
+          {{ doc("int_account_user_events__event_label") }}
+
+      - name: event_engagement_level
+        description: |
+          {{ doc("int_account_user_events__event_engagement_level") }}
+
+      - name: event_products_of_interest
+        description: |
+          {{ doc("int_account_user_events__event_products_of_interest") }}
+
+      - name: event_score
+        description: |
+          {{ doc("account_user_events_scoring__event_score") }}
+
+      - name: marketing_qualified_reason
+        description: |
+          {{ doc("account_user_events_scoring__marketing_qualified_reason") }}
+
+      - name: utm_medium
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_utm_medium") }}
+
+      - name: utm_source
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_utm_source") }}
+
+      - name: utm_campaign
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_utm_campaign") }}
+
+      - name: utm_content
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_utm_content") }}
+
+      - name: utm_term
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_utm_term") }}
+
+      - name: utm_place
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_utm_place") }}
+
+      - name: marketing_qualified_reason_group
+        description: |
+          {{ doc("int_lead_scoring_events__marketing_qualified_reason_group") }}
+

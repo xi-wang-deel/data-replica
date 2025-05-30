@@ -22,24 +22,38 @@
 with salesforce_contacts as (
     select
         *,
+        upper(mql_product_category) as mql_product_category_adjusted, -- make sure it aligns in the key
         sales_ready_at::timestamp_ntz(0) as sales_ready_at_ntz,
-        {{ dbt_utils.generate_surrogate_key(['sales_ready_at_ntz', 'sales_accepted_date', 'mql_reason', 'mql_reason_details',
-            'mql_product_category']) }} as last_mql_reason_key
+        {{ dbt_utils.generate_surrogate_key(
+            ['sales_ready_at_ntz', 'sales_accepted_date', 'mql_reason', 'mql_reason_details', 'mql_product_category_adjusted']
+        ) }} as last_mql_reason_key
     from {{ ref('stg_salesforce_deel__contacts') }}
+),
+
+account_users as (
+    select * from {{ ref('int_account_users') }}
+    where contact_id is not null
 ),
 
 primary_products as (
     select distinct primary_product_code from {{ ref('business_units') }}
 ),
 
+mqls as (
+    select * from {{ ref('int_account_user_conversions') }} as iauc
+    where marketing_qualified_at is not null
+),
+
 mql_details as (
     select
-        iauc.*,
-        iff(pp.primary_product_code is null, 'general', pp.primary_product_code) as products_of_interest_adjusted
-    from
-        {{ ref('int_account_user_conversions') }} as iauc
+        m.*,
+        iff(pp.primary_product_code is null, 'general', pp.primary_product_code) as products_of_interest_adjusted,
+        -- Forms a statement like replace(replace(products_of_interest, 'shd', 'cor'), ..., ...) for all products in product_mapping above
+        upper({% for i in range(product_mapping|length) %}replace({% endfor %}products_of_interest_adjusted -- noqa
+        {% for key, value in product_mapping.items() %}, '{{ key }}', '{{ value }}'){% endfor %}) as mql_product_category -- noqa
+    from mqls as m
         left join primary_products as pp
-            on iauc.products_of_interest = pp.primary_product_code
+            on m.products_of_interest = pp.primary_product_code
 ),
 
 modified as (
@@ -50,16 +64,16 @@ modified as (
         iff(md.first_sales_activity_at >= md.marketing_qualified_at, md.first_sales_activity_at::date, null) as sales_accepted_date,
         md.marketing_qualified_reason as last_marketing_qualified_reason,
         md.qualifying_event_category as last_marketing_qualified_reason_details,
-        -- Forms a statement like replace(replace(products_of_interest, 'shd', 'cor'), ..., ...) for all products in product_mapping above
-        upper({% for i in range(product_mapping|length) %}replace({% endfor %}md.products_of_interest_adjusted -- noqa
-        {% for key, value in product_mapping.items() %}, '{{ key }}', '{{ value }}'){% endfor %}) as mql_product_category, -- noqa
-        {{ dbt_utils.generate_surrogate_key(['account_user_last_marketing_qualified_at_ntz', 'sales_accepted_date', 'md.marketing_qualified_reason',
-            'md.qualifying_event_category', 'mql_product_category']) }} as last_mql_reason_key
+        md.mql_product_category,
+        {{ dbt_utils.generate_surrogate_key(
+            ['account_user_last_marketing_qualified_at_ntz', 'sales_accepted_date', 'md.marketing_qualified_reason', 'md.qualifying_event_category', 'mql_product_category']
+        ) }} as last_mql_reason_key
 
     from
-        {{ ref('int_account_users') }} as iau
-        left join mql_details as md
+        account_users as iau
+        inner join mql_details as md
             on iau.account_user_id = md.account_user_id
+    -- only take the most recent MQL for each contact
     qualify row_number() over (partition by iau.contact_id order by md.marketing_qualified_at desc) = 1
 ),
 
@@ -72,12 +86,7 @@ final as (
     {% if is_incremental() %} --noqa
             left join salesforce_contacts as sc
                 on m.contact_id = sc.contact_id
-    {% endif %} --noqa
-    where
-        m.contact_id is not null
-        and m.last_marketing_qualified_at is not null
-    {% if is_incremental() %} --noqa
-            and m.last_mql_reason_key != sc.last_mql_reason_key
+    where m.last_mql_reason_key != sc.last_mql_reason_key
     {% endif %} --noqa
 )
 

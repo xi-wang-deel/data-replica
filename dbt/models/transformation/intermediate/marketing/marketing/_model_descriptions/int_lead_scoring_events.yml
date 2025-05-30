@@ -52,10 +52,6 @@ models:
         description: |
           {{ doc("int_account_user_events__event_products_of_interest") }}
 
-      - name: event_payload
-        description: |
-          {{ doc("int_lead_scoring_events__event_payload") }}
-
       - name: event_score
         description: |
           {{ doc("account_user_events_scoring__event_score") }}
