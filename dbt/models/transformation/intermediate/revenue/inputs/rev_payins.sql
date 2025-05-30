@@ -60,6 +60,7 @@ fx_spread_invoices as (
             or (processed_at is not null)
         )
         and root_invoice_id is null
+        and status not in ('cancelled', 'failed')
 ),
 
 invoice_base as (
@@ -95,6 +96,7 @@ contract_attribution as (
             )
             or (processed_at is not null)
         )
+        and status not in ('cancelled', 'failed')
     group by 1, 2
 ),
 
