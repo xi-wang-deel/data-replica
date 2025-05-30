@@ -4,53 +4,53 @@ event_registered,webinar,,Deel Hosted Webinar,Marketing Influenced
 content_syndication_engaged,,,Content Syndication,Marketing Influenced
 list_uploaded,leadbuy,,Lead Purchase,Marketing Influenced
 form_submitted,demo,,Website Direct Demo,Marketing Direct
-form_submitted,partner,,Partner Demo,Partner
+form_submitted,partner,,Partner Demo,Partner Direct
 form_submitted,sdr_demo,,SDR Outbound Demo,SDR
 form_submitted,linkedin_demo,,LinkedIn Direct Demo,Marketing Direct
-event_attended,partner_sponsored_event,,Partner Sponsored Event,Partner
-event_attended,partner_sponsored_event,attended_event,Partner Sponsored Event,Partner
-event_attended,partner_sponsored_event,breakout_session,Partner Sponsored Event,Partner
-event_attended,partner_sponsored_event,high_engagement,Partner Sponsored Event,Partner
-event_attended,partner_sponsored_event,booth_conversation,Partner Sponsored Event,Partner
-event_attended,partner_sponsored_event,event_demo,Partner Sponsored Event,Partner
-event_attended,partner_sponsored_event,hot_lead,Partner Sponsored Event,Partner
-event_registered,partner_sponsored_event,,Partner Sponsored Event,Partner
-event_registered,partner_sponsored_event,attended_event,Partner Sponsored Event,Partner
-event_registered,partner_sponsored_event,breakout_session,Partner Sponsored Event,Partner
-event_registered,partner_sponsored_event,high_engagement,Partner Sponsored Event,Partner
-event_registered,partner_sponsored_event,booth_conversation,Partner Sponsored Event,Partner
-event_registered,partner_sponsored_event,event_demo,Partner Sponsored Event,Partner
-event_registered,partner_sponsored_event,hot_lead,Partner Sponsored Event,Partner
-event_attended,partner_tradeshow,,Partner Tradeshow,Partner
-event_attended,partner_tradeshow,attended_event,Partner Tradeshow,Partner
-event_attended,partner_tradeshow,breakout_session,Partner Tradeshow,Partner
-event_attended,partner_tradeshow,high_engagement,Partner Tradeshow,Partner
-event_attended,partner_tradeshow,booth_conversation,Partner Tradeshow,Partner
-event_attended,partner_tradeshow,event_demo,Partner Tradeshow,Partner
-event_attended,partner_tradeshow,hot_lead,Partner Tradeshow,Partner
-event_registered,partner_tradeshow,,Partner Tradeshow,Partner
-event_registered,partner_tradeshow,attended_event,Partner Tradeshow,Partner
-event_registered,partner_tradeshow,breakout_session,Partner Tradeshow,Partner
-event_registered,partner_tradeshow,high_engagement,Partner Tradeshow,Partner
-event_registered,partner_tradeshow,booth_conversation,Partner Tradeshow,Partner
-event_registered,partner_tradeshow,event_demo,Partner Tradeshow,Partner
-event_registered,partner_tradeshow,hot_lead,Partner Tradeshow,Partner
-event_attended,partner_hosted_event,,Partner Hosted Event,Partner
-event_attended,partner_hosted_event,attended_event,Partner Hosted Event,Partner
-event_attended,partner_hosted_event,breakout_session,Partner Hosted Event,Partner
-event_attended,partner_hosted_event,high_engagement,Partner Hosted Event,Partner
-event_attended,partner_hosted_event,booth_conversation,Partner Hosted Event,Partner
-event_attended,partner_hosted_event,event_demo,Partner Hosted Event,Partner
-event_attended,partner_hosted_event,hot_lead,Partner Hosted Event,Partner
-event_registered,partner_hosted_event,,Partner Hosted Event,Partner
-event_registered,partner_hosted_event,attended_event,Partner Hosted Event,Partner
-event_registered,partner_hosted_event,breakout_session,Partner Hosted Event,Partner
-event_registered,partner_hosted_event,high_engagement,Partner Hosted Event,Partner
-event_registered,partner_hosted_event,booth_conversation,Partner Hosted Event,Partner
-event_registered,partner_hosted_event,event_demo,Partner Hosted Event,Partner
-event_registered,partner_hosted_event,hot_lead,Partner Hosted Event,Partner
-event_registered,partner_webinar,,Partner Hosted Webinar,Partner
-event_attended,partner_webinar,,Partner Hosted Webinar,Partner
+event_attended,partner_sponsored_event,,Partner Sponsored Event,Partner Influenced
+event_attended,partner_sponsored_event,attended_event,Partner Sponsored Event,Partner Influenced
+event_attended,partner_sponsored_event,breakout_session,Partner Sponsored Event,Partner Influenced
+event_attended,partner_sponsored_event,high_engagement,Partner Sponsored Event,Partner Influenced
+event_attended,partner_sponsored_event,booth_conversation,Partner Sponsored Event,Partner Influenced
+event_attended,partner_sponsored_event,event_demo,Partner Sponsored Event,Partner Influenced
+event_attended,partner_sponsored_event,hot_lead,Partner Sponsored Event,Partner Influenced
+event_registered,partner_sponsored_event,,Partner Sponsored Event,Partner Influenced
+event_registered,partner_sponsored_event,attended_event,Partner Sponsored Event,Partner Influenced
+event_registered,partner_sponsored_event,breakout_session,Partner Sponsored Event,Partner Influenced
+event_registered,partner_sponsored_event,high_engagement,Partner Sponsored Event,Partner Influenced
+event_registered,partner_sponsored_event,booth_conversation,Partner Sponsored Event,Partner Influenced
+event_registered,partner_sponsored_event,event_demo,Partner Sponsored Event,Partner Influenced
+event_registered,partner_sponsored_event,hot_lead,Partner Sponsored Event,Partner Influenced
+event_attended,partner_tradeshow,,Partner Tradeshow,Partner Influenced
+event_attended,partner_tradeshow,attended_event,Partner Tradeshow,Partner Influenced
+event_attended,partner_tradeshow,breakout_session,Partner Tradeshow,Partner Influenced
+event_attended,partner_tradeshow,high_engagement,Partner Tradeshow,Partner Influenced
+event_attended,partner_tradeshow,booth_conversation,Partner Tradeshow,Partner Influenced
+event_attended,partner_tradeshow,event_demo,Partner Tradeshow,Partner Influenced
+event_attended,partner_tradeshow,hot_lead,Partner Tradeshow,Partner Influenced
+event_registered,partner_tradeshow,,Partner Tradeshow,Partner Influenced
+event_registered,partner_tradeshow,attended_event,Partner Tradeshow,Partner Influenced
+event_registered,partner_tradeshow,breakout_session,Partner Tradeshow,Partner Influenced
+event_registered,partner_tradeshow,high_engagement,Partner Tradeshow,Partner Influenced
+event_registered,partner_tradeshow,booth_conversation,Partner Tradeshow,Partner Influenced
+event_registered,partner_tradeshow,event_demo,Partner Tradeshow,Partner Influenced
+event_registered,partner_tradeshow,hot_lead,Partner Tradeshow,Partner Influenced
+event_attended,partner_hosted_event,,Partner Hosted Event,Partner Influenced
+event_attended,partner_hosted_event,attended_event,Partner Hosted Event,Partner Influenced
+event_attended,partner_hosted_event,breakout_session,Partner Hosted Event,Partner Influenced
+event_attended,partner_hosted_event,high_engagement,Partner Hosted Event,Partner Influenced
+event_attended,partner_hosted_event,booth_conversation,Partner Hosted Event,Partner Influenced
+event_attended,partner_hosted_event,event_demo,Partner Hosted Event,Partner Influenced
+event_attended,partner_hosted_event,hot_lead,Partner Hosted Event,Partner Influenced
+event_registered,partner_hosted_event,,Partner Hosted Event,Partner Influenced
+event_registered,partner_hosted_event,attended_event,Partner Hosted Event,Partner Influenced
+event_registered,partner_hosted_event,breakout_session,Partner Hosted Event,Partner Influenced
+event_registered,partner_hosted_event,high_engagement,Partner Hosted Event,Partner Influenced
+event_registered,partner_hosted_event,booth_conversation,Partner Hosted Event,Partner Influenced
+event_registered,partner_hosted_event,event_demo,Partner Hosted Event,Partner Influenced
+event_registered,partner_hosted_event,hot_lead,Partner Hosted Event,Partner Influenced
+event_registered,partner_webinar,,Partner Hosted Webinar,Partner Influenced
+event_attended,partner_webinar,,Partner Hosted Webinar,Partner Influenced
 event_attended,tradeshow,,Tradeshow,Marketing Influenced
 event_attended,tradeshow,attended_event,Tradeshow,Marketing Influenced
 event_attended,tradeshow,breakout_session,Tradeshow,Marketing Influenced
@@ -83,7 +83,7 @@ event_watched,webinar,,Deel Hosted Webinar,Marketing Influenced
 content_downloaded,bofu,,Content Download,Marketing Influenced
 content_downloaded,mofu,,Content Download,Marketing Influenced
 content_downloaded,tofu,,Content Download,Marketing Influenced
-content_downloaded,partner_contributed_content,,Partner Content Download,Partner
+content_downloaded,partner_contributed_content,,Partner Content Download,Partner Influenced
 signup_completed,in_app,,In App Demo,Marketing Direct
 signup_completed,self_sign_up,,Free Account Sign Up,Marketing Direct
 page_clicked,salary_insights,,Interactive Website Tool,Marketing Influenced
