@@ -41,4 +41,3 @@ models:
       - name: updated_at
         description: |
           {{ doc("int_automation_analytics_workflows__updated_at") }}
-

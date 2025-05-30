@@ -18,7 +18,8 @@ with final as (
         max(updated_at) as updated_at
     from {{ ref('stg_deel_public__hris_automation_analytics') }}
     where feature = 'WORKFLOWS'
-    group by 1
+    group by all
 )
 
-select * from final
+select *
+from final

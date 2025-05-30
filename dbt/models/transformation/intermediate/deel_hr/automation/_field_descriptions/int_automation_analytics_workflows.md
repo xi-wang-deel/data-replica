@@ -9,11 +9,11 @@ The Primary key of the source data
 {% enddocs %}
 
 {% docs int_automation_analytics_workflows__workflow_creation_started %}
-date the workflow was started
+The timestamp when the user started creating the workflow
 {% enddocs %}
 
 {% docs int_automation_analytics_workflows__workflow_creation_completed %}
-date the workflow was completed
+The timestamp when the user completed the creation of the workflow
 {% enddocs %}
 
 {% docs int_automation_analytics_workflows__feature %}
@@ -27,4 +27,3 @@ The timestamp when this record was created
 {% docs int_automation_analytics_workflows__updated_at %}
 Thew timestamp when this record was updated
 {% enddocs %}
-

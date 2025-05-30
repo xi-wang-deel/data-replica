@@ -52,13 +52,6 @@ The timestamp when the workflow was created
 The timestamp when the workflow was archived
 {% enddocs %}
 
-{% docs deel_hr_workflows__workflow_creation_started %}
-The timestamp when the user started creating the workflow
+{% docs deel_hr_workflows__is_first_organization_workflow %}
+whether it is the first workflow created by the organization
 {% enddocs %}
-
-{% docs deel_hr_workflows__workflow_creation_completed %}
-The timestamp when the user completed the creation of the workflow
-{% enddocs %}
-
-
-

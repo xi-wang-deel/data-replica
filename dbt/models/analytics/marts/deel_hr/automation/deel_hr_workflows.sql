@@ -31,4 +31,11 @@ with final as (
             on try_to_numeric(a.hris_workflow_id) = try_to_numeric(b.hris_workflow_id)
 )
 
-select * from final
+select
+    *,
+    coalesce(
+        row_number() over (partition by organization_id order by created_at, hris_workflow_id) = 1,
+        false
+    ) as is_first_organization_workflow
+
+from final

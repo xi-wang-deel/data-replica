@@ -1,10 +1,28 @@
 view: deel_hr_workflows {
   sql_table_name:
-    -- if dev -- dev_analytics.deel_hr.deel_hr_workflows
-    -- if prod -- analytics.deel_hr.deel_hr_workflows
-    ;;
+   -- if dev -- dev_analytics.deel_hr.deel_hr_workflows
+   -- if prod -- analytics.deel_hr.deel_hr_workflows
+   ;;
 
-  dimension_group: created {
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'LEONARDO_RABAJOLI' ;;
+## Created date:05/30/25;;
+## Updated date:05/30/25;;
+## Description:'';;
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+dimension_group: created {
     type: time
     timeframes: [
       raw,
@@ -15,28 +33,37 @@ view: deel_hr_workflows {
       quarter,
       year
     ]
-    sql: ${TABLE}."CREATED_AT";;
+    sql: ${TABLE}.created_at ;;
+    description: "The timestamp when the workflow was created"
   }
 
   dimension: created_by {
+    label: "Created By"
     type: number
-    sql: ${TABLE}."CREATED_BY" ;;
+    sql: ${TABLE}.created_by ;;
+    description: "the user that created the workflow"
   }
 
   dimension: description {
+    label: "Description"
     type: string
-    sql: ${TABLE}."DESCRIPTION" ;;
+    sql: ${TABLE}.description ;;
+    description: ""
   }
 
   dimension: hris_workflow_id {
-    type: number
     primary_key: yes
-    sql: ${TABLE}."HRIS_WORKFLOW_ID" ;;
+    label: "Hris Workflow ID"
+    type: number
+    sql: ${TABLE}.hris_workflow_id ;;
+    description: "The Primary Key, this is unique identifier"
   }
 
   dimension: is_active {
+    label: "Is Active"
     type: yesno
-    sql: ${TABLE}."IS_ACTIVE" ;;
+    sql: ${TABLE}.is_active ;;
+    description: "is the workflow active or not"
   }
 
   dimension_group: last_triggered {
@@ -50,7 +77,8 @@ view: deel_hr_workflows {
       quarter,
       year
     ]
-    sql: ${TABLE}."LAST_TRIGGERED_AT";;
+    sql: ${TABLE}.last_triggered_at ;;
+    description: "the timestamp of the workflow trigger"
   }
 
   dimension_group: modified {
@@ -64,17 +92,22 @@ view: deel_hr_workflows {
       quarter,
       year
     ]
-    sql: ${TABLE}."MODIFIED_AT";;
+    sql: ${TABLE}.modified_at ;;
+    description: "The timestamp when the workflow was modified"
   }
 
   dimension: modified_by {
+    label: "Modified By"
     type: number
-    sql: ${TABLE}."MODIFIED_BY" ;;
+    sql: ${TABLE}.modified_by ;;
+    description: "the user that modified the workflow"
   }
 
   dimension: name {
+    label: "Name"
     type: string
-    sql: ${TABLE}."NAME" ;;
+    sql: ${TABLE}.name ;;
+    description: ""
   }
 
   dimension_group: next_trigger {
@@ -88,19 +121,61 @@ view: deel_hr_workflows {
       quarter,
       year
     ]
-    sql: ${TABLE}."NEXT_TRIGGER_AT";;
+    sql: ${TABLE}.next_trigger_at ;;
+    description: "the timestamp of the next workflow trigger"
   }
 
   dimension: oid {
+    label: "Oid"
     type: string
-    sql: ${TABLE}."OID" ;;
+    sql: ${TABLE}.oid ;;
+    description: ""
   }
 
   dimension: organization_id {
+    label: "Organization ID"
     type: number
-    sql: ${TABLE}."ORGANIZATION_ID" ;;
+    sql: ${TABLE}.organization_id ;;
+    description: "the organization that created the workflow"
   }
 
+  dimension_group: workflow_creation_started {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.workflow_creation_started ;;
+    description: "The timestamp when the user started creating the workflow"
+  }
+
+  dimension_group: workflow_creation_completed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.workflow_creation_completed ;;
+    description: "The timestamp when the user completed the creation of the workflow"
+  }
+
+  dimension: is_first_organization_workflow {
+    type: yesno
+    sql: ${TABLE}.is_first_organization_workflow ;;
+    description: "whether it is the first workflow created by the organization"
+  }
+
+#}
   measure: count {
     type: count
     drill_fields: [name]
