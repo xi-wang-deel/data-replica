@@ -22,7 +22,7 @@ with final as (
     from {{ ref('stg_deel_hr_suite__linked_urls') }} as lu
         left join {{ ref('stg_deel_hr_suite__url_linkable_linked_urls') }} as ullu
             on lu.linked_url_id = ullu.linked_url_id
-
+    qualify row_number() over (partition by lu.linked_url_id order by ullu.updated_at desc) = 1
 )
 
 select *
