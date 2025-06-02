@@ -171,6 +171,21 @@ assigned_users as (-- aggregates  ticket assignments x assignee x date
     group by 1, 2, 3
 ),
 
+productivity_actions as (-- aggregates  productivity actions x assignee x date
+    select
+        ticket_id,
+        coalesce(event_assigned_agent_id, 'no_user_attributed') as assigned_user_id,
+        date_trunc('day', event_started_at) as productivity_date,
+        count(*) as productivity_actions_by_agent
+    from
+        tickets_status_history
+
+    where
+        is_cx_productivity = true
+
+    group by 1, 2, 3
+),
+
 solved_tickets as ( -- aggregates solved ticket counts and flags on a ticket x assignee x day level
     select
         ticket_id,
@@ -330,6 +345,14 @@ ticket_activity_joined as ( -- creates a ticket x user x date spine for the days
         sla_activity_types as type
     from
         sla_daily_activity
+    union
+    select
+        ticket_id,
+        assigned_user_id::string as user_id,
+        productivity_date as date,
+        'productivity' as type
+    from
+        productivity_actions
 ),
 
 final as (
@@ -418,6 +441,7 @@ final as (
         coalesce(solved.times_solved_by_agent, 0) as times_solved_by_agent,
         coalesce(assigned.times_assigned_to_agent, 0) as times_assigned_to_agent,
         coalesce(assigned.times_handled_by_agent, 0) as times_handled_by_agent,
+        coalesce(productivity.productivity_actions_by_agent, 0) as productivity_actions_by_agent,
 
         -- d. Comment count
         coalesce(comments.count_public_comments, 0) as public_comment_count_by_agent,
@@ -524,6 +548,12 @@ final as (
                 t.ticket_id = aisat.ticket_id
                 and date_spine.date = aisat.aisat_created_date
                 and ta.user_id = aisat.aisat_user_id
+        -- joins productivity tickets count for each ticket x user on the day that it happened
+        left join productivity_actions as productivity
+            on
+                t.ticket_id = productivity.ticket_id
+                and date_spine.date = productivity.productivity_date
+                and ta.user_id = productivity.assigned_user_id
         -- joins the ticket state EOD for each day that its active (between the valid from and valid to dates)
         left join last_daily_updates as daily_update
             on

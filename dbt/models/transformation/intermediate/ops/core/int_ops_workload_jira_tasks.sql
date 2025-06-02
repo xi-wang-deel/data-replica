@@ -250,7 +250,7 @@ gsc_rfp_questions as (
         i.is_resolution_time_sla_breached,
         i.is_processing_time_sla_breached
     from jira_issues_and_slas as i,
-        lateral flatten(input => array_generate_range(0, i.number_of_questions_processed)) as seq
+        lateral flatten(input => array_generate_range(0, i.number_of_questions_in_questionnaire)) as seq
     where i.custom_gsc_ops_case_category_cleaned = 'rfp'
 ),
 

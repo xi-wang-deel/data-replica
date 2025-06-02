@@ -13,6 +13,7 @@
         trim(workbench_team_name) as workbench_team_name,
         task_type_comparison,
         operational_unit,
+        is_assignee_required
      from {{ ref('stg_google_sheets_deel__gsheet_ops_workbench_tasks') }}
 {% endset %}
 
@@ -26,10 +27,11 @@
 with int_workbench_tasks as (
     select
         *,
+        (assignee_id is not null) as has_assignee_id,
         iff(team_name = 'PaymentOps', 'Payment Operations', trim(team_name)) as team_name_cleaned,
         lower(replace(task_type_name, ' ', '_')) as task_type_name_cleaned,
         iff(is_task_completed, completed_at, null) as resolution_time_end_at,
-        coalesce(least(moved_to_do_at, moved_in_progress_at), created_at) as resolution_time_start_at,
+        coalesce(sla_started_at, least(moved_to_do_at, moved_in_progress_at), created_at) as resolution_time_start_at,
         datediff(second, created_at, resolution_time_end_at) as time_to_complete_calendar_seconds,
         datediff(second, resolution_time_start_at, resolution_time_end_at) as resolution_time_calendar_seconds,
         resolution_time_calendar_seconds - coalesce(time_paused_seconds, 0) as processing_time_calendar_seconds,
@@ -67,16 +69,16 @@ tasks_from_google_sheet as (
         case
             {% for row in task_mapping %}
                 {% if row[3] == 'equals' %}
-                    when team_name_cleaned = '{{ row[2] }}' and task_type_name = '{{ row[1] }}'
+                    when team_name_cleaned = '{{ row[2] }}' and task_type_name = '{{ row[1] }}' and (has_assignee_id or not {{ row[5] }}) -- if assignee id is required then has_assignee_id needs to be true, otherwise it can be true or false
                         then '{{ row[0] }}'
                 {% elif row[3] == 'contains' %}
-                    when team_name_cleaned = '{{ row[2] }}' and task_type_name ilike '%{{ row[1] | replace("'", "") }}%'
+                    when team_name_cleaned = '{{ row[2] }}' and task_type_name ilike '%{{ row[1] | replace("'", "") }}%' and (has_assignee_id or not {{ row[5] }})
                         then '{{ row[0] }}'
                 {% elif row[3] == 'list' %}
-                    when team_name_cleaned = '{{ row[2] }}' and task_type_name in {{ row[1] }}
+                    when team_name_cleaned = '{{ row[2] }}' and task_type_name in {{ row[1] }} and (has_assignee_id or not {{ row[5] }})
                         then '{{ row[0] }}'
                 {% elif row[3] == 'any' %}
-                    when team_name_cleaned = '{{ row[2] }}'
+                    when team_name_cleaned = '{{ row[2] }}' and (has_assignee_id or not {{ row[5] }})
                         then '{{ row[0] }}'
                 {% endif %}
             {% endfor %}

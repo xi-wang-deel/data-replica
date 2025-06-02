@@ -85,6 +85,7 @@ final as (
         times_solved_by_agent,
         times_assigned_to_agent,
         times_handled_by_agent,
+        productivity_actions_by_agent,
 
         -- d. Comment count
         public_comment_count_by_agent,

@@ -25,6 +25,7 @@ with final as (
         -- Numerics
 
         -- Booleans
+        assignee_required as is_assignee_required,
 
         -- Dates
 

@@ -135,3 +135,11 @@ Only volume types that start with 'reopened' are considered as actual reopenings
 Only relevant for escalation events. 
 Indicates if this escalation has been declined and therefore there should be a corresponding deescalation.
 {% enddocs %}
+
+{% docs int_zendesk_support_deel_events_history__is_cx_productivity %} 
+Indicates if the status change should be counted as an action for the agent.
+ticket moved from open/new to pending
+ticket moved from open/new to on hold
+ticket moved from open/new to on solved
+ticket moved from on hold to on hold
+{% enddocs %}

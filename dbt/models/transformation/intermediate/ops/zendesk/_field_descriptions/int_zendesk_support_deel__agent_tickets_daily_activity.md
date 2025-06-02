@@ -76,6 +76,10 @@ Number of times the ticket was assigned to the agent on each day.
 Number of times the ticket was handled by the agent on each day.
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__productivity_actions_by_agent %}
+Number of productivity actions carried out by the agent on this ticket on each day
+{% enddocs %}
+
 {% docs int_zendesk_support_deel__agent_tickets_daily_activity__was_finally_solved_by_agent %}
 Boolean to indicate the date that the ticket was solved for the last time and by which agent.
 {% enddocs %}

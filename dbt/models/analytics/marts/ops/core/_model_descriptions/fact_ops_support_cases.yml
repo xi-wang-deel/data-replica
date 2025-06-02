@@ -25,11 +25,15 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__via_channel") }}
 
-      - name: csat_total_score
+      - name: channel_category
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__via_channel_category") }}
+
+      - name: zd_csat_total_score
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__csat_total_score") }}
 
-      - name: csats_submitted
+      - name: zd_csats_submitted
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__csats_submitted") }}
 
@@ -89,7 +93,7 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__movements") }}
 
-      - name: negative_csats_submitted
+      - name: negative_zd_csats_submitted
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__negative_csats_submitted") }}
 
@@ -187,3 +191,55 @@ models:
       - name: negative_ai_aisats_submitted
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__negative_ai_aisats_submitted") }}
+
+      - name: aisat_total_score
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__aisat_total_score") }}
+
+      - name: aisats_submitted
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__aisats_submitted") }}
+
+      - name: negative_aisats_submitted
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__negative_aisats_submitted") }}
+
+      - name: conversation_ai_cost_usd
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversations__conversation_ai_cost_usd") }}
+
+      - name: agent_support_started_at
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__agent_support_started_at") }}
+
+      - name: agent_support_closed_at
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__agent_support_closed_at") }}
+
+      - name: ai_support_started_at
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__ai_support_started_at") }}
+
+      - name: ai_support_closed_at
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__ai_support_closed_at") }}
+
+      - name: agent_time_to_close_business_seconds
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__agent_time_to_close_business_seconds") }}
+
+      - name: agent_time_to_close_calendar_seconds
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__agent_time_to_close_calendar_seconds") }}
+
+      - name: ai_time_to_close_business_seconds
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__ai_time_to_close_business_seconds") }}
+
+      - name: ai_time_to_close_calendar_seconds
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__ai_time_to_close_calendar_seconds") }}
+
+      - name: case_type
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__case_type") }}

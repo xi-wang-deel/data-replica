@@ -107,6 +107,10 @@ Total number of seconds spent on TPT across all metrics linked to the support ca
 The channel of the root ticket
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__support_cases__via_channel_category %}
+The channel category of the root ticket
+{% enddocs %}
+
 {% docs int_zendesk_support_deel__support_cases__was_started_in_ai %}
 Boolean to indicate if the support case was initiated with Deel AI and escalated
 {% enddocs %}
@@ -162,4 +166,49 @@ Total number of AI AISATs submitted for tickets in the support case chain. AI AI
 
 {% docs int_zendesk_support_deel__support_cases__negative_ai_aisats_submitted %}
 Total number of AI AISATs submitted for tickets in the support case chain that were less than 3. AI AISATs assess the Deel AI conversation.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__agent_support_started_at %}
+Timestamp for when the agent support started. For cases that began in AI, this is the timestamp it was escalated to an agent.
+Otherwise its when the case was created (root ticket was created)
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__agent_support_closed_at %}
+Timestamp for when the agent support stopped. For cases that are closed by AI, this is null.
+If the support case is escalated to product feedback, this is the timestamp when the last non PF ticket was solved.
+Otherwise its when the case was closed
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__ai_support_started_at %}
+Timestamp for when the AI support started. For cases that began in AI, this is the timestamp it was created.
+Otherwise its null.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__ai_support_closed_at %}
+Timestamp for when the AI support stopped. For cases that are closed by AI, this is the closed time.
+If the support case is escalated to an agent, this is the escalation timestamp.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__agent_time_to_close_business_seconds %}
+Number of seconds between agent_support_started_at and agent_support_closed_at, excluding weekends.
+This represents the time that the support case was with an agent.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__agent_time_to_close_calendar_seconds %}
+Number of seconds between agent_support_started_at and agent_support_closed_at, including weekends.
+This represents the time that the support case was with an agent.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__ai_time_to_close_business_seconds %}
+Number of seconds between ai_support_started_at and ai_support_closed_at, excluding weekends.
+This represents the time that the support case was with an AI.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__ai_time_to_close_calendar_seconds %}
+Number of seconds between ai_support_started_at and ai_support_closed_at, including weekends.
+This represents the time that the support case was with AI.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__case_type %}
+Categorisation of the support case. This is the Ops department that the support case ends with
 {% enddocs %}

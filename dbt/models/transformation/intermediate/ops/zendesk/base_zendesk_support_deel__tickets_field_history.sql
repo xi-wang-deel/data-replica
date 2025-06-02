@@ -60,7 +60,8 @@
   '6740618547985',
   '8448928283921',
   '24521908733969',
-  '27086991233553'
+  '27086991233553',
+  '33236347017361'
 ) %}
 
 
@@ -118,7 +119,7 @@ final as (
             groups.name,
             -- we've got used to using the "raw field" value for status (ie. lower case, shorter)
             iff(ticket_field_history.field_name = 'status', ticket_field_history.value, field_options.name),
-            requester_or_assignee.name,
+            requester_assignee.name,
             ticket_form.name,
             ticket_field_history.value
         )::string as field_value,
@@ -135,9 +136,9 @@ final as (
             on ticket_field_history.value::string = field_options.value::string
         left join groups
             on ticket_field_history.value::string = groups.group_id::string
-        left join zd_users as requester_or_assignee
+        left join zd_users as requester_assignee
             on
-                ticket_field_history.value::string = requester_or_assignee.user_id::string
+                ticket_field_history.value::string = requester_assignee.user_id::string
                 and ticket_field_history.field_name in ('assignee_id', 'requester_id')
         left join zd_users as updated_by_user
             on ticket_field_history.user_id = updated_by_user.user_id

@@ -184,6 +184,10 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__via_channel") }}
 
+      - name: via_channel_category
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__via_channel_category") }}
+
       - name: was_started_in_ai
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__was_started_in_ai") }}
@@ -203,3 +207,43 @@ models:
       - name: is_outbound
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__is_outbound") }}
+
+      - name: conversation_ai_cost_usd
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversations__conversation_ai_cost_usd") }}
+
+      - name: agent_support_started_at
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__agent_support_started_at") }}
+
+      - name: agent_support_closed_at
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__agent_support_closed_at") }}
+
+      - name: ai_support_started_at
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__ai_support_started_at") }}
+
+      - name: ai_support_closed_at
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__ai_support_closed_at") }}
+
+      - name: agent_time_to_close_business_seconds
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__agent_time_to_close_business_seconds") }}
+
+      - name: agent_time_to_close_calendar_seconds
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__agent_time_to_close_calendar_seconds") }}
+
+      - name: ai_time_to_close_business_seconds
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__ai_time_to_close_business_seconds") }}
+
+      - name: ai_time_to_close_calendar_seconds
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__ai_time_to_close_calendar_seconds") }}
+
+      - name: case_type
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__case_type") }}

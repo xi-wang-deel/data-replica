@@ -278,6 +278,8 @@ final as (
         tasks.due_at,
         tasks.updated_at,
         tasks.completed_at,
+        tasks.sla_started_at,
+        tasks.sla_paused_at,
         milestones.moved_in_progress_at,
         milestones.moved_to_do_at,
         milestones.assigned_at,

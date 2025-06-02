@@ -38,6 +38,8 @@ with final as (
         due_at,
         updated_at,
         completed_at,
+        sla_started_at,
+        sla_paused_at,
         _fivetran_synced
 
         -- Semi-structured data

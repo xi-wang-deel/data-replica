@@ -129,6 +129,10 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__times_solved_by_agent") }}
 
+      - name: productivity_actions_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__productivity_actions_by_agent") }}
+
       - name: ticket_times_reopened
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__ticket_times_reopened") }}

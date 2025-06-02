@@ -235,6 +235,10 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__times_solved_by_agent") }}
 
+      - name: productivity_actions_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__productivity_actions_by_agent") }}
+
       - name: total_business_seconds_used_to_fulfill_frt_by_agent
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__total_business_seconds_used_to_fulfill_frt") }}

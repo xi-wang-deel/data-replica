@@ -1337,7 +1337,11 @@ final as ( -- final to combine all CTEs
                 then 'Deal Desk'
             when ilspr.issue_type = 'Ask a question' and aifhf.oshd_request_type2 in ('Other', 'Ask a Question to Deal Desk')
                 then 'Deal Desk'
-            when ilspr.project_key = 'RSD' and ilspr.issue_type = 'RFP' and not array_contains('rfp_productivity'::variant, ilspr.labels_array)
+            when
+                ilspr.project_key = 'RSD'
+                and ilspr.issue_type = 'RFP'
+                and aifhf.oshd_request_type2 != 'RFP Escalation'
+                and not array_contains('rfp_productivity'::variant, ilspr.labels_array)
                 then 'RFP'
         end as custom_gsc_ops_case_category,
         linked_if.caused_by_issue_financial_implications,

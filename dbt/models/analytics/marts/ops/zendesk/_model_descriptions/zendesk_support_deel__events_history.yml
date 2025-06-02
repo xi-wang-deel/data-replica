@@ -129,6 +129,10 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel_events_history__is_cx_volume") }}
 
+      - name: is_cx_productivity
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__is_cx_productivity") }}
+
       - name: event_started_at
         description: |
           {{ doc("int_zendesk_support_deel_events_history__event_started_at") }}

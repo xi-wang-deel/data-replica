@@ -413,6 +413,11 @@ final as (
                     false
             end
         ) as is_cx_volume,
+        iff(
+            ranked_activity.previous_field_value in ('open', 'new') and ranked_activity.event_starting_value_name in ('pending', 'hold', 'solved'),
+            true,
+            false
+        ) as is_cx_productivity, -- https://letsdeel.slack.com/archives/C08PS35ES2E/p1748597469141769?thread_ts=1747218518.767789&cid=C08PS35ES2E
         /*
         the field below categorises these volume types, based on the role of the user opening the ticket and the status it came from
         - reopenings from hold, by an agent and by jira are just counted as 'openings' in the CX world.
