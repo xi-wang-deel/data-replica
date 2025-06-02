@@ -687,6 +687,14 @@ view: tickets{
       description: "Number of times the resolution time SLA was applied."
     }
 
+    dimension: reply_time_metric_instances {
+      group_label: "SLAs - RT"
+      hidden: yes
+      type: number
+      sql: ${TABLE}.reply_time_metric_instances ;;
+      description: "Number of times a reply time metric was triggered. This combines next reply time and first reply time."
+    }
+
     ######## SLAs - Breaches ########
 
     dimension: next_reply_time_sla_breaches {
@@ -742,7 +750,7 @@ view: tickets{
 
     dimension: requester_wait_time_business_seconds {
       group_label: "SLAs - TPT (excluding pending and solved)"
-      group_item_label: "Business Minutes"
+      group_item_label: "Business Seconds"
       type: number
       sql: ${TABLE}.requester_wait_time_business_seconds ;;
       description: "Total time spent working on a ticket, excluding weekends. Time from ticket created until finally solved. Excluding time spent in solved and pending. If ticket is not in solved/closed then this is null."
@@ -750,7 +758,7 @@ view: tickets{
 
     dimension: requester_wait_time_calendar_seconds {
       group_label: "SLAs - TPT (excluding pending and solved)"
-      group_item_label: "Calendar Minutes"
+      group_item_label: "Calendar Seconds"
       type: number
       sql: ${TABLE}.requester_wait_time_calendar_seconds ;;
       description: "Total time spent working on a ticket. Time from ticket created until finally solved. Excluding time spent in solved and pending. If ticket is not in solved/closed then this is null."
@@ -758,7 +766,7 @@ view: tickets{
 
     dimension: agent_work_time_business_seconds {
       group_label: "SLAs - Actionable Time (Open/New)"
-      group_item_label: "Business Minutes"
+      group_item_label: "Business Seconds"
       type: number
       sql: ${TABLE}.agent_work_time_business_seconds ;;
       description: "Total time spent working on a ticket, excluding weekends. Time from ticket created until finally solved. Excluding time spent in solved, hold and pending. If ticket is not in solved/closed then this is null."
@@ -766,7 +774,7 @@ view: tickets{
 
     dimension: agent_work_time_calendar_seconds {
       group_label: "SLAs - Actionable Time (Open/New)"
-      group_item_label: "Calendar Minutes"
+      group_item_label: "Calendar Seconds"
       type: number
       sql: ${TABLE}.agent_work_time_calendar_seconds ;;
       description: "Total time spent working on a ticket. Time from ticket created until finally solved. Excluding time spent in solved, hold and pending. If ticket is not in solved/closed then this is null."
@@ -774,7 +782,7 @@ view: tickets{
 
     dimension: avg_periodic_update_time_business_seconds {
       group_label: "SLAs - Periodic Update"
-      group_item_label: "Avg Business Minutes per Ticket"
+      group_item_label: "Avg Business Seconds per Ticket"
       type: number
       sql: ${TABLE}.avg_periodic_update_time_business_seconds ;;
       description: "Average Minutes spent in SLA Response, excluding weekends."
@@ -782,14 +790,14 @@ view: tickets{
 
     dimension: avg_periodic_update_time_calendar_seconds {
       group_label: "SLAs - Periodic Update"
-      group_item_label: "Avg Calendar Minutes per Ticket"
+      group_item_label: "Avg Calendar Seconds per Ticket"
       type: number
       sql: ${TABLE}.avg_periodic_update_time_calendar_seconds ;;
       description: "Average Minutes spent in SLA Response."
     }
 
     dimension: resolution_time_business_seconds {
-      group_item_label: "Business Minutes"
+      group_item_label: "Business Seconds"
       group_label: "SLAs - TRT"
       type: number
       sql: ${TABLE}.resolution_time_business_seconds ;;
@@ -797,7 +805,7 @@ view: tickets{
     }
 
     dimension: resolution_time_calendar_seconds {
-      group_item_label: "Calendar Minutes"
+      group_item_label: "Calendar Seconds"
       group_label: "SLAs - TRT"
       type: number
       sql: ${TABLE}.resolution_time_calendar_seconds ;;
@@ -806,7 +814,7 @@ view: tickets{
 
     dimension: first_reply_time_business_seconds {
       group_label: "SLAs - FRT"
-      group_item_label: "Business Minutes"
+      group_item_label: "Business Seconds"
       type: number
       sql: ${TABLE}.first_reply_time_business_seconds ;;
       description: "In general, this is the time from ticket creation to first public comment from an agent excluding weekends."
@@ -821,8 +829,8 @@ view: tickets{
     }
 
     dimension: avg_next_reply_time_business_seconds {
-      group_item_label: "Avg Business Minutes per Ticket"
-      label: "Avg NRT Business Minutes per Ticket"
+      group_item_label: "Avg Business Seconds per Ticket"
+      label: "Avg NRT Business Seconds per Ticket"
       group_label: "SLAs - NRT"
       type: number
       sql: ${TABLE}.avg_next_reply_time_business_seconds ;;
@@ -830,8 +838,8 @@ view: tickets{
     }
 
     dimension: avg_next_reply_time_calendar_seconds {
-      group_item_label: "Avg Calendar Minutes per Ticket"
-      label: "Avg NRT Calendar Minutes per Ticket"
+      group_item_label: "Avg Calendar Seconds per Ticket"
+      label: "Avg NRT Calendar Seconds per Ticket"
       group_label: "SLAs - NRT"
       type: number
       sql: ${TABLE}.avg_next_reply_time_calendar_seconds ;;
@@ -852,6 +860,26 @@ view: tickets{
       type: number
       sql: ${TABLE}.speed_of_answer_calendar_seconds ;;
       description: "Number of seconds from when the ticket is first assigned, to the first public agent comment; including weekends"
+    }
+
+    dimension: total_reply_time_business_seconds {
+      hidden: yes
+      group_label: "SLAs - FRT"
+      group_item_label: "Business Seconds"
+      type: number
+      sql: ${TABLE}.total_reply_time_business_seconds ;;
+      description: "Total number of business seconds used to fulfill any reply time instances on the ticket, combines first reply time and next reply time.
+        Excludes weekends"
+    }
+
+    dimension: total_reply_time_calendar_seconds {
+      hidden: yes
+      group_label: "SLAs - RT"
+      group_item_label: "Calendar Seconds"
+      type: number
+      sql: ${TABLE}.total_reply_time_calendar_seconds ;;
+      description: "Total number of calendar seconds used to fulfill any reply time instances on the ticket, combines first reply time and next reply time.
+        Includes weekends"
     }
 
     ######## SLAs - Breach Timestamps ########

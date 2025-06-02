@@ -127,6 +127,15 @@ view: +zendesk_support_deel__agent_tickets_daily_activity {
     drill_fields: [ticket_details*]
   }
 
+  measure: sum_productivity_actions_by_agent {
+    label: "Total # Productivity Actions"
+    group_label: "ZD Actions"
+    type: sum
+    sql: ${productivity_actions_by_agent} ;;
+    description: "Number of productivity actions by the agent"
+    drill_fields: [ticket_details*]
+  }
+
   measure: count_tickets_solved_by_agent {
     label: "Distinct # Tickets Solved"
     group_label: "ZD Actions"

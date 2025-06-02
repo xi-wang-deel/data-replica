@@ -69,7 +69,7 @@ view: +tickets {
       last_agent_comment_created_at_raw, last_requester_comment_created_at_raw, hours_since_last_agent_public_comment, last_hrx_public_comment_created_at_raw, last_payroll_public_comment_created_at_raw, last_cx_public_comment_created_at_raw, last_hrx_or_payroll_public_comment_created_at_raw, number_of_public_comments, number_of_hrx_public_comments, times_reopened,
       is_hold, is_pending, is_new, is_open, is_closed , is_deleted, is_isaac, is_layla, is_platform, pod_name, is_fastlane_approved, is_fastlane_declined, is_sent_to_fastlane, product_area, has_tag_client_churn_risk, has_tag_csm_to_call_client_or_request_to_call_client, has_tag_upset_client, has_tag_dsat_remediation, first_escalated_raw, is_jira_active, custom_issue_type, manual_kyc_root_cause, country, escalator_name, escalator_team_lead, escalator_pod, what_is_your_request_or_inquiry_related_to_, why_did_the_user_reach_out, zd_profile_type, admin_tag, tags, agent_who_first_solved, first_ever_assignee_name, first_assignee_support_team_lead, first_assignee_pod_affiliation,
       first_assignee_age, count_incorrectly_escalated_tickets, has_tags_escalated_from_support, has_tags_deescalated_to_support, was_first_reply_time_sla_breached, incorrect_level_raise_reason, is_incorrectly_escalated_ticket,
-      count, count_percent, count_and_percentage_hovering, count_distinct_tickets, is_escalated_l1_to_l2, is_client_pod, is_norah, dynamic_timeframe_ticket_created, timeframe_picker, tags, all_comments_list, agent_comments_list, custom_destination_country,number_of_public_comments, number_of_agent_public_comments, number_of_requester_public_comments, number_of_internal_comments, number_of_agent_internal_comments, number_of_requester_internal_comments, number_of_hrx_public_comments, last_agent_public_comment_created_at_time, first_agent_public_comment_created_at_time, last_requester_public_comment_created_at_time, last_public_comment_created_at_time, last_cx_public_comment_created_at_time, last_hrx_public_comment_created_at_time, last_payroll_public_comment_created_at_time, last_hrx_or_payroll_public_comment_created_at_time, agent_comments_list, requester_comments_list, all_comments_list, last_agent_comment_created_at_time, last_requester_comment_created_at_time, last_comment_created_at_time
+      count, count_percent, count_and_percentage_hovering, count_distinct_tickets, is_escalated_l1_to_l2, is_client_pod, is_norah, dynamic_timeframe_ticket_created, timeframe_picker, tags, all_comments_list, agent_comments_list, custom_destination_country,number_of_public_comments, number_of_agent_public_comments, number_of_requester_public_comments, number_of_internal_comments, number_of_agent_internal_comments, number_of_requester_internal_comments, number_of_hrx_public_comments, last_agent_public_comment_created_at_time, first_agent_public_comment_created_at_time, last_requester_public_comment_created_at_time, last_public_comment_created_at_time, last_cx_public_comment_created_at_time, last_hrx_public_comment_created_at_time, last_payroll_public_comment_created_at_time, last_hrx_or_payroll_public_comment_created_at_time, agent_comments_list, requester_comments_list, all_comments_list, last_agent_comment_created_at_time, last_requester_comment_created_at_time, last_comment_created_at_time, solved_date
 
 
     ] #, weeks_csat_cohort_week_number, agent_csat_score, agent_csat_score_categories, agent_owning_csat, avg_agent_csat_score_positive, csat_agent_pod, csat_agent_team_lead, cx_csat_inserted_at_month
@@ -962,6 +962,8 @@ view: +tickets {
     description: "Average Minutes spent in SLA Response."
     value_format_name: decimal_2
   }
+
+  #### Reply Time ####
 
   #### First Reply Time ####
 
@@ -2373,6 +2375,104 @@ view: +tickets {
     drill_fields: [breached_at_detail*]
     description: "Median Hours to complete 'Periodic Wait Time' SLA."
   }
+
+  ##### Reply Time ########
+
+  measure: sum_total_reply_time_business_seconds {
+    hidden: yes
+    type: sum
+    value_format: "0.00"
+    sql: ${total_reply_time_business_seconds} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Total Business seconds for replies to be sent by agents on this ticket. Includes FRT and NRT."
+  }
+
+  measure: sum_total_reply_time_calendar_seconds {
+    hidden: yes
+    type: sum
+    value_format: "0.00"
+    sql: ${total_reply_time_calendar_seconds} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Total Calendar seconds for replies to be sent by agents on this ticket. Includes FRT and NRT."
+  }
+
+  measure: sum_reply_time_metric_instances {
+    hidden: yes
+    type: sum
+    value_format: "0.00"
+    sql: ${reply_time_metric_instances} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Total times the reply time metric is triggered"
+  }
+
+  measure: average_business_seconds_reply_time {
+    hidden: yes
+    label: "Reply Avg Business Seconds"
+    group_label: "SLAs - RT"
+    group_item_label: "Avg Business Seconds"
+    type: number
+    value_format: "0.00"
+    sql: ${sum_total_reply_time_business_seconds} / nullif(${sum_reply_time_metric_instances}, 0) ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Business seconds for replies to be sent by agents on this ticket. Includes FRT and NRT."
+  }
+
+  measure: average_business_minutes_reply_time {
+    label: "Reply Avg Business Minutes"
+    group_label: "SLAs - RT"
+    group_item_label: "Avg Business Minutes"
+    type: number
+    value_format: "0.00"
+    sql: ${average_business_seconds_reply_time} / 60 ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Business minutes for replies to be sent by agents on this ticket. Includes FRT and NRT."
+  }
+
+  measure: average_business_hours_reply_time {
+    label: "Reply Avg Business Hours"
+    group_label: "SLAs - RT"
+    group_item_label: "Avg Business Hours"
+    type: number
+    value_format: "0.00"
+    sql: ${average_business_seconds_reply_time} / 3600 ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Business hours for replies to be sent by agents on this ticket. Includes FRT and NRT."
+  }
+
+  measure: average_calendar_seconds_reply_time {
+    hidden: yes
+    label: "Reply Avg Calendar Seconds"
+    group_label: "SLAs - RT"
+    group_item_label: "Avg Calendar Seconds"
+    type: number
+    value_format: "0.00"
+    sql: ${sum_total_reply_time_calendar_seconds} / nullif(${sum_reply_time_metric_instances}, 0) ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Calendar seconds for replies to be sent by agents on this ticket. Includes FRT and NRT."
+  }
+
+  measure: average_calendar_minutes_reply_time {
+    label: "Reply Avg Calendar Minutes"
+    group_label: "SLAs - RT"
+    group_item_label: "Avg Calendar Minutes"
+    type: number
+    value_format: "0.00"
+    sql: ${average_calendar_seconds_reply_time} / 60 ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Calendar minutes for replies to be sent by agents on this ticket. Includes FRT and NRT."
+  }
+
+  measure: average_calendar_hours_reply_time {
+    label: "Reply Avg Calendar Hours"
+    group_label: "SLAs - RT"
+    group_item_label: "Avg Calendar Hours"
+    type: number
+    value_format: "0.00"
+    sql: ${average_calendar_seconds_reply_time} / 3600 ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Calendar hours for replies to be sent by agents on this ticket. Includes FRT and NRT."
+  }
+
 
   ##### First Reply Time ########
 

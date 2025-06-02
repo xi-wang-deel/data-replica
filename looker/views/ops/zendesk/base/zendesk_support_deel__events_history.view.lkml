@@ -53,6 +53,7 @@ view: zendesk_support_deel__events_history {
       is_agent_ooo,
       is_automation_author,
       is_cx_volume,
+      is_cx_productivity,
       event_started_at_raw,
       event_started_at_date,
       event_started_at_week,
@@ -336,6 +337,17 @@ view: zendesk_support_deel__events_history {
     - reopenings by end-user or when no user is recorded AND end user left a comment after the reopening
     - reopenings by Jira automations/users
     Other cases will default to 'false'"
+    group_label: "CX dimensions"
+  }
+
+  dimension: is_cx_productivity {
+    type: yesno
+    sql: ${TABLE}.is_cx_productivity ;;
+    description: "Indicates if the status change should be counted as an action for the agent.
+      ticket moved from open/new to pending
+      ticket moved from open/new to on hold
+      ticket moved from open/new to on solved
+      ticket moved from on hold to on hold"
     group_label: "CX dimensions"
   }
 

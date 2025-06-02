@@ -69,36 +69,40 @@ view: users {
   }
 
   dimension: user_age {
+    group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Details"
+    label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Age"
     description: "User Age"
     type: number
     sql: ${TABLE}.user_age ;;
   }
 
   dimension: agent_department {
-    label: "Agent Department"
-    group_label: "Deel Org Chart"
+    label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Department"
+    group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Org Chart"
     type: string
     sql: ${TABLE}.assignee_department ;;
     description: "Agent Deparment defined in the Deel platform"
   }
 
   dimension: agent_direct_manager_email {
-    label: "Agent Direct Manager Email"
-    group_label: "Deel Org Chart"
+    label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Direct Manager Email"
+    group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Org Chart"
     type: string
     sql: ${TABLE}.assignee_direct_manager_email ;;
     description: "Direct Manager email defined in the Deel platform"
   }
 
   dimension: agent_direct_manager_name {
-    label: "Agent Direct Manager Name"
-    group_label: "Deel Org Chart"
+    label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Direct Manager Name"
+    group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Org Chart"
     type: string
     sql: ${TABLE}.assignee_direct_manager_name ;;
     description: "Direct Manager Name defined in the Deel platform"
   }
 
   dimension: email {
+    group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Details"
+    label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Email"
     type: string
     sql: ${TABLE}.email ;;
     description: "The user's primary email address. *Writeable on create only. On update, a secondary email is added."
@@ -120,6 +124,8 @@ view: users {
  }
 
   dimension: name {
+    group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Details"
+    label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Name"
     type: string
     sql: ${TABLE}.name ;;
     description: "The user's name"

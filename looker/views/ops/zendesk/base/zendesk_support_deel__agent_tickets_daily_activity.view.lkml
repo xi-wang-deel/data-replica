@@ -351,6 +351,13 @@ view: zendesk_support_deel__agent_tickets_daily_activity {
     hidden: yes
   }
 
+  dimension: productivity_actions_by_agent {
+    type: number
+    sql: ${TABLE}.productivity_actions_by_agent ;;
+    description: ""
+    hidden: yes
+  }
+
   dimension: public_comment_count_by_agent {
     type: number
     sql: ${TABLE}.public_comment_count_by_agent ;;
