@@ -24,6 +24,14 @@ models:
         description: |
           {{ doc("deel_treasury__funding_tasks__transfer_id") }}
 
+      - name: deel_legal_entity_id
+        description: |
+          {{ doc("deel_treasury__funding_tasks__deel_legal_entity_id") }}
+
+      - name: payout_package_id
+        description: |
+          {{ doc("deel_treasury__funding_tasks__payout_package_id") }}
+
       - name: country_code
         description: |
           {{ doc("deel_treasury__funding_tasks__country_code") }}
@@ -48,17 +56,25 @@ models:
         description: |
           {{ doc("deel_treasury__funding_tasks__amount_total") }}
 
-      - name: buffer_percent
+      - name: amount_paid
         description: |
-          {{ doc("deel_treasury__funding_tasks__buffer_percent") }}
+          {{ doc("deel_treasury__funding_tasks__amount_paid") }}
+
+      - name: external_funded_amount
+        description: |
+          {{ doc("deel_treasury__funding_tasks__external_funded_amount") }}
 
       - name: funded_amount
         description: |
           {{ doc("deel_treasury__funding_tasks__funded_amount") }}
 
-      - name: external_funded_amount
+      - name: funding_amount
         description: |
-          {{ doc("deel_treasury__funding_tasks__external_funded_amount") }}
+          {{ doc("deel_treasury__funding_tasks__funding_amount") }}
+
+      - name: buffer_percent
+        description: |
+          {{ doc("deel_treasury__funding_tasks__buffer_percent") }}
 
       - name: previous_month_salaries_total
         description: |
@@ -72,9 +88,9 @@ models:
         description: |
           {{ doc("deel_treasury__funding_tasks__mark_as_funded") }}
 
-      - name: cycle
+      - name: cycle_at
         description: |
-          {{ doc("deel_treasury__funding_tasks__cycle") }}
+          {{ doc("deel_treasury__funding_tasks__cycle_at") }}
 
       - name: due_at
         description: |
@@ -83,6 +99,10 @@ models:
       - name: external_funded_at
         description: |
           {{ doc("deel_treasury__funding_tasks__external_funded_at") }}
+
+      - name: payout_executing_at
+        description: |
+          {{ doc("deel_treasury__funding_tasks__payout_executing_at") }}
 
       - name: created_at
         description: |

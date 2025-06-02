@@ -1,4 +1,4 @@
--- stg_deel_treasury__funding_tasks.sql
+-- stg_deel_treasury__funding_tasks
 
 {{
   config(
@@ -14,6 +14,8 @@ with final as (
         id as funding_tasks_id,
         financial_account_id,
         transfer_id,
+        deel_legal_entity_id,
+        payout_package_id,
 
         -- Strings
         country_code,
@@ -24,6 +26,10 @@ with final as (
 
         -- Numerics
         amount_total,
+        amount_paid,
+        external_funded_amount,
+        funded_amount,
+        funding_amount,
         buffer_percent,
         funded_amount,
         external_funded_amount,
@@ -34,8 +40,9 @@ with final as (
         mark_as_funded,
 
         -- Dates
-        cycle,
+        cycle as cycle_at,
         due_at,
+        payout_executing_at,
         external_funded_at,
 
         -- Timestamps

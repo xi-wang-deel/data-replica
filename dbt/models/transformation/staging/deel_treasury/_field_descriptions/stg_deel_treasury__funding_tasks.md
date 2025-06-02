@@ -7,6 +7,14 @@ pk
 Reference to financial account
 {% enddocs %}
 
+{% docs deel_treasury__funding_tasks__deel_legal_entity_id %}
+Deel legal entity id
+{% enddocs %}
+
+{% docs deel_treasury__funding_tasks__payout_package_id %}
+Payout package id
+{% enddocs %}
+
 {% docs deel_treasury__funding_tasks__transfer_id %}
 Reference to the transfer generated from the funding task.
 {% enddocs %}
@@ -35,17 +43,28 @@ The product of the account (EOR, GP)
 Total amount that should be paid from this account for this funding task.
 {% enddocs %}
 
+{% docs deel_treasury__funding_tasks__amount_paid %}
+Total amount that was paid for this funding task.
+{% enddocs %}
+
+{% docs deel_treasury__funding_tasks__external_funded_amount %}
+Total amount that was funded externaly.
+{% enddocs %}
+
+{% docs deel_treasury__funding_tasks__external_funded %}
+Total amount that was funded.
+{% enddocs %}
+
+{% docs deel_treasury__funding_tasks__funding_amount %}
+Funding amount
+{% enddocs %}
+
 {% docs deel_treasury__funding_tasks__buffer_percent %}
 Buffer percent used for forecast calculation. Min 0, Max 100.
 {% enddocs %}
 
 {% docs deel_treasury__funding_tasks__funded_amount %}
 The amount funded for this account on this month through the platform.
-{% enddocs %}
-
-{% docs deel_treasury__funding_tasks__external_funded_amount %}
-	
-Buffer percent used for forecast calculation. Min 0, Max 100.
 {% enddocs %}
 
 {% docs deel_treasury__funding_tasks__previous_month_salaries_total %}
@@ -60,16 +79,20 @@ Previous month liabilities total paid from this account.
 Flag to be used to mark account as funded although forecast amount > funded amount.
 {% enddocs %}
 
-{% docs deel_treasury__funding_tasks__cycle %}
-The month for forecasting
+{% docs deel_treasury__funding_tasks__cycle_at %}
+Payroll cycle date
 {% enddocs %}
 
 {% docs deel_treasury__funding_tasks__due_at %}
 The due date when task must be funded.
 {% enddocs %}
 
+{% docs deel_treasury__funding_tasks__payout_executing_at %}
+Payout execution time
+{% enddocs %}
+
 {% docs deel_treasury__funding_tasks__external_funded_at %}
-The month for forecasting.
+Funded at
 {% enddocs %}
 
 {% docs deel_treasury__funding_tasks__created_at %}
