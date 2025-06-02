@@ -949,7 +949,7 @@
 - name: cs_reactivated_churned_organizations
   owner: customer_success
   type: send_query_results
-  schedule_interval: '@daily'
+  schedule_interval: '45 23 * * *'
   channel: C08UKCFB1UN
   message: |
     New SaaS revenue has been recorded for the following churned organizations:
