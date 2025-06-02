@@ -803,6 +803,56 @@ view: fact_deel_it_items {
     description: "When the system record for this item was last updated. Not to be trusted, can be touched by non-data-changing system processes."
   }
 
+  dimension: asset_tracker_organization_id {
+  type: string
+  group_label: "Asset Tracker"
+  sql: ${TABLE}.asset_tracker_organization_id ;;
+  description: "organization id for asset tracker"
+}
+
+dimension: asset_tracker_organization_name {
+  type: string
+  group_label: "Asset Tracker"
+  sql: ${TABLE}.asset_tracker_organization_name ;;
+  description: "organization name for asset tracker"
+}
+
+dimension: asset_tracker_purchase_value_currency {
+  type: string
+  group_label: "Asset Tracker"
+  sql: ${TABLE}.asset_tracker_purchase_value_currency ;;
+  description: "currency used for the asset purchase value"
+}
+
+dimension: asset_tracker_purchase_value_amount {
+  type: string
+  group_label: "Asset Tracker"
+  sql: ${TABLE}.asset_tracker_purchase_value_amount ;;
+  description: "purchase value amount of the asset"
+}
+# same issues with these timestamp being parsed as string. Need to fix format in dbt before they can be used as time dimension_groups
+dimension: asset_tracker_uploaded_at {
+  type: string
+  group_label: "Asset Tracker"
+  sql: ${TABLE}.asset_tracker_uploaded_at ;;
+  description: "timestamp when the asset record was uploaded to the tracker"
+}
+
+dimension: asset_tracker_purchased_at {
+  type: string
+  group_label: "Asset Tracker"
+  sql: ${TABLE}.asset_tracker_purchased_at ;;
+  description: "date when the asset was purchased"
+}
+
+dimension: asset_tracker_end_of_life_on {
+  type: string
+  group_label: "Asset Tracker"
+  sql: ${TABLE}.asset_tracker_end_of_life_on ;;
+  description: "expected end-of-life date for the asset"
+}
+
+
 #}
 
 }
