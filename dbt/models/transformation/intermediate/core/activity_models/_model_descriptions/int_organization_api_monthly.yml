@@ -55,8 +55,8 @@ models:
           {{ doc("int_connectivity_metrics_monthly__count_api_requests") }}
         data_tests:
           - dbt_expectations.expect_column_sum_to_be_between:
-              min_value: 6300000
-              max_value: 35000000
+              min_value: 20000000
+              max_value: 50000000
               row_condition: "has_active_api_usage = true
               and reporting_month = date_trunc('month', current_date - interval '1 month')"
               severity: warn
