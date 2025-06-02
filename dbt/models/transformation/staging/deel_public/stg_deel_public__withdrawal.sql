@@ -2,102 +2,115 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'deel_public',
     tags = ['hourly']
   )
 }}
 
 
-with final as (
+with transactions as (
+    select
+        id as transaction_id,
+        user_id as profile_id
+    from {{ source('deel_public', 'transaction') }}
+    where _fivetran_deleted = false
+),
+
+final as (
     select
         -- IDs
-        id as withdrawal_id,
-        automation_rule_id,
-        internal_tx_id as transaction_id,
-        tx_id as external_transaction_id,
-        withdrawal_method,
-        client_method,
+        w.id as withdrawal_id,
+        w.automation_rule_id,
+        w.internal_tx_id as transaction_id,
+        w.tx_id as external_transaction_id,
+        w.withdrawal_method,
+        w.client_method,
+        t.profile_id,
         coalesce(
-            payload['A/C'],
-            payload['Account numbe'],
-            payload['Account number'],
-            payload['Account Number'],
-            payload['account number'],
-            payload['account_number'],
-            payload['accountNumber'],
-            payload['AccountNumber'],
-            payload['accountNumberPhpAccountsOnly'],
-            payload['accountNumberRib'],
-            payload['bank account'],
-            payload['bank account number'],
-            payload['bank_account'],
-            payload['bankAccount'],
-            payload['bankaccountNumber'],
-            payload['bankAccountNumber'],
-            payload['bsb'],
-            payload['BSB'],
-            payload['bsbCode'],
-            payload['clabe'],
-            payload['Clabe'],
-            payload['CLABE'],
-            payload['CPF'],
-            payload['cpfCnpj'],
-            payload['Elektronisk IBAN-kontonummer'],
-            payload['iban'],
-            payload['Iban'],
-            payload['IBAN'],
-            payload['ibanAccountNumber'],
-            payload['Norwegian account number'],
-            payload['Numer IBAN BNP Paribas:'],
-            payload['Papirformatert IBAN-kontonummer:'],
-            payload['recipientsIban']
+            w.payload['A/C'],
+            w.payload['Account numbe'],
+            w.payload['Account number'],
+            w.payload['Account Number'],
+            w.payload['account number'],
+            w.payload['account_number'],
+            w.payload['accountNumber'],
+            w.payload['AccountNumber'],
+            w.payload['accountNumberPhpAccountsOnly'],
+            w.payload['accountNumberRib'],
+            w.payload['bank account'],
+            w.payload['bank account number'],
+            w.payload['bank_account'],
+            w.payload['bankAccount'],
+            w.payload['bankaccountNumber'],
+            w.payload['bankAccountNumber'],
+            w.payload['bsb'],
+            w.payload['BSB'],
+            w.payload['bsbCode'],
+            w.payload['clabe'],
+            w.payload['Clabe'],
+            w.payload['CLABE'],
+            w.payload['CPF'],
+            w.payload['cpfCnpj'],
+            w.payload['Elektronisk IBAN-kontonummer'],
+            w.payload['iban'],
+            w.payload['Iban'],
+            w.payload['IBAN'],
+            w.payload['ibanAccountNumber'],
+            w.payload['Norwegian account number'],
+            w.payload['Numer IBAN BNP Paribas:'],
+            w.payload['Papirformatert IBAN-kontonummer:'],
+            w.payload['recipientsIban']
         )::text as account_number,
-        payments_method_uuid,
+        w.payments_method_uuid,
 
         -- Strings
-        status,
-        reference,
-        payment_method,
-        used_psp,
-        purpose,
-        approval_required_reason,
-        payload['type']::string as type,
-        payload['address']['city']::string as city,
-        payload['address']['state']::string as state,
-        payload['address']['postCode']::string as post_code,
+        w.status,
+        w.reference,
+        w.payment_method,
+        w.used_psp,
+        w.purpose,
+        w.approval_required_reason,
+        w.payload['type']::string as type,
+        w.payload['address']['city']::string as city,
+        w.payload['address']['state']::string as state,
+        w.payload['address']['postCode']::string as post_code,
         coalesce(
-            payload['address']['country'],
-            payload['bankCountryCode']
+            w.payload['address']['country'],
+            w.payload['bankCountryCode']
         )::varchar as country,
-        coalesce(payload['currency'], payload['withdrawalCurrency'])::varchar as currency,
-        settlement_currency,
-        coalesce(payload['name']::text, payload['accountHolderName']::text) as beneficiary_name,
+        coalesce(w.payload['currency'], w.payload['withdrawalCurrency'])::varchar as currency,
+        w.settlement_currency,
+        coalesce(w.payload['name']::text, w.payload['accountHolderName']::text) as beneficiary_name,
         case
-            when contains(payload['cardNumber']::text, '*') then 'masked_card_number'
-            when payment_method = 'instant_card_transfer' and payload['cardNumber']::text like '4%' then 'VISA'
-            when payment_method = 'instant_card_transfer' and payload['cardNumber']::text like '5%' then 'MC'
+            when contains(w.payload['cardNumber']::text, '*') then 'masked_card_number'
+            when w.payment_method = 'instant_card_transfer' and w.payload['cardNumber']::text like '4%' then 'VISA'
+            when w.payment_method = 'instant_card_transfer' and w.payload['cardNumber']::text like '5%' then 'MC'
         end as ict_card_brand,
 
         -- Numerics
-        settlement_amount,
-        revenue,
+        w.settlement_amount,
+        w.revenue,
 
         -- Booleans
-        skip_fees,
+        w.skip_fees,
 
         -- Dates
 
         -- Timestamps
-        paid_at,
-        created_at,
-        updated_at,
-        _fivetran_synced,
+        w.paid_at,
+        w.created_at,
+        w.updated_at,
+        w._fivetran_synced,
         -- Semi-structured data
-        payload,
-        rates
-    from {{ source('deel_public', 'withdrawal') }}
-    where _fivetran_deleted = false
+        w.payload,
+        w.rates
+    from {{ source('deel_public', 'withdrawal') }} as w
+        left join transactions as t
+            on w.internal_tx_id = t.transaction_id
+    where
+        w._fivetran_deleted = false
+        and {{ filter_out_test_profile_id('t.profile_id') }}
 )
 
 select *
