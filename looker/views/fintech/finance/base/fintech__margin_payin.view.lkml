@@ -175,20 +175,6 @@ view: fintech__margin_payin {
     description: "Classify if organization_id is deel_internal, pay_group or deel_external"
   }
 
-  dimension: amount {
-    type: number
-    sql: ${TABLE}.amount ;;
-    group_label: " Local Currency"
-    description: "amount of pay in"
-  }
-
-  dimension: amount_usd {
-    type: number
-    group_label: " USD"
-    sql: ${TABLE}.amount_usd ;;
-    description: "amount of pay in in USD"
-  }
-
   dimension: payment_amount {
     type: number
     group_label: " Local Currency"
@@ -334,20 +320,6 @@ view: fintech__margin_payin {
     group_label: " USD"
     sql: ${TABLE}.service_fees_revenue_usd ;;
     description: "Revenue stream id 29 realized by deel, in USD"
-  }
-
-  dimension: fintech_revenue_reconciliation {
-    type: number
-    group_label: " Reconciliation"
-    sql: ${TABLE}.fintech_revenue_reconciliation ;;
-    description: "check if the amount of the invoice can be bridged with its payment amount"
-  }
-
-  dimension: fintech_revenue_reconciliation_usd {
-    type: number
-    group_label: " Reconciliation"
-    sql: ${TABLE}.fintech_revenue_reconciliation_usd ;;
-    description: "fintech revenue reconciliation, in USD"
   }
 
   dimension: tms_fees {
@@ -502,6 +474,13 @@ view: fintech__margin_payin {
     group_label: " Reconciliation"
     sql: ${TABLE}.fintech_cost_reconciliation_usd ;;
     description: "check if the fintech cost (USD) is the only bridge from the money sent by client to the money recorded in deel bank account"
+  }
+
+  dimension: parent_child_amount_diff_usd {
+    type: number
+    group_label: " Reconciliation"
+    sql: ${TABLE}.parent_child_amount_diff_usd ;;
+    description: "Amount difference between parent and child invoice in USD."
   }
 
   dimension: has_invoice_more_than_1_reconciliation {

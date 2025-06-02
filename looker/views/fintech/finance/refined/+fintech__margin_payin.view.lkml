@@ -103,8 +103,7 @@ view: +fintech__margin_payin {
       reconciliation_id,
       type,
       currency,
-      name,
-      amount_usd
+      name
     ]
   }
 #}
@@ -147,12 +146,6 @@ view: +fintech__margin_payin {
 
   ####  LC ####
   #{
-  measure: sum_amount {
-    type:  sum
-    group_label: "Local Currency Sum"
-    value_format_name: million_thousand_value_format
-    sql: ${amount};;
-  }
   measure: sum_deel_fee  {
     type:  sum
     group_label: "Local Currency Sum"
@@ -259,12 +252,6 @@ view: +fintech__margin_payin {
 
   ####  USD ####
   #{
-  measure: sum_amount_usd {
-    type:  sum
-    group_label: "USD Sum"
-    value_format_name: currency_value_format
-    sql: ${amount_usd};;
-  }
   measure: sum_deel_fee_usd {
     type:  sum
     group_label: "USD Sum"
@@ -374,6 +361,12 @@ view: +fintech__margin_payin {
     value_format_name: percent_1
     sql: DIV0(${sum_fintech_margin_usd}, ${sum_fintech_revenue_usd});;
   }
+  measure: sum_parent_child_amount_diff_usd {
+    type:  sum
+    group_label: "USD Sum"
+    value_format_name: currency_value_format
+    sql: ${parent_child_amount_diff_usd};;
+  }
 
   #### Paired ####
   #{
@@ -445,13 +438,6 @@ view: +fintech__margin_payin {
   #}
   #### reconciliation ####
   #{
-  measure: sum_abs_fintech_revenue_reconciliation {
-    type:  sum
-    group_label: "Reconciliation"
-    value_format_name: decimal_0
-    description: "Sum abs(${fintech_revenue_reconciliation})"
-    sql: abs(${fintech_revenue_reconciliation});;
-  }
   measure: sum_abs_fintech_cost_reconciliation {
     type:  sum
     group_label: "Reconciliation"
@@ -459,31 +445,13 @@ view: +fintech__margin_payin {
     description: "Sum abs(${fintech_cost_reconciliation})"
     sql: abs(${fintech_cost_reconciliation});;
   }
+
   measure: sum_abs_fintech_cost_reconciliation_usd {
     type:  sum
     group_label: "Reconciliation"
     value_format_name: decimal_0
     description: "Sum abs(${fintech_cost_reconciliation_usd})"
     sql: abs(${fintech_cost_reconciliation_usd});;
-  }
-  measure: count_fintech_revenue_reconciliation_not_zero {
-    group_label: "Reconciliation"
-    value_format_name: decimal_0
-    description: "${count_transactions} - ${fintech_revenue_reconciliation_zero}"
-    sql: ${count_transactions} - ${count_fintech_revenue_reconciliation_zero};;
-  }
-  measure: count_fintech_revenue_reconciliation_less_than_1 {
-    type:  count_distinct
-    group_label: "Reconciliation"
-    value_format_name: decimal_0
-    description: "count_distinct abs(${fintech_revenue_reconciliation}) < 1"
-    sql: case when abs(${fintech_revenue_reconciliation}) < 1 then ${payin_id} end;;
-  }
-  measure: count_fintech_revenue_reconciliation_higher_than_1 {
-    group_label: "Reconciliation"
-    value_format_name: decimal_0
-    description: "${count_transactions} - ${count_fintech_revenue_reconciliation_less_than_1}"
-    sql: ${count_transactions} - ${count_fintech_revenue_reconciliation_less_than_1};;
   }
 
   measure: count_fintech_cost_reconciliation_than_1 {
@@ -492,25 +460,6 @@ view: +fintech__margin_payin {
     value_format_name: decimal_0
     description: "count_distinct abs(${fintech_cost_reconciliation}) < 1"
     sql: case when abs(${fintech_cost_reconciliation}) < 1 then ${payin_id} end;;
-  }
-  measure: count_fintech_revenue_reconciliation_zero {
-    type:  count_distinct
-    group_label: "Reconciliation"
-    description: "count_distinct fintech_revenue_reconciliation = 0"
-    value_format_name: decimal_0
-    sql: case when ${fintech_revenue_reconciliation} = 0 then ${payin_id} end;;
-  }
-  measure: pct_fintech_revenue_reconciliation_zero {
-    group_label: "Reconciliation"
-    value_format_name: percent_2
-    description: "DIV0(${fintech_revenue_reconciliation_zero},${count_transactions})"
-    sql: DIV0(${count_fintech_revenue_reconciliation_zero},${count_transactions});;
-  }
-  measure: pct_fintech_revenue_reconciliation_less_than_1 {
-    group_label: "Reconciliation"
-    value_format_name: percent_2
-    description: "DIV0(${count_fintech_revenue_reconciliation_less_than_1},${count_transactions})"
-    sql: DIV0(${count_fintech_revenue_reconciliation_less_than_1},${count_transactions});;
   }
 
   measure: pct_fintech_cost_reconciliation_less_than_1 {
