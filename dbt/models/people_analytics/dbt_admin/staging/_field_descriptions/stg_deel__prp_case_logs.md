@@ -28,7 +28,7 @@ Additional information or notes related to a specific case.
 The full name of the worker or employee.  
 {% enddocs %}  
 
-{% docs stg_deel__prp_case_logs__severence %}  
+{% docs stg_deel__prp_case_logs__severance %}  
 The financial compensation provided to an employee upon termination.  
 {% enddocs %}  
 

@@ -37,9 +37,9 @@ models:
         description: |
           {{ doc("stg_deel__prp_case_logs__name") }}
       
-      - name: severence
+      - name: severance
         description: |
-          {{ doc("stg_deel__prp_case_logs__severence") }}
+          {{ doc("stg_deel__prp_case_logs__severance") }}
       
       - name: department
         description: |

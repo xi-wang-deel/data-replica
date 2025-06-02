@@ -41,10 +41,10 @@ with final as (
         region_ as region,
         planned_or_actual_term_date_mm_dd_yyyy_ as planned_term_date,
         exit_interview_ as exit_interview_status,
-        severence_ as severance,
 
         -- Numerics
         _row,
+        try_to_decimal(regexp_replace(severence_, '[^0-9.]', ''), 10, 2) as severance,
         tenure_months_ as tenure_months,
 
         -- Booleans
