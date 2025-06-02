@@ -428,6 +428,26 @@ explore: treasury_vendor_bills {
   }
 }
 
+explore: treasury_funding_tasks {
+  description: "Funding tasks automated from TMS"
+  label: "Treasury Funding Tasks"
+  view_label: "» Treasury Funding Tasks"
+  join: legal_entity {
+    from:  dim_treasury_deel_entity
+    view_label: "01. Treasury Legal Entity"
+    relationship: many_to_one
+    type: left_outer
+    sql_on: ${treasury_funding_tasks.deel_legal_entity_id} = ${legal_entity.treasury_legal_entity_id} ;;
+  }
+  join: treasury_account {
+    from:  dim_treasury_account
+    view_label: "02. Treasury Account"
+    relationship: many_to_one
+    type: left_outer
+    sql_on:  ${dim_treasury_transfers.source_financial_account_id} = ${treasury_account.financial_account_id} ;;
+  }
+}
+
 explore: dim_treasury_transfers {
   description: "Contains the information about the funding transfers between financial accounts"
   label: "Treasury Transfers"
