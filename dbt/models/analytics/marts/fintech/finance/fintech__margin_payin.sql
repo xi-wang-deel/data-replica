@@ -36,8 +36,6 @@ select
     fintech_invoice_payment_sub_status,
     deel_organization_type,
     -- Numerics
-    amount,
-    amount_usd,
     payment_amount,
     payment_amount_usd,
     deel_fee,
@@ -58,8 +56,6 @@ select
     fintech_fx_shield_revenue_usd,
     service_fees_revenue,
     service_fees_revenue_usd,
-    fintech_revenue_reconciliation,
-    fintech_revenue_reconciliation_usd,
     payment_from_client_balance,
     payment_from_client_balance_usd,
     overpayment_from_client_balance,
@@ -84,7 +80,7 @@ select
     fintech_cost_reconciliation_usd,
     fintech_margin,
     fintech_margin_usd,
-    parent_child_amount_diff,
+    parent_child_amount_diff_usd,
     -- Booleans
     is_parent_invoice,
     has_invoice_more_than_1_reconciliation,

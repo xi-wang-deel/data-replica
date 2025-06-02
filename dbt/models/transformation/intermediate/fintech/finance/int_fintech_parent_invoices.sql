@@ -550,28 +550,6 @@ final as (
         coalesce(sr.fintech_fx_shield_revenue_usd, 0) as fintech_fx_shield_revenue_usd,
         r.service_fees_revenue,
         r.service_fees_revenue_usd,
-        round(
-            (
-                i.payment_amount
-                - i.amount
-                - i.deel_fee
-                - coalesce(i.adjustment_vat, 0)
-                - coalesce(r.fintech_revenue, 0)
-            ),
-            2
-        )
-            as fintech_revenue_reconciliation,
-        round(
-            (
-                i.payment_amount_usd
-                - i.amount_usd
-                - i.deel_fee_usd
-                - coalesce(i.adjustment_vat_usd, 0)
-                - coalesce(r.fintech_revenue_usd, 0)
-            ),
-            2
-        )
-            as fintech_revenue_reconciliation_usd,
         i.payment_from_client_balance_usd,
         i.payment_from_client_balance,
         i.overpayment_from_client_balance_usd,
@@ -627,15 +605,15 @@ final as (
             - coalesce(i.deel_fee_usd, 0)
             - coalesce(i.adjustment_vat_usd, 0)
             - coalesce(i.sum_child_invoice_amount_usd, 0), 2
-        ) as parent_child_amount_diff,
+        ) as parent_child_amount_diff_usd,
         -- Booleans
         i.is_parent_invoice,
         t.has_invoice_more_than_1_reconciliation,
         t.has_outgoing_tms_transaction,
         iff(t.financial_account_id is not null, true, false) as is_paired_tms_transaction,
         iff(t.currency_code = i.payment_currency, true, false) as is_currency_consistent,
-        abs(parent_child_amount_diff) < 1
-        or div0(abs(parent_child_amount_diff), i.sum_child_invoice_amount_usd) <= 0.0005 as is_parent_child_amount_consistent,
+        abs(parent_child_amount_diff_usd) < 1
+        or div0(abs(parent_child_amount_diff_usd), i.sum_child_invoice_amount_usd) <= 0.0005 as is_parent_child_amount_consistent,
         row_number() over (partition by i.invoice_id order by i.paid_at desc) = 1 as unique_invoice_filter, /* filter unique invoice_ids. Duplications may happen due process issues (less than 1% of invoices) */
         -- Timestamps
         i.issued_at,
@@ -731,8 +709,6 @@ select
     fintech_fx_shield_revenue_usd,
     service_fees_revenue,
     service_fees_revenue_usd,
-    fintech_revenue_reconciliation,
-    fintech_revenue_reconciliation_usd,
     payment_from_client_balance,
     payment_from_client_balance_usd,
     overpayment_from_client_balance,
@@ -757,7 +733,7 @@ select
     fintech_cost_reconciliation_usd,
     fintech_margin,
     fintech_margin_usd,
-    parent_child_amount_diff,
+    parent_child_amount_diff_usd,
     -- Booleans
     is_parent_invoice,
     has_invoice_more_than_1_reconciliation,

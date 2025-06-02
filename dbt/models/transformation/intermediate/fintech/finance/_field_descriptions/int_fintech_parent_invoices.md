@@ -150,14 +150,6 @@ Revenue stream id 29 realized by deel in all child invoices included in the pare
 Revenue stream id 29 realized by deel, in USD
 {% enddocs %}
 
-{% docs int_fintech_parent_invoices__fintech_revenue_reconciliation %}
-check if the amount of the invoice can be bridged with its payment amount
-{% enddocs %}
-
-{% docs int_fintech_parent_invoices__fintech_revenue_reconciliation_usd %}
-fintech revenue reconciliation, in USD
-{% enddocs %}
-
 {% docs int_fintech_parent_invoices__tms_fees %}
 Total Fintech (TMS) cost charged by Provider for processing the payment
 {% enddocs %}
@@ -307,8 +299,8 @@ Date of payment, as per platform
 Payment methods include client_balance, stripe_card, go_cardless, transferwise, mercury_wire, internal, pay_pal, coinbase, brex, bt_pay_pal, bank_transfer, bt_card, stripe_ach, stripe_bacs_debitgo_cardless_becs and stripe_sepa_debit
 {% enddocs %}
 
-{% docs int_fintech_parent_invoices__parent_child_amount_diff %}
-Amount difference between parent and child invoice.
+{% docs int_fintech_parent_invoices__parent_child_amount_diff_usd %}
+Amount difference between parent and child invoic in USD.
 {% enddocs %}
 
 {% docs int_fintech_parent_invoices__fivetran_synced %}

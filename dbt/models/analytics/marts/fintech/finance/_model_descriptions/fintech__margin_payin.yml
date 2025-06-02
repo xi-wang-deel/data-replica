@@ -100,13 +100,6 @@ models:
         description: |
           {{ doc("int_fintech_parent_invoices__reconciliation_approach") }}
 
-      - name: amount
-        description: |
-          {{ doc("int_fintech_parent_invoices__amount") }}
-
-      - name: amount_usd
-        description: |
-          {{ doc("int_fintech_parent_invoices__amount_usd") }}
 
       - name: payment_amount
         description: |
@@ -187,14 +180,6 @@ models:
       - name: service_fees_revenue_usd
         description: |
           {{ doc("int_fintech_parent_invoices__service_fees_revenue_usd") }}
-
-      - name: fintech_revenue_reconciliation
-        description: |
-          {{ doc("int_fintech_parent_invoices__fintech_revenue_reconciliation") }}
-
-      - name: fintech_revenue_reconciliation_usd
-        description: |
-          {{ doc("int_fintech_parent_invoices__fintech_revenue_reconciliation_usd") }}
 
       - name: tms_fees
         description: |
@@ -292,9 +277,9 @@ models:
         description: |
           {{ doc("int_fintech_parent_invoices__fintech_margin_usd") }}
 
-      - name: parent_child_amount_diff
+      - name: parent_child_amount_diff_usd
         description: |
-          {{ doc("int_fintech_parent_invoices__parent_child_amount_diff") }}
+          {{ doc("int_fintech_parent_invoices__parent_child_amount_diff_usd") }}
 
       - name: fintech_cost_reconciliation
         description: |

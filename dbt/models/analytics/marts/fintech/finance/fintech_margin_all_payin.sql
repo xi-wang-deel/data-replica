@@ -31,7 +31,7 @@ with final as ( --union paid + processing + refund invoices
         mp.paid_at,
         mp._fivetran_synced
 
-    from {{ ref('fintech__margin_payin') }} as mp
+    from {{ ref('int_fintech_parent_invoices') }} as mp
         left join {{ ref('fintech__margin_payin_attributes') }} as pa
             on mp.invoice_id = pa.invoice_id
     where
