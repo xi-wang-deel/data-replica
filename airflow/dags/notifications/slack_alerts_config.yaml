@@ -946,6 +946,16 @@
 
   model: alert_nps_monthly_quarterly_survey_audience_workers
 
+- name: cs_reactivated_churned_organizations
+  owner: customer_success
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C08UKCFB1UN
+  message: |
+    New SaaS revenue has been recorded for the following churned organizations:
+
+  model: alert_cs_reactivated_churned_organizations
+  
 - name: new_source_columns
   owner: people
   type: send_query_results

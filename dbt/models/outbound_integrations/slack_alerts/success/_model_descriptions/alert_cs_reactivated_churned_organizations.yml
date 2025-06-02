@@ -1,0 +1,25 @@
+models:
+  - name: alert_cs_reactivated_churned_organizations
+    description: |
+      This alert runs every day and generates a message in the #smb-churns-reactivated-alerts channel
+      in case there was SaaS revenue recorded on the previous day for a churned organization.
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("alert_cs_reactivated_churned_organizations__organization_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_name
+        description: |
+          {{ doc("alert_cs_reactivated_churned_organizations__organization_name") }}
+
+      - name: revenue_date
+        description: |
+          {{ doc("alert_cs_reactivated_churned_organizations__revenue_date") }}
+      
+      - name: saas_revenue_usd
+        description: |
+          {{ doc("alert_cs_reactivated_churned_organizations__saas_revenue_usd") }}
