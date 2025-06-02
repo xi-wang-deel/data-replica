@@ -1,0 +1,111 @@
+version: 2
+models:
+  - name: sales_crediting_bookings
+    config:
+      group: sales
+    columns:
+      - name: my_sales_booking_id
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__my_sales_booking_id") }}
+        data_tests:
+          - unique
+          - not_null
+      - name: credit_id
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__credit_id") }}
+      - name: crediting_date
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__crediting_date") }}
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__organization_id") }}
+      - name: company_name
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__company_name") }}
+      - name: prepaid_contract_ids
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__prepaid_contract_ids") }}
+      - name: quote_payment_frequency
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__quote_payment_frequency") }}
+      - name: product_category_comp
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__product_category_comp") }}
+      - name: first_contract_created_date
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__first_contract_created_date") }}
+      - name: first_payment_date
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__first_payment_date") }}
+      - name: year_1
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__year_1") }}
+      - name: year_2
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__year_2") }}
+      - name: year_3
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__year_3") }}
+      - name: year_4
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__year_4") }}
+      - name: year_5
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__year_5") }}
+      - name: crediting_owner_id
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__crediting_owner_id") }}
+      - name: crediting_owner_job_title
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__crediting_owner_job_title") }}
+      - name: credited_owner_email
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__credited_owner_email") }}
+      - name: credited_owner_name
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__credited_owner_name") }}
+      - name: opportunity_id
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__opportunity_id") }}
+      - name: is_credited
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__is_credited") }}
+      - name: is_signed
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__is_signed") }}
+      - name: is_synced
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__is_synced") }}
+      - name: is_payment_initiated
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__is_payment_initiated") }}
+      - name: product_name_sfdc
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__product_name_sfdc") }}
+      - name: product_credit_type
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__product_credit_type") }}
+      - name: is_product_sor
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__is_product_sor") }}
+      - name: has_valid_contract
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__has_valid_contract") }}
+      - name: crediting_month
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__crediting_month") }}
+      - name: crediting_owner_type
+        description: |
+          {{ doc("stg_deel_public__my_sales_bookings__crediting_owner_type") }}
+      - name: multi_year_modified_credit
+        description: |
+          {{ doc("int_bookings_multipliers__multi_year_modified_credit") }}
+      - name: years_total
+        description: |
+          {{ doc("int_bookings_multipliers__years_total") }}
+      - name: multiplier
+        description: |
+          {{ doc("int_bookings_multipliers__multiplier") }}
+      - name: modified_credit
+        description: |
+          {{ doc("int_bookings_multipliers__modified_credit") }}
