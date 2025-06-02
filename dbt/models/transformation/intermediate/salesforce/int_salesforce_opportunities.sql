@@ -315,7 +315,6 @@ final as (
         opportunities.auto_renewal_opt_out_days,
 
         -- Booleans
-        opportunities.is_won,
         opportunities.is_no_show,
         opportunities.order_form,
         opportunity_contact_roles.opportunity_id is not null as is_created_from_prospect,
@@ -364,6 +363,9 @@ final as (
         opportunities.opted_out_of_auto_renewal_date,
         quotes.quote_start_date,
         quotes.quote_end_date,
+
+        -- Is Won override
+        opportunity_won_date is not null as is_won,
 
         -- Time in Stage
         datediff(
