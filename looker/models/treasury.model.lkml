@@ -444,7 +444,7 @@ explore: treasury_funding_tasks {
     view_label: "02. Treasury Account"
     relationship: many_to_one
     type: left_outer
-    sql_on:  ${dim_treasury_transfers.source_financial_account_id} = ${treasury_account.financial_account_id} ;;
+    sql_on:  ${treasury_funding_tasks.financial_account_id} = ${treasury_account.financial_account_id} ;;
   }
 }
 
