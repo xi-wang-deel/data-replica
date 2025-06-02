@@ -55,6 +55,14 @@ models:
         description: |
           {{ doc("stg_hubspot_deel__forms_form_name") }}
 
+      - name: lead_status
+        description: |
+          {{ doc("fact_growth_leads__lead_status") }}
+      
+      - name: lead_submission_rank
+        description: |
+          {{ doc("fact_growth_leads__lead_submission_rank") }}
+
       - name: form_submitted_at
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_form_submitted_at") }}
