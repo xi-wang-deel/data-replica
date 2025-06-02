@@ -354,3 +354,7 @@ models:
       - name: ai_root_cause_subcategory
         description: |
           {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_subcategory") }}
+
+      - name: issue_summary
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_conversation_summary__issue_summary") }}

@@ -1,7 +1,7 @@
 # stg_deel_wiki__conversations
 
 {% docs deel_wiki_conversations__conversation_id %}
-PK of the table
+ID of the Deel AI conversation
 {% enddocs %}
 
 {% docs deel_wiki_conversations__organization_id %}

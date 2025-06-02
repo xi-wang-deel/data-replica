@@ -120,6 +120,15 @@ root_cause_categories as (
 
 ),
 
+conversation_summaries as (
+
+    select
+        conversation_id,
+        issue_summary
+    from {{ ref('stg_data_science_deel__deel_ai_conversation_summary') }}
+
+),
+
 final as (
 
     select
@@ -168,6 +177,7 @@ final as (
         sat_scores.customer_sentiment_reasoning,
         sat_scores.agent_communication_reasoning,
         sat_scores.resolution_reasoning,
+        conversation_summaries.issue_summary,
 
         -- Numerics
         messages.feedback_score,
@@ -247,6 +257,8 @@ final as (
             on conversations.conversation_id = root_causes.conversation_id
         left join root_cause_categories
             on conversations.conversation_id = root_cause_categories.conversation_id
+        left join conversation_summaries
+            on conversations.conversation_id = conversation_summaries.conversation_id
 
 )
 

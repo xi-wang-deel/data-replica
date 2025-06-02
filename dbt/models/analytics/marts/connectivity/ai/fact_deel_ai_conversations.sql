@@ -54,6 +54,7 @@ final as (
         messages.question,
         messages.answer,
         messages.answer_type,
+        messages.issue_summary,
         messages.difm_workflow,
         cs.chat_support_conversation_status,
         messages.escalation_score_status,
