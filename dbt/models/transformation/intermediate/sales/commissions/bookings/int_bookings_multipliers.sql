@@ -2,8 +2,7 @@
 
 {{ config(
     materialized = 'table',
-    database = env_var('SNOWFLAKE_PEOPLE_ANALYTICS_DB'),
-    schema = 'sales_commissions',
+    schema = 'sales',
     tags = ['hourly']
 ) }}
 
