@@ -1,6 +1,6 @@
 version: 2
 
-models:
+snapshots:
   - name: reconciliation_revenue_contractor_withdrawals_snapshot
     config:
       group: finance

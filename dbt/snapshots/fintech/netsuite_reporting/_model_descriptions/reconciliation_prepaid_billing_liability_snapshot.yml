@@ -1,6 +1,6 @@
 version: 2
 
-models:
+snapshots:
   - name: reconciliation_prepaid_billing_liability_snapshot
     config:
       group: finance
