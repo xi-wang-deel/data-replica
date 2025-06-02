@@ -144,3 +144,5 @@ sales_deel_engage,sales_deel_hr,product,Product Data Hub code owners,TRUE,FALSE,
 sales_deel_compensation,sales_deel_hr,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1
 sales_deel_workforce_planning,sales_deel_hr,product,Product Data Hub code owners,TRUE,FALSE,FALSE,sales,not_purchased: 0 purchased: 1
 sales_deel_ats,sales_deel_hr,product,Product Data Hub code owners,TRUE,FALSE,FALSE,sales,not_purchased: 0  purchased: 1
+hiring_insight_tool_usage,eor,feature,EOR Data Analytics,FALSE,FALSE,FALSE,,no adoption: 0%; total adoption: 100%
+deel_talent,eor,feature,Deel Talent,TRUE,FALSE,FALSE,csm,no adoption: 0%; total adoption: 100%

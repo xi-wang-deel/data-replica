@@ -118,7 +118,9 @@
 'documents_entity_documents',
 'mobile_app',
 'mobile_app_workers',
-'mobile_app_clients'
+'mobile_app_clients',
+'hiring_insight_tool_usage',
+'deel_talent'
 ] %}
 
 {% set pdh_products = [
