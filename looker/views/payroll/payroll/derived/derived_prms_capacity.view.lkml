@@ -3,11 +3,16 @@ view: derived_prms_capacity {
       sql: select ADMIN_PROFILE_ID,
              ASSIGNED_EMAIL,
              ASSIGNED_FULL_NAME,
+             case
+                when ASSIGNED_ROLE like '%GP%' then 'GP'
+                when ASSIGNED_ROLE like '%EOR%' then 'EOR'
+                else null
+             end as experience_type,
              count(distinct COUNTRY_CODE) as country_assigned,
              1/count(distinct COUNTRY_CODE) as prm_capacity_per_country
 
       from OPS.DIM_COUNTRY_ASSIGNMENTS
-      where ASSIGNED_ROLE = 'PRM'
+      where ASSIGNED_ROLE in ('PRM','GP PRM','EOR PRM')
       group by all ;;
     }
 
@@ -37,6 +42,11 @@ view: derived_prms_capacity {
       hidden: yes
       type: number
       sql: ${TABLE}."PRM_CAPACITY_PER_COUNTRY" ;;
+    }
+
+    dimension: experience_type {
+      type: string
+      sql: ${TABLE}."EXPERIENCE_TYPE" ;;
     }
 
     measure: prm_capacity_per_country {
