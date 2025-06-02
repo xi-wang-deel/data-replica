@@ -58,7 +58,7 @@ explore: fact_ops_support_cases {
   join: root_ticket_requester {
     from: users
     view_label: "b. Root Ticket"
-    sql_on: ${root_ticket.requester_id} = ${root_ticket_assignee.id} ;;
+    sql_on: ${root_ticket.requester_id} = ${root_ticket_requester.id} ;;
     relationship: many_to_one
     fields: [root_ticket_requester.email, root_ticket_requester.agent_direct_manager_email]
   }
