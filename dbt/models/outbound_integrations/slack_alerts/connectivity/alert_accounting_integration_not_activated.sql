@@ -19,7 +19,8 @@ with unactivated_accounting_integrations as (
     from {{ ref('fact_integrations') }}
     where
         integration_category = 'accounting'
-        and integration_connected_at < dateadd(week, -6, current_date)  -- connected over 6 weeks ago
+        -- integrations that passed 6-week threshold in the last 7 days
+        and integration_connected_at between dateadd(week, -6, current_date - 7) and dateadd(week, -6, current_date)
         and integration_deleted_at is null
         and integration_activated_at is null
 
