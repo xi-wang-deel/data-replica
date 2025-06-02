@@ -259,3 +259,11 @@ models:
       - name: has_overlap_at_deel_invoices
         description: |
           {{ doc("stg_hofy_s3__invoice_entries__has_overlap_at_deel_invoices") }}
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("stg_hofy_s3__invoice_entries__revenue_stream_id") }}
+
+      - name: revenue_stream_name
+        description: |
+          {{ doc("stg_hofy_s3__invoice_entries__revenue_stream_name") }}

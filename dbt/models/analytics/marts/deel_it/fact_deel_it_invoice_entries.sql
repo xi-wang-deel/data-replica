@@ -25,6 +25,7 @@ with final as (
         repayment_plan_id,
         deel_invoice_id,
         invoicing_subsidiary_id,
+        revenue_stream_id,
 
         -- strings
         billing_entity_address_state,
@@ -55,6 +56,7 @@ with final as (
         tax_vat_code,
         vat_number,
         invoicing_subsidiary_currency,
+        revenue_stream_name,
 
         -- numerics
         exchange_rate_from_local_currency_to_eur,

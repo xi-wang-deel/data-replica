@@ -247,3 +247,11 @@ The exchange rate for the invoices are invoiced on Deel rather than Hofy.
 {% docs stg_hofy_s3__invoice_entries__has_overlap_at_deel_invoices %}
 Is True when (1) invoicing_subsidiary_id is not null, and (2) the invoice is generated after April 1st 2025
 {% enddocs %}
+
+{% docs stg_hofy_s3__invoice_entries__revenue_stream_id %}
+Deel Revenue Stream ID for cross-referencing
+{% enddocs %}
+
+{% docs stg_hofy_s3__invoice_entries__revenue_stream_name %}
+Deel Revenue Stream Name for cross-referencing
+{% enddocs %}

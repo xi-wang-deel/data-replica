@@ -78,7 +78,9 @@ final as (
         "invoicing_subsidiary_id" as invoicing_subsidiary_id,
         "invoicing_subsidiary_currency" as invoicing_subsidiary_currency,
         "invoicing_subsidiary_exchange_rate" as invoicing_subsidiary_exchange_rate,
-        "has_overlap_at_deel_invoices" as has_overlap_at_deel_invoices
+        "has_overlap_at_deel_invoices" as has_overlap_at_deel_invoices,
+        "revenue_stream_id" as revenue_stream_id,
+        "revenue_stream_name" as revenue_stream_name
 
     from source
 
