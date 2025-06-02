@@ -42,9 +42,9 @@ employee_clean_up as (
         case when w.sfdc_crunchbase_domain_match then coalesce(crunchbase_employees_clean, 0) else 0 end as crunchbase_employee_match,
         coalesce(cog.account_employee_count, a.total_workforce, 0) as cognism_employee_match, --cognism does not have a domain to match
         coalesce(a.revops_employees, 0) as revops_employee_match,
-        try_cast(po.override_employee_count as number) as override_employee_match,
+        coalesce(try_cast(po.override_employee_count as number), 0) as override_employee_match,
         case
-            when override_employee_match is not null then override_employee_match else
+            when override_employee_match > 0 then override_employee_match else
                 greatest_ignore_nulls(
                     zoominfo_employee_match,
                     duns_and_bradstreet_employee_match,

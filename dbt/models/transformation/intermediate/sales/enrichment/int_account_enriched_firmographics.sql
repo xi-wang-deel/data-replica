@@ -48,16 +48,16 @@ final as (
         a.zoominfo_id,
         ar.region_enriched,
         --industry
-
-        coalesce(
-            l.linkedin_industry,
-            zi.zoominfo_industry,
-            cog.account_all_industries[0]::string,
-            a.cognism_industry,
-            a.crunchbase_industry,
-            a.duns_and_bradstreet_industry,
-            a.revops_industry
-        )
+        replace(
+            coalesce(
+                l.linkedin_industry,
+                zi.zoominfo_industry,
+                cog.account_all_industries[0]::string,
+                a.cognism_industry,
+                a.crunchbase_industry,
+                a.duns_and_bradstreet_industry,
+                a.revops_industry
+            ), '&', 'and')
             as industry_enriched_unmapped,
 
         coalesce(im.enrichment_industry, 'Other') as industry_enriched,

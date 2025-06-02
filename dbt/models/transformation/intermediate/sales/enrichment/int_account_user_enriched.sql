@@ -7,8 +7,21 @@
   )
 }}
 
-with zoominfo_contacts as (
+with department_mapping as (
+    select * from {{ ref('enrichment_department_mapping') }}
+),
+
+zoominfo_contacts as (
     select * from {{ ref('stg_zoominfo_deel__contacts') }}
+),
+
+cognism_contacts as (
+    select
+        cau.*,
+        dm.department_enriched as cognism_department_enriched
+    from {{ ref('int_cognism_account_user') }} as cau
+        left join department_mapping as dm
+            on lower(cau.cognism_prospect_job_function) = lower(dm.deel_admin_department)
 ),
 
 deel_admin_profiles as (
@@ -19,9 +32,7 @@ admin_salesforce_accounts as (
     select * from {{ ref('stg_deel_public__salesforce_accounts') }}
 ),
 
-department_mapping as (
-    select * from {{ ref('enrichment_department_mapping') }}
-),
+
 
 salesforce_accounts as (
     select * from {{ ref('stg_salesforce_deel__accounts') }}
@@ -100,24 +111,47 @@ final as (
 
         --Strings
         au.account_user_email,
-        coalesce(zc.zoominfo_first_name, au.account_user_first_name) as first_name_enriched,
-        coalesce(zc.zoominfo_last_name, au.account_user_last_name) as last_name_enriched,
-        coalesce(zc.zoominfo_job_title, dep.job_title) as job_title_enriched,
-        zc.zoominfo_management_level as management_level_enriched,
-        coalesce(zc.zoominfo_direct_phone_number, au.account_user_phone_number) as direct_phone_number_enriched,
-        zc.zoominfo_mobile_phone_number as mobile_phone_number_enriched,
-        coalesce(zc.zoominfo_department, dm.department_enriched) as department_enriched,
-        zc.zoominfo_street as street_enriched,
-        coalesce(zc.zoominfo_city, ac.city) as city_enriched,
-        zc.zoominfo_state as state_enriched,
-        zc.zoominfo_zip_code as zip_code_enriched,
-        zc.zoominfo_country as country_enriched,
-        c.deel_region as region_enriched,
+        coalesce(zc.zoominfo_first_name, cc.cognism_prospect_first_name, au.account_user_first_name) as first_name_enriched,
+        coalesce(zc.zoominfo_last_name, cc.cognism_prospect_last_name, au.account_user_last_name) as last_name_enriched,
+        coalesce(zc.zoominfo_job_title, cc.cognism_prospect_job_title, dep.job_title) as job_title_enriched,
+        coalesce(zc.zoominfo_management_level, cc.cognism_prospect_management_level) as management_level_enriched,
+        coalesce(zc.zoominfo_direct_phone_number, cc.cognism_prospect_direct_phone_number, au.account_user_phone_number)
+            as direct_phone_number_enriched,
+        coalesce(zc.zoominfo_mobile_phone_number, cc.cognism_prospect_mobile_phone_number) as mobile_phone_number_enriched,
+        coalesce(zc.zoominfo_department, cc.cognism_department_enriched, dm.department_enriched) as department_enriched,
+
+        --prevent mismatch in address
+        case when zc.zoominfo_country is not null then zc.zoominfo_street end as street_enriched,
+        case
+            when zc.zoominfo_country is not null then zc.zoominfo_city
+            when cc.cognism_prospect_country is not null then cc.cognism_prospect_city
+            else ac.city
+        end as city_enriched,
+
+        case
+            when zc.zoominfo_country is not null then zc.zoominfo_state
+            when cc.cognism_prospect_country is not null then cc.cognism_prospect_state
+        end as state_enriched,
+
+        case
+            when zc.zoominfo_country is not null then zc.zoominfo_zip_code
+            when cc.cognism_prospect_country is not null then cc.cognism_prospect_zip
+        end as zip_code_enriched,
+
+        coalesce(zc.zoominfo_country, cc.cognism_prospect_country) as country_enriched,
         c.sub_region as sub_region_enriched,
-        zc.zoominfo_linkedin_profile_url as linkedin_profile_url_enriched,
-        zc.zoominfo_account_website as account_website_enriched,
+        c.deel_region as region_enriched,
+
+
+        coalesce(zc.zoominfo_linkedin_profile_url, cc.cognism_prospect_linkedin_url) as linkedin_profile_url_enriched,
+        coalesce(zc.zoominfo_account_website, cc.cognism_account_website) as account_website_enriched,
         dep.role as admin_role_enriched,
         au.account_user_status,
+        cc.cognism_prospect_education as education_list_enriched,
+        cc.cognism_prospect_skills as skills_list_enriched,
+        cc.cognism_prospect_previous_accounts as previous_accounts_list_enriched,
+        cc.cognism_prospect_current_position_start_date as hire_date_enriched,
+
         iff(
             datediff('days', lrd.max_account_revenue_date, au.account_user_created_at::date) <= 180, 'existing', 'new'
         ) as account_user_lifecycle_status,
@@ -129,6 +163,9 @@ final as (
             on
                 au.account_user_email = zc.zoominfo_email
                 and au.account_id = zc.account_id
+        left join cognism_contacts as cc
+            on
+                coalesce(au.lead_id, au.contact_id) = cc.salesforce_prospect_id
         left join admin_salesforce_accounts as asa
             on au.account_id = asa.sf_account_id
         left join deel_admin_profiles as dep
@@ -140,7 +177,7 @@ final as (
         left join amplitude_cities as ac
             on au.deel_client_profile_id = ac.profile_id
         left join countries as c
-            on zc.zoominfo_country = c.name
+            on country_enriched = c.name
         left join last_revenue_date as lrd
             on au.account_user_id = lrd.account_user_id
 )

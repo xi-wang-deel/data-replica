@@ -30,3 +30,4 @@ models:
       - name: mql_product_category
         description: |
           {{ doc("int_account_user_marketing_qualification__products_of_interest") }}
+
