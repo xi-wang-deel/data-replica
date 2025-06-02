@@ -122,7 +122,7 @@ headcount_aggregated as (
     group by all
 ),
 
-ae_closed_won_mrr_targets as (
+ae_won_mrr_targets as (
     select
         target_month as reporting_month,
         region,
@@ -132,7 +132,7 @@ ae_closed_won_mrr_targets as (
         null as primary_product_code,
         {{ dbt_utils.generate_surrogate_key(['target_month', 'region', 'sub_region', 'segment', 'business_unit',
             'primary_product_code']) }} as unique_key,
-        sum(case when metric = 'NEW BUSINESS CLOSED WON' then target end) as opportunities_new_business_closed_won_target,
+        sum(case when metric = 'NEW BUSINESS CLOSED WON' then target end) as opportunities_new_business_won_target,
         sum(case when metric = 'RAMPED AE' then target end) as ae_ramped_target
     from new_logo_targets
     group by all
@@ -184,7 +184,7 @@ target_ranges_unioned as ( -- union all sources with min and max date -- get sta
         primary_product_code,
         min(reporting_month) as start_date,
         max(reporting_month) as end_date
-    from ae_closed_won_mrr_targets
+    from ae_won_mrr_targets
     group by all
     union all
     select
@@ -260,7 +260,7 @@ final as (
 
         -- Legacy 2024 Targets
         ra.saas_revenue_target,
-        act.opportunities_new_business_closed_won_target
+        act.opportunities_new_business_won_target
 
     from
         target_date_spine as tds
@@ -268,7 +268,7 @@ final as (
             on tds.unique_key = sa.unique_key
         left join revenue_aggregated as ra
             on tds.unique_key = ra.unique_key
-        left join ae_closed_won_mrr_targets as act
+        left join ae_won_mrr_targets as act
             on tds.unique_key = act.unique_key
         left join logos_aggregated as la
             on tds.unique_key = la.unique_key

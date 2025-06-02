@@ -126,19 +126,19 @@ organization_nps_monthly as (
     {% endif %}
 ),
 
-organization_closed_won_monthly as (
+organization_decided_monthly as (
     select
         unique_key_w_org,
-        sum(opportunities_closed_won) as opportunities_closed_won,
-        sum(opportunities_closed) as opportunities_closed,
-        sum(expected_mrr_closed_won) as expected_mrr_closed_won,
-        sum(line_item_quantity_closed_won) as line_item_quantity_closed_won,
+        sum(opportunities_won) as opportunities_won,
+        sum(opportunities_decided) as opportunities_decided,
+        sum(expected_mrr_won) as expected_mrr_won,
+        sum(line_item_quantity_won) as line_item_quantity_won,
         {% for opportunity_type in opportunity_types %} -- noqa
-            sum(opportunities_{{ opportunity_type }}_closed) as opportunities_{{ opportunity_type }}_closed, -- noqa
-            sum(opportunities_{{ opportunity_type }}_closed_won) as opportunities_{{ opportunity_type }}_closed_won, -- noqa
-            sum(expected_mrr_{{ opportunity_type }}_closed_won) as expected_mrr_{{ opportunity_type }}_closed_won, -- noqa
+            sum(opportunities_{{ opportunity_type }}_decided) as opportunities_{{ opportunity_type }}_decided, -- noqa
+            sum(opportunities_{{ opportunity_type }}_won) as opportunities_{{ opportunity_type }}_won, -- noqa
+            sum(expected_mrr_{{ opportunity_type }}_won) as expected_mrr_{{ opportunity_type }}_won, -- noqa
         {% endfor %} -- noqa
-    from {{ ref('int_opportunity_closed_region_product_organization_monthly') }}
+    from {{ ref('int_opportunity_decided_region_product_organization_monthly') }}
     {% if is_incremental() %}
       where reporting_month >= '{{ max_date }}' -- noqa
     {% endif %}
@@ -191,14 +191,14 @@ final as ( -- join all aggregations together and use date spine to represent all
         acods.segment,
 
         -- Closed Won, Expected MRR, and Line Item Quantity metrics
-        ocwm.opportunities_closed_won,
-        ocwm.opportunities_closed,
-        ocwm.expected_mrr_closed_won,
-        ocwm.line_item_quantity_closed_won,
+        ocwm.opportunities_decided,
+        ocwm.opportunities_won,
+        ocwm.expected_mrr_won,
+        ocwm.line_item_quantity_won,
         {% for opportunity_type in opportunity_types %}
-            ocwm.opportunities_{{ opportunity_type }}_closed,
-            ocwm.opportunities_{{ opportunity_type }}_closed_won,
-            ocwm.expected_mrr_{{ opportunity_type }}_closed_won,
+            ocwm.opportunities_{{ opportunity_type }}_decided,
+            ocwm.opportunities_{{ opportunity_type }}_won,
+            ocwm.expected_mrr_{{ opportunity_type }}_won,
         {% endfor %}
 
         -- contracts
@@ -380,7 +380,7 @@ final as ( -- join all aggregations together and use date spine to represent all
             on acods.unique_key = oztm.unique_key
         left join organization_ops_support_cases_monthly as oscm
             on acods.unique_key = oscm.unique_key
-        left join organization_closed_won_monthly as ocwm
+        left join organization_decided_monthly as ocwm
             on acods.unique_key = ocwm.unique_key_w_org
         left join organization_nps_monthly as onm
             on acods.unique_key = onm.unique_key

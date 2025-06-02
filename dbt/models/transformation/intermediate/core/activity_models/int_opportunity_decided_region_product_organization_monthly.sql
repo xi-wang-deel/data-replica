@@ -1,4 +1,4 @@
--- int_opportunity_closed_region_product_organization_monthly
+-- int_opportunity_decided_region_product_organization_monthly
 
 {{ config(
     materialized = 'table',
@@ -39,9 +39,9 @@ accounts_enhanced as ( -- Pick out country + segment for accounts so dim country
             on a.account_owner_id = su.user_id
 ),
 
-final as ( -- Extract opportunity metrics by closed won date
+final as ( -- Extract opportunity metrics by decided date
     select
-        date_trunc('month', o.opportunity_close_date) as reporting_month,
+        date_trunc('month', o.opportunity_decided_date) as reporting_month,
         {{ dbt_utils.generate_surrogate_key(['reporting_month', 'ae.organization_id::text', 'ae.region', 'ae.sub_region',
             'ae.segment', 'li.business_unit', 'li.primary_product_code']) }} as unique_key,
         {{ dbt_utils.generate_surrogate_key(['reporting_month', 'ae.organization_id::text', 'li.business_unit',
@@ -54,60 +54,60 @@ final as ( -- Extract opportunity metrics by closed won date
         ae.segment,
         li.business_unit,
         li.primary_product_code,
-        count(distinct case when o.stage_name = 'Closed Won' then li.opportunity_id end) as opportunities_closed_won,
-        count(distinct li.opportunity_id) as opportunities_closed,
-        sum(case when o.stage_name = 'Closed Won' then li.line_item_quantity end) as line_item_quantity_closed_won,
-        sum(case when o.stage_name = 'Closed Won' then li.expected_mrr end) as expected_mrr_closed_won,
+        count(distinct case when o.is_won then li.opportunity_id end) as opportunities_won,
+        count(distinct li.opportunity_id) as opportunities_decided,
+        sum(case when o.is_won = true then li.line_item_quantity end) as line_item_quantity_won,
+        sum(case when o.is_won = true then li.expected_mrr end) as expected_mrr_won,
 
-        -- Closed Won by Opportunity Type
+        -- Decided by Opportunity Type
         {% for opportunity_type in opportunity_types %}
             count(
                 distinct
                 case
-                    when li.opportunity_type_gtm = '{{ opportunity_type }}' and o.stage_name = 'Closed Won'
+                    when li.opportunity_type_gtm = '{{ opportunity_type }}' and o.is_won = true
                         then li.opportunity_id
                 end
-            ) as opportunities_{{ opportunity_type }}_closed_won,
+            ) as opportunities_{{ opportunity_type }}_won,
             count(
                 distinct
                 case
                     when li.opportunity_type_gtm = '{{ opportunity_type }}'
                         then li.opportunity_id
                 end
-            ) as opportunities_{{ opportunity_type }}_closed,
+            ) as opportunities_{{ opportunity_type }}_decided,
             sum(
                 case
-                    when li.opportunity_type_gtm = '{{ opportunity_type }}' and o.stage_name = 'Closed Won'
+                    when li.opportunity_type_gtm = '{{ opportunity_type }}' and o.is_won = true
                         then li.expected_mrr
                 end
-            ) as expected_mrr_{{ opportunity_type }}_closed_won,
+            ) as expected_mrr_{{ opportunity_type }}_won,
         {% endfor %}
 
-        -- Closed Won by Horseman
+        -- Decided by Horseman
         {% for horseman in horsemen %}
             count(
                 distinct
                 case
-                    when o.qualifying_horseman = '{{ horseman }}' and o.stage_name = 'Closed Won'
+                    when o.qualifying_horseman = '{{ horseman }}' and o.is_won = true
                         then li.opportunity_id
                 end
-            ) as opportunities_{{ horseman|lower }}_closed_won,
+            ) as opportunities_{{ horseman|lower }}_won,
             count(
                 distinct
                 case
                     when o.qualifying_horseman = '{{ horseman }}'
                         then li.opportunity_id
                 end
-            ) as opportunities_{{ horseman|lower }}_closed,
+            ) as opportunities_{{ horseman|lower }}_decided,
             sum(
                 case
-                    when o.qualifying_horseman = '{{ horseman }}' and o.stage_name = 'Closed Won'
+                    when o.qualifying_horseman = '{{ horseman }}' and o.is_won = true
                         then li.expected_mrr
                 end
-            ) as expected_mrr_{{ horseman|lower }}_closed_won,
+            ) as expected_mrr_{{ horseman|lower }}_won,
         {% endfor %}
 
-        -- Closed Won by Opportunity Type / Horseman
+        -- Decided by Opportunity Type / Horseman
         {% for opportunity_type in opportunity_types %}
             {% for horseman in horsemen %}
                 count(
@@ -116,10 +116,10 @@ final as ( -- Extract opportunity metrics by closed won date
                         when
                             li.opportunity_type_gtm = '{{ opportunity_type }}'
                             and o.qualifying_horseman = '{{ horseman }}'
-                            and o.stage_name = 'Closed Won'
+                            and o.is_won = true
                             then li.opportunity_id
                     end
-                ) as opportunities_{{ opportunity_type }}_{{ horseman|lower }}_closed_won,
+                ) as opportunities_{{ opportunity_type }}_{{ horseman|lower }}_won,
                 count(
                     distinct
                     case
@@ -128,16 +128,16 @@ final as ( -- Extract opportunity metrics by closed won date
                             and o.qualifying_horseman = '{{ horseman }}'
                             then li.opportunity_id
                     end
-                ) as opportunities_{{ opportunity_type }}_{{ horseman|lower }}_closed,
+                ) as opportunities_{{ opportunity_type }}_{{ horseman|lower }}_decided,
                 sum(
                     case
                         when
                             li.opportunity_type_gtm = '{{ opportunity_type }}'
                             and o.qualifying_horseman = '{{ horseman }}'
-                            and o.stage_name = 'Closed Won'
+                            and o.is_won
                             then li.expected_mrr
                     end
-                ) as expected_mrr_{{ opportunity_type }}_{{ horseman|lower }}_closed_won
+                ) as expected_mrr_{{ opportunity_type }}_{{ horseman|lower }}_won
                 {% if not loop.last %}
                     ,
                 {% endif %}
@@ -153,7 +153,7 @@ final as ( -- Extract opportunity metrics by closed won date
             on li.opportunity_id = o.opportunity_id
         inner join accounts_enhanced as ae
             on o.account_id = ae.account_id
-    where o.opportunity_close_date is not null and o.account_id is not null
+    where o.opportunity_decided_date is not null and o.account_id is not null
     group by all
 )
 

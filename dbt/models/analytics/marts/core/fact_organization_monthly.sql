@@ -53,20 +53,20 @@ with active_org_date_spine as ( -- import date values (month only) for date spin
     group by all
 ),
 
-organization_closed_won_monthly as (
+organization_won_monthly as (
     select
         unique_key_w_org,
-        sum(opportunities_closed) as opportunities_closed,
-        sum(opportunities_closed_won) as opportunities_closed_won,
+        sum(opportunities_decided) as opportunities_decided,
+        sum(opportunities_won) as opportunities_won,
         {% for opportunity_type in opportunity_types %}  -- noqa
-            sum(opportunities_{{ opportunity_type }}_closed) as opportunities_{{ opportunity_type }}_closed,  -- noqa
-            sum(opportunities_{{ opportunity_type }}_closed_won) as opportunities_{{ opportunity_type }}_closed_won  -- noqa
+            sum(opportunities_{{ opportunity_type }}_decided) as opportunities_{{ opportunity_type }}_decided,  -- noqa
+            sum(opportunities_{{ opportunity_type }}_won) as opportunities_{{ opportunity_type }}_won  -- noqa
         {% if not loop.last %} -- noqa
             , -- noqa
         {% endif %} -- noqa
         {% endfor %} -- noqa
 
-    from {{ ref('int_opportunity_closed_region_organization_monthly') }}
+    from {{ ref('int_opportunity_decided_region_organization_monthly') }}
     {% if is_incremental() %}
     where reporting_month >= '{{ max_date }}' -- noqa
     {% endif %}
@@ -130,11 +130,11 @@ final as ( -- join all aggregations together and use date spine to represent all
         acods.segment,
 
         -- Closed Won, Expected MRR, and Line Item Quantity metrics
-        ocwm.opportunities_closed_won,
-        ocwm.opportunities_closed,
+        ocwm.opportunities_won,
+        ocwm.opportunities_decided,
         {% for opportunity_type in opportunity_types %}
-            ocwm.opportunities_{{ opportunity_type }}_closed,
-            ocwm.opportunities_{{ opportunity_type }}_closed_won,
+            ocwm.opportunities_{{ opportunity_type }}_decided,
+            ocwm.opportunities_{{ opportunity_type }}_won,
         {% endfor %}
 
         orm.is_churning_end_of_month,
@@ -202,7 +202,7 @@ final as ( -- join all aggregations together and use date spine to represent all
         orevm.products_w_saas_revenue
 
     from active_org_date_spine as acods
-        left join organization_closed_won_monthly as ocwm
+        left join organization_won_monthly as ocwm
             on acods.unique_key = ocwm.unique_key_w_org
         left join organization_retention_monthly as orm
             on acods.unique_key = orm.unique_key

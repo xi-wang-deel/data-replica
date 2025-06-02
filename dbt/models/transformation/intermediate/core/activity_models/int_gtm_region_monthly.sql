@@ -21,27 +21,27 @@ accounts_monthly as (
     select * from {{ ref('int_accounts_region_monthly') }}
 ),
 
-opportunities_closed as (
+opportunities_decided as (
     select
         unique_key_wo_org,
         reporting_month,
         region,
         sub_region,
         segment,
-        sum(opportunities_closed_won) as opportunities_closed_won,
-        sum(opportunities_closed) as opportunities_closed,
+        sum(opportunities_won) as opportunities_won,
+        sum(opportunities_decided) as opportunities_decided,
         {% for opportunity_type in opportunity_types %}
-            sum(opportunities_{{ opportunity_type }}_closed) as opportunities_{{ opportunity_type }}_closed,
-            sum(opportunities_{{ opportunity_type }}_closed_won) as opportunities_{{ opportunity_type }}_closed_won,
+            sum(opportunities_{{ opportunity_type }}_decided) as opportunities_{{ opportunity_type }}_decided,
+            sum(opportunities_{{ opportunity_type }}_won) as opportunities_{{ opportunity_type }}_won,
         {% endfor %}
         {% for horseman in horsemen %}
-            sum(opportunities_{{ horseman }}_closed) as opportunities_{{ horseman }}_closed,
-            sum(opportunities_{{ horseman }}_closed_won) as opportunities_{{ horseman }}_closed_won,
+            sum(opportunities_{{ horseman }}_decided) as opportunities_{{ horseman }}_decided,
+            sum(opportunities_{{ horseman }}_won) as opportunities_{{ horseman }}_won,
         {% endfor %}
         {% for opportunity_type in opportunity_types %}
             {% for horseman in horsemen %}
-                sum(opportunities_{{ opportunity_type }}_{{ horseman }}_closed) as opportunities_{{ opportunity_type }}_{{ horseman }}_closed,
-                sum(opportunities_{{ opportunity_type }}_{{ horseman }}_closed_won) as opportunities_{{ opportunity_type }}_{{ horseman }}_closed_won
+                sum(opportunities_{{ opportunity_type }}_{{ horseman }}_decided) as opportunities_{{ opportunity_type }}_{{ horseman }}_decided,
+                sum(opportunities_{{ opportunity_type }}_{{ horseman }}_won) as opportunities_{{ opportunity_type }}_{{ horseman }}_won
                 {% if not loop.last %}
                     ,
                 {% endif %}
@@ -50,7 +50,7 @@ opportunities_closed as (
                 ,
             {% endif %}
         {% endfor %}
-    from {{ ref('int_opportunity_closed_region_organization_monthly') }}
+    from {{ ref('int_opportunity_decided_region_organization_monthly') }}
     group by all
 ),
 
@@ -99,7 +99,7 @@ ranges_unioned as (
         segment,
         min(reporting_month) as start_date,
         max(reporting_month) as end_date
-    from opportunities_closed
+    from opportunities_decided
     group by all
     union all
     select
@@ -174,8 +174,8 @@ final as (
         am.accounts_sales_ready,
         am.accounts_sales_working,
         osq.opportunities_sales_qualified,
-        oc.opportunities_closed,
-        oc.opportunities_closed_won,
+        oc.opportunities_decided,
+        oc.opportunities_won,
         rc.saas_revenue_usd_12m,
         rc.saas_revenue_usd_0m,
         rc.least_saas_revenue_usd_0m_12m,
@@ -208,19 +208,19 @@ final as (
 
         {% for opportunity_type in opportunity_types %}
             osq.opportunities_{{ opportunity_type }}_sales_qualified,
-            oc.opportunities_{{ opportunity_type }}_closed,
-            oc.opportunities_{{ opportunity_type }}_closed_won,
+            oc.opportunities_{{ opportunity_type }}_decided,
+            oc.opportunities_{{ opportunity_type }}_won,
         {% endfor %}
         {% for horseman in horsemen %}
             osq.opportunities_{{ horseman }}_sales_qualified,
-            oc.opportunities_{{ horseman }}_closed,
-            oc.opportunities_{{ horseman }}_closed_won,
+            oc.opportunities_{{ horseman }}_decided,
+            oc.opportunities_{{ horseman }}_won,
         {% endfor %}
         {% for opportunity_type in opportunity_types %}
             {% for horseman in horsemen %}
                 osq.opportunities_{{ opportunity_type }}_{{ horseman }}_sales_qualified,
-                oc.opportunities_{{ opportunity_type }}_{{ horseman }}_closed,
-                oc.opportunities_{{ opportunity_type }}_{{ horseman }}_closed_won,
+                oc.opportunities_{{ opportunity_type }}_{{ horseman }}_decided,
+                oc.opportunities_{{ opportunity_type }}_{{ horseman }}_won,
             {% endfor %}
         {% endfor %}
         t.opportunities_new_logo_sales_qualified_target,
@@ -240,7 +240,7 @@ final as (
             on ds.unique_key = am.unique_key
         left join opportunities_sales_qualified as osq
             on ds.unique_key = osq.unique_key
-        left join opportunities_closed as oc
+        left join opportunities_decided as oc
             on ds.unique_key = oc.unique_key_wo_org
         left join retention_and_churn as rc
             on ds.unique_key = rc.unique_key

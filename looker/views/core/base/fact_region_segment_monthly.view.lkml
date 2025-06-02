@@ -139,10 +139,10 @@ view: fact_region_segment_monthly {
     sql: ${TABLE}.cross_sell_organizations ;;
   }
 
-  measure: opportunities_new_logo_ae_closed_won {
+  measure: opportunities_new_logo_ae_won {
     type: sum
-    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_AE_CLOSED_WON" ;;
-    description: "Number of New Business opportunities that have been Closed Won. New Business is based on the opportunity type in Salesforce   "
+    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_AE_WON" ;;
+    description: "Number of New Business opportunities that have been Won. New Business is based on the opportunity type in Salesforce   "
   }
 
   measure: opportunities_new_logo_ae_sales_qualified {
@@ -151,32 +151,32 @@ view: fact_region_segment_monthly {
     description: "Number of New Business opportunities sales qualified by our Partner horseman lead sources "
   }
 
-  measure: opportunities_closed_won {
+  measure: opportunities_won {
     type: sum
-    sql: ${TABLE}."OPPORTUNITIES_CLOSED_WON" ;;
+    sql: ${TABLE}."OPPORTUNITIES_WON" ;;
   }
 
-  measure: opportunities_closed {
+  measure: opportunities_decided {
     type: sum
-    sql: ${TABLE}."OPPORTUNITIES_CLOSED" ;;
+    sql: ${TABLE}."OPPORTUNITIES_DECIDED" ;;
   }
 
-  measure: opportunities_cross_sell_closed_won {
+  measure: opportunities_cross_sell_won {
     type: sum
-    sql: ${TABLE}."OPPORTUNITIES_CROSS_SELL_CLOSED_WON" ;;
+    sql: ${TABLE}."OPPORTUNITIES_CROSS_SELL_WON" ;;
   }
 
   measure: opportunities_cross_sell_sales_qualified {
     type: sum
     sql: ${TABLE}."OPPORTUNITIES_CROSS_SELL_SALES_QUALIFIED" ;;
     description: "Number of Cross-sell opportunities that have been Sales Qualified by our sales team. Cross-sell in this context refers to
-    a new opportunity for an existing account that has not had a previous Closed Won opportunity for the same primary product   "
+    a new opportunity for an existing account that has not had a previous Won opportunity for the same primary product   "
   }
 
-  measure: opportunities_new_logo_marketing_closed_won {
+  measure: opportunities_new_logo_marketing_won {
     type: sum
-    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_MARKETING_CLOSED_WON" ;;
-    description: "Number of Closed Won New Business opportunities qualified by our Marketing horseman lead sources "
+    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_MARKETING_WON" ;;
+    description: "Number of Won New Business opportunities qualified by our Marketing horseman lead sources "
   }
 
   measure: opportunities_new_logo_marketing_sales_qualified {
@@ -185,10 +185,10 @@ view: fact_region_segment_monthly {
     description: "Number of New Business opportunities sales qualified by our Marketing horseman lead sources "
   }
 
-  measure: opportunities_new_logo_closed_won {
+  measure: opportunities_new_logo_won {
     type: sum
-    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_CLOSED_WON" ;;
-    description: "Number of New Business opportunities that have been Closed Won. New Business is based on the opportunity type in Salesforce   "
+    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_WON" ;;
+    description: "Number of New Business opportunities that have been Won. New Business is based on the opportunity type in Salesforce   "
   }
 
   measure: opportunities_new_logo_sales_qualified {
@@ -198,10 +198,10 @@ view: fact_region_segment_monthly {
     type in Salesforce   "
   }
 
-  measure: opportunities_new_logo_partner_closed_won {
+  measure: opportunities_new_logo_partner_won {
     type: sum
-    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_PARTNER_CLOSED_WON" ;;
-    description: "Number of Closed Won New Business opportunities qualified by our Partner horseman lead sources "
+    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_PARTNER_WON" ;;
+    description: "Number of Won New Business opportunities qualified by our Partner horseman lead sources "
   }
 
   measure: opportunities_new_logo_partner_sales_qualified {
@@ -216,10 +216,10 @@ view: fact_region_segment_monthly {
     type in Salesforce   "
   }
 
-  measure: opportunities_new_logo_sdr_closed_won {
+  measure: opportunities_new_logo_sdr_won {
     type: sum
-    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_SDR_CLOSED_WON" ;;
-    description: "Number of Closed Won New Business opportunities qualified by our SDR horseman lead sources "
+    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_SDR_WON" ;;
+    description: "Number of Won New Business opportunities qualified by our SDR horseman lead sources "
   }
 
   measure: opportunities_new_logo_sdr_sales_qualified {
@@ -228,17 +228,17 @@ view: fact_region_segment_monthly {
     description: "Number of New Business opportunities sales qualified by our SDR horseman lead sources "
   }
 
-  measure: opportunities_expansion_closed_won {
+  measure: opportunities_expansion_won {
     type: sum
-    sql: ${TABLE}."OPPORTUNITIES_EXPANSION_CLOSED_WON" ;;
-    description: "Number of Upsell opportunities that have been Closed Won. Upsell in this context means that the account has had a previous
-    Closed Won opportunity for the same primary product   "
+    sql: ${TABLE}."OPPORTUNITIES_EXPANSION_WON" ;;
+    description: "Number of Upsell opportunities that have been Won. Upsell in this context means that the account has had a previous
+    Won opportunity for the same primary product   "
   }
 
-  measure: opportunities_new_logo_closed {
-    group_label: "Opportunities Closed"
+  measure: opportunities_new_logo_decided {
+    group_label: "Opportunities Decided"
     type: sum
-    sql: ${TABLE}.opportunities_new_logo_closed ;;
+    sql: ${TABLE}.opportunities_new_logo_decided ;;
     description: ""
   }
 
@@ -246,25 +246,25 @@ view: fact_region_segment_monthly {
     type: sum
     sql: ${TABLE}."OPPORTUNITIES_EXPANSION_SALES_QUALIFIED" ;;
     description: "Number of Upsell opportunities that have been Sales Qualified by our sales team. Upsell in this context means that the account
-    has had a previous Closed Won opportunity for the same primary product   "
+    has had a previous Won opportunity for the same primary product   "
   }
 
 
-  measure: opportunities_expansion_closed {
+  measure: opportunities_expansion_decided {
     type: sum
-    sql: ${TABLE}.opportunities_expansion_closed ;;
+    sql: ${TABLE}.opportunities_expansion_decided ;;
     description: ""
   }
 
-  measure: opportunities_cross_sell_closed {
+  measure: opportunities_cross_sell_decided {
     type: sum
-    sql: ${TABLE}.opportunities_cross_sell_closed ;;
+    sql: ${TABLE}.opportunities_cross_sell_decided ;;
     description: ""
   }
 
-  measure: opportunities_marketing_closed {
+  measure: opportunities_marketing_decided {
     type: sum
-    sql: ${TABLE}.opportunities_marketing_closed ;;
+    sql: ${TABLE}.opportunities_marketing_decided ;;
     description: ""
   }
 
@@ -292,21 +292,21 @@ view: fact_region_segment_monthly {
     description: ""
   }
 
-  measure: opportunities_ae_closed {
+  measure: opportunities_ae_decided {
     type: sum
-    sql: ${TABLE}.opportunities_ae_closed ;;
+    sql: ${TABLE}.opportunities_ae_decided ;;
     description: ""
   }
 
-  measure: opportunities_sdr_closed {
+  measure: opportunities_sdr_decided {
     type: sum
-    sql: ${TABLE}.opportunities_sdr_closed ;;
+    sql: ${TABLE}.opportunities_sdr_decided ;;
     description: ""
   }
 
-  measure: opportunities_partner_closed {
+  measure: opportunities_partner_decided {
     type: sum
-    sql: ${TABLE}.opportunities_partner_closed ;;
+    sql: ${TABLE}.opportunities_partner_decided ;;
     description: ""
   }
 

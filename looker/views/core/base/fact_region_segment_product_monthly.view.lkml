@@ -232,22 +232,22 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     description: "Is the % sum of all ramped Global Workforce Consultants (GWCs) that have at least 1 activity in Salesforce. E.g. if we have one rep at 50% and one rep fully ramped, we have 1.5 ramped reps. Note: if a Rep's first activity is in before the 15th of their first month, we count that month towards ramp, if it's in the last 15 days, we start the ramp the next month. GWCs focus on selling to existing customers. We apply a slightly simplified Ramp Schedule (here). The official OpenDeel, which is slightly more complex here. "
   }
 
-  measure: expected_mrr_closed_won {
+  measure: expected_mrr_won {
     group_label: "Opportunities - MRR"
-    label: "$ eMRR Closed Won"
+    label: "$ eMRR Won"
     type: sum
-    sql: ${TABLE}."EXPECTED_MRR_CLOSED_WON" ;;
-    description: "Total Expected MRR of products within the observed dimensions that have been Closed Won in the observed time-window. Expected MRR is calculated as the highest recurring revenue that will be generated in the first year of a opportunity. "
+    sql: ${TABLE}."EXPECTED_MRR_WON" ;;
+    description: "Total Expected MRR of products within the observed dimensions that have been Won in the observed time-window. Expected MRR is calculated as the highest recurring revenue that will be generated in the first year of a opportunity. "
     value_format_name: usd_0
   }
 
-  measure: expected_mrr_cross_sell_closed_won {
+  measure: expected_mrr_cross_sell_won {
     group_label: "Opportunities - MRR"
-    label: "$ x-Sell eMRR Closed Won"
+    label: "$ x-Sell eMRR Won"
     type: sum
-    sql: ${TABLE}."EXPECTED_MRR_CROSS_SELL_CLOSED_WON" ;;
-    description: "Expected MRR for Cross-sell opportunities that have been Closed Won by our sales team. Cross-sell in this context refers to
-    a new opportunity for an existing account that has not had a previous Closed Won opportunity for the same primary product   "
+    sql: ${TABLE}."EXPECTED_MRR_CROSS_SELL_WON" ;;
+    description: "Expected MRR for Cross-sell opportunities that have been Won by our sales team. Cross-sell in this context refers to
+    a new opportunity for an existing account that has not had a previous Won opportunity for the same primary product   "
     value_format_name: usd_0
   }
 
@@ -257,16 +257,16 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     type: sum
     sql: ${TABLE}."EXPECTED_MRR_CROSS_SELL_SALES_QUALIFIED" ;;
     description: "MRR for Cross-sell opportunities that have been Sales Qualified by our sales team. Cross-sell in this context refers to
-    a new opportunity for an existing account that has not had a previous Closed Won opportunity for the same primary product   "
+    a new opportunity for an existing account that has not had a previous Won opportunity for the same primary product   "
     value_format_name: usd_0
   }
 
-  measure: expected_mrr_new_logo_closed_won {
+  measure: expected_mrr_new_logo_won {
     group_label: "Opportunities - MRR"
-    label: "$ New Logo eMRR Closed Won"
+    label: "$ New Logo eMRR Won"
     type: sum
-    sql: ${TABLE}."EXPECTED_MRR_NEW_LOGO_CLOSED_WON" ;;
-    description: "Expected MRR for New Business opportunities that have been Closed Won by our sales team. New Business is based on the opportunity type in Salesforce. Note: there are some cases where new accounts can have multipe New Business Opportunities (e.g. when a AE sells multiple products in the crediting window of a new customers)."
+    sql: ${TABLE}."EXPECTED_MRR_NEW_LOGO_WON" ;;
+    description: "Expected MRR for New Business opportunities that have been Won by our sales team. New Business is based on the opportunity type in Salesforce. Note: there are some cases where new accounts can have multipe New Business Opportunities (e.g. when a AE sells multiple products in the crediting window of a new customers)."
     value_format_name: usd_0
   }
 
@@ -325,12 +325,12 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     value_format_name: usd_0
   }
 
-  measure: expected_mrr_expansion_closed_won {
+  measure: expected_mrr_expansion_won {
     group_label: "Opportunities - MRR"
-    label: "$ Expansion eMRR Closed Won"
+    label: "$ Expansion eMRR Won"
     type: sum
-    sql: ${TABLE}."EXPECTED_MRR_EXPANSION_CLOSED_WON" ;;
-    description: "Expected MRR for expansion opportunities that have been Closed Won by our sales team. expansion in this context means that the account has had a previous Closed Won opportunity for the same primary product"
+    sql: ${TABLE}."EXPECTED_MRR_EXPANSION_WON" ;;
+    description: "Expected MRR for expansion opportunities that have been Won by our sales team. expansion in this context means that the account has had a previous Closed Won opportunity for the same primary product"
     value_format_name: usd_0
   }
 
@@ -339,15 +339,15 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     label: "$ Expansion eMRR Sales Qualified"
     type: sum
     sql: ${TABLE}."EXPECTED_MRR_EXPANSION_SALES_QUALIFIED" ;;
-    description: "Expected MRR for expansion opportunities that have been Sales Qualified by our sales team. expansion in this context means that the account has had a previous Closed Won opportunity for the same primary product"
+    description: "Expected MRR for expansion opportunities that have been Sales Qualified by our sales team. expansion in this context means that the account has had a previous Won opportunity for the same primary product"
     value_format_name: usd_0
   }
 
-  measure: opportunities_new_logo_ae_closed_won_non_additive {
+  measure: opportunities_new_logo_ae_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_AE_CLOSED_WON" ;;
-    description: "Number of New Business opportunities that have been Closed Won. New Business is based on the opportunity type in Salesforce   "
+    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_AE_WON" ;;
+    description: "Number of New Business opportunities that have been Won. New Business is based on the opportunity type in Salesforce   "
   }
 
   measure: opportunities_new_logo_ae_sales_qualified_non_additive {
@@ -356,40 +356,40 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_AE_SALES_QUALIFIED" ;;
   }
 
-  measure: opportunities_closed_won_non_additive {
+  measure: opportunities_won_non_additive {
     hidden: yes
     type: sum
-    sql: ${TABLE}."OPPORTUNITIES_CLOSED_WON" ;;
+    sql: ${TABLE}."OPPORTUNITIES_WON" ;;
   }
 
-  measure: opportunities_closed_non_additive {
+  measure: opportunities_decided_non_additive {
     hidden: yes
     type: sum
-    sql: ${TABLE}.opportunities_closed ;;
+    sql: ${TABLE}.opportunities_decided ;;
   }
 
-  measure: opportunities_new_logo_closed_non_additive {
+  measure: opportunities_new_logo_decided_non_additive {
     hidden: yes
     type: sum
-    sql: ${TABLE}.opportunities_new_logo_closed ;;
+    sql: ${TABLE}.opportunities_new_logo_decided ;;
   }
 
-  measure: opportunities_expansion_closed_non_additive {
+  measure: opportunities_expansion_decided_non_additive {
     hidden: yes
     type: sum
-    sql: ${TABLE}.opportunities_expansion_closed ;;
+    sql: ${TABLE}.opportunities_expansion_decided ;;
   }
 
-  measure: opportunities_cross_sell_closed_non_additive {
+  measure: opportunities_cross_sell_decided_non_additive {
     hidden: yes
     type: sum
-    sql: ${TABLE}.opportunities_cross_sell_closed ;;
+    sql: ${TABLE}.opportunities_cross_sell_decided ;;
   }
 
-  measure: opportunities_cross_sell_closed_won_non_additive {
+  measure: opportunities_cross_sell_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_CROSS_SELL_CLOSED_WON" ;;
+    sql: ${TABLE}."OPPORTUNITIES_CROSS_SELL_WON" ;;
   }
 
   measure: opportunities_cross_sell_sales_qualified_non_additive {
@@ -397,14 +397,14 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     hidden: yes
     sql: ${TABLE}."OPPORTUNITIES_CROSS_SELL_SALES_QUALIFIED" ;;
     description: "Number of Cross-sell opportunities that have been Sales Qualified by our sales team. Cross-sell in this context refers to
-    a new opportunity for an existing account that has not had a previous Closed Won opportunity for the same primary product   "
+    a new opportunity for an existing account that has not had a previous Won opportunity for the same primary product   "
   }
 
-  measure: opportunities_new_logo_marketing_closed_won_non_additive {
+  measure: opportunities_new_logo_marketing_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_MARKETING_CLOSED_WON" ;;
-    description: "Number of Closed Won New Business opportunities qualified by our Marketing horseman lead sources "
+    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_MARKETING_WON" ;;
+    description: "Number of Won New Business opportunities qualified by our Marketing horseman lead sources "
   }
 
   measure: opportunities_new_logo_marketing_sales_qualified_non_additive {
@@ -414,11 +414,11 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     description: "Number of New Business opportunities sales qualified by our Marketing horseman lead sources "
   }
 
-  measure: opportunities_new_logo_closed_won_non_additive {
+  measure: opportunities_new_logo_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_CLOSED_WON" ;;
-    description: "Number of New Business opportunities that have been Closed Won. New Business is based on the opportunity type in Salesforce   "
+    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_WON" ;;
+    description: "Number of New Business opportunities that have been Won. New Business is based on the opportunity type in Salesforce   "
   }
 
   measure: opportunities_new_logo_sales_qualified_non_additive {
@@ -429,11 +429,11 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     type in Salesforce   "
   }
 
-  measure: opportunities_new_logo_partner_closed_won_non_additive {
+  measure: opportunities_new_logo_partner_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_PARTNER_CLOSED_WON" ;;
-    description: "Number of Closed Won New Business opportunities qualified by our Partner horseman lead sources "
+    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_PARTNER_WON" ;;
+    description: "Number of Won New Business opportunities qualified by our Partner horseman lead sources "
   }
 
   measure: opportunities_new_logo_partner_sales_qualified_non_additive {
@@ -450,11 +450,11 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     type in Salesforce   "
   }
 
-  measure: opportunities_new_logo_sdr_closed_won_non_additive {
+  measure: opportunities_new_logo_sdr_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_SDR_CLOSED_WON" ;;
-    description: "Number of Closed Won New Business opportunities qualified by our SDR horseman lead sources "
+    sql: ${TABLE}."OPPORTUNITIES_NEW_LOGO_SDR_WON" ;;
+    description: "Number of Won New Business opportunities qualified by our SDR horseman lead sources "
   }
 
   measure: opportunities_new_logo_sdr_sales_qualified_non_additive {
@@ -464,12 +464,12 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     description: "Number of New Business opportunities sales qualified by our SDR horseman lead sources "
   }
 
-  measure: opportunities_expansion_closed_won_non_additive {
+  measure: opportunities_expansion_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_EXPANSION_CLOSED_WON" ;;
-    description: "Number of Expansion opportunities that have been Closed Won. Expansion in this context means that the account has had a previous
-    Closed Won opportunity for the same primary product   "
+    sql: ${TABLE}."OPPORTUNITIES_EXPANSION_WON" ;;
+    description: "Number of Expansion opportunities that have been Won. Expansion in this context means that the account has had a previous
+    Won opportunity for the same primary product   "
   }
 
   measure: opportunities_expansion_sales_qualified_non_additive {
@@ -477,7 +477,7 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     hidden: yes
     sql: ${TABLE}."OPPORTUNITIES_EXPANSION_SALES_QUALIFIED" ;;
     description: "Number of Expansion opportunities that have been Sales Qualified by our sales team. Expansion in this context means that the account
-    has had a previous Closed Won opportunity for the same primary product   "
+    has had a previous Won opportunity for the same primary product   "
   }
 
   measure: rev_contributing_organizations_non_additive {
@@ -645,6 +645,7 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
   }
 
   measure: saas_revenue_usd {
+    hidden: yes
     group_label: "Revenue"
     label: "$ SaaS Revenue"
     type: sum
@@ -672,6 +673,7 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
   }
 
   measure: new_logo_revenue_usd {
+    hidden: yes
     group_label: "Revenue"
     label: "$ New Logo Revenue"
     type: sum
@@ -681,6 +683,7 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
   }
 
   measure: cross_sell_revenue_usd {
+    hidden: yes
     group_label: "Revenue"
     label: "$ Cross-Sell Revenue"
     type: sum
@@ -690,6 +693,7 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
   }
 
   measure: existing_business_revenue_usd {
+    hidden: yes
     group_label: "Revenue"
     label: "$ Existing Business Revenue"
     type: sum
@@ -699,6 +703,7 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
   }
 
   measure: existing_business_revenue_usd_mom {
+    hidden: yes
     group_label: "Revenue"
     label: "$ Change Existing Business Revenue - Month-over-Month"
     type: sum

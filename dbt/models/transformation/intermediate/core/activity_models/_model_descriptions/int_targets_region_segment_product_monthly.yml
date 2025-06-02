@@ -5,7 +5,7 @@ models:
       config:
         group: data_platform
       description: |
-        Intermediate table for opportunity metrics by closed won month
+        Intermediate table for monthly targets by region, segment, product
       columns:
       - name: unique_key
         description: |
@@ -53,9 +53,9 @@ models:
         description: |
           {{ doc("stg_google_sheets_deel__region_segment_product_revenue_targets__saas_revenue_target") }}
 
-      - name: opportunities_new_business_closed_won_target
+      - name: opportunities_new_business_won_target
         description: |
-          {{ doc("int_targets_region_segment_product_monthly__new_business_closed_won_target") }}
+          {{ doc("int_targets_region_segment_product_monthly__new_business_won_target") }}
 
       - name: ae_ramped_target
         description: |

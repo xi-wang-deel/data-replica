@@ -127,54 +127,54 @@ final as (
             as expected_mrr_existing_business_partner_sales_qualified,
 
         -- Opportunities Closed
-        gtm.opportunities_closed,
-        gtm.opportunities_new_logo_closed,
-        gtm.opportunities_expansion_closed,
-        gtm.opportunities_cross_sell_closed,
+        gtm.opportunities_decided,
+        gtm.opportunities_new_logo_decided,
+        gtm.opportunities_expansion_decided,
+        gtm.opportunities_cross_sell_decided,
 
         -- Opportunities Closed Won
-        gtm.opportunities_closed_won,
-        gtm.opportunities_new_logo_closed_won,
-        gtm.opportunities_expansion_closed_won,
-        gtm.opportunities_cross_sell_closed_won,
-        gtm.opportunities_marketing_closed_won,
-        gtm.opportunities_ae_closed_won,
-        gtm.opportunities_sdr_closed_won,
-        gtm.opportunities_partner_closed_won,
-        gtm.opportunities_new_logo_marketing_closed_won,
-        gtm.opportunities_expansion_marketing_closed_won + gtm.opportunities_cross_sell_marketing_closed_won
-            as opportunities_existing_business_marketing_closed_won,
-        gtm.opportunities_new_logo_ae_closed_won,
-        gtm.opportunities_expansion_ae_closed_won + gtm.opportunities_cross_sell_ae_closed_won
-            as opportunities_existing_business_ae_closed_won,
-        gtm.opportunities_new_logo_sdr_closed_won,
-        gtm.opportunities_expansion_sdr_closed_won + gtm.opportunities_cross_sell_sdr_closed_won
-            as opportunities_existing_business_sdr_closed_won,
-        gtm.opportunities_new_logo_partner_closed_won,
-        gtm.opportunities_expansion_partner_closed_won + gtm.opportunities_cross_sell_partner_closed_won
-            as opportunities_existing_business_partner_closed_won,
+        gtm.opportunities_won,
+        gtm.opportunities_new_logo_won,
+        gtm.opportunities_expansion_won,
+        gtm.opportunities_cross_sell_won,
+        gtm.opportunities_marketing_won,
+        gtm.opportunities_ae_won,
+        gtm.opportunities_sdr_won,
+        gtm.opportunities_partner_won,
+        gtm.opportunities_new_logo_marketing_won,
+        gtm.opportunities_expansion_marketing_won + gtm.opportunities_cross_sell_marketing_won
+            as opportunities_existing_business_marketing_won,
+        gtm.opportunities_new_logo_ae_won,
+        gtm.opportunities_expansion_ae_won + gtm.opportunities_cross_sell_ae_won
+            as opportunities_existing_business_ae_won,
+        gtm.opportunities_new_logo_sdr_won,
+        gtm.opportunities_expansion_sdr_won + gtm.opportunities_cross_sell_sdr_won
+            as opportunities_existing_business_sdr_won,
+        gtm.opportunities_new_logo_partner_won,
+        gtm.opportunities_expansion_partner_won + gtm.opportunities_cross_sell_partner_won
+            as opportunities_existing_business_partner_won,
 
         -- Expected MRR Closed Won
-        gtm.expected_mrr_closed_won,
-        gtm.expected_mrr_new_logo_closed_won,
-        gtm.expected_mrr_expansion_closed_won,
-        gtm.expected_mrr_cross_sell_closed_won,
-        gtm.expected_mrr_marketing_closed_won,
-        gtm.expected_mrr_ae_closed_won,
-        gtm.expected_mrr_sdr_closed_won,
-        gtm.expected_mrr_partner_closed_won,
-        gtm.expected_mrr_new_logo_marketing_closed_won,
-        gtm.expected_mrr_expansion_marketing_closed_won + gtm.expected_mrr_cross_sell_marketing_closed_won
-            as expected_mrr_existing_business_marketing_closed_won,
-        gtm.expected_mrr_new_logo_ae_closed_won,
-        gtm.expected_mrr_expansion_ae_closed_won + gtm.expected_mrr_cross_sell_ae_closed_won
-            as expected_mrr_existing_business_ae_closed_won,
-        gtm.expected_mrr_new_logo_sdr_closed_won,
-        gtm.expected_mrr_expansion_sdr_closed_won + gtm.expected_mrr_cross_sell_sdr_closed_won
-            as expected_mrr_existing_business_sdr_closed_won,
-        gtm.expected_mrr_new_logo_partner_closed_won,
-        gtm.expected_mrr_expansion_partner_closed_won + gtm.expected_mrr_cross_sell_partner_closed_won
-            as expected_mrr_existing_business_partner_closed_won,
+        gtm.expected_mrr_won,
+        gtm.expected_mrr_new_logo_won,
+        gtm.expected_mrr_expansion_won,
+        gtm.expected_mrr_cross_sell_won,
+        gtm.expected_mrr_marketing_won,
+        gtm.expected_mrr_ae_won,
+        gtm.expected_mrr_sdr_won,
+        gtm.expected_mrr_partner_won,
+        gtm.expected_mrr_new_logo_marketing_won,
+        gtm.expected_mrr_expansion_marketing_won + gtm.expected_mrr_cross_sell_marketing_won
+            as expected_mrr_existing_business_marketing_won,
+        gtm.expected_mrr_new_logo_ae_won,
+        gtm.expected_mrr_expansion_ae_won + gtm.expected_mrr_cross_sell_ae_won
+            as expected_mrr_existing_business_ae_won,
+        gtm.expected_mrr_new_logo_sdr_won,
+        gtm.expected_mrr_expansion_sdr_won + gtm.expected_mrr_cross_sell_sdr_won
+            as expected_mrr_existing_business_sdr_won,
+        gtm.expected_mrr_new_logo_partner_won,
+        gtm.expected_mrr_expansion_partner_won + gtm.expected_mrr_cross_sell_partner_won
+            as expected_mrr_existing_business_partner_won,
 
         gtm.paid_marketing_cost,
         gtm.paid_marketing_acquisition_cost,

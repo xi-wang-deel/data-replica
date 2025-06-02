@@ -12,7 +12,7 @@ models:
           unique_key: "count_distinct",
           rev_contributing_organizations: "sum",
           opportunities_sales_qualified: "sum",
-          opportunities_closed_won: "sum",
+          opportunities_won: "sum",
           paid_marketing_cost: "sum",
           ae_active: "sum",
           ae_ramped: "sum",
@@ -126,54 +126,54 @@ models:
           {{ doc("int_opportunity_sales_qualified_region_monthly__mrr_cross_sell_sales_qualified") }}   
 
 
-      - name: opportunities_closed_won
+      - name: opportunities_won
         description: |
-          {{ doc("int_opportunity_closed_region_monthly__opportunities_new_logo_closed_won") }}   
+          {{ doc("int_opportunity_decided_region_monthly__opportunities_new_logo_won") }}   
 
-      - name: opportunities_new_logo_closed_won
+      - name: opportunities_new_logo_won
         description: |
-          {{ doc("int_opportunity_closed_region_monthly__opportunities_new_logo_closed_won") }}   
+          {{ doc("int_opportunity_decided_region_monthly__opportunities_new_logo_won") }}   
 
-      - name: opportunities_upsell_closed_won
+      - name: opportunities_upsell_won
         description: |
-          {{ doc("int_opportunity_closed_region_monthly__opportunities_upsell_closed_won") }}   
+          {{ doc("int_opportunity_decided_region_monthly__opportunities_upsell_won") }}   
 
-      - name: opportunities_marketing_closed_won
+      - name: opportunities_marketing_won
         description: |
-          {{ doc("int_opportunity_closed_region_monthly__opportunities_marketing_closed_won") }} 
+          {{ doc("int_opportunity_decided_region_monthly__opportunities_marketing_won") }} 
 
-      - name: opportunities_ae_closed_won
+      - name: opportunities_ae_won
         description: |
-          {{ doc("int_opportunity_closed_region_monthly__opportunities_ae_closed_won") }} 
+          {{ doc("int_opportunity_decided_region_monthly__opportunities_ae_won") }} 
 
-      - name: opportunities_sdr_closed_won
+      - name: opportunities_sdr_won
         description: |
-          {{ doc("int_opportunity_closed_region_monthly__opportunities_sdr_closed_won") }} 
+          {{ doc("int_opportunity_decided_region_monthly__opportunities_sdr_won") }} 
 
-      - name: opportunities_ae_closed_won
+      - name: opportunities_ae_won
         description: |
-          {{ doc("int_opportunity_closed_region_monthly__opportunities_partner_closed_won") }} 
+          {{ doc("int_opportunity_decided_region_monthly__opportunities_partner_won") }} 
 
-      - name: opportunities_cross_sell_closed_won
+      - name: opportunities_cross_sell_won
         description: |
-          {{ doc("int_opportunity_closed_region_monthly__opportunities_cross_sell_closed_won") }}   
+          {{ doc("int_opportunity_decided_region_monthly__opportunities_cross_sell_won") }}   
 
-      - name: mrr_closed_won
+      - name: mrr_won
         description: |
-          {{ doc("int_opportunity_closed_region_monthly__mrr_closed_won") }}   
+          {{ doc("int_opportunity_decided_region_monthly__mrr_won") }}   
 
-      - name: mrr_new_logo_closed_won
+      - name: mrr_new_logo_won
         description: |
-          {{ doc("int_opportunity_closed_region_monthly__mrr_new_logo_closed_won") }}   
+          {{ doc("int_opportunity_decided_region_monthly__mrr_new_logo_won") }}   
 
-      - name: mrr_upsell_closed_won
+      - name: mrr_upsell_won
         description: |
-          {{ doc("int_opportunity_closed_region_monthly__mrr_upsell_closed_won") }}   
+          {{ doc("int_opportunity_decided_region_monthly__mrr_upsell_won") }}   
 
-      - name: mrr_cross_sell_closed_won
-      - name: mrr_cross_sell_closed_won
+      - name: mrr_cross_sell_won
+      - name: mrr_cross_sell_won
         description: |
-          {{ doc("int_opportunity_closed_region_monthly__mrr_cross_sell_closed_won") }}   
+          {{ doc("int_opportunity_decided_region_monthly__mrr_cross_sell_won") }}   
 
 
       - name: ae_active
@@ -232,9 +232,9 @@ models:
         description: |
           {{ doc("stg_google_sheets_deel__region_segment_product_revenue_targets__saas_revenue_target") }}
 
-      - name: opportunities_new_business_closed_won_target
+      - name: opportunities_new_business_won_target
         description: |
-          {{ doc("int_targets_region_segment_product_monthly__new_business_closed_won_target") }}
+          {{ doc("int_targets_region_segment_product_monthly__new_business_won_target") }}
 
       - name: ae_ramped_target
         description: |
