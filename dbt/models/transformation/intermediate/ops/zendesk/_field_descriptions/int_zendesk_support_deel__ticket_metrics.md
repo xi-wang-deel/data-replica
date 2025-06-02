@@ -262,3 +262,17 @@ Time that the requester_wait_time SLA breached at
 {% docs int_zendesk_support_deel__ticket_metrics__resolution_time_breached_at %}
 Time that the resolution_time SLA breached at
 {% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_metrics__reply_time_metric_instances %}
+Number of times a reply time metric was triggered. This combines next reply time and first reply time.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_metrics__total_reply_time_business_seconds %}
+Total number of business seconds used to fulfill any reply time instances on the ticket, combines first reply time and next reply time.
+Excludes weekends
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_metrics__total_reply_time_calendar_seconds %}
+Total number of calendar seconds used to fulfill any reply time instances on the ticket, combines first reply time and next reply time.
+Includes weekends
+{% enddocs %}

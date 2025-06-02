@@ -21,6 +21,21 @@ with all_metric_events as (
     from {{ ref('stg_api_zendesk_support_deel__all_metric_events') }}
 ),
 
+current_sla_target as (
+    select *
+    from {{ ref('stg_zendesk_support_deel__sla_policy_metric_history') }}
+    where is_latest = true
+),
+
+ticket_priorities as (
+    select
+        ticket_id,
+        max(priority) as priority
+    from {{ ref('base_zendesk_support_deel__tickets') }}
+    where priority is not null
+    group by 1
+),
+
 base_events as (
     select
         ticket_id,
@@ -48,20 +63,13 @@ base_events as (
     group by all
 ),
 
-final as (
+rename_and_extract_jsons as (
     select
-
-        -- IDs
-        {{ dbt_utils.generate_surrogate_key(['ticket_id', 'instance_id', 'metric']) }} as unique_key,
         ticket_id,
         instance_id,
         parse_json(replace(sla, 'None', 'null'))['policy']['id']::text as sla_policy_id,
-
-        -- Strings
         metric,
         parse_json(replace(sla, 'None', 'null'))['policy']['title']::text as sla_name,
-
-        -- Numerics
         datediff(second, event_instance_activated_at, event_instance_last_fulfilled_at) as metric_duration_seconds,
         {{ datediff_seconds_excluding_weekends('event_instance_activated_at', 'event_instance_last_fulfilled_at') }}
             as metric_duration_business_seconds,
@@ -73,28 +81,89 @@ final as (
         times_fulfilled,
         times_breached,
         coalesce(paused_minutes, 0) as paused_minutes,
-
-        -- Booleans
         is_sla_policy_applied,
         last_event_type not in ('fulfill', 'update_status') as is_metric_timer_still_counting,
         parse_json(replace(sla, 'None', 'null'))['business_hours']::boolean as is_target_in_business_hours,
+        event_instance_activated_at as metric_activated_at,
+        event_instance_last_fulfilled_at as metric_last_fulfilled_at,
+--         dateadd(minute, parse_json(replace(sla, 'None', 'null'))['target']::number, metric_activated_at) as sla_target_at,
+        event_instance_first_breached_at as sla_breached_at
+    from
+        base_events as e
+
+    where instance_id > 0
+),
+
+final as (
+    select
+        -- IDs
+        {{ dbt_utils.generate_surrogate_key(['e.ticket_id', 'e.instance_id', 'e.metric']) }} as unique_key,
+        e.ticket_id,
+        e.instance_id,
+        e.sla_policy_id,
+
+        -- Strings
+        e.metric,
+        e.sla_name,
+
+
+        -- Numerics
+        e.metric_duration_seconds,
+        e.metric_duration_business_seconds,
+        e.metric_duration_minutes, -- floor to align with embedded calc
+        e.sla_target_in_minutes,
+        current_sla.target_in_minutes as current_sla_target_in_minutes,
+        e.last_calendar_minutes_used_to_fulfill_sla,
+        e.last_business_minutes_used_to_fulfill_sla,
+        e.times_paused,
+        e.times_fulfilled,
+        e.times_breached,
+        e.paused_minutes,
+
+        -- Booleans
+        e.is_sla_policy_applied,
+        e.is_metric_timer_still_counting,
+        e.is_target_in_business_hours,
+        coalesce(current_sla.target_in_minutes = e.sla_target_in_minutes, false) as is_sla_same_as_current,
 
         -- Dates
 
 
         -- Timestamps
-        event_instance_activated_at as metric_activated_at,
-        event_instance_last_fulfilled_at as metric_last_fulfilled_at,
-        dateadd(minute, sla_target_in_minutes, metric_activated_at) as sla_target_at,
-        event_instance_first_breached_at as sla_breached_at
+        e.metric_activated_at,
+        e.metric_last_fulfilled_at,
+        iff(
+            e.is_target_in_business_hours,
+            {{ add_minutes_excluding_weekends('e.metric_activated_at', 'current_sla.target_in_minutes') }},
+            dateadd(minute, sla_target_in_minutes, e.metric_activated_at)
+        ) as sla_target_at,
+        iff(
+            is_sla_same_as_current,
+            sla_target_at,
+            iff(
+                e.is_target_in_business_hours,
+                {{ add_minutes_excluding_weekends('e.metric_activated_at', 'current_sla.target_in_minutes') }},
+                dateadd(minute, current_sla_target_in_minutes, e.metric_activated_at)
+            )
+        ) as current_sla_target_at,
+        e.sla_breached_at,
+--         case
+--             when iff(e.is_target_in_business_hours, e.last_business_minutes_used_to_fulfill_sla, e.last_calendar_minutes_used_to_fulfill_sla) > current_sla_target_in_minutes
+--             then current_sla_target_at
+--             else null
+--         end as current_sla_breached_at, -- this is not very accurate as it doesn't take business minutes or paused SLAs into account
 
         -- Semi-structured data
-
-
     from
-        base_events
+        rename_and_extract_jsons as e
 
-    where instance_id > 0
+        left join ticket_priorities as t
+            on e.ticket_id = t.ticket_id
+
+        left join current_sla_target as current_sla -- join to get the CURRENT sla target that would have been applied to this ticket
+            on e.sla_policy_id = current_sla.sla_policy_id
+            and e.metric = current_sla.metric
+            and t.priority = current_sla.priority
 )
 
 select *

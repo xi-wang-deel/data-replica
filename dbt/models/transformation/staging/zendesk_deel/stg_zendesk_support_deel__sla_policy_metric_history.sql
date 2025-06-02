@@ -1,7 +1,7 @@
 -- stg_zendesk_support_deel__sla_policy_metric_history.sql
 
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'zendesk_support',
     tags = ['zendesk_support']
 ) }}
@@ -25,11 +25,12 @@ with final as (
         metric,
 
         -- Numerics
-        target,
+        target as target_in_minutes,
         index,
 
         -- Booleans
         business_hours as is_business_hours,
+        row_number() over (partition by sla_policy_id, priority, metric order by sla_policy_updated_at desc) = 1 as is_latest,
 
         -- Dates
 

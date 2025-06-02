@@ -1760,3 +1760,15 @@ models:
     - name: fintech_escalation_type
       description: |
         {{ doc("zendesk_support_deel_tickets__fintech_escalation_type") }}
+
+    - name: reply_time_metric_instances
+      description: |
+        {{ doc("int_zendesk_support_deel__ticket_metrics__reply_time_metric_instances") }}
+
+    - name: total_reply_time_business_seconds
+      description: |
+        {{ doc("int_zendesk_support_deel__ticket_metrics__total_reply_time_business_seconds") }}
+
+    - name: total_reply_time_calendar_seconds
+      description: |
+        {{ doc("int_zendesk_support_deel__ticket_metrics__total_reply_time_calendar_seconds") }}

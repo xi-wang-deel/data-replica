@@ -54,11 +54,19 @@ ticket_slas as (
         {% for metric in relevant_ticket_metrics %}
             count(case when metric = '{{ metric }}' and is_sla_breached then ticket_id end) as {{ metric }}_sla_breaches,
         {% endfor %}
+        -- and for current SLA breache times
+        {% for metric in relevant_ticket_metrics %}
+            count(case when metric = '{{ metric }}' and is_current_sla_breached then ticket_id end) as current_{{ metric }}_sla_breaches,
+        {% endfor %}
 
         -- SLA breach times
         -- takes the first breached timestamp for each metric
         {% for metric in relevant_ticket_metrics %}
             min(case when metric = '{{ metric }}' and is_sla_breached then sla_breached_at end) as {{ metric }}_breached_at,
+        {% endfor %}
+        -- and for current SLA breach times
+        {% for metric in relevant_ticket_metrics %}
+            min(case when metric = '{{ metric }}' and is_current_sla_breached then current_sla_breached_at end) as current_{{ metric }}_breached_at,
         {% endfor %}
 
         -- is SLA still unfulfilled
@@ -68,6 +76,13 @@ ticket_slas as (
                 not is_metric_fulfilled,
                 case when metric = '{{ metric }}' and is_sla_breached then sla_breached_at end
             ) as is_{{ metric }}_last_breach_still_unfulfilled,
+        {% endfor %}
+        -- and for current SLA breach times
+        {% for metric in relevant_ticket_metrics %}
+            max_by(
+                not is_metric_fulfilled,
+                case when metric = '{{ metric }}' and is_current_sla_breached then current_sla_breached_at end
+            ) as is_current_{{ metric }}_last_breach_still_unfulfilled,
         {% endfor %}
 
         -- SLA names
@@ -80,6 +95,11 @@ ticket_slas as (
         -- takes the most recent sla target for each metric
         {% for metric in relevant_ticket_metrics %}
             max_by(sla_target_in_minutes, case when metric = '{{ metric }}' then metric_activated_at end) as {{ metric }}_sla_target_in_minutes,
+        {% endfor %}
+        -- annd for current SLA targets
+        {% for metric in relevant_ticket_metrics %}
+            max_by(current_sla_target_in_minutes, case when metric = '{{ metric }}' then metric_activated_at end)
+                as current_{{ metric }}_sla_target_in_minutes,
         {% endfor %}
 
         -- SLA target measured in
@@ -122,6 +142,14 @@ ticket_metrics as (
             count(case when metric = '{{ metric }}' then ticket_id end) as {{ metric }}_metric_instances, --noqa
         {% endfor %} --noqa
 
+        -- merge first reply time and next reply time
+        sum(case when metric in ('first_reply_time', 'next_reply_time') then business_seconds_used_to_fulfill_sla end)::numeric
+            as total_reply_time_business_seconds,
+        sum(case when metric in ('first_reply_time', 'next_reply_time') then calendar_seconds_used_to_fulfill_sla end)::numeric
+            as total_reply_time_calendar_seconds,
+        count(case when metric in ('first_reply_time', 'next_reply_time') then ticket_id end) as reply_time_metric_instances
+
+
     from
         slas
     group by 1
@@ -148,6 +176,7 @@ final as (
         coalesce(metric.requester_wait_time_metric_instances, 0) as requester_wait_time_metric_instances,
         coalesce(metric.agent_work_time_metric_instances, 0) as agent_work_time_metric_instances,
         coalesce(metric.periodic_update_time_metric_instances, 0) as periodic_update_time_metric_instances,
+        coalesce(metric.reply_time_metric_instances, 0) as reply_time_metric_instances,
 
         coalesce(sla.first_reply_time_sla_instances, 0) as first_reply_time_sla_instances,
         coalesce(sla.next_reply_time_sla_instances, 0) as next_reply_time_sla_instances,
@@ -162,6 +191,12 @@ final as (
         coalesce(sla.requester_wait_time_sla_breaches, 0) as requester_wait_time_sla_breaches,
         coalesce(sla.agent_work_time_sla_breaches, 0) as agent_work_time_sla_breaches,
         coalesce(sla.periodic_update_time_sla_breaches, 0) as periodic_update_time_sla_breaches,
+        coalesce(sla.current_first_reply_time_sla_breaches, 0) as current_first_reply_time_sla_breaches,
+        coalesce(sla.current_next_reply_time_sla_breaches, 0) as current_next_reply_time_sla_breaches,
+        coalesce(sla.current_resolution_time_sla_breaches, 0) as current_resolution_time_sla_breaches,
+        coalesce(sla.current_requester_wait_time_sla_breaches, 0) as current_requester_wait_time_sla_breaches,
+        coalesce(sla.current_agent_work_time_sla_breaches, 0) as current_agent_work_time_sla_breaches,
+        coalesce(sla.current_periodic_update_time_sla_breaches, 0) as current_periodic_update_time_sla_breaches,
 
         metric.first_reply_time_business_seconds,
         metric.first_reply_time_calendar_seconds,
@@ -175,6 +210,8 @@ final as (
         metric.agent_work_time_calendar_seconds,
         metric.avg_periodic_update_time_business_seconds,
         metric.avg_periodic_update_time_calendar_seconds,
+        metric.total_reply_time_business_seconds,
+        metric.total_reply_time_calendar_seconds,
 
         sla.first_reply_time_sla_target_in_minutes,
         sla.next_reply_time_sla_target_in_minutes,
@@ -182,6 +219,12 @@ final as (
         sla.requester_wait_time_sla_target_in_minutes,
         sla.agent_work_time_sla_target_in_minutes,
         sla.periodic_update_time_sla_target_in_minutes,
+        sla.current_first_reply_time_sla_target_in_minutes,
+        sla.current_next_reply_time_sla_target_in_minutes,
+        sla.current_resolution_time_sla_target_in_minutes,
+        sla.current_requester_wait_time_sla_target_in_minutes,
+        sla.current_agent_work_time_sla_target_in_minutes,
+        sla.current_periodic_update_time_sla_target_in_minutes,
 
         -- Booleans
         sla.ticket_id is not null as is_sla_policy_applied_to_ticket,
@@ -199,6 +242,12 @@ final as (
         sla.is_requester_wait_time_last_breach_still_unfulfilled,
         sla.is_agent_work_time_last_breach_still_unfulfilled,
         sla.is_periodic_update_time_last_breach_still_unfulfilled,
+        sla.is_current_first_reply_time_last_breach_still_unfulfilled,
+        sla.is_current_next_reply_time_last_breach_still_unfulfilled,
+        sla.is_current_resolution_time_last_breach_still_unfulfilled,
+        sla.is_current_requester_wait_time_last_breach_still_unfulfilled,
+        sla.is_current_agent_work_time_last_breach_still_unfulfilled,
+        sla.is_current_periodic_update_time_last_breach_still_unfulfilled,
 
         sla.is_first_reply_time_sla_target_in_business_hours,
         sla.is_next_reply_time_sla_target_in_business_hours,
@@ -213,7 +262,13 @@ final as (
         sla.resolution_time_breached_at,
         sla.requester_wait_time_breached_at,
         sla.agent_work_time_breached_at,
-        sla.periodic_update_time_breached_at
+        sla.periodic_update_time_breached_at,
+        sla.current_first_reply_time_breached_at,
+        sla.current_next_reply_time_breached_at,
+        sla.current_resolution_time_breached_at,
+        sla.current_requester_wait_time_breached_at,
+        sla.current_agent_work_time_breached_at,
+        sla.current_periodic_update_time_breached_at
 
     from
         ticket_metrics as metric

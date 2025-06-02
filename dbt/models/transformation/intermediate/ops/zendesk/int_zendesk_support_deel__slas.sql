@@ -86,6 +86,8 @@ embedded_slas as (
         slas.metric,
         slas.sla_name,
         slas.sla_target_in_minutes,
+        slas.current_sla_target_in_minutes,
+        slas.is_sla_same_as_current,
         iff(slas.is_metric_timer_still_counting, null, slas.last_calendar_minutes_used_to_fulfill_sla) as calendar_minutes_used_to_fulfill_sla,
         iff(slas.is_metric_timer_still_counting, null, slas.last_business_minutes_used_to_fulfill_sla) as business_minutes_used_to_fulfill_sla,
         slas.paused_minutes,
@@ -95,6 +97,7 @@ embedded_slas as (
         slas.is_target_in_business_hours,
         iff(slas.is_metric_timer_still_counting, null, slas.metric_last_fulfilled_at) as metric_fulfilled_at_base,
         slas.sla_breached_at,
+        slas.current_sla_target_at, -- this is not very accurate as it doesn't take business minutes or paused SLAs into account
         slas.is_sla_policy_applied,
         slas.is_metric_timer_still_counting,
         'sla_policy' as metric_source,
@@ -132,6 +135,8 @@ cx_action_times as (
                 then 2
             else 1440
         end as sla_target_in_minutes,
+        sla_target_in_minutes as current_sla_target_in_minutes,
+        true as is_sla_same_as_current,
         datediff(minute, events.event_started_at, events.agent_response_at) as calendar_minutes_used_to_fulfill_sla,
         {{ datediff_hours_excluding_weekends('events.event_started_at', 'events.agent_response_at') }} * 60 as business_minutes_used_to_fulfill_sla,
         0 as paused_minutes,
@@ -141,6 +146,7 @@ cx_action_times as (
         false as is_target_in_business_hours,
         events.agent_response_at as metric_fulfilled_at_base,
         dateadd(minute, sla_target_in_minutes, events.event_started_at) as sla_target_at,
+        dateadd(minute, current_sla_target_in_minutes, events.event_started_at) as current_sla_target_at,
         iff(coalesce(events.agent_response_at, current_timestamp) > sla_target_at, sla_target_at, null) as sla_breached_at,
         false as is_sla_policy_applied,
         events.agent_response_at is null as is_metric_timer_still_counting,
@@ -189,6 +195,8 @@ support_case_nrt as (
         'support_case_next_reply_time' as metric,
         null as sla_name,
         null as sla_target_in_minutes,
+        null as current_sla_target_in_minutes,
+        null as is_sla_same_as_current,
         datediff(minute, metric_activated_at, metric_fulfilled_at) as calendar_minutes_used_to_fulfill_sla,
         {{ datediff_hours_excluding_weekends('metric_activated_at', 'metric_fulfilled_at') }} * 60 as business_minutes_used_to_fulfill_sla,
         0 as paused_minutes,
@@ -198,6 +206,7 @@ support_case_nrt as (
         false as is_target_in_business_hours,
         metric_fulfilled_at as metric_fulfilled_at_base,
         null as sla_breached_at,
+        null as current_sla_target_at,
         false as is_sla_policy_applied,
         metric_fulfilled_at is null as is_metric_timer_still_counting,
         'manual' as metric_source,
@@ -232,6 +241,8 @@ support_case_time_to_close as (
         'time_to_close' as metric,
         null as sla_name,
         null as sla_target_in_minutes,
+        null as current_sla_target_in_minutes,
+        null as is_sla_same_as_current,
         datediff(minute, metric_activated_at, metric_fulfilled_at) as calendar_minutes_used_to_fulfill_sla,
         {{ datediff_hours_excluding_weekends('metric_activated_at', 'metric_fulfilled_at') }} * 60 as business_minutes_used_to_fulfill_sla,
         0 as paused_minutes,
@@ -241,6 +252,7 @@ support_case_time_to_close as (
         false as is_target_in_business_hours,
         metric_fulfilled_at as metric_fulfilled_at_base,
         null as sla_breached_at,
+        null as current_sla_target_at,
         false as is_sla_policy_applied,
         metric_fulfilled_at is null as is_metric_timer_still_counting,
         'manual' as metric_source,
@@ -259,7 +271,7 @@ merged_slas as (
 
     union all
 
-    select * exclude sla_target_at
+    select * exclude (sla_target_at)
     from cx_action_times
 
     union all
@@ -303,8 +315,9 @@ final as (
 
         -- Numerics
         slas.sla_target_in_minutes,
+        slas.current_sla_target_in_minutes,
         case
-            when slas.metric in ('next_reply_time', 'first_reply_time', 'support_case_next_reply_time')
+            when slas.metric in ('next_reply_time', 'first_reply_time', 'support_case_next_reply_time') -- these aren't paused
                 then slas.metric_duration_seconds
             else slas.calendar_minutes_used_to_fulfill_sla * 60
         end as calendar_seconds_used_to_fulfill_sla,
@@ -318,6 +331,15 @@ final as (
 
         -- Booleans
         (slas.sla_breached_at is not null) as is_sla_breached,
+        iff(
+            is_sla_same_as_current,
+            is_sla_breached,
+            coalesce(iff(
+                slas.is_target_in_business_hours,
+                business_seconds_used_to_fulfill_sla,
+                calendar_seconds_used_to_fulfill_sla
+            ) > (current_sla_target_in_minutes * 60), false) -- compares the seconds to fulfill sla to the current sla target, if no current sla target then no breach
+        ) as is_current_sla_breached,
         -- comments are brought in to fix any occasions where the SLA events have not accurately captured first replies
         (coalesce(slas.metric_fulfilled_at_base, slas.first_comment) is not null) as is_metric_fulfilled,
         slas.is_metric_timer_still_counting,
@@ -335,7 +357,16 @@ final as (
         -- Timestamps
         slas.metric_activated_at,
         coalesce(slas.metric_fulfilled_at_base, slas.first_comment) as metric_fulfilled_at,
-        slas.sla_breached_at
+        slas.sla_breached_at,
+        iff(
+            is_sla_same_as_current,
+            slas.sla_breached_at,
+            case
+                when is_current_sla_breached
+                then current_sla_target_at
+                else null
+            end
+        ) as current_sla_breached_at, -- this is not very accurate as it doesn't take or paused SLAs into account
 
     -- Semi-structured data
 

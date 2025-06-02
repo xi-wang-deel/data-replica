@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_zendesk_support_deel__sla_policy_metric_history
+    config:
+      group: ops
     description: |
       Data Owner: Javier Gamboa, CX Data
 

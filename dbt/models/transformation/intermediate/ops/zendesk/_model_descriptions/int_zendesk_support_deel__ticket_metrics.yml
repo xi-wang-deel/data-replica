@@ -263,3 +263,15 @@ models:
       - name: resolution_time_breached_at
         description: |
           {{ doc("int_zendesk_support_deel__ticket_metrics__resolution_time_breached_at") }}
+
+      - name: reply_time_metric_instances
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__reply_time_metric_instances") }}
+
+      - name: total_reply_time_business_seconds
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__total_reply_time_business_seconds") }}
+
+      - name: total_reply_time_calendar_seconds
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__total_reply_time_calendar_seconds") }}
