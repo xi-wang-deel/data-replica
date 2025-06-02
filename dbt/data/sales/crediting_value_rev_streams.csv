@@ -9,6 +9,8 @@ eor_benefits,10,10,eor,TRUE
 eor_meal_voucher_fee,132,132,eor,TRUE
 eor_mental_health_fee,140,140,eor,TRUE
 eor_fertility_fee,141,141,eor,TRUE
+travel_insurance,67,67,organization,TRUE
+travel_insurance,71,67,organization,TRUE
 eor_deel,9,9,organization,TRUE
 eor_exclusivity,9,9,eor,TRUE
 eor_mobility,38,38,eor,TRUE

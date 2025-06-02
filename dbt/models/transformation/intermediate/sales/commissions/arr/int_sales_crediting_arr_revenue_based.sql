@@ -19,6 +19,7 @@ with revenue as (
         r.revenue_in_usd,
         iff(r.revenue_stream_id in (111, 44, 81, 84), true, false) as is_credited_each_invoice, -- used when there are crediting rules that apply to every invoice vs only the first invoice
 
+        cv.comparison_revenue_stream_id::int as comparison_revenue_stream_id,
         cv.contract_category,
         cv.is_payment_credit_date,
         coalesce(revenue_stream_type_adjusted, cv.crediting_value_rule) as crediting_value_rule_adjusted,
@@ -40,7 +41,7 @@ with revenue as (
             on r.contract_id = e.contract_id
 
     where
-        r.revenue_stream_id in (10, 111, 44, 81, 82, 84, 48, 85, 114, 132, 140, 141) --removing equity_annual_subscription_fee
+        r.revenue_stream_id in (10, 111, 44, 67, 71, 81, 82, 84, 48, 85, 114, 132, 140, 141) --removing equity_annual_subscription_fee
         and r.sales_revenue_date is not null
         and r.revenue_in_usd > 0
 ),
@@ -82,13 +83,16 @@ revenue_credits_working as (
         case
             when r.revenue_stream_id in (10, 132, 140, 141)
                 then iff(is_benefit_mandatory = true, 0, least_ignore_nulls(r.revenue_in_usd, 15))
+            -- travel insurance monthly is capped at $39, and the annual plans adjusted to $39
+            when r.revenue_stream_id = 67 then least_ignore_nulls(r.revenue_in_usd, 39)
+            when r.revenue_stream_id = 71 then 39
             -- contractor services, equity implementation fees & entity_setup
             when r.revenue_stream_id in (29, 81, 84, 85, 111) then r.revenue_in_usd / 12
             else r.revenue_in_usd
         end as crediting_mrr,
         row_number()
             over (
-                partition by r.organization_id, r.contract_id, r.revenue_stream_id, r.crediting_value_rule_adjusted
+                partition by r.organization_id, r.contract_id, r.comparison_revenue_stream_id, r.crediting_value_rule_adjusted
                 order by r.sales_revenue_date asc, r.revenue_in_usd desc, r.invoice_id asc
             )
             as latest_invoice_rn,
