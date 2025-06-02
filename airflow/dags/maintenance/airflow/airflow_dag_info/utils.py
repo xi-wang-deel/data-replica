@@ -115,11 +115,19 @@ class AirflowDagInfoUtils():
 
                 if dag_task.operator_name == 'DbtCoreOperator':
                     task_command = getattr(dag_task, "dbt_command", None)
+
+                    # If the dbt_command is not set, continue (e.g.: dynamic DAGs where the dbt command is not set)
+                    if not task_command:
+                        continue
                 else:
                     task_command = getattr(dag_task, "bash_command", None)
 
-                dbt_command = AirflowDagInfoUtils.extract_dbt_commands(task_command)
-                dbt_tag = AirflowDagInfoUtils.extract_dbt_tags(task_command)
+                try:
+                    dbt_command = AirflowDagInfoUtils.extract_dbt_commands(task_command)
+                    dbt_tag = AirflowDagInfoUtils.extract_dbt_tags(task_command)
+                except Exception as e:
+                    logger.error(f"Error extracting dbt commands or tags from task {dag_task.task_id}: {e}")
+                    raise e
 
                 if len(dbt_command) > 0:
                     dbt_commands.extend(dbt_command)
