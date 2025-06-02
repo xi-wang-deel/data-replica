@@ -40,10 +40,10 @@ final as (
         'prism_contract_status' as field_changed,
         lag(peo_contract_status) over (partition by deel_contract_id order by dbt_updated_at) as previous_prism_contract_status,
         peo_contract_status as new_prism_contract_status,
-        lag(first_name) over (partition by deel_contract_id order by dbt_updated_at) as previous_first_name,
-        first_name as new_first_name,
-        lag(last_name) over (partition by deel_contract_id order by dbt_updated_at) as previous_last_name,
-        first_name as new_last_name,
+        null as previous_first_name,
+        null as new_first_name,
+        null as previous_last_name,
+        null as new_last_name,
         null as previous_job_title,
         null as new_job_title,
         null as previous_address,
@@ -54,8 +54,48 @@ final as (
     from {{ ref('deel_peo__peo_contracts_snapshot') }}
     qualify
         lower(previous_prism_contract_status) != lower(new_prism_contract_status)
-        or lower(previous_first_name) != new_first_name
-        or lower(previous_last_name) != new_last_name
+
+    union all
+
+    select
+        deel_contract_id as contract_id,
+        'first_name' as field_changed,
+        null as previous_prism_contract_status,
+        null as new_prism_contract_status,
+        lag(first_name) over (partition by deel_contract_id order by dbt_updated_at) as previous_first_name,
+        first_name as new_first_name,
+        null as previous_last_name,
+        null as new_last_name,
+        null as previous_job_title,
+        null as new_job_title,
+        null as previous_address,
+        null as new_address,
+        null as previous_state,
+        null as new_state,
+        to_timestamp_ntz(dbt_updated_at) as updated_at
+    from {{ ref('deel_peo__peo_contracts_snapshot') }}
+    qualify lower(previous_first_name) != lower(new_first_name)
+
+    union all
+
+    select
+        deel_contract_id as contract_id,
+        'last_name' as field_changed,
+        null as previous_prism_contract_status,
+        null as new_prism_contract_status,
+        null as previous_first_name,
+        null as new_first_name,
+        lag(last_name) over (partition by deel_contract_id order by dbt_updated_at) as previous_last_name,
+        last_name as new_last_name,
+        null as previous_job_title,
+        null as new_job_title,
+        null as previous_address,
+        null as new_address,
+        null as previous_state,
+        null as new_state,
+        to_timestamp_ntz(dbt_updated_at) as updated_at
+    from {{ ref('deel_peo__peo_contracts_snapshot') }}
+    qualify lower(previous_last_name) != lower(new_last_name)
 
     union all
 
