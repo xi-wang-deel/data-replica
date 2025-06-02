@@ -85,3 +85,9 @@ groups:
     owner:
       name: Deel IT
       slack_group_id: S07K3ALA142
+
+  - name: fintech_ic_forecast
+    owner:
+      name: Data Fintech IC Forecast Monitoring
+      slack_group_id: C08HAM1GFBJ
+      

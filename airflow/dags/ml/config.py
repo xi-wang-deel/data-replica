@@ -9,7 +9,7 @@ from airflow.models.variable import Variable
 
 
 dag_default_args = {
-    "owner": get_owner("data_platform"),
+    "owner": get_owner("fintech_ic_forecast"),
     "depends_on_past": False,
     "start_date": datetime(2024, 9, 23),
     "retries": 1,
