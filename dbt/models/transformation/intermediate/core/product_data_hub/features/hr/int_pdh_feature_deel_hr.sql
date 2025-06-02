@@ -260,20 +260,9 @@ activation_metric as (
         pf.feature_name,
         'activation' as metric_category,
         'sum_habit_features_adopted_30d' as metric_name,
+        habit_features.sum_habit_features_adopted_30d as metric_value,
 
         -- Enforce immutability: prioritize first_activation_date, fallback to existing logic
-        case
-            when
-                first_activation_date.first_habit_date is not null
-                and joined.reporting_date >= first_activation_date.first_habit_date
-                then habit_features.sum_habit_features_adopted_30d
-            when
-                am.is_observed = true
-                and habit_features.sum_habit_features_adopted_30d >= 4
-                then habit_features.sum_habit_features_adopted_30d
-            else 0
-        end as metric_value,
-
         case
             when
                 first_activation_date.first_habit_date is not null
