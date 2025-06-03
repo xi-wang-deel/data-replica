@@ -396,55 +396,58 @@ view: dim_child_invoices {
   }
 
   dimension: payment_amount {
-    type: string
+    type: number
     sql: ${TABLE}.payment_amount ;;
     description: "payment amount in the payment currency"
   }
 
   dimension: invoice_local_currency_rate {
-    type: string
+    type: number
     sql: ${TABLE}.invoice_local_currency_rate ;;
     description: "Currency conversion rate to local currency"
   }
 
   dimension: invoice_payment_local_currency_rate {
-    type: string
+    type: number
     sql: ${TABLE}.invoice_payment_local_currency_rate ;;
     description: "Currency conversion rate to payment currency"
   }
 
   dimension: fx_exchange_fee_local_currency {
-    type: string
+    type: number
     sql: ${TABLE}.fx_exchange_fee_local_currency ;;
     description: "exchange fee associated with the invoice in payment currency"
   }
 
   dimension: conversion_rate {
-    type: string
+    type: number
     sql: ${TABLE}.conversion_rate ;;
     description: "conversion rate of invoice amount from original currency to target currency"
   }
 
   dimension: payment_conversion_rate {
-    type: string
+    type: number
     sql: ${TABLE}.payment_conversion_rate ;;
     description: "conversion rate of payment amount from original currency to target currency"
   }
 
   dimension: amount_usd {
-    type: string
+    type: number
+    value_format: "$0.00"
     sql: ${TABLE}.amount_usd ;;
     description: "Invoice amount in USD"
   }
 
   dimension: payment_amount_usd {
-    type: string
+    type: number
+    value_format: "$0.00"
     sql: ${TABLE}.payment_amount_usd ;;
     description: "Invoice payment amount in USD"
   }
 
   dimension: fx_exchange_fee_usd {
-    type: string
+    type: number
+    value_format: "$0.00"
     sql: ${TABLE}.fx_exchange_fee_usd ;;
     description: "FX exchange fee associated with the invoice in USD"
   }
