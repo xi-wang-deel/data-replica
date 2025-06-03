@@ -35,6 +35,7 @@ with final as (
         amount_usd,
         -- Booleans
         is_refunded_off_platform,
+        is_from_client_balance,
         -- Dates
         -- Timestamps
         issued_at,

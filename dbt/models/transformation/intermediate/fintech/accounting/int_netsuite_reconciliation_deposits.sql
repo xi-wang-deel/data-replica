@@ -30,7 +30,14 @@ stg_deel_public__invoice as (
 ),
 
 int_deposits as (
-    select *
+    select
+        *,
+        case
+            when transaction_type = 'deposit' then null
+            when is_from_client_balance = false and type = 'shield' and transaction_type = 'refund' then 'credit_note'
+            when parent_invoice_id is null then 'credit_note'
+            when parent_invoice_id is not null then 'refund_statement'
+        end as refund_type
     from {{ ref('int_deposits') }}
     where
         status in ('paid', 'processing', 'refunded', 'processed', 'pending', 'credited')
@@ -59,9 +66,11 @@ int_refund_statements as (
 
 base_ns as (
     select
+        coalesce(rs.invoice_id is not null, false) as is_refund_statement_invoice,
         case
             when tl.account_number in ('210442', '210221') then tl.invoice_id::string --eor
-            when tl.account_number in ('210440', '210222') then tl.transaction_line_invoice_id::string --gp and shield
+            when tl.account_number in ('210440', '210222') and is_refund_statement_invoice = true then tl.invoice_id::string --gp and shield refunds
+            when tl.account_number in ('210440', '210222') and is_refund_statement_invoice = false then tl.transaction_line_invoice_id::string --gp and shield
         end as invoice_id,
         tl.currency as ns_currency,
         tl.transaction_date as ns_transaction_date,
@@ -74,7 +83,6 @@ base_ns as (
         tl.is_ns_automated_creation,
         am.type,
         tl.created_by_email as ns_created_by_email,
-        coalesce(rs.invoice_id is not null, false) as is_refund_statement_invoice,
         listagg(tl.unique_key, ', ') as ns_transaction_lines,
         sum(tl.lc_amount) as ns_lc_amount,
         sum(tl.usd_amount) as ns_usd_amount,
@@ -146,7 +154,7 @@ base_deposits as (
         min(l.transacted_date) as transacted_date,
         sum(l.amount) as lc_amount,
         sum(l.amount_usd) as usd_amount,
-        array_agg(distinct l.invoice_id) as invoice_id_array,
+        array_agg(distinct l.invoice_id) as invoice_id_array
 
     from int_deposits as l
         left join child_invoices as ci
@@ -164,7 +172,7 @@ base_deposits as (
     group by all
 ),
 
-int_deposits_refunds__with_parent as (
+int_deposits_refunds__refund_statement as (
     select
         coalesce(cis.adjusted_parent_invoice_id, l.parent_invoice_id) as parent_invoice_id,
         array_agg(distinct l.contract_id)[0]::string as contract_id,
@@ -184,14 +192,14 @@ int_deposits_refunds__with_parent as (
             on l.invoice_id = cis.invoice_id
     where
         l.transaction_type = 'refund'
-        and l.parent_invoice_id is not null
+        and l.refund_type = 'refund_statement'
     group by all
 ),
 
-int_deposits_refunds__without_parent as (
+int_deposits_refunds__credit_note as (
     select
         l.invoice_id,
-        l.contract_id,
+        array_agg(distinct l.contract_id)[0] as contract_id,
         l.organization_id,
         l.recipient_legal_entity_id,
 
@@ -212,7 +220,7 @@ int_deposits_refunds__without_parent as (
     from int_deposits as l
     where
         l.transaction_type = 'refund'
-        and l.parent_invoice_id is null
+        and l.refund_type = 'credit_note'
     group by all
 ),
 
@@ -232,12 +240,13 @@ base_refunds as (
         rs.payment_currency as payment_currency,
         max(coalesce(rs.money_received_at, l.transacted_date)) as transacted_date,
 
+        /* need to double check if we should use the amount of the credit note, or always use the deposits table as SoT*/
         sum(rs.amount) as lc_amount,
         sum(rs.amount_usd) as usd_amount,
 
-        invoice_id_array,
+        l.invoice_id_array
 
-    from int_deposits_refunds__with_parent as l
+    from int_deposits_refunds__refund_statement as l
         left join int_refund_statements as rs
             on l.parent_invoice_id = rs.invoice_id
     group by all
@@ -263,7 +272,7 @@ base_refunds as (
         usd_amount,
 
         invoice_id_array
-    from int_deposits_refunds__without_parent
+    from int_deposits_refunds__credit_note
 ),
 
 base_deposits_joined_ns as ( /* join ns and deposit liabilities*/
@@ -297,10 +306,8 @@ base_deposits_joined_ns as ( /* join ns and deposit liabilities*/
         coalesce(ns.ns_journal_entry_id_array, ns_shield_gp.ns_journal_entry_id_array) as ns_journal_entry_id_array,
         coalesce(ns.is_ns_automated_creation, ns_shield_gp.is_ns_automated_creation) as is_ns_automated_creation,
 
-        coalesce(ns.ns_usd_amount, ns_shield_gp.ns_usd_amount) as ns_usd_amount_support,
-        coalesce(ns.ns_lc_amount, ns_shield_gp.ns_lc_amount) as ns_lc_amount_support,
-        coalesce(ns_lc_amount_support, 0) as ns_lc_amount,
-        coalesce(ns_usd_amount_support, 0) as ns_usd_amount,
+        coalesce(coalesce(ns.ns_lc_amount, ns_shield_gp.ns_lc_amount), 0) as ns_lc_amount,
+        coalesce(coalesce(ns.ns_usd_amount, ns_shield_gp.ns_usd_amount), 0) as ns_usd_amount,
 
         coalesce(ns.ns_transaction_lines, ns_shield_gp.ns_transaction_lines) as ns_transaction_lines,
         l.invoice_id_array
@@ -353,10 +360,8 @@ base_refunds_joined_ns as (
         ns.ns_journal_entry_id_array,
         ns.is_ns_automated_creation,
 
-        ns.ns_usd_amount as ns_usd_amount_support,
-        ns.ns_lc_amount as ns_lc_amount_support,
-        coalesce(ns_lc_amount_support, 0) as ns_lc_amount,
-        coalesce(ns_usd_amount_support, 0) as ns_usd_amount,
+        coalesce(ns.ns_lc_amount, 0) as ns_lc_amount,
+        coalesce(ns.ns_usd_amount, 0) as ns_usd_amount,
 
         ns.ns_transaction_lines,
         l.invoice_id_array
@@ -417,10 +422,8 @@ only_ns as ( /* union NS JE that were not able to join in the CTE above, many ca
         null as ns_journal_entry_id_array,
         is_ns_automated_creation,
 
-        ns_usd_amount as ns_usd_amount_support,
-        ns_lc_amount as ns_lc_amount_support,
-        coalesce(ns_lc_amount_support, 0) as ns_lc_amount,
-        coalesce(ns_usd_amount_support, 0) as ns_usd_amount,
+        coalesce(ns_lc_amount, 0) as ns_lc_amount,
+        coalesce(ns_usd_amount, 0) as ns_usd_amount,
 
         ns_transaction_lines,
         null as invoice_id_array
@@ -471,14 +474,14 @@ final as ( /* add categorical fields and booleans descriptions */
     -- IDs
         {{ dbt_utils.generate_surrogate_key(['invoice_id','payment_currency', 'ns_invoice_id','ns_journal_entry_id',
             'deposit_currency', 'ns_transaction_id', 'ns_account_number', 'ns_reversal_date', 'ns_transaction_lines']) }}
-        as unique_key,
+            as unique_key,
         coalesce(invoice_id::string, ns_invoice_id::string) as invoice_id,
         ns_journal_entry_id,
         ns_account_number,
         round(ns_transaction_id, 0) as ns_transaction_id,
         round(contract_id, 0) as contract_id,
         round(organization_id, 0) as organization_id,
-        round(recipient_legal_entity_id, 0) recipient_legal_entity_id,
+        round(recipient_legal_entity_id, 0) as recipient_legal_entity_id,
         -- Strings
         case
             when invoice_id is not null and ns_transaction_id is not null then 'both'

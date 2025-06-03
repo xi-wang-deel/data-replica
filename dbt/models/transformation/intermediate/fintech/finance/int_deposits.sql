@@ -76,6 +76,15 @@ int_contracts_union as (
     from {{ ref('stg_deel_public__deleted_contracts') }}
 ),
 
+int_client_balance_transactions as (
+    select distinct adjusted_item_id as invoice_id
+    from {{ ref('int_client_balance_transactions') }}
+    where
+        cancelled_at is null
+        and available_at is not null
+        and adjusted_type in ('REFUND', 'DEPOSIT_REFUND', 'MANUAL_ADJUSTMENT', 'OVERPAYMENT', 'PAYMENT', 'EOR_FUNDING_PAY_OUT')
+),
+
 /* DEPOSITS */
 deposits_eor__hourly_report as (
     select
@@ -108,12 +117,16 @@ deposits_eor__hourly_report as (
 
         end as deposit_type,
 
-        coalesce(sum(hr.total), 0) as deposit_paid
+        coalesce(sum(ihr.total), 0) as amount,
+        coalesce(sum(ihr.total_usd), 0) as amount_usd
+
     from stg_deel_public__hourly_report as hr
         left join int_child_invoices as ci
             on hr.invoice_id = ci.invoice_id
         left join int_contracts_union as c
             on ci.contract_id = c.contract_id
+        left join int_hourly_report as ihr
+            on hr.hourly_report_id = ihr.hourly_report_id
     where
         c.contract_type = 'eor'
         and (
@@ -150,7 +163,8 @@ deposits_gp__hourly_report as ( /*GP invoices from hourly report */
         hr.invoice_id,
         ci.status,
         null as deposit_type,
-        coalesce(sum(hr.total), 0) as deposit_paid
+        coalesce(sum(hr.total), 0) as amount,
+        coalesce(sum(hr.total_usd), 0) as amount_usd,
     from int_hourly_report as hr
         left join int_child_invoices as ci
             on hr.invoice_id = ci.invoice_id
@@ -173,7 +187,8 @@ union_deposits as (
         invoice_id,
         deposit_type,
         status,
-        deposit_paid as amount,
+        amount,
+        amount_usd,
         'eor' as type,
         'deposit' as transaction_type,
         'hourly_report' as data_source,
@@ -188,6 +203,7 @@ union_deposits as (
         null as deposit_type,
         status,
         amount,
+        amount_usd,
         'eor' as type,
         'deposit' as transaction_type,
         'child_invoices' as data_source,
@@ -201,7 +217,8 @@ union_deposits as (
         invoice_id,
         deposit_type,
         status,
-        deposit_paid as amount,
+        amount,
+        amount_usd,
         'gp' as type,
         'deposit' as transaction_type,
         'hourly_report' as data_source,
@@ -215,7 +232,8 @@ union_deposits as (
         invoice_id,
         null as deposit_type,
         status,
-        total_shield_deposit_lc as amount,
+        amount,
+        amount_usd,
         'shield' as type,
         'deposit' as transaction_type,
         'int_fintech_child_invoices_shield' as data_source,
@@ -249,7 +267,8 @@ refunds_eor__standard as ( /* standard eor refunds */
         cj.contract_type,
         ud.status as refund_source_deposit_status,
 
-        cn.amount as refund_amount
+        cn.amount,
+        cn.amount_usd
 
     from stg_deel_public__eor_deposit_refunds as edr
         left join int_contracts_union as cj
@@ -283,7 +302,8 @@ refunds_eor__hourly_report_deposits as ( /*EOR refunds in the hourly report, but
         c.contract_type,
         ud.status as refund_source_deposit_status,
 
-        sum(hr.total) as refund_amount
+        sum(hr.total) as amount,
+        sum(hr.total_usd) as amount_usd
 
     from int_hourly_report as hr
         inner join int_credit_notes as cn
@@ -303,7 +323,7 @@ refunds_eor__hourly_report_deposits as ( /*EOR refunds in the hourly report, but
                 cn.invoice_id = re.credit_note_invoice_id
         )
     group by all
-    having refund_amount < 0
+    having sum(hr.total) < 0
 ),
 
 refunds_eor__credit_notes_in_hourly_report_refunds as ( /*credit notes from invoice.status = credited. They have a different hourly report type*/
@@ -317,7 +337,8 @@ refunds_eor__credit_notes_in_hourly_report_refunds as ( /*credit notes from invo
         c.contract_type,
         ud.status as refund_source_deposit_status,
 
-        sum(ud.amount * -1) as refund_amount /* for some credit notes just a portion of the amount is the deposit refund, but in the hourly report breakdown there isn't a breakdown*/
+        sum(ud.amount * -1) as amount, /* for some credit notes just a portion of the amount is the deposit refund, but in the hourly report breakdown there isn't a breakdown*/
+        sum(ud.amount_usd * -1) as amount_usd
     from int_credit_notes as cn
         inner join int_hourly_report as hr
             on cn.invoice_id = hr.invoice_id
@@ -351,7 +372,8 @@ refunds_gp as (
         c.contract_type,
         ci.status as refund_source_deposit_status,
 
-        cn.amount as refund_amount
+        cn.amount,
+        cn.amount_usd
 
     from int_credit_notes as cn
         inner join int_child_invoices as ci
@@ -363,31 +385,58 @@ refunds_gp as (
         and ci.type in ('GP_DEPOSIT', 'GP_DEPOSIT_STATEMENT')
 ),
 
-refunds_shield as (
-    select
+refunds_shield__one_shield_child_invoice as (
+    /* use distinct because one credit_note.refund_for might have many shield_child_invoice_id*/
+    select distinct
         cn.contract_id,
         cn.invoice_id,
 
         cn.refund_for as refund_for_invoice_id,
         s.status as refund_source_deposit_status,
 
-        cn.amount
+        cn.amount,
+        cn.amount_usd
+
     from int_credit_notes as cn
         left join int_fintech_child_invoices_shield as s
-            on cn.refund_for = s.invoice_id
+            on cn.refund_for = s.shield_child_invoice_id
     where
         s.total_shield_deposit_lc > 0
+        and s.count_shield_child_invoice = 1
+),
+
+refunds_shield__many_shield_child_invoice as (
+    /* use distinct because one credit_note.refund_for might have many shield_child_invoice_id*/
+    select distinct
+        cn.contract_id,
+        cn.invoice_id,
+
+        cn.refund_for as refund_for_invoice_id,
+        s.status as refund_source_deposit_status,
+
+        cn.amount,
+        cn.amount_usd
+
+    from int_credit_notes as cn
+        left join int_fintech_child_invoices_shield as s
+            on cn.refund_for = s.shield_child_invoice_id
+    where
+        s.total_shield_deposit_lc > 0
+        and s.count_shield_child_invoice > 1
+        and s.rn_count_shield_child_invoice = 1
 ),
 
 refunds_shield__without_credit_note as ( /* cases where the refund was done of platform and the status of the deposit shows that the deposit was refunded */
     select
         contract_id,
-        invoice_id,
-        invoice_id as refund_for_invoice_id,
+        coalesce(shield_child_invoice_id, invoice_id) as invoice_id,
+        coalesce(shield_child_invoice_id, invoice_id) as refund_for_invoice_id,
 
         status as refund_source_deposit_status,
 
-        total_shield_deposit_lc * -1 as amount
+        total_shield_deposit_lc * -1 as amount,
+        total_shield_deposit_usd * -1 as amount_usd
+
     from int_fintech_child_invoices_shield
     where
         has_deposit_refund = true
@@ -400,8 +449,9 @@ unioned_deposits_refunds as (
         invoice_id,
         null as refund_for_invoice_id,
         deposit_type,
-        null refund_source_deposit_status,
+        null as refund_source_deposit_status,
         amount,
+        amount_usd,
         type,
         transaction_type,
         data_source,
@@ -416,7 +466,8 @@ unioned_deposits_refunds as (
         refund_for_invoice_id,
         null as deposit_type,
         refund_source_deposit_status,
-        refund_amount as amount,
+        amount,
+        amount_usd,
         'eor' as type,
         'refund' as transaction_type,
         'credit_note' as data_source,
@@ -431,7 +482,8 @@ unioned_deposits_refunds as (
         refund_for_invoice_id,
         null as deposit_type,
         refund_source_deposit_status,
-        refund_amount as amount,
+        amount,
+        amount_usd,
         'eor' as type,
         'refund' as transaction_type,
         'hourly_report' as data_source,
@@ -446,7 +498,8 @@ unioned_deposits_refunds as (
         refund_for_invoice_id,
         null as deposit_type,
         refund_source_deposit_status,
-        refund_amount as amount,
+        amount,
+        amount_usd,
         'eor' as type,
         'refund' as transaction_type,
         'hourly_report' as data_source,
@@ -461,11 +514,13 @@ unioned_deposits_refunds as (
         refund_for_invoice_id,
         null as deposit_type,
         refund_source_deposit_status,
-        refund_amount as amount,
+        amount,
+        amount_usd,
         'gp' as type,
         'refund' as transaction_type,
         'credit_note' as data_source,
-        '5.1 credit_note.type in (CREDIT_NOTE, CREDIT_STATEMENT) and deposit_child_invoice.type in (GP_DEPOSIT, GP_DEPOSIT_STATEMENT)' as data_description
+        '5.1 credit_note.type in (CREDIT_NOTE, CREDIT_STATEMENT) and deposit_child_invoice.type in (GP_DEPOSIT, GP_DEPOSIT_STATEMENT)'
+            as data_description
     from refunds_gp
 
     union all
@@ -476,12 +531,31 @@ unioned_deposits_refunds as (
         refund_for_invoice_id,
         null as deposit_type,
         refund_source_deposit_status,
-        amount as amount,
+        amount,
+        amount_usd,
         'shield' as type,
         'refund' as transaction_type,
         'credit_note' as data_source,
-        '6.1 credit_note.refund for exists in int_fintech_child_invoices_shield where total_shield_deposit_lc > 0' as data_description
-    from refunds_shield
+        '6.1 credit_note.refund for exists in int_fintech_child_invoices_shield where total_shield_deposit_lc > 0 and count_shield_child_invoice = 1'
+            as data_description
+    from refunds_shield__one_shield_child_invoice
+
+    union all
+
+    select
+        contract_id,
+        invoice_id as invoice_id,
+        refund_for_invoice_id,
+        null as deposit_type,
+        refund_source_deposit_status,
+        amount,
+        amount_usd,
+        'shield' as type,
+        'refund' as transaction_type,
+        'credit_note' as data_source,
+        '6.2 credit_note.refund for exists in int_fintech_child_invoices_shield where total_shield_deposit_lc > 0 and count_shield_child_invoice > 1'
+            as data_description
+    from refunds_shield__many_shield_child_invoice
 
     union all
 
@@ -492,6 +566,7 @@ unioned_deposits_refunds as (
         null as deposit_type,
         refund_source_deposit_status,
         amount,
+        amount_usd,
         'shield' as type,
         'refund' as transaction_type,
         'int_fintech_child_invoices_shield' as data_source,
@@ -523,10 +598,12 @@ final as (
         hr.refund_source_deposit_status,
         c.status as contract_status,
         -- Numerics
-        hr.amount as amount,
-        hr.amount * div0(i.amount_usd, i.amount) as amount_usd,
+        hr.amount,
+        hr.amount_usd,
         -- Booleans
         coalesce(r.is_refunded_off_platform, false) as is_refunded_off_platform,
+        coalesce(cb.invoice_id is not null, false) as is_from_client_balance,
+
         -- Dates
         -- Timestamps
         i.issued_at, --this is capturing the deposit.invoice_id for shield refunds
@@ -541,6 +618,10 @@ final as (
             on hr.contract_id = r.contract_id
         left join int_contracts_union as c
             on hr.contract_id = c.contract_id
+        left join int_client_balance_transactions as cb
+            on i.parent_invoice_id = cb.invoice_id
+    where
+        i.status not in ('cancelled', 'failed')
 )
 
 select *

@@ -23,7 +23,15 @@ Unique identifier for the shield deposit refund event linked to the contract
 {% enddocs %}
 
 {% docs int_fintech_child_invoices_shield__credit_note_invoice_id %}
-Identifier for the credit note invoice related to the refund process
+Identifier for the credit note invoice related to the refund process, from the invoice_id
+{% enddocs %}
+
+{% docs int_fintech_child_invoices_shield__shield_credit_note_invoice_id %}
+Identifier for the credit note invoice related to the refund process, from the shield_child_invoice_id
+{% enddocs %}
+
+{% docs int_fintech_child_invoices_shield__refund_statement_invoice_id %}
+Identifier for the refund statement related to the refund process 
 {% enddocs %}
 
 {% docs int_fintech_child_invoices_shield__shield_payment_method %}
@@ -40,6 +48,14 @@ Status of the refund invoice for shield deposits
 
 {% docs int_fintech_child_invoices_shield__deposit_refund_source %}
 Source that the model uses to define the refund: credit note, off-platform or deposit status
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__amount %}
+Internal invoice amount
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__amount_usd %}
+Internal invoice USD amount
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__shield_amount %}
@@ -61,6 +77,10 @@ Deel shield fee, Revenue stream id ('5') realized by deel, in USD
 {% docs int_fintech_child_invoices_shield__count_shield_child_invoice %}
 Count of shield child invoices. 
 Link between the invoice and shield_msa_invoice_id OR shield_source_contract_id
+{% enddocs %}
+
+{% docs int_fintech_child_invoices_shield__rn_count_shield_child_invoice %}
+Row number of the shield_child_invoice_id, used in downstream models to join with duplicates
 {% enddocs %}
 
 {% docs int_fintech_child_invoices_shield__total_shield_deposit_lc %}

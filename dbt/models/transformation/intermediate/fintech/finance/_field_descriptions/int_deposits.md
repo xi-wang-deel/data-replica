@@ -80,6 +80,10 @@ Value of the deposit or refund converted to USD
 Indicates whether the deposit was refunded outside of the Deel platform
 {% enddocs %}
 
+{% docs int_deposits__is_from_client_balance %}
+Indicates whether the deposit transaction was done through the client balance
+{% enddocs %}
+
 {% docs int_deposits__issued_at %}
 Timestamp when the invoice was issued
 {% enddocs %}

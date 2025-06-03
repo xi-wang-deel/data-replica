@@ -31,7 +31,8 @@ int_payment_statements as (
 int_credit_notes_refund_for as (
     select
         refund_for,
-        invoice_id
+        invoice_id,
+        parent_invoice_id
     from {{ ref('int_credit_notes') }}
     qualify
         row_number() over (partition by refund_for order by paid_at asc) = 1 -- 3 cases with more than 1 credit note per deposit
@@ -56,7 +57,25 @@ base_shield_hr as ( --all invoices with an shield_source_invoice_id
         shield_source_invoice_id is not null
 ),
 
-base_shield_hr_amount_new_logic as ( -- for each invoice and contract, split in columns the shield hourly report types
+int_hourly_report_filtered as (
+    select
+        *,
+        count(*) over (partition by shield_source_invoice_id) as count_shield_source_invoice_id,
+        case
+            when count_shield_source_invoice_id = 1 then true
+            when count_shield_source_invoice_id > 1 and status in ('cancelled', 'not_payable') then false
+            else true
+        end as hourly_report_new_shield_filter
+    from int_hourly_report
+    qualify
+        /*
+            exclude duplicate cases when a shield_source_invoice_id has many invoices with invalid statuses (cancelled and not_payable)
+            but we need to keep cases where it has only one line and the invoice.status is paid and the hourly_report.status is 'not_payable'
+        */
+        hourly_report_new_shield_filter = true
+),
+
+base_hr_amount_per_invoice as ( -- for each invoice and contract, split in columns the shield hourly report types
     select
         ihr.invoice_id,
         ci.status,
@@ -87,7 +106,7 @@ base_shield_hr_amount_new_logic as ( -- for each invoice and contract, split in 
     group by all
 ),
 
-base_shield_hr_amount_old_logic_filtered as (
+base_hr_amount_per_invoice_filtered as (
     select
         /* For the old logic, when the shield_source_invoice_id has to two or more invoices, we need to filter out the cancelled invoices to not double counting the deposit amount */
         *,
@@ -96,11 +115,11 @@ base_shield_hr_amount_old_logic_filtered as (
             when count_shield_source_invoice_id = 1 then true
             when count_shield_source_invoice_id > 1 and status = 'cancelled' then false
             else true
-        end as shield_old_logic_filter
-    from base_shield_hr_amount_new_logic
+        end as hourly_report_aggregated_filter
+    from base_hr_amount_per_invoice
 ),
 
-base_shield_hr_amount_old_logic as ( -- old logic aggregates using only shield_source_invoice_id and shield_source_contract_id
+base_hr_amount_per_shield_source_invoice as ( -- old logic aggregates using only shield_source_invoice_id and shield_source_contract_id
     select
         shield_source_invoice_id,
         shield_source_contract_id,
@@ -115,15 +134,18 @@ base_shield_hr_amount_old_logic as ( -- old logic aggregates using only shield_s
         sum(others_hourly_amount_usd) as others_hourly_amount_usd,
         sum(others_hourly_amount_lc) as others_hourly_amount_lc
 
-    from base_shield_hr_amount_old_logic_filtered
+    from base_hr_amount_per_invoice_filtered
     where
-        shield_old_logic_filter = true
+        hourly_report_aggregated_filter = true
     group by all
 ),
 
 base_new_shield as ( --new shield design from 2023-10 where the internal invoices is paid and does not have a parent_invoice_id
     select
-        'shield_without_parent_invoice_id' as type,
+        case
+            when hr.status in ('not_payable') then 'shield_without_parent_invoice_id__not_payable'
+            else 'shield_without_parent_invoice_id'
+        end as type,
         hr.invoice_id as hr_invoice_id,
         fi.invoice_id as invoice_id,
         fi.contract_id,
@@ -157,12 +179,12 @@ base_new_shield as ( --new shield design from 2023-10 where the internal invoice
 
         0 as extra_shield_source_contract_id
 
-    from int_hourly_report as hr
+    from int_hourly_report_filtered as hr
         left join int_child_invoices as fi -- internal invoice
             on hr.shield_source_invoice_id = fi.invoice_id
         left join int_child_invoices as fi_shield
             on hr.invoice_id = fi_shield.invoice_id
-        left join base_shield_hr_amount_new_logic as sha
+        left join base_hr_amount_per_invoice_filtered as sha
             on
                 hr.invoice_id = sha.invoice_id
                 and hr.shield_source_invoice_id = sha.shield_source_invoice_id
@@ -170,14 +192,18 @@ base_new_shield as ( --new shield design from 2023-10 where the internal invoice
     where
         hr.type in ('shield_service', 'deposit')
         and hr.invoice_id is not null
-        and hr.status not in ('declined', 'not_payable')
+        and hr.status not in ('declined')
+        and fi_shield.status not in ('cancelled')
         and fi.invoice_id is not null
         and fi.parent_invoice_id is null
 ),
 
 base_old_shield as ( -- old shield logic (before 2023-10), using the shield_msa_invoice_id to link the payment_method = internal with the msa invoice
     select
-        'shield_with_parent_invoice_id' as type,
+        case
+            when p.shield_msa_invoice_id is null then 'shield_without_hr_source_and_msa_invoice'
+            else 'shield_with_parent_invoice_id'
+        end as type,
         p.invoice_id as hr_invoice_id,
         i.invoice_id,
         i.contract_id,
@@ -213,11 +239,11 @@ base_old_shield as ( -- old shield logic (before 2023-10), using the shield_msa_
             on i.parent_invoice_id = p.invoice_id
         left join int_child_invoices as fi --msa invoice
             on p.shield_msa_invoice_id = fi.invoice_id
-        left join base_shield_hr_amount_old_logic as sha
+        left join base_hr_amount_per_shield_source_invoice as sha
             on
                 i.invoice_id = sha.shield_source_invoice_id
                 and i.contract_id = sha.shield_source_contract_id
-        left join base_shield_hr_amount_new_logic as extra_sha
+        left join base_hr_amount_per_invoice_filtered as extra_sha
             on
                 fi.invoice_id = extra_sha.invoice_id
                 and extra_sha.is_extra_management_fee = true
@@ -254,10 +280,12 @@ final as (
         c.shield_contract_id,
         iff(c.invoice_rn = 1, c.extra_shield_source_contract_id, null) as extra_shield_source_contract_id,
         sdr.shield_deposit_refund_id,
-        cn.invoice_id as credit_note_invoice_id,
-
+        cn1.invoice_id as credit_note_invoice_id,
+        cn2.invoice_id as shield_credit_note_invoice_id,
+        coalesce(cn2.parent_invoice_id, cn1.parent_invoice_id) as refund_statement_invoice_id,
         -- Strings
         c.type,
+        fi.payment_method,
         c.shield_payment_method,
         c.status,
         c.shield_status,
@@ -279,6 +307,8 @@ final as (
                 then 'deposit_status'
         end as deposit_refund_source,
         -- Numerics
+        fi.amount,
+        fi.amount_usd,
         c.shield_amount,
         c.shield_amount_usd,
         c.total_shield_service_usd,
@@ -292,6 +322,7 @@ final as (
         coalesce(sf.deel_shield_fee_lc, 0) as deel_shield_fee_lc,
         coalesce(sf.deel_shield_fee_usd, 0) as deel_shield_fee_usd,
         count(*) over (partition by c.shield_child_invoice_id) as count_shield_child_invoice,
+        row_number() over (partition by c.shield_child_invoice_id order by fi.issued_at) as rn_count_shield_child_invoice,
         coalesce(sf_extra.deel_shield_fee_lc, 0) as deel_shield_extra_fee_lc,
         coalesce(sf_extra.deel_shield_fee_usd, 0) as deel_shield_extra_fee_usd,
 
@@ -310,8 +341,10 @@ final as (
     from int_shield_child_invoices as c
         left join int_child_invoices as fi
             on c.invoice_id = fi.invoice_id
-        left join int_credit_notes_refund_for as cn
-            on c.invoice_id = cn.refund_for
+        left join int_credit_notes_refund_for as cn1
+            on c.invoice_id = cn1.refund_for
+        left join int_credit_notes_refund_for as cn2
+            on c.shield_child_invoice_id = cn2.refund_for
 
         left join int_child_invoices as fi2 ---- join to retrieve issued and paid timestamps
             on c.shield_child_invoice_id = fi2.invoice_id

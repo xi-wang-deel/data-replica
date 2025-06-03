@@ -56,6 +56,14 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices_shield__credit_note_invoice_id") }}
 
+      - name: shield_credit_note_invoice_id
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__shield_credit_note_invoice_id") }}
+
+      - name: refund_statement_invoice_id
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__refund_statement_invoice_id") }}          
+
       - name: type
         description: |
           {{ doc("stg_deel_public__invoice__type") }}
@@ -79,6 +87,14 @@ models:
       - name: deposit_refund_source
         description: |
           {{ doc("int_fintech_child_invoices_shield__deposit_refund_source") }}
+
+      - name: amount
+        description: |
+          {{ doc("int_fintech_child_invoices__amount") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__amount_usd") }}
 
       - name: shield_amount
         description: |
@@ -123,6 +139,10 @@ models:
       - name: count_shield_child_invoice
         description: |
           {{ doc("int_fintech_child_invoices_shield__count_shield_child_invoice") }}
+
+      - name: rn_count_shield_child_invoice
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__rn_count_shield_child_invoice") }}          
 
       - name: deel_shield_extra_fee_lc
         description: |
