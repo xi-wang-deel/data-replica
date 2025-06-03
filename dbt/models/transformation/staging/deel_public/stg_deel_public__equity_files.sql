@@ -26,3 +26,4 @@ with final as (
 
 select *
 from final
+qualify row_number() over (partition by file_id order by created_at desc) = 1
