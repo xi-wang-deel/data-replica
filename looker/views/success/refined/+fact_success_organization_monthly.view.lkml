@@ -557,9 +557,18 @@ view: +fact_success_organization_monthly {
   }
 
   ### REVENUE ###
+  measure: mrr_mom {
+    group_label: "Revenue Metrics"
+    label: "MRR MoM"
+    description: "Reflects SaaS revenue compared to the previous month."
+    sql: ${mrr_mom_};;
+    type: sum
+    value_format_name: usd_0
+  }
+
   measure: mrr_at_risk_mom {
     group_label: "Revenue Metrics"
-    label: "MRR At Risk"
+    label: "MRR At Risk MoM"
     description: "MRR flagged as at risk, indicating revenue from orgs/products at risk compared to the previous month."
     sql: ${mrr_at_risk_mom_};;
     type: sum
@@ -568,7 +577,7 @@ view: +fact_success_organization_monthly {
 
   measure: mrr_churned_mom {
     group_label: "Revenue Metrics"
-    label: "MRR Churned"
+    label: "MRR Churned MoM"
     description: "MRR lost due to organizations/products churned, compared to the previous month."
     sql: ${mrr_churned_mom_};;
     type: sum
@@ -577,7 +586,7 @@ view: +fact_success_organization_monthly {
 
   measure: mrr_contracted_mom {
     group_label: "Revenue Metrics"
-    label: "MRR Contracted"
+    label: "MRR Contracted MoM"
     description: "MRR reduction from current customers compared to the previous month."
     sql: ${mrr_contracted_mom_};;
     type: sum
@@ -586,7 +595,7 @@ view: +fact_success_organization_monthly {
 
   measure: mrr_expanded_mom {
     group_label: "Revenue Metrics"
-    label: "MRR Expanded"
+    label: "MRR Expanded MoM"
     description: "MRR expansion among existing customers compared to the previous month."
     sql: ${mrr_expanded_mom_};;
     type: sum
@@ -595,7 +604,7 @@ view: +fact_success_organization_monthly {
 
   measure: mrr_new_mom {
     group_label: "Revenue Metrics"
-    label: "MRR New"
+    label: "MRR New MoM"
     description: "MRR gained from new business, reflecting revenue from new SaaS orgs/products compared to the previous month."
     sql: ${mrr_new_mom_};;
     type: sum
@@ -604,7 +613,7 @@ view: +fact_success_organization_monthly {
 
   measure: mrr_returned_mom {
     group_label: "Revenue Metrics"
-    label: "MRR Returned"
+    label: "MRR Returned MoM"
     description: "MRR returned, reflecting revenue from organizations/products that returned to active SaaS this month after previously being at risk. Compared to the previous month."
     sql: ${mrr_returned_mom_};;
     type: sum
@@ -613,7 +622,7 @@ view: +fact_success_organization_monthly {
 
   measure: mrr_won_back_mom {
     group_label: "Revenue Metrics"
-    label: "MRR Won Back"
+    label: "MRR Won Back MoM"
     description: "MRR regained from won-back organizations/products, compared to the previous month."
     sql: ${mrr_won_back_mom_};;
     type: sum

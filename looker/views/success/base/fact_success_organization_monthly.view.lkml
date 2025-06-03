@@ -612,6 +612,16 @@ view: fact_success_organization_monthly {
     hidden: yes
   }
 
+  dimension: mrr_mom_ {
+    group_label: "Organization Dimensions"
+    label: "MRR MoM"
+    type: number
+    sql: ${TABLE}.mrr_mom ;;
+    description: "Reflects SaaS revenue compared to the previous month."
+    value_format_name: usd_0
+    hidden: yes
+  }
+
   dimension: mrr_at_risk_mom_ {
     group_label: "Organization Dimensions"
     label: "MRR At Risk MoM"
