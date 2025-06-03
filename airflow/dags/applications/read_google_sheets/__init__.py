@@ -1,7 +1,7 @@
 from datetime import datetime
 from airflow.decorators import dag, task
 from airflow.operators.python import get_current_context
-from applications.read_google_sheets.config import dag_default_args, Schedules, ingest_google_sheet, ingestion_configs
+from applications.read_google_sheets.utils import dag_default_args, Schedules, ingest_google_sheet, ingestion_configs
 from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.utils.slack_utils import slack
 import logging
@@ -32,12 +32,19 @@ for schedule in Schedules:
             schedule_configs = [config for config in ingestion_configs if config["schedule"] == dag_schedule]
             return schedule_configs
 
-        @task(map_index_template="{{ sheet_name }}", retries=1, retry_delay=60)
+        @task(
+            map_index_template="{{ table_name }}",
+            retries=1,
+            retry_delay=300,
+            on_failure_callback=slack.send_gsheet_ingestion_failure_alert,
+        )
         def load_gsheet_to_snowflake(**kwargs):
             config = kwargs["config"]
             context = get_current_context()
-            sheet_name = config["sheet_name"].replace(" ", "_").lower()
-            context["sheet_name"] = sheet_name
+            table_name = config["table_name"].replace(" ", "_").lower()
+            owner = config["owner"]
+            context["table_name"] = table_name
+            context["owner"] = owner
             ingest_google_sheet(**config)
 
         @task

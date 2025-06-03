@@ -360,10 +360,13 @@ jobs:
       ALERTS_CONFIG: "airflow/dags/notifications/slack_alerts_config.yaml"
       DBT_CONFIG: "airflow/dags/dbt_dags/dbt_dynamic_dags/config.yaml"
       SFTP_CONFIG: "airflow/dags/send/send_dynamic_sftp/config.yaml"
+      GSHEETS_CONFIG: "airflow/dags/applications/read_google_sheets/config.yaml"
       DEV_REQUIREMENTS: "dev_requirements.txt"
       GITHUB_WORKSPACE: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@v3
+      - uses: ./.github/actions/aws-credentials-setup
+      - uses: ./.github/actions/get-secrets
       - uses: actions/setup-python@v4
         with:
           python-version: ${{ env.PYTHON_VERSION }}
@@ -398,6 +401,15 @@ jobs:
             python3 orchestration/lint_configs/lint_dynamic_sftp.py
           else
             echo "No changes in send_dynamic_sftp/config.yaml. Exiting..."
+          fi
+
+      - name: validate read google sheets
+        run: |
+          if [[ $CHANGED_FILES[[@]] =~ $GSHEETS_CONFIG ]]
+          then
+            python3 orchestration/lint_configs/lint_google_sheet_ingestion.py
+          else
+            echo "No changes in read_google_sheets/config.yaml. Exiting..."
           fi
 
       - name: Set up Python 3.9

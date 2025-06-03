@@ -4,6 +4,7 @@ from deel_custom_packages.hooks.processing.ingestion.gsheet_ingestion_hook impor
 from enum import Enum
 import json
 import os
+import yaml
 
 
 class Schedules(Enum):
@@ -18,33 +19,20 @@ class Schedules(Enum):
 
 
 raw_db = os.getenv("RAW_DB", "DEV_RAW")
-schema = "google_sheets"
-ingestion_configs = [
-    {
-        "sheet_name": "test_sheet",
-        "sheet_url": "https://docs.google.com/spreadsheets/d/1p08gPSwm5CMnbiqTzWGW-7ay5uojD8PHnWbc7b6fJ70/edit?gid=1531355575#gid=1531355575", # noqa
-        "named_range": "Main",
-        "database": raw_db,
-        "schema": schema,
-        "schedule": Schedules.HOURS_01.value,
-    },
-    {
-        "sheet_name": "test_safeguard_policy_cyles",
-        "sheet_url": "https://docs.google.com/spreadsheets/d/1PHgZrminZXhN-1V7Oq4g2vx1Ykeg_hHfZ3F3Jj40U48/edit?gid=0#gid=0",  # noqa
-        "named_range": "FivetranIngestion",
-        "database": raw_db,
-        "schema": schema,
-        "schedule": Schedules.HOURS_01.value,
-    },
-    {
-        "sheet_name": "test_HORSEMAN_SUBREGION_SQO_TARGETS",
-        "sheet_url": "https://docs.google.com/spreadsheets/d/1EZdxRz_X_RICbB1ZTvNx9maj9mfzQaLCiQeWNYHdGbw",
-        "named_range": "MonthlySQOTargets",
-        "database": raw_db,
-        "schema": schema,
-        "schedule": Schedules.HOURS_06.value,
-    },
-]
+schema = "google_sheets_v2"
+current_dir = os.path.dirname(os.path.abspath(__file__))
+abs_config_path = os.path.join(current_dir, "config.yaml")
+with open(abs_config_path, "r") as file:
+    ingestion_configs_raw = yaml.safe_load(file)
+
+ingestion_configs = []
+for raw_config in ingestion_configs_raw:
+    config = raw_config.copy()
+    config["schedule"] = Schedules[raw_config["schedule"]].value
+    config["database"] = raw_db
+    config["schema"] = schema
+    ingestion_configs.append(config)
+    print(config)
 
 dag_default_args = {
     "owner": get_owner("data_platform"),
@@ -63,7 +51,7 @@ def get_service_account_info():
 
 
 def ingest_google_sheet(
-    sheet_name: str,
+    table_name: str,
     sheet_url: str,
     named_range: str,
     database: str,
@@ -75,7 +63,7 @@ def ingest_google_sheet(
     """
 
     hook = GSheetIngestionHook(
-        sheet_name=sheet_name,
+        sheet_name=table_name,
         sheet_url=sheet_url,
         named_range=named_range,
         database=database,

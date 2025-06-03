@@ -3,7 +3,7 @@ from airflow.models import DagRun, Variable
 from airflow.utils.state import DagRunState
 from airflow.models.taskinstance import TaskInstance
 from airflow.providers.slack.operators.slack import SlackAPIPostOperator
-from dag_owners.owners import get_owner_slack_id
+from dag_owners.owners import get_owner, get_owner_slack_id
 from deel_custom_packages.utils.airflow_utils import log
 from deel_custom_packages.utils.aws_utils import Secrets
 from deel_custom_packages.utils.dbt_utils import parse_dbt_run_log
@@ -32,7 +32,7 @@ class SlackMessages:
         self.is_prod = Variable.get("is_prod", "false").lower() == "true"
         self.default_channel = "C02CWS21V5G" if self.is_prod else TEST_SLACK_CHANNEL  # airflow -prod
 
-    def __get_log_url(self, context: Dict[str, Any]) -> str:
+    def __get_log_url(self, context: Dict[str, Any], object_type: str = "dag") -> str:
         """
         Retrieves the log URL for a task instance from the provided context.
 
@@ -53,7 +53,12 @@ class SlackMessages:
         BASE_URL_ENV_VAR = "AIRFLOW__WEBSERVER__BASE_URL"
         PUBLIC_URL_ENV_VAR = "AIRFLOW_PUBLIC_URL"
         ti = context["task_instance"]
-        context_log_url = context.get("dag_run").get_task_instance(ti.task_id).log_url
+        if object_type == "dag":
+            context_log_url = context.get("dag_run").get_task_instance(ti.task_id).log_url
+        elif object_type == "task":
+            context_log_url = ti.log_url
+        else:
+            raise ValueError(f"Invalid object type: {object_type}")
         webserver_base_url = os.getenv(BASE_URL_ENV_VAR, "")
         airflow_public_url = os.getenv(PUBLIC_URL_ENV_VAR, "https://airflow-webserver.prod.deel")
 
@@ -97,7 +102,7 @@ class SlackMessages:
         Function to be used on_failure_callback var on airflow task operators.
         """
         ti = context["task_instance"]
-        log_url = self.__get_log_url(context)
+        log_url = self.__get_log_url(context=context)
         msg = (
             f":octagonal_sign: <!here> *{ti.operator} failure!*\n"
             f"The DAG *_{ti.dag_id}_* failed!\n"
@@ -183,7 +188,7 @@ class SlackMessages:
                 task=context.get("task_instance").task_id.split(".")[-1],
                 dag=dag_id,
                 exec_date="{0:%Y-%m-%d %H:%M:%S}".format(context.get("data_interval_start")),
-                log_url=f'<{self.__get_log_url(context)}|*Task logs*>',
+                log_url=f'<{self.__get_log_url(context=context)}|*Task logs*>',
                 emoji=":arrow_up_small:" if scalate_config else "",
                 owner_slack_id=owner_slack_id,
             )
@@ -293,7 +298,7 @@ class SlackMessages:
             for i in range(len(filtered_df)):
                 row = filtered_df.iloc[[i]]
                 dag_id = context.get("task_instance").dag_id
-                log_url = self.__get_log_url(context)
+                log_url = self.__get_log_url(context=context)
                 oncall = ", ".join(SlackFormatter.format_slack_id(slack_id) for slack_id in get_ae_oncall())
                 owner = row.iloc[0]["model_owner"] or "this team"
                 row_without_owner = row.drop(columns="model_owner")
@@ -414,11 +419,32 @@ class SlackMessages:
                 task=context.get("task_instance").task_id.split(".")[-1],
                 dag=dag_id,
                 exec_date="{0:%Y-%m-%d %H:%M:%S}".format(context.get("data_interval_start")),
-                log_url=f'<{self.__get_log_url(context)}|*Task logs*>',
+                log_url=f'<{self.__get_log_url(context=context)}|*Task logs*>',
                 owner_slack_id=owner_slack_id,
             )
 
         self.send_message(message=slack_msg, context=context, channel="C06E8Q1SF1R")
+
+    def send_gsheet_ingestion_failure_alert(self, context: Dict[str, Any]):
+        """
+        Sends a failure alert message for a dag. To be used as a DAG `on_failure_callback` method
+        """
+        owner_slack_group_name = context.get("owner")
+        owner_slack_id = get_owner_slack_id(owner_name=get_owner(owner_name=owner_slack_group_name))
+        table_name = context.get("table_name")
+        dag_id = context.get("task_instance").dag_id
+        task = context.get("task_instance").task_id.split(".")[-1]
+        exec_date = "{0:%Y-%m-%d %H:%M:%S}".format(context.get("data_interval_start"))
+
+        slack_msg = (
+            f"Hi {SlackFormatter.format_slack_id(slack_id=owner_slack_id)}\n"
+            f"The google sheet ingestion for *{table_name}* on the *{dag_id}* dag failed!\n"
+            f"*Task*: {task}\n"
+            f"*Execution Time*: {exec_date} UTC\n"
+            f":scroll: <{self.__get_log_url(context=context, object_type='task')}|*Task logs*>"
+        )
+
+        self.send_message(message=slack_msg, context=context)
 
 
 class SlackFormatter:

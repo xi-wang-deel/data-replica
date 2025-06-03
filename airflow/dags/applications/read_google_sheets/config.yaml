@@ -1,0 +1,19 @@
+# config file for google ingestions
+# requires 5 field
+#   table_name - destination table name
+#   sheet_url - The sheet url to be ingested
+#   named_range - The named range to ingest from the sheet
+#   schedule (Any of MINUTES_15, MINUTES_30, HOURS_01, HOURS_02, HOURS_03, HOURS_06, HOURS_12, DAYS_01)
+#   owner (Any owner from dbt/groups.yml)
+
+- table_name: safeguard_policy_cyles
+  sheet_url: https://docs.google.com/spreadsheets/d/1PHgZrminZXhN-1V7Oq4g2vx1Ykeg_hHfZ3F3Jj40U48/edit?gid=0#gid=0
+  named_range: FivetranIngestion
+  schedule: HOURS_06
+  owner: payroll
+
+- table_name: horseman_subregion_sqo_targets
+  sheet_url: https://docs.google.com/spreadsheets/d/1EZdxRz_X_RICbB1ZTvNx9maj9mfzQaLCiQeWNYHdGbw/edit?gid=2018268779#gid=2018268779
+  named_range: MonthlySQOTargets
+  schedule: HOURS_06
+  owner: marketing
