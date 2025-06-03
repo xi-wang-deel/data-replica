@@ -1,9 +1,8 @@
--- rpt_revenue_reconciliation
+-- int_netsuite_reconciliation_revenue
 
 {{ config(
     materialized = 'table',
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'revenue_reconciliation',
+    schema = 'fintech',
     tags = ['daily']
 ) }}
 
@@ -14,13 +13,13 @@ with revenue_stream_mapping as (
         m.is_primary_netsuite_account_number as is_primary_ns_account_number,
         rs.new_revenue_stream as revenue_stream_name
     from {{ ref('revenue_reconciliation_mapping') }} as m
-        left join {{ ref('dim_revenue_stream') }} as rs
+        left join {{ ref('stg_deel_revenue__revenue_streams') }} as rs
             on m.revenue_stream_id = rs.revenue_stream_id
 ),
 
 fr_data_with_invoices as (
     select
-        'fact_revenues' as source,
+        'fact_revenues_base' as source,
         fr.revenue_stream_id,
         m.ns_account_number,
         m.is_primary_ns_account_number,
@@ -37,21 +36,19 @@ fr_data_with_invoices as (
         listagg(distinct fr.currency, ', ') as fr_currency,
         listagg(distinct fr.fx_rate, ', ') as fr_fx_rate
 
-    from {{ ref('fact_revenues') }} as fr
+    from {{ ref('fact_revenues_base') }} as fr
         inner join revenue_stream_mapping as m
             on
                 fr.revenue_stream_id = m.revenue_stream_id
                 and m.revenue_stream_id is not null -- only include revenue streams in the mapping
-
     where fr.invoice_id is not null
-
     group by all
     having (fr_lc_amount != 0 or fr_usd_amount != 0)
 ),
 
 fr_data_no_invoices as (
     select
-        'fact_revenues' as source,
+        'fact_revenues_base' as source,
         fr.revenue_stream_id,
         m.ns_account_number,
         m.is_primary_ns_account_number,
@@ -68,7 +65,7 @@ fr_data_no_invoices as (
         fr.currency::string as fr_currency,
         fr.fx_rate::string as fr_fx_rate
 
-    from {{ ref('fact_revenues') }} as fr
+    from {{ ref('fact_revenues_base') }} as fr
         inner join revenue_stream_mapping as m
             on
                 fr.revenue_stream_id = m.revenue_stream_id
@@ -89,9 +86,9 @@ fr_data as (
 ns_data_raw as (
     select *
     from {{ ref('int_netsuite_transaction_lines') }} as tl
-    where
-        reversal_date is null
-        and exists (select 1 from revenue_stream_mapping as rsm where tl.account_number = rsm.ns_account_number::string)
+    inner join revenue_stream_mapping as rsm
+        on tl.account_number = rsm.ns_account_number::string
+    where tl.reversal_date is null
 ),
 
 ns_data_with_invoices as (
@@ -208,17 +205,15 @@ match_fill as (
                 mb.ns_account_number = ns.ns_account_number
                 and mb.invoice_id = ns.invoice_id
 
-    -- when the source is fact_revenues only, only keep the row where is_primary_ns_account_number
+    -- when the source is fact_revenues_base only, only keep the row where is_primary_ns_account_number
     -- this matters when 1 revenue stream is mapped to many netsuite account numbers
-    where iff(coalesce(mb.source, fr.source, ns.source) = 'fact_revenues', fr.is_primary_ns_account_number = true, true)
+    where iff(coalesce(mb.source, fr.source, ns.source) = 'fact_revenues_base', fr.is_primary_ns_account_number = true, true)
 ),
 
 match_enrich as (
     select
         mf.*,
-
         listagg(rsm.revenue_stream_name, ' + ') as revenue_stream_name,
-
         {{ dbt_utils.generate_surrogate_key(['mf.source', 'mf.ns_account_number', 'mf.list_revenue_keys',
         'mf.list_ns_transaction_line_unique_keys']) }} as primary_key
 
@@ -253,7 +248,7 @@ final as (
         case
             when invoice_id is null and usd_amount_estimate >= 0 then 'Case 9: no invoice ID and positive revenue'
             when invoice_id is null and usd_amount_estimate < 0 then 'Case 10: no invoice ID and negative revenue'
-            when source = 'fact_revenues' then 'Case 7: fact_revenues only'
+            when source = 'fact_revenues_base' then 'Case 7: fact_revenues_base only'
             when source = 'netsuite' then 'Case 8: netsuite only'
             when is_revenue_date_match = true and is_usd_amount_approximate_match = true then 'Case 1: date match, USD revenue match'
             when is_revenue_date_match = true and is_lc_amount_approximate_match = true then 'Case 2: date match, LC revenue match'

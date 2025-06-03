@@ -13,6 +13,6 @@
 
     select
         *
-    from {{ ref('rpt_revenue_reconciliation') }}
+    from {{ ref('reconciliation_revenue') }}
 
 {% endsnapshot %}
