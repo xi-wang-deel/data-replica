@@ -29,11 +29,6 @@ CONFIG = {
         "file_format": "csv_format",
         "schema": "dbt_deel_admin_panel",
     },
-    "admin_panel_sales_crediting_bookings_live": {
-        "s3_path": "external_data/admin_panel/admin_panel_sales_crediting_bookings_live",
-        "file_format": "csv_format",
-        "schema": "dbt_deel_admin_panel",
-    },
     "admin_panel_sales_crediting_arr_live": {
         "s3_path": "external_data/admin_panel/admin_panel_sales_crediting_arr_live",
         "file_format": "csv_format",
