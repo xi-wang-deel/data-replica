@@ -1,6 +1,13 @@
 """
 This DAG gets the objects DDL statement from SF prod account and creates the same objects in SF dev account.
 It also loads fake data into the created objects.
+The accepted params are
+    - Database - a single database e.g RAW
+    - Schemas - A fully qualified list of schemas e.g RAW.API
+    - Tables - A fully qualified list of tables e.g RAW.API.USERS
+Note that in the params, lists are new lines separated
+When a database is supplied, the DAG will get all the schemas in the DB and return them to create mapped tasks for each.
+When a list of schemas or tables is supplied, the DAG will create a mapped task for each of them.
 """
 
 from datetime import datetime, timedelta
@@ -9,6 +16,7 @@ from airflow.operators.python import get_current_context
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.utils.slack_utils import slack
+from deel_custom_packages.utils.snowflake_utils import sf_prod_conn
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.operators.snowflake import SnowflakeObjectSyncOperator, SnowflakeFakerOperator
 import logging
@@ -28,10 +36,10 @@ default_args = {
     "retries": 2,
     "retry_delay": timedelta(minutes=5),
     "params": {
-        "databases": [],
+        "database": None,
         "schemas": [],
         "tables": [],
-        "rows_to_insert": 1000,
+        "rows_to_insert": 100,
         "insert_method": "truncate",
     },
 }
@@ -67,21 +75,56 @@ def main():
         rows_to_insert = params.get("rows_to_insert", 1000)
         insert_method = params.get("insert_method", "truncate")
 
-        for key in ["tables", "schemas", "databases"]:
-            objects = params.get(key)
-            if objects:
-                object_type = key[:-1].upper()
-                return [
-                    {
-                        "object_name": obj,
-                        "object_type": object_type,
-                        "rows_to_insert": rows_to_insert,
-                        "insert_method": insert_method,
-                    }
-                    for obj in objects
-                ]
+        if not any([params.get(key) for key in params.keys()]):
+            raise ValueError("No databases, schemas, or tables provided")
 
-        raise ValueError("No databases, schemas or tables provided")
+        base_fields = {
+            "rows_to_insert": rows_to_insert,
+            "insert_method": insert_method,
+        }
+
+        if params.get("database"):
+            #  if we have a database, get all the schemas in the DB and return them to create mapped tasks for each
+            db = params["database"]
+            schema_query = f"""
+                SELECT catalog_name || '.' || schema_name AS schema_name
+                FROM {db}.information_schema.schemata
+                ORDER BY schema_name;
+            """
+            db_schemas = sf_prod_conn.execute_query(
+                query=schema_query,
+                role=source_role,
+                warehouse=source_warehouse,
+                returns_results=True,
+            )
+            return [
+                {
+                    "object_name": schema["SCHEMA_NAME"],
+                    "object_type": "SCHEMA",
+                    **base_fields
+                }
+                for schema in db_schemas
+            ]
+
+        if params.get("schemas"):
+            return [
+                {
+                    "object_name": schema,
+                    "object_type": "SCHEMA",
+                    **base_fields
+                }
+                for schema in params["schemas"]
+            ]
+
+        if params.get("tables"):
+            return [
+                {
+                    "object_name": table,
+                    "object_type": "TABLE",
+                    **base_fields
+                }
+                for table in params["tables"]
+            ]
 
     @task(map_index_template="{{ object_name }}")
     def create_db_objects(config):
