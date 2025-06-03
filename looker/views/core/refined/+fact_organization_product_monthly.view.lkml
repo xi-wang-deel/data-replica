@@ -896,6 +896,19 @@ view: +fact_organization_product_monthly {
   }
 
 
+  # Order Forms
+
+  measure: signed_order_forms_acv {
+    group_label: "Order Forms"
+    label: "$ Signed OF ACV"
+    description: "Order Form's Total Committed Recurring Revenue divided by the Primary Product's duration (in years), attributed to the Order Form's Signed Month."
+    type: number
+    value_format_name: currency_value_format
+    sql: case when ${has_product} then ${signed_order_forms_acv_non_additive}
+    else ${fact_organization_monthly.signed_order_forms_acv} end ;;
+  }
+
+
   # Retention Ratios
 
   measure: net_revenue_retention {

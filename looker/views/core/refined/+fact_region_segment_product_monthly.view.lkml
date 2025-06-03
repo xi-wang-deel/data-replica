@@ -1130,9 +1130,16 @@ view: +fact_region_segment_product_monthly {
     description: "The win-back rate is calculated by dividing the number of customers lost during the reporting month and who are won back in the next 12 months, by the number of customers lost during the reporting month."
     value_format_name: percent_1
   }
-#
-#
-#
+
+  measure: signed_order_forms_acv {
+    group_label: "Order Forms"
+    label: "$ Signed OF ACV"
+    description: "Order Form's Total Committed Recurring Revenue divided by the Primary Product's duration (in years), attributed to the Order Form's Signed Month."
+    type: number
+    value_format_name: currency_value_format
+    sql: case when ${has_product} then ${signed_order_forms_acv_non_additive}
+      else ${fact_region_segment_monthly.signed_order_forms_acv} end ;;
+  }
 
 
 

@@ -392,8 +392,12 @@ view: fact_organization_monthly {
     description: "Added / Cross-Sell MRR, indicating an increase in SaaS revenue due to the addition of a new primary product from active organizations over the past year."
   }
 
-
-
+  measure: signed_order_forms_acv {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.signed_order_forms_acv ;;
+    description: "Order Form's Total Committed Recurring Revenue divided by the Primary Product's duration (in years), attributed to the Order Form's Signed Month."
+  }
 
 #}
 

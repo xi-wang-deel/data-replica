@@ -1425,6 +1425,74 @@ view: fact_organization_product_monthly {
     description: "Added / Cross-Sell MRR, indicating an increase in SaaS revenue due to the addition of a new primary product from active organizations over the past year."
   }
 
+  measure: committed_revenue_usd {
+    group_label: "Order Forms"
+    label: "$ Committed Revenue"
+    type: sum
+    sql: ${TABLE}.committed_revenue_usd ;;
+    description: "Total committed revenue in the month, including both recurring and one-time commitments."
+    drill_fields: [detail*, committed_revenue_usd]
+    value_format_name: currency_value_format
+  }
+
+  measure: committed_recurring_revenue_usd {
+    group_label: "Order Forms"
+    label: "$ Committed Recurring Revenue"
+    type: sum
+    sql: ${TABLE}.committed_recurring_revenue_usd ;;
+    description: "Total committed revenue in the month, if the product is recurring."
+    drill_fields: [detail*, committed_recurring_revenue_usd]
+    value_format_name: currency_value_format
+  }
+
+  measure: net_realized_recurring_commitment_usd {
+    group_label: "Order Forms"
+    label: "$ Net Realized Recurring Commitment"
+    type: sum
+    sql: ${TABLE}.net_realized_recurring_commitment_usd ;;
+    description: "For Primary Products that have Committed Recurring Revenue, it is the Recurring Revenue recognized."
+    drill_fields: [detail*, net_realized_recurring_commitment_usd]
+    value_format_name: currency_value_format
+  }
+
+  measure: gross_realized_recurring_commitment_usd {
+    group_label: "Order Forms"
+    label: "$ Gross Realized Recurring Commitment"
+    type: sum
+    sql: ${TABLE}.gross_realized_recurring_commitment_usd ;;
+    description: "For Primary Products that have Committed Recurring Revenue, it is the Recurring Revenue recognized but capped at Committed Recurring Revenue."
+    drill_fields: [detail*, gross_realized_recurring_commitment_usd]
+    value_format_name: currency_value_format
+  }
+
+  measure: signed_order_forms_tcv {
+    group_label: "Order Forms"
+    label: "$ Signed OF TCV"
+    type: sum
+    sql: ${TABLE}.signed_order_forms_tcv ;;
+    description: "Total Committed Revenue of the Order Form, attributed to the Order Form's Signed Month."
+    drill_fields: [detail*, signed_order_forms_tcv]
+    value_format_name: currency_value_format
+  }
+
+  measure: signed_order_forms_annual_run_rate_usd {
+    group_label: "Order Forms"
+    label: "$ Signed OF Run Rate"
+    type: sum
+    sql: ${TABLE}.signed_order_forms_annual_run_rate_usd ;;
+    description: "Annualized Committed Recurring Revenue based on line items active in the last month of the order form, or annual line items in the last year of the order form. Attributed to the Order Form's Signed Month."
+    drill_fields: [detail*, signed_order_forms_annual_run_rate_usd]
+    value_format_name: currency_value_format
+  }
+
+  measure: signed_order_forms_acv_non_additive {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.signed_order_forms_acv ;;
+    description: "Order Form's Total Committed Recurring Revenue divided by the Primary Product's duration (in years), attributed to the Order Form's Signed Month."
+    value_format_name: currency_value_format
+  }
+
   measure: products_active_start_of_month {
     type: sum
     hidden: yes
