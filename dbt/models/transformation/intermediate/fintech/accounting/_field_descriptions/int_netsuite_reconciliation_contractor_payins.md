@@ -105,6 +105,10 @@ Unique key generated from transaction_id, invoice_id, ns_journal_entry_id, paid_
 netsuite transaction date
 {% enddocs %}
 
+{% docs int_netsuite_reconciliation_contractor_payins__platform_date %}
+Platform date
+{% enddocs %}
+
 {% docs int_netsuite_reconciliation_contractor_payins__paid_at %}
 Payins paid at
 {% enddocs %}

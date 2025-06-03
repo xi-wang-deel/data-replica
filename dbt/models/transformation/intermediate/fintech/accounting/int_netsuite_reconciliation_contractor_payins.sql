@@ -125,8 +125,7 @@ load_contractor_balances as (
 ),
 
 unique_contractor_profile as (
-    select distinct
-        profile_id
+    select distinct profile_id
     from load_contractor_balances
 ),
 
@@ -178,12 +177,12 @@ payin_invoice as (
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         null as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
-        coalesce(ns.ns_transaction_date::date = b.paid_at::date, false) as is_date_match,
 
         -- Dates
         ns.ns_transaction_date,
         b.invoice_paid_date,
         b.paid_date,
+        b.paid_at::date as platform_date,
         null as tms_transaction_date,
 
         -- Timestamps
@@ -236,12 +235,12 @@ payin_invoice_reconciled_by_transaction as (
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         null as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
-        coalesce(ns.ns_transaction_date::date = b.paid_at::date, false) as is_date_match,
 
         -- Dates
         ns.ns_transaction_date,
         b.invoice_paid_date,
         b.paid_date,
+        b.paid_at::date as platform_date,
         null as tms_transaction_date,
 
         -- Timestamps
@@ -295,12 +294,12 @@ pay_in_commission_microverse as (
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         null as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
-        coalesce(ns.ns_transaction_date::date = b.paid_date::date, false) as is_date_match,
 
         -- Dates
         ns.ns_transaction_date,
         b.invoice_paid_date,
         b.paid_date,
+        b.paid_at::date as platform_date,
         null as tms_transaction_date,
 
         -- Timestamps
@@ -352,12 +351,12 @@ payin_deel_advance as (
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         null as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
-        coalesce(ns.ns_transaction_date::date = b.paid_date::date, false) as is_date_match,
 
         -- Dates
         ns.ns_transaction_date,
         b.invoice_paid_date,
         b.paid_date,
+        b.paid_at::date as platform_date,
         null as tms_transaction_date,
 
         -- Timestamps
@@ -408,12 +407,12 @@ payin_funding_transaction as (
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         coalesce(b.tms_reconciliation_id is not null, false) as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
-        coalesce(ns.ns_transaction_date::date = b.tms_transaction_date::date, false) as is_date_match,
 
         -- Dates
         ns.ns_transaction_date,
         b.invoice_paid_date,
         b.paid_date,
+        coalesce(b.tms_transaction_date::date, b.paid_date) as platform_date,
         b.tms_transaction_date,
 
         -- Timestamps
@@ -462,12 +461,12 @@ payin_deel_advance as (
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         null as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
-        coalesce(ns.ns_transaction_date::date = b.paid_date::date, false) as is_date_match,
 
         -- Dates
         ns.ns_transaction_date,
         b.invoice_paid_date,
         b.paid_date,
+        b.paid_at::date as platform_date,
         null as tms_transaction_date,
 
         -- Timestamps
@@ -519,12 +518,12 @@ payin_null_subtype as (
         false as has_same_profile_id,
         null as is_tms_reconciled,
         false as is_amount_consistent,
-        false as is_date_match,
 
         -- Dates
         null as ns_transaction_date,
         b.invoice_paid_date,
         b.paid_date,
+        b.paid_at::date as platform_date,
         null as tms_transaction_date,
 
         -- Timestamps
@@ -574,12 +573,12 @@ lc_pair_advance_in as (
         false as has_same_profile_id,
         null as is_tms_reconciled,
         false as is_amount_consistent,
-        false as is_date_match,
 
         -- Dates
         null as ns_transaction_date,
         b.invoice_paid_date,
         b.paid_date,
+        b.paid_at::date as platform_date,
         null as tms_transaction_date,
 
         -- Timestamps
@@ -630,12 +629,12 @@ pay_in_refund_to_contractor as (
         false as has_same_profile_id,
         null as is_tms_reconciled,
         false as is_amount_consistent,
-        false as is_date_match,
 
         -- Dates
         null as ns_transaction_date,
         b.invoice_paid_date,
         b.paid_date,
+        b.paid_at::date as platform_date,
         null as tms_transaction_date,
 
         -- Timestamps
@@ -711,12 +710,12 @@ payin_transaction_not_implemented as (
         false as has_same_profile_id,
         null as is_tms_reconciled,
         false as is_amount_consistent,
-        false as is_date_match,
 
         -- Dates
         null as ns_transaction_date,
         b.invoice_paid_date,
         b.paid_date,
+        b.paid_at::date as platform_date,
         null as tms_transaction_date,
 
         -- Timestamps
@@ -794,12 +793,12 @@ transaction_netsuite_only as (
         null as has_same_profile_id,
         null as is_tms_reconciled,
         null as is_amount_consistent,
-        null as is_date_match,
 
         -- Dates
         ns.transaction_date as ns_transaction_date,
         null as invoice_paid_date,
         null as paid_date,
+        null as platform_date,
         null as tms_transaction_date,
 
         -- Timestamps
@@ -845,14 +844,21 @@ joined_platform_profile_id as (
         iff(p.profile_id is not null, true, false) as is_netsuite_profile_in_contractor_balance
 
     from unioned_platform_and_netsuite as u
-    left join unique_contractor_profile as p on p.profile_id=u.ns_profile_id
+        left join unique_contractor_profile as p on u.ns_profile_id = p.profile_id
 ),
 
 filter_transactions as (
-    select
-        *
+    select *
     from joined_platform_profile_id
     where source != 'lc_pair_advance_in'
+),
+
+date_match as (
+    select
+        coalesce(ns_transaction_date::date = platform_date::date, false) as is_date_match,
+        *
+
+    from filter_transactions
 ),
 
 final as (
@@ -893,7 +899,9 @@ final as (
                 then -- Compares USD & LC amount
                     case
                     -- LC Amount not matching
-                        when abs(diff_lc) > 10 and has_same_profile_id = true then 'Case 03: LC Amount Not Matching | Currency matching | Same profile'
+                        when
+                            abs(diff_lc) > 10 and has_same_profile_id = true
+                            then 'Case 03: LC Amount Not Matching | Currency matching | Same profile'
                         when
                             abs(diff_lc) > 10 and has_same_profile_id = false
                             then 'Case 04: LC Amount Not Matching | Currency matching | Not matching profile'
@@ -949,6 +957,7 @@ final as (
 
         -- Dates
         ns_transaction_date,
+        platform_date,
         invoice_paid_date,
         paid_date,
         tms_transaction_date,
@@ -959,7 +968,7 @@ final as (
 
         -- Semi-structured data
 
-    from filter_transactions
+    from date_match
 )
 
 select *

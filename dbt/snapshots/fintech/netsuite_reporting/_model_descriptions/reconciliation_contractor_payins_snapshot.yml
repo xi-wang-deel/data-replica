@@ -86,6 +86,10 @@ snapshots:
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_payins__ns_transaction_date") }}
 
+      - name: platform_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__platform_date") }}
+
       - name: ns_transaction_id
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_payins__ns_transaction_id") }}
