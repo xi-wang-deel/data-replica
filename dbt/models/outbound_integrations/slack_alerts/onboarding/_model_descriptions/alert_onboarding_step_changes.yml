@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: alert_onboarding_step_changes
+    config:
+      group: payments
+    description: |
+      This alert will check on a daily basis if Onboarding steps have been added/removed from upstream sources.
+    columns:
+      - name: change_type
+        description: |
+          {{ doc("alert_onboarding_step_changes__change_type") }}

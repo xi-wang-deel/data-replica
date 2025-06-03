@@ -964,3 +964,15 @@
   message: |
     The following columns were added to the People models sources
   model: alert_new_source_columns
+
+- name: onboarding_step_changes
+  owner: deelhr_engage_onboarding
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C053J8H89K2
+  message: |
+    :warning: *Onboarding Step Changes Detected* :warning:
+
+    The onboarding steps have changed since the last run. This may affect dynamically generated columns in dbt models and downstream Looker reports.
+    cc: <@U051BQY2EF4> <@U08JVUEA6G6> <@U03BFGDE4NS>
+  model: alert_onboarding_step_changes

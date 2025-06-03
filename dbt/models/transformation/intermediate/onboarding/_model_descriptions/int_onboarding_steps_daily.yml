@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: int_onboarding_steps_daily
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      This table stores all Onboarding steps found for Orgs, Entities and Contracts on a daily basis.
+      Used to alert of unexpectedly added/removed steps in sources. 
+
+    columns:
+    
+      - name: unique_key
+        description: |
+          {{ doc("int_onboarding_steps_daily__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: checklist_type
+        description: |
+          {{ doc("int_onboarding_steps_daily__checklist_type") }}
+
+      - name: current_step
+        description: |
+          {{ doc("int_onboarding_steps_daily__current_step") }}
+
+      - name: step_type
+        description: |
+          {{ doc("int_onboarding_steps_daily__step_type") }}
+
+      - name: run_date
+        description: |
+          {{ doc("int_onboarding_steps_daily__run_date") }}
