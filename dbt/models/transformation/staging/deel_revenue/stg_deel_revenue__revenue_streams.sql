@@ -34,6 +34,7 @@ with final as (
         is_recurring as is_arr,
         is_manual,
         is_recurring,
+        new_revenue_stream rlike '.*Unrealized Commitment Fee$' as is_unrealized_commitment_fee,
 
         -- Dates
         valid_from,

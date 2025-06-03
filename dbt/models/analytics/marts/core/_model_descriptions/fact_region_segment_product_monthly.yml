@@ -220,6 +220,34 @@ models:
         description: |
           {{ doc("fact_region_segment_monthly__cross_sell_organizations") }}
 
+      - name: committed_revenue_usd
+        description: |
+          {{ doc("int_order_form_line_items__committed_revenue_usd") }}
+
+      - name: committed_recurring_revenue_usd
+        description: |
+          {{ doc("int_order_form_line_items__committed_recurring_revenue_usd") }}
+
+      - name: net_realized_recurring_commitment_usd
+        description: |
+          {{ doc("int_order_form_product_realization_monthly__net_realized_recurring_commitment_usd") }}
+
+      - name: gross_realized_recurring_commitment_usd
+        description: |
+          {{ doc("int_order_form_product_realization_monthly__gross_realized_recurring_commitment_usd") }}
+
+      - name: signed_order_forms_acv
+        description: |
+          {{ doc("int_order_form_product_signed_monthly__signed_order_forms_acv") }}
+
+      - name: signed_order_forms_annual_run_rate_usd
+        description: |
+          {{ doc("int_order_form_product_signed_monthly__signed_order_forms_annual_run_rate_usd") }}
+
+      - name: signed_order_forms_tcv
+        description: |
+          {{ doc("int_order_form_product_signed_monthly__signed_order_forms_tcv") }}
+
       - name: opportunities_new_logo_sales_qualified_target
         description: |
           {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__sqo_target") }}

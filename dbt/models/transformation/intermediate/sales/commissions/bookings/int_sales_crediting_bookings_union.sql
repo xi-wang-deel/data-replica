@@ -20,19 +20,19 @@ with order_form_yearly as (
         min(product_first_start_date) as product_first_start_date,
         iff(
             is_superseding or is_sales_led_renewal,
-            sum(iff(product_year = 1, total_incremental_usd, 0)),
-            sum(iff(product_year = 1, total_current_usd, 0))
+            sum(iff(product_year = 1, compensation_incremental_usd, 0)),
+            sum(iff(product_year = 1, committed_revenue_usd, 0))
         ) as year_1,
         {% for year_value in years %}
             iff(
                 is_superseding,
-                sum(iff(product_year = '{{ year_value }}', total_incremental_usd, 0)),
-                sum(iff(product_year = '{{ year_value }}', total_current_usd, 0))
+                sum(iff(product_year = '{{ year_value }}', compensation_incremental_usd, 0)),
+                sum(iff(product_year = '{{ year_value }}', committed_revenue_usd, 0))
             ) as year_{{ year_value }},
         {% endfor %}
-        sum(total_current_usd) as total_commitment_usd,
-        sum(total_past_usd) as prior_commitment_usd,
-        iff(is_superseding or is_sales_led_renewal, sum(total_incremental_usd), 0) as incremental_commitment_usd
+        sum(committed_revenue_usd) as total_commitment_usd,
+        sum(compensation_past_committed_usd) as prior_commitment_usd,
+        iff(is_superseding or is_sales_led_renewal, sum(compensation_incremental_usd), 0) as incremental_commitment_usd
     from {{ ref('int_order_form_products_monthly') }}
     group by all
 ),

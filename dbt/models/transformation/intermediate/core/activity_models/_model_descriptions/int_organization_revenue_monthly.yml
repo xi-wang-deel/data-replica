@@ -46,6 +46,14 @@ models:
         description: |
           {{ doc("int_contract_revenue_daily__service_revenue_usd") }}
 
+      - name: recurring_revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__recurring_revenue_usd") }}
+
+      - name: unrealized_commitment_revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__unrealized_commitment_revenue_usd") }}
+
       - name: revenue_usd
         description: |
           {{ doc("int_contract_revenue_daily__revenue_usd") }}

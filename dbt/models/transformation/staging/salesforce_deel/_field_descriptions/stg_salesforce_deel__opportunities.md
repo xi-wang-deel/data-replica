@@ -367,7 +367,11 @@ True if the order form includes the year-over-year credit rollover term, which a
 {% enddocs %}
 
 {% docs stg_salesforce_deel_opportunities__billing_term %}
-Defines how the billing is set up: Annual upfront, Monthly upfront, Quarterly upfroint, Semi-Annual upfront or Monthly in Arrears
+Defines how the billing is set up: Annual upfront, Monthly upfront, Quarterly upfront, Semi-Annual upfront or Monthly in Arrears
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__is_upfront_billing_term %}
+If the billing term is any of the upfront options (Annual upfront, Monthly upfront, Quarterly upfront, Semi-Annual upfront)
 {% enddocs %}
 
 {% docs stg_salesforce_deel_opportunities__closed_won_reason %}
@@ -396,6 +400,18 @@ Number of days of notice that the client must give to opt out of auto-renewing t
 
 {% docs stg_salesforce_deel_opportunities__late_renewal_dd_exception_days %}
 Number of days that Deal Desk is allowing an opportunity to be renewed after its deadline.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__order_form_start_date %}
+Start date of the order form.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__order_form_end_date %}
+End date of the order form.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__order_form_duration_months %}
+Number of months between order form start date and end date.
 {% enddocs %}
 
 {% docs stg_salesforce_deel_opportunities__method_of_booking %}

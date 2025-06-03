@@ -19,6 +19,14 @@ models:
         description: |
           {{ doc("business_units__business_unit") }}
 
+      - name: is_recurring
+        description: |
+          {{ doc("stg_seeds_business_units_product_code_mapping__is_recurring") }}
+
+      - name: is_primary_recurring
+        description: |
+          {{ doc("stg_seeds_business_units_product_code_mapping__is_primary_recurring") }}
+
       - name: product_category_comp
       - name: is_product_sor
       - name: is_product_credit_eligible

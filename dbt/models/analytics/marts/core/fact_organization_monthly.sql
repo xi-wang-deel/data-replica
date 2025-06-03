@@ -110,12 +110,24 @@ organization_revenue_monthly as (
         reporting_month,
         organization_id,
         count(case when saas_revenue_usd > 0
-            then nullif(primary_product_code, 'no_primary_product_attributed') end) as products_w_saas_revenue
+            then nullif(primary_product_code, 'no_primary_product_attributed') end) as products_w_saas_revenue,
+        sum(recurring_revenue_usd) as recurring_revenue_usd,
+        sum(unrealized_commitment_revenue_usd) as unrealized_commitment_revenue_usd
     from {{ ref('int_organization_revenue_monthly') }}
     {% if is_incremental() %}
     where reporting_month >= '{{ max_date }}' -- noqa
     {% endif %}
     group by all
+),
+
+organization_signed_order_forms_monthly as (
+    select
+        unique_key,
+        signed_order_forms_acv
+    from {{ ref('int_order_form_signed_monthly') }}
+    {% if is_incremental() %}
+        where reporting_month >= '{{ max_date }}' -- noqa
+    {% endif %}
 ),
 
 final as ( -- join all aggregations together and use date spine to represent all days for organization
@@ -199,7 +211,10 @@ final as ( -- join all aggregations together and use date spine to represent all
         ogdm.is_organization_golden,
 
         -- products active
-        orevm.products_w_saas_revenue
+        orevm.products_w_saas_revenue,
+
+        -- signed order form ACV
+        osofm.signed_order_forms_acv,
 
     from active_org_date_spine as acods
         left join organization_won_monthly as ocwm
@@ -212,6 +227,8 @@ final as ( -- join all aggregations together and use date spine to represent all
             on acods.unique_key = ogdm.unique_key
         left join organization_revenue_monthly as orevm
             on acods.unique_key = orevm.unique_key
+        left join organization_signed_order_forms_monthly as osofm
+            on acods.unique_key = osofm.unique_key
 )
 
 select *

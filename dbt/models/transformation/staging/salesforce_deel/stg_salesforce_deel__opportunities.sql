@@ -124,6 +124,7 @@ with final as (
         no_show_c as is_no_show,
         order_form_c as order_form,
         lp_opportunity_id_c is not null as is_from_legal_pad_migration,
+        coalesce(billing_term_c rlike '.*Upfront$', false) as is_upfront_billing_term,
         iff(type in ('Sales Led Renewal', 'Auto-Renewal'), true, false) as is_renewal,
         iff(type = 'Sales Led Renewal', true, false) as is_sales_led_renewal,
         autorenew_c as has_auto_renewal,
@@ -146,6 +147,7 @@ with final as (
         autorenew_days_c as auto_renewal_opt_out_days,
         eligible_ee_for_benefits_number_c as benefit_referrals_eligible_ee_for_benefits_number,
         eligible_employees_c as benefit_referrals_eligible_employees,
+        datediff(month, start_date_c, end_date_c + interval '1 day') as order_form_duration_months,
 
         -- Dates
         first_demo_date_c as first_demo_date,

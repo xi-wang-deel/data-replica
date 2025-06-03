@@ -20,7 +20,7 @@ with date_spine as (
     from {{ ref('int_region_spine_monthly') }}
 ),
 
-organizations as ( -- get active organizations
+agg_org_product_monthly as ( -- roll-up metrics from organization_products_monthly
     select
         reporting_month,
         coalesce(region, 'no_region_attributed') as region,
@@ -31,16 +31,33 @@ organizations as ( -- get active organizations
         count(distinct case when is_organization_payable_monthly = true then organization_id end) as payable_organizations,
         count(distinct case when is_organization_new = true then organization_id end) as new_organizations,
         count(distinct case when is_organization_cross_sell = true then organization_id end) as cross_sell_organizations
-
     from {{ ref('fact_organization_product_monthly') }}
     group by all
 ),
 
-organizations_with_key as (
+agg_org_product_monthly_clean as ( -- regenerate unique key
     select
         {{ dbt_utils.generate_surrogate_key(['reporting_month', 'region', 'sub_region', 'segment']) }} as unique_key,
         *
-    from organizations
+    from agg_org_product_monthly
+),
+
+agg_org_monthly as ( -- roll-up metrics from organization_monthly
+    select
+        reporting_month,
+        coalesce(region, 'no_region_attributed') as region,
+        coalesce(sub_region, 'no_sub_region_attributed') as sub_region,
+        coalesce(segment, 'no_segment_attributed') as segment,
+        sum(signed_order_forms_acv) as signed_order_forms_acv
+    from {{ ref('fact_organization_monthly') }}
+    group by all
+),
+
+agg_org_monthly_clean as ( -- regenerate unique key
+    select
+        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'region', 'sub_region', 'segment']) }} as unique_key,
+        *
+    from agg_org_monthly
 ),
 
 final as (
@@ -55,11 +72,14 @@ final as (
         gtm.accounts_sales_working,
 
         -- Organizations
-        o.active_organizations,
-        o.rev_contributing_organizations,
-        o.payable_organizations,
-        o.new_organizations,
-        o.cross_sell_organizations,
+        op.active_organizations,
+        op.rev_contributing_organizations,
+        op.payable_organizations,
+        op.new_organizations,
+        op.cross_sell_organizations,
+
+        -- Signed Order Forms
+        o.signed_order_forms_acv,
 
         -- Opportunities Sales Qualified
         gtm.opportunities_sales_qualified,
@@ -160,7 +180,9 @@ final as (
         date_spine as ds
         left join {{ ref('int_gtm_region_monthly') }} as gtm
             on ds.unique_key = gtm.unique_key
-        left join organizations_with_key as o
+        left join agg_org_product_monthly_clean as op
+            on ds.unique_key = op.unique_key
+        left join agg_org_monthly_clean as o
             on ds.unique_key = o.unique_key
 )
 

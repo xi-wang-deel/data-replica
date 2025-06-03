@@ -80,6 +80,8 @@ revenue_metrics_monthly as ( -- group by month and list key revenue KPIs at orga
         sum(saas_revenue_usd) as saas_revenue_usd,
         sum(saas_revenue_deel_governed_usd) as saas_revenue_deel_governed_usd,
         sum(service_revenue_usd) as service_revenue_usd,
+        sum(recurring_revenue_usd) as recurring_revenue_usd,
+        sum(unrealized_commitment_revenue_usd) as unrealized_commitment_revenue_usd,
         sum(revenue_usd) as revenue_usd,
         sum(arr_usd) as arr_usd
     from revenues
@@ -118,6 +120,8 @@ final as ( -- combine date spine and key revenue metrics at organization level
         coalesce(round(rmd.saas_revenue_usd, 2), 0) as saas_revenue_usd,
         coalesce(round(rmd.saas_revenue_deel_governed_usd, 2), 0) as saas_revenue_deel_governed_usd,
         coalesce(round(rmd.service_revenue_usd, 2), 0) as service_revenue_usd,
+        coalesce(round(rmd.recurring_revenue_usd, 2), 0) as recurring_revenue_usd,
+        coalesce(round(rmd.unrealized_commitment_revenue_usd, 2), 0) as unrealized_commitment_revenue_usd,
         coalesce(round(rmd.revenue_usd, 2), 0) as revenue_usd,
         coalesce(round(rmd.arr_usd, 2), 0) as arr_usd,
         rmd.saas_revenue_usd > 0 or rmd.service_revenue_usd > 0 as is_organization_generating_saas_service_revenue_monthly,

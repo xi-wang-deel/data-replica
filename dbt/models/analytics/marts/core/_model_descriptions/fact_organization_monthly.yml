@@ -191,3 +191,7 @@ models:
       - name: is_churned_end_of_month
         description: |
           {{ doc("int_organization_retention_monthly__is_churned_end_of_month") }}
+
+      - name: signed_order_forms_annual_run_rate_usd
+        description: |
+          {{ doc("int_order_form_signed_monthly__signed_order_forms_annual_run_rate_usd") }}

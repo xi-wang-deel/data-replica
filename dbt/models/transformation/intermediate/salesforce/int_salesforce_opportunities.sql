@@ -313,12 +313,14 @@ final as (
         opportunities.credit_rollover_percent_allowed,
         opportunities.late_renewal_dd_exception_days,
         opportunities.auto_renewal_opt_out_days,
+        opportunities.order_form_duration_months,
 
         -- Booleans
         opportunities.is_no_show,
         opportunities.order_form,
         opportunity_contact_roles.opportunity_id is not null as is_created_from_prospect,
         opportunities.superseding_quote = 'Yes' as is_superseding_quote,
+        opportunities.is_upfront_billing_term,
         opportunities.is_renewal,
         opportunities.is_sales_led_renewal,
         opportunities.has_auto_renewal,

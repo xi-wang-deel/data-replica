@@ -39,6 +39,9 @@ models:
       - name: is_superseding
         description: |
           {{ doc("int_salesforce_opportunities__is_superseding_quote") }}
+      - name: is_sales_led_renewal
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_sales_led_renewal") }}
       - name: original_opportunity_id
         description: |
           {{ doc("int_order_forms__original_opportunity_id") }}
@@ -63,19 +66,65 @@ models:
       - name: product_first_start_date
         description: |
           {{ doc("int_order_form_products_monthly__product_first_start_date") }}
-      - name: past_usd
+      - name: is_upfront_billing_term
         description: |
-          {{ doc("int_order_form_products_monthly__past_usd") }}
-      - name: current_usd
+          {{ doc("stg_salesforce_deel_opportunities__is_upfront_billing_term") }}
+      - name: has_valid_contract
         description: |
-          {{ doc("int_order_form_products_monthly__current_usd") }}
+          {{ doc("int_order_forms__has_valid_contract") }}
+      - name: is_valid_order_form_today
+        description: |
+          {{ doc("int_order_forms__is_valid_order_form_today") }}
+
+      - name: compensation_past_committed_usd
+        description: |
+          {{ doc("int_order_form_products_monthly__compensation_past_committed_usd") }}
+
+      - name: compensation_run_rate_usd
+        description: |
+          {{ doc("int_order_form_products_monthly__compensation_run_rate_usd") }}
+
+      - name: compensation_incremental_usd
+        description: |
+          {{ doc("int_order_form_products_monthly__compensation_incremental_usd") }}
+
       - name: starting_rollup_month
         description: |
           {{ doc("int_order_form_products_monthly__starting_rollup_month") }}
+
       - name: product_month
         description: |
           {{ doc("int_order_form_products_monthly__product_month") }}
+
       - name:  product_year
         description: |
           {{ doc("int_order_form_products_monthly__product_year") }}
+
+      - name: is_recurring
+        description: |
+          {{ doc("int_order_form_line_items__is_recurring") }}
+
+      - name: committed_revenue_usd
+        description: |
+          {{ doc("int_order_form_line_items__committed_revenue_usd") }}
+
+      - name: committed_one_time_revenue_usd
+        description: |
+          {{ doc("int_order_form_line_items__committed_one_time_revenue_usd") }}
+
+      - name: committed_recurring_revenue_usd
+        description: |
+          {{ doc("int_order_form_line_items__committed_recurring_revenue_usd") }}
+
+      - name: quantity_type
+        description: |
+          {{ doc("int_order_form_line_items__quantity_type") }}
+
+      - name: committed_quantity
+        description: |
+          {{ doc("int_order_form_line_items__committed_quantity") }}
+
+      - name: committed_primary_recurring_quantity
+        description: |
+          {{ doc("int_order_form_line_items__committed_primary_recurring_quantity") }}
           

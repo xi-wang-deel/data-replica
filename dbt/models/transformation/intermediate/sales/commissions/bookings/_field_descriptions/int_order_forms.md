@@ -59,3 +59,8 @@ current_date is between the order form start and end date
 {% docs int_order_forms__is_active_or_signed_order_form %}
 Order form is active, or is between the signature date and start date
 {% enddocs %}
+
+{% docs int_order_forms__is_valid_order_form_today %}
+Order form is unsynced (meaning no contract in admin), or is synced with at least 1 valid contract.
+This removes any order form that was superseded (which would only has terminated), or order forms with only cancelled contracts.
+{% enddocs %}

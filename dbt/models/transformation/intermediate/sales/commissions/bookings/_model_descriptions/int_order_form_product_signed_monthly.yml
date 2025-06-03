@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: int_order_form_product_signed_monthly
+    config:
+      group: sales
+    description:  |
+      Data Owner: Sales Analytics
+      Table gives the monthly aggregation metrics for signed order forms.
+      Only includes "valid" order forms: meaning it has upfront payment terms and is synced to admin,
+      or is signed and has monthly in arrears payment terms.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_order_form_product_signed_monthly__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("int_order_forms__organization_id") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("int_order_form_line_items__business_unit") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("int_order_form_line_items__primary_product_code") }}
+
+      - name: reporting_month
+        description: |
+          {{ doc("int_order_form_product_signed_monthly__reporting_month") }}
+
+      - name: signed_order_forms_acv
+        description: |
+          {{ doc("int_order_form_product_signed_monthly__signed_order_forms_acv") }}
+
+      - name: signed_order_forms_annual_run_rate_usd
+        description: |
+          {{ doc("int_order_form_product_signed_monthly__signed_order_forms_annual_run_rate_usd") }}
+
+      - name: signed_order_forms_tcv
+        description: |
+          {{ doc("int_order_form_product_signed_monthly__signed_order_forms_tcv") }}

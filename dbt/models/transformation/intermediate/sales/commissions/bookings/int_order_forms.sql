@@ -62,13 +62,14 @@ salesforce_order_forms as (
         o.peo_solutions_consultant_id,
         a.account_owner_id,
         o.billing_term,
+        o.is_upfront_billing_term,
         q.quote_number,
         q.quote_id,
         q.quote_name,
         q.quote_status,
         o.deal_room_status,
         o.quote_agreement_term,
-        o.is_sales_led_renewal as is_sales_led_renewal,
+        o.is_sales_led_renewal,
         case
             when o.is_renewal then o.related_associated_opportunity_id
         end as renewed_opportunity_id,
@@ -78,10 +79,11 @@ salesforce_order_forms as (
         o.quote_payment_frequency,
         o.order_form_start_date,
         o.order_form_end_date,
+        o.order_form_duration_months,
         q.quote_start_date,
         q.quote_end_date,
         o.closed_won_date,
-        o.order_form_signed_date as signed_date
+        coalesce(o.order_form_signed_date, o.opportunity_won_date) as signed_date
 
     from salesforce_opps as o
 
@@ -111,7 +113,7 @@ order_forms as (
         a.first_payment_date,
         a.first_contract_created_date_local,
         a.first_payment_date_local,
-        a.has_valid_contract,
+        coalesce(a.has_valid_contract, false) as has_valid_contract,
         a.organization_ids_array,
         a.organization_ids,
         a.organization_id,
@@ -120,6 +122,9 @@ order_forms as (
         current_date between s.order_form_start_date and s.order_form_end_date as is_active_order_form,
         current_date between least_ignore_nulls(s.signed_date::date, s.order_form_start_date) and s.order_form_end_date
             as is_active_or_signed_order_form,
+
+        -- valid includes: unsynced completely, or synced with a valid contract
+        a.opportunity_id is null or a.has_valid_contract as is_valid_order_form_today,
 
         s.deal_room_status = 'WON' or a.first_contract_created_date_local is not null as is_won_or_contract_created
 
@@ -131,16 +136,16 @@ order_forms as (
 
 final as (
     select
-        base.* exclude (is_won_or_contract_created),
+        * exclude (is_won_or_contract_created),
         -- is_renewed is if a valid order form references this opportunity_id as its renewed_opportunity_id
-        base.opportunity_id in (
+        opportunity_id in (
             select renewals.renewed_opportunity_id from order_forms as renewals
             where
                 renewals.is_won_or_contract_created
                 and renewals.renewed_opportunity_id is not null
         ) as is_renewed
-    from order_forms as base
-    where base.is_won_or_contract_created or is_renewed
+    from order_forms
+    where is_won_or_contract_created or is_renewed
 )
 
 select * from final

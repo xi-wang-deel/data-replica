@@ -327,6 +327,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_opportunities__billing_term") }}
 
+      - name: billing_term
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_upfront_billing_term") }}
+
       - name: closed_won_reason
         description: |
           {{ doc("stg_salesforce_deel_opportunities__closed_won_reason") }}
@@ -354,6 +358,10 @@ models:
       - name: late_renewal_dd_exception_days
         description: |
           {{ doc("stg_salesforce_deel_opportunities__late_renewal_dd_exception_days") }}
+
+      - name: order_form_duration_months
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__order_form_duration_months") }}
 
       - name: method_of_booking
         description: |

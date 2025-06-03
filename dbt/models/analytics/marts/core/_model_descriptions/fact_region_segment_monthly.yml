@@ -90,6 +90,10 @@ models:
         description: |
           {{ doc("fact_region_segment_monthly__cross_sell_organizations") }}
 
+      - name: signed_order_forms_acv
+        description: |
+          {{ doc("int_order_form_product_signed_monthly__signed_order_forms_acv") }}
+
       - name: opportunities_sales_qualified
         description: |
           {{ doc("int_opportunity_sales_qualified_region_monthly__opportunities_new_logo_sales_qualified") }}   

@@ -86,6 +86,22 @@ organization_retention_monthly as (
     {% endif %}
 ),
 
+organization_product_realization_monthly as (
+    select *
+    from {{ ref('int_order_form_product_realization_monthly') }}
+    {% if is_incremental() %}
+      where reporting_month >= '{{ max_date }}' -- noqa
+    {% endif %}
+),
+
+organization_signed_order_forms_monthly as (
+    select *
+    from {{ ref('int_order_form_product_signed_monthly') }}
+    {% if is_incremental() %}
+      where reporting_month >= '{{ max_date }}' -- noqa
+    {% endif %}
+),
+
 organization_csat_monthly as (
     select *
     from {{ ref('int_organization_csat_monthly') }}
@@ -283,6 +299,7 @@ final as ( -- join all aggregations together and use date spine to represent all
         rc.saas_revenue_usd,
         rc.saas_revenue_deel_governed_usd,
         rc.service_revenue_usd,
+        rc.recurring_revenue_usd,
         rc.revenue_usd,
         rc.arr_usd,
         rc.new_logo_revenue_usd,
@@ -343,6 +360,17 @@ final as ( -- join all aggregations together and use date spine to represent all
         orm.mrr_contracted_yoy,
         orm.mrr_churned_yoy,
 
+        -- order form metrics
+        oprm.committed_revenue_usd,
+        oprm.committed_recurring_revenue_usd,
+        oprm.net_realized_recurring_commitment_usd,
+        oprm.gross_realized_recurring_commitment_usd,
+
+        -- signed order forms
+        osofm.signed_order_forms_tcv,
+        osofm.signed_order_forms_acv,
+        osofm.signed_order_forms_annual_run_rate_usd,
+
         -- Equity feature metrics
         coalesce(efm.has_equity_integration_active_monthly, false) as has_equity_integration_active_monthly,
         coalesce(efm.is_eor_equity_enabled_as_direct_grant_monthly, false) as is_eor_equity_enabled_as_direct_grant_monthly,
@@ -372,6 +400,10 @@ final as ( -- join all aggregations together and use date spine to represent all
             on acods.unique_key = opm.unique_key
         left join organization_retention_monthly as orm
             on acods.unique_key = orm.unique_key
+        left join organization_product_realization_monthly as oprm
+            on acods.unique_key = oprm.unique_key
+        left join organization_signed_order_forms_monthly as osofm
+            on acods.unique_key = osofm.unique_key
         left join organization_csat_monthly as ocsatm
             on acods.unique_key = ocsatm.unique_key
         left join organization_gmv_monthly as ogm

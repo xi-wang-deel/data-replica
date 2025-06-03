@@ -43,6 +43,9 @@ models:
       - name: is_superseding
         description: |
           {{ doc("int_salesforce_opportunities__is_superseding_quote") }}
+      - name: is_sales_led_renewal
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_sales_led_renewal") }}
       - name: original_opportunity_id
         description: |
           {{ doc("int_order_forms__original_opportunity_id") }}
@@ -85,9 +88,27 @@ models:
       - name: is_paid
         description: |
           {{ doc("int_order_forms__is_paid") }}
+      - name: order_form_start_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__order_form_start_date") }}
+      - name: order_form_end_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__order_form_end_date") }}
+      - name: order_form_duration_months
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__order_form_duration_months") }}
+      - name: billing_term
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__billing_term") }}
+      - name: is_upfront_billing_term
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_upfront_billing_term") }}
       - name: is_active_order_form
         description: |
           {{ doc("int_order_forms__is_active_order_form") }}
       - name: is_active_or_signed_order_form
         description: |
           {{ doc("int_order_forms__is_active_or_signed_order_form") }}
+      - name: is_valid_order_form_today
+        description: |
+          {{ doc("int_order_forms__is_valid_order_form_today") }}

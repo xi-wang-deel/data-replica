@@ -24,6 +24,14 @@ Total amount of SaaS revenue for Deel governed revenue streams in USD (e.g. excl
 Total amount of Service revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = 'Services'.
 {% enddocs %}
 
+{% docs int_contract_revenue_daily__recurring_revenue_usd %}
+Total amount of Recurring revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where is_recurring is true.
+{% enddocs %}
+
+{% docs int_contract_revenue_daily__unrealized_commitment_revenue_usd %}
+Total amount of Unrealized Commitment Revenue we receive from our customer, measured in USD. This includes revenue from true-up fees related to SHD, IC, EOR, and GP. 
+{% enddocs %}
+
 {% docs int_contract_revenue_daily__revenue_usd %}
 Total amount of revenue we receive from our customer, measured in USD. This includes revenue from ALL revenue streams.
 {% enddocs %}

@@ -14,11 +14,11 @@ renewal_run_rate_working as (
         opportunity_id,
         line_item_end_month,
         product_code,
-        sum(committed_usd) as run_rate_revenue
+        sum(committed_monthly_revenue_usd) as run_rate_committed_revenue_usd
     from order_form_line_items
     where
         is_renewed
-        and line_item_end_month = final_month
+        and line_item_end_month = final_product_month
     group by all
 ),
 
@@ -34,6 +34,9 @@ order_form_lines as (
         ol.is_sales_led_renewal,
         ol.original_opportunity_id,
         ol.prepaid_contract_ids,
+        ol.is_upfront_billing_term,
+        ol.has_valid_contract,
+        ol.is_valid_order_form_today,
         ol.quote_start_date,
         ol.product_credit_type,
         ol.product_start_date,
@@ -41,12 +44,24 @@ order_form_lines as (
         ol.product_name_sfdc,
         ol.primary_product_code,
         ol.business_unit,
-        ol.committed_usd as current_committed_usd,
-        null as past_committed_usd,
-        rrw.run_rate_revenue,
+        ol.is_recurring,
+        ol.quantity_type,
         ol.calculated_duration,
         ol.line_item_start_month,
-        ol.line_item_end_month
+        ol.line_item_end_month,
+        true as is_line_item_in_order_form,
+
+        -- committed metrics
+        ol.committed_monthly_revenue_usd as committed_revenue_usd,
+        ol.committed_monthly_recurring_revenue_usd as committed_recurring_revenue_usd,
+        ol.committed_one_time_revenue_usd,
+        ol.committed_quantity,
+        ol.committed_primary_recurring_quantity,
+
+        -- comp metrics
+        null as past_committed_revenue_usd,
+        rrw.run_rate_committed_revenue_usd
+
     from order_form_line_items as ol
 
         left join renewal_run_rate_working as rrw
@@ -55,7 +70,7 @@ order_form_lines as (
                 and ol.product_code = rrw.product_code
 ),
 
-aggregated_products as ( -- as we do a disinct in the superseded calcualtions, we need to aggregate the revenue here
+aggregated_products as ( -- as we do a distinct in the superseded calculations, we need to aggregate the revenue here
     select
         opportunity_id,
         account_id,
@@ -68,16 +83,27 @@ aggregated_products as ( -- as we do a disinct in the superseded calcualtions, w
         is_paid,
         original_opportunity_id,
         prepaid_contract_ids,
+        is_upfront_billing_term,
+        has_valid_contract,
+        is_valid_order_form_today,
         quote_start_date,
         product_start_date,
         product_code,
         product_name_sfdc,
         primary_product_code,
         business_unit,
+        is_recurring,
+        quantity_type,
         calculated_duration,
         line_item_start_month,
         line_item_end_month,
-        sum(committed_usd) as committed_usd_total
+
+        sum(committed_monthly_revenue_usd) as committed_revenue_usd,
+        sum(committed_recurring_revenue_usd) as committed_recurring_revenue_usd,
+        sum(committed_one_time_revenue_usd) as committed_one_time_revenue_usd,
+        sum(committed_quantity) as committed_quantity,
+        sum(committed_primary_recurring_quantity) as committed_primary_recurring_quantity
+
     from order_form_line_items
     group by all
 ),
@@ -94,6 +120,9 @@ supserseded as (
         n.is_sales_led_renewal,
         n.original_opportunity_id,
         n.prepaid_contract_ids,
+        n.is_upfront_billing_term,
+        n.has_valid_contract,
+        n.is_valid_order_form_today,
         o.quote_start_date,
         null as product_credit_type, -- making null here to avoid duplicating rows between 2 different credit types in the new data
         o.product_start_date,
@@ -101,12 +130,24 @@ supserseded as (
         o.product_name_sfdc,
         o.primary_product_code,
         o.business_unit,
-        0 as current_committed_usd,
-        o.committed_usd_total as past_committed_usd,
-        0 as run_rate_revenue,
+        o.is_recurring,
+        o.quantity_type,
         o.calculated_duration,
         o.line_item_start_month,
-        o.line_item_end_month
+        o.line_item_end_month,
+        false as is_line_item_in_order_form,
+
+        -- committed metrics
+        0 as committed_revenue_usd,
+        0 as committed_recurring_revenue_usd,
+        0 as committed_one_time_revenue_usd,
+        0 as committed_quantity,
+        0 as committed_primary_recurring_quantity,
+
+        -- comp metrics
+        o.committed_revenue_usd as past_committed_revenue_usd,
+        0 as run_rate_committed_revenue_usd
+
     from aggregated_products as n
 
         inner join aggregated_products as o
@@ -137,12 +178,19 @@ monthly_products as (
         u.is_sales_led_renewal,
         u.original_opportunity_id,
         u.prepaid_contract_ids,
+        u.is_upfront_billing_term,
+        u.has_valid_contract,
+        u.is_valid_order_form_today,
         u.quote_start_date,
         u.product_credit_type,
         u.product_code,
         u.product_name_sfdc,
         u.primary_product_code,
         u.business_unit,
+        u.is_recurring,
+        u.quantity_type,
+        u.is_line_item_in_order_form,
+
         min(u.product_start_date) over (partition by u.opportunity_id, u.product_name_sfdc) as product_first_start_date,
         date_trunc(
             month,
@@ -154,9 +202,17 @@ monthly_products as (
         ) as starting_rollup_month,
         datediff(month, starting_rollup_month, d.reporting_month) + 1 as product_month,
         ceil(product_month / 12) as product_year,
-        coalesce(u.past_committed_usd, 0) as past_usd,
-        coalesce(u.current_committed_usd, 0) as current_usd,
-        coalesce(iff(product_year = 1, u.run_rate_revenue, 0), 0) as run_rate_usd -- run rate only used for year 1 
+
+        -- committed metrics
+        coalesce(u.committed_revenue_usd, 0) as committed_revenue_usd,
+        coalesce(u.committed_recurring_revenue_usd, 0) as committed_recurring_revenue_usd,
+        coalesce(u.committed_one_time_revenue_usd, 0) as committed_one_time_revenue_usd,
+        coalesce(u.committed_quantity, 0) as committed_quantity,
+        coalesce(u.committed_primary_recurring_quantity, 0) as committed_primary_recurring_quantity,
+
+        -- comp metrics
+        coalesce(u.past_committed_revenue_usd, 0) as past_committed_revenue_usd,
+        coalesce(iff(product_year = 1, u.run_rate_committed_revenue_usd, 0), 0) as run_rate_committed_revenue_usd -- run rate only used for year 1
 
     from dates as d
 
@@ -181,23 +237,37 @@ final as (
         is_sales_led_renewal,
         original_opportunity_id,
         prepaid_contract_ids,
+        is_upfront_billing_term,
+        has_valid_contract,
+        is_valid_order_form_today,
         product_code,
         product_name_sfdc,
         primary_product_code,
         business_unit,
+        is_recurring,
+        quantity_type,
         starting_rollup_month,
         product_month,
         product_year,
         min(product_first_start_date) as product_first_start_date,
         max(product_credit_type) as product_credit_type,
-        sum(past_usd) as total_past_usd,
-        sum(current_usd) as total_current_usd,
-        max(run_rate_usd) as total_run_rate_usd,
-        total_current_usd
-        - total_past_usd
+
+        -- committed metrics
+        sum(committed_revenue_usd) as committed_revenue_usd,
+        sum(committed_recurring_revenue_usd) as committed_recurring_revenue_usd,
+        sum(committed_one_time_revenue_usd) as committed_one_time_revenue_usd,
+        sum(committed_quantity) as committed_quantity,
+        sum(committed_primary_recurring_quantity) as committed_primary_recurring_quantity,
+
+        -- comp metrics
+        sum(past_committed_revenue_usd) as compensation_past_committed_usd,
+        max(run_rate_committed_revenue_usd) as compensation_run_rate_usd,
+        sum(committed_revenue_usd)
+        - compensation_past_committed_usd
         -- In the case of a renewal, the Run Rate discount should not exceed the total_current_usd
-        - iff(total_run_rate_usd is not null, least_ignore_nulls(total_run_rate_usd, total_current_usd), 0)
-            as total_incremental_usd
+        - iff(compensation_run_rate_usd is not null, least_ignore_nulls(compensation_run_rate_usd, sum(committed_revenue_usd)), 0)
+            as compensation_incremental_usd
+
     from monthly_products
     group by all
 )

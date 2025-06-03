@@ -1,171 +1,179 @@
-domain_product_name,primary_product_code,business_unit,product_category_comp,is_product_sor,is_product_credit_eligible
-DHR,dhr,hris,OTHER,FALSE,TRUE
-EOR,eor,eor,EOR,FALSE,TRUE
-ESU-L,,expert_services,ENTITY_SETUP,FALSE,TRUE
-NZL-O-C-Employee enrollment in KiwiSaver,gp,payroll,,FALSE,FALSE
-PAY-CIDM,gp,payroll,,FALSE,FALSE
-BEL-O-C-Monthly tax declaration submission,gp,payroll,,FALSE,FALSE
-NLD-O-C-Wage tax number request,gp,payroll,,FALSE,FALSE
-MYS-O-C-Payment of monthly witholding,gp,payroll,,FALSE,FALSE
-JPN-M-C-Support for social insurance,gp,payroll,,FALSE,FALSE
-PAY-ESLIPS,gp,payroll,,FALSE,FALSE
-MYS-O-C-Lodge annual client withholding,gp,payroll,,FALSE,FALSE
-KEN-O-C-Monthly Submissions,gp,payroll,,FALSE,FALSE
-GBR-M-C-Request termination calculation using,gp,payroll,,FALSE,FALSE
-GP-T3,gp,payroll,,FALSE,FALSE
-PAY-MOD-OC,gp,payroll,,FALSE,FALSE
-PAY-BANK,gp,payroll,,FALSE,FALSE
-PER-M-C-Income tax Reporting,gp,payroll,,FALSE,FALSE
-GBR-O-C-Employee enrollment and registration,gp,payroll,,FALSE,FALSE
-MYS-O-C-Payment of monthly pension,gp,payroll,,FALSE,FALSE
-GBR-M-C-Pay all Tax,gp,payroll,,FALSE,FALSE
-NLD-O-C-Taxes calculation for equity,gp,payroll,,FALSE,FALSE
-ESU,,expert_services,ENTITY_SETUP,FALSE,TRUE
-SHD-A,shd,contractor,SHIELD,FALSE,TRUE
-PAY-EC,gp,payroll,,FALSE,FALSE
-Payroll Offboarding Fee,gp,payroll,,FALSE,FALSE
-ISR-M-C-Pension monthly report,gp,payroll,,FALSE,FALSE
-PAY-MAN,gp,payroll,,FALSE,FALSE
-AUS-O-C-Superannuation Contribution,gp,payroll,,FALSE,FALSE
-ISR-M-C-Monthly report for the tax,gp,payroll,,FALSE,FALSE
-GES-1,gp,payroll,,FALSE,FALSE
-NOR-M-C-Income report,gp,payroll,,FALSE,FALSE
-BEL-O-C-Taxes calculation for equity,gp,payroll,,FALSE,FALSE
-BGR-O-C-Quarterly and yearly reports,gp,payroll,,FALSE,FALSE
-ISR-M-C-Monthly Bituach Leumi report,gp,payroll,,FALSE,FALSE
-AUS-O-C-Payment-of-State-payroll-taxes,gp,payroll,,FALSE,FALSE
-PAY-MEAL,gp,payroll,,FALSE,FALSE
-PAY-VISA,gp,payroll,,FALSE,FALSE
-GP,gp,payroll,GP,TRUE,TRUE
-IC,ic,contractor,CONTRACTOR,FALSE,TRUE
-MOB-SA,mob,mobility,OTHER,FALSE,FALSE
-PRT-M-C-Monthly Social Security submission,gp,payroll,,FALSE,FALSE
-PRT-M-C-Accidents at Work Insurance,gp,payroll,,FALSE,FALSE
-PAY-EXCEPT,gp,payroll,,FALSE,FALSE
-BGR-M-C-Filing tax returns for disability,gp,payroll,,FALSE,FALSE
-PGGP,gp,payroll,,FALSE,FALSE
-GBR-O-C-Pension,gp,payroll,,FALSE,FALSE
-NOR-M-C-Liability payment report,gp,payroll,,FALSE,FALSE
-PER-M-C-Process and payslips for Mandatory,gp,payroll,,FALSE,FALSE
-BEL-O-C-Accidents at Work Insurance,gp,payroll,,FALSE,FALSE
-NLD-O-C- ruling request,gp,payroll,,FALSE,FALSE
-PRT-M-C-registration on social security,gp,payroll,,FALSE,FALSE
-AUS-O-C-Payment-of-Workers-Compensation,gp,payroll,,FALSE,FALSE
-HKG-O-C-Monthly MPF Submission,gp,payroll,,FALSE,FALSE
-GBR-M-C-Reporting the Payroll Submissions,gp,payroll,,FALSE,FALSE
-PAY-ADVPAY,gp,payroll,,FALSE,FALSE
-PRC,gp,payroll,GP,FALSE,TRUE
-PEO Implementation Fee,peo,us_services,OTHER,FALSE,FALSE
-SHD,shd,contractor,SHIELD,FALSE,TRUE
-ENG,eng,hris,ENGAGE,TRUE,TRUE
-HKG-O-C-Provide IR56F or IR56G,gp,payroll,,FALSE,FALSE
-SGP-O-C-Government Reporting,gp,payroll,,FALSE,FALSE
-HHS,eng,hris,,FALSE,FALSE
-PRT-M-C-Social Security Unemployment documents,gp,payroll,,FALSE,FALSE
-Franchise Registration State Filing Fee,usp,us_services,,FALSE,FALSE
-PER-M-C-AFP NET Report,gp,payroll,,FALSE,FALSE
-DNK-O-C-Additional pension reporting,gp,payroll,,FALSE,FALSE
-NGA-M-C-Tax certificates for the employees,gp,payroll,,FALSE,FALSE
-USP,usp,us_services,US_PAYROLL,TRUE,TRUE
-SGP-O-C-IR21,gp,payroll,,FALSE,FALSE
-GBR-M-C-Informing to gov of termination,gp,payroll,,FALSE,FALSE
-NZL-O-C-Inform Inland Revenue of termination,gp,payroll,,FALSE,FALSE
-PRT-M-C-Enroll employee in social,gp,payroll,,FALSE,FALSE
-BGR-O-C- 37a of the Ordinance,gp,payroll,,FALSE,FALSE
-PER-M-C-Process and payslips for Mandatory CTS,gp,payroll,,FALSE,FALSE
-HKG-O-C-Payment of MPF,gp,payroll,,FALSE,FALSE
-PYG-IC,ic,contractor,,FALSE,FALSE
-AUS-O-C-Lodgment-of-State-payroll -taxes,gp,payroll,,FALSE,FALSE
-NLD-O-C-Monthly tax declaration submission,gp,payroll,,FALSE,FALSE
-CHE-M-C-Pension,gp,payroll,,FALSE,FALSE
-SWE-O-C-Employee certificates to Arbetgivarintyg,gp,payroll,,FALSE,FALSE
-PAY-CLA,gp,payroll,,FALSE,FALSE
-PAY-SU,gp,payroll,GP,FALSE,TRUE
-GP End of the Year Report,gp,payroll,OTHER,FALSE,FALSE
-PEO-T2,peo,us_services,PEO,TRUE,TRUE
-Franchise Registration Setup & Service Fee,usp,us_services,OTHER,FALSE,FALSE
-SGP-O-C-Monthly CPF Submission,gp,payroll,,FALSE,FALSE
-AUS-O-C-Payment-of-superannuation,gp,payroll,,FALSE,FALSE
-CHE-M-C-Registrations,gp,payroll,,FALSE,FALSE
-AUS-O-C-Tax liability payments to Inland,gp,payroll,,FALSE,FALSE
-MYS-O-C-Payment of LEVY for client,gp,payroll,,FALSE,FALSE
-NZL-O-C-Tax liability payments to Inland,gp,payroll,,FALSE,FALSE
-BGR-M-C-Registration of new EAs,gp,payroll,,FALSE,FALSE
-Deel HR + Engage,eng,hris,,TRUE,TRUE
-GP-T2,gp,payroll,,FALSE,FALSE
-PRT-O-C-Social Security registration proof,gp,payroll,,FALSE,FALSE
-HKG-O-C-MPF new member enrolment,gp,payroll,,FALSE,FALSE
-AUS-O-C-Payroll Tax lodgement,gp,payroll,,FALSE,FALSE
-URY-M-C-Process and payslips for Mandatory,gp,payroll,,FALSE,FALSE
-UK Payroll,gp,payroll,GP,TRUE,TRUE
-PTF,gp,payroll,GP,FALSE,TRUE
-IC-P,ic,contractor,CONTRACTOR,FALSE,TRUE
-Managed HR,gp,payroll,GP,FALSE,TRUE
-PAY-OB,gp,payroll,GP,TRUE,TRUE
-NLD-O-C-Taxation split payroll,gp,payroll,,FALSE,FALSE
-BGR-M-C-Sibmit Declaration Form 1,gp,payroll,,FALSE,FALSE
-NLD-O-C-Reimbursement request for maternity,gp,payroll,,FALSE,FALSE
-GBR-O-C-registration in Pension Fund,gp,payroll,,FALSE,FALSE
-BGR-M-C-Processing social security,gp,payroll,,FALSE,FALSE
-ZAF-O-C-Monthly Submissions,gp,payroll,,FALSE,FALSE
-AUS-O-C-Payment-of-payg-taxes,gp,payroll,,FALSE,FALSE
-NLD-O-C-Pension monthly deduction employee,gp,payroll,,FALSE,FALSE
-JPN-O-C-Payment of monthly witholding,gp,payroll,,FALSE,FALSE
-DHR-P,dhr,hris,,FALSE,FALSE
-SWE-O-C-Reports to pension providers,gp,payroll,,FALSE,FALSE
-NLD-O-C-Employee enrollment and registration,gp,payroll,,FALSE,FALSE
-AUS-O-C-ATO PAYG Lodgement via STP,gp,payroll,,FALSE,FALSE
-Payroll Registration Setup & Service Fee,usp,us_services,OTHER,FALSE,FALSE
-PEO-T1,peo,us_services,PEO,TRUE,TRUE
-Parallel Payroll Fee,gp,payroll,GP,FALSE,TRUE
-MOB-EOR,mob,mobility,EOR,FALSE,TRUE
-PRT-M-C-Monthly IRS submission,gp,payroll,,FALSE,FALSE
-POL-M-C-TAX,gp,payroll,,FALSE,FALSE
-ISR-M-C-161 for termination employees,gp,payroll,,FALSE,FALSE
-POL-M-C-ZUS,gp,payroll,,FALSE,FALSE
-POL-M-C-PPK,gp,payroll,,FALSE,FALSE
-HKG-O-C-IR56E,gp,payroll,,FALSE,FALSE
-GBR-M-C-Perform termination calculation within,gp,payroll,,FALSE,FALSE
-MYS-O-C-Payment of monthly social,gp,payroll,,FALSE,FALSE
-Global rerun of payroll and reports,gp,payroll,,FALSE,FALSE
-SWE-O-C-Additional pension reporting,gp,payroll,,FALSE,FALSE
-JPN-O-C-Payment of monthly clients,gp,payroll,,FALSE,FALSE
-BGC,,,OTHER,FALSE,FALSE
-EAS,,,EQUITY,FALSE,TRUE
-GCS-1,,,CONSULTING,FALSE,TRUE
-GCS-2,,,CONSULTING,FALSE,TRUE
-Loyalty Credit,,,,FALSE,FALSE
-PAY-SU-PC,gp,payroll,GP,FALSE,TRUE
-GCS-3,,,CONSULTING,FALSE,TRUE
-DCP,ic,contractor,CONTRACTOR,FALSE,TRUE
-DCE,ic,contractor,CONTRACTOR,FALSE,TRUE
-RS,,,,FALSE,TRUE
-PSP,pysp,payroll,PAYSPACE,FALSE,TRUE
-PSP-AGLS,pysp,payroll,PAYSPACE,FALSE,FALSE
-PSP-CB,pysp,payroll,PAYSPACE,FALSE,FALSE
-PSP-CPR,pysp,payroll,PAYSPACE,FALSE,FALSE
-PSP-IMP,pysp,payroll,PAYSPACE,FALSE,TRUE
-US - Consular Support,,,OTHER,FALSE,FALSE
-Implementation_Fees_One_Time,,,,FALSE,TRUE
-GP_Country_Fee,gp,payroll,GP,FALSE,TRUE
-GP_Software_Fee,gp,payroll,GP,FALSE,TRUE
-ATS,,,DEEL_ATS,TRUE,TRUE
-HRS_E2E,,,OTHER,FALSE,TRUE
-U-PLT-DEELIT,it,deel_it,DEEL_IT,FALSE,TRUE
-U-TS_DEEL_IT,it,deel_it,DEEL_IT,FALSE,TRUE
-U-TSH_DEEL_IT,it,deel_it,DEEL_IT,FALSE,TRUE
-U-MDM-M-12,it,deel_it,DEEL_IT,FALSE,TRUE
-U-MDM-M-12-EXPERT,it,deel_it,DEEL_IT,FALSE,TRUE
-U-DLM-M-12,it,deel_it,DEEL_IT,FALSE,TRUE
-U-PLT-Enterprise,it,deel_it,DEEL_IT,FALSE,TRUE
-U-PLT-FLT-PLUS-LAPTOPS,it,deel_it,DEEL_IT,FALSE,TRUE
-U-PLT-LITE,it,deel_it,DEEL_IT,FALSE,TRUE
-U-PLT-PRO,it,deel_it,DEEL_IT,FALSE,TRUE
-U-PLT-FLT-PLUS-PHONES,it,deel_it,DEEL_IT,FALSE,TRUE
-U-PLT-FLT-LAPTOPS,it,deel_it,DEEL_IT,FALSE,TRUE
-U-PLT-FLT-PHONES,it,deel_it,DEEL_IT,FALSE,TRUE
-U-PLT-ENTRY,it,deel_it,DEEL_IT,FALSE,TRUE
-PRECONFIG,it,deel_it,DEEL_IT,FALSE,FALSE
-WFP,,,DEEL_WFP,TRUE,TRUE
-Deel Compensation,,,DEEL_COMP,TRUE,TRUE
-U-EP-FP,it,deel_it,DEEL_IT,FALSE,TRUE
+domain_product_name,primary_product_code,business_unit,is_recurring,is_primary_recurring,product_category_comp,is_product_sor,is_product_credit_eligible
+DHR,dhr,hris,TRUE,TRUE,OTHER,FALSE,TRUE
+EOR,eor,eor,TRUE,TRUE,EOR,FALSE,TRUE
+ESU-L,,expert_services,TRUE,FALSE,ENTITY_SETUP,FALSE,TRUE
+NZL-O-C-Employee enrollment in KiwiSaver,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+PAY-CIDM,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+BEL-O-C-Monthly tax declaration submission,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+NLD-O-C-Wage tax number request,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+MYS-O-C-Payment of monthly witholding,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+JPN-M-C-Support for social insurance,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+PAY-ESLIPS,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+MYS-O-C-Lodge annual client withholding,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+KEN-O-C-Monthly Submissions,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+GBR-M-C-Request termination calculation using,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+GP-T3,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+PAY-MOD-OC,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+PAY-BANK,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+PER-M-C-Income tax Reporting,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+GBR-O-C-Employee enrollment and registration,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+MYS-O-C-Payment of monthly pension,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+GBR-M-C-Pay all Tax,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+NLD-O-C-Taxes calculation for equity,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+ESU,,expert_services,FALSE,FALSE,ENTITY_SETUP,FALSE,TRUE
+SHD-A,shd,contractor,TRUE,TRUE,SHIELD,FALSE,TRUE
+PAY-EC,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+Payroll Offboarding Fee,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+ISR-M-C-Pension monthly report,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+PAY-MAN,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+AUS-O-C-Superannuation Contribution,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+ISR-M-C-Monthly report for the tax,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+GES-1,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+NOR-M-C-Income report,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+BEL-O-C-Taxes calculation for equity,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+BGR-O-C-Quarterly and yearly reports,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+ISR-M-C-Monthly Bituach Leumi report,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+AUS-O-C-Payment-of-State-payroll-taxes,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+PAY-MEAL,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+PAY-VISA,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+GP,gp,payroll,TRUE,TRUE,GP,TRUE,TRUE
+IC,ic,contractor,TRUE,TRUE,CONTRACTOR,FALSE,TRUE
+MOB-SA,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+PRT-M-C-Monthly Social Security submission,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+PRT-M-C-Accidents at Work Insurance,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+PAY-EXCEPT,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+BGR-M-C-Filing tax returns for disability,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+PGGP,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+GBR-O-C-Pension,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+NOR-M-C-Liability payment report,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+PER-M-C-Process and payslips for Mandatory,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+BEL-O-C-Accidents at Work Insurance,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+NLD-O-C- ruling request,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+PRT-M-C-registration on social security,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+AUS-O-C-Payment-of-Workers-Compensation,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+HKG-O-C-Monthly MPF Submission,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+GBR-M-C-Reporting the Payroll Submissions,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+PAY-ADVPAY,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+PRC,gp,payroll,TRUE,FALSE,GP,FALSE,TRUE
+PEO Implementation Fee,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
+SHD,shd,contractor,TRUE,TRUE,SHIELD,FALSE,TRUE
+ENG,eng,hris,TRUE,TRUE,ENGAGE,TRUE,TRUE
+HKG-O-C-Provide IR56F or IR56G,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+SGP-O-C-Government Reporting,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+HHS,eng,hris,FALSE,FALSE,,FALSE,FALSE
+PRT-M-C-Social Security Unemployment documents,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+Franchise Registration State Filing Fee,usp,us_services,FALSE,FALSE,,FALSE,FALSE
+PER-M-C-AFP NET Report,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+DNK-O-C-Additional pension reporting,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+NGA-M-C-Tax certificates for the employees,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+USP,usp,us_services,TRUE,TRUE,US_PAYROLL,TRUE,TRUE
+SGP-O-C-IR21,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+GBR-M-C-Informing to gov of termination,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+NZL-O-C-Inform Inland Revenue of termination,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+PRT-M-C-Enroll employee in social,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+BGR-O-C- 37a of the Ordinance,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+PER-M-C-Process and payslips for Mandatory CTS,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+HKG-O-C-Payment of MPF,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+PYG-IC,ic,contractor,FALSE,FALSE,,FALSE,FALSE
+AUS-O-C-Lodgment-of-State-payroll -taxes,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+NLD-O-C-Monthly tax declaration submission,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+CHE-M-C-Pension,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+SWE-O-C-Employee certificates to Arbetgivarintyg,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+PAY-CLA,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+PAY-SU,gp,payroll,FALSE,FALSE,GP,FALSE,TRUE
+GP End of the Year Report,gp,payroll,TRUE,FALSE,OTHER,FALSE,FALSE
+PEO-T2,peo,us_services,TRUE,TRUE,PEO,TRUE,TRUE
+Franchise Registration Setup & Service Fee,usp,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
+SGP-O-C-Monthly CPF Submission,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+AUS-O-C-Payment-of-superannuation,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+CHE-M-C-Registrations,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+AUS-O-C-Tax liability payments to Inland,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+MYS-O-C-Payment of LEVY for client,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+NZL-O-C-Tax liability payments to Inland,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+BGR-M-C-Registration of new EAs,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+Deel HR + Engage,eng,hris,TRUE,FALSE,,TRUE,TRUE
+GP-T2,gp,payroll,TRUE,FALSE,,FALSE,FALSE
+PRT-O-C-Social Security registration proof,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+HKG-O-C-MPF new member enrolment,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+AUS-O-C-Payroll Tax lodgement,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+URY-M-C-Process and payslips for Mandatory,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+UK Payroll,gp,payroll,TRUE,FALSE,GP,TRUE,TRUE
+PTF,gp,payroll,TRUE,FALSE,GP,FALSE,TRUE
+IC-P,ic,contractor,TRUE,TRUE,CONTRACTOR,FALSE,TRUE
+Managed HR,gp,payroll,TRUE,FALSE,GP,FALSE,TRUE
+PAY-OB,gp,payroll,FALSE,FALSE,GP,TRUE,TRUE
+NLD-O-C-Taxation split payroll,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+BGR-M-C-Sibmit Declaration Form 1,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+NLD-O-C-Reimbursement request for maternity,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+GBR-O-C-registration in Pension Fund,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+BGR-M-C-Processing social security,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+ZAF-O-C-Monthly Submissions,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+AUS-O-C-Payment-of-payg-taxes,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+NLD-O-C-Pension monthly deduction employee,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+JPN-O-C-Payment of monthly witholding,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+DHR-P,dhr,hris,FALSE,FALSE,,FALSE,FALSE
+SWE-O-C-Reports to pension providers,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+NLD-O-C-Employee enrollment and registration,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+AUS-O-C-ATO PAYG Lodgement via STP,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+Payroll Registration Setup & Service Fee,usp,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
+PEO-T1,peo,us_services,TRUE,TRUE,PEO,TRUE,TRUE
+Parallel Payroll Fee,gp,payroll,FALSE,FALSE,GP,FALSE,TRUE
+MOB-EOR,mob,mobility,TRUE,TRUE,EOR,FALSE,TRUE
+PRT-M-C-Monthly IRS submission,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+POL-M-C-TAX,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+ISR-M-C-161 for termination employees,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+POL-M-C-ZUS,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+POL-M-C-PPK,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+HKG-O-C-IR56E,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+GBR-M-C-Perform termination calculation within,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+MYS-O-C-Payment of monthly social,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+Global rerun of payroll and reports,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+SWE-O-C-Additional pension reporting,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+JPN-O-C-Payment of monthly clients,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+BGC,,,FALSE,FALSE,OTHER,FALSE,FALSE
+EAS,,,TRUE,FALSE,EQUITY,FALSE,TRUE
+GCS-1,,,TRUE,FALSE,CONSULTING,FALSE,TRUE
+GCS-2,,,TRUE,FALSE,CONSULTING,FALSE,TRUE
+Loyalty Credit,,,FALSE,FALSE,,FALSE,FALSE
+PAY-SU-PC,gp,payroll,FALSE,FALSE,GP,FALSE,TRUE
+GCS-3,,,TRUE,FALSE,CONSULTING,FALSE,TRUE
+DCP,ic,contractor,TRUE,TRUE,CONTRACTOR,FALSE,TRUE
+DCE,ic,contractor,TRUE,TRUE,CONTRACTOR,FALSE,TRUE
+RS,,,TRUE,FALSE,,FALSE,TRUE
+PSP,pysp,payroll,TRUE,FALSE,PAYSPACE,FALSE,TRUE
+PSP-AGLS,pysp,payroll,FALSE,FALSE,PAYSPACE,FALSE,FALSE
+PSP-CB,pysp,payroll,FALSE,FALSE,PAYSPACE,FALSE,FALSE
+PSP-CPR,pysp,payroll,FALSE,FALSE,PAYSPACE,FALSE,FALSE
+PSP-IMP,pysp,payroll,FALSE,FALSE,PAYSPACE,FALSE,TRUE
+US - Consular Support,,,FALSE,FALSE,OTHER,FALSE,FALSE
+Implementation_Fees_One_Time,,,FALSE,FALSE,,FALSE,TRUE
+GP_Country_Fee,gp,payroll,TRUE,FALSE,GP,FALSE,TRUE
+GP_Software_Fee,gp,payroll,TRUE,FALSE,GP,FALSE,TRUE
+ATS,,,TRUE,FALSE,DEEL_ATS,TRUE,TRUE
+HRS_E2E,,,FALSE,FALSE,OTHER,FALSE,TRUE
+U-PLT-DEELIT,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
+U-TS_DEEL_IT,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
+U-TSH_DEEL_IT,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
+U-MDM-M-12,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
+U-MDM-M-12-EXPERT,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
+U-DLM-M-12,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
+U-PLT-Enterprise,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
+U-PLT-FLT-PLUS-LAPTOPS,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
+U-PLT-LITE,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
+U-PLT-PRO,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
+U-PLT-FLT-PLUS-PHONES,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
+U-PLT-FLT-LAPTOPS,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
+U-PLT-FLT-PHONES,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
+U-PLT-ENTRY,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
+PRECONFIG,it,deel_it,FALSE,FALSE,DEEL_IT,FALSE,FALSE
+WFP,,,TRUE,FALSE,DEEL_WFP,TRUE,TRUE
+Deel Compensation,,,TRUE,FALSE,DEEL_COMP,TRUE,TRUE
+U-EP-FP,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
+Global Handware Management,it,deel_it,TRUE,FALSE,,FALSE,FALSE
+U-MDM-M-12-UNMANAGED,it,deel_it,TRUE,FALSE,,FALSE,FALSE
+U-MDM-U-12,it,deel_it,TRUE,FALSE,,FALSE,FALSE
+U-PLT-FLT-PHONES_copy,it,deel_it,TRUE,FALSE,,FALSE,FALSE
+BAM,,,TRUE,FALSE,,FALSE,FALSE
+DPI,eng,hris,TRUE,FALSE,,FALSE,FALSE
+Managed_USP,usp,us_services,TRUE,FALSE,,FALSE,FALSE
+Versori Annual Maintenance,,,TRUE,FALSE,,FALSE,FALSE

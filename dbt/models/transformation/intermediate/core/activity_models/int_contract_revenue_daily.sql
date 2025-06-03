@@ -12,6 +12,8 @@ with revenues as ( -- get all revenues records
     select
         frb.* exclude organization_id,
         rs.is_saas,
+        rs.is_recurring,
+        rs.is_unrealized_commitment_fee,
         case
             when frb.business_unit is not null then lower(replace(trim(frb.business_unit), ' ', '_'))
             else 'no_business_unit_attributed'
@@ -47,6 +49,8 @@ revenue_metrics_daily as ( -- group by day and list key revenue KPIs at contract
         sum(iff(new_revenue_type = 'SaaS Subscription', revenue_in_usd, 0)) as saas_revenue_usd,
         sum(iff(new_revenue_type = 'SaaS Subscription' and governing_company = 'Deel', revenue_in_usd, 0)) as saas_revenue_deel_governed_usd,
         sum(iff(new_revenue_type = 'Services', revenue_in_usd, 0)) as service_revenue_usd,
+        sum(iff(is_recurring = true, revenue_in_usd, 0)) as recurring_revenue_usd,
+        sum(iff(is_unrealized_commitment_fee, revenue_in_usd, 0)) as unrealized_commitment_revenue_usd,
         sum(revenue_in_usd) as revenue_usd,
         sum(arr_in_usd) as arr_usd
     from revenues
@@ -74,6 +78,8 @@ final as ( -- combine date spine and key revenue metrics at contract level
         saas_revenue_usd,
         saas_revenue_deel_governed_usd,
         service_revenue_usd,
+        recurring_revenue_usd,
+        unrealized_commitment_revenue_usd,
         revenue_usd,
         arr_usd
     from revenue_metrics_daily
