@@ -159,3 +159,5 @@ final as (
 
 select *
 from final
+-- deduplication is needed here as the merge job only ensures at-least-once guarantee per row
+qualify row_number() over (partition by worker_profile_id, source_system_timestamp, changed_array order by processing_timestamp desc) = 1

@@ -27,3 +27,9 @@ sources:
       - name: ic_l2_contract_live
       - name: onb_l2_termination_live
       - name: extra_l2_coworking_live
+
+  - name: ddd_change_reason
+    database: raw
+    tables:
+      - name: change_reason_add
+
