@@ -90,6 +90,12 @@ view: fact_growth_leads {
     description: "Name of the form."
   }
 
+  dimension: lead_status {
+    type: string
+    sql: ${TABLE}.lead_status ;;
+    description: "Lead status in the moment that they filled the Hubspot form."
+  }
+
   dimension_group: form_submitted_at {
     type: time
     timeframes: [
