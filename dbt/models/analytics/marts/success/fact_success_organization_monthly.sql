@@ -289,16 +289,17 @@ csat_typeform as (
     from
         dim_date as dd
         left join {{ ref('csat_typeform') }} as ct
-            on ct.submitted_at::date between 
-                dateadd(month, -12, date_trunc(month, reporting_month)) 
+            on
+                ct.submitted_at::date between
+                dateadd(month, -12, date_trunc(month, reporting_month))
                 and date_trunc(month, reporting_month)
 
     where
-        answer_type = 'opinion_scale'
-        and answer_type_category = 'number'
+        ct.answer_type = 'opinion_scale'
+        and ct.answer_type_category = 'number'
 
     group by
-        1,2
+        1, 2
 ),
 
 /**********************************************************************
@@ -383,7 +384,7 @@ irom_enriched as (
                 irom.organization_id = gd.organization_id
                 and irom.reporting_month = gd.reporting_month
         left join csat_typeform as ct
-            on 
+            on
                 irom.organization_id = ct.organization_id
                 and irom.reporting_month = ct.reporting_month
 ),
@@ -410,7 +411,7 @@ irome_lagged as (
         lag(tech_stack_score, 2, null) over (partition by organization_id order by reporting_month asc) as tech_stack_score_2m,
         lag(csm_client_segment, 12, null) over (partition by organization_id order by reporting_month asc) as csm_client_segment_12m,
         lag(is_golden_organization, 12, null) over (partition by organization_id order by reporting_month asc) as is_golden_organization_12m,
-        lag(avg_csat_score, 2, null) over (partition by organization_id order by reporting_month asc) as avg_csat_score_2m,
+        lag(avg_csat_score, 2, null) over (partition by organization_id order by reporting_month asc) as avg_csat_score_2m
 
     from
         irom_enriched
@@ -500,6 +501,7 @@ final as (
         iromel.mrr_churned_mom,
         iromel.mrr_contracted_mom,
         iromel.mrr_expanded_mom,
+        iromel.mrr_mom,
         iromel.mrr_new_mom,
         iromel.mrr_returned_mom,
         iromel.mrr_won_back_mom,
