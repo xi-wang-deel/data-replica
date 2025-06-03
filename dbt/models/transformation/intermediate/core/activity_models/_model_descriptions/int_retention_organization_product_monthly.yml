@@ -145,43 +145,43 @@ models:
 
       - name: mrr_expanded_yoy
         description: |
-          {{ doc("int_organization_retention_monthly__mrr_expanded_yoy") }}
+          {{ doc("int_retention_organization_monthly__mrr_expanded_yoy") }}
 
       - name: mrr_churned_yoy
         description: |
-          {{ doc("int_organization_retention_monthly__mrr_churned_yoy") }}
+          {{ doc("int_retention_organization_monthly__mrr_churned_yoy") }}
 
       - name: mrr_contracted_yoy
         description: |
-          {{ doc("int_organization_retention_monthly__mrr_contracted_yoy") }}
+          {{ doc("int_retention_organization_monthly__mrr_contracted_yoy") }}
 
       - name: mrr_new_mom
         description: |
-          {{ doc("int_organization_retention_monthly__mrr_new_mom") }}
+          {{ doc("int_retention_organization_monthly__mrr_new_mom") }}
 
       - name: mrr_expanded_mom
         description: |
-          {{ doc("int_organization_retention_monthly__mrr_expanded_mom") }}
+          {{ doc("int_retention_organization_monthly__mrr_expanded_mom") }}
 
       - name: mrr_contracted_mom
         description: |
-          {{ doc("int_organization_retention_monthly__mrr_contracted_mom") }}
+          {{ doc("int_retention_organization_monthly__mrr_contracted_mom") }}
 
       - name: mrr_at_risk_mom
         description: |
-          {{ doc("int_organization_retention_monthly__mrr_at_risk_mom") }}
+          {{ doc("int_retention_organization_monthly__mrr_at_risk_mom") }}
 
       - name: mrr_returned_mom
         description: |
-          {{ doc("int_organization_retention_monthly__mrr_returned_mom") }}
+          {{ doc("int_retention_organization_monthly__mrr_returned_mom") }}
 
       - name: mrr_won_back_mom
         description: |
-          {{ doc("int_organization_retention_monthly__mrr_won_back_mom") }}
+          {{ doc("int_retention_organization_monthly__mrr_won_back_mom") }}
 
       - name: mrr_churned_mom
         description: |
-          {{ doc("int_organization_retention_monthly__mrr_churned_mom") }}
+          {{ doc("int_retention_organization_monthly__mrr_churned_mom") }}
 
       - name: revenue_usd
         description: |

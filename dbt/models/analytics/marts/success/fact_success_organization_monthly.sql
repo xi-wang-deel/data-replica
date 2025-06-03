@@ -34,6 +34,7 @@ with int_retention_organization_monthly as (
         saas_revenue_usd,
         saas_revenue_usd_0m,
         saas_revenue_usd_12m,
+        mrr_mom,
         mrr_at_risk_mom,
         mrr_churned_mom,
         mrr_contracted_mom,

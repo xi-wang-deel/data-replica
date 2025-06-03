@@ -124,84 +124,88 @@ models:
 
       - name: orgs_new_business_mom
         description: |
-          {{ doc("int_organization_retention_monthly__orgs_new_business_mom") }}
+          {{ doc("int_retention_organization_monthly__orgs_new_business_mom") }}
 
       - name: orgs_flat_mom
         description: |
-          {{ doc("int_organization_retention_monthly__orgs_flat_mom") }}
+          {{ doc("int_retention_organization_monthly__orgs_flat_mom") }}
 
       - name: orgs_price_up_mom
         description: |
-          {{ doc("int_organization_retention_monthly__orgs_price_up_mom") }}
+          {{ doc("int_retention_organization_monthly__orgs_price_up_mom") }}
 
       - name: orgs_price_down_mom
         description: |
-          {{ doc("int_organization_retention_monthly__orgs_price_down_mom") }}
+          {{ doc("int_retention_organization_monthly__orgs_price_down_mom") }}
 
       - name: orgs_at_risk_mom
         description: |
-          {{ doc("int_organization_retention_monthly__orgs_at_risk_mom") }}
+          {{ doc("int_retention_organization_monthly__orgs_at_risk_mom") }}
 
       - name: orgs_return_mom
         description: |
-          {{ doc("int_organization_retention_monthly__orgs_return_mom") }}
+          {{ doc("int_retention_organization_monthly__orgs_return_mom") }}
 
       - name: orgs_churn_mom
         description: |
-          {{ doc("int_organization_retention_monthly__orgs_churn_mom") }}
+          {{ doc("int_retention_organization_monthly__orgs_churn_mom") }}
 
       - name: orgs_win_back_mom
         description: |
-          {{ doc("int_organization_retention_monthly__orgs_win_back_mom") }}
+          {{ doc("int_retention_organization_monthly__orgs_win_back_mom") }}
 
       - name: mrr_expanded_yoy
         description: |
-          {{ doc("int_organization_retention_monthly__mrr_expanded_yoy") }}
+          {{ doc("int_retention_organization_monthly__mrr_expanded_yoy") }}
 
       - name: mrr_churned_yoy
         description: |
-          {{ doc("int_organization_retention_monthly__mrr_churned_yoy") }}
+          {{ doc("int_retention_organization_monthly__mrr_churned_yoy") }}
 
       - name: mrr_contracted_yoy
         description: |
-          {{ doc("int_organization_retention_monthly__mrr_contracted_yoy") }}
+          {{ doc("int_retention_organization_monthly__mrr_contracted_yoy") }}
 
       - name: mrr_cross_sell_yoy
         description: |
-          {{ doc("int_organization_retention_monthly__mrr_cross_sell_yoy") }}
+          {{ doc("int_retention_organization_monthly__mrr_cross_sell_yoy") }}
+
+      - name: mrr_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_mom") }}
 
       - name: mrr_new_mom
         description: |
-          {{ doc("int_organization_retention_monthly__mrr_new_mom") }}
+          {{ doc("int_retention_organization_monthly__mrr_new_mom") }}
 
       - name: mrr_expanded_mom
         description: |
-          {{ doc("int_organization_retention_monthly__mrr_expanded_mom") }}
+          {{ doc("int_retention_organization_monthly__mrr_expanded_mom") }}
 
       - name: mrr_contracted_mom
         description: |
-          {{ doc("int_organization_retention_monthly__mrr_contracted_mom") }}
+          {{ doc("int_retention_organization_monthly__mrr_contracted_mom") }}
 
       - name: mrr_at_risk_mom
         description: |
-          {{ doc("int_organization_retention_monthly__mrr_at_risk_mom") }}
+          {{ doc("int_retention_organization_monthly__mrr_at_risk_mom") }}
 
       - name: mrr_returned_mom
         description: |
-          {{ doc("int_organization_retention_monthly__mrr_returned_mom") }}
+          {{ doc("int_retention_organization_monthly__mrr_returned_mom") }}
 
       - name: mrr_won_back_mom
         description: |
-          {{ doc("int_organization_retention_monthly__mrr_won_back_mom") }}
+          {{ doc("int_retention_organization_monthly__mrr_won_back_mom") }}
 
       - name: mrr_churned_mom
         description: |
-          {{ doc("int_organization_retention_monthly__mrr_churned_mom") }}
+          {{ doc("int_retention_organization_monthly__mrr_churned_mom") }}
 
       - name: is_churning_end_of_month
         description: |
-          {{ doc("int_organization_retention_monthly__is_churning_end_of_month") }}
+          {{ doc("int_retention_organization_monthly__is_churning_end_of_month") }}
 
       - name: is_churned_end_of_month
         description: |
-          {{ doc("int_organization_retention_monthly__is_churned_end_of_month") }}
+          {{ doc("int_retention_organization_monthly__is_churned_end_of_month") }}

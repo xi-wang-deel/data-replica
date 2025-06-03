@@ -246,6 +246,7 @@ final as (
             0
         ) as mrr_contracted_yoy,
 
+        saas_rev_diff as mrr_mom,
         iff(saas_revenue_activity_type = 'new_business', saas_rev_diff, 0) as mrr_new_mom,
         iff(saas_revenue_activity_type = 'price_up', saas_rev_diff, 0) as mrr_expanded_mom,
         iff(saas_revenue_activity_type = 'price_down', saas_rev_diff, 0) as mrr_contracted_mom,

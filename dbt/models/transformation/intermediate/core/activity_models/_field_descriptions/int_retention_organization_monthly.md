@@ -108,86 +108,90 @@ The number of organizations which are churning at the end of the reporting month
 The number of organizations which are churning at the end of the reporting month and are won back in the next 12 months. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers).
 {% enddocs %}
 
-{% docs int_organization_retention_monthly__orgs_new_business_mom %}
+{% docs int_retention_organization_monthly__orgs_new_business_mom %}
 Number of organizations categorized as new business this month, based on having SaaS revenue for the first time. Compared to the previous month.
 {% enddocs %}
 
-{% docs int_organization_retention_monthly__orgs_flat_mom %}
+{% docs int_retention_organization_monthly__orgs_flat_mom %}
 Number of organizations with stable (flat) SaaS revenue this month, indicating no growth or decline in revenue. Compared to the previous month.
 {% enddocs %}
 
-{% docs int_organization_retention_monthly__orgs_price_up_mom %}
+{% docs int_retention_organization_monthly__orgs_price_up_mom %}
 Number of organizations with increased SaaS revenue this month. Compared to the previous month.
 {% enddocs %}
 
-{% docs int_organization_retention_monthly__orgs_price_down_mom %}
+{% docs int_retention_organization_monthly__orgs_price_down_mom %}
 Number of organizations with decreased SaaS revenue this month. Compared to the previous month.
 {% enddocs %}
 
-{% docs int_organization_retention_monthly__orgs_at_risk_mom %}
+{% docs int_retention_organization_monthly__orgs_at_risk_mom %}
 Number of organizations marked as at risk this month. Compared to the previous month.
 {% enddocs %}
 
-{% docs int_organization_retention_monthly__orgs_return_mom %}
+{% docs int_retention_organization_monthly__orgs_return_mom %}
 Number of organizations that returned to active SaaS this month after previously being at risk. Compared to the previous month.
 {% enddocs %}
 
-{% docs int_organization_retention_monthly__orgs_churn_mom %}
+{% docs int_retention_organization_monthly__orgs_churn_mom %}
 Number of organizations that churned this month, indicating 2 months without SaaS revenue. Compared to the previous month.
 {% enddocs %}
 
-{% docs int_organization_retention_monthly__orgs_win_back_mom %}
+{% docs int_retention_organization_monthly__orgs_win_back_mom %}
 Number of organizations that were won back this month after previously being churned. Compared to the previous month.
 {% enddocs %}
 
-{% docs int_organization_retention_monthly__mrr_expanded_yoy %}
+{% docs int_retention_organization_monthly__mrr_expanded_yoy %}
 Expanded MRR, reflecting the growth in SaaS revenue from existing customers over the past year. Only applies to organizations generating SaaS Revenue 12 months before the reprting date.
 {% enddocs %}
 
-{% docs int_organization_retention_monthly__mrr_churned_yoy %}
+{% docs int_retention_organization_monthly__mrr_churned_yoy %}
 SaaS revenue lost from organizations/products that churned by the end of this month, based on their revenue 12 months ago. Represents MRR churned year-over-year. Only applies to organizations generating SaaS Revenue 12 months before the reprting date.
 {% enddocs %}
 
-{% docs int_organization_retention_monthly__mrr_contracted_yoy %}
+{% docs int_retention_organization_monthly__mrr_contracted_yoy %}
 Contracted MRR, indicating a decrease in SaaS revenue from active organizations/products over the past year. Only applies to organizations generating SaaS Revenue 12 months before the reprting date.
 {% enddocs %}
 
-{% docs int_organization_retention_monthly__mrr_cross_sell_yoy %}
+{% docs int_retention_organization_monthly__mrr_cross_sell_yoy %}
 Added / Cross-Sell MRR, indicating an increase in SaaS revenue due to the addition of a new primary product from active organizations over the past year. Only applies to organizations generating SaaS Revenue 12 months before the reprting date.
 {% enddocs %}
 
-{% docs int_organization_retention_monthly__mrr_new_mom %}
+{% docs int_retention_organization_monthly__mrr_mom %}
+Reflects SaaS revenue compared to the previous month.
+{% enddocs %}
+
+{% docs int_retention_organization_monthly__mrr_new_mom %}
 MRR gained from new business, reflecting revenue from new SaaS orgs/products compared to the previous month.
 {% enddocs %}
 
-{% docs int_organization_retention_monthly__mrr_expanded_mom %}
+{% docs int_retention_organization_monthly__mrr_expanded_mom %}
 MRR expansion among existing customers compared to the previous month.
 {% enddocs %}
 
-{% docs int_organization_retention_monthly__mrr_contracted_mom %}
+{% docs int_retention_organization_monthly__mrr_contracted_mom %}
 MRR reduction from current customers compared to the previous month.
 {% enddocs %}
 
-{% docs int_organization_retention_monthly__mrr_at_risk_mom %}
+{% docs int_retention_organization_monthly__mrr_at_risk_mom %}
 MRR flagged as at risk, indicating revenue from orgs/products at risk compared to the previous month.
 {% enddocs %}
 
-{% docs int_organization_retention_monthly__mrr_returned_mom %}
+{% docs int_retention_organization_monthly__mrr_returned_mom %}
 MRR returned, reflecting revenue from organizations/products that returned to active SaaS this month after previously being at risk. Compared to the previous month.
 {% enddocs %}
 
-{% docs int_organization_retention_monthly__mrr_won_back_mom %}
+{% docs int_retention_organization_monthly__mrr_won_back_mom %}
 MRR regained from won-back organizations/products, compared to the previous month.
 {% enddocs %}
 
-{% docs int_organization_retention_monthly__mrr_churned_mom %}
+{% docs int_retention_organization_monthly__mrr_churned_mom %}
 MRR lost due to organizations/products churned, compared to the previous month.
 {% enddocs %}
 
-{% docs int_organization_retention_monthly__is_churning_end_of_month %}
+{% docs int_retention_organization_monthly__is_churning_end_of_month %}
 A flag for organizations which are churning in the reporting month (completes their second month without SaaS revenue).
 {% enddocs %}
 
-{% docs int_organization_retention_monthly__is_churned_end_of_month %}
+{% docs int_retention_organization_monthly__is_churned_end_of_month %}
 A flag for organizations which are already churned in the reporting month (have spent more than 2 months without SaaS revenue).
 {% enddocs %}
