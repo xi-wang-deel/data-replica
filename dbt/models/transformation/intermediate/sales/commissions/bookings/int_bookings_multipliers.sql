@@ -1,5 +1,4 @@
--- int_bookings_multipliers.sql
-
+-- int_bookings_multipliers
 {{ config(
     materialized = 'table',
     schema = 'sales',

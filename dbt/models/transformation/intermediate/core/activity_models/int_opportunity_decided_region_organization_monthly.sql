@@ -57,7 +57,7 @@ final as ( -- Extract opportunity metrics by decided won date
             count(
                 distinct
                 case
-                    when o.opportunity_type_gtm = '{{ opportunity_type }}' and o.is_won = false
+                    when o.opportunity_type_gtm = '{{ opportunity_type }}' and o.is_won = true
                         then li.opportunity_id
                 end
             ) as opportunities_{{ opportunity_type }}_won,

@@ -1,4 +1,4 @@
--- int_deel_sales_employee_quotas.sql
+-- int_deel_sales_employee_quotas
 
 {{ config(
     materialized = 'table',
@@ -54,9 +54,18 @@ mapped_quota_data as (
         cam.field_category,
         cam.sub_category,
         cam.date_diff_month,
-        iff(cam.field_type = 'Ramping', avg(quota_value) over (partition by fd.captivateiq_employee_id, cam.field_type, fd.quota_end_date, cam.field_category, cam.sub_category), null)
+        iff(
+            cam.field_type = 'Ramping',
+            avg(quota_value) over (partition by fd.captivateiq_employee_id, cam.field_type, fd.quota_end_date, cam.field_category, cam.sub_category),
+            null
+        )
             as average_ramping_per_period, -- average ramping period for each user Quota on each cycle => used to convert the Quota to monthly
-        iff(cam.field_type = 'Ramping', sum(case when quota_value > 0 and quota_value is not null then 1 end) over (partition by fd.captivateiq_employee_id, cam.field_type, fd.quota_end_date, cam.field_category, cam.sub_category), null)
+        iff(
+            cam.field_type = 'Ramping',
+            sum(case when quota_value > 0 and quota_value is not null then 1 end)
+                over (partition by fd.captivateiq_employee_id, cam.field_type, fd.quota_end_date, cam.field_category, cam.sub_category),
+            null
+        )
             as ramping_months_per_period, -- number of Months with ramping % for each user quota per period => used to check if there is only a single ramping month in the period
         max(cam.date_diff_month) over (partition by fd.captivateiq_employee_id, cam.field_type, fd.quota_end_date) as number_months_in_period,
         iff(cam.field_type = 'Quota' and cam.field_frequency = 'Month', true, false) as is_month_quota_value --used to remove the ramping from the quota for >monthly quotas
@@ -87,7 +96,7 @@ pivoted_data as (
         sum(case when mqd.field_type = 'Quota' then mqd.quota_value else 0 end) as total_quota_value,
         max(case when mqd.field_type = 'Weight' then mqd.quota_value else 0 end) as quota_weighting,
         max(case when mqd.field_type = 'Ramping' then mqd.quota_value else 0 end) as quota_ramping,
-        max(ramping_months_per_period) as ramping_months
+        max(mqd.ramping_months_per_period) as ramping_months
     from mapped_quota_data as mqd
 
         left outer join months as dt -- adding all months to quarterly, semi-annual and annual quotas
@@ -115,7 +124,12 @@ final as (
         coalesce(quota_ramping, 0) as monthly_quota_ramping,
         coalesce(total_quota_value, 0) as total_quota_value,
         coalesce(
-            iff(is_month_quota_value OR (ramping_months = 1 and monthly_quota_ramping != 0), total_quota_value,  (div0(div0(total_quota_value, avg_ramping), months_in_period) * monthly_quota_ramping)), 0
+            iff(
+                is_month_quota_value or (ramping_months = 1 and monthly_quota_ramping != 0),
+                total_quota_value,
+                (div0(div0(total_quota_value, avg_ramping), months_in_period) * monthly_quota_ramping)
+            ),
+            0
         ) as monthly_quota_value
 
     from pivoted_data
