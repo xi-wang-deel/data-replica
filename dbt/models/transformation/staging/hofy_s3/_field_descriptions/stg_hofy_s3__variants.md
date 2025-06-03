@@ -1,3 +1,5 @@
+# stg_hofy_s3__variants
+
 {% docs stg_hofy_s3__variants__id %}
 Primary key for the variant
 {% enddocs %}
@@ -84,6 +86,46 @@ Base price if purchased outright
 
 {% docs stg_hofy_s3__variants__price_purchase_currency %}
 Currency for price_purchase_amount
+{% enddocs %}
+
+{% docs stg_hofy_s3__variants__unbundled_price_6_months_amount %}
+Unbundled base price if rented for 6 months.
+{% enddocs %}
+
+{% docs stg_hofy_s3__variants__unbundled_price_6_months_currency %}
+Currency for the unbundled base price if rented for 6 months.
+{% enddocs %}
+
+{% docs stg_hofy_s3__variants__unbundled_price_12_months_amount %}
+Unbundled base price if rented for 12 months.
+{% enddocs %}
+
+{% docs stg_hofy_s3__variants__unbundled_price_12_months_currency %}
+Currency for the unbundled base price if rented for 12 months.
+{% enddocs %}
+
+{% docs stg_hofy_s3__variants__unbundled_price_24_months_amount %}
+Unbundled base price if rented for 24 months.
+{% enddocs %}
+
+{% docs stg_hofy_s3__variants__unbundled_price_24_months_currency %}
+Currency for the unbundled base price if rented for 24 months.
+{% enddocs %}
+
+{% docs stg_hofy_s3__variants__unbundled_price_36_months_amount %}
+Unbundled base price if rented for 36 months.
+{% enddocs %}
+
+{% docs stg_hofy_s3__variants__unbundled_price_36_months_currency %}
+Currency for the unbundled base price if rented for 36 months.
+{% enddocs %}
+
+{% docs stg_hofy_s3__variants__unbundled_price_purchase_amount %}
+Unbundled base price for outright purchase.
+{% enddocs %}
+
+{% docs stg_hofy_s3__variants__unbundled_price_purchase_currency %}
+Currency for the unbundled base price for outright purchase.
 {% enddocs %}
 
 {% docs stg_hofy_s3__variants__product_brand %}

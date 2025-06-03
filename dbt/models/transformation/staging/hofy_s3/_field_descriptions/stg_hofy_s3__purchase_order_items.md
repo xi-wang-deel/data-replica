@@ -1,3 +1,5 @@
+# stg_hofy_s3__purchase_order_items
+
 {% docs stg_hofy_s3__purchase_order_items__hofy_subsidiary_id %}
 UUID for the hofy legal entity that is procuring the item
 {% enddocs %}
@@ -54,6 +56,10 @@ Parent product category for the item
 Total price of buying this line item exc tax. If quantity is more than 1 then price_amount = unit_price_amount * quantity
 {% enddocs %}
 
+{% docs stg_hofy_s3__purchase_order_items__price_amount_usd %}
+Total price of buying this line item exc tax. Likewise, if quantity is more than 1 then price_amount = unit_price_amount * quantity. This is just that but in USD. 
+{% enddocs %}
+
 {% docs stg_hofy_s3__purchase_order_items__product_brand %}
 Brand of the item being purchased
 {% enddocs %}
@@ -108,6 +114,10 @@ Name of the supplier limited to top 20 for use in the visualisation layer
 
 {% docs stg_hofy_s3__purchase_order_items__unit_price_amount %}
 Unit price of the item, per unit
+{% enddocs %}
+
+{% docs stg_hofy_s3__purchase_order_items__unit_price_amount_usd %}
+Unit price of the item, per unit, but in USD. 
 {% enddocs %}
 
 {% docs stg_hofy_s3__purchase_order_items__variant_style %}

@@ -100,9 +100,11 @@ final as (
         "usable_in_store_and_reuse" as usable_in_store_and_reuse,
         "valuation_current_value_amount" as valuation_current_value_amount,
         "valuation_current_value_amount_gbp" as valuation_current_value_amount_gbp,
+        "valuation_current_value_amount_usd" as valuation_current_value_amount_usd,
         "valuation_current_value_currency" as valuation_current_value_currency,
         "valuation_initial_cost_amount" as valuation_initial_cost_amount,
         "valuation_initial_cost_amount_gbp" as valuation_initial_cost_amount_gbp,
+        "valuation_initial_cost_amount_usd" as valuation_initial_cost_amount_usd,
         "valuation_initial_cost_currency" as valuation_initial_cost_currency,
         "valuation_initial_cost_source" as valuation_initial_cost_source,
         "variant_id" as variant_id,
@@ -121,7 +123,6 @@ final as (
         "asset_tracker_end_of_life_on" as asset_tracker_end_of_life_on,
         "asset_tracker_purchase_value_amount" as asset_tracker_purchase_value_amount,
         "asset_tracker_purchase_value_currency" as asset_tracker_purchase_value_currency,
-
 
         -- pipeline_error fix
         null as device_age_months

@@ -100,6 +100,46 @@ models:
         description: |
           {{ doc("stg_hofy_s3__variants__price_purchase_currency") }}
 
+      - name: unbundled_price_6_months_amount
+        description: |
+          {{ doc("stg_hofy_s3__variants__unbundled_price_6_months_amount") }}
+
+      - name: unbundled_price_6_months_currency
+        description: |
+          {{ doc("stg_hofy_s3__variants__unbundled_price_6_months_currency") }}
+
+      - name: unbundled_price_12_months_amount
+        description: |
+          {{ doc("stg_hofy_s3__variants__unbundled_price_12_months_amount") }}
+
+      - name: unbundled_price_12_months_currency
+        description: |
+          {{ doc("stg_hofy_s3__variants__unbundled_price_12_months_currency") }}
+
+      - name: unbundled_price_24_months_amount
+        description: |
+          {{ doc("stg_hofy_s3__variants__unbundled_price_24_months_amount") }}
+
+      - name: unbundled_price_24_months_currency
+        description: |
+          {{ doc("stg_hofy_s3__variants__unbundled_price_24_months_currency") }}
+
+      - name: unbundled_price_36_months_amount
+        description: |
+          {{ doc("stg_hofy_s3__variants__unbundled_price_36_months_amount") }}
+
+      - name: unbundled_price_36_months_currency
+        description: |
+          {{ doc("stg_hofy_s3__variants__unbundled_price_36_months_currency") }}
+
+      - name: unbundled_price_purchase_amount
+        description: |
+          {{ doc("stg_hofy_s3__variants__unbundled_price_purchase_amount") }}
+          
+      - name: unbundled_price_purchase_currency
+        description: |
+          {{ doc("stg_hofy_s3__variants__unbundled_price_purchase_currency") }}
+
       - name: product_brand
         description: |
           {{ doc("stg_hofy_s3__variants__product_brand") }}

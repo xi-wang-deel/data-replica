@@ -328,6 +328,10 @@ models:
         description: |
           {{ doc("stg_hofy_s3__items__valuation_current_value_amount_gbp") }}
 
+      - name: valuation_current_value_amount_usd
+        description: |
+          {{ doc("stg_hofy_s3__items__valuation_current_value_amount_usd") }}
+
       - name: valuation_current_value_currency
         description: |
           {{ doc("stg_hofy_s3__items__valuation_current_value_currency") }}
@@ -339,6 +343,10 @@ models:
       - name: valuation_initial_cost_amount_gbp
         description: |
           {{ doc("stg_hofy_s3__items__valuation_initial_cost_amount_gbp") }}
+      
+      - name: valuation_initial_cost_amount_usd
+        description: |
+          {{ doc("stg_hofy_s3__items__valuation_initial_cost_amount_usd") }}
 
       - name: valuation_initial_cost_currency
         description: |

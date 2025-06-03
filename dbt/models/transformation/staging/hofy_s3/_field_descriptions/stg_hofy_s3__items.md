@@ -316,6 +316,10 @@ Current accounting estimate for this items value. Used for fixed asset and inven
 Current accounting estimate for this items value in GBP. Used for fixed asset and inventory calculation. 
 {% enddocs %}
 
+{% docs stg_hofy_s3__items__valuation_current_value_amount_usd %}
+Current accounting estimate for this items value in USD. Used for fixed asset and inventory calculation. 
+{% enddocs %}
+
 {% docs stg_hofy_s3__items__valuation_current_value_currency %}
 Currency for the current accounting estimate for this items value. Used for fixed asset and inventory calculation. 
 {% enddocs %}
@@ -326,6 +330,10 @@ How much we paid to buy this item from our supplier
 
 {% docs stg_hofy_s3__items__valuation_initial_cost_amount_gbp %}
 How much we paid to buy this item from our supplier in GBP
+{% enddocs %}
+
+{% docs stg_hofy_s3__items__valuation_initial_cost_amount_usd %}
+How much we paid to buy this item from our supplier in USD
 {% enddocs %}
 
 {% docs stg_hofy_s3__items__valuation_initial_cost_currency %}

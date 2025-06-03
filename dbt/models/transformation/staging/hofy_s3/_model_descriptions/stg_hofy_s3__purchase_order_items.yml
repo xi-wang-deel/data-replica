@@ -68,6 +68,10 @@ models:
         description: |
           {{ doc("stg_hofy_s3__purchase_order_items__price_amount") }}
 
+      - name: price_amount_usd
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__price_amount_usd") }}
+
       - name: product_brand
         description: |
           {{ doc("stg_hofy_s3__purchase_order_items__product_brand") }}
@@ -123,6 +127,10 @@ models:
       - name: unit_price_amount
         description: |
           {{ doc("stg_hofy_s3__purchase_order_items__unit_price_amount") }}
+
+      - name: unit_price_amount_usd
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__unit_price_amount_usd") }}
 
       - name: variant_style
         description: |

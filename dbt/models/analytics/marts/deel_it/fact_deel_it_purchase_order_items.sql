@@ -43,9 +43,11 @@ with final as (
 
         -- numerics
         price_amount,
+        price_amount_usd,
         quantity,
         received_quantity,
         unit_price_amount,
+        unit_price_amount_usd,
 
         -- booleans
         is_dropship,
