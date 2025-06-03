@@ -50,7 +50,7 @@ with final as (
         1 as fx_rate,
         'service_reports' as source,
         sr.amount as report_total,
-        sr.amount as report_total_usd,
+        iff(sr.type = 'eor_visa_management_fee', sr.amount / i.conversion_rate, sr.amount) as report_total_usd,
         to_date(sr.period_id || '-01') as service_period,
         --The source of mobility subscription fee changed over time, so we need to use platform fees and billing invoices. This is because mobility fee
         --is merged with EOR Management Fee, so this structure help us to separate both

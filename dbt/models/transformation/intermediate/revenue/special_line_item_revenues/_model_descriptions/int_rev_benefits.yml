@@ -1,0 +1,79 @@
+version: 2
+
+models:
+  - name: int_rev_benefits
+    config:
+      group: revenue
+    description: |
+      Intermediate model dedicated to the benefits contributions streams
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rev_common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: line_item_id
+        description: |
+          {{ doc("rev_common_fields__line_item_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("rev_advance_fee__invoice_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("rev_advance_fee__contract_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("rev_advance_fee__organization_id") }}
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("rev_common_fields__revenue_stream_id") }}
+
+      - name: currency
+        description: |
+          {{ doc("rev_advance_fee__currency") }}          
+
+      - name: line_item_type
+        description: |
+          {{ doc("rev_common_fields__line_item_type") }}
+
+      - name: invoice_status
+        description: |
+          {{ doc("rev_advance_fee__invoice_status") }}
+
+      - name: conversion_rate
+        description: |
+          {{ doc("rev_advance_fee__fx_rate") }}
+
+      - name: amount_in_local_currency
+        description: |
+          {{ doc("int_rev_eor_monthly_fee__amount_in_local_currency") }}
+
+      - name: revenue_in_usd
+        description: |
+          {{ doc("int_rev_eor_monthly_fee__revenue_in_usd") }}
+
+      - name: revenue_date
+        description: |
+          {{ doc("rev_advance_fee__revenue_date") }}
+
+      - name: sales_revenue_date
+        description: |
+          {{ doc("rev_advance_fee__sales_revenue_date") }}
+
+      - name: description
+        description: |
+          {{ doc("fact_invoice_line_item__description") }}
+
+      - name: is_revenue_recognizable
+        description: |
+          {{ doc("int_rev_eor_monthly_fee__is_revenue_recognizable") }}
+
+          
+

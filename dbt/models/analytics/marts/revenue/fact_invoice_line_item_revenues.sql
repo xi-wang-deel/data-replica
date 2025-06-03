@@ -16,6 +16,8 @@ with base_line_items as (
     select * from {{ ref('int_deferred_line_item_revenues') }}
     union all
     select * from {{ ref('int_rev_eor_monthly_fee') }}
+    union all
+    select * from {{ ref('int_rev_benefits') }}
 ),
 
 manual_inputs as (
