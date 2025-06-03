@@ -244,6 +244,15 @@ view: +fact_payment_requests {
     drill_fields: [detail*]
   }
 
+  measure: count_packages_succeeded {
+    type: count_distinct
+    group_label: "Count Packages"
+    description: "Distinct count of succeeded package id"
+    sql: ${package_id}  ;;
+    filters: [status: "SUCCEEDED"]
+    drill_fields: [detail*]
+  }
+
   #### Pct requests ####
 
   measure: percentage_of_retried_requests {
@@ -381,7 +390,7 @@ view: +fact_payment_requests {
 
   measure: amount_usd_paid {
     type: sum
-    group_label: "Amount LC"
+    group_label: "Amount USD"
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: case when ${status} = 'SUCCEEDED' then ${amount_usd} end ;;
     description: "Total amount paid in USD (where status was succeeded)"
@@ -411,4 +420,25 @@ view: +fact_payment_requests {
     description: "Last date when the request was executed"
     sql: max(${last_execution_date}) ;;
   }
+
+  measure: count_assignees {
+    type: count_distinct
+    description: "Count of unique assignee id"
+    sql: ${assignee_id} ;;
+  }
+
+  measure: packages_per_assignee {
+    type: number
+    description: "division of packages by assignees"
+    value_format_name: "decimal_2"
+    sql: DIV0(${count_packages}, ${count_assignees}) ;;
+  }
+
+  measure: succeeded_packages_per_assignee {
+    type: number
+    description: "division of succeeded packages by assignees"
+    value_format_name: "decimal_2"
+    sql: DIV0(${count_packages_succeeded}, ${count_assignees}) ;;
+  }
+
 }
