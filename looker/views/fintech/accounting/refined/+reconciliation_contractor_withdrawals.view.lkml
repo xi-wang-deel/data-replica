@@ -153,25 +153,10 @@ view: +reconciliation_contractor_withdrawals {
 
   dimension: is_date_within_parameters {
     type: yesno
-    sql: (
-          (${source} = 'payout_withdrawals' and ${tms_transaction_at_date} is not null and
-            coalesce({% parameter min_date_parameter %} <= ${tms_transaction_at_date}, true) and
-            coalesce({% parameter max_date_parameter %} > ${tms_transaction_at_date}, true))
-          or
-          (${source} = 'payout_withdrawals' and ${tms_transaction_at_date} is null and
-            coalesce({% parameter min_date_parameter %} <= ${paid_at_date}, true) and
-            coalesce({% parameter max_date_parameter %} > ${paid_at_date}, true))
-          or
-          (${source} in ('payout_client_refund',
-                            'early_payout_revenue',
-                            'deel_advance_payout_and_fee',
-                            'payout_null_subtype',
-                            'lc_pair_advance_out',
-                            'payout_transaction_not_implemented')
-            and ${paid_at_date} is not null
-            and coalesce({% parameter min_date_parameter %} <= ${paid_at_date}, true)
-            and coalesce({% parameter max_date_parameter %} > ${paid_at_date}, true))) ;;
-    description: "Is the deposit Date within the Min/Max Date Parameters."
+    sql: (${platform_date} is not null
+            and coalesce({% parameter min_date_parameter %} <= ${platform_date}, true)
+            and coalesce({% parameter max_date_parameter %} > ${platform_date}, true)) ;;
+    description: "Is the invoice payment/payment date Date within the Min/Max Date Parameters."
   }
 
   dimension: is_ns_date_within_parameters {
@@ -190,27 +175,6 @@ view: +reconciliation_contractor_withdrawals {
     description: "If either deposit date or NS Date are within the Min/Max Date Parameters."
   }
 
-  dimension_group: platform {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: case
-          when ${source} = 'payout_withdrawals' then
-            case
-              when ${tms_transaction_at_date} is null then ${paid_at_raw}
-              else ${tms_transaction_at_raw}
-            end
-          else ${paid_at_raw}
-         end ;;
-    description: "Platform dynamic date"
-  }
 #}
 
 #################

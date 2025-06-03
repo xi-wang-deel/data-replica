@@ -268,6 +268,21 @@ It can compare amounts for: margin models, deel cards (TMS amount), and deel adv
     description: "Date of withdrawal, as per TMS"
   }
 
+  dimension_group: platform {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.platform_date ;;
+    description: "Platform date"
+  }
+
   dimension_group: dbt_valid_from {
     type: time
     timeframes: [

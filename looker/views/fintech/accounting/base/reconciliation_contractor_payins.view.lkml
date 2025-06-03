@@ -215,6 +215,21 @@ view: reconciliation_contractor_payins {
     description: "netsuite transaction date"
   }
 
+  dimension_group: platform {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.platform_date ;;
+    description: "Platform date"
+  }
+
   dimension_group: paid {
     type: time
     timeframes: [
