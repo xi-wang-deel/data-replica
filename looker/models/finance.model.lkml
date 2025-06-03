@@ -157,6 +157,13 @@ explore: deposit_liabilities {
     type: left_outer
     sql_on: ${withdrawals.transaction_id} = ${parent_fact_transactions.transaction_id} ;;
   }
+  join: organization {
+    from: dim_organization
+    view_label: "7. Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${deposit_liabilities.organization_id} = ${organization.id} ;;
+  }
 }
 
 explore: contractor_withdrawals_fintech_margin {
