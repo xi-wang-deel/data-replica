@@ -51,3 +51,7 @@ models:
       - name: entity_mapping_updated_at
         description: |
           {{ doc("fact_third_party_entity_mappings__entity_mapping_updated_at") }}
+      
+      - name: count_entities_per_country
+        description: |
+          {{ doc("fact_third_party_entity_mappings__count_entities_per_country") }}

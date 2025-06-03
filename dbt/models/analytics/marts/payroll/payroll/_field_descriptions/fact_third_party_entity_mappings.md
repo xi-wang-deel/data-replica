@@ -43,3 +43,7 @@ The entity mapping created at timestamp
 {% docs fact_third_party_entity_mappings__entity_mapping_updated_at %}
 The entity mapping updated at timestamp
 {% enddocs %}
+
+{% docs fact_third_party_entity_mappings__count_entities_per_country %}
+The count of distinct active entities in that third party's country
+{% enddocs %}
