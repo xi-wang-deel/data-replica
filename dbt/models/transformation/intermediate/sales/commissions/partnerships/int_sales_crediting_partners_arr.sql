@@ -26,7 +26,9 @@ first_cred_per_product as (
 
         left join products as rs
             on ac.revenue_stream_id = rs.revenue_stream_id
-    where ac.is_credited
+    where
+        ac.is_credited
+        and ac.credit_status != 'specialist'
     group by all
 ),
 
@@ -133,6 +135,8 @@ final as ( -- the order here has been requested by the stakeholder
                 ac.account_id = dp.account_id
                 and ac.crediting_date >= dp.first_credit_from_date
                 and dp.rn_for_distinct_pro = 1
+
+    where ac.credit_status != 'specialist'
 )
 
 select * from final

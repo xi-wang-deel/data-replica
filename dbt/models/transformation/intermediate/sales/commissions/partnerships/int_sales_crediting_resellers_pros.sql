@@ -67,7 +67,7 @@ final as (
         -- Original Partner Account Owner
         rp.original_partner_account_owner_id as original_partner_account_owner_id,
         case
-            when original_partner.name in ('SFDC Admin', 'Maggie Ryan') or original_partner.name is null then 'The house'
+            when original_partner.name = 'SFDC Admin' or original_partner.name is null then 'The house'
             else original_partner.name
         end as original_partner_account_owner_name, -- request from partnerships to add a default value. Those under sfdc admin or maggie are junk partners and should be assigned the default value
         original_partner.email as original_partner_account_owner_email,
@@ -76,7 +76,7 @@ final as (
         -- Original Partner Account Owner
         rp.credited_partner_account_owner_id as credited_partner_account_owner_id,
         case
-            when credited_partner.name in ('SFDC Admin', 'Maggie Ryan') or credited_partner.name is null then 'The house'
+            when credited_partner.name = 'SFDC Admin' or credited_partner.name is null then 'The house'
             else credited_partner.name
         end as credited_partner_account_owner_name, -- request from partnerships to add a default value. Those under sfdc admin or maggie are junk partners and should be assigned the default value
         credited_partner.email as credited_partner_account_owner_email,
