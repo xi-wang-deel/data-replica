@@ -57,6 +57,13 @@ view: fact_intryc_questions_scores {
     description: "The group or category under which the criterion (question) falls. This field helps organize and categorize the evaluation criteria for better analysis."
   }
 
+  dimension: criterion_root_cause {
+    group_label: "1 - Questions Details"
+    type: string
+    sql: ${TABLE}.criterion_root_cause ;;
+    description: "The root cause under which the criterion (question) falls. This field helps organize and categorize the evaluation criteria for a specific root cause."
+  }
+
   dimension: question_mode {
     group_label: "1 - Questions Details"
     type: string
