@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: im_surveys
+    config:
+      group: people
+    description: |
+      Table that contains aggregated survey data, including metadata and response metrics.
+
+    columns:
+      - name: survey_id
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__survey_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: versioned_survey_id
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__versioned_survey_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__organization_id") }}
+
+      - name: survey_title
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__survey_title") }}
+
+      - name: survey_description
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__survey_description") }}
+
+      - name: survey_type
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys___type_slug") }}
+
+      - name: survey_created_date
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__created_date") }}
+
+      - name: published_date
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__published_date") }}
+
+      - name: published_at
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__published_at") }}
+
+      - name: survey_closed_date
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__closed_at") }}
+
+      - name: last_edit_at
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__last_edit_at") }}
+
+      - name: survey_status
+        description: |
+          {{ doc("im_surveys__survey_status") }}
+
+      - name: total_submissions
+        description: |
+          {{ doc("im_surveys__total_submissions") }}
+
+      - name: unique_respondents
+        description: |
+          {{ doc("im_surveys__unique_respondents") }}
+
+      - name: completed_submissions
+        description: |
+          {{ doc("im_surveys__completed_submissions") }}
+
+      - name: completion_rate_pct
+        description: |
+          {{ doc("im_surveys__completion_rate_pct") }}
+
+      - name: first_response_date
+        description: |
+          {{ doc("im_surveys__first_response_date") }}
+
+      - name: last_response_date
+        description: |
+          {{ doc("im_surveys__last_response_date") }}

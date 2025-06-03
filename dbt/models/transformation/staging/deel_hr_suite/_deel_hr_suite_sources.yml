@@ -13,6 +13,7 @@ sources:
       - name: survey_settings
       - name: survey_submissions
       - name: questions
+      - name: answer_scopes
       - name: answers
       - name: answer_options
       - name: answer_option_answers
