@@ -203,7 +203,7 @@ explore: gong_calls {
 explore: sales_crediting_bookings {
   view_label: "> 1. Sales Crediting Bookings"
   view_name: sales_crediting_bookings
-  from: rpt_sales_crediting_bookings {
+  from: sales_crediting_bookings {
   }
 
 

@@ -1,7 +1,7 @@
-view: rpt_sales_crediting_bookings {
+view: sales_crediting_bookings {
   sql_table_name:
-   -- if dev -- dev_analytics.rpt_commissions.rpt_sales_crediting_bookings
-   -- if prod -- analytics.rpt_commissions.rpt_sales_crediting_bookings
+   -- if dev -- dev_analytics.sales.sales_crediting_bookings
+   -- if prod -- analytics.sales.sales_crediting_bookings
    ;;
 
 ##################
@@ -12,8 +12,8 @@ view: rpt_sales_crediting_bookings {
 
 ## Owner:'MIGUEL_CHAMBEL' ;;
 ## Created date:08/06/24;;
-## Updated date:08/06/24;;
-## Description:'';;
+## Updated date:06/03/25;;
+## Description:'data coming from MySales Bookings';;
 
 #}
 
@@ -24,20 +24,14 @@ view: rpt_sales_crediting_bookings {
 #{
 
   set: detail {
-    fields: [id,
-      credited_owner_name,
-      account_id,
+    fields: [credited_owner_name,
       organization_id,
       company_name,
       opportunity_id,
-      quote_number,
-      quote_status,
       product_name_sfdc,
       credited_date,
       prepaid_contract_ids,
       total_commitment_usd,
-      prior_commitment_usd,
-      incremental_commitment_usd,
       year_1,
       year_2,
       year_3,
@@ -53,19 +47,12 @@ view: rpt_sales_crediting_bookings {
 
 #{
 
-  dimension: id {
-    hidden: yes
-    type: number
-    sql: ${TABLE}.id ;;
-    description: "Ordered ID used for sorting and filtering in Deel Admin"
-  }
-
-  dimension: uid {
+  dimension: credit_id {
     primary_key: yes
     hidden: yes
     type: string
-    sql: ${TABLE}.uid ;;
-    description: "Unique ID built in DBT"
+    sql: ${TABLE}.credit_id ;;
+    description: "Credit ID"
   }
 
   dimension: is_credited {
@@ -73,13 +60,6 @@ view: rpt_sales_crediting_bookings {
     type: yesno
     sql: ${TABLE}.is_credited ;;
     description: "If the credit status is true and is in the primary territory, then true."
-  }
-
-  dimension: is_product_credit_eligible {
-    group_label: "Booleans"
-    type: yesno
-    sql: ${TABLE}.is_product_credit_eligible ;;
-    description: "True if the product code is not 'GP End of the Year Report','Loyalty Credit','MOB-SA','PEO Implementation Fee','Franchise Registration Setup & Service Fee' or 'Payroll Registration Setup & Service Fee'"
   }
 
   dimension: is_signed {
@@ -117,17 +97,6 @@ view: rpt_sales_crediting_bookings {
     description: "Month of the crediting event"
   }
 
-  dimension: account_id {
-    group_label: "IDs"
-    type: string
-    sql: ${TABLE}.account_id ;;
-    description: "SFDC Account ID for the credited organization"
-    link: {
-      label: "See it in Salesforce"
-      url: "https://deel.lightning.force.com/{{ value }}"
-    }
-  }
-
   dimension: organization_id {
     group_label: "IDs"
     type: number
@@ -157,20 +126,6 @@ view: rpt_sales_crediting_bookings {
     }
   }
 
-  dimension: quote_number {
-    group_label: "Quote"
-    type: string
-    sql: ${TABLE}.quote_number ;;
-    description: "Quote number of the order form"
-  }
-
-  dimension: quote_status {
-    group_label: "Quote"
-    type: string
-    sql: ${TABLE}.quote_status ;;
-    description: "Quote status of the order form"
-  }
-
   dimension: prepaid_contract_ids {
     group_label: "IDs"
     type: string
@@ -188,7 +143,7 @@ view: rpt_sales_crediting_bookings {
   dimension: credited_owner_id {
     group_label: "IDs"
     type: string
-    sql: ${TABLE}.credited_owner_id ;;
+    sql: ${TABLE}.crediting_owner_id ;;
     description: "SFDC Id of the credit owner"
   }
 
@@ -197,13 +152,6 @@ view: rpt_sales_crediting_bookings {
     type: string
     sql: ${TABLE}.quote_payment_frequency ;;
     description: "Payment Frenquency of the quote linked to the credit."
-  }
-
-  dimension: quote_agreement_term {
-    group_label: "Quote"
-    type: string
-    sql: ${TABLE}.quote_agreement_term ;;
-    description: "Agreement Terms of the quote linked to the credit."
   }
 
   dimension: product_name_sfdc {
@@ -234,23 +182,6 @@ view: rpt_sales_crediting_bookings {
     description: "True if the product code matches one of the following: 'ENG', 'GP', 'PEO-T1', 'PEO-T2', 'USP'. SoR stands for system-of-record."
   }
 
-  dimension_group: closed_won {
-    group_label: "Closed Won Date"
-    type: time
-    timeframes: [date,week,month,quarter,year]
-    sql: ${TABLE}.closed_won_date ;;
-    description: "Closed Won date of the opportunity in Salesforce."
-  }
-
-
-  dimension_group: signed {
-    group_label: "Signed Date"
-    type: time
-    timeframes: [date,week,month,quarter,year]
-    sql: ${TABLE}.signed_date ;;
-    description: "Order form signed date"
-  }
-
   dimension_group: first_contract_created {
     group_label: "First Contract Created Date"
     type: time
@@ -271,7 +202,7 @@ view: rpt_sales_crediting_bookings {
     group_label: "Credited Date"
     type: time
     timeframes: [date,week,month,quarter,year]
-    sql: ${TABLE}.credit_at ;;
+    sql: ${TABLE}.crediting_date ;;
     description: "The related crediting event date. For `CORE` owners it is the `first_payment_at` and for `SPECIALIST` owners it is the `contract_created_at` date."
   }
 
@@ -308,43 +239,8 @@ view: rpt_sales_crediting_bookings {
   dimension: total_commitment_usd {
     hidden:  yes # already in refined as measure
     type: number
-    sql: ${TABLE}.total_commitment_usd ;;
+    sql: ${TABLE}.years_total ;;
     description: "Total Committed amount in Order Form"
-  }
-
-  dimension: prior_commitment_usd {
-    hidden:  yes # already in refined as measure
-    type: number
-    sql: ${TABLE}.prior_commitment_usd ;;
-    description: "For superseding Order Forms, the prior Committed amount in Order Form"
-  }
-
-  dimension: segment {
-    group_label: "Sales Rep"
-    type: string
-    sql: ${TABLE}.segment ;;
-    description: "Segment of the assigned crediting owner in SFDC"
-  }
-
-  dimension: region {
-    group_label: "Sales Rep"
-    type: string
-    sql: ${TABLE}.region ;;
-    description: "Region of the assigned crediting owner in SFDC"
-  }
-
-  dimension: sub_region {
-    group_label: "Sales Rep"
-    type: string
-    sql: ${TABLE}.sub_region ;;
-    description: "Sub-Region of the assigned crediting owner in SFDC"
-  }
-
-  dimension: credited_owner_team {
-    group_label: "Sales Rep"
-    type: string
-    sql: ${TABLE}.credited_owner_team ;;
-    description: "Credited owner team based on Salesforce."
   }
 
   dimension: credited_owner_name {
@@ -361,96 +257,30 @@ view: rpt_sales_crediting_bookings {
     description: "Email of the assigned crediting owner in SFDC"
   }
 
-  dimension: credited_owner_manager {
-    group_label: "Sales Rep"
-    type: string
-    sql: ${TABLE}.credited_owner_manager ;;
-    description: "Credited owner Manager based on Salesforce."
-  }
-
-  dimension: credited_owner_manager_email_deelhr {
-    hidden: yes
-    type: string
-    sql: ${TABLE}.credited_owner_manager_email_deelhr ;;
-    description: "Manager email of the assigned crediting owner in DeelHR"
-  }
-
   dimension: credited_owner_job_title {
     group_label: "Sales Rep"
     type: string
-    sql: ${TABLE}.credited_owner_job_title ;;
+    sql: ${TABLE}.crediting_owner_job_title ;;
     description: "Job title of the assigned crediting owner in DeelHR"
   }
 
-  dimension: snapshot_date {
-    hidden: yes
-    type: date
-    sql: ${TABLE}.snapshot_date ;;
-    description: "Date of the Snapshot"
-  }
-
-  dimension: is_live {
-    group_label: "Booleans"
-    type: yesno
-    sql: ${TABLE}.is_live ;;
-    description: ""
-  }
-
-  dimension: is_audit_override {
-    group_label: "Booleans"
-    type: yesno
-    sql: ${TABLE}.is_audit_override ;;
-    description: "Defines if the row is coming from the Audit File."
-  }
-
-  dimension: audit_file_row {
-    hidden: yes
-    type: number
-    sql: ${TABLE}.audit_file_row ;;
-    description: "Describes the row in the audit file that relates to the credit row."
-  }
-
-  dimension: is_superseding {
-    group_label: "Booleans"
-    type: yesno
-    sql: ${TABLE}.is_superseding ;;
-    description: "Flags if the order form is superseding the original one for the Account"
-  }
-
-  dimension: is_closed_won {
-    group_label: "Booleans"
-    type: yesno
-    sql: ${TABLE}.is_closed_won ;;
-    description: "True if the opportunity linked to the Order Form is closed won"
-  }
-
-  dimension: opportunity_stage {
+  dimension: multi_year_modified_credit {
     type: string
-    sql: ${TABLE}.opportunity_stage ;;
-    description: "Stage of the opportunity linked to the Order Form"
+    sql: ${TABLE}.multi_year_modified_credit ;;
+    description: "Credit after the multi year modified"
   }
 
-  dimension: product_code {
-    hidden: yes
+  dimension: multiplier {
     type: string
-    sql: ${TABLE}.product_code ;;
-    description: "Product Code from Salesforce linked to the Order Form of the credit."
+    sql: ${TABLE}.multiplier ;;
+    description: "Product Multiplier"
   }
 
-  dimension: primary_product_code {
-    group_label: "Product"
+  dimension: modified_credit {
     type: string
-    sql: ${TABLE}.primary_product_code ;;
-    description: "Primary Product Code of the product code."
+    sql: ${TABLE}.modified_credit ;;
+    description: "Modified credit after multiplier"
   }
-
-  dimension: incremental_commitment_usd {
-    hidden:  yes # already in refined as measure
-    type: number
-    sql: ${TABLE}.incremental_commitment_usd ;;
-    description: "Only for Superseending Order Forms. It represents the incremental amount compared with the previous Order Form."
-  }
-
 
 #}
 
