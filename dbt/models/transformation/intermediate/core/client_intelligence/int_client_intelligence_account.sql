@@ -66,6 +66,26 @@ int_csm_segment as (
     from {{ ref('int_csm_segment') }}
 ),
 
+revenue as (
+    select * from {{ ref('fact_revenues_base') }}
+),
+
+revenue_streams as (
+    select * from {{ ref('stg_deel_revenue__revenue_streams') }}
+),
+
+-- Extract dates where each account had revenue
+account_last_revenue_date as (
+    select
+        r.account_id,
+        max(r.revenue_date) as last_revenue_date
+    from revenue as r
+        inner join revenue_streams as rs
+            on r.revenue_stream_id = rs.revenue_stream_id
+    where rs.is_saas
+    group by 1
+),
+
 final as (
     select
         -- IDs
@@ -95,13 +115,19 @@ final as (
         ae.num_employees_sources_list,
         ac.account_access_email_chain,
         ics.csm_segment,
+        case
+            when alrd.account_id is null then 'prospect'
+            when alrd.last_revenue_date >= current_date - interval '180 days' then 'customer'
+            else 'churned'
+        end as account_type,
 
         -- Numerics
         ae.num_employees_enriched,
         coalesce(gd.golden_deel_points, 0) as golden_deel_points,
 
         -- Booleans
-        coalesce(gd.is_organization_golden, false) as is_organization_golden
+        coalesce(gd.is_organization_golden, false) as is_organization_golden,
+        alrd.last_revenue_date
 
     from
         accounts as a
@@ -115,6 +141,8 @@ final as (
             on a.account_id = ac.account_id
         left join int_csm_segment as ics
             on a.account_id = ics.account_id
+        left join account_last_revenue_date as alrd
+            on a.account_id = alrd.account_id
 
 )
 

@@ -111,3 +111,11 @@ models:
       - name: account_industry
         description: |
           {{ doc("int_account_enriched_firmographics__industry_enriched") }}
+
+      - name: account_type
+        description: |
+          {{ doc("int_client_intelligence_account__account_type") }}
+
+      - name: last_revenue_date
+        description: |
+          {{ doc("int_client_intelligence_account__last_revenue_date") }}
