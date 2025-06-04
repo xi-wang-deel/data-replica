@@ -32,19 +32,18 @@ pros as (
 resellers as (
     select
         null as partner_relationship_id,
-        r.account_id,
+        account_id,
         null as opportunity_id, --resellers are applied to all opps and dont need a PRO to get credit
-        r.partner_account_id,
-        r.partner_account as partner_account_name,
+        partner_account_id,
+        partner_account as partner_account_name,
         'Reseller' as partner_relationship_name,
-        r.partner_manager_attribution_value,
+        partner_manager_attribution_value,
         1 as partner_type_order,
-        a.account_owner_id as original_partner_account_owner_id,
-        a.account_owner_id as credited_partner_account_owner_id,
+        msp_partnerships_owner_id as original_partner_account_owner_id,
+        msp_partnerships_owner_id as credited_partner_account_owner_id,
         'Reseller' as type
-    from {{ ref('partnership_resellers') }} as r
-        left join accounts as a
-            on r.partner_account_id = a.account_id
+    from {{ ref('partnership_resellers') }}
+    where is_msp_reseller = true
 ),
 
 reseller_pro as (
