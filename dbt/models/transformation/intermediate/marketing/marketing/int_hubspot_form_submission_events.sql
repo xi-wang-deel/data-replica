@@ -9,7 +9,16 @@
 }}
 
 with form_submissions as (
-    select * from {{ ref('base_hubspot_deel__form_submissions') }}
+    select
+        *,
+        case
+            when form_name = 'partners form' then 'Partner Demo Request'
+            when form_name = 'leadgate growth-tools' then 'Growth Tools'
+            when form_name like any ('%demo%', '%deel immigration%') then 'Demo Request'
+            when form_name like '%download%' then 'Marketing Content'
+        end as form_type    
+    from {{ ref('base_hubspot_deel__form_submissions') }}
+    where form_type is not null -- filter out forms that are not relevant for the lead scoring
 ),
 
 funnel_type_mapping_fallback as (
@@ -32,12 +41,9 @@ content_funnel_product_mapping as (
 
 growth_tools_product_mapping as (
     select
-        lower(growth_tool_name) as growth_tool,
-        lead_scoring_page_to_product_mapping as products_of_interest
-    from {{ ref('amplitude_account_user_events_mapping') }}
-    where
-        growth_tool_name is not null
-        and lead_scoring_page_to_product_mapping is not null
+        growth_tool_name,
+        primary_product_codes
+    from {{ ref('growth_tools_primary_product_mapping') }}
 ),
 
 final as (
@@ -56,11 +62,9 @@ final as (
         fs.utm_term,
         fs.utm_place,
         fs.campaign_name,
-        fs.campaign_type,
         fs.page_url,
         fs.page_path,
-        fs.page_host,
-        fs.form_name,
+        fs.form_type,
         fs.lead_source_detail,
         fs.lead_source_detail_v2,
         fs.lead_source_detail_enriched,
@@ -68,19 +72,22 @@ final as (
         -- for gated content pieces, the funnel type is not available in the form submission data as not set in CMS
         coalesce(ftmf.funnel_type, fs.funnel_type) as content_funnel_type,
         case
-            when (fs.campaign_type = 'Demo Request' and partner_lead_source is not null) or fs.campaign_type = 'Partner Demo Request' then 'partner'
-            when fs.campaign_type = 'Demo Request' and fs.utm_medium = 'sdr' then 'sdr_demo'
-            when fs.campaign_type = 'Demo Request' and fs.utm_source = 'linkedin' and fs.page_host = 'www.linkedin.com' then 'linkedin_demo'
-            when fs.campaign_type = 'Demo Request' then 'demo'
-            when fs.campaign_type = 'Marketing Content' and content_funnel_type in ('bofu', 'mofu', 'tofu') then content_funnel_type
+            when (fs.form_type = 'Demo Request' and fs.partner_lead_source is not null) or fs.form_type = 'Partner Demo Request' then 'partner'
+            when fs.form_type = 'Demo Request' and fs.utm_medium = 'sdr' then 'sdr_demo'
+            when fs.form_type = 'Demo Request' and fs.utm_source = 'linkedin' and fs.page_host = 'www.linkedin.com' then 'linkedin_demo'
+            when fs.form_type = 'Demo Request' then 'demo'
+            when fs.form_type = 'Marketing Content' and content_funnel_type in ('bofu', 'mofu', 'tofu') then content_funnel_type
+            when fs.form_type = 'Growth Tools' then fs.growth_tool_name
         end as event_category,
         case
-            when event_category in ('bofu', 'mofu', 'tofu') then 'content_downloaded'
-            when event_category in ('demo', 'sdr_demo', 'linkedin_demo', 'partner') then 'form_submitted'
+            when event_category in ('bofu', 'mofu', 'tofu')
+                then 'content_downloaded'
+            when event_category in ('demo', 'sdr_demo', 'linkedin_demo', 'partner') or event_category = fs.growth_tool_name
+                then 'form_submitted'
         end as event_action,
         iff(event_category in ('bofu', 'mofu', 'tofu'), fs.content_name, fs.form_name) as event_label,
         case
-            when event_action = 'form_submitted' then coalesce(fs.primary_products_of_interest, gtpm.products_of_interest)
+            when event_action = 'form_submitted' then coalesce(fs.products_of_interest, gtpm.primary_product_codes)
             when event_action = 'content_downloaded' then cfpm.products_of_interest
         end as products_of_interest,
 
@@ -95,7 +102,7 @@ final as (
         left join funnel_type_mapping_fallback as ftmf
             on fs.content_name = ftmf.content_name
         left join growth_tools_product_mapping as gtpm
-            on fs.lead_source_detail_enriched = gtpm.growth_tool
+            on fs.growth_tool_name = gtpm.growth_tool_name
 )
 
 select * from final

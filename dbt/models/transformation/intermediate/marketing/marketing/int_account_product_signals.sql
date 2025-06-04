@@ -90,26 +90,6 @@ ic_contracts as (
 ),
 
 -- Signals
-misclassification_assessment_submitted as (
-    select
-        ma.organization_id,
-        null as client_profile_id,
-        'misclassification_assessment' as event_category,
-        listagg(ma.hris_profile_id::varchar, ', ') as event_label,
-        'eor' as primary_product_code,
-        ma.created_at + interval '3 days' as event_at
-    from
-        misclassification_assessments as ma
-        left join eor_contracts as ec
-            on
-                ma.organization_id = ec.organization_id
-                and ma.hris_profile_id = ec.hris_profile_id
-                and datediff('day', ma.created_at, ec.quote_requested_at) <= 3
-    where
-        ec.organization_id is null
-        and ma.created_at + interval '3 days' <= current_date
-    group by all
-),
 
 temp_eor_quote_requested as (
     select
@@ -175,36 +155,10 @@ active_ic_contract_created_24m as (
     group by all
 ),
 
-employee_cost_calculator as (
-    select
-        aee.organization_id,
-        aee.client_profile_id,
-        'employee_cost_calculator' as event_category,
-        listagg(aee.hris_profile_id, ', ') as event_label,
-        'eor' as primary_product_code,
-        aee.event_at + interval '2 days' as event_at
-    from amplitude_events_enriched as aee
-        left join ic_contracts as cc
-            on
-                aee.organization_id = cc.organization_id
-                and aee.hris_profile_id = cc.hris_profile_id
-                and aee.event_action = 'contract_created'
-                and datediff('day', aee.event_at, cc.created_at) <= 2
-    where
-        aee.event_type in ('EOR Cost Calculator - Calculate costs', 'EOR Cost Calculator - Employee Cost Calculated')
-        and cc.hris_profile_id is null
-        and aee.event_at + interval '2 days' <= current_date
-    group by all
-),
-
 unioned as (
-    select * from misclassification_assessment_submitted
-    union distinct
     select * from temp_eor_quote_requested
     union distinct
     select * from eor_quote_requested
-    union distinct
-    select * from employee_cost_calculator
     union distinct
     select * from active_ic_contract_created_18m
     union distinct

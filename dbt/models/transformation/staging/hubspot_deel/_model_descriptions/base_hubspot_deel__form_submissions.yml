@@ -83,6 +83,10 @@ models:
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_content_name") }}
 
+      - name: growth_tool_name
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_growth_tool_name") }}
+
       - name: utm_medium
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_utm_medium") }}
@@ -114,10 +118,6 @@ models:
       - name: primary_products_of_interest
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_products_of_interest") }}
-
-      - name: campaign_type
-        description: |
-          {{ doc("base_hubspot_deel__form_submissions_campaign_type") }}
 
       - name: partner_lead_source
         description: |

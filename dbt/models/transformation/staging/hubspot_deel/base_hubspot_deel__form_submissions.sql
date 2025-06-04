@@ -70,37 +70,25 @@ products_mapped as (
         c.page_path,
         c.campaign_name,
         c.content_name,
-        case
-            {% for name, code in primary_product_mapping.items() %}
-                when poi.value::varchar = '{{ name }}' then '{{ code }}'
-            {% endfor %}
-            else poi.value::varchar
-        end as primary_product_code_of_interest,
+        c.growth_tool_name,
+        {% for i in range(primary_product_mapping|length) %}
+        replace({% endfor %}c.products_of_interest -- noqa
+        {% for key, value in primary_product_mapping.items() %}, '{{ key }}', '{{ value }}')
+        {% endfor %} as products_of_interest,
+        f.form_name,
 
         -- Timestamps
         c.form_submitted_at
     from cleaned as c
-        -- decompose products_of_interest into elements to map to primary product code
-        left join lateral flatten(input => split(coalesce(c.products_of_interest, ''), ';')) as poi
+        inner join forms as f
+            on c.form_id = f.form_id
 ),
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['pm.hubspot_id', 'pm.form_id', 'pm.form_submitted_at']) }} as unique_key,
-        pm.* exclude (primary_product_code_of_interest),
-        f.form_name,
-        case
-            when f.form_name like any ('%demo%', '%deel immigration%') then 'Demo Request'
-            when f.form_name = 'partners form' then 'Partner Demo Request'
-            when f.form_name like '%download%' then 'Marketing Content'
-            when f.form_name like any ('universal webinar form%', 'event registration form%') then 'Event'
-        end as campaign_type,
-        -- re-compose products of interest with primary product codes
-        nullif(listagg(pm.primary_product_code_of_interest, ';'), '') as primary_products_of_interest
-    from products_mapped as pm
-        inner join forms as f
-            on pm.form_id = f.form_id
-    group by all
+        {{ dbt_utils.generate_surrogate_key(['hubspot_id', 'form_id', 'form_submitted_at']) }} as unique_key,
+        *
+    from products_mapped
 )
 
 select * from final

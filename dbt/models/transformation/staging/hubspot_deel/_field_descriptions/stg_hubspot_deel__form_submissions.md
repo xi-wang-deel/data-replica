@@ -32,6 +32,10 @@ The UTM Place sent for for submission, from Hubspot
 The name of the campaign associated with the form submission.
 {% enddocs %}
 
+{% docs stg_hubspot_deel__form_submissions_growth_tool_name %}
+The name of the growth tool associated with the form submission.
+{% enddocs %}
+
 {% docs stg_hubspot_deel__form_submissions_content_name %}
 The name of the downloaded content.
 {% enddocs %}

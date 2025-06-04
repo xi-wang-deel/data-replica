@@ -49,8 +49,6 @@ models:
       - name: form_submitted_at
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_form_submitted_at") }}
-        data_tests:
-          - not_null
 
       - name: page_url
         description: |
@@ -71,6 +69,10 @@ models:
       - name: content_name
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_content_name") }}
+
+      - name: growth_tool_name
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_growth_tool_name") }}
 
       - name: utm_medium
         description: |

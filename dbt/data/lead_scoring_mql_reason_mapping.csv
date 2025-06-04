@@ -86,15 +86,16 @@ content_downloaded,tofu,,Content Download,Marketing Influenced
 content_downloaded,partner_contributed_content,,Partner Content Download,Partner Influenced
 signup_completed,in_app,,In App Demo,Marketing Direct
 signup_completed,self_sign_up,,Free Account Sign Up,Marketing Direct
-page_clicked,salary_insights,,Interactive Website Tool,Marketing Influenced
-page_clicked,take_home_pay_calculator,,Interactive Website Tool,Marketing Influenced
-page_clicked,benefits_tool,,Interactive Website Tool,Marketing Influenced
-page_clicked,hris_calculator,,Interactive Website Tool,Marketing Influenced
-page_clicked,eor_vs_entity_calculator,,Interactive Website Tool,Marketing Influenced
+form_submitted,salary_insights,,Interactive Website Tool,Marketing Influenced
+form_submitted,take_home_salary_calculator,,Interactive Website Tool,Marketing Influenced
+form_submitted,benefits,,Interactive Website Tool,Marketing Influenced
+form_submitted,hris_calculator,,Interactive Website Tool,Marketing Influenced
+form_submitted,eor_vs_entity_calculator,,Interactive Website Tool,Marketing Influenced
+form_submitted,eor_comparison_tool,,Interactive Website Tool,Marketing Influenced
+form_submitted,employee_salary_calculator,,Interactive Website Tool,Marketing Influenced
+form_submitted,misclassification_quiz,,Interactive Website Tool,Marketing Influenced
 page_clicked,navattic_demo,,Product Tour,Product
-product_lead_qualified,misclassification_assessment,,PQL,Product
 product_lead_qualified,temp_eor_quote_opening_entity,,PQL,Product
 product_lead_qualified,eor_quote_not_accepted_5_days,,PQL,Product
 product_lead_qualified,ic_contract_18m,,PQL,Product
 product_lead_qualified,ic_contract_24m,,PQL,Product
-product_lead_qualified,employee_cost_calculator,,PQL,Product

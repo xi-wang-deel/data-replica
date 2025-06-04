@@ -37,6 +37,7 @@ with final as (
         page_url_struct:parameters:utm_place::varchar as utm_place,
         page_url_struct:parameters:campaign_name::varchar as campaign_name,
         regexp_substr(page_path, '/([^/]+)/?$', 1, 1, '', 1) as content_name,
+        replace(replace(page_path, '-redesign', ''), '-', '_') as growth_tool_name,
 
         -- Timestamps
         property_hs_timestamp as form_submitted_at

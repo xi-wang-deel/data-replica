@@ -52,10 +52,6 @@ models:
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_page_path") }}
 
-      - name: page_host
-        description: |
-          {{ doc("stg_hubspot_deel__form_submissions_page_host") }}
-
       - name: content_funnel_type
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_funnel_type") }}
@@ -100,9 +96,9 @@ models:
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_campaign_name") }}
 
-      - name: campaign_type
+      - name: form_type
         description: |
-          {{ doc("base_hubspot_deel__form_submissions_campaign_type") }}
+          {{ doc("int_hubspot_form_submission_events_form_type") }}
 
       - name: form_name
         description: |

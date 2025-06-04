@@ -38,11 +38,6 @@ campaign_product_category_mapping as (
     select * from {{ ref('business_unit_campaign_category_mapping') }}
 ),
 
-account_user_events_mapping as (
-    select * from {{ ref('amplitude_account_user_events_mapping') }}
-    where amplitude_event_type is not null
-),
-
 amplitude_events as (
     select
         user_id,
@@ -54,6 +49,8 @@ amplitude_events as (
     from {{ ref('int_amplitude_events') }}
     where
         user_id is not null
+        and event_type = 'Page View'
+        and page_path like any ('%/pricing%', '%/blog%', '%/case-studies%')
     {% if is_incremental() %}
         and event_at > dateadd('day', -1, (select max(event_at)::date from {{ this }})) -- noqa
     {% endif %}
@@ -84,19 +81,15 @@ page_events as (
         au.account_user_id,
         au.account_id,
         case
-            when ae.event_type = 'Page View' and ae.page_path like '%/pricing%' then 'pricing'
-            when ae.event_type = 'Page View' and ae.page_path like '%/blog%' then 'blog'
-            when ae.event_type = 'Page View' and ae.page_path like '%/case-studies%' then 'case_study'
-            else em.lead_scoring_event_category
+            when ae.page_path like '%/pricing%' then 'pricing'
+            when ae.page_path like '%/blog%' then 'blog'
+            when ae.page_path like '%/case-studies%' then 'case_study'
         end as event_category,
-        em.lead_scoring_event_action as event_action,
+        'page_viewed' as event_action,
         ae.event_at,
         ae.page_url as event_label,
-        -- Growth tools/ calculators don't have a product mapping, map via seed
-        coalesce(ae.page_product, em.lead_scoring_page_to_product_mapping) as event_products_of_interest
+        ae.page_product as event_products_of_interest
     from amplitude_events as ae
-        inner join account_user_events_mapping as em
-            on ae.event_type = em.amplitude_event_type
         inner join account_users as au
             on ae.user_id = au.deel_user_id
     where event_category is not null
