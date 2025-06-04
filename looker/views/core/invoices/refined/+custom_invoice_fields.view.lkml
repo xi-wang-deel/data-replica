@@ -294,6 +294,29 @@ view: custom_invoice_fields {
     sql_end: ${processed_raw} ;;
   }
 
+  dimension: is_currently_overdue {
+    group_label: "» Credit Control"
+    type: yesno
+    sql: iff(${due_date} < current_date() and ${status} in ('pending', 'processing'), true, false);;
+    description: "Checks if due date is before overdue limit (current date - 15 days). For Non-NetX works on the child invoice level, for NetX on the parent invoice level"
+  }
+
+  dimension: current_overdue_category {
+    type: string
+    sql: case
+         when ${receivable_status} = 'pending' and datediff(hour, ${due_date}, current_timestamp()) / 24 <= 0 then '1) current'
+         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 between 0 and 4 then '2) overdue 0 - 4 days'
+         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 between 4 and 10 then '3) overdue 5 - 10 days'
+         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 between 10 and 15 then '4) overdue 11 - 15 days'
+         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 between 15 and 20 then '5) overdue 16 - 20 days'
+         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 between 20 and 30 then '6) overdue 21 - 30 days'
+         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 between 30 and 60 then '7) overdue 31 - 60 days'
+         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 between 60 and 90 then '8) overdue 61 - 90 days'
+         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 > 90 then '9) overdue 90+ days'
+      end  ;;
+    description: "Overdue invoices in Pending Status only"
+  }
+
 #}
 
 #################

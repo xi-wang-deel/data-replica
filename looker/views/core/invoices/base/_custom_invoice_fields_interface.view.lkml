@@ -76,6 +76,7 @@ view: _custom_invoice_fields_interface {
   dimension: admin_dash_link { type: string }
   dimension: netx_type { type: string }
   dimension: type { type: string }
+  dimension: receivable_status { type: string }
 
 
   # --- NOTES on other types of dependencies --- #
