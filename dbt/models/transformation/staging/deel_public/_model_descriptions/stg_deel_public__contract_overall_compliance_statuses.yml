@@ -27,7 +27,8 @@ models:
           '{{ doc("stg_deel_public__contract_overall_compliance_statuses__compliance_status") }}'
         data_tests:
           - accepted_values:
-              values: ['moderate_risk', 'high_risk', 'very_high_risk']
+              values: ['moderate_risk', 'high_risk', 'very_high_risk', 
+              'potential_risk', 'full_coverage', 'limited_coverage']
               config:
                 severity: warn   
                 meta: {'slack_channel_id': 'C089V7M657X'} 
