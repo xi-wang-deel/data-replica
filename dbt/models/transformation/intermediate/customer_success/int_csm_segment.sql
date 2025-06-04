@@ -14,7 +14,7 @@ with accounts as (
 accounts_enriched as (
     select
         account_id,
-        case when segment_enriched = 'no_segment_attributed' then 'SMB' else segment_enriched end as segment_enriched
+        case when segment_enriched = 'no_segment_attributed' or segment_enriched is null then 'SMB' else segment_enriched end as segment_enriched
     from {{ ref('int_account_enriched') }}
 ),
 
@@ -81,10 +81,10 @@ arr_saas as (
         round(orm.saas_arr_in_usd, 2) as total_arr_saas,
         round(bu_rev.deel_it_arr_saas, 2) as total_deel_it_arr_saas,
         round(bu_rev.contractor_arr_saas, 2) as total_contractor_saas_arr,
-        total_arr_saas - coalesce(deel_it_arr_saas, 0) as total_saas_arr_without_deel_it,
+        round(orm.saas_arr_in_usd, 2) - coalesce(round(bu_rev.deel_it_arr_saas, 2), 0) as total_saas_arr_without_deel_it
     from organization_revenues_monthly_previous as orm
-    left join business_unit_revenue as bu_rev
-        on orm.organization_id = bu_rev.organization_id
+        left join business_unit_revenue as bu_rev
+            on orm.organization_id = bu_rev.organization_id
 ),
 
 csm_journey_gainsight as (
@@ -92,6 +92,18 @@ csm_journey_gainsight as (
         organization_id,
         key_client_tier_exception
     from {{ ref('stg_gainsight_deel__company') }}
+),
+
+deel_engage as (
+    select
+        date_trunc('month', revenues.revenue_date) as revenue_month,
+        revenues.organization_id,
+        round(coalesce(sum((revenues.arr_in_usd)), 0), 2) as total_deel_engage_arr
+    from {{ ref('fact_revenues_base') }} as revenues
+    where
+        revenues.revenue_date >= ((dateadd('month', -1, date_trunc('month', current_date()))))
+        and revenues.new_revenue_stream = 'Deel Engage'
+    group by 1, 2
 ),
 
 csm_segment_base as (
@@ -115,86 +127,107 @@ csm_segment_base as (
         arr_saas.total_deel_it_arr_saas,
         arr_saas.total_saas_arr_without_deel_it,
         arr_saas.total_contractor_saas_arr,
+        deel_engage.total_deel_engage_arr,
         -- Boolean
         csm_journey_gainsight.key_client_tier_exception,
         case when arr_saas.total_arr_saas = arr_saas.total_contractor_saas_arr and arr_saas.total_arr_saas != 0 then true end as is_org_ic_only,
         case when arr_saas.total_arr_saas = arr_saas.total_deel_it_arr_saas and arr_saas.total_arr_saas != 0 then true end as is_org_it_only,
-        case when ac.count_eor_contracts_active = 1 and ac.count_total_contracts_active = ac.count_eor_contracts_active then true end as is_one_eor_only
-    from accounts a
-    left join accounts_enriched as ae
-        on a.account_id = ae.account_id
-    left join active_contracts as ac
-        on a.organization_id = ac.organization_id
-    left join arr_saas
-        on a.organization_id = arr_saas.organization_id
-    left join csm_journey_gainsight
-        on a.organization_id = csm_journey_gainsight.organization_id
+        case when ac.count_eor_contracts_active = 1 and ac.count_total_contracts_active = ac.count_eor_contracts_active then true end
+            as is_one_eor_only,
+        case when deel_engage.total_deel_engage_arr = arr_saas.total_arr_saas and arr_saas.total_arr_saas != 0 then true end as is_deel_engage_only
+    from accounts as a
+        left join accounts_enriched as ae
+            on a.account_id = ae.account_id
+        left join active_contracts as ac
+            on a.organization_id = ac.organization_id
+        left join arr_saas
+            on a.organization_id = arr_saas.organization_id
+        left join csm_journey_gainsight
+            on a.organization_id = csm_journey_gainsight.organization_id
+        left join deel_engage
+            on a.organization_id = deel_engage.organization_id
 ),
 
 csm_segment_calculation as (
     select
-        csm_segment_base.*,
+        csb.*,
         case
             -- EOR-only special case for SMB and MM ---
-            when is_one_eor_only and segment_enriched in ('SMB', 'MM') then 'Scale Pooled'
+            when csb.is_one_eor_only and csb.segment_enriched in ('SMB', 'MM') then 'Scale Pooled'
             -- ARR ≥ $159K → L1 ---
-            when total_saas_arr_without_deel_it >= 159000
+            when csb.total_saas_arr_without_deel_it >= 159000
                 then 'L1'
             -- USP/PEO/GP always → L2 ---
-            when (total_saas_arr_without_deel_it between 0 and 159000 and
-                (count_peo_contracts_active > 0 or count_gp_contracts_active > 0 or count_usp_contracts_active > 0))
-                or total_saas_arr_without_deel_it between 35000 and 159000
+            when (
+                csb.total_saas_arr_without_deel_it between 0 and 159000
+                and (csb.count_peo_contracts_active > 0 or csb.count_gp_contracts_active > 0 or csb.count_usp_contracts_active > 0)
+            )
+            or csb.total_saas_arr_without_deel_it between 35000 and 159000
                 then 'L2'
             -- ENT & ARR < $35K → L3 ---
-            when segment_enriched = 'ENT' and total_saas_arr_without_deel_it between 0 and 35000
+            when csb.segment_enriched = 'ENT' and csb.total_saas_arr_without_deel_it between 0 and 35000
                 then 'L3'
             -- IC-Only ---
-            when is_org_ic_only = true then
-                case
-                    when total_saas_arr_without_deel_it between 20000 and 34999 then 'L3'
-                    when total_saas_arr_without_deel_it between 0 and 20000 and segment_enriched in ('SMB', 'MM') then 'Scale Pooled'
-                end
+            when csb.is_org_ic_only = true
+                then
+                    case
+                        when csb.total_saas_arr_without_deel_it between 20000 and 34999 then 'L3'
+                        when csb.total_saas_arr_without_deel_it between 0 and 20000 and csb.segment_enriched in ('SMB', 'MM') then 'Scale Pooled'
+                    end
+            -- Has deel Engage --
+            when
+                csb.is_deel_engage_only
+                and csb.total_saas_arr_without_deel_it < 20000
+                and csb.segment_enriched in ('SMB', 'MM')
+                then 'Scale Pooled'
             -- EOR / SHIELD (Low ARR) ---
-            when total_saas_arr_without_deel_it between 0 and 7500 
-                and (count_eor_contracts_active > 0 or count_shielded_contracts_active > 0)
-                and segment_enriched in ('SMB', 'MM') 
-            then 'Scale Pooled'    
+            when
+                csb.total_saas_arr_without_deel_it between 0 and 7500
+                and (csb.count_eor_contracts_active > 0 or csb.count_shielded_contracts_active > 0)
+                and csb.segment_enriched in ('SMB', 'MM')
+                then 'Scale Pooled'
             -- Deel IT Only ---
-            when is_org_it_only = true
-                and total_deel_it_arr_saas between 0 and 159000 
-                and segment_enriched in ('SMB', 'MM') then 'Scale Pooled'
+            when
+                csb.is_org_it_only = true
+                and csb.total_deel_it_arr_saas between 0 and 159000
+                and csb.segment_enriched in ('SMB', 'MM') then 'Scale Pooled'
             -- Generic Catch-Alls ---
-            when total_saas_arr_without_deel_it between 7500 and 34999 then 'L3'
-            when total_saas_arr_without_deel_it between 0 and 7500 
-                and segment_enriched in ('SMB', 'MM') then 'Scale Pooled'
+            when csb.total_saas_arr_without_deel_it between 7500 and 34999 then 'L3'
+            when
+                csb.total_saas_arr_without_deel_it between 0 and 7500
+                and csb.segment_enriched in ('SMB', 'MM') then 'Scale Pooled'
         end as initial_csm_segment
-    from csm_segment_base
+    from csm_segment_base as csb
 ),
 
 final as (
     select
-        csm_segment_calculation.*,
+        csc.*,
         -- adding a level bump in case it has been flagged as high potential
         case
-            when key_client_tier_exception = true then
-                case
-                    when initial_csm_segment = 'Scale Pooled' then 'L3'
-                    when initial_csm_segment = 'L3' then 'L2'
-                    when initial_csm_segment = 'L2' then 'L1'
-                    else initial_csm_segment
-                end
-            else initial_csm_segment
+            when csc.key_client_tier_exception = true
+                then
+                    case
+                        when csc.initial_csm_segment = 'Scale Pooled' then 'L3'
+                        when csc.initial_csm_segment = 'L3' then 'L2'
+                        when csc.initial_csm_segment = 'L2' then 'L1'
+                        else csc.initial_csm_segment
+                    end
+            else csc.initial_csm_segment
         end as csm_segment_bumped_up,
         -- adding the segment enriched to the name csm segment
         case
-            when segment_enriched is null then
-                csm_segment_bumped_up
-            else segment_enriched || ' ' || csm_segment_bumped_up end as csm_segment_size,
+            when csc.segment_enriched is null
+                then
+                    csm_segment_bumped_up
+            else csc.segment_enriched || ' ' || csm_segment_bumped_up
+        end as csm_segment_size,
         -- In case the segment is scale pooled, it will always be SMB
         case
-            when csm_segment_size like '%Scale Pooled%' then 'SMB Scale Pooled'
-        else csm_segment_size end as csm_segment,
-    from csm_segment_calculation
+            when csm_segment_size like '%Scale Pooled%' then 'SMB - Scale Pooled'
+            else csm_segment_size
+        end as csm_segment
+    from csm_segment_calculation as csc
 )
 
 select
@@ -218,9 +251,11 @@ select
     total_deel_it_arr_saas,
     total_saas_arr_without_deel_it,
     total_contractor_saas_arr,
+    total_deel_engage_arr,
     -- Boolean
     key_client_tier_exception,
     is_org_ic_only,
     is_org_it_only,
-    is_one_eor_only
+    is_one_eor_only,
+    is_deel_engage_only
 from final
