@@ -87,6 +87,21 @@ view: +fact_payroll_cycles {
     sql: ${hours_between_expected_to_submitted}/24 ;;
   }
 
+  dimension_group: first_payroll_prm_uploaded_pacific {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CONVERT_TIMEZONE('UTC', 'America/Los_Angeles', ${first_payroll_prm_uploaded_raw}) ;;
+  }
+
 #########################
 #---CUSTOM MEASURES---#
 #########################
