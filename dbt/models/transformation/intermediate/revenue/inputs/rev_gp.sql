@@ -1,4 +1,4 @@
--- rev_gp
+-- rev_gp.sql
 
 {{ config(
     materialized = 'table',
@@ -36,7 +36,7 @@
     'gp_non_automated_lodgements', 'gp_employee_agreements',
     'gp_new_branch_creation_assistances', 'gp_exceptional_matters_hours',
     'gp_legal_control_assistance_hours', 'gp_medical_visits', 'gp_payroll_employee_fee', 'gp_payroll_entity_setup_fee', 'gp_yearly_closing_fee',
-    'gp_parallel_run_fee', 'gp_payroll_employee_service_fee', 'gp_payroll_software_fee', 'gp_payroll_fee_per_country')
+    'gp_parallel_run_fee', 'gp_payroll_employee_service_fee', 'gp_payroll_software_fee', 'gp_payroll_fee_per_country', 'bank_file_fee', 'gl_custom_configuration')
     %}
 
 
@@ -51,10 +51,9 @@ with conversion as (
 ),
 
 --bring the needed hourly reports for revenue reporting
-hourly_report as (
+reports as (
     select
         hr.hourly_report_id::number(38, 0) as report_id,
-        hr.currency,
         hr.invoice_id,
         hr.currency as invoice_item_currency,
         hr.contract_id::number(38, 0) as invoice_item_contract,
@@ -75,6 +74,22 @@ hourly_report as (
     where
         hr.type in {{ all_gp_types }}
 
+    union all
+
+    select
+        servicereports_id::number(38, 0) as report_id,
+        invoice_id,
+        null as invoice_item_currency,
+        contract_id::number(38, 0) as invoice_item_contract,
+        type as invoice_item_type,
+        description as invoice_item_description,
+        type as gp_fee_type,
+        amount as gp_fee
+
+    from {{ ref('stg_deel_public__service_reports') }}
+    where
+        --those are the only types for GP flowing in service reports
+        type in ('bank_file_fee', 'gl_custom_configuration')
 ),
 
 --bring the cycle start date that will be the recognition date of revenue
@@ -107,12 +122,7 @@ gp_invoices as (
         inv.paid_at,
         inv.issued_at,
         inv.status,
-        iff(
-            inv.currency_rates['rates'][hr.currency] is null and hr.currency like 'USD%', 1, inv.currency_rates['rates'][inv.currency]::numeric(38, 8)
-        ) as rate,
-        inv.currency_rates['risks'][inv.currency]::numeric(38, 8) as fx_risks,
-        inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
-        rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate_from_invoice,
+        inv.conversion_rate as fx_rate_from_invoice,
         hr.invoice_item_currency,
         hr.invoice_item_contract,
         hr.invoice_item_type,
@@ -120,8 +130,8 @@ gp_invoices as (
         hr.gp_fee_type,
         hr.gp_fee
     from
-        {{ ref('stg_deel_public__invoice') }} as inv
-        inner join hourly_report as hr
+        {{ ref('int_child_invoices') }} as inv
+        inner join reports as hr
             on inv.invoice_id = hr.invoice_id
         left join gp_invoice_inputs as gpi
             on inv.invoice_oid = gpi.invoice_id
@@ -129,7 +139,7 @@ gp_invoices as (
         inv.status in ('pending', 'preprocessing', 'processing', 'paid')
         --it's possible to have gp revenues with the correct hourly reports but issued under
         --USP or PEO invoice types once those products share the entities for GP.
-        and lower(inv.type) in ('global_payroll_fees', 'us_payroll_fee', 'peo')
+        and lower(inv.type) in ('global_payroll_fees', 'us_payroll_fee', 'peo', 'gp_fee')
         --revenue gp automated starts with invoices issued December 2023. Previously the source was manually revenue streams coming from finance
         and inv.issued_at >= '2023-12-01'
 ),
@@ -153,6 +163,8 @@ final as (
             when si.gp_fee_type = 'gp_payroll_employee_service_fee' then 137
             when si.gp_fee_type = 'gp_payroll_software_fee' then 138
             when si.gp_fee_type = 'gp_payroll_fee_per_country' then 145
+            when si.gp_fee_type = 'bank_file_fee' then 170
+            when si.gp_fee_type = 'gl_custom_configuration' then 171
         end as revenue_stream_id,
         si.paid_at,
         si.issued_at,
