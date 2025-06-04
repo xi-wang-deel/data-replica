@@ -52,6 +52,7 @@ final as (
         ps.emails_clicked,
         ps.emails_delivered,
         ps.emails_unsubscribed,
+        c.prospects,
         c.prospects_sales_working,
         c.prospects_demo_occurred,
         c.prospects_sales_ready,

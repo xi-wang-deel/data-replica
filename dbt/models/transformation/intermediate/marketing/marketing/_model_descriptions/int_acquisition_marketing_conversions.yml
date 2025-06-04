@@ -63,6 +63,10 @@ models:
         description: |
           {{ doc('int_acquisition_marketing_conversions__prospects_sales_ready') }}
 
+      - name: prospects
+        description: |
+          {{ doc('int_acquisition_marketing_conversions__prospects') }}
+
       - name: prospects_sales_working
         description: |
           {{ doc('int_acquisition_marketing_conversions__prospects_sales_working') }}

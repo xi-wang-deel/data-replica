@@ -33,6 +33,29 @@ opportunity_attribution as (
 ),
 
 -- Aggregate lead metrics on the model's grain
+prospects as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['prospect_created_at::date', 'funnel_stage', 'marketing_program', 'marketing_team',
+            'traffic_source', 'business_unit', 'primary_product_code', 'prospect_owner_segment', 'prospect_owner_region',
+            'prospect_owner_sub_region', 'prospect_country_code', 'utm_campaign', 'opportunity_type_gtm']) }} as unique_key,
+        prospect_created_at::date as reporting_date,
+        funnel_stage,
+        marketing_program,
+        marketing_team,
+        traffic_source,
+        business_unit,
+        primary_product_code,
+        prospect_owner_segment as segment,
+        prospect_owner_region as region,
+        prospect_owner_sub_region as sub_region,
+        prospect_country_code as country_code,
+        utm_campaign as campaign_join_key,
+        opportunity_type_gtm,
+        count(prospect_id) as prospects
+    from prospect_attribution
+    group by all
+),
+
 prospects_sales_ready as (
     select
         {{ dbt_utils.generate_surrogate_key(['sales_ready_date', 'funnel_stage', 'marketing_program', 'marketing_team',
@@ -178,6 +201,26 @@ closed_won_base as (
 
 -- Unify date ranges for each source
 ranges_unioned as (
+    select
+        funnel_stage,
+        marketing_program,
+        marketing_team,
+        traffic_source,
+        business_unit,
+        primary_product_code,
+        segment,
+        region,
+        sub_region,
+        country_code,
+        campaign_join_key,
+        opportunity_type_gtm,
+        min(reporting_date) as start_date,
+        max(reporting_date) as end_date
+    from prospects
+    group by all
+
+    union all
+
     select
         funnel_stage,
         marketing_program,
@@ -342,6 +385,7 @@ final as (
         ds.country_code,
         ds.campaign_join_key,
         ds.opportunity_type_gtm,
+        p.prospects,
         psr.prospects_sales_ready,
         psw.prospects_sales_working,
         pdo.prospects_demo_occurred,
@@ -363,6 +407,8 @@ final as (
             on ds.unique_key = sq.unique_key
         left join closed_won_base as cw
             on ds.unique_key = cw.unique_key
+        left join prospects as p
+            on ds.unique_key = p.unique_key
         left join prospects_sales_ready as psr
             on ds.unique_key = psr.unique_key
         left join prospects_sales_working as psw

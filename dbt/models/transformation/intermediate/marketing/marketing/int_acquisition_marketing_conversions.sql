@@ -41,6 +41,26 @@ opportunity_conversions as (
 ),
 
 -- Aggregate lead metrics on the model's grain
+prospects as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['prospect_created_at::date', 'funnel_stage', 'marketing_program', 'marketing_team',
+            'traffic_source', 'business_unit', 'primary_product_code', 'prospect_owner_segment', 'prospect_owner_region',
+            'prospect_owner_sub_region']) }} as unique_key,
+        prospect_created_at::date as reporting_date,
+        funnel_stage,
+        marketing_program,
+        marketing_team,
+        traffic_source,
+        business_unit,
+        primary_product_code,
+        prospect_owner_segment as segment,
+        prospect_owner_region as region,
+        prospect_owner_sub_region as sub_region,
+        count(prospect_id) as prospects
+    from prospect_attribution
+    group by all
+),
+
 prospects_sales_ready as (
     select
         {{ dbt_utils.generate_surrogate_key(['sales_ready_date', 'funnel_stage', 'marketing_program', 'marketing_team',
@@ -177,6 +197,21 @@ ranges_unioned as (
         sub_region,
         min(reporting_date) as start_date,
         max(reporting_date) as end_date
+    from prospects
+    group by all
+    union all
+    select
+        funnel_stage,
+        marketing_program,
+        marketing_team,
+        traffic_source,
+        business_unit,
+        primary_product_code,
+        segment,
+        region,
+        sub_region,
+        min(reporting_date) as start_date,
+        max(reporting_date) as end_date
     from prospects_sales_ready
     group by all
     union all
@@ -296,6 +331,7 @@ final as (
         ds.segment,
         ds.region,
         ds.sub_region,
+        p.prospects,
         psr.prospects_sales_ready,
         psw.prospects_sales_working,
         pdo.prospects_demo_occurred,
@@ -319,6 +355,8 @@ final as (
             on ds.unique_key = osq.unique_key
         left join opportunities_closed_won as ocw
             on ds.unique_key = ocw.unique_key
+        left join prospects as p
+            on ds.unique_key = p.unique_key
         left join prospects_sales_ready as psr
             on ds.unique_key = psr.unique_key
         left join prospects_sales_working as psw

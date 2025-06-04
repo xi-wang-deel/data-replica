@@ -41,6 +41,7 @@ final as (
         ps.banners_clicked,
         ps.banners_unsubscribed,
         ps.banners_viewed,
+        c.prospects,
         c.prospects_sales_working,
         c.prospects_demo_occurred,
         c.prospects_sales_ready,

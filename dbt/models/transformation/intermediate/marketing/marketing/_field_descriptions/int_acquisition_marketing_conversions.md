@@ -13,6 +13,10 @@ the day when the clicks/impressions we paid for happened
 The source that generated the traffic in question, e.g. a third party advertising tool or an ad network
 {% enddocs %}
 
+{% docs int_acquisition_marketing_conversions__prospects %}
+Number of prospects with lifecycle status marked as `New`.
+{% enddocs %}
+
 {% docs int_acquisition_marketing_conversions__prospects_sales_ready %}
 Number of prospects deemed as ready to be contacted by our sales team
 {% enddocs %}
