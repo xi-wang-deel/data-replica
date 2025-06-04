@@ -30,3 +30,4 @@ sources:
       - name: zd_l1_rca_groups
       - name: deel_ai_tagging_contextual_root_cause_ai
       - name: deel_ai_conversation_summary
+      - name: sales_product_recs
