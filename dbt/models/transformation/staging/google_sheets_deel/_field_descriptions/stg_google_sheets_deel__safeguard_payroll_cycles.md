@@ -60,10 +60,14 @@ Last date payroll run recorded for this payroll in system. Derives from the conc
 Person responsible for processing the payroll. 
 {% enddocs %}
 
-{% docs stg_google_sheets_deel__safeguard_payroll_cycles__no_of_payslips %}
-Number of employees processed in the individual payroll run
-{% enddocs %}
-
 {% docs stg_google_sheets_deel__safeguard_payroll_cycles__reporting_month %}
 Reporting month
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__safeguard_payroll_cycles__estimated_payslips %}
+Number of payslips in the cycle
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__safeguard_payroll_cycles__estimated_employees %}
+Number of employees, estimated per month
 {% enddocs %}

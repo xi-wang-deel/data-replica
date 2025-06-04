@@ -348,8 +348,8 @@ safeguard_final as (
         legal_entity_country_code as country,
         count(distinct organization_id) as count_organizations,
         count(distinct legal_entity_id) as count_entities,
-        sum(no_of_payslips) as count_employees,
-        sum(no_of_payslips) as count_payslips,
+        sum(estimated_employees) as count_employees,
+        sum(estimated_payslips) as count_payslips,
         count(distinct contract_id) as count_cycles
     from {{ ref('stg_google_sheets_deel__safeguard_payroll_cycles') }}
     where date_trunc('month', reporting_month) >= '2025-04-01'

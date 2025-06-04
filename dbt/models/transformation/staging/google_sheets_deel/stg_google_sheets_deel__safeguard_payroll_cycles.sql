@@ -23,8 +23,9 @@ with final as (
         contract_start_date,
         contract_end_date,
         prm_name_prm_list,
-        no_of_payslips,
-        reporting_month::date as reporting_month
+        reporting_month::date as reporting_month,
+        _of_estimated_payslips as estimated_payslips,
+        _of_estimated_employees as estimated_employees,
     from {{ source('google_sheets', 'safeguard_payroll_cycles') }}
 )
 
