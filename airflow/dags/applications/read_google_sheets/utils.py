@@ -19,7 +19,7 @@ class Schedules(Enum):
 
 
 raw_db = os.getenv("RAW_DB", "DEV_RAW")
-schema = "google_sheets_v2"
+schema = "google_sheets_inhouse_ingestion"
 current_dir = os.path.dirname(os.path.abspath(__file__))
 abs_config_path = os.path.join(current_dir, "config.yaml")
 with open(abs_config_path, "r") as file:

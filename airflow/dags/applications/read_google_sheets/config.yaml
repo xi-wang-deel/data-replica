@@ -17,3 +17,69 @@
   named_range: MonthlySQOTargets
   schedule: HOURS_06
   owner: marketing
+
+- table_name: centralized_payroll_reporting_ops_control
+  sheet_url: https://docs.google.com/spreadsheets/d/1txMNb-bFkgheCfVAMpcyrtfp4AzjkBoG2Cq0iGuD_Jc/edit?gid=2013680876#gid=2013680876
+  named_range: data_team_ingestion
+  schedule: HOURS_02
+  owner: ops
+
+- table_name: credit_period_multipliers
+  sheet_url: https://docs.google.com/spreadsheets/d/1UOhIwGr0g30Ham0UfsroMQpnYRNusligMjX0Ehc1ynQ/edit?gid=1653256755#gid=1653256755
+  named_range: range
+  schedule: HOURS_06
+  owner: data_platform
+
+- table_name: data_jira_manual_mappings_repository_customfields
+  sheet_url: https://docs.google.com/spreadsheets/d/1seJv660TuglDcnmOLxmA8eMAImec6aWqapBXu1JwI30/edit?gid=1097108869#gid=1097108869
+  named_range: jira_customfields
+  schedule: HOURS_06
+  owner: ops
+
+- table_name: data_zendesk_manual_mapping_repository_groups
+  sheet_url: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit?gid=140024529#gid=140024529
+  named_range: ZD_GROUPS
+  schedule: HOURS_06
+  owner: ops
+
+- table_name: data_zendesk_manual_mappings_repository_groups
+  sheet_url: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit?gid=140024529#gid=140024529
+  named_range: ZD_GROUPS
+  schedule: HOURS_06
+  owner: ops
+
+- table_name: data_zendesk_manual_mappings_repository_channels
+  sheet_url: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit?gid=809018566#gid=809018566
+  named_range: ZD_channels
+  schedule: HOURS_06
+  owner: ops
+
+- table_name: data_zendesk_manual_mappings_repository_core_ops_programs
+  sheet_url: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit?gid=1936768050#gid=1936768050
+  named_range: ZD_core_ops_programs
+  schedule: HOURS_06
+  owner: ops
+
+- table_name: data_zendesk_manual_mappings_repository_events
+  sheet_url: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit?gid=41009353#gid=41009353
+  named_range: ZD_events_conditions
+  schedule: HOURS_06
+  owner: ops
+
+- table_name: dim_sales_quotas
+  sheet_url: https://docs.google.com/spreadsheets/d/10YKFmNXxFwrVe3qylbMVP6vO7bshpl05U8yxGDxV_DA/edit?gid=143198299#gid=143198299
+  named_range: range
+  schedule: HOURS_01
+  owner: data_platform
+
+- table_name: big_dot
+  sheet_url: https://docs.google.com/spreadsheets/d/1gznpdce4ghg4t308ILBHUJjVTIkWrYYSrr0vbc4xoiw/edit?gid=153293544#gid=153293544
+  named_range: Ingestion
+  schedule: DAYS_01
+  owner: people
+
+- table_name: historic_safeguard_revenues
+  sheet_url: https://docs.google.com/spreadsheets/d/1lBROcFqib2_iZLEYsrji4u1hrAZ-1yE8Dbrl6qYYYxs/edit?gid=0#gid=0
+  named_range: fivetran_ingestion
+  schedule: DAYS_01
+  owner: data_platform
