@@ -34,7 +34,6 @@ include: "/looker/views/onboarding/*/*dim_public_files.view.lkml"
 include: "/looker/views/mobility/mobility_cases/*/*dim_mobility_revenue_breakdown.view.lkml"
 
 include: "/looker/views/reporting/revenue_reconciliation/*/*netsuite_transaction_lines.view.lkml"
-include: "/looker/views/reporting/revenue_reconciliation/*/*revenue_reconciliation.view.lkml"
 
 
 
@@ -441,21 +440,6 @@ explore: netsuite_transaction_lines {
     type:  left_outer
     relationship: many_to_one
     sql_on: ${netsuite_transaction_lines.invoice_id} = ${fact_invoices.invoice_id} ;;
-  }
-}
-
-explore: revenue_reconciliation {
-  fields: [ALL_FIELDS*,
-    -fact_invoices.days_paid_after_issue_and_review_cutoff
-  ]
-  from: rpt_revenue_reconciliation
-  view_label: "» Revenue Reconciliation"
-
-  join: fact_invoices {
-    view_label: "Invoices"
-    type:  left_outer
-    relationship: many_to_one
-    sql_on: ${revenue_reconciliation.invoice_id} = ${fact_invoices.invoice_id} ;;
   }
 }
 

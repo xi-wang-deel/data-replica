@@ -11,6 +11,8 @@ include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
 include: "/looker/views/reporting/accounting/*/*rpt_accounting_invoice_events.view.lkml"
 include: "/looker/views/reporting/accounting/*/*rpt_accounting_invoice_events.view.lkml"
 include: "/looker/views/reporting/accounting/*/*rpt_country_manager_benefits_report_thanksben_allianz.view.lkml"
+include: "/looker/views/core/invoices/*/*fact_invoices.view.lkml"
+
 
 ################
 #---EXPLORES---#
@@ -117,6 +119,21 @@ explore: rpt_country_manager_benefits_report_thanksben_allianz {
   description: "Country financial report for benefits amount"
   label: "Accounting | Country Manager Benefits Report"
   view_label: "» Country Manager Benefits"
+}
+
+explore: reconciliation_revenue {
+  fields: [ALL_FIELDS*,
+    -fact_invoices.days_paid_after_issue_and_review_cutoff
+  ]
+  from: reconciliation_revenue
+  view_label: "» Revenue Reconciliation"
+
+  join: fact_invoices {
+    view_label: "Invoices"
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${reconciliation_revenue.invoice_id} = ${fact_invoices.invoice_id} ;;
+  }
 }
 
 # VALUE FORMATS

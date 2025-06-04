@@ -1,6 +1,6 @@
-include: "../base/rpt_revenue_reconciliation.view.lkml"
+include: "../base/reconciliation_revenue.view.lkml"
 
-view: +rpt_revenue_reconciliation {
+view: +reconciliation_revenue {
 
 
 ##################
