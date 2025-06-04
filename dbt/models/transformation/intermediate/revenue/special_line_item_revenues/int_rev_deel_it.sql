@@ -16,10 +16,19 @@
 with line_item as (
     select
         *,
+        --counting the months allowing the proper revenue split for deferred
         case
             when date_trunc('month', date_service_start) = date_trunc('month', date_service_end) then 1
             else datediff('month', date_trunc('month', date_service_start), date_trunc('month', date_service_end))
-        end as count_period_months
+        end as count_period_months,
+        --date settings allowing the proper deferred period logic
+        date_trunc('month', date_service_start) as date_join_service_start,
+        case
+            when date_trunc('month', date_service_start) = date_trunc('month', date_service_end)
+                then date_trunc('month', date_service_end)
+            else date_trunc('month', date_service_end) - 1
+        end as date_join_service_end
+
     from {{ ref('stg_deel_public__invoice_line_item') }}
     where type in {{ deel_it_types }}
 ),
@@ -121,7 +130,7 @@ final as (
         left join line_item_revenue_mapping as mp
             on li.type = mp.line_item_type
         inner join dates as dd
-            on dd.date_month between li.date_service_start and li.date_service_end
+            on dd.date_month between li.date_join_service_start and li.date_join_service_end
     where
         mp.line_item_revenue_source = 'deferred_special'
         and ci.status is not null
