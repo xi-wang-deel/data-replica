@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: netsuite_reconciliation_events_overview
+    config:
+      group: finance
+    description:  |
+
+      Aggregating totals of accounting events constructed by finance team.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("netsuite_reconciliation_events_overview__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("netsuite_reconciliation_events_overview__date") }}
+
+      - name: accounting_event
+        description: |
+          {{ doc("netsuite_reconciliation_events_overview__accounting_event") }}
+
+      - name: platform_amount_usd
+        description: |
+          {{ doc("netsuite_reconciliation_events_overview__platform_amount_usd") }}
