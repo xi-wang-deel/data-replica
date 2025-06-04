@@ -7,6 +7,16 @@ models:
     description: |
       Temporary table of all Deel Workers pulling from Deel HRIS system. After the refactor is done, this table will be deleted
 
+    data_tests:
+      - dbt_expectations.expect_column_pair_values_A_to_be_greater_than_B:
+          name: costs_greater_than_ote
+          column_A: round(annual_worker_cost_usd_estimated)
+          column_B: round(ote_usd)
+          or_equal: True
+          config:
+            severity: warn
+            meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
     columns:
       - name: worker_id
         description: |
@@ -126,6 +136,13 @@ models:
       - name: base_annual_compensation
         description: |
           {{ doc('ddd_int_employment_terms__annualized_compensation_estimated') }}
+        data_tests:
+          - dbt_utils.accepted_range:
+              name: negative_compensation
+              min_value: 0
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
       - name: manager_preferred_name
         description: |
@@ -154,6 +171,13 @@ models:
       - name: tenure_days
         description: |
           {{ doc('ddd_int_workers__tenure_days') }}
+        data_tests:
+          - dbt_utils.accepted_range:
+              name: negative_tenure
+              min_value: 0
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
       - name: tenure_months
         description: |
@@ -527,6 +551,13 @@ models:
       - name: department_top_level
         description: |
           {{ doc('dim_deel_employees_hris__department_top_level')}}
+        data_tests:
+          - accepted_values:
+              values: ['S&M', 'R&D', 'Local Payroll', 'Hofy', 'G&A', 'COGS' ]
+              config:
+                name: not_allowed_department_top_level
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
       - name: contract_type
         description: |
@@ -659,6 +690,13 @@ models:
       - name: days_in_current_role
         description: |
           {{ doc('dim_deel_employees_hris_cleaned__days_in_current_role') }}
+        data_tests:
+          - dbt_utils.accepted_range:
+              name: negative_role_tenure
+              min_value: 0
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
       - name: months_in_current_role
         description: |

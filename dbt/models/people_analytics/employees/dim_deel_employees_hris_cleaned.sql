@@ -630,8 +630,9 @@ final as (
                 or coalesce(ci.actual_end_date, t.termination_end_date) > current_date
                 then datediff(day, coalesce(jc.role_change_date, wi.contract_start_date), current_date)
             when
-                coalesce(ci.actual_end_date, t.termination_end_date) <= current_date
+                coalesce(ci.actual_end_date, t.termination_end_date) between jc.role_change_date and current_date
                 then datediff(day, coalesce(jc.role_change_date, wi.contract_start_date), coalesce(ci.actual_end_date, t.termination_end_date))
+            else wi.tenure_days
         end as days_in_current_role,
         floor(days_in_current_role / 30) as months_in_current_role,
         floor(days_in_current_role / 365) as years_in_current_role,
