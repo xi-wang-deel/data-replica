@@ -9,7 +9,7 @@ Primary Key for Goal Cycle Goals
 {% enddocs %}
 
 {% docs stg_deel_hr_suite__goal_cycle_goals__goal_id %}
-Goal Cycle associated with the goal
+Goal associated with the goal cycle
 {% enddocs %}
 
 {% docs stg_deel_hr_suite__goal_cycle_goals__created_at %}

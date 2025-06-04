@@ -47,3 +47,4 @@ sources:
       - name: goal_cycle_goals
       - name: goal_cycles
       - name: goal_progresses
+      - name: goal_cycle_milestones

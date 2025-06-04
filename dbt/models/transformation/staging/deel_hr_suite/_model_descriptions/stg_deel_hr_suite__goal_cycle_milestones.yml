@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__goal_cycle_milestones
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.goal_cycle_milestones source for downstream data modeling.
+    columns:
+      - name: goal_cycle_milestone_id
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_cycle_milestones__goal_cycle_milestone_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: goal_cycle_id
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_cycle_milestones__goal_cycle_id") }}
+      
+      - name: created_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_cycle_milestones__created_by_hris_organization_user_id") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_cycle_milestones__name") }}
+      
+      - name: ends_at
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_cycle_milestones__ends_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_cycle_milestones__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_cycle_milestones__created_at") }}
+      
+      - name: starts_at
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_cycle_milestones__starts_at") }}
+      
