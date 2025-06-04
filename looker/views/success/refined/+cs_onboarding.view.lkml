@@ -126,7 +126,7 @@ view:  +cs_onboarding {
     label: "Count SPs exc. Client Delays"
     type: count_distinct
     sql: ${TABLE}.success_plan_id ;;
-    filters: [gainsight_activity_timeline.is_client_readiness_delay: "No"]
+    filters: [is_client_delay: "no"]
     description: "Count distinct success plans where no Client related timeline update activity (aka Delay) is logged."
     value_format_name: decimal_0
     drill_fields: [success_plan_detail_v3*]
@@ -374,7 +374,7 @@ view:  +cs_onboarding {
     type: count_distinct
     sql: ${TABLE}.success_plan_id ;;
     description: "Count of distinct delayed success plans (based on Target Go-Live Date), excluding client delays."
-    filters: [is_onboarding_delayed: "yes", is_client_delay: "yes"]
+    filters: [is_onboarding_delayed: "yes", is_client_delay: "no"]
     drill_fields: [success_plan_detail_v3*]
     value_format_name: decimal_0
   }
@@ -383,7 +383,7 @@ view:  +cs_onboarding {
     group_label: "Onboarding Metrics"
     label: "% SPs Delayed (exc. Client Delays)"
     type: number
-    sql: ${count_success_plan_delayed_excluding_client_delays} / nullif(${count_success_plan},0) ;;
+    sql: ${count_success_plan_delayed_excluding_client_delays} / nullif(${count_success_plan_excluding_client_delays},0) ;;
     description: "Percentage of delayed success plans (based on Target Go-Live Date), excluding client delays."
     drill_fields: [success_plan_detail_v3*]
     value_format_name: percent_0
