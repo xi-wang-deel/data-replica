@@ -28,6 +28,10 @@ models:
         description: |
           {{ doc("stg_intryc_deel__evaluations_questions_scores__criterion_name") }}
 
+      - name: criterion_root_cause
+        description: |
+          {{ doc("stg_intryc_deel__evaluations_questions_scores__criterion_root_cause") }}
+          
       - name: is_rating_skipped
         description: |
           {{ doc("stg_intryc_deel__evaluations_questions_scores__is_rating_skipped") }}

@@ -1,4 +1,4 @@
-# stg_intryc_deel_evaluations_questions_scores
+# stg_intryc_deel__evaluations_questions_scores
 
 {% docs stg_intryc_deel__evaluations_questions_scores__evaluation_id %}
 Unique identifier that links the question score to a specific evaluation. This ID ensures that each question score is correctly associated with its parent evaluation.
@@ -18,6 +18,10 @@ The group or category under which the criterion (question) falls. This field hel
 
 {% docs stg_intryc_deel__evaluations_questions_scores__criterion_name %}
 The specific criterion or question being evaluated. This field identifies what aspect of the agent's performance is being scored.
+{% enddocs %}
+
+{% docs stg_intryc_deel__evaluations_questions_scores__criterion_root_cause %}
+The root cause under which the criterion (question) falls. This field helps organize and categorize the evaluation criteria for a specific root cause.
 {% enddocs %}
 
 {% docs stg_intryc_deel__evaluations_questions_scores__is_rating_skipped %}

@@ -18,6 +18,7 @@ with final as (
         -- Strings
         criterion_name,
         criterion_group,
+        criterion_root_cause,
         question_mode,
         selected_rating_name,
         question_comment,

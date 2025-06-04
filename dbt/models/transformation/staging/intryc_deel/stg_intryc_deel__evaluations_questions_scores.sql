@@ -18,6 +18,7 @@ select
     -- Strings
     criterion_name,
     criterion_group,
+    split_part(split_part(replace(selected_root_causes, '","', '", "'), '{', 2), '}', 1) as criterion_root_cause, -- replace double quotes with a placeholder and strip leading and tailing “{}" as criterion_root_cause,
     lower(mode) as question_mode,
     selected_rating_name,
     nullif(comment, '') as question_comment,
