@@ -105,14 +105,6 @@ explore: dim_deel_engage_companies {
     sql_on: ${dim_deel_engage_companies.organization_id} =  ${journeys.organization_id};;
   }
 
-  join: deel_academy {
-    view_label: "Deel Academy"
-    from: dim_deel_engage_journey_structure
-    type: inner
-    relationship: one_to_many
-    sql_on: ${dim_deel_engage_companies.organization_id} = 203491 AND ${dim_deel_engage_companies.organization_id} =  ${deel_academy.organization_id};;
-  }
-
   join: completions {
     view_label: "Completions"
     from: dim_deel_engage_completions
@@ -124,18 +116,6 @@ explore: dim_deel_engage_companies {
     OR (${completions.completable_id} = ${journeys.step_id})
     OR (${completions.completable_id} = ${journeys.task_id})
     );;
-  }
-
-  join: learning_completions {
-    from: dim_deel_engage_completions
-    type: left_outer
-    relationship: many_to_many
-    sql_on: ${company_users.hris_organization_user_id} = ${learning_completions.completion_by_hris_organization_user_id}
-        AND (
-                (${learning_completions.completable_id} = ${deel_academy.journey_id})
-             OR (${learning_completions.completable_id} = ${deel_academy.step_id})
-             OR (${learning_completions.completable_id} = ${deel_academy.task_id})
-            );;
   }
 
   join: surveys {
