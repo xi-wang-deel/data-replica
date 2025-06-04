@@ -10,13 +10,21 @@ models:
 
       Staging model for equity_files.
 
-    columns:
-      - name: file_id
+    columns:    
+      - name: id
         description: |
-          {{ doc("deel_public_equity_files__file_id") }}
+          {{ doc("deel_public_equity_files__id") }}
         data_tests:
           - unique
           - not_null
+
+      - name: file_id
+        description: |
+          {{ doc("deel_public_equity_files__file_id") }}
+
+      - name: equity_grant_id
+        description: |
+          {{ doc("deel_public_equity_files__equity_grant_id") }}
 
       - name: equity_id
         description: |

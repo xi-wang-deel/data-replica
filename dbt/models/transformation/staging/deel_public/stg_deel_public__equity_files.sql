@@ -11,8 +11,10 @@
 with final as (
     select
         -- IDs
+        id,
         file_id,
         equity_id,
+        equity_grant_id,
 
         -- Timestamps
         created_at,
@@ -22,8 +24,8 @@ with final as (
     from {{ source('deel_public', 'equity_files') }}
     where
         _fivetran_deleted = false
+        and id is not null
 )
 
 select *
 from final
-qualify row_number() over (partition by file_id order by created_at desc) = 1
