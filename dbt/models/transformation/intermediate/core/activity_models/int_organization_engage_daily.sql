@@ -222,19 +222,25 @@ survey_submissions as ( -- count of surveys submissions
 engage_invoices as (
 
     select
-        active_user_snapshot.organization_id,
-        active_user_snapshot.created_at::date as created_date,
-        --- Since April 2025, invoice billing month has changed to 25th - 25th from 1st to 1st
+        organization_id,
+        recorded_at::date as created_date,
         to_char(
             case
-                when day(active_user_snapshot.recorded_at) >= 25 and month(active_user_snapshot.recorded_at) >= 4
-                    then dateadd(month, 1, active_user_snapshot.recorded_at)
-                else active_user_snapshot.recorded_at
+                when day(recorded_at) >= 25 and month(recorded_at) >= 4
+                    then dateadd(month, 1, recorded_at)
+                else recorded_at
             end, 'YYYY-MM'
-        ) as invoice_month, --- the invoice billing month
-        max(active_user_snapshot.total_active_worker_users_count) as invoiced_users ---the max number of users to bill in invoice month
-    from {{ ref('stg_deel_public__hr_suite_active_user_snapshots') }} as active_user_snapshot
-    group by 1, 2, 3
+        ) as invoice_month,
+        max(total_active_worker_users_count) over (
+            partition by organization_id, invoice_month
+            order by recorded_at::date
+            rows between unbounded preceding and current row
+        ) as invoiced_users
+    from {{ ref('stg_deel_public__hr_suite_active_user_snapshots') }}
+    qualify row_number() over (
+        partition by organization_id, recorded_at::date
+        order by total_active_worker_users_count desc
+    ) = 1
 
 ),
 
@@ -259,7 +265,7 @@ engage_pricing as ( -- fetching the pricing plan fee for each organization
     select
         pricing.pricing_plan_fee,
         pricing_applied.organization_id,
-        minimum_seats
+        pricing.minimum_seats
     from {{ ref('stg_deel_public__pricing_applied') }} as pricing_applied
         inner join {{ ref('stg_deel_public__pricing') }} as pricing
             on pricing_applied.pricing_id = pricing.pricing_id
