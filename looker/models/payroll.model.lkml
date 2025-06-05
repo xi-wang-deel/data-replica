@@ -2671,3 +2671,33 @@ explore: fact_us_registrations {
     sql_on: ${fact_us_registrations.organization_id} = ${dim_organization.organization_id};;
   }
 }
+
+explore: fact_payroll_report_items {
+  label: "Payroll Report Items"
+  view_label: "» Payroll Report Items"
+  description: "Explore with payroll report items used to input and calculate employee compensation.
+      Available items depend on whether Payroll Components are set up for the entity
+       and it can include various components like bonuses, allowances, expenses, etc."
+
+  join: dim_payroll_report_columns {
+    view_label: "Payroll Report Columns Data"
+    type: inner
+    relationship: many_to_one
+    sql_on: ${fact_payroll_report_items.payroll_report_column_id} = ${dim_payroll_report_columns.payroll_report_column_id} ;;
+  }
+
+  join: fact_payroll_processing {
+    view_label: "Payroll Cycle and Contracts Data"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_report_items.employment_payroll_event_id} = ${fact_payroll_processing.employment_payroll_event_id} ;;
+  }
+
+  join: dim_user {
+    view_label: "Payroll Report Item Last Changer"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_report_items.last_change_by} = ${dim_user.user_id} ;;
+    fields: [dim_user.email]
+  }
+}

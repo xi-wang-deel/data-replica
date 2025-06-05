@@ -68,6 +68,12 @@ view: fact_payroll_processing {
     description: "Reference to payroll event database"
   }
 
+  dimension: payroll_settings_id {
+    type: string
+    sql: ${TABLE}.payroll_settings_id ;;
+    description: "Reference to payroll settings (payroll group)"
+  }
+
   dimension: payroll_legal_entity_id {
     type: string
     sql: ${TABLE}.payroll_legal_entity_id ;;
@@ -149,6 +155,12 @@ view: fact_payroll_processing {
     on_leave - An employee who is temporarily not working due to approved leave. May include various types of leave such as medical, parental, or unpaid leave.
     amended - An employee whose payroll details have been modified or corrected. Changes may include salary adjustments, corrections to personal details, etc.
     starter - A new employee who has recently joined the company"
+  }
+
+  dimension: payroll_settings_name {
+    type: string
+    sql: ${TABLE}.payroll_settings_name ;;
+    description: "The name of payroll settings (payroll group)"
   }
 
   dimension: payroll_cycle_reference {
