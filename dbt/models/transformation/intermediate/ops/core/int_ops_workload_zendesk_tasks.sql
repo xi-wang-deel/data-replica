@@ -32,7 +32,10 @@ all_tasks as (
                 then 'internal_escalation'
             else replace(t.outbound_inbound, '_ticket')
         end || '_support' as task_type,
-        lower(replace(t.custom_fincrime_ops_case_category, ' ', '_')) as task_subtype, -- null for non fincrime tickets
+        coalesce(
+            lower(replace(t.custom_fincrime_ops_case_category, ' ', '_')), -- null for non fincrime tickets
+            iff(contains(t.all_tags_aggregated, 'long_process'), 'long_process_support', 'regular_support')
+        ) as task_subtype,
         t.created_at as started_at,
         t.solved_at as completed_at,
         datediff(second, t.created_at, t.solved_at) as time_to_complete_calendar_seconds,
