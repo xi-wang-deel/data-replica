@@ -358,6 +358,25 @@ explore: tickets {
     relationship: one_to_one
     sql_on: ${tickets.id} = ${gainsight_call_to_action.ticket_id} ;;
   }
+
+  join: zendesk_support_deel__slas {
+    view_label: "SLAs"
+    relationship: one_to_many
+    sql_on: ${tickets.id} = ${zendesk_support_deel__slas.ticket_id} ;;
+  }
+}
+
+explore: zendesk_support_deel__slas {
+  sql_always_where: ${metric_granularity} = 'ticket' ;;
+  label: "Zendesk SLAs"
+  view_label: "SLA Instances"
+
+  join: tickets {
+    view_label: "Ticket"
+    relationship: many_to_one
+    sql_on: ${tickets.id} = ${zendesk_support_deel__slas.ticket_id} ;;
+    fields: [tickets_view_pure_set*]
+  }
 }
 
 # VALUE FORMATS

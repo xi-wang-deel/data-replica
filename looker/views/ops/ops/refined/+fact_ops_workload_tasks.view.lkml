@@ -15,6 +15,37 @@ view: +fact_ops_workload_tasks {
 ##################
 
 #{ -- this enables to expand/collapse the code inside
+  parameter: trt_sla_hours_threshold {
+    label: "TRT Custom SLA Threshold (in Hours)"
+    group_label: "TRT Custom SLA"
+    group_item_label: "Threshold in Hours"
+    type: number
+    default_value: "24"
+  }
+
+  parameter: is_trt_sla_business_hours {
+    label: "TRT Custom SLA in Business Hours?"
+    group_label: "TRT Custom SLA"
+    group_item_label: "In Business Hours?"
+    type: yesno
+    default_value: "no"
+  }
+
+  parameter: tpt_sla_hours_threshold {
+    label: "TPT Custom SLA Threshold (in Hours)"
+    group_label: "TPT Custom SLA"
+    group_item_label: "Threshold in Hours"
+    type: number
+    default_value: "24"
+  }
+
+  parameter: is_tpt_sla_business_hours {
+    label: "TPT Custom SLA in Business Hours?"
+    group_label: "TPT Custom SLA"
+    group_item_label: "In Business Hours?"
+    type: yesno
+    default_value: "no"
+  }
 #}
 
 ############
@@ -172,6 +203,32 @@ dimension: processing_time_sla_target_hours {
   description: "Number of target hours for the processing time SLA."
   value_format_name: decimal_0
 }
+
+dimension: is_trt_breached_custom_sla {
+  label: "Is TRT Breached Custom SLA?"
+  group_label: "TRT"
+  group_item_label: "Is Custom SLA Breached?"
+  type: yesno
+  sql: case
+          when {% parameter is_trt_sla_business_hours %} = true
+              then ${resolution_time_business_seconds} > ({% parameter trt_sla_hours_threshold %}*3600)
+
+          else ${resolution_time_calendar_seconds} > ({% parameter trt_sla_hours_threshold %}*3600)
+        end ;;
+}
+
+  dimension: is_tpt_breached_custom_sla {
+    label: "Is TPT Breached Custom SLA?"
+    group_label: "TPT"
+    group_item_label: "Is Custom SLA Breached?"
+    type: yesno
+    sql: case
+          when {% parameter is_tpt_sla_business_hours %} = true
+              then ${processing_time_business_seconds} > ({% parameter tpt_sla_hours_threshold %}*3600)
+
+          else ${processing_time_calendar_seconds} > ({% parameter tpt_sla_hours_threshold %}*3600)
+        end ;;
+  }
 #}
 
 #################
@@ -228,6 +285,16 @@ measure: count_workbench_tasks {
   drill_fields: [task_details*]
 }
 
+measure: count_trt_custom_sla_breached_tasks {
+  group_label: "SLAs - TRT"
+  group_item_label: "TRT breaches - Custom SLA"
+  sql: ${unique_key} ;;
+  filters: [is_trt_breached_custom_sla: "yes"]
+  type: count_distinct
+  description: "Count number of distinct tasks that breached the custom TRT SLA"
+  drill_fields: [task_details*]
+}
+
 measure: count_trt_sla_breached_tasks {
   group_label: "SLAs - TRT"
   group_item_label: "TRT breaches"
@@ -245,6 +312,16 @@ measure: count_tpt_sla_breached_tasks {
   filters: [is_processing_time_sla_breached: "yes"]
   type: count_distinct
   description: "Count number of distinct tasks that breached the TPT SLA"
+  drill_fields: [task_details*]
+}
+
+measure: count_tpt_custom_sla_breached_tasks {
+  group_label: "SLAs - TPT"
+  group_item_label: "TPT breaches - Custom SLA"
+  sql: ${unique_key} ;;
+  filters: [is_tpt_breached_custom_sla: "yes"]
+  type: count_distinct
+  description: "Count number of distinct tasks that breached the custom TPT SLA"
   drill_fields: [task_details*]
 }
 
@@ -286,6 +363,52 @@ measure: pct_tpt_sla_breached_tasks {
   sql: ${count_tpt_sla_breached_tasks}/nullif(${count_tpt_sla_tasks}, 0) ;;
   type: number
   description: "Percentage of TPT SLA tasks that breached"
+  drill_fields: [task_details*]
+  value_format_name: percent_2
+}
+
+measure: pct_trt_custom_sla_breached_tasks {
+  hidden: yes
+  label: "% TRT Custom SLA breached tasks"
+  group_label: "SLAs - TRT"
+  group_item_label: "% Custom SLA breached tasks"
+  sql: ${count_trt_custom_sla_breached_tasks}/nullif(${count_trt_sla_tasks}, 0) ;;
+  type: number
+  description: "Percentage of TRT SLA tasks that breached the custom SLA. Only applies to tasks that already have the TRT SLA applied"
+  drill_fields: [task_details*]
+  value_format_name: percent_2
+}
+
+measure: pct_tpt_custom_sla_breached_tasks {
+  hidden: yes
+  label: "% TPT Custom SLA breached tasks"
+  group_label: "SLAs - TPT"
+  group_item_label: "% Custom SLA breached tasks"
+  sql: ${count_tpt_custom_sla_breached_tasks}/nullif(${count_tpt_sla_tasks}, 0) ;;
+  type: number
+  description: "Percentage of TPT SLA tasks that breached the custom SLA. Only applies to tasks that already have the TPT SLA applied"
+  drill_fields: [task_details*]
+  value_format_name: percent_2
+}
+
+measure: pct_trt_custom_sla_breached_tasks_out_of_all {
+  label: "% tasks with TRT Custom SLA breached"
+  group_label: "SLAs - TRT"
+  group_item_label: "% Custom SLA breached"
+  sql: ${count_trt_custom_sla_breached_tasks}/nullif(${count_tasks}, 0) ;;
+  type: number
+  description: "Percentage of TRT SLA tasks that breached the custom SLA. Denominator includes ALL tasks"
+  drill_fields: [task_details*]
+  value_format_name: percent_2
+}
+
+measure: pct_tpt_custom_sla_breached_tasks_out_of_all {
+  label: "% tasks with TPT Custom SLA breached"
+  group_label: "SLAs - TPT"
+  group_item_label: "% Custom SLA breached"
+  sql: ${count_tpt_custom_sla_breached_tasks}/nullif(${count_tasks}, 0) ;;
+  type: number
+  description: "Percentage of TPT SLA tasks that breached the custom SLA. Denominator includes ALL tasks"
   drill_fields: [task_details*]
   value_format_name: percent_2
 }
