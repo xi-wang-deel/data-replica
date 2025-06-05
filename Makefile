@@ -60,3 +60,15 @@ setup-env-vars: verify-zshrc
 
 verify-zshrc:
 	@test -f ~/.zshrc || (echo "Creating ~/.zshrc file..." && touch ~/.zshrc)
+
+dbt-env-switch:
+	@sed -i '' "/^alias prepare-dbt-dev-env=/d" ~/.zshrc
+	@echo "alias prepare-dbt-dev-env='export SNOWFLAKE_ANALYTICS_DB=DEV_ANALYTICS \
+	export SNOWFLAKE_TRANSFORMATION_DB=DEV_TRANSFORMATION \
+	export SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB=DEV_OUTBOUND_INTEGRATIONS \
+	export SNOWFLAKE_PEOPLE_ANALYTICS_DB=DEV_ANALYTICS \
+	export SNOWFLAKE_DATA_SCIENCE_DB=DEV_DATA_SCIENCE \
+	export SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB=DEV_CUSTOMER_ANALYTICS_REPORTING'" \
+	 >> ~/.zshrc
+	@sed -i '' "/^alias prepare-dbt-sand-env=/d" ~/.zshrc
+	@echo "alias prepare-dbt-sand-env='source ~/.zshrc'" >> ~/.zshrc
