@@ -60,5 +60,9 @@ Reason of debt handover from CS team to Credit Control team
 {% enddocs %}
 
 {% docs stg_gainsight_deel__company__key_client_tier_exception %}
-Manual flag added in gainsight. If marked to true, the company's segment will be bumped out one level. For example, go from L2 defined by business rules to L1.
+Manual checkbox added in gainsight. If marked to true, the company's segment will be bumped out one level. For example, go from L2 defined by business rules to L1. Not used currently.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__company__key_client_tier_exception_dropdown %}
+Manual dropdown added in gainsight. If it contains a value, it will override calculation and the company's segment will be the one in the dropdown selection.
 {% enddocs %}

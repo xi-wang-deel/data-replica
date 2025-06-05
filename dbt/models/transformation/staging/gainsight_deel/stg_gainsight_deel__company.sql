@@ -24,6 +24,7 @@ with final as (
         csm_journey_gc as csm_journey,
         collections_handover_reason_gc as collections_handover_reason,
         key_client_tier_exception_gc as key_client_tier_exception,
+        key_client_tier_exception_dropdown_gc as key_client_tier_exception_dropdown,
 
         -- Dates
         created_date::date as created_date,

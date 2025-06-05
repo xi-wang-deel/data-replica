@@ -40,4 +40,8 @@ models:
       - name: key_client_tier_exception
         description: |
           {{ doc("stg_gainsight_deel__company__key_client_tier_exception") }}
+      
+      - name: key_client_tier_exception_dropdown
+        description: |
+          {{ doc("stg_gainsight_deel__company__key_client_tier_exception_dropdown") }}
 

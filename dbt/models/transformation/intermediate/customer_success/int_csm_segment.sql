@@ -90,7 +90,7 @@ arr_saas as (
 csm_journey_gainsight as (
     select
         organization_id,
-        key_client_tier_exception
+        key_client_tier_exception_dropdown
     from {{ ref('stg_gainsight_deel__company') }}
 ),
 
@@ -113,6 +113,7 @@ csm_segment_base as (
         a.organization_id,
         -- String
         ae.segment_enriched,
+        csm_journey_gainsight.key_client_tier_exception_dropdown,
         -- Contracts
         ac.count_total_contracts_active,
         ac.count_peo_contracts_active,
@@ -129,7 +130,6 @@ csm_segment_base as (
         arr_saas.total_contractor_saas_arr,
         deel_engage.total_deel_engage_arr,
         -- Boolean
-        csm_journey_gainsight.key_client_tier_exception,
         case when arr_saas.total_arr_saas = arr_saas.total_contractor_saas_arr and arr_saas.total_arr_saas != 0 then true end as is_org_ic_only,
         case when arr_saas.total_arr_saas = arr_saas.total_deel_it_arr_saas and arr_saas.total_arr_saas != 0 then true end as is_org_it_only,
         case when ac.count_eor_contracts_active = 1 and ac.count_total_contracts_active = ac.count_eor_contracts_active then true end
@@ -203,16 +203,12 @@ csm_segment_calculation as (
 final as (
     select
         csc.*,
-        -- adding a level bump in case it has been flagged as high potential
+        -- CSM segment will be overriden by value in key_client_tier_exception_dropdown if any.
         case
-            when csc.key_client_tier_exception = true
-                then
-                    case
-                        when csc.initial_csm_segment = 'Scale Pooled' then 'L3'
-                        when csc.initial_csm_segment = 'L3' then 'L2'
-                        when csc.initial_csm_segment = 'L2' then 'L1'
-                        else csc.initial_csm_segment
-                    end
+            when csc.key_client_tier_exception_dropdown = 'Place in Scale - Pooled' then 'Scale Pooled'
+            when csc.key_client_tier_exception_dropdown = 'Place in Tier 1' then 'L1'
+            when csc.key_client_tier_exception_dropdown = 'Place in Tier 2' then 'L2'
+            when csc.key_client_tier_exception_dropdown = 'Place in Tier 3' then 'L3'
             else csc.initial_csm_segment
         end as csm_segment_bumped_up,
         -- adding the segment enriched to the name csm segment
@@ -237,6 +233,7 @@ select
     -- Strings
     csm_segment,
     segment_enriched,
+    key_client_tier_exception_dropdown,
     -- Contracts
     count_total_contracts_active,
     count_peo_contracts_active,
@@ -253,7 +250,6 @@ select
     total_contractor_saas_arr,
     total_deel_engage_arr,
     -- Boolean
-    key_client_tier_exception,
     is_org_ic_only,
     is_org_it_only,
     is_one_eor_only,
