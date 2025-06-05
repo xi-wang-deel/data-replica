@@ -13,6 +13,7 @@ MYS-O-C-Lodge annual client withholding,gp,payroll,FALSE,FALSE,,FALSE,FALSE
 KEN-O-C-Monthly Submissions,gp,payroll,FALSE,FALSE,,FALSE,FALSE
 GBR-M-C-Request termination calculation using,gp,payroll,FALSE,FALSE,,FALSE,FALSE
 GP-T3,gp,payroll,FALSE,FALSE,,FALSE,FALSE
+GP_Invest_declaration,gp,payroll,FALSE,FALSE,,FALSE,FALSE
 PAY-MOD-OC,gp,payroll,FALSE,FALSE,,FALSE,FALSE
 PAY-BANK,gp,payroll,FALSE,FALSE,,FALSE,FALSE
 PER-M-C-Income tax Reporting,gp,payroll,FALSE,FALSE,,FALSE,FALSE
@@ -288,7 +289,6 @@ US - I-485 Filing Fees,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
 FR - Work Authorisation,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
 PL - Declaration of Work Entrustment,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
 US - L-1 Filing Fees  (<25 FTE),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
-Deel_Talent_EOR,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
 US - OPT STEM + I-765,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
 US - Consular Green Card (+2800/dependent),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
 US - H-1B Filing Fees (<25 FTE),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
@@ -318,7 +318,6 @@ US - EAD Filing Fee,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
 US - Attorney hour,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
 US - I-539 Filing Fees,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
 US - H-1B1 Filing Fees (<25 FTE),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
-GP_Invest_declaration,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
 US - I-539 (+100/dependent),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
 Expat Country Services,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
 Mobility,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
