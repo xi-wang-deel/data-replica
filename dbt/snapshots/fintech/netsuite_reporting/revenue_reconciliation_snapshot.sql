@@ -13,6 +13,6 @@
 
     select
         *
-    from {{ ref('reconciliation_revenue') }}
+    from {{ ref('int_netsuite_reconciliation_revenue') }}
 
 {% endsnapshot %}
