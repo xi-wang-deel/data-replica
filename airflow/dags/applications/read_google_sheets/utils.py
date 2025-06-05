@@ -18,7 +18,7 @@ class Schedules(Enum):
     DAYS_01 = "0 0 * * *"
 
 
-raw_db = os.getenv("RAW_DB", "DEV_RAW")
+raw_db = os.getenv("SNOWFLAKE_RAW_DB", "DEV_RAW")
 schema = "google_sheets_inhouse_ingestion"
 current_dir = os.path.dirname(os.path.abspath(__file__))
 abs_config_path = os.path.join(current_dir, "config.yaml")
