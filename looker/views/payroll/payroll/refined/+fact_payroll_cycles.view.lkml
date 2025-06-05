@@ -102,6 +102,17 @@ view: +fact_payroll_cycles {
     sql: CONVERT_TIMEZONE('UTC', 'America/Los_Angeles', ${first_payroll_prm_uploaded_raw}) ;;
   }
 
+  dimension: payroll_submission_timeliness {
+    type: string
+    sql: case
+          when ${first_payroll_submitted_date} is null then 'not_submitted'
+          when ${payroll_submission_status} = 'late' then 'late'
+          when ${payroll_submission_status} = 'missing_calendar' then 'missing_calendar'
+          else 'on_time'
+          end;;
+    description: "Payroll submission timeliness status"
+  }
+
 #########################
 #---CUSTOM MEASURES---#
 #########################
@@ -531,15 +542,11 @@ view: +fact_payroll_cycles {
     drill_fields: [payroll_legal_entity_id, dim_legal_entity.legal_entity_name, dim_legal_entity.organization_id]
   }
 
-  dimension: payroll_submission_timeliness {
-    type: string
-    sql: case
-    when ${first_payroll_submitted_date} is null then 'not_submitted'
-    when ${payroll_submission_status} = 'late' then 'late'
-    when ${payroll_submission_status} = 'missing_calendar' then 'missing_calendar'
-    else 'on_time'
-    end;;
-    description: "Payroll submission timeliness status"
+  measure: first_cycle_start_date {
+    type: date
+    group_label: "First Cycle Start Date"
+    description: "The first cycle start date. For the query subset records, it will take the first cycle start date of the records"
+    sql: min(${TABLE}.cycle_start_date) ;;
   }
 
 }
