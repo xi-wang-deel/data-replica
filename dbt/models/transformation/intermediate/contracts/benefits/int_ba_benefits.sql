@@ -232,6 +232,8 @@ final as (
         ba_contract_benefits.is_employee_tobacco_user,
         ba_contract_benefits.has_employee_disability,
         ba_contract_benefits.ended_at,
+        ba_contract_benefits.ended_at as opted_out_at, -- TO-DO: Re-factor to remove redundancy
+        dateadd(day, -1, date_trunc('month', ba_contract_benefits.ended_at)) as estimated_opted_out_at,
         ba_contract_benefits.created_at,
         ba_contract_benefits.updated_at,
         ba_contract_benefits.enrolled_at,

@@ -241,6 +241,27 @@ view: fact_ba_benefits {
     sql: CAST(${TABLE}."ENDED_OR_OPTED_OUT_AT" AS TIMESTAMP_NTZ) ;;
     hidden: no
   }
+  dimension_group: opted_out_at {
+    description: "Timestamp when the employee opted-out of the benefit."
+    type: time
+    timeframes: [date]
+    sql: CAST(${TABLE}."OPTED_OUT_AT" AS TIMESTAMP_NTZ) ;;
+    hidden: no
+  }
+  dimension_group: estimated_opted_out_at {
+    description: "Last day of the previous month from opt-out date."
+    type: time
+    timeframes: [date]
+    sql: CAST(${TABLE}."ESTIMATED_OPTED_OUT_AT" AS TIMESTAMP_NTZ) ;;
+    hidden: no
+  }
+  dimension_group: ended_or_opted_out_at {
+    description: "End date of the benefit, including when the employee opted out of the benefit."
+    type: time
+    timeframes: [date]
+    sql: CAST(${TABLE}."ENDED_OR_OPTED_OUT_AT" AS TIMESTAMP_NTZ) ;;
+    hidden: no
+  }
   dimension_group: enrolled {
     type: time
     timeframes: [date]

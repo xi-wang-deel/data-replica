@@ -68,6 +68,8 @@ with final as (
         confirmed_end_date_dd_mm_yyyy,
         created_at,
         ended_at,
+        opted_out_at,
+        estimated_opted_out_at,
         updated_at,
         enrolled_at,
         estimated_enrolled_at,

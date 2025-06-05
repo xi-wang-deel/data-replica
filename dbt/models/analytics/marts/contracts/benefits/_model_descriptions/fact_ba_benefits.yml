@@ -307,6 +307,14 @@ models:
         description: |
           {{ doc("int_ba_benefits__ended_at") }}
 
+      - name: opted_out_at
+        description: |
+          {{ doc("int_ba_benefits__ended_at") }}
+
+      - name: ended_at
+        description: |
+          {{ doc("int_ba_benefits__estimated_opted_out_at") }}
+
       - name: enrolled_at
         description: |
           {{ doc("int_ba_benefits__enrolled_at") }}

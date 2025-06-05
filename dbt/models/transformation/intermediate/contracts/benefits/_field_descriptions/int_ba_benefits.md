@@ -289,7 +289,11 @@ This has a value when the client stops offering the benefit, the contract ends, 
 {% enddocs %}
 
 {% docs int_ba_benefits__ended_at %}
-"The time since the benefit completed its cycle and is no longer available for the user."
+Timestamp when the employee opted-out of the benefit
+{% enddocs %}
+
+{% docs int_ba_benefits__estimated_opted_out_at %}
+Last day of the previous month from opt-out date
 {% enddocs %}
 
 {% docs int_ba_benefits__enrolled_at %}
