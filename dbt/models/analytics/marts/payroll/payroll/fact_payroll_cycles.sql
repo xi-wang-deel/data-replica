@@ -729,6 +729,7 @@ final as (
         calendar.payment_receipt_date,
         funding.funding_created_at,
         funding.funding_payment_completed_at,
+        funding.funding_updated_at,
         scheduled_publish.published_at as auto_published_at,
         scheduled_publish.created_at as auto_publish_created_at,
         scheduled_publish.expected_auto_published_date,
@@ -799,4 +800,5 @@ final as (
 )
 
 select *
+
 from final
