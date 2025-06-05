@@ -25,10 +25,11 @@ with final as (
         lower(property_utm_term) as utm_term,
         lower(property_product_s__of_interest) as products_of_interest,
 
-       -- Timestamps
-       property_hs_createdate as created_at,
-       property_occurred_at::timestamp as event_at
-   from {{ source('hubspot_deel_data_share', 'objects_marketing_event_list_uploads') }}
+        -- Timestamps
+        property_hs_createdate as created_at,
+        property_occurred_at::timestamp as event_at
+    from {{ source('hubspot_deel_data_share', 'objects_marketing_event_list_uploads') }}
+    where property_hs_createdate is not null
 )
 
 select * from final

@@ -145,7 +145,6 @@ PSP-AGLS,pysp,payroll,FALSE,FALSE,PAYSPACE,FALSE,FALSE
 PSP-CB,pysp,payroll,FALSE,FALSE,PAYSPACE,FALSE,FALSE
 PSP-CPR,pysp,payroll,FALSE,FALSE,PAYSPACE,FALSE,FALSE
 PSP-IMP,pysp,payroll,FALSE,FALSE,PAYSPACE,FALSE,TRUE
-US - Consular Support,,,FALSE,FALSE,OTHER,FALSE,FALSE
 Implementation_Fees_One_Time,,,FALSE,FALSE,,FALSE,TRUE
 GP_Country_Fee,gp,payroll,TRUE,FALSE,GP,FALSE,TRUE
 GP_Software_Fee,gp,payroll,TRUE,FALSE,GP,FALSE,TRUE
@@ -313,7 +312,6 @@ US - E-3 Filing Fees (26+),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
 US - I-765 (EAD),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
 CA - PR (permanent residency) consultation for assessment purposes - if client client closes with Deel this amount will not be charged,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
 US - I-485 EAD,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
-ESU-L,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
 US - CPT,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
 US - I-140 Filing fee,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
 US - EAD Filing Fee,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
