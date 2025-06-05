@@ -4,7 +4,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'commissions',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
 ) }}
 
 /*=========================================================================================================

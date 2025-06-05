@@ -5,7 +5,8 @@
     transient = true,
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'deel_admin_panel',
-    tags = ['deel_admin_panel', 'daily']
+    tags = ['deel_admin_panel', 'daily'],
+    enabled = false
 ) }}
 
 select
