@@ -10,7 +10,7 @@ with emails as (
 
     select
         email_id,
-        last_profile_id,
+        last_profile_id::string as last_profile_id,
         email_address,
         lower(event_name) as event_name_lowered,
         email_template_name,
