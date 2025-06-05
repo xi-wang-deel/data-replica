@@ -93,6 +93,13 @@ view: account_user_marketing_qualification {
     description: "The property assignment of the account user e.g., marketing_qualified reason"
   }
 
+  dimension: marketing_qualified_reason_group {
+    label: "SRL Reason Group"
+    type: string
+    sql: ${TABLE}.marketing_qualified_reason_group ;;
+    description: "Grouping of marketing qualified reason: Marketing Direct, Marketing Influenced, Partner, Product or SDR"
+  }
+
   dimension: qualifying_event_category {
     type: string
     sql: ${TABLE}.qualifying_event_category ;;
