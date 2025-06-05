@@ -120,6 +120,7 @@ final as (
         external_employee_id,
         raw_external_employee_id,
         legal_entity_id,
+        contract_id,
         organization_id,
 
         -- Strings

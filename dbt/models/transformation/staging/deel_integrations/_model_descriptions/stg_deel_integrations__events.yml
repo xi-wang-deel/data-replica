@@ -112,3 +112,17 @@ models:
       - name: fivetran_synced_at
         description: |
           {{ doc("common_fields__fivetran_synced_at") }}
+
+      - name: onboarding_status
+        description: |
+          {{ doc("stg_deel_integrations__events__onboarding_status") }}
+        data_tests:
+          - accepted_values:
+              values: ['onboarded']
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C089V7M657X'}
+      
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_integrations__events__contract_id") }}

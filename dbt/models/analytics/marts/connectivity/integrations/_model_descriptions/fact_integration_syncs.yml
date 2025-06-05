@@ -39,6 +39,10 @@ models:
         description: |
           {{ doc("stg_deel_integrations__events__legal_entity_id") }}
 
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_integrations__events__contract_id") }}
+      
       - name: integration_name
         description: |
           {{ doc("stg_deel_integrations__integration_schemas__integration_name") }}
@@ -79,6 +83,10 @@ models:
         description: |
           {{ doc("stg_deel_integrations__events__is_gp_resource") }}
 
+      - name: has_active_gp_setting
+        description: |
+          {{ doc("fact_integration_syncs__has_active_gp_setting") }}
+      
       - name: is_invoice
         description: |
           {{ doc("stg_deel_integrations__events__is_invoice") }}

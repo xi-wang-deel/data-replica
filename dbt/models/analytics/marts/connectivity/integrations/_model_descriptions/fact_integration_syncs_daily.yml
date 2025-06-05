@@ -35,6 +35,10 @@ models:
         description: |
           {{ doc("stg_deel_integrations__events__raw_external_employee_id") }}
 
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_integrations__events__contract_id") }}
+      
       - name: legal_entity_id
         description: |
           {{ doc("stg_deel_integrations__events__legal_entity_id") }}

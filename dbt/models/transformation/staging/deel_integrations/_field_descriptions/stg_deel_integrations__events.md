@@ -102,3 +102,11 @@ Categorizes errors for GP and accounting errors as follows:
 {% docs stg_deel_integrations__events__has_solution %}
 Flags if the sync error has a suggested solution.
 {% enddocs %}
+
+{% docs stg_deel_integrations__events__onboarding_status %}
+Onboarding status of the integration. `in_qa` indicates it's in initial setup by an integration specialist.
+{% enddocs %}
+
+{% docs stg_deel_integrations__events__contract_id %}
+ID of the contract associated with `gp_employee` sync.
+{% enddocs %}

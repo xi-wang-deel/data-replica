@@ -53,6 +53,7 @@ with sync_events as (  -- last sync event per resource_id per day
     where
         changed_at::date >= '2023-08-01'  -- having data from Aug 2023
         and lower(type) != 'integration_status_change'
+        and lower(sim_status) is distinct from 'in_qa' -- exclude integrations still in QA
     qualify  -- dedup rows to one per resource and day
         row_number() over (partition by resource_id, changed_at::date order by changed_at desc) = 1
 
@@ -91,12 +92,14 @@ final as (
         iff(raw_external_employee_id is not null, {{ dbt_utils.generate_surrogate_key(['raw_external_employee_id', 'integration_id']) }}, null)
             as external_employee_id,
         legal_entity_id::varchar as legal_entity_id,
+        contract_id,
 
         -- Strings
         lower(integration_name) as integration_name,
         event_category,
         lower(type) as event_type,
         lower(status) as event_status_cleaned,
+        lower(sim_status) as onboarding_status,
 
 
         regexp_replace(trim(lower(error_description)), '[\\[\\]"]', '') as error_trimmed,
