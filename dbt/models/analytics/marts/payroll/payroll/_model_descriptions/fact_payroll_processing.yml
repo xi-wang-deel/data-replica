@@ -287,4 +287,12 @@ models:
 
       - name: client_organization_name
         description: |
-          {{ doc("fact_payroll_processing__client_organization_name") }}          
+          {{ doc("fact_payroll_processing__client_organization_name") }}
+
+      - name: payroll_settings_name
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings___payroll_settings_name") }}
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings__payroll_settings_id") }}          

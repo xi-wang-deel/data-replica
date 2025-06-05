@@ -138,6 +138,7 @@ final as (
         contracts.worker_user_id,
         /* payroll cycle fields */
         acc.payroll_event_id,
+        payrolls.payroll_settings_id,
         /* client fields */
         payrolls.payroll_legal_entity_id,
         -- only EOR should have payroll entity <> than client entity
@@ -159,6 +160,7 @@ final as (
         contracts.contract_type_main,
         epe.employee_status,
         /* payroll cycle fields */
+        payrolls.payroll_settings_name,
         payrolls.payroll_cycle_reference,
         payrolls.cycle_state,
         payrolls.payroll_event_type,

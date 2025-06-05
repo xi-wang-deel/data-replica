@@ -19,6 +19,7 @@ with final as (
         -- Strings
         value,
         ytd_value,
+        source::string as source,
 
         -- Timestamps
         created_at,

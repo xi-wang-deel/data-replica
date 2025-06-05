@@ -4,12 +4,48 @@ models:
   - name: stg_deel_employment__payroll_report_items
     config:
       group: payroll
-    description: |
-      
-      DEV Owner: Sefi, GP Engineering Team
+    description:  |
+
+      Stg model referencing the payroll report items used to input and calculate employee compensation.
+      Available items depend on whether Payroll Components are set up for the entity
+       and it can include various components like bonuses, allowances, expenses, etc.
 
     columns:
       - name: payroll_report_item_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_items__payroll_report_item_id") }}
         data_tests:
           - unique
           - not_null
+
+      - name: employment_payroll_event_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_items__employment_payroll_event_id") }}
+
+      - name: payroll_report_column_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_items__payroll_report_column_id") }}
+
+      - name: last_change_by
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_items__last_change_by") }}
+
+      - name: source
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_items__source") }}
+
+      - name: value
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_items__value") }}
+
+      - name: ytd_value
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_items__ytd_value") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_items__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_items__updated_at") }}

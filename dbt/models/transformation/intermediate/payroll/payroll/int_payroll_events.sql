@@ -112,6 +112,7 @@ final as (
         pe.state as cycle_state,
         pe.action_state as cycle_action_state,
         last_step_state.payroll_last_step_state,
+        ps.payroll_settings_name,
         ps.cycle_type,
         pe.payroll_event_type,
         ps.experience_type,
