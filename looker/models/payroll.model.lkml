@@ -2100,7 +2100,7 @@ explore: fact_payroll_processing {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_payroll_processing.contract_oid} = ${dim_contracts.contract_oid}  ;;
-    fields: [dim_contracts.contract_oid, dim_contracts.is_active_now, dim_contracts.activated_at_date, dim_contracts.deactivated_at_date, dim_contracts.compensation_currency, dim_contracts.employment_country]
+    fields: [dim_contracts.contract_oid, dim_contracts.is_active_now, dim_contracts.activated_at_date, dim_contracts.deactivated_at_date, dim_contracts.compensation_currency, dim_contracts.employment_country, dim_contracts.name, dim_contracts.client_job_title, dim_contracts.compensation_rate, dim_contracts.compensation_scale, dim_contracts.compensation_currency]
   }
 
   join:  fact_payroll_adjustments {
@@ -2115,7 +2115,7 @@ explore: fact_payroll_processing {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_payroll_processing.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
-    fields: [fact_payroll_cycles.has_payroll_vendor_integration, fact_payroll_cycles.is_payspace_active, fact_payroll_cycles.vendor, fact_payroll_cycles.has_rtp_enabled, fact_payroll_cycles.rtp_integration_created_date, fact_payroll_cycles.rtp_integration_created_month, fact_payroll_cycles.vendor_entity_created_date, fact_payroll_cycles.vendor_entity_created_month, fact_payroll_cycles.vendor_entity_created_week]
+    fields: [fact_payroll_cycles.has_payroll_vendor_integration, fact_payroll_cycles.is_payspace_active, fact_payroll_cycles.vendor, fact_payroll_cycles.has_rtp_enabled, fact_payroll_cycles.rtp_integration_created_date, fact_payroll_cycles.rtp_integration_created_month, fact_payroll_cycles.vendor_entity_created_date, fact_payroll_cycles.vendor_entity_created_month, fact_payroll_cycles.vendor_entity_created_week, fact_payroll_cycles.expected_pay_date, fact_payroll_cycles.expected_payroll_approval_date, fact_payroll_cycles.expected_payroll_funding_date, fact_payroll_cycles.expected_payroll_publishing_date, fact_payroll_cycles.expected_payslips_published_date, fact_payroll_cycles.expected_payroll_submission_date, fact_payroll_cycles.expected_payroll_publishing_date]
   }
 
   join: dim_payroll_employments {
