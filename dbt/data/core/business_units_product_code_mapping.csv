@@ -177,3 +177,155 @@ BAM,,,TRUE,FALSE,,FALSE,FALSE
 DPI,eng,hris,TRUE,FALSE,,FALSE,FALSE
 Managed_USP,usp,us_services,TRUE,FALSE,,FALSE,FALSE
 Versori Annual Maintenance,,,TRUE,FALSE,,FALSE,FALSE
+US - O-1A,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - Premium Processing,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+GB - Skilled Worker Visa,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - L-1A,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - EB-2 NIW,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - L-1B,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - EB-1A,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+AE - Standard Employment Work Permit,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+NL - Highly Skilled Migrant Visa,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - E2,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - Consular TN,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+HK - General Work Permit,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+ES - Digital Nomad Visa,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+ID - Work Permit,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+NL - Change of employer/Transfer,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - H-1B,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+ES - Skilled Worker Visa,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - O-1 Pro,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+IT - EU Blue Card,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+AE - Dependent Visa Permit,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+IT - Digital Nomad Visa,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - Fast Track,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - Asylum Program Fee (<25 FTE),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - H-1B TRANSFER,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+UK - Sponsor License application (standalone),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+DE - EU blue card,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - O-1B,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+ES - New/Re-application of Remote Visa,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+GB - Dependent,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+AE - Golden Visa Permit (nominations + application & EID card),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+AE - Remote visa: New/Re-application,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+JP - Highly Skilled Professional (HSP i),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+PT - New/Re-application of Digital Nomad,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+SA - Iqama / Muqueem (work permit),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+AE - NSID (non-sponsored ID Card),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - O-1 Filing Fees (<25 FTE),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+NL - Renewal/Extension,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+ES - Dependent,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - E-1,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - B1 with ARGO,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - L-1 Pro,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - Consular Support,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+CA - non LMIA permit,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - EB-2 PERM,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+FR - EU blue card,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - I-140 Filing Fees,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - H-1B Lottery Entry,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+ES - EU Blue Card,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - EB-1C,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - O-1 Filing Fees  (<25 FTE),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+CY - Change of Employer (COE),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+NL - Dependent,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+KR - E7 Special Activities Designated visa,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - Anti-Fraud Fees,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - border TN,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+IE - Initial application (main applicant),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - Asylum Program Fee (26+),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+FR - Prefecture Notification,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+MX - Temporary residence status including id / securing consulate appointment (applicable to people receiving salary in Mexico),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - EB-3 PERM,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+SE - EU blue card,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - EB-1A Pro,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+CA - LMIA - A,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+ES - Dependent Visa,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - L-1 Filing Fees (<25 FTE),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+PT - Highly Skilled Worker & D1 Work Visa,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+ES - Change of employer/Transfer,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+PL - EU blue card,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+ZA - Critical Skills Visa,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - OPT STEM,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+AE - Dependent Golden Visa,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+GB - Renewal/Extension,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - ACWIA Fees (26+),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - O-1 Filing Fees (26+),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+SA - Sponsorship transfer (work permit),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - E3 Consular,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - I-485 (Principle) Legal/Service Fee,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - O-1A Renewal,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+CA - Digital Nomad Visa,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+AE - Renewal/Extension,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+MX - Dependent,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+JP - Dependents (submitted with main applicant),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+DE - Dependent,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+JP - Engineer / Specialist (EG/SH),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+QA - Residence Permit (Work Permit),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+CY - Dependent Res. Permit (Reunification or Temp Visit),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+SE - Notification,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+FR - Visa Salarie with Employment enforcibility,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+HK - Mainland Nationals,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+NL - EU blue card,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+FR - Skilled Worker/Tech Visa,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+VN - New Work Permit,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+All regions - Documentation fee (management/coodination of legalization/apostille/translations) per request,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+PT - Business Travel Visa,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - H-1B Filing Fees (26+),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+BE - EU blue card,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+CY - Work/Residence Permit,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+NL - Dependent Renewal/Extension,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+SA - Renewal/Extension,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+LT - Blue Card,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+FR - Dependent,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+LT - Renewal/Extension,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - H-1B1,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - Consular Green Card [Dependent],mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+SA - Dependent,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - ACWIA Fees (<25 FTE),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+I-485 (Derivative) Legal/Service Fee,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - B1 without ARGO,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - I-485 Filing Fees,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+FR - Work Authorisation,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+PL - Declaration of Work Entrustment,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - L-1 Filing Fees  (<25 FTE),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+Deel_Talent_EOR,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - OPT STEM + I-765,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - Consular Green Card (+2800/dependent),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - H-1B Filing Fees (<25 FTE),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+MX - Change of employer/Transfer,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - H-1B Lottery Govt Fees,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+FI - Visa Cancellation (notifications),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+PL - Notification,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - ARGO Consult,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+GR - DNV,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - O-1 Agent,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+CA - Spouse Legal Fee,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+Finland - WAV Renewal (Labour Authorities - Emp & Econ Dev Office),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+CA - Temporary Resident Visa,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - OPT,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - L-1 Filing Fees (26+),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+LT - Visa Cancelation,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - I-485 AP,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+AE - Non-sponsored ID card for Golden visa holders,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - O-1 Filing Fees  (26+),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - E-3 Filing Fees (26+),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - I-765 (EAD),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+CA - PR (permanent residency) consultation for assessment purposes - if client client closes with Deel this amount will not be charged,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - I-485 EAD,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+ESU-L,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - CPT,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - I-140 Filing fee,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - EAD Filing Fee,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - Attorney hour,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - I-539 Filing Fees,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - H-1B1 Filing Fees (<25 FTE),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+GP_Invest_declaration,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - I-539 (+100/dependent),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+Expat Country Services,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+Mobility,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - O-1 Renewal,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+UK - Skilled Worker Visa (Deel Sponsored),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - Consular Support - Promotion,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - I-485 Filing Fees - Child Under 14 Years Old,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - Consular Support (Basic),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
