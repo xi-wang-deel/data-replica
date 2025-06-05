@@ -5,7 +5,6 @@
     schema = 'revenue',
     tags = ['daily', 'revenue']
 ) }}
-
 with conversion as (
     select
         conversion_date,
