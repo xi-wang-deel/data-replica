@@ -215,6 +215,7 @@ int_payment_statements_joined as (/* Joined base invoices */
         i.deel_fee * invoice_fx_rate as deel_fee_usd,
         i.fee_credit_applied,
         i.fee_credit_applied * invoice_fx_rate as fee_credit_applied_usd,
+        coalesce(bc.invoice_id is not null, false) as is_payment_with_client_balance,
         abs(coalesce(bc.payment_from_client_balance_usd_, 0)) as payment_from_client_balance_usd,
         abs(coalesce(bc.payment_from_client_balance_, 0)) as payment_from_client_balance,
         abs(coalesce(bc.overpayment_from_client_balance_usd_, 0)) * -1 as overpayment_from_client_balance_usd,
@@ -614,6 +615,7 @@ final as (
         iff(t.currency_code = i.payment_currency, true, false) as is_currency_consistent,
         abs(parent_child_amount_diff_usd) < 1
         or div0(abs(parent_child_amount_diff_usd), i.sum_child_invoice_amount_usd) <= 0.0005 as is_parent_child_amount_consistent,
+        i.is_payment_with_client_balance,
         row_number() over (partition by i.invoice_id order by i.paid_at desc) = 1 as unique_invoice_filter, /* filter unique invoice_ids. Duplications may happen due process issues (less than 1% of invoices) */
         -- Timestamps
         i.issued_at,
@@ -741,6 +743,7 @@ select
     is_paired_tms_transaction,
     is_currency_consistent,
     is_parent_child_amount_consistent,
+    is_payment_with_client_balance,
     unique_invoice_filter,
     -- Timestamps
     issued_at,

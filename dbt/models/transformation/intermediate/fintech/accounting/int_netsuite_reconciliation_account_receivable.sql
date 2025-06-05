@@ -164,6 +164,8 @@ final as (
         -- Booleans
         is_written_off,
         is_shield_invoice,
+        parent_fintech_is_payment_with_client_balance,
+        adjusted_parent_fintech_is_payment_with_client_balance,
 
         -- Dates
         due_date,

@@ -124,6 +124,14 @@ Indicates if the invoice has been written off.
 Flags whether the invoice is a shield invoic.
 {% enddocs %}
 
+{% docs int_platform_invoice_enriched_account_receivable__adjusted_parent_fintech_is_payment_with_client_balance %}
+Adjusted parent fintech is payment with client balance boolean.
+{% enddocs %}
+
+{% docs int_platform_invoice_enriched_account_receivable__parent_fintech_is_payment_with_client_balance %}
+Parent fintech is payment with client balance boolean.
+{% enddocs %}
+
 {% docs int_platform_invoice_enriched_account_receivable__issued_at %}
 Issuance timestamp
 {% enddocs %}

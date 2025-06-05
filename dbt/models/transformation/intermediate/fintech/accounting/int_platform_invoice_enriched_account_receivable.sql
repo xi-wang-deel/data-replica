@@ -46,6 +46,7 @@ fintech_parent_invoices_dedup as (
     select
         invoice_id,
         client_payment_invoice_type,
+        boolor_agg(is_payment_with_client_balance) as is_payment_with_client_balance,
         min(transaction_created_at) as transaction_created_at,
         min(deel_organization_type) as deel_organization_type,
         min(status) as status,
@@ -138,6 +139,7 @@ child_invoices_joined as (
          parent_fin.status as parent_status,
          parent_fin.fintech_invoice_payment_status as parent_fintech_invoice_payment_status,
          parent_fin.client_payment_invoice_type as parent_fintech_client_payment_invoice_type,
+         parent_fin.is_payment_with_client_balance as parent_fintech_is_payment_with_client_balance,
          parent_fin.paid_at as parent_paid_at,
 
          -- Joined using adjusted_parent_invoice_id
@@ -146,6 +148,7 @@ child_invoices_joined as (
          parent_fin_adjusted.status as adjusted_parent_status,
          parent_fin_adjusted.fintech_invoice_payment_status as adjusted_parent_fintech_invoice_payment_status,
          parent_fin_adjusted.client_payment_invoice_type as adjusted_parent_fintech_client_payment_invoice_type,
+         parent_fin_adjusted.is_payment_with_client_balance as adjusted_parent_fintech_is_payment_with_client_balance,
          parent_fin_adjusted.paid_at as adjusted_parent_paid_at
 
 
@@ -202,6 +205,8 @@ final as (
         -- Booleans
         is_written_off,
         is_shield_invoice,
+        parent_fintech_is_payment_with_client_balance,
+        adjusted_parent_fintech_is_payment_with_client_balance,
 
         -- Dates
         due_date,

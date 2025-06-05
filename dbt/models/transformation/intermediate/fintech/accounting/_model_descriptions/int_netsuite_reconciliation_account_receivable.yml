@@ -189,6 +189,14 @@ models:
         description: |
             {{ doc("int_platform_invoice_enriched_account_receivable__is_shield_invoice") }}
 
+      - name: parent_fintech_is_payment_with_client_balance
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__parent_fintech_is_payment_with_client_balance") }}
+
+      - name: adjusted_parent_fintech_is_payment_with_client_balance
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__adjusted_parent_fintech_is_payment_with_client_balance") }}
+
       - name: issued_at
         description: |
             {{ doc("int_platform_invoice_enriched_account_receivable__issued_at") }}
