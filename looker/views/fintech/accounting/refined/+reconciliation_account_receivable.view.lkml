@@ -85,6 +85,7 @@ view: +reconciliation_account_receivable {
         parent_status,
         parent_fintech_invoice_payment_status,
         parent_fintech_client_payment_invoice_type,
+        parent_fintech_is_payment_with_client_balance,
         adjusted_parent_deel_organization_type,
         adjusted_parent_status,
         adjusted_parent_fintech_invoice_payment_status,
@@ -514,6 +515,8 @@ view: +reconciliation_account_receivable {
                                                                                 'one invoice many transactions - multiple currencies',
                                                                                 'many invoices many transactions - same currency multiple accounts')
                         then 'Case 2: USD amount not matching (diff > 10%) | Difference explainable | Many to many payments'
+                    when ${parent_fintech_is_payment_with_client_balance} = true
+                        then 'Case 2: USD amount not matching (diff > 10%) | Difference explainable | Client balance payment'
                     else 'Case 2: USD amount not matching (diff > 10%) | Unexplained difference'
                 end
             when ${is_usd_amount_1_percent_match} = false then

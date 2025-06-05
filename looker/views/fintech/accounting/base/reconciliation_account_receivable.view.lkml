@@ -288,6 +288,20 @@ view: reconciliation_account_receivable {
       description: "Flags whether the invoice is a shield invoice."
     }
 
+    dimension: parent_fintech_is_payment_with_client_balance {
+      type: yesno
+      group_label: "Platform - Invoice attributes"
+      sql: ${TABLE}.parent_fintech_is_payment_with_client_balance ;;
+      description: "Parent fintech is payment with client balance boolean."
+    }
+
+    dimension: adjusted_parent_fintech_is_payment_with_client_balance {
+      type: yesno
+      group_label: "Platform - Invoice attributes"
+      sql: ${TABLE}.adjusted_parent_fintech_is_payment_with_client_balance ;;
+      description: "Adjusted parent fintech is payment with client balance boolean."
+    }
+
     dimension_group: issued {
       type: time
       group_label: "Platform - Invoice timestamps"
