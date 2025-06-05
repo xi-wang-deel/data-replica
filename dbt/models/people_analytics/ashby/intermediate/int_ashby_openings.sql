@@ -84,6 +84,7 @@ job_user_id as ( -- Gets the name of the Deeler responsible for each role in the
 applications_base as ( -- Each application has a job linked to it. People apply for jobs
     select
         o.opening_id,
+        ah.is_job_confidential,
         count(distinct ah.candidate_id) as total_number_of_candidates,
         count(distinct case when lower(ah.interview_stage_type) = 'hired' then ah.candidate_id end) as number_of_hired_candidates,
         count(distinct case when lower(ah.interview_stage_type) = 'active' then ah.candidate_id end) as number_of_active_candidates,
@@ -104,6 +105,7 @@ applications_base as ( -- Each application has a job linked to it. People apply 
 applications as (
     select
         opening_id,
+        is_job_confidential,
         sum(total_number_of_candidates) as total_number_of_candidates,
         sum(number_of_hired_candidates) as number_of_hired_candidates,
         sum(number_of_active_candidates) as number_of_active_candidates,
@@ -206,6 +208,7 @@ final as (
         o.opened_at,
         o.closed_at,
         o.is_archived,
+        app.is_job_confidential,
 
         jui.hiring_manager,
         jui.recruiter,
