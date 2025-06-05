@@ -110,7 +110,7 @@ organization_enriched as (
         bo.csm_id as csm_id_current,
         su1.name as csm_name_current,
         su1.manager_name as csm_manager_name_current,
-        lower(bo.account_csm_segment) as csm_segment_current,
+        lower(dorg.account_csm_segment) as csm_segment_current,
         isad.account_csm_id as csm_id,
         su2.name as csm_name,
         su2.manager_name as csm_manager_name,
@@ -165,6 +165,8 @@ organization_enriched as (
             on
                 isad.partition_date = o.reporting_date
                 and isad.account_id = o.account_id
+        left join {{ ref('dim_organization') }} as dorg
+            on isad.account_id = dorg.account_id
 )
 
 select *
