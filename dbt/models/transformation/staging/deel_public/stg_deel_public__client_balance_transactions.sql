@@ -36,7 +36,9 @@ with final as (
         -- Semi-structured data
 
     from {{ source('deel_public', 'client_balance_transactions') }}
-    where _fivetran_deleted = false
+    where
+        _fivetran_deleted = false
+        and deleted_at is null
 )
 
 select *
