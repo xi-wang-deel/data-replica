@@ -153,7 +153,7 @@ csm_segment_calculation as (
         csb.*,
         case
             -- EOR-only special case for SMB and MM ---
-            when csb.is_one_eor_only and csb.segment_enriched in ('SMB', 'MM') then 'Scale Pooled'
+            when csb.is_one_eor_only and csb.segment_enriched in ('SMB', 'MM') then 'Pooled Scale'
             -- ARR ≥ $159K → L1 ---
             when csb.total_saas_arr_without_deel_it >= 159000
                 then 'L1'
@@ -172,30 +172,30 @@ csm_segment_calculation as (
                 then
                     case
                         when csb.total_saas_arr_without_deel_it between 20000 and 34999 then 'L3'
-                        when csb.total_saas_arr_without_deel_it between 0 and 20000 and csb.segment_enriched in ('SMB', 'MM') then 'Scale Pooled'
+                        when csb.total_saas_arr_without_deel_it between 0 and 20000 and csb.segment_enriched in ('SMB', 'MM') then 'Pooled Scale'
                     end
             -- Has deel Engage --
             when
                 csb.is_deel_engage_only
                 and csb.total_saas_arr_without_deel_it < 20000
                 and csb.segment_enriched in ('SMB', 'MM')
-                then 'Scale Pooled'
+                then 'Pooled Scale'
             -- EOR / SHIELD (Low ARR) ---
             when
                 csb.total_saas_arr_without_deel_it between 0 and 7500
                 and (csb.count_eor_contracts_active > 0 or csb.count_shielded_contracts_active > 0)
                 and csb.segment_enriched in ('SMB', 'MM')
-                then 'Scale Pooled'
+                then 'Pooled Scale'
             -- Deel IT Only ---
             when
                 csb.is_org_it_only = true
                 and csb.total_deel_it_arr_saas between 0 and 159000
-                and csb.segment_enriched in ('SMB', 'MM') then 'Scale Pooled'
+                and csb.segment_enriched in ('SMB', 'MM') then 'Pooled Scale'
             -- Generic Catch-Alls ---
             when csb.total_saas_arr_without_deel_it between 7500 and 34999 then 'L3'
             when
                 csb.total_saas_arr_without_deel_it between 0 and 7500
-                and csb.segment_enriched in ('SMB', 'MM') then 'Scale Pooled'
+                and csb.segment_enriched in ('SMB', 'MM') then 'Pooled Scale'
         end as initial_csm_segment
     from csm_segment_base as csb
 ),
@@ -205,7 +205,7 @@ final as (
         csc.*,
         -- CSM segment will be overriden by value in key_client_tier_exception_dropdown if any.
         case
-            when csc.key_client_tier_exception_dropdown = 'Place in Scale - Pooled' then 'Scale Pooled'
+            when csc.key_client_tier_exception_dropdown = 'Place in Scale - Pooled' then 'Pooled Scale'
             when csc.key_client_tier_exception_dropdown = 'Place in Tier 1' then 'L1'
             when csc.key_client_tier_exception_dropdown = 'Place in Tier 2' then 'L2'
             when csc.key_client_tier_exception_dropdown = 'Place in Tier 3' then 'L3'
@@ -220,7 +220,7 @@ final as (
         end as csm_segment_size,
         -- In case the segment is scale pooled, it will always be SMB
         case
-            when csm_segment_size like '%Scale Pooled%' then 'SMB - Scale Pooled'
+            when csm_segment_size like '%Pooled Scale%' then 'SMB - Pooled Scale'
             else csm_segment_size
         end as csm_segment
     from csm_segment_calculation as csc
