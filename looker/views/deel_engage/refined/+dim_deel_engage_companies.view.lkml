@@ -176,6 +176,15 @@ view: +dim_deel_engage_companies {
     description: "The average number of days between the first worker added to 30% of committed seats activated"
   }
 
+  measure: avg_days_to_adopted {
+    label: "Avg Days to Org Adopted"
+    type: average
+    sql: ${TABLE}.days_to_adopted_timestamp ;;
+    value_format: "0.#"
+    filters: [days_to_adopted_timestamp: ">0"]
+    description: "The average number of days from engage enabled to the adoption timestamp i.e. 30% of workers each with an assignment"
+  }
+
 #}
 
 

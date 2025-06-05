@@ -449,6 +449,31 @@ dimension_group: first_worker_assigned_date {
     description: "Indicates whether the organization churned before completing the Success Handoff milestone"
   }
 
+  dimension: workers_when_adopted {
+    type: number
+    sql: ${TABLE}.workers_when_adopted ;;
+    description: "The days between engage enabled and when an org is adopted i.e. 30% of workers each have an assignment"
+  }
+
+  dimension_group: adopted_date {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.adopted_date ;;
+    description: "The actual timestamp when the organization become adopted i.e. the 30th percentile of active workers has an assignment"
+  }
+
+  dimension: days_to_adopted_timestamp {
+    type: number
+    sql: ${TABLE}.days_to_adopted_timestamp ;;
+    description: "The days between engage enabled and when an org is adopted i.e. 30% of workers each have an assignment"
+  }
+
 #}
 
 #{

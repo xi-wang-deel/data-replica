@@ -139,6 +139,17 @@ churn_events as (
     group by all
 ),
 
+company_adoption as (
+
+    select
+        organization_id,
+        adopted_date,
+        workers_when_adopted,
+        total_active_worker_users_count
+    from {{ ref('int_deel_engage_adoption') }}
+
+),
+
 final as (
     select
         orgs.organization_id,
@@ -155,6 +166,7 @@ final as (
         -- first workers activated
         first_workers.first_worker_assigned_date,
         active_orgs.org_activated_date,
+        company_adoption.adopted_date,
         -- first assignments created
         first_assignment.first_assignment_created_at,
         first_assignment.first_career_assignment_at,
@@ -184,6 +196,7 @@ final as (
             as days_to_first_journ_assignment,
         datediff(days, engage_enabled.engage_enabled_date, first_assignment.first_survey_assignment_at) as days_to_first_survey_assignment,
         datediff(days, engage_enabled.engage_enabled_date, first_assignment.first_review_assignment_at) as days_to_first_review_assignment,
+        datediff(days, engage_enabled.engage_enabled_date, company_adoption.adopted_date) as days_to_adopted_timestamp,
         --- churn metrics
         churn_events.churn_date,
         case
@@ -191,7 +204,8 @@ final as (
                 churn_events.churn_date is not null
                 and success_handoff.success_handoff_date is not null
                 then churn_events.churn_date < success_handoff.success_handoff_date
-        end as churned_before_success_handoff
+        end as churned_before_success_handoff,
+        company_adoption.workers_when_adopted
     from {{ ref('base_organization') }} as orgs
         left join first_assignment
             on orgs.organization_id = first_assignment.organization_id
@@ -221,6 +235,10 @@ final as (
         left join churn_events
             on
                 orgs.organization_id = churn_events.organization_id
+
+        left join company_adoption
+            on
+                orgs.organization_id = company_adoption.organization_id
 )
 
 select * from final

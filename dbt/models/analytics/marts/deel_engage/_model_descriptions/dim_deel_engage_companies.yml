@@ -158,3 +158,12 @@ models:
       - name: churned_before_success_handoff
         description: |
           {{ doc("dim_deel_engage_companies__churned_before_success_handoff") }}
+
+      - name: adopted_date
+        description: |
+          {{ doc("int_deel_engage_adoption__adopted_date") }}
+
+      - name: workers_when_adopted
+        description: |
+          {{ doc("int_deel_engage_adoption__workers_when_adopted") }}
+

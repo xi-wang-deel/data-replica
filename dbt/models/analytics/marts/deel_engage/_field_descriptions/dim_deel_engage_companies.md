@@ -127,3 +127,12 @@ The first date the organization disabled Deel Engage.
 {% docs dim_deel_engage_companies__churned_before_success_handoff %}
 Indicates whether the organization churned before completing the "Success Handoff" milestone.
 {% enddocs %}
+
+{% docs dim_deel_engage_companies__days_to_adopted_timestamp %}
+The days between engage enabled and when an org is adopted i.e. 30% of workers each have an assignment
+{% enddocs %}
+
+
+
+
+
