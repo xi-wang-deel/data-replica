@@ -31,8 +31,7 @@ current_field_values_salesforce as ( -- current values for fields to be pushed, 
             'adjusted_crediting_window_end_date']) }} as crediting_dates_id,
         {{ dbt_utils.generate_surrogate_key(['account_id', 'total_overdue_eor_work_invoices_usd',
             'overdue_eor_invoice_expected_payment_date']) }} as overdue_invoices_id,
-        {{ dbt_utils.generate_surrogate_key(['account_id', 'vendor_country', 'vendor_employees', 'vendor_industry',
-            'account_type']) }} as enrichment_id
+        {{ dbt_utils.generate_surrogate_key(['account_id', 'vendor_country', 'vendor_employees', 'vendor_industry']) }} as enrichment_id
     from {{ ref('stg_salesforce_deel__accounts') }}
 ),
 
@@ -111,10 +110,10 @@ enrichment as (
         hq_country_iso_2_enriched_source,
         hq_country_iso_2_enriched_sources_list,
         num_employees_enriched_source,
-        num_employees_sources_list,
+        null as num_employees_sources_list,
         account_type,
-        {{ dbt_utils.generate_surrogate_key(['account_id', 'hq_country_name_enriched', 'num_employees_enriched', 'account_industry',
-            'account_type']) }} as enrichment_id
+        {{ dbt_utils.generate_surrogate_key(['account_id', 'hq_country_name_enriched', 'num_employees_enriched',
+            'account_industry']) }} as enrichment_id
     from {{ ref('int_client_intelligence_account') }}
 ),
 
@@ -179,6 +178,7 @@ final as (
 
         -- Timestamps
         current_timestamp as updated_at
+
     from account_spine as acs
         left join organizations as o
             on acs.account_id = o.account_id
