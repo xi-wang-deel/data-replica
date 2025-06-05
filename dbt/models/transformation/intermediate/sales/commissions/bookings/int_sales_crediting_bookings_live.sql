@@ -83,11 +83,11 @@ final as (
                 then account_owner_id -- all deel it opps have the owner as the specialist ae
             when crediting_owner_type = 'SPECIALIST' and product_category_comp = 'DEEL_IT'
                 then opportunity_owner_id -- deel it specialist is the opp owner here
-            when crediting_owner_subtype = 'ACCOUNT_OWNER' and product_category_comp in ('GP', 'US_PAYROLL')
+            when crediting_owner_subtype = 'ACCOUNT_OWNER' and product_category_comp = 'GP'
                 then global_payroll_account_owner_id
-            when crediting_owner_subtype = 'SOLUTIONS_ENGINEER' and product_category_comp in ('GP', 'US_PAYROLL')
+            when crediting_owner_subtype = 'SOLUTIONS_ENGINEER' and product_category_comp = 'GP'
                 then global_payroll_solution_engineer_user_id
-            when crediting_owner_type = 'SPECIALIST' and product_category_comp = 'PEO'
+            when crediting_owner_type = 'SPECIALIST' and product_category_comp in ('PEO', 'US_PAYROLL')
                 then peo_solutions_consultant_id
             when crediting_owner_type = 'SPECIALIST' and product_category_comp in ('ENGAGE', 'DEEL_ATS', 'DEEL_WFP', 'DEEL_COMP')
                 then opportunity_hr_solutions_consultant_id
