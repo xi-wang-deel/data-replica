@@ -4,6 +4,7 @@ from ml.dags.ds_projects.secrets import secrets_and_env_vars
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from datetime import timedelta, datetime
+from kubernetes.client import models as k8s
 import logging
 
 
@@ -60,6 +61,9 @@ def main():
         on_finish_action="delete_pod",
         env_vars=secrets_and_env_vars(),
         get_logs=True,
+        node_selector={"karpenter.sh/nodepool": "airflow-mwaa-fleet"},
+        image_pull_policy="Always",
+        tolerations=[k8s.V1Toleration(key="airflow-mwaa-fleet", operator="Equal", value="true", effect="NoSchedule")],
     )
 
     @task
