@@ -41,7 +41,7 @@ with revenue as (
             on r.contract_id = e.contract_id
 
     where
-        r.revenue_stream_id in (10, 111, 44, 67, 71, 81, 82, 84, 48, 85, 114, 132, 140, 141) --removing equity_annual_subscription_fee
+        r.revenue_stream_id in (10, 111, 44, 67, 71, 81, 82, 84, 48, 85, 114, 132, 140, 141, 144) --removing equity_annual_subscription_fee
         and r.sales_revenue_date is not null
         and r.revenue_in_usd > 0
 ),
@@ -87,7 +87,7 @@ revenue_credits_working as (
             when r.revenue_stream_id = 67 then least_ignore_nulls(r.revenue_in_usd, 39)
             when r.revenue_stream_id = 71 then 39
             -- contractor services, equity implementation fees & entity_setup
-            when r.revenue_stream_id in (29, 81, 84, 85, 111) then r.revenue_in_usd / 12
+            when r.revenue_stream_id in (29, 81, 84, 85, 111, 144) then r.revenue_in_usd / 12
             else r.revenue_in_usd
         end as crediting_mrr,
         row_number()
