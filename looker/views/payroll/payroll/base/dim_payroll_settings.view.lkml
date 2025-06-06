@@ -174,6 +174,43 @@ More information: https://wiki.deel.network/en/internal/pkb/Embedded-payroll/us-
     description: "YES for entities with two or more active payroll settings (paygroups)"
   }
 
+  dimension: is_submission_documents_enabled {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.is_submission_documents_enabled ;;
+    description: "YES if the submission documents tab is enabled"
+  }
+
+  dimension_group: submission_documents_feature_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.submission_documents_feature_created_at ;;
+    description: "Timestamp to identify when the payroll submission documents feature has been created"
+  }
+
+  dimension_group: submission_documents_feature_updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.submission_documents_feature_updated_at ;;
+    description: "Timestamp to identify when the payroll submission documents feature has been updated"
+  }
+
   dimension_group: created_at {
     type: time
     timeframes: [
