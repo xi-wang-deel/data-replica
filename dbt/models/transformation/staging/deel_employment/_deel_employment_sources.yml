@@ -45,3 +45,4 @@ sources:
       - name: third_party_g2n_mapping_columns
       - name: third_party_entity_mappings
       - name: payroll_events_to_payment_packages
+      - name: payroll_report_preferences

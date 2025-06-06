@@ -97,3 +97,15 @@ models:
       - name: live_entities_at_deactivation
         description: |
           {{ doc("dim_payroll_settings__live_entities_at_deactivation") }}
+
+      - name: is_submission_documents_enabled
+        description: |
+          {{ doc("dim_payroll_settings__is_submission_documents_enabled") }}
+
+      - name: submission_documents_feature_created_at
+        description: |
+          {{ doc("dim_payroll_settings__submission_documents_feature_created_at") }}
+
+      - name: submission_documents_feature_updated_at
+        description: |
+          {{ doc("dim_payroll_settings__submission_documents_feature_updated_at") }}

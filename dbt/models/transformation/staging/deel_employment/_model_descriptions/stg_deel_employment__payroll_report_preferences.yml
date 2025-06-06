@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__payroll_report_preferences
+    config:
+      group: payroll
+    description: |
+
+      This staging table describing new feature that turns off file upload capability for client payroll submissions. 
+
+    columns:
+      - name: preference_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_preferences__preference_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_preferences__payroll_legal_entity_id") }}
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_preferences__payroll_settings_id") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_preferences__type") }}
+
+      - name: is_active
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_preferences__is_active") }}
+
+      - name: allow_custom
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_preferences__allow_custom") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_preferences__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_preferences__updated_at") }}
