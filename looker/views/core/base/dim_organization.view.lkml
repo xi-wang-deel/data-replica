@@ -23,7 +23,7 @@ view: dim_organization {
 ####################################
 
   set: standard_organization_drill {
-    fields: [id, legal_company_name, company_name, csm, account_owner, company_segment, sum_mrr, admin_org_link]
+    fields: [id, legal_company_name, company_name, csm, account_owner, sum_mrr, admin_org_link]
   }
 
 ####################################
@@ -244,6 +244,7 @@ view: dim_organization {
 
   dimension: headquarters_country {
     group_label: "1) Organization Dimensions"
+    hidden: yes
     type: string
     sql: ${TABLE}.headquarters_country ;;
     description: "headquarters country code given by the client during signup"
@@ -257,6 +258,7 @@ view: dim_organization {
 
   dimension: website {
     group_label: "1) Organization Dimensions"
+    hidden: yes
     type: string
     sql: ${TABLE}."WEBSITE" ;;
   }
@@ -299,12 +301,14 @@ view: dim_organization {
 
   dimension: company_size {
     group_label: "1) Organization Dimensions"
+    hidden: yes
     type: string
     sql: ${TABLE}."COMPANY_SIZE_SEGMENT" ;;
   }
 
   dimension: company_segment {
     group_label: "1) Organization Dimensions"
+    hidden: yes
     type: string
     sql: ${TABLE}."COMPANY_SEGMENT" ;;
   }
@@ -319,6 +323,7 @@ view: dim_organization {
 
   dimension: industry {
     group_label: "1) Organization Dimensions"
+    hidden: yes
     type: string
     sql: ${TABLE}."INDUSTRY" ;;
   }
@@ -3131,6 +3136,7 @@ view: dim_organization {
 
   measure: total_workforce {
     type: sum
+    hidden: yes
     group_label: "Workforce Size"
     label: "# Total Workforce"
     sql: ${TABLE}.total_workforce ;;

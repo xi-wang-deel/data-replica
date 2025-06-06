@@ -78,6 +78,7 @@ include: "/looker/views/data/*/*dim_deel_org_chart_relationships.view.lkml"
 include: "/looker/views/data/*/*dim_looker_users.view.lkml"
 include: "/looker/views/data/*/*fact_dbt_model_executions.view.lkml"
 
+include: "/looker/views/deel_growth/sales/*/*.view.lkml"
 
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_accounts.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_opportunities.view.lkml"
@@ -2496,6 +2497,11 @@ explore: organization {
     sql_on: ${organization.organization_id} = ${dim_partner_settings.organization_id} ;;
   }
 
+  join: dim_account_enriched {
+    view_label: "Enriched: Account"
+    relationship: one_to_one
+    sql_on: ${organization.account_id} = ${dim_account_enriched.account_id} ;;
+  }
 }
 
 explore: share_authorizations {}
