@@ -116,7 +116,7 @@ milestone_gs_mapping as (
         milestone_status.board_id,
         milestone_status.plan_name,
         milestone_status.milestone_tracking,
-        monday_status_mapping.gainsight_value as status
+        coalesce(monday_status_mapping.gainsight_value, milestone_status.status) as status
     from milestone_status
         left join {{ ref('monday_status_mapping') }}
             on
