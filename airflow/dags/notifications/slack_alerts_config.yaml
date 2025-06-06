@@ -952,7 +952,7 @@
   schedule_interval: '45 23 * * *'
   channel: C08UKCFB1UN
   message: |
-    New SaaS revenue has been recorded for the following churned organizations:
+    New SaaS revenue has been recorded for the following churned SMB organizations:
 
   model: alert_cs_reactivated_churned_organizations
   

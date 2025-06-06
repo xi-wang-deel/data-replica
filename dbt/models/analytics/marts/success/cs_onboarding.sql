@@ -248,32 +248,36 @@ spee_enriched_by_contract as (
                     spee.product in ('gp', 'peo', 'usp')
                     and coalesce(
                         contracts.first_contract_cycle_date, contracts.first_revenue_date, contracts.activated_date, contracts.created_date
-                    ) between
-                    dateadd(
+                    ) <= date_trunc(
                         month,
-                        -1,
-                        least(
+                        greatest(
                             coalesce(spee.actual_go_live_date, spee.current_expected_go_live_date, spee.of_expected_go_live_date),
                             spee.closed_date
                         )
-                    )
-                    and greatest(
-                        coalesce(spee.actual_go_live_date, spee.current_expected_go_live_date, spee.of_expected_go_live_date),
-                        spee.closed_date
                     )
                 )
                 or (
                     spee.product not in ('gp', 'peo', 'usp')
                     and coalesce(
-                        contracts.first_contract_cycle_date, contracts.first_revenue_date, contracts.activated_date, contracts.created_date
+                        contracts.first_contract_cycle_date,
+                        contracts.start_date,
+                        contracts.first_revenue_date,
+                        contracts.activated_date,
+                        contracts.created_date
                     ) between
-                    least(
-                        coalesce(spee.target_go_live_date, spee.of_expected_go_live_date),
-                        spee.closed_date
+                    date_trunc(
+                        month,
+                        least(
+                            coalesce(spee.target_go_live_date, spee.of_expected_go_live_date),
+                            spee.closed_date
+                        )
                     )
-                    and greatest(
-                        coalesce(spee.target_go_live_date, spee.of_expected_go_live_date),
-                        spee.closed_date
+                    and date_trunc(
+                        month,
+                        greatest(
+                            coalesce(spee.target_go_live_date, spee.of_expected_go_live_date),
+                            spee.closed_date
+                        )
                     )
                 )
                 then contracts.contract_id
@@ -284,37 +288,23 @@ spee_enriched_by_contract as (
                     spee.product in ('gp', 'peo', 'usp')
                     and coalesce(
                         contracts.first_contract_cycle_month, contracts.first_revenue_month, contracts.activated_month, contracts.created_month
-                    ) between
-                    dateadd(
+                    ) <= date_trunc(
                         month,
-                        -1,
-                        date_trunc(
-                            month,
-                            least(
-                                coalesce(spee.actual_go_live_date, spee.current_expected_go_live_date, spee.of_expected_go_live_date),
-                                spee.closed_date
-                            )
-                        )
-                    )
-                    and date_trunc(
-                        month,
-                        least(
-                            coalesce(spee.actual_go_live_date, spee.current_expected_go_live_date, spee.of_expected_go_live_date),
-                            spee.closed_date
-                        )
+                        coalesce(spee.actual_go_live_date, spee.current_expected_go_live_date, spee.of_expected_go_live_date)
                     )
                 )
                 or (
                     spee.product not in ('gp', 'peo', 'usp')
                     and coalesce(
-                        contracts.first_contract_cycle_month, contracts.first_revenue_month, contracts.activated_month, contracts.created_month
+                        contracts.first_contract_cycle_month,
+                        contracts.start_date,
+                        contracts.first_revenue_month,
+                        contracts.activated_month,
+                        contracts.created_month
                     )
                     = date_trunc(
                         month,
-                        least(
-                            coalesce(spee.target_go_live_date, spee.of_expected_go_live_date),
-                            spee.closed_date
-                        )
+                        coalesce(spee.target_go_live_date, spee.of_expected_go_live_date)
                     )
                 )
                 then contracts.contract_id
@@ -330,19 +320,7 @@ spee_enriched_by_contract as (
                     spee.product in ('gp', 'peo', 'usp')
                     and coalesce(
                         contracts.first_contract_cycle_date, contracts.first_revenue_date, contracts.activated_date, contracts.created_date
-                    ) between
-                    dateadd(
-                        month,
-                        -1,
-                        date_trunc(
-                            month,
-                            least(
-                                coalesce(spee.actual_go_live_date, spee.current_expected_go_live_date, spee.of_expected_go_live_date),
-                                spee.closed_date
-                            )
-                        )
-                    )
-                    and dateadd(
+                    ) <= dateadd(
                         month,
                         3,
                         date_trunc(
@@ -361,7 +339,11 @@ spee_enriched_by_contract as (
                 or (
                     spee.product not in ('gp', 'peo', 'usp')
                     and coalesce(
-                        contracts.first_contract_cycle_date, contracts.first_revenue_date, contracts.activated_date, contracts.created_date
+                        contracts.first_contract_cycle_date,
+                        contracts.start_date,
+                        contracts.first_revenue_date,
+                        contracts.activated_date,
+                        contracts.created_date
                     ) between
                     date_trunc(
                         month,

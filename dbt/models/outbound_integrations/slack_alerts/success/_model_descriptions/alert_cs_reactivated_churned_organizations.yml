@@ -16,10 +16,42 @@ models:
         description: |
           {{ doc("alert_cs_reactivated_churned_organizations__organization_name") }}
 
-      - name: revenue_date
+      - name: last_churn_month
         description: |
-          {{ doc("alert_cs_reactivated_churned_organizations__revenue_date") }}
+          {{ doc("alert_cs_reactivated_churned_organizations__last_churn_month") }}
+
+      - name: last_primary_products
+        description: |
+          {{ doc("alert_cs_reactivated_churned_organizations__last_primary_products") }}
+
+      - name: return_date
+        description: |
+          {{ doc("alert_cs_reactivated_churned_organizations__return_date") }}
       
-      - name: saas_revenue_usd
+      - name: return_amount
         description: |
-          {{ doc("alert_cs_reactivated_churned_organizations__saas_revenue_usd") }}
+          {{ doc("alert_cs_reactivated_churned_organizations__return_amount") }}
+
+      - name: return_primary_product
+        description: |
+          {{ doc("alert_cs_reactivated_churned_organizations__return_primary_product") }}
+
+      - name: num_employees_enriched
+        description: |
+          {{ doc("alert_cs_reactivated_churned_organizations__num_employees_enriched") }}
+
+      - name: account_owner_region
+        description: |
+          {{ doc("alert_cs_reactivated_churned_organizations__account_owner_region") }}
+
+      - name: account_owner_sub_region
+        description: |
+          {{ doc("alert_cs_reactivated_churned_organizations__account_owner_sub_region") }}
+
+      - name: csm_name
+        description: |
+          {{ doc("alert_cs_reactivated_churned_organizations__csm_name") }}
+
+      - name: account_owner_name
+        description: |
+          {{ doc("alert_cs_reactivated_churned_organizations__account_owner_name") }}
