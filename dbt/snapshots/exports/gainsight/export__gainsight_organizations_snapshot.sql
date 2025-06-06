@@ -629,6 +629,18 @@
         group by 1
     ),
 
+    success_organization as (
+        select
+            reporting_month,
+            organization_id,
+            is_churned_end_of_month,
+            is_active_start_of_month,
+            is_missing_churn_main_reason,
+            csm_name
+        from {{ ref('fact_success_organization_monthly') }}
+        where reporting_month = date_trunc('month', current_date - interval '1 month')
+    ),
+
     -----------------------
     -----------------------
 
@@ -656,6 +668,7 @@
             o.enabled_integrations,
             o.key_client_tier_exception,
             csm_segment.csm_segment,
+            sorg.csm_name,
 
             -- Numbers
             -- Misc
@@ -687,6 +700,7 @@
             o.count_entities,
             otu.total_reporting_tool_usage,
             dlm.total_dlm_enrolled_items,
+            o.count_eor_overdue_invoices,
 
             -- Contracts
             o.count_milestone_contracts_active as count_contracts_active_milestone,
@@ -808,6 +822,9 @@
             dit.is_host_agent_enabled,
             sms.is_sgp_insource,
             sms.is_sgp_migrated,
+            sorg.is_churned_end_of_month,
+            sorg.is_active_start_of_month,
+            sorg.is_missing_churn_main_reason,
 
             -- Dates
             o.min_payment_date,
@@ -897,6 +914,8 @@
                 on o.organization_uuid = dlm.organization_uuid
             left join safeguard_migration_status as sms
                 on o.organization_id = sms.organization_id
+            left join success_organization as sorg
+                on o.organization_id = sorg.organization_id
     )
 
     select *

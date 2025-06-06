@@ -599,3 +599,23 @@ models:
       - name: is_sgp_migrated
         description: |
           {{ doc("gainsight_organizations__is_sgp_migrated") }}
+      
+      - name: is_active_start_of_month
+        description: |
+          {{ doc("int_retention_organization_monthly__is_active_start_of_month") }}
+      
+      - name: is_churned_end_of_month
+        description: |
+          {{ doc("int_retention_organization_monthly__is_churned_end_of_month") }}
+      
+      - name: is_missing_churn_main_reason
+        description: |
+          {{ doc("fact_success_organization_monthly__is_missing_churn_main_reason") }}
+      
+      - name: csm_name
+        description: |
+          {{ doc("fact_success_organization_monthly__csm_name") }}
+      
+      - name: count_eor_overdue_invoices
+        description: |
+          {{ doc("deel_public_organization__count_eor_overdue_invoices") }}

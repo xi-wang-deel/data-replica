@@ -68,7 +68,9 @@ final as (
         enabled_integrations,
         key_client_tier_exception,
         csm_segment,
+        csm_name,
         -- Numbers
+        count_eor_overdue_invoices,
         -- Misc
         org_age_in_months,
         churn_predicted_probability,
@@ -197,6 +199,9 @@ final as (
         is_host_agent_enabled,
         is_sgp_insource,
         is_sgp_migrated,
+        is_churned_end_of_month,
+        is_active_start_of_month,
+        is_missing_churn_main_reason,
 
         -- Dates
         min_payment_date,
