@@ -6,7 +6,7 @@
     unique_key = 'tag_record_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payments',
-    tags = ['hourly']
+    tags = ['quicksync']
   )
 }}
 

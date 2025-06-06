@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'deel_credit_control',
-    tags = ['hourly']
+    tags = ['quicksync']
   )
 }}
 
