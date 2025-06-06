@@ -112,9 +112,9 @@ enrichment as (
         hq_country_iso_2_enriched_sources_list,
         num_employees_enriched_source,
         num_employees_sources_list,
-        account_type,
+        initcap(account_type) as account_type,
         {{ dbt_utils.generate_surrogate_key(['account_id', 'hq_country_name_enriched', 'num_employees_enriched',
-            'account_industry', 'account_type']) }} as enrichment_id
+            'account_industry', 'initcap(account_type)']) }} as enrichment_id
     from {{ ref('int_client_intelligence_account') }}
 ),
 
