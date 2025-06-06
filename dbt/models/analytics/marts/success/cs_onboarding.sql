@@ -268,11 +268,11 @@ spee_enriched_by_contract as (
                         contracts.first_contract_cycle_date, contracts.first_revenue_date, contracts.activated_date, contracts.created_date
                     ) between
                     least(
-                        coalesce(spee.current_expected_go_live_date, spee.of_expected_go_live_date),
+                        coalesce(spee.target_go_live_date, spee.of_expected_go_live_date),
                         spee.closed_date
                     )
                     and greatest(
-                        coalesce(spee.of_expected_go_live_date, spee.of_expected_go_live_date),
+                        coalesce(spee.target_go_live_date, spee.of_expected_go_live_date),
                         spee.closed_date
                     )
                 )
@@ -312,7 +312,7 @@ spee_enriched_by_contract as (
                     = date_trunc(
                         month,
                         least(
-                            coalesce(spee.current_expected_go_live_date, spee.of_expected_go_live_date),
+                            coalesce(spee.target_go_live_date, spee.of_expected_go_live_date),
                             spee.closed_date
                         )
                     )
@@ -366,7 +366,7 @@ spee_enriched_by_contract as (
                     date_trunc(
                         month,
                         least(
-                            coalesce(spee.current_expected_go_live_date, spee.of_expected_go_live_date),
+                            coalesce(spee.target_go_live_date, spee.of_expected_go_live_date),
                             spee.closed_date
                         )
                     )
@@ -376,7 +376,7 @@ spee_enriched_by_contract as (
                         date_trunc(
                             month,
                             greatest(
-                                coalesce(spee.current_expected_go_live_date, spee.of_expected_go_live_date),
+                                coalesce(spee.target_go_live_date, spee.of_expected_go_live_date),
                                 spee.closed_date
                             )
                         )
