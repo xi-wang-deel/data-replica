@@ -57,7 +57,8 @@ openings_applications as (
         oa.application_id,
         j.org_location_name,
         ar.reason_type,
-        ar.archive_reason_text
+        ar.archive_reason_text,
+        j.is_confidential as is_job_confidential
     from {{ ref('stg_ashby_deel__opening_applications') }} as oa
         left join {{ ref('stg_ashby_deel__applications') }} as a
             on oa.application_id = a.application_id
@@ -111,6 +112,7 @@ final as (
         oa.org_location_name,
 
         o.is_archived,
+        oa.is_job_confidential,
         o.archived_at,
         row_number() over (
             partition by
