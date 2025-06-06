@@ -167,10 +167,22 @@ view: rpt_payroll_processing_time_spent_per_cycle {
     description: "Time to complete the task in hours"
   }
 
+  dimension: time_to_complete_weekday_hours {
+    type: number
+    sql: ${TABLE}.time_to_complete_weekday_hours ;;
+    description: "Time to complete the task in hours excluding weekends"
+  }
+
   dimension: time_to_complete_days {
     type: number
     sql: ${TABLE}.time_to_complete_days ;;
     description: "Time to complete the task in days"
+  }
+
+  dimension: time_to_complete_weekdays {
+    type: number
+    sql: ${TABLE}.time_to_complete_weekdays ;;
+    description: "Time to complete the task in days excluding weekends"
   }
 
   dimension: country_active_contracts {
@@ -195,33 +207,33 @@ view: rpt_payroll_processing_time_spent_per_cycle {
 
   measure: avg_hours_to_complete_tasks {
     type: average
-    description: "Average hours to complete task"
-    sql: ${time_to_complete_hours} ;;
+    description: "Average hours to complete task excluding weekends"
+    sql: ${time_to_complete_weekday_hours} ;;
     value_format: "0 \" h\""
     group_label: "Time to Complete Task Metric"
-    filters: [time_to_complete_hours: ">=0"]
+    filters: [time_to_complete_weekday_hours: ">=0"]
   }
 
   measure: min_hours_complete_tasks {
     type: number
-    sql: min(${time_to_complete_hours}) ;;
-    description: "Minimum hours to complete tasks"
+    sql: min(${time_to_complete_weekday_hours}) ;;
+    description: "Minimum hours to complete tasks excluding weekends"
     value_format: "0 \" h\""
     drill_fields: [detail*]
   }
 
   measure: max_hours_complete_tasks {
     type: number
-    sql: max(${time_to_complete_hours}) ;;
-    description: "Maximum hours to complete tasks"
+    sql: max(${time_to_complete_weekday_hours}) ;;
+    description: "Maximum hours to complete tasks excluding weekends"
     value_format: "0 \" h\""
     drill_fields: [detail*]
   }
 
   measure: median_hours_complete_tasks {
     type: number
-    sql: median(${time_to_complete_hours}) ;;
-    description: "Median hours to complete tasks"
+    sql: median(${time_to_complete_weekday_hours}) ;;
+    description: "Median hours to complete tasks excluding weekends"
     value_format: "0 \" h\""
     drill_fields: [detail*]
   }
@@ -229,8 +241,8 @@ view: rpt_payroll_processing_time_spent_per_cycle {
   measure: 10th_percentile_hours_complete_tasks {
     type: percentile
     percentile: 10
-    sql: ${time_to_complete_hours} ;;
-    description: "10th percentile in the range of hours to complete tasks"
+    sql: ${time_to_complete_weekday_hours} ;;
+    description: "10th percentile in the range of hours to complete tasks excluding weekends"
     value_format: "0 \" h\""
     drill_fields: [detail*]
   }
@@ -238,8 +250,8 @@ view: rpt_payroll_processing_time_spent_per_cycle {
   measure: 25th_percentile_hours_complete_tasks {
     type: percentile
     percentile: 25
-    sql: ${time_to_complete_hours} ;;
-    description: "25th percentile in the range of hours to complete tasks"
+    sql: ${time_to_complete_weekday_hours} ;;
+    description: "25th percentile in the range of hours to complete tasks excluding weekends"
     value_format: "0 \" h\""
     drill_fields: [detail*]
   }
@@ -247,8 +259,8 @@ view: rpt_payroll_processing_time_spent_per_cycle {
   measure: 75th_percentile_hours_complete_tasks {
     type: percentile
     percentile: 75
-    sql: ${time_to_complete_hours} ;;
-    description: "75th percentile in the range of hours to complete tasks"
+    sql: ${time_to_complete_weekday_hours} ;;
+    description: "75th percentile in the range of hours to complete tasks excluding weekends"
     value_format: "0 \" h\""
     drill_fields: [detail*]
   }
@@ -256,25 +268,25 @@ view: rpt_payroll_processing_time_spent_per_cycle {
   measure: 90th_percentile_hours_complete_tasks {
     type: percentile
     percentile: 90
-    sql: ${time_to_complete_hours} ;;
-    description: "90th percentile in the range of hours to complete tasks"
+    sql: ${time_to_complete_weekday_hours} ;;
+    description: "90th percentile in the range of hours to complete tasks excluding weekends"
     value_format: "0 \" h\""
     drill_fields: [detail*]
   }
 
   measure: total_hours_to_complete_tasks {
     type: sum
-    description: "Total hours to complete task"
-    sql: ${time_to_complete_hours} ;;
+    description: "Total hours to complete task excluding weekends"
+    sql: ${time_to_complete_weekday_hours} ;;
     value_format: "0 \" h\""
     group_label: "Time to Complete Task Metric"
-    filters: [time_to_complete_hours: ">=0"]
-    drill_fields: [legal_entity_name, task_name_ed, time_to_complete_hours]
+    filters: [time_to_complete_weekday_hours: ">=0"]
+    drill_fields: [legal_entity_name, task_name_ed, time_to_complete_weekday_hours]
   }
 
   measure: total_days_to_complete_tasks {
     type: number
-    description: "Total days to complete task"
+    description: "Total days to complete task excluding weekends"
     sql: ${total_hours_to_complete_tasks}/24 ;;
     value_format: "0.00 \" d\""
     group_label: "Time to Complete Task Metric"
@@ -284,13 +296,13 @@ view: rpt_payroll_processing_time_spent_per_cycle {
   measure: count_milestone_tasks {
     type: count
     description: "Count milestone tasks"
-    drill_fields: [legal_entity_name, task_template_id, task_name_ed, time_to_complete_hours]
+    drill_fields: [legal_entity_name, task_template_id, task_name_ed, time_to_complete_weekday_hours]
   }
 
 #{
 
   set: detail {
-    fields: [legal_entity_name, payroll_event_id, cycle_start_date, cycle_end_date, task_name_ed, time_to_complete_hours]
+    fields: [legal_entity_name, payroll_event_id, cycle_start_date, cycle_end_date, task_name_ed, time_to_complete_weekday_hours]
   }
 #}
 
