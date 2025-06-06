@@ -11,6 +11,12 @@ view: dim_account_enriched {
     sql: ${TABLE}.account_id ;;
   }
 
+  dimension: organization_id {
+    type: string
+    hidden: yes
+    sql: ${TABLE}.organization_id ;;
+  }
+
   dimension: website {
     type: string
     group_label: "Company Information"
