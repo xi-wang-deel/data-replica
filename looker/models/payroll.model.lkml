@@ -611,7 +611,7 @@ explore: fact_payroll_entities_activity  {
   join: dim_payroll_employments {
     view_label: "Employments"
     type: left_outer
-    relationship: one_to_many
+    relationship: many_to_many
     sql_on: ${fact_payroll_entities_activity.payroll_legal_entity_id} = ${dim_payroll_employments.payroll_legal_entity_id} and  ${fact_payroll_entities_activity.date_date} =  ${dim_payroll_employments.employment_created_date} ;;
     fields: [dim_payroll_employments.payroll_legal_entity_id, dim_payroll_employments.vendor, dim_payroll_employments.contract_oid, dim_payroll_employments.contract_status]
   }
@@ -619,7 +619,7 @@ explore: fact_payroll_entities_activity  {
   join: data_changes_management_logs {
     view_label: "Employments Data Change"
     type: left_outer
-    relationship: one_to_many
+    relationship: many_to_many
     sql_on:  ${fact_payroll_entities_activity.payroll_legal_entity_id} = ${data_changes_management_logs.legal_entity_id} and  ${fact_payroll_entities_activity.date_date} =  ${data_changes_management_logs.created_date};;
     fields: [data_changes_management_logs.created_date, data_changes_management_logs.employee_contract_oid, data_changes_management_logs.vendor, data_changes_management_logs.legal_entity_id]
   }
@@ -1386,6 +1386,14 @@ explore: fact_payroll_cycles {
     type: left_outer
     relationship: one_to_many
     sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_payroll_cycle_documents.payroll_event_external_id} ;;
+  }
+
+  join: dim_payroll_settings {
+    view_label: "Payroll Settings"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_cycles.payroll_settings_id} = ${dim_payroll_settings.payroll_settings_id} ;;
+    fields: [dim_payroll_settings.payroll_settings_id, dim_payroll_settings.payroll_settings_name, dim_payroll_settings.is_submission_documents_enabled, dim_payroll_settings.submission_documents_feature_created_at_date, dim_payroll_settings.submission_documents_feature_updated_at_date]
   }
 
 }
