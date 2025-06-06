@@ -2504,6 +2504,13 @@ explore: fact_payroll_parsing_engine_batches {
   view_label: "» Payroll Parsing Engine Batches"
   description: "Table to register usage of the feature with payroll parsing engine.
 Feature description: https://docs.google.com/document/d/1JgEBsqexpcb9KfY4ryIxR2jpylpPEQBCht_b1MaBB_8/edit?tab=t.0#heading=h.nmtts8ti32wk"
+
+  join: dim_gp_entities {
+    view_label: "GP Entities Details"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_parsing_engine_batches.legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
+  }
 }
 
 explore: rpt_payroll_processing_time_spent_per_cycle {
