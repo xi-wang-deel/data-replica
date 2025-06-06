@@ -179,6 +179,10 @@ models:
         description: |
           {{ doc("int_salesforce_opportunities__is_multi_product") }}
 
+      - name: has_dhr
+        description: |
+          {{ doc("int_salesforce_opportunities__has_dhr") }}
+
       - name: discovery_sheet
         description: |
           {{ doc("stg_salesforce_deel_opportunities__discovery_sheet") }}  

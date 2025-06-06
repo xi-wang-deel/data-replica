@@ -41,6 +41,10 @@ Number of primary products in total on all the opportunity's line items, excludi
 True if the opportunity's line items have more than one primary product, excluding DHR
 {% enddocs %}
 
+{% docs int_salesforce_opportunities__has_dhr %}
+True if the opportunity has a dhr product on the opportunity_line_item
+{% enddocs %}
+
 {% docs int_salesforce_opportunities__has_quote %}
 True if there is a quote connected to the opportunity, via opportunity_id
 {% enddocs %}

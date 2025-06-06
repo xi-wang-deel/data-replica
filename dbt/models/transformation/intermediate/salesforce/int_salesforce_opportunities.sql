@@ -7,7 +7,7 @@
     )
 }}
 
-{% set product_codes = ['ic', 'eor', 'gp', 'shd', 'dhr', 'eng', 'mob', 'peo', 'usp', 'it'] %}
+{% set product_codes = ['ic', 'eor', 'gp', 'shd', 'eng', 'mob', 'peo', 'usp', 'it'] %}
 
 with opportunities as (
     select
@@ -61,6 +61,7 @@ opportunity_line_items as ( -- Get line item info. Note - if an opportunity has 
                 then primary_product_code
         end) as num_products,
         listagg(distinct primary_product_code, ' | ') within group (order by primary_product_code) as product_code_list,
+        sum(case when lower(product_code) in ('dhr', 'dhr-p') then line_item_quantity end) as dhr_quantity,        
         {% for product_code in product_codes %}
             sum(case when primary_product_code = '{{ product_code }}' then line_item_quantity end) as {{ product_code }}_quantity
             {% if not loop.last %}
@@ -328,6 +329,7 @@ final as (
         opportunities.is_from_legal_pad_migration,
         opportunities.is_credit_rollover_enabled,
         opportunity_line_items.num_products > 1 as is_multi_product,
+        iff(opportunity_line_items.dhr_quantity>0, true, false) as has_dhr,
         quotes.opportunity_id is not null as has_quote,
         quote_approvals.final_quote_approval_status = 'APPROVED' as has_approved_quote,
         datediff(seconds, quote_approvals.first_quote_approval_at, quote_approvals.last_quote_approval_at) < 60 as has_auto_approved_quote,
