@@ -25,3 +25,11 @@ Accounting reconciliation events:
 {% docs netsuite_reconciliation_events_overview__platform_amount_usd %}
 Platform value of event up until that given date in USD
 {% enddocs %}
+
+{% docs netsuite_reconciliation_events_overview__netsuite_amount_usd %}
+Netsuite balance amount as of this date
+{% enddocs %}
+
+{% docs netsuite_reconciliation_events_overview__saved_at %}
+Date at which the record was saved
+{% enddocs %}

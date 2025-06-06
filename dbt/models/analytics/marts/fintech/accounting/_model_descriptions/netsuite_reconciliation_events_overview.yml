@@ -27,3 +27,11 @@ models:
       - name: platform_amount_usd
         description: |
           {{ doc("netsuite_reconciliation_events_overview__platform_amount_usd") }}
+
+      - name: netsuite_amount_usd
+        description: |
+          {{ doc("netsuite_reconciliation_events_overview__netsuite_amount_usd") }}
+
+      - name: saved_at
+        description: |
+          {{ doc("netsuite_reconciliation_events_overview__saved_at") }}
