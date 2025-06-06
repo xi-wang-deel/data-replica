@@ -8,7 +8,7 @@
 
 {% set miscellaneous_fees = ('netx_fee', 'deel_entity_setup_fee', 'office_solution_fee', 'cor_start_delay',
     'ic_start_delay', 'eor_start_delay', 'gp_start_delay', 'system_integrator_fee', 'health_insurance_monthly_subscription_fee',
-    'prepaid_billing_expired_credits', 'deel_maintenance_fee')
+    'prepaid_billing_expired_credits', 'deel_maintenance_fee', 'eor_single_termination_fee')
     %}
 
 with conversion as (
@@ -60,7 +60,8 @@ invoices as (
             'IMPLEMENTATION_DELAY',
             'PAYMENT',
             'PREPAID_BILLING_EXPIRED_CREDITS',
-            'GENERIC_ONE_OFF'
+            'GENERIC_ONE_OFF',
+            'LEGAL_CONSULTING'
         )
         and status in ('pending', 'processing', 'paid', 'open')
 ),
@@ -89,7 +90,7 @@ miscellaneous_fees as (
         service_reports.miscellaneous_fee
     from
         service_reports
-        inner join invoices
+        left join invoices
             on service_reports.invoice_id = invoices.invoice_id
         left join {{ ref('stg_deel_public__teams') }} as teams
             on invoices.team_id = teams.team_id
@@ -119,6 +120,7 @@ final as (
             when mf.type = 'health_insurance_monthly_subscription_fee' then 139
             when mf.type = 'prepaid_billing_expired_credits' then 146
             when mf.type = 'deel_maintenance_fee' then 150
+            when mf.type = 'eor_single_termination_fee' then 172
         end as revenue_stream_id,
         case
             when mf.type in ('cor_start_delay', 'ic_start_delay', 'eor_start_delay', 'gp_start_delay') then mf.period_date

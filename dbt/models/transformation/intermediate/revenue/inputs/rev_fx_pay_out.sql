@@ -1,4 +1,4 @@
--- rev_fx_pay_out
+-- rev_fx_pay_out.sql
 
 {{ config(
     materialized = 'table',
@@ -35,10 +35,12 @@ transactions as (
 
 withdrawal as (
     select
+        withdrawal_id,
         transaction_id,
         paid_at,
         payment_method,
-        rates
+        rates,
+        created_at
     from {{ ref('stg_deel_public__withdrawal') }}
     where
         status = 'paid'
@@ -101,6 +103,43 @@ joins_payout as (
             on
                 w.paid_at::date = om.date::date
                 and tr.profile_id = om.contractor_profile_id
+
+    union all
+
+    select
+        tr.transaction_id,
+        tr.invoice_id,
+        w.created_at::date as paid_date,
+        w.payment_method,
+        om.contract_id,
+        om.organization_id,
+        wd.provider_fee_currency as currency,
+        tr.profile_id,
+        coalesce(w.rates['rates'][wd.provider_fee_currency], 1)::numeric(38, 8) as tr_rate,
+        c.fx_rate_from_forex,
+        iff(wd.provider_fee_currency not like 'USD%' and tr_rate = 1, c.fx_rate_from_forex, tr_rate) as fx_rate,
+        div0null(wd.exchange_fee, coalesce(om.org_count, 1)) as payout_fx_spread,
+        0 as payout_provider_fx_fixed,
+        div0null(wd.provider_fee, coalesce(om.org_count, 1)) as payout_provider_fx_variable,
+        0 as payout_provider_fixed,
+        0 as payout_provider_variable,
+        0 as payout_provider_cross_border
+
+    from
+        {{ ref('stg_deel_client_payments__client_withdrawal_details') }} as wd
+        inner join withdrawal as w
+            on w.withdrawal_id = wd.withdrawal_id
+        left join conversion as c
+            on
+                wd.provider_fee_currency = c.to_currency
+                and wd.created_at::date = c.conversion_date
+        inner join transactions as tr
+            on tr.transaction_id = w.transaction_id
+        left join org_map as om
+            on
+                w.paid_at::date = om.date::date
+                and tr.profile_id = om.contractor_profile_id
+        where wd.withdrawal_type = 'CLIENT_BALANCE_WITHDRAWAL'
 ),
 
 union_payout as (
