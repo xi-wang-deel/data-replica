@@ -50,6 +50,7 @@ int_contracts as (
 
 contractor_withdrawals_fintech_margin as (
     select
+        contractor_profile_id,
         transaction_id,
         initial_withdrawal_amount,
         initial_withdrawal_amount_usd,
@@ -61,16 +62,18 @@ contractor_withdrawals_fintech_margin as (
     qualify row_number() over (partition by transaction_id order by withdrawal_created_at asc) = 1
 ),
 
-profiles_with_balance_positive as ( /* profiles with at least one transaction with amount <> 0 */
+contractor_profiles__profiles_with_balance_positive as ( /* profiles with at least one transaction with amount <> 0 */
     select distinct profile_id
     from int_transactions
     where abs(amount) > 0
 ),
 
-contractor_profiles__contracts as (
+contractor_profiles__base as ( /* list all profiles with an IC contract */
     select
         contracts.worker_profile_id as contractor_profile_id,
-        max(contractors_client.client_profile_id) is not null as is_contractor_client
+        contracts.worker_email,
+
+        contractors_client.client_profile_id
 
     from int_contract_activity_daily as contracts
         left join int_contracts as contractors_client
@@ -79,54 +82,62 @@ contractor_profiles__contracts as (
         contracts.contract_type_main = 'ic'
         and contracts.is_active_on_date = true
         and contracts.contract_id > 0
-        and not (contracts.worker_email = 'employ@deel.com') /* exclude deel accounts with the IC contract type*/
+        and not (contracts.worker_email = 'employ@deel.com')
+),
+
+contractor_profiles__standard_contracts as ( /* list profiles with an IC contract and are not clients */
+    select
+        contractor_profile_id,
+        max(client_profile_id) is not null as is_contractor_client,
+        true as is_ic_profile_with_ic_contract
+
+    from contractor_profiles__base
     group by all
     having
         is_contractor_client = false
 ),
 
-contractor_profiles__others as (
-    /*
-        Some vendors (not actual contractors) are categorized as contractors in the profile Contractors, but without a contractor = IC
-        These profiles are needed to reconcile NetSuite
-    */
-    select profile_id as contractor_profile_id
-    from int_profile
-    where
-        profile_type = 'contractor'
-        and created_at <= '2020-12-31'
-        and domain != 'deel'
-        and kyc = 'approved'
-),
+contractor_profiles__to_exclude__client_contractors as ( /* IC contract & client */
+    select
+        contractor_profile_id,
+        max(client_profile_id) is not null as is_contractor_client
 
-contractor_profiles__others_filtered as ( /* list all vendors profile = IC, that have at least one transaction */
-    select contractor_profile_id
-    from contractor_profiles__others as c
-    where
-        not exists (
-            select 1
-            from contractor_profiles__contracts as cc
-            where c.contractor_profile_id = cc.contractor_profile_id
-        )
-        and exists (
-            select 1
-            from profiles_with_balance_positive as pp
-            where c.contractor_profile_id = pp.profile_id
-        )
+    from contractor_profiles__base
+    group by all
+    having
+        is_contractor_client = true
 ),
 
 contractor_profiles as (
-    select
-        contractor_profile_id,
-        'contractor' as contract_contractor_type
-    from contractor_profiles__contracts
-
-    union all
-
-    select
-        contractor_profile_id,
-        'other' as contract_contractor_type
-    from contractor_profiles__others_filtered
+    select distinct
+        ip.profile_id as contractor_profile_id,
+        case
+            when sc.is_ic_profile_with_ic_contract then 'contractor'
+            when ip.email = 'employ@deel.com' or ip.email = 'employ+1@deel.com' then 'others'
+            when ip.profile_id in (623054, 430159, 622, 56984, 816590, 156661, 48693, 717965, 381025, 25926, 1045097, 2635) then 'contractor' -- profiles without an IC contract, but finance reviewed them and we should categorize them as contractors. Most of them are old profiles
+            else 'others'
+        end as contract_contractor_type
+    from int_profile as ip
+        left join contractor_profiles__standard_contracts as sc
+            on ip.profile_id = sc.contractor_profile_id
+    where
+        ip.profile_type = 'contractor'
+        and ip.profile_category = 'worker'
+        and exists ( /* keep only profiles with transactions in fact_transactions */
+            select 1
+            from contractor_profiles__profiles_with_balance_positive as bp
+            where bp.profile_id = ip.profile_id
+        )
+        and exists ( /* keep only profiles with paid withdrawals */
+            select 1
+            from contractor_withdrawals_fintech_margin as cw
+            where ip.profile_id = cw.contractor_profile_id
+        )
+        and not exists ( /* exclude profiles that are both client and contractors */
+            select 1
+            from contractor_profiles__to_exclude__client_contractors as cp
+            where cp.contractor_profile_id = ip.profile_id
+        )
 ),
 
 active_contracts as (

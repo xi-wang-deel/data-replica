@@ -33,15 +33,6 @@ int_transactions as (-- fact_transaction
     from {{ ref('int_transactions') }}
 ),
 
-base_wallet as ( /*migrated profiles to subledger*/
-    select
-        profile_id,
-        updated_at as profile_subledger_migrated_at
-    from {{ ref('stg_deel_public__wallets') }}
-    where
-        status = 'ACTIVE'
-),
-
 fact_withdrawals as (
     select *
     from {{ ref('fact_withdrawals') }}
@@ -50,6 +41,8 @@ fact_withdrawals as (
 int_fintech_child_invoices as (
     select *
     from {{ ref('int_fintech_child_invoices') }}
+    where
+        invoice_id not in (835592) -- 2021 invoice; two invoices with the same contractor_tx_id causing duplication in the model, only one case now might need a qualify in the future
 ),
 
 int_deel_advances as (
@@ -108,6 +101,8 @@ base_refunds as (
             on rp.invoice_id = fi.parent_invoice_id
         left join int_transactions as ft
             on fi.invoice_id = ft.invoice_id
+    where
+        rp.unique_invoice_filter
 ),
 
 treasury_reconciliation as (
