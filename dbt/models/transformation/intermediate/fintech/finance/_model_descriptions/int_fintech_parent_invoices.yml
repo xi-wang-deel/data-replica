@@ -328,7 +328,11 @@ models:
         description: |
           {{ doc("int_fintech_parent_invoices__is_parent_child_amount_consistent") }}
 
-      - name: int_fintech_parent_invoices__is_payment_with_client_balance
+      - name: is_amount_consistent
+        description: |
+          {{ doc("int_fintech_parent_invoices__is_amount_consistent") }}          
+
+      - name: is_payment_with_client_balance
         description: |
           {{ doc("int_fintech_parent_invoices__is_payment_with_client_balance") }}
 

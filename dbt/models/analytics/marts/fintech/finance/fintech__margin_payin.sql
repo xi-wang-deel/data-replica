@@ -88,6 +88,7 @@ select
     is_paired_tms_transaction,
     is_currency_consistent,
     is_parent_child_amount_consistent,
+    is_amount_consistent,
     unique_invoice_filter,
     -- Timestamps
     issued_at,

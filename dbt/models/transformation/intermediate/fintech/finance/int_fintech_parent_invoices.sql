@@ -252,7 +252,7 @@ int_payment_statements_joined as (/* Joined base invoices */
 fx_shield_revenue_usd as (
     select
         fi.parent_invoice_id as internal_msa_parent_invoice_id,
-        date_trunc(month, i.paid_at) as shield_invoice_paid_at,
+        min(date_trunc(month, i.paid_at)) as shield_invoice_paid_at,
         sum(revenue.fintech_revenue_usd) as fintech_fx_shield_revenue_usd
 
     from int_payment_statements_joined as i
@@ -743,6 +743,7 @@ select
     is_paired_tms_transaction,
     is_currency_consistent,
     is_parent_child_amount_consistent,
+    coalesce(fintech_invoice_payment_status = 'fully paid', false) as is_amount_consistent,
     is_payment_with_client_balance,
     unique_invoice_filter,
     -- Timestamps
@@ -754,4 +755,3 @@ select
     money_received_at,
     _fivetran_synced
 from final
-where not (payin_id in ('dcd1ebad11fa417a9960085c487f512c') and unique_invoice_filter = false) -- temp remove until the source of the duplication is identified and resolved.

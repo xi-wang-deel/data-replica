@@ -388,7 +388,10 @@ refunds_gp as (
 refunds_shield__one_shield_child_invoice as (
     /* use distinct because one credit_note.refund_for might have many shield_child_invoice_id*/
     select distinct
-        cn.contract_id,
+
+        /*  to net the deposit contract balance, we’re using the deposit contract_id and joining with the shield_credit_note_invoice_id
+            while the ideal field would be credit_note_invoice_id, shield_credit_note_invoice_id provides more complete data */
+        s.contract_id,
         cn.invoice_id,
 
         cn.refund_for as refund_for_invoice_id,
@@ -399,7 +402,7 @@ refunds_shield__one_shield_child_invoice as (
 
     from int_credit_notes as cn
         left join int_fintech_child_invoices_shield as s
-            on cn.refund_for = s.shield_child_invoice_id
+            on cn.refund_for = s.shield_child_invoice_id /* shield_child_invoice_id has a higher deposit completness than the invoice_id*/
     where
         s.total_shield_deposit_lc > 0
         and s.count_shield_child_invoice = 1
@@ -408,7 +411,7 @@ refunds_shield__one_shield_child_invoice as (
 refunds_shield__many_shield_child_invoice as (
     /* use distinct because one credit_note.refund_for might have many shield_child_invoice_id*/
     select distinct
-        cn.contract_id,
+        s.contract_id,
         cn.invoice_id,
 
         cn.refund_for as refund_for_invoice_id,

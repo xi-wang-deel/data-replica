@@ -37,6 +37,21 @@ int_refund_statements as (
     from {{ ref('int_refund_statements') }}
 ),
 
+netsuite_agg_journal_entry as (
+    select
+        invoice_id,
+        journal_entry_id,
+        reconciliation_id,
+        transaction_id,
+        external_id_prefix,
+        transaction_date,
+        posting_date,
+        sum(usd_amount) as usd_amount,
+        sum(lc_amount) as lc_amount
+    from load_netsuite
+    group by all
+),
+
 netsuite_client_payments as (
     select
         invoice_id as ns_invoice_id,
@@ -164,7 +179,7 @@ transaction_netsuite_only as (
         null as money_received_at,
         null as issued_at
 
-    from load_netsuite as ns
+    from netsuite_agg_journal_entry as ns
         left join netsuite_transaction_in_platform as t
             on ns.transaction_id = t.ns_transaction_id
         left join int_child_invoices as ci
@@ -240,4 +255,3 @@ final as (
 
 select *
 from final
-qualify row_number() over (partition by unique_key order by ns_posting_date desc) = 1 -- hotfix

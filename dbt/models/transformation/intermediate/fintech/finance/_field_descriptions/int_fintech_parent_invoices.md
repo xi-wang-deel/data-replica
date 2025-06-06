@@ -274,6 +274,10 @@ Boolean to check if the payment currency (platform) corresponds to the currency 
 Boolean to check if parent invoice amount = sum of child invoice amount. True if invoice is child invoice
 {% enddocs %}
 
+{% docs int_fintech_parent_invoices__is_amount_consistent %}
+Boolean, true if fintech_invoice_payment_status = 'fully paid'
+{% enddocs %}
+
 {% docs int_fintech_parent_invoices__is_payment_with_client_balance %}
 Boolean to check if the payin has been partially or fully paid with client balance
 {% enddocs %}
