@@ -1,4 +1,4 @@
--- stg_deel_public__database_model_details.sql
+-- stg_deel_dbutils__database_model_details.sql
 
 {{
   config(
@@ -32,7 +32,7 @@ with final as (
 
         -- Semi-structured data
 
-    from {{ source('deel_public', 'database_model_details') }}
+    from {{ source('deel_dbutils', 'database_model_details') }}
     where _fivetran_deleted = false
 )
 

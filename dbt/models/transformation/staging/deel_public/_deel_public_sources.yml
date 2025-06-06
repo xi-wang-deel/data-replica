@@ -246,7 +246,6 @@ sources:
       - name: organization_secure_vault_files
       - name: eor_quote_rejections
       - name: emailtemplates
-      - name: database_model_details
       - name: invoicing_service_invoices
       - name: legal_entity_document_submissions
       - name: legal_entity_document_requirements

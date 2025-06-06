@@ -32,7 +32,7 @@ with final as (
 
         -- Semi-structured data
 
-    from {{ source('netsuite_pg_public', 'database_model_details') }}
+    from {{ source('netsuite_pg_dbutils', 'database_model_details') }}
     where _fivetran_deleted = false
 )
 

@@ -17,7 +17,6 @@ sources:
   - name: wiki_public
     database: RAW
     tables:
-      - name: database_model_details
       - name: groups
       - name: pages
       - name: pageTags
@@ -27,3 +26,8 @@ sources:
       - name: pagehistory
       - name: pagehistorytags
       - name: settings
+
+  - name: wiki_dbutils
+    database: RAW
+    tables:
+      - name: database_model_details

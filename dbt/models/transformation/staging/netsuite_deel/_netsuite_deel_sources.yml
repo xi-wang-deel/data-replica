@@ -29,8 +29,12 @@ sources:
   - name: netsuite_pg_public
     database: RAW
     tables:
-      - name: database_model_details
       - name: invoice_events
+
+  - name: netsuite_pg_dbutils
+    database: RAW
+    tables:
+      - name: database_model_details
 
   - name: netsuite2
     database: RAW

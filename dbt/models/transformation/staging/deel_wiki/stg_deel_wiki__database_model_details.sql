@@ -32,7 +32,7 @@ with final as (
 
         -- Semi-structured data
 
-    from {{ source('wiki_public', 'database_model_details') }}
+    from {{ source('wiki_dbutils', 'database_model_details') }}
     where _fivetran_deleted = false
 )
 

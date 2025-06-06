@@ -10,5 +10,4 @@ sources:
       - name: taxservicebilling
       - name: expenses
       - name: businesscustomer
-      - name: database_model_details
       - name: uploaded_invoices

@@ -15,22 +15,22 @@ models:
 
       - name: table_id
         description: |
-          {{ doc("stg_deel_public_database_model_details__id") }}
+          {{ doc("stg_deel_dbutils__database_model_details__id") }}
       - name: table_db
         description: |
-          {{ doc("stg_deel_public_database_model_details__table_db") }}
+          {{ doc("stg_deel_dbutils__database_model_details__table_db") }}
       - name: table_schema
         description: |
-          {{ doc("stg_deel_public_database_model_details__table_schema") }}
+          {{ doc("stg_deel_dbutils__database_model_details__table_schema") }}
       - name: table_name
         description: |
-          {{ doc("stg_deel_public_database_model_details__table_name") }}
+          {{ doc("stg_deel_dbutils__database_model_details__table_name") }}
       - name: column_name
         description: |
-          {{ doc("stg_deel_public_database_model_details__column_name") }}
+          {{ doc("stg_deel_dbutils__database_model_details__column_name") }}
       - name: data_type
         description: |
-          {{ doc("stg_deel_public_database_model_details__data_type") }}
+          {{ doc("stg_deel_dbutils__database_model_details__data_type") }}
       - name: comment
         description: |
-          {{ doc("stg_deel_public_database_model_details__comment") }}
+          {{ doc("stg_deel_dbutils__database_model_details__comment") }}

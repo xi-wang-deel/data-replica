@@ -8,7 +8,7 @@
 
 with deel_public as (
     select *
-    from {{ ref('stg_deel_public__database_model_details') }}
+    from {{ ref('stg_deel_dbutils__database_model_details') }}
 ),
 
 wiki as (
@@ -23,7 +23,7 @@ netsuite as (
 
 sorted as (
     select *
-    from {{ ref('stg_sorted_public__database_model_details') }}
+    from {{ ref('stg_sorted_dbutils__database_model_details') }}
 ),
 
 db_union as (
