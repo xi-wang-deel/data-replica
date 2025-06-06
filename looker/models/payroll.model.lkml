@@ -608,6 +608,30 @@ explore: fact_payroll_entities_activity  {
     ]
   }
 
+  join: dim_payroll_employments {
+    view_label: "Employments"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payroll_entities_activity.payroll_legal_entity_id} = ${dim_payroll_employments.payroll_legal_entity_id} and  ${fact_payroll_entities_activity.date_date} =  ${dim_payroll_employments.employment_created_date} ;;
+    fields: [dim_payroll_employments.payroll_legal_entity_id, dim_payroll_employments.vendor, dim_payroll_employments.contract_oid, dim_payroll_employments.contract_status]
+  }
+
+  join: data_changes_management_logs {
+    view_label: "Employments Data Change"
+    type: left_outer
+    relationship: one_to_many
+    sql_on:  ${fact_payroll_entities_activity.payroll_legal_entity_id} = ${data_changes_management_logs.legal_entity_id} and  ${fact_payroll_entities_activity.date_date} =  ${data_changes_management_logs.created_date};;
+    fields: [data_changes_management_logs.created_date, data_changes_management_logs.employee_contract_oid, data_changes_management_logs.vendor, data_changes_management_logs.legal_entity_id]
+  }
+
+  join: payroll_packages {
+    view_label: "Payroll Packages"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payroll_entities_activity.payroll_event_id} = ${payroll_packages.payroll_event_external_id} and  ${fact_payroll_entities_activity.date_date} = ${payroll_packages.created_date};;
+    fields: [payroll_packages.legal_entity_id, payroll_packages.created_date, payroll_packages.vendor]
+  }
+
 }
 
 explore: fact_g2n_generation {
@@ -2257,7 +2281,7 @@ explore: rpt_payroll_quality_by_contract {
     type: left_outer
     relationship: many_to_many
     sql_on: ${dim_legal_entity.organization_id} = ${fact_admin_tags.organization_id}  ;;
-    fields: [is_pay_group, fact_admin_tags.is_tlc_client]
+    fields: [is_pay_group, fact_admin_tags.is_tlc_client, fact_admin_tags.tag_name, fact_admin_tags.tag_id, fact_admin_tags.admin_org_link]
   }
 
   join: fact_ops_support_cases {
