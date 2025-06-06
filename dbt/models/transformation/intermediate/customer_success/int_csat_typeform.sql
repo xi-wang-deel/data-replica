@@ -41,20 +41,19 @@ salesforce_user as (
     qualify row_number() over (partition by email order by user_created_at asc) = 1 -- add qualify as some CS emails are duplicated in salesforce like success@deel.com
 ),
 
-
-final as (
+typeform_data as (
     select
         -- IDs
         tad.unique_record_id,
         tad.survey_id,
-        tad.organization_id,
+        tad.organization_id::string as organization_id,
         tad.entity_id,
         su.sf_user_id as sf_manager_id,
         case
             when tad.country_name is not null
                 then {{ dbt_utils.generate_surrogate_key(['tad.organization_id', 'tad.country_name']) }}
         end as org_country_key,
-        tad.profile_id,
+        tad.profile_id::string as profile_id,
         dtq.question_id,
         tad.answer_id,
         tad.endpoint,
@@ -100,6 +99,58 @@ final as (
             on tad.question_id = dtq.question_id
         left join salesforce_user as su
             on tad.manager_email = su.email
+),
+
+gs_csat_data as (
+    select
+        -- IDs
+        cast(user_answer_id as varchar) as unique_record_id,
+        cast(survey_id as varchar) as survey_id,
+        cast(company_id as varchar) as organization_id,
+        null as entity_id,
+        null as sf_manager_id,
+        null as org_country_key,
+        cast(person_id as varchar) as profile_id,
+        cast(question_id as varchar) as question_id,
+        null as answer_id,
+        null as endpoint,
+        -- Strings
+        null as country_name,
+        null as profile_email,
+        null as obm_email,
+        null as csm_email,
+        null as manager_email,
+        null as manager_type,
+        null as survey_type,
+        null as question_title,
+        null as question_category,
+        score_type as answer_type,
+        null as answer_type_category,
+        cast(csat_percent as varchar) as answer_value,
+        comment as answer_value_text,
+        -- Numerics
+        csat_score as answer_value_numeric,
+        null as question_order,
+        -- Booleans 
+        cast(null as boolean) as is_csm_question,
+        cast(null as boolean) as is_obm_question,
+        cast(null as boolean) as is_pim_question,
+        cast(null as boolean) as is_onboarding_question,
+        cast(null as boolean) as is_platform_question,
+        cast(null as boolean) as is_last_submission, 
+        cast(null as boolean) as is_last_platform_rating, 
+        -- Timestamps
+        responded_date as submitted_at,
+        modified_at as updated_at
+    from {{ ref('stg_gainsight_deel__csat') }}
+),
+
+final as (
+    select *
+    from typeform_data
+    union all
+    select *
+    from gs_csat_data
 )
 
 select *

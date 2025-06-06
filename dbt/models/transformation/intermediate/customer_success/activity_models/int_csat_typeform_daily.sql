@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'customer_success',
     tags = ['daily']
   )
@@ -19,6 +19,7 @@ csat_typeform_submissions as ( -- import CSAT Typeform data and aggregate by sur
         submitted_at::date as submitted_date,
         survey_id,
         organization_id,
+        unique_record_id,
         sf_manager_id,
         endpoint,
         sum(iff(is_csm_question, answer_value, null)) as csat_rate_csm,
@@ -32,7 +33,7 @@ csat_typeform_submissions as ( -- import CSAT Typeform data and aggregate by sur
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['date', 'survey_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['date', 'survey_id', 'unique_record_id']) }} as unique_key,
         date,
         survey_id,
         endpoint,

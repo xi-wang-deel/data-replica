@@ -16,3 +16,4 @@ sources:
       - name: company
       - name: user
       - name: da_picklist
+      - name: csat_survey_response

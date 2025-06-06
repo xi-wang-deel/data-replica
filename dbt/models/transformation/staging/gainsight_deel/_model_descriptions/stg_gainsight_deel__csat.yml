@@ -1,0 +1,100 @@
+version: 2
+
+models:
+  - name: stg_gainsight_deel__csat
+    config:
+      group: customer_success
+    description: |
+      This model is for staging the gainsight_customer_success.csat_survey_response source.
+
+    columns:
+      - name: gsid
+        description: |
+          {{ doc("stg_gainsight_deel__csat__gsid") }}
+
+      - name: survey_id
+        description: |
+          {{ doc("stg_gainsight_deel__csat__survey_id") }}
+
+      - name: person_id
+        description: |
+          {{ doc("stg_gainsight_deel__csat__person_id") }}
+
+      - name: question_id
+        description: |
+          {{ doc("stg_gainsight_deel__csat__question_id") }}
+
+      - name: user_answer_id
+        description: |
+          {{ doc("stg_gainsight_deel__csat__user_answer_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: company_id
+        description: |
+          {{ doc("stg_gainsight_deel__csat__company_id") }}
+
+      - name: language_id
+        description: |
+          {{ doc("stg_gainsight_deel__csat__language_id") }}
+
+      - name: participant_id
+        description: |
+          {{ doc("stg_gainsight_deel__csat__participant_id") }}
+
+      - name: company_person_id
+        description: |
+          {{ doc("stg_gainsight_deel__csat__company_person_id") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_gainsight_deel__csat__email") }}
+
+      - name: role
+        description: |
+          {{ doc("stg_gainsight_deel__csat__role") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_gainsight_deel__csat__name") }}
+
+      - name: score_type
+        description: |
+          {{ doc("stg_gainsight_deel__csat__score_type") }}
+
+      - name: comment
+        description: |
+          {{ doc("stg_gainsight_deel__csat__comment") }}
+
+      - name: csat_percent
+        description: |
+          {{ doc("stg_gainsight_deel__csat__csat_percent") }}
+
+      - name: csat_score
+        description: |
+          {{ doc("stg_gainsight_deel__csat__csat_score") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_gainsight_deel__csat__created_at") }}
+
+      - name: modified_by
+        description: |
+          {{ doc("stg_gainsight_deel__csat__modified_by") }}
+
+      - name: modified_at
+        description: |
+          {{ doc("stg_gainsight_deel__csat__modified_at") }}
+
+      - name: responded_date
+        description: |
+          {{ doc("stg_gainsight_deel__csat__responded_date") }}
+
+      - name: created_by
+        description: |
+          {{ doc("stg_gainsight_deel__csat__created_by") }}
+
+      - name: deleted
+        description: |
+          {{ doc("stg_gainsight_deel__csat__deleted") }}
