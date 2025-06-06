@@ -9,23 +9,27 @@
 
 with final as (
     select
-        job_postings_id,
-        created_by_hris_organization_user_id,
-        updated_by_hris_organization_user_id,
-        organization_id,
-        application_form_id,
-        job_id,
-        status_enum,
-        published_at,
-        title,
-        richtext_description,
-        is_visible_on_career_page,
-        is_compensation_visible,
-        deleted_at,
-        created_at
-    from {{ ref('stg_deel_ats__job_postings') }}
-    where status_enum = 'PUBLISHED'
-
+        {{ dbt_utils.generate_surrogate_key(['post.job_postings_id', 'pub.job_board_id']) }} as unique_key,
+        post.job_postings_id,
+        pub.job_board_id,
+        post.created_by_hris_organization_user_id,
+        post.updated_by_hris_organization_user_id,
+        post.organization_id,
+        post.application_form_id,
+        post.job_id,
+        st.state_slug as job_posting_current_state,
+        post.published_at,
+        post.title,
+        post.richtext_description,
+        post.is_visible_on_career_page,
+        post.is_compensation_visible,
+        post.created_at,
+        post.deleted_at
+    from {{ ref('stg_deel_ats__job_postings') }} as post
+        left join {{ ref('stg_deel_ats__job_posting_publications') }} as pub
+            on post.job_postings_id = pub.job_posting_id
+        left join {{ ref('stg_deel_ats__job_posting_publication_states') }} as st
+            on pub.current_state_id = st.job_posting_publication_states_id
 )
 
 select *

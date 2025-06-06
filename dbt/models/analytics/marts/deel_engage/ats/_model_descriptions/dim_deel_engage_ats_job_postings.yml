@@ -7,12 +7,20 @@ models:
     description: |
       This model contains job postings data. It can be joined to the Applications model and will include application forms data as well 
     columns:
-      - name: job_postings_id
+      - name: unique_key
         description: |
-          {{ doc("stg_deel_ats__job_postings__job_postings_id") }}
+          {{ doc("dim_deel_engage_ats_job_postings__unique_key") }}    
         data_tests:
           - unique
           - not_null
+
+      - name: job_postings_id
+        description: |
+          {{ doc("stg_deel_ats__job_postings__job_postings_id") }}
+
+      - name: job_board_id
+        description: |
+          {{ doc("stg_deel_ats__job_posting_publications__job_board_id") }}
 
       - name: created_by_hris_organization_user_id
         description: |
@@ -34,9 +42,9 @@ models:
         description: |
           {{ doc("stg_deel_ats__job_postings__job_id") }}
       
-      - name: status_enum
+      - name: job_posting_current_state
         description: |
-          {{ doc("stg_deel_ats__job_postings__status_enum") }}
+          {{ doc("stg_deel_ats__job_posting_publication_states__state_slug") }}
       
       - name: richtext_description
         description: |

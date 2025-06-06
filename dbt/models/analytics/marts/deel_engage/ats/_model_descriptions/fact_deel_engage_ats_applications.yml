@@ -8,12 +8,16 @@ models:
       This model contains ATS Applications data 
 
     columns:
-      - name: application_activities_id
+      - name: unique_key
         description: |
-          {{ doc("stg_deel_ats__application_activities__application_activities_id") }}
+          {{ doc("fact_deel_engage_ats_applications__unique_key") }}
         data_tests:
           - unique
           - not_null
+
+      - name: application_activities_id
+        description: |
+          {{ doc("stg_deel_ats__application_activities__application_activities_id") }}
   
       - name: numeric_id
         description: |

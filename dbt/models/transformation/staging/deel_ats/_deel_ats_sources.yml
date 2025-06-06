@@ -21,3 +21,10 @@ sources:
       - name: organization_features
       - name: application_interview_plan_stages
       - name: interview_plans
+      - name: job_boards
+      - name: job_posting_publications
+      - name: job_posting_publication_states
+      - name: job_criterias
+      - name: application_jobs_criterias_matchings
+      - name: candidate_tags
+      - name: reasons

@@ -60,10 +60,10 @@ view: dim_deel_engage_ats_job_postings {
     description: "ATS Job Postings - Job ID"
   }
 
-  dimension: status_enum {
+  dimension: job_posting_current_state {
     type: string
-    sql: ${TABLE}.status_enum ;;
-    description: "ATS Job Postings - Status enum"
+    sql: ${TABLE}.job_posting_current_state ;;
+    description: "ATS Job Postings - Job Posting Current State"
   }
 
   dimension_group: published_at {
@@ -91,12 +91,6 @@ view: dim_deel_engage_ats_job_postings {
     type: string
     sql: ${TABLE}.richtext_description ;;
     description: "ATS Job Postings - Description"
-  }
-
-  dimension: is_visible_on_career_page {
-    type: yesno
-    sql: ${TABLE}.is_visible_on_career_page ;;
-    description: "ATS Job Postings - Boolean flag, is visible on the career page"
   }
 
   dimension: is_compensation_visible {
