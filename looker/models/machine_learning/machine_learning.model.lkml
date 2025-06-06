@@ -86,6 +86,42 @@ explore: organization_product_recommendations {
   }
 }
 
+# Product recommendations
+explore: sales_product_recommendations {
+  view_label: "» Sales Product Recommendations"
+
+  join: dim_organization {
+    from: dim_organization
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${sales_product_recommendations.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
+  join: salesforce_users {
+    from: salesforce_users
+    view_label: "Customer Success Manager"
+    type: left_outer
+    relationship: many_to_one
+    fields: [salesforce_users.manager_name]
+    sql_on: ${dim_organization.csm_id} = ${salesforce_users.user_id} ;;
+  }
+
+  join: dim_product_features {
+    from: dim_product_features
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${sales_product_recommendations.product} = ${dim_product_features.feature_name} ;;
+  }
+
+  join: organization_country {
+    from: dim_country
+    type: left_outer
+    sql_on: coalesce(${dim_organization.billing_country_code}, ${dim_organization.legal_entity_country_code}) = ${organization_country.alpha_2};;
+    relationship: many_to_one
+  }
+}
+
 explore: prospects_product_recommendations {
   view_label: "» Prospects Product Recommendations"
 
