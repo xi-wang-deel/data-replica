@@ -489,7 +489,3 @@ Count the nunber of rejection events from payroll event steps
 {% docs rpt_payroll_quality_by_contract__was_payroll_cycle_approved %}
 TRUE if there is a payroll cycle approval timestamp, FALSE if cycle was never approved
 {% enddocs %}
-
-{% docs rpt_payroll_quality_by_contract__cycle_rerun_driver %}
-The rerun driver of the entire cycle, if the cycle has a balance split between Client and Deel rerun it will be marked as Neutral
-{% enddocs %}

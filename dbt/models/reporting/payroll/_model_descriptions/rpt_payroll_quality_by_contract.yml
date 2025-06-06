@@ -476,8 +476,3 @@ models:
         description: |
           {{ doc("rpt_payroll_quality_by_contract__was_payroll_cycle_approved") }}
 
-      - name: cycle_rerun_driver
-        description: |
-          {{ doc("rpt_payroll_quality_by_contract__cycle_rerun_driver") }}
-
-

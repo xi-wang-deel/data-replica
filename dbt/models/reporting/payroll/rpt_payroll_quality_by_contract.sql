@@ -40,8 +40,6 @@ liability_items as (
         payroll_event_version,
         third_party_name,
         third_party_payer,
-        liability_report_created_at,
-        dense_rank() over (partition by payroll_event_id order by liability_report_created_at asc) as rank_first,
         lag(third_party_payer) over (partition by payroll_event_id, third_party_id order by payroll_event_version asc) as pre_payer,
         reference1,
         lag(reference1) over (partition by payroll_event_id, third_party_id order by payroll_event_version asc) as pre_reference1,
@@ -54,27 +52,25 @@ liability_items as (
 compare_report as (
     select
         *,
-        (third_party_payer is distinct from pre_payer) as has_change_payer,
-        (reference1 is distinct from pre_reference1) as has_change_reference,
-        (amount is distinct from pre_amount) as has_change_amount,
-        iff(
-            rank_first = 1,
-            false,
-            (
-                (third_party_payer is distinct from pre_payer)
-                or (reference1 is distinct from pre_reference1)
-                or (amount is distinct from pre_amount)
-            )
-        ) as has_change_item
+        coalesce(third_party_payer = pre_payer, false) as no_change_payer,
+        coalesce(reference1 = pre_reference1, false) as no_change_reference,
+        coalesce(amount = pre_amount, false) as no_change_amount,
+        coalesce(
+            third_party_payer = pre_payer
+            and reference1 = pre_reference1
+            and amount = pre_amount, false
+        ) as no_change_item
+
     from liability_items
 ),
 
 count_reports_content_changed as (
     select
         payroll_event_id,
-        count(distinct case when has_change_item = true then deel_liability_report_id end) as count_liabilities_content_changed
+        count(distinct deel_liability_report_id) as count_liabilities_content_changed
 
     from compare_report
+    where no_change_item = false
     group by payroll_event_id
 ),
 
@@ -90,8 +86,8 @@ g2n_reports as (
         g2n_total_employees,
         lag(g2n_total_employees) over (partition by payroll_event_external_id order by g2n_created_at asc) as pre_g2n_total_employees,
         order_g2n_per_payroll_cycle,
-        g2n_created_at,
-        row_number() over (partition by payroll_event_external_id order by g2n_created_at asc) as rank_first
+        g2n_created_at
+
 
     from {{ ref('int_g2n_reports') }}
 ),
@@ -99,25 +95,25 @@ g2n_reports as (
 compare_g2n as (
     select
         *,
-        (net_salaries is distinct from pre_net_salaries) as g2n_change_salaries,
-        (liabilities is distinct from pre_liabilities) as g2n_change_liabilities,
-        (g2n_total_employees is distinct from pre_g2n_total_employees) as g2n_change_employees,
-        iff(
-            rank_first = 1,
-            false,
-            (net_salaries is distinct from pre_net_salaries)
-            or (liabilities is distinct from pre_liabilities)
-            or (g2n_total_employees is distinct from pre_g2n_total_employees)
-        ) as has_g2n_change
+        coalesce(net_salaries = pre_net_salaries, false) as no_change_salaries,
+        coalesce(liabilities = pre_liabilities, false) as no_change_liabilities,
+        coalesce(g2n_total_employees = pre_g2n_total_employees, false) as no_change_employees,
+        coalesce(
+            net_salaries = pre_net_salaries
+            and liabilities = pre_liabilities
+            and g2n_total_employees = pre_g2n_total_employees, false
+        ) as no_change_report
+
     from g2n_reports
 ),
 
 count_g2n_content_changed as (
     select
         payroll_event_id,
-        count(distinct case when has_g2n_change = true then g2n_report_id end) as count_g2n_content_changed
+        count(distinct g2n_report_id) as count_g2n_content_changed
 
     from compare_g2n
+    where no_change_report = false
     group by payroll_event_id
 ),
 
@@ -301,40 +297,6 @@ rerun_agg as (
     group by payroll_event_id
 ),
 
-rerun_rank as (
-    select
-        payroll_event_id,
-        rerun_driver,
-        count(unique_key) as count_reruns,
-        count(unique_key) / sum(count_reruns) over (partition by payroll_event_id) as rerun_pct
-
-    from rerun
-    group by
-        payroll_event_id,
-        rerun_driver
-    order by payroll_event_id
-),
-
-rerun_driver_flag as (
-    select
-        payroll_event_id,
-        max(case when rerun_pct = 0.5 then 1 else 0 end) as has_tie
-    from rerun_rank
-    group by payroll_event_id
-),
-
-rerun_label as (
-    select
-        rr.payroll_event_id,
-        case
-            when rdf.has_tie = 1 then 'Neutral'
-            else rr.rerun_driver
-        end as cycle_rerun_driver
-    from rerun_rank as rr
-        inner join rerun_driver_flag as rdf on rr.payroll_event_id = rdf.payroll_event_id
-    qualify row_number() over (partition by rr.payroll_event_id order by rr.rerun_pct desc) = 1
-),
-
 variances as (
     select
         g2n_report_item_variance_id,
@@ -416,26 +378,7 @@ quality_join as (
             as was_payroll_submission_late,
         datediff(day, pc.expected_payroll_submission_date, pc.last_payroll_submitted_at) as payroll_submission_datediff,
         datediff(day, pp.expected_payslips_published_date, pp.last_payslip_published_at) as payslip_publishing_datediff,
-        iff(
-            pp.experience_type = 'EOR',
-            true,
-            iff(
-                was_payroll_submission_late = true,
-                true,
-                coalesce(
-                    date_trunc(day, pc.last_payroll_published_at) <= pc.expected_payroll_publishing_date,
-                    false
-                )
-            )
-        ) as was_payroll_published_ontime_check,
-        iff(
-            pp.experience_type = 'EOR',
-            true,
-            coalesce(
-                date_trunc(day, pc.last_payroll_published_at) <= pc.expected_payroll_publishing_date,
-                false
-            )
-        )
+        iff(pp.experience_type = 'EOR', true, coalesce(date_trunc(day, pc.last_payroll_published_at) <= pc.expected_payroll_publishing_date, false))
             as was_payroll_published_ontime,
         coalesce(pc.last_payroll_published_at is null and fs.entity_first_submitted_at < pc.cycle_start_date, false)
             as was_payroll_not_published,
@@ -461,7 +404,6 @@ quality_join as (
             when pp.expected_payslips_published_date > current_date() then 'due_later'
         end as payslip_publishing_status,
         case
-            when pp.payroll_payment_method = 'SELF' then 'self_payment'
             when pc.expected_pay_date is null then 'missing_calendar'
             when coalesce(pr.request_created_at, pp.last_request_created_at) is null then 'missing_payment'
             when date_trunc(day, coalesce(pr.request_created_at, pp.last_request_created_at)) <= pc.expected_pay_date then 'on_time'
@@ -479,31 +421,12 @@ quality_join as (
         coalesce(pd.count_packages_rejected > 0, false) as has_package_rejected,
         payslip_publishing_status = 'late' or payslip_publishing_status = 'overdue' as is_payslip_published_late,
         coalesce(r.count_rejection > 0, false) as was_rejected,
-        iff(
-            rl.cycle_rerun_driver in ('Client Driven', 'Neutral'),
-            false,
-            coalesce(r.count_rejected_by_client > 0, false)
-        ) as was_rejected_by_client,
-        iff(
-            rl.cycle_rerun_driver in ('Client Driven', 'Neutral'),
-            false,
-            coalesce(r.count_rejected_by_client >= 2, false)
-        ) as was_rejected_by_client_2plus,
+        coalesce(r.count_rejected_by_client > 0, false) as was_rejected_by_client,
+        coalesce(r.count_rejected_by_client >= 2, false) as was_rejected_by_client_2plus,
         coalesce(pc.first_payroll_reverted_at is not null, false) as was_payroll_reverted,
-        iff(
-            pp.payroll_payment_method = 'SELF',
-            true,
-            coalesce(
-                date_trunc(day, coalesce(pr.request_created_at, pp.last_request_created_at)) <= pc.expected_pay_date,
-                false
-            )
-        ) as was_payment_ontime,
+        coalesce(date_trunc(day, coalesce(pr.request_created_at, pp.last_request_created_at)) <= pc.expected_pay_date, false) as was_payment_ontime,
         coalesce(cc.error_pcc_messages_per_contract > 0, false) as has_customer_contact,
-        iff(
-            rl.cycle_rerun_driver in ('Client Driven', 'Neutral'),
-            true,
-            coalesce(gcc.count_g2n_content_changed = 0, false)
-        ) as has_single_g2n_uploaded,
+        coalesce(gcc.count_g2n_content_changed, false) as has_single_g2n_uploaded,
         coalesce(gc.count_g2n > 2, false) as g2n_regen_over_2,
         coalesce(pd.count_payslips_uploaded_after_publishing_date > 0, false) as has_payslip_reuploaded_after_publishing_date,
         gc.count_g2n,
@@ -513,21 +436,9 @@ quality_join as (
         lr.count_liability,
         lr.count_liability_packages,
         rcc.count_liabilities_content_changed,
-        iff(
-            rl.cycle_rerun_driver in ('Client Driven', 'Neutral'),
-            false,
-            coalesce(rcc.count_liabilities_content_changed >= 2, false)
-        ) as liability_content_changed_2plus,
-        iff(
-            rl.cycle_rerun_driver in ('Client Driven', 'Neutral'),
-            false,
-            coalesce(gcc.count_g2n_content_changed >= 2, false)
-        ) as has_g2n_content_changed_2plus,
-        iff(
-            rl.cycle_rerun_driver in ('Client Driven', 'Neutral'),
-            true,
-            coalesce(rcc.count_liabilities_content_changed = 0, false)
-        ) as has_single_liability_uploaded,
+        coalesce(rcc.count_liabilities_content_changed > 2, false) as liability_content_changed_2plus,
+        coalesce(gcc.count_g2n_content_changed > 2, false) as has_g2n_content_changed_2plus,
+        coalesce(rcc.count_liabilities_content_changed = 1, false) as has_single_liability_uploaded,
         r.count_rejection,
         r.count_rejected_by_client,
         i.count_items_adjusted_on_payroll_report,
@@ -549,8 +460,7 @@ quality_join as (
         ea.prm_assigned_email,
         ea.prm_assigned_name,
         cre.count_rejection_events,
-        coalesce(pc.first_payroll_approved_at is not null or pc.experience_type = 'EOR', false) as was_payroll_cycle_approved,
-        rl.cycle_rerun_driver
+        coalesce(pc.first_payroll_approved_at is not null or pc.experience_type = 'EOR', false) as was_payroll_cycle_approved
     from
         {{ ref('fact_payroll_processing') }} as pp
         left join
@@ -616,8 +526,6 @@ quality_join as (
             on pp.payroll_event_id = cre.payroll_event_id
         left join deelers as dl
             on pp.contract_oid = dl.contract_oid
-        left join rerun_label as rl
-            on pp.payroll_event_id = rl.payroll_event_id
     -- filtering out internal Deel contracts
     where dl.contract_oid is null
 ),
@@ -652,7 +560,7 @@ quality_cat as (
             when
                 has_payslip_published_ontime = true
                 and was_payment_ontime = true
-                and was_payroll_published_ontime_check = true
+                and was_payroll_published_ontime = true
                 then 'perfect'
             else 'satisfactory'
         end as payroll_external_timeliness,
@@ -694,8 +602,7 @@ quality_cat as (
                 and was_payment_ontime = true
                 and has_single_g2n_uploaded = true
                 and has_single_liability_uploaded = true
-                -- updated field for nesting logic
-                and was_payroll_published_ontime_check = true
+                and was_payroll_published_ontime = true
                 -- and has_termination_completed_ontime
                 -- and has_timeoff_completed_ontime
                 -- and has_datachange_completed_ontime
@@ -707,8 +614,8 @@ quality_cat as (
 
 final as (
     select
-    -- IDs
-    /* employee / employment fields */
+        -- IDs
+        /* employee / employment fields */
         unique_key,
         employment_payroll_event_id,
         employment_id,
@@ -742,7 +649,6 @@ final as (
         experience_type,
         cycle_action_state,
         payroll_payment_method,
-        cycle_rerun_driver,
         /* client fields */
         payroll_organization_name,
         payroll_legal_entity_name,
