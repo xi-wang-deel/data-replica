@@ -111,9 +111,12 @@ unioned_changes as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key (['worker_id', 'category', 'field_name', 'attribution_order'] ) }} as unique_key,
-        *
-    from unioned_changes
+        {{ dbt_utils.generate_surrogate_key (['u.worker_id', 'u.category', 'u.field_name', 'u.attribution_order'] ) }} as unique_key,
+        u.*,
+        coalesce(coalesce(hc.actual_end_date, hc.termination_end_date) < u.changed_at, false) as was_changed_after_termination
+    from unioned_changes as u
+        left join {{ ref('dim_deel_employees_hris_cleaned') }} as hc
+            on u.worker_id = hc.worker_id
 )
 
 select * from final

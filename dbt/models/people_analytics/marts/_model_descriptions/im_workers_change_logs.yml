@@ -46,3 +46,7 @@ models:
       - name: attribution_order
         description: |
           {{ doc("im_workers_change_logs__attribution_order") }}
+
+      - name: was_changed_after_termination
+        description: |
+          {{ doc("im_workers_change_logs__was_changed_after_termination") }}
