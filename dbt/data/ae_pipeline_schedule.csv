@@ -90,27 +90,69 @@ assignment_start_date,assignment_end_date,assignee_name,assignee_email,slack_use
 2025-03-10,2025-03-16,Nilay Turmen,nilay.turmen@deel.com,U07LB9R6919,minus
 2025-03-17,2025-03-23,Floss Pearson,florence.taylor@deel.com,U07ABDZ5AMC,minus
 2025-03-17,2025-03-23,Hannah Webb,hannah.webb@deel.com,U06EM108TKJ,plus
-2025-03-24,2025-03-30,Kadir Şenkaya,kadir.senkaya@deel.com,U05RNF03MN3
-2025-03-24,2025-03-30,Paty Gilbon,ana.gilbon@deel.com,U088873L48N
-2025-03-31,2025-04-06,Isin Pesch,isin.pesch@deel.com,U051QDM762V
-2025-03-31,2025-04-06,Joao Pedro Ducatti,joaopedro.ducatti@deel.com,U05H5BBV8H2
-2025-04-07,2025-04-13,Petter Premberg,petter.premberg@deel.com,U04KBREFN0Z
-2025-04-07,2025-04-13,Alain Mikael Alafriz,alain.alafriz@deel.com,U05LV7MKGKT
-2025-04-14,2025-04-20,Carlos Lopez,carlos.lopez@deel.com,U07MDNRK5V4
-2025-04-14,2025-04-20,Kevyn Borges,kevyn.borges@deel.com,U044KT6KV9R
-2025-04-21,2025-04-27,Kadir Şenkaya,kadir.senkaya@deel.com,U05RNF03MN3
-2025-04-21,2025-04-27,Marlon Moro,marlon.moro@deel.com,U075VQMKL15
-2025-04-28,2025-05-04,Nilay Turmen,nilay.turmen@deel.com,U07LB9R6919
-2025-04-28,2025-05-04,Hannah Webb,hannah.webb@deel.com,U06EM108TKJ
-2025-05-05,2025-05-11,Aaron Hockey,aaron.hockey@deel.com,U055JM3494J
-2025-05-05,2025-05-11,Paty Gilbon,ana.gilbon@deel.com,U088873L48N
-2025-05-12,2025-05-18,Isin Pesch,isin.pesch@deel.com,U051QDM762V
-2025-05-12,2025-05-18,Joao Pedro Ducatti,joaopedro.ducatti@deel.com,U05H5BBV8H2
-2025-05-19,2025-05-25,Petter Premberg,petter.premberg@deel.com,U04KBREFN0Z
-2025-05-19,2025-05-25,Alain Mikael Alafriz,alain.alafriz@deel.com,U05LV7MKGKT
-2025-05-26,2025-06-01,Carlos Lopez,carlos.lopez@deel.com,U07MDNRK5V4
-2025-05-26,2025-06-01,Kevyn Borges,kevyn.borges@deel.com,U044KT6KV9R
-2025-06-02,2025-06-08,Aaron Hockey,aaron.hockey@deel.com,U055JM3494J
-2025-06-02,2025-06-08,Marlon Moro,marlon.moro@deel.com,U075VQMKL15
-2025-06-09,2025-06-15,Nilay Turmen,nilay.turmen@deel.com,U07LB9R6919
-2025-06-09,2025-06-15,Hannah Webb,hannah.webb@deel.com,U06EM108TKJ
+2025-03-24,2025-03-30,Kadir Şenkaya,kadir.senkaya@deel.com,U05RNF03MN3,
+2025-03-24,2025-03-30,Paty Gilbon,ana.gilbon@deel.com,U088873L48N,
+2025-03-31,2025-04-06,Isin Pesch,isin.pesch@deel.com,U051QDM762V,
+2025-03-31,2025-04-06,Joao Pedro Ducatti,joaopedro.ducatti@deel.com,U05H5BBV8H2,
+2025-04-07,2025-04-13,Petter Premberg,petter.premberg@deel.com,U04KBREFN0Z,
+2025-04-07,2025-04-13,Alain Mikael Alafriz,alain.alafriz@deel.com,U05LV7MKGKT,
+2025-04-14,2025-04-20,Carlos Lopez,carlos.lopez@deel.com,U07MDNRK5V4,
+2025-04-14,2025-04-20,Kevyn Borges,kevyn.borges@deel.com,U044KT6KV9R,
+2025-04-21,2025-04-27,Kadir Şenkaya,kadir.senkaya@deel.com,U05RNF03MN3,
+2025-04-21,2025-04-27,Marlon Moro,marlon.moro@deel.com,U075VQMKL15,
+2025-04-28,2025-05-04,Nilay Turmen,nilay.turmen@deel.com,U07LB9R6919,
+2025-04-28,2025-05-04,Hannah Webb,hannah.webb@deel.com,U06EM108TKJ,
+2025-05-05,2025-05-11,Aaron Hockey,aaron.hockey@deel.com,U055JM3494J,
+2025-05-05,2025-05-11,Paty Gilbon,ana.gilbon@deel.com,U088873L48N,
+2025-05-12,2025-05-18,Isin Pesch,isin.pesch@deel.com,U051QDM762V,
+2025-05-12,2025-05-18,Joao Pedro Ducatti,joaopedro.ducatti@deel.com,U05H5BBV8H2,
+2025-05-19,2025-05-25,Petter Premberg,petter.premberg@deel.com,U04KBREFN0Z,
+2025-05-19,2025-05-25,Alain Mikael Alafriz,alain.alafriz@deel.com,U05LV7MKGKT,
+2025-05-26,2025-06-01,Carlos Lopez,carlos.lopez@deel.com,U07MDNRK5V4,
+2025-05-26,2025-06-01,Kevyn Borges,kevyn.borges@deel.com,U044KT6KV9R,
+2025-06-02,2025-06-08,Aaron Hockey,aaron.hockey@deel.com,U055JM3494J,
+2025-06-02,2025-06-08,Marlon Moro,marlon.moro@deel.com,U075VQMKL15,
+2025-06-09,2025-06-15,Nilay Turmen,nilay.turmen@deel.com,U07LB9R6919,
+2025-06-09,2025-06-15,Hannah Webb,hannah.webb@deel.com,U06EM108TKJ,
+2025-06-16,2025-06-22,Aaron Hockey,aaron.hockey@deel.com,U055JM3494J,
+2025-06-16,2025-06-22,Paty Gilbon,ana.gilbon@deel.com,U088873L48N,
+2025-06-23,2025-06-29,Isin Pesch,isin.pesch@deel.com,U051QDM762V,
+2025-06-23,2025-06-29,Kelly Yogui,kelly.yogui@deel.com,U08P49XA66P,
+2025-06-30,2025-07-06,Petter Premberg,petter.premberg@deel.com,U04KBREFN0Z,
+2025-06-30,2025-07-06,Alain Mikael Alafriz,alain.alafriz@deel.com,U05LV7MKGKT,
+2025-07-07,2025-07-13,Carlos Lopez,carlos.lopez@deel.com,U07MDNRK5V4,
+2025-07-07,2025-07-13,Kevyn Borges,kevyn.borges@deel.com,U044KT6KV9R,
+2025-07-14,2025-07-20,Aaron Hockey,aaron.hockey@deel.com,U055JM3494J,
+2025-07-14,2025-07-20,Marlon Moro,marlon.moro@deel.com,U075VQMKL15,
+2025-07-21,2025-07-27,Nilay Turmen,nilay.turmen@deel.com,U07LB9R6919,
+2025-07-21,2025-07-27,Hannah Webb,hannah.webb@deel.com,U06EM108TKJ,
+2025-07-28,2025-08-03,Joao Pedro Ducatti,joaopedro.ducatti@deel.com,U05H5BBV8H2,
+2025-07-28,2025-08-03,Floris Eeken,floris.eeken@deel.com,U08M1NN0B1T,
+2025-08-04,2025-08-10,Aaron Hockey,aaron.hockey@deel.com,U055JM3494J,
+2025-08-04,2025-08-10,Paty Gilbon,ana.gilbon@deel.com,U088873L48N,
+2025-08-11,2025-08-17,Isin Pesch,isin.pesch@deel.com,U051QDM762V,
+2025-08-11,2025-08-17,Kelly Yogui,kelly.yogui@deel.com,U08P49XA66P,
+2025-08-18,2025-08-24,Petter Premberg,petter.premberg@deel.com,U04KBREFN0Z,
+2025-08-18,2025-08-24,Alain Mikael Alafriz,alain.alafriz@deel.com,U05LV7MKGKT,
+2025-08-25,2025-08-31,Carlos Lopez,carlos.lopez@deel.com,U07MDNRK5V4,
+2025-08-25,2025-08-31,Kevyn Borges,kevyn.borges@deel.com,U044KT6KV9R,
+2025-09-01,2025-09-07,Aaron Hockey,aaron.hockey@deel.com,U055JM3494J,
+2025-09-01,2025-09-07,Marlon Moro,marlon.moro@deel.com,U075VQMKL15,
+2025-09-08,2025-09-14,Nilay Turmen,nilay.turmen@deel.com,U07LB9R6919,
+2025-09-08,2025-09-14,Hannah Webb,hannah.webb@deel.com,U06EM108TKJ,
+2025-09-15,2025-09-21,Lucas Peres,lucas.manzatto@deel.com,U08P4MCFSCC,
+2025-09-15,2025-09-21,Pablo Martinez,pablo.martinez@deel.com,U08JVUEA6G6,
+2025-09-22,2025-09-28,Aaron Hockey,aaron.hockey@deel.com,U055JM3494J,
+2025-09-22,2025-09-28,Paty Gilbon,ana.gilbon@deel.com,U088873L48N,
+2025-09-29,2025-10-05,Isin Pesch,isin.pesch@deel.com,U051QDM762V,
+2025-09-29,2025-10-05,Kelly Yogui,kelly.yogui@deel.com,U08P49XA66P,
+2025-10-06,2025-10-12,Petter Premberg,petter.premberg@deel.com,U04KBREFN0Z,
+2025-10-06,2025-10-12,Alain Mikael Alafriz,alain.alafriz@deel.com,U05LV7MKGKT,
+2025-10-13,2025-10-19,Carlos Lopez,carlos.lopez@deel.com,U07MDNRK5V4,
+2025-10-13,2025-10-19,Kevyn Borges,kevyn.borges@deel.com,U044KT6KV9R,
+2025-10-20,2025-10-26,Aaron Hockey,aaron.hockey@deel.com,U055JM3494J,
+2025-10-20,2025-10-26,Lucas Peres,lucas.manzatto@deel.com,U08P4MCFSCC,
+2025-10-27,2025-11-02,Nilay Turmen,nilay.turmen@deel.com,U07LB9R6919,
+2025-10-27,2025-11-02,Hannah Webb,hannah.webb@deel.com,U06EM108TKJ,
+2025-11-03,2025-11-09,Joao Pedro Ducatti,joaopedro.ducatti@deel.com,U05H5BBV8H2,
+2025-11-03,2025-11-09,Floris Eeken,floris.eeken@deel.com,U08M1NN0B1T,
