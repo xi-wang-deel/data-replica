@@ -489,6 +489,8 @@ final as (
             when sow.peo_contract_id is not null then 'deel_template'
             else 'no_template'
         end as job_scope_type,
+        scopes.title as peo_job_title,
+        scopes.content as scope,
 
         wl.work_location_name,
         wl.work_location_created_at

@@ -1857,3 +1857,11 @@ models:
       - name: work_location_created_at
         description: |
           {{ doc("stg_deel_public__entity_work_locations__created_at") }}
+
+      - name: peo_job_title
+        description: |
+          {{ doc("int_peo_contracts__peo_job_title") }}
+
+      - name: scope
+        description: |
+          {{ doc("int_peo_contracts__scope") }}

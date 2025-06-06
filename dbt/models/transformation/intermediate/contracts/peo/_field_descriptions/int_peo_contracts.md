@@ -377,3 +377,11 @@ Document code of 3rd document submitted for I9 Section 2
 {% docs int_peo_contracts__i9_document_3_document_category %}
 Document category (e.g. List A, List B, List C) of 3rd document submitted for I9 Section 2
 {% enddocs %}
+
+{% docs int_peo_contracts__peo_job_title %}
+Alternative PEO-scoped Job Title
+{% enddocs %}
+
+{% docs int_peo_contracts__scope %}
+PEO Job Scope
+{% enddocs %}

@@ -342,6 +342,20 @@ view: peo_contracts {
     description: "Job title of an employee"
   }
 
+  dimension: peo_job_title {
+    type: string
+    group_label: "Contract details"
+    description: "Alternative PEO-scoped Job Title"
+    sql: ${TABLE}.peo_job_title ;;
+  }
+
+  dimension: scope {
+    type: string
+    group_label: "Contract details"
+    description: "PEO Job Scope"
+    sql: ${TABLE}.scope ;;
+  }
+
   dimension: employee_email {
     type: string
     group_label: "Employee details"
