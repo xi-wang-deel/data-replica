@@ -77,3 +77,7 @@
 - name: popular_questions_calculation
   schedule_interval: "0 1 2 * *"
   description: "Runs the popular questions calculation project"
+
+- name: credit_control_analytics
+  schedule_interval: "0 1 2 * *"
+  description: "Runs the credit control analytics project"
