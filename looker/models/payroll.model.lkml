@@ -2739,4 +2739,19 @@ explore: fact_payroll_report_items {
     sql_on: ${fact_payroll_report_items.last_change_by} = ${dim_user.user_id} ;;
     fields: [dim_user.email]
   }
+
+  join: dim_organization {
+    view_label: "Payroll Organization - Dim Org Data" # adding it to get account_id to join dim_account_enriched
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_processing.payroll_organization_id} = ${dim_organization.organization_id} ;;
+    }
+
+  join: dim_account_enriched {
+    view_label: "Dim Account Enriched"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_organization.account_id} = ${dim_account_enriched.account_id} ;;
+  }
+
 }
