@@ -5,6 +5,7 @@ analytics,dbt/models/analytics/marts,connectivity,deel_ai
 analytics,dbt/models/analytics/marts,connectivity,platform
 analytics,dbt/models/analytics/marts,connectivity,product_growth
 analytics,dbt/models/analytics/marts,connectivity,ops_workbench
+analytics,dbt/models/analytics/marts,connectivity,notifications
 analytics,dbt/models/analytics/marts,contracts,contracts
 analytics,dbt/models/analytics/marts,contracts,deel_framework
 analytics,dbt/models/analytics/marts,contracts,eor
