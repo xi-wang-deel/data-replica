@@ -30,7 +30,7 @@ with int_workbench_tasks as (
         (assignee_id is not null) as has_assignee_id,
         iff(team_name = 'PaymentOps', 'Payment Operations', trim(team_name)) as team_name_cleaned,
         lower(replace(task_type_name, ' ', '_')) as task_type_name_cleaned,
-        iff(is_task_completed, completed_at, null) as resolution_time_end_at,
+        iff(is_task_completed, coalesce(sla_paused_at, completed_at), null) as resolution_time_end_at,
         coalesce(sla_started_at, least(moved_to_do_at, moved_in_progress_at), created_at) as resolution_time_start_at,
         datediff(second, created_at, resolution_time_end_at) as time_to_complete_calendar_seconds,
         datediff(second, resolution_time_start_at, resolution_time_end_at) as resolution_time_calendar_seconds,
@@ -52,13 +52,13 @@ tasks_from_google_sheet as (
         case
             {% for row in task_mapping %}
                 {% if row[3] == 'equals' %}
-                    when team_name_cleaned = '{{ row[2] }}' and task_type_name = '{{ row[1] }}'
+                    when task_type_name = '{{ row[1] }}'
                         then '{{ row[4] }}'
                 {% elif row[3] == 'contains' %}
-                    when team_name_cleaned = '{{ row[2] }}' and task_type_name ilike '%{{ row[1] | replace("'", "") }}%'
+                    when task_type_name ilike '%{{ row[1] | replace("'", "") }}%'
                         then '{{ row[4] }}'
                 {% elif row[3] == 'list' %}
-                    when team_name_cleaned = '{{ row[2] }}' and task_type_name in {{ row[1] }}
+                    when task_type_name in {{ row[1] }}
                         then '{{ row[4] }}'
                 {% elif row[3] == 'any' %}
                     when team_name_cleaned = '{{ row[2] }}'
@@ -69,13 +69,13 @@ tasks_from_google_sheet as (
         case
             {% for row in task_mapping %}
                 {% if row[3] == 'equals' %}
-                    when team_name_cleaned = '{{ row[2] }}' and task_type_name = '{{ row[1] }}' and (has_assignee_id or not {{ row[5] }}) -- if assignee id is required then has_assignee_id needs to be true, otherwise it can be true or false
+                    when task_type_name = '{{ row[1] }}' and (has_assignee_id or not {{ row[5] }}) -- if assignee id is required then has_assignee_id needs to be true, otherwise it can be true or false
                         then '{{ row[0] }}'
                 {% elif row[3] == 'contains' %}
-                    when team_name_cleaned = '{{ row[2] }}' and task_type_name ilike '%{{ row[1] | replace("'", "") }}%' and (has_assignee_id or not {{ row[5] }})
+                    when task_type_name ilike '%{{ row[1] | replace("'", "") }}%' and (has_assignee_id or not {{ row[5] }})
                         then '{{ row[0] }}'
                 {% elif row[3] == 'list' %}
-                    when team_name_cleaned = '{{ row[2] }}' and task_type_name in {{ row[1] }} and (has_assignee_id or not {{ row[5] }})
+                    when task_type_name in {{ row[1] }} and (has_assignee_id or not {{ row[5] }})
                         then '{{ row[0] }}'
                 {% elif row[3] == 'any' %}
                     when team_name_cleaned = '{{ row[2] }}' and (has_assignee_id or not {{ row[5] }})
@@ -91,10 +91,11 @@ tasks_from_google_sheet as (
         processing_time_calendar_seconds,
         resolution_time_business_seconds,
         processing_time_business_seconds,
-        resolution_time_sla_target_seconds,
-        processing_time_sla_target_seconds,
-        is_resolution_time_sla_target_in_business_hours,
-        is_processing_time_sla_target_in_business_hours
+        null as resolution_time_sla_target_seconds, -- all GSC task SLAs are processing time, not resolution time
+        sla_time_seconds_historic as processing_time_sla_target_seconds,
+        null as is_resolution_time_sla_target_in_business_hours,
+        is_sla_in_business_hours as is_processing_time_sla_target_in_business_hours,
+        is_breached_sla
 
     from int_workbench_tasks
     where task_type is not null
@@ -118,7 +119,8 @@ fincrime_tasks as (
         resolution_time_sla_target_seconds,
         processing_time_sla_target_seconds,
         is_resolution_time_sla_target_in_business_hours,
-        is_processing_time_sla_target_in_business_hours
+        is_processing_time_sla_target_in_business_hours,
+        is_breached_sla
     from int_workbench_tasks
     where
         task_type_name in ('Entity CDD', 'Contractor Entity CDD', 'US PAYROLL RFI')
@@ -145,7 +147,8 @@ fincrime_transaction_monitoring as (
         resolution_time_sla_target_seconds,
         processing_time_sla_target_seconds,
         is_resolution_time_sla_target_in_business_hours,
-        is_processing_time_sla_target_in_business_hours
+        is_processing_time_sla_target_in_business_hours,
+        is_breached_sla
     from int_workbench_tasks
     where
         source_type in ('TRANSACTION_MONITORING')
@@ -170,7 +173,8 @@ fintech_operations as (
         resolution_time_sla_target_seconds,
         processing_time_sla_target_seconds,
         is_resolution_time_sla_target_in_business_hours,
-        is_processing_time_sla_target_in_business_hours
+        is_processing_time_sla_target_in_business_hours,
+        is_breached_sla
     from int_workbench_tasks
     where
         team_name in ('FinTech Support ', 'PaymentOps')
@@ -227,14 +231,14 @@ final as (
         is_resolution_time_sla_target_in_business_hours,
         is_processing_time_sla_target_in_business_hours,
         iff(
-            is_resolution_time_sla_target_in_business_hours,
-            resolution_time_business_seconds > resolution_time_sla_target_seconds,
-            resolution_time_calendar_seconds > resolution_time_sla_target_seconds
+            resolution_time_sla_target_seconds is not null, -- check if the SLA applied is TPT or TRT
+            is_breached_sla,
+            null
         ) as is_resolution_time_sla_breached,
         iff(
-            is_processing_time_sla_target_in_business_hours,
-            processing_time_business_seconds > processing_time_sla_target_seconds,
-            processing_time_calendar_seconds > processing_time_sla_target_seconds
+            processing_time_sla_target_seconds is not null,
+            is_breached_sla,
+            null
         ) as is_processing_time_sla_breached,
 
         -- Primary key

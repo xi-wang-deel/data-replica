@@ -20,20 +20,22 @@ int_jira_slas as (
         case
             when sla_name = 'Total Processing Time - GSC'
                 then 1
-            when sla_name = 'Total Processing Time'
-                then 2
             when sla_name = 'Department Processing Time'
+                then 2
+            when sla_name = 'Total Processing Time'
                 then 3
             else 4
         end as processing_time_sla_rank,
         case
-            when sla_name = 'Total Resolution Time'
+            when sla_name = 'Department Resolution Time'
                 then 1
-            when sla_name = 'Time to done'
+            when sla_name = 'Total Resolution Time'
                 then 2
             when sla_name = 'Time to resolution'
                 then 3
-            else 4
+            when sla_name = 'Time to done'
+                then 4
+            else 5
         end as resolution_time_sla_rank
     from {{ ref('int_jira_deel__slas') }}
     where
@@ -46,6 +48,8 @@ int_jira_slas as (
 jira_issues_and_slas as (
     select
         i.*,
+        max(case when s.sla_category = 'total_resolution_time' then s.sla_name end) as resolution_time_sla_name, -- these are all set to business seconds as calendar seconds is inaccurate
+        max(case when s.sla_category = 'total_processing_time' then s.sla_name end) as processing_time_sla_name,
         max(case when s.sla_category = 'total_resolution_time' then s.elapsed_time_business_seconds_open end) as resolution_time_calendar_seconds, -- these are all set to business seconds as calendar seconds is inaccurate
         max(case when s.sla_category = 'total_processing_time' then s.elapsed_time_business_seconds_open end) as processing_time_calendar_seconds, -- these are all set to business seconds as calendar seconds is inaccurate
         max(case when s.sla_category = 'total_resolution_time' then s.elapsed_time_business_seconds_open end) as resolution_time_business_seconds,
@@ -77,7 +81,9 @@ hrx_redline_requests as (
         resolution_time_sla_target_seconds,
         processing_time_sla_target_seconds,
         is_resolution_time_sla_breached,
-        is_processing_time_sla_breached
+        is_processing_time_sla_breached,
+        resolution_time_sla_name,
+        processing_time_sla_name
     from jira_issues_and_slas
     where
         (issue_type = 'Legal - EA/Redline' or oshd_request_type2 in ('EA Redlines', 'EA Redlines - HRX'))
@@ -89,8 +95,11 @@ techops_requests as (
         issue_key::string as issue_id,
         'TechOps' as team,
         team as operational_unit,
-        'internal_escalation' as task_type,
-        lower(replace(oshd_request_type2, ' ', '_')) as task_subtype,
+        lower(replace(
+            coalesce(split(issue_type, 'TechOps - ')[1], oshd_request_type2, 'other'),
+            ' ', '_'
+        )) as task_type,
+        null as task_subtype,
         created_at as started_at,
         resolved_at as completed_at,
         seconds_to_resolution as time_to_complete_calendar_seconds,
@@ -101,7 +110,9 @@ techops_requests as (
         resolution_time_sla_target_seconds,
         processing_time_sla_target_seconds,
         is_resolution_time_sla_breached,
-        is_processing_time_sla_breached
+        is_processing_time_sla_breached,
+        resolution_time_sla_name,
+        processing_time_sla_name
     from jira_issues_and_slas
     where
         project_key = 'OSHD'
@@ -126,7 +137,9 @@ fincrime_cases as (
         resolution_time_sla_target_seconds,
         processing_time_sla_target_seconds,
         is_resolution_time_sla_breached,
-        is_processing_time_sla_breached
+        is_processing_time_sla_breached,
+        resolution_time_sla_name,
+        processing_time_sla_name
     from jira_issues_and_slas
     where
         custom_fincrime_ops_case_category is not null
@@ -150,7 +163,9 @@ fincrime_fti_accounts as (
         i.resolution_time_sla_target_seconds,
         i.processing_time_sla_target_seconds,
         i.is_resolution_time_sla_breached,
-        i.is_processing_time_sla_breached
+        i.is_processing_time_sla_breached,
+        i.resolution_time_sla_name,
+        i.processing_time_sla_name
     from jira_issues_and_slas as i,
         lateral flatten(input => array_generate_range(0, i.fincrime_accounts_count)) as seq
     where i.custom_fincrime_ops_case_category = 'FTI'
@@ -164,7 +179,10 @@ fintech_operations_cases as (
             when sop_team = 'Payments Operations' then 'Payment Operations'
         end as team, --reformatting the team name to match the standard (eventually this will be transitioned into a doc
         team as operational_unit,
-        'internal_escalation' as task_type,
+        lower(replace(
+            coalesce(split(issue_type, 'FinTech - ')[1], oshd_request_type2, 'other'),
+            ' ', '_'
+        )) as task_type,
         null as task_subtype,
         created_at as started_at,
         resolved_at as completed_at,
@@ -176,7 +194,9 @@ fintech_operations_cases as (
         resolution_time_sla_target_seconds,
         processing_time_sla_target_seconds,
         is_resolution_time_sla_breached,
-        is_processing_time_sla_breached
+        is_processing_time_sla_breached,
+        resolution_time_sla_name,
+        processing_time_sla_name
     from jira_issues_and_slas
     where sop_team in ('Fintech Support', 'Payments Operations')
 ),
@@ -198,7 +218,9 @@ hrx_verification_letters as (
         resolution_time_sla_target_seconds,
         processing_time_sla_target_seconds,
         is_resolution_time_sla_breached,
-        is_processing_time_sla_breached
+        is_processing_time_sla_breached,
+        resolution_time_sla_name,
+        processing_time_sla_name
     from jira_issues_and_slas
     where project_key = 'COHD' and oshd_request_type2 = 'Verification Letters'
 ),
@@ -224,7 +246,9 @@ gsc_cases as (
         resolution_time_sla_target_seconds,
         processing_time_sla_target_seconds,
         is_resolution_time_sla_breached,
-        is_processing_time_sla_breached
+        is_processing_time_sla_breached,
+        resolution_time_sla_name,
+        processing_time_sla_name
     from jira_issues_and_slas
     where
         custom_gsc_ops_case_category_cleaned is not null
@@ -248,7 +272,9 @@ gsc_rfp_questions as (
         i.resolution_time_sla_target_seconds,
         i.processing_time_sla_target_seconds,
         i.is_resolution_time_sla_breached,
-        i.is_processing_time_sla_breached
+        i.is_processing_time_sla_breached,
+        i.resolution_time_sla_name,
+        i.processing_time_sla_name
     from jira_issues_and_slas as i,
         lateral flatten(input => array_generate_range(0, i.number_of_questions_in_questionnaire)) as seq
     where i.custom_gsc_ops_case_category_cleaned = 'rfp'

@@ -328,7 +328,17 @@ final as (
                 and t.via_channel_raw = 'api'
                 then 'outbound_ticket' -- EOR 2.0 outbound bulk emails
             when
-                t.subject in ('Deel Withdrawal Issue', 'Important - Overdue Payment for Deel Advance', 'Action Required: Deel Outstanding Invoices')
+                t.subject in (
+                    'Deel Withdrawal Issue',
+                    'Important - Overdue Payment for Deel Advance',
+                    'Action Required: Deel Outstanding Invoices',
+                    'Supporting documentation for Payout request',
+                    'Invoice Follow Ups',
+                    'Your Proof of Address has been verified!',
+                    'Proof of Location Verification Needed',
+                    'Proof of Location Verification Needed (Withdrawal Method)',
+                    'Action required: Please provide an alternative POA document'
+                )
                 then 'outbound_ticket' -- incorrectly categorised as raised here https://letsdeel.slack.com/archives/C08E2N8656V/p1747154366205519?thread_ts=1745313987.016739&cid=C08E2N8656V
             when
                 t.all_tags_aggregated ilike any (
