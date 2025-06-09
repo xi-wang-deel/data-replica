@@ -49,7 +49,7 @@ for schedule in Schedules:
 
         @task
         def end_task():
-            logging.info("Finishing google sheet ingestion workflow")
+            logging.info("Finishing google sheet ingestion workflow.")
 
         start = start_task()
         config = get_configs(dag_schedule=schedule.value)

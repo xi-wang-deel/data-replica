@@ -1,4 +1,5 @@
 from dag_owners.owners import get_owner
+from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.utils.aws_utils import Secrets
 from deel_custom_packages.hooks.processing.ingestion.gsheet_ingestion_hook import GSheetIngestionHook
 from enum import Enum
@@ -10,15 +11,19 @@ import yaml
 class Schedules(Enum):
     MINUTES_15 = "*/15 * * * *"
     MINUTES_30 = "*/30 * * * *"
-    HOURS_01 = "0 * * * *"
-    HOURS_02 = "0 */2 * * *"
-    HOURS_03 = "0 */3 * * *"
-    HOURS_06 = "0 */6 * * *"
-    HOURS_12 = "0 */12 * * *"
-    DAYS_01 = "0 0 * * *"
+    HOURS_01 = "8 * * * *"
+    HOURS_02 = "22 */2 * * *"
+    HOURS_03 = "13 */3 * * *"
+    HOURS_06 = "37 */6 * * *"
+    HOURS_12 = "49 */12 * * *"
+    DAYS_01 = "12 2 * * *"
 
 
 raw_db = os.getenv("SNOWFLAKE_RAW_DB", "DEV_RAW")
+people_analytics_raw_db = "PEOPLE_ANALYTICS_RAW" if is_prod() else "DEV_RAW"
+raw_db_role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
+people_analytics_role = "PEOPLE_ANALYTICS_LOADER" if is_prod() else "PLATFORM_DEVELOPER"
+people_analytics_group_name = "people"
 schema = "google_sheets_inhouse_ingestion"
 current_dir = os.path.dirname(os.path.abspath(__file__))
 abs_config_path = os.path.join(current_dir, "config.yaml")
@@ -29,10 +34,9 @@ ingestion_configs = []
 for raw_config in ingestion_configs_raw:
     config = raw_config.copy()
     config["schedule"] = Schedules[raw_config["schedule"]].value
-    config["database"] = raw_db
+    config["database"] = people_analytics_raw_db if config["owner"].lower() == people_analytics_group_name else raw_db
     config["schema"] = schema
     ingestion_configs.append(config)
-    print(config)
 
 dag_default_args = {
     "owner": get_owner("data_platform"),
@@ -56,11 +60,13 @@ def ingest_google_sheet(
     named_range: str,
     database: str,
     schema: str,
+    owner: str,
     **kwargs,
 ):
     """
     Ingests data from a Google Sheet into Snowflake.
     """
+    role = people_analytics_role if owner.lower() == people_analytics_group_name else raw_db_role
 
     hook = GSheetIngestionHook(
         sheet_name=table_name,
@@ -69,6 +75,7 @@ def ingest_google_sheet(
         database=database,
         schema=schema,
         service_account_info=get_service_account_info(),
+        role=role,
         **kwargs,
     )
 

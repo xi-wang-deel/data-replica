@@ -1981,6 +1981,7 @@ class SnowflakeLoader:
         stage: str = "@~",
         is_delta_load: str = False,
         add_audit_cols: bool = False,  # If set to true will add the col inserted_at to the table.
+        role: str = "LOADER" if is_prod() else "DEVELOPER"
     ) -> None:
         if len(full_table_name.split(".")) != 3:
             raise AssertionError(
@@ -1998,7 +1999,7 @@ class SnowflakeLoader:
         self.db = table_name_split[0]
         self.schema = table_name_split[1]
         self.table_name = table_name_split[2]
-        self.role = "LOADER" if is_prod() else "DEVELOPER"
+        self.role = role
         self.warehouse = "LOADING" if is_prod() else "DEV"
 
     def load_stage(self):

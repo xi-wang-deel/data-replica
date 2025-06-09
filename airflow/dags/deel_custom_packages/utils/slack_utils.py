@@ -427,7 +427,7 @@ class SlackMessages:
 
     def send_gsheet_ingestion_failure_alert(self, context: Dict[str, Any]):
         """
-        Sends a failure alert message for a dag. To be used as a DAG `on_failure_callback` method
+        Sends a failure alert message for a dag. To be used as a DAG `on_failure_callback` method for gsheet ingestion.
         """
         owner_slack_group_name = context.get("owner")
         owner_slack_id = get_owner_slack_id(owner_name=get_owner(owner_name=owner_slack_group_name))

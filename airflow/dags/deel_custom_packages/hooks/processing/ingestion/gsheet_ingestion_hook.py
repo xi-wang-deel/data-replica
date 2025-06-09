@@ -16,6 +16,7 @@ class GSheetIngestionHook(BaseHook):
             schema: str,
             service_account_info: dict,
             scopes=None,
+            role: str = None,
             *args,
             **kwargs,
             ):
@@ -28,6 +29,7 @@ class GSheetIngestionHook(BaseHook):
         self.schema = schema
         self.table_name = sheet_name.replace(" ", "_").lower()
         self.stage = f"@{self.database}.{self.schema}.airflow"
+        self.role = role
 
     def get_named_range_records(self) -> dict:
         """
@@ -58,6 +60,7 @@ class GSheetIngestionHook(BaseHook):
             file_format="JSON",
             add_audit_cols=True,
             is_delta_load=False,
+            role=self.role,
         )
         stage_filepath = sf_stage_loader.load_stage()
         sf_stage_loader.create_table(stage_file_path=stage_filepath)
