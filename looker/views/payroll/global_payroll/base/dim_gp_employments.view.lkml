@@ -398,6 +398,24 @@ view: dim_gp_employments {
     sql: ${TABLE}.creator_name ;;
   }
 
+  dimension: first_cycle_start_date {
+    type: date
+    description: "Start date of the employment's first payroll cycle"
+    sql: ${TABLE}.first_cycle_start_date ;;
+  }
+
+  dimension: last_cycle_start_date {
+    type: date
+    description: "End date of the employment's first payroll cycle"
+    sql: ${TABLE}.last_cycle_start_date ;;
+  }
+
+  dimension: first_regular_cycle_start_date {
+    type: date
+    description: "The payroll cycle start date for the contract's first regular cycle"
+    sql: ${TABLE}.first_regular_cycle_start_date ;;
+  }
+
 
 #########################
 #---CUSTOM DIMENSIONS---#
