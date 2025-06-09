@@ -6,6 +6,7 @@
    tags = ['bi_daily']
 ) }}
 
+
 -- Import Salesforce models
 with opportunities as (
     select

@@ -11,8 +11,9 @@
 with emails_opened as (
     select
         *,
-        lag(open_time) over (partition by external_user_id order by open_time) as previous_open_time
+        lag(open_time) over (partition by external_user_id order by open_time, campaign_id) as previous_open_time
     from {{ ref('stg_braze__email_open') }}
+    where campaign_id is not null
     -- Filter out events that are less than 30 minutes apart
     qualify datediff('minutes',  previous_open_time, open_time) >= 30
         or previous_open_time is null
@@ -21,8 +22,9 @@ with emails_opened as (
 emails_clicked as (
     select
         *,
-        lag(click_time) over (partition by external_user_id order by click_time) as previous_click_time
+        lag(click_time) over (partition by external_user_id order by click_time, campaign_id) as previous_click_time
     from {{ ref('stg_braze__email_click') }}
+    where campaign_id is not null
     -- Filter out events that are less than 30 minutes apart
     qualify datediff('minutes',  previous_click_time, click_time) >= 30
         or previous_click_time is null
@@ -31,15 +33,12 @@ emails_clicked as (
 banners_clicked as (
     select
         *,
-        lag(click_time) over (partition by external_user_id order by click_time) as previous_click_time
+        lag(click_time) over (partition by external_user_id order by click_time, campaign_id) as previous_click_time
     from {{ ref('stg_braze__contentcard_click') }}
+    where campaign_id is not null
     -- Filter out events that are less than 30 minutes apart
     qualify datediff('minutes',  previous_click_time, click_time) >= 30
         or previous_click_time is null
-),
-
-campaign_names as (
-    select * from {{ ref('stg_braze__campaign_names') }}
 ),
 
 marketing_campaigns as (

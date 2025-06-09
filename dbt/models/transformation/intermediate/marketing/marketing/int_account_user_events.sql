@@ -9,6 +9,7 @@
  )
 }}
 
+
 -- Importing CTEs
 with account_users as (
     select * from {{ ref('int_account_users') }}

@@ -1,4 +1,4 @@
--- paid_marketing_performance_daily.sql
+-- paid_marketing_performance_daily
 
 {{ config(
     schema = 'marketing',
@@ -24,7 +24,7 @@ final as (
         coalesce(platforms.funnel_stage, conversions.funnel_stage) as funnel_stage,
         coalesce(platforms.marketing_program, conversions.marketing_program) as marketing_program,
         coalesce(platforms.traffic_source, conversions.traffic_source) as traffic_source,
-        coalesce(platforms.country_code, conversions.marketing_program) as country_code,
+        coalesce(platforms.country_code, conversions.country_code) as country_code,
         coalesce(platforms.campaign_join_key, conversions.campaign_join_key) as campaign_join_key,
         coalesce(platforms.ad_name, conversions.ad_name) as ad_name,
         platforms.impressions,
