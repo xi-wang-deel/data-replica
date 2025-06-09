@@ -620,12 +620,17 @@
     safeguard_migration_status as (
         select
             entity_tags.organization_id,
-            max(case when tags.name = 'sgp migrated' then 1 else 0 end) as is_sgp_migrated,
-            max(case when tags.name = 'sgp insource' then 1 else 0 end) as is_sgp_insource
+            max(
+                case when 
+                    tags.name = 'sgp migrated' or
+                    tags.name = 'sgp insource' or
+                    tags.name = 'sgp payment'
+                then 1 else 0 end
+            ) as is_sgp
         from {{ ref('stg_deel_public__entity_tags') }} as entity_tags
         left join {{ ref('stg_deel_public__tags') }} as tags
             on tags.id = entity_tags.tag_id
-        where tags.name in ('sgp migrated', 'sgp insource')
+        where tags.name in ('sgp migrated', 'sgp insource', 'sgp payment')
         group by 1
     ),
 
@@ -820,8 +825,7 @@
             coalesce(pfrl.organization_id is not null, false) as is_in_payroll_funding_reminders_list,
             dit.is_mdm_enabled,
             dit.is_host_agent_enabled,
-            sms.is_sgp_insource,
-            sms.is_sgp_migrated,
+            sms.is_sgp,
             sorg.is_churned_end_of_month,
             sorg.is_active_start_of_month,
             sorg.is_missing_churn_main_reason,
