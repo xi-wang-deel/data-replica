@@ -69,10 +69,23 @@ service_reports as (
     group by all
 ),
 
+int_contracts as ( /* union deleted contracts to capture contract_type*/
+    select
+        contract_id,
+        contract_type
+    from {{ ref('int_contracts') }}
+
+    union all
+
+    select
+        contract_id,
+        contract_type
+    from {{ ref('stg_deel_public__deleted_contracts') }}
+),
+
 base_contracts as ( /* product per contract */
     select
         ic.contract_id,
-        ic.contract_type_main,
         case
             when ic.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then 'eor'
             when ic.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks') then 'ic'
@@ -81,9 +94,8 @@ base_contracts as ( /* product per contract */
         end as contract_aggregation, /* definition from revenue dashboard */
         contract_aggregation = 'ic' as is_contract_ic,
         ec.eor_type,
-        ec.exclusivity_end as eor_contracts_exclusivity_end,
-        ic.employment_country as contract_country
-    from {{ ref('int_contracts') }} as ic
+        ec.exclusivity_end as eor_contracts_exclusivity_end
+    from int_contracts as ic
         left join {{ ref('int_eor_contracts') }} as ec
             on ic.contract_id = ec.contract_id
     group by all
