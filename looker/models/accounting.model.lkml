@@ -136,6 +136,12 @@ explore: reconciliation_revenue {
   }
 }
 
+explore: netsuite_reconciliation_events_overview {
+  description: "This table provides an overview of NetSuite reconciliation events, including details about the events, their status, and associated financial data."
+  label: "NetSuite | Reconciliation Events Overview"
+  view_label: "» Reconciliation Events Overview"
+}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {
