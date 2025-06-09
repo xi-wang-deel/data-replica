@@ -357,12 +357,12 @@ view: paid_marketing_performance_daily {
     value_format_name: decimal_1
   }
 
-  measure: opportunities_new_logo_closed_won {
+  measure: opportunities_new_logo_won {
     type: sum
     group_label: "Conversion Metrics"
     label: "# CW - New Logo"
-    sql: ${TABLE}.opportunities_new_logo_closed_won ;;
-    description: "# Closed Won Opportunities"
+    sql: ${TABLE}.opportunities_new_logo_won ;;
+    description: "# Won Opportunities"
     value_format_name: decimal_1
   }
 
@@ -380,7 +380,7 @@ view: paid_marketing_performance_daily {
     group_label: "Revenue Metrics [$]"
     label: "$ Est. ARR - New Logo"
     sql: ${TABLE}.estimated_arr_forecast_new_logo ;;
-    description: "Estimated Closed Won ARR based on pipeline and probability to close"
+    description: "Estimated Won ARR based on pipeline and probability to close"
     value_format_name: usd_0
   }
 
@@ -393,12 +393,12 @@ view: paid_marketing_performance_daily {
     value_format_name: decimal_1
   }
 
-  measure: opportunities_cross_sell_closed_won {
+  measure: opportunities_cross_sell_won {
     type: sum
     group_label: "Conversion Metrics"
     label: "# CW - Cross-Sell"
-    sql: ${TABLE}.opportunities_cross_sell_closed_won ;;
-    description: "# Closed Won Opportunities"
+    sql: ${TABLE}.opportunities_cross_sell_won ;;
+    description: "# Won Opportunities"
     value_format_name: decimal_1
   }
 
@@ -416,7 +416,7 @@ view: paid_marketing_performance_daily {
     group_label: "Revenue Metrics [$]"
     label: "$ Est. ARR - Cross-Sell"
     sql: ${TABLE}.estimated_arr_forecast_cross_sell ;;
-    description: "Estimated Closed Won ARR based on pipeline and probability to close"
+    description: "Estimated Won ARR based on pipeline and probability to close"
     value_format_name: usd_0
   }
 
@@ -431,12 +431,12 @@ view: paid_marketing_performance_daily {
     value_format_name: decimal_1
   }
 
-  measure: opportunities_expansion_closed_won {
+  measure: opportunities_expansion_won {
     type: sum
     group_label: "Conversion Metrics"
     label: "# CW - Expansion"
-    sql: ${TABLE}.opportunities_expansion_closed_won ;;
-    description: "# Closed Won Opportunities"
+    sql: ${TABLE}.opportunities_expansion_won ;;
+    description: "# Won Opportunities"
     value_format_name: decimal_1
   }
 
@@ -454,7 +454,7 @@ view: paid_marketing_performance_daily {
     group_label: "Revenue Metrics [$]"
     label: "$ Est. ARR - Expansion"
     sql: ${TABLE}.estimated_arr_forecast_expansion ;;
-    description: "Estimated Closed Won ARR based on pipeline and probability to close"
+    description: "Estimated Won ARR based on pipeline and probability to close"
     value_format_name: usd_0
   }
 
@@ -467,12 +467,12 @@ view: paid_marketing_performance_daily {
     value_format_name: decimal_1
   }
 
-  measure: opportunities_closed_won {
+  measure: opportunities_won {
     type: number
     group_label: "Conversion Metrics"
     label: "# CW"
-    sql: coalesce(${opportunities_new_logo_closed_won}, 0) + coalesce(${opportunities_cross_sell_closed_won}, 0) + coalesce(${opportunities_expansion_closed_won}, 0) ;;
-    description: "# Closed Won Opportunities"
+    sql: coalesce(${opportunities_new_logo_won}, 0) + coalesce(${opportunities_cross_sell_won}, 0) + coalesce(${opportunities_expansion_won}, 0) ;;
+    description: "# Won Opportunities"
     value_format_name: decimal_1
   }
 
@@ -490,7 +490,7 @@ view: paid_marketing_performance_daily {
     group_label: "Revenue Metrics [$]"
     label: "$ Est. ARR"
     sql: coalesce(${estimated_arr_forecast_new_logo}, 0) + coalesce(${estimated_arr_forecast_cross_sell}, 0) + coalesce(${estimated_arr_forecast_expansion}, 0) ;;
-    description: "Estimated Closed Won ARR based on pipeline and probability to close"
+    description: "Estimated Won ARR based on pipeline and probability to close"
     value_format_name: usd_0
   }
 
@@ -545,20 +545,20 @@ view: paid_marketing_performance_daily {
     value_format_name: usd_0
   }
 
-  measure: cost_per_closed_won {
+  measure: cost_per_won {
     type: number
     group_label: "Cost per Metrics [$]"
     label: "$ Cost p. CW"
-    sql: ${cost} / nullif(${opportunities_closed_won}, 0) ;;
+    sql: ${cost} / nullif(${opportunities_won}, 0) ;;
     description: "$ Cost per CW ('$ Cost' / '# CW')"
     value_format_name: usd_0
   }
 
-  measure: cost_per_closed_won_acq {
+  measure: cost_per_won_acq {
     type: number
     group_label: "Cost per Metrics [$]"
     label: "$ Cost p. CW: Acq"
-    sql: ${acq_cost} / nullif(${opportunities_closed_won}, 0) ;;
+    sql: ${acq_cost} / nullif(${opportunities_won}, 0) ;;
     value_format_name: usd_0
     description: "$ Cost per CW: Acq ('$ Cost: Acq' / '# CW')"
   }
@@ -688,12 +688,12 @@ view: paid_marketing_performance_daily {
     value_format_name: usd
   }
 
-  measure: sqo_to_closed_won {
+  measure: sqo_to_won {
     group_label: "Ratios [%]"
     label: "% SQO to CW"
-    description: "'# Closed Won' / '# SQO'"
+    description: "'# Won' / '# SQO'"
     type: number
-    sql: 1.0 * ${opportunities_closed_won} / nullif(${opportunities_sales_qualified}, 0) ;;
+    sql: 1.0 * ${opportunities_won} / nullif(${opportunities_sales_qualified}, 0) ;;
     value_format_name: percent_2
   }
 

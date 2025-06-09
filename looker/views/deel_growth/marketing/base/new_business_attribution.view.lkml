@@ -268,7 +268,7 @@ view: new_business_attribution {
     type: time
     timeframes: [date, week, month, quarter, year]
     sql: ${TABLE}.opportunity_won_date ;;
-    description: "Timestamp when the opportunity is closed won"
+    description: "Timestamp when the opportunity is won"
   }
 
 #parameters{
@@ -446,31 +446,31 @@ dimension: d_touched_date {
     drill_fields: [drill_set*]
   }
 
-  measure: opportunities_closed_won {
+  measure: opportunities_won {
     type: sum
     group_label: "Conversions"
-    label: "# Opportunities Closed Won"
-    sql: ${TABLE}.closed_won * ${opportunity_multiplier} * ${product_multiplier} ;;
-    description: "The number of opportunities that have closed as won."
+    label: "# Opportunities Won"
+    sql: ${TABLE}.won * ${opportunity_multiplier} * ${product_multiplier} ;;
+    description: "The number of opportunities that have been won."
     value_format_name: decimal_1
     drill_fields: [drill_set*]
   }
 
-  measure: opportunities_closed_won_marketing_direct {
+  measure: opportunities_won_marketing_direct {
     type: sum
     group_label: "Conversions"
-    label: "# Opportunities Closed Won - Marketing Direct"
-    sql: ${TABLE}.closed_won * ${TABLE}.marketing_direct * ${opportunity_multiplier} * ${product_multiplier} ;;
+    label: "# Opportunities Won - Marketing Direct"
+    sql: ${TABLE}.won * ${TABLE}.marketing_direct * ${opportunity_multiplier} * ${product_multiplier} ;;
     description: "The number of opportunities qualified through direct marketing and stamped with sales qualified date."
     value_format_name: decimal_1
     drill_fields: [drill_set*]
   }
 
-  measure:  opportunities_closed_won_marketing_influenced {
+  measure:  opportunities_won_marketing_influenced {
     type: sum
     group_label: "Conversions"
-    label: "# Opportunities Closed Won - Marketing Influenced"
-    sql: ${TABLE}.closed_won * ${TABLE}.marketing_influenced * ${opportunity_multiplier} * ${product_multiplier} ;;
+    label: "# Opportunities Won - Marketing Influenced"
+    sql: ${TABLE}.won * ${TABLE}.marketing_influenced * ${opportunity_multiplier} * ${product_multiplier} ;;
     description: "The number of opportunities qualified through marketing influence and stamped with sales qualified date."
     value_format_name: decimal_1
     drill_fields: [drill_set*]
@@ -544,7 +544,7 @@ dimension: d_touched_date {
     group_label: "MRR / ARR"
     label: "$ Estimated ARR Forecast"
     sql: ${TABLE}.estimated_arr_forecast * ${TABLE}.sales_qualified * ${opportunity_multiplier} ;;
-    description: "Estimation of Attributed [$] Closed Won ARR forecast based on # SQO, last 30 day win rate + deal size"
+    description: "Estimation of Attributed [$] Won ARR forecast based on # SQO, last 30 day win rate + deal size"
     value_format_name: usd_0
   }
 
@@ -566,30 +566,30 @@ dimension: d_touched_date {
     value_format_name: usd_0
   }
 
-  measure: closed_won_arr {
+  measure: won_arr {
     type: sum
     group_label: "MRR / ARR"
-    label: "$ Closed Won ARR"
-    sql: ${TABLE}.closed_won_arr * ${opportunity_multiplier} ;;
-    description: "Attributed [$] Closed Won ARR"
+    label: "$ Won ARR"
+    sql: ${TABLE}.won_arr * ${opportunity_multiplier} ;;
+    description: "Attributed [$] Won ARR"
     value_format_name: usd_0
   }
 
-  measure: closed_won_arr_marketing_direct {
+  measure: won_arr_marketing_direct {
     type: sum
     group_label: "MRR / ARR"
-    label: "$ Closed Won ARR - Marketing Direct"
-    sql: ${TABLE}.closed_won_arr * ${TABLE}.marketing_direct * ${opportunity_multiplier} ;;
-    description: "Attributed [$] Closed Won ARR of SQOs qualified through direct marketing."
+    label: "$ Won ARR - Marketing Direct"
+    sql: ${TABLE}.won_arr * ${TABLE}.marketing_direct * ${opportunity_multiplier} ;;
+    description: "Attributed [$] Won ARR of SQOs qualified through direct marketing."
     value_format_name: usd_0
   }
 
-  measure: closed_won_arr_marketing_influenced {
+  measure: won_arr_marketing_influenced {
     type: sum
     group_label: "MRR / ARR"
-    label: "$ Closed Won ARR - Marketing Inluenced"
-    sql: ${TABLE}.closed_won_arr * ${TABLE}.marketing_influenced * ${opportunity_multiplier} ;;
-    description: "Attributed [$] Closed Won ARR of SQOs qualified through marketing influence."
+    label: "$ Won ARR - Marketing Inluenced"
+    sql: ${TABLE}.won_arr * ${TABLE}.marketing_influenced * ${opportunity_multiplier} ;;
+    description: "Attributed [$] Won ARR of SQOs qualified through marketing influence."
     value_format_name: usd_0
   }
 #}
