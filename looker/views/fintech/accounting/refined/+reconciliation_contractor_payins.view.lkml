@@ -74,6 +74,7 @@ view: +reconciliation_contractor_payins {
         tms_reconciliation_id,
         return_financial_transaction_id,
         profile_id,
+        contract_contractor_type,
         source,
         match_case_description,
         is_contractor_blocked,

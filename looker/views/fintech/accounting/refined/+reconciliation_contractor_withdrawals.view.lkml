@@ -78,6 +78,7 @@ view: +reconciliation_contractor_withdrawals {
         ns_transaction_id,
         ns_list_transaction_id,
         transaction_currency,
+        contract_contractor_type,
         source,
         match_case_description,
         is_contractor_blocked,

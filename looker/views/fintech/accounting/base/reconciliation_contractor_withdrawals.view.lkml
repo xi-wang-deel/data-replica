@@ -121,6 +121,12 @@ view: reconciliation_contractor_withdrawals {
     description: "Currency of the transaction"
   }
 
+  dimension: contract_contractor_type {
+    type: string
+    sql: ${TABLE}.contract_contractor_type ;;
+    description: "Contract contractor type"
+  }
+
   dimension: ns_currency {
     type: string
     sql: ${TABLE}.ns_currency ;;
