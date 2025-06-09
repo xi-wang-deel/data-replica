@@ -1,7 +1,7 @@
 view: payout_packages {
     sql_table_name:
-        -- if dev -- dev_analytics.payments.payout_packages
-        -- if prod -- analytics.payments.payout_packages
+        -- if dev -- dev_analytics.payments.dim_payment_packages
+        -- if prod -- analytics.payments.dim_payment_packages
     ;;
 
   drill_fields: [payout_package_id]

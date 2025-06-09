@@ -1,4 +1,4 @@
--- payout_packages.sql
+-- dim_payment_packages.sql
 
 {{
   config(

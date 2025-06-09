@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: payout_packages
+  - name: dim_payment_packages
     config:
       group: payments
     description: |
