@@ -91,13 +91,13 @@ models:
         description: |
           {{ doc('int_acquisition_marketing_conversions__opportunities_sales_qualified_marketing_direct') }}
 
-      - name: opportunities_closed_won
+      - name: opportunities_won
         description: |
-          {{ doc('int_acquisition_marketing_conversions__opportunities_closed_won') }}
+          {{ doc('int_acquisition_marketing_conversions__opportunities_won') }}
 
-      - name: opportunities_closed_won_marketing_direct
+      - name: opportunities_won_marketing_direct
         description: |
-          {{ doc('int_acquisition_marketing_conversions__opportunities_closed_won_marketing_direct') }}
+          {{ doc('int_acquisition_marketing_conversions__opportunities_won_marketing_direct') }}
 
       - name: pipeline_mrr
         description: |
@@ -123,9 +123,9 @@ models:
         description: |
           {{ doc('int_acquisition_marketing_conversions__opportunities_sales_qualified_marketing_direct_for_total') }}
 
-      - name: opportunities_closed_won_for_total
+      - name: opportunities_won_for_total
         description: |
-          {{ doc('int_acquisition_marketing_conversions__opportunities_closed_won_marketing_direct_for_total') }}
+          {{ doc('int_acquisition_marketing_conversions__opportunities_won_marketing_direct_for_total') }}
 
       - name: marketing_qualified_reason_group
         description: |

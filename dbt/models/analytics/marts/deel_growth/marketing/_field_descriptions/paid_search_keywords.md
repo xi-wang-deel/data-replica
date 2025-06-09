@@ -59,7 +59,7 @@ Number of SQOs originating from the paid search keyword
 Estimated ARR forecast from SQOs attributed to the paid search keyword
 {% enddocs %}
 
-{% docs marketing_deel_paid_search_keywords__num_closed_won_d90 %}
+{% docs marketing_deel_paid_search_keywords__num_won_d90 %}
 Number of opportunities attributed to the paid search keyword that closed-won within 90 days
 {% enddocs %}
 

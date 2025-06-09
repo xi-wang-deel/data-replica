@@ -34,7 +34,7 @@ opportunity_attribution as (
 opportunity_conversions as (
     select
         *,
-        marketing_direct * closed_won as opportunities_closed_won_marketing_direct,
+        marketing_direct * won as opportunities_won_marketing_direct,
         pipeline_mrr_generated * marketing_direct as pipeline_mrr_generated_marketing_direct,
         estimated_arr_forecast * marketing_direct as estimated_arr_forecast_marketing_direct
     from opportunity_attribution
@@ -158,7 +158,7 @@ opportunities_sales_qualified as (
     group by all
 ),
 
-opportunities_closed_won as (
+opportunities_won as (
     select
         {{ dbt_utils.generate_surrogate_key(['opportunity_won_date::date', 'funnel_stage', 'marketing_program', 'marketing_team',
             'utm_source', 'business_unit', 'primary_product_code', 'opportunity_owner_segment', 'opportunity_owner_region',
@@ -173,11 +173,11 @@ opportunities_closed_won as (
         opportunity_owner_segment as segment,
         opportunity_owner_region as region,
         opportunity_owner_sub_region as sub_region,
-        sum(opportunity_multiplier) as opportunities_closed_won,
-        sum(marketing_direct * opportunity_multiplier) as opportunities_closed_won_marketing_direct,
-        sum(opportunity_multiplier * product_opportunity_multiplier) as opportunities_closed_won_for_total,
+        sum(opportunity_multiplier) as opportunities_won,
+        sum(marketing_direct * opportunity_multiplier) as opportunities_won_marketing_direct,
+        sum(opportunity_multiplier * product_opportunity_multiplier) as opportunities_won_for_total,
         sum(marketing_direct * opportunity_multiplier * product_opportunity_multiplier)
-            as opportunities_closed_won_marketing_direct_for_total
+            as opportunities_won_marketing_direct_for_total
     from opportunity_conversions
     where opportunity_won_date is not null
     group by all
@@ -272,7 +272,7 @@ ranges_unioned as (
         sub_region,
         min(reporting_date) as start_date,
         max(reporting_date) as end_date
-    from opportunities_closed_won
+    from opportunities_won
     group by all
 ),
 
@@ -339,21 +339,21 @@ final as (
         pdo.prospects_demo_occurred_marketing_influenced,
         osq.opportunities_sales_qualified,
         osq.opportunities_sales_qualified_marketing_direct,
-        ocw.opportunities_closed_won,
-        ocw.opportunities_closed_won_marketing_direct,
+        ocw.opportunities_won,
+        ocw.opportunities_won_marketing_direct,
         osq.pipeline_mrr,
         osq.pipeline_mrr_marketing_direct,
         osq.estimated_arr_forecast,
         osq.estimated_arr_forecast_marketing_direct,
         osq.opportunities_sales_qualified_for_total,
         osq.opportunities_sales_qualified_marketing_direct_for_total,
-        ocw.opportunities_closed_won_for_total,
-        ocw.opportunities_closed_won_marketing_direct_for_total
+        ocw.opportunities_won_for_total,
+        ocw.opportunities_won_marketing_direct_for_total
     from
         date_spine as ds
         left join opportunities_sales_qualified as osq
             on ds.unique_key = osq.unique_key
-        left join opportunities_closed_won as ocw
+        left join opportunities_won as ocw
             on ds.unique_key = ocw.unique_key
         left join prospects as p
             on ds.unique_key = p.unique_key

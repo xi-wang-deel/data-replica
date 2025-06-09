@@ -55,6 +55,12 @@ For a co-term opportunity, this would be the opportunity that is being co-termed
 
   }
 
+  dimension: has_dhr {
+    group_label: "Boolean Filters"
+    type: yesno
+    sql: ${TABLE}.has_dhr ;;
+  }
+
   dimension: is_won {
     hidden: yes
     group_label: "Boolean Filters"
@@ -1914,7 +1920,8 @@ This represents the latest date the client that the client can give Deel notice 
       loyalty_credits,
       partner_credits,
       partnership_sub_type,
-      in_quarter
+      in_quarter,
+      is_opportunity_won
     ]
   }
 

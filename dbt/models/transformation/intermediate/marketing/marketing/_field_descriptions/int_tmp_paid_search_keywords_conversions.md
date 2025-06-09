@@ -12,8 +12,8 @@ Date of the paid search keyword conversion event.
 Number of opportunities marked as sales qualified from paid search keywords.
 {% enddocs %}
 
-{% docs int_tmp_paid_search_keywords_conversions__opportunities_closed_won %}
-Number of closed-won opportunities attributed to paid search keywords.
+{% docs int_tmp_paid_search_keywords_conversions__opportunities_won %}
+Number of won opportunities attributed to paid search keywords.
 {% enddocs %}
 
 {% docs int_tmp_paid_search_keywords_conversions__estimated_arr_forecast %}

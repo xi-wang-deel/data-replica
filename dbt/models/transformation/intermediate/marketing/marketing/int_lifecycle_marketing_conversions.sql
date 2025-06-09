@@ -165,7 +165,7 @@ sales_qualified_base as (
     group by all
 ),
 
-closed_won_base as (
+won_base as (
     select
         {{ dbt_utils.generate_surrogate_key(
             ['opportunity_won_date::date', 'funnel_stage', 'marketing_program', 'marketing_team', 'utm_source', 'business_unit',
@@ -186,14 +186,14 @@ closed_won_base as (
         utm_campaign as campaign_join_key,
         opportunity_type_gtm,
         -- ensure per-Opportunity-per-Product sums to 1; used in lifecycle_marketing_performance_product_daily.
-        sum(opportunity_multiplier) as opportunities_closed_won,
-        sum(marketing_direct * opportunity_multiplier) as opportunities_closed_won_marketing_direct,
+        sum(opportunity_multiplier) as opportunities_won,
+        sum(marketing_direct * opportunity_multiplier) as opportunities_won_marketing_direct,
 
         -- this part is to ensure each Opportunity totals to 1 when product dimension is excluded; used in lifecycle_marketing_performance_daily.
         sum(opportunity_multiplier * product_opportunity_multiplier)
-            as opportunities_closed_won_for_total,
+            as opportunities_won_for_total,
         sum(marketing_direct * opportunity_multiplier * product_opportunity_multiplier)
-            as opportunities_closed_won_marketing_direct_for_total
+            as opportunities_won_marketing_direct_for_total
     from opportunity_attribution
     where opportunity_won_date is not null
     group by all
@@ -316,7 +316,7 @@ ranges_unioned as (
         opportunity_type_gtm,
         min(reporting_date) as start_date,
         max(reporting_date) as end_date
-    from closed_won_base
+    from won_base
     group by all
 ),
 
@@ -391,21 +391,21 @@ final as (
         pdo.prospects_demo_occurred,
         sq.opportunities_sales_qualified,
         sq.opportunities_sales_qualified_marketing_direct,
-        cw.opportunities_closed_won,
-        cw.opportunities_closed_won_marketing_direct,
+        cw.opportunities_won,
+        cw.opportunities_won_marketing_direct,
         sq.pipeline_mrr,
         sq.pipeline_mrr_marketing_direct,
         sq.estimated_arr_forecast,
         sq.estimated_arr_forecast_marketing_direct,
         sq.opportunities_sales_qualified_for_total,
         sq.opportunities_sales_qualified_marketing_direct_for_total,
-        cw.opportunities_closed_won_for_total,
-        cw.opportunities_closed_won_marketing_direct_for_total
+        cw.opportunities_won_for_total,
+        cw.opportunities_won_marketing_direct_for_total
     from
         date_spine as ds
         left join sales_qualified_base as sq
             on ds.unique_key = sq.unique_key
-        left join closed_won_base as cw
+        left join won_base as cw
             on ds.unique_key = cw.unique_key
         left join prospects as p
             on ds.unique_key = p.unique_key

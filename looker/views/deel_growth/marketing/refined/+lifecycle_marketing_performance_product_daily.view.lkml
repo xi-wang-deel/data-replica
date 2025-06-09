@@ -74,23 +74,23 @@ view: +lifecycle_marketing_performance_product_daily {
     value_format_name: decimal_1
   }
 
-  measure: opportunities_closed_won_marketing_direct {
+  measure: opportunities_won_marketing_direct {
     type: number
     group_label: "Conversions"
-    label: "# Opportunities Closed Won - Marketing Direct"
-    sql: case when ${has_product} then ${lifecycle_marketing_performance_product_daily.opportunities_closed_won_marketing_direct_non_additive}
-      else ${lifecycle_marketing_performance_daily.opportunities_closed_won_marketing_direct} end ;;
-    description: "The number of non-new logo opportunities qualified through direct marketing, that have closed as won."
+    label: "# Opportunities Won - Marketing Direct"
+    sql: case when ${has_product} then ${lifecycle_marketing_performance_product_daily.opportunities_won_marketing_direct_non_additive}
+      else ${lifecycle_marketing_performance_daily.opportunities_won_marketing_direct} end ;;
+    description: "The number of non-new logo opportunities qualified through direct marketing, that have been won."
     value_format_name: decimal_1
   }
 
-  measure: opportunities_closed_won {
+  measure: opportunities_won {
     type: number
     group_label: "Conversions"
-    label: "# Opportunities Closed Won"
-    sql: case when ${has_product} then ${lifecycle_marketing_performance_product_daily.opportunities_closed_won_non_additive}
-      else ${lifecycle_marketing_performance_daily.opportunities_closed_won} end ;;
-    description: "The number of non-new logo opportunities qualified through both marketing direct and influenced and that have closed as won."
+    label: "# Opportunities Won"
+    sql: case when ${has_product} then ${lifecycle_marketing_performance_product_daily.opportunities_won_non_additive}
+      else ${lifecycle_marketing_performance_daily.opportunities_won} end ;;
+    description: "The number of non-new logo opportunities qualified through both marketing direct and influenced and that have been won."
     value_format_name: decimal_1
   }
 
@@ -149,20 +149,20 @@ view: +lifecycle_marketing_performance_product_daily {
     description: "% of marketing banners sent that result in recipients unsubscribing."
   }
 
-  measure: sqo_to_closed_won {
+  measure: sqo_to_won {
     group_label: "Pipeline Ratios"
-    label: "% SQO to Closed Won"
+    label: "% SQO to Won"
     type: number
-    sql: ${opportunities_closed_won} / nullif(${opportunities_sales_qualified}, 0)  ;;
+    sql: ${opportunities_won} / nullif(${opportunities_sales_qualified}, 0)  ;;
     description: "% of non-new logo SQOs that where Won."
     value_format_name: percent_1
   }
 
-  measure: sqo_to_closed_won_marketing_direct {
+  measure: sqo_to_won_marketing_direct {
     group_label: "Pipeline Ratios"
-    label: "% SQO to Closed Won - Marketing Direct"
+    label: "% SQO to Won - Marketing Direct"
     type: number
-    sql: ${opportunities_closed_won_marketing_direct} / nullif(${opportunities_sales_qualified_marketing_direct}, 0)  ;;
+    sql: ${opportunities_won_marketing_direct} / nullif(${opportunities_sales_qualified_marketing_direct}, 0)  ;;
     description: "% of non-new logo SQOs qualified through direct marketing that where Won."
     value_format_name: percent_1
   }

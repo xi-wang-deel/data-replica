@@ -38,7 +38,7 @@ opportunity_metrics as (
         coalesce(utm_term, 'no_utm_term_attributed') as utm_term,
         -- ensure per-Opportunity-per-Product sums to 1; used in acquisition_marketing_performance_product_daily.
         sum(opportunity_multiplier * product_opportunity_multiplier) as opportunities_sales_qualified,
-        sum(closed_won * opportunity_multiplier * product_opportunity_multiplier) as opportunities_closed_won,
+        sum(won * opportunity_multiplier * product_opportunity_multiplier) as opportunities_won,
         sum(estimated_arr_forecast * opportunity_multiplier * product_opportunity_multiplier) as estimated_arr_forecast
     from opportunity_attribution
     group by all
@@ -137,8 +137,8 @@ final as (
         pm.prospects_demo_occurred,
         pm.prospects_sales_ready,
         om.opportunities_sales_qualified,
-        om.opportunities_closed_won,
-        om.estimated_arr_forecast,
+        om.opportunities_won,
+        om.estimated_arr_forecast
     from
         date_spine as ds
         left join opportunity_metrics_with_unique_key as om

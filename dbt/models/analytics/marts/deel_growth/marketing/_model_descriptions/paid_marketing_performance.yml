@@ -78,4 +78,4 @@ models:
 
       - name: num_closed_won
         description: |
-          {{ doc("deel_marketing_int_attribution_opportunities__closed_won") }}
+          {{ doc("deel_marketing_int_attribution_opportunities__won") }}

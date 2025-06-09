@@ -23,9 +23,9 @@ models:
         description: |
           {{ doc("int_tmp_paid_search_keywords_conversions__opportunities_sales_qualified") }}
 
-      - name: opportunities_closed_won
+      - name: opportunities_won
         description: |
-          {{ doc("int_tmp_paid_search_keywords_conversions__opportunities_closed_won") }}
+          {{ doc("int_tmp_paid_search_keywords_conversions__opportunities_won") }}
 
       - name: estimated_arr_forecast
         description: |

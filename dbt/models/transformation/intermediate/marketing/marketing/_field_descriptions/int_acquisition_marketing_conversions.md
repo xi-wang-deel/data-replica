@@ -45,12 +45,12 @@ Number of sales qualified opportunities
 Number of sales qualified opportunities attributed to the Marketing horseman
 {% enddocs %}
 
-{% docs int_acquisition_marketing_conversions__opportunities_closed_won %}
-Number of closed won opportunities
+{% docs int_acquisition_marketing_conversions__opportunities_won %}
+Number of won opportunities
 {% enddocs %}
 
-{% docs int_acquisition_marketing_conversions__opportunities_closed_won_marketing_direct %}
-Number of closed won opportunities attributed to the Marketing horseman
+{% docs int_acquisition_marketing_conversions__opportunities_won_marketing_direct %}
+Number of won opportunities attributed to the Marketing horseman
 {% enddocs %}
 
 {% docs int_acquisition_marketing_conversions__pipeline_mrr %}
@@ -77,6 +77,6 @@ Multiplier for total number of sales qualified opportunities across all products
 Multiplier for total number of sales qualified opportunities (Marketing Direct) across all products
 {% enddocs %}
 
-{% docs int_acquisition_marketing_conversions__opportunities_closed_won_marketing_direct_for_total %}
-Multiplier for total number of closed won opportunities (Marketing Direct) across all products
+{% docs int_acquisition_marketing_conversions__opportunities_won_marketing_direct_for_total %}
+Multiplier for total number of won opportunities (Marketing Direct) across all products
 {% enddocs %}

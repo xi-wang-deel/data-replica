@@ -45,7 +45,7 @@ models:
 
       - name: closed_won
         description: |
-          {{ doc("deel_marketing_int_attribution_opportunities__closed_won") }} 
+          {{ doc("deel_marketing_int_attribution_opportunities__won") }} 
           1 if the opportunity was closed won, 0 if lost or still open
 
       - name: opportunity_close_date

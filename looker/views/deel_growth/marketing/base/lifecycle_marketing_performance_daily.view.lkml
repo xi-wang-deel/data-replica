@@ -33,21 +33,21 @@ view: lifecycle_marketing_performance_daily {
 #---MEASURES---#
 ##################
 
-  measure: opportunities_closed_won {
+  measure: opportunities_won {
     type: sum
     group_label: "Conversions"
-    label: "# Opportunities Closed Won"
-    sql: ${TABLE}.opportunities_closed_won ;;
-    description: "The number of non-new logo opportunities that have closed as won."
+    label: "# Opportunities Won"
+    sql: ${TABLE}.opportunities_won ;;
+    description: "The number of non-new logo opportunities that have been won."
     value_format_name: decimal_1
   }
 
-  measure: opportunities_closed_won_marketing_direct {
+  measure: opportunities_won_marketing_direct {
     type: sum
     group_label: "Conversions"
-    label: "# Opportunities Closed Won - Marketing Direct"
-    sql: ${TABLE}.opportunities_closed_won_marketing_direct ;;
-    description: "The number of non-new logo opportunities qualified through direct marketing, that have closed as won."
+    label: "# Opportunities Won - Marketing Direct"
+    sql: ${TABLE}.opportunities_won_marketing_direct ;;
+    description: "The number of non-new logo opportunities qualified through direct marketing, that have been won."
     value_format_name: decimal_1
   }
 

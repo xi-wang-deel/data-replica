@@ -138,7 +138,7 @@ models:
 
       - name: closed_won
         description: |
-          {{ doc("deel_marketing_int_attribution_opportunities__closed_won") }}
+          {{ doc("deel_marketing_int_attribution_opportunities__won") }}
 
       - name: touched_at
         description: |

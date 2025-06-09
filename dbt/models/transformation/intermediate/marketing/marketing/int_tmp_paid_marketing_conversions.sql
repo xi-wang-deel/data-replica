@@ -74,8 +74,8 @@ opportunity_conversions as (
             end) as opportunities_{{ opportunity_type }}_sales_qualified,
             sum(case
                 when opportunity_type_gtm = '{{ opportunity_type }}'
-                    then closed_won * opportunity_multiplier * product_opportunity_multiplier
-            end) as opportunities_{{ opportunity_type }}_closed_won,
+                    then won * opportunity_multiplier * product_opportunity_multiplier
+            end) as opportunities_{{ opportunity_type }}_won,
             sum(case
                 when opportunity_type_gtm = '{{ opportunity_type }}'
                     then pipeline_mrr_generated * opportunity_multiplier * product_opportunity_multiplier
@@ -209,7 +209,7 @@ final as (
         pm.prospects_demo_occurred_marketing_influenced,
         {% for opportunity_type in opportunity_types %}
             oca.opportunities_{{ opportunity_type }}_sales_qualified,
-            oca.opportunities_{{ opportunity_type }}_closed_won,
+            oca.opportunities_{{ opportunity_type }}_won,
             oca.pipeline_mrr_{{ opportunity_type }},
             oca.estimated_arr_forecast_{{ opportunity_type }}
             {% if not loop.last %}

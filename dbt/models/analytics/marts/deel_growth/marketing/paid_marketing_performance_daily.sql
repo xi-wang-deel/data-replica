@@ -46,7 +46,7 @@ final as (
         conversions.prospects_demo_occurred_marketing_influenced,
         {% for opportunity_type in opportunity_types %}
             conversions.opportunities_{{ opportunity_type }}_sales_qualified,
-            conversions.opportunities_{{ opportunity_type }}_closed_won,
+            conversions.opportunities_{{ opportunity_type }}_won,
             conversions.pipeline_mrr_{{ opportunity_type }},
             conversions.estimated_arr_forecast_{{ opportunity_type }}
             {% if not loop.last %}

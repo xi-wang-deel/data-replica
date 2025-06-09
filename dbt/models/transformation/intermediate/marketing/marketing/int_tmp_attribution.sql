@@ -17,7 +17,7 @@ with opportunities as (
         iff(is_marketing_direct, 1, 0) as marketing_direct,
         iff(is_marketing_influenced, 1, 0) as marketing_influenced,
         iff(sales_qualified_date is not null, 1, 0) as sales_qualified,
-        iff(opportunity_won_date is not null, 1, 0) as closed_won
+        iff(opportunity_won_date is not null, 1, 0) as won
     from {{ ref('int_salesforce_opportunities') }}
 ),
 
@@ -68,6 +68,7 @@ touchpoints_opportunities as (
         o.account_id,
         o.opportunity_created_at,
         o.qualifying_source_category,
+        o.is_won,
         o.is_marketing_direct,
         o.is_marketing_influenced,
         o.marketing_direct,
@@ -75,9 +76,8 @@ touchpoints_opportunities as (
         o.sales_qualified_date,
         o.sales_qualified,
         o.opportunity_won_date,
-        o.closed_won,
+        o.won,
         o.sqo_closed_won_ratio_last_month,
-        o.stage_name,
         o.opportunity_owner_region,
         o.opportunity_owner_sub_region,
         o.opportunity_owner_segment,
@@ -125,11 +125,11 @@ touchpoints_conversions as (
         topp.marketing_direct,
         topp.marketing_influenced,
         topp.sales_qualified,
-        topp.closed_won,
+        topp.won,
         oli.expected_arr as pipeline_arr_generated,
         oli.expected_mrr as pipeline_mrr_generated,
         topp.sqo_closed_won_ratio_last_month * oli.expected_arr as estimated_arr_forecast,
-        iff(topp.stage_name = 'Closed Won', oli.expected_arr, 0) as closed_won_arr,
+        iff(topp.is_won = true, oli.expected_arr, 0) as won_arr,
         1 / iff(oli.opportunity_num_items = 0, 1, coalesce(oli.opportunity_num_items, 1)) as product_opportunity_multiplier,
         1 / iff(topp.opportunity_num_touches = 0, 1, topp.opportunity_num_touches) as opportunity_multiplier,
 

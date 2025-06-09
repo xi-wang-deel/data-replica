@@ -60,23 +60,23 @@ view: +acquisition_marketing_performance_product_daily {
     value_format_name: decimal_1
   }
 
-  measure: opportunities_closed_won_marketing_direct {
+  measure: opportunities_won_marketing_direct {
     type: number
     group_label: "Conversions"
-    label: "# Opportunities Closed Won - Marketing Direct"
-    sql: case when ${has_product} then ${acquisition_marketing_performance_product_daily.opportunities_closed_won_marketing_direct_non_additive}
-    else ${acquisition_marketing_performance_daily.opportunities_closed_won_marketing_direct} end ;;
-    description: "The number of new logo opportunities qualified through direct marketing, that have closed as won."
+    label: "# Opportunities Won - Marketing Direct"
+    sql: case when ${has_product} then ${acquisition_marketing_performance_product_daily.opportunities_won_marketing_direct_non_additive}
+    else ${acquisition_marketing_performance_daily.opportunities_won_marketing_direct} end ;;
+    description: "The number of new logo opportunities qualified through direct marketing, that have been won."
     value_format_name: decimal_1
   }
 
-  measure: opportunities_closed_won {
+  measure: opportunities_won {
     type: number
     group_label: "Conversions"
-    label: "# Opportunities Closed Won"
-    sql: case when ${has_product} then ${acquisition_marketing_performance_product_daily.opportunities_closed_won_non_additive}
-    else ${acquisition_marketing_performance_daily.opportunities_closed_won} end ;;
-    description: "The number of new logo opportunities qualified through marketing influence, that have closed as won."
+    label: "# Opportunities Won"
+    sql: case when ${has_product} then ${acquisition_marketing_performance_product_daily.opportunities_won_non_additive}
+    else ${acquisition_marketing_performance_daily.opportunities_won} end ;;
+    description: "The number of new logo opportunities qualified through marketing influence, that have been won."
     value_format_name: decimal_1
   }
 
@@ -127,20 +127,20 @@ view: +acquisition_marketing_performance_product_daily {
 
 #---Ratios---#
 
-  measure: sqo_to_closed_won_marketing_direct {
+  measure: sqo_to_won_marketing_direct {
     group_label: "Pipeline Ratios"
-    label: "% SQO to Closed Won - Marketing Direct"
+    label: "% SQO to Won - Marketing Direct"
     type: number
-    sql: ${opportunities_closed_won_marketing_direct} / nullif(${opportunities_sales_qualified_marketing_direct}, 0)  ;;
+    sql: ${opportunities_won_marketing_direct} / nullif(${opportunities_sales_qualified_marketing_direct}, 0)  ;;
     description: "% of new logo SQOs qualified through direct marketing that where Won."
     value_format_name: percent_1
   }
 
-  measure: sqo_to_closed_won {
+  measure: sqo_to_won {
     group_label: "Pipeline Ratios"
-    label: "% SQO to Closed Won"
+    label: "% SQO to Won"
     type: number
-    sql: ${opportunities_closed_won} / nullif(${opportunities_sales_qualified}, 0)  ;;
+    sql: ${opportunities_won} / nullif(${opportunities_sales_qualified}, 0)  ;;
     description: "% of new logo SQOs that where Won."
     value_format_name: percent_1
   }
@@ -237,21 +237,21 @@ view: +acquisition_marketing_performance_product_daily {
 
 #---Cost per Metric---#
 
-  measure: cost_per_closed_won {
+  measure: cost_per_won {
     group_label: "Cost per Metric"
-    label: "$ Cost per Closed Won - Marketing Direct"
+    label: "$ Cost per Opportunity Won - Marketing Direct"
     type: number
-    sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif(${opportunities_closed_won_marketing_direct}, 0)  ;;
-    description: "The average amount a Closed Won Opportunity costs."
+    sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif(${opportunities_won_marketing_direct}, 0)  ;;
+    description: "The average amount a Won Opportunity costs."
     value_format_name: usd_0
   }
 
-  measure: cost_per_closed_won {
+  measure: cost_per_won {
     group_label: "Cost per Metric"
-    label: "$ Cost per Closed Won"
+    label: "$ Cost per Opportunity Won"
     type: number
-    sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif(${opportunities_closed_won}, 0)  ;;
-    description: "The average amount a Closed Won Opportunity costs."
+    sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif(${opportunities_won}, 0)  ;;
+    description: "The average amount a Won Opportunity costs."
     value_format_name: usd_0
   }
 

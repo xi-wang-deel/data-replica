@@ -35,7 +35,7 @@ paid_search_platform_stats_and_conversions as (
         coalesce(c.prospects_demo_occurred, 0) as prospects_demo_occurred,
         coalesce(c.prospects_sales_ready, 0) as prospects_sales_ready,
         coalesce(c.opportunities_sales_qualified, 0) as opportunities_sales_qualified,
-        coalesce(c.opportunities_closed_won, 0) as opportunities_closed_won,
+        coalesce(c.opportunities_won, 0) as opportunities_won,
         coalesce(c.estimated_arr_forecast, 0) as estimated_arr_forecast
     from
         paid_search_keywords_platform_stats as ps
@@ -73,7 +73,7 @@ final as (
         prospects_demo_occurred,
         prospects_sales_ready,
         opportunities_sales_qualified,
-        opportunities_closed_won,
+        opportunities_won,
         estimated_arr_forecast
     from paid_search_keywords_platform_stats_enriched
 )

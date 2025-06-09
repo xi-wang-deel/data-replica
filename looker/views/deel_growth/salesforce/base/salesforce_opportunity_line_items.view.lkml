@@ -127,11 +127,12 @@ view: salesforce_opportunity_line_items {
   }
 
   dimension: lifecycle_opportunity_line_item_type {
+    hidden: yes
     type: string
     description: "The stage in the customer's lifecycle the opportunity falls under:
       - New Business: Opportunity Type is New Business
       - Expansion: The account has had an earlier opportunity where this product is included
-      - Cross-Sell: The product does not feature in any of the customer's earlier closed won opportunities"
+      - Cross-Sell: The product does not feature in any of the customer's earlier won opportunities"
     sql: ${TABLE}.lifecycle_opportunity_line_item_type ;;
   }
 
@@ -371,15 +372,23 @@ view: salesforce_opportunity_line_items {
     drill_fields: [salesforce_opportunities.opportunity_name, salesforce_opportunities.opportunity_created_date, salesforce_opportunities.first_demo_date, salesforce_opportunities.sales_qualified_date, salesforce_opportunities.opportunity_close_date, salesforce_opportunities.stage_name, total_unit_price]
   }
 
-  measure: num_closed_won_opportunities {
-    label: "# Closed Won Opportunities"
+  measure: num_won_opportunities {
+    label: "# Won Opportunities"
     type: count_distinct
     sql: ${opportunity_id} ;;
-    filters: [salesforce_opportunities.opportunity_close_date: "-NULL",
-      salesforce_opportunities.is_won: "Yes"
+    filters: [
+      salesforce_opportunities.opportunity_won_date: "-NULL"
     ]
-    description: "Count of closed won opportunities"
+    description: "Count of won opportunities"
     drill_fields: [salesforce_opportunities.opportunity_name, salesforce_opportunities.opportunity_created_date, salesforce_opportunities.first_demo_date, salesforce_opportunities.sales_qualified_date, salesforce_opportunities.opportunity_close_date, salesforce_opportunities.stage_name, total_unit_price]
+  }
+
+  measure: num_decided_opportunities {
+    type: count
+    label: "# Decided Opportunities"
+    description: "Count of Opportunities with a won/lost result"
+    group_label: "Counts"
+    filters: [salesforce_opportunities.opportunity_decided_date: "-NULL"]
   }
 
   measure: line_item_list_price {

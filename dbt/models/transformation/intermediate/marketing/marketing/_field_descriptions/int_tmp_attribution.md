@@ -21,11 +21,11 @@ The sum of opportunities ARRs from opportunity line item
 {% enddocs %}
 
 {% docs int_tmp_attribution__estimated_arr_forecast %}
-Estimation of Attributed $ Closed Won ARR forecast based on # SQO, last 30 day win rate + deal size
+Estimation of Attributed $ Won ARR forecast based on # SQO, last 30 day win rate + deal size
 {% enddocs %}
 
-{% docs int_tmp_attribution__closed_won_arr %}
-Attributed $ Closed Won ARR
+{% docs int_tmp_attribution__won_arr %}
+Attributed $ Won ARR
 {% enddocs %}
 
 {% docs int_tmp_attribution__is_marketing_direct %}
@@ -42,8 +42,8 @@ Defined as qualifying_source_category in ('Inbound Marketing Influenced', 'Inbou
 Flag to identify whether the opportunity is sales qualified.
 {% enddocs %}
 
-{% docs int_tmp_attribution__closed_won %}
-Flag to identify whether the opportunity is closed won.
+{% docs int_tmp_attribution__won %}
+Flag to identify whether the opportunity is won.
 {% enddocs %}
 
 {% docs int_tmp_attribution__qualifying_source_category %}

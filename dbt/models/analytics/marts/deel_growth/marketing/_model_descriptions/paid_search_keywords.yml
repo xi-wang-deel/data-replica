@@ -67,9 +67,9 @@ models:
         description: |
           {{ doc("deel_marketing_int_attribution_prospects__sales_working") }}
 
-      - name: num_closed_won
+      - name: num_won
         description: |
-          {{ doc("deel_marketing_int_attribution_opportunities__closed_won") }}
+          {{ doc("deel_marketing_int_attribution_opportunities__won") }}
 
       - name: num_demo_occurred
         description: |
@@ -83,9 +83,9 @@ models:
         description: |
           {{ doc("marketing_deel_paid_search_keywords__estimated_sqo_arr_forecast") }}
 
-      - name: num_closed_won_d90
+      - name: num_won_d90
         description: |
-          {{ doc("marketing_deel_paid_search_keywords__num_closed_won_d90") }}
+          {{ doc("marketing_deel_paid_search_keywords__num_won_d90") }}
 
       - name: num_touchpoints
         description: |

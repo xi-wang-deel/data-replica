@@ -83,9 +83,9 @@ models:
         description: |
           {{ doc("int_paid_marketing_conversions__opportunities_sales_qualified") }}
 
-      - name: opportunities_new_logo_closed_won
+      - name: opportunities_new_logo_won
         description: |
-          {{ doc("int_paid_marketing_conversions__opportunities_closed_won") }}
+          {{ doc("int_paid_marketing_conversions__opportunities_won") }}
 
       - name: pipeline_mrr_new_logo
         description: |
@@ -99,9 +99,9 @@ models:
         description: |
           {{ doc("int_paid_marketing_conversions__opportunities_sales_qualified") }}
 
-      - name: opportunities_cross_sell_closed_won
+      - name: opportunities_cross_sell_won
         description: |
-          {{ doc("int_paid_marketing_conversions__opportunities_closed_won") }}
+          {{ doc("int_paid_marketing_conversions__opportunities_won") }}
 
       - name: pipeline_mrr_cross_sell
         description: |
@@ -115,9 +115,9 @@ models:
         description: |
           {{ doc("int_paid_marketing_conversions__opportunities_sales_qualified") }}
 
-      - name: opportunities_expansion_closed_won
+      - name: opportunities_expansion_won
         description: |
-          {{ doc("int_paid_marketing_conversions__opportunities_closed_won") }}
+          {{ doc("int_paid_marketing_conversions__opportunities_won") }}
 
       - name: pipeline_mrr_expansion
         description: |

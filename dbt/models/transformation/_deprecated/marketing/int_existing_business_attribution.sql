@@ -41,7 +41,7 @@ opportunities as (
         sales_qualified_date,
         opportunity_close_date,
         iff(sales_qualified_date is not null, 1, 0) as sales_qualified,
-        iff(opportunity_close_date is not null and stage_name = 'Closed Won', 1, 0) as closed_won,
+        iff(is_won = true, 1, 0) as won,
         sqo_closed_won_ratio_last_month
     from opportunities_base
 ),
@@ -76,10 +76,10 @@ touchpoints_opportunities as (
         o.stage_name,
         o.opportunity_created_at,
         o.sales_qualified_date,
-        o.opportunity_close_date,
+        o.opportunity_won_date,
         o.sales_qualified,
-        o.closed_won,
-        o.sqo_closed_won_ratio_last_month
+        o.won,
+        o.sqo_won_ratio_last_month
     from
         opportunities as o
         left join
@@ -133,13 +133,13 @@ touchpoint_conversions as (
         wom.opportunity_multiplier,
         coalesce(olip.product_opportunity_multiplier, 1) as product_opportunity_multiplier,
         wom.sales_qualified,
-        wom.closed_won,
-        wom.sqo_closed_won_ratio_last_month,
+        wom.won,
+        wom.sqo_won_ratio_last_month,
         olip.expected_arr,
 
         -- Dates
         wom.sales_qualified_date,
-        wom.opportunity_close_date,
+        wom.opportunity_decided_date,
 
         -- Timestamps
         wom.touched_at,

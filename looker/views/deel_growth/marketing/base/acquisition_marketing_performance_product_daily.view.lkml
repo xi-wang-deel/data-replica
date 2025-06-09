@@ -368,22 +368,22 @@ view: acquisition_marketing_performance_product_daily {
     sql: ${TABLE}.resource_download_sessions ;;
   }
 
-  measure: opportunities_closed_won_marketing_direct_non_additive {
+  measure: opportunities_won_marketing_direct_non_additive {
     hidden: yes
     type: sum
     group_label: "Conversions"
-    label: "# Opportunities Closed Won - Marketing Direct"
-    sql: ${TABLE}.opportunities_closed_won_marketing_direct ;;
-    description: "The number of new logo opportunities qualified through direct marketing, that have closed as won."
+    label: "# Opportunities Won - Marketing Direct"
+    sql: ${TABLE}.opportunities_won_marketing_direct ;;
+    description: "The number of new logo opportunities qualified through direct marketing, that have been won."
     value_format_name: decimal_1
   }
 
-  measure: opportunities_closed_won_non_additive {
+  measure: opportunities_won_non_additive {
     hidden: yes
     type: sum
     group_label: "Conversions"
-    label: "# Opportunities Closed Won"
-    sql: ${TABLE}.opportunities_closed_won ;;
+    label: "# Opportunities Won"
+    sql: ${TABLE}.opportunities_won ;;
     description: "The number of new logo opportunities qualified through marketing influence, that have closed as won."
     value_format_name: decimal_1
   }

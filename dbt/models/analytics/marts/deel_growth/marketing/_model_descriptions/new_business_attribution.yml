@@ -104,9 +104,9 @@ models:
         description: |
           {{ doc("int_tmp_attribution__estimated_arr_forecast") }}
 
-      - name: closed_won_arr
+      - name: won_arr
         description: |
-          {{ doc("int_new_business_attribution__closed_won_arr") }}
+          {{ doc("int_new_business_attribution__won_arr") }}
 
       - name: touched_at
         description: |
@@ -128,9 +128,9 @@ models:
         description: |
           {{ doc("int_tmp_attribution__sales_qualified") }}
 
-      - name: closed_won
+      - name: won
         description: |
-          {{ doc("int_tmp_attribution__closed_won") }}
+          {{ doc("int_tmp_attribution__won") }}
 
       - name: pipeline_arr_generated
         description: |
@@ -140,9 +140,9 @@ models:
         description: |
           {{ doc("int_tmp_attribution__estimated_arr_forecast") }}
 
-      - name: closed_won_arr
+      - name: won_arr
         description: |
-          {{ doc("int_tmp_attribution__closed_won_arr") }}
+          {{ doc("int_tmp_attribution__won_arr") }}
 
       - name: is_marketing_direct
         description: |

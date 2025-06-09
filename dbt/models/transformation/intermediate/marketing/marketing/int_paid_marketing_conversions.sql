@@ -62,7 +62,7 @@ aggregated as (
         sum(attribution.opportunity_multiplier * attribution.realized_revenue) as realized_revenue,
         sum(attribution.opportunity_multiplier * attribution.estimated_sqo_arr_forecast) as estimated_sqo_arr_forecast,
 
-        --Closed Cohort Metrics
+        -- Cohort Metrics
         sum(case
             when datediff(day, attribution.sales_qualified_date, attribution.opportunity_close_date) <= 90
                 then attribution.opportunity_multiplier * attribution.closed_won

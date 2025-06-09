@@ -73,6 +73,6 @@ models:
         description: |
           {{ doc("deel_marketing_int_attribution_opportunities__sales_qualified") }}
 
-      - name: num_closed_won
+      - name: num_won
         description: |
-          {{ doc("deel_marketing_int_attribution_opportunities__closed_won") }}
+          {{ doc("deel_marketing_int_attribution_opportunities__won") }}
