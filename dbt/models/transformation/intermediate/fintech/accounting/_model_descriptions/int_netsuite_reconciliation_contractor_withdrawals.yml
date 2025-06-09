@@ -129,6 +129,10 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_amount_usd") }}
 
+      - name: contract_contractor_type
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__contract_contractor_type") }}
+
       - name: transaction_currency
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__transaction_currency") }}

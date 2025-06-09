@@ -93,6 +93,10 @@ NS journal entry amount in USD
 Currency of the transaction
 {% enddocs %}
 
+{% docs int_netsuite_reconciliation_contractor_payins__contract_contractor_type %}
+Currency of the transaction
+{% enddocs %}
+
 {% docs int_netsuite_reconciliation_contractor_payins__ns_currency %}
 Currency of the transactions in Netsuite
 {% enddocs %}

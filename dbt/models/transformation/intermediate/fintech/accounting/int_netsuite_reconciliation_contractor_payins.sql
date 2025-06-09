@@ -111,6 +111,7 @@ load_contractor_balances as (
         cb.amount_usd,
         cb.amount_local_currency,
         cb.transaction_subtype,
+        cb.contract_contractor_type,
         cb.paid_at,
         date_trunc('day', cb.paid_at) as paid_date,
         cb.is_contractor_blocked,
@@ -162,6 +163,7 @@ payin_invoice as (
         -- Strings
         'payin_invoice' as source,
         b.transaction_currency,
+        b.contract_contractor_type,
         ns.ns_currency,
 
         -- Numerics
@@ -220,6 +222,7 @@ payin_invoice_reconciled_by_transaction as (
         -- Strings
         'payin_invoice_reconciled_by_transaction' as source,
         b.transaction_currency,
+        b.contract_contractor_type,
         ns.ns_currency,
 
         -- Numerics
@@ -279,6 +282,7 @@ pay_in_commission_microverse as (
         -- Strings
         'pay_in_commission_microverse' as source,
         b.transaction_currency,
+        b.contract_contractor_type,
         ns.ns_currency,
 
         -- Numerics
@@ -336,6 +340,7 @@ payin_deel_advance as (
         -- Strings
         'payin_deel_advance' as source,
         b.transaction_currency,
+        b.contract_contractor_type,
         ns.ns_currency,
 
         -- Numerics
@@ -392,6 +397,7 @@ payin_funding_transaction as (
         -- Strings
         'payin_funding_transaction' as source,
         b.transaction_currency,
+        b.contract_contractor_type,
         ns.ns_currency,
 
         -- Numerics
@@ -446,6 +452,7 @@ payin_deel_advance as (
 
         'payin_deel_advance' as source,
         b.transaction_currency,
+        b.contract_contractor_type,
         ns.ns_currency,
 
         -- Numerics
@@ -503,6 +510,7 @@ payin_null_subtype as (
 
         'payin_null_subtype' as source,
         b.transaction_currency,
+        b.contract_contractor_type,
         null as ns_currency,
 
         -- Numerics
@@ -558,6 +566,7 @@ lc_pair_advance_in as (
 
         'lc_pair_advance_in' as source,
         b.transaction_currency,
+        b.contract_contractor_type,
         null as ns_currency,
 
         -- Numerics
@@ -614,6 +623,7 @@ pay_in_refund_to_contractor as (
 
         'pay_in_refund_to_contractor' as source,
         b.transaction_currency,
+        b.contract_contractor_type,
         null as ns_currency,
 
         -- Numerics
@@ -695,6 +705,7 @@ payin_transaction_not_implemented as (
 
         'payin_transaction_not_implemented' as source,
         b.transaction_currency,
+        b.contract_contractor_type,
         null as ns_currency,
 
         -- Numerics
@@ -778,6 +789,7 @@ transaction_netsuite_only as (
         -- Strings
         'netsuite_only' as source,
         null as transaction_currency,
+        null as contract_contractor_type,
         ns.currency as ns_currency,
 
         -- Numerics
@@ -891,6 +903,7 @@ final as (
         -- Strings
         source,
         transaction_currency,
+        contract_contractor_type,
         ns_currency,
         case
             when source = 'payin_funding_transaction' and is_tms_reconciled = false then 'Case 01: Not TMS Reconciled'

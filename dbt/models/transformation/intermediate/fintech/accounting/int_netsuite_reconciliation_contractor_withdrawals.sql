@@ -153,6 +153,7 @@ payout_withdrawals as (  /* source: payout_withdrawals -  contractor withdrawals
         -- Strings
         'payout_withdrawals' as source,
         b.transaction_currency,
+        b.contract_contractor_type,
         ns.ns_currency,
 
         -- Numerics
@@ -208,6 +209,7 @@ payout_client_refund as ( /* source: payout_client_refund - refunds joined with 
         -- Strings
         'payout_client_refund' as source,
         b.transaction_currency,
+        b.contract_contractor_type,
         ns.ns_currency,
 
         -- Numerics
@@ -267,6 +269,7 @@ early_payout_revenue as ( /* source: early_payout_revenues -  */
         -- Strings
         'early_payout_revenue' as source,
         b.transaction_currency,
+        b.contract_contractor_type,
         ns.ns_currency,
 
         -- Numerics
@@ -321,6 +324,7 @@ deel_advance_payout_and_fee as ( /* source: deel_advance_payout_and_fee -  */
         -- Strings
         'deel_advance_payout_and_fee' as source,
         b.transaction_currency,
+        b.contract_contractor_type,
         ns.ns_currency,
 
         -- Numerics
@@ -374,6 +378,7 @@ payout_null_subtype as ( /* source: payout_null_subtype  */
         -- Strings
         'payout_null_subtype' as source,
         b.transaction_currency,
+        b.contract_contractor_type,
         null as ns_currency,
 
         -- Numerics
@@ -428,6 +433,7 @@ lc_pair_advance_out as ( /* source: lc_pair_advance_out  */
         -- Strings
         'lc_pair_advance_out' as source,
         b.transaction_currency,
+        b.contract_contractor_type,
         null as ns_currency,
 
         -- Numerics
@@ -501,6 +507,7 @@ payout_transaction_not_implemented as (
         -- Strings
         'payout_transaction_not_implemented' as source,
         b.transaction_currency,
+        b.contract_contractor_type,
         null as ns_currency,
 
         -- Numerics
@@ -583,6 +590,7 @@ transaction_netsuite_only as (
         -- Strings
         'netsuite_only' as source,
         null as transaction_currency,
+        null as contract_contractor_type,
         ns.currency as ns_currency,
 
         -- Numerics
@@ -700,6 +708,7 @@ final as ( /* final table */
         -- Strings
         source,
         transaction_currency,
+        contract_contractor_type,
         ns_currency,
         case
             when source = 'payout_withdrawals' and is_tms_reconciled = false then 'Case 01: Not TMS Reconciled'

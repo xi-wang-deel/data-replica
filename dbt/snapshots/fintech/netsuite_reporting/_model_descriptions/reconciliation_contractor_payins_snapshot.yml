@@ -82,6 +82,10 @@ snapshots:
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_payins__transaction_currency") }}
 
+      - name: contract_contractor_type
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__contract_contractor_type") }}
+
       - name: ns_transaction_date
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_payins__ns_transaction_date") }}

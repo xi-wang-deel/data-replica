@@ -123,6 +123,10 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__transaction_currency") }}
 
+      - name: contract_contractor_type
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__contract_contractor_type") }}
+
       - name: ns_currency
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_currency") }}
