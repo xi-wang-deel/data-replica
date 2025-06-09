@@ -162,3 +162,7 @@ models:
       - name: user_last_laptop_contract_end_date
         description: |
           {{ doc("stg_hofy_s3__users__user_last_laptop_contract_end_date") }}
+
+      - name: seat_policy_type
+        description: |
+          {{ doc("stg_hofy_s3__users__seat_policy_type") }}

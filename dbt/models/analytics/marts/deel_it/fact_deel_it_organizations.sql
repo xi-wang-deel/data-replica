@@ -122,6 +122,8 @@ with final as (
         pct_employees_on_hofy,
         rental_cancellation_discount,
         tcv_gbp_per_user_equipped,
+        num_users_on_free_policy,
+        num_users_on_paid_policy,
 
         -- booleans
         auto_approval_enabled,

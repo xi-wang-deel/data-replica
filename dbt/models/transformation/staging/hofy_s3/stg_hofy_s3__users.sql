@@ -30,6 +30,7 @@ with final as (
         "state" as state,
         "user_name" as user_name,
         "work_email_domain" as work_email_domain,
+        "seat_policy_type" as seat_policy_type,
 
         -- numerics
         "budget_used" as budget_used,

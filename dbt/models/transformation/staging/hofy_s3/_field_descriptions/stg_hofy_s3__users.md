@@ -1,3 +1,5 @@
+# stg_hofy_s3__users
+
 {% docs stg_hofy_s3__users__deel_hris_profile_uuid %}
 Worker profile UUID for the Deel platform
 {% enddocs %}
@@ -148,6 +150,10 @@ Creation date of the users first laptop contract. This is when the user first or
 
 {% docs stg_hofy_s3__users__user_last_laptop_contract_end_date %}
 End date of the users most recent laptop contract
+{% enddocs %}
+
+{% docs stg_hofy_s3__users__seat_policy_type %}
+type of seat policy applied
 {% enddocs %}
 
 

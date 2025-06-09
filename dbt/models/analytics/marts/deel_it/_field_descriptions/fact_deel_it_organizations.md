@@ -588,3 +588,10 @@ Date the original opportunity for this organization was closed in the legacy hof
 Date our sales team first made contact with the organization
 {% enddocs %}
 
+{% docs fact_deel_it_organizations__num_users_on_free_policy %}
+number of users on the free seat policy
+{% enddocs %}
+
+{% docs fact_deel_it_organizations__num_users_on_paid_policy %}
+number of users on the paid seat policy
+{% enddocs %}

@@ -29,6 +29,7 @@ with final as (
         state,
         user_name,
         work_email_domain,
+        seat_policy_type,
 
         -- numerics
         budget_used,

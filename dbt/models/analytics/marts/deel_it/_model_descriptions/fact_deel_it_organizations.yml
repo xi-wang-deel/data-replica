@@ -601,3 +601,14 @@ models:
         description: |
           {{ doc("fact_deel_it_organizations__pursuit_started_date") }}
 
+      - name: pursuit_started_date
+        description: |
+          {{ doc("fact_deel_it_organizations__pursuit_started_date") }}
+
+      - name: num_users_on_free_policy
+        description: |
+          {{ doc("fact_deel_it_organizations__num_users_on_free_policy") }}
+
+      - name: num_users_on_paid_policy
+        description: |
+          {{ doc("fact_deel_it_organizations__num_users_on_paid_policy") }}
