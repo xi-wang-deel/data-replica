@@ -293,6 +293,15 @@ int_csm_segment as (
     from {{ ref('int_csm_segment') }}
 ),
 
+churn_reason as (
+    select
+        organization_id,
+        min_by(churned_reason, last_churn_month) as churned_reason,
+        min_by(churned_sub_reason, last_churn_month) as churned_sub_reason
+    from {{ ref('int_churn_reasons') }}
+    group by 1
+),
+
 final as (
     select distinct
 
@@ -392,6 +401,8 @@ final as (
         base_organization.account_access_email_chain,
         base_organization.deel_it_csm_owner,
         base_organization.deel_it_csm_email,
+        churn_reason.churned_reason,
+        churn_reason.churned_sub_reason,
 
         -- Numbers
         base_organization.count_entities,
@@ -726,6 +737,8 @@ final as (
             on base_organization.organization_id = order_forms.organization_id
         left join int_csm_segment as ics
             on base_organization.organization_id = ics.organization_id
+        left join churn_reason
+            on base_organization.organization_id = churn_reason.organization_id
 )
 
 select *

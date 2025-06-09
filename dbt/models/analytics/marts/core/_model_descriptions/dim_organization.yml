@@ -1213,3 +1213,11 @@ models:
       - name: median_hours_to_onboard_deel_talent
         description: |
           {{ doc("base_organization__median_hours_to_onboard_deel_talent") }}
+      
+      - name: churned_reason
+        description: |
+          {{ doc("stg_gainsight_deel__company_history__churned_reason") }}
+
+      - name: churned_sub_reason
+        description: |
+          {{ doc("stg_gainsight_deel__company_history__churned_sub_reason") }}
