@@ -86,3 +86,7 @@ models:
       - name: is_enabled
         description: |
           {{ doc("deel_eor_experience__contract_redline_request_item_settings__is_enabled") }}
+
+      - name: redline_request_consolidated_type
+        description: |
+          {{ doc("eor_redline_requests__redline_request_consolidated_type") }}

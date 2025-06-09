@@ -26,7 +26,7 @@ with onboarding_statuses as (
 
 ),
 
-final as (
+main as (
 
     select
         -- IDs
@@ -73,6 +73,67 @@ final as (
             on ri.item_settings_id = ris.redline_request_item_settings_id
         left join onboarding_statuses as onb
             on r.eor_contract_id = onb.eor_contract_id
+
+),
+
+redline_types as (
+
+    select
+        redline_request_id,
+        boolor_agg(redline_request_type in ('ADD_NON_SOLICITATION_CLAUSE', 'ADD_NON_COMPETE_CLAUSE')) as is_non_sol_or_non_comp,
+        boolor_agg(redline_request_type = 'OTHERS') as is_other,
+        case
+            when is_non_sol_or_non_comp and is_other then 'mixed'
+            when is_non_sol_or_non_comp then 'common'
+            when is_other then 'custom'
+        end as redline_request_consolidated_type
+    from main
+    group by 1
+
+),
+
+final as (
+
+
+    select
+
+        -- IDs
+        main.unique_key,
+        main.redline_request_id,
+        main.eor_contract_id,
+        main.creator_profile_id,
+        main.jira_issue_id,
+        main.redline_request_item_id,
+        main.redline_request_item_settings_id,
+
+        -- Strings
+        main.redline_request_status,
+        main.redline_request_item_status,
+        main.redline_request_status_on_admin_platform,
+        main.current_step,
+        main.redline_request_type,
+        main.redline_request_reason_type,
+        main.custom_redline_request_reason_type,
+        rt.redline_request_consolidated_type,
+
+        -- Numerics
+        -- Booleans
+        main.is_confirmed_completed,
+        main.is_applied_to_all_eor_employees,
+        main.is_advanced,
+        main.is_enabled,
+        -- Dates
+        -- Timestamps
+        main.created_at,
+        main.resolution_at,
+        main.cancellation_at,
+        main.updated_at
+        -- Semi-structured data
+
+    from main
+        left join redline_types as rt
+            on main.redline_request_id = rt.redline_request_id
+
 
 )
 

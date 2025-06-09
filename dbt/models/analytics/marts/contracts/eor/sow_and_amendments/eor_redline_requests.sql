@@ -33,6 +33,7 @@ with final as (
         redline_request_type,
         redline_request_reason_type,
         custom_redline_request_reason_type,
+        redline_request_consolidated_type,
 
         -- Numerics
         -- Booleans
