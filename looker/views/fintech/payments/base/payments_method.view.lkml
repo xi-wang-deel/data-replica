@@ -1,7 +1,7 @@
-view: payments_method {
+view: dim_payments_method {
     sql_table_name:
-        -- if dev -- dev_analytics.payments.payments_method
-        -- if prod -- analytics.payments.payments_method
+        -- if dev -- dev_analytics.payments.dim_payments_method
+        -- if prod -- analytics.payments.dim_payments_method
     ;;
 
 ## Owner: Bohdan Karasov

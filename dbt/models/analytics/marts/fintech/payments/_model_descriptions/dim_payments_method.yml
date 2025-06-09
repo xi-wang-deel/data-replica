@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: payments_method
+  - name: dim_payments_method
     config:
       group: payments
     description: |
@@ -66,7 +66,7 @@ models:
 
       - name: active_methods_count
         description: |
-          {{ doc("payments_method__active_methods_count") }}
+          {{ doc("dim_payments_method__active_methods_count") }}
 
       - name: is_default
         description: |
@@ -78,11 +78,11 @@ models:
 
       - name: is_auto_withdraw_enabled
         description: |
-          {{ doc("payments_method__is_auto_withdraw_enabled") }}
+          {{ doc("dim_payments_method__is_auto_withdraw_enabled") }}
 
       - name: has_more_than_one_active_method
         description: |
-          {{ doc("payments_method__has_more_than_one_active_method") }}
+          {{ doc("dim_payments_method__has_more_than_one_active_method") }}
 
       - name: created_at
         description: |

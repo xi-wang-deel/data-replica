@@ -108,7 +108,7 @@ include: "/looker/views/fintech/payments/*/*fact_payment_transactions.view.lkml"
 include: "/looker/views/fintech/payments/*/*fact_pro_rata_payments.view.lkml"
 include: "/looker/views/fintech/payments/*/*payment_issues.view.lkml"
 include: "/looker/views/fintech/payments/*/*payments.view.lkml"
-include: "/looker/views/fintech/payments/*/*payments_method.view.lkml"
+include: "/looker/views/fintech/payments/*/*dim_payments_method.view.lkml"
 include: "/looker/views/fintech/payments/*/*payment_requests_joined.view.lkml"
 include: "/looker/views/fintech/payments/*/*payout_packages.view.lkml"
 include: "/looker/views/fintech/payments/*/*share_authorizations.view.lkml"
@@ -543,12 +543,12 @@ explore: fact_payment_requests {
     relationship: one_to_one
     sql_on: ${fact_bts_payment_requests.uuid}=${fact_payment_requests.external_id} ;;
   }
-  join: payments_method {
-    from: payments_method
+  join: dim_payments_method {
+    from: dim_payments_method
     view_label: "Payment Method Data"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_payment_requests.method_uuid} = ${payments_method.payment_method_uuid} ;;
+    sql_on: ${fact_payment_requests.method_uuid} = ${dim_payments_method.payment_method_uuid} ;;
   }
   join: dim_user {
     from:  dim_user
@@ -1314,11 +1314,11 @@ explore: withdrawals {
     relationship: many_to_one
     sql_on: ${contractor.country} = ${contractor_country.alpha_2} ;;
   }
-  join: payments_method {
-    from: payments_method
+  join: dim_payments_method {
+    from: dim_payments_method
     type: left_outer
     relationship: many_to_one
-    sql_on: ${withdrawals.payments_method_uuid} = ${payments_method.payment_method_uuid} ;;
+    sql_on: ${withdrawals.payments_method_uuid} = ${dim_payments_method.payment_method_uuid} ;;
   }
   join: fincrime_risk_scoring_contractor {
     from: fincrime_risk_scoring_contractor
@@ -1338,7 +1338,7 @@ explore: withdrawals {
     fields: [dim_contracts.contract_oid, dim_contracts.is_active_now, dim_contracts.count]
     type: left_outer
     relationship: many_to_many
-    sql_on: ${payments_method.profile_id} = ${dim_contracts.worker_profile_id}
+    sql_on: ${dim_payments_method.profile_id} = ${dim_contracts.worker_profile_id}
       and ${withdrawals.last_payin_organization_id}=${dim_contracts.organization_id};;
   }
 
@@ -1406,10 +1406,10 @@ explore: withdrawal_notifications {
 }
 
 explore: payments_method_validations {
-  join: payments_method {
+  join: dim_payments_method {
     type: left_outer
     relationship: one_to_many
-    sql_on: ${payments_method.payment_method_uuid} = ${payments_method_validations.payment_method_uuid} ;;
+    sql_on: ${dim_payments_method.payment_method_uuid} = ${payments_method_validations.payment_method_uuid} ;;
   }
   join: withdrawals {
     from: withdrawals
@@ -1433,7 +1433,7 @@ explore: payments_method_validations {
     from: dim_contracts
     type: left_outer
     relationship: many_to_many
-    sql_on: ${payments_method.profile_id} = ${contractor_contracts.worker_profile_id};;
+    sql_on: ${dim_payments_method.profile_id} = ${contractor_contracts.worker_profile_id};;
   }
 }
 
@@ -2917,14 +2917,14 @@ explore: contractor_wallets {
     relationship: one_to_one
   }
 
-  join: payments_method {
-    sql_on: ${payments_method.profile_id} = ${contractor_wallets.profile_id}
-        and ${payments_method.funds_distribution} > 0
-        and ${payments_method.status} = 'APPROVED'
-        and ${payments_method.archived_date} is null;;
+  join: dim_payments_method {
+    sql_on: ${dim_payments_method.profile_id} = ${contractor_wallets.profile_id}
+        and ${dim_payments_method.funds_distribution} > 0
+        and ${dim_payments_method.status} = 'APPROVED'
+        and ${dim_payments_method.archived_date} is null;;
     fields: [
-      payments_method.provider,
-      payments_method.funds_distribution
+      dim_payments_method.provider,
+      dim_payments_method.funds_distribution
     ]
     relationship: one_to_many
   }

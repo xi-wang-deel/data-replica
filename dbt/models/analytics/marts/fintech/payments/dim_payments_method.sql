@@ -1,4 +1,4 @@
--- payments_method.sql
+-- dim_payments_method.sql
 
 {{
   config(
