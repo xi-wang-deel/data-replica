@@ -144,3 +144,7 @@ Flag indicating if amendment was created via Admin (vs. created by the Client)
 {% docs deel_eor_experience__amendment_flows__source %}
 Source of amendment flow creation
 {% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__contract_change_request_id %}
+Unique identifier of contract change request that the amendment flow is contained in
+{% enddocs %}

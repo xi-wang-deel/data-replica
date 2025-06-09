@@ -25,6 +25,7 @@ with final as (
         x_state_template_id,
         amendment_approval_invitee_id,
         amendment_approval_inviter_id,
+        contract_change_request_id,
 
         --strings
         amendment_items,

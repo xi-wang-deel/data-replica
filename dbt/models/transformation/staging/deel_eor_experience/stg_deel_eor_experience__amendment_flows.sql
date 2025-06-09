@@ -22,6 +22,7 @@ with final as (
         payroll_event_id,
         requested_by as requested_by_client_id,
         active_eor_sow_id,
+        contract_change_request_id,
 
         --strings
         job_title,

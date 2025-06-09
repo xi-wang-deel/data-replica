@@ -108,6 +108,7 @@ final as (
         flows.x_state_template_id,
         ccr.amendment_approval_invitee_id,
         ccr.amendment_approval_inviter_id,
+        flows.contract_change_request_id,
 
         --strings
         aia.amendment_items,

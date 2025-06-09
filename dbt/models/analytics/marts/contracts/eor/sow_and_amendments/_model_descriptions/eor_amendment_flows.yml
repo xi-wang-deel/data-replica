@@ -229,3 +229,7 @@ models:
       - name: source
         description: |
           {{ doc("deel_eor_experience__amendment_flows__source") }}
+
+      - name: contract_change_request_id
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__contract_change_request_id") }}
