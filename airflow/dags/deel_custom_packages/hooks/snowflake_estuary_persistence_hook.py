@@ -456,7 +456,7 @@ class SnowflakeEstuaryPersistenceHook():
                 )
                 select * exclude (_source_ts_ms, _wal_position)
                 from full_content
-                qualify row_number() over (partition by {primary_keys_statement} order by coalesce(_source_ts_ms, flow_published_at) desc, _wal_position desc) = 1; -- Keep only the latest version of the given record.
+                qualify row_number() over (partition by {primary_keys_statement} order by coalesce(_source_ts_ms, '1970-01-01T00:00:00+00:00'::timestamp_tz) desc, _wal_position desc) = 1; -- Keep only the latest version of the given record.
             """  # noqa: E501
 
             snu.execute_query(
@@ -859,7 +859,7 @@ class SnowflakeEstuaryPersistenceHook():
                             select
                                 {primary_keys_statement}, flow_document, flow_published_at, "_meta/op"
                             from {self.snowflake_landing_database}.{table_schema}.stream_{table_name}
-                            qualify row_number() over (partition by {primary_keys_statement} order by coalesce((flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz, flow_published_at) desc, coalesce(flow_document:_meta:source:loc[1], 1) desc) = 1
+                            qualify row_number() over (partition by {primary_keys_statement} order by coalesce((flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz, '1970-01-01T00:00:00+00:00'::timestamp_tz) desc, coalesce(flow_document:_meta:source:loc[1], 1) desc) = 1
                         ) as source
                         on {primary_keys_filter_statement}
                         when matched
