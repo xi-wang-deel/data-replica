@@ -513,6 +513,13 @@ view: fact_deel_it_items {
     description: "Current accounting estimate for this items value in GBP. Used for fixed asset and inventory calculation."
   }
 
+  dimension: valuation_current_value_amount_usd {
+    type: number
+    group_label: "Valuation"
+    sql: ${TABLE}.valuation_current_value_amount_usd ;;
+    description: "Current accounting estimate for this items value in USD. Used for fixed asset and inventory calculation."
+  }
+
   dimension: valuation_initial_cost_amount {
     type: number
     group_label: "Valuation"
@@ -527,6 +534,13 @@ view: fact_deel_it_items {
     description: "How much we paid to buy this item from our supplier in GBP"
   }
 
+  dimension: valuation_initial_cost_amount_usd {
+    type: number
+    group_label: "Valuation"
+    sql: ${TABLE}.valuation_initial_cost_amount_usd ;;
+    description: "How much we paid to buy this item from our supplier in USD"
+  }
+  
   dimension: assigned_user_country_is_core {
     type: yesno
     group_label: "User"

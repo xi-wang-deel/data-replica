@@ -227,6 +227,69 @@ view: fact_deel_it_inventory_daily {
     description: "Whether the warehouse where the item is located is hofy run and managed"
   }
 
+  dimension: sku {
+    type: string
+    group_label: "Item"
+    sql: ${TABLE}.sku ;;
+    description: "The stock keeping unit for the ID. Usually corresponds 1-1 with a variant ID"
+  }
+
+  dimension: variant_style {
+    type: string
+    group_label: "Item"
+    sql: ${TABLE}.variant_style;;
+    description: "Style of the variant, explains how it is different from the product type. E.g. with laptops it might be a keyboard variant."
+  }
+
+  dimension: availability {
+    type: string
+    group_label: "Item"
+    sql: ${TABLE}.availability;
+    description: "A set of countries where this item is available"
+  }
+
+  dimension: product_name {
+    type: string
+    group_label: "Item"
+    sql: ${TABLE}.product_name;
+    description: "Product name for this item"
+  }
+
+  dimension: product_category {
+    type: string
+    group_label: "Item"
+    sql: ${TABLE}.product_category;
+    description: "The category for the product from which this variant is descended"
+  }
+
+  dimension: manufacturer_part_code {
+    type: string
+    group_label: "Item"
+    sql: ${TABLE}.manufacturer_part_code;
+    description: "Freehand coding for listing custom configs on the item. Typically used to denote high spec machines with the string CTO."
+  }
+
+  dimension: recommended_retail_price_amount {
+    type: number
+    group_label: "Price"
+    sql: ${TABLE}.recommended_retail_price_amount;
+    description: "The stored RRPs for laptops that are typically used for quotations"
+  }
+
+  dimension: recommended_retail_price_currency {
+    type: string
+    group_label: "Price"
+    sql: ${TABLE}.recommended_retail_price_currency;
+    description: "The stored RRP currencies for laptops that are typically used for quotations"
+  }
+  
+  dimension: is_active{
+    type: yesno
+    group_label: "Price"
+    sql: ${TABLE}.is_active;
+    description: "Boolean indicating if a variant is active in circulation"
+  }
+
   dimension_group: created_at {
     type: time
     group_label: "Item"

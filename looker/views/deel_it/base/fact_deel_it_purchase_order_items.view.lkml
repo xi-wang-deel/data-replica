@@ -207,6 +207,13 @@ view: fact_deel_it_purchase_order_items {
     description: "Total price of buying this line item exc tax. If quantity is more than 1 then price_amount = unit_price_amount * quantity"
   }
 
+  dimension: price_amount_usd {
+    type: number
+    group_label: "Purchase Order"
+    sql: ${TABLE}.price_amount_usd ;;
+    description: "Total price of buying this line item exc tax. If quantity is more than 1 then price_amount = unit_price_amount * quantity but in USD"
+  }
+
   dimension: quantity {
     type: number
     group_label: "Purchase Order"
@@ -226,6 +233,13 @@ view: fact_deel_it_purchase_order_items {
     group_label: "Purchase Order"
     sql: ${TABLE}.unit_price_amount ;;
     description: "Unit price of the item, per unit"
+  }
+
+  dimension: unit_price_amount_usd {
+    type: number
+    group_label: "Purchase Order"
+    sql: ${TABLE}.unit_price_amount_usd ;;
+    description: "Unit price of the item, per unit, in USD"
   }
 
   dimension: is_dropship {
@@ -249,9 +263,16 @@ view: fact_deel_it_purchase_order_items {
     description: "Whether the warehouse being procured to is in a core country"
   }
 
+  dimension: receipt_status {
+    type: string
+    group_label: "Purchase Order"
+    sql: ${TABLE}.receipt_status ;;
+    description: "The status of the purchase order and whether its been received, returned etc. "
+  }
+
   dimension_group: estimated_receive_on {
     type: time
-    label: "Estimated Receive "
+    label: "Estimated Receive"
     group_label: "Purchase Order"
     timeframes: [
       raw,
@@ -268,7 +289,7 @@ view: fact_deel_it_purchase_order_items {
 
   dimension_group: ordered_on {
     type: time
-    label: "Order "
+    label: "Order"
     group_label: "Purchase Order"
     timeframes: [
       raw,

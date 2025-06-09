@@ -10,9 +10,9 @@ view: fact_deel_it_invoice_entries {
     
 #{
 
-## Owner:'PETE_OWLETT' ;;
+## Owner:'Alcan Sng' ;;
 ## Created date:10/23/24;;
-## Updated date:10/23/24;;
+## Updated date:09/06/2025;;
 ## Description:'Mart showing individual invoice entries, this is the child of the invoices table. For correct total invoice prices, taxes and such, please use the invoices table as it is not always correct to use the sum of the invoice entry fields. Here we can see what customers were buying and how much revenue we were recognising.';;
 
 #}
@@ -398,6 +398,55 @@ view: fact_deel_it_invoice_entries {
     group_label: "Payment"
     sql: ${TABLE}.is_two_invoice ;;
     description: "Whether this invoice is for TWO or not."
+  }
+
+  dimension: deel_invoice_id {
+    type: string
+    group_label: "IDs"
+    sql: ${TABLE}.deel_invoice_id ;;
+    description: "The invoice ID if invoiced on Deel"
+  }
+
+  dimension: invoicing_subsidiary_id {
+    type: string
+    group_label: "IDs"
+    sql: ${TABLE}.invoicing_subsidiary_id ;;
+    description: "The invoicing subsidiary ID. This is not null if an invoice is invoiced on Deel"
+  }
+
+  dimension: revenue_stream_id {
+    type: string
+    group_label: "IDs"
+    sql: ${TABLE}.revenue_stream_id ;;
+    description: "The ID of the Deel revenue stream that this invoice entry belongs to — is used for revenue reporting."
+  }
+
+  dimension: invoicing_subsidiary_currency {
+    type: string
+    group_label: "Invoice"
+    sql: ${TABLE}.invoicing_subsidiary_currency ;;
+    description: "if an invoice is invoiced on Deel, what is the currency used"
+  }
+
+  dimension: revenue_stream_name {
+    type: string
+    group_label: "Invoice"
+    sql: ${TABLE}.revenue_stream_name ;;
+    description: "The Deel revenue stream name that this invoice entry belongs to — is used for revenue reporting."
+  }
+
+  dimension: has_overlap_at_deel_invoices {
+    type: yesno
+    group_label: "Invoice"
+    sql: ${TABLE}.has_overlap_at_deel_invoices ;;
+    description: "A boolean Whether this invoice id is "
+  }
+
+  dimension: invoicing_subsidiary_exchange_rate {
+    type: string
+    group_label: "FX"
+    sql: ${TABLE}.invoicing_subsidiary_exchange_rate;;
+    description: "The Deel revenue stream name that this invoice entry belongs to — is used for revenue reporting."
   }
 
   dimension_group: created_at {

@@ -1,5 +1,5 @@
 view: fact_deel_it_variants {
-  sql_table_name: 
+  sql_table_name:
    -- if dev -- dev_analytics.deel_it.fact_deel_it_variants
    -- if prod -- analytics.deel_it.fact_deel_it_variants
    ;;
@@ -7,12 +7,12 @@ view: fact_deel_it_variants {
 ##################
 #---VIEW ADMIN---#
 ##################
-    
+
 #{
 
-## Owner:'PETE_OWLETT' ;;
-## Created date:10/23/24;;
-## Updated date:10/23/24;;
+## Owner:'Alcan Sng' ;;
+## Created date:23/10/24;;
+## Updated date:09/07/25;;
 ## Description:'List of all product variants offered by Hofy. We have product categeories like laptops which break down into individual products like MacBook Air 2022 32GB, but then we further divide these into variants e.g. as before but with the UK specific keyboard. Variants are the bottom of the hierarchy and these are what customers can actually buy. They are represented by a SKU code. One SKU code could be a shelf of laptops of that spec in a warehouse. Every item we ship has a SKU code. Note that we also hold variant entries for reconditioned items and one off custom items.';;
 
 #}
@@ -20,7 +20,7 @@ view: fact_deel_it_variants {
 ##################
 #---DIMENSIONS---#
 ##################
-    
+
 #{
 
   dimension: id {
@@ -251,6 +251,69 @@ view: fact_deel_it_variants {
     description: "Whether this item was custom sourced by our procurement team at the customer request"
   }
 
+  dimension: unbundled_price_6_months_currency {
+    type: string
+    group_label: "Price"
+    sql: ${TABLE}.unbundled_price_6_months_currency ;;
+    description: "Currency for unbundled price for 6 months."
+  }
+
+  dimension: unbundled_price_6_months_amount {
+    type: number
+    group_label: "Price"
+    sql: ${TABLE}.unbundled_price_6_months_amount ;;
+    description: "Base price if rented unbundled for 6 months."
+  }
+
+  dimension: unbundled_price_12_months_currency {
+    type: string
+    group_label: "Price"
+    sql: ${TABLE}.unbundled_price_12_months_currency ;;
+    description: "Currency for unbundled price for 12 months."
+  }
+
+  dimension: unbundled_price_12_months_amount {
+    type: number
+    group_label: "Price"
+    sql: ${TABLE}.unbundled_price_12_months_amount ;;
+    description: "Base price if rented unbundled for 12 months."
+  }
+
+  dimension: unbundled_price_24_months_currency {
+    type: string
+    group_label: "Price"
+    sql: ${TABLE}.unbundled_price_24_months_currency ;;
+    description: "Currency for unbundled price for 24 months."
+  }
+
+  dimension: unbundled_price_24_months_amount {
+    type: number
+    group_label: "Price"
+    sql: ${TABLE}.unbundled_price_24_months_amount ;;
+    description: "Base price if rented unbundled for 24 months."
+  }
+
+  dimension: unbundled_price_36_months_currency {
+    type: string
+    group_label: "Price"
+    sql: ${TABLE}.unbundled_price_36_months_currency ;;
+    description: "Currency for unbundled price for 36 months."
+  }
+
+  dimension: unbundled_price_36_months_amount {
+    type: number
+    group_label: "Price"
+    sql: ${TABLE}.unbundled_price_36_months_amount ;;
+    description: "Base price if rented unbundled for 36 months."
+  }
+
+  dimension: unbundled_price_purchase_amount {
+    type: number
+    group_label: "Price"
+    sql: ${TABLE}.unbundled_price_purchase_amount ;;
+    description: "Base price if purchased unbundled"
+  }
+
   dimension_group: created_at {
     type: time
     label: "Created "
@@ -288,4 +351,3 @@ view: fact_deel_it_variants {
 #}
 
 }
-

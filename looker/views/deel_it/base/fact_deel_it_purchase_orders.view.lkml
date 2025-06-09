@@ -1,5 +1,5 @@
 view: fact_deel_it_purchase_orders {
-  sql_table_name: 
+  sql_table_name:
    -- if dev -- dev_analytics.deel_it.fact_deel_it_purchase_orders
    -- if prod -- analytics.deel_it.fact_deel_it_purchase_orders
    ;;
@@ -7,7 +7,7 @@ view: fact_deel_it_purchase_orders {
 ##################
 #---VIEW ADMIN---#
 ##################
-    
+
 #{
 
 ## Owner:'PETE_OWLETT' ;;
@@ -20,7 +20,7 @@ view: fact_deel_it_purchase_orders {
 ##################
 #---DIMENSIONS---#
 ##################
-    
+
 #{
 
   dimension: hofy_subsidiary_id {
@@ -393,7 +393,7 @@ view: fact_deel_it_purchase_orders {
     description: "Date the courier picked up the shipment"
   }
 
+
 #}
 
 }
-
