@@ -83,3 +83,9 @@
   named_range: fivetran_ingestion
   schedule: DAYS_01
   owner: data_platform
+
+- table_name: jira_groups
+  sheet_url: https://docs.google.com/spreadsheets/d/1seJv660TuglDcnmOLxmA8eMAImec6aWqapBXu1JwI30/edit?gid=1982640455#gid=1982640455
+  named_range: team_fields_to_groups
+  schedule: HOURS_06
+  owner: ops
