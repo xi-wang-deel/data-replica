@@ -8,7 +8,6 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'accounting',
     tags = ['daily'],
-    full_refresh = false,
     on_schema_change = 'sync_all_columns'
 ) }}
 
@@ -168,7 +167,7 @@ final as (
 )
 
 select
-    {{ dbt_utils.generate_surrogate_key(['date', 'accounting_event', 'platform_amount_usd']) }} as unique_key,
+    {{ dbt_utils.generate_surrogate_key(['date', 'accounting_event', 'platform_amount_usd', 'saved_at']) }} as unique_key,
     date,
     saved_at,
     accounting_event,
