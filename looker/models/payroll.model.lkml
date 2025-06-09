@@ -1040,7 +1040,7 @@ explore: fact_gp_employments_activity {
     view_label: "Payroll Cycles"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_gp_employments_activity.payroll_event_id};;
+    sql_on: ${fact_gp_employments_activity.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id};;
   }
 
   join: fact_screenings {
@@ -1063,7 +1063,6 @@ explore: fact_gp_employments_activity {
     type: left_outer
     sql_on: ${fact_gp_employments_activity.contract_oid} = ${contracts.contract_oid} ;;
     sql_where: ${contracts.contract_type_main} = 'gp' ;;
-    fields: [contracts.is_hourly_compensation]
     relationship: many_to_one
   }
 
