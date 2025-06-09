@@ -164,10 +164,11 @@ final as (
         current_date() as saved_at
     from date_spine as ds
         left join unioned as u on ds.date = u.date
+    where u.accounting_event is not null
 )
 
 select
-    {{ dbt_utils.generate_surrogate_key(['date', 'accounting_event', 'platform_amount_usd', 'saved_at']) }} as unique_key,
+    {{ dbt_utils.generate_surrogate_key(['date', 'saved_at', 'accounting_event']) }} as unique_key,
     date,
     saved_at,
     accounting_event,
