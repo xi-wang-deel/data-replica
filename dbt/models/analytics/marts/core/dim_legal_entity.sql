@@ -95,6 +95,7 @@ with final as (
         has_it,
         has_usp,
         has_dhr,
+        is_entity_management_enabled,
 
         -- Timestamps
         gp_plugin_enabled_at,
@@ -122,7 +123,8 @@ with final as (
         ru_submitted_timestamp,
         client_added_to_peo_prospect_tracker_timestamp,
         alviere_start_at,
-        alviere_updated_at
+        alviere_updated_at,
+        entity_management_enabled_at
 
     from
         {{ ref('int_legal_entity') }}

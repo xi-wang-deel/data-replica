@@ -88,3 +88,7 @@ Total number of active contracts, only for HRIS contracts with not light weight 
 {% docs int_legal_entity__is_expense_card_enabled %}
 Taking the organization + status from expense cards data, this boolean indicates if an expense card is enabled for that org
 {% enddocs %}
+
+{% docs int_legal_entity__is_entity_management_enabled %}
+This boolean indicates if Entity Managemeht is enabled for that Org and Legal Entity
+{% enddocs %}

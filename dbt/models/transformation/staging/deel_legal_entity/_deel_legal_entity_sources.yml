@@ -2,7 +2,8 @@ version: 2
 
 sources:
   - name: deel_legal_entity
-    database: RAW
+    database: raw
     tables:
       - name: entity_registrations
       - name: entity_registration_details
+      - name: entity_management_product_activations

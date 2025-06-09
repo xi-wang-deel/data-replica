@@ -304,3 +304,10 @@ models:
       - name: has_embedded_managed_experience_enabled
         description: |
           {{ doc("stg_deel_public__legal_entities__has_embedded_managed_experience_enabled") }}
+
+      - name: is_entity_management_enabled
+        description: "TRUE if legal entity has enabled Entity Management"
+
+      - name: entity_management_enabled_at
+        description: |
+          {{ doc("stg_deel_legal_entity__entity_management_product_activations__first_activation_at") }}

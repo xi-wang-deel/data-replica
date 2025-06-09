@@ -213,6 +213,14 @@ chosen_products as (
     group by 1
 ),
 
+entity_management as (
+    select
+        em.legal_entity_id,
+        em.first_activation_at
+    from {{ ref('stg_deel_legal_entity__entity_management_product_activations') }} as em
+    where em.status = 'ACTIVE'
+),
+
 final as (
     select
         -- IDs
@@ -310,6 +318,7 @@ final as (
         cpr.has_it,
         cpr.has_usp,
         cpr.has_dhr,
+        coalesce(em.first_activation_at is not null, false) as is_entity_management_enabled,
 
         -- Timestamps
         gi.gp_plugin_enabled_at,
@@ -320,6 +329,7 @@ final as (
         gp_doc.created_at as gp_customer_deliverables_enabled_at,
         cs.created_at as credit_score_created_at,
         cs.updated_at as credit_score_updated_at,
+        em.first_activation_at as entity_management_enabled_at,
 
         /*
             Payroll data at entity level
@@ -379,6 +389,8 @@ final as (
             on le.legal_entity_id = dec.legal_entity_id
         left join chosen_products as cpr
             on le.legal_entity_id = cpr.legal_entity_id
+        left join entity_management as em
+            on le.legal_entity_id = em.legal_entity_id
 )
 
 select *
