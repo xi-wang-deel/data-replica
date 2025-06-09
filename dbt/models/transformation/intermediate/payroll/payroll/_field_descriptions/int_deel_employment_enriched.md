@@ -1,4 +1,3 @@
-
 # int_deel_employment_enriched
 
 {% docs int_deel_employment_enriched__client_team_id %}
@@ -129,4 +128,8 @@ The ACTIVE payroll settings for which the employment is tied to
 
 {% docs int_deel_employment_enriched__employment_payroll_settings_effective_date %}
 Date past which the ACTIVE payroll settings association came into effect
+{% enddocs %}
+
+{% docs int_deel_employment_enriched__first_regular_cycle_start_date %}
+The payroll cycle start date for the contract's first regular cycle
 {% enddocs %}

@@ -155,6 +155,9 @@ final as (
         gp_employments.starter_cycle_start_date,
         gp_employments.leaver_cycle_start_date,
         gp_employments.employment_payroll_settings_effective_date,
+        gp_employments.first_cycle_start_date,
+        gp_employments.last_cycle_start_date,
+        gp_employments.first_regular_cycle_start_date,
 
         -- Employee onboarding related timestamps
         gp_employments.onboarding_due_date,

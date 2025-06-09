@@ -15,6 +15,7 @@ with max_min_employment_cycle_dates as (
 
         -- First cycle dates
         min(pe.cycle_start_date) as first_cycle_start_date,
+        min(case when pe.payroll_event_type = 'REGULAR' then pe.cycle_start_date end) as first_regular_cycle_start_date,
         min(pe.cycle_end_date) as first_cycle_end_date,
         -- Last cycle dates
         max(pe.cycle_start_date) as last_cycle_start_date,
@@ -85,6 +86,7 @@ final as (
         ecd.first_cycle_end_date,
         ecd.last_cycle_start_date,
         ecd.last_cycle_end_date,
+        ecd.first_regular_cycle_start_date,
         ecd.starter_cycle_start_date,
         ecd.starter_cycle_end_date,
         ecd.leaver_cycle_start_date,

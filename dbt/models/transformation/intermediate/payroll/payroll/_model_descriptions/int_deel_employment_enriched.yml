@@ -140,4 +140,8 @@ models:
 
       - name: employment_created_at
         description: |
-          {{ doc("stg_deel_employment__employments__created_at") }}          
+          {{ doc("stg_deel_employment__employments__created_at") }}  
+
+      - name: first_regular_cycle_start_date
+        description: |
+          {{ doc("int_deel_employment_enriched__first_regular_cycle_start_date") }}          
