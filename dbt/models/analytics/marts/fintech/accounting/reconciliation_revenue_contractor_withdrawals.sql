@@ -1,7 +1,7 @@
 -- reconciliation_revenue_contractor_withdrawals
 
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'accounting',
     tags = ['hourly']

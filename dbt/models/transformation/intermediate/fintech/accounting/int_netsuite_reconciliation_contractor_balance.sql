@@ -9,9 +9,9 @@
   )
 }}
 
-with platform_currency_balance_daily as (
+with contractor_balances_netsuite_rec as (
     select *
-    from {{ ref('int_contractor_balances_daily') }}
+    from {{ ref('int_platform_contractor_balance') }}
 ),
 
 platform_profile_balance_daily as (
@@ -21,7 +21,7 @@ platform_profile_balance_daily as (
         is_last_day_month,
         sum(balance_eod_usd) as platform_balance_usd
 
-    from platform_currency_balance_daily
+    from contractor_balances_netsuite_rec
     group by all
 ),
 
@@ -32,7 +32,7 @@ platform_contractor_balance as (
         is_contractor_blocked,
         sum(amount_usd) as platform_daily_transaction_amount_usd
 
-    from {{  ref('int_contractor_balances') }}
+    from {{ ref('int_contractor_balances') }}
     group by all
 ),
 

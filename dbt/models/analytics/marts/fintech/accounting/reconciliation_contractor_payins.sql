@@ -1,7 +1,7 @@
 -- reconciliation_contractor_payins
 
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'accounting',
     tags = ['hourly']

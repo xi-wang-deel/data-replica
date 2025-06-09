@@ -372,8 +372,9 @@ final as (
                 and contracts.is_part_time = ebs.is_for_part_time_contracts
                 and contracts.work_hours_per_week between ebs.from_work_hours_per_week and ebs.to_work_hours_per_week
                 and ebs.participation != 'DISABLED'
-    left join {{ ref('stg_deel_benefits__benefit_exceptions') }} as be
-            on contracts.organization_id = be.organization_id
+        left join {{ ref('stg_deel_benefits__benefit_exceptions') }} as be
+            on
+                contracts.organization_id = be.organization_id
                 and ba_contract_benefits.benefit_id = be.benefit_id
                 and contracts.country = be.country_code
                 and contracts.work_hours_per_week between be.from_work_hours_per_week and be.to_work_hours_per_week
