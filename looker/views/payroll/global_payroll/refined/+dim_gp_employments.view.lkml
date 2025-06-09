@@ -279,7 +279,7 @@ view: +dim_gp_employments {
   measure: pct_onboardings_over_10_days {
     type: number
     group_label: "Time to Onboard"
-    value_format_name: percent_1
+    value_format: "0.# \" days\""
     sql: nullif(${count_onboardings_over_10_days},0) / ${count_onboarded} ;;
     description: "Percent of employees that took longer than 10 days to onboard"
     drill_fields: [employment_drill_fields*]
@@ -288,12 +288,90 @@ view: +dim_gp_employments {
   measure: avg_hours_to_onboard {
     type: average
     group_label: "Time to Onboard"
-    value_format_name: decimal_1
+    value_format: "0.# \" days\""
     sql: ${hours_to_onboard} ;;
     description: "Average Hours to Onboard"
     drill_fields: [employment_drill_fields*]
   }
 
+  measure: p90_hours_to_onboard {
+    type: number
+    group_label: "Time to Onboard"
+    value_format: "0.# \" days\""
+    sql: percentile_cont(0.9) within group (order by ${hours_to_onboard}) ;;
+    description: "90th Percentile of Hours to Onboard"
+    drill_fields: [employment_drill_fields*]
+  }
 
+  measure: p75_hours_to_onboard {
+    type: number
+    group_label: "Time to Onboard"
+    value_format: "0.# \" days\""
+    sql: percentile_cont(0.75) within group (order by ${hours_to_onboard}) ;;
+    description: "75th Percentile of Hours to Onboard"
+    drill_fields: [employment_drill_fields*]
+  }
 
+  measure: median_hours_to_onboard {
+    type: median
+    group_label: "Time to Onboard"
+    value_format: "0.# \" days\""
+    sql: ${hours_to_onboard}) ;;
+    description: "Median Hours to Onboard"
+    drill_fields: [employment_drill_fields*]
+  }
+
+  measure: p25_hours_to_onboard {
+    type: number
+    group_label: "Time to Onboard"
+    value_format: "0.# \" days\""
+    sql: percentile_cont(0.25) within group (order by ${hours_to_onboard}) ;;
+    description: "25th Percentile of Hours to Onboard"
+    drill_fields: [employment_drill_fields*]
+  }
+
+  measure: p10_hours_to_onboard {
+    type: number
+    group_label: "Time to Onboard"
+    value_format: "0.# \" days\""
+    sql: percentile_cont(0.1) within group (order by ${hours_to_onboard}) ;;
+    description: "10th Percentile of Hours to Onboard"
+    drill_fields: [employment_drill_fields*]
+  }
+
+  measure: p90_days_to_onboard {
+    type: number
+    group_label: "Time to Onboard"
+    value_format: "0.# \" days\""
+    sql: percentile_cont(0.9) within group (order by ${days_to_onboard}) ;;
+    description: "90th Percentile of Days to Onboard"
+    drill_fields: [employment_drill_fields*]
+  }
+
+  measure: p75_days_to_onboard {
+    type: number
+    group_label: "Time to Onboard"
+    value_format: "0.# \" days\""
+    sql: percentile_cont(0.75) within group (order by ${days_to_onboard}) ;;
+    description: "75th Percentile of Hours to Onboard"
+    drill_fields: [employment_drill_fields*]
+  }
+
+  measure: p25_days_to_onboard {
+    type: number
+    group_label: "Time to Onboard"
+    value_format: "0.# \" days\""
+    sql: percentile_cont(0.25) within group (order by ${days_to_onboard}) ;;
+    description: "25th Percentile of Hours to Onboard"
+    drill_fields: [employment_drill_fields*]
+  }
+
+  measure: p10_days_to_onboard {
+    type: number
+    group_label: "Time to Onboard"
+    value_format: "0.# \" days\""
+    sql: percentile_cont(0.1) within group (order by ${days_to_onboard}) ;;
+    description: "10th Percentile of Hours to Onboard"
+    drill_fields: [employment_drill_fields*]
+  }
 }
