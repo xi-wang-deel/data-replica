@@ -89,3 +89,33 @@
   named_range: team_fields_to_groups
   schedule: HOURS_06
   owner: ops
+
+- table_name: gsheet_ops_slas_targets
+  sheet_url: https://docs.google.com/spreadsheets/d/1vS2ca6IMOm3sa76JYsDDWTQPw8PTQz3-jTKKy0kBl0o/edit?gid=24633328#gid=24633328
+  named_range: ops_verticals_slas_targets
+  schedule: HOURS_06
+  owner: ops
+
+- table_name: gsheet_ops_workbench_tasks
+  sheet_url: https://docs.google.com/spreadsheets/d/1vS2ca6IMOm3sa76JYsDDWTQPw8PTQz3-jTKKy0kBl0o/edit?gid=1562710407#gid=1562710407
+  named_range: workbench_tasks
+  schedule: HOURS_06
+  owner: ops
+
+- table_name: looker_manual_explores_documentation_mapping
+  sheet_url: https://docs.google.com/spreadsheets/d/18z6gTnspJfgd1QTVPDIWk-gqv-NM6ONfUAVXaIqlvWE/edit?gid=0#gid=0
+  named_range: looker_explores
+  schedule: HOURS_06
+  owner: ops
+
+- table_name: manual_revenue_shift
+  sheet_url: https://docs.google.com/spreadsheets/d/1FCREInNi8vFQEm_P9CdDYLfvXXQGliDUqVt3thhIbt4/edit?gid=0#gid=0
+  named_range: revenue_shift
+  schedule: DAYS_01
+  owner: data_platform
+
+- table_name: ops_urgent_requests
+  sheet_url: https://docs.google.com/spreadsheets/d/1hZfcxvEdtlXD8Ma-r9d9swNhPFitMT_iu5NsIQ9IND8/edit?gid=1451775280#gid=1451775280
+  named_range: data_team_urgent_requests
+  schedule: HOURS_06
+  owner: ops

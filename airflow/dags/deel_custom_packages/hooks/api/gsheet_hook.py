@@ -2,6 +2,7 @@ from airflow.hooks.base import BaseHook
 from google.oauth2.service_account import Credentials
 from itertools import zip_longest
 import gspread
+import time
 
 
 class GoogleSheetClient(BaseHook):
@@ -25,11 +26,24 @@ class GoogleSheetClient(BaseHook):
         """
         Open a Google Sheet by its ID.
         """
-        try:
-            self.log.info(f"Opening sheet: {sheet_url}")
-            return self.client.open_by_url(url=sheet_url)
-        except Exception as e:
-            raise Exception(f"Error opening sheet: {e}")
+        max_retries = 3
+        retry_num = 1
+        while retry_num <= max_retries:
+            try:
+                self.log.info(f"Opening sheet: {sheet_url}")
+                return self.client.open_by_url(url=sheet_url)
+
+            except gspread.exceptions.APIError as e:
+                if e.response.status_code == 429:
+                    self.log.warning(f"Rate limit exceeded. Retrying in 1 minute... ({retry_num}/{max_retries})")
+                    time.sleep(60)
+                    retry_num += 1
+                    continue
+                else:
+                    raise Exception(f"Error opening sheet: {e}")
+
+            except Exception as e:
+                raise Exception(f"Error opening sheet: {e}")
 
     def get_worksheet(self, sheet_url: str, worksheet_title: str):
         """

@@ -87,8 +87,8 @@ def test_connections(configs: List[Dict[str, str]]):
         "client_x509_cert_url": os.environ.get("DATA_PROD_DOPPLER_GOOGLE_SHEET_SERVICE_ACCOUNT_CLIENT_X509_CERT_URL"),
         "universe_domain": os.environ.get("DATA_PROD_DOPPLER_GOOGLE_SHEET_SERVICE_ACCOUNT_UNIVERSE_DOMAIN"),
     }
-    check_worksheet_id = False
-    check_named_range = False
+    failed_worksheet_id_check = 0
+    failed_named_range_check = 0
     for config in configs:
         logging.info(f"Testing connection for {config['table_name']}...")
         try:
@@ -98,13 +98,17 @@ def test_connections(configs: List[Dict[str, str]]):
                 service_account_info=service_account_info,
             )
             gsheet_client.connect()
-            check_worksheet_id = gsheet_client.check_worksheet_id_in_url(sheet_url=sheet_url)
-            check_named_range = gsheet_client.named_range_exists(sheet_url=sheet_url, named_range=named_range)
+            check_worksheet_id = gsheet_client.check_worksheet_id_in_url(sheet_url=sheet_url) or False
+            check_named_range = gsheet_client.named_range_exists(sheet_url=sheet_url, named_range=named_range) or False
+            if not check_worksheet_id:
+                failed_worksheet_id_check += 1
+            if not check_named_range:
+                failed_named_range_check += 1
 
         except Exception as e:
             logging.error(f"Failed to connect to {config['table_name']}: {e}")
 
-    if check_worksheet_id and check_named_range:
+    if failed_worksheet_id_check == 0 and failed_named_range_check == 0:
         logging.info("All connections tested successfully.")
         return True
     else:
