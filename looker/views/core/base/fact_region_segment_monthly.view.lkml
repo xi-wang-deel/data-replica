@@ -543,11 +543,17 @@ view: fact_region_segment_monthly {
     description: "The number of organizations which are churning at the end of the reporting month and are won back in the next 12 months."
   }
 
-  measure: signed_order_forms_acv {
+  measure: new_commit_acv {
     type: sum
     hidden: yes
-    sql: ${TABLE}.signed_order_forms_acv ;;
-    description: "Order Form's Total Committed Recurring Revenue divided by the Primary Product's duration (in years), attributed to the Order Form's Signed Month."
+    sql: ${TABLE}.new_commit_acv ;;
+    description: "Order Form's Total Committed Recurring Revenue divided by the Order Form's duration (in years), attributed to the Order Form's Won Month. Includes all types of Order Forms that are not Renewals, which are New Business, Expansion, Supersede, Co-term."
   }
 
+  measure: renewal_acv {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.renewal_acv ;;
+    description: "Order Form's Total Committed Recurring Revenue divided by the Order Form's duration (in years), attributed to the Order Form's Won Month. Only includes Auto-Renewals and Sales Led Renewals."
+  }
 }

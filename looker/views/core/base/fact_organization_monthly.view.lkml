@@ -392,11 +392,18 @@ view: fact_organization_monthly {
     description: "Added / Cross-Sell MRR, indicating an increase in SaaS revenue due to the addition of a new primary product from active organizations over the past year."
   }
 
-  measure: signed_order_forms_acv {
-    hidden: yes
+  measure: new_commit_acv {
     type: sum
-    sql: ${TABLE}.signed_order_forms_acv ;;
-    description: "Order Form's Total Committed Recurring Revenue divided by the Primary Product's duration (in years), attributed to the Order Form's Signed Month."
+    hidden: yes
+    sql: ${TABLE}.new_commit_acv ;;
+    description: "Order Form's Total Committed Recurring Revenue divided by the Order Form's duration (in years), attributed to the Order Form's Won Month. Includes all types of Order Forms that are not Renewals, which are New Business, Expansion, Supersede, Co-term."
+  }
+
+  measure: renewal_acv {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.renewal_acv ;;
+    description: "Order Form's Total Committed Recurring Revenue divided by the Order Form's duration (in years), attributed to the Order Form's Won Month. Only includes Auto-Renewals and Sales Led Renewals."
   }
 
 #}

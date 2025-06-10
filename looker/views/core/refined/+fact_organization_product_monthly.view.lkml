@@ -898,14 +898,24 @@ view: +fact_organization_product_monthly {
 
   # Order Forms
 
-  measure: signed_order_forms_acv {
+  measure: new_commit_acv {
     group_label: "Order Forms"
-    label: "$ Signed OF ACV"
-    description: "Order Form's Total Committed Recurring Revenue divided by the Primary Product's duration (in years), attributed to the Order Form's Signed Month."
+    label: "$ New Commit ACV"
+    description: "Order Form's Total Committed Recurring Revenue divided by the Primary Product's duration (in years), attributed to the Order Form's Won Month. Includes all types of Order Forms that are not Renewals, which are New Business, Expansion, Supersede, Co-term."
     type: number
     value_format_name: currency_value_format
-    sql: case when ${has_product} then ${signed_order_forms_acv_non_additive}
-    else ${fact_organization_monthly.signed_order_forms_acv} end ;;
+    sql: case when ${has_product} then ${new_commit_acv_non_additive}
+      else ${fact_organization_monthly.new_commit_acv} end ;;
+  }
+
+  measure: renewal_acv {
+    group_label: "Order Forms"
+    label: "$ Renewal ACV"
+    description: "Order Form's Total Committed Recurring Revenue divided by the Primary Product's duration (in years), attributed to the Order Form's Won Month. Only includes Auto-Renewals and Sales Led Renewals."
+    type: number
+    value_format_name: currency_value_format
+    sql: case when ${has_product} then ${renewal_acv_non_additive}
+      else ${fact_organization_monthly.renewal_acv} end ;;
   }
 
 

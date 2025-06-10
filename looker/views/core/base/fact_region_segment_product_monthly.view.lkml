@@ -1038,31 +1038,59 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     value_format_name: currency_value_format
   }
 
-  measure: signed_order_forms_tcv {
+  measure: new_commit_tcv {
     group_label: "Order Forms"
-    label: "$ Signed OF TCV"
+    label: "$ New Commit TCV"
     type: sum
-    sql: ${TABLE}.signed_order_forms_tcv ;;
-    description: "Total Committed Revenue of the Order Form, attributed to the Order Form's Signed Month."
-    drill_fields: [detail*, signed_order_forms_tcv]
+    sql: ${TABLE}.new_commit_tcv ;;
+    description: "Total Committed Revenue of the Order Form, attributed to the Order Form's Won Month. Includes all types of Order Forms that are not Renewals, which are New Business, Expansion, Supersede, Co-term."
+    drill_fields: [detail*, new_commit_tcv]
     value_format_name: currency_value_format
   }
 
-  measure: signed_order_forms_annual_run_rate_usd {
+  measure: new_commit_annual_run_rate_usd {
     group_label: "Order Forms"
-    label: "$ Signed OF Run Rate"
+    label: "$ New Commit Run Rate"
     type: sum
-    sql: ${TABLE}.signed_order_forms_annual_run_rate_usd ;;
-    description: "Annualized Committed Recurring Revenue based on line items active in the last month of the order form, or annual line items in the last year of the order form. Attributed to the Order Form's Signed Month."
-    drill_fields: [detail*, signed_order_forms_annual_run_rate_usd]
+    sql: ${TABLE}.new_commit_annual_run_rate_usd ;;
+    description: "Annualized Committed Recurring Revenue based on line items active in the last month of the order form, or annual line items in the last year of the order form. Attributed to the Order Form's Won Month. Includes all types of Order Forms that are not Renewals, which are New Business, Expansion, Supersede, Co-term."
+    drill_fields: [detail*, new_commit_annual_run_rate_usd]
     value_format_name: currency_value_format
   }
 
-  measure: signed_order_forms_acv_non_additive {
+  measure: new_commit_acv_non_additive {
     hidden: yes
     type: sum
-    sql: ${TABLE}.signed_order_forms_acv ;;
-    description: "Order Form's Total Committed Recurring Revenue divided by the Primary Product's duration (in years), attributed to the Order Form's Signed Month."
+    sql: ${TABLE}.new_commit_acv ;;
+    description: "Order Form's Total Committed Recurring Revenue divided by the Primary Product's duration (in years), attributed to the Order Form's Won Month. Includes all types of Order Forms that are not Renewals, which are New Business, Expansion, Supersede, Co-term."
+    value_format_name: currency_value_format
+  }
+
+  measure: renewal_tcv {
+    group_label: "Order Forms"
+    label: "$ Renewal TCV"
+    type: sum
+    sql: ${TABLE}.renewal_tcv ;;
+    description: "Total Committed Revenue of the Order Form, attributed to the Order Form's Won Month. Only includes Auto-Renewals and Sales Led Renewals."
+    drill_fields: [detail*, renewal_tcv]
+    value_format_name: currency_value_format
+  }
+
+  measure: renewal_annual_run_rate_usd {
+    group_label: "Order Forms"
+    label: "$ Renewal Run Rate"
+    type: sum
+    sql: ${TABLE}.renewal_annual_run_rate_usd ;;
+    description: "Annualized Committed Recurring Revenue based on line items active in the last month of the order form, or annual line items in the last year of the order form. Attributed to the Order Form's Won Month. Only includes Auto-Renewals and Sales Led Renewals."
+    drill_fields: [detail*, renewal_annual_run_rate_usd]
+    value_format_name: currency_value_format
+  }
+
+  measure: renewal_acv_non_additive {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.renewal_acv ;;
+    description: "Order Form's Total Committed Recurring Revenue divided by the Primary Product's duration (in years), attributed to the Order Form's Won Month. Only includes Auto-Renewals and Sales Led Renewals."
     value_format_name: currency_value_format
   }
 
