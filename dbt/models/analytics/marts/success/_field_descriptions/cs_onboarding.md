@@ -108,3 +108,10 @@ True Go-live Date marked by product-specific indicators confirming client is liv
 * PEO: First PEO Regular Cycle Start Date.
 * GP, Embedded Payroll, Managed USP: First Regular Approved Cycle Start Date.
 {% enddocs %}
+
+{% docs cs_onboarding__actual_core_go_live_date %}
+True Go-live Date marked by product-specific indicators confirming client is live with intended scope:
+* Core, IC, EOR & COR: Contract attribution date of the contract marking at least 80% of the OBM-indicated first pay-cycle quantity.
+* PEO: First PEO Regular Cycle Start Date.
+* GP, Embedded Payroll, Managed USP: First Regular Approved Cycle Start Date.
+{% enddocs %}

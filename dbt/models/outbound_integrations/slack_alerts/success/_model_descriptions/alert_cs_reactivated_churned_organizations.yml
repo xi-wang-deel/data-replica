@@ -16,6 +16,10 @@ models:
         description: |
           {{ doc("alert_cs_reactivated_churned_organizations__organization_name") }}
 
+      - name: admin_link
+        description: |
+          {{ doc("alert_cs_reactivated_churned_organizations__admin_link") }}
+
       - name: last_churn_month
         description: |
           {{ doc("alert_cs_reactivated_churned_organizations__last_churn_month") }}

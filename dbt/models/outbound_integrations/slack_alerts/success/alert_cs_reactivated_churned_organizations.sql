@@ -51,10 +51,44 @@ co_lcm_last_primary_products as (
                 and co_lcm.last_churn_month = dateadd(month, 2, fsom.reporting_month)
 ),
 
+saas_revenue_streams as (
+    select distinct
+        revenue_stream_id
+
+    from 
+        {{ ref('dim_revenue_stream') }}
+
+    where
+        is_saas
+),
+
+-- In case past revenue is added to fact_revenues AFTER the retention tables run
+-- (incorrectly flagging an organization as churned), we check again for SaaS revenue from 2 months ago onwards
+-- (excluding current date)
+saas_revenue_check as (
+    select
+        fr.organization_id,
+        sum(fr.revenue_in_usd) as saas_revenue_usd
+
+    from
+        {{ ref('fact_revenues') }} as fr
+        inner join saas_revenue_streams as srs
+            on fr.revenue_stream_id = srs.revenue_stream_id
+
+    where
+        fr.revenue_date >= dateadd(month, -2, date_trunc(month, current_date))
+        and fr.revenue_date < current_date
+        and fr.revenue_in_usd is not null
+
+    group by
+        all
+),
+
 final as (
     select
         co_lcm_lpp.organization_id,
         do.name as organization_name,
+        concat('https://admin.deel.network/organizations/', co_lcm_lpp.organization_id, '/overview') as admin_link,
         co_lcm_lpp.last_churn_month,
         co_lcm_lpp.last_primary_products,
         fr.revenue_date as return_date,
@@ -79,13 +113,20 @@ final as (
             on
                 co_lcm_lpp.organization_id = fr.organization_id
                 and fr.revenue_date = current_date
-        inner join {{ ref('dim_revenue_stream') }} as drs
+        inner join saas_revenue_streams as srs
             on
-                fr.revenue_stream_id = drs.revenue_stream_id
-                and drs.is_saas
+                fr.revenue_stream_id = srs.revenue_stream_id
         inner join {{ ref('salesforce_users') }} as csm
             on
                 do.csm_id = csm.user_id
+        left join saas_revenue_check as src
+            on 
+                co_lcm_lpp.organization_id = src.organization_id
+
+    -- If we detect SaaS revenue for the organization from 2 months ago onwards (excluding current date)
+    -- we exclude it from the alert, as it's been incorrectly flagged as churned
+    where
+        src.organization_id is null
 
     group by
         all

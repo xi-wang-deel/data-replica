@@ -551,6 +551,33 @@ invoices as (
         finput.input_type in ('GP_REGULAR_CYCLE', 'GP_OFF_CYCLE')
 ),
 
+dim_child_invoices as (
+    select distinct
+        invoice_id,
+        issued_at::date as issued_date,
+        paid_at::date as paid_date
+
+    from
+        {{ ref('dim_child_invoices') }}
+),
+
+salary_payout_package as (
+    select distinct
+        payroll_event_id,
+        min(updated_at::date) as updated_date
+
+    from
+        {{ ref('fact_payout_packages') }}
+
+    where
+        payout_type in ('GP_SALARY', 'EOR_SALARY')
+        and deleted_at is null
+        and status = 'COMPLETED'
+
+    group by
+        1
+),
+
 final as (
     select
         -- IDs
@@ -630,6 +657,9 @@ final as (
         pre_submission_documents.count_pre_submission_documents,
         expenses.count_contracts_with_expense,
         pe.fx_rate,
+        datediff(day, pfi.issued_date, pfi.paid_date) as days_funding_invoice_issued_to_paid,
+        datediff(day, pfi.paid_date, funding.funding_updated_at::date) as days_funding_invoice_paid_to_money_received,
+        datediff(day, funding.funding_updated_at::date, spp.updated_date) as days_money_received_to_employee_paid,
 
         -- Booleans
         pe.has_gl_generation_error, --flag with accurate information from 16th Feb, the date when the database in the backend was created
@@ -703,6 +733,10 @@ final as (
         calendar.expected_pay_date,
         calendar.calendar_cycle_start_date,
         pe.fx_conversion_date,
+        pfi.issued_date as funding_invoice_issued_date,
+        pfi.paid_date as funding_invoice_paid_date,
+        funding.funding_updated_at::date as funding_money_received_date,
+        spp.updated_date as employee_paid_date,
 
         -- Timestamps
         pe.payroll_event_created_at,
@@ -729,7 +763,6 @@ final as (
         calendar.payment_receipt_date,
         funding.funding_created_at,
         funding.funding_payment_completed_at,
-        funding.funding_updated_at,
         scheduled_publish.published_at as auto_published_at,
         scheduled_publish.created_at as auto_publish_created_at,
         scheduled_publish.expected_auto_published_date,
@@ -797,6 +830,10 @@ final as (
             on pe.payroll_legal_entity_id = rtp.legal_entity_id
         left join invoices as iv
             on pe.payroll_event_id = iv.payroll_event_id
+        left join dim_child_invoices as pfi
+            on funding.funding_invoice_id = pfi.invoice_id
+        left join salary_payout_package as spp
+            on pe.payroll_event_id = spp.payroll_event_id
 )
 
 select *

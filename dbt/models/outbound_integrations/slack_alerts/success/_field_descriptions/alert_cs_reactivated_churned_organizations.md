@@ -8,6 +8,10 @@ Identifier for the churned organization.
 Name of the churned organization.
 {% enddocs %}
 
+{% docs alert_cs_reactivated_churned_organizations__admin_link %}
+Admin link of the churned organization.
+{% enddocs %}
+
 {% docs alert_cs_reactivated_churned_organizations__last_churn_month %}
 Last month when the organization churned.
 {% enddocs %}

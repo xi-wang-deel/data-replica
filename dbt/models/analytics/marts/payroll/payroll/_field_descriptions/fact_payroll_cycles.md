@@ -526,3 +526,31 @@ TRUE if the payroll cycle is the first REGULAR cycle with an approval date for t
 {% docs fact_payroll_cycles__has_rtp_enabled %}
 TRUE if the entity has Real Time Payroll (RTP) enabled
 {% enddocs %}
+
+{% docs fact_payroll_cycles__funding_invoice_issued_date %}
+Date when the payroll funding invoice was issued.
+{% enddocs %}
+
+{% docs fact_payroll_cycles__funding_invoice_paid_date %}
+Date when the payroll funding invoice was paid.
+{% enddocs %}
+
+{% docs fact_payroll_cycles__funding_money_received_date %}
+Date when the funding payment was received.
+{% enddocs %}
+
+{% docs fact_payroll_cycles__employee_paid_date %}
+Date when the employee was paid.
+{% enddocs %}
+
+{% docs fact_payroll_cycles__days_funding_invoice_issued_to_paid %}
+Difference in days between the funding invoice's Issued Date and Paid Date.
+{% enddocs %}
+
+{% docs fact_payroll_cycles__days_funding_invoice_paid_to_money_received %}
+Difference in days between the funding invoice's Paid Date and Funding Updated Date (date when the money was received).
+{% enddocs %}
+
+{% docs fact_payroll_cycles__days_money_received_to_employee_paid %}
+Difference in days between Funding Updated Date (date when the money was received) and Payout Package Updated Date (date when the employee was paid).
+{% enddocs %}

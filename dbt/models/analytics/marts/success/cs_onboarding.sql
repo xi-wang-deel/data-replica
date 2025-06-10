@@ -241,6 +241,15 @@ contracts_activity as (
 spee_enriched_by_contract as (
     select
         spee.*,
+        min(
+            coalesce(
+                contracts.first_contract_cycle_date,
+                contracts.start_date,
+                contracts.first_revenue_date,
+                contracts.activated_date,
+                contracts.created_date
+            )
+        ) as min_contract_attribution_date,
         count(distinct contracts.contract_id) as activated_contracts,
         count(distinct case
             when
@@ -483,7 +492,7 @@ final as (
         speeec.is_closed,
         speeec.is_high_potential_account,
         speeec.has_target_gld_delta,
-        speeec.is_included_in_delay_analysis,
+        iff(speeec.actual_go_live_date is not null, true, speeec.is_included_in_delay_analysis) as is_included_in_delay_analysis,
         speeec.is_onboarding_completed,
         speeec.is_completed_on_time,
         iff(owopd.organization_id is not null, true, speeec.is_completed_on_time) as is_completed_on_time_excluding_delays,
@@ -508,6 +517,11 @@ final as (
         speeec.delay_cutoff_date_current,
         speeec.delay_cutoff_date_target,
         speeec.actual_go_live_date,
+        iff(
+            product in ('gp', 'peo', 'usp'),
+            speeec.actual_go_live_date,
+            speeec.min_contract_attribution_date
+        ) as actual_core_go_live_date,
         gat.gainsight_latest_activity_date,
 
         -- Timestamps

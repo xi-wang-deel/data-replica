@@ -486,7 +486,7 @@ models:
         description: |
           {{ doc("stg_deel_public__payroll_funding__funding_created_at") }} 
 
-      - name: funding_updated_at
+      - name: funding_money_received_at
         description: |
           {{ doc("stg_deel_public__payroll_funding__funding_updated_at") }}    
 
@@ -613,4 +613,32 @@ models:
       - name: invoice_oid
         description: |
           {{ doc("stg_deel_public__invoice__invoice_oid") }}
+
+      - name: funding_invoice_issued_date
+        description: |
+          {{ doc("fact_payroll_cycles__funding_invoice_issued_date") }}
+
+      - name: funding_invoice_paid_date
+        description: |
+          {{ doc("fact_payroll_cycles__funding_invoice_paid_date") }}
+
+      - name: funding_money_received_date
+        description: |
+          {{ doc("fact_payroll_cycles__funding_money_received_date") }}
+
+      - name: employee_paid_date
+        description: |
+          {{ doc("fact_payroll_cycles__employee_paid_date") }}
+
+      - name: days_funding_invoice_issued_to_paid
+        description: |
+          {{ doc("fact_payroll_cycles__days_funding_invoice_issued_to_paid") }}
+
+      - name: days_funding_invoice_paid_to_money_received
+        description: |
+          {{ doc("fact_payroll_cycles__days_funding_invoice_paid_to_money_received") }}
+
+      - name: days_money_received_to_employee_paid
+        description: |
+          {{ doc("fact_payroll_cycles__days_money_received_to_employee_paid") }}
 
