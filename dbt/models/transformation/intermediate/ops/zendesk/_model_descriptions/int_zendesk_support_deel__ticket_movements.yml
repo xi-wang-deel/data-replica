@@ -7,8 +7,9 @@ models:
     description: |
       
       This model tracks movements between tickets in the form of escalations, transfers and followups.
-      Currently it contains escalations and deescalations (to ZD and Jira)
-      One row per movement (unique by the original_ticket and new_ticket)
+      Currently it contains escalations and deescalations (to ZD and Jira), transfers and followups
+      One row per movement (unique by the original_ticket and new_ticket).
+      Follow ups that are created more than two weeks after the original ticket (NOT root), are considered new support cases.
 
     columns:
       - name: unique_key

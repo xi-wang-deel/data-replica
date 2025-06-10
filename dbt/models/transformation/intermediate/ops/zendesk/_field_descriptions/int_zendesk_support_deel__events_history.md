@@ -104,6 +104,10 @@ Timestamp of the first response to the ticket (ie. a comment was left) by an end
 Number of seconds between "event started at" and "event ended at"
 {% enddocs %}
 
+{% docs int_zendesk_support_deel_events_history__event_duration_in_business_seconds %} 
+Number of seconds between "event started at" and "event ended at", excluding weekends
+{% enddocs %}
+
 {% docs int_zendesk_support_deel_events_history__agent_response_time_in_seconds %} 
 Number of seconds between "event started at" and "agent response at"
 {% enddocs %}

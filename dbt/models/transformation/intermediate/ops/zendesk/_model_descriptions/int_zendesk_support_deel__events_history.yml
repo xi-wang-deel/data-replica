@@ -131,6 +131,10 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel_events_history__event_duration_in_seconds") }}
 
+      - name: event_duration_in_business_seconds
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__event_duration_in_business_seconds") }}
+
       - name: agent_response_time_in_seconds
         description: |
           {{ doc("int_zendesk_support_deel_events_history__agent_response_time_in_seconds") }}

@@ -375,6 +375,8 @@ final as (
 
         timestampdiff('seconds', ranked_activity.event_started_at, coalesce(ranked_activity.event_ended_at, closed.closed_at, current_timestamp()))
             as event_duration_in_seconds,
+        {{ datediff_seconds_excluding_weekends('ranked_activity.event_started_at', 'coalesce(ranked_activity.event_ended_at, closed.closed_at, current_timestamp())') }}
+            as event_duration_in_business_seconds,
 
         min(iff(conversation.role = 'agent', conversation.created, null)) as agent_response_at,
         min(iff(conversation.role = 'end-user', conversation.created, null)) as end_user_response_at,

@@ -112,6 +112,14 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__support_case_metrics__first_reply_time_calendar_seconds") }}
 
+      - name: pending_calendar_seconds
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__pending_calendar_seconds") }}
+
+      - name: pending_business_seconds
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__pending_business_seconds") }}
+
       - name: groups_list
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__groups_list") }}

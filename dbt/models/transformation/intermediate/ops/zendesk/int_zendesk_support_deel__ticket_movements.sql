@@ -17,6 +17,11 @@ with recursive
  This example creates several chains of ticket movements, all linking to our root ticket A.
  Because we don't know how many links the chain might have, recursive CTEs are needed here to join tickets onto the chain as many times as needed, whilst still linking back to our root ticket.
  */
+int_tickets as (
+    select *
+    from {{ ref('int_zendesk_support_deel__tickets') }}
+),
+
 tickets as (
     select
         t.ticket_id,
@@ -27,13 +32,14 @@ tickets as (
         -- this order is; follow up, transfer, escalation.
         -- therefore, if we have a transferred from ticket and an escalated ticket, we take only the transferred from ticket because the escalated from ticket is incorrect
         -- and if we have a followup and a transfer ticket, we take only the followup from ticket
+        follow_up_from.ticket_id as follow_up_from_ticket_id_filtered,
         iff(
-            t.transferred_from_ticket_id is not null or t.follow_up_from_ticket_id is not null,
+            t.transferred_from_ticket_id is not null or follow_up_from_ticket_id_filtered is not null,
             null,
             t.escalated_from_ticket_id
         ) as escalated_from_ticket_id,
         t.follow_up_from_ticket_id,
-        iff(t.follow_up_from_ticket_id is not null, null, t.transferred_from_ticket_id) as transferred_from_ticket_id,
+        iff(follow_up_from_ticket_id_filtered is not null, null, t.transferred_from_ticket_id) as transferred_from_ticket_id,
         t.deel_ai_conversation_id,
         t.escalator_user_id,
         t.created_at,
@@ -56,9 +62,14 @@ tickets as (
         contains(t.all_tags_aggregated, 'involvement_from_') as is_rfi_from_another_team,
         contains(t.all_tags_aggregated, 'escalation_accepted_and_transfered_to_') as is_escalation_accepted_and_transferred,
         contains(t.all_tags_aggregated, 'transferred_to_correct_country') as is_transferred_to_correct_country
-    from {{ ref('int_zendesk_support_deel__tickets') }} as t
+    from int_tickets as t
         left join {{ ref('stg_zendesk_support_deel__groups') }} as g
             on t.first_group_id_ever = g.group_id
+        left join int_tickets as follow_up_from
+            on
+                t.follow_up_from_ticket_id = follow_up_from.ticket_id
+                and t.created_at < follow_up_from.created_at + interval '2 weeks' -- filter for followups that are created within two weeks of the previous ticket https://letsdeel.atlassian.net/servicedesk/customer/portal/41/DTSD-2814
+
 ),
 
 jira_escalations as (
@@ -90,7 +101,7 @@ original_tickets as (
     where
         escalated_from_ticket_id is null
         and transferred_from_ticket_id is null
-        and follow_up_from_ticket_id is null
+        and follow_up_from_ticket_id_filtered is null
 ),
 /*
     This CTE combines escalated ZD tickets, transferred ZD tickets and escalated Jira issues.
@@ -132,10 +143,10 @@ moved_tickets as (
     select distinct
         ticket_id as linked_ticket_id,
         null as escalated_issue_key,
-        follow_up_from_ticket_id as original_ticket_id,
+        follow_up_from_ticket_id_filtered as original_ticket_id,
         'follow_up' as movement_type
     from tickets
-    where follow_up_from_ticket_id is not null
+    where follow_up_from_ticket_id_filtered is not null
 ),
 
 chain as (

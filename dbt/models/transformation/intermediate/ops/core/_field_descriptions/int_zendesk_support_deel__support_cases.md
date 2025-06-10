@@ -63,6 +63,14 @@ First reply time of the support case in calendar seconds (excluding weekends).
 This is the embedded ZD calc of the FRT on the root ticket.
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__support_cases__pending_calendar_seconds %}
+Total time in calendar seconds that tickets linked to this root ticket spend in 'pending' status. Includes weekends
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__pending_business_seconds %}
+Total time in business seconds that tickets linked to this root ticket spend in 'pending' status. Excludes weekends
+{% enddocs %}
+
 {% docs int_zendesk_support_deel__support_cases__groups_list %}
 List of the groups that the support case is escalated to in chronological order
 {% enddocs %}

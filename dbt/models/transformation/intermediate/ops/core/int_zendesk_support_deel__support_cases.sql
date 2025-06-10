@@ -145,7 +145,11 @@ other_ticket_metrics as (
                 when zd_events.event_category = 'assign' and zd_events.root_ticket_id <> zd_events.ticket_id then zd_events.event_starting_value_raw
             end
         ) as distinct_zd_agents_escalated_tickets,
-        count(distinct j.jira_assignee_id) as distinct_jira_agents
+        count(distinct j.jira_assignee_id) as distinct_jira_agents,
+        sum(case when zd_events.event_starting_value_name = 'pending' then zd_events.event_duration_in_seconds end) as pending_calendar_seconds,
+        sum(case when zd_events.event_starting_value_name = 'pending' then zd_events.event_duration_in_business_seconds end)
+            as pending_business_seconds
+
     from
         int_events_history as zd_events
         left join jira_assignees as j
@@ -233,6 +237,8 @@ final as (
         metrics.time_to_close_calendar_seconds,
         metrics.total_next_reply_time_business_seconds,
         metrics.total_next_reply_time_calendar_seconds,
+        om.pending_calendar_seconds,
+        om.pending_business_seconds,
         metrics.next_reply_time_instances,
         om.distinct_zd_agents,
         om.distinct_jira_agents,
