@@ -22,7 +22,7 @@ include: "/looker/views/core/*/*dim_team.view.lkml"
 include: "/looker/views/core/invoices/*/*fact_invoices.view.lkml"
 include: "/looker/views/core/base/dim_user.view.lkml"
 include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
-
+include: "/looker/views/core/utilities/*/*dim_date.view.lkml"
 
 include: "/looker/views/deel_growth/salesforce/*/salesforce_users.view.lkml"
 
@@ -2751,6 +2751,29 @@ explore: fact_payroll_report_items {
     type: left_outer
     relationship: one_to_one
     sql_on: ${dim_organization.account_id} = ${dim_account_enriched.account_id} ;;
+  }
+
+}
+
+explore: rpt_payroll_okrs_incorrect_profiles_created {
+  label: "Incorrect Contracts Created to Payroll Connect Entities"
+  view_label: "» Incorrect Contracts Created to Payroll Connect Entities"
+  description: "Explore with HRIS contracts, both deleted and not deleted, that are linked to Payroll Connect entities. This helps identify potentially mistaken HRIS contracts that were likely intended to be Payroll Connect contracts."
+
+  join: dim_date {
+    view_label: "Dates"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_date.date} = ${rpt_payroll_okrs_incorrect_profiles_created.contract_created_date} ;;
+    fields: [
+      dim_date.date_time_date,
+      dim_date.date_time_day_of_week,
+      dim_date.date_time_month,
+      dim_date.date_time_quarter,
+      dim_date.date_time_time,
+      dim_date.date_time_week,
+      dim_date.date_time_year
+      ]
   }
 
 }
