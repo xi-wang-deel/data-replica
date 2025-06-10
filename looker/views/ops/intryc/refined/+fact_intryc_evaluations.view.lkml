@@ -111,8 +111,9 @@ dimension: dynamic_timeframe_evaluation_completed {
   group_label: "1 - Evaluation Details"
     type: duration
     intervals: [minute, hour, day]
-    sql_start: ${zd_ticket_solved_at_date} ;;
+    sql_start: coalesce(${zd_ticket_solved_at_date}, ${created_at_date}) ;;
     sql_end: ${created_at_date};;
+    description: "Time elapsed between the Zendesk ticket being closed (or solved) and its evaluation. If the tickets solved timestamp is not available for ongoing tickets, the tickets creation time is used as the start point. Useful for understanding how quickly tickets are evaluated after resolution."
   }
 
 
