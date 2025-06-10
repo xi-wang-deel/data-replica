@@ -833,10 +833,6 @@ explore: dim_gp_employments {
     type: left_outer
     relationship: one_to_one
     sql_on: ${dim_contracts.contract_oid} = ${dim_gp_employments.contract_oid} ;;
-    fields: [
-      dim_contracts.is_active_now,
-      dim_contracts.activated_at_date,
-      dim_contracts.deactivated_at_date]
   }
 
   join: dim_payroll_settings {
