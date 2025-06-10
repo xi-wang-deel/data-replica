@@ -57,7 +57,8 @@ contractor_withdrawals_fintech_margin as ( -- fintech withdrawal data.
         initial_withdrawal_amount_usd,
         provider_cross_border_revenue,
         provider_cross_border_revenue_usd,
-        withdrawal_paid_at
+        withdrawal_paid_at,
+        tms_transaction_date
     from {{ ref('int_contractor_withdrawals_fintech_margin') }}
     -- qualify to remove duplicates. duplicates are due to issues in operations (e.g. 1 withdrawals reconciled with 2 financial transactions
     qualify row_number() over (partition by transaction_id order by withdrawal_created_at asc) = 1
@@ -247,7 +248,7 @@ base_deel_advance as (
             when advance_type_id = 3 then 'lc_pair advance_out'
             when advance_type_id = 4 then 'deel advanceFee'
             when advance_type_id = 5 then 'pay_out deel advance'
-        end as transaction_subtype,
+        end as transaction_subtype_deel_advance,
         case
             when advance_type_id in (1, 3) then (advance_amount_206_usd + da.fx_revenue_usd) / advance_amount_206_count
             when advance_type_id = 2 then (abs(advance_amount_209_210_local_currency) - da.advance_amount_lc) / advance_amount_209_210_count
@@ -300,7 +301,7 @@ final as (
             when cb.transaction_type = 'pay_in' and cb.contract_id = -216 then 'pay_in refund to contractor'
             when cb.transaction_type = 'pay_in' and cb.contract_id = -205 then 'pay_in alviere migration'
             when cb.transaction_type = 'pay_in' and cb.profile_id = 27323 then 'pay_in commission microverse'
-            when cb.is_deel_advance = true then ba.transaction_subtype
+            when cb.is_deel_advance = true then ba.transaction_subtype_deel_advance
         end as transaction_subtype,
         -- Numerics
         cb.amount_local_currency,
@@ -360,6 +361,11 @@ final as (
         -- Timestamps
         cb.created_at,
         cb.paid_at,
+        case
+            when transaction_subtype in ('pay_in funding transaction') then coalesce(r.transaction_created_at, cb.paid_at)
+            when transaction_subtype in ('pay_out withdrawal') then coalesce(cwm.tms_transaction_date, cb.paid_at)
+            else cb.paid_at
+        end as accounting_transaction_at,
         cb.profile_blocked_at,
         cb._fivetran_synced
 

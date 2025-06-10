@@ -63,6 +63,7 @@ with final as (
         -- Timestamps
         created_at,
         paid_at,
+        accounting_transaction_at,
         profile_blocked_at,
         _fivetran_synced
 

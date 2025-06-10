@@ -112,9 +112,8 @@ contractor_profiles as (
     select distinct
         ip.profile_id as contractor_profile_id,
         case
+            when ip.profile_id in (35933, 35470, 48207, 43588, 47046, 156661) then 'partner'
             when sc.is_ic_profile_with_ic_contract then 'contractor'
-            when ip.email = 'employ@deel.com' or ip.email = 'employ+1@deel.com' then 'others'
-            when ip.profile_id in (623054, 430159, 622, 56984, 816590, 156661, 48693, 717965, 381025, 25926, 1045097, 2635) then 'contractor' -- profiles without an IC contract, but finance reviewed them and we should categorize them as contractors. Most of them are old profiles
             else 'others'
         end as contract_contractor_type
     from int_profile as ip
@@ -123,6 +122,7 @@ contractor_profiles as (
     where
         ip.profile_type = 'contractor'
         and ip.profile_category = 'worker'
+        and ip.email not in ('employ@deel.com', 'employ+1@deel.com') /* this behaves like a client */
         and exists ( /* keep only profiles with transactions in fact_transactions */
             select 1
             from contractor_profiles__profiles_with_balance_positive as bp
