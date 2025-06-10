@@ -691,8 +691,6 @@ The roles considered as PIM are: PIM, PIM Backup and PIM Team Lead"
     description: "Number of contracts with expenses."
   }
 
-
-
   dimension_group: cycle_start {
     type: time
     timeframes: [
@@ -1515,6 +1513,83 @@ For SELF payment cycles the right order is: cycle start date > publishing/proces
     group_label: "ID"
     sql: ${TABLE}.invoice_oid ;;
     description: "The invoice OID of the cycle"
+  }
+
+  dimension: funding_invoice_id {
+    type: string
+    group_label: "ID"
+    sql: ${TABLE}.funding_invoice_id ;;
+    description: "The funding invoice ID of the cycle"
+  }
+
+  dimension_group: funding_invoice_issued {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.funding_invoice_issued_date ;;
+    description: "Date when the payroll funding invoice was issued."
+  }
+
+  dimension_group: funding_invoice_paid {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.funding_invoice_paid_date ;;
+    description: "Date when the payroll funding invoice was paid."
+  }
+
+  dimension_group: funding_money_received {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.funding_money_received_date ;;
+    description: "Date when the funding payment was received."
+  }
+
+  dimension_group: employee_paid {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.employee_paid_date ;;
+    description: "Date when the employee was paid."
+  }
+
+  dimension: days_funding_invoice_issued_to_paid {
+    type: string
+    sql: ${TABLE}.days_funding_invoice_issued_to_paid ;;
+    description: "Difference in days between the funding invoice's Issued Date and Paid Date."
+  }
+
+  dimension: days_funding_invoice_paid_to_money_received {
+    type: string
+    sql: ${TABLE}.days_funding_invoice_paid_to_money_received ;;
+    description: "Difference in days between the funding invoice's Paid Date and Funding Updated Date (date when the money was received)."
+  }
+
+  dimension: days_money_received_to_employee_paid {
+    type: string
+    sql: ${TABLE}.days_money_received_to_employee_paid ;;
+    description: "Difference in days between Funding Updated Date (date when the money was received) and Payout Package Updated Date (date when the employee was paid)."
   }
 
 #}

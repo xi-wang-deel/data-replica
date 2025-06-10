@@ -1297,7 +1297,9 @@ explore: fact_payroll_cycles {
     fields: [
       fact_invoices.issued_date,
       fact_invoices.status,
-      fact_invoices.payment_amount_usd
+      fact_invoices.receivable_status,
+      fact_invoices.payment_amount_usd,
+      fact_invoices.paid_date
     ]
   }
 
@@ -1308,7 +1310,6 @@ explore: fact_payroll_cycles {
     sql_on: ${fact_invoices.invoice_id} = ${invoice_attributes.invoice_id}  ;;
     fields: [invoice_attributes.receivable_status]
   }
-
 
   join: gainsight_success_plan {
     view_label: "Payroll Entities Onboarding"
@@ -2259,7 +2260,7 @@ explore: rpt_payroll_quality_by_contract {
     sql_on: ${rpt_payroll_quality_by_contract.payroll_legal_entity_id} = ${dim_payroll_entities.payroll_legal_entity_id} ;;
   }
 
-  join:  fact_payroll_cycles{
+  join: fact_payroll_cycles{
     view_label: "Payroll Cycles"
     type: left_outer
     relationship: many_to_one
@@ -2320,7 +2321,7 @@ explore: fact_payroll_components {
   view_label: "» Payroll Components"
   description: "This explore stores the payroll components data on component granularity"
 
-  join:  fact_payroll_cycles{
+  join: fact_payroll_cycles{
     view_label: "Payroll Cycles"
     type: left_outer
     relationship: many_to_many

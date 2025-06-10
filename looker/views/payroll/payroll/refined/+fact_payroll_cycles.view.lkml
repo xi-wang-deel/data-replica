@@ -147,16 +147,64 @@ view: +fact_payroll_cycles {
   }
 
 #########################
-#---CUSTOM MEASURES---#
+#----CUSTOM MEASURES----#
 #########################
 
   measure: count_payroll_cycle {
     type: count_distinct
     group_label: "Payroll Metrics"
     sql: ${payroll_event_id} ;;
+    value_format_name: decimal_0
     label: "Count Payroll Cycle References"
     description: "Number of payroll cycle references independent of the state"
     drill_fields: [payroll_event_id, payroll_cycle_reference, cycle_start_date, cycle_end_date, payroll_legal_entity_id, dim_legal_entity.legal_entity_name, first_payroll_submitted_date]
+  }
+
+  measure: count_payroll_cycle_funded_on_time {
+    type: number
+    group_label: "Payroll Metrics"
+    sql: count(distinct case when ${funding_invoice_paid_date} <= ${expected_payroll_funding_date} then ${payroll_event_id} end);;
+    value_format_name: decimal_0
+    label: "Count Payroll Cycles Funded On Time"
+    description: "Number of payroll cycles funded on time (Funding Payment Completed At <= Expected Payroll Funding Date"
+    #drill_fields: [payroll_event_id, payroll_cycle_reference, cycle_start_date, cycle_end_date, payroll_legal_entity_id, dim_legal_entity.legal_entity_name, first_payroll_submitted_date]
+  }
+
+  measure: perc_payroll_cycle_funded_on_time {
+    type: number
+    group_label: "Payroll Metrics"
+    sql: ${count_payroll_cycle_funded_on_time} / nullif(${count_payroll_cycle}, 0);;
+    value_format_name: percent_0
+    label: "% Payroll Cycles Funded On Time"
+    description: "Percentage of payroll cycles funded on time (Funding Payment Completed At <= Expected Payroll Funding Date"
+    #drill_fields: [payroll_event_id, payroll_cycle_reference, cycle_start_date, cycle_end_date, payroll_legal_entity_id, dim_legal_entity.legal_entity_name, first_payroll_submitted_date]
+  }
+
+  measure: avg_days_funding_invoice_issued_to_paid {
+    label: "AVG Days Funding Invoice Issued to Paid"
+    type: average
+    value_format_name: decimal_0
+    group_label: "Payroll Date Diff"
+    description: "Average difference in days between the funding invoice's Issued Date and Paid Date."
+    sql: ${days_funding_invoice_issued_to_paid};;
+  }
+
+  measure: avg_days_funding_invoice_paid_to_money_received {
+    label: "AVG Days Funding Invoice Paid to Money Received"
+    type: average
+    value_format_name: decimal_0
+    group_label: "Payroll Date Diff"
+    description: "Average difference in days between the funding invoice's Paid Date and Funding Updated Date (date when the money was received)."
+    sql: ${days_funding_invoice_paid_to_money_received};;
+  }
+
+  measure: avg_days_money_received_to_employee_paid {
+    label: "AVG Days Money Received to Employee Paid"
+    type: average
+    value_format_name: decimal_0
+    group_label: "Payroll Date Diff"
+    description: "Average difference in days between Funding Updated Date (date when the money was received) and Payout Package Updated Date (date when the employee was paid)."
+    sql: ${days_money_received_to_employee_paid};;
   }
 
   measure: count_entities {

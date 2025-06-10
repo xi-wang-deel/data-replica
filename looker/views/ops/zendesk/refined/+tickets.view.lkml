@@ -376,6 +376,41 @@ view: +tickets {
     description: "Enter the threshold for time in days. Please input an integer value."
   }
 
+  parameter: digital_performance_metrics_breakdown_parameter {
+    group_label: "Parameters"
+    label: "DPM Dashboard - Breakdown Parameter"
+    allowed_value: {
+      label: "Type"
+      value: "type"
+    }
+    allowed_value: {
+      label: "Form Name"
+      value: "form_name"
+    }
+    allowed_value: {
+      label: "Product Vertical"
+      value: "product_vertical"
+    }
+    default_value: "type"
+    description: "Select an option for the ZD Tickets Breakdown chart."
+  }
+
+  dimension: digital_performance_metrics_breakdown_dimension {
+    group_label: "Parameters"
+    label: "DPM Dashboard - Breakdown Dimension"
+    type: string
+    sql:
+      case
+        when {% parameter digital_performance_metrics_breakdown_parameter %} = 'type'
+          then ${type}
+        when {% parameter digital_performance_metrics_breakdown_parameter %} = 'form_name'
+          then ${form_name}
+        when{% parameter digital_performance_metrics_breakdown_parameter %} = 'product_vertical'
+          then ${product_vertical}
+      end
+    ;;
+  }
+
 #}
 
 ##################

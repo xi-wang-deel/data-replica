@@ -1020,6 +1020,20 @@ view: +fact_jira_issues {
     description: "The number of days that the issue has been open (if not resolved) or the number of days until it was resolved. This can be used if you want to look at time taken to resolve a ticket and include tickets that are not yet resolved."
   }
 
+  dimension: is_created {
+    label: "Is Created"
+    type: yesno
+    sql: iff(${created_at_date} is not null, true, false) ;;
+    hidden: yes
+  }
+
+  dimension: is_resolved {
+    label: "Is Resolved"
+    type: yesno
+    sql: iff(${resolved_at_date} is not null, true, false) ;;
+    hidden: yes
+  }
+
 #}
 
 #######################
@@ -1406,26 +1420,33 @@ measure: count_cs_dev_tickets {
       description: "% of Issues with L3_escalated tag Over total"
     }
 
-    measure: count_issues_created {
-      label: "Count Issues Created"
-      group_label: "General Measures"
-      type: number
-      value_format_name: decimal_0
-      sql:
-        count(distinct case when ${created_at_date} is not null then ${issue_id} end)
-      ;;
-      description: "Count of issues created."
-    }
+  measure: count_issues_created {
+    label: "Count Issues Created"
+    group_label: "General Measures"
+    type: count_distinct
+    value_format_name: decimal_0
+    sql: ${issue_id};;
+    filters: [is_created: "yes"]
+    description: "Count of issues created."
+  }
 
   measure: count_issues_resolved {
     label: "Count Issues Resolved"
     group_label: "General Measures"
-    type: number
+    type: count_distinct
     value_format_name: decimal_0
-    sql:
-        count(distinct case when ${resolved_at_date} is not null then ${issue_id} end)
-      ;;
-    description: "Count of issues resolved."
+    sql: ${issue_id};;
+    filters: [is_resolved: "yes"]
+    description: "Count of issues resolved (Resolved At is not null)."
+  }
+
+  measure: perc_issues_resolved {
+    label: "% Issues Resolved"
+    group_label: "General Measures"
+    type: number
+    value_format_name: percent_0
+    sql: ${count_issues_resolved} / nullif(${count_issues_created}, 0);;
+    description: "Percentage of issues resolved (Resolved At is not null)."
   }
 
   measure: count_declined {
@@ -3197,6 +3218,37 @@ measure: count_cs_dev_tickets {
     description: "Ratio between the OSHD L3 Total Handling time SLA breached and total L3 ticket"
   }
 
+#}
+
+#################################
+#--Product Feedback DIMENSIONS--#
+#################################
+
+#{
+
+  dimension: is_pf {
+    group_label: "Product Feedback"
+    label: "Is PF Project"
+    type: yesno
+    sql: iff(lower(${issue_key}) like 'pf-%', true, false);;
+    description: "Flag indicating whether or not the issue is Product Feedback."
+  }
+
+  dimension: is_pf_resolution_delivered {
+    group_label: "Product Feedback"
+    label: "Is PF Resolution Delivered"
+    type: yesno
+    sql: iff(${resolved_at_date} is not null and lower(${status_name}) in ('complete - item delivered', 'done - waiting for the sign off', 'done', 'complete - customer informed'), true, false) ;;
+    description: "Flag indicating whether or not the Product Feedback was taken into account and delivered."
+  }
+
+  dimension: is_pf_resolution_declined_cancelled {
+    group_label: "Product Feedback"
+    label: "Is PF Resolution Declined / Cancelled"
+    type: yesno
+    sql: iff(${resolved_at_date} is not null and lower(${status_name}) in ('declined', 'canceled'), true, false);;
+    description: "Flag indicating whether or not the Product Feedback was taken into account and declined / cancelled."
+  }
 
 #}
 
@@ -3335,6 +3387,22 @@ measure: count_cs_dev_tickets {
     sql: 1.00 * (${count_status_completed_customer_informed} + ${count_status_completed_item_delivered})/nullif(${count_status_on_the_roadmap}+${count_status_completed_customer_informed} + ${count_status_completed_item_delivered}, 0) * 100 ;;
     drill_fields: [issue_detail*]
     description: "Percentage of tickets considered completed for Product Feedback Project"
+  }
+
+  measure: count_pf_resolution_delivered {
+    group_label: "Product Feedback"
+    label: "Count PF Resolution Delivered"
+    type: count
+    filters: [is_pf_resolution_delivered: "Yes"]
+    description: "Count of Product Feedback issues that were taken into account and delivered."
+  }
+
+  measure: count_pf_resolution_declined_cancelled {
+    group_label: "Product Feedback"
+    label: "Count PF Resolution Declined / Cancelled"
+    type: count
+    filters: [is_pf_resolution_declined_cancelled: "Yes"]
+    description: "Count of Product Feedback issues that were taken into account and declined / cancelled."
   }
 
 #}
