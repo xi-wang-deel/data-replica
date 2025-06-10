@@ -86,6 +86,12 @@ view: fact_third_party_entity_mappings {
     description: "TRUE if the third party is mandatory for all entities"
   }
 
+  dimension: count_entities_per_country {
+    type: number
+    sql: ${TABLE}.count_entities_per_country ;;
+    description: "The count of distinct active entities in that third party's country"
+  }
+
   dimension_group: entity_mapping_created {
     type: time
     timeframes: [

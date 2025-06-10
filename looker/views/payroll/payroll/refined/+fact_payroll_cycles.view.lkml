@@ -87,6 +87,22 @@ view: +fact_payroll_cycles {
     sql: ${hours_between_expected_to_submitted}/24 ;;
   }
 
+  dimension_group: first_payroll_submitted_pacific {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CONVERT_TIMEZONE('UTC', 'America/Los_Angeles', ${first_payroll_submitted_raw}) ;;
+    description: "First payroll submitted timestamps converted to Pacific Timezone to be used by PEO team since they are US based."
+  }
+
   dimension_group: first_payroll_prm_uploaded_pacific {
     type: time
     datatype: datetime
@@ -100,6 +116,23 @@ view: +fact_payroll_cycles {
       year
     ]
     sql: CONVERT_TIMEZONE('UTC', 'America/Los_Angeles', ${first_payroll_prm_uploaded_raw}) ;;
+    description: "First payroll uploaded timestamps converted to Pacific Timezone to be used by PEO team since they are US based."
+  }
+
+  dimension_group: first_payroll_approved_pacific {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CONVERT_TIMEZONE('UTC', 'America/Los_Angeles', ${first_payroll_approved_raw}) ;;
+    description: "First payroll approved timestamps converted to Pacific Timezone to be used by PEO team since they are US based."
   }
 
   dimension: payroll_submission_timeliness {

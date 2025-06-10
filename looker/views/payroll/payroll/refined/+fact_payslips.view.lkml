@@ -7,6 +7,23 @@ view: +fact_payslips {
     sql:${last_bot_approval_raw} < ${payslip_rejected_raw};;
   }
 
+  dimension_group: payslip_published_pacific {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CONVERT_TIMEZONE('UTC', 'America/Los_Angeles', ${payslip_published_raw}) ;;
+    description: "Payslips published timestamp converted to Pacific Time used for PEO team since they are US based"
+  }
+
+
   measure: count_uploaded_5_days_before_cycle_end {
     type: count
     filters: [is_uploaded_5_days_before_cycle_end: "yes"]
