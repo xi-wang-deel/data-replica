@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: payments_method_validations
+  - name: dim_payments_method_validations
     config:
       group: payments
     description: |

@@ -1,4 +1,4 @@
--- payments_method_validations.sql
+-- dim_payments_method_validations.sql
 
 {{
   config(

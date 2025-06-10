@@ -1,7 +1,7 @@
 view: payments_method_validations {
     sql_table_name:
-        -- if dev -- dev_analytics.payments.payments_method_validations
-        -- if prod -- analytics.payments.payments_method_validations
+        -- if dev -- dev_analytics.payments.dim_payments_method_validations
+        -- if prod -- analytics.payments.dim_payments_method_validations
     ;;
 
 ##################
