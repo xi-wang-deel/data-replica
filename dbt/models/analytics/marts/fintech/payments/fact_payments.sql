@@ -1,4 +1,4 @@
--- payments.sql
+-- fact_payments.sql
 
 {{
   config(
@@ -67,4 +67,4 @@ select
     updated_at
 
     -- Semi-structured data
-from {{ ref('fact_payments') }}
+from {{ ref('int_payments') }}

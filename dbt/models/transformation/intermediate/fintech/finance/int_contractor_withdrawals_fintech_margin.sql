@@ -40,7 +40,7 @@ int_deel_card_transactions as (
 
 fact_payments as (
     select *
-    from {{ ref('fact_payments') }}
+    from {{ ref('int_payments') }}
 ),
 
 tms_base as ( --base CTE with all TMS data

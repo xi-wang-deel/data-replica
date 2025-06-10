@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: fact_payments
+  - name: int_payments
     config:
       group: payments
     description: |
@@ -99,7 +99,7 @@ models:
 
       - name: fx_rate_usd
         description: |
-          {{ doc("fact_payments__fx_rate_usd") }}
+          {{ doc("int_payments__fx_rate_usd") }}
 
       - name: amount
         description: |
@@ -107,11 +107,11 @@ models:
 
       - name: to_currency_amount
         description: |
-          {{ doc("fact_payments__to_currency_amount") }}
+          {{ doc("int_payments__to_currency_amount") }}
 
       - name: amount_usd
         description: |
-          {{ doc("fact_payments__amount_usd") }}
+          {{ doc("int_payments__amount_usd") }}
 
       - name: settlement_amount
         description: |
@@ -119,7 +119,7 @@ models:
 
       - name: settlement_amount_usd
         description: |
-          {{ doc("fact_payments__settlement_amount_usd") }}
+          {{ doc("int_payments__settlement_amount_usd") }}
 
       - name: fees_exchange_fixed
         description: |
@@ -167,23 +167,23 @@ models:
 
       - name: first_succeeded_at
         description: |
-          {{ doc("fact_payments__first_succeeded_at") }}
+          {{ doc("int_payments__first_succeeded_at") }}
 
       - name: last_succeeded_at
         description: |
-          {{ doc("fact_payments__last_succeeded_at") }}
+          {{ doc("int_payments__last_succeeded_at") }}
 
       - name: first_failed_at
         description: |
-          {{ doc("fact_payments__first_failed_at") }}
+          {{ doc("int_payments__first_failed_at") }}
 
       - name: first_eta_at
         description: |
-          {{ doc("fact_payments__first_eta_at") }}
+          {{ doc("int_payments__first_eta_at") }}
 
       - name: last_eta_at
         description: |
-          {{ doc("fact_payments__last_eta_at") }}
+          {{ doc("int_payments__last_eta_at") }}
 
       - name: created_at
         description: |

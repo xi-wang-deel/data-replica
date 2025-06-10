@@ -1,4 +1,4 @@
--- fact_payments.sql
+-- int_payments.sql
 
 {{
   config(

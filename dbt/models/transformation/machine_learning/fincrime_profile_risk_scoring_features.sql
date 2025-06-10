@@ -28,7 +28,7 @@ with country_info as (
         end as country_score_with_max,
         alpha_2 as country_code
     from
-        {{ ref('dim_country') }}
+        {{ ref('stg_seeds_countries') }}
 ),
 
 -- Deel advance
@@ -87,7 +87,7 @@ card_eligibility as (
         profile_id,
         status as card_status
     from
-        {{ ref('fact_poa_verifications') }}
+        {{ ref('stg_deel_public__proof_of_address_verifications') }}
     qualify row_number() over (partition by profile_id order by created_at desc) = 1
 ),
 
@@ -137,7 +137,7 @@ user_info as (
             else 0
         end as score_changed_password_last_week
     from
-        {{ ref('dim_user') }}
+        {{ ref('stg_deel_public__users') }}
 ),
 
 -- Info change scoring
@@ -173,8 +173,8 @@ rfi_info as (
     select
         tr.profile_id,
         1 as score_rfi
-    from {{ ref('withdrawal_notifications') }} as wn
-        left join {{ ref('fact_payments') }} as pa
+    from {{ ref('fact_withdrawal_notifications') }} as wn
+        left join {{ ref('int_payments') }} as pa
             on wn.payment_id = pa.payment_id
         left join {{ ref('int_transactions') }} as tr
             on pa.transaction_id = tr.transaction_id
@@ -323,7 +323,7 @@ withdrawal_info as (
             as num_of_successful_withdrawals,
         min(created_at) as first_withdrawal_date
     from
-        {{ ref('withdrawals') }}
+        {{ ref('fact_withdrawals') }}
     where
         created_at > dateadd(month, -3, current_date())
     group by

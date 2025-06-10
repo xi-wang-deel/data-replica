@@ -1,7 +1,7 @@
 view: payments {
     sql_table_name:
-        -- if dev -- dev_analytics.payments.payments
-        -- if prod -- analytics.payments.payments
+        -- if dev -- dev_analytics.payments.fact_payments
+        -- if prod -- analytics.payments.fact_payments
     ;;
 
   dimension: amount {
