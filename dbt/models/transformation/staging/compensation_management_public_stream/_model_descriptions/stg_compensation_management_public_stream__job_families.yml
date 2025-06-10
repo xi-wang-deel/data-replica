@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_compensation_management_public_stream__job_families
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.compensation_management_public_stream.job_families source for downstream data modeling.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_compensation_management_public_stream__job_families__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_compensation_management_public_stream__job_families__organization_id") }}
+      
+      - name: author_id
+        description: |
+          {{ doc("stg_compensation_management_public_stream__job_families__author_id") }}
+      
+      - name: job_family_group_id
+        description: |
+          {{ doc("stg_compensation_management_public_stream__job_families__job_family_group_id") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_compensation_management_public_stream__job_families__description") }}
+      
+      - name: meta
+        description: |
+          {{ doc("stg_compensation_management_public_stream__job_families__meta") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_compensation_management_public_stream__job_families__name") }}
+      
+      - name: _record_merged_at
+        description: |
+          {{ doc("stg_compensation_management_public_stream__job_families___record_merged_at") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_compensation_management_public_stream__job_families__flow_document") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_compensation_management_public_stream__job_families__updated_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_compensation_management_public_stream__job_families__flow_published_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_compensation_management_public_stream__job_families__created_at") }}
+      

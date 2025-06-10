@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: stg_compensation_management_public_stream__job_profiles
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.compensation_management_public_stream.job_profiles source for downstream data modeling.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_compensation_management_public_stream__job_profiles__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_compensation_management_public_stream__job_profiles__organization_id") }}
+      
+      - name: author_id
+        description: |
+          {{ doc("stg_compensation_management_public_stream__job_profiles__author_id") }}
+      
+      - name: job_family_id
+        description: |
+          {{ doc("stg_compensation_management_public_stream__job_profiles__job_family_id") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_compensation_management_public_stream__job_profiles__description") }}
+      
+      - name: meta
+        description: |
+          {{ doc("stg_compensation_management_public_stream__job_profiles__meta") }}
+      
+      - name: track
+        description: |
+          {{ doc("stg_compensation_management_public_stream__job_profiles__track") }}
+      
+      - name: type
+        description: |
+          {{ doc("stg_compensation_management_public_stream__job_profiles__type") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_compensation_management_public_stream__job_profiles__name") }}
+      
+      - name: level
+        description: |
+          {{ doc("stg_compensation_management_public_stream__job_profiles__level") }}
+      
+      - name: _record_merged_at
+        description: |
+          {{ doc("stg_compensation_management_public_stream__job_profiles___record_merged_at") }}
+      
+      - name: job_codes
+        description: |
+          {{ doc("stg_compensation_management_public_stream__job_profiles__job_codes") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_compensation_management_public_stream__job_profiles__flow_document") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_compensation_management_public_stream__job_profiles__updated_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_compensation_management_public_stream__job_profiles__flow_published_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_compensation_management_public_stream__job_profiles__created_at") }}
+      

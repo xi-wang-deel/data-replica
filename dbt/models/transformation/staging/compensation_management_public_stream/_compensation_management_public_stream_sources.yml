@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: compensation_management_public_stream
+    database: raw
+    tables:
+      - name: organizations
+      - name: job_families
+      - name: job_family_groups
+      - name: job_profiles
+      - name: comp_cycles
+      - name: currencies
+      - name: users
+      - name: user_organizations
