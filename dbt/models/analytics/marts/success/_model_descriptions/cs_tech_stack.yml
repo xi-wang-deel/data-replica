@@ -435,3 +435,10 @@ models:
         description: |
           {{ doc("cs_tech_stack__is_last_available_reporting_date") }}
       
+      - name: churned_reason
+        description: |
+          {{ doc("stg_gainsight_deel__company_history__churned_reason") }}
+
+      - name: churned_sub_reason
+        description: |
+          {{ doc("stg_gainsight_deel__company_history__churned_sub_reason") }}

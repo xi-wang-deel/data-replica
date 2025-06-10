@@ -144,7 +144,9 @@ company_history as (
         global_payroll_provider_other,
         domestic_payroll_provider_main,
         domestic_payroll_provider_other,
-        applicant_tracking_provider
+        applicant_tracking_provider,
+        churned_reason,
+        churned_sub_reason
     from {{ ref('int_gs_company_history') }}
 ),
 
@@ -164,6 +166,8 @@ tech_stack_base as (
         ch.domestic_payroll_provider_main,
         ch.domestic_payroll_provider_other,
         ch.applicant_tracking_provider,
+        ch.churned_reason,
+        ch.churned_sub_reason,
         (
             oe.is_active_in_month
             and (
@@ -640,6 +644,8 @@ final as (
         c.applicant_tracking_provider_final_clean_aggregated,
         c.applicant_tracking_provider_risk_level,
         c.risk_level_final,
+        c.churned_reason,
+        c.churned_sub_reason,
 
         -- Numeric --
         c.engagement_framework_score,
