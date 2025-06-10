@@ -8,8 +8,8 @@ models:
       This table returns one row for each integration event per day, including integration sync and status events.
     data_tests:
       - dbt_expectations.expect_table_row_count_to_be_between:
-          min_value: 90000
-          max_value: 900000
+          min_value: 143000
+          max_value: 740000
           row_condition: "event_created_at::date >= current_date - interval '2 days' and event_created_at::date < current_date"
           severity: warn
           meta: {'slack_channel_id': 'C089V7M657X'}
