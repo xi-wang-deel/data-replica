@@ -13,6 +13,7 @@ include: "/looker/views/contracts/eor/*/*dim_eor_contracts.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_profile.view.lkml"
 include: "/looker/views/core/invoices/*/*fact_invoices.view.lkml"
+include: "/looker/views/core/invoices/*/*dim_child_invoices.view.lkml"
 include: "/looker/views/core/*/*dim_contracts.view.lkml"
 include: "/looker/views/core/*/*dim_team.view.lkml"
 include: "/looker/views/core/*/*metrics_onboarding__product_org_daily.view.lkml"
@@ -350,7 +351,7 @@ explore:  deel_mobility_visa_applicants {
   }
 
   join: process_invoices {
-    from: fact_invoices
+    from: dim_child_invoices
     view_label: "MBP Process Invoices"
     type: left_outer
     relationship: one_to_one
@@ -561,6 +562,7 @@ explore: immigration_charges {
   }
 
   join: fact_invoices {
+    from: dim_child_invoices
     view_label: "Invoices"
     type: left_outer
     relationship: many_to_one

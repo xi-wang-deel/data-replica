@@ -17,13 +17,15 @@ include: "/looker/views/fintech/payments/*/*payments.view.lkml"
 include: "/looker/views/fintech/payments/*/*withdrawal_notifications.view.lkml"
 include: "/looker/views/fintech/payments/*/*withdrawals.view.lkml"
 
+include: "/looker/views/core/invoices/base/dim_child_invoices.view.lkml"
+
 
 ################
 #---EXPLORES---#
 ################
 
 explore: child_invoices {
-  from: fact_invoices
+  from: dim_child_invoices
   sql_always_where: ${status} = 'paid' and ${team_id} is not null and ${is_parent_invoice} = false;;
   label: "Public Relations Orgs and Employees"
   join: team {
@@ -64,7 +66,7 @@ explore: child_invoices {
     from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${child_invoices.client_profile_id} = ${client.profile_id} ;;
+    sql_on: ${child_invoices.profile_id} = ${client.profile_id} ;;
   }
 
   join: contractor {

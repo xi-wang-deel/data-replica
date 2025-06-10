@@ -11,6 +11,7 @@ include: "/looker/views/fintech/treasury/*/*/*.view.lkml"
 include: "/looker/views/core/*/*dim_contracts.view.lkml"
 include: "/looker/views/core/*/*dim_team.view.lkml"
 include: "/looker/views/core/invoices/*/*fact_invoices.view.lkml"
+include: "/looker/views/core/invoices/*/*dim_child_invoices.view.lkml"
 include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
 include: "/looker/views/fintech/payments/*/*payments.view.lkml"
@@ -68,13 +69,6 @@ explore: financial_account {
     type: left_outer
     relationship: many_to_one
     sql_on:  ${all_transactions.reconciliation_id} = ${reconciliations.reconciliation_id} ;;
-  }
-  join: fact_invoices {
-    type: left_outer
-    view_label: "05.01 Fact Invoices"
-    relationship: many_to_one
-    sql_on: lower(${reconciliations.deel_platform_type}) = 'invoice'
-      and ${reconciliations.deel_platform_id} = ${fact_invoices.invoice_id};;
   }
   join: fact_payslips {
     type: left_outer
@@ -166,13 +160,6 @@ explore: financial_account {
     view_label: "16. Legal Entity Country"
     relationship: many_to_one
     sql_on: ${legal_entity.country} = ${le_country.alpha_2} ;;
-  }
-  join: team {
-    from: dim_team
-    view_label: "17. Team"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_invoices.team_id} = ${team.team_id} ;;
   }
   join: financial_institution {
     from:  dim_treasury_financial_institution

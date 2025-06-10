@@ -3,6 +3,7 @@ connection: "snowflake_analytics"
 # Source schema includes
 
 include: "/looker/views/fintech/payments/*/*.view.lkml"
+include: "/looker/views/core/invoices/*/*.view.lkml"
 include: "/looker/views/fintech/payments/*/*/*.view.lkml"
 include: "/looker/views/fintech/finance/*/*.view.lkml"
 
@@ -225,7 +226,7 @@ explore: payment_transactions {
     sql_on: ${invoice_payments_transactions.payments_transaction_id} = ${payment_transactions.payment_transaction_id} ;;
   }
   join: invoices {
-    from: fact_invoices
+    from: dim_payment_statements
     view_label: "Invoices"
     type: left_outer
     relationship: many_to_one
@@ -277,7 +278,7 @@ explore: deel_card_deliveries {}
 explore: deel_card_replacement_cards {}
 
 explore: invoices {
-  from: fact_invoices
+  from: dim_child_invoices
   label: "Invoice Immutability Violations"
   join: invoice_event_log {
     from: invoice_event_log

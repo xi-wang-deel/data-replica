@@ -122,9 +122,6 @@ explore: rpt_country_manager_benefits_report_thanksben_allianz {
 }
 
 explore: reconciliation_revenue {
-  fields: [ALL_FIELDS*,
-    -fact_invoices.days_paid_after_issue_and_review_cutoff
-  ]
   from: reconciliation_revenue
   view_label: "» Revenue Reconciliation"
 

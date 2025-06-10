@@ -41,6 +41,8 @@ include: "/looker/views/fintech/payments/invoices/*/*fact_invoice_payments_trans
 include: "/looker/views/fintech/payments/*/*fact_payment_cycle.view.lkml"
 include: "/looker/views/fintech/payments/*/*fact_payment_transactions.view.lkml"
 include: "/looker/views/fintech/treasury/*/*fact_treasury_reconciliations.view.lkml"
+include: "/looker/views/core/invoices/base/dim_child_invoices.view.lkml"
+include: "/looker/views/core/invoices/base/dim_payment_statements.view.lkml"
 
 include: "/looker/views/mobility/mobility_cases/*/*fact_mobility_contract_documents.view.lkml"
 include: "/looker/views/mobility/mobility_cases/*/*dim_mobility_document_types.view.lkml"
@@ -329,10 +331,10 @@ explore: eor_contracts {
     , -team.team_id
 
     , -employee_contract.client_profile_id
-    , -contract_invoice.client_profile_id
-    , -eor_off_cycle_invoices.client_profile_id
-    , -invoices.client_profile_id
-    , -parent_invoices.client_profile_id
+    , -contract_invoice.profile_id
+    , -eor_off_cycle_invoices.profile_id
+    , -invoices.profile_id
+    , -parent_invoices.profile_id
 
     , -invoices.eor_team_id
     , -contract_invoice.eor_team_id
@@ -512,7 +514,7 @@ explore: eor_contracts {
     relationship: one_to_many
   }
   join: contract_invoice {
-    from: fact_invoices
+    from: dim_child_invoices
     type: left_outer
     relationship: many_to_one
     sql_on: ${contract_hourly_report.invoice_id} = ${contract_invoice.invoice_id} ;;
@@ -573,7 +575,7 @@ explore: eor_contracts {
     sql_on: ${eor_contracts_base.contract_id} = ${eor_off_cycles.contract_id} ;;
   }
   join: eor_off_cycle_invoices {
-    from: fact_invoices
+    from: dim_child_invoices
     type: left_outer
     relationship: many_to_one
     sql_on: ${eor_off_cycles.invoice_id} = ${eor_off_cycle_invoices.invoice_id} ;;
@@ -585,7 +587,7 @@ explore: eor_contracts {
     sql_on: ${eor_off_cycle_invoices.invoice_id} = ${eor_off_cycle_hourly_report.invoice_id} ;;
   }
   join: invoices {
-    from: fact_invoices
+    from: dim_child_invoices
     type: left_outer
     relationship: one_to_many
     sql_on: ${eor_contracts_base.contract_id} = ${invoices.contract_id} ;;
@@ -609,7 +611,7 @@ explore: eor_contracts {
     relationship: many_to_one
   }
   join: parent_invoices {
-    from: fact_invoices
+    from: dim_payment_statements
     type: left_outer
     relationship: one_to_many
     sql_on: ${invoices.parent_invoice_id} = ${parent_invoices.invoice_id} ;;

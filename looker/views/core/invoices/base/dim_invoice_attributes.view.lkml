@@ -242,6 +242,14 @@ view: dim_invoice_attributes {
     description: "Failure description type for failed/cancelled payment statements"
   }
 
+  dimension: receivable_status {
+    type: string
+    sql: ${TABLE}."RECEIVABLE_STATUS" ;;
+    description: "So-called receivable status, based on contract type attached to invoice and initial_receivable_status
+
+            Real invoice status (pending / processing / overdue) that matches what client sees in the platform"
+  }
+
   ##################
   #---MEASURES---#
   ##################

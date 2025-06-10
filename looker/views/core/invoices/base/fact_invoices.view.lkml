@@ -667,15 +667,15 @@ view: fact_invoices {
   dimension: current_overdue_category {
     type: string
     sql: case
-         when ${receivable_status} = 'pending' and datediff(hour, ${due_date}, current_timestamp()) / 24 <= 0 then '1) current'
-         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 between 0 and 4 then '2) overdue 0 - 4 days'
-         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 between 4 and 10 then '3) overdue 5 - 10 days'
-         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 between 10 and 15 then '4) overdue 11 - 15 days'
-         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 between 15 and 20 then '5) overdue 16 - 20 days'
-         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 between 20 and 30 then '6) overdue 21 - 30 days'
-         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 between 30 and 60 then '7) overdue 31 - 60 days'
-         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 between 60 and 90 then '8) overdue 61 - 90 days'
-         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 > 90 then '9) overdue 90+ days'
+        when ${receivable_status} = 'pending' and datediff(hour, ${due_date}, current_timestamp()) / 24 <= 0 then '1) current'
+        when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 between 0 and 4 then '2) overdue 0 - 4 days'
+        when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 between 4 and 10 then '3) overdue 5 - 10 days'
+        when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 between 10 and 15 then '4) overdue 11 - 15 days'
+        when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 between 15 and 20 then '5) overdue 16 - 20 days'
+        when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 between 20 and 30 then '6) overdue 21 - 30 days'
+        when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 between 30 and 60 then '7) overdue 31 - 60 days'
+        when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 between 60 and 90 then '8) overdue 61 - 90 days'
+        when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 > 90 then '9) overdue 90+ days'
       end  ;;
     description: "Overdue invoices in Pending Status only"
   }
@@ -726,14 +726,14 @@ view: fact_invoices {
     group_label: "» Credit Control"
     type: string
     sql: case when ${days_past_due_date} < 0 then '1. Before due date'
-             when ${days_past_due_date} = 0 then '2. On due date'
-             when ${days_past_due_date} <= 10 then '3. 1-10'
-             when ${days_past_due_date} <= 20 then '4. 11-20'
-             when ${days_past_due_date} <= 30 then '5. 21-30'
-             when ${days_past_due_date} <= 60 then '6. 31-60'
-             when ${days_past_due_date} <= 90 then '7. 61-90'
-             when ${days_past_due_date} <= 120 then '8. 91-120'
-             when ${days_past_due_date} > 120 then '9. 121+' end;;
+            when ${days_past_due_date} = 0 then '2. On due date'
+            when ${days_past_due_date} <= 10 then '3. 1-10'
+            when ${days_past_due_date} <= 20 then '4. 11-20'
+            when ${days_past_due_date} <= 30 then '5. 21-30'
+            when ${days_past_due_date} <= 60 then '6. 31-60'
+            when ${days_past_due_date} <= 90 then '7. 61-90'
+            when ${days_past_due_date} <= 120 then '8. 91-120'
+            when ${days_past_due_date} > 120 then '9. 121+' end;;
     description: "Buckets based on day diff between paid date/current date and due date."
   }
 
@@ -913,16 +913,16 @@ view: fact_invoices {
     sql: date_part(day,${updated_raw}) >= 25 ;;
   }
 
-  dimension: days_paid_after_issue_and_review_cutoff {
-    description: "Grouping category for days paid after issue and review cutoff"
-    type:  string
-    sql: case
-          when datediff(day, ${issued_time}, ${paid_time}) < 0 then '1) before issue date'
-          when datediff(day, ${issued_time}, ${paid_time}) < ${team.invoicereviewdays} then '2) early (during review period)'
-          when datediff(day, ${issued_time}, ${paid_time}) = ${team.invoicereviewdays} then '3) on-time'
-          else '4) late (review period ended)'
-        end ;;
-  }
+  # dimension: days_paid_after_issue_and_review_cutoff {
+  #   description: "Grouping category for days paid after issue and review cutoff"
+  #   type:  string
+  #   sql: case
+  #         when datediff(day, ${issued_time}, ${paid_time}) < 0 then '1) before issue date'
+  #         when datediff(day, ${issued_time}, ${paid_time}) < ${team.invoicereviewdays} then '2) early (during review period)'
+  #         when datediff(day, ${issued_time}, ${paid_time}) = ${team.invoicereviewdays} then '3) on-time'
+  #         else '4) late (review period ended)'
+  #       end ;;
+  # }
 
   dimension: hs_from_issued_to_paid {
     description: "Hours from when invoice was issued to paid"

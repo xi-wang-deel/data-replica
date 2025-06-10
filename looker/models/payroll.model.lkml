@@ -20,6 +20,8 @@ include: "/looker/views/core/*/*dim_profile.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_team.view.lkml"
 include: "/looker/views/core/invoices/*/*fact_invoices.view.lkml"
+include: "/looker/views/core/invoices/*/*dim_child_invoices.view.lkml"
+include: "/looker/views/core/invoices/*/*dim_invoice_attributes.view.lkml"
 include: "/looker/views/core/base/dim_user.view.lkml"
 include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 include: "/looker/views/core/utilities/*/*dim_date.view.lkml"
@@ -168,6 +170,7 @@ explore: eor_offcycle_payroll_requests {
   description: "This explore contains data related to all off-cycle payroll requests for EOR."
 
   join: fact_invoices {
+    from: dim_child_invoices
     view_label: "Invoices"
     type: left_outer
     relationship: one_to_one
@@ -1290,6 +1293,7 @@ explore: fact_payroll_cycles {
   }
 
   join:  fact_invoices {
+    from: dim_child_invoices
     view_label: "Payroll Invoices"
     type: left_outer
     relationship: many_to_one
@@ -1297,9 +1301,16 @@ explore: fact_payroll_cycles {
     fields: [
       fact_invoices.issued_date,
       fact_invoices.status,
-      fact_invoices.receivable_status,
       fact_invoices.payment_amount_usd
     ]
+  }
+
+  join: invoice_attributes {
+    from: dim_invoice_attributes
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_invoices.invoice_id} = ${invoice_attributes.invoice_id}  ;;
+    fields: [invoice_attributes.receivable_status]
   }
 
 
@@ -2668,6 +2679,7 @@ explore: rpt_payroll_pricing_and_billing_by_contract {
   }
 
   join:  fact_invoices {
+    from: dim_child_invoices
     view_label: "Payroll Invoices"
     type: left_outer
     relationship: many_to_one
@@ -2675,12 +2687,20 @@ explore: rpt_payroll_pricing_and_billing_by_contract {
     fields: [
       fact_invoices.issued_date,
       fact_invoices.status,
-      fact_invoices.receivable_status,
       fact_invoices.payment_amount_usd,
       fact_invoices.paid_date,
       fact_invoices.paid_month
     ]
   }
+
+  join: invoice_attributes {
+    from: dim_invoice_attributes
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_invoices.invoice_id} = ${invoice_attributes.invoice_id}  ;;
+    fields: [invoice_attributes.receivable_status]
+  }
+
 }
 
 explore: fact_us_registrations {

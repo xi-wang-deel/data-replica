@@ -49,6 +49,7 @@ include: "/looker/views/payroll/payroll/base/dim_payroll_employments.view.lkml"
 include: "/looker/views/payroll/payroll/base/dim_payroll_entities.view.lkml"
 include: "/looker/views/payroll/payroll/derived/derived_prms_capacity.view.lkml"
 include: "/looker/views/platform/base/fact_admin_tags.view.lkml"
+include: "/looker/views/core/invoices/base/dim_child_invoices.view.lkml"
 
 
 ################
@@ -99,8 +100,9 @@ explore: deel_service_reports {
   }
 
   join: fact_invoices {
+    from: dim_child_invoices
     view_label: "Invoices"
-    fields: [fact_invoices.fx_rate]
+    fields: [fact_invoices.conversion_rate]
     type: left_outer
     relationship: many_to_one
     sql_on: ${deel_service_reports.invoice_id} = ${fact_invoices.invoice_id} ;;

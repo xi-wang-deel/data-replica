@@ -336,6 +336,10 @@ view: dim_child_invoices {
     type: string
     sql: ${TABLE}.admin_dash_link ;;
     description: "Link to the invoice in admin"
+    link: {
+      label: "Go to admin dashboard"
+      url: "{{ value }}"
+    }
   }
 
   dimension: admin_invoice_cycle_type {

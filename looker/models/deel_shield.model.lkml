@@ -11,6 +11,8 @@ include: "/looker/views/contracts/shield/*/*shield_approvals.view.lkml"
 include: "/looker/views/contracts/shield/base/cor_mutual_termination_agreements.view.lkml"
 include: "/looker/views/contracts/shield/base/shield_au_taxes_hourly_reports.view.lkml"
 include: "/looker/views/contracts/shield/base/tax_data.view.lkml"
+include: "/looker/views/core/invoices/base/dim_payment_statements.view.lkml"
+include: "/looker/views/core/invoices/base/dim_child_invoices.view.lkml"
 
 
 # Specific other schemas includes, order alphabetically
@@ -72,6 +74,7 @@ explore: shield_au_taxes_hourly_reports {
     fields: []
   }
   join: fact_invoices {
+    from: dim_child_invoices
     view_label: "Invoices"
     type: left_outer
     relationship: one_to_one

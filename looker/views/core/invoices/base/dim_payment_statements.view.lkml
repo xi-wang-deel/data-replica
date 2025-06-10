@@ -336,6 +336,10 @@ view: dim_payment_statements {
       type: string
       sql: ${TABLE}.admin_dash_link ;;
       description: ""
+      link: {
+        label: "Go to admin dashboard"
+        url: "{{ value }}"
+      }
     }
 
     dimension: cancellation_reason {

@@ -16,6 +16,7 @@ include: "/looker/views/contracts/eor/*/*dim_eor_contracts.view.lkml"
 include: "/looker/views/core/*/*dim_contracts.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/invoices/*/*fact_invoices.view.lkml"
+include: "/looker/views/core/invoices/*/*dim_child_invoices.view.lkml"
 include: "/looker/views/core/*/*fact_saas_fees.view.lkml"
 include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
@@ -389,9 +390,6 @@ explore: RevOps_DP_rev {
 ###################
 
 explore: order_form_line_items {
-  fields: [ALL_FIELDS*,
-    -fact_invoices.days_paid_after_issue_and_review_cutoff
-  ]
 
   from: rpt_order_form_line_items
   view_label: "» 1.0 Order Form Line Items"
@@ -432,6 +430,7 @@ explore: order_form_line_items {
   }
 
   join: fact_invoices {
+    from: dim_child_invoices
     view_label: "» 7.0 Invoices"
     relationship: one_to_one
     type: left_outer

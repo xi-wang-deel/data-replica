@@ -372,6 +372,10 @@ view: dim_credit_notes {
     type: number
     sql: ${TABLE}.sub_total ;;
     description: "sum of the amounts of hourly and service reports"
+    link: {
+      label: "Go to admin dashboard"
+      url: "{{ value }}"
+    }
   }
 
   dimension: total_tax {

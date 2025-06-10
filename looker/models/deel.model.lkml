@@ -264,11 +264,10 @@ explore: child_invoices {
   from: dim_child_invoices
   view_label: "» Child Invoices"
   join: parent_invoices {
-    from: fact_invoices
+    from: dim_payment_statements
     type: full_outer
     relationship: many_to_one
     sql_on: ${child_invoices.parent_invoice_id} = ${parent_invoices.invoice_id} ;;
-    sql_where: ${parent_invoices.is_parent_invoice} = true ;;
   }
 
   join: child_invoice_attributes {
@@ -289,11 +288,11 @@ explore: child_invoices {
 
 
   join: shield_msa_invoices {
-    from: fact_invoices
+    from: dim_child_invoices
     type: left_outer
     relationship: many_to_one
     sql_on: ${parent_invoices.shield_msa_invoice_id} = ${shield_msa_invoices.invoice_id} ;;
-    sql_where: ${shield_msa_invoices.invoice_id} is not null ;;
+    sql_where: ${shield_msa_invoices.contract_type} = 'shield_msa' ;;
   }
 
   join: team {
@@ -339,7 +338,7 @@ explore: child_invoices {
     from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${parent_invoices.client_profile_id} = ${client.profile_id} ;;
+    sql_on: ${parent_invoices.profile_id} = ${client.profile_id} ;;
   }
 
   join: child_client {
@@ -438,7 +437,7 @@ explore: child_invoices {
   }
 
   join: credit_notes {
-    from: fact_invoices # Assuming you want to join to the same view 'fact_invoices', aliased as 'credit_notes'
+    from: dim_credit_notes # Assuming you want to join to the same view 'fact_invoices', aliased as 'credit_notes'
     view_label: "Credit Notes (Invoices)"
     type: left_outer
     relationship: one_to_many
@@ -606,11 +605,10 @@ explore: payment_statements {
   from: dim_payment_statements
   view_label: "» Payment Statements"
   join: child_invoices {
-    from: fact_invoices
+    from: dim_child_invoices
     type: left_outer
     relationship: many_to_one
     sql_on: ${child_invoices.parent_invoice_id} = ${payment_statements.invoice_id} ;;
-    sql_where: ${child_invoices.is_parent_invoice} = false ;;
   }
 
   join: invoice_attributes {
@@ -682,7 +680,7 @@ explore: payment_statements {
     from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${child_invoices.client_profile_id} = ${child_client.profile_id} ;;
+    sql_on: ${child_invoices.profile_id} = ${child_client.profile_id} ;;
   }
 
   join: child_contractor {
@@ -1742,8 +1740,9 @@ explore: fact_hofy_equipments {
   }
 
   join: fact_invoices {
+    from: dim_child_invoices
     view_label: "Invoices"
-    fields: [fact_invoices.fx_rate]
+    fields: [fact_invoices.conversion_rate]
     type:  left_outer
     relationship: many_to_one
     sql_on:  ${deel_service_reports.invoice_id}=${fact_invoices.invoice_id};;
@@ -2020,6 +2019,7 @@ explore: fact_payment_transactions {
 ##### Displaying all invoices ###### To be refactored later in a new invoices table in DBT
 
 explore: fact_invoices {
+  hidden: yes
   view_label: "All Invoices"
   join: team {
     from: dim_team
@@ -2036,7 +2036,7 @@ explore: fact_invoices {
   }
 
   join: credit_notes {
-    from: fact_invoices
+    from: dim_credit_notes
     view_label: "Credit Notes (Invoices)"
     type: left_outer
     relationship: one_to_many
@@ -2628,9 +2628,7 @@ explore: auto_billing_configurations {
 }
 
 explore: prepaid_billing_client_contracts {
-  fields: [ALL_FIELDS*,
-    -fact_invoices.days_paid_after_issue_and_review_cutoff
-  ]
+  fields: [ALL_FIELDS*]
 
   label: "Prepaid Billing Client Contracts"
   view_label: "» 1.0 Prepaid Billing Client Contracts"
@@ -2667,6 +2665,7 @@ explore: prepaid_billing_client_contracts {
     sql_on: ${prepaid_billing_client_contracts.prepaid_billing_client_contract_id} = ${prepaid_billing_periods.prepaid_billing_client_contract_id} ;;
   }
   join: fact_invoices {
+    from: dim_child_invoices
     view_label: "5.0 Invoices"
     relationship: one_to_one
     type: left_outer
@@ -2734,11 +2733,10 @@ explore: client_wallets {
   }
 
   join: fact_invoices {
+    from: dim_child_invoices
     view_label: "Client Paid Invoices"
     sql_on: ${client_wallets.legal_entity_id} = ${fact_invoices.recipient_legal_entity_id}
-      and ${fact_invoices.status} in ('paid', 'processing')
-      and (${fact_invoices.is_parent_invoice} = false or ${fact_invoices.contract_id} = -200)
-      and ${fact_invoices.type} != 'CREDIT_NOTE';;
+      and ${fact_invoices.status} in ('paid', 'processing');;
     fields: [
       fact_invoices.invoice_id,
       fact_invoices.paid_date,

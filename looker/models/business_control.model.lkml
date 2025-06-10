@@ -11,6 +11,8 @@ include: "/looker/views/core/*/*dim_contracts.view.lkml"
 include: "/looker/views/core/*/*dim_team.view.lkml"
 include: "/looker/views/core/*/*dim_profile.view.lkml"
 include: "/looker/views/core/*/*dim_user.view.lkml"
+include: "/looker/views/core/invoices/base/dim_payment_statements.view.lkml"
+include: "/looker/views/core/invoices/base/dim_child_invoices.view.lkml"
 
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/invoices/*/*fact_invoices.view.lkml"
@@ -39,7 +41,7 @@ explore: contractor_fee_monthly_checks {
   }
 
     join: fact_invoices {
-      from: fact_invoices
+      from: dim_child_invoices
       type: full_outer
       relationship: many_to_one
       sql_on: ${fact_invoices.invoice_id} = ${contractor_fee_monthly_checks.invoice_ID} ;;
@@ -66,19 +68,17 @@ explore: eor_monthly_checks {
 explore: fintech_invoice_monthly_checks {
   sql_always_where: ${analysed_month_month} is not null ;;
   join: child_invoices {
-    from: fact_invoices
+    from: dim_child_invoices
     type: full_outer
     relationship: many_to_one
     sql_on: ${child_invoices.parent_invoice_id} = ${fintech_invoice_monthly_checks.parent_invoice_id} ;;
-    sql_where: ${child_invoices.is_parent_invoice} = false;;
     }
 
     join: parent_invoices {
-      from: fact_invoices
+      from: dim_payment_statements
       type: full_outer
       relationship: many_to_one
       sql_on: ${child_invoices.parent_invoice_id} = ${parent_invoices.invoice_id} ;;
-      sql_where: ${parent_invoices.is_parent_invoice} = true ;;
     }
 
     join: organization {

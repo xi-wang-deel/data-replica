@@ -14,6 +14,7 @@ include: "/looker/views/data/*/*master_country_teams.view.lkml"
 include: "/looker/views/contracts/eor/*/*dim_eor_contracts.view.lkml"
 
 include: "/looker/views/core/invoices/*/*fact_invoices.view.lkml"
+include: "/looker/views/core/invoices/*/*dim_child_invoices.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
 include: "/looker/views/core/*/*fact_saas_fees.view.lkml"
@@ -43,9 +44,6 @@ include: "/looker/views/reporting/revenue_reconciliation/*/*netsuite_transaction
 ################
 
 explore: revenues {
-  fields: [ALL_FIELDS*,
-    -fact_invoices.days_paid_after_issue_and_review_cutoff
-  ]
 
   join: revenue_stream {
     from: dim_revenue_stream
@@ -211,6 +209,7 @@ explore: revenues {
     sql_on: ${revenues.team_id} = ${saas_fees_details.team_id} ;;
   }
 
+  # we still need a combination of all invoice types for revenues
   join: fact_invoices {
     view_label: "Invoices"
     relationship: many_to_one
@@ -428,9 +427,6 @@ explore: fact_revenue_landing  {
 
 
 explore: netsuite_transaction_lines {
-  fields: [ALL_FIELDS*,
-    -fact_invoices.days_paid_after_issue_and_review_cutoff
-  ]
   from: rpt_netsuite_transaction_lines
   view_label: "» NetSuite Transaction Lines"
   sql_always_where: left(${account_number}, 3) = '400' ;;

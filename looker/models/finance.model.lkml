@@ -17,6 +17,8 @@ include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 include: "/looker/views/fintech/payments/*/*fact_transactions.view.lkml"
 include: "/looker/views/fintech/payments/*/*withdrawals.view.lkml"
 include: "/looker/views/fintech/payments/*/*fact_payment_methods.view.lkml"
+include: "/looker/views/core/invoices/base/dim_payment_statements.view.lkml"
+include: "/looker/views/core/invoices/base/dim_child_invoices.view.lkml"
 
 include: "/looker/views/fintech/treasury/*/*dim_treasury_account.view.lkml"
 
@@ -60,7 +62,7 @@ explore: fintech__margin_payin {
     relationship: many_to_one
   }
   join: fact_invoices {
-    from: fact_invoices
+    from: dim_payment_statements
     type: left_outer
     view_label: "Invoices"
     sql_on: ${fintech__margin_payin.invoice_id} = ${fact_invoices.invoice_id} ;;
@@ -98,7 +100,7 @@ explore: deposit_liabilities {
   view_label: "» Deel Deposit + Refunds (EOR, GP, Shield)"
   description: "This model captures all deposits and refunds across EOR, SHIELD & GP"
   join: fact_invoices {
-    from: fact_invoices
+    from: dim_child_invoices
     view_label: "1. Fact Invoices"
     type: left_outer
     fields: [fact_invoices.invoice_id,
@@ -227,7 +229,7 @@ explore: fintech_margin_all_payin {
   label: "Fintech Margin All Payin"
   view_label: "» Fintech Margin All Payin"
   join: fact_invoices {
-    from: fact_invoices
+    from: dim_payment_statements
     type: left_outer
     relationship: one_to_one
     sql_on: ${fact_invoices.invoice_id} = ${fintech_margin_all_payin.invoice_id} ;;
