@@ -21,7 +21,7 @@ Flags if the conversation was escalated to a support agent but no Zendesk ticket
 {% enddocs %}
 
 {% docs int_deel_ai_chat_support_conversation_statuses__is_escalated_immediately %}
-Flags if the first message in the conversation was an escalation request to a support agent.
+Flags if the first / second message in the conversation was an escalation request to a support agent.
 {% enddocs %}
 
 {% docs int_deel_ai_chat_support_conversation_statuses__is_support_suggested_by_ai %}
