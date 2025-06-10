@@ -10,19 +10,59 @@ models:
     columns:
       - name: organization_id
         description: |
-          {{ doc("deel_hr_deel_hr_activation__organization_id") }}
+          {{ doc('deel_hr_deel_hr_activation__organization_id') }}
         data_tests:
           - unique
           - not_null
       
       - name: first_time_off_policy_assigned_date
         description: |
-          {{ doc("deel_hr_deel_hr_activation__first_time_off_policy_assigned_date") }}
+          {{ doc('deel_hr_deel_hr_activation__first_time_off_policy_assigned_date') }}
 
       - name: has_csm
         description: |
-          {{ doc("deel_hr_deel_hr_activation__has_csm") }}
+          {{ doc('deel_hr_deel_hr_activation__has_csm') }}
 
       - name: has_hris_obm
         description: |
-          {{ doc("deel_hr_deel_hr_activation__has_hris_obm") }}
+          {{ doc('deel_hr_deel_hr_activation__has_hris_obm') }}
+
+      - name: current_workforce_source
+        description: |
+          {{ doc('int_deel_hr_activation_setup__workforce_source') }}      
+
+      - name: percentage_workers_on_deel
+        description: |
+          {{ doc('int_deel_hr_activation_setup__percentage_workers_on_deel') }}              
+
+      - name: setup_reached_reason
+        description: |
+          {{ doc('int_deel_hr_activation_setup__setup_reached_reason') }}      
+
+      - name: workforce_source_on_setup_date
+        description: |
+          {{ doc('int_deel_hr_activation_setup__workforce_source_on_setup_date') }}
+
+      - name: current_total_workforce
+        description: |
+          {{ doc('int_deel_hr_activation_setup__total_workforce') }}      
+
+      - name: is_percentage_workers_on_deel_above_threshold
+        description: |
+          {{ doc('int_deel_hr_activation_setup__is_percentage_workers_on_deel_above_threshold') }}      
+
+      - name: workforce_source_on_setup_date
+        description: |
+          {{ doc('deel_hr_deel_hr_activation__has_reached_setup_moment') }}
+
+      - name: current_total_workforce
+        description: |
+          {{ doc('deel_hr_deel_hr_activation__has_reached_aha_moment') }}      
+
+      - name: is_percentage_workers_on_deel_above_threshold
+        description: |
+          {{ doc('deel_hr_deel_hr_activation__has_reached_habit_moment') }}      
+
+      - name: is_num_habit_features_used_above_threshold
+        description: |
+          {{ doc('int_deel_hr_activation__is_num_habit_features_used_above_threshold') }}

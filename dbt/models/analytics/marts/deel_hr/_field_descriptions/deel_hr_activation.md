@@ -87,3 +87,15 @@ Whether the org has a CSM assigned
 {% docs deel_hr_deel_hr_activation__has_hris_obm %}
 Whether the org had an OBM assigned for HRIS onboarding
 {% enddocs %}
+
+{% docs deel_hr_deel_hr_activation__has_reached_setup_moment %}
+Whether the org has ever reached Setup Moment
+{% enddocs %}
+
+{% docs deel_hr_deel_hr_activation__has_reached_aha_moment %}
+Whether the org has ever reached Aha Moment
+{% enddocs %}
+
+{% docs deel_hr_deel_hr_activation__has_reached_habit_moment %}
+Whether the org has ever reached Habit Moment
+{% enddocs %}

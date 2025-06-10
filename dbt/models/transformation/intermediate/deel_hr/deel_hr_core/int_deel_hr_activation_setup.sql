@@ -6,13 +6,14 @@
     tags = ['hourly']
 ) }}
 
-with date_base as ( -- import date values for date spine
+
+with date_base as (
     select date
     from {{ ref('int_date') }}
     where date between '2023-01-01' and current_date()
 ),
 
-organizations as ( -- import organization ids
+organizations as (
     select
         organization_id,
         company_segment,
@@ -21,7 +22,7 @@ organizations as ( -- import organization ids
         {{ ref('base_organization') }}
 ),
 
-cross_join as ( -- cross join date_spine with organization ids
+cross_join as (
     select
         date_base.date as date,
         organizations.organization_id,
@@ -31,7 +32,7 @@ cross_join as ( -- cross join date_spine with organization ids
         cross join organizations
 ),
 
-salesforce_workforce_data as ( -- import cognizent workforce data
+salesforce_workforce_data as (
     select
         try_to_numeric(deel_company_id_c) as organization_id,
         enr_employee_count_c as cognism_workforce_size,
@@ -183,27 +184,115 @@ aggregated_results as (
             on
                 cross_join.organization_id = deel_hr_usage.organization_id
                 and cross_join.date = deel_hr_usage.snapshot_date
+),
+
+first_workforce_data_cte as (
+    select
+        organization_id,
+        min(reporting_date) as first_workforce_data
+    from aggregated_results
+    where total_workforce is not null
+    group by organization_id
+),
+
+first_deel_hr_snapshot_cte as (
+    select
+        organization_id,
+        min(snapshot_date) as first_deel_hr_snapshot
+    from deel_hr_usage
+    where snapshot_date >= '2023-01-01'
+    group by organization_id
+),
+
+final as (
+
+    select
+        {{ dbt_utils.generate_surrogate_key(['aggr.reporting_date', 'aggr.organization_id']) }} as unique_key,
+        aggr.reporting_date,
+        aggr.organization_id,
+        aggr.is_deel_hr_active_on_date,
+        aggr.company_size_segment,
+        aggr.has_workforce_data,
+        aggr.cognism_workforce_size,
+        aggr.user_workforce_size,
+        aggr.csm_edited_workforce_size,
+        aggr.total_workforce,
+        case
+            when aggr.total_workforce = aggr.csm_edited_workforce_size then 'csm_data'
+            when aggr.total_workforce = aggr.user_workforce_size then 'user_data'
+            when aggr.total_workforce = aggr.cognism_workforce_size then 'cognism_data'
+            else 'no_data'
+        end as workforce_source,
+        aggr.active_count,
+        aggr.active_count / aggr.total_workforce as percentage_workers_on_deel,
+        percentage_workers_on_deel >= iff(
+            aggr.company_segment = 'SMB',
+            0.8,
+            1
+        ) as is_percentage_workers_on_deel_above_threshold,
+        conditional_true_event(
+            is_percentage_workers_on_deel_above_threshold
+        )
+            over (partition by aggr.organization_id order by aggr.reporting_date)
+        > 0 as has_setup_moment_on_date,
+        coalesce(
+            aggr.total_workforce < lag(aggr.total_workforce) over (partition by aggr.organization_id order by aggr.reporting_date),
+            false
+        ) as has_workforce_decreased,
+        coalesce(
+            aggr.active_count > coalesce(lag(aggr.active_count) over (partition by aggr.organization_id order by aggr.reporting_date), 0),
+            false
+        ) as have_active_workers_increased,
+        min(iff(is_percentage_workers_on_deel_above_threshold, aggr.reporting_date, null))
+            over (partition by aggr.organization_id order by aggr.reporting_date)
+            as setup_reached_date,
+        datediff('day', dhr.first_deel_hr_snapshot, aggr.reporting_date) as n_days_from_deel_hr_first_snapshot,
+        datediff('day', fwf.first_workforce_data, aggr.reporting_date) as n_days_from_first_workforce_data
+
+
+    from aggregated_results as aggr
+        left join first_workforce_data_cte as fwf
+            on aggr.organization_id = fwf.organization_id
+        left join first_deel_hr_snapshot_cte as dhr
+            on aggr.organization_id = dhr.organization_id
+),
+
+setup_date_source as (
+    select
+        organization_id,
+        case
+            when has_workforce_decreased then 'workforce_decreased'
+            when have_active_workers_increased then 'worker_increased'
+            when n_days_from_deel_hr_first_snapshot = 0 then 'first_deel_hr_snapshot'
+            when n_days_from_first_workforce_data = 0 then 'first_workforce_data'
+        end as setup_reached_reason,
+        workforce_source as workforce_source_on_setup_date
+    from final
+    where reporting_date = setup_reached_date
 )
 
 select
+    final.unique_key,
+    final.reporting_date,
+    final.organization_id,
+    final.is_deel_hr_active_on_date,
+    final.company_size_segment,
+    final.has_workforce_data,
+    final.cognism_workforce_size,
+    final.user_workforce_size,
+    final.csm_edited_workforce_size,
+    final.total_workforce,
+    final.workforce_source,
+    final.active_count,
+    final.percentage_workers_on_deel,
+    final.is_percentage_workers_on_deel_above_threshold,
+    final.has_workforce_decreased,
+    final.have_active_workers_increased,
+    final.n_days_from_deel_hr_first_snapshot,
+    final.n_days_from_first_workforce_data,
+    final.has_setup_moment_on_date,
+    setup_date_source.setup_reached_reason,
+    setup_date_source.workforce_source_on_setup_date
 
-    {{ dbt_utils.generate_surrogate_key(['reporting_date', 'organization_id']) }} as unique_key,
-    reporting_date,
-    organization_id,
-    is_deel_hr_active_on_date,
-    company_size_segment,
-    has_workforce_data,
-    cognism_workforce_size,
-    user_workforce_size,
-    csm_edited_workforce_size,
-    total_workforce,
-    active_count,
-    conditional_true_event(
-        active_count >= iff(
-            company_segment = 'SMB',
-            total_workforce * 0.8,
-            total_workforce
-        )
-    ) over (partition by organization_id order by reporting_date) > 0 as has_setup_moment_on_date
-
-from aggregated_results
+from final
+    left join setup_date_source on final.organization_id = setup_date_source.organization_id

@@ -23,9 +23,15 @@ habit_moments as ( -- This CTE is used to find the earliest setup, aha, and habi
         min(case when has_setup_moment_on_date then reporting_date end) as setup_date,
         min(case when has_aha_moment_on_date then reporting_date end) as aha_date,
         min(case when has_habit_moment_on_date then reporting_date end) as habit_date,
+        max_by(sum_habit_features_adopted_30d, reporting_date) as sum_habit_features_adopted_30d,
         max_by(active_count, reporting_date) as current_active_workers,
-        max_by(sum_habit_features_adopted_30d, reporting_date) as sum_habit_features_adopted_30d
-
+        max_by(total_workforce, reporting_date) as current_total_workforce,
+        max_by(workforce_source, reporting_date) as current_workforce_source,
+        max_by(percentage_workers_on_deel, reporting_date) as percentage_workers_on_deel,
+        max_by(setup_reached_reason, reporting_date) as setup_reached_reason,
+        max_by(workforce_source_on_setup_date, reporting_date) as workforce_source_on_setup_date,
+        max_by(is_percentage_workers_on_deel_above_threshold, reporting_date) as is_percentage_workers_on_deel_above_threshold,
+        max_by(is_num_habit_features_used_above_threshold, reporting_date) as is_num_habit_features_used_above_threshold
     from
         {{ ref('int_deel_hr_activation') }}
     group by
@@ -157,8 +163,18 @@ final as (
         habit_moments.setup_date,
         habit_moments.aha_date,
         habit_moments.habit_date,
-        habit_moments.current_active_workers,
+        iff(habit_moments.setup_date is not null, true, false) as has_reached_setup_moment,
+        iff(habit_moments.aha_date is not null, true, false) as has_reached_aha_moment,
+        iff(habit_moments.habit_date is not null, true, false) as has_reached_habit_moment,
         habit_moments.sum_habit_features_adopted_30d,
+        habit_moments.current_total_workforce,
+        habit_moments.current_active_workers,
+        habit_moments.percentage_workers_on_deel,
+        habit_moments.current_workforce_source,
+        habit_moments.setup_reached_reason,
+        habit_moments.workforce_source_on_setup_date,
+        habit_moments.is_percentage_workers_on_deel_above_threshold,
+        habit_moments.is_num_habit_features_used_above_threshold,
         org.company_size_segment,
         case when habit_moments.setup_date is not null then td.diff end as worker_diff_on_setup_date,
         td.diff as worker_diff_on_termination_date,

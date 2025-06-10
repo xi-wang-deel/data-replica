@@ -51,7 +51,16 @@ legacy_setup as (
         user_workforce_size,
         csm_edited_workforce_size,
         total_workforce,
-        active_count
+        active_count,
+        workforce_source,
+        percentage_workers_on_deel,
+        has_workforce_decreased,
+        have_active_workers_increased,
+        n_days_from_deel_hr_first_snapshot,
+        n_days_from_first_workforce_data,
+        setup_reached_reason,
+        workforce_source_on_setup_date,
+        is_percentage_workers_on_deel_above_threshold
 
     from {{ ref('int_deel_hr_activation_setup') }}
 ),
@@ -61,6 +70,7 @@ aggregated_results as (
         pdh.reporting_date,
         pdh.organization_id,
         pdh.sum_habit_features_adopted_30d,
+        iff(pdh.sum_habit_features_adopted_30d >= 4, true, false) as is_num_habit_features_used_above_threshold,
         pdh.has_setup_moment_on_date,
         pdh.has_aha_moment_on_date,
         pdh.has_habit_moment_on_date,
@@ -73,6 +83,15 @@ aggregated_results as (
         setup.csm_edited_workforce_size,
         setup.total_workforce,
         setup.active_count,
+        setup.workforce_source,
+        setup.percentage_workers_on_deel,
+        setup.has_workforce_decreased,
+        setup.have_active_workers_increased,
+        setup.n_days_from_deel_hr_first_snapshot,
+        setup.n_days_from_first_workforce_data,
+        setup.setup_reached_reason,
+        setup.workforce_source_on_setup_date,
+        setup.is_percentage_workers_on_deel_above_threshold,
 
         time_off.earliest_time_off_approved_date
 

@@ -223,6 +223,73 @@ view: deel_hr_activation {
     description: "Whether the org had an OBM assigned for HRIS onboarding"
     sql: ${TABLE}."HAS_CSM" ;;
   }
+  dimension: has_reached_setup_moment {
+    type: yesno
+    group_label: "4) Moments"
+    description: "Whether the org ever reached Setup Moment"
+    sql: ${TABLE}."has_reached_setup_moment" ;;
+  }
+  dimension: has_reached_aha_moment {
+    type: yesno
+    group_label: "4) Moments"
+    description: "Whether the org ever reached Aha Moment"
+    sql: ${TABLE}."has_reached_aha_moment" ;;
+  }
+  dimension: has_reached_habit_moment {
+    type: yesno
+    group_label: "4) Moments"
+    description: "Whether the org ever reached Habit Moment"
+    sql: ${TABLE}."has_reached_habit_moment" ;;
+  }
+
+  dimension: current_total_workforce {
+    type: number
+    group_label: "3) Org Data"
+    sql: ${TABLE}."current_total_workforce" ;;
+  }
+
+  dimension: percentage_workers_on_deel {
+    type: number
+    group_label: "3) Org Data"
+    description: "Current active workers on deel / current total_workforce"
+    sql: ${TABLE}."percentage_workers_on_deel" ;;
+  }
+
+  dimension: current_workforce_source {
+    type: number
+    group_label: "3) Org Data"
+    description: "The source of the total workforce information (e.g. cognism, user inputed data)"
+    sql: ${TABLE}."current_workforce_source" ;;
+  }
+
+  dimension: setup_reached_reason {
+    type: string
+    group_label: "4) Moments"
+    description: "The cause of the Setup moment achievement"
+    sql: ${TABLE}."setup_reached_reason" ;;
+  }
+
+  dimension: workforce_source_on_setup_date {
+    type: string
+    group_label: "4) Moments"
+    description: "Workforce source on the date the company reached Setup moment"
+    sql: ${TABLE}."workforce_source_on_setup_date" ;;
+  }
+
+  dimension: is_percentage_workers_on_deel_above_threshold {
+    type: yesno
+    group_label: "4) Moments"
+    description: "Whether the active workers are >=80% of the workforce (for SMBs) or >=100% of the workforce (other segments)"
+    sql: ${TABLE}."is_percentage_workers_on_deel_above_threshold" ;;
+  }
+
+  dimension: is_num_habit_features_used_above_threshold {
+    type: yesno
+    group_label: "4) Moments"
+    description: "Whether the organization has used/adopted enough Habit features in last 30 days to qualify for Habit moment."
+    sql: ${TABLE}."is_num_habit_features_used_above_threshold" ;;
+  }
+
   measure: count {
     group_label: "Counts"
     type: count
