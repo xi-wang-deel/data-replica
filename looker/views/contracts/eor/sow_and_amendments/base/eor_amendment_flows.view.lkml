@@ -43,6 +43,12 @@ view: eor_amendment_flows {
     description: "Primary key Id of the amendment"
   }
 
+  dimension: contract_change_request_id  {
+    type: string
+    sql: ${TABLE}.contract_change_request_id ;;
+    description: "Id of the contract change request - one contract change request can have multiple amendment_id depending on the type of the amendment"
+  }
+
   dimension: eor_contract_id {
     type: number
     sql: ${TABLE}.eor_contract_id ;;
