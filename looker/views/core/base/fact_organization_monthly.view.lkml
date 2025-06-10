@@ -107,52 +107,52 @@ view: fact_organization_monthly {
 
 #{
 
-  measure: opportunities_closed_won {
+  measure: opportunities_won {
     type: sum
-    sql: ${TABLE}.opportunities_closed_won ;;
-    description: "Sum of opportunities closed won"
+    sql: ${TABLE}.opportunities_won ;;
+    description: "Sum of opportunities won"
   }
 
-  measure: opportunities_closed {
+  measure: opportunities_decided {
     type: sum
-    sql: ${TABLE}.opportunities_closed ;;
-    description: "Sum of opportunities closed"
+    sql: ${TABLE}.opportunities_decided ;;
+    description: "Sum of opportunities decided"
   }
 
-  measure: opportunities_new_business_closed {
+  measure: opportunities_new_logo_decided {
     type: sum
-    sql: ${TABLE}.opportunities_new_business_closed ;;
-    description: "Sum of new business opportunities closed"
+    sql: ${TABLE}.opportunities_new_logo_decided ;;
+    description: "Sum of new business opportunities decided"
   }
 
-  measure: opportunities_new_business_closed_won {
+  measure: opportunities_new_logo_won {
     type: sum
-    sql: ${TABLE}.opportunities_new_business_closed_won ;;
-    description: "Sum of new business opportunities closed won"
+    sql: ${TABLE}.opportunities_new_logo_won ;;
+    description: "Sum of new business opportunities won"
   }
 
-  measure: opportunities_expansion_closed {
+  measure: opportunities_expansion_decided {
     type: sum
-    sql: ${TABLE}.opportunities_expansion_closed ;;
+    sql: ${TABLE}.opportunities_expansion_decided ;;
+    description: "Sum of expansion opportunities decided"
+  }
+
+  measure: opportunities_expansion_won {
+    type: sum
+    sql: ${TABLE}.opportunities_expansion_won ;;
     description: "Sum of expansion opportunities closed"
   }
 
-  measure: opportunities_expansion_closed_won {
+  measure: opportunities_cross_sell_decided {
     type: sum
-    sql: ${TABLE}.opportunities_expansion_closed_won ;;
-    description: "Sum of expansion opportunities closed won"
+    sql: ${TABLE}.opportunities_cross_sell_decided ;;
+    description: "Sum of cross sell opportunities decided"
   }
 
-  measure: opportunities_cross_sell_closed {
+  measure: opportunities_cross_sell_won {
     type: sum
-    sql: ${TABLE}.opportunities_cross_sell_closed ;;
-    description: "Sum of cross sell opportunities closed"
-  }
-
-  measure: opportunities_cross_sell_closed_won {
-    type: sum
-    sql: ${TABLE}.opportunities_cross_sell_closed_won ;;
-    description: "Sum of cross sell opportunities closed won"
+    sql: ${TABLE}.opportunities_cross_sell_won ;;
+    description: "Sum of cross sell opportunities won"
   }
 
   dimension: is_churning_end_of_month_org_above_500_usd {

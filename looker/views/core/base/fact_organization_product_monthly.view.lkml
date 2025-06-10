@@ -604,17 +604,17 @@ view: fact_organization_product_monthly {
     description: "The number of products which are churning at the end of the reporting month and are won back in the next 12 months. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
   }
 
-  dimension: opportunities_closed_won_non_additive_dim {
+  dimension: opportunities_won_non_additive_dim {
     type: number
     hidden: yes
-    sql: ${TABLE}.opportunities_closed_won ;;
+    sql: ${TABLE}.opportunities_won ;;
     description: ""
   }
 
-  dimension: opportunities_closed_non_additive_dim {
+  dimension: opportunities_decided_non_additive_dim {
     type: number
     hidden: yes
-    sql: ${TABLE}.opportunities_closed ;;
+    sql: ${TABLE}.opportunities_decided ;;
     description: ""
   }
 
@@ -625,101 +625,101 @@ view: fact_organization_product_monthly {
     description: "This dimension is used to limit retention metrics that have not yet reached the analysis time window, typically 12 months."
   }
 
-  dimension: expected_mrr_closed_won_non_additive_dim {
+  dimension: expected_mrr_won_non_additive_dim {
     type: number
     hidden: yes
-    sql: ${TABLE}.expected_mrr_closed_won ;;
+    sql: ${TABLE}.expected_mrr_won ;;
     description: ""
   }
 
-  dimension: line_item_quantity_closed_won_non_additive_dim {
+  dimension: line_item_quantity_won_non_additive_dim {
     type: number
     hidden: yes
-    sql: ${TABLE}.line_item_quantity_closed_won ;;
+    sql: ${TABLE}.line_item_quantity_won ;;
     description: ""
   }
 
-  dimension: opportunities_new_business_closed_non_additive_dim {
+  dimension: opportunities_new_logo_decided_non_additive_dim {
     type: number
     hidden: yes
-    sql: ${TABLE}.opportunities_new_business_closed ;;
+    sql: ${TABLE}.opportunities_new_logo_decided ;;
     description: ""
   }
 
-  dimension: opportunities_new_business_closed_won_non_additive_dim {
+  dimension: opportunities_new_logo_won_non_additive_dim {
     type: number
     hidden: yes
-    sql: ${TABLE}.opportunities_new_business_closed_won ;;
+    sql: ${TABLE}.opportunities_new_logo_won ;;
     description: ""
   }
 
-  dimension: expected_mrr_new_business_closed_won_non_additive_dim {
+  dimension: expected_mrr_new_logo_won_non_additive_dim {
     type: number
     hidden: yes
-    sql: ${TABLE}.expected_mrr_new_business_closed_won ;;
+    sql: ${TABLE}.expected_mrr_new_logo_won ;;
     description: ""
   }
 
-  dimension: line_item_quantity_new_business_closed_won_non_additive_dim {
+  dimension: line_item_quantity_new_logo_won_non_additive_dim {
     type: number
     hidden: yes
-    sql: ${TABLE}.line_item_quantity_new_business_closed_won ;;
+    sql: ${TABLE}.line_item_quantity_new_logo_won ;;
     description: ""
   }
 
-  dimension: opportunities_expansion_closed_non_additive_dim {
+  dimension: opportunities_expansion_decided_non_additive_dim {
     type: number
     hidden: yes
-    sql: ${TABLE}.opportunities_expansion_closed ;;
+    sql: ${TABLE}.opportunities_expansion_decided ;;
     description: ""
   }
 
-  dimension: opportunities_expansion_closed_won_non_additive_dim {
+  dimension: opportunities_expansion_won_non_additive_dim {
     type: number
     hidden: yes
-    sql: ${TABLE}.opportunities_expansion_closed_won ;;
+    sql: ${TABLE}.opportunities_expansion_won ;;
     description: ""
   }
 
-  dimension: expected_mrr_expansion_closed_won_non_additive_dim {
+  dimension: expected_mrr_expansion_won_non_additive_dim {
     type: number
     hidden: yes
-    sql: ${TABLE}.expected_mrr_expansion_closed_won ;;
+    sql: ${TABLE}.expected_mrr_expansion_won ;;
     description: ""
   }
 
-  dimension: line_item_quantity_expansion_closed_won_non_additive_dim {
+  dimension: line_item_quantity_expansion_won_non_additive_dim {
     type: number
     hidden: yes
-    sql: ${TABLE}.line_item_quantity_expansion_closed_won ;;
+    sql: ${TABLE}.line_item_quantity_expansion_won ;;
     description: ""
   }
 
-  dimension: opportunities_cross_sell_closed_non_additive_dim {
+  dimension: opportunities_cross_sell_decided_non_additive_dim {
     type: number
     hidden: yes
-    sql: ${TABLE}.opportunities_cross_sell_closed ;;
+    sql: ${TABLE}.opportunities_cross_sell_decided ;;
     description: ""
   }
 
-  dimension: opportunities_cross_sell_closed_won_non_additive_dim {
+  dimension: opportunities_cross_sell_won_non_additive_dim {
     type: number
     hidden: yes
-    sql: ${TABLE}.opportunities_cross_sell_closed_won ;;
+    sql: ${TABLE}.opportunities_cross_sell_won ;;
     description: ""
   }
 
-  dimension: expected_mrr_cross_sell_closed_won_non_additive_dim {
+  dimension: expected_mrr_cross_sell_won_non_additive_dim {
     type: number
     hidden: yes
-    sql: ${TABLE}.expected_mrr_cross_sell_closed_won ;;
+    sql: ${TABLE}.expected_mrr_cross_sell_won ;;
     description: ""
   }
 
-  dimension: line_item_quantity_cross_sell_closed_won_non_additive_dim {
+  dimension: line_item_quantity_cross_sell_won_non_additive_dim {
     type: number
     hidden: yes
-    sql: ${TABLE}.line_item_quantity_cross_sell_closed_won ;;
+    sql: ${TABLE}.line_item_quantity_cross_sell_won ;;
     description: ""
   }
 
@@ -1577,115 +1577,115 @@ view: fact_organization_product_monthly {
     description: "The number of products which are churning at the end of the reporting month and are won back in the next 12 months. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
   }
 
-  measure: opportunities_closed_won_non_additive {
+  measure: opportunities_won_non_additive {
     hidden: yes
     type: sum
-    sql: ${TABLE}.opportunities_closed_won ;;
+    sql: ${TABLE}.opportunities_won ;;
     description: ""
   }
 
-  measure: opportunities_closed_non_additive {
+  measure: opportunities_decided_non_additive {
     hidden: yes
     type: sum
-    sql: ${TABLE}.opportunities_closed ;;
+    sql: ${TABLE}.opportunities_decided ;;
     description: ""
   }
 
-  measure: expected_mrr_closed_won_non_additive {
+  measure: expected_mrr_won_non_additive {
     hidden: yes
     type: sum
-    sql: ${TABLE}.expected_mrr_closed_won ;;
+    sql: ${TABLE}.expected_mrr_won ;;
     description: ""
   }
 
-  measure: line_item_quantity_closed_won_non_additive {
+  measure: line_item_quantity_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}.line_item_quantity_closed_won ;;
+    sql: ${TABLE}.line_item_quantity_won ;;
     description: ""
   }
 
-  measure: opportunities_new_business_closed_non_additive {
+  measure: opportunities_new_logo_decided_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}.opportunities_new_business_closed ;;
+    sql: ${TABLE}.opportunities_new_logo_decided ;;
     description: ""
   }
 
-  measure: opportunities_new_business_closed_won_non_additive {
+  measure: opportunities_new_logo_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}.opportunities_new_business_closed_won ;;
+    sql: ${TABLE}.opportunities_new_logo_won ;;
     description: ""
   }
 
-  measure: expected_mrr_new_business_closed_won_non_additive {
+  measure: expected_mrr_new_logo_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}.expected_mrr_new_business_closed_won ;;
+    sql: ${TABLE}.expected_mrr_new_logo_won ;;
     description: ""
   }
 
-  measure: line_item_quantity_new_business_closed_won_non_additive {
+  measure: line_item_quantity_new_logo_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}.line_item_quantity_new_business_closed_won ;;
+    sql: ${TABLE}.line_item_quantity_new_logo_won ;;
     description: ""
   }
 
-  measure: opportunities_expansion_closed_non_additive {
+  measure: opportunities_expansion_decided_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}.opportunities_expansion_closed ;;
+    sql: ${TABLE}.opportunities_expansion_decided ;;
     description: ""
   }
 
-  measure: opportunities_expansion_closed_won_non_additive {
+  measure: opportunities_expansion_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}.opportunities_expansion_closed_won ;;
+    sql: ${TABLE}.opportunities_expansion_won ;;
     description: ""
   }
 
-  measure: expected_mrr_expansion_closed_won_non_additive {
+  measure: expected_mrr_expansion_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}.expected_mrr_expansion_closed_won ;;
+    sql: ${TABLE}.expected_mrr_expansion_won ;;
     description: ""
   }
 
-  measure: line_item_quantity_expansion_closed_won_non_additive {
+  measure: line_item_quantity_expansion_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}.line_item_quantity_expansion_closed_won ;;
+    sql: ${TABLE}.line_item_quantity_expansion_won ;;
     description: ""
   }
 
-  measure: opportunities_cross_sell_closed_non_additive {
+  measure: opportunities_cross_sell_decided_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}.opportunities_cross_sell_closed ;;
+    sql: ${TABLE}.opportunities_cross_sell_decided ;;
     description: ""
   }
 
-  measure: opportunities_cross_sell_closed_won_non_additive {
+  measure: opportunities_cross_sell_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}.opportunities_cross_sell_closed_won ;;
+    sql: ${TABLE}.opportunities_cross_sell_won ;;
     description: ""
   }
 
-  measure: expected_mrr_cross_sell_closed_won_non_additive {
+  measure: expected_mrr_cross_sell_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}.expected_mrr_cross_sell_closed_won ;;
+    sql: ${TABLE}.expected_mrr_cross_sell_won ;;
     description: ""
   }
 
-  measure: line_item_quantity_cross_sell_closed_won_non_additive {
+  measure: line_item_quantity_cross_sell_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}.line_item_quantity_cross_sell_closed_won ;;
+    sql: ${TABLE}.line_item_quantity_cross_sell_won ;;
     description: ""
   }
 

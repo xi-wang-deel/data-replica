@@ -1089,77 +1089,77 @@ view: +fact_organization_product_monthly {
 
 # Non additive measures   ((product_selection._parameter_value == "'Business Unit'" or product_selection._parameter_value == "'Primary Product'")
 
-  measure: opportunities_closed_won {
-    group_label: "Opportunities - Closed Won"
-    label: "# Opportunities Closed Won"
+  measure: opportunities_won {
+    group_label: "Opportunities - Won"
+    label: "# Opportunities Won"
     type: number
-    sql: case when ${has_product} then ${opportunities_closed_won_non_additive}
-      else ${fact_organization_monthly.opportunities_closed_won} end ;;
-    description: "Number of Closed Won opportunities"
+    sql: case when ${has_product} then ${opportunities_won_non_additive}
+      else ${fact_organization_monthly.opportunities_won} end ;;
+    description: "Number of Won opportunities"
   }
 
-  measure: opportunities_closed {
-    group_label: "Opportunities - Closed Won"
+  measure: opportunities_decided {
+    group_label: "Opportunities - Won"
     type: number
     hidden: yes
-    sql: case when ${has_product} then ${opportunities_closed_non_additive}
-      else ${fact_organization_monthly.opportunities_closed} end ;;
-    description: "Number of Closed opportunities"
+    sql: case when ${has_product} then ${opportunities_decided_non_additive}
+      else ${fact_organization_monthly.opportunities_decided} end ;;
+    description: "Number of decided opportunities"
   }
 
-  measure: opportunities_new_business_closed {
-    group_label: "Opportunities - Closed Won"
+  measure: opportunities_new_logo_decided {
+    group_label: "Opportunities - Won"
     type: number
     hidden: yes
-    sql: case when ${has_product} then ${opportunities_new_business_closed_non_additive}
-      else ${fact_organization_monthly.opportunities_new_business_closed} end ;;
-    description: "Number of Closed new business opportunities"
+    sql: case when ${has_product} then ${opportunities_new_logo_decided_non_additive}
+      else ${fact_organization_monthly.opportunities_new_logo_decided} end ;;
+    description: "Number of new business opportunities"
   }
 
-  measure: opportunities_expansion_closed {
-    group_label: "Opportunities - Closed Won"
+  measure: opportunities_expansion_decided {
+    group_label: "Opportunities - Won"
     type: number
     hidden: yes
-    sql: case when ${has_product} then ${opportunities_expansion_closed_non_additive}
-      else ${fact_organization_monthly.opportunities_expansion_closed} end ;;
-    description: "Number of Closed new business opportunities"
+    sql: case when ${has_product} then ${opportunities_expansion_decided_non_additive}
+      else ${fact_organization_monthly.opportunities_expansion_decided} end ;;
+    description: "Number of new business opportunities"
   }
 
-  measure: opportunities_cross_sell_closed {
-    group_label: "Opportunities - Closed Won"
+  measure: opportunities_cross_sell_decided {
+    group_label: "Opportunities - Won"
     type: number
     hidden: yes
-    sql: case when ${has_product} then ${opportunities_cross_sell_closed_non_additive}
-      else ${fact_organization_monthly.opportunities_cross_sell_closed} end ;;
-    description: "Number of Closed new business opportunities"
+    sql: case when ${has_product} then ${opportunities_cross_sell_decided_non_additive}
+      else ${fact_organization_monthly.opportunities_cross_sell_decided} end ;;
+    description: "Number of decided new business opportunities"
   }
 
-  measure: opportunities_cross_sell_closed_won {
-    group_label: "Opportunities - Closed Won"
-    label: "# xSell Opps Closed Won"
+  measure: opportunities_cross_sell_won {
+    group_label: "Opportunities - Won"
+    label: "# xSell Opps Won"
     type: number
-    sql: case when ${has_product} then ${opportunities_cross_sell_closed_won_non_additive}
-      else ${fact_organization_monthly.opportunities_cross_sell_closed_won} end ;;
-    description: "Number of Closed Won Cross-Sell opportunities"
+    sql: case when ${has_product} then ${opportunities_cross_sell_won_non_additive}
+      else ${fact_organization_monthly.opportunities_cross_sell_won} end ;;
+    description: "Number of Won Cross-Sell opportunities"
   }
 
-  measure: opportunities_new_business_closed_won {
-    group_label: "Opportunities - Closed Won"
-    label: "# NewBiz Opps Closed Won"
+  measure: opportunities_new_logo_won {
+    group_label: "Opportunities - Won"
+    label: "# NewBiz Opps Won"
     type: number
-    sql: case when ${has_product} then ${opportunities_new_business_closed_won_non_additive}
-      else ${fact_organization_monthly.opportunities_new_business_closed_won} end ;;
-    description: "Number of New Business opportunities that have been Closed Won. New Business is based on the opportunity type in Salesforce   "
+    sql: case when ${has_product} then ${opportunities_new_logo_won_non_additive}
+      else ${fact_organization_monthly.opportunities_new_logo_won} end ;;
+    description: "Number of New Business opportunities that have been Won. New Business is based on the opportunity type in Salesforce   "
   }
 
-  measure: opportunities_expansion_closed_won {
-    group_label: "Opportunities - Closed Won"
-    label: "# Expansion Opps Closed Won"
+  measure: opportunities_expansion_won {
+    group_label: "Opportunities - Won"
+    label: "# Expansion Opps Won"
     type: number
-    sql: case when ${has_product} then ${opportunities_expansion_closed_won_non_additive}
-      else ${fact_organization_monthly.opportunities_expansion_closed_won} end ;;
-    description: "Number of Expansion opportunities that have been Closed Won. Expansion in this context means that the account has had a previous
-    Closed Won opportunity for the same primary product   "
+    sql: case when ${has_product} then ${opportunities_expansion_won_non_additive}
+      else ${fact_organization_monthly.opportunities_expansion_won} end ;;
+    description: "Number of Expansion opportunities that have been Won. Expansion in this context means that the account has had a previous
+    Won opportunity for the same primary product   "
   }
 
   measure: orgs_churning_end_of_month_orgs_above_500_usd {
@@ -1216,17 +1216,17 @@ view: +fact_organization_product_monthly {
     group_label: "Opp Pipeline Ratios"
     label: "% Opportunity Win Rate"
     type: number
-    sql: ${opportunities_closed_won} / nullif(${opportunities_closed}, 0)  ;;
-    description: "% of closed opportunities that were won"
+    sql: ${opportunities_won} / nullif(${opportunities_decided}, 0)  ;;
+    description: "% of decided opportunities that were won"
     value_format_name: percent_1
   }
 
-  measure: opportunity_new_business_win_rate {
+  measure: opportunity_new_logo_win_rate {
     group_label: "Opp Pipeline Ratios"
     label: "% NewBiz Win Rate"
     type: number
-    sql: ${opportunities_new_business_closed_won} / nullif(${opportunities_new_business_closed}, 0)  ;;
-    description: "% of closed New Business opportunities that were won"
+    sql: ${opportunities_new_logo_won} / nullif(${opportunities_new_logo_decided}, 0)  ;;
+    description: "% of decided New Business opportunities that were won"
     value_format_name: percent_1
   }
 
@@ -1234,8 +1234,8 @@ view: +fact_organization_product_monthly {
     group_label: "Opp Pipeline Ratios"
     label: "% Expansion Win Rate"
     type: number
-    sql: ${opportunities_expansion_closed_won} / nullif(${opportunities_expansion_closed}, 0)  ;;
-    description: "% of closed Expansion opportunities that were won"
+    sql: ${opportunities_expansion_won} / nullif(${opportunities_expansion_decided}, 0)  ;;
+    description: "% of decided Expansion opportunities that were won"
     value_format_name: percent_1
   }
 
@@ -1243,23 +1243,23 @@ view: +fact_organization_product_monthly {
     group_label: "Opp Pipeline Ratios"
     label: "% x-Sell Win Rate"
     type: number
-    sql: ${opportunities_cross_sell_closed_won} / nullif(${opportunities_cross_sell_closed}, 0)  ;;
-    description: "% of closed Cross Sell opportunities that were won"
+    sql: ${opportunities_cross_sell_won} / nullif(${opportunities_cross_sell_decided}, 0)  ;;
+    description: "% of decided Cross Sell opportunities that were won"
     value_format_name: percent_1
   }
 
-  measure: sum_expected_mrr_closed_won {
-    group_label: "Opportunities - Closed Won"
+  measure: sum_expected_mrr_won {
+    group_label: "Opportunities - Won"
     label: "$ Expected MRR Won"
     type: number
-    sql: ${expected_mrr_closed_won_non_additive} ;;
+    sql: ${expected_mrr_won_non_additive} ;;
   }
 
-  measure: sum_expected_employees_closed_won {
-    group_label: "Opportunities - Closed Won"
+  measure: sum_expected_employees_won {
+    group_label: "Opportunities - Won"
     label: "$ Expected Employees Won"
     type: number
-    sql: ${line_item_quantity_closed_won_non_additive} ;;
+    sql: ${line_item_quantity_won_non_additive} ;;
   }
 
   measure: churn_mom {
