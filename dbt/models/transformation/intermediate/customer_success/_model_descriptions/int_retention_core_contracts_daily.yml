@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: int_retention_core_contracts_daily
+    config:
+      group: customer_success
+    description: |
+      This model builds a daily contract-level spine and flags whether each contract is retained on each reporting date, based on activity and revenue logic.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_retention_core_contracts_daily__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_contract_revenue_daily__reporting_date") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("rev_saas_fees_and_premium__contract_id") }}
+      
+      - name: primary_product_code
+        description: |
+          {{ doc("business_unit_contract_mapping__primary_product_code") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("int_contract_activity_daily__organization_id") }}
+      
+      - name: is_retained_on_date
+        description: |
+          {{ doc("int_retention_core_contracts_daily__is_retained_on_date") }}
