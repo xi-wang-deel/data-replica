@@ -400,3 +400,12 @@ How many months left on the DLM enrollment, zero if gone over.
 Age of the device, including if it was enrolled straight to DLM.
 {% enddocs %}
 
+{% docs stg_hofy_s3__items__billing_entity_id %}
+The id of the billing entity that this item is assigned to. This is useful for delineating whether an item is billed under a different entity but the same organization. 
+{% enddocs %}
+
+{% docs stg_hofy_s3__items__billing_entity_name %}
+The name of the billing entity that this item is assigned to. This is useful for delineating whether an item is billed under a different entity but the same organization. 
+{% enddocs %}
+
+

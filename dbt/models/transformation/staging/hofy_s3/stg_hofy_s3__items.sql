@@ -123,6 +123,8 @@ final as (
         "asset_tracker_end_of_life_on" as asset_tracker_end_of_life_on,
         "asset_tracker_purchase_value_amount" as asset_tracker_purchase_value_amount,
         "asset_tracker_purchase_value_currency" as asset_tracker_purchase_value_currency,
+        "billing_entity_id" as billing_entity_id,  
+        "billing_entity_name" as billing_entity_name,
 
         -- pipeline_error fix
         null as device_age_months

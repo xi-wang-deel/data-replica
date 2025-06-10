@@ -27,6 +27,7 @@ with final as (
         supplier_id,
         variant_id,
         asset_tracker_organization_id,
+        billing_entity_id, 
 
         -- strings
         assigned_hofy_warehouse_bin_identifier,
@@ -84,6 +85,7 @@ with final as (
         asset_tracker_purchase_value_currency,
         variant_style,
         os,
+        billing_entity_name, 
 
         -- numerics
         clearance_quote_amount,
