@@ -52,8 +52,10 @@ with all_tasks as (
             on
                 replace(replace(lower(pro.email), '+prm', ''), '_archived', '') = prm.deel_work_email
                 and prm.manager_type ilike 'prm%'
+        left join {{ ref('stg_deel_payroll_control_center__justification_tasks') }} as jt
+            on t.pcc_task_id = jt.tracking_task_id
         left join {{ ref('stg_deel_payroll_control_center__task_overdue_justifications') }} as j
-            on t.pcc_task_id = j.tracking_task_id
+            on jt.justification_id = j.overdue_justifications_id
     where t.cycle_version = c.cycle_current_version
 ),
 
