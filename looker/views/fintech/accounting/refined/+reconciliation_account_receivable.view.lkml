@@ -492,7 +492,7 @@ view: +reconciliation_account_receivable {
                     when ${contract_type} = 'eor' and ${contract_owning_legal_entity_country} in ('JP', 'MX')
                         then 'Case 1: Platform Only | Difference explainable | Japan & Mexico not integrated subs'
                     when coalesce(${parent_transaction_created_raw}, ${adjusted_parent_transaction_created_raw}) <= {% parameter max_date_parameter %}
-                        then 'Case 1: Platform Only | Difference explainable | Reconciliation error, money received before max date'
+                        then 'Case 1: Platform Only | Difference explainable | TMS Reconciliation error'
                     when ${sender_organization_id} is null
                         then 'Case 1: Platform Only | Difference explainable | Sender organization ID null'
                     when ${sender_legal_entity_id} in (59434, 59435, 59449, 59441, 59571)
@@ -506,7 +506,7 @@ view: +reconciliation_account_receivable {
                     when ${is_written_off} = True  -- Write offs
                         then 'Case 2: USD amount not matching (diff > 10%) | Difference explainable | Write Off'
                     when coalesce(${parent_transaction_created_raw}, ${adjusted_parent_transaction_created_raw}) <= {% parameter max_date_parameter %}
-                        then 'Case 2: USD amount not matching (diff > 10%) | Difference explainable | Reconciliation error, money max date'
+                        then 'Case 2: USD amount not matching (diff > 10%) | Difference explainable | TMS Reconciliation error'
                     when ${sender_organization_id} is null
                         then 'Case 2: USD amount not matching (diff > 10%) | Difference explainable | Sender organization ID null'
                     when ${parent_fintech_client_payment_invoice_type} in ('one invoice many transactions - same currency multiple accounts',
@@ -514,9 +514,9 @@ view: +reconciliation_account_receivable {
                                                                                 'many invoices many transaction',
                                                                                 'one invoice many transactions - multiple currencies',
                                                                                 'many invoices many transactions - same currency multiple accounts')
-                        then 'Case 2: USD amount not matching (diff > 10%) | Difference explainable | Many to many payments'
+                        then 'Case 2: USD amount not matching (diff > 10%) | Difference explainable | Difference on parent level | Many to many relationship'
                     when ${parent_fintech_is_payment_with_client_balance} = true
-                        then 'Case 2: USD amount not matching (diff > 10%) | Difference explainable | Client balance payment'
+                        then 'Case 2: USD amount not matching (diff > 10%) | Difference explainable | Difference on parent level | Payment with client balance'
                     else 'Case 2: USD amount not matching (diff > 10%) | Unexplained difference'
                 end
             when ${is_usd_amount_1_percent_match} = false then
