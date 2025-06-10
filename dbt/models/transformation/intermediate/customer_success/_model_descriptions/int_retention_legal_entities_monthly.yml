@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: int_retention_legal_entities_monthly
+    config:
+      group: customer_success
+    description: |
+      This model aggregates revenue activity by month, organization and hris profile, to establish base retention metrics.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_retention_legal_entities_monthly__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_month
+        description: |
+          {{ doc("int_date__month") }}
+      
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("int_payroll_events__payroll_legal_entity_id") }}
+      
+      - name: primary_product_code
+        description: |
+          {{ doc("int_retention_legal_entities_monthly__primary_product_code") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("int_payroll_events__payroll_organization_id") }}
+      
+      - name: first_active_cycle_date_in_month
+        description: |
+            {{ doc("int_retention_legal_entities_monthly__first_active_cycle_date_in_month") }}
+
+      - name: last_active_cycle_date_in_month
+        description: |
+            {{ doc("int_retention_legal_entities_monthly__last_active_cycle_date_in_month") }}
+
+      - name: is_retained_start_of_month
+        description: |
+            {{ doc("int_retention_legal_entities_monthly__is_retained_start_of_month") }}
+
+      - name: is_retained_end_of_month
+        description: |
+            {{ doc("int_retention_legal_entities_monthly__is_retained_end_of_month") }}
+
+      - name: entity_retention_status
+        description: |
+            {{ doc("int_retention_legal_entities_monthly__entity_retention_status") }}
+
+      - name: new_date
+        description: |
+            {{ doc("int_retention_legal_entities_monthly__new_date") }}
+
+      - name: churn_date
+        description: |
+            {{ doc("int_retention_legal_entities_monthly__churn_date") }}
+
+      - name: return_date
+        description: |
+            {{ doc("int_retention_legal_entities_monthly__return_date") }}
