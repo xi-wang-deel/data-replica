@@ -112,6 +112,23 @@ view: contractor_balances {
     sql: ${TABLE}.paid_at ;;
   }
 
+  dimension_group: accounting_transaction {
+    type: time
+    description: "Timestamp of the accounting transaction.
+                  For 'pay_out withdrawal' and 'payin_funding_transaction',
+                  this is the TMS date; for all other cases, it is the paid date."
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.accounting_transaction_at ;;
+  }
+
   dimension_group: profile_blocked {
     type: time
     description: "Timestamp when the contractor profile was blocked"
