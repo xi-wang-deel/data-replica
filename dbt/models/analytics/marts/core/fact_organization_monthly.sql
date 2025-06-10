@@ -120,11 +120,12 @@ organization_revenue_monthly as (
     group by all
 ),
 
-organization_signed_order_forms_monthly as (
+organization_won_order_forms_monthly as (
     select
         unique_key,
-        signed_order_forms_acv
-    from {{ ref('int_order_form_signed_monthly') }}
+        new_commit_acv,
+        renewal_acv,
+    from {{ ref('int_order_form_won_monthly') }}
     {% if is_incremental() %}
         where reporting_month >= '{{ max_date }}' -- noqa
     {% endif %}
@@ -213,8 +214,9 @@ final as ( -- join all aggregations together and use date spine to represent all
         -- products active
         orevm.products_w_saas_revenue,
 
-        -- signed order form ACV
-        osofm.signed_order_forms_acv,
+        -- won order form ACV
+        owofm.new_commit_acv,
+        owofm.renewal_acv,
 
     from active_org_date_spine as acods
         left join organization_won_monthly as ocwm
@@ -227,8 +229,8 @@ final as ( -- join all aggregations together and use date spine to represent all
             on acods.unique_key = ogdm.unique_key
         left join organization_revenue_monthly as orevm
             on acods.unique_key = orevm.unique_key
-        left join organization_signed_order_forms_monthly as osofm
-            on acods.unique_key = osofm.unique_key
+        left join organization_won_order_forms_monthly as owofm
+            on acods.unique_key = owofm.unique_key
 )
 
 select *

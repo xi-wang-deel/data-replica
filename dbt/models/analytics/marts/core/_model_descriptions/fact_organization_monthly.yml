@@ -192,6 +192,10 @@ models:
         description: |
           {{ doc("int_retention_organization_monthly__is_churned_end_of_month") }}
 
-      - name: signed_order_forms_annual_run_rate_usd
+      - name: new_commit_acv
         description: |
-          {{ doc("int_order_form_signed_monthly__signed_order_forms_annual_run_rate_usd") }}
+          {{ doc("int_order_form_won_monthly__new_commit_acv") }}
+
+      - name: renewal_acv
+        description: |
+          {{ doc("int_order_form_won_monthly__renewal_acv") }}

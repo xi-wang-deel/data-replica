@@ -1,4 +1,4 @@
--- int_order_form_signed_monthly
+-- int_order_form_won_monthly
 {{ config(
     materialized = 'table',
     schema = 'sales',
@@ -10,9 +10,9 @@ with monthly as (
         date_trunc(month, signed_date)::date as reporting_month,
         coalesce(organization_id::int::text, 'no_organization_attributed') as organization_id,
 
-        sum(committed_revenue_usd) as signed_order_forms_tcv,
-        sum(committed_recurring_revenue_usd / (order_form_duration_months / 12)) as signed_order_forms_acv,
-        sum(committed_annual_run_rate_usd) as signed_order_forms_annual_run_rate_usd
+        sum(committed_recurring_revenue_usd / (order_form_duration_months / 12)) as total_acv,
+        sum(case when is_renewal = false then committed_recurring_revenue_usd / (order_form_duration_months / 12) end) as new_commit_acv,
+        sum(case when is_renewal = true then committed_recurring_revenue_usd / (order_form_duration_months / 12) end) as renewal_acv
 
     from {{ ref('int_order_form_line_items') }}
     where is_valid_order_form_today

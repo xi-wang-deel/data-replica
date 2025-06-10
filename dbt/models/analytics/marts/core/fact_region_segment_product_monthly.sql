@@ -63,9 +63,12 @@ core_metrics_monthly as ( -- Creates monthly rollups for core metrics
         sum(committed_recurring_revenue_usd) as committed_recurring_revenue_usd,
         sum(net_realized_recurring_commitment_usd) as net_realized_recurring_commitment_usd,
         sum(gross_realized_recurring_commitment_usd) as gross_realized_recurring_commitment_usd,
-        sum(signed_order_forms_tcv) as signed_order_forms_tcv,
-        sum(signed_order_forms_acv) as signed_order_forms_acv,
-        sum(signed_order_forms_annual_run_rate_usd) as signed_order_forms_annual_run_rate_usd
+        sum(new_commit_tcv) as new_commit_tcv,
+        sum(new_commit_acv) as new_commit_acv,
+        sum(new_commit_annual_run_rate_usd) as new_commit_annual_run_rate_usd,
+        sum(renewal_tcv) as renewal_tcv,
+        sum(renewal_acv) as renewal_acv,
+        sum(renewal_annual_run_rate_usd) as renewal_annual_run_rate_usd
     from {{ ref('fact_organization_product_monthly') }}
     group by all
 ),
@@ -230,10 +233,13 @@ final as (
         cmm.net_realized_recurring_commitment_usd,
         cmm.gross_realized_recurring_commitment_usd,
 
-        -- Signed Order Forms
-        cmm.signed_order_forms_tcv,
-        cmm.signed_order_forms_acv,
-        cmm.signed_order_forms_annual_run_rate_usd,
+        -- Won Order Forms
+        cmm.new_commit_tcv,
+        cmm.new_commit_acv,
+        cmm.new_commit_annual_run_rate_usd,
+        cmm.renewal_tcv,
+        cmm.renewal_acv,
+        cmm.renewal_annual_run_rate_usd,
 
         -- Retention
         gtm.saas_revenue_usd_12m,

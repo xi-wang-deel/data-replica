@@ -90,9 +90,13 @@ models:
         description: |
           {{ doc("fact_region_segment_monthly__cross_sell_organizations") }}
 
-      - name: signed_order_forms_acv
+      - name: new_commit_acv
         description: |
-          {{ doc("int_order_form_product_signed_monthly__signed_order_forms_acv") }}
+          {{ doc("int_order_form_won_monthly__new_commit_acv") }}
+
+      - name: renewal_acv
+        description: |
+          {{ doc("int_order_form_won_monthly__renewal_acv") }}
 
       - name: opportunities_sales_qualified
         description: |

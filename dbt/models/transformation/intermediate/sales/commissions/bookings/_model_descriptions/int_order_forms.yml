@@ -46,6 +46,9 @@ models:
       - name: is_sales_led_renewal
         description: |
           {{ doc("stg_salesforce_deel_opportunities__is_sales_led_renewal") }}
+      - name: is_renewal
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_renewal") }}
       - name: original_opportunity_id
         description: |
           {{ doc("int_order_forms__original_opportunity_id") }}

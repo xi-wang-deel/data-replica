@@ -94,9 +94,9 @@ organization_product_realization_monthly as (
     {% endif %}
 ),
 
-organization_signed_order_forms_monthly as (
+organization_won_order_forms_monthly as (
     select *
-    from {{ ref('int_order_form_product_signed_monthly') }}
+    from {{ ref('int_order_form_product_won_monthly') }}
     {% if is_incremental() %}
       where reporting_month >= '{{ max_date }}' -- noqa
     {% endif %}
@@ -366,10 +366,13 @@ final as ( -- join all aggregations together and use date spine to represent all
         oprm.net_realized_recurring_commitment_usd,
         oprm.gross_realized_recurring_commitment_usd,
 
-        -- signed order forms
-        osofm.signed_order_forms_tcv,
-        osofm.signed_order_forms_acv,
-        osofm.signed_order_forms_annual_run_rate_usd,
+        -- won order forms
+        owofm.new_commit_tcv,
+        owofm.new_commit_acv,
+        owofm.new_commit_annual_run_rate_usd,
+        owofm.renewal_tcv,
+        owofm.renewal_acv,
+        owofm.renewal_annual_run_rate_usd,
 
         -- Equity feature metrics
         coalesce(efm.has_equity_integration_active_monthly, false) as has_equity_integration_active_monthly,
@@ -402,8 +405,8 @@ final as ( -- join all aggregations together and use date spine to represent all
             on acods.unique_key = orm.unique_key
         left join organization_product_realization_monthly as oprm
             on acods.unique_key = oprm.unique_key
-        left join organization_signed_order_forms_monthly as osofm
-            on acods.unique_key = osofm.unique_key
+        left join organization_won_order_forms_monthly as owofm
+            on acods.unique_key = owofm.unique_key
         left join organization_csat_monthly as ocsatm
             on acods.unique_key = ocsatm.unique_key
         left join organization_gmv_monthly as ogm

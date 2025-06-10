@@ -48,7 +48,8 @@ agg_org_monthly as ( -- roll-up metrics from organization_monthly
         coalesce(region, 'no_region_attributed') as region,
         coalesce(sub_region, 'no_sub_region_attributed') as sub_region,
         coalesce(segment, 'no_segment_attributed') as segment,
-        sum(signed_order_forms_acv) as signed_order_forms_acv
+        sum(new_commit_acv) as new_commit_acv,
+        sum(renewal_acv) as renewal_acv
     from {{ ref('fact_organization_monthly') }}
     group by all
 ),
@@ -78,8 +79,9 @@ final as (
         op.new_organizations,
         op.cross_sell_organizations,
 
-        -- Signed Order Forms
-        o.signed_order_forms_acv,
+        -- Won Order Forms
+        o.new_commit_acv,
+        o.renewal_acv,
 
         -- Opportunities Sales Qualified
         gtm.opportunities_sales_qualified,

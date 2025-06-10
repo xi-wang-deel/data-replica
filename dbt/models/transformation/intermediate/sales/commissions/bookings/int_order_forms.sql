@@ -70,6 +70,7 @@ salesforce_order_forms as (
         o.deal_room_status,
         o.quote_agreement_term,
         o.is_sales_led_renewal,
+        o.is_renewal,
         case
             when o.is_renewal then o.related_associated_opportunity_id
         end as renewed_opportunity_id,
