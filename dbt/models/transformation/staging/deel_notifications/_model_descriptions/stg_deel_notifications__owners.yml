@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_deel_notifications__owners
+    config:
+      group: connectivity
+    description: |
+      This model returns owner teams of notification templates.
+
+    columns:
+      - name: owner_id
+        description: |
+          {{ doc("stg_deel_notifications__templates__owner_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: owner_team
+        description: |
+          {{ doc("stg_deel_notifications__owners__owner_team") }}
+
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}

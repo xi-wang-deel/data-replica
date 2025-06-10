@@ -36,6 +36,10 @@ models:
         description: |
           {{ doc("stg_deel_public__notification_groups__is_daily_digest_disabled") }}
 
+      - name: is_in_daily_digest
+        description: |
+          {{ doc("stg_deel_public__notification_groups__is_in_daily_digest") }}
+      
       - name: notification_group_created_at
         description: |
           {{ doc("common_fields__created_at") }}

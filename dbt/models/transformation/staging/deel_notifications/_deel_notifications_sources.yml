@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: deel_notifications
+    database: raw
+    tables:
+      - name: templates
+      - name: template_versions
+      - name: owners

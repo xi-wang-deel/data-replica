@@ -86,3 +86,19 @@ models:
       - name: deleted_at
         description: |
           {{ doc("common_fields__deleted_at") }}
+
+      - name: owner_id
+        description: |
+          {{ doc("stg_deel_public__email_templates__owner_id") }}
+
+      - name: template_status
+        description: |
+          {{ doc("stg_deel_public__email_templates__template_status") }}
+
+      - name: audiences
+        description: |
+          {{ doc("stg_deel_public__email_templates__audiences") }}
+
+      - name: email_subject
+        description: |
+          {{ doc("stg_deel_public__email_templates__email_subject") }}

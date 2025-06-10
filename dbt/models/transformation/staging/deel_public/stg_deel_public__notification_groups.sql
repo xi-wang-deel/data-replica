@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'deel_public',
-    tags = ['hourly']
+    tags = ['bi_daily']
   )
 }}
 
@@ -23,6 +23,7 @@ with final as (
         -- Booleans
         coalesce(hidden, false) as is_hidden,
         is_daily_digest_disabled,
+        lower(default_notification_format) = 'consolidated' as is_in_daily_digest,
 
         -- Timestamps
         createdat as notification_group_created_at,

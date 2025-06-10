@@ -19,3 +19,7 @@ Indicates if the notification group is hidden.
 {% docs stg_deel_public__notification_groups__is_daily_digest_disabled %}
 Indicates if the daily digest is disabled.
 {% enddocs %}
+
+{% docs stg_deel_public__notification_groups__is_in_daily_digest %}
+Indicates if the notification is in Daily Digest, meaning the user receives a daily summary instead of instant notifications.
+{% enddocs %}

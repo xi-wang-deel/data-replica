@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: int_notification_templates
+    config:
+      group: connectivity
+    description: |
+      This model returns all notification templates across email, in-app, and push channels.
+
+    columns:
+      - name: template_id
+        description: |
+          {{ doc("stg_deel_notifications__templates__template_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: notification_group_id
+        description: |
+          {{ doc("stg_deel_public__notification_preferences__notification_group_id") }}
+
+      - name: owner_id
+        description: |
+          {{ doc("stg_deel_notifications__templates__owner_id") }}
+
+      - name: template_name
+        description: |
+          {{ doc("stg_deel_notifications__templates__template_name") }}
+
+      - name: template_description
+        description: |
+          {{ doc("stg_deel_notifications__templates__template_description") }}
+
+      - name: category
+        description: |
+          {{ doc("stg_deel_public__notification_groups__notification_group_title") }}
+
+      - name: channels
+        description: |
+          {{ doc("stg_deel_notifications__template_versions__channels") }}
+
+      - name: audiences
+        description: |
+          {{ doc("stg_deel_notifications__templates__audiences") }}
+    
+      - name: owner_team
+        description: |
+          {{ doc("int_notification_templates__owner_team") }}
+
+      - name: criticality
+        description: |
+          {{ doc("stg_deel_notifications__templates__criticality") }}
+
+      - name: delivery_type
+        description: |
+          {{ doc("stg_deel_notifications__templates__delivery_type") }}   
+
+      - name: trigger_type
+        description: |
+          {{ doc("stg_deel_notifications__templates__trigger_type") }}
+
+      - name: event_name
+        description: |
+          {{ doc("stg_deel_notifications__templates__event_name") }}
+
+      - name: is_actionable
+        description: |
+          {{ doc("stg_deel_notifications__templates__is_actionable") }}
+
+      - name: is_multi_channel
+        description: |
+          {{ doc("int_notification_templates__is_multi_channel") }}
+
+      - name: is_in_daily_digest
+        description: |
+          {{ doc("stg_deel_public__notification_groups__is_in_daily_digest") }}
+
+      - name: is_mandatory
+        description: |
+          {{ doc("stg_deel_notifications__templates__is_mandatory") }}
+
+      - name: has_sensitive_information
+        description: |
+          {{ doc("stg_deel_notifications__templates__has_sensitive_information") }}
+
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}

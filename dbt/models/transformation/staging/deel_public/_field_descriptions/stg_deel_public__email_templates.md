@@ -63,3 +63,19 @@ Flags if the email should be sent with priority.
 Flags if the JSON schema validation is enabled.
 {% enddocs %}
 
+{% docs stg_deel_public__email_templates__owner_id %}
+ID of the owner for the email template.
+{% enddocs %}
+
+{% docs stg_deel_public__email_templates__template_status %}
+Status of the email template.
+{% enddocs %}
+
+{% docs stg_deel_public__email_templates__audiences %}
+The target audience of the email template.
+{% enddocs %}
+
+{% docs stg_deel_public__email_templates__email_subject %}
+The subject of the email template.
+{% enddocs %}
+

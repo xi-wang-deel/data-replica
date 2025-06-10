@@ -1,0 +1,94 @@
+version: 2
+
+models:
+  - name: stg_deel_notifications__templates
+    config:
+      group: connectivity
+    description: |
+      This model returns templates used for in-app and push notifications.
+
+    columns:
+      - name: template_id
+        description: |
+          {{ doc("stg_deel_notifications__templates__template_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: notification_group_id
+        description: |
+          {{ doc("stg_deel_public__notification_preferences__notification_group_id") }}
+
+      - name: created_by
+        description: |
+          {{ doc("stg_deel_notifications__templates__created_by") }}
+
+      - name: owner_id
+        description: |
+          {{ doc("stg_deel_notifications__templates__owner_id") }}
+
+      - name: template_name
+        description: |
+          {{ doc("stg_deel_notifications__templates__template_name") }}
+
+      - name: template_description
+        description: |
+          {{ doc("stg_deel_notifications__templates__template_description") }}
+
+      - name: template_status
+        description: |
+          {{ doc("stg_deel_notifications__templates__template_status") }}
+
+      - name: criticality
+        description: |
+          {{ doc("stg_deel_notifications__templates__criticality") }}
+
+      - name: delivery_type
+        description: |
+          {{ doc("stg_deel_notifications__templates__delivery_type") }}
+        data_tests:
+          - accepted_values:
+              values: ['automated', 'on_demand']
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C089V7M657X'}      
+
+      - name: trigger_type
+        description: |
+          {{ doc("stg_deel_notifications__templates__trigger_type") }}
+
+      - name: event_name
+        description: |
+          {{ doc("stg_deel_notifications__templates__event_name") }}
+
+      - name: audiences
+        description: |
+          {{ doc("stg_deel_notifications__templates__audiences") }}
+
+      - name: audience_details
+        description: |
+          {{ doc("stg_deel_notifications__templates__audience_details") }}
+
+      - name: is_enabled
+        description: |
+          {{ doc("stg_deel_notifications__templates__is_enabled") }}
+
+      - name: is_actionable
+        description: |
+          {{ doc("stg_deel_notifications__templates__is_actionable") }}
+
+      - name: is_mandatory
+        description: |
+          {{ doc("stg_deel_notifications__templates__is_mandatory") }}
+
+      - name: has_sensitive_information
+        description: |
+          {{ doc("stg_deel_notifications__templates__has_sensitive_information") }}
+
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}

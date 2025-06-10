@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: stg_deel_notifications__template_versions
+    config:
+      group: connectivity
+    description: |
+      This model returns template versions for in-app and push notifications.
+
+    columns:
+      - name: template_version_id
+        description: |
+          {{ doc("stg_deel_notifications__template_versions__template_version_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: template_id
+        description: |
+          {{ doc("stg_deel_notifications__templates__template_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: template_title
+        description: |
+          {{ doc("stg_deel_notifications__template_versions__template_title") }}
+
+      - name: template_status
+        description: |
+          {{ doc("stg_deel_notifications__templates__template_status") }}
+
+      - name: delivery_type
+        description: |
+          {{ doc("stg_deel_notifications__templates__delivery_type") }}
+
+      - name: channels
+        description: |
+          {{ doc("stg_deel_notifications__template_versions__channels") }}
+        data_tests:
+          - accepted_values:
+              values: ['in-app', 'push', 'in-app, push']
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C089V7M657X'}
+
+      - name: in_app_message
+        description: |
+          {{ doc("stg_deel_notifications__template_versions__in_app_message") }}
+
+      - name: in_app_cta_link
+        description: |
+          {{ doc("stg_deel_notifications__template_versions__in_app_cta_link") }}
+
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}
