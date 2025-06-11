@@ -124,11 +124,16 @@ final as (
             and cs.conversation_initiated_at::date >= '2024-08-23', false
         ) as is_escalated_without_ticket,
 
-        -- the first answer type is 'support_request_agent'
+        -- true if the first or second message is from support_request_agent
         coalesce(
-            first_value(cs.answer_type ignore nulls) over (partition by cs.conversation_id order by cs.message_created_at)
-            = 'support_request_agent'
-            and first_value(cs.conversation_content_rank in (1,2) ignore nulls) over (partition by cs.conversation_id order by cs.message_created_at)
+            (
+                first_value(cs.answer_type ignore nulls) over (partition by cs.conversation_id order by cs.message_created_at)
+                = 'support_request_agent'
+                or
+                nth_value(cs.answer_type, 2) ignore nulls over (partition by cs.conversation_id order by cs.message_created_at)
+                = 'support_request_agent'
+            )
+            and first_value(cs.conversation_content_rank in (1, 2) ignore nulls) over (partition by cs.conversation_id order by cs.message_created_at)
             = true, false
         ) as is_escalated_immediately,
 
