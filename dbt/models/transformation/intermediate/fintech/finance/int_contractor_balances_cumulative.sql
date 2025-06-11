@@ -128,11 +128,6 @@ contractor_profiles as (
             from contractor_profiles__profiles_with_balance_positive as bp
             where bp.profile_id = ip.profile_id
         )
-        and exists ( /* keep only profiles with paid withdrawals */
-            select 1
-            from contractor_withdrawals_fintech_margin as cw
-            where ip.profile_id = cw.contractor_profile_id
-        )
         and not exists ( /* exclude profiles that are both client and contractors */
             select 1
             from contractor_profiles__to_exclude__client_contractors as cp
