@@ -952,6 +952,20 @@ view: fact_deel_it_organizations {
     description: "Whether this org sends out welcome packs to new users"
   }
 
+  dimension: num_users_on_free_policy {
+    type: number
+    group_label: "IT Seat"
+    sql: ${TABLE}.num_users_on_free_policy ;;
+    description: "Number of users on the free seat policy"
+  }
+
+  dimension: num_users_on_paid_policy {
+    type: number
+    group_label: "IT Seat"
+    sql: ${TABLE}.num_users_on_paid_policy ;;
+    description: "Number of users on the free paid policy"
+  }
+
   dimension_group: cohort_start_date {
     type: time
     group_label: "Organization"

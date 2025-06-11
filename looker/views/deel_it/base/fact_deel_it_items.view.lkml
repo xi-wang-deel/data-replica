@@ -651,6 +651,20 @@ view: fact_deel_it_items {
     description: "Whether this item is eligible for store and reuse scheme."
   }
 
+  dimension: billing_entity_id {
+    type: string
+    group_label: "ID"
+    sql: ${TABLE}.billing_entity_id;;
+    description: "The id of the billing entity that this item is assigned to. This is useful for delineating whether an item is billed under a different entity but the same organization."
+  }
+
+  dimension: billing_entity_name {
+    type: string
+    group_label: "Item"
+    sql: ${TABLE}.billing_entity_name;;
+    description: "The name of the billing entity that this item is assigned to. This is useful for delineating whether an item is billed under a different entity but the same organization. ."
+  }
+
   dimension_group: dlm_enrollment_date {
     type: time
     group_label: "DLM"

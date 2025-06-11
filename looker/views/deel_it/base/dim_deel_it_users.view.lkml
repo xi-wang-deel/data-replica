@@ -11,8 +11,8 @@ view: dim_deel_it_users {
 #{
 
 ## Owner:'Alcan Sng' ;;
-## Created date:02/14/25;;
-## Updated date:02/14/25;;
+## Created date:14/02/25;;
+## Updated date:11/06/25;;
 ## Description:'Deel IT users dimension table';;
 
 #}
@@ -26,6 +26,7 @@ view: dim_deel_it_users {
   dimension: deel_profile_uuid {
     label: "Deel Manager Profile ID"
     type: string
+    group_label: "IDs" 
     sql: ${TABLE}.deel_profile_uuid ;;
     description: "Manager profile UUID for the Deel platform"
   }
@@ -33,6 +34,7 @@ view: dim_deel_it_users {
   dimension: deel_hris_profile_uuid {
     label: "Deel Worker Profile ID"
     type: string
+    group_label: "IDs" 
     sql: ${TABLE}.deel_hris_profile_uuid ;;
     description: "Worker profile UUID for the Deel platform"
   }
@@ -40,6 +42,7 @@ view: dim_deel_it_users {
   dimension: organization_id {
     label: "Organization ID"
     type: string
+    group_label: "IDs" 
     sql: ${TABLE}.organization_id ;;
     description: "Legacy Hofy organization uuid"
   }
@@ -47,6 +50,7 @@ view: dim_deel_it_users {
   dimension: user_id {
     primary_key: yes
     label: "User ID"
+    group_label: "IDs" 
     type: string
     sql: ${TABLE}.user_id ;;
     description: "Legacy Hofy user uuid"
@@ -55,6 +59,7 @@ view: dim_deel_it_users {
   dimension: user_name {
     type: string
     label: "User Name"
+    group_label: "User" 
     sql: ${TABLE}.user_name ;;
     description: "Users full name in proper case"
   }
@@ -62,6 +67,7 @@ view: dim_deel_it_users {
   dimension: zendesk_id {
     type: number
     label: "Zendesk User ID"
+    group_label: "IDs" 
     sql: ${TABLE}.zendesk_id ;;
     description: "Legacy Hofy zendesk user id"
   }
@@ -69,6 +75,7 @@ view: dim_deel_it_users {
   dimension: country_code {
     type: string
     label: "User Country Code"
+    group_label: "User" 
     sql: ${TABLE}.country_code ;;
     description: "Two digit ISO country code for the users declared home address"
   }
@@ -76,6 +83,7 @@ view: dim_deel_it_users {
   dimension: country_name {
     type: string
     label: "User Country Name"
+    group_label: "User" 
     sql: ${TABLE}.country_name ;;
     description: "Country name for the users declared home address"
   }
@@ -83,6 +91,7 @@ view: dim_deel_it_users {
   dimension: email_address {
     type: string
     label: "User Email Address"
+    group_label: "User" 
     sql: ${TABLE}.email_address ;;
     description: "Users latest work email address"
   }
@@ -90,6 +99,7 @@ view: dim_deel_it_users {
   dimension: email_target {
     type: string
     label: "User Email Target"
+    group_label: "User" 
     sql: ${TABLE}.email_target ;;
     description: "When emailing the user should we email their work email, personal email or both."
   }
@@ -97,13 +107,15 @@ view: dim_deel_it_users {
   dimension: email_type {
     type: string
     label: "User Email Type"
+    group_label: "User" 
     sql: ${TABLE}.email_type ;;
     description: "Type of email address - always work here. In the hofy platform users could enter both work and personal email addresses. Personal email addresses are used before start and after end of employment for equipment delivery and collection arrangement."
   }
 
   dimension: hardware_allowance_amount {
     type: number
-    label: "Hardware Allowanve Amount"
+    label: "Hardware Allowance Amount"
+    group_label: "Hardware Policies" 
     sql: ${TABLE}.hardware_allowance_amount ;;
     description: "Total budget allowance for the user"
   }
@@ -111,6 +123,7 @@ view: dim_deel_it_users {
   dimension: hardware_allowance_currency {
     type: string
     label: "Hardware Allowance Currency"
+    group_label: "Hardware Policies" 
     sql: ${TABLE}.hardware_allowance_currency ;;
     description: "Currency for hardware_allowance_amount"
   }
@@ -118,6 +131,7 @@ view: dim_deel_it_users {
   dimension: hardware_policy_name {
     type: string
     label: "Hardware Policy Name"
+    group_label: "Hardware Policies" 
     sql: ${TABLE}.hardware_policy_name ;;
     description: "Name of the hardware policy for this user. Often used to denote team specific hardware rules, e.g. people in engineering get better spec machines."
   }
@@ -125,6 +139,7 @@ view: dim_deel_it_users {
   dimension: organization_name {
     type: string
     label: "Organization Name"
+    group_label: "User" 
     sql: ${TABLE}.organization_name ;;
     description: "Name of the organization to which this user belongs. Each user can only belong to one organization."
   }
@@ -132,6 +147,7 @@ view: dim_deel_it_users {
   dimension: region {
     type: string
     label: "Region"
+    group_label: "User" 
     sql: ${TABLE}.region ;;
     description: "Geographic region where the user lives. Can be US,UK,EU,RoW (Rest of World)"
   }
@@ -139,6 +155,7 @@ view: dim_deel_it_users {
   dimension: state {
     type: string
     label: "State"
+    group_label: "User" 
     sql: ${TABLE}.state ;;
     description: "State the user lives in. Primarily used for US states for tax reasons."
   }
@@ -146,6 +163,7 @@ view: dim_deel_it_users {
   dimension: work_email_domain {
     type: string
     label: "Work Email Domain"
+    group_label: "User" 
     sql: ${TABLE}.work_email_domain ;;
     description: "Email domain for the user, used to dedupe organizations"
   }
@@ -153,6 +171,7 @@ view: dim_deel_it_users {
   dimension: budget_used {
     type: number
     label: "Budget Used"
+    group_label: "Hardware Policies" 
     sql: ${TABLE}.budget_used ;;
     description: "Current amount of allocated budget used to place contracts"
   }
@@ -160,6 +179,7 @@ view: dim_deel_it_users {
   dimension: dse_completed {
     type: yesno
     label: "DSE Completed"
+    group_label: "Hardware Policies" 
     sql: ${TABLE}.dse_completed ;;
     description: "Whether the user has completed a DSE (workstation safety) assessment"
   }
@@ -167,6 +187,7 @@ view: dim_deel_it_users {
   dimension: has_been_equipped {
     type: yesno
     label: "Has Been Equipped"
+    group_label: "Service Uptake" 
     sql: ${TABLE}.has_been_equipped ;;
     description: "Whether this user has even been issued any equipment by hofy"
   }
@@ -174,6 +195,7 @@ view: dim_deel_it_users {
   dimension: has_been_equipped_with_laptop {
     type: yesno
     label: "Has Been Equipped with a Laptop"
+    group_label: "Service Uptake" 
     sql: ${TABLE}.has_been_equipped_with_laptop ;;
     description: "Whether this user has even been issued a laptop by hofy"
   }
@@ -181,6 +203,7 @@ view: dim_deel_it_users {
   dimension: has_logged_on {
     type: yesno
     label: "Has Logged In"
+    group_label: "Service Uptake" 
     sql: ${TABLE}.has_logged_on ;;
     description: "Whether the user has ever logged in. Some customers do not allow users to order theiown equipment and instead get the manager to do it."
   }
@@ -188,6 +211,7 @@ view: dim_deel_it_users {
   dimension: has_logged_on_more_then_once {
     type: yesno
     label: "Has Logged In More Than Once"
+    group_label: "Service Uptake" 
     sql: ${TABLE}.has_logged_on_more_then_once ;;
     description: "Whether the user has logged in more than once. Used to track engagement."
   }
@@ -195,6 +219,7 @@ view: dim_deel_it_users {
   dimension: is_core {
     type: yesno
     label: "Is a Core Country"
+    group_label: "User" 
     sql: ${TABLE}.is_core ;;
     description: "Whether the user resides in a core country"
   }
@@ -202,6 +227,7 @@ view: dim_deel_it_users {
   dimension: is_manager {
     type: yesno
     label: "Is a Manager"
+    group_label: "User" 
     sql: ${TABLE}.is_manager ;;
     description: "Whether the user has the ability to order on behalf of other people or approve other peoples orders."
   }
@@ -209,6 +235,15 @@ view: dim_deel_it_users {
   dimension: is_offboarded {
     type: yesno
     label: "Is Offboarded"
+    group_label: "User" 
+    sql: ${TABLE}.is_offboarded ;;
+    description: "Whether the user has been offboarded from the platform."
+  }
+
+  dimension: seat_policy_type {
+    type: string
+    label: "Is Offboarded"
+    group_label: "Hardware Policies" 
     sql: ${TABLE}.is_offboarded ;;
     description: "Whether the user has been offboarded from the platform."
   }
