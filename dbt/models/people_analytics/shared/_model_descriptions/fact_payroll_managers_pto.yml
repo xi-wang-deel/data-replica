@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: fact_payroll_managers_pto
+    config:
+      group: people
+    description:  |
+      This model tracks the approved PTO requests from managers of Payroll departments
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_payroll_managers_pto__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: preferred_name
+        description: |
+          {{ doc('deel_employment_employees__preferred_name') }}
+     
+      - name: work_email
+        description: |
+          {{ doc('deel_public_hris_profiles__work_email') }}
+
+      - name: pto_start_date
+        description: |
+          {{ doc("dim_time_off_requests_source__start_date") }}
+
+      - name: pto_end_date
+        description: |
+          {{ doc("dim_time_off_requests_source__end_date") }}
+
+      - name: department
+        description: |
+          {{ doc('dim_deel_employees_hris__department') }}
+
+      - name: time_off_category
+        description: |
+          {{ doc('im_time_off__time_off_category') }}
+
+      - name: requested_days
+        description: |
+          {{ doc("dim_time_off_requests_source__amount") }}
