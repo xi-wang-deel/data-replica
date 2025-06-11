@@ -224,8 +224,11 @@ class ConsolidateForecast(ConfigConstruct):
         )
         df['agg_type'] = self.required_agg
         df['one_day_actual_usd'] = df['sum_one_day_actual_usd'].fillna(0)
-        df['one_day_forecast_usd'] = df['one_day_forecast_usd'].astype(int)
-        df['three_day_forecast_usd'] = df['three_day_forecast_usd'].astype(int)
+        df['one_day_forecast_usd'] = df['one_day_forecast_usd'].replace([np.inf, -np.inf], np.nan).fillna(0).astype(int)
+        df['three_day_forecast_usd'] = (df['three_day_forecast_usd']
+                                        .replace([np.inf, -np.inf], np.nan)
+                                        .fillna(0)
+                                        .astype(int))
         df['ic_payout_forecast_id'] = df.apply(lambda row: '_'.join([
             str(row["agg_type"]),
             str(row["agg_column"]),
@@ -247,7 +250,7 @@ class ConsolidateForecast(ConfigConstruct):
                            'forecast_start_date': 'batch_forecast_start_date',
                            'forecast_end_date': 'batch_forecast_end_date'}, inplace=True)
         df['agg_type'] = self.required_agg
-        df['forecast_usd'] = df['forecast_usd'].fillna(0).astype(int)
+        df['forecast_usd'] = df['forecast_usd'].replace([np.inf, -np.inf], np.nan).fillna(0).astype(int)
         df['ic_payin_forecast_id'] = df.apply(lambda row: '_'.join(
             [
                 str(row["agg_type"]),
