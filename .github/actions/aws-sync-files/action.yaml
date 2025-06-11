@@ -1,7 +1,7 @@
 name: Zip Airflow Plugins and requirements and Upload to S3
 description: Zips plugins and pushes to S3
 inputs:
-  airflow_version:
+  AIRFLOW_VERSION:
     required: true
     description: The Airflow version
   S3_PATH:
@@ -25,10 +25,17 @@ runs:
   using: "composite"
   steps:
     - shell: bash
+      env:
+        AIRFLOW_VERSION: ${{ inputs.AIRFLOW_VERSION }}
+        S3_PATH: ${{ inputs.S3_PATH }}
+        SYNC_MODE: ${{ inputs.SYNC_MODE }}
+        CHANGED_FILES: ${{ inputs.CHANGED_FILES }}
+        DELETED_FILES: ${{ inputs.DELETED_FILES }}
+        FILES_TO_SYNC: ${{ inputs.FILES_TO_SYNC }}
       run: |
-        echo "running with airflow_version: ${AIRFLOW_VERSION}, S3_PATH: ${S3_PATH}, SYNC_MODE: ${SYNC_MODE}, FILES_TO_SYNC: ${FILES_TO_SYNC}"
-        AIRFLOW_VERSION=${{ env.AIRFLOW_VERSION }}
+        echo "running with airflow_version: $AIRFLOW_VERSION, S3_PATH: $S3_PATH, SYNC_MODE: $SYNC_MODE, CHANGED_FILES: $CHANGED_FILES, DELETED_FILES: $DELETED_FILES, FILES_TO_SYNC: $FILES_TO_SYNC"
         airflow_version_formatted=${AIRFLOW_VERSION//./_}
+        echo "airflow_version_formatted: $airflow_version_formatted"
         restart_airflow="False"
         zip_plugins="False"
         has_dbt_changes="False"
