@@ -1,5 +1,5 @@
 """
-This DAG loads data to
+This DAG loads data to the tables
 - raw.api.cal_users
 - raw.api.cal_user_event_types
 - raw.api.cal_group_event_types

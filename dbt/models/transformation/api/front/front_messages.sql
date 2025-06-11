@@ -48,4 +48,4 @@ select
     segment_closed,
     last_segment_activity,
     run_timestamp as snowflake_ingestion_timestamp
-from {{ source('api', 'front_messages_api_data') }}
+from {{ source('api','front_messages_api_data') }}

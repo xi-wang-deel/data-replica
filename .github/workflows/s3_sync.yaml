@@ -22,6 +22,8 @@ jobs:
     env:
       RAW_DB: RAW
       AIRFLOW_VERSION: 2.10.3
+      SYNC_MODE: all
+      FILES_TO_SYNC: ${{ github.event.inputs.files_to_sync }}
     steps:
     - uses: actions/checkout@v3
     - uses: actions/setup-python@v4
@@ -80,46 +82,12 @@ jobs:
         dbt deps                   
         echo "Running dbt parse..." 
         dbt parse       
- 
-    - name: sync airflow files
-      id: sync-airflow-files
-      env:
-        files_to_sync: ${{ github.event.inputs.files_to_sync }}
-      run: |
-        echo "Airflow Version: ${AIRFLOW_VERSION}"
-        airflow_version_formatted=${AIRFLOW_VERSION//./_}
-        
-        if [[ "${files_to_sync}" == "all" ]]; then
-          echo "Syncing all files to ${S3_PATH}"
-          aws s3 sync airflow/dags ${S3_PATH}/dags --delete --exclude "constraints.txt"
 
-        elif [[ "${files_to_sync}" == "dags" ]]; then
-          echo "Syncing dags to ${S3_PATH}"
-          aws s3 sync airflow/dags ${S3_PATH}/dags --delete --exclude "dbt/*" --exclude "constraints.txt"
-
-        elif [[ "${files_to_sync}" == "dbt" ]]; then
-          echo "Syncing dbt files to ${S3_PATH}"
-          aws s3 sync airflow/dags/dbt ${S3_PATH}/dags/dbt --delete
-
-        elif [[ "${files_to_sync}" == "airflow_infra" ]]; then
-          pip3 download -r "airflow/requirements.txt" -d "airflow/plugins"
-          sed -i '1d' airflow/requirements.txt
-          sed -i '1i--find-links /usr/local/airflow/plugins' airflow/requirements.txt
-          sed -i '1i--no-index' airflow/requirements.txt
-          sed -i '1i--constraint \"/usr/local/airflow/dags/constraints_${airflow_version_formatted}.txt\"' airflow/requirements.txt
-          sudo apt update -y
-          sudo apt install zip -y
-          cd airflow/plugins
-          chmod -R 755 .
-          zip -r plugins.zip .
-          cd -
-          aws s3 cp "airflow/plugins/plugins.zip" "${S3_PATH}/plugins.zip"
-          curl -sL "https://raw.githubusercontent.com/apache/airflow/constraints-${{ env.AIRFLOW_VERSION }}/constraints-3.11.txt" | aws s3 cp - "${S3_PATH}/dags/constraints_${airflow_version_formatted}.txt"
-          aws s3 cp "airflow/requirements.txt" "${S3_PATH}/requirements.txt"
-          aws s3 cp "airflow/startup.sh" "${S3_PATH}/startup.sh"
-
-        else
-          echo "Invalid files_to_sync value: ${files_to_sync}. The value must be one of: all | dbt | dags | airflow_infra"
-          exit 1
-        fi
-
+    - name: sync files to s3
+      id: sync-files-to-s3
+      uses: ./.github/actions/aws-sync-files
+      with:
+        AIRFLOW_VERSION: ${{ env.AIRFLOW_VERSION }}
+        S3_PATH: ${{ env.S3_PATH }}
+        SYNC_MODE: ${{ env.SYNC_MODE }}
+        FILES_TO_SYNC: ${{ env.FILES_TO_SYNC }}

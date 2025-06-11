@@ -23,6 +23,8 @@ jobs:
       AIRFLOW_VERSION: "2.10.3"
       MAX_RETRIES: 5
       RETRY_DELAY: 5
+      S3_PATH: s3://deel-data/airflow
+      SYNC_MODE: changed-files
     defaults:
       run:
         working-directory: ${{ github.workspace }}
@@ -155,77 +157,17 @@ jobs:
           uv pip install --no-build-isolation -r orchestration/schema_change/requirements.txt
           echo "Step 1: Creating connection file"
           python orchestration/schema_change/run_schema_changes.py
-      
-      - name: sync modified DAGs and models
-        env:
-          CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
-        run: |
-          if [ "${CHANGED_FILES[*]}" != "${EMPTY_ARRAY[*]}" ]; then
-            for file in $CHANGED_FILES; do
-              if [[ "$file" == airflow/dags/* ]]; then
-                aws s3 cp "$file" "s3://deel-data/airflow/${file#airflow/}"
-              elif [[ "$file" == dbt/* ]]; then
-                aws s3 cp "$file" "s3://deel-data/airflow/dags/dbt/${file#dbt/}"
-              fi
-            done
-          else
-            echo "Found no added or modified files"
-          fi
-          echo "copying the manifest and packages"
-            aws s3 cp airflow/dags/dbt/target s3://deel-data/airflow/dags/dbt/target  --recursive
-            aws s3 cp airflow/dags/dbt/packages s3://deel-data/airflow/dags/dbt/packages  --recursive
 
-      - name: sync deleted  DAGs and models
-        env:
+      - name: sync files to s3
+        id: sync-files-to-s3
+        uses: ./.github/actions/aws-sync-files
+        with:
+          AIRFLOW_VERSION: ${{ env.AIRFLOW_VERSION }}
+          S3_PATH: ${{ env.S3_PATH }}
+          SYNC_MODE: ${{ env.SYNC_MODE }}
+          CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
           DELETED_FILES: ${{ steps.append-renamed-files.outputs.deleted_files }}
-          EMPTY_ARRAY: ${{ env.EMPTY_ARRAY }}
-        run: |
-          if [ "${DELETED_FILES[*]}" != "${EMPTY_ARRAY[*]}" ]; then
-            for file in $DELETED_FILES; do
-              if [[ "$file" == airflow/* ]]; then
-                aws s3 rm "s3://deel-data/airflow/${file#airflow/}"
-              elif [[ "$file" == dbt/* ]]; then
-                aws s3 rm "s3://deel-data/airflow/dags/dbt/${file#dbt/}"
-              fi
-            done
-          else
-            echo "Found no deleted or renamed files"
-          fi
-
-      - name: copy airflow files
-        env:
-          CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
-          # AIRFLOW_VERSION: 2.8.1
-        run: |
-          zip_plugins="False"
-          airflow_version_formatted=${AIRFLOW_VERSION//./_}
-
-          for file in $CHANGED_FILES; do
-              if [[ "$file" == airflow/* ]]; then
-                if [[ "$file" == airflow/startup.sh ]]; then
-                  aws s3 cp "airflow/startup.sh" "s3://deel-data/airflow/startup_${airflow_version_formatted}.sh"
-                fi
-                if [[ "$file" == airflow/requirements.txt ]] || [[ "$file" == airflow/plugins/* ]]; then
-                  zip_plugins="True"
-                fi
-              fi
-          done
-          if [[ "$zip_plugins" == "True" ]]; then
-            pip3 download -r "airflow/requirements.txt" -d "airflow/plugins"
-            sed -i '1d' airflow/requirements.txt
-            sed -i '1i--find-links /usr/local/airflow/plugins' airflow/requirements.txt
-            sed -i '1i--no-index' airflow/requirements.txt
-            sed -i "1i--constraint \"/usr/local/airflow/dags/constraints_${airflow_version_formatted}.txt\"" airflow/requirements.txt
-            sudo apt update -y
-            sudo apt install zip -y
-            cd airflow/plugins
-            chmod -R 755 .
-            zip -r plugins.zip .
-            cd -
-            aws s3 cp "airflow/requirements.txt" "s3://deel-data/airflow/requirements_${airflow_version_formatted}.txt"
-            curl -sL "https://raw.githubusercontent.com/apache/airflow/constraints-${{ env.AIRFLOW_VERSION }}/constraints-3.11.txt" | aws s3 cp - "s3://deel-data/airflow/dags/constraints_${airflow_version_formatted}.txt"
-            aws s3 cp "airflow/plugins/plugins.zip" "s3://deel-data/airflow/plugins_${airflow_version_formatted}.zip"
-          fi
+      
   
       - name: dbt clean
         run: |

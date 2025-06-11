@@ -90,6 +90,7 @@ jobs:
       DBT_PROFILES_DIR: ${{ github.workspace }}/dbt
       DBT_PROJECT_DIR: ${{ github.workspace }}/dbt
       DBT_TARGET_DIR: ${{ github.workspace }}/dbt/target
+      SYNC_MODE: changed-files
     steps:
       - uses: actions/checkout@v3
       - uses: ./.github/actions/aws-credentials-setup
@@ -120,82 +121,21 @@ jobs:
           dbt deps
           dbt parse
 
-      - name: airflow CI s3 sync
-        id: airflow-ci-s3-sync
+      - name: post dbt config
+        id: post_dbt_config
         run: |
-          echo "Airflow Version: ${AIRFLOW_VERSION}"
-          airflow_version_formatted=${AIRFLOW_VERSION//./_}
-          echo "dbt_user:"
-          echo ${{ env.SNOWFLAKE_DBT_USER }}
-          echo "Airflow changed files:"
-          echo ${{ env.CHANGED_AIRFLOW_FILES }}
-          echo "Airflow deleted files:"
-          echo ${{ env.DELETED_FILES }}
-          restart_airflow="False"
-          zip_plugins="False"
+          cp -a dbt/. airflow/dags/dbt/
+          cp -a sql/. airflow/dags/sql/
 
-          echo "Number of airflow files to sync: ${#CHANGED_AIRFLOW_FILES[@]}"
-          for file in $CHANGED_AIRFLOW_FILES; do
-            if [[ "$file" == airflow/startup.sh ]]; then
-              restart_airflow="True"
-              aws s3 cp airflow/startup.sh "${S3_PATH}/startup_${airflow_version_formatted}.sh"
-            fi
-            if [[ "$file" == airflow/requirements.txt ]] || [[ "$file" == airflow/plugins/* ]]; then
-              restart_airflow="True"
-              zip_plugins="True"
-            fi
-            if [[ "$file" == airflow/dags/* ]]; then
-              aws s3 cp "$file" "${S3_PATH}/dags/${file#airflow/dags/}"
-            fi
-          done
-
-          if [[ "$run_dbt_checks" == "true" ]]; then
-            echo "syncing dbt files"
-            echo "Number of dbt files to sync: ${#CHANGED_DBT_FILES[@]}"
-            for file in $CHANGED_DBT_FILES; do
-              aws s3 cp "$file" "${S3_PATH}/dags/${file}"
-            done
-            echo "syncing dbt target folder"
-            aws s3 sync "dbt/target" "${S3_PATH}/dags/dbt/target" --delete
-          fi
-
-          if [ "${DELETED_FILES[*]}" != "${EMPTY_ARRAY[*]}" ]; then
-            echo "Number of files to delete: ${#DELETED_FILES[@]}"
-            for file in $DELETED_FILES; do
-              if [[ "$file" == airflow/* ]]; then
-                aws s3 rm "${S3_PATH}/${file#airflow/}"
-              elif [[ "$file" == dbt/* ]]; then
-                aws s3 rm "${S3_PATH}/dags/${file}"
-              fi
-            done
-          else
-            echo "Found no deleted or renamed files."
-          fi
-
-          if [[ "$zip_plugins" == "True" ]]; then
-            echo "Creating Python Wheel..."
-            pip3 download -r "airflow/requirements.txt" -d "airflow/plugins"
-            sed -i '1d' airflow/requirements.txt
-            sed -i '1i--find-links /usr/local/airflow/plugins' airflow/requirements.txt
-            sed -i '1i--no-index' airflow/requirements.txt
-            sed -i "1i--constraint \"/usr/local/airflow/dags/constraints_${airflow_version_formatted}.txt\"" airflow/requirements.txt
-            echo "Zipping plugins..."
-            sudo apt update -y
-            sudo apt install zip -y
-            cd airflow/plugins
-            chmod -R 755 .
-            zip -r plugins.zip .
-            cd -
-            aws s3 cp "airflow/plugins/plugins.zip" "${S3_PATH}/plugins_${airflow_version_formatted}.zip"
-            aws s3 cp "airflow/requirements.txt" "${S3_PATH}/requirements_${airflow_version_formatted}.txt"
-            curl -sL "https://raw.githubusercontent.com/apache/airflow/constraints-${{ env.AIRFLOW_VERSION }}/constraints-3.11.txt" | aws s3 cp - "${S3_PATH}/dags/constraints_${airflow_version_formatted}.txt"
-          fi
-          # Always sync the dbt profile
-          echo "Syncing dbt profile..."
-          aws s3 cp "dbt/profiles.yml" "${S3_PATH}/dags/dbt/profiles.yml"
-          echo "Sync Airflow Files Complete!"
-          echo "Airflow restart needed? ${restart_airflow}"
-          echo "restart_airflow=${restart_airflow}" >> $GITHUB_OUTPUT
+      - name: sync files to s3
+        id: sync-files-to-s3
+        uses: ./.github/actions/aws-sync-files
+        with:
+          AIRFLOW_VERSION: ${{ env.AIRFLOW_VERSION }}
+          S3_PATH: ${{ env.S3_PATH }}
+          SYNC_MODE: ${{ env.SYNC_MODE }}
+          CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
+          DELETED_FILES: ${{ needs.get_changed_files.outputs.deleted_files }}
 
   dbt_tests:
     runs-on: [global-general]

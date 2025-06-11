@@ -1,0 +1,115 @@
+name: Zip Airflow Plugins and requirements and Upload to S3
+description: Zips plugins and pushes to S3
+inputs:
+  airflow_version:
+    required: true
+    description: The Airflow version
+  S3_PATH:
+    required: true
+    description: The S3 path to copy files to
+  SYNC_MODE:
+    required: true
+    description: Either changed-files or all
+  CHANGED_FILES:
+    required: false
+    description: The changed files
+  DELETED_FILES:
+    required: false
+    description: The deleted files
+  FILES_TO_SYNC:
+    required: false
+    description: The files to sync.  all | dbt | dags | airflow_infra
+
+
+runs:
+  using: "composite"
+  steps:
+    - shell: bash
+      run: |
+        echo "running with airflow_version: ${AIRFLOW_VERSION}, S3_PATH: ${S3_PATH}, SYNC_MODE: ${SYNC_MODE}, FILES_TO_SYNC: ${FILES_TO_SYNC}"
+        AIRFLOW_VERSION=${{ env.AIRFLOW_VERSION }}
+        airflow_version_formatted=${AIRFLOW_VERSION//./_}
+        restart_airflow="False"
+        zip_plugins="False"
+        has_dbt_changes="False"
+        EMPTY_ARRAY=()
+        constraints_file=constraints_${airflow_version_formatted}.txt
+
+        if [[ "${SYNC_MODE}" == "changed-files" ]]; then
+          echo "Number of airflow files to sync: ${#CHANGED_FILES[@]}"
+          if [ "${CHANGED_FILES[*]}" != "${EMPTY_ARRAY[*]}" ]; then
+            for file in $CHANGED_FILES; do
+              if [[ "$file" == airflow/startup.sh ]]; then
+                restart_airflow="True"
+                aws s3 cp airflow/startup.sh "${S3_PATH}/startup_${airflow_version_formatted}.sh"
+      
+              elif [[ "$file" == airflow/requirements.txt ]] || [[ "$file" == airflow/plugins/* ]]; then
+                restart_airflow="True"
+                zip_plugins="True"
+              
+              elif [[ "$file" == airflow/dags/* ]]; then
+                aws s3 cp "$file" "${S3_PATH}/dags/${file#airflow/dags/}"
+              
+              elif [[ "$file" == dbt/* ]]; then
+                aws s3 cp "$file" "${S3_PATH}/dags/dbt/${file#dbt/}"
+                has_dbt_changes="True"
+              fi
+            done
+          else
+            echo "Found no added or modified files"
+          fi
+
+          if [ "${DELETED_FILES[*]}" != "${EMPTY_ARRAY[*]}" ]; then
+            echo "Number of files to delete: ${#DELETED_FILES[@]}"
+            for file in $DELETED_FILES; do
+              if [[ "$file" == airflow/* ]]; then
+                aws s3 rm "${S3_PATH}/${file#airflow/}"
+              elif [[ "$file" == dbt/* ]]; then
+                aws s3 rm "${S3_PATH}/dags/${file}"
+              fi
+            done
+          else
+            echo "Found no deleted or renamed files."
+          fi
+
+          echo "copying profiles, target, and packages"
+          aws s3 cp dbt/profiles.yml ${S3_PATH}/dags/dbt/profiles.yml
+          aws s3 cp airflow/dags/dbt/target ${S3_PATH}/dags/dbt/target  --recursive
+          aws s3 cp airflow/dags/dbt/packages ${S3_PATH}/dags/dbt/packages  --recursive
+        
+        elif [[ "${SYNC_MODE}" == "all" && "${FILES_TO_SYNC}" == "all" ]]; then
+          echo "Syncing all Airflow(excluding infra files) and dbt files to ${S3_PATH}"
+          aws s3 sync airflow/dags ${S3_PATH}/dags --delete --exclude "${constraints_file}"
+
+        elif [[ "${SYNC_MODE}" == "all" && "${FILES_TO_SYNC}" == "dags" ]]; then
+          echo "Syncing dags to ${S3_PATH}"
+          aws s3 sync airflow/dags ${S3_PATH}/dags --delete --exclude "dbt/*" --exclude "${constraints_file}"
+
+        elif [[ "${SYNC_MODE}" == "all" && "${FILES_TO_SYNC}" == "dbt" ]]; then
+          echo "Syncing dbt files to ${S3_PATH}"
+          aws s3 sync airflow/dags/dbt ${S3_PATH}/dags/dbt --delete
+
+        elif [[ "${SYNC_MODE}" == "all" && "${FILES_TO_SYNC}" == "airflow_infra" ]]; then
+          zip_plugins="True"
+
+        else
+          echo "Invalid SYNC_MODE or FILES_TO_SYNC value: ${FILES_TO_SYNC}. The value must be one of: all | dbt | dags | airflow_infra"
+          exit 1
+        fi
+
+        if [[ "$zip_plugins" == "True" ]]; then
+          pip3 download -r "airflow/requirements.txt" -d "airflow/plugins"
+          sed -i '1d' airflow/requirements.txt
+          sed -i '1i--find-links /usr/local/airflow/plugins' airflow/requirements.txt
+          sed -i '1i--no-index' airflow/requirements.txt
+          sed -i '1i--constraint \"/usr/local/airflow/dags/constraints_${airflow_version_formatted}.txt\"' airflow/requirements.txt
+          sudo apt update -y
+          sudo apt install zip -y
+          cd airflow/plugins
+          chmod -R 755 .
+          zip -r plugins.zip .
+          cd -
+          aws s3 cp airflow/plugins/plugins.zip "${{ env.S3_PATH }}/plugins_${airflow_version_formatted}.zip"
+          curl -sL "https://raw.githubusercontent.com/apache/airflow/constraints-${{ env.AIRFLOW_VERSION }}/constraints-3.11.txt" | aws s3 cp - "${{ env.S3_PATH }}/dags/constraints_${airflow_version_formatted}.txt"
+          aws s3 cp airflow/requirements.txt "${{ env.S3_PATH }}/requirements_${airflow_version_formatted}.txt"
+        fi
