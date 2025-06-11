@@ -491,10 +491,12 @@ daily_digest_active as (
 engage_active_apps as (
     select
         organization_id,
+        max(iff(plugin_type = 'platform_plugins', billing_plugins_enabled, null)) as platform_plugins_enabled,
+        max(iff(plugin_type = 'platform_plugins', billing_status_changed_at, null)) as platform_billing_status_changed_at,
         listagg(distinct app_name, ', ') within group (order by app_name) as engage_apps_active_list
     from {{ ref('int_deel_hr_plugin_connections') }}
-    where is_active = true
-    group by 1
+    where is_app_active = true and is_current_record = true
+    group by organization_id
 ),
 
 org_credit_window as ( --This CTE will group by month the first and last payment made for a given org. The lag will show the last payment of the previous month
@@ -662,7 +664,6 @@ talent_partner_onbaording as (
 final as (
     select
         -- IDs
-        -- IDs
         org.organization_id,
         org.organization_uuid,
         org.creator_profile_id,
@@ -828,6 +829,7 @@ final as (
         -- https://github.com/letsdeel/backend/blob/master/controllers/engage/index.js#L53
         -- This field is being renamed to 'is_deel_plugins_enabled' to better reflect its purpose.
         pa.is_deel_plugins_enabled,
+        eaa.platform_plugins_enabled as is_deel_platform_plugins_enabled,
         pa.is_deel_peo_enabled,
         pa.is_deel_shield_enabled,
         pa.is_deel_engage_performance_enabled,
@@ -931,6 +933,7 @@ final as (
         pa.deel_hr_last_enabled_at,
         pa.global_payroll_last_enabled_at,
         pa.deel_plugins_last_enabled_at,
+        iff(eaa.platform_plugins_enabled, eaa.platform_billing_status_changed_at, null) as deel_platform_plugins_last_enabled_at,
         pa.deel_peo_last_enabled_at,
         pa.deel_shield_last_enabled_at,
         pa.deel_engage_performance_last_enabled_at,

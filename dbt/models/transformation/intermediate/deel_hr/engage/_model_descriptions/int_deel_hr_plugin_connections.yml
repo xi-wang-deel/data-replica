@@ -5,12 +5,80 @@ models:
     config:
       group: deelhr_engage_onboarding
     description: |
-      This intermediate model joins Deel Engage plugin data with Roots plugin data to create an enriched base plugin dataset
+      This intermediate model joins billing data with 1) Legacy Deel Engage plugin data with Roots plugin data 2) Platform plugin data.
 
     columns:
-      - name: plugin_installation_id
+      - name: unique_key
         description: |
-          {{ doc("int_deel_hr_plugin_connections__plugin_installation_id") }}
+          {{ doc("int_deel_hr_plugin_connections__unique_key") }}
         data_tests:
           - unique
           - not_null
+
+      - name: plugin_installation_id
+        description: |
+          {{ doc("int_deel_hr_plugin_connections__plugin_installation_id") }}
+
+      - name: status
+        description: |
+          {{ doc("int_deel_hr_plugin_connections__status") }}
+
+      - name: plugin_id
+        description: |
+          {{ doc("int_deel_hr_plugin_connections__plugin_id") }}
+
+      - name: app_name
+        description: |
+          {{ doc("int_deel_hr_plugin_connections__app_name") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_hr_plugin_connections__organization_id") }}
+
+      - name: billing_plugins_enabled
+        description: |
+          {{ doc("int_deel_hr_plugin_connections__billing_plugins_enabled") }}
+
+      - name: billing_planned_stop_on_cycle_at
+        description: |
+          {{ doc("int_deel_hr_plugin_connections__billing_planned_stop_on_cycle_at") }}
+
+      - name: billing_committed_until_cycle_at
+        description: |
+          {{ doc("int_deel_hr_plugin_connections__billing_committed_until_cycle_at") }}
+
+      - name: billing_status_changed_at
+        description: |
+          {{ doc("int_deel_hr_plugin_connections__billing_status_changed_at") }}
+
+      - name: billing_created_at
+        description: |
+          {{ doc("int_deel_hr_plugin_connections__billing_created_at") }}
+
+      - name: row_combination_valid_from
+        description: |
+          {{ doc("int_deel_hr_plugin_connections__row_combination_valid_from") }}
+
+      - name: row_combination_valid_to
+        description: |
+          {{ doc("int_deel_hr_plugin_connections__row_combination_valid_to") }}
+
+      - name: is_current_record
+        description: |
+          {{ doc("int_deel_hr_plugin_connections__is_current_record") }}
+
+      - name: is_app_active
+        description: |
+          {{ doc("int_deel_hr_plugin_connections__is_app_active") }}
+
+      - name: plugin_type
+        description: |
+          {{ doc("int_deel_hr_plugin_connections__plugin_type") }}
+
+      - name: is_slack_integration_installed
+        description: |
+          {{ doc("int_deel_hr_plugin_connections__is_slack_integration_installed") }}
+
+      - name: plugin_end_date
+        description: |
+          {{ doc("int_deel_hr_plugin_connections__plugin_end_date") }}

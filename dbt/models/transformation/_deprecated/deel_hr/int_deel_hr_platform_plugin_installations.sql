@@ -5,7 +5,8 @@
     materialized = 'table',
     unique_key = 'unique_key',
     schema = 'deel_hr',
-    tags = ['hourly', 'plugins']
+    tags = ['hourly', 'plugins'],
+    enabled = false
   )
 }}
 

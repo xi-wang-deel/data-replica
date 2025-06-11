@@ -243,6 +243,10 @@ models:
         description: |
           {{ doc("base_organization__is_deel_plugins_enabled") }}
 
+      - name: is_deel_platform_plugins_enabled
+        description: |
+          {{ doc("base_organization__is_deel_platform_plugins_enabled") }}
+
       - name: is_deel_shield_enabled
         description: |
           {{ doc("int_product_activations__is_deel_shield_enabled") }}
@@ -514,6 +518,10 @@ models:
       - name: deel_hr_last_enabled_at
         description: |
           {{ doc("base_organization__deel_hr_last_enabled_at") }}
+
+      - name: deel_platform_plugins_last_enabled_at
+        description: |
+          {{ doc("base_organization__deel_platform_plugins_last_enabled_at") }}
 
       - name: deel_peo_last_enabled_at
         description: |
@@ -894,3 +902,4 @@ models:
       - name: median_hours_to_onboard_deel_talent
         description: |
           {{ doc("base_organization__median_hours_to_onboard_deel_talent") }}
+          

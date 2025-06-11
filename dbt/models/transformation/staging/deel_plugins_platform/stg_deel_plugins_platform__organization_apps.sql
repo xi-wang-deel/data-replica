@@ -13,6 +13,7 @@ with final as (
         -- Primary Key
 
         -- IDs
+        {{ dbt_utils.generate_surrogate_key(['id', 'dbt_valid_to']) }} as unique_key,
         id as organization_app_id,
         app_id as organization_app_app_id,
         deel_organization_id as organization_app_deel_organization_id,
@@ -31,15 +32,16 @@ with final as (
 
         -- Timestamps
         updated_at as organization_app_updated_at,
-        _fivetran_synced as organization_app_fivetran_synced,
         last_permission_update_at as organization_app_last_permission_update_at,
-        created_at as organization_app_created_at
+        created_at as organization_app_created_at,
+        dbt_valid_from,
+        dbt_valid_to
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_plugins_platform', 'organization_apps') }}
+    from {{ ref('deel_plugins_platform__organization_apps_snapshot') }}
     where _fivetran_deleted = false
 )
 

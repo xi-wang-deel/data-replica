@@ -13,6 +13,7 @@ with final as (
         -- Primary Key
 
         -- IDs
+        {{ dbt_utils.generate_surrogate_key(['id', 'dbt_valid_to']) }} as unique_key,
         id as integration_id,
         oid as integration_oid,
         organization_id_old as integration_organization_id_old,
@@ -32,10 +33,11 @@ with final as (
         -- Dates
 
         -- Timestamps
-        _fivetran_synced as integration_fivetran_synced,
         updated_at as integration_updated_at,
         activated_at as integration_activated_at,
         created_at as integration_created_at,
+        dbt_valid_from,
+        dbt_valid_to,
 
         -- Semi-structured data
         settings as integration_settings,
@@ -43,7 +45,7 @@ with final as (
 
         -- Other
 
-    from {{ source('deel_plugins_platform', 'integrations') }}
+    from {{ ref('deel_plugins_platform__integrations_snapshot') }}
     where _fivetran_deleted = false
 )
 

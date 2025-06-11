@@ -7,12 +7,15 @@ models:
     description: |
       This staging file is for preparing the raw.deel_plugins_platform.integrations source for downstream data modeling.
     columns:
-      - name: integration_id
-        description: |
-          {{ doc("stg_deel_plugins_platform__integrations__integration_id") }}
+      - name: unique_key
+        description: Unique key for each integration_id and dbt_valid_to timestamp status.
         data_tests:
           - unique
           - not_null
+          
+      - name: integration_id
+        description: |
+          {{ doc("stg_deel_plugins_platform__integrations__integration_id") }}
       
       - name: integration_oid
         description: |
@@ -45,10 +48,6 @@ models:
       - name: integration_fivetran_deleted
         description: |
           {{ doc("stg_deel_plugins_platform__integrations__integration_fivetran_deleted") }}
-      
-      - name: integration_fivetran_synced
-        description: |
-          {{ doc("stg_deel_plugins_platform__integrations__integration_fivetran_synced") }}
       
       - name: integration_updated_at
         description: |

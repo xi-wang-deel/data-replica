@@ -5,7 +5,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_hr',
-    tags = ['hourly', 'plugins']
+    tags = ['daily', 'plugins']
     )
 }}
 
@@ -23,26 +23,42 @@ with date_spine as (
         and date > '2020-10-19'
 ),
 
-plugin_connections as (
-    select *
+legacy_and_plugin_platform as (
+    select {{ dbt_utils.star(ref('int_deel_hr_plugin_connections'), except=['unique_key']) }}
     from {{ ref('int_deel_hr_plugin_connections') }}
-    where created_at is not null
+),
+
+joined as (
+
+    select
+        d.date,
+        d.is_month_last_day_or_now,
+        p.plugin_installation_id,
+        p.status,
+        p.plugin_id,
+        p.app_name,
+        p.organization_id,
+        p.is_app_active,
+        p.billing_plugins_enabled,
+        p.billing_status_changed_at,
+        p.billing_planned_stop_on_cycle_at,
+        p.billing_committed_until_cycle_at,
+        p.billing_created_at,
+        p.is_slack_integration_installed,
+        p.plugin_type,
+        p.is_current_record,
+        p.row_combination_valid_to as record_valid_to
+
+    from date_spine as d
+        left join legacy_and_plugin_platform as p
+            on d.date between p.row_combination_valid_from::date and coalesce(p.row_combination_valid_to, current_date)
 ),
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['d.date', 'pc.plugin_installation_id']) }} as unique_key,
-        d.date,
-        d.is_month_last_day_or_now,
-        pc.plugin_installation_id,
-        pc.status,
-        pc.app_name,
-        pc.organization_id
-    from
-        date_spine as d
-        left join plugin_connections as pc
-            on d.date between pc.created_at and coalesce(pc.plugin_end_date, current_date)
+        {{ dbt_utils.generate_surrogate_key(['date', 'organization_id', 'plugin_id', 'record_valid_to']) }} as unique_key,
+        *
+    from joined
 )
 
-select *
-from final
+select * from final

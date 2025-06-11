@@ -12,3 +12,73 @@ models:
         data_tests:
           - unique
           - not_null
+        description: |
+          {{ doc("fact_deel_hr_plugins_connection_activity__unique_key") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("fact_deel_hr_plugins_connection_activity__organization_id") }}
+
+      - name: plugin_id
+        description: |
+          {{ doc("fact_deel_hr_plugins_connection_activity__plugin_id") }}
+
+      - name: plugin_installation_id
+        description: |
+          {{ doc("fact_deel_hr_plugins_connection_activity__plugin_installation_id") }}
+
+      - name: app_name
+        description: |
+          {{ doc("fact_deel_hr_plugins_connection_activity__app_name") }}
+
+      - name: billing_plugins_enabled
+        description: |
+          {{ doc("fact_deel_hr_plugins_connection_activity__billing_plugins_enabled") }}
+
+      - name: date
+        description: |
+          {{ doc("fact_deel_hr_plugins_connection_activity__date") }}
+
+      - name: is_app_active
+        description: |
+          {{ doc("fact_deel_hr_plugins_connection_activity__is_app_active") }}
+
+      - name: is_current_record
+        description: |
+          {{ doc("fact_deel_hr_plugins_connection_activity__is_current_record") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("fact_deel_hr_plugins_connection_activity__is_month_last_day_or_now") }}
+
+      - name: is_slack_integration_installed
+        description: |
+          {{ doc("fact_deel_hr_plugins_connection_activity__is_slack_integration_installed") }}
+
+      - name: plugin_type
+        description: |
+          {{ doc("fact_deel_hr_plugins_connection_activity__plugin_type") }}
+
+      - name: status
+        description: |
+          {{ doc("fact_deel_hr_plugins_connection_activity__status") }}
+
+      - name: unique_key
+        description: |
+          {{ doc("fact_deel_hr_plugins_connection_activity__unique_key") }}
+
+      - name: billing_committed_until_cycle_at
+        description: |
+          {{ doc("fact_deel_hr_plugins_connection_activity__billing_committed_until_cycle_at") }}
+
+      - name: billing_created_at
+        description: |
+          {{ doc("fact_deel_hr_plugins_connection_activity__billing_created_at") }}
+
+      - name: billing_planned_stop_on_cycle_at
+        description: |
+          {{ doc("fact_deel_hr_plugins_connection_activity__billing_planned_stop_on_cycle_at") }}
+
+      - name: billing_status_changed_at
+        description: |
+          {{ doc("fact_deel_hr_plugins_connection_activity__billing_status_changed_at") }}

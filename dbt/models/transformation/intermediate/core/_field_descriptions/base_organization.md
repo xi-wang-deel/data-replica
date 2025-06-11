@@ -310,6 +310,10 @@ Email of the team managers
 Timestamp of creation
 {% enddocs %}
 
+{% docs base_organization__deel_platform_plugins_last_enabled_at %}
+Timestamp for when Platform Plugins was last enabled in Admin.
+{% enddocs %}
+
 {% docs base_organization__deel_engage_last_enabled_at %}
 Timestamp for when Deel Engage was enabled for the Organization, as shown in Product Activation tab in Admin
 {% enddocs %}
@@ -395,6 +399,10 @@ TRUE If the organization has at least one entity with USP (embedded payroll) ena
 
 {% docs base_organization__is_deel_plugins_enabled %}
 A boolean which indicates if the Deel Engage Plugins activation flow has been completed
+{% enddocs %}
+
+{% docs base_organization__is_deel_platform_plugins_enabled %}
+For plugin_type = 'platform_plugins' it pulls the plugin enabled status from billing
 {% enddocs %}
 
 {% docs base_organization__organization_admin_user_ids %}

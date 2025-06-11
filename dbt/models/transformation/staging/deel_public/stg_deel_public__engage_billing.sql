@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'deel_public',
-    unique_key = 'engage_billing_id',
+    unique_key = 'unique_key',
     tags = ['hourly']
   )
 }}
@@ -14,6 +14,7 @@
 with final as (
     select
         -- IDs
+        {{ dbt_utils.generate_surrogate_key(['id', 'dbt_valid_to']) }} as unique_key,
         id as engage_billing_id,
         organization_id,
 
@@ -37,9 +38,10 @@ with final as (
         updated_at,
         trial_start_date,
         trial_end_date,
-        _fivetran_synced
+        dbt_valid_from,
+        dbt_valid_to
 
-    from {{ source('deel_public', 'engage_billings') }}
+    from {{ ref('deel_public__engage_billing_snapshot') }}
     where
         _fivetran_deleted = false
 )

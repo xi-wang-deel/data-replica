@@ -7,12 +7,16 @@ models:
     description: |
       This staging file is for preparing the raw.deel_plugins_platform.organization_apps source for downstream data modeling.
     columns:
-      - name: organization_app_id
-        description: |
-          {{ doc("stg_deel_plugins_platform__organization_apps__organization_app_id") }}
+      - name: unique_key
+        description: Unique key for each organization_app_id and dbt_valid_to timestamp status.
         data_tests:
           - unique
           - not_null
+
+      - name: organization_app_id
+        description: |
+          {{ doc("stg_deel_plugins_platform__organization_apps__organization_app_id") }}
+          
       - name: organization_app_app_id
         description: |
           {{ doc("stg_deel_plugins_platform__organization_apps__organization_app_app_id") }}
@@ -40,11 +44,7 @@ models:
       - name: organization_app_updated_at
         description: |
           {{ doc("stg_deel_plugins_platform__organization_apps__organization_app_updated_at") }}
-      
-      - name: organization_app_fivetran_synced
-        description: |
-          {{ doc("stg_deel_plugins_platform__organization_apps__organization_app_fivetran_synced") }}
-      
+            
       - name: organization_app_last_permission_update_at
         description: |
           {{ doc("stg_deel_plugins_platform__organization_apps__organization_app_last_permission_update_at") }}
