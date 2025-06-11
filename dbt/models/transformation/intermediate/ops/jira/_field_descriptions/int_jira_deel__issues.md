@@ -3222,6 +3222,24 @@ Source: JIRA  -customfield_10203 or  customfield_10412-
 Business Owner: .
 {% enddocs %}
 
+{% docs int_jira_deel_issues__group_category %}
+A derived grouping used to categorize JIRA issues into broader support categories for reporting and analysis.
+
+This dimension prioritizes mappings defined in the `jira_groups_mapping` table based on the owning team or transformed issue type. If the issue's project key is one of `'OSHD'`, `'COHD'`, or `'ENGESC'` (i.e., key Service Desk projects), it will use:
+- The group category from `jira_groups_mapping` using the field `team_owning_the_request`
+- If no match is found, it will fall back to the mapping from the `sop_team_transformed_issue_type` field
+
+If the project key does **not** match any of those three, the value defaults to `'Other'`.
+
+This helps standardize issues into consistent categories such as:
+- `"Product Support"`
+- `"Tech Support"`
+- `"Other"`
+
+Useful for building consistent dashboards and reports across various service desk teams.
+
+{% enddocs %}
+
 {% docs int_jira_deel_issues__incorrectly_requested %}
 Service Desk: When ticket is declined, indicates to which team should have been requested instead -
 label: Incorrectly Requested - Which Team should have received it instead - 

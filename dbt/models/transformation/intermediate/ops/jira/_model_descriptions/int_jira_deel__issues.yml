@@ -2214,6 +2214,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__legal_request_type") }}
 
+      - name: group_category
+        description: |
+          {{ doc("int_jira_deel_issues__group_category") }}
+
       - name: incorrectly_requested
         description: |
           {{ doc("int_jira_deel_issues__incorrectly_requested") }}

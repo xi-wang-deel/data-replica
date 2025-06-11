@@ -75,9 +75,8 @@ tickets as (
 jira_escalations as (
     select
         jira.*,
+        concat(jira.jira_project_key, ' -- ', jira.issue_type) as custom_project_key_issue_type,
         users.zendesk_user_id as first_incorrectly_escalated_zendesk_user_id,
-        split(jira.issue_type, ' - ')[0]::text as issue_type_team,
-        lower(replace(issue_type_team, ' ', '_')) as group_category,
         lower(replace(jira.correct_team, ' ', '_')) as correct_team_formatted,
         'wrong_team_should_be_' || correct_team_formatted as incorrect_escalation_reason
     from {{ ref('int_zendesk_support_deel__jira_links') }} as jira
@@ -118,7 +117,7 @@ moved_tickets as (
     from tickets
     where escalated_from_ticket_id is not null
 
-    union
+    union distinct
 
     select distinct
         null as linked_ticket_id,
@@ -127,7 +126,7 @@ moved_tickets as (
         'escalation' as movement_type
     from jira_escalations
 
-    union
+    union distinct
 
     select distinct
         ticket_id as linked_ticket_id,
@@ -138,7 +137,7 @@ moved_tickets as (
     where transferred_from_ticket_id is not null
 
 
-    union
+    union distinct
 
     select distinct
         ticket_id as linked_ticket_id,
@@ -187,7 +186,7 @@ movements as (
         c.linked_ticket_id,
         c.escalated_issue_key as linked_issue_key,
         coalesce(l.first_group_level, 'L3') as moved_to_level,
-        coalesce(l.first_group_subcategory, l.first_group_category, j.group_category) as moved_to_group,
+        coalesce(l.first_group_subcategory, l.first_group_category, j.custom_project_key_issue_type) as moved_to_group,
         'zendesk' as moved_from_tool,
         iff(c.escalated_issue_key is not null, 'jira', 'zendesk') as moved_to_tool,
         c.chain_depth,

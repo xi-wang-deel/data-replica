@@ -112,6 +112,10 @@ models:
         description: |
           {{ doc("jira_deel_issue__issue_type") }}
 
+      - name: custom_issue_type
+        description: |
+          {{ doc("jira_deel_issue__custom_issue_type") }}
+
       - name: parent_id
         description: |
           {{ doc("jira_deel_issue__parent_id") }}

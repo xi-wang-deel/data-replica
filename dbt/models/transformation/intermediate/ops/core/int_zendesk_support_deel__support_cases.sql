@@ -102,7 +102,8 @@ ticket_movement_and_linked_ticket_metrics as (
         max(case when e.event_category_activity_rank_desc = 1 then e.event_ending_value_raw::string end) as last_movement_linked_id,
         max(case when e.event_category_activity_rank_desc = 1 then e.event_ending_value_name end) as last_movement_to_group,
         max(case when e.event_category_activity_rank_desc = 1 then e.movement_event_moved_to_tool end) as last_movement_to_tool,
-        max(case when e.event_category_activity_rank_desc = 1 then t.last_group_category_ever end) as last_group_category,
+        max(case when e.event_category_activity_rank_desc = 1 then coalesce(t.last_group_category_ever, ji.group_category, 'N/A') end)
+            as last_group_category,
         array_agg(distinct case when e.movement_event_moved_to_tool = 'zendesk' then e.event_ending_value_raw::string end) as ticket_ids,
         array_agg(distinct case when e.movement_event_moved_to_tool = 'jira' then e.event_ending_value_raw::string end) as issue_keys,
         listagg(e.event_ending_value_name, ', ') within group (order by e.event_started_at) as groups_list,
@@ -124,6 +125,8 @@ ticket_movement_and_linked_ticket_metrics as (
         int_events_history as e
         left join int_tickets as t
             on e.event_ending_value_raw::string = t.ticket_id::string
+        left join int_jira_issues as ji
+            on e.event_ending_value_raw::string = ji.issue_key::string
 
     where e.is_movement_event_category = true
 

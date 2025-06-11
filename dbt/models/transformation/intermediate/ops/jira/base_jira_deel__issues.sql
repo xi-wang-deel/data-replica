@@ -123,6 +123,7 @@ final as (
         status_category.name as status_category,
         status.status_name,
         issue_type.issue_type,
+        replace(split(issue_type.issue_type, ' - ')[0]::text, ' ', '_') as custom_issue_type,
         request_type.name as form_name,
         assignee.user_name as assignee_name,
         assignee.email as assignee_email,

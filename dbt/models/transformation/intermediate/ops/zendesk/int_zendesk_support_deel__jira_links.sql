@@ -30,6 +30,7 @@ jira_datapoints as (
         ji.status_category,
         coalesce(ji.team_owning_the_request, ji.sop_team) as team_owning_the_request,
         ji.issue_type,
+        ji.group_category,
         ji.resolved_at,
         i.first_incorrectly_escalated_at,
         i.first_incorrectly_escalated_user_id,
@@ -55,6 +56,7 @@ final as (
         ji.status_category,
         ji.team_owning_the_request,
         ji.issue_type,
+        ji.group_category,
         ji.correct_team,
 
         -- Numerics

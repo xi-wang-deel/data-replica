@@ -36,6 +36,10 @@ models:
         description: |
           {{ doc("jira_deel_issue__issue_type") }}
 
+      - name: group_category
+        description: |
+          {{ doc("int_jira_deel_issues__group_category") }}
+
       - name: jira_issue_key
         description: |
           {{ doc("int_zendesk_support_deel__jira_links__jira_issue_key") }}

@@ -51,3 +51,8 @@ sources:
       - name: gsheet_ops_workbench_tasks
       - name: gsheet_ops_slas_targets
       - name: safeguard_payroll_cycles
+
+  - name: google_sheets_inhouse_ingestion
+    database: RAW
+    tables:
+      - name: jira_groups

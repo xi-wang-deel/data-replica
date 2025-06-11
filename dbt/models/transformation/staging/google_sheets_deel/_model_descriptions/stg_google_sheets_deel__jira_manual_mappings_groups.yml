@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__jira_manual_mappings_groups
+    config:
+      group: ops
+    description: |
+      Data Owner: Javier Gamboa
+      This model maps  JIRA  team customfields with  standarized manual groups/departments mappings.
+      Gsheet documentation link: https://docs.google.com/spreadsheets/d/1seJv660TuglDcnmOLxmA8eMAImec6aWqapBXu1JwI30/edit?gid=1982640455#gid=1982640455
+
+    columns:
+      - name: pk
+        description: |
+          {{ doc("stg_google_sheets_deel_jira_manual_mappings_groups__pk") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: field_name
+        description: |
+          {{ doc("stg_google_sheets_deel_jira_manual_mappings_groups__field_name") }}
+
+      - name: field_value
+        description: |
+          {{ doc("stg_google_sheets_deel_jira_manual_mappings_groups__field_value") }}
+
+      - name: group_category
+        description: |
+          {{ doc("stg_google_sheets_deel_jira_manual_mappings_groups__group_category") }}
+
+      - name: inserted_at
+        description: |
+          {{ doc("stg_google_sheets_deel_jira_manual_mappings_groups__inserted_at") }}

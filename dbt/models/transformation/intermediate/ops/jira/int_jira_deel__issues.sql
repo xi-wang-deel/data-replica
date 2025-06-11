@@ -69,6 +69,11 @@ sentry_issues as (
     from {{ ref('stg_sentry__project_issue') }}
 ),
 
+jira_groups_mapping as (
+    select *
+    from {{ ref('stg_google_sheets_deel__jira_manual_mappings_groups') }}
+),
+
 active_issue_field_history_fields as ( --retrieve all active_issue_field_history fields
     select
         {{ dbt_utils.star(from=ref('base_jira_deel__customfields'),
@@ -534,6 +539,7 @@ final as ( -- final to combine all CTEs
         ilspr.status_category,
         ilspr.status_name,
         ilspr.issue_type,
+        ilspr.custom_issue_type, --used for group_category mapping
         ilspr.parent_id,
         ilspr.reporter_groups,
         ilspr.form_name,
@@ -1097,6 +1103,11 @@ final as ( -- final to combine all CTEs
                 then aifhf.legal_request_type
             else ilspr.issue_type
         end as legal_request_type,
+        iff(
+            ilspr.project_key in ('OSHD', 'COHD', 'ENGESC'),
+            coalesce(jgm.group_category, jgm2.group_category, jgm3.group_category, concat(ilspr.project_key, ' - Other')),
+            'Other JIRA Projects'
+        ) as group_category,
         aifhf.incorrectly_requested,
         aifhf.corresponding_type_of_this_request,
         aifhf.oshd_gap_type,
@@ -1529,6 +1540,20 @@ final as ( -- final to combine all CTEs
             on aifhf.customfield_14925_sentry_issue_link = si.project_issue_sentry_link
         left join csat_agent as csat
             on ilspr.issue_id = csat.issue_id
+        left join jira_groups_mapping as jgm
+            on
+                aifhf.team_owning_the_request = jgm.field_value
+                and jgm.field_name = 'team_owning_the_request'
+        left join jira_groups_mapping as jgm2
+            on
+                aifhf.sop_team = jgm2.field_value
+                and jgm2.field_name = 'sop_team'
+        left join jira_groups_mapping as jgm3
+            on
+                ilspr.custom_issue_type = jgm3.field_value
+                and jgm3.field_name = 'transformed_issue_type'
+
+
 )
 
 select final.* rename resolved_at_coalesce as resolved_at

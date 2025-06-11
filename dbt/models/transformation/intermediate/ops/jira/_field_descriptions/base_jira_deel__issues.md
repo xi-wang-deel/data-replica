@@ -1,4 +1,3 @@
-
 # base_jira_deel__issues
 
 {% docs base_jira_deel_issues__is_user_group_dev %}
@@ -37,4 +36,16 @@ Business Owner: Mateus Meneghini.
 Service Desk:  The first time an issue was added to a sprint -
 Source: JIRA  -1st customfield_10020 time in issue_multiselect_history - 
 Business Owner: .
+{% enddocs %}
+
+{% docs jira_deel_issue__custom_issue_type %}
+A normalized version of the issue type name, used for grouping issues by teams at a higher level.
+
+This field takes the original `issue_type` (e.g., `"Payroll - Salary"`), extracts the first part before the hyphen (e.g., `"Payroll"`), and replaces any spaces with underscores (e.g., `"Feature Request"` becomes `"Feature_Request"`). This ensures consistent naming for analysis and easier filtering or grouping in dashboards.
+
+Examples:
+- `"Payroll - Salary"` → `"Payroll"`
+- `"Feature Request - Platform"` → `"Feature_Request"`
+
+Useful for aggregating issue types without environment-specific or team-specific suffixes.
 {% enddocs %}

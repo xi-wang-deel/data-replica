@@ -80,7 +80,12 @@ Array of the issue keys that the support case passes through
 {% enddocs %}
 
 {% docs int_zendesk_support_deel__support_cases__last_group_category %}
-Current group category on the last ticket of the support case
+The group category associated with the last linked ticket in a support case.
+
+For Zendesk tickets: This is the group category mapped to the last group in Zendesk in our internal spreadsheet.
+For Jira tickets: This is the mapped group category linked to the fields 'Team Owning the Request' or 'SOP Team' fields in internal spreadsheets as long as the Issue belongs to projects OSHD, COHD, or Engineer Escalations.
+If it does not belong to any of these projects, it will be assigned an 'Other JIRA Project' value.
+If the issue was deleted or its not synced in our Warehouse will be assigned the value 'N/A'
 {% enddocs %}
 
 {% docs int_zendesk_support_deel__support_cases__last_movement_to_group %}
