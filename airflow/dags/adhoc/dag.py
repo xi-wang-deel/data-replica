@@ -13,7 +13,7 @@ default_args = {
 }
 
 dag = DAG(
-    dag_id=get_current_folder_name(),  # adhoc
+    dag_id=get_current_folder_name(),  # adhoc dag
     schedule_interval=None,
     tags=["manual", "adhoc"],
     default_args=default_args,

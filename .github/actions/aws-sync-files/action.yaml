@@ -81,8 +81,8 @@ runs:
 
           echo "copying profiles, target, and packages"
           aws s3 cp dbt/profiles.yml ${S3_PATH}/dags/dbt/profiles.yml
-          aws s3 cp airflow/dags/dbt/target ${S3_PATH}/dags/dbt/target  --recursive
-          aws s3 cp airflow/dags/dbt/packages ${S3_PATH}/dags/dbt/packages  --recursive
+          # aws s3 cp airflow/dags/dbt/target ${S3_PATH}/dags/dbt/target  --recursive
+          # aws s3 cp airflow/dags/dbt/packages ${S3_PATH}/dags/dbt/packages  --recursive
         
         elif [[ "${SYNC_MODE}" == "all" && "${FILES_TO_SYNC}" == "all" ]]; then
           echo "Syncing all Airflow(excluding infra files) and dbt files to ${S3_PATH}"

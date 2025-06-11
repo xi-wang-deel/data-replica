@@ -1,4 +1,4 @@
--- stg_deel_wiki__jira_ticket_status_changes.sql
+-- stg_deel_wiki__jira_ticket_status_changes
 
 {{
   config(
