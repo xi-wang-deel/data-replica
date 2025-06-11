@@ -101,7 +101,7 @@ deel_engage as (
         round(coalesce(sum((revenues.arr_in_usd)), 0), 2) as total_deel_engage_arr
     from {{ ref('fact_revenues_base') }} as revenues
     where
-        revenues.revenue_date >= ((dateadd('month', -1, date_trunc('month', current_date()))))
+        date_trunc('month', revenues.revenue_date) = date_trunc('month', current_date) - interval '1 Month'
         and revenues.new_revenue_stream = 'Deel Engage'
     group by 1, 2
 ),
