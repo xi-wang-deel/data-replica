@@ -38,7 +38,7 @@ final as (
         "configuration_status" as configuration_status,
         "configured_at" as configured_at,
         "contract_id" as contract_id,
-        "created_at" as created_at,
+        "created_at"::timestamp as created_at,
         "delivered_on" as delivered_on,
         "delivery_address_id" as delivery_address_id,
         "delivery_pending_at" as delivery_pending_at,
