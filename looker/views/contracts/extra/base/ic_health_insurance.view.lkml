@@ -73,6 +73,20 @@ view: ic_health_insurance {
     group_label: "IDs"
   }
 
+  dimension: number_of_dependents {
+    type: number
+    sql: ${TABLE}.number_of_dependents ;;
+    description: "The number of dependents that the main person has for the given health insurance"
+    group_label: "IC Health Insurance Info"
+  }
+
+  dimension: total_invoice_amount_in_usd {
+    type: number
+    sql: ${TABLE}.total_invoice_amount_in_usd ;;
+    description: "The inovice amount in USD for the given health insurance. If there are multiple line items assoicated with the given health insurance, these are summed."
+    group_label: "IC Health Insurance Info"
+  }
+
   dimension: status {
     type: string
     sql: ${TABLE}.status ;;
@@ -163,6 +177,36 @@ view: ic_health_insurance {
     group_label: "IC Health Insurance Info"
   }
 
+#}
+
+#################
+#--- MEASURES ---#
+#################
+
+#{
+  measure: count_health_insurance_enrollements {
+    type: count_distinct
+    sql: ${health_insurance_enrollment_id} ;;
+    description: "Number of unique health insurane enrollements"
+  }
+
+  measure: count_contracts {
+    type: count_distinct
+    sql: ${contract_id} ;;
+    description: "Number of unique contracts"
+  }
+
+  measure: count_hris_profile_ids {
+    type: count_distinct
+    sql: ${contract_id} ;;
+    description: "Number of unique HRIS Profiles"
+  }
+
+  measure: Total_number_of_dependents {
+    type: sum
+    sql: ${number_of_dependents} ;;
+    description: "Number of depenedents for the given health insurance"
+  }
 #}
 
 }
