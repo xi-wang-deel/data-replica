@@ -163,6 +163,10 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_payins__tms_reconciliation_id") }}
 
+      - name: ns_invoice_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_invoice_id") }}
+
       - name: dbt_valid_to
         description: |
           {{ doc("common_fields__dbt_valid_to") }}

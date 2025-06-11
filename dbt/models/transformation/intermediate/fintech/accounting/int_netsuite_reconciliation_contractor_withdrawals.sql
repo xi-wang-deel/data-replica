@@ -609,8 +609,8 @@ transaction_netsuite_only as (
         null as amount_usd,
         ns.lc_amount as ns_amount_lc,
         ns.usd_amount as ns_amount_usd,
-        ns.lc_amount as diff_lc,
-        ns.usd_amount as diff_usd,
+        -ns.lc_amount as diff_lc,
+        -ns.usd_amount as diff_usd,
 
         -- Booleans
         null as is_contractor_blocked,
@@ -755,13 +755,13 @@ final as ( /* final table */
                 ns_external_id like 'CONTRACTOR_WITHDRAWAL_FEES_RECOGNITION:%' or ns_external_id like 'CONTRACTOR_WITHDRAWAL:%'
                 then 'Case 13: Possible failed withdrawal un-matched'
             when ns_external_id like 'CARD_ORDERED:%' then 'Case 14: Card ordered transaction'
+            when source = 'netsuite_only' and failed_payout_financial_transaction_id is not null then 'Case 15: Failed withdrawal match'
             when is_netsuite_profile_in_contractor_balance = false then
                 case
-                    when ns_is_ns_automated_creation = false then 'Case 15.00: Netsuite profile_id not in contractor balance (manual upload)'
-                    when ns_profile_id = 94040 then 'Case 15.01: Netsuite profile_id not in contractor balance (shield profile)'
-                    else 'Case 15.02: Netsuite profile_id not in contractor balance (others)'
+                    when ns_is_ns_automated_creation = false then 'Case 16.00: Netsuite profile_id not in contractor balance (manual upload)'
+                    when ns_profile_id = 94040 then 'Case 16.01: Netsuite profile_id not in contractor balance (shield profile)'
+                    else 'Case 16.02: Netsuite profile_id not in contractor balance (others)'
                 end
-            when source = 'netsuite_only' and failed_payout_financial_transaction_id is not null then 'Case 16: Failed withdrawal match'
             when source = 'netsuite_only' and is_netsuite_only_with_existing_reconciliation = false then 'Case 17: Un-valid tms reconciliation_id'
             else 'Case 99: other'
         end as match_case_description,

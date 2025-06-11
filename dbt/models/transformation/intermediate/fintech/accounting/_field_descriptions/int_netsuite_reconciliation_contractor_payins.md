@@ -145,6 +145,10 @@ Boolean indicating if the transaction has been reconciled in tms
 Id of the tms reconciliation
 {% enddocs %}
 
+{% docs int_netsuite_reconciliation_contractor_payins__ns_invoice_id %}
+Id of the invoice on netsuite
+{% enddocs %}
+
 {% docs int_netsuite_reconciliation_contractor_payins__tms_transaction_date %}
 Date of the transaction creation in tms
 {% enddocs %}
