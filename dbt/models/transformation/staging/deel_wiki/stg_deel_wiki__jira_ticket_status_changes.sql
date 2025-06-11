@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'deel_wiki',
     unique_key = 'maintenance_status_change_id',
     tags = ['daily']
@@ -22,10 +22,11 @@ with final as (
         -- Timestamps
         created_at::timestamp_tz as status_change_created_at,
         lead(status_change_created_at) over (partition by maintenance_ticket_id order by status_change_created_at) as next_status_change_created_at,
-        _fivetran_synced
+        flow_published_at::timestamp_tz as _fivetran_synced, -- To be removed: This key was kept for downstream backward compatibility
+        flow_published_at::timestamp_tz as _record_synced_at
 
-    from {{ source('wiki_deel', 'jira_ticket_status_changes') }}
-    where _fivetran_deleted = false
+    from {{ source('wikijs_deel_stream', 'jira_ticket_status_changes') }}
+    where "_meta/op" != 'd'
 )
 
 select *

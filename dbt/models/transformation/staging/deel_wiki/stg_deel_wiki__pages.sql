@@ -45,7 +45,8 @@ with final as (
         try_to_date(publishstartdate) as page_publish_start_date,
         try_to_date(publishenddate) as page_publish_end_date,
         kb_deleted_at as page_deleted_at,
-        _fivetran_synced,
+        flow_published_at::timestamp_tz as _fivetran_synced, -- To be removed: This key was kept for downstream backward compatibility
+        flow_published_at::timestamp_tz as _record_synced_at,
 
 
         -- Semi-structured data
@@ -53,8 +54,8 @@ with final as (
         render as page_html_render,
         split(page_path, '/') as page_path_array
 
-    from {{ source('wiki_public', 'pages') }}
-    where _fivetran_deleted = false
+    from {{ source('wikijs_public_stream', 'pages') }}
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -13,7 +13,7 @@ with final as (
     select
         -- IDs
         id as table_id,
-        -- Strings
+        -- Strings 
         'sorted_public' as table_db,
         table_schema,
         table_name,

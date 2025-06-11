@@ -29,13 +29,14 @@ with final as (
         -- Timestamps
         created_at,
         updated_at,
-        _fivetran_synced
+        flow_published_at::timestamp_tz as _fivetran_synced, -- To be removed: This key was kept for downstream backward compatibility
+        flow_published_at::timestamp_tz as _record_synced_at
 
 
         -- Semi-structured data
 
-    from {{ source('wiki_public', 'tags') }}
-    where _fivetran_deleted = false
+    from {{ source('wikijs_public_stream', 'tags') }}
+    where "_meta/op" != 'd'
 )
 
 select *

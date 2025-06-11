@@ -1,7 +1,8 @@
 version: 2
 
 sources:
-  - name: wiki_deel
+
+  - name: wikijs_deel_stream
     database: RAW
     tables:
       - name: conversations
@@ -12,9 +13,7 @@ sources:
       - name: jira_ticket_status_changes
       - name: maintenance_cycles
 
-
-
-  - name: wiki_public
+  - name: wikijs_public_stream
     database: RAW
     tables:
       - name: groups
@@ -27,7 +26,7 @@ sources:
       - name: pagehistorytags
       - name: settings
 
-  - name: wiki_dbutils
+  - name: wikijs_dbutils_stream
     database: RAW
     tables:
       - name: database_model_details

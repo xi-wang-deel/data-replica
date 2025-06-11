@@ -30,13 +30,14 @@ with final as (
 
         -- Timestamps
         created_at as page_feedback_created_at,
-        _fivetran_synced
+        flow_published_at::timestamp_tz as _fivetran_synced, -- To be removed: This key was kept for downstream backward compatibility
+        flow_published_at::timestamp_tz as _record_synced_at
 
 
         -- Semi-structured data
 
-    from {{ source('wiki_deel', 'page_feedbacks') }}
-    where _fivetran_deleted = false
+    from {{ source('wikijs_deel_stream', 'page_feedbacks') }}
+    where "_meta/op" != 'd'
 )
 
 select *

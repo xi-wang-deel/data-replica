@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'deel_wiki',
     tags = ['hourly']
   )
@@ -88,8 +88,8 @@ with final as (
         -- Timestamps
         created_at::timestamp as created_at
 
-    from {{ source('wiki_deel', 'conversations') }}
-    where _fivetran_deleted = false
+    from {{ source('wikijs_deel_stream', 'conversations') }}
+    where "_meta/op" != 'd'
 
 )
 

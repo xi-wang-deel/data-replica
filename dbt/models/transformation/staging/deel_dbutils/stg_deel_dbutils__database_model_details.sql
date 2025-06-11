@@ -20,7 +20,7 @@ with final as (
         column_name,
         data_type,
         comment,
-        -- Numerics
+        -- Numerics 
 
         -- Booleans
 

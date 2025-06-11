@@ -81,8 +81,8 @@ with final as (
         pages as deel_kb_pages,
         metadata
 
-    from {{ source('wiki_deel', 'conversation_content') }}
-    where _fivetran_deleted = false
+    from {{ source('wikijs_deel_stream', 'conversation_content') }}
+    where "_meta/op" != 'd'
 
 )
 

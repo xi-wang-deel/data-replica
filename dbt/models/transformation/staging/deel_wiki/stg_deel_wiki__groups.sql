@@ -38,15 +38,16 @@ with final as (
         -- Timestamps
         createdat::timestamp_tz as group_created_at,
         updatedat::timestamp_tz as group_updated_at,
-        _fivetran_synced,
+        flow_published_at::timestamp_tz as _fivetran_synced, -- To be removed: This key was kept for downstream backward compatibility
+        flow_published_at::timestamp_tz as _record_synced_at,
 
 
         -- Semi-structured data
         permissions as group_permissions,
         pagerules as group_page_rules
 
-    from {{ source('wiki_public', 'groups') }}
-    where _fivetran_deleted = false
+    from {{ source('wikijs_public_stream', 'groups') }}
+    where "_meta/op" != 'd'
 )
 
 select *

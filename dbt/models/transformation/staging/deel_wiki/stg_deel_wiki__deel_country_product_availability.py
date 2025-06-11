@@ -62,6 +62,8 @@ def parse_html_table(page_html, schema, session) -> DataFrame:
     df = session.create_dataframe(rows, schema=schema)
     df = df.withColumn("extracted_at", F.current_timestamp())
 
+    df.show()
+
     return df
 
 
