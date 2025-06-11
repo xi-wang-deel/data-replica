@@ -111,6 +111,52 @@ view: dim_whitelabel_resellers {
     description: "Deel AI settings per profile type."
   }
 
+  dimension: custom_domain_url {
+    type: string
+    sql: ${TABLE}.custom_domain_url ;;
+    group_label: "custom domain"
+    description: "The requested custom domain URL."
+  }
+
+  dimension: custom_domain_status {
+    type: string
+    sql: ${TABLE}.custom_domain_status ;;
+    group_label: "custom domain"
+    description: "The status of the custom domain request, can be `pending` or `approved`."
+  }
+
+  dimension_group: custom_domain_request_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    group_label: "custom domain"
+    sql: ${TABLE}.custom_domain_request_created_at ;;
+    description: "Timestamp when custom domain request was created."
+  }
+
+  dimension_group: custom_domain_request_updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    group_label: "custom domain"
+    sql: ${TABLE}.custom_domain_request_updated_at ;;
+    description: "Timestamp when custom domain request was last updated."
+  }
+
   dimension_group: organization_created_at {
     type: time
     timeframes: [
