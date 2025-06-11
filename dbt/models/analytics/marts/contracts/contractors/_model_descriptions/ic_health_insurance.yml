@@ -79,3 +79,11 @@ models:
       - name: cancelled_at
         description: |
           {{ doc("deel_public_health_insurance_enrollments__cancelled_at") }}
+
+      - name: number_of_dependents
+        description: |
+          {{ doc("ic_health_insurance__number_of_dependents") }}
+
+      - name: total_invoice_amount_in_usd
+        description: |
+          {{ doc("ic_health_insurance__total_invoice_amount_in_usd") }}

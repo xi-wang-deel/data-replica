@@ -26,6 +26,10 @@ models:
         description: |
           {{ doc("stg_deel_public_service_reports__period_id") }}
 
+      - name: health_insurance_id
+        description: |
+          {{ doc("stg_deel_public_service_reports__health_insurance_id") }}
+
       - name: amount
         description: |
           {{ doc("deel_public_service_reports__amount") }}

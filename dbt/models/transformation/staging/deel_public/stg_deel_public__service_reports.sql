@@ -27,6 +27,7 @@ with final as (
         hris_monthly_snapshot_id,
         public_id,
         travel_insurance_id,
+        health_insurance_id,
 
         -- Strings
         description,
@@ -44,7 +45,8 @@ with final as (
         -- Semi-structured data
 
     from {{ source('deel_public', 'servicereports') }}
-    where _fivetran_deleted = false
+    where
+        _fivetran_deleted = false
         and deleted_at is null
 )
 

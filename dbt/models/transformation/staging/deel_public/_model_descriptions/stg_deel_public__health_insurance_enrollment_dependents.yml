@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: stg_deel_public__health_insurance_enrollment_dependents
+    config:
+      group: contractors
+    description: |
+
+      DEV Owner: Fabio Percivaldi, Extra Team
+
+      Staging model for ic health insurance enorollements that are made for the dependents of the main subscriber.
+
+    columns:    
+      - name: health_insurance_enrollment_dependents_id
+        description: |
+          {{ doc("stg_deel_public__health_insurance_enrollment_dependents__health_insurance_enrollment_dependents_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: health_insurance_enrollment_id
+        description: |
+          {{ doc("stg_deel_public__health_insurance_enrollment_dependents__health_insurance_enrollment_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__health_insurance_enrollment_dependents__organization_id") }}
+
+      - name: external_member_id
+        description: |
+          {{ doc("stg_deel_public__health_insurance_enrollment_dependents__external_member_id") }}
+
+      - name: first_name
+        description: |
+          {{ doc("stg_deel_public__health_insurance_enrollment_dependents__first_name") }}
+
+      - name: last_name
+        description: |
+          {{ doc("stg_deel_public__health_insurance_enrollment_dependents__last_name") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_deel_public__health_insurance_enrollment_dependents__email") }}
+
+      - name: gender
+        description: |
+          {{ doc("stg_deel_public__health_insurance_enrollment_dependents__gender") }}
+
+      - name: relationship
+        description: |
+          {{ doc("stg_deel_public__health_insurance_enrollment_dependents__relationship") }}
+
+      - name: price_when_subscribed
+        description: |
+          {{ doc("stg_deel_public__health_insurance_enrollment_dependents__price_when_subscribed") }}
+
+      - name: next_invoicing_date
+        description: |
+          {{ doc("stg_deel_public__health_insurance_enrollment_dependents__next_invoicing_date") }}
+
+      - name: birthdate
+        description: |
+          {{ doc("stg_deel_public__health_insurance_enrollment_dependents__birthdate") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__health_insurance_enrollment_dependents__created_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__health_insurance_enrollment_dependents__created_at") }}

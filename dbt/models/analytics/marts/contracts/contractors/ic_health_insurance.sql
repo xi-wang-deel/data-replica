@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     unique_key = 'health_insurance_enrollment_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'contracts',
@@ -13,36 +13,40 @@
 with final as (
     select
         -- IDs
-        health_insurance_enrollment_id,
-        public_id,
-        contract_id,
-        plan_id,
-        hris_profile_id,
-        group_id,
-        external_member_id,
+        hei.health_insurance_enrollment_id,
+        hei.public_id,
+        hei.contract_id,
+        hei.plan_id,
+        hei.hris_profile_id,
+        hei.group_id,
+        hei.external_member_id,
 
         -- Strings
-        status,
-        enrollment_type,
-        plan_type,
+        hei.status,
+        hei.enrollment_type,
+        hei.plan_type,
 
         -- Numerics
-        price_when_subscribed,
+        hei.price_when_subscribed,
+        count(heid.health_insurance_enrollment_dependents_id) as number_of_dependents,
+        sum(sr.amount) as total_invoice_amount_in_usd,
 
         -- Booelans
-        is_worldwide,
-
-        -- Numerics
-        price_when_subscribed,
+        hei.is_worldwide,
 
         -- Dates
-        next_invoicing_date,
-        start_date,
+        hei.next_invoicing_date,
+        hei.start_date,
 
         -- Timestamps
-        created_at,
-        updated_at
-    from {{ ref('stg_deel_public__health_insurance_enrollments') }}
+        hei.created_at,
+        hei.updated_at
+    from {{ ref('stg_deel_public__health_insurance_enrollments') }} as hei
+        left join {{ ref('stg_deel_public__health_insurance_enrollment_dependents') }} as heid
+            on hei.health_insurance_enrollment_id = heid.health_insurance_enrollment_id
+        left join {{ ref('stg_deel_public__service_reports') }} as sr
+            on hei.health_insurance_enrollment_id = sr.health_insurance_id
+    group by all
 )
 
 select *

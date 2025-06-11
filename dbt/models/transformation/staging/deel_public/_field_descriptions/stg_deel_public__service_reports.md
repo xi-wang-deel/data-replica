@@ -47,3 +47,7 @@ Timestamp when the service report record is deleted
 {% docs stg_deel_public_service_reports__guarantee_id %}
 ID of the guarantee
 {% enddocs %}
+
+{% docs stg_deel_public_service_reports__health_insurance_id %}
+Fk to the health_insurance_enrollments table
+{% enddocs %}
