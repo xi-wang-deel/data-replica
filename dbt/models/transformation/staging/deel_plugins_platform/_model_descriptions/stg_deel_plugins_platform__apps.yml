@@ -38,10 +38,6 @@ models:
         description: |
           {{ doc("stg_deel_plugins_platform__apps__app_namespace") }}
       
-      - name: app_fivetran_deleted
-        description: |
-          {{ doc("stg_deel_plugins_platform__apps__app_fivetran_deleted") }}
-      
       - name: app_enabled
         description: |
           {{ doc("stg_deel_plugins_platform__apps__app_enabled") }}

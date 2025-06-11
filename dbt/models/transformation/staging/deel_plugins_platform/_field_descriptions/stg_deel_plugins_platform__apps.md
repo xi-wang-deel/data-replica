@@ -28,10 +28,6 @@ The permissions associated with the app in the plugins platform.
 The namespace of the app in the plugins platform.
 {% enddocs %}
 
-{% docs stg_deel_plugins_platform__apps__app_fivetran_deleted %}
-Indicates whether the app has been deleted in Fivetran.
-{% enddocs %}
-
 {% docs stg_deel_plugins_platform__apps__app_enabled %}
 Indicates whether the app is enabled in the plugins platform.
 {% enddocs %}

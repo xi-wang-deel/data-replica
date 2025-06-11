@@ -26,7 +26,6 @@ with final as (
         -- Numerics
 
         -- Booleans
-        _fivetran_deleted as app_fivetran_deleted,
         enabled as app_enabled,
 
         -- Dates
