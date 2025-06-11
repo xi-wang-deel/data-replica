@@ -35,7 +35,7 @@ final as (
         tl.subsidiary_id,
         t.entity_id as transaction_entity_id,
         case
-            when cu.external_id_type in ('contractor') then cu.external_id
+            when cu.external_id_type in ('contractor', 'client') then cu.external_id
             when et.external_id_type in ('internal_contractor') then split_part(et.external_id, ':', 2)
             when ve.external_id_type in ('vendor') then split_part(ve.external_id, ':', 2)
         end as profile_id,

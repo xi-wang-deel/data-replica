@@ -95,6 +95,10 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__is_contractor_blocked") }}
 
+      - name: ns_is_ns_automated_creation
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_is_ns_automated_creation") }}
+
       - name: is_tms_reconciled
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__is_tms_reconciled") }}

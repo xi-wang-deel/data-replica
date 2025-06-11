@@ -21,6 +21,7 @@ netsuite_by_reconciliation as ( /* ns group by reconcilation and transaction */
         profile_id as ns_profile_id,
         reconciliation_id as ns_reconciliation_id,
         transaction_date as ns_transaction_date,
+        is_ns_automated_creation as ns_is_ns_automated_creation,
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
         array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
@@ -39,6 +40,7 @@ netsuite_by_repayment as ( /* ns group by repayment and transaction */
         profile_id as ns_profile_id,
         transaction_id as ns_transaction_id,
         transaction_date as ns_transaction_date,
+        is_ns_automated_creation as ns_is_ns_automated_creation,
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
         array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
@@ -57,6 +59,7 @@ netsuite_by_payout_fee as ( /* ns group by early payout fee id and transaction *
         profile_id as ns_profile_id,
         transaction_id as ns_transaction_id,
         transaction_date as ns_transaction_date,
+        is_ns_automated_creation as ns_is_ns_automated_creation,
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
         array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
@@ -74,6 +77,7 @@ netsuite_by_advance_repayment as ( /* ns group by early payout fee id and transa
         external_id as ns_external_id,
         profile_id as ns_profile_id,
         transaction_date as ns_transaction_date,
+        is_ns_automated_creation as ns_is_ns_automated_creation,
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
         array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
@@ -166,6 +170,7 @@ payout_withdrawals as (  /* source: payout_withdrawals -  contractor withdrawals
 
         -- Booleans
         b.is_contractor_blocked,
+        ns.ns_is_ns_automated_creation,
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         coalesce(b.tms_reconciliation_id is not null, false) as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
@@ -175,7 +180,7 @@ payout_withdrawals as (  /* source: payout_withdrawals -  contractor withdrawals
         -- Dates
         ns.ns_transaction_date,
         b.tms_transaction_date,
-        coalesce(b.tms_transaction_date::date, b.paid_at::date) as platform_date,
+        b.accounting_transaction_at::date as platform_date,
 
         -- Timestamps
         b.paid_at
@@ -222,6 +227,7 @@ payout_client_refund as ( /* source: payout_client_refund - refunds joined with 
 
         -- Booleans
         b.is_contractor_blocked,
+        ns.ns_is_ns_automated_creation,
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         coalesce(b.tms_reconciliation_id is not null, false) as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
@@ -231,7 +237,7 @@ payout_client_refund as ( /* source: payout_client_refund - refunds joined with 
         -- Dates
         ns.ns_transaction_date,
         b.tms_transaction_date,
-        b.paid_at::date as platform_date,
+        b.accounting_transaction_at::date as platform_date,
 
         -- Timestamps
         b.paid_at
@@ -282,6 +288,7 @@ early_payout_revenue as ( /* source: early_payout_revenues -  */
 
         -- Booleans
         b.is_contractor_blocked,
+        ns.ns_is_ns_automated_creation,
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         coalesce(b.tms_reconciliation_id is not null, false) as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
@@ -291,7 +298,7 @@ early_payout_revenue as ( /* source: early_payout_revenues -  */
         -- Dates
         ns.ns_transaction_date,
         b.tms_transaction_date,
-        b.paid_at::date as platform_date,
+        b.accounting_transaction_at::date as platform_date,
 
         -- Timestamps
         b.paid_at
@@ -337,6 +344,7 @@ deel_advance_payout_and_fee as ( /* source: deel_advance_payout_and_fee -  */
 
         -- Booleans
         b.is_contractor_blocked,
+        ns.ns_is_ns_automated_creation,
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         coalesce(b.tms_reconciliation_id is not null, false) as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
@@ -346,7 +354,7 @@ deel_advance_payout_and_fee as ( /* source: deel_advance_payout_and_fee -  */
         -- Dates
         ns.ns_transaction_date,
         b.tms_transaction_date,
-        b.paid_at::date as platform_date,
+        b.accounting_transaction_at::date as platform_date,
 
         -- Timestamps
         b.paid_at
@@ -391,6 +399,7 @@ payout_null_subtype as ( /* source: payout_null_subtype  */
 
         -- Booleans
         b.is_contractor_blocked,
+        false as ns_is_ns_automated_creation,
         false as has_same_profile_id,
         null as is_tms_reconciled,
         false as is_amount_consistent,
@@ -400,7 +409,7 @@ payout_null_subtype as ( /* source: payout_null_subtype  */
         -- Dates
         null as ns_transaction_date,
         b.tms_transaction_date,
-        b.paid_at::date as platform_date,
+        b.accounting_transaction_at::date as platform_date,
 
         -- Timestamps
         b.paid_at
@@ -446,6 +455,7 @@ lc_pair_advance_out as ( /* source: lc_pair_advance_out  */
 
         -- Booleans
         b.is_contractor_blocked,
+        false as ns_is_ns_automated_creation,
         false as has_same_profile_id,
         null as is_tms_reconciled,
         false as is_amount_consistent,
@@ -455,7 +465,7 @@ lc_pair_advance_out as ( /* source: lc_pair_advance_out  */
         -- Dates
         null as ns_transaction_date,
         b.tms_transaction_date,
-        b.paid_at::date as platform_date,
+        b.accounting_transaction_at::date as platform_date,
 
         -- Timestamps
         b.paid_at
@@ -520,6 +530,7 @@ payout_transaction_not_implemented as (
 
         -- Booleans
         b.is_contractor_blocked,
+        false as ns_is_ns_automated_creation,
         false as has_same_profile_id,
         null as is_tms_reconciled,
         false as is_amount_consistent,
@@ -529,7 +540,7 @@ payout_transaction_not_implemented as (
         -- Dates
         null as ns_transaction_date,
         b.tms_transaction_date,
-        b.paid_at::date as platform_date,
+        b.accounting_transaction_at::date as platform_date,
 
         -- Timestamps
         b.paid_at
@@ -603,6 +614,7 @@ transaction_netsuite_only as (
 
         -- Booleans
         null as is_contractor_blocked,
+        ns.is_ns_automated_creation as ns_is_ns_automated_creation,
         null as has_same_profile_id,
         null as is_tms_reconciled,
         null as is_amount_consistent,
@@ -621,15 +633,6 @@ transaction_netsuite_only as (
 
     from load_netsuite as ns
         left join netsuite_transaction_in_platform as t on ns.transaction_id = t.ns_transaction_id
-        left join netsuite_failed_withdrawals_fees_recognition as ffr
-            on
-                ns.external_id like 'CONTRACTOR_WITHDRAWAL_FEES_RECOGNITION:%'
-                and ffr.withdrawal_id
-                = iff(ns.external_id like 'CONTRACTOR_WITHDRAWAL_FEES_RECOGNITION:%', regexp_substr(ns.external_id, '[0-9]+'), null)
-        left join netsuite_failed_withdrawals as fw
-            on
-                ns.external_id like 'CONTRACTOR_WITHDRAWAL:%'
-                and ns.reconciliation_id = fw.withdrawal_reconciliation_id
         left join {{ ref('int_fintech_payout_failed_and_returned') }} as pfr
             on
                 ns.reconciliation_id = pfr.reconciliation_id_payout
@@ -639,9 +642,6 @@ transaction_netsuite_only as (
     where
         t.ns_transaction_id is null
         and ns.usd_amount < 0
-        -- Filter out the failed withdrawals, reconciled in failed withdrawals dashboard
-        and ffr.withdrawal_id is null
-        and fw.withdrawal_reconciliation_id is null
 ),
 
 unioned_platform_and_netsuite as (
@@ -755,7 +755,12 @@ final as ( /* final table */
                 ns_external_id like 'CONTRACTOR_WITHDRAWAL_FEES_RECOGNITION:%' or ns_external_id like 'CONTRACTOR_WITHDRAWAL:%'
                 then 'Case 13: Possible failed withdrawal un-matched'
             when ns_external_id like 'CARD_ORDERED:%' then 'Case 14: Card ordered transaction'
-            when is_netsuite_profile_in_contractor_balance = false then 'Case 15: Netsuite profile_id not in contractor balance'
+            when is_netsuite_profile_in_contractor_balance = false then
+                case
+                    when ns_is_ns_automated_creation = false then 'Case 15.00: Netsuite profile_id not in contractor balance (manual upload)'
+                    when ns_profile_id = 94040 then 'Case 15.01: Netsuite profile_id not in contractor balance (shield profile)'
+                    else 'Case 15.02: Netsuite profile_id not in contractor balance (others)'
+                end
             when source = 'netsuite_only' and failed_payout_financial_transaction_id is not null then 'Case 16: Failed withdrawal match'
             when source = 'netsuite_only' and is_netsuite_only_with_existing_reconciliation = false then 'Case 17: Un-valid tms reconciliation_id'
             else 'Case 99: other'
@@ -771,6 +776,7 @@ final as ( /* final table */
 
         -- Booleans
         is_contractor_blocked,
+        ns_is_ns_automated_creation,
         has_same_profile_id,
         is_amount_consistent,
         is_tms_reconciled,

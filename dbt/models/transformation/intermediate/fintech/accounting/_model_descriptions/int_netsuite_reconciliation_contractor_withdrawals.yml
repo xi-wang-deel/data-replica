@@ -97,6 +97,10 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__is_amount_consistent") }}
 
+      - name: ns_is_ns_automated_creation
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_is_ns_automated_creation") }}
+
       - name: is_withdrawal_with_many_reconciliations
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__is_withdrawal_with_many_reconciliations") }}

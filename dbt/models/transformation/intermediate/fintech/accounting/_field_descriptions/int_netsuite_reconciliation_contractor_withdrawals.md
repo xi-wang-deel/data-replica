@@ -85,6 +85,10 @@ Flags if withdrawal is reconciled with tms transaction
 Boolean indicating if the contractor is blocked on platform
 {% enddocs %}
 
+{% docs int_netsuite_reconciliation_contractor_withdrawals__ns_is_ns_automated_creation %}
+Boolean indicating if the transaction was automatically uploaded on netsuite
+{% enddocs %}
+
 {% docs int_netsuite_reconciliation_contractor_withdrawals__is_withdrawal_with_many_reconciliations %}
 Flag if the withdrawal has many reconciliations
 {% enddocs %}

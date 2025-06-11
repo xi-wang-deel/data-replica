@@ -22,6 +22,10 @@ snapshots:
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_payins__has_same_profile_id") }}
 
+      - name: ns_is_ns_automated_creation
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_is_ns_automated_creation") }}
+
       - name: ns_profile_id
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_payins__ns_profile_id") }}
