@@ -44,6 +44,7 @@ with final as (
         sla_time_seconds_historic,
         high_priority,
         time_to_last_reopened_seconds,
+        number_of_sales_credits,
 
         -- Booleans
         is_breached_sla,

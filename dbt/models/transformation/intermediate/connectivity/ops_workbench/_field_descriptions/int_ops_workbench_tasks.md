@@ -92,3 +92,7 @@ Indicates if the task was concluded by system or user.
 {% docs int_ops_workbench_tasks__custom_fields_details %}
 JSON object mapping each custom field name to its corresponding value for the task.
 {% enddocs %}
+
+{% docs int_ops_workbench_tasks__number_of_sales_credits %}
+Count of unique sales credits linked to a Workbench task.
+{% enddocs %}

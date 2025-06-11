@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_deel_public__my_sales_ops_workbench_extras
+    config:
+      group: connectivity
+    description: |
+      Staging model for MySales Workbench extras, mapping tasks to credit IDs with source and type info.
+    columns:
+      - name: my_sales_ops_workbench_extra_id
+        description: |
+          {{ doc("common_fields__pk") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: source_id
+        description: |
+          {{ doc("stg_deel_public__my_sales_ops_workbench_extras__source_id") }}
+
+      - name: credit_id
+        description: |
+          {{ doc("stg_deel_public__my_sales_ops_workbench_extras__credit_id") }}
+    
+      - name: my_sales_source
+        description: |
+          {{ doc("stg_deel_public__my_sales_ops_workbench_extras__my_sales_source") }}
+        data_tests:
+          - accepted_values:
+              values: ['arr', 'bookings']
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C089V7M657X'}
+
+      - name: source_type
+        description: |
+          {{ doc("stg_deel_public__my_sales_ops_workbench_extras__source_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}
+
+      - name: meta_data
+        description: |
+          {{ doc("stg_deel_public__my_sales_ops_workbench_extras__meta_data") }}

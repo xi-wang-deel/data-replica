@@ -217,6 +217,18 @@ custom_fields_aggregated as (
     group by 1
 ),
 
+task_credits as (  -- mysales credits per task
+    select
+        tasks.task_id,
+        count(distinct mysales.credit_id) as number_of_credits
+    from {{ ref('stg_deel_ops_workbench__ops_workbench_tasks') }} as tasks
+    inner join {{ ref('stg_deel_public__my_sales_ops_workbench_extras') }} as mysales
+        on tasks.source_id = mysales.source_id
+        and mysales.credit_id is not null
+    group by 1
+),
+
+
 final as (
     select
         -- IDs
@@ -270,6 +282,7 @@ final as (
         tasks.sla_time_seconds_historic,
         tasks.high_priority,
         datediff(second, reopened.last_closed_or_completed_at, reopened.last_reopened_at) as time_to_last_reopened_seconds,
+        coalesce(task_credits.number_of_credits, 0) as number_of_sales_credits,
 
         -- Dates
 
@@ -313,6 +326,7 @@ final as (
             on tasks.task_id = custom_fields_aggregated.task_id
         left join {{ ref('stg_deel_ops_workbench__custom_task_statuses') }} as custom_task_statuses
             on tasks.custom_task_status_id = custom_task_statuses.custom_task_status_id
+        left join task_credits on tasks.task_id = task_credits.task_id
     where
         tasks.created_at > '2023-09-05 12:30' --select tasks that were created after the introduction of ops_workbench_task_logs table --noqa
 )
