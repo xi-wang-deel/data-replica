@@ -2554,6 +2554,13 @@ explore: rpt_payroll_processing_time_spent_per_cycle {
     sql_on: ${rpt_payroll_processing_time_spent_per_cycle.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
   }
 
+  join: fact_admin_tags {
+    view_label: "Organization Tag"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_payroll_entities.organization_id} = ${fact_admin_tags.organization_id}  ;;
+    fields: [is_pay_group, fact_admin_tags.is_tlc_client, fact_admin_tags.tag_name, fact_admin_tags.tag_id, fact_admin_tags.admin_org_link]
+  }
 }
 
 explore: derived_gp_contract_movements_sankey {
@@ -2578,6 +2585,14 @@ explore: derived_payroll_payslips_per_prm {
     type: left_outer
     relationship: many_to_one
     sql_on: ${derived_payroll_payslips_per_prm.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
+  join: fact_admin_tags {
+    view_label: "Organization Tag"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_legal_entity.organization_id} = ${fact_admin_tags.organization_id}  ;;
+    fields: [is_pay_group, fact_admin_tags.is_tlc_client, fact_admin_tags.tag_name, fact_admin_tags.tag_id, fact_admin_tags.admin_org_link]
   }
 }
 
