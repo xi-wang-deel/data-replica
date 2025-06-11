@@ -180,6 +180,22 @@ view: tickets{
     description: "Product Vertical mapped to the Root Cause assigned by the AI prompt. The RC is taken from the official enablement Master List"
   }
 
+  dimension: ai_ticket_issue_summary {
+    label: "Ticket Issue Summary AI"
+    group_label: "Root Cause AI"
+    type: string
+    sql: ${TABLE}.ai_ticket_issue_summary ;;
+    description: "AI generated summary of the issues discussed in the ticket. This is automatically performed for all Support zendesk tickets, as opposed to agent triggered AI summary."
+  }
+
+  dimension: ai_ticket_issue_itemised {
+    label: "Ticket Issue Itemised AI"
+    group_label: "Root Cause AI"
+    type: string
+    sql: ${TABLE}.ai_ticket_issue_itemised ;;
+    description: "AI generated detailed breakdown of the issues discussed in the ticket. This is automatically performed for all Support zendesk tickets, as opposed to agent triggered AI summary."
+  }
+
   dimension: ai_rca_summary {
     label: "RCA Summary AI"
     group_label: "Root Cause AI"
@@ -2440,35 +2456,35 @@ view: tickets{
     }
 
     dimension: ai_sentiment {
-      group_label: "AI"
+      group_label: "Zendesk AI"
       label: "AI Sentiment"
       type: string
       sql: ${TABLE}.ai_sentiment ;;
-      description: "AI assigns a sentiment to the customer messages in the conversation"
+      description: "AI assigns a sentiment to the customer messages in the conversation. This is a solution deployed by the Apps & Automation team within Zendesk tool itself."
     }
 
     dimension: ai_sentiment_reasoning {
-      group_label: "AI"
+      group_label: "Zendesk AI"
       label: "AI Sentiment Reasoning"
       type: string
       sql: ${TABLE}.ai_sentiment_reasoning ;;
-      description: "AI assigns a reason for the sentiment it assigned to the customer messages in the conversation"
+      description: "AI assigns a reason for the sentiment it assigned to the customer messages in the conversation. This is a solution deployed by the Apps & Automation team within Zendesk tool itself."
     }
 
     dimension: ai_summary {
-      group_label: "AI"
-      label: "AI Summary"
+      group_label: "Zendesk AI"
+      label: "Agent triggered AI Summary"
       type: string
       sql: ${TABLE}.ai_summary ;;
-      description: "AI summary of the ticket."
+      description: "AI summary of the ticket. This is generated upon agents request and provides a summary of the ticket for the agent. This is a solution deployed by the Apps & Automation team within Zendesk tool itself."
     }
 
     dimension: ai_sentiment_comment_count {
-      group_label: "AI"
+      group_label: "Zendesk AI"
       label: "AI Sentiment Comment Count"
       type: number
       sql: ${TABLE}.ai_sentiment_comment_count ;;
-      description: "Number of customer Comments the AI analyzed to assign a Sentiment to the conversation. "
+      description: "Number of customer Comments the AI analyzed to assign a Sentiment to the conversation. This is a solution deployed by the Apps & Automation team within Zendesk tool itself."
     }
 
     dimension: vensure_issue_reporter_name_and_department {
