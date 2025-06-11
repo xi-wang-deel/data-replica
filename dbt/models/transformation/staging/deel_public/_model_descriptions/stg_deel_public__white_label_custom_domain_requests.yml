@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_deel_public__white_label_custom_domain_requests
+    config:
+      group: connectivity
+    description: |
+      This table holds Whitelabel custom domain requests.
+
+    columns:
+      - name: custom_domain_request_id
+        description: |
+          {{ doc("stg_deel_public__white_label_custom_domain_requests__custom_domain_request_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__white_label_custom_domain_requests__organization_id") }}
+        data_tests:
+          - unique
+
+      - name: requested_by_profile_id
+        description: |
+          {{ doc("stg_deel_public__white_label_custom_domain_requests__requested_by_profile_id") }}
+
+      - name: jira_ticket_id
+        description: |
+          {{ doc("stg_deel_public__white_label_custom_domain_requests__jira_ticket_id") }}
+
+      - name: custom_domain_url
+        description: |
+          {{ doc("stg_deel_public__white_label_custom_domain_requests__custom_domain_url") }}
+
+      - name: custom_domain_status
+        description: |
+          {{ doc("stg_deel_public__white_label_custom_domain_requests__custom_domain_status") }}
+        data_tests:
+          - accepted_values:
+              values: ['pending', 'approved']
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C089V7M657X'}
+
+      - name: custom_domain_request_created_at
+        description: |
+          {{ doc("stg_deel_public__white_label_custom_domain_requests__custom_domain_request_created_at") }}
+
+      - name: custom_domain_request_updated_at
+        description: |
+          {{ doc("stg_deel_public__white_label_custom_domain_requests__custom_domain_request_updated_at") }}

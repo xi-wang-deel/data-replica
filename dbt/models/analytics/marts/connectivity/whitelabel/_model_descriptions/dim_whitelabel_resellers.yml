@@ -78,3 +78,19 @@ models:
       - name: deel_ai_settings
         description: |
           {{ doc("int_whitelabel_ai_feature_settings__deel_ai_settings") }}
+
+      - name: custom_domain_url
+        description: |
+          {{ doc("stg_deel_public__white_label_custom_domain_requests__custom_domain_url") }}
+
+      - name: custom_domain_status
+        description: |
+          {{ doc("stg_deel_public__white_label_custom_domain_requests__custom_domain_status") }}
+      
+      - name: custom_domain_request_created_at
+        description: |
+          {{ doc("stg_deel_public__white_label_custom_domain_requests__custom_domain_request_created_at") }}
+
+      - name: custom_domain_request_updated_at
+        description: |
+          {{ doc("stg_deel_public__white_label_custom_domain_requests__custom_domain_request_updated_at") }}

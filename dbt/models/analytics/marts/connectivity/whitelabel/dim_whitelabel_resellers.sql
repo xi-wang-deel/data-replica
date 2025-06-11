@@ -7,7 +7,6 @@
     tags = ['bi_daily']
 ) }}
 
-
 with resellers as (
 
     select
@@ -60,6 +59,18 @@ combined as (
 
 ),
 
+custom_domains as (
+
+    select
+        organization_id,
+        custom_domain_url,
+        custom_domain_status,
+        custom_domain_request_created_at,
+        custom_domain_request_updated_at
+    from {{ ref('stg_deel_public__white_label_custom_domain_requests') }}
+
+),
+
 final as (
 
     select
@@ -81,6 +92,12 @@ final as (
         ai_settings.profile_types_ai_disabled,
         ai_settings.deel_ai_settings,
 
+        -- Custom domain details
+        custom_domains.custom_domain_url,
+        custom_domains.custom_domain_status,
+        custom_domains.custom_domain_request_created_at,
+        custom_domains.custom_domain_request_updated_at,
+
         org.created_at as organization_created_at,
         combined.whitelabel_enabled_at,
         combined.reseller_tagged_at
@@ -90,6 +107,8 @@ final as (
             on combined.organization_id = org.organization_id
         left join ai_settings
             on combined.organization_id = ai_settings.organization_id
+        left join custom_domains
+            on combined.organization_id = custom_domains.organization_id
 
 )
 
