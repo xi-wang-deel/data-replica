@@ -709,3 +709,7 @@ models:
       - name: time_in_role_bucket
         description: |
           {{ doc('dim_deel_employees_hris_cleaned__time_in_role_bucket') }}
+
+      - name: company_tax_id
+        description: |
+          {{ doc("stg_deel_public__profile__company_tax_id") }}

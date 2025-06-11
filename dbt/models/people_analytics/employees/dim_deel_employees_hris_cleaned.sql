@@ -618,6 +618,17 @@ job_changes as (
     qualify row_number() over (partition by wi.worker_id order by s.changed_at desc) = 1
 ),
 
+company_tax_ids as (
+    select
+        w.contract_id,
+        p.company_tax_id
+    from workers_info as w
+        inner join {{ ref('stg_deel_public__contract') }} as c
+            on w.contract_id = c.contract_oid
+        inner join {{ ref('stg_deel_public__profile') }} as p
+            on c.contractor_profile_id = p.profile_id
+),
+
 final as (
     select
         wi.* exclude gender,
@@ -753,6 +764,7 @@ final as (
         ti.tax_doc_name,
         ti.tax_doc_number,
         si.ssn,
+        ip.company_tax_id,
         (coalesce(wi.contract_start_date, wi.worker_start_date) > current_date) as is_future_contract,
         case when ci.contract_type_main != 'ic' then cr.worker_flc_multiplier else 1 end as flc_multiplier,
         case when ci.contract_type_main != 'ic' then cr.annual_benefits_plan_cost_usd else 0 end as annual_benefits_plan_cost,
@@ -802,7 +814,8 @@ final as (
             on wi.contract_id = g.contract_id
         left join job_changes as jc
             on wi.worker_id = jc.worker_id
-
+        left join company_tax_ids as ip
+            on wi.contract_id = ip.contract_id
     where
         wi.contract_status not in ('cancelled', 'rejected')
         and coalesce(ci.actual_end_date > wi.contract_start_date, true)
