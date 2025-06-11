@@ -214,6 +214,14 @@ models:
       description: |
         {{ doc("zendesk_support_deel_tickets__ai_summary") }}
 
+    - name: ai_ticket_issue_summary
+      description: |
+        {{ doc("stg_data_science_deel__zendesk_ticket_summary__issue_summary") }}
+
+    - name: ai_ticket_issue_itemised
+      description: |
+          {{ doc("stg_data_science_deel__zendesk_ticket_summary__issue_itemised") }}
+
     - name: all_tags_aggregated
       description: |
         {{ doc("base_zendesk_support_deel__tickets__all_tags_aggregated") }}

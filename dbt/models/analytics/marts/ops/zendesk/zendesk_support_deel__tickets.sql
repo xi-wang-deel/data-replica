@@ -300,6 +300,8 @@ select
     t.ai_sentiment,
     t.ai_sentiment_reasoning,
     t.ai_summary,
+    t.ai_ticket_issue_summary,
+    t.ai_ticket_issue_itemised,
     t.reason_for_fast_lane,
     t.proactive_call_rejection_reason,
     t.proactive_call_rejection_reason_other,

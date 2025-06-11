@@ -47,6 +47,14 @@ ai_rca_grouping as (
     from {{ ref('stg_data_science_deel__zd_l1_rca_groups') }}
 ),
 
+ ai_zendesk_ticket_summary as (
+    select
+        ticket_id,
+        issue_summary,
+        issue_itemised
+    from {{ ref('stg_data_science_deel__zendesk_ticket_summary') }}
+),
+
 satisfaction_ratings as (
     select
         csat.*,
@@ -271,6 +279,8 @@ final as (
         t.ai_product_team,
         t.ai_product_vertical,
         airca.ai_rca_summary,
+        azts.issue_summary as ai_ticket_issue_summary,
+        azts.issue_itemised as ai_ticket_issue_itemised,
         t.internal_help_reason,
         t.why_sla_missed,
         t.how_easy_difficult_was_this_to_handle,
@@ -553,6 +563,8 @@ final as (
             on t.ticket_id = aisat.ticket_id
         left join ai_rca_grouping as airca
             on t.ticket_id = airca.ticket_id
+        left join ai_zendesk_ticket_summary as azts
+            on t.ticket_id = azts.ticket_id
         left join payroll_communication_center as pcc
             on t.ticket_id = pcc.zendesk_ticket_id
         left join payroll_affected_employee as pae
