@@ -329,16 +329,6 @@ explore: fact_deel_hr_plugins_connection_activity {
   }
 }
 
-explore: dim_deel_hr_plugins_connections {
-  view_label: "Plugin Connections"
-  join: dim_organization {
-    type: left_outer
-    view_label: "Organization"
-    relationship: many_to_one
-    sql_on: ${dim_deel_hr_plugins_connections.organization_id} = ${dim_organization.organization_id} ;;
-  }
-}
-
 
 explore: fact_hris_profile_monthly {
   view_label: "» Fact HRIS profile monthly"
@@ -590,13 +580,6 @@ explore: deel_hr {
     sql_on: ${fact_deel_hr_plugins_connection_activity.organization_id} = ${deel_hr.organization_id} ;;
   }
 
-  join: dim_deel_hr_plugins_connections {
-
-    view_label: "Plugins - Connections"
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${dim_deel_hr_plugins_connections.organization_id} = ${deel_hr.organization_id} ;;
-  }
 
   join: dim_hris_organization_demographic_configs {
 
@@ -660,14 +643,6 @@ explore: deel_hr {
     type: left_outer
     relationship: one_to_many
     sql_on: ${fact_hiring_salary_insight_reports.organization_id} = ${deel_hr.organization_id} ;;
-  }
-
-  join: dim_deel_hr_platform_plugin_installations {
-
-    view_label: "Plugins - Platform Plugins Integrations"
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${dim_deel_hr_platform_plugin_installations.organization_id} = ${deel_hr.organization_id} ;;
   }
 
   ######## 3. VIEWS JOINED AT HRIS PROFILE LEVEL
