@@ -194,6 +194,13 @@ view: reconciliation_contractor_withdrawals {
     description: "Flag if NS and platform profile_id are the same"
   }
 
+  dimension: ns_is_ns_automated_creation {
+    type: yesno
+    group_label: " Boolean"
+    sql: ${TABLE}.ns_is_ns_automated_creation ;;
+    description: "Boolean indicating if the transaction was automatically uploaded on netsuite"
+  }
+
   dimension: is_amount_consistent {
     type: yesno
     group_label: " Boolean"

@@ -88,6 +88,7 @@ view: +reconciliation_contractor_withdrawals {
         ns_amount_usd,
         diff_lc,
         diff_usd,
+        ns_is_ns_automated_creation,
         has_same_profile_id,
         is_amount_consistent,
         is_tms_reconciled,
@@ -174,6 +175,17 @@ view: +reconciliation_contractor_withdrawals {
     sql:
       iff(coalesce(${is_date_within_parameters}, false) or coalesce(${is_ns_date_within_parameters}, false), true, false) ;;
     description: "If either deposit date or NS Date are within the Min/Max Date Parameters."
+  }
+
+  dimension: cut_off_status {
+    type: string
+    sql: case
+            when ${is_date_within_parameters} = true and ${is_ns_date_within_parameters} = true then 'Platform In | NS In'
+            when ${is_date_within_parameters} = true and ${is_ns_date_within_parameters} = false then 'Platform In | NS Out'
+            when ${is_date_within_parameters} = false and ${is_ns_date_within_parameters} = true then 'Platform Out | NS In'
+            else 'Others'
+         end ;;
+    description: "Categorizes the cut off status based on date in parameters."
   }
 
 #}
@@ -282,6 +294,23 @@ view: +reconciliation_contractor_withdrawals {
     description: "Total difference between deposit usd_amount and ns_usd_amount"
     drill_fields: [detail*]
   }
+
+  measure: total_platform_in_cutoff_amount_usd {
+    type: sum
+    sql: iff(${is_date_within_parameters}, ${amount_usd}, 0) ;;
+    value_format_name: decimal_0
+    description: "Total USD amount for Platform in cut off"
+    drill_fields: [detail*]
+  }
+
+  measure: total_netsuite_in_cutoff_amount_usd {
+    type: sum
+    sql: iff(${is_ns_date_within_parameters}, ${ns_amount_usd}, 0) ;;
+    value_format_name: decimal_0
+    description: "Total USD amount for Netsuite in cut off"
+    drill_fields: [detail*]
+  }
+
 #}
 
 #########################################

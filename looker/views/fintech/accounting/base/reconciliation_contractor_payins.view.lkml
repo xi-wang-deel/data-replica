@@ -206,6 +206,13 @@ view: reconciliation_contractor_payins {
     description: "Boolean indicating if the transaction is reconciled on tms."
   }
 
+  dimension: ns_is_ns_automated_creation {
+    type: yesno
+    group_label: " Boolean"
+    sql: ${TABLE}.ns_is_ns_automated_creation ;;
+    description: "Boolean indicating if the transaction was automatically uploaded on netsuite"
+  }
+
   dimension_group: ns_transaction {
     type: time
     timeframes: [
