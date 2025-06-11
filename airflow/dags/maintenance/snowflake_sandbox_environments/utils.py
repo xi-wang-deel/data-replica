@@ -2,12 +2,52 @@ import json
 import logging
 import os
 import time
+import yaml
 from airflow.models import Variable
 from urllib.parse import urlparse
 from deel_custom_packages.utils.snowflake_utils import execute_query
 
 
 log = logging.getLogger("airflow.task")
+
+
+def read_yaml_file(file_path):
+    with open(file_path, "r") as file:
+        data = yaml.safe_load(file)
+    return data
+
+
+def generate_grant_sql(object_name, role, privilege="SELECT", object_type="TABLE"):
+
+    sql = f"GRANT {privilege} ON {object_type} {object_name} TO ROLE {role};"
+    return sql
+
+
+def generate_sql_grants_from_config(dev_env_name, yaml_config):
+    """
+    Generates SQL statements to grant roles on tables defined in a YAML configuration file.
+    Args:
+        yaml_config (str): Path to the YAML configuration file.
+    Returns:
+        list: A list of SQL statements for granting roles.
+    """
+    log.info(f"Generating SQL grants from config: {yaml_config}")
+    data = read_yaml_file(yaml_config)
+    sql_statements = []
+    for schema in data.get('schemas', []):
+        schema_name = schema.get('schema_name')
+        for table in schema.get('tables', []):
+            table_name = table.get('table_name')
+            roles = table.get('roles', [])
+
+            if table_name and roles:
+                for role in roles:
+                    object_name = f"{dev_env_name}.{schema_name}.{table_name}"
+                    sql_statements.append(generate_grant_sql(object_name, role))
+            else:
+                log.info(f"Skipping table {table_name} due to missing name or roles.")
+
+    return sql_statements
 
 
 def re_create_stages(destination_db, all_stages):
@@ -307,12 +347,13 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
         if db.lower() == "customer_analytics_reporting" and original_prefix == "dev":
             analytics_reader_roles = [
                 "dev_deel_analytics_application_reader",
-                "customer_analytics_developer"
+                "customer_analytics_developer",
             ]
 
             role_grants = []
             for role in analytics_reader_roles:
-                role_grants.append(f"""
+                role_grants.append(
+                    f"""
                 grant usage on database dev_customer_analytics_reporting to role {role};
                 grant usage on all schemas in database dev_customer_analytics_reporting to role {role};
                 grant select on all tables in database dev_customer_analytics_reporting to role {role};
@@ -322,12 +363,19 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
                 grant select on future dynamic tables in database dev_customer_analytics_reporting to role {role};
                 grant select on future views in database dev_customer_analytics_reporting to role {role};
                 grant usage on future schemas in database dev_customer_analytics_reporting to role {role};
-                """)
+                """
+                )
 
             sql += "".join(role_grants)
 
     # granting select on all tables for the people_analytics_reader for access from Looker.
     elif db.lower() == "people_analytics":
+        people_analytics_yaml = os.path.join(
+            os.path.dirname(os.path.abspath(__file__)),
+            "people_analytics_shared_schema_map.yaml",
+        )
+        sql_shared_schema = "\n".join(generate_sql_grants_from_config(dev_env_name, people_analytics_yaml))
+
         sql += (
             clone_sql
             + developer_grants
@@ -351,6 +399,7 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
                 schema="DBT_SHARED",
                 role="PEOPLE_ANALYTICS_SHARED_DATA_TEAM",
             )
+            + sql_shared_schema
             + reporter_grants.format(role="PEOPLE_ANALYTICS_READER")
         )
     elif db.lower() == "analytics":
