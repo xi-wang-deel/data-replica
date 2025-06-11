@@ -79,6 +79,7 @@ view: +reconciliation_contractor_payins {
         match_case_description,
         is_contractor_blocked,
         ns_journal_entry_id,
+        ns_invoice_id,
         ns_profile_id,
         ns_transaction_id,
         ns_external_id,

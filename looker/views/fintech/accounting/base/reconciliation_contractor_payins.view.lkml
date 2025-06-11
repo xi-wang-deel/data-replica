@@ -43,6 +43,12 @@ view: reconciliation_contractor_payins {
     description: "TMS Reconciliation ID"
   }
 
+  dimension: ns_invoice_id {
+    type: string
+    sql: ${TABLE}.ns_invoice_id ;;
+    description: "Netsuite invoice ID"
+  }
+
   dimension: return_financial_transaction_id {
     type: string
     group_label: " IDs"
