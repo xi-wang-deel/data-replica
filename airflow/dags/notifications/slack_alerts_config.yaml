@@ -983,7 +983,7 @@
   schedule_interval: '@daily'
   channel: C08UM8K15E1
   message: |
-    The following revenue stream(s) have experienced a > 3% increase for the following month(s):
+    The following revenue stream(s) show a change of +/- 3% or more for the following month(s):
     
     cc: <@U044KT6KV9R> <@U055JM3494J>
   model: alert_fintech_revenue_stream_anomaly
