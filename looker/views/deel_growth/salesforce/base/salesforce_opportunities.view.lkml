@@ -999,6 +999,13 @@ This represents the latest date the client that the client can give Deel notice 
     sql: ${TABLE}."OPPORTUNITY_MAIN_CONTACT_ID_OPPORTUNITY_CREATION" ;;
   }
 
+  dimension: opportunity_main_contact_id {
+    label: "Opportunity Main Contact ID - Current"
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_MAIN_CONTACT_ID" ;;
+  }
+
   dimension: opportunity_sdr_owner_id_opportunity_creation {
     label: "Opportunity SDR Owner ID - Opportunity Creation"
     group_label: "IDs"
