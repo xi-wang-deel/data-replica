@@ -1,7 +1,7 @@
 {% snapshot deel_public__engage_billing_snapshot %}
 
 {{ config(
-    tags = 'daily',
+    tags = 'hourly',
     target_schema = 'deel_public',
     unique_key = 'id',
     strategy = 'check',
