@@ -108,11 +108,12 @@ contractor_profiles__to_exclude__client_contractors as ( /* IC contract & client
         is_contractor_client = true
 ),
 
-contractor_profiles as (
+contractor_profiles_joined as (
     select distinct
         ip.profile_id as contractor_profile_id,
         case
-            when ip.profile_id in (35933, 35470, 48207, 43588, 47046, 156661) then 'partner'
+            when ip.profile_id in (35933, 35470, 48207, 43588, 47046) then 'partner'
+            when ip.profile_id in (435992, 1045097) then 'contractor' -- these profiles are contractors, but never had an is_active_on_date = true
             when sc.is_ic_profile_with_ic_contract then 'contractor'
             else 'others'
         end as contract_contractor_type
@@ -133,6 +134,15 @@ contractor_profiles as (
             from contractor_profiles__to_exclude__client_contractors as cp
             where cp.contractor_profile_id = ip.profile_id
         )
+),
+
+contractor_profiles as ( /* filter out contract_contractor_type = 'others'*/
+    select
+        contractor_profile_id,
+        contract_contractor_type
+    from contractor_profiles_joined
+    where
+        contract_contractor_type != 'others'
 ),
 
 active_contracts as (

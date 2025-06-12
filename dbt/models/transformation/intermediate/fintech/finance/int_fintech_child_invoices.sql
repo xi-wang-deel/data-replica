@@ -468,7 +468,6 @@ int_child_invoices_filtered as (
             from fintech_child_invoices_shield as sd_remove
             where ci.invoice_id = sd_remove.shield_child_invoice_id
         )
-        and not (ci.type in ('SHIELD_DEPOSIT') and ci.status in ('refunded') and ci.payment_method in ('internal')) /* exclude refunded shield deposits */
         and ci.status in ('paid', 'cancelled', 'refunded', 'skipped', 'processing', 'pending')
         and ci.amount > 0 /* saas fees */
 ),
@@ -502,9 +501,7 @@ int_child_invoices_filtered_union as ( /* filter and union all allowed invoices 
             exists (
                 select 1
                 from fintech_child_invoices_shield as sd
-                where
-                    ci.invoice_id = sd.invoice_id
-                    and sd.type = 'shield_without_parent_invoice_id'
+                where ci.invoice_id = sd.invoice_id
             )
             or payment_method = 'dbc_credits'
         )

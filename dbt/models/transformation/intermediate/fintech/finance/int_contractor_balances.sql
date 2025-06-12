@@ -291,7 +291,7 @@ final as (
         case
             when cb.transaction_type = 'pay_out' and cwm.transaction_id is not null then 'pay_out withdrawal'
             when cb.transaction_type = 'pay_out' and br.transaction_id = true then 'pay_out early payout revenue'
-            when cb.transaction_type = 'pay_out' and re.transaction_id = true then 'payout client refund'
+            when cb.transaction_type = 'pay_out' and cb.contract_id = -218 then 'payout client refund'
             when cb.transaction_type = 'pay_out' and cb.contract_id = -201 and cb.withdrawal_id is null then 'pay_out unretrievable withdrawal'
             when cb.transaction_type = 'pay_out' and cb.contract_id = -205 then 'pay_out alviere migration'
             when cb.transaction_type = 'pay_in' and cb.invoice_id is not null then 'pay_in invoice'
