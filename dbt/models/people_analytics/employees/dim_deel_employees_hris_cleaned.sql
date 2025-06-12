@@ -621,7 +621,9 @@ job_changes as (
 company_tax_ids as (
     select
         w.contract_id,
-        p.company_tax_id
+        p.company_tax_id,
+        p.company_data['personal']['ssn']::varchar as ssn,
+        p.company_data['invoice']['vatId']::varchar as company_vat_id
     from workers_info as w
         inner join {{ ref('stg_deel_public__contract') }} as c
             on w.contract_id = c.contract_oid
@@ -763,8 +765,9 @@ final as (
         t.* exclude contract_id,
         ti.tax_doc_name,
         ti.tax_doc_number,
-        si.ssn,
+        coalesce(si.ssn, ip.ssn) as ssn,
         ip.company_tax_id,
+        ip.company_vat_id,
         (coalesce(wi.contract_start_date, wi.worker_start_date) > current_date) as is_future_contract,
         case when ci.contract_type_main != 'ic' then cr.worker_flc_multiplier else 1 end as flc_multiplier,
         case when ci.contract_type_main != 'ic' then cr.annual_benefits_plan_cost_usd else 0 end as annual_benefits_plan_cost,
