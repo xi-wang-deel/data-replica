@@ -155,7 +155,7 @@ credit_working as (
 
     from order_form_yearly as ofy
 
-        left join {{ ref('business_units_product_code_mapping') }} as pcm
+        left join {{ ref('stg_seeds_business_units_product_code_mapping') }} as pcm
             on ofy.product_code = pcm.domain_product_name
 
         left join order_form_details as ofd

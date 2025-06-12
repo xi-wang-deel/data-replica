@@ -68,7 +68,7 @@ product_details as (
         left join {{ ref('stg_salesforce_deel__product_info' ) }} as pr
             on ol.product_id = pr.product_name_id
 
-        left join {{ ref('business_units_product_code_mapping') }} as pcm
+        left join {{ ref('stg_seeds_business_units_product_code_mapping') }} as pcm
             on pr.product_code = pcm.domain_product_name
 ),
 

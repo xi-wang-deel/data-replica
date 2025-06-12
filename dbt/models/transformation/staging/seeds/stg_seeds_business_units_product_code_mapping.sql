@@ -11,6 +11,8 @@ with final as (
         domain_product_name,
         primary_product_code,
         business_unit,
+        is_recurring,
+        is_primary_recurring,
         product_category_comp,
         is_product_sor,
         is_product_credit_eligible
