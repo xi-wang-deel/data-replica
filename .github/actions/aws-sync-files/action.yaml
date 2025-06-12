@@ -19,6 +19,9 @@ inputs:
   FILES_TO_SYNC:
     required: false
     description: The files to sync.  all | dbt | dags | airflow_infra
+  SYNC_DBT_METADATA:
+    required: false
+    description: Check whether to sync Profile, Target, and Packages
 
 
 runs:
@@ -32,8 +35,9 @@ runs:
         CHANGED_FILES: ${{ inputs.CHANGED_FILES }}
         DELETED_FILES: ${{ inputs.DELETED_FILES }}
         FILES_TO_SYNC: ${{ inputs.FILES_TO_SYNC }}
+        SYNC_DBT_METADATA: ${{ inputs.SYNC_DBT_METADATA }}
       run: |
-        echo "running with airflow_version: $AIRFLOW_VERSION, S3_PATH: $S3_PATH, SYNC_MODE: $SYNC_MODE, CHANGED_FILES: $CHANGED_FILES, DELETED_FILES: $DELETED_FILES, FILES_TO_SYNC: $FILES_TO_SYNC"
+        echo "running with airflow_version: $AIRFLOW_VERSION, S3_PATH: $S3_PATH, SYNC_MODE: $SYNC_MODE, CHANGED_FILES: $CHANGED_FILES, DELETED_FILES: $DELETED_FILES, FILES_TO_SYNC: $FILES_TO_SYNC and SYNC_DBT_METADATA: $SYNC_DBT_METADATA"
         airflow_version_formatted=${AIRFLOW_VERSION//./_}
         echo "airflow_version_formatted: $airflow_version_formatted"
         restart_airflow="False"
@@ -79,10 +83,17 @@ runs:
             echo "Found no deleted or renamed files."
           fi
 
-          echo "copying profiles, target, and packages"
-          aws s3 cp dbt/profiles.yml ${S3_PATH}/dags/dbt/profiles.yml
-          # aws s3 cp airflow/dags/dbt/target ${S3_PATH}/dags/dbt/target  --recursive
-          # aws s3 cp airflow/dags/dbt/packages ${S3_PATH}/dags/dbt/packages  --recursive
+          if [[ "$SYNC_DBT_METADATA" == "true" ]]; then
+            echo "copying profiles, target, and packages"
+            aws s3 cp dbt/profiles.yml ${S3_PATH}/dags/dbt/profiles.yml
+            aws s3 cp airflow/dags/dbt/target ${S3_PATH}/dags/dbt/target  --recursive
+            aws s3 cp airflow/dags/dbt/packages ${S3_PATH}/dags/dbt/packages  --recursive
+          elif [[ "$SYNC_DBT_METADATA" == "false" ]]; then
+            echo "SYNC_DBT_METADATA is false, skipping copying profiles, target, and packages"
+          else
+            echo "Invalid SYNC_DBT_METADATA value: ${SYNC_DBT_METADATA}. The value must be one of: true | false"
+            exit 1
+          fi
         
         elif [[ "${SYNC_MODE}" == "all" && "${FILES_TO_SYNC}" == "all" ]]; then
           echo "Syncing all Airflow(excluding infra files) and dbt files to ${S3_PATH}"

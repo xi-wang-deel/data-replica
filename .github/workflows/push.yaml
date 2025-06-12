@@ -25,6 +25,7 @@ jobs:
       RETRY_DELAY: 5
       S3_PATH: s3://deel-data/airflow
       SYNC_MODE: changed-files
+      SYNC_DBT_METADATA: true
     defaults:
       run:
         working-directory: ${{ github.workspace }}
@@ -167,6 +168,7 @@ jobs:
           SYNC_MODE: ${{ env.SYNC_MODE }}
           CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
           DELETED_FILES: ${{ steps.append-renamed-files.outputs.deleted_files }}
+          SYNC_DBT_METADATA: ${{ env.SYNC_DBT_METADATA }}
       
   
       - name: dbt clean

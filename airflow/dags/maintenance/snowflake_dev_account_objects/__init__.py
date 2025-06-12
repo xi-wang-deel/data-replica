@@ -5,7 +5,7 @@ The accepted params are
     - Database - a single database e.g RAW
     - Schemas - A fully qualified list of schemas e.g RAW.API
     - Tables - A fully qualified list of tables e.g RAW.API.USERS
-Note that in the params, lists are new lines separated
+Note that in the params, lists are new lines separated.
 When a database is supplied, the DAG will get all the schemas in the DB and return them to create mapped tasks for each.
 When a list of schemas or tables is supplied, the DAG will create a mapped task for each of them.
 """

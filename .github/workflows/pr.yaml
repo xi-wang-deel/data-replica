@@ -122,6 +122,7 @@ jobs:
           dbt parse
 
       - name: post dbt config
+        if: ${{ needs.get_changed_files.outputs.run_dbt_checks == 'true' }}
         id: post_dbt_config
         run: |
           cp -a dbt/. airflow/dags/dbt/
@@ -136,6 +137,7 @@ jobs:
           SYNC_MODE: ${{ env.SYNC_MODE }}
           CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
           DELETED_FILES: ${{ needs.get_changed_files.outputs.deleted_files }}
+          SYNC_DBT_METADATA: ${{ needs.get_changed_files.outputs.run_dbt_checks }}
 
   dbt_tests:
     runs-on: [global-general]
