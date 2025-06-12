@@ -14,14 +14,14 @@ def get_owner(owner_name) -> str:
     raise KeyError(f"The name {owner_name} not found in dbt/models/groups.yml")
 
 
-def get_owner_slack_id(owner_name) -> str:
+def get_owner_slack_id(owner_name: str, object: str = "slack_group_id") -> str:
     """
     Get a DAG owner Slack ID
     """
     dag_owners = open_dag_owners()
     for group in dag_owners["groups"]:
         if group["owner"]["name"] == owner_name:
-            slack_id = group["owner"]["slack_group_id"]
+            slack_id = group["owner"][object]
             return slack_id if slack_id != "TBD" else None
 
     return None

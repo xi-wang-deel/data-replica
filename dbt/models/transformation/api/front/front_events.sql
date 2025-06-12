@@ -67,4 +67,4 @@ select
     segment_contains_messages,
     last_segment_activity,
     run_timestamp as snowflake_ingestion_timestamp
-from {{ source('api', 'front_events_api_data') }}
+from {{ source('api','front_events_api_data') }}

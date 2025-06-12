@@ -210,6 +210,12 @@ class SlackMessages:
         if dag_id.startswith("ds_project_"):
             channel = "C06AAUXM2E5" if self.is_prod else TEST_SLACK_CHANNEL  # ai-project-alerts
             self.send_message(message=slack_msg, context=context, channel=channel)
+
+        if context.get("dag").owner == "Data Fintech IC Forecast Monitoring":
+            main_channel = get_owner_slack_id(owner_name="fintech_ic_forecast", object="channel")
+            channel = main_channel if self.is_prod else TEST_SLACK_CHANNEL
+            self.send_message(message=slack_msg, context=context, channel=channel)
+
         return
 
     def send_miss_sla(

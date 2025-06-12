@@ -89,4 +89,5 @@ groups:
   - name: fintech_ic_forecast
     owner:
       name: Data Fintech IC Forecast Monitoring
-      slack_group_id: C08HAM1GFBJ # data-fintech-ic-forecast-monitoring
+      slack_group_id: S0913BWH813
+      channel: C08HAM1GFBJ # data-fintech-ic-forecast-monitoring
