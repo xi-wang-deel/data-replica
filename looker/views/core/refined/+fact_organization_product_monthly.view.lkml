@@ -888,7 +888,7 @@ view: +fact_organization_product_monthly {
   measure: mrr_churned_mom {
     group_label: "Retention"
     label: "$ MRR Churned MoM"
-    description: "Sum of total MRR Added / Cross-Sell MRR, indicating an increase in SaaS revenue due to the addition of a new primary product from active organizations over the past year."
+    description: "Sum of MRR lost due to organizations/products churned, compared to the previous month."
     type: number
     value_format_name: currency_value_format
     sql: case when ${has_product} then ${mrr_churned_mom_non_additive}

@@ -1067,6 +1067,13 @@ explore: golden_deel {
     sql_on: ${organizations.csm_id} = ${customer_success_manager.user_id} ;;
   }
 
+  join: csm_manager {
+    from: salesforce_users
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${customer_success_manager.manager_id} = ${csm_manager.user_id} ;;
+  }
+
   join: golden_deel_max_adoption_per_org {
     view_label: "Golden Deel History Stats per Org"
     from: golden_deel_max_adoption_per_org
