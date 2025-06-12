@@ -65,6 +65,26 @@ view: dim_legal_entity {
     sql: ${TABLE}."ALVIERE_STATUS_REASON" ;;
   }
 
+  dimension: is_entity_management_enabled {
+    type: yesno
+    sql: ${TABLE}.is_entity_management_enabled ;;
+    description: "Boolean for the entity having entity management product activated"
+  }
+
+  dimension_group: entity_management_enabled_at {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.entity_management_enabled_at ;;
+    description: "timestamp for entity management product activation"
+  }
+
   dimension_group: alviere_start_at {
     type: time
     timeframes: [

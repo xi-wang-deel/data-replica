@@ -320,7 +320,7 @@ explore:  deel_mobility_visa_applicants {
 
   join: process_stage_duration {
     from: fact_mobility_process_stage_duration
-    view_label: "MBP Process Stage Duration"
+    view_label: "MBP Process Stages"
     type: left_outer
     relationship: one_to_many
     sql_on: ${processes.process_id} = ${process_stage_duration.process_id};;
@@ -328,7 +328,7 @@ explore:  deel_mobility_visa_applicants {
 
   join: process_stages {
     from: fact_mobility_process_stages
-    view_label: "MBP Process Stages"
+    view_label: "MBP Process Stages Aggregate"
     type: left_outer
     relationship: one_to_many
     sql_on: ${processes.process_id} = ${process_stages.process_id};;
