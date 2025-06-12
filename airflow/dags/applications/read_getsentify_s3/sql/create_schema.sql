@@ -1,8 +1,10 @@
-{% from 'vars.jinja' import warehouse_, evaluation_scores_table, evaluations_table, url_, stage_ with context %}
+{% from 'vars.jinja' import warehouse_, evaluation_scores_table, evaluations_table, url_, stage_, dispute_score_table, disputes_table with context %}
 
 {% set warehouse_ = warehouse_ | default("placeholder") %}
 {% set evaluation_scores_table = evaluation_scores_table | default("placeholder") %}
+{% set dispute_score_table = dispute_score_table | default("placeholder") %}
 {% set evaluations_table = evaluations_table | default("placeholder") %}
+{% set disputes_table = disputes_table | default("placeholder") %}
 {% set stage_ = stage_ | default("placeholder") %}
 {% set url_ = url_ | default("placeholder") %}
 
@@ -71,6 +73,57 @@ create table if not exists {{ evaluations_table }}
     duration_seconds varchar,
     sampling_rule_name varchar,
     completed_evaluation_status varchar,
+    run_id varchar,
+    run_timestamp timestamp_ltz default current_timestamp,
+    metadata_file_last_modified timestamp_ltz,
+    metadata_filename varchar,
+    metadata_file_row_number varchar
+);
+
+create table if not exists {{ disputes_table }}
+(
+    dispute_id varchar,
+    evaluation_id varchar,
+    ticket_id varchar,
+    intryc_ticket_id varchar,
+    created_at varchar,
+    updated_at varchar,
+    submitted_at varchar,
+    status varchar,
+    outcome varchar,
+    disputant_email varchar,
+    disputant_name varchar,
+    evaluator_email varchar,
+    evaluator_name varchar,
+    resolved_by_email varchar,
+    resolved_by_name varchar,
+    run_id varchar,
+    run_timestamp timestamp_ltz default current_timestamp,
+    metadata_file_last_modified timestamp_ltz,
+    metadata_filename varchar,
+    metadata_file_row_number varchar
+);
+
+create table if not exists {{ dispute_score_table }}
+(
+    dispute_score_id varchar,
+    dispute_id varchar,
+    criterion_name varchar,
+    disputed_rating_score varchar,
+    is_disputed_rating_skipped varchar,
+    proposed_rating_score varchar,
+    is_proposed_rating_skipped varchar,
+    status varchar,
+    outcome varchar,
+    comments varchar,
+    disputant_comment varchar,
+    resolution_comment varchar,
+    disputant_email varchar,
+    disputant_name varchar,
+    evaluator_email varchar,
+    evaluator_name varchar,
+    resolved_by_email varchar,
+    resolved_by_name varchar,
     run_id varchar,
     run_timestamp timestamp_ltz default current_timestamp,
     metadata_file_last_modified timestamp_ltz,

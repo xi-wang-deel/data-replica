@@ -9,7 +9,11 @@
 {% set days = generate_dates(params.date_from, params.date_to) %}
 {% set evaluation_scores_table = "raw.api.t_getsentify_evaluation_scores" | default("placeholder") %}
 {% set evaluations_table = "raw.api.t_getsentify_evaluations" | default("placeholder") %}
+{% set disputes_table = "raw.api.t_getsentify_disputes" | default("placeholder") %}
+{% set dispute_score_table = "raw.api.t_getsentify_dispute_scores" | default("placeholder") %}
 {% set temp_evaluations_table = "raw.api.t_getsentify_evaluations_temp" | default("placeholder") %}
 {% set temp_evaluation_scores_table = "raw.api.t_getsentify_evaluation_scores_temp" | default("placeholder") %}
+{% set temp_disputes_table = "raw.api.t_getsentify_dispute_scores_temp" | default("placeholder") %}
+{% set temp_dispute_scores_table = "raw.api.t_getsentify_dispute_scores_temp" | default("placeholder") %}
 
 
