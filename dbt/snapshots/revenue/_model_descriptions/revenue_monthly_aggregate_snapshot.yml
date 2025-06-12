@@ -1,0 +1,29 @@
+version: 2
+
+snapshots:
+  - name: revenue_monthly_aggregate_snapshot
+    config:
+      group: finance
+    description:  |
+
+      This table aggregates revenue amount usd for each revenue stream in fact revenues on a monthly basis
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("revenue_revenue_monthly_aggregate_snapshot__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: revenue_in_usd
+        description: |
+          {{ doc("revenue_revenue_monthly_aggregate_snapshot__revenue_in_usd") }}
+
+      - name: revenue_stream
+        description: |
+          {{ doc("revenue_revenue_monthly_aggregate_snapshot__revenue_stream") }}
+
+      - name: month
+        description: |
+          {{ doc("revenue_revenue_monthly_aggregate_snapshot__month") }}
