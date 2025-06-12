@@ -46,6 +46,13 @@ explore: netsuite_transaction_lines {
   description: "Netsuite transaction lines"
   label: "NetSuite | Transaction lines"
   view_label: "» Netsuite Transaction Lines"
+
+  join : netsuite_invoice_mapping {
+    from: netsuite_invoice_mapping
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${netsuite_transaction_lines.unique_key} = ${netsuite_invoice_mapping.transaction_line_id} ;;
+  }
 }
 
 explore: rpt_accounting_invoice_events {
