@@ -20,7 +20,7 @@ view: fact_deel_hr_plugins_connection_activity {
 ##################
 #---DIMENSIONS---#
 ##################
-    
+
 #{
 
   dimension: unique_key {
@@ -30,10 +30,17 @@ view: fact_deel_hr_plugins_connection_activity {
     description: "A surrogate key generated to uniquely identify each record in the plugin connections table."
   }
 
-  dimension: date {
-    type: date
+  dimension_group: date {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.date ;;
-    description: "The date value."
+    description: "The reference date."
   }
 
   dimension: is_month_last_day_or_now {
@@ -164,4 +171,9 @@ view: fact_deel_hr_plugins_connection_activity {
 
 #}
 
+  measure: count {
+    type: count
+    drill_fields: []
+    description: "Count of plugin apps"
+  }
 }
