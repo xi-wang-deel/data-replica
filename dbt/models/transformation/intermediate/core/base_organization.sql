@@ -661,6 +661,13 @@ talent_partner_onbaording as (
     group by all
 ),
 
+active_deel_talent_orgs as (
+    select 
+        distinct organization_id 
+    from {{ ref('stg_deel_vms__vendors') }} 
+    where vendor_status = 'ACTIVE'
+),
+
 final as (
     select
         -- IDs
@@ -860,6 +867,7 @@ final as (
         org.is_skip_sensitive_severance_deposit_enabled,
         iff(ewa.ewa_organizations_id is null, false, true) as is_earned_wage_access_enabled,
         wfp.is_workforce_planning_enabled,
+        ado.organization_id is not null as is_active_deel_talent_partner,
 
         -- Booleans - Product Interest
         coalesce(point.organization_id is not null, false) as has_product_interest,
@@ -1077,6 +1085,8 @@ final as (
             on org.organization_id = wfp.organization_id
         left join talent_partner_onbaording as tpo
             on org.organization_id = tpo.organization_id
+        left join active_deel_talent_orgs as ado
+            on org.organization_id = ado.organization_id
 )
 
 select *

@@ -874,6 +874,13 @@ view: dim_organization {
     sql: ${TABLE}.median_hours_to_onboard_deel_talent ;;
     description: "Median time from client first draft job submission to Talent partner match"
   }
+
+  dimension: is_active_deel_talent_partner {
+    group_label: "Deel Talent Size"
+    type: yesno
+    sql: ${TABLE}.is_active_deel_talent_partner ;;
+    description: "Boolean showing whether the given org is an active talent partner in deel talent."
+  }
   #}
 
   ##################

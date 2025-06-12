@@ -1221,3 +1221,7 @@ models:
       - name: churned_sub_reason
         description: |
           {{ doc("stg_gainsight_deel__company_history__churned_sub_reason") }}
+
+      - name: is_active_deel_talent_partner
+        description: |
+          {{ doc("base_organization__is_active_deel_talent_partner") }}

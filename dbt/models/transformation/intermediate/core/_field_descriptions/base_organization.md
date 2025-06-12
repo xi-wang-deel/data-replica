@@ -517,3 +517,8 @@ Timestamp when workforce planning was last enabled. Only for Orgs with WFP activ
 {% docs base_organization__median_hours_to_onboard_deel_talent %}
 Median time from client first draft job submission to Talent partner match
 {% enddocs %}
+
+{% docs base_organization__is_active_deel_talent_partner %}
+Boolean showing whether the given or is an active talent partner in deel talent.
+{% enddocs %}
+

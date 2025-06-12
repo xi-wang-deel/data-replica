@@ -575,6 +575,7 @@ final as (
         base_organization.has_reseller_tag,
         base_organization.has_paygroup_tag,
         base_organization.is_workforce_planning_enabled,
+        base_organization.is_active_deel_talent_partner,
 
         -- Booleans - Product Interest
         base_organization.has_product_interest,
