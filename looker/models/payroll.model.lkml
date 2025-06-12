@@ -1403,6 +1403,13 @@ explore: fact_payroll_cycles {
     fields: [dim_payroll_settings.payroll_settings_id, dim_payroll_settings.payroll_settings_name, dim_payroll_settings.is_submission_documents_enabled, dim_payroll_settings.submission_documents_feature_created_at_date, dim_payroll_settings.submission_documents_feature_updated_at_date]
   }
 
+  join: fact_payroll_entry_sync_results {
+    view_label: "Payroll Entry Sync Results"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_payroll_entry_sync_results.payroll_event_id} ;;
+  }
+
 }
 
 explore: dim_gp_countries {
@@ -2806,6 +2813,28 @@ explore: rpt_payroll_okrs_incorrect_profiles_created {
       dim_date.date_time_week,
       dim_date.date_time_year
       ]
+  }
+
+}
+
+explore: fact_g2n_retrieval {
+  label: "G2N Retrieval"
+  view_label: "» G2N Retrieval"
+  description: "Temporary table to query G2N retrieval events created after the G2N report has been uploaded to Deel's system in S3.The events includes all vendors (third party and deel software)."
+
+  join: dim_legal_entity {
+    view_label: "Legal Entity Data"
+    type: inner
+    relationship: many_to_one
+    sql_on: ${fact_g2n_retrieval.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
+  join: dim_profile {
+    view_label: "G2N Retrieval Trigger Email"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_g2n_retrieval.triggered_by_profile_id} = ${dim_profile.profile_id} ;;
+    fields: [dim_profile.email]
   }
 
 }
