@@ -79,6 +79,10 @@ view: eor_redline_requests {
     type: string
     sql: ${TABLE}."REDLINE_REQUEST_TYPE" ;;
   }
+  dimension: redline_request_consolidated_type {
+    type: string
+    sql: ${TABLE}."REDLINE_REQUEST_CONSOLIDATED_TYPE" ;;
+  }
   dimension: redline_request_status_on_admin_platform {
     type: string
     sql: ${TABLE}.redline_request_status_on_admin_platform ;;
