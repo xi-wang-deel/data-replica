@@ -119,3 +119,9 @@
   named_range: data_team_urgent_requests
   schedule: HOURS_06
   owner: ops
+
+- table_name: consolidated_comp
+  sheet_url: https://docs.google.com/spreadsheets/d/1FcbMyGQkvmAQzJTfQHSsILU1HZfevTZdBmZd3YKbN8U/edit?gid=1238520492#gid=1238520492
+  named_range: Roster_ingestion
+  schedule: DAYS_01
+  owner: people

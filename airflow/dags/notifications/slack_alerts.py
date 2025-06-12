@@ -120,7 +120,6 @@ for alert in alert_configs:
             query = f"select * from {SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB}.dbt_slack_alerts.{model}"
 
             result = execute_query(query, returns_results=True, warehouse=WAREHOUSE)
-            print(result)
             # dump the results as a json string to avoid issues with xcom datetime enconding,
             # need to convert it back to a dict otherwise it will be a string and fail in the next task.
             result = json.loads(json.dumps(result, cls=CustomDataTypeEncoder))
