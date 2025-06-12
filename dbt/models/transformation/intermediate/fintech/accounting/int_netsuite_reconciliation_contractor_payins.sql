@@ -187,6 +187,7 @@ payin_invoice as (
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         null as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
+        null as is_valid_child_invoice,
 
         -- Dates
         ns.ns_transaction_date,
@@ -248,6 +249,7 @@ payin_invoice_reconciled_by_transaction as (
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         null as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
+        null as is_valid_child_invoice,
 
         -- Dates
         ns.ns_transaction_date,
@@ -310,6 +312,7 @@ pay_in_commission_microverse as (
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         null as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
+        null as is_valid_child_invoice,
 
         -- Dates
         ns.ns_transaction_date,
@@ -370,6 +373,7 @@ payin_deel_advance as (
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         null as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
+        null as is_valid_child_invoice,
 
         -- Dates
         ns.ns_transaction_date,
@@ -429,6 +433,7 @@ payin_funding_transaction as (
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         coalesce(b.tms_reconciliation_id is not null, false) as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
+        null as is_valid_child_invoice,
 
         -- Dates
         ns.ns_transaction_date,
@@ -486,6 +491,7 @@ payin_deel_advance as (
         coalesce(b.profile_id = ns.ns_profile_id, false) as has_same_profile_id,
         null as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
+        null as is_valid_child_invoice,
 
         -- Dates
         ns.ns_transaction_date,
@@ -546,6 +552,7 @@ payin_null_subtype as (
         false as has_same_profile_id,
         null as is_tms_reconciled,
         false as is_amount_consistent,
+        null as is_valid_child_invoice,
 
         -- Dates
         null as ns_transaction_date,
@@ -604,6 +611,7 @@ lc_pair_advance_in as (
         false as has_same_profile_id,
         null as is_tms_reconciled,
         false as is_amount_consistent,
+        null as is_valid_child_invoice,
 
         -- Dates
         null as ns_transaction_date,
@@ -663,6 +671,7 @@ pay_in_refund_to_contractor as (
         false as has_same_profile_id,
         null as is_tms_reconciled,
         false as is_amount_consistent,
+        null as is_valid_child_invoice,
 
         -- Dates
         null as ns_transaction_date,
@@ -747,6 +756,7 @@ payin_transaction_not_implemented as (
         false as has_same_profile_id,
         null as is_tms_reconciled,
         false as is_amount_consistent,
+        null as is_valid_child_invoice,
 
         -- Dates
         null as ns_transaction_date,
@@ -813,6 +823,7 @@ transaction_netsuite_only as (
         null as has_same_profile_id,
         null as is_tms_reconciled,
         null as is_amount_consistent,
+        iff(i.invoice_id is not null, true, false) as is_valid_child_invoice,
 
         -- Dates
         ns.transaction_date as ns_transaction_date,
@@ -829,6 +840,9 @@ transaction_netsuite_only as (
 
     from load_netsuite as ns
         left join netsuite_transaction_in_platform as t on ns.transaction_id = t.ns_transaction_id
+        left join {{ ref('int_child_invoices') }} as i
+            on
+                ns.invoice_id = i.invoice_id
         left join {{ ref('int_fintech_payout_failed_and_returned') }} as pfr
             on
                 ns.reconciliation_id = pfr.reconciliation_id_return
@@ -906,11 +920,12 @@ final as (
         ns_currency,
         case
             when source = 'payin_funding_transaction' and is_tms_reconciled = false then 'Case 01: Not TMS Reconciled'
-            when ns_journal_entry_id is null then
-                case
-                    when profile_id = 156661 then 'Case 02.00: Missing in NS (profile_id: 156661)'
-                    else 'Case 02.01: Missing in NS (others)'
-                end
+            when ns_journal_entry_id is null
+                then
+                    case
+                        when profile_id = 156661 then 'Case 02.00: Missing in NS (profile_id: 156661)'
+                        else 'Case 02.01: Missing in NS (others)'
+                    end
             when transaction_currency = ns_currency
                 then -- Compares USD & LC amount
                     case
@@ -952,14 +967,20 @@ final as (
                 ns_external_id like 'CONTRACTOR_WITHDRAWAL_FEES_RECOGNITION:%' or ns_external_id like 'CONTRACTOR_WITHDRAWAL:%'
                 then 'Case 13: Possible failed withdrawal un-matched'
             when source = 'netsuite_only' and return_financial_transaction_id is not null then 'Case 15: Failed withdrawal match'
-            when is_netsuite_profile_in_contractor_balance = false then
-                case
-                    when ns_is_ns_automated_creation = false then 'Case 16.00: Netsuite profile_id not in contractor balance (manual upload)'
-                    when ns_profile_id = 94040 then 'Case 16.01: Netsuite profile_id not in contractor balance (shield profile)'
-                    when ns_external_id like 'INVOICE_PAID_TO_CONTRACTOR:%' and ns_invoice_id is null then 'Case 16.01: Netsuite profile_id not in contractor balance (invoice_id missing)'
-                    else 'Case 16.02: Netsuite profile_id not in contractor balance (others)'
-                end
-            when source = 'netsuite_only' and ns_external_id like 'INVOICE_PAID_TO_CONTRACTOR:%' and ns_invoice_id is null then 'Case 30: INVOICE_PAID_TO_CONTRACTOR missing invoice_id'
+            when is_netsuite_profile_in_contractor_balance = false
+                then
+                    case
+                        when ns_is_ns_automated_creation = false then 'Case 16.00: Netsuite profile_id not in contractor balance (manual upload)'
+                        when ns_profile_id = 94040 then 'Case 16.01: Netsuite profile_id not in contractor balance (shield profile)'
+                        when
+                            ns_external_id like 'INVOICE_PAID_TO_CONTRACTOR:%' and ns_invoice_id is null
+                            then 'Case 16.01: Netsuite profile_id not in contractor balance (invoice_id missing)'
+                        else 'Case 16.02: Netsuite profile_id not in contractor balance (others)'
+                    end
+            when
+                source = 'netsuite_only' and ns_external_id like 'INVOICE_PAID_TO_CONTRACTOR:%' and ns_invoice_id is null
+                then 'Case 30: INVOICE_PAID_TO_CONTRACTOR missing invoice_id'
+            when source = 'netsuite_only' and is_valid_child_invoice = false then 'Case 90: Invalid child invoice_id'
             else 'Case 99: other'
         end as match_case_description,
 
