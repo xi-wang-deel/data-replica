@@ -18,6 +18,7 @@ with final as (
         sum(revenue_in_usd) as revenue_in_usd
     from {{ ref('fact_revenues') }}
     where month > '2023-01-01'
+
     group by all
 )
 

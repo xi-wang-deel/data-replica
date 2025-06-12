@@ -976,3 +976,14 @@
     The onboarding steps have changed since the last run. This may affect dynamically generated columns in dbt models and downstream Looker reports.
     cc: <@U051BQY2EF4> <@U08JVUEA6G6> <@U03BFGDE4NS>
   model: alert_onboarding_step_changes
+
+- name: alert_fintech_revenue_stream_anomaly
+  owner: finance
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C08UM8K15E1
+  message: |
+    The following revenue stream(s) have experienced a > 3% increase for the following month(s):
+    
+    cc: <@U044KT6KV9R> <@U055JM3494J>
+  model: alert_fintech_revenue_stream_anomaly
