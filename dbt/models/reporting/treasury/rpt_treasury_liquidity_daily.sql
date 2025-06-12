@@ -100,7 +100,8 @@ cash_base as (
 
         {% for asset_name in assets_list %}
             sum(iff(account_assignation = '{{ asset_name }}', usd_balance, 0)) as {{ asset_name }},
-            sum(iff(account_assignation = '{{ asset_name }}', eod_fx_usd_balance, 0)) as {{ asset_name }}_eod_fx,
+            sum(iff(account_assignation = '{{ asset_name }}', eod_fx_usd_balance, 0)) as {{ asset_name }}_eod_fx{% if not loop.last %},
+            {% endif %}
         {% endfor %}
 
     from load_last_balance_per_day
@@ -118,7 +119,8 @@ balance_diff_cash_base as (
         sum(iff(bal.is_exotic_currency_account = true, -bal_diff.balance_diff_usd, 0)) as bal_diff_exotic_currency_accounts,
 
         {% for asset_name in assets_list %}
-            sum(iff(bal.account_assignation = '{{ asset_name }}', -bal_diff.balance_diff_usd, 0)) as bal_diff_{{ asset_name }},
+            sum(iff(bal.account_assignation = '{{ asset_name }}', -bal_diff.balance_diff_usd, 0)) as bal_diff_{{ asset_name }}{% if not loop.last %},
+            {% endif %}
         {% endfor %}
 
     from load_last_balance_per_day as bal
@@ -144,9 +146,6 @@ total_balance_diff_cash_base as (
 liability_base as (
     select
         date_trunc(day, created_at) as date,
-        sum(iff(contract_type = 'eor', amount_usd, 0)) as eor_usd_amount_out,
-        sum(iff(contract_type = 'ic', amount_usd, 0)) as contractor_usd_amount_out,
-        sum(iff(contract_type = 'gp', amount_usd, 0)) as gp_usd_amount_out,
         sum(iff(cash_category_l3 = 'taxes_and_exp', amount_usd, 0)) as tms_taxes_and_exp_usd_amount_out,
         sum(iff(cash_category_l3 = 'account_payable', amount_usd, 0)) as tms_ap_usd_amount_out
     from {{ ref('int_treasury_cash_classified') }}
@@ -154,6 +153,26 @@ liability_base as (
         direction = 'OUTGOING'
         and cash_category_l1 not in ('intercompany')
     group by all
+),
+
+--ic payout withdrawal model
+ic_withdrawal as (
+    select
+        date_trunc(day, tms_transaction_date) as date,
+        sum(initial_withdrawal_amount_usd) as contractor_usd_amount_out
+    from {{ ref('int_contractor_withdrawals_fintech_margin') }}
+    group by 1
+),
+
+--eor gp payout FPR model
+eor_gp_payout as (
+    select
+        date_trunc(day, request_initiated_at) as date,
+        sum(iff(payout_type in ('EOR_SALARY', 'EOR_OFFCYCLE'), amount_usd, 0)) as eor_usd_amount_out,
+        sum(iff(payout_type in ('GP_SALARY', 'GP_OFFCYCLE'), amount_usd, 0)) as gp_usd_amount_out
+    from {{ ref('fact_payment_requests') }}
+    where status = 'SUCCEEDED'
+    group by 1
 ),
 
 -- liability components monthly
@@ -371,12 +390,12 @@ final as (
         coalesce(lpp.amount_expected_payouts_usd, 0) as liabilities_expected_payouts_usd,
 
         -- eor payouts
-        b.eor_usd_amount_out,
+        eorgp.eor_usd_amount_out,
         coalesce(eor.amount_expected_payouts_usd, 0) as eor_expected_payouts_usd,
         coalesce(epm.eor_monthly_expected_payouts_usd, 0) as eor_monthly_expected_payouts_usd,
 
         -- gp payouts
-        b.gp_usd_amount_out,
+        eorgp.gp_usd_amount_out,
         coalesce(gp.amount_expected_payouts_usd, 0) as gp_expected_payouts_usd,
         coalesce(gpm.gp_monthly_expected_payouts_usd, 0) as gp_monthly_expected_payouts_usd,
 
@@ -386,7 +405,7 @@ final as (
         d.deposit_usd_running_bal,
 
         -- ic payouts
-        b.contractor_usd_amount_out,
+        icw.contractor_usd_amount_out,
         ic.ic_balance_usd,
 
         -- manual adjustments
@@ -399,6 +418,10 @@ final as (
             on ldd.date = bd.date
         left join liability_base as b
             on ldd.date = b.date
+        left join ic_withdrawal as icw
+            on ldd.date = icw.date
+        left join eor_gp_payout as eorgp
+            on ldd.date = eorgp.date
         left join liability_base_monthly as lbm
             on ldd.month = lbm.month
         left join liabilities_payout_packages as lpp
