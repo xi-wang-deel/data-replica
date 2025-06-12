@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: stg_deel_payroll_data_sync_hub__history_log_records
+    config:
+      group: payroll
+    description:  |
+
+      Stg model appointing to payroll_data_sync_hub.history_log_records to be transformed downstream
+
+    columns:
+      - name: history_log_record_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__history_log_records__history_log_record_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__history_log_records__contract_oid") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__history_log_records__legal_entity_id") }}
+
+      - name: triggered_by_profile_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__history_log_records__triggered_by_profile_id") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__history_log_records__country") }}
+
+      - name: entity_name
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__history_log_records__entity_name") }}
+
+      - name: event_kind
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__history_log_records__event_kind") }}
+
+      - name: message
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__history_log_records__message") }}
+
+      - name: source
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__history_log_records__source") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__history_log_records__status") }}
+
+      - name: sync_mode
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__history_log_records__sync_mode") }}
+
+      - name: target
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__history_log_records__target") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__history_log_records__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__history_log_records__updated_at") }}

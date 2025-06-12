@@ -8,3 +8,5 @@ sources:
       - name: integration_parameters
       - name: integration_parameter_values
       - name: payroll_integrations
+      - name: history_log_records
+      - name: payroll_entry_sync_results
