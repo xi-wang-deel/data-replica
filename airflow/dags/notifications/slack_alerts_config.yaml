@@ -86,7 +86,7 @@
   schedule_interval: '0 6 * * *'
   channel: C04SEHYPA85
   message: |
-    Braze hasn't updated in 28 hours, <@D076TBY90M9> <@D04JZ6SSXV0> get in!!
+    Braze hasn't updated in 28 hours, <@U0752U156MU> <@U04KBREFN0Z> get in!!
   model: alert_braze_freshness
 
 - name: zd_audit_log_changes
