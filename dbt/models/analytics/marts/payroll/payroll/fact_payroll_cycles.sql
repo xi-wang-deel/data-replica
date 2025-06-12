@@ -530,6 +530,19 @@ real_time_payroll_integrations as (
     from {{ ref('int_rtp_integration') }}
 ),
 
+payslip_retrieval_deel_local as (
+    select
+        payroll_event_external_id,
+        boolor_agg(vendor = 'PAYSPACE') as has_payslip_retrieval_dl
+    from {{ ref('int_payroll_package_enriched') }}
+    where
+        deleted_at is null
+        and package_type in ('GPPayslips', 'payslips')
+        and has_payroll_vendor_integration
+        and vendor = 'PAYSPACE'
+    group by all
+),
+
 invoices as (
     select
         finput.idempotency_key as payroll_event_id,
@@ -720,6 +733,7 @@ final as (
         cc.has_payroll_calendar_issue,
         frac.payroll_event_id is not null as is_first_regular_cycle_approved,
         rtp.legal_entity_id is not null as has_rtp_enabled, -- temporary entity level field added due to looker merge table. To be removed in the next 2 weeks
+        coalesce(has_payslip_retrieval_dl, false) as has_payslip_retrieval_dl,
 
         -- Dates
         pe.cycle_start_date,
@@ -834,6 +848,8 @@ final as (
             on funding.funding_invoice_id = pfi.invoice_id
         left join salary_payout_package as spp
             on pe.payroll_event_id = spp.payroll_event_id
+        left join payslip_retrieval_deel_local as payslip_dl
+            on pe.payroll_event_id = payslip_dl.payroll_event_external_id
 )
 
 select *

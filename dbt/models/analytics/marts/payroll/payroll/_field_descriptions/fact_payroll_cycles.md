@@ -554,3 +554,7 @@ Difference in days between the funding invoice's Paid Date and Funding Updated D
 {% docs fact_payroll_cycles__days_money_received_to_employee_paid %}
 Difference in days between Funding Updated Date (date when the money was received) and Payout Package Updated Date (date when the employee was paid).
 {% enddocs %}
+
+{% docs fact_payroll_cycles__has_payslip_retrieval_dl %}
+TRUE for cycles with payslip retrieval for Deel Local (PAYSPACE)
+{% enddocs %}

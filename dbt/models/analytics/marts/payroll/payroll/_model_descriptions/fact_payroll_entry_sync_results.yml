@@ -5,8 +5,9 @@ models:
     config:
       group: payroll
     description:  |
-
-      Analytics model with payroll sync results with Deel Local (PAYSPACE) payroll software
+      
+      Analytics model with payroll sync results with Deel Local (PAYSPACE) payroll software.
+      When values are added or edited in payroll report with RTP enabled, the payslip data on Deel Local engine for a given contract is modified with the value added 
 
     columns:
       - name: payroll_entry_sync_result_id

@@ -642,3 +642,7 @@ models:
         description: |
           {{ doc("fact_payroll_cycles__days_money_received_to_employee_paid") }}
 
+      - name: has_payslip_retrieval_dl
+        description: |
+          {{ doc("fact_payroll_cycles__has_payslip_retrieval_dl") }}          
+
