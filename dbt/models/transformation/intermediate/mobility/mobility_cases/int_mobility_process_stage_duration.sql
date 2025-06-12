@@ -22,7 +22,7 @@ with status as (
         lag(status.process_status_name, 1) over (partition by updates.process_id order by updates.created_at desc) as next_status,
         lag(updates.created_at, 1) over (partition by updates.process_id order by updates.created_at desc) as next_status_updated_at, -- 23-05-2025 changed to using created_at. Future: change field_name
         datediff('minutes', updates.created_at, coalesce(next_status_updated_at, current_timestamp)) as minutes_in_status,
-        coalesce(next_status_updated_at is null and updates.due_date < current_date, false) as is_sla_breached
+        datediff('days', updates.updated_at, coalesce(next_status_updated_at, current_timestamp)) > updates.sla_days as is_sla_breached
     from {{ ref('stg_deel_mobility__process_status_updates') }} as updates
         inner join {{ ref('stg_deel_mobility__process_statuses') }} as status
             on updates.process_status_id = status.process_status_id
