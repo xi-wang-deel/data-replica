@@ -214,6 +214,14 @@ explore: dim_deel_engage_companies {
     sql_on: ${goals.goal_id} = ${deel_hq_goals.goal_id} ;;
   }
 
+  join: deel_hq_milestones {
+    view_label: "Deel HQ  Milestones"
+    from: dim_deel_engage_goal_cycles_milestones
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${goals.goal_id} = ${deel_hq_milestones.goal_id} ;;
+  }
+
   join: goal_links{
     view_label: "Performance Goal Links"
     from:  fact_deel_engage_linked_urls
