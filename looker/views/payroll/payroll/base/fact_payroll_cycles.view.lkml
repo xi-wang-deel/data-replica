@@ -656,6 +656,14 @@ The roles considered as PIM are: PIM, PIM Backup and PIM Team Lead"
     description: "Flag if cycle has timesheet report uploaded"
   }
 
+  dimension: has_payslip_retrieval_dl {
+    label: "Has Payslip Retrieval (Deel Local)"
+    type: yesno
+    group_label: "Deel Local Dimensions"
+    sql: ${TABLE}.has_payslip_retrieval_dl ;;
+    description: "TRUE for cycles with payslip retrieval for Deel Local (PAYSPACE)"
+  }
+
   dimension: count_data_changes_in_contracts {
     type: number
     group_label: "Payroll Information"
