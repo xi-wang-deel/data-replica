@@ -10,18 +10,7 @@
 -- request detail here: https://letsdeel.slack.com/archives/C08EM12B68G/p1743543722679139?thread_ts=1743087313.260079&cid=C08EM12B68G
 -- Any approved PEO payroll event has to have only one approved payout package
 
-with sent_results as (
-    select
-        r.*,
-        f.value['PAYROLL_EVENT_ID'] as sent_payroll_event_id
-    from {{ ref('stg_deel_airflow__slack_alert_results') }} as r,
-        lateral flatten(input => r.query_results) as f
-    where
-        r.dag_name ilike '%alert_payroll_event_payment_package%'
-        and sent_payroll_event_id is not null
-),
-
-payroll_events as (
+with payroll_events as (
     select *
     from {{ ref('stg_deel_employment__payroll_events') }}
     where action_state = 'COMPLETE'
@@ -55,8 +44,5 @@ final as (
 
 select final.*
 from final
-    left join sent_results as sr
-        on final.payroll_event_id = sr.sent_payroll_event_id
 where
     final.n_requests > 1
-    and sr.sent_payroll_event_id is null

@@ -9,18 +9,7 @@
 -- request detail here: https://letsdeel.slack.com/archives/C08EM12B68G/p1743543722679139?thread_ts=1743087313.260079&cid=C08EM12B68G
 -- PEO payroll event payout package payment request of an employee has to be check if the employee has any bank account setup as check payment
 
-with sent_results as (
-    select
-        r.*,
-        f.value['PAYMENT_REQUEST_ID'] as sent_payment_request_id
-    from {{ ref('stg_deel_airflow__slack_alert_results') }} as r,
-        lateral flatten(input => r.query_results) as f
-    where
-        r.dag_name ilike '%alert_payroll_event_payment_package_account_setup%'
-        and sent_payment_request_id is not null
-),
-
-payment_requests as (
+with payment_requests as (
     select
         payment_request_id,
         beneficiary_id
@@ -56,6 +45,3 @@ final as (
 
 select final.*
 from final
-    left join sent_results as sr
-        on final.payment_request_id = sr.sent_payment_request_id
-where sr.sent_payment_request_id is not null

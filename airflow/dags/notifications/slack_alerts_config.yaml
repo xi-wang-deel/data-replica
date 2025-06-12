@@ -850,7 +850,7 @@
   owner: payments
   type: send_query_results
   schedule_interval: '0 9 * * 1'
-  channel: C08SBVDM3HP
+  channel: C08K6UX2ZDE
   message: |
     Here is a list of the approved PEO payroll event with more than one approved payment package
     
@@ -883,7 +883,7 @@
   owner: finance
   type: send_query_results
   schedule_interval: '0 9 * * 1'
-  channel: C08SBVDM3HP
+  channel: C08K6UX2ZDE
   message: |
     Here is a list of the payment requests that should be check, as the employee has any bank account setup as check payment
     
@@ -894,11 +894,11 @@
   owner: finance
   type: send_query_results
   schedule_interval: '0 9 * * 1'
-  channel: C08SBVDM3HP
+  channel: C03NUD6DFTQ
   message: |
     Here is a list of the tax payment files whose id doesn't have a match in payment requests:
     
-    cc: <@U08KD726J8Z>
+    cc: <@S060LSZE4GM>
   model: alert_tax_payment_file_without_payment_request_match
 
 - name: alert_usp_alivere

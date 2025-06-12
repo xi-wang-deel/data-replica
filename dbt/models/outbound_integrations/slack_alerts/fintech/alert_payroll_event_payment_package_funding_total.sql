@@ -10,18 +10,7 @@
 -- request detail here: https://letsdeel.slack.com/archives/C08EM12B68G/p1743543722679139?thread_ts=1743087313.260079&cid=C08EM12B68G
 -- PEO payroll event has payout package total has to be less than the funding invoice total
 
-with sent_results as (
-    select
-        r.*,
-        f.value['PAYROLL_EVENT_ID'] as sent_payroll_event_id
-    from {{ ref('stg_deel_airflow__slack_alert_results') }} as r,
-        lateral flatten(input => r.query_results) as f
-    where
-        r.dag_name ilike '%alert_payroll_event_payment_package_funding_total%'
-        and sent_payroll_event_id is not null
-),
-
-payroll_events as (
+with payroll_events as (
     select *
     from {{ ref('stg_deel_employment__payroll_events') }}
     where action_state = 'COMPLETE'
@@ -59,10 +48,10 @@ request_and_invoice_amounts as (
 final as (
     select
         pe.payroll_event_id,
-        ri.total_package_amount,
-        ri.total_invoice_amount,
+        ri.total_package_amount::varchar,
+        ri.total_invoice_amount::varchar,
         ri.total_package_amount < ri.total_invoice_amount as is_package_amount_less_than_funding,
-        ri.total_package_amount - ri.total_invoice_amount as amount_dif
+        (ri.total_package_amount - ri.total_invoice_amount)::varchar as amount_dif
     from payroll_events as pe
         -- this inner join will filter only PEO events, since they are the only events available in events to payments
         inner join events_to_payments as etp
@@ -75,8 +64,5 @@ final as (
 
 select final.*
 from final
-    left join sent_results as sr
-        on final.payroll_event_id = sr.sent_payroll_event_id
 where
     final.is_package_amount_less_than_funding = false
-    and sr.sent_payroll_event_id is null
