@@ -34,8 +34,8 @@ PSP-CB,costAmountPaySpace,pysp
 PSP-CPR,costAmountPaySpace,pysp
 PSP-IMP,costAmountPaySpace,pysp
 IC-P,costAmountPremium,ic
-SHD,costAmountShield,shd
-SHD-A,costAmountShieldAssign,shd
+SHD,costAmountShield,cor
+SHD-A,costAmountShieldAssign,cor
 Franchise Registration Setup & Service Fee,costAmountUsPayroll,usp
 Payroll Registration Setup & Service Fee,costAmountUsPayroll,usp
 USP,costAmountUsPayroll,usp

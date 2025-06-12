@@ -1,6 +1,6 @@
 business_unit,primary_product_code
 contractor,ic
-contractor,shd
+contractor,cor
 eor,eor
 hris,eng
 us_services,peo
@@ -9,7 +9,7 @@ payroll,gp
 us_services,usp
 financial_services
 infrastructure_platform
-payroll,pysp
+payroll,lp
 payroll,pyg
 deel_it,it
 hris,dhr

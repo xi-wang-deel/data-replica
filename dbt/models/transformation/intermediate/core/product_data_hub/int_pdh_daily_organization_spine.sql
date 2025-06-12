@@ -32,8 +32,8 @@ active_contract_counts as (
         sum(ac.contracts_active_daily) as total_contracts_active,
         sum(iff(ac.primary_product_code in ('gp', 'usp'), ac.contracts_active_daily, 0)) as gp_contracts_active,
         sum(iff(ac.primary_product_code = 'eor', ac.contracts_active_daily, 0)) as eor_contracts_active,
-        sum(iff(ac.primary_product_code in ('ic', 'shd'), ac.contracts_active_daily, 0)) as ic_contracts_active,
-        sum(iff(ac.primary_product_code = 'shd', ac.contracts_active_daily, 0)) as ic_shielded_contracts_active,
+        sum(iff(ac.primary_product_code in ('ic', 'cor'), ac.contracts_active_daily, 0)) as ic_contracts_active,
+        sum(iff(ac.primary_product_code = 'cor', ac.contracts_active_daily, 0)) as ic_shielded_contracts_active,
         sum(iff(ac.primary_product_code = 'peo', ac.contracts_active_daily, 0)) as peo_contracts_active,
 
         -- profiles

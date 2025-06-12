@@ -86,7 +86,7 @@ view: tmp_paid_search_keywords {
     description: "Grouping of primary product codes, using paid marketing definitions."
     type: string
     sql: case when ${primary_product_code} = 'gp' then 'GP'
-          when ${primary_product_code} in ('ic','shd') then 'IC / SHD'
+          when ${primary_product_code} in ('ic','cor') then 'IC / COR'
             when ${primary_product_code} = 'eor' then 'EOR'
               when ${primary_product_code} = 'mob' then 'MOB'
                 when ${primary_product_code} in ('peo','usp') then 'PEO / USP'

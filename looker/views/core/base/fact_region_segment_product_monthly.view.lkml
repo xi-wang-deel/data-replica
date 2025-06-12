@@ -62,7 +62,7 @@ view: fact_region_segment_product_monthly {
   dimension: primary_product_code {
     type: string
     sql: ${TABLE}."PRIMARY_PRODUCT_CODE" ;;
-    description: "The primary product to which the metrics maps (options: EOR, IC, SHD, GP, USP, DHR, ENG, PEO, MOB).
+    description: "The primary product to which the metrics maps (options: EOR, IC, COR, GP, USP, DHR, ENG, PEO, MOB).
 Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-xpdL8Efoc1Rzg/edit"
 
   }

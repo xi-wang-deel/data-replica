@@ -153,7 +153,7 @@ revenue_monthly_product_filter as (
         saas_revenue_usd
     from {{ ref('int_organization_revenue_monthly') }}
     where
-        primary_product_code not in ('no_primary_product_attributed', 'pysp', 'pyg')
+        primary_product_code not in ('no_primary_product_attributed', 'lp', 'pyg')
         and saas_revenue_usd > 0
 ),
 

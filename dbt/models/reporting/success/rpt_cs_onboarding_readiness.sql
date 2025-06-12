@@ -21,7 +21,7 @@ contracts as (
         {{ ref('dim_contracts') }}
 
     where
-        lower(primary_product_code) in ('shd', 'eor', 'ic', 'gp', 'peo', 'usp')
+        lower(primary_product_code) in ('cor', 'eor', 'ic', 'gp', 'peo', 'usp')
 ),
 
 cso_enriched as (
@@ -225,8 +225,8 @@ cso_enriched as (
         left join contracts as c1
             on
                 cso.organization_id = c1.organization_id
-                and cso.product in ('cor', 'shield', 'core', 'shd')
-                and c1.primary_product_code in ('shd')
+                and cso.product in ('cor', 'shield', 'core', 'cor')
+                and c1.primary_product_code in ('cor')
                 and date_trunc(month, c1.contract_start_date) >= date_trunc(month, cso.of_expected_go_live_date)
         left join contracts as c2
             on

@@ -13,7 +13,7 @@
 {% set product_list = {
     'dhr' : 0,
     'ic' : 1,
-    'shd' : 2,
+    'cor' : 2,
     'eor' : 3,
     'peo' : 4,
     'usp' : 5,

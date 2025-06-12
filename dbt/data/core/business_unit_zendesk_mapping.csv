@@ -1,7 +1,7 @@
 custom_product_team,business_unit,primary_product_code
 api_product_team,others,
 contractor_experience_product_team,contractor,ic
-contractor_experience_shield_product_team,contractor,shd
+contractor_experience_shield_product_team,contractor,cor
 contracts_core_product_team,contractor,ic
 contracts_extra_2_product_team,contractor,ic
 contracts_framework_product_team,contractor,ic

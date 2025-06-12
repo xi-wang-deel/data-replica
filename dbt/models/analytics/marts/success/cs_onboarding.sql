@@ -194,7 +194,7 @@ fact_revenues as (
         left join {{ ref('int_child_invoices') }} as ici
             on frb.invoice_id = ici.invoice_id
     where
-        --frb.primary_product_code in ('ic', 'eor', 'shd')
+        --frb.primary_product_code in ('ic', 'eor', 'cor')
         frb.contract_id is not null
         and frb.new_revenue_type = 'SaaS Subscription'
 

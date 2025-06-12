@@ -214,8 +214,8 @@ aux_csm_product_factor as (
         sum(
             case
                 when
-                    pw.product = 'shd'
-                    -- if PEO doesn't exist, GP doesn't exist, EOR doesn't exist, IC doesn't exist, SHD exists, then SHD;
+                    pw.product = 'cor'
+                    -- if PEO doesn't exist, GP doesn't exist, EOR doesn't exist, IC doesn't exist, COR exists, then COR;
                     and ifnull(om.count_peo_contracts_active, 0) = 0
                     and ifnull(om.count_gp_contracts_active, 0) = 0
                     and ifnull(om.count_eor_contracts_active, 0) = 0
@@ -230,7 +230,7 @@ aux_csm_product_factor as (
     from
         organization_monthly as om
         left join product_weight as pw
-            on pw.product in ('peo', 'gp', 'eor', 'ic', 'shd')
+            on pw.product in ('peo', 'gp', 'eor', 'ic', 'cor')
 
     group by all
 ),

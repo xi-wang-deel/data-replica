@@ -273,7 +273,7 @@ view: attribution {
     description: "Product category extracted from the ad-name (utm_content)."
     type: string
     sql: case when lower(replace(${utm_content},'_','-')) like any ('%gmobil%','%mobility%') then 'MOB'
-          when lower(replace(${utm_content},'_','-')) like any ('%ghic%','%contractor%','%-ic-%','%ic-rtgall%') then 'IC / SHD'
+          when lower(replace(${utm_content},'_','-')) like any ('%ghic%','%contractor%','%-ic-%','%ic-rtgall%') then 'IC / COR'
             when lower(replace(${utm_content},'_','-')) like any ('%gheor%','%eor%','%countryhire%')  then 'EOR'
               when lower(replace(${utm_content},'_','-')) like any ('%-hr-%','%hris%','%hrms%','%deelhr%','%hcm%','%hr-rtgall%')  then 'DHR'
                 when lower(replace(${utm_content},'_','-')) like any ('%-peo-%','%usp%','%ghpeo%','%peo-%','%benefitsadmin%') then 'PEO / USP'
@@ -298,7 +298,7 @@ view: attribution {
     type: string
     description: "Product category extracted from the utm_term (search keyword when filtering utm_medium = 'paid-search')."
     sql: case when lower(${utm_term}) like any ('%eor%','%employer of record%','%global hiring%','%employee of record%', '%global hiring%','%hiring in%', '%hire%', '%hiring%') then 'EOR'
-          when lower(${utm_term}) like any ('%contractor%', '%contingent%','%shield%','%freelancer%','%1099%','%contratistas%') then 'IC / SHD'
+          when lower(${utm_term}) like any ('%contractor%', '%contingent%','%shield%','%freelancer%','%1099%','%contratistas%') then 'IC / COR'
             when lower(${utm_term}) like any ('%payroll%','%pay%','%nomina%','%paie%','%portage salarial%','%pagos,paga%') then 'GP'
                 when lower(${utm_term}) like any ('%mobility%','%immigration%','%visa%','%relocate%','%relocation%','%sponsor%','%immigratie%','%legalpad%') then 'MOB'
               when lower(${utm_term}) like any ('%peo%','%professional employer organization%','%professional employee organization%','%us payroll%','%domestic payroll%','%usa payroll%','%employee leasing%','%benefit%','%domestic payroll%','%local payroll%','%insurance%','%healthcare%','%401k%')  then 'PEO / USP'
@@ -459,7 +459,7 @@ view: attribution {
       sql: case when replace(${product_code_list},'_','-')  like any ('%gp%') then 'GP'
              when replace(${product_code_list},'_','-')  like any ('%mob%') then 'MOB'
               when replace(${product_code_list},'_','-')  like any ('eor') then 'EOR'
-                when replace(${product_code_list},'_','-')  like any ('%ic%','%shd%') then 'IC / SHD'
+                when replace(${product_code_list},'_','-')  like any ('%ic%','%cor%') then 'IC / COR'
                   when replace(${product_code_list},'_','-')  like any ('%peo%','%usp%') then 'PEO / USP'
                     when replace(${product_code_list},'_','-')  like any ('%dhr%') then 'DHR'
                   when replace(${product_code_list},'_','-')  like any ('%eng%') then 'ENG'

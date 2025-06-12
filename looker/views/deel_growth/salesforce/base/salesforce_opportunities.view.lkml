@@ -897,8 +897,8 @@ This represents the latest date the client that the client can give Deel notice 
 
   dimension: shd_quantity {
     group_label: "Opportunity Products"
-    label: "# SHD Contracts"
-    description: "Count of SHD products related to opportunity"
+    label: "# COR Contracts"
+    description: "Count of COR products related to opportunity"
     type: number
     sql: ${TABLE}."SHD_QUANTITY" ;;
   }
@@ -1429,7 +1429,7 @@ This represents the latest date the client that the client can give Deel notice 
 
   measure: num_shd_contracts {
     group_label: "Counts"
-    label: "# SHD Contracts"
+    label: "# COR Contracts"
     type: sum
     #description: "The total number of expected ICs, given for each opportunity at creation time"
     sql: ${TABLE}."SHD_QUANTITY" ;;

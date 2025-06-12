@@ -112,7 +112,7 @@ view: cs_workforce_management {
     * GP / USP: 1.25
     * EOR: 1.00
     * IC: 0.75
-    * SHD: 0.5"
+    * COR: 0.5"
     value_format_name: decimal_0
   }
 

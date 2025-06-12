@@ -143,12 +143,12 @@ monthly_products as (
         organization_id,
         count(
             distinct iff(
-                primary_product_code not in ('no_primary_product_attributed', 'pysp', 'pyg') and saas_revenue_usd > 0, primary_product_code, null
+                primary_product_code not in ('no_primary_product_attributed', 'lp', 'pyg') and saas_revenue_usd > 0, primary_product_code, null
             )
         ) as num_saas_generating_primary_products,
         listagg(
             distinct iff(
-                primary_product_code not in ('no_primary_product_attributed', 'pysp', 'pyg') and saas_revenue_usd > 0, primary_product_code, null
+                primary_product_code not in ('no_primary_product_attributed', 'lp', 'pyg') and saas_revenue_usd > 0, primary_product_code, null
             ),
             ' | '
         ) within group (order by 1) as saas_generating_primary_product_codes

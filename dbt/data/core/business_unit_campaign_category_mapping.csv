@@ -2,13 +2,13 @@ domain_product_name,primary_product_code,business_unit,marketing_group
 ghic,ic,contractor,hire
 gheor,eor,eor,hire
 ghpeo,peo,us_services,pay
-ghshield,shd,contractor,hire
+ghshield,cor,contractor,hire
 gmobil,mob,mobility,hire
 gp,gp,payroll,pay
 uspay,usp,us_services,pay
 hr,dhr,hris,manage
 ic,ic,contractor,hire
-ic-shd,shd,contractor,hire
+ic-shd,cor,contractor,hire
 eor,eor,eor,hire
 us-peo,peo,us_services,pay
 us-payroll,usp,payroll,pay

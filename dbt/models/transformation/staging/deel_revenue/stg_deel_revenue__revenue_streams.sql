@@ -1,4 +1,4 @@
--- stg_deel_revenue__revenue_streams.sql
+-- stg_deel_revenue__revenue_streams
 
 {{ config(
     materialized = 'view',

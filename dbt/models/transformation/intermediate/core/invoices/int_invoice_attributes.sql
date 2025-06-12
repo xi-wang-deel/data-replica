@@ -384,7 +384,7 @@ invoice_contract_type_attributes as (
             when
                 final_invoice_contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks')
                 and cs.is_contract_shielded = true or cs_internal.is_contract_shielded = true
-                then 'shd'
+                then 'cor'
             when
                 final_invoice_contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks')
                 and coalesce(cs.is_contract_shielded, false) = false and coalesce(cs_internal.is_contract_shielded, false) = false

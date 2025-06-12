@@ -103,7 +103,7 @@ payable_invoice_base as (
         end as business_unit,
         case
             when bucm.primary_product_code is null then 'no_primary_product_attributed'
-            when c.contract_type_main = 'ic' and c.is_shielded = true then 'shd'
+            when c.contract_type_main = 'ic' and c.is_shielded = true then 'cor'
             when
                 c.contract_type_main = 'gp'
                 and embedded.payroll_legal_entity_id is not null then 'usp'

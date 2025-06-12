@@ -27,7 +27,7 @@ view: +gong_calls {
     type: string
     sql:
     CASE
-    WHEN ${primary_product_code} in ('ic','shd') then 'contractor'
+    WHEN ${primary_product_code} in ('ic','cor') then 'contractor'
     else ${primary_product_code}
     END ;;
   }

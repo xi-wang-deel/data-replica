@@ -221,7 +221,7 @@
 
     max_contracts_by_org_and_product as ( -- pivot the max active contracts per month by product
 
-        {% set product = ["gp", "eor", "dhr", "ic", "shd", "peo", "usp"] %}
+        {% set product = ["gp", "eor", "dhr", "ic", "cor", "peo", "usp"] %}
 
         select
             reporting_month,
@@ -733,7 +733,7 @@
             mc.max_contracts_active_ic_in_1m_over_lifetime,
             mc.max_contracts_active_eor_in_1m_over_lifetime,
             mc.max_contracts_active_gp_in_1m_over_lifetime,
-            mc.max_contracts_active_shd_in_1m_over_lifetime,
+            mc.max_contracts_active_cor_in_1m_over_lifetime,
             mc.max_contracts_active_dhr_in_1m_over_lifetime,
             mc.max_contracts_active_peo_in_1m_over_lifetime,
             mc.max_contracts_active_usp_in_1m_over_lifetime,

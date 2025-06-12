@@ -25,7 +25,7 @@ joined as (
         spine.organization_id,
         -- contracts
         sum(ac.contracts_active_daily) as total_contracts_active,
-        sum(iff(ac.primary_product_code in ('ic', 'shd'), ac.contracts_active_daily, 0)) as ic_contracts_active
+        sum(iff(ac.primary_product_code in ('ic', 'cor'), ac.contracts_active_daily, 0)) as ic_contracts_active
     from spine
         left join {{ ref('int_organization_contracts_daily') }} as ac
             on
