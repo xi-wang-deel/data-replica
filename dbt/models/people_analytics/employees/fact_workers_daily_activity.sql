@@ -149,6 +149,7 @@ final as (
             else nullif(org.department_tier_2, '')
         end as ops_department,
         ddl.control_mapping as business_control,
+        mi.manager_preferred_name,
         mi.manager_route,
         coalesce(d.base_date = coalesce(dd.completion_date, dd.termination_end_date), false) as was_terminated_this_day,
         coalesce(
