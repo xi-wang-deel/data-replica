@@ -212,7 +212,8 @@ final as (
             {% endfor %}
             else tm.last_group_category
         end as case_type,
-
+        root_ticket.ai_ticket_issue_summary, -- zendesk ticket summary
+        root_ticket.ai_ticket_issue_itemised, -- zendesk ticket itemised
         -- Numerics
         tm.movements,
         tm.escalations,

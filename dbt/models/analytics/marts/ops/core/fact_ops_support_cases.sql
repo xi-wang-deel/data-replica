@@ -89,7 +89,12 @@ joined as (
         zd.case_type,
         zd.escalated_to_zd_at,
         zd.conversation_ai_cost_usd,
-        zd.is_outbound
+        zd.is_outbound,
+        zd.ai_ticket_issue_summary,
+        zd.ai_ticket_issue_itemised,
+        -- the below root causes are not currently available for non AI handled chats
+        coalesce(deel_ai.ai_root_cause_category, null) ai_root_cause_category,
+        coalesce(deel_ai.ai_root_cause_subcategory, null) ai_root_cause_subcategory,
 
     from
         int_zendesk_support_cases as zd
@@ -172,7 +177,11 @@ joined as (
         null as case_type,
         null as escalated_to_zd_at,
         conversation_ai_cost_usd,
-        false as is_outbound
+        false as is_outbound,
+        issue_summary as ai_ticket_issue_summary,
+        issue_itemised as ai_ticket_issue_itemised,
+        ai_root_cause_category,
+        ai_root_cause_subcategory,
 
     from
         int_deel_ai_conversations
@@ -216,6 +225,8 @@ final as (
         joined.requester_email,
         joined.support_case_status,
         joined.case_type,
+        joined.ai_root_cause_category,
+        joined.ai_root_cause_subcategory,
 
         -- Numerics
         joined.movements,

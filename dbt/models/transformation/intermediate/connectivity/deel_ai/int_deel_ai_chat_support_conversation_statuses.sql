@@ -73,6 +73,16 @@ root_cause_categories as (
 
 ),
 
+ai_conversation_summary as (
+
+    select
+        conversation_id,
+        issue_summary,
+        issue_itemised,
+    from {{ ref('stg_data_science_deel__deel_ai_conversation_summary') }}
+
+),
+
 final as (
 
     select
@@ -80,6 +90,8 @@ final as (
         rc.root_cause as zd_mapped_root_cause,
         root_cause_categories.ai_root_cause_category,
         root_cause_categories.ai_root_cause_subcategory,
+        ai_conversation_summary.issue_summary,
+        ai_conversation_summary.issue_itemised,
         tickets.ticket_ids,
         tickets.count_of_zendesk_tickets,
         tickets.first_ticket_created_at,
@@ -167,6 +179,8 @@ final as (
             on cs.conversation_id = rc.deel_ai_conversation_id
         left join root_cause_categories
             on cs.conversation_id = root_cause_categories.conversation_id
+        left join ai_conversation_summary
+            on cs.conversation_id = ai_conversation_summary.conversation_id
 
 )
 

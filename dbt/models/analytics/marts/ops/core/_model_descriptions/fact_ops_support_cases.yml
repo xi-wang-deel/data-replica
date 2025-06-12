@@ -251,3 +251,19 @@ models:
       - name: case_type
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__case_type") }}
+
+      - name: ai_ticket_issue_summary
+        description: |
+          {{ doc("fact_ops_support_cases__ai_ticket_issue_summary") }}
+
+      - name: ai_ticket_issue_itemised
+        description: |
+          {{ doc("fact_ops_support_cases__ai_ticket__issue_itemised") }}
+
+      - name: ai_root_cause_category
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_category") }}
+
+      - name: ai_root_cause_subcategory
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_subcategory") }}

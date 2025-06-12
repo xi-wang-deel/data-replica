@@ -19,3 +19,17 @@ Seconds between created at and solved at, including weekends
 {% docs fact_ops_support_cases__time_to_close_calendar_seconds %}
 Seconds between created at and solved at, excluding weekends
 {% enddocs %}
+
+{% docs fact_ops_support_cases__ai_ticket_issue_summary %}
+A summary of the issues discussed in the ticket. For AI handled tickets, the source is deel_ai_conversation_summary.
+For agent handled tickets, the source is zendesk_ticket_summary. Where a ticket has been handled 
+by both AI and Agent, we include only the summary from the agent conversation. This is because is some instances
+AI conversations are merely customers asking to speak to an agent, therefore they are not as descriptive.
+{% enddocs %}
+
+{% docs fact_ops_support_cases__ai_ticket__issue_itemised %}
+A detailed breakdown of the issues discussed in the ticket. For AI handled tickets, the source is deel_ai_conversation_summary.
+For agent handled tickets, the source is zendesk_ticket_summary. Where a ticket has been handled 
+by both AI and Agent, we include only the summary from the agent conversation. This is because is some instances
+AI conversations are merely customers asking to speak to an agent, therefore they are not as descriptive.
+{% enddocs %}
