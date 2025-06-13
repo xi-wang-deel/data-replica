@@ -631,6 +631,20 @@ company_tax_ids as (
             on c.contractor_profile_id = p.profile_id
 ),
 
+consolidated_comp_source as (
+    select
+        worker_id,
+        compensation_mid_value,
+        commission_split_percentage,
+        equity_level,
+        job_level,
+        job_level_description,
+        job_level_number,
+        job_profile_mapping,
+        eeo_category
+    from {{ ref('dim_deel__consolidated_comp') }}
+),
+
 final as (
     select
         wi.* exclude gender,
@@ -760,8 +774,8 @@ final as (
         cf.visa_expiration_date,
         cf.visa_type,
         cf.is_accredited_investor,
-        jp.job_profile,
-        jp.job_level,
+        coalesce(jp.job_profile, cs.job_profile_mapping) as job_profile,
+        coalesce(cs.job_level, jp.job_level) as job_level,
         t.* exclude contract_id,
         ti.tax_doc_name,
         ti.tax_doc_number,
@@ -774,6 +788,12 @@ final as (
         round((ote_usd * flc_multiplier + annual_benefits_plan_cost), 2) as annual_worker_cost_usd_estimated,
         round(annual_worker_cost_usd_estimated / 12, 2) as monthly_worker_cost_usd_estimated,
         ci.actual_end_date,
+        cs.compensation_mid_value,
+        cs.commission_split_percentage,
+        cs.equity_level,
+        cs.job_level_description,
+        cs.job_level_number,
+        cs.eeo_category,
         current_timestamp as loaded_at
 
     from workers_info as wi
@@ -819,6 +839,8 @@ final as (
             on wi.worker_id = jc.worker_id
         left join company_tax_ids as ip
             on wi.contract_id = ip.contract_id
+        left join consolidated_comp_source as cs
+            on wi.worker_id = cs.worker_id::number
     where
         wi.contract_status not in ('cancelled', 'rejected')
         and coalesce(ci.actual_end_date > wi.contract_start_date, true)

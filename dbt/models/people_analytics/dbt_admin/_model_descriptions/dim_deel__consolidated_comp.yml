@@ -1,0 +1,17 @@
+version: 2
+
+models:
+
+  - name: dim_deel__consolidated_comp
+    config:
+      group: people
+    description: |
+      Table ingesting the consolidated comp sheet from the compensation team
+
+    columns:
+      - name: worker_id
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_id') }}
+        data_tests:
+          - unique
+          - not_null
