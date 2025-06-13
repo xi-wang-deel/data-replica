@@ -6,113 +6,147 @@ models:
       group: contractors
     description: |
 
-      Dev Owner: Egor Yatsuk, Extra Team
-
-      Final model storing main information for equity feature including equities tracked on the platform and eor equity service.
+      Final model storing main information for equity feature including all different types of equity grants.
 
     columns:
-      - name: equity_id
+      - name: equity_grant_id
         description: |
-          {{ doc("stg_deel_public__equities__equity_id") }}
+          {{ doc("stg_deel_public__equity_grants__equity_grant_id") }}
         data_tests:
           - not_null
           - unique
+      
+      - name: equity_type_id
+        description: |
+          {{ doc("stg_deel_public__equity_grants__equity_type_id") }}
 
       - name: equity_grant_type_id
         description: |
-          {{ doc("stg_deel_public__equities__equity_grant_type_id") }}
-
-      - name: equity_type_id
-        description: |
-          {{ doc("stg_deel_public__equities__equity_type_id") }}
-
-      - name: hris_profile_id
-        description: |
-          {{ doc("stg_deel_public__equities__hris_profile_id") }}
+          {{ doc("stg_deel_public__equity_grants__equity_grant_type_id") }}
 
       - name: organization_id
         description: |
-          {{ doc("stg_deel_public__equities__organization_id") }}
+          {{ doc("stg_deel_public__equity_grants__organization_id") }}
 
-      - name: public_id
+      - name: equity_grant_profile_id
         description: |
-          {{ doc("stg_deel_public__equities__public_id") }}
+          {{ doc("stg_deel_public__equity_grants__equity_grant_profile_id") }}
 
-      - name: additional_grant_requirements_and_restrictions
+      - name: reference_id
         description: |
-          {{ doc("stg_deel_public__equities__additional_grant_requirements_and_restrictions") }}
+          {{ doc("stg_deel_public__equity_grants__reference_id") }}
 
-      - name: cliff_period
+      - name: tax_jurisdiction_country_when_granted
         description: |
-          {{ doc("stg_deel_public__equities__cliff_period") }}
+          {{ doc("stg_deel_public__equity_grants__tax_jurisdiction_country_when_granted") }}
 
-      - name: exercise_price
+      - name: current_tax_jurisdiction_country
         description: |
-          {{ doc("stg_deel_public__equities__exercise_price") }}
+          {{ doc("stg_deel_public__equity_grants__current_tax_jurisdiction_country") }}
 
-      - name: exercise_price_currency
+      - name: eor_relationship
         description: |
-          {{ doc("stg_deel_public__equities__exercise_price_currency") }}
+          {{ doc("stg_deel_public__equity_grants__eor_relationship") }}
 
-      - name: grant_name
+      - name: grant_currency
         description: |
-          {{ doc("stg_deel_public__equities__grant_name") }}
+          {{ doc("stg_deel_public__equity_grants__grant_currency") }}
 
-      - name: grant_status
+      - name: equity_grant_type
         description: |
-          {{ doc("stg_deel_public__equities__grant_status") }}
+          {{ doc("stg_deel_public__equity_grants__equity_grant_type") }}
 
-      - name: option_expiration
+      - name: verification_status
         description: |
-          {{ doc("stg_deel_public__equities__option_expiration") }}
-
-      - name: other_information
-        description: |
-          {{ doc("stg_deel_public__equities__other_information") }}
+          {{ doc("stg_deel_public__equity_grants__verification_status") }}
 
       - name: quantity
         description: |
-          {{ doc("stg_deel_public__equities__quantity") }}
+          {{ doc("stg_deel_public__equity_grants__quantity") }}
 
-      - name: tranches
+      - name: exercise_price
         description: |
-          {{ doc("stg_deel_public__equities__tranches") }}
+          {{ doc("stg_deel_public__equity_grants__exercise_price") }}
 
-      - name: value
+      - name: fmv_when_granted
         description: |
-          {{ doc("stg_deel_public__equities__value") }}
+          {{ doc("stg_deel_public__equity_grants__fmv_when_granted") }}
 
-      - name: value_currency
+      - name: is_archived
         description: |
-          {{ doc("stg_deel_public__equities__value_currency") }}
-
-      - name: vesting_length
-        description: |
-          {{ doc("stg_deel_public__equities__vesting_length") }}
+          {{ doc("stg_deel_public__equity_grants__is_archived") }}
 
       - name: vesting_start_date
         description: |
-          {{ doc("stg_deel_public__equities__vesting_start_date") }}
+          {{ doc("stg_deel_public__equity_grants__vesting_start_date") }}
 
-      - name: created_at
+      - name: first_vesting_event_date
         description: |
-          {{ doc("stg_deel_public__equities__created_at") }}
-
-      - name: deleted_at
-        description: |
-          {{ doc("stg_deel_public__equities__deleted_at") }}
+          {{ doc("stg_deel_public__equity_grants__first_vesting_event_date") }}
 
       - name: grant_date
         description: |
-          {{ doc("stg_deel_public__equities__grant_date") }}
+          {{ doc("stg_deel_public__equity_grants__grant_date") }}
+
+      - name: option_expiration_date
+        description: |
+          {{ doc("stg_deel_public__equity_grants__option_expiration_date") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("stg_deel_public__equity_grants__archived_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__equity_grants__created_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("stg_deel_public__equities__updated_at") }}
+          {{ doc("stg_deel_public__equity_grants__updated_at") }}
+
+      - name: grant_name
+        description: |
+          {{ doc("stg_deel_public__equity_grants__grant_name") }}
+
+      - name: grant_status
+        description: |
+          {{ doc("stg_deel_public__equity_grants__grant_status") }}
+
+      - name: exercise_price_currency
+        description: |
+          {{ doc("stg_deel_public__equity_grants__exercise_price_currency") }}
+
+      - name: cliff_period
+        description: |
+          {{ doc("stg_deel_public__equity_grants__cliff_period") }}
+
+      - name: tranches
+        description: |
+          {{ doc("stg_deel_public__equity_grants__tranches") }}
+
+      - name: additional_grant_requirements_and_restrictions
+        description: |
+          {{ doc("stg_deel_public__equity_grants__additional_grant_requirements_and_restrictions") }}
+
+      - name: other_information
+        description: |
+          {{ doc("stg_deel_public__equity_grants__other_information") }}
 
       - name: source
         description: |
-          {{ doc("stg_deel_public__equities__source") }}
+          {{ doc("stg_deel_public__equity_grants__source") }}
+
+      - name: created_by
+        description: |
+          {{ doc("stg_deel_public__equity_grants__created_by") }}
+
+      - name: value
+        description: |
+          {{ doc("stg_deel_public__equity_grants__value") }}
+
+      - name: vesting_length
+        description: |
+          {{ doc("stg_deel_public__equity_grants__vesting_length") }}
 
       - name: is_equity_grant_given_before_contract_activation
         description: |

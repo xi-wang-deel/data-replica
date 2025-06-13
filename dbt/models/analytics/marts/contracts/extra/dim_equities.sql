@@ -43,9 +43,10 @@ min_contract_activation as (
 final as (
     select
         -- IDs
-        e.equity_id,
-        e.public_id,
-        e.hris_profile_id,
+        e.equity_grant_id,
+        e.equity_grant_profile_id,
+        e.reference_id,
+        egp.hris_profile_id,
         e.organization_id,
         e.equity_type_id,
         e.equity_grant_type_id,
@@ -55,17 +56,24 @@ final as (
         e.grant_status,
         e.additional_grant_requirements_and_restrictions,
         e.other_information,
-        e.value_currency,
+        e.grant_currency as value_currency,
         e.exercise_price_currency,
         e.source,
         pc.primary_contract_id,
         pc.primary_contract_type,
+        e.tax_jurisdiction_country_when_granted,
+        e.current_tax_jurisdiction_country,
+        e.eor_relationship,
+        e.verification_status,
+        e.equity_grant_type,
+        e.created_by,
 
         -- Numerics
         e.value,
         e.quantity,
         e.exercise_price,
         e.vesting_length,
+        e.fmv_when_granted,
         e.tranches,
         e.cliff_period,
 
@@ -75,20 +83,23 @@ final as (
 
         -- Dates
         e.grant_date,
-        e.option_expiration,
+        e.option_expiration_date,
         e.vesting_start_date,
 
         -- Timestamps
+        e.archived_at,
         e.created_at,
         e.updated_at,
-        e.deleted_at,
         pc.primary_contract_activated_at
 
-    from {{ ref('stg_deel_public__equities') }} as e
+    from {{ ref('stg_deel_public__equity_grants') }} as e
+        left join {{ ref('stg_deel_public__equity_grant_profiles') }} as egp
+            on e.equity_grant_profile_id = egp.equity_grant_profile_id
         left join primary_contract as pc
-            on e.hris_profile_id = pc.hris_profile_id
+            on egp.hris_profile_id = pc.hris_profile_id
         left join min_contract_activation as mca
-            on e.hris_profile_id = mca.hris_profile_id
+            on egp.hris_profile_id = mca.hris_profile_id
+
 
 )
 

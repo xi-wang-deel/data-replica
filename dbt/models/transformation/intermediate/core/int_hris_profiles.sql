@@ -48,7 +48,9 @@ manually_approved_equity_grants as (
     from {{ ref('stg_deel_public__equity_grants') }} as eg
         left join {{ ref('stg_deel_public__equity_grant_profiles') }} as egp
             on eg.equity_grant_profile_id = egp.equity_grant_profile_id
-    where egp.is_archived = false
+    where
+        egp.is_archived = false
+        and eg.created_by = 'EQUITY_TEAM'
 ),
 
 ic_health_insurance as (

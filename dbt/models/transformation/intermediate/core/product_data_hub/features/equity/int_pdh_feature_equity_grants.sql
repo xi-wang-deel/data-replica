@@ -21,10 +21,12 @@ with spine as (
 
 feature_specific_logic_cte as (
     select
-        created_at::date as start_date,
-        created_at::date as end_date,
-        hris_profile_id
-    from {{ ref('stg_deel_public__equities') }}
+        eg.created_at::date as start_date,
+        coalesce(eg.archived_at::date, '9999-01-01') as end_date,
+        egp.hris_profile_id
+    from {{ ref('stg_deel_public__equity_grants') }} as eg
+        left join {{ ref('stg_deel_public__equity_grant_profiles') }} as egp
+            on eg.equity_grant_profile_id = egp.equity_grant_profile_id
     group by all
 ),
 

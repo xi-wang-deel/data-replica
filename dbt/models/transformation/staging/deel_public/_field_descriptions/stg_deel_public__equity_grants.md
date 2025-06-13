@@ -79,3 +79,62 @@ Timestamp when the record is created
 {% docs stg_deel_public__equity_grants__updated_at %}
 Timestamp when the record is updated
 {% enddocs %}
+
+
+
+
+{% docs stg_deel_public__equity_grants__equity_type_id %}
+Equity: The ID of the Equity type
+{% enddocs %}
+
+{% docs stg_deel_public__equity_grants__equity_grant_type_id %}
+Equity: The ID of the Equity grant type
+{% enddocs %}
+
+{% docs stg_deel_public__equity_grants__organization_id %}
+FK to organization table
+{% enddocs %}
+
+{% docs stg_deel_public__equity_grants__grant_name %}
+The displayable name of Equity Grant
+{% enddocs %}
+
+{% docs stg_deel_public__equity_grants__grant_status %}
+Status of the Equity grant
+{% enddocs %}
+
+{% docs stg_deel_public__equity_grants__exercise_price_currency %}
+The currency of the exercise price for the granted Equity
+{% enddocs %}
+
+{% docs stg_deel_public__equity_grants__cliff_period %}
+The period in month that the employee has to wait before the first tranche is vested
+{% enddocs %}
+
+{% docs stg_deel_public__equity_grants__tranches %}
+The number of month tranches the Equity grant is divided in
+{% enddocs %}
+
+{% docs stg_deel_public__equity_grants__additional_grant_requirements_and_restrictions %}
+Additional requirements and restrictions for the Equity grant
+{% enddocs %}
+
+{% docs stg_deel_public__equity_grants__other_information %}
+Other information
+{% enddocs %}
+
+{% docs stg_deel_public__equity_grants__source %}
+Source of the Equity grant
+{% enddocs %}
+
+{% docs stg_deel_public__equity_grants__created_by %}
+Creator of the Equity grant
+{% enddocs %}
+
+{% docs stg_deel_public__equity_grants__value %}
+Total value of the granted Equity
+{% enddocs %}
+
+{% docs stg_deel_public__equity_grants__vesting_length %}
+The number of month of the Equity grant vesting period
+{% enddocs %}

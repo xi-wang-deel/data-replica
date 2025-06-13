@@ -404,12 +404,15 @@ msa_first_client_signature_date as (
 -- Number of workers that has equity grant
 equity_by_org as (
     select
-        organization_id,
-        count(distinct equity_id) as count_equities,
-        count(distinct hris_profile_id) as count_profiles_w_equity,
-        coalesce(count(distinct equity_id) > 1, false) as has_equity,
-        min(created_at) as first_equity_at
-    from {{ ref('stg_deel_public__equities') }}
+        eg.organization_id,
+        count(distinct eg.equity_grant_profile_id) as count_equities,
+        count(distinct egp.hris_profile_id) as count_profiles_w_equity,
+        coalesce(count(distinct eg.equity_grant_id) > 1, false) as has_equity,
+        min(eg.created_at) as first_equity_at
+    from {{ ref('stg_deel_public__equity_grants') }} as eg
+        left join {{ ref('stg_deel_public__equity_grant_profiles') }} as egp
+            on eg.equity_grant_profile_id = egp.equity_grant_profile_id
+    where eg.archived_at is null
     group by 1
 ),
 

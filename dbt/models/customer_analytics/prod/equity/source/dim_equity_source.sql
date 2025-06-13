@@ -11,16 +11,16 @@
 }}
 with final as (
     select
-        eq.public_id as equity_id,
+        eq.equity_grant_id as equity_id,
         o.organization_uuid as organization_id,
         hp.hris_profile_oid as deel_people_id,
         eq.grant_name as equity_grant_name,
         eq.value as equity_grant_value,
-        eq.value_currency as value_currency,
+        eq.grant_currency as value_currency,
         eq.quantity as equity_grant_quantity,
         eq.grant_date as grant_date,
         eq.grant_status as grant_status,
-        eq.option_expiration as expiration_date,
+        eq.option_expiration_date as expiration_date,
         eq.exercise_price as exercise_price,
         eq.exercise_price_currency as exercise_price_currency,
         eq.vesting_start_date as vesting_start_date,
@@ -30,13 +30,13 @@ with final as (
         eq.additional_grant_requirements_and_restrictions as additional_requirements_and_restrictions,
         eq.other_information as other_information,
         eq.source as source,
-        et.name as equity_type
+        eq.equity_grant_type as equity_type
 
-    from {{ ref('stg_deel_public__equities') }} as eq
+    from {{ ref('stg_deel_public__equity_grants') }} as eq
+        left join {{ ref('stg_deel_public__equity_grant_profiles') }} as egp
+            on eq.equity_grant_profile_id = egp.equity_grant_profile_id
         left join {{ ref('stg_deel_public__hris_profiles') }} as hp
-            on eq.hris_profile_id = hp.hris_profile_id
-        left join {{ ref('stg_deel_public__equity_types') }} as et
-            on eq.equity_type_id = et.equity_type_id
+            on egp.hris_profile_id = hp.hris_profile_id
         left join {{ ref('stg_deel_public__organizations') }} as o
             on eq.organization_id = o.organization_id
 )

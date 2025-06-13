@@ -9,6 +9,7 @@
     unique_key = 'unique_key',
     incremental_strategy = 'delete+insert',
     on_schema_change = 'sync_all_columns',
+    enabled = false
   )
 }}
 

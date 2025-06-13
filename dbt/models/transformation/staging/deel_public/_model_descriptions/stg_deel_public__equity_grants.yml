@@ -8,9 +8,8 @@ models:
 
       Dev Owner: Fabio Percivaldi, Extra Team
 
-      Staging model storing contents of approved master equity grants table.
-      These are grants manually approved by deel team and different than the grants added by clients on platform.
-
+      Staging model storing contents of all types of equity grants.
+    
     columns:
       - name: equity_grant_id
         description: |
@@ -18,6 +17,18 @@ models:
         data_tests:
           - unique
           - not_null
+
+      - name: equity_type_id
+        description: |
+          {{ doc("stg_deel_public__equity_grants__equity_type_id") }}
+
+      - name: equity_grant_type_id
+        description: |
+          {{ doc("stg_deel_public__equity_grants__equity_grant_type_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__equity_grants__organization_id") }}
 
       - name: equity_grant_profile_id
         description: |
@@ -94,3 +105,47 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_public__equity_grants__updated_at") }}
+
+      - name: grant_name
+        description: |
+          {{ doc("stg_deel_public__equity_grants__grant_name") }}
+
+      - name: grant_status
+        description: |
+          {{ doc("stg_deel_public__equity_grants__grant_status") }}
+
+      - name: exercise_price_currency
+        description: |
+          {{ doc("stg_deel_public__equity_grants__exercise_price_currency") }}
+
+      - name: cliff_period
+        description: |
+          {{ doc("stg_deel_public__equity_grants__cliff_period") }}
+
+      - name: tranches
+        description: |
+          {{ doc("stg_deel_public__equity_grants__tranches") }}
+
+      - name: additional_grant_requirements_and_restrictions
+        description: |
+          {{ doc("stg_deel_public__equity_grants__additional_grant_requirements_and_restrictions") }}
+
+      - name: other_information
+        description: |
+          {{ doc("stg_deel_public__equity_grants__other_information") }}
+
+      - name: source
+        description: |
+          {{ doc("stg_deel_public__equity_grants__source") }}
+
+      - name: created_by
+        description: |
+          {{ doc("stg_deel_public__equity_grants__created_by") }}
+
+      - name: value
+        description: |
+          {{ doc("stg_deel_public__equity_grants__value") }}
+
+      - name: vesting_length
+        description: |
+          {{ doc("stg_deel_public__equity_grants__vesting_length") }}

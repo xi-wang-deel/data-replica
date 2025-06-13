@@ -157,6 +157,7 @@ final as (
     from unioned
 )
 
+
 select *
 from final
 -- deduplication is needed here as the merge job only ensures at-least-once guarantee per row
