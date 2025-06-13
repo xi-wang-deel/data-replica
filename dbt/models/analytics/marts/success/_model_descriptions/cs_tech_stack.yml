@@ -442,3 +442,7 @@ models:
       - name: churned_sub_reason
         description: |
           {{ doc("stg_gainsight_deel__company_history__churned_sub_reason") }}
+      
+      - name: churned_addressable
+        description: |
+          {{ doc("int_gs_company_history__churned_addressable") }}
