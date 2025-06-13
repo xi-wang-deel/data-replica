@@ -13,7 +13,8 @@ snapshots:
         description: |
           {{ doc("revenue_revenue_monthly_aggregate_snapshot__unique_key") }}
         data_tests:
-          - unique
+          - unique:
+              where: "dbt_valid_to is null"
           - not_null
 
       - name: revenue_in_usd
