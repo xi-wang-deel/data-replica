@@ -33,7 +33,7 @@ Blocked,Blocked,EE Onboarding Status
 PLANNED,Not started,EE Onboarding Status
 Not Started,Not Started,Internal Handover Status
 Not Started Yet,Not Started,Internal Handover Status
-Completed,Wrap-up call with client completed,Internal Handover Status
+Completed,Completed Wrap-up call with client,Internal Handover Status
 In Progress,Handovers In Progress / Scheduled,Internal Handover Status
 Blocked	Not,Started,Internal Handover Status
 Not Started,Kick Off Call Not Scheduled,Kick-off Status

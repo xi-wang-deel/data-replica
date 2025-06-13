@@ -88,7 +88,6 @@ onboarding_column_values as (
     -- onboarding board id 
     where
         items.board_id = '1726473154'
-        and items._fivetran_deleted = false
     group by 1, 2, 3, 4
 ),
 
