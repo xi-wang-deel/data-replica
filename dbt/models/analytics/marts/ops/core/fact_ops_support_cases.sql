@@ -93,8 +93,8 @@ joined as (
         zd.ai_ticket_issue_summary,
         zd.ai_ticket_issue_itemised,
         -- the below root causes are not currently available for non AI handled chats
-        coalesce(deel_ai.ai_root_cause_category, null) ai_root_cause_category,
-        coalesce(deel_ai.ai_root_cause_subcategory, null) ai_root_cause_subcategory,
+        coalesce(deel_ai.ai_root_cause_category, null) as ai_root_cause_category,
+        coalesce(deel_ai.ai_root_cause_subcategory, null) as ai_root_cause_subcategory
 
     from
         int_zendesk_support_cases as zd
@@ -181,7 +181,7 @@ joined as (
         issue_summary as ai_ticket_issue_summary,
         issue_itemised as ai_ticket_issue_itemised,
         ai_root_cause_category,
-        ai_root_cause_subcategory,
+        ai_root_cause_subcategory
 
     from
         int_deel_ai_conversations
@@ -225,6 +225,8 @@ final as (
         joined.requester_email,
         joined.support_case_status,
         joined.case_type,
+        joined.ai_ticket_issue_summary,
+        joined.ai_ticket_issue_itemised,
         joined.ai_root_cause_category,
         joined.ai_root_cause_subcategory,
 
