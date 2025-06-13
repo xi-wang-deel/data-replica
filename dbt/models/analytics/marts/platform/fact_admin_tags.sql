@@ -1,3 +1,5 @@
+-- fact_admin_tags.sql
+
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -18,7 +20,7 @@ select
     pat.tag_name,
     pat.tag_description,
     --identify paygroup organizations
-    pat.tag_name in ('paygroup', 'pay group customer') as is_pay_group,
+    pat.tag_id in ({{ paygroup_tag_ids() }}) as is_pay_group,
     pat.tag_created_at
 from {{ ref('product_admin_tags') }} as pat
 -- We are joining the dim_organization model as there is a tag for which we want get the company name,

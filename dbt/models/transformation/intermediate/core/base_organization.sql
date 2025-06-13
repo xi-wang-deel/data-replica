@@ -499,7 +499,7 @@ engage_active_apps as (
         listagg(distinct app_name, ', ') within group (order by app_name) as engage_apps_active_list
     from {{ ref('int_deel_hr_plugin_connections') }}
     where is_app_active = true and is_current_record = true
-    group by organization_id
+    group by 1
 ),
 
 org_credit_window as ( --This CTE will group by month the first and last payment made for a given org. The lag will show the last payment of the previous month
@@ -641,7 +641,7 @@ product_admin_tags as (
     select
         organization_id,
         boolor_agg(tag_id = 499) as has_reseller_tag,
-        boolor_agg(tag_id = 1063) as has_paygroup_tag
+        boolor_agg(tag_id in ({{ paygroup_tag_ids() }})) as has_paygroup_tag
     from {{ ref('product_admin_tags') }}
     group by all
 ),
@@ -665,9 +665,8 @@ talent_partner_onbaording as (
 ),
 
 active_deel_talent_orgs as (
-    select 
-        distinct organization_id 
-    from {{ ref('stg_deel_vms__vendors') }} 
+    select distinct organization_id
+    from {{ ref('stg_deel_vms__vendors') }}
     where vendor_status = 'ACTIVE'
 ),
 
