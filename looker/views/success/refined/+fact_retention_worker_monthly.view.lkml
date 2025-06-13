@@ -384,7 +384,7 @@ view: +fact_retention_worker_monthly {
 # ------------------------------------------------------------------------------------------
 # ------------------------------------------------------------------------------------------
 
-  dimension: dynamic_date_field{
+  dimension: dynamic_date_field {
     label: "Date Field Dynamic"
     group_label: "Dynamic Fields"
     description: "Date field that can be set to a specified aggregate level via parameter selection."

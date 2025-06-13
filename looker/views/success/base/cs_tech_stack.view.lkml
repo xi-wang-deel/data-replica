@@ -815,6 +815,27 @@ view: cs_tech_stack {
     hidden: yes
   }
 
+  dimension: churned_reason {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.churned_reason ;;
+    description: "Churned reason."
+  }
+
+  dimension: churned_sub_reason {
+      group_label: "Tech Stack Dimensions"
+      type: string
+      sql: ${TABLE}. churned_sub_reason ;;
+      description: "Churned subreason."
+  }
+
+  dimension: churned_addressable {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}. churned_addressable ;;
+    description: "Churned addressable."
+  }
+
   dimension: engagement_framework_score {
     group_label: "Organization Dimensions"
     type: number
