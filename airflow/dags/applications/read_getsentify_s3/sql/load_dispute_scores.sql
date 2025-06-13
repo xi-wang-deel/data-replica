@@ -68,7 +68,6 @@ begin transaction;
             @{{ stage_ }} (pattern => '.*dispute-scores.*{{ day }}.*.csv')
     )
         force = true;
-        ;
     insert into {{ temp_table }}
     select object_construct_keep_null(*)
     from table(result_scan(last_query_id()));
