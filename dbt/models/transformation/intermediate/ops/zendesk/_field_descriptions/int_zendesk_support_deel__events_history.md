@@ -147,3 +147,7 @@ ticket moved from open/new to on hold
 ticket moved from open/new to on solved
 ticket moved from on hold to on hold
 {% enddocs %}
+
+{% docs int_zendesk_support_deel_events_history__cx_productivity_type %} 
+Type of CX productivity - which field moved from and to
+{% enddocs %}

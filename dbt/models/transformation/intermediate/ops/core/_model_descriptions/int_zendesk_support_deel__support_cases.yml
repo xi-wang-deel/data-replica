@@ -105,6 +105,18 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__follow_ups") }}
 
+      - name: follow_ups_by_end_user
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__follow_ups_by_end_user") }}
+
+      - name: reopenings_by_end_user
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__reopenings_by_end_user") }}
+
+      - name: openings_from_hold
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__openings_from_hold") }}
+
       - name: first_reply_time_business_seconds
         description: |
           {{ doc("int_zendesk_support_deel__support_case_metrics__first_reply_time_business_seconds") }}

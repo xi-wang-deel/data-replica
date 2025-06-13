@@ -47,7 +47,7 @@ ai_rca_grouping as (
     from {{ ref('stg_data_science_deel__zd_l1_rca_groups') }}
 ),
 
- ai_zendesk_ticket_summary as (
+ai_zendesk_ticket_summary as (
     select
         ticket_id,
         issue_summary,
@@ -224,6 +224,7 @@ final as (
         t.issue_type,
         t.manual_kyc_root_cause,
         t.requester_country,
+        requester.role as requester_role,
         t.new_kyc_request_root_cause,
         coalesce(t.employee_country, t.employee_country_enterprise) as employee_country,
         t.support_internal_help_request_type,
@@ -324,6 +325,7 @@ final as (
         t.long_process_tracker_status,
         t.long_process_workbench_tracker_value,
         t.long_process_sla_business_days,
+        (split(t.long_process_sla_business_days, '_')[0] * 7 * 24) as long_process_sla_business_hours,
         t.hofy_product_area,
         t.g2n_was_the_variance_report_used,
         t.g2n_why_do_we_still_need_to_escalate,

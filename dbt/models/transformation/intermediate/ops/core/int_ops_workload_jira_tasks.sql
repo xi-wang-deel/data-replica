@@ -252,32 +252,6 @@ gsc_cases as (
     from jira_issues_and_slas
     where
         custom_gsc_ops_case_category_cleaned is not null
-        and custom_gsc_ops_case_category_cleaned != 'rfp'
-),
-
-gsc_rfp_questions as (
-    select
-        i.issue_key::string || ' - ' || (seq.value + 1)::string as issue_id,
-        'Global Service Center' as team,
-        'Sales' as operational_unit,
-        i.custom_gsc_ops_case_category_cleaned as task_type,
-        null as task_subtype,
-        i.created_at as started_at,
-        i.resolved_at as completed_at,
-        i.seconds_to_resolution as time_to_complete_calendar_seconds,
-        i.resolution_time_calendar_seconds,
-        i.processing_time_calendar_seconds,
-        i.resolution_time_business_seconds,
-        i.processing_time_business_seconds,
-        i.resolution_time_sla_target_seconds,
-        i.processing_time_sla_target_seconds,
-        i.is_resolution_time_sla_breached,
-        i.is_processing_time_sla_breached,
-        i.resolution_time_sla_name,
-        i.processing_time_sla_name
-    from jira_issues_and_slas as i,
-        lateral flatten(input => array_generate_range(0, i.number_of_questions_in_questionnaire)) as seq
-    where i.custom_gsc_ops_case_category_cleaned = 'rfp'
 ),
 
 unioned_tasks as (
@@ -313,11 +287,6 @@ unioned_tasks as (
 
     select *
     from gsc_cases
-
-    union all
-
-    select *
-    from gsc_rfp_questions
 ),
 
 final as (

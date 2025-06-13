@@ -315,4 +315,6 @@ If the custom outbound_inbound field directly from ZD is not available, then we 
 This will be the case for tickets before March 7th 2025.
 {% enddocs %}
 
-
+{% docs int_zendesk_support_deel_tickets__requester_role %}
+User role of the requester
+{% enddocs %}

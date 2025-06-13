@@ -252,6 +252,18 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__case_type") }}
 
+      - name: follow_ups_by_end_user
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__follow_ups_by_end_user") }}
+
+      - name: reopenings_by_end_user
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__reopenings_by_end_user") }}
+
+      - name: openings_from_hold
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__openings_from_hold") }}
+          
       - name: ai_ticket_issue_summary
         description: |
           {{ doc("fact_ops_support_cases__ai_ticket_issue_summary") }}

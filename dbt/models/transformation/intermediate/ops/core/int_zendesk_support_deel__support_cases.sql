@@ -96,6 +96,7 @@ ticket_movement_and_linked_ticket_metrics as (
         count(case when e.event_category in ('escalation', 'transfer', 'deescalation', 'follow_up') then 1 end) as movements,
         count(case when e.event_category in ('escalation') then 1 end) as escalations,
         count(case when e.event_category in ('follow_up') then 1 end) as follow_ups,
+        count(case when e.event_category in ('follow_up') and t.requester_role = 'end-user' then 1 end) as follow_ups_by_end_user,
         count(case when e.event_category in ('transfer') then 1 end) as transfers,
         count(distinct case when e.movement_event_moved_to_tool = 'zendesk' then e.event_ending_value_raw::string end) as distinct_tickets_involved,
         count(distinct case when e.movement_event_moved_to_tool = 'jira' then e.event_ending_value_raw::string end) as distinct_issues_involved,
@@ -151,7 +152,9 @@ other_ticket_metrics as (
         count(distinct j.jira_assignee_id) as distinct_jira_agents,
         sum(case when zd_events.event_starting_value_name = 'pending' then zd_events.event_duration_in_seconds end) as pending_calendar_seconds,
         sum(case when zd_events.event_starting_value_name = 'pending' then zd_events.event_duration_in_business_seconds end)
-            as pending_business_seconds
+            as pending_business_seconds,
+        count(case when zd_events.cx_volume_type = 'reopened_by_end_user' then 1 end) as reopenings_by_end_user,
+        count(case when zd_events.cx_volume_type = 'opened_from_hold' then 1 end) as openings_from_hold
 
     from
         int_events_history as zd_events
@@ -218,6 +221,7 @@ final as (
         tm.movements,
         tm.escalations,
         tm.follow_ups,
+        tm.follow_ups_by_end_user,
         tm.transfers,
         tm.distinct_tickets_involved,
         tm.distinct_issues_involved,
@@ -252,6 +256,8 @@ final as (
         coalesce(om.distinct_zd_agents_escalated_tickets, 0) + coalesce(om.distinct_jira_agents, 0) as distinct_agents_escalated_tickets,
 
         deel_ai.conversation_ai_cost_usd,
+        om.reopenings_by_end_user,
+        om.openings_from_hold,
 
         -- Booleans
         (root_ticket.deel_ai_conversation_id is not null) as was_started_in_ai,

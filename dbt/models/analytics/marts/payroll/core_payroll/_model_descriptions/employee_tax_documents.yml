@@ -18,124 +18,124 @@ models:
 
       - name: client_legal_entity_id
         description: |
-          {{ doc("employee_tax_documents__client_legal_entity_id") }}
+          {{ doc("int_employee_tax_documents__client_legal_entity_id") }}
 
       - name: contract_oid
         description: |
-          {{ doc("employee_tax_documents__contract_oid") }}
+          {{ doc("int_employee_tax_documents__contract_oid") }}
 
       - name: contractor_profile_id
         description: |
-          {{ doc("employee_tax_documents__contractor_profile_id") }}
+          {{ doc("int_employee_tax_documents__contractor_profile_id") }}
 
       - name: employee_profile_id
         description: |
-          {{ doc("employee_tax_documents__employee_profile_id") }}
+          {{ doc("int_employee_tax_documents__employee_profile_id") }}
 
       - name: eor_contract_id
         description: |
-          {{ doc("employee_tax_documents__eor_contract_id") }}
+          {{ doc("int_employee_tax_documents__eor_contract_id") }}
 
       - name: first_approval_user_id
         description: |
-          {{ doc("employee_tax_documents__first_approval_user_id") }}
+          {{ doc("int_employee_tax_documents__first_approval_user_id") }}
 
       - name: gp_contract_id
         description: |
-          {{ doc("employee_tax_documents__gp_contract_id") }}
+          {{ doc("int_employee_tax_documents__gp_contract_id") }}
 
       - name: hris_contract_id
         description: |
-          {{ doc("employee_tax_documents__hris_contract_id") }}
+          {{ doc("int_employee_tax_documents__hris_contract_id") }}
 
       - name: last_approval_user_id
         description: |
-          {{ doc("employee_tax_documents__last_approval_user_id") }}
+          {{ doc("int_employee_tax_documents__last_approval_user_id") }}
 
       - name: peo_contract_id
         description: |
-          {{ doc("employee_tax_documents__peo_contract_id") }}
+          {{ doc("int_employee_tax_documents__peo_contract_id") }}
 
       - name: rejected_by_id
         description: |
-          {{ doc("employee_tax_documents__rejected_by_id") }}
+          {{ doc("int_employee_tax_documents__rejected_by_id") }}
 
       - name: tax_document_package_id
         description: |
-          {{ doc("employee_tax_documents__tax_document_package_id") }}
+          {{ doc("int_employee_tax_documents__tax_document_package_id") }}
 
       - name: uploader_id
         description: |
-          {{ doc("employee_tax_documents__uploader_id") }}
+          {{ doc("int_employee_tax_documents__uploader_id") }}
 
       - name: count_total_active_eor_contracts
         description: |
-          {{ doc("employee_tax_documents__count_total_active_eor_contracts") }}
+          {{ doc("int_employee_tax_documents__count_total_active_eor_contracts") }}
 
       - name: count_total_active_gp_contracts
         description: |
-          {{ doc("employee_tax_documents__count_total_active_gp_contracts") }}
+          {{ doc("int_employee_tax_documents__count_total_active_gp_contracts") }}
 
       - name: count_total_active_hris_contracts
         description: |
-          {{ doc("employee_tax_documents__count_total_active_hris_contracts") }}
+          {{ doc("int_employee_tax_documents__count_total_active_hris_contracts") }}
 
       - name: count_total_active_peo_contracts
         description: |
-          {{ doc("employee_tax_documents__count_total_active_peo_contracts") }}
+          {{ doc("int_employee_tax_documents__count_total_active_peo_contracts") }}
 
       - name: country
         description: |
-          {{ doc("employee_tax_documents__country") }}
+          {{ doc("int_employee_tax_documents__country") }}
 
       - name: document_type
         description: |
-          {{ doc("employee_tax_documents__document_type") }}
+          {{ doc("int_employee_tax_documents__document_type") }}
 
       - name: experience_type
         description: |
-          {{ doc("employee_tax_documents__experience_type") }}
+          {{ doc("int_employee_tax_documents__experience_type") }}
 
       - name: file
         description: |
-          {{ doc("employee_tax_documents__file") }}
+          {{ doc("int_employee_tax_documents__file") }}
 
       - name: is_active_now
         description: |
-          {{ doc("employee_tax_documents__is_active_now") }}
+          {{ doc("int_employee_tax_documents__is_active_now") }}
 
       - name: published_by
         description: |
-          {{ doc("employee_tax_documents__published_by") }}
+          {{ doc("int_employee_tax_documents__published_by") }}
 
       - name: status
         description: |
-          {{ doc("employee_tax_documents__status") }}
+          {{ doc("int_employee_tax_documents__status") }}
 
       - name: year
         description: |
-          {{ doc("employee_tax_documents__year") }}
+          {{ doc("int_employee_tax_documents__year") }}
 
       - name: created_at
         description: |
-          {{ doc("employee_tax_documents__created_at") }}
+          {{ doc("int_employee_tax_documents__created_at") }}
 
       - name: first_approval_at
         description: |
-          {{ doc("employee_tax_documents__first_approval_at") }}
+          {{ doc("int_employee_tax_documents__first_approval_at") }}
 
       - name: last_approval_at
         description: |
-          {{ doc("employee_tax_documents__last_approval_at") }}
+          {{ doc("int_employee_tax_documents__last_approval_at") }}
 
       - name: published_at
         description: |
-          {{ doc("employee_tax_documents__published_at") }}
+          {{ doc("int_employee_tax_documents__published_at") }}
 
       - name: rejected_at
         description: |
-          {{ doc("employee_tax_documents__rejected_at") }}
+          {{ doc("int_employee_tax_documents__rejected_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("employee_tax_documents__updated_at") }}
+          {{ doc("int_employee_tax_documents__updated_at") }}

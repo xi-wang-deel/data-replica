@@ -53,9 +53,21 @@ Number of transfers within the support case
 Number of follow ups within the support case
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__support_cases__follow_ups_by_end_user %}
+Number of follow ups initiated by the end user within the support case
+{% enddocs %}
+
 {% docs int_zendesk_support_deel__support_cases__frt_business_seconds %}
 First reply time of the support case in business seconds (excluding weekends).
 This is the embedded ZD calc of the FRT on the root ticket.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__reopenings_by_end_user %}
+Number of times that tickets linked to this support case are reopened by the end user according to 'CX volume' logic
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__support_cases__openings_from_hold %}
+Number of times that tickets linked to this support case are opened from hold according to 'CX volume' logic
 {% enddocs %}
 
 {% docs int_zendesk_support_deel__support_cases__frt_calendar_seconds %}

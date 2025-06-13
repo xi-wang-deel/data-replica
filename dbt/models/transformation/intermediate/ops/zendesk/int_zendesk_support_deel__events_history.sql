@@ -385,7 +385,7 @@ final as (
 
         -- below field indicates whether a ticket moving to "open" should be counted towards CX volume
         -- false for all groups other than CX (L1 and L2 Support) and any status changes that aren't "open"
-        -- false when the previous status was 'hold' (as this was recently included in reopening logic)
+        -- false when the previous status was 'pending' (as this was recently included in reopening logic)
         -- false when event category is not status
         iff(
             ranked_activity.event_starting_value_name not in ('reopened', 'first_opened')
@@ -444,7 +444,11 @@ final as (
                     then 'reopened_ai_thank_you'
                 else 'other'
             end
-        ) as cx_volume_type
+        ) as cx_volume_type,
+        iff(
+            not is_cx_productivity, null,
+            ranked_activity.previous_field_value || '_to_' || ranked_activity.event_starting_value_raw
+        ) as cx_productivity_type
 
     from
         ranked_activity

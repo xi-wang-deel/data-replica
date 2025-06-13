@@ -1345,8 +1345,11 @@ final as ( -- final to combine all CTEs
                     'GSC - Escalations',
                     'RevOps - EOR Offboarding Fees / Set Up Fee Waiver'
                 )
+                and ilspr.created_at < '2025-06-01' -- from June onwards this has been moved to WB
                 then 'Deal Desk'
-            when ilspr.issue_type = 'Ask a question' and aifhf.oshd_request_type2 in ('Other', 'Ask a Question to Deal Desk')
+            when
+                ilspr.issue_type = 'Ask a question' and aifhf.oshd_request_type2 in ('Other', 'Ask a Question to Deal Desk')
+                and ilspr.created_at < '2025-06-01' -- from June onwards this has been moved to WB
                 then 'Deal Desk'
             when
                 ilspr.project_key = 'RSD'

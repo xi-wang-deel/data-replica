@@ -7,7 +7,9 @@
 ) }}
 
 with int_tickets as (
-    select *
+    select
+        *,
+        contains(all_tags_aggregated, 'long_process') as is_long_process
     from {{ ref('int_zendesk_support_deel__tickets') }}
     where exclude_from_analytics = false
 ),
@@ -34,7 +36,7 @@ all_tasks as (
         end || '_support' as task_type,
         coalesce(
             lower(replace(t.custom_fincrime_ops_case_category, ' ', '_')), -- null for non fincrime tickets
-            iff(contains(t.all_tags_aggregated, 'long_process'), 'long_process_support', 'regular_support')
+            iff(t.is_long_process, 'long_process_support', 'regular_support')
         ) as task_subtype,
         t.created_at as started_at,
         t.solved_at as completed_at,
@@ -44,11 +46,24 @@ all_tasks as (
         m.resolution_time_business_seconds,
         m.requester_wait_time_business_seconds as processing_time_business_seconds,
         m.resolution_time_sla_target_in_minutes * 60 as resolution_time_sla_target_seconds,
-        m.requester_wait_time_sla_target_in_minutes * 60 as processing_time_sla_target_seconds,
+        -- for long process tickets, some of the SLAs have not been configured correctly and we have a custom field instead.
+        -- TODO: move this upstream to int_ticket_metrics
+        iff(
+            t.is_long_process,
+            coalesce(m.requester_wait_time_sla_target_in_minutes * 60, t.long_process_sla_business_hours * 3600),
+            m.requester_wait_time_sla_target_in_minutes * 60
+        ) as processing_time_sla_target_seconds,
         m.is_resolution_time_sla_target_in_business_hours,
-        m.is_requester_wait_time_sla_target_in_business_hours as is_processing_time_sla_target_in_business_hours,
+        iff(
+            t.is_long_process and t.long_process_sla_business_hours is not null,
+            coalesce(m.is_requester_wait_time_sla_target_in_business_hours, true),
+            m.is_requester_wait_time_sla_target_in_business_hours
+        ) as is_processing_time_sla_target_in_business_hours,
         m.resolution_time_breached_at is not null as is_resolution_time_sla_breached,
-        m.requester_wait_time_breached_at is not null as is_processing_time_sla_breached
+        (
+            m.requester_wait_time_breached_at is not null
+            or processing_time_sla_target_seconds < processing_time_business_seconds
+        ) as is_processing_time_sla_breached
     from int_tickets as t
         left join int_ticket_metrics as m
             on t.ticket_id = m.ticket_id
