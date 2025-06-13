@@ -65,7 +65,7 @@ final as (
         {% set product = ["gp", "eor", "hris", "ic", "shield", "peo", "usp"] %}
         {% for field in product %}
 
-            employees_onboarded_{{ field }},
+            obm_expected_first_pay_cycle_quantity_{{ field }},
             sales_expected_total_quantity_{{ field }},
             sales_price_cpq_{{ field }},
             sales_expected_first_pay_cycle_quantity_{{ field }},

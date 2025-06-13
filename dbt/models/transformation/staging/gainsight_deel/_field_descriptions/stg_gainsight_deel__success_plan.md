@@ -121,32 +121,32 @@ The number of Tasks that are closed in a success plan (Closed tasks from all obj
 The number of Tasks that are open in a success plan.
 {% enddocs %}
 
-{% docs stg_gainsight_deel__success_plan__employees_onboarded_gp %}
-Number of GP employees onboarded.
+{% docs stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_gp %}
+First GP pay-cycle expected based on the OBM's input.
 {% enddocs %}
 
-{% docs stg_gainsight_deel__success_plan__employees_onboarded_eor %}
-Number of EOR employees onboarded.
+{% docs stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_eor %}
+First EOR pay-cycle expected based on the OBM's input.
 {% enddocs %}
 
-{% docs stg_gainsight_deel__success_plan__employees_onboarded_hris %}
-Number of HRIS direct workers onboarded.
+{% docs stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_hris %}
+First HRIS pay-cycle expected based on the OBM's input.
 {% enddocs %}
 
-{% docs stg_gainsight_deel__success_plan__employees_onboarded_ic %}
-Number of ICs onboarded.
+{% docs stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_ic %}
+First IC pay-cycle expected based on the OBM's input.
 {% enddocs %}
 
-{% docs stg_gainsight_deel__success_plan__employees_onboarded_shield %}
-Number of Shields onboarded.
+{% docs stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_shield %}
+First COR pay-cycle expected based on the OBM's input.
 {% enddocs %}
 
-{% docs stg_gainsight_deel__success_plan__employees_onboarded_peo %}
-Number of PEOs onboarded.
+{% docs stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_peo %}
+First PEO pay-cycle expected based on the OBM's input.
 {% enddocs %}
 
-{% docs stg_gainsight_deel__success_plan__employees_onboarded_usp %}
-Number of USPs onboarded.
+{% docs stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_usp %}
+First USP pay-cycle expected based on the OBM's input.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__sales_expected_total_quantity_gp %}

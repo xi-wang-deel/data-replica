@@ -22,7 +22,7 @@ unpivot_by_product as (
             success_plan_id,
             '{{ field }}' as product,
             sales_expected_total_quantity_{{ field }} as sales_expected_total_quantity,
-            employees_onboarded_{{ field }} as employees_onboarded,
+            obm_expected_first_pay_cycle_quantity_{{ field }} as obm_expected_first_pay_cycle_quantity,
             sales_price_cpq_{{ field }} as sales_price_cpq,
             sales_expected_first_pay_cycle_quantity_{{ field }} as sales_expected_first_pay_cycle_quantity
         from success_plan
@@ -36,7 +36,7 @@ existing_products as (
 
     select *
     from unpivot_by_product
-    where coalesce(sales_expected_total_quantity, employees_onboarded, sales_price_cpq) is not null
+    where coalesce(sales_expected_total_quantity, obm_expected_first_pay_cycle_quantity, sales_price_cpq) is not null
 ),
 
 final as (
@@ -130,12 +130,13 @@ final as (
         success_plan.target_gld_delta,
         success_plan.days_onboarding_closure,
         success_plan.onboarding_complexity_score,
+        success_plan.hours_system_sync,
         products.sales_expected_total_quantity,
-        products.employees_onboarded,
+        products.obm_expected_first_pay_cycle_quantity,
         products.sales_price_cpq,
         products.sales_expected_first_pay_cycle_quantity,
         success_plan.initial_mrr_sales,
-        products.employees_onboarded * products.sales_price_cpq as initial_mrr_obm,
+        products.obm_expected_first_pay_cycle_quantity * products.sales_price_cpq as obm_expected_first_pay_cycle_mrr,
         success_plan.monday_com_board,
 
         -- Booleans
@@ -161,7 +162,8 @@ final as (
         -- Timestamps
         success_plan.created_at,
         success_plan.updated_at,
-        success_plan._fivetran_synced
+        success_plan._fivetran_synced,
+        success_plan.onboarding_assignment_timestamp
 
     from
         success_plan as success_plan

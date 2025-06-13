@@ -51,3 +51,7 @@ Country code associated with the country in the success_plan_location field.
 {% docs int_gainsight_success_plan__success_plan_id %}
 GS success plan ID associated with the activity timeline.
 {% enddocs %}
+
+{% docs int_gainsight_success_plan__hours_system_sync %}
+Hours between Onboarding Project Onboarding Assignment Timestamp and Success Plan Created At.
+{% enddocs %}

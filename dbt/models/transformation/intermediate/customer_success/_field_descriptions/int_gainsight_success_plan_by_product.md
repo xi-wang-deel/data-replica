@@ -8,8 +8,8 @@ Success plan product - extracted from the product specific fields, such as sales
 Total expected sales quantity. Auto-populated from Salesforce. Unpivoted from product specific total expected sales quantities.
 {% enddocs %}
 
-{% docs int_gainsight_success_plan_by_product__employees_onboarded %}
-Number of employees onboarded. Unpivoted from product specific number of employees onboarded.
+{% docs int_gainsight_success_plan_by_product__obm_expected_first_pay_cycle_quantity %}
+First pay-cycle expected based on the OBM's input. Unpivoted from product specific total expected sales quantities.
 {% enddocs %}
 
 {% docs int_gainsight_success_plan_by_product__sales_price_cpq %}
@@ -20,7 +20,6 @@ Sales price in the first year from CPQ. Auto-populated from Salesforce. Unpivote
 First pay-cycle expected based on Order Form commitment. Auto-populated from Salesforce. Unpivoted from product specific total expected sales quantities.
 {% enddocs %}
 
-
-{% docs int_gainsight_success_plan_by_product__initial_mrr_obm %}
-Calculated field by product for the expected MRR from a OBM perspective. It is determined by multiplying the onboarded employees by the sales price.
+{% docs int_gainsight_success_plan_by_product__obm_expected_first_pay_cycle_mrr %}
+Calculated field by product for the first cycle's expected MRR from the OBM's perspective. It is determined by multiplying the OBM first pay cycle quantity by the sales price.
 {% enddocs %}

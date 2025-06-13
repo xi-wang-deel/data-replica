@@ -217,6 +217,10 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__days_onboarding_closure") }}
 
+      - name: hours_system_sync
+        description: |
+          {{ doc("int_gainsight_success_plan__hours_system_sync") }}
+
       - name: onboarding_complexity_score
         description: |
           {{ doc("stg_gainsight_deel__success_plan__onboarding_complexity_score") }}
@@ -225,9 +229,9 @@ models:
         description: |
           {{ doc("int_gainsight_success_plan_by_product__sales_expected_total_quantity") }}
 
-      - name: employees_onboarded
+      - name: obm_expected_first_pay_cycle_quantity
         description: |
-          {{ doc("int_gainsight_success_plan_by_product__employees_onboarded") }}
+          {{ doc("int_gainsight_success_plan_by_product__obm_expected_first_pay_cycle_quantity") }}
 
       - name: sales_price_cpq
         description: |
@@ -241,9 +245,9 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__initial_mrr_sales") }}
 
-      - name: initial_mrr_obm
+      - name: obm_expected_first_pay_cycle_mrr
         description: |
-          {{ doc("int_gainsight_success_plan_by_product__initial_mrr_obm") }}
+          {{ doc("int_gainsight_success_plan_by_product__obm_expected_first_pay_cycle_mrr") }}
 
       - name: is_created
         description: |
@@ -316,6 +320,10 @@ models:
       - name: fivetran_synced
         description: |
           {{ doc("stg_gainsight_deel__success_plan___fivetran_synced") }}
+
+      - name: onboarding_assignment_timestamp
+        description: |
+          {{ doc("stg_salesforce_deel__onboarding_project__onboarding_assignment_timestamp") }}
 
       - name: pim_email
         description: |

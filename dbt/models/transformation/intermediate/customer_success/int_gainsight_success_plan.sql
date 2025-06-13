@@ -111,6 +111,14 @@ sp_history as (
     group by all
 ),
 
+onboarding_project as (
+    select
+        onboarding_project_id,
+        onboarding_assignment_timestamp
+
+    from {{ ref('stg_salesforce_deel__onboarding_project') }}
+),
+
 final as (
     select
         -- IDs
@@ -201,7 +209,7 @@ final as (
         {% set product = ["gp", "eor", "hris", "ic", "shield", "peo", "usp"] %}
         {% for field in product %}
 
-            success_plan.employees_onboarded_{{ field }},
+            success_plan.obm_expected_first_pay_cycle_quantity_{{ field }},
             success_plan.sales_expected_total_quantity_{{ field }},
             success_plan.sales_price_cpq_{{ field }},
             success_plan.sales_expected_first_pay_cycle_quantity_{{ field }},
@@ -213,6 +221,7 @@ final as (
         success_plan.days_onboarding_closure,
         success_plan.onboarding_complexity_score,
         success_plan.expected_total_mass_termination_contracts,
+        datediff(hour, op.onboarding_assignment_timestamp, success_plan.created_at) as hours_system_sync,
 
         -- Booleans
         success_plan.is_created,
@@ -241,7 +250,8 @@ final as (
         -- Timestamps
         success_plan.created_at,
         success_plan.updated_at,
-        success_plan._fivetran_synced
+        success_plan._fivetran_synced,
+        op.onboarding_assignment_timestamp
 
     from
         success_plan
@@ -276,6 +286,8 @@ final as (
             on success_plan.pim_id = pim.gs_user_id
         left join gs_user as pim_manager
             on pim.gs_manager_id = pim_manager.gs_user_id
+        left join onboarding_project as op
+            on success_plan.onboarding_project_id = op.onboarding_project_id
 )
 
 select *

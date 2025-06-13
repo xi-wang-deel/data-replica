@@ -53,7 +53,7 @@ cs_onboarding as (
         coalesce(co.location_code, co.country_code) as coalesced_country_code,
         -- estimated 95% winrate on quantities for onboarding projects
         coalesce(
-            co.employees_onboarded,
+            co.obm_expected_first_pay_cycle_quantity,
             co.sales_expected_first_pay_cycle_quantity * 0.95,
             co.sales_expected_total_quantity * 0.95
         ) as coalesced_onboarding_quantity,

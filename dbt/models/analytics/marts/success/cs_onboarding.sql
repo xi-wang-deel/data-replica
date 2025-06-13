@@ -100,78 +100,46 @@ sp_enriched_by_entity as (
         case
             when lower(sp.success_plan_type) in ('gp', 'embedded payroll', 'managed usp') then dge.first_regular_approved_cycle_start_date::date
             when lower(sp.success_plan_type) = 'peo' then dle.first_peo_regular_cycle_start_date::date
-            else sp.closed_date
+            else null
         end as actual_go_live_date,
 
-        actual_go_live_date is not null as is_onboarding_completed,
+        -- Since there is no direct way to connect success plans with contracts, we must use a date based approach
 
-        -- Compares Sales Expected Go-live to Actual Go-live
-        -- For Payroll: Both should be in the same month 
-        -- For Core: Actual should be max 35 days after Initial Expected
-        case
-            when
-                lower(sp.success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
-                then null
-            when
-                lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
-                and sp.target_go_live_date is not null
-                and actual_go_live_date is not null
-                and actual_go_live_date <= sp.delay_cutoff_date_target
-                then true
-            else false
-        end as is_completed_on_time,
-        -- Compares Current Expected Go-live to Actual Go-live
-        -- For Payroll: Both should be in the same month 
-        -- For Core: Actual should be max 35 days after Current Expected
-        case
-            when
-                lower(sp.success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
-                then null
-            when
-                lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
-                and sp.current_expected_go_live_date is not null
-                and actual_go_live_date is not null
-                and actual_go_live_date <= sp.delay_cutoff_date_current
-                then true
-        end as is_commitment_delivery,
+        -- For payroll success plans:
+        -- * The attribution window doesn't have a beginning
+        -- * The attribution window ends 4 months after the 1st day of the month of the Actual Go-Live Date 
+        -- (default to Current Expected Go-Live Date / OF Expected Go-Live Date) or Closed Date - whichever is greater
+        dateadd(
+            month,
+            4,
+            date_trunc(
+                month,
+                greatest(
+                    coalesce(
+                        actual_go_live_date,
+                        sp.current_expected_go_live_date,
+                        sp.of_expected_go_live_date
+                    ),
+                    sp.closed_date
+                )
+            )
+        ) as attribution_window_end_payroll,
 
-        case
-            when
-                lower(sp.success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
-                then null
-            when
-                lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
-                and coalesce(actual_go_live_date, current_date) > sp.delay_cutoff_date_target
-                then true
-            else false
-        end as is_onboarding_delayed,
-
-        case
-            when
-                lower(sp.success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
-                then null
-            when lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
-                then datediff(day, sp.active_date, actual_go_live_date)
-        end as days_onboarding_go_live,
-
-        case
-            when
-                lower(sp.success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
-                or not is_onboarding_delayed
-                then 0
-            when lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
-                then datediff(day, sp.delay_cutoff_date_target, coalesce(actual_go_live_date, current_date))
-        end as days_onboarding_delay,
-
-        case
-            when
-                lower(sp.success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
-                or sp.current_expected_go_live_date is null
-                or sp.current_expected_go_live_date <= sp.delay_cutoff_date_target
-                then 0
-            when lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
-                then datediff(day, sp.delay_cutoff_date_target, sp.current_expected_go_live_date)
-        end as days_onboarding_delay_forecast
+        -- For other success plans:
+        -- * The attribution window begins on the 1st day of the month of the Created Date
+        -- * The attribution window ends 4 months after the 1st day of the month of the Closed Date
+        date_trunc(
+            month,
+            sp.created_date
+        ) as attribution_window_beginning_other,
+        dateadd(
+            month,
+            4,
+            date_trunc(
+                month,
+                sp.closed_date
+            )
+        ) as attribution_window_end_other
 
     from
         success_plan as sp
@@ -227,7 +195,31 @@ contracts_activity as (
         fr.first_saas_revenue_invoice_issued_date,
         date_trunc(month, fr.first_saas_revenue_invoice_issued_date) as first_saas_revenue_invoice_issued_month,
         fr.first_contract_cycle_date,
-        date_trunc(month, fr.first_contract_cycle_date) as first_contract_cycle_month
+        date_trunc(month, fr.first_contract_cycle_date) as first_contract_cycle_month,
+
+        -- In order to attribute contracts to any given success plan, they must fall within the latter's
+        -- attribution window.
+        -- However, depending on the product, the contract dates to be taken into account will vary
+        -- (reason being that different contracts for different products "start" / are activated in different ways)
+
+        -- For payroll contracts, the most relevant date is the First Contract Cycle Date
+        -- (fallback to First Revenue Date / Activated Date / Created Date)
+        coalesce(
+            first_contract_cycle_date,
+            first_revenue_date,
+            activated_date,
+            created_date
+        ) as contract_attribution_date_payroll,
+        date_trunc(month, contract_attribution_date_payroll) as contract_attribution_month_payroll,
+
+        -- For other contracts, the most relevant date is the Start Date
+        -- (fallback to First Contract Cycle Date / First Revenue Date)
+        coalesce(
+            start_date,
+            first_contract_cycle_date,
+            first_revenue_date
+        ) as contract_attribution_date_other,
+        date_trunc(month, contract_attribution_date_other) as contract_attribution_month_other
 
     from
         {{ ref('int_contracts') }} as ic
@@ -238,82 +230,38 @@ contracts_activity as (
         ic.activated_at is not null
 ),
 
-spee_enriched_by_contract as (
+-- For payroll success plans:
+-- * The contract attribution window depends on Actual Go-Live Date
+-- * Actual Go-Live Date does NOT depend on contract attribution
+-- Therefore, we can immediately calculate Activated Contracts / Activated Contracts Project Duration / Activated Contracts First Cycle
+spee_enriched_by_contract_payroll as (
     select
-        spee.*,
-        min(
-            coalesce(
-                contracts.first_contract_cycle_date,
-                contracts.start_date,
-                contracts.first_revenue_date,
-                contracts.activated_date,
-                contracts.created_date
-            )
-        ) as min_contract_attribution_date,
+        spee.* exclude (actual_go_live_date),
+        spee.actual_go_live_date,
         count(distinct contracts.contract_id) as activated_contracts,
         count(distinct case
             when
-                (
-                    spee.product in ('gp', 'peo', 'usp')
-                    and coalesce(
-                        contracts.first_contract_cycle_date, contracts.first_revenue_date, contracts.activated_date, contracts.created_date
-                    ) <= date_trunc(
-                        month,
-                        greatest(
-                            coalesce(spee.actual_go_live_date, spee.current_expected_go_live_date, spee.of_expected_go_live_date),
-                            spee.closed_date
-                        )
-                    )
-                )
-                or (
-                    spee.product not in ('gp', 'peo', 'usp')
-                    and coalesce(
-                        contracts.first_contract_cycle_date,
-                        contracts.start_date,
-                        contracts.first_revenue_date,
-                        contracts.activated_date,
-                        contracts.created_date
-                    ) between
-                    date_trunc(
-                        month,
-                        least(
-                            coalesce(spee.target_go_live_date, spee.of_expected_go_live_date),
-                            spee.closed_date
-                        )
-                    )
-                    and date_trunc(
-                        month,
-                        greatest(
-                            coalesce(spee.target_go_live_date, spee.of_expected_go_live_date),
-                            spee.closed_date
-                        )
+                contract_attribution_month_payroll <= date_trunc(
+                    month,
+                    greatest(
+                        coalesce(
+                            spee.actual_go_live_date,
+                            spee.current_expected_go_live_date,
+                            spee.of_expected_go_live_date
+                        ),
+                        spee.closed_date
                     )
                 )
                 then contracts.contract_id
         end) as activated_contracts_project_duration,
         count(distinct case
             when
-                (
-                    spee.product in ('gp', 'peo', 'usp')
-                    and coalesce(
-                        contracts.first_contract_cycle_month, contracts.first_revenue_month, contracts.activated_month, contracts.created_month
-                    ) <= date_trunc(
-                        month,
-                        coalesce(spee.actual_go_live_date, spee.current_expected_go_live_date, spee.of_expected_go_live_date)
-                    )
-                )
-                or (
-                    spee.product not in ('gp', 'peo', 'usp')
-                    and coalesce(
-                        contracts.first_contract_cycle_month,
-                        contracts.start_date,
-                        contracts.first_revenue_month,
-                        contracts.activated_month,
-                        contracts.created_month
-                    )
-                    = date_trunc(
-                        month,
-                        coalesce(spee.target_go_live_date, spee.of_expected_go_live_date)
+                contract_attribution_month_payroll <= date_trunc(
+                    month,
+                    coalesce(
+                        spee.actual_go_live_date,
+                        spee.current_expected_go_live_date,
+                        spee.of_expected_go_live_date
                     )
                 )
                 then contracts.contract_id
@@ -325,57 +273,172 @@ spee_enriched_by_contract as (
             spee.organization_id = contracts.organization_id
             and spee.product = contracts.contract_type_main_adjusted
             and (
-                (
-                    spee.product in ('gp', 'peo', 'usp')
-                    and coalesce(
-                        contracts.first_contract_cycle_date, contracts.first_revenue_date, contracts.activated_date, contracts.created_date
-                    ) <= dateadd(
-                        month,
-                        3,
-                        date_trunc(
-                            month,
-                            greatest(
-                                coalesce(spee.actual_go_live_date, spee.current_expected_go_live_date, spee.of_expected_go_live_date),
-                                spee.closed_date
-                            )
-                        )
-                    )
-                    and (
-                        spee.entity_id = contracts.client_legal_entity_id
-                        or spee.country_code = contracts.country
-                    )
-                )
-                or (
-                    spee.product not in ('gp', 'peo', 'usp')
-                    and coalesce(
-                        contracts.first_contract_cycle_date,
-                        contracts.start_date,
-                        contracts.first_revenue_date,
-                        contracts.activated_date,
-                        contracts.created_date
-                    ) between
-                    date_trunc(
-                        month,
-                        least(
-                            coalesce(spee.target_go_live_date, spee.of_expected_go_live_date),
-                            spee.closed_date
-                        )
-                    )
-                    and dateadd(
-                        month,
-                        3,
-                        date_trunc(
-                            month,
-                            greatest(
-                                coalesce(spee.target_go_live_date, spee.of_expected_go_live_date),
-                                spee.closed_date
-                            )
-                        )
-                    )
-                )
+                spee.entity_id = contracts.client_legal_entity_id
+                or spee.country_code = contracts.country
             )
+            and contract_attribution_date_payroll <= attribution_window_end_payroll
+
+    where
+        spee.product in ('gp', 'peo', 'usp')
 
     group by all
+),
+
+-- For other success plans:
+-- * The contract attribution window does NOT depend on Actual Go-Live Date
+-- * The sub-windows for Activated Contracts Project Duration / Activated Contracts First Cycle depend on Actual Go-Live Date
+-- * Actual Go-Live Date also depends on contract attribution
+-- Therefore, we must start by calculating Actual Go-Live Date 
+-- by looking at the minimum Contract Attribution Date within the attribution window...
+spee_enriched_by_contract_other_stg1 as (
+    select
+        spee.* exclude (actual_go_live_date),
+        min(contract_attribution_date_other) as actual_go_live_date,
+        count(distinct contracts.contract_id) as activated_contracts
+
+    from
+        sp_enriched_by_entity as spee
+        left join contracts_activity as contracts on
+            spee.organization_id = contracts.organization_id
+            and spee.product = contracts.contract_type_main_adjusted
+            and contract_attribution_date_other between attribution_window_beginning_other and attribution_window_end_other
+
+    where
+        spee.product not in ('gp', 'peo', 'usp')
+
+    group by all
+),
+
+-- ... and only then can we calculate Activated Contracts Project Duration / Activated Contracts First Cycle
+spee_enriched_by_contract_other_stg2 as (
+    select
+        speeeco1.*,
+        count(distinct case
+            when contract_attribution_month_other between date_trunc(
+                month,
+                least(
+                    speeeco1.actual_go_live_date,
+                    speeeco1.closed_date
+                )
+            ) and date_trunc(
+                month,
+                greatest(
+                    speeeco1.actual_go_live_date,
+                    speeeco1.closed_date
+                )
+            )
+                then contracts.contract_id
+        end) as activated_contracts_project_duration,
+        count(distinct case
+            when contract_attribution_month_other = date_trunc(
+                month,
+                actual_go_live_date
+            )
+                then contracts.contract_id
+        end) as activated_contracts_first_cycle
+
+    from
+        spee_enriched_by_contract_other_stg1 as speeeco1
+        left join contracts_activity as contracts on
+            speeeco1.organization_id = contracts.organization_id
+            and speeeco1.product = contracts.contract_type_main_adjusted
+            and contract_attribution_date_other between attribution_window_beginning_other and attribution_window_end_other
+
+    group by all
+),
+
+spee_enriched_by_contract_union as (
+    select * from spee_enriched_by_contract_payroll
+
+    union all
+
+    select * from spee_enriched_by_contract_other_stg2
+),
+
+spee_enriched_by_contract as (
+    select
+        * exclude (attribution_window_end_payroll, attribution_window_beginning_other, attribution_window_end_other),
+        actual_go_live_date is not null as is_onboarding_completed,
+
+        -- Compares Sales Expected Go-live to Actual Go-live
+        -- For Payroll: Both should be in the same month 
+        -- For Core: Actual should be max 35 days after Initial Expected
+        case
+            when
+                lower(success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+                then null
+            when
+                lower(success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+                and target_go_live_date is not null
+                and actual_go_live_date is not null
+                and actual_go_live_date <= delay_cutoff_date_target
+                then true
+            else false
+        end as is_completed_on_time,
+        -- Compares Current Expected Go-live to Actual Go-live
+        -- For Payroll: Both should be in the same month 
+        -- For Core: Actual should be max 35 days after Current Expected
+        case
+            when
+                lower(success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+                then null
+            when
+                lower(success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+                and current_expected_go_live_date is not null
+                and actual_go_live_date is not null
+                and actual_go_live_date <= delay_cutoff_date_current
+                then true
+        end as is_commitment_delivery,
+
+        case
+            when
+                lower(success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+                then null
+            when
+                lower(success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+                and coalesce(actual_go_live_date, current_date) > delay_cutoff_date_target
+                then true
+            else false
+        end as is_onboarding_delayed,
+
+        case
+            when
+                lower(success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+                then null
+            when lower(success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+                then datediff(day, active_date, actual_go_live_date)
+        end as days_onboarding_go_live,
+
+        case
+            when
+                lower(success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+                or not is_onboarding_delayed
+                then 0
+            when lower(success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+                then datediff(day, delay_cutoff_date_target, coalesce(actual_go_live_date, current_date))
+        end as days_onboarding_delay,
+
+        case
+            when
+                lower(success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+                or current_expected_go_live_date is null
+                or current_expected_go_live_date <= delay_cutoff_date_target
+                then 0
+            when lower(success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+                then datediff(day, delay_cutoff_date_target, current_expected_go_live_date)
+        end as days_onboarding_delay_forecast,
+
+        case
+            when
+                lower(success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+                or not is_onboarding_delayed
+                then 0
+            when lower(success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+                then datediff(day, target_go_live_date, coalesce(actual_go_live_date, current_date))
+        end as days_onboarding_delay_full,
+
+    from
+        spee_enriched_by_contract_union
 ),
 
 orgs_with_obm_preventable_delays as (
@@ -468,15 +531,18 @@ final as (
         -- Numbers
         speeec.sales_expected_total_quantity,
         speeec.sales_expected_first_pay_cycle_quantity,
-        speeec.employees_onboarded,
+        speeec.obm_expected_first_pay_cycle_quantity,
         speeec.sales_price_cpq,
         speeec.activated_contracts,
         speeec.activated_contracts_project_duration,
         speeec.activated_contracts_first_cycle,
         speeec.initial_mrr_sales,
-        speeec.initial_mrr_obm,
+        speeec.obm_expected_first_pay_cycle_mrr,
         speeec.activated_contracts * speeec.sales_price_cpq as realized_mrr,
+        speeec.activated_contracts_project_duration * speeec.sales_price_cpq as realized_mrr_project_duration,
+        speeec.activated_contracts_first_cycle * speeec.sales_price_cpq as realized_mrr_first_cycle,
         speeec.onboarding_complexity_score,
+        speeec.hours_system_sync,
         speeec.days_obm_assigned_to_first_status_movement,
         speeec.days_obm_assigned_to_in_progress,
         speeec.target_gld_delta,
@@ -484,6 +550,7 @@ final as (
         speeec.days_onboarding_go_live,
         speeec.days_onboarding_delay,
         speeec.days_onboarding_delay_forecast,
+        speeec.days_onboarding_delay_full,
 
         -- Booleans
         speeec.is_created,
@@ -517,16 +584,12 @@ final as (
         speeec.delay_cutoff_date_current,
         speeec.delay_cutoff_date_target,
         speeec.actual_go_live_date,
-        iff(
-            product in ('gp', 'peo', 'usp'),
-            speeec.actual_go_live_date,
-            speeec.min_contract_attribution_date
-        ) as actual_core_go_live_date,
         gat.gainsight_latest_activity_date,
 
         -- Timestamps
         speeec.created_at,
-        speeec.updated_at
+        speeec.updated_at,
+        speeec.onboarding_assignment_timestamp
 
     from spee_enriched_by_contract as speeec
         left join gainsight_activity_timeline as gat

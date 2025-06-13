@@ -288,9 +288,9 @@ models:
         description: |
           {{ doc("int_gainsight_success_plan_by_product__sales_expected_first_pay_cycle_quantity") }}
 
-      - name: employees_onboarded
+      - name: obm_expected_first_pay_cycle_quantity
         description: |
-          {{ doc("int_gainsight_success_plan_by_product__employees_onboarded") }}
+          {{ doc("int_gainsight_success_plan_by_product__obm_expected_first_pay_cycle_quantity") }}
 
       - name: sales_price_cpq
         description: |
@@ -312,17 +312,29 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__initial_mrr_sales") }}
 
-      - name: initial_mrr_obm
+      - name: obm_expected_first_pay_cycle_mrr
         description: |
-          {{ doc("int_gainsight_success_plan_by_product__initial_mrr_obm") }}
+          {{ doc("int_gainsight_success_plan_by_product__obm_expected_first_pay_cycle_mrr") }}
 
       - name: realized_mrr
         description: |
            {{ doc("cs_onboarding__realized_mrr") }}
 
+      - name: realized_mrr_project_duration
+        description: |
+           {{ doc("cs_onboarding__realized_mrr_project_duration") }}
+
+      - name: realized_mrr_first_cycle
+        description: |
+           {{ doc("cs_onboarding__realized_mrr_first_cycle") }}
+
       - name: onboarding_complexity_score
         description: |
           {{ doc("stg_gainsight_deel__success_plan__onboarding_complexity_score") }}
+
+      - name: hours_system_sync
+        description: |
+          {{ doc("int_gainsight_success_plan__hours_system_sync") }}
 
       - name: days_obm_assigned_to_first_status_movement
         description: |
@@ -351,6 +363,10 @@ models:
       - name: days_onboarding_delay_forecast
         description: |
           {{ doc("cs_onboarding__days_onboarding_delay_forecast") }}
+
+      - name: days_onboarding_delay_full
+        description: |
+          {{ doc("cs_onboarding__days_onboarding_delay_full") }}
 
       - name: is_created
         description: |
@@ -468,10 +484,6 @@ models:
         description: |
           {{ doc("cs_onboarding__actual_go_live_date") }}
 
-      - name: actual_core_go_live_date
-        description: |
-          {{ doc("cs_onboarding__actual_core_go_live_date") }}
-
       - name: gainsight_latest_activity_date
         description: |
           {{ doc("int_gainsight_activity_timeline__gainsight_latest_activity_date") }}
@@ -483,3 +495,7 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_gainsight_deel__success_plan__created_at") }}
+
+      - name: onboarding_assignment_timestamp
+        description: |
+          {{ doc("stg_salesforce_deel__onboarding_project__onboarding_assignment_timestamp") }}

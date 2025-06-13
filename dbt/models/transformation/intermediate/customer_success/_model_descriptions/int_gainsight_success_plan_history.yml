@@ -134,33 +134,33 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__task_open") }}
 
-      - name: employees_onboarded_gp
+      - name: obm_expected_first_pay_cycle_quantity_gp
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_gp") }}
+          {{ doc("stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_gp") }}
 
-      - name: employees_onboarded_eor
+      - name: obm_expected_first_pay_cycle_quantity_eor
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_eor") }}
+          {{ doc("stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_eor") }}
 
-      - name: employees_onboarded_hris
+      - name: obm_expected_first_pay_cycle_quantity_hris
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_hris") }}
+          {{ doc("stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_hris") }}
 
-      - name: employees_onboarded_ic
+      - name: obm_expected_first_pay_cycle_quantity_ic
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_ic") }}
+          {{ doc("stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_ic") }}
 
-      - name: employees_onboarded_shield
+      - name: obm_expected_first_pay_cycle_quantity_shield
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_shield") }}
+          {{ doc("stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_shield") }}
 
-      - name: employees_onboarded_peo
+      - name: obm_expected_first_pay_cycle_quantity_peo
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_peo") }}
+          {{ doc("stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_peo") }}
 
-      - name: employees_onboarded_usp
+      - name: obm_expected_first_pay_cycle_quantity_usp
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_usp") }}
+          {{ doc("stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_usp") }}
 
       - name: sales_expected_total_quantity_gp
         description: |

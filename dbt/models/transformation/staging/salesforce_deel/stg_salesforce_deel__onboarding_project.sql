@@ -27,10 +27,11 @@ final as (
 
         -- Booleans --
 
-        -- Dates --
+        -- Dates / Timestamps --
         created_date::date as created_date,
         created_date as created_timestamp,
-        onboarding_assignment_date_c::date as onboarding_assignment_date
+        onboarding_assignment_date_c::date as onboarding_assignment_date,
+        onboarding_assignment_date_c as onboarding_assignment_timestamp
 
     from {{ source('salesforce', 'onboarding_project_c') }}
 

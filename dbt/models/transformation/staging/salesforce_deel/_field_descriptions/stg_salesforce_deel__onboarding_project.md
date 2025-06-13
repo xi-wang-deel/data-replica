@@ -43,3 +43,7 @@ Timestamp when the onboarding project was created.
 {% docs stg_salesforce_deel__onboarding_project__onboarding_assignment_date %}
 Date when the onboarding project was assigned.
 {% enddocs %}
+
+{% docs stg_salesforce_deel__onboarding_project__onboarding_assignment_timestamp %}
+Timestamp when the onboarding project was assigned.
+{% enddocs %}

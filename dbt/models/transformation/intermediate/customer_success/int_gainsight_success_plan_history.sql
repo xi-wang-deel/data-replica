@@ -81,13 +81,13 @@ with success_plan_history as (
 
         {% endfor %}
         expected_total_mass_termination_contracts_gc as expected_total_mass_termination_contracts,
-        of_gp_gc as employees_onboarded_gp,
-        of_eors_gc as employees_onboarded_eor,
-        coalesce(of_hris_gc, expected_total_hris_first_pay_cycle_gc) as employees_onboarded_hris,
-        of_ics_gc as employees_onboarded_ic,
-        of_shield_gc as employees_onboarded_shield,
-        of_peo_gc as employees_onboarded_peo,
-        of_usp_gc as employees_onboarded_usp,
+        of_gp_gc as obm_expected_first_pay_cycle_quantity_gp,
+        of_eors_gc as obm_expected_first_pay_cycle_quantity_eor,
+        coalesce(of_hris_gc, expected_total_hris_first_pay_cycle_gc) as obm_expected_first_pay_cycle_quantity_hris,
+        of_ics_gc as obm_expected_first_pay_cycle_quantity_ic,
+        of_shield_gc as obm_expected_first_pay_cycle_quantity_shield,
+        of_peo_gc as obm_expected_first_pay_cycle_quantity_peo,
+        of_usp_gc as obm_expected_first_pay_cycle_quantity_usp,
         gp_sales_price_cpq_gc as sales_price_cpq_gp,
         eor_sales_price_cpq_gc as sales_price_cpq_eor,
         hris_sales_price_cpq_gc as sales_price_cpq_hris,
@@ -243,7 +243,7 @@ final as (
         {% set product = ["gp", "eor", "hris", "ic", "shield", "peo", "usp"] %}
         {% for field in product %}
 
-            success_plan.employees_onboarded_{{ field }},
+            success_plan.obm_expected_first_pay_cycle_quantity_{{ field }},
             success_plan.sales_expected_total_quantity_{{ field }},
             success_plan.sales_price_cpq_{{ field }},
             success_plan.sales_expected_first_pay_cycle_quantity_{{ field }},
