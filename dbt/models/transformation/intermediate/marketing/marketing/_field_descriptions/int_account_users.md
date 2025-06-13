@@ -57,3 +57,45 @@ Flag indicating if user has an email domain that should be excluded from lead sc
 {% docs int_account_users__lead_contact_id %}
 ID generated from lead_id if one exists, otherwise contact_id
 {% enddocs %}
+
+{% docs int_account_users__sdr_owner_id %}
+User ID of the lead/contact's SDR Owner
+{% enddocs %}
+
+{% docs int_account_users__sdr_owner_name %}
+Name of the lead/contact's SDR Owner
+{% enddocs %}
+
+{% docs int_account_users__partner_lead_source %}
+Lead source of the partner that generated the lead
+{% enddocs %}
+
+{% docs int_account_users__utm_source %}
+UTM source for the lead, based on the Salesforce Lead/Contact
+{% enddocs %}
+
+{% docs int_account_users__utm_medium %}
+UTM medium for the lead, based on the Salesforce Lead/Contact
+{% enddocs %}
+
+{% docs int_account_users__utm_campaign %}
+UTM campaign for the lead, based on the Salesforce Lead/Contact
+{% enddocs %}
+
+{% docs int_account_users__utm_content %}
+UTM content for the lead, based on the Salesforce Lead/Contact
+{% enddocs %}
+
+{% docs int_account_users__utm_term %}
+UTM term for the lead, based on the Salesforce Lead/Contact
+{% enddocs %}
+
+{% docs int_account_users__utm_place %}
+UTM place for the lead, based on the Salesforce Lead/Contact
+{% enddocs %}
+
+
+
+
+
+

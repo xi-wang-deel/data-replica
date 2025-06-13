@@ -74,3 +74,39 @@ models:
       - name: linkedin_profile_url_enriched
         description: |
           {{ doc("stg_zoominfo_deel_contacts__zoominfo_linkedin_profile_url") }}
+
+      - name: partner_lead_source
+        description: |
+          {{ doc("int_account_users__partner_lead_source") }}
+
+      - name: utm_source
+        description: |
+          {{ doc("int_account_users__utm_source") }}
+
+      - name: utm_medium
+        description: |
+          {{ doc("int_account_users__utm_medium") }}
+
+      - name: utm_campaign
+        description: |
+          {{ doc("int_account_users__utm_campaign") }}
+
+      - name: utm_content
+        description: |
+          {{ doc("int_account_users__utm_content") }}
+
+      - name: utm_term
+        description: |
+          {{ doc("int_account_users__utm_term") }}
+
+      - name: utm_term
+        description: |
+          {{ doc("int_account_users__utm_term") }}
+
+      - name: sdr_owner_name
+        description: |
+          {{ doc("int_account_users__sdr_owner_name") }}
+
+      - name: sdr_owner_id
+        description: |
+          {{ doc("int_account_users__sdr_owner_id") }}

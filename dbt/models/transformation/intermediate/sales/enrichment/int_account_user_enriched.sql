@@ -108,9 +108,18 @@ final as (
         au.account_id,
         au.contact_id,
         au.lead_id,
+        au.sdr_owner_id,
 
         --Strings
         au.account_user_email,
+        au.sdr_owner_name,
+        au.partner_lead_source,
+        au.utm_source,
+        au.utm_medium,
+        au.utm_campaign,
+        au.utm_content,
+        au.utm_term,
+        au.utm_place,
         coalesce(zc.zoominfo_first_name, cc.cognism_prospect_first_name, au.account_user_first_name) as first_name_enriched,
         coalesce(zc.zoominfo_last_name, cc.cognism_prospect_last_name, au.account_user_last_name) as last_name_enriched,
         coalesce(zc.zoominfo_job_title, cc.cognism_prospect_job_title, dep.job_title) as job_title_enriched,

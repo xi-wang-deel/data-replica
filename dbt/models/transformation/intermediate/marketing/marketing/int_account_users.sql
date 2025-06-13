@@ -18,6 +18,10 @@ accounts as (
     select * from {{ ref('stg_salesforce_deel__accounts') }}
 ),
 
+users as (
+    select * from {{ ref('stg_salesforce_deel__users') }}
+),
+
 deel_profiles as (
     select * from {{ ref('stg_deel_public__profile') }}
 ),
@@ -55,6 +59,7 @@ contact_users as (  -- One row for each lead + contact combination. Note that th
         profile_users.deel_user_id,
         profile_users.deel_client_profile_id,
         contacts.owner_id,
+        contacts.contact_sdr_owner_id as sdr_owner_id,
 
         -- Strings
         contacts.email as account_user_email,
@@ -63,6 +68,13 @@ contact_users as (  -- One row for each lead + contact combination. Note that th
         contacts.last_name as account_user_last_name,
         contacts.phone as account_user_phone_number,
         contacts.status as account_user_status,
+        contacts.partner_lead_source,
+        contacts.utm_source,
+        contacts.utm_medium,
+        contacts.utm_campaign,
+        contacts.utm_content,
+        contacts.utm_term,
+        contacts.utm_place,
 
         -- Timestamps
         leads.lead_created_at,
@@ -94,6 +106,7 @@ lead_users as ( -- Extract only leads with no converted contact - these will not
         null as deel_user_id,
         null as deel_client_profile_id,
         owner_id,
+        lead_sdr_owner_id as sdr_owner_id,
 
         -- Strings
         email as account_user_email,
@@ -102,6 +115,13 @@ lead_users as ( -- Extract only leads with no converted contact - these will not
         last_name as account_user_last_name,
         phone as account_user_phone_number,
         status as account_user_status,
+        partner_lead_source,
+        utm_source,
+        utm_medium,
+        utm_campaign,
+        utm_content,
+        utm_term,
+        utm_place,
 
         -- Timestamps
         lead_created_at,
@@ -127,10 +147,14 @@ final as (
             null
         ) as account_user_session_join_key,
         least_ignore_nulls(u.contact_created_at, u.lead_created_at) as account_user_created_at,
-        coalesce(el.email_domain is not null, false) as has_excluded_email_domain
+        coalesce(el.email_domain is not null, false) as has_excluded_email_domain,
+        sdr.name as sdr_owner_name
     from unioned as u
         left join email_domain_exclusion_list as el
             on u.account_user_email_domain = el.email_domain
+
+        left join users as sdr
+            on u.sdr_owner_id = sdr.user_id
 )
 
 select * from final
