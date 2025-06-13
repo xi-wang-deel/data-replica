@@ -156,6 +156,7 @@ view: rpt_payroll_processing_time_spent_per_cycle {
 
   dimension: unique_key {
     type: string
+    primary_key: yes
     hidden: yes
     sql: ${TABLE}.unique_key ;;
     description: "Primary key"
@@ -239,36 +240,32 @@ view: rpt_payroll_processing_time_spent_per_cycle {
   }
 
   measure: 10th_percentile_hours_complete_tasks {
-    type: percentile
-    percentile: 10
-    sql: ${time_to_complete_weekday_hours} ;;
+    type: number
+    sql: percentile_cont(0.1) within group (order by ${time_to_complete_weekday_hours});;
     description: "10th percentile in the range of hours to complete tasks excluding weekends"
     value_format: "0 \" h\""
     drill_fields: [detail*]
   }
 
   measure: 25th_percentile_hours_complete_tasks {
-    type: percentile
-    percentile: 25
-    sql: ${time_to_complete_weekday_hours} ;;
+    type: number
+    sql: percentile_cont(0.25) within group (order by ${time_to_complete_weekday_hours});;
     description: "25th percentile in the range of hours to complete tasks excluding weekends"
     value_format: "0 \" h\""
     drill_fields: [detail*]
   }
 
   measure: 75th_percentile_hours_complete_tasks {
-    type: percentile
-    percentile: 75
-    sql: ${time_to_complete_weekday_hours} ;;
+    type: number
+    sql: percentile_cont(0.75) within group (order by ${time_to_complete_weekday_hours});;
     description: "75th percentile in the range of hours to complete tasks excluding weekends"
     value_format: "0 \" h\""
     drill_fields: [detail*]
   }
 
   measure: 90th_percentile_hours_complete_tasks {
-    type: percentile
-    percentile: 90
-    sql: ${time_to_complete_weekday_hours} ;;
+    type: number
+    sql: percentile_cont(0.9) within group (order by ${time_to_complete_weekday_hours});;
     description: "90th percentile in the range of hours to complete tasks excluding weekends"
     value_format: "0 \" h\""
     drill_fields: [detail*]

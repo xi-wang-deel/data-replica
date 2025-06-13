@@ -48,6 +48,7 @@ view: derived_payroll_payslips_per_prm {
 
   dimension: payroll_event_id {
     type: string
+    primary_key: yes
     sql: ${TABLE}."PAYROLL_EVENT_ID" ;;
   }
 
