@@ -11,22 +11,22 @@
 /dbt/tests/ @letsdeel/analytics-engineer-data-team
 
 # Connectivity
-/dbt/models/transformation/intermediate/connectivity @letsdeel/connectivity-analytics-data-team
-/dbt/models/transformation/intermediate/platform @letsdeel/connectivity-analytics-data-team
-/dbt/models/analytics/marts/connectivity @letsdeel/connectivity-analytics-data-team
-/dbt/models/analytics/marts/platform @letsdeel/connectivity-analytics-data-team
+/dbt/models/transformation/intermediate/connectivity @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
+/dbt/models/transformation/intermediate/platform @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
+/dbt/models/analytics/marts/connectivity @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
+/dbt/models/analytics/marts/platform @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
 
 # Deel IT
-/dbt/models/analytics/marts/deel_it @letsdeel/deel-it-data-team
-/dbt/models/transformation/intermediate/deel_it @letsdeel/deel-it-data-team
+/dbt/models/analytics/marts/deel_it @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
+/dbt/models/transformation/intermediate/deel_it @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
 
 # Contracts
-/dbt/models/transformation/intermediate/contracts @letsdeel/contracts-data-analytics
-/dbt/models/analytics/marts/contracts @letsdeel/contracts-data-analytics
-/looker/views/contracts/base/dim_contracts.view.lkml @letsdeel/contracts-data-analytics
-/looker/views/contracts/base/fact_contracts_activity.view.lkml @letsdeel/contracts-data-analytics
-/looker/views/contracts/refined/+dim_contracts.view.lkml @letsdeel/contracts-data-analytics
-/looker/views/contracts/eor/ @letsdeel/eor-data-analytics
+/dbt/models/transformation/intermediate/contracts @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
+/dbt/models/analytics/marts/contracts @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
+/looker/views/contracts/base/dim_contracts.view.lkml @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
+/looker/views/contracts/base/fact_contracts_activity.view.lkml @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
+/looker/views/contracts/refined/+dim_contracts.view.lkml @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
+/looker/views/contracts/eor/ @letsdeel/eor-data-analytics @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
 
 # All Customer Analytics changes require Data Platform AE + Mikael's approval
 /dbt/models/customer_analytics/ @letsdeel/customer-analytics-data-team
@@ -34,8 +34,8 @@
 /dbt/models/transformation/staging/ddd_l2 @letsdeel/customer-analytics-data-team @letsdeel/data-engineering-team
 
 # Customer Success
-/dbt/models/transformation/intermediate/customer_success @letsdeel/customer-success-analytics-data-team
-/dbt/models/analytics/marts/success @letsdeel/customer-success-analytics-data-team
+/dbt/models/transformation/intermediate/customer_success @letsdeel/customer-success-analytics-data-team @letsdeel/marketing-analytics-data-team @letsdeel/revenue-analytics-data-team @letsdeel/sales-analytics-data-team
+/dbt/models/analytics/marts/success @letsdeel/customer-success-analytics-data-team @letsdeel/marketing-analytics-data-team @letsdeel/revenue-analytics-data-team @letsdeel/sales-analytics-data-team
 
 # Data Platform AEs
 /dbt/models/transformation/intermediate/core @letsdeel/data-platform-analytics-engineering
@@ -88,40 +88,40 @@
 /dbt/models/analytics/marts/data_science @letsdeel/data-science
 
 # Fintech
-/dbt/models/transformation/intermediate/fintech @letsdeel/fintech-analytics-data-team
-/dbt/models/analytics/marts/fintech @letsdeel/fintech-analytics-data-team
+/dbt/models/transformation/intermediate/fintech @letsdeel/fintech-analytics-data-team @letsdeel/ops-analytics-data-team
+/dbt/models/analytics/marts/fintech @letsdeel/fintech-analytics-data-team @letsdeel/ops-analytics-data-team
 /dbt/models/transformation/staging/deel_public/stg_deel_public__invoice.sql @aaron-hockey-deel @carlos-lopez-deel
 /dbt/models/transformation/intermediate/fintech/finance/int_fintech_child_invoices.sql @aaron-hockey-deel @carlos-lopez-deel
 /dbt/models/transformation/intermediate/core/invoices @aaron-hockey-deel @carlos-lopez-deel
 /dbt/models/analytics/marts/core/invoices @aaron-hockey-deel @carlos-lopez-deel
-/looker/views/core/invoices @letsdeel/fintech-analytics-data-team
+/looker/views/core/invoices @letsdeel/fintech-analytics-data-team @letsdeel/ops-analytics-data-team
 
 # HR / Engage / Onboarding / Mobility
-/dbt/models/transformation/intermediate/deel_hr @letsdeel/hr-onb-mob-analytics-data-team
-/dbt/models/transformation/intermediate/engage @letsdeel/hr-onb-mob-analytics-data-team
-/dbt/models/transformation/intermediate/mobile_app @letsdeel/hr-onb-mob-analytics-data-team
-/dbt/models/transformation/intermediate/mobility @letsdeel/hr-onb-mob-analytics-data-team
-/dbt/models/transformation/intermediate/onboarding @letsdeel/hr-onb-mob-analytics-data-team
-/dbt/models/analytics/marts/deel_engage @letsdeel/hr-onb-mob-analytics-data-team
-/dbt/models/analytics/marts/deel_hr @letsdeel/hr-onb-mob-analytics-data-team
-/dbt/models/analytics/marts/mobile_app @letsdeel/hr-onb-mob-analytics-data-team
-/dbt/models/analytics/marts/mobility @letsdeel/hr-onb-mob-analytics-data-team
-/dbt/models/analytics/marts/onboarding @letsdeel/hr-onb-mob-analytics-data-team
+/dbt/models/transformation/intermediate/deel_hr @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
+/dbt/models/transformation/intermediate/engage @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
+/dbt/models/transformation/intermediate/mobile_app @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
+/dbt/models/transformation/intermediate/mobility @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
+/dbt/models/transformation/intermediate/onboarding @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
+/dbt/models/analytics/marts/deel_engage @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
+/dbt/models/analytics/marts/deel_hr @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
+/dbt/models/analytics/marts/mobile_app @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
+/dbt/models/analytics/marts/mobility @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
+/dbt/models/analytics/marts/onboarding @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
 
 # Marketing
-/dbt/models/transformation/intermediate/marketing @letsdeel/marketing-analytics-data-team
-/dbt/models/transformation/intermediate/salesforce @letsdeel/marketing-analytics-data-team
-/dbt/models/analytics/marts/deel_growth @letsdeel/marketing-analytics-data-team
+/dbt/models/transformation/intermediate/marketing @letsdeel/customer-success-analytics-data-team @letsdeel/marketing-analytics-data-team @letsdeel/revenue-analytics-data-team @letsdeel/sales-analytics-data-team
+/dbt/models/transformation/intermediate/salesforce @letsdeel/customer-success-analytics-data-team @letsdeel/marketing-analytics-data-team @letsdeel/revenue-analytics-data-team @letsdeel/sales-analytics-data-team
+/dbt/models/analytics/marts/deel_growth @letsdeel/customer-success-analytics-data-team @letsdeel/marketing-analytics-data-team @letsdeel/revenue-analytics-data-team @letsdeel/sales-analytics-data-team
 
 # Ops
-/dbt/models/transformation/intermediate/ops @letsdeel/ops-analytics-data-team
-/dbt/models/analytics/marts/ops @letsdeel/ops-analytics-data-team
-/looker/views/ops @letsdeel/ops-analytics-data-team
-/looker/models/ops @letsdeel/ops-analytics-data-team
+/dbt/models/transformation/intermediate/ops @letsdeel/fintech-analytics-data-team @letsdeel/ops-analytics-data-team
+/dbt/models/analytics/marts/ops @letsdeel/fintech-analytics-data-team @letsdeel/ops-analytics-data-team
+/looker/views/ops @letsdeel/fintech-analytics-data-team @letsdeel/ops-analytics-data-team
+/looker/models/ops @letsdeel/fintech-analytics-data-team @letsdeel/ops-analytics-data-team
 
 # Payroll
-/dbt/models/transformation/intermediate/payroll @letsdeel/payroll-analytics-data-team
-/dbt/models/analytics/marts/payroll @letsdeel/payroll-analytics-data-team
+/dbt/models/transformation/intermediate/payroll @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
+/dbt/models/analytics/marts/payroll @letsdeel/connectivity-analytics-data-team @letsdeel/deel-it-data-team @letsdeel/contracts-data-analytics @letsdeel/hr-onb-mob-analytics-data-team @letsdeel/payroll-analytics-data-team
 
 # People Analytics
 /dbt/models/people_analytics @letsdeel/people-analytics-data-team
@@ -129,15 +129,15 @@
 /looker/models/people_analytics.model.lkml @letsdeel/people-analytics-data-team
 
 # Revenue
-/dbt/models/transformation/intermediate/business_control @letsdeel/revenue-analytics-data-team
-/dbt/models/transformation/intermediate/revenue @letsdeel/revenue-analytics-data-team
-/dbt/models/analytics/marts/business_control @letsdeel/revenue-analytics-data-team
-/dbt/models/analytics/marts/revenue @letsdeel/revenue-analytics-data-team
+/dbt/models/transformation/intermediate/business_control @letsdeel/customer-success-analytics-data-team @letsdeel/marketing-analytics-data-team @letsdeel/revenue-analytics-data-team @letsdeel/sales-analytics-data-team @letsdeel/fintech-analytics-data-team
+/dbt/models/transformation/intermediate/revenue @letsdeel/customer-success-analytics-data-team @letsdeel/marketing-analytics-data-team @letsdeel/revenue-analytics-data-team @letsdeel/sales-analytics-data-team @letsdeel/fintech-analytics-data-team
+/dbt/models/analytics/marts/business_control @letsdeel/customer-success-analytics-data-team @letsdeel/marketing-analytics-data-team @letsdeel/revenue-analytics-data-team @letsdeel/sales-analytics-data-team @letsdeel/fintech-analytics-data-team
+/dbt/models/analytics/marts/revenue @letsdeel/customer-success-analytics-data-team @letsdeel/marketing-analytics-data-team @letsdeel/revenue-analytics-data-team @letsdeel/sales-analytics-data-team @letsdeel/fintech-analytics-data-team
 
 /dbt/models/transformation/staging/deel_revenue/stg_deel_revenue__revenue_streams.sql @letsdeel/revenue-analytics-data-team @petter-premberg-deel
 /dbt/models/transformation/staging/deel_revenue/stg_deel_revenue__revenue_streams.yml @letsdeel/revenue-analytics-data-team @petter-premberg-deel
 
 # Sales
-/dbt/models/transformation/intermediate/sales @letsdeel/sales-analytics-data-team
-/dbt/models/analytics/marts/deel_growth/sales @letsdeel/sales-analytics-data-team
-/dbt/models/reporting/commissions @letsdeel/sales-analytics-data-team
+/dbt/models/transformation/intermediate/sales @letsdeel/customer-success-analytics-data-team @letsdeel/marketing-analytics-data-team @letsdeel/revenue-analytics-data-team @letsdeel/sales-analytics-data-team
+/dbt/models/analytics/marts/deel_growth/sales @letsdeel/customer-success-analytics-data-team @letsdeel/marketing-analytics-data-team @letsdeel/revenue-analytics-data-team @letsdeel/sales-analytics-data-team
+/dbt/models/reporting/commissions @letsdeel/customer-success-analytics-data-team @letsdeel/marketing-analytics-data-team @letsdeel/revenue-analytics-data-team @letsdeel/sales-analytics-data-team
