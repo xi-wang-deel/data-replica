@@ -480,6 +480,22 @@ view: +fact_ops_workbench_tasks {
     value_format_name: decimal_0
   }
 
+#}
+
+#########################################
+#-- MYSALES METRICS---#
+#########################################
+#{
+
+  measure: avg_credits_per_ticket {
+    label: "Average Credits per Ticket"
+    group_label: "MySales"
+    type: number
+    sql: SUM(${number_of_sales_credits})/COUNT(DISTINCT CASE WHEN ${number_of_sales_credits} > 0 THEN ${task_id} ELSE NULL END) ;;
+    drill_fields: [drill_details_2*]
+    description: "Average number of credits per ticket. Only considers tickets that contain credits"
+    value_format_name: decimal_1
+  }
 
 #}
 #########################################

@@ -328,6 +328,12 @@ view: fact_ops_workbench_tasks {
     description: "JSON object mapping each custom field name to its corresponding value for the task"
   }
 
+  dimension: number_of_sales_credits {
+    type: number
+    sql: ${TABLE}."NUMBER_OF_SALES_CREDITS" ;;
+    description: "Count of unique sales credits linked to a Workbench task"
+  }
+
 #}
 
 #################
