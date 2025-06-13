@@ -21,3 +21,5 @@ sources:
       - name: custom_task_statuses
       - name: status_packs
       - name: ops_workbench_task_notes
+      - name: task_jira_issues
+      - name: jira_issues

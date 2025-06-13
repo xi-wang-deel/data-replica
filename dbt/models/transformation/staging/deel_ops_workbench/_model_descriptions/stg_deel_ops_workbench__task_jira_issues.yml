@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_deel_ops_workbench__task_jira_issues
+    config:
+      group: connectivity
+    description: |
+      Stores the reference between the Ops Workbench tasks and Jira issues.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__pk") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: jira_issue_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__jira_issues__jira_issue_id") }}
+        data_tests:
+          - not_null
+
+      - name: task_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__task_id") }}
+        data_tests:
+          - not_null
+
+      - name: is_following_jira_updates
+        description: |
+          {{ doc("stg_deel_ops_workbench__task_jira_issues__is_following_jira_updates") }}
+    
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+    
+      - name: updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}

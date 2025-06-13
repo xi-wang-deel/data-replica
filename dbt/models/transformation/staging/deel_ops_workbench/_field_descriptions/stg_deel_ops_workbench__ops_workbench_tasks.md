@@ -1,7 +1,7 @@
 # stg_deel_ops_workbench__ops_workbench_tasks
 
 {% docs stg_deel_ops_workbench__ops_workbench_tasks__task_id %}
-Primary key
+ID of the Ops Workbench task.
 {% enddocs %}
 
 {% docs stg_deel_ops_workbench__ops_workbench_tasks__task_configuration_id %}

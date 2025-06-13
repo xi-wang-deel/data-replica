@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: stg_deel_ops_workbench__jira_issues
+    config:
+      group: connectivity
+    description: |
+      Stores Jira issues associated with Ops Workbench tasks.
+
+    columns:
+      - name: jira_issue_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__jira_issues__jira_issue_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: assignee_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__jira_issues__assignee_id") }}
+
+      - name: jira_issue_key
+        description: |
+          {{ doc("stg_deel_ops_workbench__jira_issues__jira_issue_key") }}
+
+      - name: jira_issue_name
+        description: |
+          {{ doc("stg_deel_ops_workbench__jira_issues__jira_issue_name") }}
+
+      - name: jira_issue_status
+        description: |
+          {{ doc("stg_deel_ops_workbench__jira_issues__jira_issue_status") }}
+
+      - name: jira_issue_status_category
+        description: |
+          {{ doc("stg_deel_ops_workbench__jira_issues__jira_issue_status_category") }}
+
+      - name: jira_issue_created_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__jira_issues__jira_issue_created_at") }}
+
+      - name: jira_issue_updated_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__jira_issues__jira_issue_updated_at") }}
+
+      - name: jira_issue_comments
+        description: |
+          {{ doc("stg_deel_ops_workbench__jira_issues__jira_issue_comments") }}
