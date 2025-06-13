@@ -23,7 +23,7 @@ view:  +cs_onboarding {
       dim_organization.account_owner,
       obm,
       count_success_plan,
-      sum_initial_mrr_obm
+      sum_obm_expected_first_pay_cycle_mrr
     ]
   }
 
@@ -39,8 +39,8 @@ view:  +cs_onboarding {
       is_high_potential_account,
       closed_month,
       avg_days_onboarding_closure,
-      sum_initial_mrr_obm,
-      sum_obm_expected_first_paycycle_quantity
+      sum_obm_expected_first_pay_cycle_mrr,
+      sum_obm_expected_first_pay_cycle_quantity
     ]
   }
 
@@ -60,15 +60,16 @@ view:  +cs_onboarding {
       is_completed_on_time_excluding_delays,
       is_commitment_delivery,
       avg_days_onboarding_closure,
-      sum_initial_mrr_obm,
-      sum_obm_expected_first_paycycle_quantity
+      sum_obm_expected_first_pay_cycle_mrr,
+      sum_obm_expected_first_pay_cycle_quantity
     ]
   }
 
   set: success_plan_detail_v3 {
     fields: [
       salesforce_opportunities.order_form_signed_date,
-      cs_onboarding.created_date,
+      cs_onboarding.created_at_time,
+      cs_onboarding.onboarding_assignment_time,
       cs_onboarding.organization_id,
       cs_onboarding.success_plan_id,
       dim_organization.company_name,
@@ -133,6 +134,16 @@ view:  +cs_onboarding {
   }
 
   ### Onboarding ###
+  measure: avg_hours_system_sync {
+    group_label: "Onboarding Metrics"
+    label: "AVG Hours System Sync"
+    type: average
+    sql: ${TABLE}.hours_system_sync ;;
+    description: "Average number of hours between Onboarding Project Onboarding Assignment Timestamp and Success Plan Created At."
+    drill_fields: [success_plan_detail_v3*]
+    value_format_name: decimal_2
+  }
+
   measure: avg_days_obm_assigned_to_first_status_movement {
     group_label: "Onboarding Metrics"
     label: "AVG Days OBM Assigned to First Status Movement"
@@ -184,11 +195,11 @@ view:  +cs_onboarding {
     value_format_name: decimal_2
   }
 
-  measure: avg_days_onboarding_completion {
+  measure: avg_days_onboarding_go_live {
     group_label: "Onboarding Metrics"
-    label: "AVG Days Onboarding Completion"
+    label: "AVG Days Onboarding Go-Live"
     type: average
-    sql: ${TABLE}.days_onboarding_completion ;;
+    sql: ${TABLE}.days_onboarding_go_live ;;
     description: "Average number of days between Active Date and Actual Go-Live Date Corrected for a CS Success Plan Onboarding."
     drill_fields: [success_plan_detail_v3*]
     value_format_name: decimal_2
@@ -199,18 +210,17 @@ view:  +cs_onboarding {
     label: "AVG Days Onboarding Delay"
     type: average
     sql: ${TABLE}.days_onboarding_delay ;;
-    description: "Average number of delayed days (based on Target Go-Live Date)."
+    description: "Average number of days between Delay Cutoff Date (based on Target Go-Live Date) and Actual Go-Live Date, for delayed success plans only."
     drill_fields: [success_plan_detail_v3*]
     value_format_name: decimal_2
   }
 
-  measure: avg_days_onboarding_delay_only_delayed {
+  measure: avg_days_onboarding_delay_full {
     group_label: "Onboarding Metrics"
-    label: "AVG Days Onboarding Delay (only delayed)"
+    label: "AVG Days Onboarding Delay Full"
     type: average
-    sql: ${TABLE}.days_onboarding_delay ;;
-    filters: [is_onboarding_delayed: "Yes"]
-    description: "Average number of delayed days (based on Target Go-Live Date). Taking into account only delayed SPs."
+    sql: ${TABLE}.days_onboarding_delay_full ;;
+    description: "Average number of days between Target Go-Live Date and Actual Go-Live Date, for delayed success plans only."
     drill_fields: [success_plan_detail_v3*]
     value_format_name: decimal_2
   }
@@ -241,7 +251,7 @@ view:  +cs_onboarding {
     label: "Count SPs Completed"
     type: count_distinct
     sql: ${TABLE}.success_plan_id ;;
-    description: "Count of distinct success plans where an Actual Go-Live Date Corrected exists."
+    description: "Count of distinct success plans where an Actual Go-Live Date exists."
     filters: [is_onboarding_completed: "yes"]
     drill_fields: [success_plan_detail_v3*]
     value_format_name: decimal_0
@@ -396,6 +406,7 @@ view:  +cs_onboarding {
     description: "Count distinct in progress success plans"
     filters: [success_plan_status: "In Progress"]
     drill_fields: [success_plan_detail_v3*]
+    value_format_name: decimal_0
   }
 
   measure: count_in_progress_success_plan_closing_in_2months {
@@ -404,6 +415,7 @@ view:  +cs_onboarding {
     sql: case when ${success_plan_status} = 'In Progress' and ${current_expected_go_live_date} between date_trunc(month, current_date()) and (date_trunc(month, current_date()) +  INTERVAL '2 MONTH') then ${success_plan_id} end ;;
     description: "Count distinct in progress success plans with expected go-live in 2 months"
     drill_fields: [success_plan_detail_v3*]
+    value_format_name: decimal_0
   }
 
   ### Revenue ###
@@ -413,6 +425,7 @@ view:  +cs_onboarding {
     sql: ${TABLE}.sales_price_cpq ;;
     description: "Sum of sales price"
     drill_fields: [detail*]
+    value_format_name: currency_value_format_2dec
   }
 
   measure: sum_initial_mrr_sales {
@@ -424,18 +437,18 @@ view:  +cs_onboarding {
     value_format_name: currency_value_format_2dec
   }
 
-  measure: sum_initial_mrr_obm {
+  measure: sum_obm_expected_first_pay_cycle_mrr {
     group_label: "Revenue Metrics"
     type: sum
-    sql: ${TABLE}.initial_mrr_obm ;;
-    description: "Sum of the intitial MRR from OBM perspective"
+    sql: ${TABLE}.obm_expected_first_pay_cycle_mrr ;;
+    description: "Sum of the first cycle's expected MRR from the OBM's perspective"
     drill_fields: [detail*]
     value_format_name: currency_value_format_2dec
     link: {
       label: "OBM Initial MRR by Product"
       url: "
       {% assign vis_config = '{\"type\":\"looker_column\",\"show_value_labels\":true}' %}
-      {{ initial_mrr_obm_product_detail._link }}&vis_config={{ vis_config | encode_uri }}&sorts=sum_initial_mrr_obm+desc"
+      {{ obm_expected_first_pay_cycle_mrr_product_detail._link }}&vis_config={{ vis_config | encode_uri }}&sorts=sum_obm_expected_first_pay_cycle_mrr+desc"
     }
   }
 
@@ -443,7 +456,34 @@ view:  +cs_onboarding {
     group_label: "Revenue Metrics"
     type: sum
     sql: ${TABLE}.realized_mrr ;;
-    description: "Sum of the realized MRR"
+    description: "Sum of the realized MRR. It is determined by multiplying the activated contracts by the sales price."
+    drill_fields: [detail*]
+    value_format_name: currency_value_format_2dec
+  }
+
+  measure: sum_realized_mrr_project_duration {
+    group_label: "Revenue Metrics"
+    type: sum
+    sql: ${TABLE}.realized_mrr_project_duration ;;
+    description: "Sum of the realized MRR (project duration). It is determined by multiplying the activated contracts (project duration) by the sales price."
+    drill_fields: [detail*]
+    value_format_name: currency_value_format_2dec
+  }
+
+  measure: perc_revenue_realization_first_cycle {
+    group_label: "Revenue Metrics"
+    label: "% Revenue Realization (First Cycle)"
+    type: number
+    sql: ${sum_realized_mrr_project_duration} / nullif(${sum_obm_expected_first_pay_cycle_mrr}, 0);;
+    description: "% Revenue Realization (First Cycle), calculated by dividing Realized MRR (Project Duration) by OBM Expected First Pay Cycle MRR."
+    value_format_name: percent_0
+  }
+
+  measure: sum_realized_mrr_first_cycle {
+    group_label: "Revenue Metrics"
+    type: sum
+    sql: ${TABLE}.realized_mrr_first_cycle ;;
+    description: "Sum of the realized MRR (first cycle). It is determined by multiplying the activated contracts (first cycle) by the sales price."
     drill_fields: [detail*]
     value_format_name: currency_value_format_2dec
   }
@@ -454,7 +494,8 @@ view:  +cs_onboarding {
     type: sum
     sql: ${TABLE}.sales_expected_total_quantity ;;
     description: "Sum of the total expected sales quantity"
-    drill_fields: [detail*]
+    drill_fields: [success_plan_detail_v3*]
+    value_format_name: decimal_0
   }
 
   measure: sum_sales_expected_first_pay_cycle_quantity {
@@ -462,21 +503,23 @@ view:  +cs_onboarding {
     type: sum
     sql: ${TABLE}.sales_expected_first_pay_cycle_quantity ;;
     description: "First pay-cycle expected based on Order Form commitment. Auto-populated from Salesforce. Unpivoted from product specific total expected sales quantities."
-    drill_fields: [detail*]
+    drill_fields: [success_plan_detail_v3*]
+    value_format_name: decimal_0
   }
 
-  measure: sum_obm_expected_first_paycycle_quantity {
+  measure: sum_obm_expected_first_pay_cycle_quantity {
     group_label: "Contract Metrics"
     type: sum
-    sql: ${TABLE}.employees_onboarded ;;
-    description: "Sum of employees onboarded"
-    drill_fields: [detail*]
+    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity ;;
+    description: "First pay-cycle expected based on the OBM's input. Unpivoted from product specific total expected sales quantities."
+    drill_fields: [success_plan_detail_v3*]
     link: {
       label: "Total Contracts Onboarded by Product"
       url: "
       {% assign vis_config = '{\"type\": \"looker_column\", \"show_value_labels\" : true}' %}
-      {{ obm_expected_first_paycycle_quantity_product_detail._link }}&vis_config={{ vis_config | encode_uri }}&sorts=sum_obm_expected_first_paycycle_quantity+desc"
+      {{ obm_expected_first_pay_cycle_quantity_product_detail._link }}&vis_config={{ vis_config | encode_uri }}&sorts=sum_obm_expected_first_pay_cycle_quantity+desc"
     }
+    value_format_name: decimal_0
   }
 
   measure: sum_activated_contracts {
@@ -486,7 +529,8 @@ view:  +cs_onboarding {
     description: "Number of activated contracts contracts with first generated invoice within the success plan scope (by product). In case there are no generated invoices, default to First Revenue Date / Activation Date / Creation Date - in this order:
     * GP, PEO, USP: Between Actual Go-Live Month (or Current Expected Go-Live Month) and Closed Month + 3 months.
     * Other: Between Current Expected Go-Live Month / OF Go-Live Month and Closed Month + 3 months."
-    drill_fields: [detail*]
+    drill_fields: [success_plan_detail_v3*]
+    value_format_name: decimal_0
   }
 
   measure: sum_activated_contracts_project_duration {
@@ -496,7 +540,18 @@ view:  +cs_onboarding {
     description: "Number of activated contracts contracts with first generated invoice within the duration of the success plan (by product). In case there are no generated invoices, default to First Revenue Date / Activation Date / Creation Date - in this order:
     * GP, PEO, USP: Between Actual Go-Live Date (or Current Expected Go-Live Date) and Closed Date.
     * Other: Between Current Expected Go-Live Date / OF Expected Go-Live Date and Closed Date."
-    drill_fields: [detail*]
+    drill_fields: [success_plan_detail_v3*]
+    value_format_name: decimal_0
+  }
+
+  measure: perc_contract_realization_first_cycle {
+    group_label: "Contract Metrics"
+    label: "% Contract Realization (First Cycle)"
+    type: number
+    sql: ${sum_activated_contracts_project_duration} / nullif(${sum_obm_expected_first_pay_cycle_quantity}, 0);;
+    description: "Percentage of expected first cycle contracts realized."
+    drill_fields: [success_plan_detail_v3*]
+    value_format_name: percent_0
   }
 
   measure: sum_activated_contracts_first_cycle {
@@ -506,17 +561,18 @@ view:  +cs_onboarding {
     description: "Number of activated contracts contracts with first generated invoice within the first cycle of the success plan (by product). In case there are no generated invoices, default to First Revenue Date / Activation Date / Creation Date - in this order:
     * GP, PEO, USP: Within Actual Go-Live Month (or Current Expected Go-Live Month / OF Expected Go-Live Month).
     * Other: Within Current Expected Go-Live Month."
-    drill_fields: [detail*]
+    drill_fields: [success_plan_detail_v3*]
+    value_format_name: decimal_0
   }
 
-  measure: obm_expected_first_paycycle_quantity_product_detail {
-    drill_fields: [product, sum_obm_expected_first_paycycle_quantity]
+  measure: obm_expected_first_pay_cycle_quantity_product_detail {
+    drill_fields: [product, sum_obm_expected_first_pay_cycle_quantity]
     hidden:yes
     sql: 1=1 ;;
   }
 
-  measure: initial_mrr_obm_product_detail {
-    drill_fields: [product, sum_initial_mrr_obm]
+  measure: obm_expected_first_pay_cycle_mrr_product_detail {
+    drill_fields: [product, sum_obm_expected_first_pay_cycle_mrr]
     hidden:yes
     sql: 1=1 ;;
   }

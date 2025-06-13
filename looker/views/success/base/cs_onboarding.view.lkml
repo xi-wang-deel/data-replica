@@ -532,11 +532,11 @@ view: cs_onboarding {
     description: "First pay-cycle expected based on Order Form commitment. Auto-populated from Salesforce. Unpivoted from product specific total expected sales quantities."
   }
 
-  dimension: employees_onboarded {
+  dimension: obm_expected_first_pay_cycle_quantity {
     group_label: "Onboarding Dimensions"
     type: number
-    sql: ${TABLE}.employees_onboarded ;;
-    description: "Number of employees onboarded"
+    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity ;;
+    description: "First pay-cycle expected based on the OBM's input. Unpivoted from product specific total expected sales quantities."
   }
 
   dimension: sales_price_cpq {
@@ -550,27 +550,27 @@ view: cs_onboarding {
     group_label: "Contract Dimensions"
     type: number
     sql: ${TABLE}.activated_contracts ;;
-    description: "Number of activated contracts contracts with first generated invoice within the success plan scope (by product). In case there are no generated invoices, default to First Revenue Date / Activation Date / Creation Date - in this order::
-    * GP, PEO, USP: Between Actual Go-Live Month and Closed Month + 3 months.
-    * Other: Between Current Expected Go-Live Month / OF Expected Go-Live Month and Closed Month + 3 months."
+    description: "Number of activated contracts within the success plan scope (by product):
+    * GP, PEO, USP: First Contract Cycle Date (default to First Revenue Date / Activated Date / Created Date) is on or before the first day of the month of Actual Go-Live Date (default to Current Expected Go-Live Date / OF Expected Go-Live Date) or Closed Date - whichever is greater - plus 4 months.
+    * Other: Start Date (default to First Contract Cycle Date / First Revenue Date) is between the first day of the month of Created Date and the first day of the month of Closed Date plus 4 months."
   }
 
   dimension: activated_contracts_project_duration {
     group_label: "Contract Dimensions"
     type: number
     sql: ${TABLE}.activated_contracts_project_duration ;;
-    description: "Number of activated contracts contracts with first generated invoice within the duration of the success plan (by product). In case there are no generated invoices, default to First Revenue Date / Activation Date / Creation Date - in this order::
-    * GP, PEO, USP: Between Actual Go-Live Date and Closed Date.
-    * Other: Between Current Expected Go-Live Date / OF Expected Go-Live Date and Closed Date."
+    description: "Number of activated contracts within the duration of the success plan (by product):
+    * GP, PEO, USP: First Contract Cycle Date (default to First Revenue Date / Activated Date / Created Date) is on the same month or before the month of Actual Go-Live Date (default to Current Expected Go-Live Date / OF Expected Go-Live Date) or Closed Date - whichever is greater.
+    * Other: Start Date (default to First Contract Cycle Date / First Revenue Date) is between the first day of the month of Actual Go-Live Date or Closed Date - whichever is lesser - and the last day of the month of Actual Go-Live Date or Closed Date - whichever is greater."
   }
 
   dimension: activated_contracts_first_cycle {
     group_label: "Contract Dimensions"
     type: number
     sql: ${TABLE}.activated_contracts_first_cycle ;;
-    description: "Number of activated contracts contracts with first generated invoice within the first cycle of the success plan (by product). In case there are no generated invoices, default to First Revenue Date / Activation Date / Creation Date - in this order:
-    * GP, PEO, USP: Within Actual Go-Live Month.
-    * Other: Within Current Expected Go-Live Month / OF Expected Go-Live Month."
+    description: "Number of activated contracts within the first cycle of the success plan (by product):
+    * GP, PEO, USP: First Contract Cycle Date (default to First Revenue Date / Activated Date / Created Date) is on or before the month of Actual Go-Live Date (default to Current Expected Go-Live Date / OF Expected Go-Live Date).
+    * Other: Start Date (default to First Contract Cycle Date / First Revenue Date) is within the month of Actual Go-Live Date."
   }
 
   dimension: initial_mrr_sales {
@@ -580,18 +580,35 @@ view: cs_onboarding {
     description: "Calculated field by product for the expected MRR from a sales perspective"
   }
 
-  dimension: initial_mrr_obm {
+  dimension: obm_expected_first_pay_cycle_mrr {
     group_label: "Revenue Dimensions"
     type: number
-    sql: ${TABLE}.initial_mrr_obm ;;
-    description: "Calculated field by product for the expected MRR from a OBM perspective"
+    sql: ${TABLE}.obm_expected_first_pay_cycle_mrr ;;
+    description: "Calculated field by product for the the first cycle's expected MRR from the OBM's perspective."
   }
 
   dimension: realized_mrr {
     group_label: "Revenue Dimensions"
+    label: "Realized MRR"
     type: number
     sql: ${TABLE}.realized_mrr ;;
     description: "Calculated field by product for the realized MRR. It is determined by multiplying the activated contracts by the sales price."
+  }
+
+  dimension: realized_mrr_project_duration {
+    group_label: "Revenue Dimensions"
+    label: "Realized MRR Project Duration"
+    type: number
+    sql: ${TABLE}.realized_mrr_project_duration ;;
+    description: "Calculated field by product for the realized MRR. It is determined by multiplying the activated contracts (project duration) by the sales price."
+  }
+
+  dimension: realized_mrr_first_cycle {
+    group_label: "Revenue Dimensions"
+    label: "Realized MRR First Cycle"
+    type: number
+    sql: ${TABLE}.realized_mrr_first_cycle ;;
+    description: "Calculated field by product for the realized MRR. It is determined by multiplying the activated contracts (first cycle) by the sales price."
   }
 
   dimension: onboarding_complexity_score {
@@ -599,6 +616,13 @@ view: cs_onboarding {
     type: number
     sql: ${TABLE}.onboarding_complexity_score ;;
     description: "Complexity Score of the OB Project (pulled from SFDC)."
+  }
+
+  dimension: hours_system_sync {
+    group_label: "SP Dimensions"
+    type: number
+    sql: ${TABLE}.hours_system_sync ;;
+    description: "Hours between Onboarding Project Onboarding Assignment Timestamp and Success Plan Created At."
   }
 
   dimension: days_obm_assigned_to_first_status_movement {
@@ -640,7 +664,7 @@ view: cs_onboarding {
     group_label: "SP Dimensions"
     type: number
     sql: ${TABLE}.days_onboarding_delay ;;
-    description: "Number of delayed days (based on Target Go-Live Date)."
+    description: "Number of days between Delay Cutoff Date (based on Target Go-Live Date) and Actual Go-Live Date, for delayed success plans only."
   }
 
   dimension: days_onboarding_delay_forecast {
@@ -648,6 +672,13 @@ view: cs_onboarding {
     type: number
     sql: ${TABLE}.days_onboarding_delay_forecast ;;
     description: "Predicted number of delayed days (based on Current Expected Go-Live Date being after Delay Cutoff Date)."
+  }
+
+  dimension: days_onboarding_delay_full {
+    group_label: "SP Dimensions"
+    type: number
+    sql: ${TABLE}.days_onboarding_delay_full ;;
+    description: "Number of days between Target Go-Live Date and Actual Go-Live Date, for delayed success plans only."
   }
 
   dimension: is_created {
@@ -978,22 +1009,6 @@ view: cs_onboarding {
     * GP, Embedded Payroll, Managed USP: First Regular Approved Cycle Start Date."
   }
 
-  dimension_group: actual_core_go_live {
-    type: time
-    timeframes: [
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.actual_core_go_live_date ;;
-    description: "True Go-live Date marked by product-specific indicators confirming client is live with intended scope:
-    * Core, IC, EOR & COR: Contract attribution date of the contract marking at least 80% of the OBM-indicated first pay-cycle quantity.
-    * PEO: First PEO Regular Cycle Start Date.
-    * GP, Embedded Payroll, Managed USP: First Regular Approved Cycle Start Date."
-  }
-
   dimension_group: gainsight_latest_activity {
     type: time
     timeframes: [
@@ -1005,5 +1020,33 @@ view: cs_onboarding {
     ]
     sql: ${TABLE}.gainsight_latest_activity_date ;;
     description: "Last gainsight activity registered for a success plan."
+  }
+
+  dimension_group: created_at {
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.created_at ;;
+    description: "Timestamp of creation for the success plan."
+  }
+
+  dimension_group: onboarding_assignment {
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_assignment_timestamp ;;
+    description: "Timestamp when the onboarding project was assigned."
   }
 }

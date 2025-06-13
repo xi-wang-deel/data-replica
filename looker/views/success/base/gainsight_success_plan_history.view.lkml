@@ -315,11 +315,11 @@ view: gainsight_success_plan_history {
     description: "Expected # of offboardings as confirmed by the OBM with the client at the commencement of mass termination."
   }
 
-  dimension: employees_onboarded_gp {
+  dimension: obm_expected_first_pay_cycle_quantity_gp {
     group_label: "SP Onboarding Dimensions"
     type: number
-    sql: ${TABLE}.employees_onboarded_gp ;;
-    description: "Number of GP employees onboarded"
+    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity_gp ;;
+    description: "First GP pay-cycle expected based on the OBM's input."
   }
 
   dimension: sales_expected_total_quantity_gp {
@@ -343,11 +343,11 @@ view: gainsight_success_plan_history {
     description: "First paycycle expected sales GP quantity. Auto-populated from Salesforce."
   }
 
-  dimension: employees_onboarded_eor {
+  dimension: obm_expected_first_pay_cycle_quantity_eor {
     group_label: "SP Onboarding Dimensions"
     type: number
-    sql: ${TABLE}.employees_onboarded_eor ;;
-    description: "Number of EOR employees onboarded"
+    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity_eor ;;
+    description: "First EOR pay-cycle expected based on the OBM's input."
   }
 
   dimension: sales_expected_total_quantity_eor {
@@ -371,11 +371,11 @@ view: gainsight_success_plan_history {
     description: "First paycycle expected sales EOR quantity. Auto-populated from Salesforce."
   }
 
-  dimension: employees_onboarded_hris {
+  dimension: obm_expected_first_pay_cycle_quantity_hris {
     group_label: "SP Onboarding Dimensions"
     type: number
-    sql: ${TABLE}.employees_onboarded_hris ;;
-    description: "Number of HRIS direct workers onboarded"
+    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity_hris ;;
+    description: "First HRIS pay-cycle expected based on the OBM's input."
   }
 
   dimension: sales_expected_total_quantity_hris {
@@ -399,11 +399,11 @@ view: gainsight_success_plan_history {
     description: "First paycycle expected sales HRIS quantity. Auto-populated from Salesforce."
   }
 
-  dimension: employees_onboarded_ic {
+  dimension: obm_expected_first_pay_cycle_quantity_ic {
     group_label: "SP Onboarding Dimensions"
     type: number
-    sql: ${TABLE}.employees_onboarded_ic ;;
-    description: "Number of ICs onboarded"
+    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity_ic ;;
+    description: "First IC pay-cycle expected based on the OBM's input."
   }
 
   dimension: sales_expected_total_quantity_ic {
@@ -427,11 +427,11 @@ view: gainsight_success_plan_history {
     description: "First paycycle expected sales IC quantity. Auto-populated from Salesforce."
   }
 
-  dimension: employees_onboarded_shield {
+  dimension: obm_expected_first_pay_cycle_quantity_shield {
     group_label: "SP Onboarding Dimensions"
     type: number
-    sql: ${TABLE}.employees_onboarded_shield ;;
-    description: "Number of Shields onboarded"
+    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity_shield ;;
+    description: "First COR pay-cycle expected based on the OBM's input."
   }
 
   dimension: sales_expected_total_quantity_shield {
@@ -455,11 +455,11 @@ view: gainsight_success_plan_history {
     description: "First paycycle expected sales Shield quantity. Auto-populated from Salesforce."
   }
 
-  dimension: employees_onboarded_peo {
+  dimension: obm_expected_first_pay_cycle_quantity_peo {
     group_label: "SP Onboarding Dimensions"
     type: number
-    sql: ${TABLE}.employees_onboarded_peo ;;
-    description: "Number of PEOs onboarded"
+    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity_peo ;;
+    description: "First PEO pay-cycle expected based on the OBM's input."
   }
 
   dimension: sales_expected_total_quantity_peo {
@@ -483,11 +483,11 @@ view: gainsight_success_plan_history {
     description: "First paycycle expected sales PEO quantity. Auto-populated from Salesforce."
   }
 
-  dimension: employees_onboarded_usp {
+  dimension: obm_expected_first_pay_cycle_quantity_usp {
     group_label: "SP Onboarding Dimensions"
     type: number
-    sql: ${TABLE}.employees_onboarded_usp ;;
-    description: "Number of USPs onboarded"
+    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity_usp ;;
+    description: "First USP pay-cycle expected based on the OBM's input."
   }
 
   dimension: sales_expected_total_quantity_usp {
