@@ -6,6 +6,7 @@
     tags = ['ds_monthly']
 ) }}
 
+
 with final as (
     select
         -- IDs
