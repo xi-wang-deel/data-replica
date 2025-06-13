@@ -149,28 +149,28 @@ view: fact_ops_support_cases {
   }
 
   dimension: support_root_cause {
-    group_label: "Root Ticket fields"
+    group_label: "Root Ticket - Root Cause"
     type: string
     sql: ${TABLE}.support_root_cause ;;
     description: "Root cause of the root ticket"
   }
 
   dimension: product_team {
-    group_label: "Root Ticket fields"
+    group_label: "Root Ticket - Root Cause"
     type: string
     sql: ${TABLE}.product_team ;;
     description: "Product team of the root ticket of the support case"
   }
 
   dimension: product_vertical {
-    group_label: "Root Ticket fields"
+    group_label: "Root Ticket - Root Cause"
     type: string
     sql: ${TABLE}.product_vertical ;;
     description: "Product vertical of the root ticket of the support case"
   }
 
   dimension: domain {
-    group_label: "Root Ticket fields"
+    group_label: "Root Ticket - Root Cause"
     type: string
     sql: ${TABLE}.domain ;;
     description: "Domain of the root ticket of the support case"
@@ -605,6 +605,35 @@ view: fact_ops_support_cases {
     sql: ${TABLE}.issue_keys ;;
     description: "Array of the issue keys that the support case passes through"
   }
+
+  dimension: ai_ticket_issue_summary {
+    group_label: "Root Ticket - Root Cause AI"
+    type: string
+    sql: ${TABLE}.ai_ticket_issue_summary ;;
+    description: "A summary of the issues discussed in the root ticket. For AI handled tickets, the source is deel_ai_conversation_summary. For agent handled tickets, the source is zendesk_ticket_summary. Where a ticket has been handled by both AI and Agent, we include only the summary from the agent conversation. This is because is some instances AI conversations are merely customers asking to speak to an agent, therefore they are not as descriptive."
+  }
+
+  dimension: ai_ticket_issue_itemised {
+    group_label: "Root Ticket - Root Cause AI"
+    type: string
+    sql: ${TABLE}.ai_ticket_issue_itemised ;;
+    description: "A detailed breakdown of the issues discussed in the root ticket. For AI handled tickets, the source is deel_ai_conversation_summary. For agent handled tickets, the source is zendesk_ticket_summary. Where a ticket has been handled by both AI and Agent, we include only the summary from the agent conversation. This is because is some instances AI conversations are merely customers asking to speak to an agent, therefore they are not as descriptive."
+  }
+
+  dimension: ai_root_cause_category {
+    group_label: "Root Ticket - Root Cause AI"
+    type: string
+    sql: ${TABLE}.ai_root_cause_category ;;
+    description: "AI Generated contextual root cause category of the root ticket. For this the Data Science team have a base list of categories which we try to match too, but the model also tries to come up with new ones where it deems appropriate."
+  }
+
+  dimension: ai_root_cause_subcategory {
+    group_label: "Root Ticket - Root Cause AI"
+    type: string
+    sql: ${TABLE}.ai_root_cause_subcategory ;;
+    description: "AI Generated contextual root cause subcategory of the root ticket. For this the Data Science team have a base list of sub-categories which we try to match too, but the model also tries to come up with new ones where it deems appropriate."
+  }
+
 
 #}
 
