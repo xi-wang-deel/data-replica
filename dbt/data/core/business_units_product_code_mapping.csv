@@ -1,5 +1,5 @@
 domain_product_name,primary_product_code,business_unit,is_recurring,is_primary_recurring,product_category_comp,is_product_sor,is_product_credit_eligible
-DHR,dhr,hris,TRUE,TRUE,OTHER,FALSE,TRUE
+DHR,,hris,TRUE,TRUE,OTHER,FALSE,TRUE
 EOR,eor,eor,TRUE,TRUE,EOR,FALSE,TRUE
 ESU-L,,expert_services,TRUE,FALSE,ENTITY_SETUP,FALSE,TRUE
 NZL-O-C-Employee enrollment in KiwiSaver,gp,payroll,FALSE,FALSE,,FALSE,FALSE
@@ -112,7 +112,7 @@ ZAF-O-C-Monthly Submissions,gp,payroll,FALSE,FALSE,,FALSE,FALSE
 AUS-O-C-Payment-of-payg-taxes,gp,payroll,FALSE,FALSE,,FALSE,FALSE
 NLD-O-C-Pension monthly deduction employee,gp,payroll,FALSE,FALSE,,FALSE,FALSE
 JPN-O-C-Payment of monthly witholding,gp,payroll,FALSE,FALSE,,FALSE,FALSE
-DHR-P,dhr,hris,FALSE,FALSE,,FALSE,FALSE
+DHR-P,,hris,FALSE,FALSE,,FALSE,FALSE
 SWE-O-C-Reports to pension providers,gp,payroll,FALSE,FALSE,,FALSE,FALSE
 NLD-O-C-Employee enrollment and registration,gp,payroll,FALSE,FALSE,,FALSE,FALSE
 AUS-O-C-ATO PAYG Lodgement via STP,gp,payroll,FALSE,FALSE,,FALSE,FALSE

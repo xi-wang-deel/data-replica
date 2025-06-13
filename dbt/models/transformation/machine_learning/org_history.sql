@@ -338,7 +338,6 @@ active_contracts_metrics_without_payable_infos as (
         sum(active_ic_contracts) as active_ic_contracts,
         sum(active_eor_contracts) as active_eor_contracts,
         sum(active_gp_contracts) as active_gp_contracts,
-        sum(active_hris_contracts) as active_hris_contracts,
         sum(active_peo_contracts) as active_peo_contracts,
         sum(active_shield_contracts) as active_shield_contracts,
         sum(contracts_active_daily_payment_frequency) as contracts_daily_frequency,
@@ -352,16 +351,29 @@ active_contracts_metrics_without_payable_infos as (
     group by 1, 2
 ),
 
+org_active_hris_contracts as (
+    select
+        organization_id,
+        date_trunc('month', date)                                            as analysed_month,
+        count(distinct iff(contract_type_main = 'hris', contract_oid, null)) as active_hris_contracts
+    from {{ ref('int_contract_activity_daily') }}
+    group by 1, 2
+
+),
+
 active_contracts_metrics as (
     select
         acm.*,
         cp.active_payable_contracts,
         cp.active_non_payable_contracts,
         cp.active_payable_last_month_contracts,
-        cp.active_non_payable_last_month_contracts
+        cp.active_non_payable_last_month_contracts,
+        ahrisc.active_hris_contracts
     from active_contracts_metrics_without_payable_infos as acm
         left join organization_month_contracts_payable as cp
             on acm.organization_id = cp.organization_id and acm.analysed_month = cp.analysed_month
+        left join org_active_hris_contracts as ahrisc
+            on acm.organization_id = ahrisc.organization_id and acm.analysed_month = ahrisc.analysed_month
 
 ),
 

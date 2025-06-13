@@ -6,11 +6,11 @@ contracts_core_product_team,contractor,ic
 contracts_extra_2_product_team,contractor,ic
 contracts_framework_product_team,contractor,ic
 deel_card___advance_product_team,financial_services,card
-deel_hr_automation_product_team,hris,dhr
-deel_hr_core_product_team,hris,dhr
+deel_hr_automation_product_team,hris,
+deel_hr_core_product_team,hris,
 deel_hr_plugins_product_team,hris,eng
-deel_time_off_product_team,hris,dhr
-documents_product_team,hris,dhr
+deel_time_off_product_team,hris,
+documents_product_team,hris,
 embedded_payroll_product_team,us_services,usp
 eor_act_product_team,eor,eor
 eor_active_contract_product_team,eor,eor
@@ -27,7 +27,7 @@ growth_product_team_product_team,others,
 infrastructure_product_team,infrastructure_platform,
 integrations_product_team,others,
 mobility_product_team,mobility,mob
-notifications_product_team,hris,dhr
+notifications_product_team,hris,
 onboarding_product_team,others,
 other_product_team,others,
 pay-ins_product_team,financial_services,

@@ -6,7 +6,7 @@ ghshield,cor,contractor,hire
 gmobil,mob,mobility,hire
 gp,gp,payroll,pay
 uspay,usp,us_services,pay
-hr,dhr,hris,manage
+hr,,hris,manage
 ic,ic,contractor,hire
 ic-shd,cor,contractor,hire
 eor,eor,eor,hire
@@ -16,7 +16,7 @@ hr-eng,eng,hris,manage
 immigration,mob,mobility,hire
 immigration-eor,mob,mobility,hire
 it,it,deel_it,it
-deel-hr,dhr,hris,manage
+deel-hr,,hris,manage
 eng,eng,hris,manage
 gh,eor,eor,hire
 compliance,gp,payroll,platform

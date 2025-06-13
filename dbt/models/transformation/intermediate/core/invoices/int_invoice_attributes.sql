@@ -393,7 +393,6 @@ invoice_contract_type_attributes as (
                 then 'usp'
             when final_invoice_contract_type = 'global_payroll' and i.type not in ('US_PAYROLL_FUNDING_STATEMENT', 'US_PAYROLL_FEE', 'US_PAYROLL')
                 then 'gp'
-            when i.type = 'HRIS_SERVICE_AGREEMENT' then 'dhr'
             when i.type in ('PEO', 'PEO_FUNDING_STATEMENT') then 'peo'
             else final_invoice_contract_type
         end as primary_product_code,

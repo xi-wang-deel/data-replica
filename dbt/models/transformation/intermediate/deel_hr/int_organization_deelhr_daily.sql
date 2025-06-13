@@ -272,7 +272,7 @@ cross_join as ( -- cross join date_spine with organization ids
         organizations.company_segment,
         organizations.company_size_segment,
         'hris_people_software' as business_unit,
-        'dhr' as primary_product_code
+        'no_primary_product_attributed' as primary_product_code
     from date_base
         cross join organizations
 ),

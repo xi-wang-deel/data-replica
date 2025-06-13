@@ -124,7 +124,6 @@ final as (
         max_contracts_active_eor_in_1m_over_lifetime,
         max_contracts_active_gp_in_1m_over_lifetime,
         max_contracts_active_cor_in_1m_over_lifetime,
-        max_contracts_active_dhr_in_1m_over_lifetime,
         max_contracts_active_peo_in_1m_over_lifetime,
         max_contracts_active_usp_in_1m_over_lifetime,
         -- Revenues

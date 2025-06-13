@@ -11,7 +11,6 @@
 {% set activity_type = ["new_business", "flat", "upgrade", "downgrade", "at_risk", "return", "churn", "win_back"] %}
 
 {% set product_list = {
-    'dhr' : 0,
     'ic' : 1,
     'cor' : 2,
     'eor' : 3,
