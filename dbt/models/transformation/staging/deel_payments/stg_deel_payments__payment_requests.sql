@@ -32,6 +32,9 @@ with final as (
         -- Booleans
         coalesce(payout_type ilike '%offcycle%', false) as is_payroll_offcycle,
         is_aggregated,
+        last_credit_control_check,
+        last_credit_control_check = false as is_payment_request_blocked,
+
         -- Dates
 
         -- Timestamps
@@ -40,9 +43,11 @@ with final as (
         updated_at,
         deleted_at,
         _fivetran_synced,
+
         -- Semi-structured data
         clearing_file_s3_key,
-        data
+        data,
+        last_credit_control_criteria_check
 
     from {{ source('deel_payments', 'payment_requests') }}
     where

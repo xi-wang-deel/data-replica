@@ -81,15 +81,42 @@ payment_request_parts as (
 
 payment_requests as (
     select
-        *,
+        pr.*,
+        pp.name as payout_package_name,
         case
-            when payout_type in ('EOR_LIABILITIES', 'EOR_BENEFITS', 'GP_BENEFITS', 'GP_LIABILITIES', 'CORPORATE_LIABILITIES')
+            when pr.payout_type in ('EOR_LIABILITIES', 'EOR_BENEFITS', 'GP_BENEFITS', 'GP_LIABILITIES', 'CORPORATE_LIABILITIES')
                 then 'THIRD_PARTY_V1'
-            when payout_type in ('FUNDING', 'VENDOR')
+            when pr.payout_type in ('FUNDING', 'VENDOR')
                 then null
-            else split_part(payout_type, '_', 1)
+            else split_part(pr.payout_type, '_', 1)
         end as product
-    from {{ ref('stg_deel_payments__payment_requests') }}
+    from {{ ref('stg_deel_payments__payment_requests') }} as pr
+        left join {{ ref('stg_deel_payments__payment_packages') }} as pp
+            on pr.payment_package_id = pp.payment_package_id
+),
+
+blocked_by_cc_checks as (
+    with expanded as (
+        select
+            pr.payment_request_id,
+            pr.payment_package_id,
+            pr.is_payment_request_blocked,
+            pr.last_credit_control_criteria_check,
+            checks.value,
+            checks.value['code'] as check_done,
+            checks.value['value'] as check_result
+        from {{ ref('stg_deel_payments__payment_requests') }} as pr, -- noqa
+            lateral flatten(input => pr.last_credit_control_criteria_check) as checks
+    )
+
+    select
+        payment_request_id,
+        is_payment_request_blocked,
+        last_credit_control_criteria_check,
+        array_agg(iff(check_result = true, check_done, null)) as checks_passed,
+        array_agg(iff(check_result = false, check_done, null)) as checks_failed
+    from expanded
+    group by all
 ),
 
 payment_request_retries as (
@@ -192,9 +219,9 @@ payout_to_payment_request as (
             on
                 pb.beneficiary_id = pmr.beneficiary_id
                 and pp.payment_package_id = pmr.payment_package_id
-
-
 ),
+
+
 
 final as (
     select
@@ -213,6 +240,7 @@ final as (
         apc.assignee_per_country_user_id,
         prs.method_client_ref,
         -- Strings
+        prs.payout_package_name,
         prp.manual_psp,
         pp.legal_entity_name,
         b.beneficiary_name,
@@ -255,6 +283,7 @@ final as (
         dc.is_debit_confirmed,
         prp.is_automation_triggered,
         (ewa.payment_request_id is not null) as is_earned_wage_access,
+        cc.is_payment_request_blocked,
 
         -- Dates
         pp.payroll_cycle_start,
@@ -278,7 +307,10 @@ final as (
         -- JSON
         prp.psp_response_payload,
         m.data as beneficiary_details,
-        prp.debtor_details
+        prp.debtor_details,
+        cc.checks_passed,
+        cc.checks_failed,
+        cc.last_credit_control_criteria_check
     from payment_requests as prs
         left join payment_request_parts as prp
             on prs.payment_request_id = prp.payment_request_id
@@ -312,6 +344,8 @@ final as (
             and ptpr.payment_request_id is not null
             -- excluding from the join those rows that they don't have an invoice id
             and ptpr.invoice_id is not null
+        left join blocked_by_cc_checks as cc
+            on prs.payment_request_id = cc.payment_request_id
 
 )
 

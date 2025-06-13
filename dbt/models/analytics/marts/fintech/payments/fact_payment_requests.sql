@@ -24,6 +24,7 @@ select
     method_client_ref,
     assignee_id,
     -- Strings
+    payout_package_name,
     manual_psp,
     legal_entity_name,
     beneficiary_name,
@@ -65,6 +66,7 @@ select
     is_debit_confirmed,
     is_automation_triggered,
     is_earned_wage_access,
+    is_payment_request_blocked,
 
     -- Dates
     payroll_cycle_start,
@@ -87,5 +89,8 @@ select
     -- JSON
     psp_response_payload,
     beneficiary_details,
-    debtor_details
+    debtor_details,
+    checks_passed,
+    checks_failed,
+    last_credit_control_criteria_check
 from {{ ref('int_payment_requests') }}
