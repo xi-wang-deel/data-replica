@@ -12,9 +12,7 @@ use schema raw.api;
 create temporary table {{ temp_table }} (data variant);
 begin transaction;
 {% for day in days %}
-    {% if force_load %}
         delete from {{ table_ }} where metadata_filename like '%{{ day }}%';
-    {% endif %}
     copy into {{ table_ }} (
         evaluation_id,
         ticket_id,
@@ -79,11 +77,8 @@ begin transaction;
         from
             @{{ stage_ }} (pattern => '.*evaluations.*{{ day }}.*.csv')
     )
-    {% if force_load %}
         force = true;
-    {% else %}
         ;
-    {% endif %}
     insert into {{ temp_table }}
     select object_construct_keep_null(*)
     from table(result_scan(last_query_id()));

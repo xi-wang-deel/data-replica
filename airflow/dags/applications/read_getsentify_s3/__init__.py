@@ -14,7 +14,7 @@ from deel_custom_packages.operators.dbt import DbtCoreOperator
 
 from airflow import DAG
 
-SOURCES = ["evaluations", "evaluation_scores", "disputes", "dispute_scores"]
+SOURCES = ["evaluations", "evaluation_scores", "disputes"]
 
 
 def generate_dates(start_date, end_date):
@@ -51,7 +51,7 @@ default_args = {
 
 dag = DAG(
     dag_id=get_current_folder_name(),  # read_getsentify_s3
-    schedule_interval="@daily" if is_prod() else None,
+    schedule_interval="0 */3 * * *" if is_prod() else None,
     tags=["getsentify", "s3", "dbt", "external"],
     default_args=default_args,
     user_defined_macros={
