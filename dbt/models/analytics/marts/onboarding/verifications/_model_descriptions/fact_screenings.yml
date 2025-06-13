@@ -2,60 +2,100 @@ version: 2
 
 models:
   - name: fact_screenings
-    description: |
-      Owner: Penko Atanaschev
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
       KYC for entities. Can be individual or company.
       Types of verifications :
-        Veriff - third party verification
-        sanctionsIO - another third party verification. It is used to check if a person has any sanctions
-        Custom verification - verification that is made by deel CS, and trigger only if there is issues with Veriff
-        UserBlock is a "fake" screening. We use it to override all screenings and reject (block) the user
-        Auto - for EORs
+      Veriff - third party verification
+      sanctionsIO - another third party verification. It is used to check if a person has any sanctions
+      Custom verification - verification that is made by deel CS, and trigger only if there is issues with Veriff
+      UserBlock is a "fake" screening. We use it to override all screenings and reject (block) the user
+      Auto - for EORs
+
     columns:
       - name: screening_id
-        description: "Primary key - unique id of the screening CDD2"
-        data_tests:
-          - unique
-          - not_null
-
-      - name: updated_by_user_id
-        description: "ID of the user which made an update (if any)"
+        description: |
+          {{ doc("stg_deel_public__screenings__screening_id") }}
 
       - name: entity_id
-        description: "ID of the related entity"
+        description: |
+          {{ doc("stg_deel_public__screenings__entity_id") }}
+
+      - name: updated_by_user_id
+        description: |
+          {{ doc("stg_deel_public__screenings__updated_by_user_id") }}
+
+      - name: attempts
+        description: |
+          {{ doc("stg_deel_public__screenings__attempts") }}
 
       - name: entity_type
-        description: "Type of the entity - current values are Profile, Withdrawal, ShareholderBeneficialOwner, Shareholder"
-
-      - name: status
-        description: "Status of the screening"
-
-      - name: type
-        description: "Type of the screening"
-
-      - name: response
-        description: "The response from the third party verification"
-
-      - name: first_name
-        description: "First name "
-
-      - name: last_name
-        description: "Last name"
+        description: |
+          {{ doc("stg_deel_public__screenings__entity_type") }}
 
       - name: is_manual_update
-        description: "True/False is it a manual update or not"
+        description: |
+          {{ doc("stg_deel_public__screenings__is_manual_update") }}
 
-      - name: screening_at
-        description: "Timestamp of the screening"
+      - name: parameters
+        description: |
+          {{ doc("stg_deel_public__screenings__parameters") }}
 
-      - name: expired_at
-        description: "Timestamp of expiration of the screening"
+      - name: rejected_internal_reason
+        description: |
+          {{ doc("stg_deel_public__screenings__rejected_internal_reason") }}
 
-      - name: created_at
-        description: "Timestamp of the creation of the screening"
+      - name: response
+        description: |
+          {{ doc("stg_deel_public__screenings__response") }}
 
-      - name: updated_at
-        description: "Timestamp of the update of the screening"
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__screenings__status") }}
+
+      - name: submission_number
+        description: |
+          {{ doc("stg_deel_public__screenings__submission_number") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__screenings__type") }}
+
+      - name: blocked_reason
+        description: |
+          {{ doc("fact_screenings__blocked_reason") }}
+
+      - name: first_name
+        description: |
+          {{ doc("fact_screenings__first_name") }}
+
+      - name: last_name
+        description: |
+          {{ doc("fact_screenings__last_name") }}
+
+      - name: confidence_score_dimension
+        description: |
+          {{ doc("fact_screenings__confidence_score_dimension") }}
 
       - name: screening_date_category
-        description: "Column for back-office cleanliness dashboard"
+        description: |
+          {{ doc("fact_screenings__screening_date_category") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__screenings__created_at") }}
+
+      - name: expired_at
+        description: |
+          {{ doc("stg_deel_public__screenings__expired_at") }}
+
+      - name: screening_at
+        description: |
+          {{ doc("stg_deel_public__screenings__screening_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__screenings__updated_at") }}
+

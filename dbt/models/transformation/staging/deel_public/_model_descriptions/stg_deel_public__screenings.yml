@@ -2,18 +2,77 @@ version: 2
 
 models:
   - name: stg_deel_public__screenings
-    description: |
-      Data Owner: Elijah Evans, Platform Team
-
-      Slack Channel ID: C053J8H89K2
-
-      DEV Owner: Platform Engineering      
-
-      This model is for staging the records from the deel_public.screenings source.
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+      
+      Stg table for all the screenings performed by Deel
 
     columns:
       - name: screening_id
-        description: ""
+        description: |
+          {{ doc("stg_deel_public__screenings__screening_id") }}
         data_tests:
-          - unique
           - not_null
+          - unique
+
+      - name: entity_id
+        description: |
+          {{ doc("stg_deel_public__screenings__entity_id") }}
+
+      - name: updated_by_user_id
+        description: |
+          {{ doc("stg_deel_public__screenings__updated_by_user_id") }}
+
+      - name: attempts
+        description: |
+          {{ doc("stg_deel_public__screenings__attempts") }}
+
+      - name: entity_type
+        description: |
+          {{ doc("stg_deel_public__screenings__entity_type") }}
+
+      - name: is_manual_update
+        description: |
+          {{ doc("stg_deel_public__screenings__is_manual_update") }}
+
+      - name: parameters
+        description: |
+          {{ doc("stg_deel_public__screenings__parameters") }}
+
+      - name: rejected_internal_reason
+        description: |
+          {{ doc("stg_deel_public__screenings__rejected_internal_reason") }}
+
+      - name: response
+        description: |
+          {{ doc("stg_deel_public__screenings__response") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__screenings__status") }}
+
+      - name: submission_number
+        description: |
+          {{ doc("stg_deel_public__screenings__submission_number") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__screenings__type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__screenings__created_at") }}
+
+      - name: expired_at
+        description: |
+          {{ doc("stg_deel_public__screenings__expired_at") }}
+
+      - name: screening_at
+        description: |
+          {{ doc("stg_deel_public__screenings__screening_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__screenings__updated_at") }}
+

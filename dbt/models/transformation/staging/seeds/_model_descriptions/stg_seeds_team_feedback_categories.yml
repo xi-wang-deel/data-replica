@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_seeds_team_feedback_categories
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      Stg model for the team feedback categories seed for the AI team to ingest in their models
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_seeds_team_feedback_categories__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: category
+        description: |
+          {{ doc("stg_seeds_team_feedback_categories__category") }}
+
+      - name: team
+        description: |
+          {{ doc("stg_seeds_team_feedback_categories__team") }}

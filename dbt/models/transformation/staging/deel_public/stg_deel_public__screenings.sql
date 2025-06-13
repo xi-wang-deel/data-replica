@@ -18,18 +18,18 @@ with final as (
         type,
         parameters,
         response,
+        rejected_internal_reason,
+        attempts,
+        submission_number,
         ismanual as is_manual_update,
         screeningat as screening_at,
         expiredat as expired_at,
         createdat as created_at,
-        updatedat as updated_at,
-        deletedat as deleted_at,
-        _fivetran_deleted,
-        _fivetran_synced
+        updatedat as updated_at
     from {{ source('deel_public', 'screenings') }}
     where
         _fivetran_deleted = false
-        and deleted_at is null
+        and deletedat is null
 )
 
 select *
