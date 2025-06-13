@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: stg_deel_ops_workbench__zendesk_tickets
+    config:
+      group: connectivity
+    description: |
+      Stores Zendesk tickets associated with Ops Workbench tasks.
+
+    columns:
+      - name: zendesk_ticket_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__zendesk_tickets__zendesk_ticket_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: external_zendesk_ticket_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__zendesk_tickets__external_zendesk_ticket_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: requester_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__zendesk_tickets__requester_id") }}
+
+      - name: submitter_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__zendesk_tickets__submitter_id") }}
+
+      - name: assignee_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__zendesk_tickets__assignee_id") }}
+
+      - name: zendesk_ticket_status
+        description: |
+          {{ doc("stg_deel_ops_workbench__zendesk_tickets__zendesk_ticket_status") }}
+
+      - name: zendesk_ticket_priority
+        description: |
+          {{ doc("stg_deel_ops_workbench__zendesk_tickets__zendesk_ticket_priority") }}
+
+      - name: zendesk_ticket_subject
+        description: |
+          {{ doc("stg_deel_ops_workbench__zendesk_tickets__zendesk_ticket_subject") }}
+
+      - name: zendesk_ticket_description
+        description: |
+          {{ doc("stg_deel_ops_workbench__zendesk_tickets__zendesk_ticket_description") }}
+
+      - name: sync_status
+        description: |
+          {{ doc("stg_deel_ops_workbench__zendesk_tickets__sync_status") }}
+
+      - name: comment_count
+        description: |
+          {{ doc("stg_deel_ops_workbench__zendesk_tickets__comment_count") }}
+
+      - name: zendesk_ticket_created_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__zendesk_tickets__zendesk_ticket_created_at") }}
+
+      - name: zendesk_ticket_updated_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__zendesk_tickets__zendesk_ticket_updated_at") }}
+
+      - name: record_created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: record_updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}

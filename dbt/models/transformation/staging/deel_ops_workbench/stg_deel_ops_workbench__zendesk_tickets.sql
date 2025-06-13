@@ -1,0 +1,39 @@
+-- stg_deel_ops_workbench__zendesk_tickets
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_ops_workbench',
+    tags = ['hourly']
+  )
+}}
+
+with final as (
+
+    select
+        id as zendesk_ticket_id,
+        external_zendesk_ticket_id,
+        requester_id,
+        submitter_id,
+        assignee_id,
+
+        lower(status) as zendesk_ticket_status,
+        lower(priority) as zendesk_ticket_priority,
+        subject as zendesk_ticket_subject,
+        description as zendesk_ticket_description,
+        lower(sync_status) as sync_status,
+
+        comment_count,
+
+        zendesk_created_at as zendesk_ticket_created_at,
+        zendesk_updated_at as zendesk_ticket_updated_at,
+        created_at as record_created_at,
+        updated_at as record_updated_at
+
+    from {{ source('deel_ops_workbench', 'zendesk_tickets') }}
+    where _fivetran_deleted = false
+
+)
+
+select *
+from final

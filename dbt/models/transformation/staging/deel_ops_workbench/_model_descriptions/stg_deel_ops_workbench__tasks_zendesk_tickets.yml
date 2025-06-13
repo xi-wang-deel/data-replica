@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_deel_ops_workbench__tasks_zendesk_tickets
+    config:
+      group: connectivity
+    description: |
+      Stores the reference between the Ops Workbench tasks and Zendesk tickets.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__pk") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: task_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__task_id") }}
+        data_tests:
+          - not_null
+
+      - name: zendesk_ticket_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__zendesk_tickets__zendesk_ticket_id") }}
+
+      - name: is_following_zendesk_updates
+        description: |
+          {{ doc("stg_deel_ops_workbench__tasks_zendesk_tickets__is_following_zendesk_updates") }}
+
+      - name: record_created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: record_updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}

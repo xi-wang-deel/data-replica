@@ -23,3 +23,5 @@ sources:
       - name: ops_workbench_task_notes
       - name: task_jira_issues
       - name: jira_issues
+      - name: tasks_zendesk_tickets
+      - name: zendesk_tickets
