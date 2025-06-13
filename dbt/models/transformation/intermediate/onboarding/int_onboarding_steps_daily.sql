@@ -5,7 +5,8 @@
     unique_key = ['unique_key'],
     schema = 'onboarding',
     tags = ['onboarding', 'daily'],
-    transient = false
+    transient = false,
+    full_refresh = false
 ) }}
 
 with org_steps as (
