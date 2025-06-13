@@ -22,6 +22,7 @@ quotes_approvals as (
         quotes.quote_id,
         quotes.opportunity_id,
         quotes.quote_number,
+        quotes.dealhub_quote_id,
         quotes.quote_owner_id,
         approval_workflows.dealhub_workflow_id,
         approval_workflows.dealhub_workflow_user_id,

@@ -645,6 +645,12 @@ explore: salesforce_quotes {
     relationship: many_to_one
     sql_on: ${salesforce_opportunities.opportunity_owner_id} = ${salesforce_users.user_id} ;;
   }
+  join: salesforce_accounts {
+    relationship: many_to_one
+    fields: [is_opted_out_of_client_testimonial]
+    sql_on: ${salesforce_opportunities.account_id} = ${salesforce_accounts.account_id} ;;
+
+  }
 }
 
 explore: search_keywords {}

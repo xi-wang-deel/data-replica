@@ -99,3 +99,7 @@ The time when the approval process for a quote started
 Detailed description of why a quote is being superseded
 {% enddocs %}
 
+{% docs stg_salesforce_deel_quotes__dealhub_quote_id %}
+Identifier of a quote in Dealhub, a string starting with Q 
+{% enddocs %}
+

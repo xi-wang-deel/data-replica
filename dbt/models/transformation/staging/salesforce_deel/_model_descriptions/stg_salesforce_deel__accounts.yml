@@ -409,3 +409,7 @@ models:
       - name: deel_it_csm_id
         description: |
           {{ doc("stg_salesforce_deel_accounts__deel_it_csm_id") }}
+
+      - name: is_opted_out_of_client_testimonial
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__is_opted_out_of_client_testimonial") }}

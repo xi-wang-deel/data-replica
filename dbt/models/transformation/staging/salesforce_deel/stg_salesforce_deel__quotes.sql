@@ -13,6 +13,7 @@ with final as (
         opportunity_id,
         quote_number,
         owner_id as quote_owner_id,
+        dealhub_quote_id_c as dealhub_quote_id,
 
         -- Strings
         name as quote_name,

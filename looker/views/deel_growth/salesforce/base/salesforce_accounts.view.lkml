@@ -303,6 +303,11 @@ view: salesforce_accounts {
     sql: ${TABLE}."IS_RESELLER" ;;
   }
 
+  dimension: is_opted_out_of_client_testimonial {
+    type: yesno
+    sql: ${TABLE}.is_opted_out_of_client_testimonial ;;
+  }
+
   dimension: organization_id {
     type: number
     sql: ${TABLE}."ORGANIZATION_ID" ;;

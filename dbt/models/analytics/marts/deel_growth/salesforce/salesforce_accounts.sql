@@ -139,6 +139,7 @@ final as (
         coalesce(demandbase_abm_account.is_paid_abm, false) as is_demandbase_paid_abm_account,
         coalesce(demandbase_abm_account.is_lifecycle_abm, false) as is_demandbase_lifecycle_abm_account,
         accounts.is_opted_out_of_reference_participation,
+        accounts.is_opted_out_of_client_testimonial,
 
         -- Timestamps
         accounts.account_created_at,

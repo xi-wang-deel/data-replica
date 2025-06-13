@@ -416,3 +416,7 @@ Boolean showing true if the organization is an active participant of Deel advoca
 {% docs stg_salesforce_deel_accounts__deel_it_csm_id %}
 ID of the deel IT CSM linked to this organization.
 {% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__is_opted_out_of_client_testimonial %}
+True if the client has opted out of testimonials
+{% enddocs %}

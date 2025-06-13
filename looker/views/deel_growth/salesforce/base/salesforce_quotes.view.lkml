@@ -42,6 +42,12 @@ view: salesforce_quotes {
     description: ""
   }
 
+  dimension: dealhub_quote_id {
+    type: string
+    sql: ${TABLE}.dealhub_quote_id ;;
+    description: ""
+  }
+
   dimension: quote_owner_id {
     group_label: "Quote Details"
     type: string

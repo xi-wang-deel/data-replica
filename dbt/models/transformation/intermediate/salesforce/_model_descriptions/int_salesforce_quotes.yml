@@ -139,3 +139,7 @@ models:
       - name: tcv_usd
         description: |
           {{ doc("stg_salesforce_deel_quotes__tcv_usd") }}
+
+      - name: dealhub_quote_id
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__dealhub_quote_id") }}  

@@ -96,3 +96,7 @@ models:
       - name: supersede_reason_description
         description: |
           {{ doc("stg_salesforce_deel_quotes__supersede_reason_description") }}
+
+      - name: dealhub_quote_id
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__dealhub_quote_id") }}  

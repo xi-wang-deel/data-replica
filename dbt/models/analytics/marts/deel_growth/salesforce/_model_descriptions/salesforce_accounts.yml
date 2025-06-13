@@ -177,3 +177,6 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_mobility_solutions_consultant_id") }}
 
+      - name: is_opted_out_of_client_testimonial
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__is_opted_out_of_client_testimonial") }}

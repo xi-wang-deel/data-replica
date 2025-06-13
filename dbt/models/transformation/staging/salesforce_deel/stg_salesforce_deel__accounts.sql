@@ -108,6 +108,8 @@ with final as (
         high_potential_account_c as is_high_potential_account,
         opted_out_of_reference_participation_c as is_opted_out_of_reference_participation,
         has_active_reference_c as has_active_reference,
+        opted_out_of_client_testimonial_c as is_opted_out_of_client_testimonial,
+
         --Dates
         crediting_window_start_date_c as crediting_window_start_date,
         crediting_window_end_date_c as crediting_window_end_date,
