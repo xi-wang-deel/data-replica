@@ -97,11 +97,11 @@ runs:
         
         elif [[ "${SYNC_MODE}" == "all" && "${FILES_TO_SYNC}" == "all" ]]; then
           echo "Syncing all Airflow(excluding infra files) and dbt files to ${S3_PATH}"
-          aws s3 sync airflow/dags ${S3_PATH}/dags --delete --exclude "${constraints_file}"
+          aws s3 sync airflow/dags ${S3_PATH}/dags --delete --exclude "${constraints_file}" --exclude "deel-it-dags/*" --exclude "deel-it-data-models/*"
 
         elif [[ "${SYNC_MODE}" == "all" && "${FILES_TO_SYNC}" == "dags" ]]; then
           echo "Syncing dags to ${S3_PATH}"
-          aws s3 sync airflow/dags ${S3_PATH}/dags --delete --exclude "dbt/*" --exclude "${constraints_file}"
+          aws s3 sync airflow/dags ${S3_PATH}/dags --delete --exclude "dbt/*" --exclude "${constraints_file}" --exclude "deel-it-dags/*" --exclude "deel-it-data-models/*"
 
         elif [[ "${SYNC_MODE}" == "all" && "${FILES_TO_SYNC}" == "dbt" ]]; then
           echo "Syncing dbt files to ${S3_PATH}"
