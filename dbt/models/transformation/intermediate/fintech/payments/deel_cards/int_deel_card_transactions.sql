@@ -68,7 +68,7 @@ final as (
         ct.transaction_id as card_transaction_id,
         ct.card_card_id as card_id,
         coalesce(ct.card_user_id, cc.card_user_id) as card_user_id,
-        cu.contractor_id,
+        cu.contractor_id as worker_id,
         ct.merchant_id,
         ct.terminal_id,
         ct.card_issuer_id,
@@ -103,6 +103,7 @@ final as (
 
         -- Booleans
         iff(cmc.irs_reportable = 'Yes', true, false) as is_irs_reportable,
+        exp.profile_id is not null as is_expense_card,
 
         -- Dates
 
@@ -120,6 +121,8 @@ final as (
             on cu.card_user_id = coalesce(ct.card_user_id, cc.card_user_id)
         left join {{ ref('card_mcc_codes') }} as cmc
             on cmc.mcc = nullif(ct.mcc, '')::int
+        left join {{ ref('stg_deel_expense_cards__employees') }} as exp
+            on cu.contractor_id = exp.profile_id
 )
 
 select *

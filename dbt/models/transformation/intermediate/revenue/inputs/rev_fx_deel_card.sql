@@ -21,7 +21,7 @@ transactions as (
     select
         t.card_transaction_id as transaction_id,
         t.created_at::date as created_date,
-        t.contractor_id as profile_id,
+        t.worker_id as profile_id,
         t.transaction_currency as currency,
         t.card_issuer,
         case

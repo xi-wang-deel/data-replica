@@ -37,7 +37,7 @@ refunds as (
 transactions as (
     select
         t.card_transaction_id,
-        t.contractor_id as profile_id,
+        t.worker_id as profile_id,
         t.created_at::date as created_date,
         t.card_issuer,
         t.card_id,

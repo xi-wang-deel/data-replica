@@ -158,7 +158,7 @@ active_contractors as (
 active_card_users as (   -- same definition as in Looker dash 36 for Unique Active Users : Users who made an approved tx in the last 12 months
     select
         date_trunc('month', fc.transaction_at) as month,
-        count(distinct fc.contractor_id) as total_distinct_card_users
+        count(distinct fc.worker_id) as total_distinct_card_users
     from {{ ref('fact_cards') }} as fc
     where
         (

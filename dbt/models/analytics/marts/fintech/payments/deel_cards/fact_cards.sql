@@ -11,7 +11,7 @@ select
     -- IDs
     card_transaction_id,
     card_id,
-    contractor_id,
+    worker_id,
     merchant_id,
     external_root_tx_id,
     -- Strings
@@ -37,6 +37,7 @@ select
 
     -- Booleans
     is_irs_reportable,
+    is_expense_card,
 
     -- Dates
 

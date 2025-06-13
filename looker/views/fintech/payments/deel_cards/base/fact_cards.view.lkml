@@ -25,7 +25,7 @@ view: fact_cards {
 
   dimension: contractor_id {
     type: string
-    sql: ${TABLE}."CONTRACTOR_ID" ;;
+    sql: ${TABLE}."WORKER_ID" ;;
     description: "Link to dim_contractor."
   }
 

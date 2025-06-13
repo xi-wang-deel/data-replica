@@ -22,11 +22,11 @@ with spine as (
 deel_card_transactions as (
     select
         t.transaction_at::date as date,
-        t.contractor_id as profile_id
+        t.worker_id as profile_id
     from {{ ref('int_deel_card_transactions') }} as t
         inner join {{ ref('int_contracts') }} as c
             on
-                t.contractor_id = c.worker_profile_id
+                t.worker_id = c.worker_profile_id
                 and t.transaction_at between c.start_date and coalesce(c.end_date, c.expected_end_date, current_date)
     where
         t.type = 'pos_tx'
