@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: int_attribution_history_daily
+    config:
+      group: marketing
+    description: |
+
+      This model gives a historic state of the int_tmp_attribution table by day for the last 90 days. It should not be used
+      for any analysis, only for understanding which underlying datapoints have changed when we observe differences in reporting
+      of historical opportunity attribution
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("deel_marketing_int_attribution_history_daily__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
