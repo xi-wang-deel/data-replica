@@ -1,8 +1,31 @@
 from airflow.hooks.base import BaseHook
+from functools import wraps
 from google.oauth2.service_account import Credentials
 from itertools import zip_longest
+from tenacity import retry, stop_after_attempt, wait_fixed, retry_if_exception, before_sleep_log
 import gspread
-import time
+import logging
+
+
+MAX_RETRIES = 3
+WAIT_TIME = 60
+log = logging.getLogger("airflow.task")
+
+
+def gspread_retry():
+    """Decorator factory for retrying API calls with consistent settings."""
+    def decorator(func):
+        @retry(
+            stop=stop_after_attempt(MAX_RETRIES),
+            wait=wait_fixed(WAIT_TIME),
+            retry=retry_if_exception(gspread.exceptions.APIError),
+            before_sleep=before_sleep_log(log, log.warning),
+        )
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            return func(*args, **kwargs)
+        return wrapper
+    return decorator
 
 
 class GoogleSheetClient(BaseHook):
@@ -22,29 +45,19 @@ class GoogleSheetClient(BaseHook):
         )
         self.client = gspread.authorize(self.credentials)
 
+    @gspread_retry()
     def open_sheet(self, sheet_url: str):
         """
         Open a Google Sheet by its ID.
         """
-        max_retries = 3
-        retry_num = 1
-        while retry_num <= max_retries:
-            try:
-                self.log.info(f"Opening sheet: {sheet_url}")
-                return self.client.open_by_url(url=sheet_url)
+        try:
+            self.log.info(f"Opening sheet: {sheet_url}")
+            return self.client.open_by_url(url=sheet_url)
 
-            except gspread.exceptions.APIError as e:
-                if e.response.status_code == 429:
-                    self.log.warning(f"Rate limit exceeded. Retrying in 1 minute... ({retry_num}/{max_retries})")
-                    time.sleep(60)
-                    retry_num += 1
-                    continue
-                else:
-                    raise Exception(f"Error opening sheet: {e}")
+        except Exception as e:
+            raise Exception(f"Error opening sheet: {e}")
 
-            except Exception as e:
-                raise Exception(f"Error opening sheet: {e}")
-
+    @gspread_retry()
     def get_worksheet(self, sheet_url: str, worksheet_title: str):
         """
         Open a specific worksheet by title.
@@ -58,6 +71,7 @@ class GoogleSheetClient(BaseHook):
                 raise Exception(f"Error getting worksheet: {e}")
         return None
 
+    @gspread_retry()
     def get_sheet_name(self, sheet_url: str):
         """
         Get the name of the spreadsheet.
@@ -71,6 +85,7 @@ class GoogleSheetClient(BaseHook):
                 raise Exception(f"Error getting sheet name: {e}")
         return None
 
+    @gspread_retry()
     def get_worksheet_name(self, sheet_url: str, worksheet_id: int):
         """
         Open a specific worksheet by ID.
@@ -91,6 +106,7 @@ class GoogleSheetClient(BaseHook):
                     raise Exception(f"Error getting worksheet: {e}")
         return None
 
+    @gspread_retry()
     def get_all_records(self, sheet_url: str, worksheet_title: str):
         """
         Returns all rows as list of dictionaries.
@@ -101,6 +117,7 @@ class GoogleSheetClient(BaseHook):
             return ws.get_all_records()
         return []
 
+    @gspread_retry()
     def list_named_ranges(self, sheet_url: str):
         """
         Returns all named ranges in the spreadsheet.
@@ -113,6 +130,7 @@ class GoogleSheetClient(BaseHook):
             except Exception as e:
                 raise Exception(f"Error listing named ranges: {e}")
 
+    @gspread_retry()
     def named_range_exists(self, sheet_url: str, named_range: str):
         """
         Check if a named range exists in the sheet.
@@ -120,10 +138,12 @@ class GoogleSheetClient(BaseHook):
         named_ranges = self.list_named_ranges(sheet_url=sheet_url)
         return any(nr["name"] == named_range for nr in named_ranges)
 
+    @gspread_retry()
     def get_data_from_named_range(self, sheet_url: str, named_range: str):
         """
         Get the values of a named range as a list of lists.
         """
+        print("running get_data_from_named_range")
         sheet = self.open_sheet(sheet_url=sheet_url)
         if not sheet:
             return []
