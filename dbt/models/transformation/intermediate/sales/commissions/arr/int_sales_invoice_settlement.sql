@@ -32,7 +32,7 @@ final as (
         iff(money_received_at is not null, true, false) as is_payment_settled
     from invoices
     where
-        status not in ('failed', 'refunded')
+        status not in ('failed', 'refunded', 'credited')
         and issued_at <= current_date
 )
 

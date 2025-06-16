@@ -6,18 +6,20 @@
     tags = ['hourly']
 ) }}
 
-with invoices as (
-    {{ dbt_utils.union_relations([
-        ref('int_child_invoices'),
-        ref('int_payment_statements')
-    ]) }}
-),
+with
 
 first_payments as (
     select
         contract_id,
         min(case when is_paid_within_x_hours or is_within_payment_window then paid_at else money_received_at end) as first_payment_date,
-        min(case when type = 'PAYMENT' then issued_at end) as first_payroll_date,
+        min(
+            case
+                when type = 'PAYMENT' and is_paid_within_x_hours or is_within_payment_window then paid_at when
+                    type = 'PAYMENT'
+                    then money_received_at
+            end
+        )
+            as first_payroll_date,
         min(
             case
                 when type = 'EOR_DEPOSIT' and is_paid_within_x_hours or is_within_payment_window then paid_at when
