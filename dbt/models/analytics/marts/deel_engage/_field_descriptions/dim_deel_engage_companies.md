@@ -24,6 +24,10 @@ First career assignment created by the organization
 First review assignment timestamp created by the organization
 {% enddocs %}
 
+{% docs dim_deel_engage_companies__first_learning_program_assignment_at %}
+First learning program assignment timestamp created by the organization
+{% enddocs %}
+
 {% docs dim_deel_engage_companies__tenth_assignment_at %}
 The tenth (10th) assignment timestamp created by the organization
 {% enddocs %}
@@ -42,6 +46,10 @@ The number of days from engage enabled to the first goal assignment
 
 {% docs dim_deel_engage_companies__days_to_first_review_assignment %}
 The number of days from engage enabled to the first review assignment
+{% enddocs %}
+
+{% docs dim_deel_engage_companies__days_to_first_learning_program_assignment %}
+The number of days from engage enabled to the first learning program assignment
 {% enddocs %}
 
 {% docs dim_deel_engage_companies__days_to_first_career_assignment %}

@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__certificates
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.certificates source for downstream data modeling.
+    columns:
+      
+      - name: certificates_id
+        description: |
+          {{ doc("stg_deel_hr_suite__certificates__certificates_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_hr_suite__certificates__organization_id") }}
+      
+      - name: validity_period_value
+        description: |
+          {{ doc("stg_deel_hr_suite__certificates__validity_period_value") }}
+      
+      - name: validity_period_unit
+        description: |
+          {{ doc("stg_deel_hr_suite__certificates__validity_period_unit") }}
+      
+      - name: updated_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__certificates__updated_by_hris_organization_user_id") }}
+      
+      - name: created_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__certificates__created_by_hris_organization_user_id") }}
+      
+      - name: marked_as_deleted_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__certificates__marked_as_deleted_by_hris_organization_user_id") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_hr_suite__certificates__description") }}
+      
+      - name: text_color
+        description: |
+          {{ doc("stg_deel_hr_suite__certificates__text_color") }}
+      
+      - name: background_color
+        description: |
+          {{ doc("stg_deel_hr_suite__certificates__background_color") }}
+      
+      - name: issuing_authority
+        description: |
+          {{ doc("stg_deel_hr_suite__certificates__issuing_authority") }}
+      
+      - name: custom_category
+        description: |
+          {{ doc("stg_deel_hr_suite__certificates__custom_category") }}
+      
+      - name: title
+        description: |
+          {{ doc("stg_deel_hr_suite__certificates__title") }}
+      
+      - name: archived_at
+        description: |
+          {{ doc("stg_deel_hr_suite__certificates__archived_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__certificates__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__certificates__updated_at") }}
+      
+      - name: published_at
+        description: |
+          {{ doc("stg_deel_hr_suite__certificates__published_at") }}
+      
+      - name: marked_as_deleted_at
+        description: |
+          {{ doc("stg_deel_hr_suite__certificates__marked_as_deleted_at") }}
+      

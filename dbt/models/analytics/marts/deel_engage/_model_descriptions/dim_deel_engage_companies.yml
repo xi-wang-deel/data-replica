@@ -39,6 +39,10 @@ models:
         description: |
           {{ doc("dim_deel_engage_companies__first_review_assignment_at") }}
 
+      - name: first_learning_program_assignment_at
+        description: |
+          {{ doc("dim_deel_engage_companies__first_learning_program_assignment_at") }}
+
       - name: tenth_assignment_at
         description: |
           {{ doc("dim_deel_engage_companies__tenth_assignment_at") }}
@@ -62,6 +66,10 @@ models:
       - name: days_to_first_review_assignment
         description: |
           {{ doc("dim_deel_engage_companies__days_to_first_review_assignment") }}
+
+      - name: days_to_first_learning_program_assignment
+        description: |
+          {{ doc("dim_deel_engage_companies__days_to_first_learning_program_assignment") }}
 
       - name: days_to_first_journ_assignment
         description: |

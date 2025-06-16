@@ -107,6 +107,25 @@ surveys as (
         = 1
 ),
 
+learning_programs as (
+    select
+        a.assignable_id as assignment_id,
+        null as supplementary_assignment_id,
+        a.created_at,
+        a.updated_at,
+        o.hris_organization_user_id,
+        a.organization_id,
+        'learning_program' as assignment_type
+    from {{ ref('stg_deel_hr_suite__assignments') }} as a
+        inner join organization_users as o
+            on a.assignee_hris_organization_user_id = o.hris_organization_user_id
+    where a.assignable_type = 'learningprogram'
+    qualify
+        row_number()
+            over (partition by a.assignable_id, o.hris_organization_user_id, a.created_at order by a.created_at desc)
+        = 1
+),
+
 union_cte as (
     select * from goals
     union all
@@ -117,6 +136,8 @@ union_cte as (
     select * from reviews
     union all
     select * from surveys
+    union all
+    select * from learning_programs
 
 ),
 

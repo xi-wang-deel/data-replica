@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__issued_certificates
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.issued_certificates source for downstream data modeling.
+    columns:
+      - name: issued_certificates_id
+        description: |
+          {{ doc("stg_deel_hr_suite__issued_certificates__issued_certificates_id") }}
+        data_tests:
+          - unique
+          - not_null
+          
+      - name: assignment_id
+        description: |
+          {{ doc("stg_deel_hr_suite__issued_certificates__assignment_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_hr_suite__issued_certificates__organization_id") }}
+      
+      - name: certifiable_id
+        description: |
+          {{ doc("stg_deel_hr_suite__issued_certificates__certifiable_id") }}
+      
+      - name: revoked_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__issued_certificates__revoked_by_hris_organization_user_id") }}
+      
+      - name: received_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__issued_certificates__received_by_hris_organization_user_id") }}
+      
+      - name: certificate_id
+        description: |
+          {{ doc("stg_deel_hr_suite__issued_certificates__certificate_id") }}
+      
+      - name: issued_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__issued_certificates__issued_by_hris_organization_user_id") }}
+      
+      - name: certifiable_type_slug
+        description: |
+          {{ doc("stg_deel_hr_suite__issued_certificates__certifiable_type_slug") }}
+      
+      - name: issued_at
+        description: |
+          {{ doc("stg_deel_hr_suite__issued_certificates__issued_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__issued_certificates__created_at") }}
+      
+      - name: revoked_at
+        description: |
+          {{ doc("stg_deel_hr_suite__issued_certificates__revoked_at") }}
+      
+      - name: expires_at
+        description: |
+          {{ doc("stg_deel_hr_suite__issued_certificates__expires_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__issued_certificates__updated_at") }}
+      

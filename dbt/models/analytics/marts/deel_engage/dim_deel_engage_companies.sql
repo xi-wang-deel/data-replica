@@ -17,7 +17,8 @@ with first_assignment as (
         min(case when assignment_type = 'goal' then created_at end) as first_goal_assignment_at,
         min(case when assignment_type = 'journey' then created_at end) as first_journey_assignment_at,
         min(case when assignment_type = 'survey' then created_at end) as first_survey_assignment_at,
-        min(case when assignment_type = 'review' then created_at end) as first_review_assignment_at
+        min(case when assignment_type = 'review' then created_at end) as first_review_assignment_at,
+        min(case when assignment_type = 'learning_program' then created_at end) as first_learning_program_assignment_at
     from {{ ref('int_deel_engage_assignments') }}
     group by 1
 ),
@@ -174,6 +175,7 @@ final as (
         first_assignment.first_journey_assignment_at,
         first_assignment.first_survey_assignment_at,
         first_assignment.first_review_assignment_at,
+        first_assignment.first_learning_program_assignment_at,
         assignments_fifty.fiftieth_assignment_at,
         assignments_tenth.tenth_assignment_at,
         -- onboarding metrics
@@ -196,6 +198,8 @@ final as (
             as days_to_first_journ_assignment,
         datediff(days, engage_enabled.engage_enabled_date, first_assignment.first_survey_assignment_at) as days_to_first_survey_assignment,
         datediff(days, engage_enabled.engage_enabled_date, first_assignment.first_review_assignment_at) as days_to_first_review_assignment,
+        datediff(days, engage_enabled.engage_enabled_date, first_assignment.first_learning_program_assignment_at)
+            as days_to_first_learning_program_assignment,
         datediff(days, engage_enabled.engage_enabled_date, company_adoption.adopted_date) as days_to_adopted_timestamp,
         --- churn metrics
         churn_events.churn_date,

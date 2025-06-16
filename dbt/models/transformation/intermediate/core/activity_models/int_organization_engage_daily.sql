@@ -123,7 +123,8 @@ deel_engage_assignments as (
         count(distinct case when a.assignment_type = 'goal' then a.assignment_id end) as count_goal_assignments,
         count(distinct case when a.assignment_type = 'journey' then a.assignment_id end) as count_journey_assignments,
         count(distinct case when a.assignment_type = 'survey' then a.assignment_id end) as count_survey_assignments,
-        count(distinct case when a.assignment_type = 'review' then a.assignment_id end) as count_review_assignments
+        count(distinct case when a.assignment_type = 'review' then a.assignment_id end) as count_review_assignments,
+        count(distinct case when a.assignment_type = 'learning_program' then a.assignment_id end) as count_learning_program_assignments
     from {{ ref('int_deel_engage_assignments') }} as a
     group by 1, 2
 ),
@@ -427,7 +428,7 @@ engage_performance_locf as ( -- last observation carried forward for performance
             from engage_event_data
             where product = 'deel_engage_performance'
         ) as engage_performance_data
-            match_condition(joined_data_spine.reporting_date >= engage_performance_data.created_at)
+            match_condition (joined_data_spine.reporting_date >= engage_performance_data.created_at)
             on joined_data_spine.organization_id = engage_performance_data.organization_id
 ),
 
@@ -442,7 +443,7 @@ engage_career_locf as ( -- last observation carried forward for career product
             from engage_event_data
             where product = 'deel_engage_career'
         ) as engage_career_data
-            match_condition(joined_data_spine.reporting_date >= engage_career_data.created_at)
+            match_condition (joined_data_spine.reporting_date >= engage_career_data.created_at)
             on joined_data_spine.organization_id = engage_career_data.organization_id
 ),
 
@@ -457,7 +458,7 @@ engage_learning_locf as ( -- last observation carried forward for learning produ
             from engage_event_data
             where product = 'deel_engage_learning'
         ) as engage_learning_data
-            match_condition(joined_data_spine.reporting_date >= engage_learning_data.created_at)
+            match_condition (joined_data_spine.reporting_date >= engage_learning_data.created_at)
             on joined_data_spine.organization_id = engage_learning_data.organization_id
 ),
 
@@ -472,7 +473,7 @@ engage_survey_locf as ( -- last observation carried forward for surveys product
             from engage_event_data
             where product = 'deel_engage_surveys'
         ) as engage_survey_data
-            match_condition(joined_data_spine.reporting_date >= engage_survey_data.created_at)
+            match_condition (joined_data_spine.reporting_date >= engage_survey_data.created_at)
             on joined_data_spine.organization_id = engage_survey_data.organization_id
 ),
 
@@ -545,6 +546,7 @@ final as (
         coalesce(deel_engage_assignments.count_journey_assignments, 0) as count_journey_assignments,
         coalesce(deel_engage_assignments.count_survey_assignments, 0) as count_survey_assignments,
         coalesce(deel_engage_assignments.count_review_assignments, 0) as count_review_assignments,
+        coalesce(deel_engage_assignments.count_learning_program_assignments, 0) as count_learning_program_assignments,
 
         -- misc
         coalesce(hr_suite_active_user_snapshots.total_active_worker_users_count, 0) as total_active_worker_users_count,
