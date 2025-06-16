@@ -2,7 +2,7 @@
 {{ config(
     materialized = 'table',
     schema = 'revenue',
-    tags = ['daily']
+    tags = ['hourly']
 ) }}
 
 {% set annual = ('travel_insurance_annual', 'global_hr_consulting_annual_fee', 'equity_annual_fee', 'travel_insurance_annual')

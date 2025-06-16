@@ -2,7 +2,7 @@
 {{ config(
     materialized = 'table',
     schema = 'revenue',
-    tags = ['daily']
+    tags = ['hourly']
 ) }}
 
 {% set standard_recognition_without_open_invoices = ('payroll_year_end_closing', 'payroll_parallel_run_fee', 'payroll_onboarding_offboarding',

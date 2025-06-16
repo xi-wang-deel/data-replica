@@ -2,7 +2,7 @@
 {{ config(
     materialized = 'table',
     schema = 'revenue',
-    tags = ['daily']
+    tags = ['hourly']
 ) }}
 
 

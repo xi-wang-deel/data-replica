@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: fact_invoice_line_item_revenues
+  - name: int_invoice_line_item_revenues_base
     config:
       group: revenue
     description: |

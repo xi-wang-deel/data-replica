@@ -13,6 +13,34 @@
 -- We could use a loop to simplify the unions
 
 with revenue_union as (
+       select
+        unique_key,
+        null as report_id,
+        null transaction_id,
+        invoice_id,
+        null as invoice_oid,
+        contract_id,
+        revenue_stream_id,
+        null as payment_method,
+        null as profile_id,
+        null as team_id,
+        organization_id,
+        false as is_card_transaction,
+        revenue_date,
+        sales_revenue_date,
+        line_item_type as type,
+        currency,
+        revenue_in_usd,
+        amount_in_local_currency,
+        conversion_rate as fx_rate,
+        invoice_status as status,
+        'Regular revenue' as modification_category
+    from {{ ref('int_invoice_line_item_revenues_base') }}
+    where revenue_stream_id in (9, 28, 34)
+    and revenue_date >= '2025-01-01'
+
+    union all
+
     select
         null as unique_key,
         null as report_id,
@@ -278,6 +306,8 @@ with revenue_union as (
     where
         (amount_usd > 0 or (amount_usd = 0 and mobility_revenue_usd = 0))
         and has_management_line_item = true
+        and revenue_date < '2025-01-01'
+        --reporting in 2025 under fact revenues line items
 
 
 
@@ -609,6 +639,7 @@ with revenue_union as (
     where
         (amount_usd > 0 or (amount_usd = 0 and mobility_revenue_usd = 0))
         and has_management_line_item = true
+        and revenue_date < '2025-01-01'
 
     union all
 
@@ -1255,6 +1286,7 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_saas_fees_and_premium') }}
+    where revenue_date < '2025-01-01'
 
     union all
 
