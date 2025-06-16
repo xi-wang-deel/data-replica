@@ -94,21 +94,6 @@ view: fact_mobility_process_stage_duration {
     description: "if the current stage means it is the last in the process"
   }
 
-  dimension_group: updated_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.updated_at ;;
-    description: "Timestamp for record last updated time"
-  }
-
   dimension: next_status {
     type: string
     sql: ${TABLE}.next_status ;;
@@ -134,6 +119,12 @@ view: fact_mobility_process_stage_duration {
     type: number
     sql: ${TABLE}.minutes_in_status ;;
     description: "how many minutes has the process been in this status"
+  }
+
+   dimension: processing_agent_name {
+    type: string
+    sql: ${TABLE}.processing_agent_name ;;
+    description: "name of the agent assigned to the case when it was completed"
   }
 
 #}

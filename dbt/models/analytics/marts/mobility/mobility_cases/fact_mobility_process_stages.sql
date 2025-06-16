@@ -17,7 +17,7 @@ with base as (
         *,
         row_number() over (
             partition by process_id, process_status_name
-            order by updated_at desc
+            order by created_at desc
         ) as rn
     from {{ ref('int_mobility_process_stage_duration') }}
 
@@ -28,14 +28,10 @@ aggregated as (
     select
         process_id,
         process_status_name,
-
-        min(least(updated_at, created_at)) as stage_start_date,
+        min(created_at) as stage_start_date,
         max(case when rn = 1 then next_status_updated_at end) as stage_completion_date,
         max(case when rn = 1 and next_status_updated_at is not null then 1 else 0 end) = 1 as stage_completed,
         sum(minutes_in_status) as minutes_in_status,
-        max(case when rn = 1 then due_date end) as due_date,
-        max(case when rn = 1 then sla_days end) as sla_days,
-        max(case when rn = 1 then is_sla_breached end) as is_sla_breached,
         max(case when rn = 1 then processing_agent_name end) as processing_agent_name
 
     from base

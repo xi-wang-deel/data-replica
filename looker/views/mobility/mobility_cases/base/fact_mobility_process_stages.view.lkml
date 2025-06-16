@@ -86,24 +86,6 @@ view: fact_mobility_process_stages {
     description: "how many minutes has the process been in this status"
   }
 
-  dimension: due_date {
-    type: date
-    sql: ${TABLE}.due_date ;;
-    description: "date the process should be delivered"
-  }
-
-  dimension: sla_days {
-    type: number
-    sql: ${TABLE}.sla_days ;;
-    description: "days it should take the agent to complete the process"
-  }
-
-  dimension: is_sla_breached {
-    type: yesno
-    sql: ${TABLE}.is_sla_breached ;;
-    description: "Boolean for the process stage not being completed inside the sla range"
-  }
-
   dimension: processing_agent_name {
     type: string
     sql: ${TABLE}.processing_agent_name ;;

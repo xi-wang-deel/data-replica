@@ -9,21 +9,66 @@
   )
 }}
 
-with status as (
+with due_dates as (
+    select
+        distinct process_id,
+        process_status_id,
+        created_at,
+        due_date,
+        sla_days
+    from {{ ref('stg_deel_mobility__process_status_updates')}}
+    where sla_days is not null
+),
+
+processes_with_sla as(
+-- getting only one SLA per stage change
+    select
+        ps.process_id,
+        ps.process_status_id,
+        ps.created_at,
+        dd.due_date,
+        dd.sla_days
+    from
+        {{ ref('stg_deel_mobility__process_status_updates')}} ps
+        left join due_dates dd
+            on
+                ps.process_id = dd.process_id
+                and
+                    ps.process_status_id = dd.process_status_id
+                and
+                    ps.created_at <= dd.created_at
+    qualify row_number() over(partition by ps.process_status_id, ps.created_at order by dd.due_date asc) = 1
+),
+
+clean_process_updates as (
+-- only getting the first row for each stage change
+    select
+        process_id,
+        process_status_id,
+        created_at,
+        due_date,
+        sla_days
+    from processes_with_sla
+    qualify
+        lag(process_status_id, -1) over (partition by process_id order by created_at desc) <> process_status_id
+        or
+        lag(process_status_id, -1) over (partition by process_id order by created_at desc) is null
+),
+
+status as (
     select
         updates.process_id,
         status.process_status_name,
         contains(lower(status.process_status_kind), 'final') as is_last_stage,
         status.process_status_order,
         updates.created_at,
-        updates.updated_at,
         updates.due_date,
         updates.sla_days,
         lag(status.process_status_name, 1) over (partition by updates.process_id order by updates.created_at desc) as next_status,
         lag(updates.created_at, 1) over (partition by updates.process_id order by updates.created_at desc) as next_status_updated_at, -- 23-05-2025 changed to using created_at. Future: change field_name
         datediff('minutes', updates.created_at, coalesce(next_status_updated_at, current_timestamp)) as minutes_in_status,
-        datediff('days', updates.updated_at, coalesce(next_status_updated_at, current_timestamp)) > updates.sla_days as is_sla_breached
-    from {{ ref('stg_deel_mobility__process_status_updates') }} as updates
+        datediff('days', updates.created_at, coalesce(next_status_updated_at, current_timestamp)) > updates.sla_days as is_sla_breached
+    from clean_process_updates as updates
         inner join {{ ref('stg_deel_mobility__process_statuses') }} as status
             on updates.process_status_id = status.process_status_id
 ),
@@ -57,7 +102,7 @@ agent_activity_events as (
 joined as (
     select
         status.*,
-        activity_events.processing_agent_name
+        activity_events.processing_agent_name::varchar as processing_agent_name
     from status
         left join agent_activity_events as activity_events
             on
@@ -67,12 +112,12 @@ joined as (
                     status.next_status_updated_at > activity_events.created_date
                     or status.next_status_updated_at is null
                 )
-
+    qualify row_number() over(partition by status.process_id, status.process_status_name, status.created_at, status.next_status order by activity_events.processing_agent_name desc nulls last) = 1
 ),
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['process_id', 'process_status_name', 'updated_at', 'next_status']) }} as process_state_duration_id,
+        {{ dbt_utils.generate_surrogate_key(['process_id', 'process_status_name', 'created_at', 'next_status']) }} as process_state_duration_id,
         process_id,
         process_status_name,
         is_last_stage,
@@ -80,15 +125,13 @@ final as (
         due_date,
         sla_days,
         created_at,
-        updated_at,
         next_status,
         next_status_updated_at,
         minutes_in_status,
         is_sla_breached,
         processing_agent_name
     from joined
-    -- qualify to fix the pipeline while the product team fixes issues
-    qualify row_number() over (partition by process_id, process_status_name, updated_at, next_status order by updated_at desc) = 1
 )
 
-select * from final
+select *
+from final

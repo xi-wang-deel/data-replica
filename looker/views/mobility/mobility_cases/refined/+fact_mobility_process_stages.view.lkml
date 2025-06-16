@@ -41,15 +41,6 @@ view: +fact_mobility_process_stages {
     group_label: "Aggregated Process Stage Dimensions"
   }
 
-  measure: number_breached_stages {
-    type: count_distinct
-    sql: ${process_stage_id};;
-    filters: [is_sla_breached: "Yes"]
-    drill_fields: [detail*]
-    description: "Measure for the number of stages that breached sla"
-    group_label: "Aggregated Process Stage Dimensions"
-  }
-
   measure: avg_hours_in_status {
     type: average
     sql: ${minutes_in_status} / 60 ;;

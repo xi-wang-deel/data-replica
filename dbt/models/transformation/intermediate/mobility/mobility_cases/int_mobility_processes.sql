@@ -32,7 +32,7 @@ first_strategy_status as (
 -- we want to get the first time a process gets to the case strategy status, which is basically after receiving all the needed information
     select
         process_id,
-        min(updated_at) as first_case_strategy_at
+        min(created_at) as first_case_strategy_at
     from {{ ref('int_mobility_process_stage_duration') }}
     where
         process_status_name not in ('INFORMATION_INTAKE', 'INTAKE_REVIEW', 'NEW')
@@ -79,7 +79,7 @@ final as (
         process.legal_entity_id,
 
         -- process status data
-        updates.updated_at as last_status_change_at,
+        updates.created_at as last_status_change_at,
         updates.created_by_id as last_status_changed_by_id,
         status.process_status_name,
         status.process_status_kind,
