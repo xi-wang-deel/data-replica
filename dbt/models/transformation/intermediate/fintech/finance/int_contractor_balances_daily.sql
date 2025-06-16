@@ -225,7 +225,8 @@ final as (
         balance_date,
 
         -- Timestamps
-        _fivetran_synced
+        _fivetran_synced,
+        sysdate() as loaded_at
 
     from base_final
 )

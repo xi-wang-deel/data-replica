@@ -42,7 +42,7 @@ base_profiles_min_max as ( -- contractor profile balance date range. it will be 
     from base_balances
     group by all
     {% if is_incremental() %}
-        having last_synced >= (select max(last_synced) from {{ this }})
+        having last_synced >= (select dateadd('week', -1, max(last_synced)) from {{ this }})
     {% endif %}
 ),
 
