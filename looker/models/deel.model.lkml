@@ -1501,7 +1501,7 @@ explore: fact_poa_verifications {
     from: fact_cards
     type: left_outer
     relationship: one_to_many
-    sql_on: ${card_transactions.contractor_id} = ${contractor.profile_id};;
+    sql_on: ${card_transactions.worker_id} = ${contractor.profile_id};;
   }
   join: ops_workbench_tasks {
     from: fact_ops_workbench_tasks

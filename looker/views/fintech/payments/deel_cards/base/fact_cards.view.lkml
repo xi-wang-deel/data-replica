@@ -23,7 +23,7 @@ view: fact_cards {
     description: "Link to dim_cards."
   }
 
-  dimension: contractor_id {
+  dimension: worker_id {
     type: string
     sql: ${TABLE}."WORKER_ID" ;;
     description: "Link to dim_contractor."
@@ -148,13 +148,19 @@ view: fact_cards {
     description: "Card issuer. E.g. NIUM, AWX, etc"
   }
 
+  dimension: is_expense_card {
+    type: yesno
+    sql: ${TABLE}."IS_EXPENSE_CARD" ;;
+    description: "Boolean if the transaction is related to an expense card"
+  }
+
   measure: total_transactions {
     type: sum
     sql: case
           when ${type} in ('pos_tx') then 1
           else 0
         end;;
-    drill_fields: [contractor_id, status]
+    drill_fields: [worker_id, status]
   }
 
   measure: total_approved_transactions {
@@ -163,7 +169,7 @@ view: fact_cards {
           when ${type} = 'pos_tx' and ${status} = 'approved' then 1
           else 0
         end;;
-    drill_fields: [contractor_id, status]
+    drill_fields: [worker_id, status]
   }
 
   measure: total_transaction_amount_usd {
@@ -173,7 +179,7 @@ view: fact_cards {
           else 0
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    drill_fields: [contractor_id, status]
+    drill_fields: [worker_id, status]
   }
 
   measure: total_approved_transaction_amount_usd {
@@ -183,27 +189,27 @@ view: fact_cards {
           else 0
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    drill_fields: [contractor_id, status]
+    drill_fields: [worker_id, status]
   }
 
 
   measure: total_distinct_users {
     type: count_distinct
-    sql: ${contractor_id};;
-    drill_fields: [contractor_id, status]
+    sql: ${worker_id};;
+    drill_fields: [worker_id, status]
   }
 
   measure: total_distinct_cards {
     type: count_distinct
     sql: ${card_id};;
-    drill_fields: [contractor_id, status]
+    drill_fields: [worker_id, status]
   }
 
   set: detail {
     fields: [
       card_transaction_id,
       card_id,
-      contractor_id,
+      worker_id,
       created_at_time,
       updated_at_time,
       transaction_currency,
@@ -222,7 +228,8 @@ view: fact_cards {
       mcc,
       combined_description,
       irs_description,
-      is_irs_reportable
+      is_irs_reportable,
+      is_expense_card
     ]
   }
 }
