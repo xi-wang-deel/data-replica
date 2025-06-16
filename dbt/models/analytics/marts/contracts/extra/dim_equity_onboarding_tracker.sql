@@ -11,6 +11,7 @@
 with final as (
     select
         -- IDs
+        e.unique_key,
         e.equity_onboarding_tracker_id,
         e.created_by_profile_id,
         e.organization_id,

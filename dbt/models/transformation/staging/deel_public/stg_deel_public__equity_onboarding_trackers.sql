@@ -11,6 +11,7 @@
 with final as (
     select
         -- IDs
+        {{ dbt_utils.generate_surrogate_key(['o.id', 'f.value:"contractId"']) }} as unique_key,
         o.id as equity_onboarding_tracker_id,
         o.created_by as created_by_profile_id,
         o.organization_id,

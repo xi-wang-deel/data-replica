@@ -23,12 +23,19 @@ view: dim_equity_onboarding_tracker {
 
 #{
 
-  dimension: equity_onboarding_tracker_id {
+  dimension: unique_key {
     type: string
     group_label: "Ids"
     primary_key: yes
+    sql: ${TABLE}.unique_key ;;
+    description: "PK of the table (contract_id + equity_onboarding_tracker_id)"
+  }
+
+  dimension: equity_onboarding_tracker_id {
+    type: string
+    group_label: "Ids"
     sql: ${TABLE}.equity_onboarding_tracker_id ;;
-    description: "PK of the table"
+    description: "Id of the onboarded equity"
   }
 
   dimension: created_by_profile_id {

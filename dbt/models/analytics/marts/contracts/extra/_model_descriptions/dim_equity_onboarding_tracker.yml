@@ -11,12 +11,15 @@ models:
       Final model for equity_onboarding_trackers.
 
     columns:
-      - name: equity_onboarding_tracker_id
+      - name: unique_key
         description: |
-          {{ doc("stg_deel_public__equity_onboarding_trackers__equity_onboarding_tracker_id") }}
         data_tests:
           - unique
           - not_null
+
+      - name: equity_onboarding_tracker_id
+        description: |
+          {{ doc("stg_deel_public__equity_onboarding_trackers__equity_onboarding_tracker_id") }}
 
       - name: created_by_profile_id
         description: |
