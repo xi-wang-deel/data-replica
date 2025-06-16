@@ -10,7 +10,8 @@ models:
       - dbt_expectations.expect_table_row_count_to_be_between:
           min_value: 143000
           max_value: 740000
-          row_condition: "event_created_at::date >= current_date - interval '2 days' and event_created_at::date < current_date"
+          row_condition: "event_created_at::date >= current_date - interval '3 days' 
+          and event_created_at::date < current_date - interval '1 day'"
           severity: warn
           meta: {'slack_channel_id': 'C089V7M657X'}
 
