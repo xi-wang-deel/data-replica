@@ -164,6 +164,20 @@ view: fact_payroll_components {
     description: "List of all allowed unit of measure of the payroll component"
   }
 
+  dimension: last_regular_cycle_start_date {
+    type: date
+    group_label: "xxx"
+    sql: ${TABLE}.last_regular_cycle_start_date ;;
+    description: "xx"
+  }
+
+  dimension: last_payroll_report_submitted_at {
+    type: date
+    group_label: "xxx"
+    sql: ${TABLE}.last_payroll_report_submitted_at ;;
+    description: "xx"
+  }
+
   dimension_group: payroll_component_created {
     type: time
     timeframes: [
