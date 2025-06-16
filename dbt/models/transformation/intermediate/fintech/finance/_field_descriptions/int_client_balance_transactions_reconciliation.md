@@ -41,6 +41,22 @@ Calculate diff between client_balance_transaction_amount and join_type amount
 {% docs int_client_balance_transactions_reconciliation__amount_usd %}
 Invoice amount in USD
 {% enddocs %}
+        
+{% docs int_client_balance_transactions_reconciliation__revenue_lc %}
+Sum of revenue LC for client withdrawals
+{% enddocs %}
+
+{% docs int_client_balance_transactions_reconciliation__revenue_usd %}
+Sum of revenue USD for client withdrawals
+{% enddocs %}
+
+{% docs int_client_balance_transactions_reconciliation__tms_fee_usd %}
+TMS withdrawal cost
+{% enddocs %}
+
+{% docs int_client_balance_transactions_reconciliation__extra_cost_usd %}
+Extra cost computed by: amount_usd (this is negative) + revenue_usd + tms_fee_usd + tms_usd_amount
+{% enddocs %}
 
 {% docs int_client_balance_transactions_reconciliation__cumulative_sum_amount_local_currency %}
 Cumulative sum of the balance of a organization for a specific currency

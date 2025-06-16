@@ -65,6 +65,22 @@ models:
         description: |
           {{ doc("int_client_balance_transactions_reconciliation__amount_usd") }}
 
+      - name: revenue_lc
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__revenue_lc") }}
+
+      - name: revenue_usd
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__revenue_usd") }}
+
+      - name: tms_fee_usd
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__tms_fee_usd") }}
+
+      - name: extra_cost_usd
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__extra_cost_usd") }}          
+
       - name: cumulative_sum_amount_local_currency
         description: |
           {{ doc("int_client_balance_transactions_reconciliation__cumulative_sum_amount_local_currency") }}

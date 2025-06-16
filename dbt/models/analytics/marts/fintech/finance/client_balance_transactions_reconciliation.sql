@@ -32,10 +32,13 @@ with final as (
         amount,
         amount_usd,
         withdrawal_settlement_amount,
-        amount_diff_lc,
+        revenue_lc,
+        revenue_usd,
+        tms_fee_usd,
+        extra_cost_usd,
         cumulative_sum_amount_local_currency,
         cumulative_sum_amount_usd,
-
+        amount_diff_lc,
         -- Booleans
         is_current_balance,
         is_eod_balance,
