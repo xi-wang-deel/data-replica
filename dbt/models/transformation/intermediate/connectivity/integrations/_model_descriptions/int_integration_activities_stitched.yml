@@ -62,3 +62,11 @@ models:
       - name: deleted_month
         description: |
           {{ doc("int_integration_sync_activities__deleted_month") }}
+
+      - name: monthly_first_sync_date
+        description: |
+          {{ doc("int_integration_sync_activities__monthly_first_sync_date") }}
+
+      - name: is_sync_based_integration
+        description: |
+          {{ doc("int_integration_sync_activities__is_sync_based_integration") }}

@@ -117,3 +117,11 @@ models:
       - name: is_accounting_integration_reactivated
         description: |
           {{ doc("int_accounting_integration_churn_activities__is_accounting_integration_reactivated") }}
+
+      - name: monthly_first_sync_date
+        description: |
+          {{ doc("int_integration_sync_activities__monthly_first_sync_date") }}
+
+      - name: is_sync_based_integration
+        description: |
+          {{ doc("int_integration_sync_activities__is_sync_based_integration") }}

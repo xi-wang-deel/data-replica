@@ -44,7 +44,9 @@ final as (
         integration_managed_by,
         build_method,
         is_active,
+        is_sync_based_integration,
         activity_month,
+        monthly_first_sync_date,
         first_active_month,
         last_active_month,
         deleted_month

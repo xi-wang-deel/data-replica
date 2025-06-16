@@ -58,6 +58,8 @@ final as (
         integrations.integration_managed_by,
         integrations.build_method,
         true as is_active,
+        false as is_sync_based_integration,
+        null as monthly_first_sync_date,  -- no syncs for these integrations
         calendar.date_month as activity_month,
         integrations.deleted_month
     from calendar

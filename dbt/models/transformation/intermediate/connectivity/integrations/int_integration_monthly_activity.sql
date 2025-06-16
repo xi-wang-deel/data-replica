@@ -56,10 +56,12 @@ final as (
         integration_activity.integration_managed_by,
         integration_activity.build_method,
         integration_activity.is_active,
+        integration_activity.is_sync_based_integration,
         accounting_churned_activity.is_accounting_integration_churned,
         accounting_churned_activity.is_accounting_integration_reactivated,
         integration_activity.first_active_month,
         integration_activity.last_active_month,
+        integration_activity.monthly_first_sync_date,
         integration_activity.deleted_month,
         accounting_churned_activity.accounting_integration_churned_month
 

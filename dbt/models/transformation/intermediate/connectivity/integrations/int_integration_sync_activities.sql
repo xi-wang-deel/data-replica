@@ -18,6 +18,7 @@ with integrations as (
         integration_built_by,
         integration_managed_by,
         build_method,
+        integration_activated_at,
         date_trunc('month', integration_activated_at)::date as activated_month,
         date_trunc('month', integration_deleted_at)::date as deleted_month
     from {{ ref('int_integrations_base') }}
@@ -44,7 +45,8 @@ syncs as (
             else false
         end as has_activity_ats_l3m,
 
-        date_trunc('month', sync_created_at)::date as activity_month
+        date_trunc('month', sync_created_at)::date as activity_month,
+        min(sync_created_at)::date as first_sync_date
     from {{ ref('int_integration_syncs_unioned') }}
     where
         is_synced = true
@@ -80,6 +82,7 @@ spined as (
         integrations.integration_managed_by,
         integrations.build_method,
         iff(calendar.activity_month = integrations.activated_month, true, null) as is_activated,  -- activated_month considered to be active
+        integrations.integration_activated_at,
         integrations.activated_month,
         integrations.deleted_month
     from integrations
@@ -116,6 +119,7 @@ active_months as (
                     )
             else is_active_filled
         end as is_active,
+        iff(spined.is_activated = true, spined.integration_activated_at::date, syncs.first_sync_date) as monthly_first_sync_date,
         spined.activity_month,
         spined.deleted_month
     from spined
@@ -138,6 +142,8 @@ final as (
         integration_managed_by,
         build_method,
         is_active,
+        true as is_sync_based_integration,
+        monthly_first_sync_date,
         activity_month,
         deleted_month
     from active_months
