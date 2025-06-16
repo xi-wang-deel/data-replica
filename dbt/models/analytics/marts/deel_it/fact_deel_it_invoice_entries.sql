@@ -12,6 +12,7 @@ with final as (
     select
 
         -- ids
+        invoice_entry_id_generated, -- this is largely for invoice entries with deferred billing as we have 'deferred', and thus, repeated a single entry into the number of fanned months. 
         billing_entity_id,
         contract_addon_id,
         contract_id,
@@ -71,6 +72,7 @@ with final as (
         tax_amount,
         tax_rate,
         invoicing_subsidiary_exchange_rate,
+        actual_fanned_months,
 
         -- booleans
         is_billing_entity_country_core,
@@ -78,12 +80,15 @@ with final as (
         is_invoiced,
         is_two_invoice,
         has_overlap_at_deel_invoices,
+        is_deferred_and_service_end_date_defaulted,
+        is_deferred_and_service_start_date_defaulted,
 
         -- dates
         created_at,
         exchange_rate_date,
         invoice_date,
-        invoice_time
+        invoice_time,
+        revenue_date
 
     from {{ ref('stg_hofy_s3__invoice_entries') }}
 

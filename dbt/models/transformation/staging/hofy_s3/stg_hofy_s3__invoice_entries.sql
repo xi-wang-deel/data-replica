@@ -17,6 +17,8 @@ with source as (
 final as (
 
     select
+        "invoice_entry_id_generated" as invoice_entry_id_generated,
+        "actual_fanned_months" as actual_fanned_months,
         "billing_entity_address_state" as billing_entity_address_state,
         "billing_entity_country_code" as billing_entity_country_code,
         "billing_entity_country_name" as billing_entity_country_name,
@@ -27,6 +29,7 @@ final as (
         "contract_addon_id" as contract_addon_id,
         "contract_id" as contract_id,
         "created_at" as created_at,
+        "deel_invoice_id" as deel_invoice_id,
         "end_user_address_state" as end_user_address_state,
         "end_user_country_code" as end_user_country_code,
         "end_user_country_name" as end_user_country_name,
@@ -35,6 +38,7 @@ final as (
         "exchange_rate_from_local_currency_to_eur" as exchange_rate_from_local_currency_to_eur,
         "exchange_rate_from_local_currency_to_gbp" as exchange_rate_from_local_currency_to_gbp,
         "exchange_rate_from_local_currency_to_usd" as exchange_rate_from_local_currency_to_usd,
+        "has_overlap_at_deel_invoices" as has_overlap_at_deel_invoices,
         "hofy_subsidiary_id" as hofy_subsidiary_id,
         "hofy_subsidiary_name" as hofy_subsidiary_name,
         "id" as id,
@@ -46,7 +50,12 @@ final as (
         "invoice_status" as invoice_status,
         "invoice_time" as invoice_time,
         "invoice_two_funding_status" as invoice_two_funding_status,
+        "invoicing_subsidiary_currency" as invoicing_subsidiary_currency,
+        "invoicing_subsidiary_exchange_rate" as invoicing_subsidiary_exchange_rate,
+        "invoicing_subsidiary_id" as invoicing_subsidiary_id,
         "is_billing_entity_country_core" as is_billing_entity_country_core,
+        "is_deferred_and_service_end_date_defaulted" as is_deferred_and_service_end_date_defaulted,
+        "is_deferred_and_service_start_date_defaulted" as is_deferred_and_service_start_date_defaulted,
         "is_end_user_country_core" as is_end_user_country_core,
         "is_invoiced" as is_invoiced,
         "is_two_invoice" as is_two_invoice,
@@ -66,21 +75,17 @@ final as (
         "repayment_plan_id" as repayment_plan_id,
         "repayment_plan_type" as repayment_plan_type,
         "revenue" as revenue,
+        "revenue_date" as revenue_date,
         "revenue_eur" as revenue_eur,
         "revenue_gbp" as revenue_gbp,
+        "revenue_stream_id" as revenue_stream_id,
+        "revenue_stream_name" as revenue_stream_name,
         "revenue_usd" as revenue_usd,
         "tax_amount" as tax_amount,
         "tax_code" as tax_code,
         "tax_rate" as tax_rate,
         "tax_vat_code" as tax_vat_code,
-        "vat_number" as vat_number,
-        "deel_invoice_id" as deel_invoice_id,
-        "invoicing_subsidiary_id" as invoicing_subsidiary_id,
-        "invoicing_subsidiary_currency" as invoicing_subsidiary_currency,
-        "invoicing_subsidiary_exchange_rate" as invoicing_subsidiary_exchange_rate,
-        "has_overlap_at_deel_invoices" as has_overlap_at_deel_invoices,
-        "revenue_stream_id" as revenue_stream_id,
-        "revenue_stream_name" as revenue_stream_name
+        "vat_number" as vat_number
 
     from source
 

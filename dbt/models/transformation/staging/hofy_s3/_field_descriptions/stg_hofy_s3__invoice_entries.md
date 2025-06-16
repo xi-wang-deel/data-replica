@@ -1,5 +1,4 @@
-# stg_hofy_s3__invoice_entries
-
+stg_hofy_s3__invoice_entries
 {% docs stg_hofy_s3__invoice_entries__billing_entity_id %}
 UUID for the legal entity buying the contract
 {% enddocs %}
@@ -225,23 +224,23 @@ Date on which the exchange rate was calculated
 {% enddocs %}
 
 {% docs stg_hofy_s3__invoice_entries__invoice_date %}
-Date on which the invoice was sent to the customer, same as invoice_time 
+Date on which the invoice was sent to the customer, same as invoice_time
 {% enddocs %}
 
 {% docs stg_hofy_s3__invoice_entries__deel_invoice_id %}
-This invoice ID field is populated if the invoices were invoiced on Deel rather than Hofy 
+This invoice ID field is populated if the invoices were invoiced on Deel rather than Hofy
 {% enddocs %}
 
 {% docs stg_hofy_s3__invoice_entries__invoicing_subsidiary_id %}
-The related subsidiary ID field from deel_invoice_id. Is populated if the invoices are invoiced on Deel rather than Hofy. 
+The related subsidiary ID field from deel_invoice_id. Is populated if the invoices are invoiced on Deel rather than Hofy.
 {% enddocs %}
 
 {% docs stg_hofy_s3__invoice_entries__invoicing_subsidiary_currency %}
-The currency for the invoices are invoiced on Deel rather than Hofy. 
+The currency for the invoices are invoiced on Deel rather than Hofy.
 {% enddocs %}
 
 {% docs stg_hofy_s3__invoice_entries__invoicing_subsidiary_exchange_rate %}
-The exchange rate for the invoices are invoiced on Deel rather than Hofy. 
+The exchange rate for the invoices are invoiced on Deel rather than Hofy.
 {% enddocs %}
 
 {% docs stg_hofy_s3__invoice_entries__has_overlap_at_deel_invoices %}
@@ -254,4 +253,24 @@ Deel Revenue Stream ID for cross-referencing
 
 {% docs stg_hofy_s3__invoice_entries__revenue_stream_name %}
 Deel Revenue Stream Name for cross-referencing
+{% enddocs %}
+
+{% docs stg_hofy_s3__invoice_entries__actual_fanned_months %}
+How many months a deferred invoice entry was fanned across if it is fanned across multple service periods
+{% enddocs %}
+
+{% docs stg_hofy_s3__invoice_entries__is_deferred_and_service_start_date_defaulted %}
+Boolean that indicates if a deferred invoice entry's service_start_date was unavailable and invoice_time was used as a backup instead. 
+{% enddocs %}
+
+{% docs stg_hofy_s3__invoice_entries__is_deferred_and_service_end_date_defaulted %}
+Boolean that indicates if a deferred invoice entry's service_end_date was unavailable and invoice_time was used as a backup instead. 
+{% enddocs %}
+
+{% docs stg_hofy_s3__invoice_entries__revenue_date %}
+The date field which we use to attribute revenue after the incorporation of deferral logic. 
+{% enddocs %}
+
+{% docs stg_hofy_s3__invoice_entries__invoice_entry_id_generated %}
+Generated id as fanning a single invoice entry will cause repeated ids and we still need a uniqueness test. This was generated as a surrogate key as a combination of revenue date and invoice_entry_id as these can never be repeated when combined together. 
 {% enddocs %}

@@ -28,6 +28,10 @@ models:
       - name: id
         description: |
           {{ doc("stg_hofy_s3__invoice_entries__id") }}
+
+      - name: invoice_entry_id_generated
+        description: |
+          {{ doc("stg_hofy_s3__invoice_entries__invoice_entry_id_generated") }}
         data_tests:
           - not_null
           - unique
@@ -252,7 +256,7 @@ models:
         description: |
           {{ doc("stg_hofy_s3__invoice_entries__invoicing_subsidiary_currency") }}
       
-      - name:  invoicing_subsidiary_exchange_rate
+      - name: invoicing_subsidiary_exchange_rate
         description: |
           {{ doc("stg_hofy_s3__invoice_entries__invoicing_subsidiary_exchange_rate") }}
 
@@ -267,3 +271,15 @@ models:
       - name: revenue_stream_name
         description: |
           {{ doc("stg_hofy_s3__invoice_entries__revenue_stream_name") }}
+
+      - name: actual_fanned_months
+        description: |
+          {{ doc("stg_hofy_s3__invoice_entries__actual_fanned_months") }}
+
+      - name: is_deferred_and_service_start_date_defaulted
+        description: |
+          {{ doc("stg_hofy_s3__invoice_entries__is_deferred_and_service_start_date_defaulted") }}
+
+      - name: is_deferred_and_service_end_date_defaulted
+        description: |
+          {{ doc("stg_hofy_s3__invoice_entries__is_deferred_and_service_end_date_defaulted") }}
