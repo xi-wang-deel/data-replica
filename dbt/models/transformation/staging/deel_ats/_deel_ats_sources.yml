@@ -28,3 +28,4 @@ sources:
       - name: application_jobs_criterias_matchings
       - name: candidate_tags
       - name: reasons
+      - name: sent_candidate_emails

@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: dim_deel_engage_ats_candidate_emails
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This model contains detailed information about every email sent to candidates through the ATS.
+
+    columns:
+      - name: sent_candidate_emails_id
+        description: |
+          {{ doc("stg_deel_ats__sent_candidate_emails__sent_candidate_emails_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: candidate_id
+        description: |
+          {{ doc("stg_deel_ats__sent_candidate_emails__candidate_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_ats__sent_candidate_emails__organization_id") }}
+
+      - name: application_id
+        description: |
+          {{ doc("stg_deel_ats__sent_candidate_emails__application_id") }}
+
+      - name: sent_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_ats__sent_candidate_emails__sent_by_hris_organization_user_id") }}
+
+      - name: subject
+        description: |
+          {{ doc("stg_deel_ats__sent_candidate_emails__subject") }}
+
+      - name: body
+        description: |
+          {{ doc("stg_deel_ats__sent_candidate_emails__body") }}
+
+      - name: sender_name
+        description: |
+          {{ doc("stg_deel_ats__sent_candidate_emails__sender_name") }}
+
+      - name: sent_at
+        description: |
+          {{ doc("stg_deel_ats__sent_candidate_emails__sent_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_ats__sent_candidate_emails__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_ats__sent_candidate_emails__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_ats__sent_candidate_emails__deleted_at") }}
+
+      - name: recipient_bcc
+        description: |
+          {{ doc("stg_deel_ats__sent_candidate_emails__recipient_bcc") }}
+
+      - name: recipient_cc
+        description: |
+          {{ doc("stg_deel_ats__sent_candidate_emails__recipient_cc") }}
+
+      - name: recipient_to
+        description: |
+          {{ doc("stg_deel_ats__sent_candidate_emails__recipient_to") }}
