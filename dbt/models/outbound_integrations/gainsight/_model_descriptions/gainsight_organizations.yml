@@ -17,6 +17,10 @@ models:
         data_tests:
           - unique
           - not_null
+      
+      - name: organization_uuid
+        description: |
+          {{ doc("deel_public_organization__organization_uuid") }}
 
       - name: sf_account_id
         description: |

@@ -654,6 +654,7 @@
 
             -- IDs
             o.organization_id,
+            o.organization_uuid,
             o.sf_account_id,
             o.slack_channel_id,
             deel_it_organizations.deel_it_organization_id,
