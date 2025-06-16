@@ -21,6 +21,20 @@ explore: fact_deel_it_acquisition_monthly {
 
 explore: fact_deel_it_assignments {
   view_label: "» Deel IT Assignments"
+  description: "Explore for all Deel IT equipment assignments. An assignment is "
+
+  join: dim_deel_it_users {
+    view_label: "Deel IT Users"
+
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_deel_it_assignments.user_id} = ${dim_deel_it_users.user_id} ;;
+    fields: [
+      dim_deel_it_users.user_name,
+      dim_deel_it_users.is_manager
+    ]
+  }
+
 }
 
 explore: fact_deel_it_arr_contributions {
