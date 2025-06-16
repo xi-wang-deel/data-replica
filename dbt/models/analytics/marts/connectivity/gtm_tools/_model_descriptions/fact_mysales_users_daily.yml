@@ -66,3 +66,7 @@ models:
       - name: is_viewed_client_intel_hub
         description: |
           {{ doc("fact_mysales_users_daily__is_viewed_client_intel_hub") }}
+
+      - name: is_manager
+        description: |
+          {{ doc("stg_salesforce_deel_users__is_manager") }}

@@ -49,16 +49,23 @@ mysales_profiles as (  -- Enrich with email from profile table
 
 ),
 
-active_aes as (  -- Get the active AE users from Salesforce
-
+users_combined as (
+    -- AEs & GWCs
     select
-        partition_date as reporting_date,
-        user_id as salesforce_user_id,
-        email,
-        sales_role,
-        region,
-        segment,
-        products
+        user_id,
+        partition_date
+    from {{ ref('int_salesforce_users_daily') }}
+    where
+        sales_role in ('AE', 'GWC')
+        and is_active = true
+        and partition_date >= '{{ start_date }}'
+
+    union distinct
+
+    -- Managers of AEs & GWCs
+    select
+        manager_id as user_id,
+        partition_date
     from {{ ref('int_salesforce_users_daily') }}
     where
         sales_role in ('AE', 'GWC')
@@ -67,14 +74,33 @@ active_aes as (  -- Get the active AE users from Salesforce
 
 ),
 
+active_sales_users as (
+
+    select
+        sales_users.partition_date as reporting_date,
+        sales_users.user_id as salesforce_user_id,
+        sales_users.email,
+        sales_users.sales_role,
+        sales_users.region,
+        sales_users.segment,
+        sales_users.products,
+        sales_users.is_manager
+    from {{ ref('int_salesforce_users_daily') }} as sales_users
+        inner join users_combined
+            on
+                sales_users.user_id = users_combined.user_id
+                and sales_users.partition_date = users_combined.partition_date
+
+),
+
 final as (
 
     select
-        {{ dbt_utils.generate_surrogate_key(['active_aes.reporting_date', 'active_aes.salesforce_user_id']) }} as unique_key,
-        active_aes.reporting_date,
-        active_aes.salesforce_user_id,
+        {{ dbt_utils.generate_surrogate_key(['active_sales_users.reporting_date', 'active_sales_users.salesforce_user_id']) }} as unique_key,
+        active_sales_users.reporting_date,
+        active_sales_users.salesforce_user_id,
         last_value(mysales_profiles.profile_id ignore nulls)
-            over (partition by active_aes.salesforce_user_id order by active_aes.reporting_date)
+            over (partition by active_sales_users.salesforce_user_id order by active_sales_users.reporting_date)
             as profile_id,
 
         mysales_profiles.email is not null as is_active_mysales_user,  -- Mark AEs active if they viewed a MySales page that day
@@ -82,17 +108,18 @@ final as (
         coalesce(mysales_profiles.is_viewed_accounts, false) as is_viewed_accounts,
         coalesce(mysales_profiles.is_viewed_book_of_business, false) as is_viewed_book_of_business,
         coalesce(mysales_profiles.is_viewed_client_intel_hub, false) as is_viewed_client_intel_hub,
+        active_sales_users.is_manager,
 
-        active_aes.email,
-        active_aes.sales_role,
-        active_aes.region,
-        active_aes.segment,
-        active_aes.products
-    from active_aes
+        active_sales_users.email,
+        active_sales_users.sales_role,
+        active_sales_users.region,
+        active_sales_users.segment,
+        active_sales_users.products
+    from active_sales_users
         left join mysales_profiles
             on
-                active_aes.email = mysales_profiles.email
-                and active_aes.reporting_date = mysales_profiles.event_date
+                active_sales_users.email = mysales_profiles.email
+                and active_sales_users.reporting_date = mysales_profiles.event_date
 
 )
 
