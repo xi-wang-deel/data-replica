@@ -34,6 +34,11 @@ with final as (
         is_aggregated,
         last_credit_control_check,
         last_credit_control_check = false as is_payment_request_blocked,
+		case
+			when last_credit_control_check = false then 'Blocked'
+			when last_credit_control_check = true then 'Approved'
+			when last_credit_control_check is null then 'Skipped'
+		end as cc_status,
 
         -- Dates
 

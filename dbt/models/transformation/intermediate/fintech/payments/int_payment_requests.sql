@@ -99,8 +99,6 @@ blocked_by_cc_checks as (
     with expanded as (
         select
             pr.payment_request_id,
-            pr.payment_package_id,
-            pr.is_payment_request_blocked,
             pr.last_credit_control_criteria_check,
             checks.value,
             checks.value['code'] as check_done,
@@ -111,7 +109,6 @@ blocked_by_cc_checks as (
 
     select
         payment_request_id,
-        is_payment_request_blocked,
         last_credit_control_criteria_check,
         array_agg(iff(check_result = true, check_done, null)) as checks_passed,
         array_agg(iff(check_result = false, check_done, null)) as checks_failed
@@ -269,6 +266,7 @@ final as (
         prp.first_automation_result,
         prp.last_automation_result,
         assg.assignee_id,
+        prs.cc_status,
 
         -- Numerics
         prs.amount,
@@ -283,7 +281,7 @@ final as (
         dc.is_debit_confirmed,
         prp.is_automation_triggered,
         (ewa.payment_request_id is not null) as is_earned_wage_access,
-        cc.is_payment_request_blocked,
+        prs.is_payment_request_blocked,
 
         -- Dates
         pp.payroll_cycle_start,

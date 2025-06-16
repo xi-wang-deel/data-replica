@@ -52,6 +52,7 @@ select
     last_automation_result_error_code,
     first_automation_result,
     last_automation_result,
+    cc_status,
 
     -- Numerics
     amount,
