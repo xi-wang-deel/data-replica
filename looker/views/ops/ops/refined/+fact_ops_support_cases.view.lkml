@@ -772,7 +772,7 @@ view: +fact_ops_support_cases {
   measure: sum_zd_reopenings_by_end_user {
     label: "Count ZD Reopenings by End-User"
     type: sum
-    sql: ${follow_ups_by_end_user} ;;
+    sql: ${reopenings_by_end_user} ;;
     group_label: "Reopenings"
     description: "Total number of times tickets are reopened by the end user according to the CX volume logic"
     drill_fields: [escalations*]
@@ -781,7 +781,7 @@ view: +fact_ops_support_cases {
   measure: sum_zd_openings_from_hold {
     label: "Count ZD Openings from Hold"
     type: sum
-    sql: ${follow_ups_by_end_user} ;;
+    sql: ${openings_from_hold} ;;
     group_label: "Reopenings"
     description: "Total number of times tickets are opened from hold according to the CX volume logic"
     drill_fields: [escalations*]
