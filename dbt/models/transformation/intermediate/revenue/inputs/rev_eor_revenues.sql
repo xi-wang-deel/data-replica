@@ -130,7 +130,8 @@ eor_invoices as (
         end) as setup_fee,
         sum(iff(hr.type = 'wet_ink_fee', hr.total, 0)) as wet_ink_fee,
         sum(iff(hr.type = 'foreign_currency_contract_fee', hr.total, 0)) as foreign_currency_contract_fee,
-        sum(iff(hr.type = 'tax_ruling', hr.total, 0)) as tax_ruling_fee
+        sum(iff(hr.type = 'tax_ruling', hr.total, 0)) as tax_ruling_fee,
+        sum(iff(hr.type = 'legal_fee' and hr.description ilike '%Legal fee for termination%', hr.total, 0)) as eor_single_termination_fee
 
     from
         {{ ref('stg_deel_public__invoice') }} as inv
@@ -239,7 +240,8 @@ eor_conversion as (
         coalesce(e.foreign_currency_contract_fee / fx_rate, 0) as foreign_currency_contract_fee_usd,
         coalesce(e.tax_ruling_fee, 0) as tax_ruling_fee,
         coalesce(e.tax_ruling_fee / fx_rate, 0) as tax_ruling_fee_usd,
-
+        coalesce(e.eor_single_termination_fee, 0) as eor_single_termination_fee,
+        coalesce(e.eor_single_termination_fee / fx_rate, 0) as eor_single_termination_fee_usd,
         e.original_eor_management_commission,
         e.has_work_visa,
         e.mgmt_fee_from_eor_sow,
@@ -358,6 +360,10 @@ final as (
         --revenue_stream_id 149
         tax_ruling_fee,
         tax_ruling_fee_usd,
+
+        --revenue_stream_id 172
+        eor_single_termination_fee,
+        eor_single_termination_fee_usd,
 
         -- revenue stream id 9
         management_fee * eor_management_commission + adjustments

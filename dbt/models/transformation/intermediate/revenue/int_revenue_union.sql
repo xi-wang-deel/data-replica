@@ -370,6 +370,33 @@ with revenue_union as (
 
     union all
 
+        select
+        unique_key,
+        report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        172 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        invoice_issued_at::date as revenue_date,
+        invoice_issued_at::date as sales_revenue_date,
+        'eor_single_termination_fee' as type,
+        contract_currency,
+        eor_single_termination_fee_usd,
+        eor_single_termination_fee as amount_in_local_currency,
+        fx_rate as fx_rate,
+        invoice_status as status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_eor_revenues') }}
+    where eor_single_termination_fee_usd > 0
+
+    union all
+
     select
         unique_key,
         report_id,
