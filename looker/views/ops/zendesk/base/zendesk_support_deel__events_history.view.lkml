@@ -351,6 +351,13 @@ view: zendesk_support_deel__events_history {
     group_label: "CX dimensions"
   }
 
+  dimension: cx_productivity_type {
+    type: string
+    sql: ${TABLE}.cx_productivity_type ;;
+    description: "Type of CX productivity. Indicates ticket status from and to."
+    group_label: "CX dimensions"
+  }
+
   dimension: cx_volume_type {
     hidden: yes
     type: yesno

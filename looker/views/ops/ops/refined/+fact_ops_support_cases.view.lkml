@@ -142,6 +142,13 @@ view: +fact_ops_support_cases {
     description: "Boolean to show if the support case has zendesk escalations (ie. the case was reopened as a followup)"
   }
 
+  dimension: has_zendesk_reopenings_by_end_user {
+    group_label: "Reopenings"
+    type: yesno
+    sql: ${follow_ups_by_end_user} > 0 or ${reopenings_by_end_user} > 0;;
+    description: "Boolean to show if the support case was reopened by the end user"
+  }
+
   dimension: was_escalated_from_ai {
     group_label: "Movements"
     type: yesno
@@ -420,11 +427,31 @@ view: +fact_ops_support_cases {
   dimension: frt_calendar_hours {
     group_label: "SLAs - FRT"
     label: "FRT Calendar Hours"
-    group_item_label: "Business Hours"
+    group_item_label: "Calendar Hours"
     sql: ${frt_calendar_seconds}/3600.0 ;;
     type: number
     description: "First reply time of the support case in calendar hours (including weekends).
     This is the embedded ZD calc of the FRT on the root ticket."
+    value_format_name: decimal_1
+  }
+
+  dimension: pending_business_hours {
+    group_label: "SLAs - Pending"
+    label: "Pending Business Hours"
+    group_item_label: "Business Hours"
+    sql: ${pending_business_seconds}/3600.0 ;;
+    type: number
+    description: "Business hours that tickets linked to the support case spent in pending"
+    value_format_name: decimal_1
+  }
+
+  dimension: pending_calendar_hours {
+    group_label: "SLAs - Pending"
+    label: "Pending Calendar Hours"
+    group_item_label: "Calendar Hours"
+    sql: ${pending_calendar_seconds}/3600.0 ;;
+    type: number
+    description: "Hours that tickets linked to the support case spent in pending"
     value_format_name: decimal_1
   }
 
@@ -676,6 +703,26 @@ view: +fact_ops_support_cases {
     drill_fields: [escalations*]
   }
 
+  measure: count_support_cases_with_reopenings_by_end_user {
+    label: "Count Cases with ZD End-User Reopenings"
+    type: count_distinct
+    sql: ${support_case_id} ;;
+    group_label: "Reopenings"
+    filters: [has_zendesk_reopenings_by_end_user: "yes"]
+    description: "Unique count of support cases that have a reopening by the end user"
+    drill_fields: [escalations*]
+  }
+
+  measure: pct_support_cases_with_reopenings {
+    label: "% Reopen Rate"
+    type: number
+    sql: ${count_support_cases_with_reopenings_by_end_user}/nullif(${count_support_cases_from_zendesk}, 0) ;;
+    group_label: "Reopenings"
+    description: "Percentage of support cases that went to Zendesk, that were reopened by the end user"
+    value_format_name: percent_2
+    drill_fields: [escalations*]
+  }
+
   measure: count_support_cases_with_ai_escalation {
     label: "Count Cases with AI Escalation"
     type: count_distinct
@@ -710,6 +757,33 @@ view: +fact_ops_support_cases {
     sql: ${follow_ups} ;;
     group_label: "Follow-ups"
     description: "Total number of ZD follow-ups across the support cases"
+    drill_fields: [escalations*]
+  }
+
+  measure: sum_zd_follow_ups_by_end_user {
+    label: "Count ZD Follow-ups by End-User"
+    type: sum
+    sql: ${follow_ups_by_end_user} ;;
+    group_label: "Reopenings"
+    description: "Total number of ZD follow-ups by the end user across the support cases"
+    drill_fields: [escalations*]
+  }
+
+  measure: sum_zd_reopenings_by_end_user {
+    label: "Count ZD Reopenings by End-User"
+    type: sum
+    sql: ${follow_ups_by_end_user} ;;
+    group_label: "Reopenings"
+    description: "Total number of times tickets are reopened by the end user according to the CX volume logic"
+    drill_fields: [escalations*]
+  }
+
+  measure: sum_zd_openings_from_hold {
+    label: "Count ZD Openings from Hold"
+    type: sum
+    sql: ${follow_ups_by_end_user} ;;
+    group_label: "Reopenings"
+    description: "Total number of times tickets are opened from hold according to the CX volume logic"
     drill_fields: [escalations*]
   }
 

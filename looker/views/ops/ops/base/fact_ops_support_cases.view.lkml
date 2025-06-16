@@ -232,6 +232,27 @@ view: fact_ops_support_cases {
     description: "Number of transfers within the support case"
   }
 
+  dimension: follow_ups_by_end_user {
+    group_label: "Reopenings"
+    type: number
+    sql: ${TABLE}.follow_ups_by_end_user ;;
+    description: "Number of followups created by the end user on this support case"
+  }
+
+  dimension: reopenings_by_end_user {
+    group_label: "Reopenings"
+    type: number
+    sql: ${TABLE}.reopenings_by_end_user ;;
+    description: "Number of times tickets linked to this support case are reopened by the end user according to the CX volume logic"
+  }
+
+  dimension: openings_from_hold {
+    group_label: "Reopenings"
+    type: number
+    sql: ${TABLE}.openings_from_hold ;;
+    description: "Number of times tickets linked to this support case are opened from hold according to the CX volume logic"
+  }
+
   dimension: distinct_zd_tickets {
     group_label: "Movements"
     type: number
@@ -481,6 +502,22 @@ view: fact_ops_support_cases {
     type: number
     sql: ${TABLE}.ai_time_to_close_business_seconds ;;
     description: "Seconds between AI support started at and AI support closed at, including weekends"
+  }
+
+  dimension: pending_calendar_seconds {
+    hidden: yes
+    group_label: "SLAs - TTC"
+    type: number
+    sql: ${TABLE}.pending_calendar_seconds ;;
+    description: "Seconds that tickets linked to the support case spent in pending"
+  }
+
+  dimension: pending_business_seconds {
+    hidden: yes
+    group_label: "SLAs - TTC"
+    type: number
+    sql: ${TABLE}.pending_business_seconds ;;
+    description: "Business seconds that tickets linked to the support case spent in pending"
   }
 
   dimension: is_outbound {
