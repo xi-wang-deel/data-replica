@@ -12,5 +12,5 @@ with final as (
     from {{ ref('braze_users') }}
 )
 
-select max_updated_at < current_timestamp - interval '5 minutes' as is_stale
+select max_updated_at < current_timestamp - interval '28 hours' as is_stale
 from final
