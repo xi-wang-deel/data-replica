@@ -132,16 +132,6 @@ explore: deel_hr_dynamic_fields {
   }
 }
 
-explore: hris_assignments {
-  view_label: "Tasks"
-  from: deel_hr_hris_assignments
-  join: dim_organization {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${hris_assignments.organization_id} = ${dim_organization.organization_id} ;;
-  }
-}
-
 explore: fact_approval_requests {
   view_label: "Approvals"
   from: fact_approval_requests
@@ -540,12 +530,12 @@ explore: deel_hr {
     sql_on: ${deel_hr_custom_field_usage.organization_id} = ${deel_hr.organization_id} ;;
   }
 
-  join: deel_hr_hris_assignments {
+  join: deel_hr_tasks {
 
     view_label: "Tasks"
     type: left_outer
     relationship: one_to_many
-    sql_on: ${deel_hr_hris_assignments.organization_id} = ${deel_hr.organization_id} ;;
+    sql_on: ${deel_hr_tasks.organization_id} = ${deel_hr.organization_id} ;;
   }
 
   join: fact_approval_requests {

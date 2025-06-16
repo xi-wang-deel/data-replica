@@ -1,0 +1,138 @@
+version: 2
+
+models:
+  - name: deel_hr_tasks
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      Model that contains all the tasks from the deel platform as well as their type properties and ctas.
+    columns:
+      - name: task_id
+        description: |
+          {{ doc("stg_deel_public__tasks__task_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__tasks__organization_id") }}
+
+      - name: creation_context_entity_id
+        description: |
+          {{ doc("stg_deel_public__tasks__creation_context_entity_id") }}
+
+      - name: task_type_id
+        description: |
+          {{ doc("stg_deel_public__tasks__task_type_id") }}
+
+      - name: hris_assignment_id
+        description: |
+          {{ doc("stg_deel_public__tasks__assignment_id") }}
+
+      - name: task_description
+        description: |
+          {{ doc("stg_deel_public__tasks__description") }}
+
+      - name: task_display_name
+        description: |
+          {{ doc("stg_deel_public__tasks__display_name") }}
+
+      - name: updated_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_public__tasks__updated_by") }}
+
+      - name: creation_context_entity_type
+        description: |
+          {{ doc("stg_deel_public__tasks__creation_context_entity_type") }}
+
+      - name: created_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_public__tasks__created_by") }}
+
+      - name: task_status
+        description: |
+          {{ doc("stg_deel_public__tasks__status") }}
+
+      - name: resolved_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_public__tasks__resolved_by") }}
+
+      - name: task_priority
+        description: |
+          {{ doc("stg_deel_public__tasks__priority") }}
+
+      - name: is_reminder_sent
+        description: |
+          {{ doc("stg_deel_public__tasks__reminder_sent") }}
+
+      - name: remind_at
+        description: |
+          {{ doc("stg_deel_public__tasks__remind_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__tasks__created_at") }}
+
+      - name: resolved_at
+        description: |
+          {{ doc("stg_deel_public__tasks__resolved_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__tasks__updated_at") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_deel_public__tasks__due_date") }}
+
+      - name: expired_at
+        description: |
+          {{ doc("stg_deel_public__tasks__expired_at") }}
+
+      - name: additional_data
+        description: |
+          {{ doc("stg_deel_public__tasks__data") }}
+      - name: task_type_context
+        description: |
+          {{ doc("stg_deel_public__task_types__context") }}
+
+      - name: task_type_category
+        description: |
+          {{ doc("stg_deel_public__task_types__category") }}
+
+      - name: task_type_display_name
+        description: |
+          {{ doc("stg_deel_public__task_types__display_name") }}
+
+      - name: task_type_name
+        description: |
+          {{ doc("stg_deel_public__task_types__name") }}
+
+      - name: is_organization_admin
+        description: |
+          {{ doc("stg_deel_public__task_types__is_organization_admin") }}
+
+      - name: is_resolvable
+        description: |
+          {{ doc("stg_deel_public__task_types__resolvable") }}
+
+      - name: use_internal_notifications
+        description: |
+          {{ doc("stg_deel_public__task_types__use_internal_notifications") }}
+
+      - name: is_dismissable
+        description: |
+          {{ doc("stg_deel_public__task_types__dismissible") }}
+
+      - name: task_cta_label
+        description: |
+          {{ doc("stg_deel_public__task_call_to_actions__label") }}
+
+      - name: task_cta_route
+        description: |
+          {{ doc("stg_deel_public__task_call_to_actions__route") }}
+
+      - name: is_first_organization_task
+        description: |
+          {{ doc("int_deel_hr_tasks__is_first_organization_task") }}
