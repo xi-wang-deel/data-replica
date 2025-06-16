@@ -113,7 +113,7 @@ unioned as (
     from hubspot_deel_webinar_events
 
     union all
-    
+
     select
         hubspot_id,
         null as utm_campaign,
@@ -135,7 +135,7 @@ unioned as (
     from hubspot_list_memberships
 
     union all
-    
+
     select
         hubspot_id,
         null as utm_campaign,
@@ -146,7 +146,7 @@ unioned as (
         null as utm_place,
         null as content_name,
         null as content_funnel_type,
-        null as products_of_interest,
+        products_of_interest,
         'page_clicked' as event_action,
         'navattic_demo' as event_category,
         null as event_engagement_level,
@@ -159,7 +159,8 @@ unioned as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['hubspot_id', 'event_action', 'event_category', 'event_engagement_level', 'event_label', 'event_at']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['hubspot_id', 'event_action', 'event_category', 'event_engagement_level', 'event_label', 'event_at']) }}
+            as unique_key,
         *
     from unioned
 )
