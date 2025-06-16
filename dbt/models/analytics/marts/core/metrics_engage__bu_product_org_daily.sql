@@ -26,26 +26,46 @@ with final as (
 
         -- career
         count_career_paths,
+        count_users_created_career_paths,
         count_ai_created_career_paths,
+        count_users_requested_ai_created_career_paths,
         count_ai_created_career_development_plan,
         count_ai_created_career_competencies,
         count_career_frameworks,
+        count_users_created_career_frameworks,
         count_career_competencies,
+        count_users_created_career_competencies,
         count_career_career_level_resources,
 
         -- learning
         count_learning_journeys,
         count_learning_journeys_ai_generated,
+        count_users_created_learning_journeys,
+        count_users_requested_ai_created_learning_journeys,
 
         -- performance
         count_performance_feedback_cycles,
         count_performance_goals,
+        count_users_created_goals,
+        count_users_linked_urls_added_goals,
+        count_users_comment_added_goals,
+        count_users_created_goal_cycles,
 
         -- surveys
         count_surveys,
         count_surveys_with_descriptions,
         count_surveys_with_attachments,
         count_survey_submissions,
+        count_users_created_surveys,
+        count_users_survey_submissions,
+
+        -- reviews
+        count_users_approved_feedback,
+        count_users_reviewer_approved_feedback,
+        count_users_reviewer_rejected_feedback,
+        count_users_shared_feedback,
+        count_users_peer_nominated_feedback,
+        count_users_submitted_feedback,
 
         -- assignments
         count_total_assignments,
@@ -54,6 +74,11 @@ with final as (
         count_journey_assignments,
         count_survey_assignments,
         count_review_assignments,
+        count_users_created_career_assignments,
+        count_users_created_goal_assignments,
+        count_users_created_journey_assignments,
+        count_users_created_survey_assignments,
+        count_users_created_review_assignments,
 
         -- misc
         total_active_worker_users_count,

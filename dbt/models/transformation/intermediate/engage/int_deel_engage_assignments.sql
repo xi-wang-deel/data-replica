@@ -22,6 +22,7 @@ goals as (
         a.created_at,
         a.updated_at,
         o.hris_organization_user_id,
+        a.assigned_by_hris_organization_user_id,
         a.organization_id,
         'goal' as assignment_type
     from {{ ref('stg_deel_hr_suite__assignments') }} as a
@@ -42,6 +43,7 @@ journeys as (
         a.created_at,
         a.updated_at,
         o.hris_organization_user_id,
+        a.assigned_by_hris_organization_user_id,
         a.organization_id,
         'journey' as assignment_type
     from {{ ref('stg_deel_hr_suite__assignments') }} as a
@@ -62,6 +64,7 @@ careers as (
         role_card_levels.created_at,
         role_card_levels.updated_at,
         organization_users.hris_organization_user_id,
+        role_card_levels.assigned_by_hris_organization_user_id,
         organization_users.organization_id,
         'career' as assignment_type
     from {{ ref('stg_deel_hr_suite__hris_organization_user_role_card_levels') }} as role_card_levels
@@ -76,6 +79,7 @@ reviews as (
         a.created_at,
         a.updated_at,
         o.hris_organization_user_id,
+        a.assigned_by_hris_organization_user_id,
         a.organization_id,
         'review' as assignment_type
     from {{ ref('stg_deel_hr_suite__assignments') }} as a
@@ -95,6 +99,7 @@ surveys as (
         a.created_at,
         a.updated_at,
         o.hris_organization_user_id,
+        a.assigned_by_hris_organization_user_id,
         a.organization_id,
         'survey' as assignment_type
     from {{ ref('stg_deel_hr_suite__assignments') }} as a
@@ -114,6 +119,7 @@ learning_programs as (
         a.created_at,
         a.updated_at,
         o.hris_organization_user_id,
+        a.assigned_by_hris_organization_user_id,
         a.organization_id,
         'learning_program' as assignment_type
     from {{ ref('stg_deel_hr_suite__assignments') }} as a
@@ -149,6 +155,7 @@ names as (
         union_cte.updated_at,
         union_cte.hris_organization_user_id,
         concat(hp.first_name, ' ', hp.last_name) as assignee_name,
+        union_cte.assigned_by_hris_organization_user_id,
         union_cte.organization_id,
         union_cte.assignment_type
     from union_cte
@@ -168,6 +175,7 @@ final as (
         updated_at,
         hris_organization_user_id,
         assignee_name,
+        assigned_by_hris_organization_user_id,
         organization_id,
         assignment_type
     from names

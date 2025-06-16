@@ -64,11 +64,10 @@ Date when the survey was published
 Auto-set on creation, updated by trigger
 {% enddocs %}
 
-{% docs stg_deel_hr_suite__surveys___fivetran_synced %}
-Last timestamp of the fivetran sync
-{% enddocs %}
-
 {% docs stg_deel_hr_suite__surveys___type_slug %}
 Slug representing the entity of the record, such as “Survey”, “Template”, etc.
 {% enddocs %}
 
+{% docs stg_deel_hr_suite__surveys___created_by_hris_organization_user_id %}
+HRIS Organization User ID for the survey creator
+{% enddocs %}

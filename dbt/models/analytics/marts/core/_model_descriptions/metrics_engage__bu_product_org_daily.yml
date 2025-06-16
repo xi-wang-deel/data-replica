@@ -127,3 +127,94 @@ models:
         description: |
           {{ doc("int_organization_engage_daily__count_ai_created_career_competencies") }}
 
+      - name: count_users_created_career_paths
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_created_career_paths") }}
+
+      - name: count_users_requested_ai_created_career_paths
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_requested_ai_created_career_paths") }}
+
+      - name: count_users_created_career_frameworks
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_created_career_frameworks") }}
+
+      - name: count_users_created_career_competencies
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_created_career_competencies") }}
+
+      - name: count_users_created_learning_journeys
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_created_learning_journeys") }}
+
+      - name: count_users_requested_ai_created_learning_journeys
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_requested_ai_created_learning_journeys") }}
+
+      - name: count_users_created_goals
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_created_goals") }}
+
+      - name: count_users_linked_urls_added_goals
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_linked_urls_added_goals") }}
+
+      - name: count_users_comment_added_goals
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_comment_added_goals") }}
+
+      - name: count_users_created_goal_cycles
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_created_goal_cycles") }}
+
+      - name: count_users_created_surveys
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_created_surveys") }}
+
+      - name: count_users_survey_submissions
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_survey_submissions") }}
+
+      - name: count_users_approved_feedback
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_approved_feedback") }}
+
+      - name: count_users_reviewer_approved_feedback
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_reviewer_approved_feedback") }}
+
+      - name: count_users_reviewer_rejected_feedback
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_reviewer_rejected_feedback") }}
+
+      - name: count_users_shared_feedback
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_shared_feedback") }}
+
+      - name: count_users_peer_nominated_feedback
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_peer_nominated_feedback") }}
+
+      - name: count_users_submitted_feedback
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_submitted_feedback") }}
+
+      - name: count_users_created_career_assignments
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_created_career_assignments") }}
+
+      - name: count_users_created_goal_assignments
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_created_goal_assignments") }}
+
+      - name: count_users_created_journey_assignments
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_created_journey_assignments") }}
+
+      - name: count_users_created_survey_assignments
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_created_survey_assignments") }}
+
+      - name: count_users_created_review_assignments
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_created_review_assignments") }}

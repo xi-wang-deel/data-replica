@@ -23,6 +23,7 @@ with final as (
         answering_starts_rrule_string,
         submitting_deadline_rrule_string,
         type_slug,
+        created_by_hris_organization_user_id,
 
         -- Dates
         created_at::date as created_date,
@@ -34,9 +35,7 @@ with final as (
         created_at,
         updated_at,
         closed_at,
-        due_at,
-        _fivetran_synced
-
+        due_at
     from {{ source('deel_hr_suite', 'surveys') }}
     where
         _fivetran_deleted = false

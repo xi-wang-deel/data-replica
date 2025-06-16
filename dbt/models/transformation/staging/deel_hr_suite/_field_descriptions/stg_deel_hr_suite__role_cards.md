@@ -55,3 +55,7 @@ The updated at timestamp
 {% docs stg_deel_hr_suite__role_cards___fivetran_synced %}
 The fivetram sync timestamp
 {% enddocs %}
+
+{% docs stg_deel_hr_suite__role_cards___created_by_hris_organization_user_id %}
+Id of users who created role card within an organization
+{% enddocs %}

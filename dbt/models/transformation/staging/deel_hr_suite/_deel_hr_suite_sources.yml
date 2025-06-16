@@ -48,6 +48,7 @@ sources:
       - name: goal_cycles
       - name: goal_progresses
       - name: goal_cycle_milestones
+      - name: activity_logs
       - name: learning_programs
       - name: learning_program_resources
       - name: learning_resources

@@ -23,7 +23,7 @@ with final as (
         name,
         visibility_slug,
         richtext_description,
-
+        created_by_hris_organization_user_id,
         -- Numerics
         position,
 

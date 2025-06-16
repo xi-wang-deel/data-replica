@@ -40,6 +40,3 @@ models:
         description: |
           {{ doc("stg_deel_hr_suite__survey_submissions__updated_date") }}
 
-      - name: _fivetran_synced
-        description: |
-          {{ doc("stg_deel_hr_suite__surveys___fivetran_synced") }}

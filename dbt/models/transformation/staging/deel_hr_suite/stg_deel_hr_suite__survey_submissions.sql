@@ -22,8 +22,7 @@ with final as (
         -- Dates
         submitted_at::date as submitted_date,
         created_at::date as created_date,
-        updated_at::date as updated_date,
-        _fivetran_synced
+        updated_at::date as updated_date
 
     from {{ source('deel_hr_suite', 'survey_submissions') }}
     where
@@ -32,4 +31,3 @@ with final as (
 
 select *
 from final
-

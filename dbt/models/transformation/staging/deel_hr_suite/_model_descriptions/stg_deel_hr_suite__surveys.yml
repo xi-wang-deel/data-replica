@@ -76,12 +76,10 @@ models:
         description: |
           {{ doc("stg_deel_hr_suite__surveys__updated_at") }}
 
-      - name: _fivetran_synced
-        description: |
-          {{ doc("stg_deel_hr_suite__surveys___fivetran_synced") }}
-
       - name: type_slug
         description: |
           {{ doc("stg_deel_hr_suite__surveys___type_slug") }}
 
-
+      - name: created_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys___created_by_hris_organization_user_id") }}

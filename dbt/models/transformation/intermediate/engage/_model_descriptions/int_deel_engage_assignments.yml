@@ -47,3 +47,7 @@ models:
         description: |
           {{ doc("deel_public_organization__id") }}
 
+      - name: assigned_by_hris_organization_id
+        description: |
+          {{ doc("stg_deel_hr_suite__assignments__assigned_by_hris_organization_user_id") }}
+

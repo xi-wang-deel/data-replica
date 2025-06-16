@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__activity_logs
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.activity_logs source for downstream data modeling.
+    columns:
+      - name: activity_logs_id
+        description: |
+          {{ doc("stg_deel_hr_suite__activity_logs__activity_logs_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: subject_id
+        description: |
+          {{ doc("stg_deel_hr_suite__activity_logs__subject_id") }}
+      
+      - name: created_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__activity_logs__created_by_hris_organization_user_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_hr_suite__activity_logs__organization_id") }}
+      
+      - name: subject_type_slug
+        description: |
+          {{ doc("stg_deel_hr_suite__activity_logs__subject_type_slug") }}
+      
+      - name: activity_type_slug
+        description: |
+          {{ doc("stg_deel_hr_suite__activity_logs__activity_type_slug") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__activity_logs__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__activity_logs__created_at") }}
+      
+      - name: new_state
+        description: |
+          {{ doc("stg_deel_hr_suite__activity_logs__new_state") }}
+      
+      - name: changed_fields
+        description: |
+          {{ doc("stg_deel_hr_suite__activity_logs__changed_fields") }}
+      
+      - name: old_state
+        description: |
+          {{ doc("stg_deel_hr_suite__activity_logs__old_state") }}
+      

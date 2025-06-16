@@ -30,17 +30,59 @@ deel_engage_performance_goals as ( -- count of goals
     select
         goals.organization_id,
         goals.created_at::date as created_date,
-        count(goals.goal_id) as count_performance_goals
+        count(goals.goal_id) as count_performance_goals,
+        count(distinct goals.created_by_hris_organization_user_id) as count_users_created_goals
     from {{ ref('stg_deel_hr_suite__goals') }} as goals
     group by 1, 2
 
+),
+
+goals_activity as (
+    select
+        created_at::date as created_date,
+        organization_id,
+        count(distinct case when activity_type_slug = 'goal_create' then created_by_hris_organization_user_id end) as count_users_created_goals,
+        count(distinct case
+            when
+                activity_type_slug in (
+                    'goal_progress_update',
+                    'goal_owners_update',
+                    'goal_goal_cycles_update',
+                    'goal_status_update',
+                    'goal_approval_status_update',
+                    'goal_due_date_update',
+                    'goal_visibility_update',
+                    'goal_tags_update',
+                    'goal_start_date_update',
+                    'goal_type_update'
+                )
+                then created_by_hris_organization_user_id
+        end)
+            as count_users_updated_goals,
+        count(distinct case when activity_type_slug = 'goal_linked_urls_update' then created_by_hris_organization_user_id end)
+            as count_users_linked_urls_added_goals,
+        count(distinct case when activity_type_slug like 'goal_comment_%' then created_by_hris_organization_user_id end)
+            as count_users_comment_added_goals
+    from {{ ref('stg_deel_hr_suite__activity_logs') }}
+    where subject_type_slug = 'goal'
+    group by all
+),
+
+goal_cycles as (
+    select
+        date(g.created_at) as reporting_date,
+        g.organization_id,
+        count(distinct g.created_by_hris_organization_user_id) as count_users_created_goal_cycles
+    from {{ ref('stg_deel_hr_suite__goal_cycles') }} as g
+    group by all
 ),
 
 deel_engage_learning_journeys as ( -- count of learning journeys
     select
         journeys.organization_id,
         journeys.journey_published_at::date as published_date,
-        count(distinct journeys.journey_id) as count_learning_journeys
+        count(distinct journeys.journey_id) as count_learning_journeys,
+        count(distinct journeys.created_by_hris_organization_user_id) as count_users_created_learning_journeys
     from {{ ref('int_deel_engage_journey_structure') }} as journeys
     group by 1, 2
 ),
@@ -49,7 +91,8 @@ deel_engage_learning_ai_generated_journeys as ( -- count of learning journeys ge
     select
         ai_creation_req.organization_id,
         ai_creation.created_at::date as created_date,
-        count(ai_creation.ai_creation_id) as count_learning_journeys
+        count(ai_creation.ai_creation_id) as count_learning_journeys,
+        count(ai_creation_req.requested_by_hris_organization_user_id) as count_users_requested_ai_created_learning_journeys
     from {{ ref('stg_deel_hr_suite__ai_creations') }} as ai_creation
         inner join {{ ref('stg_deel_hr_suite__ai_creation_requests') }} as ai_creation_req
             on
@@ -76,7 +119,8 @@ deel_engage_career_ai_generated_career_paths as ( -- count of career paths gener
     select
         ai_creation_req.organization_id,
         ai_creation.created_at::date as created_date,
-        count(distinct ai_creation.ai_creation_id) as count_ai_created_career_paths
+        count(distinct ai_creation.ai_creation_id) as count_ai_created_career_paths,
+        count(distinct ai_creation_req.requested_by_hris_organization_user_id) as count_users_requested_ai_created_career_paths
     from {{ ref('stg_deel_hr_suite__ai_creations') }} as ai_creation
         inner join {{ ref('stg_deel_hr_suite__ai_creation_requests') }} as ai_creation_req
             on
@@ -124,7 +168,18 @@ deel_engage_assignments as (
         count(distinct case when a.assignment_type = 'journey' then a.assignment_id end) as count_journey_assignments,
         count(distinct case when a.assignment_type = 'survey' then a.assignment_id end) as count_survey_assignments,
         count(distinct case when a.assignment_type = 'review' then a.assignment_id end) as count_review_assignments,
-        count(distinct case when a.assignment_type = 'learning_program' then a.assignment_id end) as count_learning_program_assignments
+        count(distinct case when a.assignment_type = 'learning_program' then a.assignment_id end) as count_learning_program_assignments,
+        count(distinct a.assigned_by_hris_organization_user_id) as count_users_created_assignments,
+        count(distinct case when a.assignment_type = 'career' then a.assigned_by_hris_organization_user_id end)
+            as count_users_created_career_assignments,
+        count(distinct case when a.assignment_type = 'goal' then a.assigned_by_hris_organization_user_id end)
+            as count_users_created_goal_assignments,
+        count(distinct case when a.assignment_type = 'journey' then a.assigned_by_hris_organization_user_id end)
+            as count_users_created_journey_assignments,
+        count(distinct case when a.assignment_type = 'survey' then a.assigned_by_hris_organization_user_id end)
+            as count_users_created_survey_assignments,
+        count(distinct case when a.assignment_type = 'review' then a.assigned_by_hris_organization_user_id end)
+            as count_users_created_review_assignments
     from {{ ref('int_deel_engage_assignments') }} as a
     group by 1, 2
 ),
@@ -133,7 +188,8 @@ deel_engage_career_frameworks as ( -- count of career frameworks
     select
         role_card_groups.organization_id,
         role_card_groups.created_at::date as created_date,
-        count(role_card_groups.role_card_group_id) as count_career_frameworks
+        count(role_card_groups.role_card_group_id) as count_career_frameworks,
+        count(distinct role_card_groups.created_by_hris_organization_user_id) as count_users_created_career_frameworks
     from {{ ref('stg_deel_hr_suite__role_card_groups') }} as role_card_groups
     group by 1, 2
 ),
@@ -142,7 +198,8 @@ deel_engage_career_paths as ( -- count of career paths
     select
         role_cards.organization_id,
         role_cards.created_at::date as created_date,
-        count(role_cards.role_card_id) as count_career_paths
+        count(role_cards.role_card_id) as count_career_paths,
+        count(distinct role_cards.created_by_hris_organization_user_id) as count_users_created_career_paths
     from {{ ref('stg_deel_hr_suite__role_cards') }} as role_cards
     group by 1, 2
 ),
@@ -151,10 +208,13 @@ deel_engage_career_competencies as ( -- count of competencies created
     select
         role_cards.organization_id,
         competencies.created_at::date as created_date,
-        count(distinct competencies.competency_id) as count_career_competencies
+        count(distinct competencies.competency_id) as count_career_competencies,
+        count(distinct comp.created_by_hris_organization_user_id) as count_users_created_career_competencies
     from {{ ref('stg_deel_hr_suite__role_card_competencies') }} as competencies
         inner join {{ ref('stg_deel_hr_suite__role_cards') }} as role_cards
             on competencies.role_card_id = role_cards.role_card_id
+        inner join {{ ref('stg_deel_hr_suite__competencies') }} as comp
+            on competencies.competency_id = comp.competency_id
     group by 1, 2
 ),
 
@@ -166,6 +226,11 @@ deel_engage_performance_published_feedback_cycles as ( -- count of published per
     from {{ ref('stg_deel_hr_suite__review_cycles') }}
     group by 1, 2
 
+),
+
+feedback_user_actions as (
+    select *
+    from {{ ref('int_deel_engage_review_feedback_daily') }}
 ),
 
 deel_engage_career_career_level_resources as ( -- count of total resources on career level
@@ -202,7 +267,8 @@ surveys as ( -- count of surveys, count of surveys with description and identify
         s.created_date,
         count(s.survey_id) as count_surveys,
         count_if(s.survey_description is not null) as count_surveys_with_description,
-        count(a.survey_id) as count_surveys_with_attachments
+        count(a.survey_id) as count_surveys_with_attachments,
+        count(distinct s.created_by_hris_organization_user_id) as count_users_created_surveys
     from {{ ref('stg_deel_hr_suite__surveys') }} as s
         left join surveys_with_attachments as a
             on s.survey_id = a.survey_id
@@ -213,7 +279,8 @@ survey_submissions as ( -- count of surveys submissions
     select
         b.organization_id,
         b.created_date,
-        count(a.submission_id) as count_survey_submissions
+        count(a.submission_id) as count_survey_submissions,
+        count(distinct a.submitted_by_hris_organization_user_id) as count_users_survey_submissions
     from {{ ref('stg_deel_hr_suite__survey_submissions') }} as a
         inner join {{ ref('stg_deel_hr_suite__surveys') }} as b
             on a.survey_id = b.survey_id
@@ -518,9 +585,14 @@ final as (
 
         -- career
         coalesce(deel_engage_career_paths.count_career_paths, 0) as count_career_paths,
+        coalesce(deel_engage_career_paths.count_users_created_career_paths, 0) as count_users_created_career_paths,
         coalesce(deel_engage_career_ai_generated_career_paths.count_ai_created_career_paths, 0) as count_ai_created_career_paths,
+        coalesce(deel_engage_career_ai_generated_career_paths.count_users_requested_ai_created_career_paths, 0)
+            as count_users_requested_ai_created_career_paths,
         coalesce(deel_engage_career_frameworks.count_career_frameworks, 0) as count_career_frameworks,
+        coalesce(deel_engage_career_frameworks.count_users_created_career_frameworks, 0) as count_users_created_career_frameworks,
         coalesce(deel_engage_career_competencies.count_career_competencies, 0) as count_career_competencies,
+        coalesce(deel_engage_career_competencies.count_users_created_career_competencies, 0) as count_users_created_career_competencies,
         coalesce(deel_engage_career_career_level_resources.count_career_career_level_resources, 0) as count_career_career_level_resources,
         coalesce(dp.count_ai_created_career_development_plan, 0) as count_ai_created_career_development_plan,
         coalesce(cc.count_ai_created_career_competencies, 0) as count_ai_created_career_competencies,
@@ -528,16 +600,33 @@ final as (
         -- learning
         coalesce(deel_engage_learning_journeys.count_learning_journeys, 0) as count_learning_journeys,
         coalesce(agj.count_learning_journeys, 0) as count_learning_journeys_ai_generated,
+        coalesce(deel_engage_learning_journeys.count_users_created_learning_journeys, 0) as count_users_created_learning_journeys,
+        coalesce(agj.count_users_requested_ai_created_learning_journeys, 0) as count_users_requested_ai_created_learning_journeys,
 
         -- performance
         coalesce(completed_fb_cycles.count_performance_feedback_cycles, 0) as count_performance_feedback_cycles,
         coalesce(deel_engage_performance_goals.count_performance_goals, 0) as count_performance_goals,
+        coalesce(ga.count_users_created_goals, deel_engage_performance_goals.count_users_created_goals, 0) as count_users_created_goals,
+        coalesce(ga.count_users_linked_urls_added_goals, 0) as count_users_linked_urls_added_goals,
+        coalesce(ga.count_users_comment_added_goals, 0) as count_users_comment_added_goals,
+        coalesce(gc.count_users_created_goal_cycles, 0) as count_users_created_goal_cycles,
 
         -- surveys
         coalesce(surveys.count_surveys, 0) as count_surveys,
         coalesce(surveys.count_surveys_with_description, 0) as count_surveys_with_descriptions,
         coalesce(surveys.count_surveys_with_attachments, 0) as count_surveys_with_attachments,
         coalesce(ss.count_survey_submissions, 0) as count_survey_submissions,
+        coalesce(surveys.count_users_created_surveys, 0) as count_users_created_surveys,
+        coalesce(ss.count_users_survey_submissions, 0) as count_users_survey_submissions,
+
+        -- reviews
+        coalesce(fu.count_users_approved_feedback, 0) as count_users_approved_feedback,
+        coalesce(fu.count_users_reviewer_approved_feedback, 0) as count_users_reviewer_approved_feedback,
+        coalesce(fu.count_users_reviewer_rejected_feedback, 0) as count_users_reviewer_rejected_feedback,
+        coalesce(fu.count_users_shared_feedback, 0) as count_users_shared_feedback,
+        coalesce(fu.count_users_peer_nominated_feedback, 0) as count_users_peer_nominated_feedback,
+        coalesce(fu.count_users_submitted_feedback, 0) as count_users_submitted_feedback,
+
 
         -- assignments
         coalesce(deel_engage_assignments.count_total_assignments, 0) as count_total_assignments,
@@ -547,7 +636,11 @@ final as (
         coalesce(deel_engage_assignments.count_survey_assignments, 0) as count_survey_assignments,
         coalesce(deel_engage_assignments.count_review_assignments, 0) as count_review_assignments,
         coalesce(deel_engage_assignments.count_learning_program_assignments, 0) as count_learning_program_assignments,
-
+        coalesce(deel_engage_assignments.count_users_created_career_assignments, 0) as count_users_created_career_assignments,
+        coalesce(deel_engage_assignments.count_users_created_goal_assignments, 0) as count_users_created_goal_assignments,
+        coalesce(deel_engage_assignments.count_users_created_journey_assignments, 0) as count_users_created_journey_assignments,
+        coalesce(deel_engage_assignments.count_users_created_survey_assignments, 0) as count_users_created_survey_assignments,
+        coalesce(deel_engage_assignments.count_users_created_review_assignments, 0) as count_users_created_review_assignments,
         -- misc
         coalesce(hr_suite_active_user_snapshots.total_active_worker_users_count, 0) as total_active_worker_users_count,
         coalesce(order_form_seats.total_seats, 0) as total_seats,
@@ -649,7 +742,18 @@ final as (
             on
                 joined_data_spine.reporting_date = ei.created_date
                 and joined_data_spine.organization_id = ei.organization_id
-
+        left join goals_activity as ga
+            on
+                joined_data_spine.reporting_date = ga.created_date
+                and joined_data_spine.organization_id = ga.organization_id
+        left join feedback_user_actions as fu
+            on
+                joined_data_spine.reporting_date = fu.action_date
+                and joined_data_spine.organization_id = fu.organization_id
+        left join goal_cycles as gc
+            on
+                joined_data_spine.reporting_date = gc.reporting_date
+                and joined_data_spine.organization_id = gc.organization_id
 )
 
 

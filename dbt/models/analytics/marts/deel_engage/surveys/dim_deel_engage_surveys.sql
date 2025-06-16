@@ -20,6 +20,7 @@ with final as (
         answering_starts_rrule_string,
         submitting_deadline_rrule_string,
         type_slug as survey_type,
+        created_by_hris_organization_user_id,
         created_date,
         published_date,
         published_at,
@@ -27,8 +28,7 @@ with final as (
         created_at,
         updated_at,
         closed_at,
-        due_at,
-        _fivetran_synced
+        due_at
     from {{ ref('stg_deel_hr_suite__surveys') }}
 )
 

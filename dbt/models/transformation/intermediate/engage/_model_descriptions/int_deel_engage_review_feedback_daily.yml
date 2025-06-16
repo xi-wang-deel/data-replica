@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: int_deel_engage_review_feedback_daily
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+      This model provides counts of users performing Feedback key actions for each organization and day.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_deel_engage_review_feedback__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: action_date
+        description: |
+          {{ doc("int_deel_engage_review_feedback__daily_action_date") }}
+
+      - name: organization_id
+        description: | 
+          {{ doc("stg_deel_public__hris_organization_users__organization_id") }}
+
+      - name: count_users_approved
+        description: |
+          {{ doc("int_deel_engage_review_feedback__daily_count_users_approved") }}
+
+      - name: count_users_reviewer_approved
+        description: |
+          {{ doc("int_deel_engage_review_feedback__daily_count_users_reviewer_approved") }}
+
+      - name: count_users_reviewer_rejected
+        description: |
+          {{ doc("int_deel_engage_review_feedback__daily_count_users_reviewer_rejected") }}
+
+      - name: count_users_shared
+        description: |
+          {{ doc("int_deel_engage_review_feedback__daily_count_users_shared") }}
+
+      - name: count_users_peer_nominated
+        description: |
+          {{ doc("int_deel_engage_review_feedback__daily_count_users_peer_nominated") }}
+
+      - name: count_users_submitted
+        description: |
+          {{ doc("int_deel_engage_review_feedback__daily_count_users_submitted") }}
