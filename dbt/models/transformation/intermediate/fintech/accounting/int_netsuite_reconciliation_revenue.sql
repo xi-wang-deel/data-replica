@@ -84,11 +84,11 @@ fr_data as (
 ),
 
 ns_data_raw as (
-    select *
+    select tl.*
     from {{ ref('int_netsuite_transaction_lines') }} as tl
-    inner join revenue_stream_mapping as rsm
-        on tl.account_number = rsm.ns_account_number::string
-    where tl.reversal_date is null
+    where
+        tl.reversal_date is null
+        and exists (select 1 from revenue_stream_mapping as rsm where tl.account_number = rsm.ns_account_number::string)
 ),
 
 ns_data_with_invoices as (
