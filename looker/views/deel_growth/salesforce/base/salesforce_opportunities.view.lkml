@@ -895,12 +895,12 @@ This represents the latest date the client that the client can give Deel notice 
     sql: ${TABLE}."GP_QUANTITY" ;;
   }
 
-  dimension: shd_quantity {
+  dimension: cor_quantity {
     group_label: "Opportunity Products"
     label: "# COR Contracts"
     description: "Count of COR products related to opportunity"
     type: number
-    sql: ${TABLE}."SHD_QUANTITY" ;;
+    sql: ${TABLE}."COR_QUANTITY" ;;
   }
 
   dimension: dhr_quantity {
@@ -1427,12 +1427,12 @@ This represents the latest date the client that the client can give Deel notice 
     drill_fields: [drill_set*]
   }
 
-  measure: num_shd_contracts {
+  measure: num_cor_contracts {
     group_label: "Counts"
     label: "# COR Contracts"
     type: sum
     #description: "The total number of expected ICs, given for each opportunity at creation time"
-    sql: ${TABLE}."SHD_QUANTITY" ;;
+    sql: ${TABLE}."COR_QUANTITY" ;;
     drill_fields: [drill_set*]
   }
 
@@ -1889,7 +1889,7 @@ This represents the latest date the client that the client can give Deel notice 
       ic_quantity,
       it_quantity,
       gp_quantity,
-      shd_quantity,
+      cor_quantity,
       dhr_quantity,
       opportunity_owner_id_opportunity_creation,
       opportunity_owner_id,
@@ -1982,7 +1982,7 @@ This represents the latest date the client that the client can give Deel notice 
       ic_quantity,
       it_quantity,
       gp_quantity,
-      shd_quantity,
+      cor_quantity,
       dhr_quantity,
       opportunity_owner_id_opportunity_creation,
       opportunity_owner_id,

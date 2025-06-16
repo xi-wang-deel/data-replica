@@ -7,7 +7,7 @@
     )
 }}
 
-{% set product_codes = ['ic', 'eor', 'gp', 'shd', 'eng', 'mob', 'peo', 'usp', 'it'] %}
+{% set product_codes = ['ic', 'eor', 'gp', 'cor', 'eng', 'mob', 'peo', 'usp', 'it'] %}
 
 with opportunities as (
     select
@@ -15,6 +15,13 @@ with opportunities as (
         coalesce(expected_mrr > 3000, false) as is_big_deal_size,
         coalesce(opportunity_type = 'New Business', false) as is_new_business
     from {{ ref('stg_salesforce_deel__opportunities') }}
+),
+
+opportunity_line_items as (
+    select
+        *,
+        nullif(primary_product_code, 'no_primary_product_attributed') as primary_product_code_adjusted
+    from {{ ref('int_salesforce_opportunity_line_items') }}
 ),
 
 signed_date_fallback as ( -- Gets the signature date - uses daily snapshots for fallback
@@ -48,7 +55,7 @@ opportunity_owner as (
     from {{ ref('stg_salesforce_deel__users') }}
 ),
 
-opportunity_line_items as ( -- Get line item info. Note - if an opportunity has at least one cross sell product, it will
+opportunity_line_items_aggregated as ( -- Get line item info. Note - if an opportunity has at least one cross sell product, it will
     -- count as cross-sell
     select
         opportunity_id,
@@ -60,16 +67,15 @@ opportunity_line_items as ( -- Get line item info. Note - if an opportunity has 
             when primary_product_code not in ('dhr', 'no_primary_product_attributed')
                 then primary_product_code
         end) as num_products,
-        listagg(distinct primary_product_code, ' | ') within group (order by primary_product_code) as product_code_list,
-        sum(case when lower(product_code) in ('dhr', 'dhr-p') then line_item_quantity end) as dhr_quantity,        
+        listagg(distinct primary_product_code_adjusted, ' | ') within group (order by primary_product_code_adjusted) as product_code_list,
+        sum(case when lower(product_code) in ('dhr', 'dhr-p') then line_item_quantity end) as dhr_quantity,
         {% for product_code in product_codes %}
             sum(case when primary_product_code = '{{ product_code }}' then line_item_quantity end) as {{ product_code }}_quantity
             {% if not loop.last %}
                 ,
             {% endif %}
         {% endfor %}
-    from
-        {{ ref('int_salesforce_opportunity_line_items') }}
+    from opportunity_line_items
     group by 1
 ),
 
@@ -223,9 +229,9 @@ final as (
         opportunities.opportunity_lead_source,
         opportunities.opportunity_lead_source_category,
         opportunities.forecasting_category,
-        opportunity_line_items.product_code_list,
-        opportunity_line_items.lifecycle_opportunity_type,
-        coalesce(opportunity_line_items.opportunity_type_gtm, 'no_products') as opportunity_type_gtm,
+        coalesce(opportunity_line_items_aggregated.product_code_list, 'no_primary_product_attributed') as product_code_list,
+        opportunity_line_items_aggregated.lifecycle_opportunity_type,
+        coalesce(opportunity_line_items_aggregated.opportunity_type_gtm, 'no_products') as opportunity_type_gtm,
         opportunities.onboarding_journey_types,
         opportunities.main_value,
         opportunities.main_challenge,
@@ -278,17 +284,17 @@ final as (
         opportunities.winn_ai_economic_buyer,
 
         -- Numeric
-        opportunity_line_items.num_products,
-        opportunity_line_items.eor_quantity,
-        opportunity_line_items.ic_quantity,
-        opportunity_line_items.it_quantity,
-        opportunity_line_items.gp_quantity,
-        opportunity_line_items.shd_quantity,
-        opportunity_line_items.dhr_quantity,
-        opportunity_line_items.eng_quantity,
-        opportunity_line_items.mob_quantity,
-        opportunity_line_items.peo_quantity,
-        opportunity_line_items.usp_quantity,
+        opportunity_line_items_aggregated.num_products,
+        opportunity_line_items_aggregated.eor_quantity,
+        opportunity_line_items_aggregated.ic_quantity,
+        opportunity_line_items_aggregated.it_quantity,
+        opportunity_line_items_aggregated.gp_quantity,
+        opportunity_line_items_aggregated.cor_quantity,
+        opportunity_line_items_aggregated.dhr_quantity,
+        opportunity_line_items_aggregated.eng_quantity,
+        opportunity_line_items_aggregated.mob_quantity,
+        opportunity_line_items_aggregated.peo_quantity,
+        opportunity_line_items_aggregated.usp_quantity,
         opportunities.expected_mrr,
         opportunity_revenue.pipeline_arr_generated,
         opportunity_revenue.pipeline_arr_open,
@@ -328,8 +334,8 @@ final as (
         opportunities.has_opted_out_of_auto_renewal,
         opportunities.is_from_legal_pad_migration,
         opportunities.is_credit_rollover_enabled,
-        opportunity_line_items.num_products > 1 as is_multi_product,
-        iff(opportunity_line_items.dhr_quantity>0, true, false) as has_dhr,
+        opportunity_line_items_aggregated.num_products > 1 as is_multi_product,
+        iff(opportunity_line_items_aggregated.dhr_quantity > 0, true, false) as has_dhr,
         quotes.opportunity_id is not null as has_quote,
         quote_approvals.final_quote_approval_status = 'APPROVED' as has_approved_quote,
         datediff(seconds, quote_approvals.first_quote_approval_at, quote_approvals.last_quote_approval_at) < 60 as has_auto_approved_quote,
@@ -351,7 +357,7 @@ final as (
                 then opportunities.opportunity_close_date
         end as closed_won_date,
 
-        opportunity_line_items.first_invoice_date,
+        opportunity_line_items_aggregated.first_invoice_date,
         coalesce(opportunities.order_form_signed_date, signed_date_fallback.signed_date) as order_form_signed_date,
         opportunities.medicc_last_updated,
         opportunities.next_step_date,
@@ -437,8 +443,8 @@ final as (
             on opportunities.opportunity_owner_id = opportunity_owner.user_id
         left join opportunity_contact_roles
             on opportunities.opportunity_id = opportunity_contact_roles.opportunity_id
-        left join opportunity_line_items
-            on opportunities.opportunity_id = opportunity_line_items.opportunity_id
+        left join opportunity_line_items_aggregated
+            on opportunities.opportunity_id = opportunity_line_items_aggregated.opportunity_id
         left join opportunity_revenue
             on opportunities.opportunity_id = opportunity_revenue.opportunity_id
         left join opportunity_qualifying_source_category
