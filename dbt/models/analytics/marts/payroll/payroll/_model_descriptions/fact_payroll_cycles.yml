@@ -646,3 +646,6 @@ models:
         description: |
           {{ doc("fact_payroll_cycles__has_payslip_retrieval_dl") }}          
 
+      - name: is_eligible_for_pts_report
+        description: |
+          {{ doc("stg_deel_employment__payroll_events___is_eligible_for_pts_report") }}

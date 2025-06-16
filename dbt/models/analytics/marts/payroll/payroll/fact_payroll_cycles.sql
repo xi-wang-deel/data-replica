@@ -734,6 +734,7 @@ final as (
         frac.payroll_event_id is not null as is_first_regular_cycle_approved,
         rtp.legal_entity_id is not null as has_rtp_enabled, -- temporary entity level field added due to looker merge table. To be removed in the next 2 weeks
         coalesce(has_payslip_retrieval_dl, false) as has_payslip_retrieval_dl,
+        pe.is_eligible_for_pts_report,
 
         -- Dates
         pe.cycle_start_date,

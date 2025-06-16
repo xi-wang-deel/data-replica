@@ -82,4 +82,8 @@ models:
 
       - name: metadata
         description: |
-          {{ doc("stg_deel_employment__payroll_events___metadata") }}          
+          {{ doc("stg_deel_employment__payroll_events___metadata") }}
+
+      - name: is_eligible_for_pts_report
+        description: |
+          {{ doc("stg_deel_employment__payroll_events___is_eligible_for_pts_report") }}                 

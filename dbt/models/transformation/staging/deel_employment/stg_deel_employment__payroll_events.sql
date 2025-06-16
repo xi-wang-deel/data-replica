@@ -29,6 +29,7 @@ with final as (
 
         -- Booleans
         is_created_by_admin,
+        is_eligible_for_pts_report,
 
         -- Dates
         "START" as cycle_start_date,

@@ -163,3 +163,7 @@ models:
       - name: payroll_settings_name
         description: |
           {{ doc("stg_deel_employment__payroll_settings___payroll_settings_name") }}
+          
+      - name: is_eligible_for_pts_report
+        description: |
+          {{ doc("stg_deel_employment__payroll_events___is_eligible_for_pts_report") }}

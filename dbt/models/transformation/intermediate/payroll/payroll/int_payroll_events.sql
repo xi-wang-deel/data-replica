@@ -131,6 +131,7 @@ final as (
         ps.is_soft_gp_enabled,
         ps.has_embedded_payroll_enabled,
         pe.is_created_by_admin,
+        pe.is_eligible_for_pts_report,
 
         /* flag with accurate information from 16th Feb, the date when the database in the backend was created */
         pe.global_ledger_log_id is not null and gl.gl_report_id_list is null as has_gl_generation_error,

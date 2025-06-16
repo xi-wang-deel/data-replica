@@ -72,3 +72,7 @@ The entity responsible for paying the payroll, DEEL or the client themselves (SE
 {% docs stg_deel_employment__payroll_events___metadata %}
 Semi-structured data with various information, including exchange rates and currencies for cycles with payment in a currency other than the local currency
 {% enddocs %}
+
+{% docs stg_deel_employment__payroll_events___is_eligible_for_pts_report %}
+Indicates whether the client funds their payroll and the funds are available in PayPro
+{% enddocs %}
