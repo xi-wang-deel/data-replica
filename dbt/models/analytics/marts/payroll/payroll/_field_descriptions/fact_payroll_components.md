@@ -73,3 +73,11 @@ Don't have the timestamp of the actual mapping so the field is considering the c
 {% docs fact_payroll_components__list_allowed_unit_of_measure %}
 List of allowed units for a specific payroll component
 {% enddocs %}
+
+{% docs fact_payroll_components__last_payroll_report_submitted_at %}
+Last client payroll report submission date for an specific entity
+{% enddocs %}
+
+{% docs fact_payroll_components__last_regular_cycle_start_date %}
+Last regular cycle start date for an specific entity
+{% enddocs %}

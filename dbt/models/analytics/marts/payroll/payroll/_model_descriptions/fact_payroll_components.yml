@@ -107,3 +107,11 @@ models:
       - name: list_allowed_unit_of_measure
         description: |
           {{ doc("fact_payroll_components__list_allowed_unit_of_measure") }}
+
+      - name: last_payroll_report_submitted_at
+        description: |
+          {{ doc("fact_payroll_components__last_payroll_report_submitted_at") }}
+
+      - name: last_regular_cycle_start_date
+        description: |
+          {{ doc("fact_payroll_components__last_regular_cycle_start_date") }}

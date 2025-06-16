@@ -41,6 +41,24 @@ entity_first_regular_cycle as (
     group by 1
 ),
 
+entities__last_regular_cycles as (
+    select
+        payroll_legal_entity_id,
+        max(cycle_start_date) as last_regular_cycle_start_date
+    from {{ ref('fact_payroll_cycles') }}
+    where
+        payroll_event_type = 'REGULAR'
+    group by 1
+),
+
+entities__last_payroll_report_submission as (
+    select
+        payroll_legal_entity_id,
+        max(last_payroll_submitted_at) as last_payroll_report_submitted_at
+    from {{ ref('fact_payroll_cycles') }}
+    group by 1
+),
+
 first_payroll_component as (
     select
         legal_entity_id,
@@ -110,11 +128,13 @@ final as (
             as is_component_mapped_in_onboarding,
 
         -- Dates
+        lrc.last_regular_cycle_start_date,
 
         -- Timestamps
         first_comp.first_payroll_component_created_at,
         iff(lems.is_legal_entity_mapped, lems.created_at, null) as entity_mapped_at, --don't have the actual mapping timestamp but created at is a good proxy after discussing with eng team
-        pc.created_at as payroll_component_created_at
+        pc.created_at as payroll_component_created_at,
+        lprs.last_payroll_report_submitted_at
 
     from {{ ref('dim_legal_entity') }} as le
         left join payroll_components as pc
@@ -131,6 +151,10 @@ final as (
             on le.legal_entity_id = first_comp.legal_entity_id
         left join categories_enriched as ce
             on pc.payroll_component_sub_category_id = ce.payroll_component_sub_category_id
+        left join entities__last_regular_cycles as lrc
+            on le.legal_entity_id = lrc.payroll_legal_entity_id
+        left join entities__last_payroll_report_submission as lprs
+            on le.legal_entity_id = lprs.payroll_legal_entity_id
 )
 
 select *
