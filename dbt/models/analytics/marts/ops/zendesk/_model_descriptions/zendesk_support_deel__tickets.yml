@@ -882,6 +882,18 @@ models:
       description: |
         {{ doc("zendesk_support_deel__tickets__number_of_hrx_public_comments") }}
 
+    - name: number_of_attachments
+      description: |
+        {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_attachments") }}
+
+    - name: number_of_agent_attachments
+      description: |
+        {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_agent_attachments") }}
+
+    - name: number_of_requester_attachments
+      description: |
+        {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_requester_attachments") }}
+
     - name: opening_team_identity
       description: |
         {{ doc("zendesk_support_deel_tickets__opening_team_identity") }}
@@ -1101,6 +1113,14 @@ models:
     - name: tags_to_exclude_for_cx
       description: |
         {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_to_be_excluded_for_cx") }}
+
+    - name: tags_inhouse_support_chat
+      description: |
+        {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_inhouse_support_chat") }}
+
+    - name: tags_copilot_suggestion_inserted
+      description: |
+        {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_copilot_suggestion_inserted") }}
 
     - name: team_assigned_atm_incident_raised
       description: |

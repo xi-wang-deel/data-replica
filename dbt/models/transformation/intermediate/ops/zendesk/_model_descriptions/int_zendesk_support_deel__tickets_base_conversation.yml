@@ -67,6 +67,10 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__tickets_base_conversation__type") }}
 
+      - name: number_of_attachments
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_base_conversation__number_of_attachments") }}
+
       - name: consecutive_comments_by_user_after_2hs
         description: |
           {{ doc("int_zendesk_support_deel__tickets_base_conversation__consecutive_comments_by_user_after_2hs") }}

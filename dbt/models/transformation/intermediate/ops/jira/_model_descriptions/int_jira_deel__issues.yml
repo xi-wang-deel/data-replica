@@ -469,6 +469,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_15142_number_of_questions_escalated") }}
 
+      - name: customfield_14061_select_the_applicable_solution
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_14061_select_the_applicable_solution") }}
+
       - name: customfield_12850_sfdc_link
         description: |
           {{ doc("int_jira_deel_issues__customfield_12850_sfdc_link") }}

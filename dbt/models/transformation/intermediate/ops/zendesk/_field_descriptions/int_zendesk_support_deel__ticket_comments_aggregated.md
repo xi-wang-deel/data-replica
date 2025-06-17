@@ -107,3 +107,16 @@ The total number of internal comments left on the ticket by an agent.
 {% docs int_zendesk_support_deel__ticket_comments_aggregated__number_of_requester_internal_comments %}
 The total number of internal comments left on the ticket by the requester.
 {% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_comments_aggregated__number_of_attachments %}
+The total number of attachments left on the ticket by agents or requesters.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_comments_aggregated__number_of_agent_attachments %}
+The total number of attachments left on the ticket by an agent.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_comments_aggregated__number_of_requester_attachments %}
+The total number of attachments left on the ticket by the requester.
+{% enddocs %}
+

@@ -27,6 +27,9 @@ public_comments_aggregated as (
         count(*) as number_of_public_comments,
         count(case when role = 'agent' then ticket_id end) as number_of_agent_public_comments,
         count(case when role = 'end-user' then ticket_id end) as number_of_requester_public_comments,
+        sum(number_of_attachments) as number_of_attachments,
+        sum(case when role = 'agent' then number_of_attachments end) as number_of_agent_attachments,
+        sum(case when role = 'end-user' then number_of_attachments end) as number_of_requester_attachments,
         count(case when body ilike any ('%employee%', '%experience%') then 1 end) as number_of_hrx_public_comments
 
     from base_conversation
@@ -81,6 +84,9 @@ final as (
         coalesce(i.number_of_internal_comments, 0) as number_of_internal_comments,
         coalesce(i.number_of_agent_internal_comments, 0) as number_of_agent_internal_comments,
         coalesce(i.number_of_requester_internal_comments, 0) as number_of_requester_internal_comments,
+        coalesce(p.number_of_attachments, 0) as number_of_attachments,
+        coalesce(p.number_of_attachments, 0) as number_of_agent_attachments,
+        coalesce(p.number_of_requester_attachments, 0) as number_of_requester_attachments,
 
         -- Timestamps
         p.first_public_comment_created_at,

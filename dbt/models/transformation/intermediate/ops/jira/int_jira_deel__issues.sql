@@ -631,6 +631,7 @@ final as ( -- final to combine all CTEs
         try_to_number(aifhf.number_of_questions_processed) as number_of_questions_processed,
         try_to_number(aifhf.number_of_questions_in_questionnaire) as number_of_questions_in_questionnaire,
         try_to_number(aifhf.customfield_15142_number_of_questions_escalated) as customfield_15142_number_of_questions_escalated,
+        aifhf.customfield_14061_select_the_applicable_solution,
         aifhf.customfield_12850_sfdc_link,
         aifhf.customfield_21136_google_drive_link,
         aifhf.customfield_21137_skypher_link,

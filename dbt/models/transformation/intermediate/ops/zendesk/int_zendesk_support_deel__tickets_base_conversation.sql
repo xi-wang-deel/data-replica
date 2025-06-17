@@ -11,6 +11,28 @@ with zd_users as (
     from {{ ref('int_zendesk_support_deel__users') }}
 ),
 
+ticket_comments as (
+    select *
+    from {{ ref('stg_zendesk_support_deel__tickets_comments') }}
+),
+
+attachments as (
+    select *
+    from {{ ref('stg_zendesk_support_deel__tickets_comment_attachment') }}
+),
+
+comments_has_attachments as (
+    select
+        tc.ticket_id,
+        tc.comment_id,
+        count(att.attachment_id) as number_of_attachments
+    from
+        ticket_comments as tc
+    left join attachments as att
+        on tc.comment_id = att.ticket_comment_id
+    group by 1, 2
+),
+
 base_conversation as (
     select
         tc.comment_id::string as message_id,
@@ -23,11 +45,14 @@ base_conversation as (
         end as role_base,
         tc.user_id,
         'comment' as type,
-        tc.is_public
+        tc.is_public,
+        attach.number_of_attachments
     from
-        {{ ref('stg_zendesk_support_deel__tickets_comments') }} as tc
+        ticket_comments as tc
         left join {{ ref('stg_zendesk_support_deel__tickets') }} as t
             on tc.ticket_id = t.ticket_id
+        left join comments_has_attachments as attach
+            on tc.comment_id = attach.comment_id
         left join zd_users as u
             on tc.user_id = u.user_id
     union all
@@ -39,7 +64,8 @@ base_conversation as (
         tchat.actor_type as role_base,
         tchat.actor_id as user_id,
         'chat' as type,
-        true as is_public
+        true as is_public,
+        iff(tchat.type = 'ChatFileAttachment', 1, 0) as number_of_attachments
     from
         {{ ref('stg_api_zendesk_support_deel__ticket_audit_event_history') }} as tchat
     where tchat.actor_type in ('agent', 'end-user') and tchat.type in ('ChatMessage', 'ChatFileAttachment')
@@ -101,6 +127,7 @@ final as (
 
 
         -- Numerics
+        conversation.number_of_attachments,
         -- Count rows within each consecutive_comment_group for consecutive comments by the same user_id after 2 hours
         row_number()
             over (partition by conversation.ticket_id, conversation.consecutive_comment_group order by conversation.created)

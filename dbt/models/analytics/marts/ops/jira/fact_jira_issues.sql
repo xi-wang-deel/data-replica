@@ -334,6 +334,7 @@ final as (
         issues.number_of_questions_processed,
         issues.number_of_questions_in_questionnaire,
         issues.customfield_15142_number_of_questions_escalated,
+        issues.customfield_14061_select_the_applicable_solution,
         issues.customfield_12850_sfdc_link,
         issues.customfield_21136_google_drive_link,
         issues.customfield_21137_skypher_link,

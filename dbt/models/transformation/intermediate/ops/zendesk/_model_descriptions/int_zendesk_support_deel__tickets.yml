@@ -700,6 +700,18 @@ models:
         description: |
           {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_dsat") }}
 
+      - name: tags_inhouse_support_chat
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_inhouse_support_chat") }}
+
+      - name: tags_is_tagged_copilot_loaded
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_tags_is_tagged_copilot_loaded") }}
+
+      - name: tags_copilot_suggestion_inserted
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_copilot_suggestion_inserted") }}
+
       - name: is_deescalated_to_cx_by_hrx
         description: |
           {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_hrx_support_separate_customer_escalation") }}

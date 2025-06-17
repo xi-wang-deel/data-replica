@@ -1,0 +1,101 @@
+version: 2
+
+models:
+  - name: stg_intryc_deel__disputes
+    config:
+      group: ops
+
+    description: |
+      Model Description: Table from  S3 Bucket with Intryc agent disputes on evaluations .
+
+    columns:
+      - name: dispute_id
+        description: |
+          {{ doc("stg_intryc_deel__disputes__dispute_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: intryc_ticket_id
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__intryc_ticket_id") }}
+
+      - name: schedule_run_id
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__schedule_run_id") }}
+
+      - name: zendesk_ticket_id
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__zendesk_ticket_id") }}
+
+      - name: evaluation_id
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__evaluation_id") }}
+
+      - name: dispute_status
+        description: |
+          {{ doc("stg_intryc_deel__disputes__dispute_status") }}
+
+      - name: dispute_outcome
+        description: |
+          {{ doc("stg_intryc_deel__disputes__dispute_outcome") }}
+
+      - name: disputant_name
+        description: |
+          {{ doc("stg_intryc_deel__disputes__disputant_name") }}
+
+      - name: disputant_email
+        description: |
+          {{ doc("stg_intryc_deel__disputes__disputant_email") }}
+
+      - name: evaluator_name
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__evaluator_name") }}
+
+      - name: evaluator_email
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__evaluator_email") }}
+
+      - name: resolved_by_name
+        description: |
+          {{ doc("stg_intryc_deel__disputes__resolved_by_name") }}
+
+      - name: resolved_by_email
+        description: |
+          {{ doc("stg_intryc_deel__disputes__resolved_by_email") }}
+
+      - name: metadata_filename
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__metadata_filename") }}
+
+      - name: metadata_file_row_number
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__metadata_file_row_number") }}
+
+      - name: is_accepted
+        description: |
+          {{ doc("stg_intryc_deel__disputes__is_accepted") }}
+
+      - name: metadata_file_last_modified_at
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__metadata_file_last_modified_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_intryc_deel__disputes__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_intryc_deel__disputes__updated_at") }}
+
+      - name: submitted_at
+        description: |
+          {{ doc("stg_intryc_deel__disputes__submitted_at") }}
+
+      - name: run_at
+        description: |
+          {{ doc("stg_intryc_deel__disputes__run_at") }}
+
+      - name: metadata_file_last_modified_at
+        description: |
+          {{ doc("stg_intryc_deel__disputes__metadata_file_last_modified_at") }}

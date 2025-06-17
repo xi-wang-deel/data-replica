@@ -453,6 +453,9 @@ final as (
         tg.is_tagged_cx_dsat_followup_created,
         tg.is_tagged_phone_support_dsat_ticket,
         tg.is_tagged_dsat,
+        tg.is_tagged_inhouse_support_chat as tags_inhouse_support_chat,
+        tg.is_tagged_copilot_loaded as tags_is_tagged_copilot_loaded,
+        tg.is_tagged_copilot_suggestion_inserted as tags_copilot_suggestion_inserted,
         tg.is_tagged_hrx_support_separate_customer_escalation as is_deescalated_to_cx_by_hrx,
         tg.is_tagged_escalation_declined as is_declined_escalation_ticket,
 

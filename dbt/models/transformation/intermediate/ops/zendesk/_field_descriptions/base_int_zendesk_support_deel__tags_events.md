@@ -1032,6 +1032,18 @@ Indicates whether the ticket is tagged as EOR quote or amendment
 Category for pod priority
 {% enddocs %}
 
+{% docs base_int_zendesk_support_deel__tags_events__is_tagged_inhouse_support_chat %}
+Indicates whether the ticket is tagged as coming from Deel Inbox
+{% enddocs %}
+
+{% docs base_int_zendesk_support_deel__tags_events__is_tagged_tags_is_tagged_copilot_loaded %}
+These are tickets where the copilot app loads on an open ticket, and the agent clicks save
+{% enddocs %}
+
+{% docs base_int_zendesk_support_deel__tags_events__is_tagged_copilot_suggestion_inserted %}
+These are tickets that  had at least 1 agent clicking “Insert suggested answer” from Copilot
+{% enddocs %}
+
 {% docs base_int_zendesk_support_deel__tags_events__is_escalated_to_l2_support_escalated %}
 Category for L2 support escalation
 {% enddocs %}

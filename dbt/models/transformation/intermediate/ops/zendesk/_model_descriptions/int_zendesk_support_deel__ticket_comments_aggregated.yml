@@ -115,3 +115,15 @@ models:
       - name: number_of_agent_internal_comments
         description: |
           {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_agent_internal_comments") }}
+
+      - name: number_of_attachments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_attachments") }}
+
+      - name: number_of_agent_attachments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_agent_attachments") }}
+
+      - name: number_of_requester_attachments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_requester_attachments") }}

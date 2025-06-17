@@ -49,6 +49,10 @@ Rolling count of the number of consecutive comments left by the same user_id aft
 This can be used to identify followup messages sent by the agent or the requester due to lack of response.
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__tickets_base_conversation__number_of_attachments %}
+Total number of attachments sent in the message.
+{% enddocs %}
+
 {% docs int_zendesk_support_deel__tickets_base_conversation__is_user_followup_after_2hs %}
 Boolean to indicate if this message is a followup by the same user, more than 2 hours since their previous message with no reply in between.
 {% enddocs %}

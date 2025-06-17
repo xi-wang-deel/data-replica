@@ -566,6 +566,18 @@ models:
         description: |
           {{ doc("base_int_zendesk_support_deel__tags_events__pod_priority_case") }}
 
+      - name: is_tagged_inhouse_support_chat
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_inhouse_support_chat") }}
+
+      - name: is_tagged_tags_is_tagged_copilot_loaded
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_tags_is_tagged_copilot_loaded") }}
+
+      - name: is_tagged_copilot_suggestion_inserted
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_copilot_suggestion_inserted") }}
+
       - name: csat_score_min_at
         description: |
           {{ doc("base_int_zendesk_support_deel__tags_events__csat_score_min_at") }}

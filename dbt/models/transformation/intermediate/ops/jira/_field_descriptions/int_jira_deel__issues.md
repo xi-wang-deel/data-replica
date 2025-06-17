@@ -490,6 +490,13 @@ Source: JIRA customfield_15142 -
 Business Owner: abdur.siddiqui@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_14061_select_the_applicable_solution %}
+RSD Project: Select the Applicable Solution -
+label: RSD - Select the Applicable Solution
+Source: JIRA customfield_14061 -
+Business Owner: abdur.siddiqui@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__customfield_12850_sfdc_link %}
 RSD Project: RFP - SFDC Link -
 label: RFP - SFDC Link
