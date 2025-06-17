@@ -125,3 +125,81 @@
   named_range: Roster_ingestion
   schedule: DAYS_01
   owner: people
+
+- table_name: paid_platforms_campaign_name_mapping
+  sheet_url: https://docs.google.com/spreadsheets/d/1iQkhh75TMBy5sH8YsaxEhw07y1vcNj7UDCqn8MQriWg/edit?gid=98142508#gid=98142508
+  named_range: Fivetran
+  schedule: DAYS_01
+  owner: marketing
+
+- table_name: paygroup_cases_input
+  sheet_url: https://docs.google.com/spreadsheets/d/1hsN98nz-sxaYoej1IxWNAnLzpNJr3_yYz3sgJj7cj8o/edit?gid=1136222637#gid=1136222637
+  named_range: paygroup_cases
+  schedule: DAYS_01
+  owner: data_platform
+
+- table_name: paygroup_managed_payroll_input
+  sheet_url: https://docs.google.com/spreadsheets/d/1iLEpPLbTc0ryIklV8jllWljTlKQ0TuTj0a-fFUx_SF4/edit?gid=0#gid=0
+  named_range: month_entity_level_data
+  schedule: DAYS_01
+  owner: data_platform
+
+- table_name: payment_rfis
+  sheet_url: https://docs.google.com/spreadsheets/d/1P8ZqEci9veva1ut0w7spK7xwo-uGkB9oEXKZHOQ-Ucw/edit?gid=0#gid=0
+  named_range: fivetran
+  schedule: HOURS_06
+  owner: data_platform
+
+- table_name: payspace_managed_payroll_input
+  sheet_url: https://docs.google.com/spreadsheets/d/1hsN98nz-sxaYoej1IxWNAnLzpNJr3_yYz3sgJj7cj8o/edit?gid=183831314#gid=183831314
+  named_range: payspace_managed_payroll
+  schedule: DAYS_01
+  owner: data_platform
+
+- table_name: payspace_professional_services_input
+  sheet_url: https://docs.google.com/spreadsheets/d/1hsN98nz-sxaYoej1IxWNAnLzpNJr3_yYz3sgJj7cj8o/edit?gid=0#gid=0
+  named_range: payspace_professional_services
+  schedule: DAYS_01
+  owner: data_platform
+
+- table_name: peoplemanagingpeople_listicle_campaign_name_matching
+  sheet_url: https://docs.google.com/spreadsheets/d/1iQkhh75TMBy5sH8YsaxEhw07y1vcNj7UDCqn8MQriWg/edit?gid=98142508#gid=98142508
+  named_range: Fivetran
+  schedule: DAYS_01
+  owner: marketing
+
+- table_name: revenue_forecast_input
+  sheet_url: https://docs.google.com/spreadsheets/d/1YTKUASweIV7X5hGpnIu6X1dgZB5kdyJE94-kP_KLPFA/edit?gid=0#gid=0
+  named_range: reve_forecast
+  schedule: HOURS_01
+  owner: data_platform
+
+- table_name: revenues_manual_input
+  sheet_url: https://docs.google.com/spreadsheets/d/1UvfUvWxMkoUa0vxzjRB2WFZ5SmUO7DKBew5XGplCLoE/edit?gid=0#gid=0
+  named_range: revenues
+  schedule: HOURS_01
+  owner: finance
+
+- table_name: rpt_safeguard_revenues
+  sheet_url: https://docs.google.com/spreadsheets/d/1g7b3mqYbmtRLScv0C9OT9uIypkpRwDNqaCobiAWRotM/edit?gid=0#gid=0
+  named_range: fivetran_ingestion
+  schedule: HOURS_01
+  owner: data_platform
+
+- table_name: search_keywords_product_code_mapping
+  sheet_url: https://docs.google.com/spreadsheets/d/1kcv5Wh1z2qzI5y6PmZAtC5sVSwFajf6copGWujUEhh0/edit?gid=1165208963#gid=1165208963
+  named_range: FivetranRange1
+  schedule: HOURS_06
+  owner: data_platform
+
+- table_name: test_ids_on_production
+  sheet_url: https://docs.google.com/spreadsheets/d/1PcUGgp0rDO0GLyzwAeLQwixiA6GZJBACWA9-3ecQNWs/edit?gid=301228077#gid=301228077
+  named_range: fivetran_input
+  schedule: HOURS_06
+  owner: data_platform
+
+- table_name: unrealized_commitment_fees_pre_invoicing
+  sheet_url: https://docs.google.com/spreadsheets/d/1p0R8SMGtEWSpyTjKf7zTat5c0ps-ZO2wXbOy09a01E0/edit?gid=0#gid=0
+  named_range: main
+  schedule: MINUTES_15
+  owner: data_platform
