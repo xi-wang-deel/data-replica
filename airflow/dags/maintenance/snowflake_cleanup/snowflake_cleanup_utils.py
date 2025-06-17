@@ -3,13 +3,12 @@ import json
 from copy import deepcopy
 from datetime import date, timedelta, datetime
 import re
-
+import os
+from snowflake.connector import DictCursor
 from snowflake.connector.errors import ProgrammingError
-
 from deel_custom_packages.utils.aws_utils import S3Interface
 from airflow.providers.amazon.aws.hooks.s3 import S3Hook
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
-from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.utils.slack_utils import slack
 
 from airflow.models import Variable
@@ -29,7 +28,8 @@ TABLES_CONFIG = {
     "group_map": True,
 }
 
-RAW_DB = "raw" if is_prod() else "dev_raw"
+RAW_DB = os.getenv("SNOWFLAKE_RAW_DB", "DEV_RAW")
+ANALYTICS_DB = os.getenv("SNOWFLAKE_ANALYTICS_DB", "DEV_ANALYTICS")
 
 OBSOLETE_TABLES = """
 with cte_latest_invocation as (select distinct invocation_id
@@ -88,6 +88,15 @@ DROPPED_OBJ_SLACK_ALERT_TEMPLATE = """
 *Object List:*
 ```{dropped_objects}```
 """
+
+
+def read_sql_file(file_name: str):
+    """
+    Reads a SQL file and returns its content as a string.
+    """
+    filepath = os.path.join(os.path.dirname(__file__), "sql", file_name)
+    with open(filepath, "r") as file:
+        return file.read()
 
 
 def get_columns_list(data: dict):
@@ -359,71 +368,47 @@ def find_empty_schemas_across_databases(role, warehouse, databases):
     - Dictionary containing the database names and the corresponding list of empty schemas
     """
 
-    empty_schemas = {}
+    empty_schemas = []
 
+    # Generate string of databases for SQL query
+    clean_up_databases = "'" + "','".join(databases).upper() + "'"
+
+    #  Create a temp table to hold all schema objects
+    all_objects_query = read_sql_file("create_all_schema_objects_temp_tbl.sql").format(
+        analytics_db=ANALYTICS_DB,
+        clean_up_databases=clean_up_databases
+    )
+    find_empty_schemas_sql = read_sql_file(
+        "find_empty_schemas.sql"
+    )
     # Establish a Snowflake connection
-
     with snowflake_connection() as conn:
 
-        cursor = conn.cursor()
+        cursor = conn.cursor(DictCursor)
 
         conn.cursor().execute(f"USE ROLE {role}")
         conn.cursor().execute(f"USE warehouse {warehouse}")
+        conn.cursor().execute(all_objects_query)
 
         try:
             for database in databases:
                 # Step 1: Switch to the database
                 conn.cursor().execute(f"USE DATABASE {database}")
 
-                print(f"Checking schemas in database: {database}")
+                log.info(f"Checking schemas in database: {database}...")
 
-                # Step 2: Retrieve all schemas in the specified database
-                cursor.execute(
-                    """
-                    SELECT schema_name
-                    FROM information_schema.schemata
-                """
-                )
+                # Step 2: Get all empty schemas in the current database
+                db_empty_schemas = cursor.execute(find_empty_schemas_sql.format(
+                    db=database,
+                    analytics_db=ANALYTICS_DB
+                )).fetchall()
+                empty_schemas += [f"{row['FULL_SCHEMA_NAME']}" for row in db_empty_schemas]
 
-                schemas = cursor.fetchall()
-
-                # Step 3: Check each schema if it's empty
-                empty_schemas_in_database = []
-                for schema in schemas:
-                    schema_name = schema[0]
-                    if schema_name.upper() in ["INFORMATION_SCHEMA"]:
-                        continue
-
-                    # Check if the schema contains any tables or views
-                    cursor.execute(
-                        f"""
-                        SELECT COUNT(*)
-                        FROM information_schema.tables
-                        WHERE table_schema = '{schema_name}'
-                    """
-                    )
-                    table_count = cursor.fetchone()[0]
-
-                    cursor.execute(
-                        f"""
-                        SELECT COUNT(*)
-                        FROM information_schema.views
-                        WHERE table_schema = '{schema_name}'
-                    """
-                    )
-                    view_count = cursor.fetchone()[0]
-
-                    # If there are no tables or views, consider the schema empty
-                    if table_count == 0 and view_count == 0:
-                        print(f"Empty schema: {schema_name} in database {database}")
-                        empty_schemas_in_database.append(database + "." + schema_name)
-
-                # Step 4: Add empty schemas from this database to the dictionary
-                if empty_schemas_in_database:
-                    empty_schemas[database] = empty_schemas_in_database
+                log.info(f"Found {len(db_empty_schemas)} empty schemas in database {database}.")
 
         except ProgrammingError as e:
-            print(f"Failed to retrieve schemas in database {database}. Error: {e}")
+            log.info(f"Failed to retrieve schemas in database {database}.")
+            raise e
 
         finally:
             # Close the cursor and connection
@@ -431,6 +416,121 @@ def find_empty_schemas_across_databases(role, warehouse, databases):
             conn.close()
 
     return empty_schemas
+
+
+def get_expired_schemas(role, warehouse, databases):
+    """
+    Function to get expired schemas in Snowflake where the schema name contains an expiry date
+    and the expiry date has passed.
+
+    Parameters:
+    - role: Snowflake role to use
+    - warehouse: Snowflake warehouse to use
+    - databases: List of Snowflake databases to query schemas
+    """
+    expired_schemas = []
+    # Establish a Snowflake connection
+    with snowflake_connection() as conn:
+        cursor = conn.cursor(DictCursor)
+
+        conn.cursor().execute(f"USE ROLE {role}")
+        conn.cursor().execute(f"USE warehouse {warehouse}")
+
+        try:
+            for database in databases:
+                # Retrieve all expired empty schemas in the specified database.
+                db_expired_schemas = cursor.execute(
+                    f"""
+                    SELECT concat_ws('.', catalog_name, schema_name) as full_schema_name
+                    FROM {database}.information_schema.schemata
+                    WHERE schema_name ilike '%__empty_drop_on_%'
+                    AND regexp_substr(schema_name, '\\\\d{{8}}$') <= TO_CHAR(CURRENT_DATE(), 'YYYYMMDD')
+                """
+                ).fetchall()
+
+                expired_schemas += [schema["FULL_SCHEMA_NAME"] for schema in db_expired_schemas]
+
+        except ProgrammingError as e:
+            log.info("Error while querying schemas:")
+            raise e
+
+        finally:
+            cursor.close()
+            conn.close()
+
+    return expired_schemas
+
+
+def rename_empty_schemas(role, warehouse, empty_schemas):
+    """Function to rename empty schemas in Snowflake.
+    Parameters:
+    - role: Snowflake role to use
+    - warehouse: Snowflake warehouse to use
+    - empty_schemas: List of empty schemas to rename
+    """
+    # Establish a Snowflake connection
+    with snowflake_connection() as conn:
+        cursor = conn.cursor()
+
+        conn.cursor().execute(f"USE ROLE {role}")
+        conn.cursor().execute(f"USE warehouse {warehouse}")
+
+        try:
+            for schema in empty_schemas:
+                # Step 1: Rename the empty schema
+                expiry_date = (date.today() + timedelta(days=7)).strftime('%Y%m%d')
+                new_schema_name = f"{schema}__empty_drop_on_{expiry_date}"
+                rename_schema_sql = f"ALTER SCHEMA {schema} RENAME TO {new_schema_name}"
+                log.info(f"Renaming schema: {schema} to {new_schema_name}")
+                cursor.execute(rename_schema_sql)
+
+        except ProgrammingError as e:
+            log.info("Error while renaming schemas:")
+            raise e
+
+        finally:
+            # Close the cursor and connection
+            cursor.close()
+            conn.close()
+
+
+def drop_expired_schemas(role, warehouse, databases):
+    """
+    Function to drop empty schemas in Snowflake where the schema name contains an expiry date
+    and the expiry date has passed.
+
+    Parameters:
+    - role: Snowflake role to use
+    - warehouse: Snowflake warehouse to use
+    """
+    expired_schemas = get_expired_schemas(role, warehouse, databases)
+
+    with snowflake_connection() as conn:
+        cursor = conn.cursor(DictCursor)
+
+        conn.cursor().execute(f"USE ROLE {role}")
+        conn.cursor().execute(f"USE warehouse {warehouse}")
+
+        try:
+            if len(expired_schemas) == 0:
+                log.info("No expired schemas found.")
+                return
+
+            # Retrieve all schemas in all databases except INFORMATION_SCHEMA
+            for schema in expired_schemas:
+                log.info(f"Dropping expired schema: {schema}")
+                cursor.execute(f"DROP SCHEMA IF EXISTS {schema}")
+
+            log.info(f"Dropped {len(expired_schemas)} expired schemas.")
+            log.info("In case of issues restore it with UNDROP SCHEMA <schema_name> command.")
+
+        except ProgrammingError as e:
+            log.info("Error while querying schemas:")
+            raise e
+
+        finally:
+            cursor.close()
+            conn.close()
 
 
 def drop_expired_tables(role, warehouse, database):
@@ -482,24 +582,23 @@ def drop_expired_tables(role, warehouse, database):
                 if match:
                     date_str = match.group(1)  # Extract the date (YYYYMMDD)
 
-                    # Convert the date string (YYYYMMDD) to a date object
                     table_date = datetime.strptime(date_str, "%Y%m%d").date()
 
                     # If the table date is less than the current date, drop the table
                     if table_date <= current_date:
-                        print(f"Dropping table: {table_name}, Table Date: {table_date}")
+                        log.info(f"Dropping table: {table_name}, Table Date: {table_date}")
                         cursor.execute(
                             f"DROP TABLE {database}.{schema_name}.{table_name}"
                         )
                     else:
-                        print(
+                        log.info(
                             f"Table {table_name} is not expired. Table Expiry Date: {table_date}"
                         )
                 else:
-                    print(f"Table {table_name} does not match the naming convention.")
+                    log.info(f"Table {table_name} does not match the naming convention.")
 
         except ProgrammingError as e:
-            print(f"Error while querying tables: {e}")
+            log.info(f"Error while querying tables: {e}")
 
         finally:
             # Close the cursor and connection

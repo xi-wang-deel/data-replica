@@ -15,6 +15,8 @@ from maintenance.snowflake_cleanup.snowflake_cleanup_utils import (
     find_broken_views_across_databases,
     find_empty_schemas_across_databases,
     drop_expired_tables,
+    rename_empty_schemas,
+    drop_expired_schemas,
 )
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
@@ -178,11 +180,33 @@ def main():
             """
             drop empty schemas
             """
+            role = "TRANSFORMER"
+            warehouse = "TRANSFORMING"
+
+            if not is_prod():
+                role = "DEVELOPER"
+                warehouse = "DEV"
+
             empty_schemas = find_empty_schemas_across_databases(
-                "monitoring",
-                "monitoring",
+                role,
+                warehouse,
                 [db.replace("'", "") for db in params["cleanup_dbs"]],
             )
+
+            if empty_schemas:
+                log.info("Empty schemas found! Renaming them...")
+                rename_empty_schemas(
+                    role,
+                    warehouse,
+                    empty_schemas,
+                )
+
+            drop_expired_schemas(
+                role,
+                warehouse,
+                [db.replace("'", "") for db in params["cleanup_dbs"]],
+            )
+
             log.info(empty_schemas)
             log.info("drop_empty_schemas run successfully.")
 
