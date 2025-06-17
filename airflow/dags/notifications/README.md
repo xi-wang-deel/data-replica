@@ -19,9 +19,9 @@ Our Slack Notification System is created through a python script. This script re
 | `owner`              | ✔        | The first and last name of the author of the alert                                                    | Useful if we need to reach out to you and to identify your dags on Airflow UI.                                                                                                                                                                       |
 | `schedule_interval`  | ✔        | This is the schedule interval to run the dag in cron syntax                                           | We recommend using `@hourly`, `@daily`, `@weekly`, `@monthly` or refer to [cron guru](https://crontab.guru/) for a more specific schedule.                                                                                                           |
 | `type`               | ✔        | A valid slack alert type.                                                                             | See types below.                                                                                                                                                                                                                                     |
-| `channel`*           | ✔        | This is the channel ID where you want to send the alert. If you are still testing, use your slack ID. | To get your slack ID, click on your profile in slack and copy Member ID as shown below. Be sure it is an eleven charecter long string starting with U.                                                                                               |
+| `channel`           | ✔        | This is the channel ID where you want to send the alert. If you are still testing, use your slack ID. | To get your slack ID, click on your profile in slack and copy Member ID as shown below. Be sure it is an eleven charecter long string starting with U.                                                                                               |
 | `message`            | ✔        | The message to be sent to the channel                                                                 | If you need to mention a user in you message, write is as `<@UserID>` where UserID is the user's slack ID (Refer above to see how to get it)                                                                                                         | 
-| `query_path`         | ✔        | The query path of the query to be executed which we expect to be in the `alert_queries` folder        |                                                                                                                                                                                                                                                      |
+| `model`         | ✔        | The dbt model to be executed. We expect this model to be in `outbound_integration.dbt_slack_alerts` schema. It is best if you make it a view so that the query is run at runtime.        |                                                                                                                                                                                                                                                      |
 | `dbt_command`        |          | A dbt command to be run before the alert is executed                                                  |                                                                                                                                                                                                                                                      |
 | `slack_users_column` |          | Specify a column name to use for aggregating internal Deel slack_user_id's                            | The aggregated list of users is appended to the bottom of the alert message as a `cc:`                                                                                                                                                               |
 | `slack_users_column_type` |          | The type of `slack_users_column`. It is either string or `array`                            | This is useful in the `send_query_results_loop` alert type when you want to tag more than one user. To achieve this, user `array_agg` funtion to aggregate the list of slack user IDs to be tagge. It is best to do a distinct and ordered array aggegate to avoid duplicates                                                                                                                                                            |
@@ -60,7 +60,7 @@ Below is the configuration for an example alert. This is specified in the `slack
         OMG! Okay, its happening, everybody stay calm!
         What's the procedure?
         Everybody stay calm!
-      query_path: alert_queries/examples/send_if_true.sql
+      model: alert_send_if_true
 </pre>
 
 This alert has a query specified as <a href="https://github.com/letsdeel/data/blob/master/airflow/dags/notifications/alert_queries/examples/send_if_true.sql">send_if_true</a>. After execution, this alert will send the message output if the query returns the value TRUE. Here is an example of the alert in Slack:
@@ -84,7 +84,7 @@ This alert has a query specified as <a href="https://github.com/letsdeel/data/bl
       schedule_interval: '@weekly'
       channel: C06E8Q1SF1R
       message: 'OMG! Okay, its happening, everybody stay calm!'
-      query_path: alert_queries/examples/send_query_results.sql
+      model: alert_send_query_results
       slack_users_column: slack_user_id
 </pre>
 
@@ -110,7 +110,7 @@ On execution, all the columns except the <code>slack_user_id</code> are sent in 
       schedule_interval: '@weekly'
       channel: C06E8Q1SF1R
       message: 'OMG! Okay, its happening, everybody stay calm!'
-      query_path: alert_queries/examples/send_query_results.sql
+      model: alert_send_query_results
       slack_users_column: slack_user_id
 </pre>
 
@@ -132,7 +132,7 @@ On execution, two messages were sent, each tagging the user and attaching the da
       schedule_interval: '@weekly'
       channel: None
       message: This is a test
-      query_path: alert_queries/examples/send_query_results_dm.sql
+      model: alert_send_query_results_dm
       slack_users_column: slack_user_id
 </pre>
 There is less visibility with this type of alert, so make sure you really need to use it, and check the logs to see what happened when the alert runs.
@@ -152,7 +152,7 @@ In the example below, we have an alert configured to send the output of the quer
       schedule_interval: '@weekly'
       channel: C06E8Q1SF1R
       message: ''
-      query_path: alert_queries/examples/query_output_to_message.sql
+      model: alert_query_output_to_message
 </pre>
 See here for the <a href="https://github.com/letsdeel/data/blob/master/airflow/dags/notifications/alert_queries/examples/query_output_to_message.sql">example query</a>, in which we utilize CTEs to grab dynamic values, and a final <code>SELECT</code> statement to print a string output.
 Upon execution, the Slack message keeps the formatting specified in the SQL query. 
@@ -167,19 +167,18 @@ Here is a 🎥 <a href="https://github.com/letsdeel/data/assets/102390158/15bd65
 ## How to Setup an Alert
 To create an alert, update `data/airflow/dags/notifications/slack_alerts_config.yaml` with your alert parameters. You can find details about configurations and alert types above, but here is an example of a slack alert config block.
 ```
-- name: test_[your_name]
-  owner: [your_name]
+- name: test_alert
+  owner: data_platform
   type: send_if_true
   schedule_interval: '@daily'
   channel: [your_slack_id]
   message: <@[your_slack_id]> Congrats on sending an alert!
-  query_path: alert_queries/test_[your_name].sql
+  model: alert_test_model
 ```
+Make sure that
+- name is unique. We will check it in CI, but counter check to ensure no other alert has the same name
+- The owner name exists [here](https://github.com/letsdeel/data/blob/master/dbt/models/groups.yml)
+- the model name exists as model in `outbound_integration.dbt_slack_alerts` schema stored [here](https://github.com/letsdeel/data/tree/master/dbt/models/outbound_integrations/slack_alerts). Ensure you put it in your team's folder and it has DB and schema configured correctly. Ensure you follow the AE standards of creating a model. You can do the model and alert configuration in the same PR.
 
-Next, create a SQL file in the `airflow/dags/notifications/alert_queries/` directory and name it to match your query path. In this example, your file would be named `test_[your_name].sql` and contains the following query:
-```
-select true as value
-```
-This query will always trigger an alert as the value output will always be fixed to `TRUE`.
 
-Once you merge your new alert, go to [airflow UI](https://ff1f63a2-184a-4492-af7d-628733b5b544-vpce.c17.eu-west-1.airflow.amazonaws.com/home) and turn on the dag (You must turn on VPN and log in to AWS to access this). If you do not have access to airflow UI, ask for an account to be created for you in #ask-it channel, but in the meantime, ask reach out to @data-platform team to turn it on for you.
+Once you merge your new alert, go to [airflow UI](https://airflow-webserver.prod.deel/home) and turn on the dag (remember it has a `z_alert` prefix aded to the name you added in the configuration). If you do not have access to airflow UI, follow the instructions [here](https://github.com/letsdeel/data/blob/master/airflow/README.md), but in the meantime, ask reach out to `@data-platform-oncall-engineers` to turn it on for you.
