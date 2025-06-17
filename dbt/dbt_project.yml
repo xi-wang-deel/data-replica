@@ -34,6 +34,7 @@ clean-targets: # directories to be removed by `dbt clean`
 # using the `{{ config(...) }}` macro.
 models:
   snowflake:
+    +copy_grants: true # privileges will be preserved when the model is re-created
     +persist_docs:
       relation: true
       columns: true
