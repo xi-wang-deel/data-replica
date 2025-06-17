@@ -136,6 +136,14 @@ view: fact_payroll_components {
     description: "TRUE if the component was created before the first entity parallel cycle"
   }
 
+  dimension: has_regular_cycle_from_this_month {
+    label: "Has REGULAR cycle from this month"
+    description: "YES for entities with cycle in the current month or next months"
+    type: yesno
+    group_label: "Flags"
+    sql: datediff(month, current_date, ${TABLE}.last_regular_cycle_start_date) >= 0 ;;
+  }
+
   dimension: category_label {
     type: string
     group_label: "Category and Sub Category"
