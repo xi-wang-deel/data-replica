@@ -558,3 +558,7 @@ Difference in days between Funding Updated Date (date when the money was receive
 {% docs fact_payroll_cycles__has_payslip_retrieval_dl %}
 TRUE for cycles with payslip retrieval for Deel Local (PAYSPACE)
 {% enddocs %}
+
+{% docs fact_payroll_cycles__icp_name %}
+Name for the ICP
+{% enddocs %}

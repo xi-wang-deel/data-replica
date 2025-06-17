@@ -72,6 +72,11 @@ scheduled_publish as (
     from {{ ref('stg_deel_public__auto_publish_settings') }}
 ),
 
+icp as (
+    select *
+    from {{ ref('stg_deel_public__icps') }}
+),
+
 calendar_comparison as (
     select
         payroll_event_id,
@@ -632,6 +637,7 @@ final as (
         funding.funding_status,
         pe.fx_destination_currency,
         pe.fx_source_currency,
+        icp.name as icp_name,
 
         -- Numerics
         calendar_comparison.payroll_submission_datediff,
@@ -851,6 +857,8 @@ final as (
             on pe.payroll_event_id = spp.payroll_event_id
         left join payslip_retrieval_deel_local as payslip_dl
             on pe.payroll_event_id = payslip_dl.payroll_event_external_id
+        left join icp
+            on pe.icp_id = icp.icp_id
 )
 
 select *

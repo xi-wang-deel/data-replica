@@ -649,3 +649,7 @@ models:
       - name: is_eligible_for_pts_report
         description: |
           {{ doc("stg_deel_employment__payroll_events___is_eligible_for_pts_report") }}
+
+      - name: icp_name
+        description: |
+          {{ doc("fact_payroll_cycles__icp_name") }}
