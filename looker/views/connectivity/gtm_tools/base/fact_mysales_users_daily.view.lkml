@@ -116,6 +116,12 @@ view: fact_mysales_users_daily {
     sql: ${TABLE}.products ;;
     description: "The products the user is currently responsible (EG EOR/IC)"
   }
+
+  dimension: is_manager {
+    type: yesno
+    sql: ${TABLE}.is_manager ;;
+    description: "Checks if the employee is a manager"
+  }
 #}
 
 }
