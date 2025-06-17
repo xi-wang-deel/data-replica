@@ -515,6 +515,14 @@ view: dim_eor_contracts {
 
   }
 
+  dimension: job_code {
+    type: string
+    group_label: "Onboarding Info"
+    description: "Job Scope"
+    sql: ${TABLE}.sow_job_code ;;
+
+  }
+
   dimension_group: compensation_rate_effective_timezone {
     type: time
     timeframes: [
