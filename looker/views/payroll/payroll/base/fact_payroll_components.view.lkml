@@ -166,16 +166,17 @@ view: fact_payroll_components {
 
   dimension: last_regular_cycle_start_date {
     type: date
-    group_label: "xxx"
+    group_label: "Entity Information"
     sql: ${TABLE}.last_regular_cycle_start_date ;;
-    description: "xx"
+    description: "Last regular cycle start date for an specific entity"
   }
 
   dimension: last_payroll_report_submitted_at {
+    label: "Last Payroll Report Submission Date"
     type: date
-    group_label: "xxx"
+    group_label: "Entity Information"
     sql: ${TABLE}.last_payroll_report_submitted_at ;;
-    description: "xx"
+    description: "Last client payroll report submission date for an specific entity"
   }
 
   dimension_group: payroll_component_created {
