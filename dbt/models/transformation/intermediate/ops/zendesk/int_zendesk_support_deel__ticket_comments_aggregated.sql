@@ -61,7 +61,7 @@ all_comments_aggregated as (
         max(case when role = 'end-user' then created end) as last_requester_comment_created_at,
         listagg(iff(role = 'agent', body, null), ' | ') within group (order by created) as agent_comments_list,
         listagg(iff(role = 'end-user', body, null), ' | ') within group (order by created) as requester_comments_list,
-        listagg(body, ' | ') within group (order by created) as all_comments_list,
+        listagg(body, ' | ') within group (order by created) as all_comments_list
     from base_conversation
     group by 1
 ),
@@ -85,7 +85,7 @@ final as (
         coalesce(i.number_of_agent_internal_comments, 0) as number_of_agent_internal_comments,
         coalesce(i.number_of_requester_internal_comments, 0) as number_of_requester_internal_comments,
         coalesce(p.number_of_attachments, 0) as number_of_attachments,
-        coalesce(p.number_of_attachments, 0) as number_of_agent_attachments,
+        coalesce(p.number_of_agent_attachments, 0) as number_of_agent_attachments,
         coalesce(p.number_of_requester_attachments, 0) as number_of_requester_attachments,
 
         -- Timestamps
