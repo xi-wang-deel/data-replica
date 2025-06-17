@@ -89,7 +89,7 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
                     upper(type) as column_type
                 from table (
                     infer_schema(
-                        location => '@{self.target_snowflake_database}.{self.target_snowflake_schema}.cognism_stage/{stage_prefix}',
+                        location => '@{self.target_snowflake_database}.{self.target_snowflake_schema}.cognism_stage/{stage_prefix}/',
                         file_format => '{self.target_snowflake_database}.{self.target_snowflake_schema}.json_format'
                     )
                 )
@@ -328,6 +328,7 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
                 from content
                 where input_parameters != {'{}'}
                 order by unique_key
+                limit 500000 -- Limiting the number of records to avoid api call limits in a daily basis
             """
 
             yield from snu.execute_lazy_query(
@@ -390,6 +391,7 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
                 from content
                 where input_parameters != {'{}'}
                 order by unique_key
+                limit 500000 -- Limiting the number of records to avoid api call limits in a daily basis
             """
 
             yield from snu.execute_lazy_query(
@@ -772,11 +774,11 @@ class SalesforceSnowflakeEnrichmentHook(BaseHook):
 
         datasets = [
             {
-                "snowflake_stage_prefix": f"{self.enriched_accounts_s3_prefix}/enriched/",
+                "snowflake_stage_prefix": f"{self.enriched_accounts_s3_prefix}/enriched",
                 "snowflake_table": "COGNISM_ENRICHED_SALESFORCE_ACCOUNTS"
             },
             {
-                "snowflake_stage_prefix": f"{self.enriched_accounts_s3_prefix}/failed/",
+                "snowflake_stage_prefix": f"{self.enriched_accounts_s3_prefix}/failed",
                 "snowflake_table": "COGNISM_ENRICHMENT_FAILURES"
             }
         ]
