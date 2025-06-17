@@ -13,6 +13,8 @@ include: "/looker/views/connectivity/ops_workbench/*/*fact_ops_workbench__team_r
 include: "/looker/views/connectivity/ops_workbench/*/*fact_ops_workbench_process_templates.view.lkml"
 include: "/looker/views/connectivity/ops_workbench/*/*fact_ops_workbench_process_steps.view.lkml"
 include: "/looker/views/connectivity/ops_workbench/*/*fact_ops_workbench_task_notes.view.lkml"
+include: "/looker/views/connectivity/ops_workbench/*/*fact_ops_workbench_task_zendesk_tickets.view.lkml"
+include: "/looker/views/connectivity/ops_workbench/*/*fact_ops_workbench_task_jira_issues.view.lkml"
 
 include: "/looker/views/core/*/*dim_contracts.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
@@ -299,6 +301,18 @@ explore: fact_ops_workbench_tasks {
       status,
       count_issues
     ]
+  }
+  join: fact_ops_workbench_task_jira_issues {
+    view_label: "Jira Issues"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_ops_workbench_tasks.task_id} = ${fact_ops_workbench_task_jira_issues.task_id} ;;
+  }
+  join: fact_ops_workbench_task_zendesk_tickets {
+    view_label: "Zendesk Tickets"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_ops_workbench_tasks.task_id} = ${fact_ops_workbench_task_zendesk_tickets.task_id} ;;
   }
 }
 
