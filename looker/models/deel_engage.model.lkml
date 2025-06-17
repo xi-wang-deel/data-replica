@@ -321,4 +321,12 @@ explore: dim_deel_engage_ats_jobs {
     sql_on: ${dim_deel_engage_ats_jobs.organization_id} = ${dim_organization.organization_uuid} ;;
   }
 
+  join: candidate_emails {
+    view_label: "Candidate Emails"
+    from: dim_deel_engage_ats_candidate_emails
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${fact_deel_engage_ats_applications.application_id} = ${candidate_emails.application_id} ;;
+  }
+
 }
