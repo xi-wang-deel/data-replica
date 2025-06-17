@@ -38,7 +38,7 @@ models:
           {{ doc("stg_deel_public__white_label_custom_domain_requests__custom_domain_status") }}
         data_tests:
           - accepted_values:
-              values: ['pending', 'approved']
+              values: ['pending', 'approved', 'finished']
               config:
                 severity: warn
                 meta: {'slack_channel_id': 'C089V7M657X'}
