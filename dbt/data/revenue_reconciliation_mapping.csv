@@ -16,6 +16,7 @@ revenue_stream_id,netsuite_account_number,is_primary_netsuite_account_number
 78,400043,true
 37,400048,true
 115,400048,true
+115,400241,false
 38,400052,true
 144,400052,true
 44,400063,true

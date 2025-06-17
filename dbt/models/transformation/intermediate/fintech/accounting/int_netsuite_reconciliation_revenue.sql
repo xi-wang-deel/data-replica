@@ -1,4 +1,4 @@
--- int_netsuite_reconciliation_revenue
+-- int_netsuite_reconciliation_revenue.sql
 
 {{ config(
     materialized = 'table',
