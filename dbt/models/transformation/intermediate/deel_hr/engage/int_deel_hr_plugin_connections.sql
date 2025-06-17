@@ -72,8 +72,8 @@ platform_plugins as (
     from {{ ref('int_deel_hr_platform_plugin_activity') }} as pp -- full history snapshot of platform plugins
         left join billing as b on
             pp.organization_id = b.organization_id
-            and pp.orgapp_valid_from < {{ coalesce_to_infinity('b.dbt_valid_to') }}
-            and b.dbt_valid_from < {{ coalesce_to_infinity('pp.orgapp_valid_to') }}
+            and pp.row_combination_valid_from < {{ coalesce_to_infinity('b.dbt_valid_to') }}
+            and b.dbt_valid_from < {{ coalesce_to_infinity('pp.row_combination_valid_to') }}
 ),
 
 unioned_plugins as (

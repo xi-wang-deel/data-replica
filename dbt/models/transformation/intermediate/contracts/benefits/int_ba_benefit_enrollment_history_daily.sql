@@ -9,7 +9,7 @@
     tags = ['daily', 'eor']
 ) }}
 
--- General Logic of the model:
+-- General Logic of the model: 
 -- Get the full history from int_ba_contract_benefits_history_unified, which acts as a changelog.
 -- Convert this changelog into a full date spine per benefit by getting the last available value in the changelog per date.
 -- For example: If the changelog has records on June 1 and July 15, all dates in between (June 2, June 3 and so on) will

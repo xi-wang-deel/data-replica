@@ -5,7 +5,7 @@
     target_schema = 'deel_plugins_platform',
     unique_key = 'id',
     strategy = 'check',
-    check_cols = ['status', 'updated_at', '_fivetran_deleted']
+    check_cols = ['status', 'activated_at', '_fivetran_deleted']
   )
 }}
 
