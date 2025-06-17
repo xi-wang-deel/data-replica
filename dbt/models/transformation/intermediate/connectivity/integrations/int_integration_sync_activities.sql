@@ -38,12 +38,9 @@ syncs as (
         integration_name,
         true as was_active,
 
-        -- ats integrations require looking back last 3 months of activity
-        case
-            when integration_category = 'ats' and max(sync_created_at) >= current_date() - interval '3 month' then true
-            when integration_category != 'ats' then null
-            else false
-        end as has_activity_ats_l3m,
+        -- Sync type flags
+        max(case when is_invoice = true then true else false end) as has_invoice_this_month,  -- noqa: ST02
+        max(case when sync_item = 'journal_entry' then true else false end) as has_journal_entry_this_month,  -- noqa: ST02
 
         date_trunc('month', sync_created_at)::date as activity_month,
         min(sync_created_at)::date as first_sync_date
@@ -52,8 +49,8 @@ syncs as (
         is_synced = true
         and integration_category in ('hris', 'accounting', 'ats')
         and (
-            is_invoice = true           -- needed for accounting
-            or sync_item = 'candidate'  -- needed for ats
+            is_invoice = true
+            or sync_item in ('candidate', 'journal_entry')
             or integration_category = 'hris'
         )
     group by integration_id, organization_id, integration_name, integration_category, activity_month
@@ -107,12 +104,22 @@ active_months as (
         spined.build_method,
         coalesce(spined.is_activated, syncs.was_active, false) as is_active_filled,
 
-        -- rolling 3-month activity is applied to ATS integrations
-        -- for other integration categories, monthly actitivity is applied
         case
+            -- active if activated this month or in rolling 3 months synced
             when spined.integration_category = 'ats'
                 then
-                    max(is_active_filled) over (
+                    spined.is_activated = true
+                    or max(is_active_filled) over (
+                        partition by spined.integration_id
+                        order by spined.activity_month
+                        rows between 2 preceding and current row
+                    )
+            -- active if activated this month, or invoice this month, or journal entry in rolling 3 months
+            when spined.integration_category = 'accounting'
+                then
+                    spined.is_activated = true
+                    or coalesce(syncs.has_invoice_this_month, false)
+                    or max(coalesce(syncs.has_journal_entry_this_month, false)) over (
                         partition by spined.integration_id
                         order by spined.activity_month
                         rows between 2 preceding and current row
