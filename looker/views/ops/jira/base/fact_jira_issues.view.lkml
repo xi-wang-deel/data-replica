@@ -4052,6 +4052,17 @@ dimension_group: sla_starting_timer{
     Business Owner: abdur.siddiqui@deel.com."
   }
 
+  dimension: customfield_14061_select_the_applicable_solution {
+    label: "RFP - Number of questions Escalated "
+    group_label: "RSD"
+    type: string
+    sql: ${TABLE}.customfield_14061_select_the_applicable_solution;;
+    description: "RSD Project: Select the Applicable Solution -
+    label: RSD - Select the Applicable Solution
+    Source: JIRA customfield_14061 -
+    Business Owner: abdur.siddiqui@deel.com."
+  }
+
   dimension: customfield_12850_sfdc_link {
     label: "RFP - SFDC Link "
     group_label: "RSD"

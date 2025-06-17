@@ -1820,6 +1820,30 @@ view: tickets{
       description: "The total number of public comments left on the ticket by the HRX team. This metric counts a comment as an HRX public comment only when the comment body contains specific keywords such as 'employee' or 'experience' and is publicly visible."
     }
 
+  dimension: number_of_attachments {
+    group_label: "Attachments"
+    label: "All UserTypes - # Attachments"
+    type: number
+    sql: ${TABLE}.number_of_attachments;;
+    description: "The total number of attachments in the ticket, including those made by agents, requesters, and submitters."
+  }
+
+  dimension: number_of_agent_attachments {
+    group_label: "Attachments"
+    label: "Agent - # Attachments"
+    type: number
+    sql: ${TABLE}.number_of_agent_attachments;;
+    description: "The total number of attachments left on the ticket by an agent."
+  }
+
+  dimension: number_of_requester_attachments {
+    group_label: "Attachments"
+    label: "Requester - # Attachments"
+    type: number
+    sql: ${TABLE}.number_of_requester_attachments;;
+    description: "The total number of attachments left on the ticket by the requester."
+  }
+
     dimension_group: last_agent_public_comment_created_at {
       group_label: "Comments - Public"
       label: "Agent - Last Public Comment At"
@@ -3188,6 +3212,33 @@ view: tickets{
       type: yesno
       sql: ${TABLE}.has_negative_sentiment_tag ;;
       description: "Is true if ticket has the tag: 'negative_sentiment'. Business Owner: Albert Luque"
+    }
+
+    dimension: tags_inhouse_support_chat {
+      group_label: "Tags"
+      label: "Has Inhouse Support Chat Tag?"
+      type: yesno
+      sql: ${TABLE}.tags_inhouse_support_chat ;;
+      description: "Indicates whether the ticket is tagged('inhouse_support_chat') and indicates iis coming from Deel Inbox
+      . Business Owner: Albert Luque"
+    }
+
+    dimension: tags_is_tagged_copilot_loaded {
+      group_label: "Tags"
+      label: "Has Copilot Loaded Tag?"
+      type: yesno
+      sql: ${TABLE}.tags_is_tagged_copilot_loaded ;;
+      description: "These are tickets where the copilot app loads on an open ticket, and the agent clicks save'
+      . Business Owner: Albert Luque"
+    }
+
+    dimension: tags_copilot_suggestion_inserted {
+      group_label: "Tags"
+      label: "Has Copilot Suggestion Inserted Tag?"
+      type: yesno
+      sql: ${TABLE}.tags_copilot_suggestion_inserted ;;
+      description: "These are tickets that  had at least 1 agent clicking “Insert suggested answer” from Copilot'
+    . Business Owner: Albert Luque"
     }
 
     # dimension: has_smb_pooled_scale_tag {
