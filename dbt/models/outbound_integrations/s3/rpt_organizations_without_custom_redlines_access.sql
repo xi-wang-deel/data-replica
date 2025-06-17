@@ -32,7 +32,7 @@ onboarding_opps as (
                 li.product_code = 'EOR'
                 and li.order_form_year = 'Year 1'
                 then li.line_item_quantity
-        end), 0) as eor_contracts_in_onboarding,
+        end), 0) as pipeline_eor_contracts_in_onboarding,
         coalesce(sum(li.expected_mrr * 12), 0)::int as pipeline_arr_in_onboarding
     from {{ ref('salesforce_opportunity_line_items') }} as li
         left join {{ ref('salesforce_opportunities') }} as so
@@ -45,6 +45,18 @@ onboarding_opps as (
     group by all
 ),
 
+onboarding_eor_contracts as (
+    select
+        organization_id,
+        count(distinct contract_oid) as eor_contracts_onboarding
+    from {{ ref('dim_contracts') }}
+    where
+        contract_type = 'eor'
+        and status in ('waiting_for_employee_sign', 'onboarding', 'awaiting_deposit_payment')
+        and is_active_now = false
+    group by all
+),
+
 org_enriched as (
     select
         c.organization_id,
@@ -52,7 +64,8 @@ org_enriched as (
         c.saas_arr,
         coalesce(o.pipeline_arr_in_onboarding, 0) as pipeline_arr_in_onboarding,
         c.eor_contracts_active,
-        coalesce(o.eor_contracts_in_onboarding, 0) as eor_contracts_in_onboarding,
+        coalesce(o.pipeline_eor_contracts_in_onboarding, 0) as pipeline_eor_contracts_in_onboarding,
+        coalesce(e.eor_contracts_onboarding, 0) as eor_contracts_onboarding,
         coalesce(o.is_new_business_opp, false) as has_new_biz_onboarding_opp,
         (
             c.saas_arr -- current saas ARR
@@ -60,7 +73,7 @@ org_enriched as (
             < 7500
 
             and c.eor_contracts_active -- active eor contracts
-            + coalesce(o.eor_contracts_in_onboarding, 0) -- onboarding opps
+            + greatest_ignore_nulls(o.pipeline_eor_contracts_in_onboarding, e.eor_contracts_onboarding, 0) -- onboarding contracts
             <= 1
 
             and c.segment != 'ENT' -- ENT excluded from list
@@ -68,6 +81,8 @@ org_enriched as (
     from customers as c
         left join onboarding_opps as o
             on c.organization_id = o.organization_id
+        left join onboarding_eor_contracts as e
+            on c.organization_id = e.organization_id
 ),
 
 final as (
@@ -77,7 +92,8 @@ final as (
         saas_arr,
         pipeline_arr_in_onboarding,
         eor_contracts_active,
-        eor_contracts_in_onboarding,
+        pipeline_eor_contracts_in_onboarding,
+        eor_contracts_onboarding,
         has_new_biz_onboarding_opp
     from org_enriched
     where has_met_criteria
@@ -88,11 +104,12 @@ final as (
         0 as saas_arr,
         pipeline_arr_in_onboarding,
         0 as eor_contracts_active,
-        eor_contracts_in_onboarding,
+        pipeline_eor_contracts_in_onboarding,
+        0 as eor_contracts_onboarding,
         is_new_business_opp
     from onboarding_opps as oo
     where
-        oo.eor_contracts_in_onboarding <= 1
+        oo.pipeline_eor_contracts_in_onboarding <= 1
         and oo.pipeline_arr_in_onboarding < 7500
         and oo.organization_id not in (select enr.organization_id from org_enriched as enr)
 )
