@@ -29,7 +29,7 @@ view: account_user_marketing_qualification {
     type: string
     allowed_value: {label: "Lifecycle Status" value: "lifecycle_status"}
     allowed_value: {label: "Products of Interest" value: "products_of_interest"}
-    allowed_value: {label: "SRL Reason" value: "marketing_qualified_reason"}
+    allowed_value: {label: "MQL Reason" value: "marketing_qualified_reason"}
     allowed_value: {label: "Qualifying Event Category" value: "qualifying_event_category"}
     allowed_value: {label: "Qualifying Event Label" value: "qualifying_event_label"}
     default_value: ""
@@ -87,14 +87,14 @@ view: account_user_marketing_qualification {
   }
 
   dimension: marketing_qualified_reason {
-    label: "SRL Reason"
+    label: "MQL Reason"
     type: string
     sql: ${TABLE}.marketing_qualified_reason ;;
     description: "The property assignment of the account user e.g., marketing_qualified reason"
   }
 
   dimension: marketing_qualified_reason_group {
-    label: "SRL Reason Group"
+    label: "MQL Reason Group"
     type: string
     sql: ${TABLE}.marketing_qualified_reason_group ;;
     description: "Grouping of marketing qualified reason: Marketing Direct, Marketing Influenced, Partner, Product or SDR"
@@ -293,7 +293,7 @@ view: account_user_marketing_qualification {
   measure: num_marketing_qualified {
     group_label: "Counts"
     type: count_distinct
-    label: "# SRL"
+    label: "# MQL"
     sql: ${account_user_id} ;;
     filters: [marketing_qualified_date: "-null"]
     drill_fields: [drill_set*]
