@@ -10,42 +10,39 @@ use role {{ role_ }};
 use warehouse {{ warehouse_ }};
 show databases;
 insert into
-    {{ snowflake_snapshot_databases_tbl }}
-    (
-        created_on,
-        name,
-        is_default,
-        is_current,
-        origin,
-        owner,
-        COMMENT,
-        options,
-        retention_time,
-        kind,
-        budget,
-        owner_role_type,
-        run_id,
-        run_timestamp
-    )
+{{ snowflake_snapshot_databases_tbl }}
+(
+    created_on,
+    name,
+    is_default,
+    is_current,
+    origin,
+    owner,
+    comment,
+    options,
+    retention_time,
+    kind,
+    owner_role_type,
+    run_id,
+    run_timestamp
+)
 select
-    "created_on",
-    "name",
-    "is_default",
-    "is_current",
-    "origin",
-    "owner",
-    "comment",
-    "options",
-    "retention_time",
-    "kind",
-    "budget",
-    "owner_role_type",
-    '{{ run_id }}',
-    current_timestamp
+    db."created_on",
+    db."name",
+    db."is_default",
+    db."is_current",
+    db."origin",
+    db."owner",
+    db."comment",
+    db."options",
+    db."retention_time",
+    db."kind",
+    db."owner_role_type",
+    '{{ run_id }}' as run_id,
+    current_timestamp as run_timestamp
 from
-    table(result_scan(last_query_id()));
-select
-    name
+    table(result_scan(last_query_id())) as db;
+select name
 from
     {{ snowflake_snapshot_databases_view }}
 where
