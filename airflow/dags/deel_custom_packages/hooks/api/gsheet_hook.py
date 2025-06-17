@@ -5,7 +5,7 @@ from itertools import zip_longest
 from tenacity import retry, stop_after_attempt, wait_fixed, retry_if_exception, before_sleep_log
 import gspread
 import logging
-
+import re
 
 MAX_RETRIES = 3
 WAIT_TIME = 60
@@ -194,6 +194,29 @@ class GoogleSheetClient(BaseHook):
 
         return f"{start_letter}:{end_letter}"
 
+    def __format_column_name(self, name) -> str:
+        """
+        Convert a string to snake case to make it snowflake column name compatible.
+        """
+        # replace all hypens with space and brackets with space
+        name = name.replace("-", " ").replace("(", " ").replace(")", " ")
+
+        # Remove all special characters except letters, numbers, and spaces
+        name = re.sub(r'[^A-Za-z0-9 ]+', "", name)
+
+        # Replace one or more spaces with a single underscore
+        name = re.sub(r'\s+', "_", name.strip())
+
+        # Add leading underscore if it starts with a digit
+        if re.match(r'^\d', name):
+            name = "_" + name
+
+        if len(name) > 250:
+            self.log.warning(f"Column name {name} is too long. Truncating to 250 characters.")
+            name = name[:250]
+
+        return name.upper()
+
     def __list_to_dict(self, data_list: list, start_row: int = 2) -> tuple:
         """
         Convert a list of lists to a list of dictionaries.
@@ -202,7 +225,8 @@ class GoogleSheetClient(BaseHook):
         if not data_list or len(data_list) < 2:
             return []
 
-        keys = data_list[0]
+        keys_raw = data_list[0]
+        keys = [self.__format_column_name(k) for k in keys_raw]
         data_rows = data_list[1:]
 
         result = []
