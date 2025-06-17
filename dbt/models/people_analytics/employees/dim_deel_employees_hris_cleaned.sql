@@ -87,7 +87,7 @@ with workers_info as ( --DONE
             when wi.tenure_months >= 25 then '2+ Years'
         end as tenure_tier,
         wi.is_manager,
-        wi.direct_reports_count as count_direct_reports,
+        coalesce(wi.direct_reports_count, 0) as count_direct_reports,
         wi.manager_preferred_name,
         wi.manager_first_name,
         wi.manager_last_name,
