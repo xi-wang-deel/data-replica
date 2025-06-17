@@ -1410,6 +1410,29 @@ explore: fact_payroll_cycles {
     sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_payroll_entry_sync_results.payroll_event_id} ;;
   }
 
+  join: fact_payroll_tax_report_job_items {
+    view_label: "Payroll Tax Report Job Items"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_payroll_tax_report_job_items.payroll_event_id} ;;
+    fields: [
+      fact_payroll_tax_report_job_items.tax_report_status,
+      fact_payroll_tax_report_job_items.vendor,
+      fact_payroll_tax_report_job_items.created_raw,
+      fact_payroll_tax_report_job_items.created_date,
+      fact_payroll_tax_report_job_items.created_week,
+      fact_payroll_tax_report_job_items.created_month,
+      fact_payroll_tax_report_job_items.created_quarter,
+      fact_payroll_tax_report_job_items.created_year,
+      fact_payroll_tax_report_job_items.updated_raw,
+      fact_payroll_tax_report_job_items.updated_date,
+      fact_payroll_tax_report_job_items.updated_week,
+      fact_payroll_tax_report_job_items.updated_month,
+      fact_payroll_tax_report_job_items.updated_quarter,
+      fact_payroll_tax_report_job_items.updated_year
+      ]
+  }
+
 }
 
 explore: dim_gp_countries {

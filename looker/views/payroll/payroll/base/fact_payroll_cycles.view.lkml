@@ -1600,6 +1600,12 @@ For SELF payment cycles the right order is: cycle start date > publishing/proces
     description: "Difference in days between Funding Updated Date (date when the money was received) and Payout Package Updated Date (date when the employee was paid)."
   }
 
+  dimension: is_eligible_for_pts_report {
+    type: yesno
+    sql: ${TABLE}.is_eligible_for_pts_report ;;
+    description: "Indicates whether the client funds their payroll and the funds are available in PayPro"
+  }
+
 #}
 
 ##################
