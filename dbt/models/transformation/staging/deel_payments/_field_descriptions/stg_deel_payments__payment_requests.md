@@ -92,3 +92,18 @@ is payout_type ilike 'offcycle'
 client legal entity id extracted from data json
 {% enddocs %}
 
+{% docs stg_deel_payments__payment_requests__last_credit_control_check %}
+CC API response to check status of the payment package
+{% enddocs %}
+
+{% docs stg_deel_payments__payment_requests__last_credit_control_criteria_check %}
+JSON holding all data related to the CC status
+{% enddocs %}
+
+{% docs stg_deel_payments__payment_requests__is_payment_request_blocked %}
+Flags if the request is blocked based on the response from API
+{% enddocs %}
+
+{% docs stg_deel_payments__payment_requests__cc_status %}
+Text field showing status for a package based on CC: Approved, Blocked, Skipped
+{% enddocs %}

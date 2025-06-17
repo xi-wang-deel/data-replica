@@ -505,5 +505,42 @@ view: fact_payment_requests {
     description: "Timestamp when the debit was confirmed from debit_confirmation_data JSON"
   }
 
+  dimension: last_credit_control_check {
+    type: string
+    sql: ${TABLE}."PAYER" ;;
+    description: "Result from calling the CC API to check if a package is blocked"
+  }
+
+  dimension: cc_status {
+    type: string
+    sql: ${TABLE}."CC_STATUS" ;;
+    description: "Credit control status of the payment request: Approved, Blocked or Skipped"
+  }
+
+  dimension: is_payment_request_blocked {
+    type: string
+    sql: ${TABLE}."IS_PAYMENT_REQUEST_BLOCKED" ;;
+    description: "Flags if the payment has been blocked by CC"
+  }
+
+  dimension: last_credit_control_criteria_check {
+    type: string
+    sql: ${TABLE}."LAS_CREDIT_CONTROL_CRITERIA_CHECK" ;;
+    description: "JSON holding all data related to the CC status"
+  }
+
+  dimension: checks_passed {
+    type: string
+    sql: ${TABLE}."CHECKS_PASSED" ;;
+    description: "Array containing all of the CC checks that passed"
+  }
+
+  dimension: checks_failed {
+    type: string
+    sql: ${TABLE}."CHECKS_FAILED" ;;
+    description: "Array containing all of the CC checks that did not pass"
+  }
+
+
   #}
 }

@@ -103,5 +103,21 @@ models:
       - name: client_legal_entity_id
         description: |
           {{ doc("stg_deel_payments__payment_requests__client_legal_entity_id") }}
+
+      - name: last_credit_control_check
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__last_credit_control_check") }}
+
+      - name: last_credit_control_criteria_check
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__last_credit_control_criteria_check") }}
+
+      - name: is_payment_request_blocked
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__is_payment_request_blocked") }}
+
+      - name: cc_status
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__cc_status") }}
           
           

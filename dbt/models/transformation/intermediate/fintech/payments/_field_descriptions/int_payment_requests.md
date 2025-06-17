@@ -60,3 +60,11 @@ when automation data has the payment_id then it is triggered
 {% docs int_payment_requests__assignee_id %}
 assignee_id that is added from assignments table
 {% enddocs %}
+
+{% docs int_payment_requests__checks_passed %}
+Array containing the list of checks passed when checking the credit control status
+{% enddocs %}
+
+{% docs int_payment_requests__checks_failed %}
+Array containing the list of checks failed when checking the credit control status
+{% enddocs %}
