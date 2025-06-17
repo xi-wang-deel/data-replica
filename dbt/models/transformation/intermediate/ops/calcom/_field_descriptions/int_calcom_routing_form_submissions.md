@@ -72,6 +72,10 @@ Sales representative’s email to be added as a guest to the meeting.
 The hashed email of the user filling out the form, used for identification.
 {% enddocs %}
 
+{% docs int_calcom_routing_form_submissions__email_date_id %}
+The unique identifier per email per date, used to track unique form submissions.
+{% enddocs %}
+
 {% docs int_calcom_routing_form_submissions__country %}
 Country where the user or company currently operates.
 {% enddocs %}

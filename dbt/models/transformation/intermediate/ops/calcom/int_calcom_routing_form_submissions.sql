@@ -12,7 +12,7 @@
 
 {% set pii_fields = ['email', 'phone_number', 'first_name', 'last_name', 'full_name'] %}
 
-{% set emails_blacklist = ('%@cal.%', '%@deel.%', '%@letsdeel.%', '%@lorem.%', '%@dasd.cdsad%', '%@totallyrealcompany.%', '%test%', '%usrname@gmail.com%', '%dafd@gmail.com%', '%@gamall.com%', '%@na.com%', '---private---')%}
+{% set emails_blacklist = ('%@cal.%', '%@deel.%', '%@letsdeel.%', '%@lorem.%', '%@dasd.cdsad%', '%@totallyrealcompany.%', '%test%', '%usrname@gmail.com%', '%dafd@gmail.com%', '%@gamall.com%', '%@na.com%', '---private---', '%fake%')%}
 
 with responses as (
     select * from {{ ref('base_api_calcom_deel__routing_form_responses') }}
@@ -37,13 +37,19 @@ final as (
     select
         * exclude({{ pii_fields | join(', ') }}),
         -- hash email to protect PII
-        {{ dbt_utils.generate_surrogate_key(['email']) }} as email_id
+        {{ dbt_utils.generate_surrogate_key(['email']) }} as email_id,
+        {{ dbt_utils.generate_surrogate_key(['email', 'submitted_at::date']) }} as email_date_id
     from pivoted
     -- filter out dirty data
     where
         not coalesce(email, '') like any ({{ emails_blacklist }})
-        and coalesce(first_name || ' ' || last_name, '') not like '%test%'
-        and not regexp_like(coalesce(first_name || ' ' || last_name, ''), '[0-9]')
+        and not coalesce(first_name, '') like any ('%test%', '%fake%')
+        and not regexp_like(coalesce(first_name, ''), '[0-9]')
+        and coalesce(lead_source, '') != 'in-app'
+        /* Exclude routing form submissions that were not supposed to be submitted.
+        There was a bug awhile back that allowed company size to be optional instead of required
+        */
+        and (coalesce(products_of_interest, '') = 'eor' and coalesce(company_size, '') = '') = false
 )
 
 select * from final

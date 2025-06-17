@@ -100,6 +100,10 @@ models:
         description: |
           {{ doc("int_calcom_routing_form_submissions__email_id") }}
 
+      - name: email_date_id
+        description: |
+          {{ doc("int_calcom_routing_form_submissions__email_date_id") }}
+
       - name: country
         description: |
           {{ doc("int_calcom_routing_form_submissions__country") }}
