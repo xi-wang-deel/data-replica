@@ -980,7 +980,7 @@
 - name: alert_fintech_revenue_stream_anomaly
   owner: finance
   type: send_query_results
-  schedule_interval: '@daily'
+  schedule_interval: '0 9 * * *'
   channel: C08UM8K15E1
   message: |
     The following revenue stream(s) show a change of +/- 3% or more for the following month(s):
