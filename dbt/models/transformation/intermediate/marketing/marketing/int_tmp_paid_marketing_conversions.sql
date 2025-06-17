@@ -22,21 +22,21 @@ manual_inputs as (
 
 opportunity_attribution as (
     select
-        *,
-        utm_source in (select * from manual_inputs) as is_manual_input
-    from {{ ref('int_tmp_attribution') }}
+        a.*,
+        a.utm_source in (select m.* from manual_inputs as m) as is_manual_input
+    from {{ ref('int_tmp_attribution') }} as a
     where
-        sales_qualified_date is not null
-        and (marketing_team = 'paid' or marketing_program = 'regional')
+        a.sales_qualified_date is not null
+        and (a.marketing_team = 'paid' or a.marketing_program = 'regional')
 ),
 
 -- pre-opportunity attribution
 prospect_attribution as (
     select
-        *,
-        utm_source in (select * from manual_inputs) as is_manual_input
-    from {{ ref('int_salesforce_prospects') }}
-    where marketing_team = 'paid'
+        p.*,
+        p.utm_source in (select m.* from manual_inputs as m) as is_manual_input
+    from {{ ref('int_salesforce_prospects') }} as p
+    where p.marketing_team = 'paid'
 ),
 
 -- Aggregate opportunity metrics on the model's grain
@@ -76,13 +76,14 @@ opportunity_conversions as (
                 when opportunity_type_gtm = '{{ opportunity_type }}'
                     then won * opportunity_multiplier * product_opportunity_multiplier
             end) as opportunities_{{ opportunity_type }}_won,
+            -- no need to multiply by product_opportunity_multiplier, as monetary metrics can be aggregated
             sum(case
                 when opportunity_type_gtm = '{{ opportunity_type }}'
-                    then pipeline_mrr_generated * opportunity_multiplier * product_opportunity_multiplier
+                    then pipeline_mrr_generated * opportunity_multiplier
             end) as pipeline_mrr_{{ opportunity_type }},
             sum(case
                 when opportunity_type_gtm = '{{ opportunity_type }}'
-                    then estimated_arr_forecast * opportunity_multiplier * product_opportunity_multiplier
+                    then estimated_arr_forecast * opportunity_multiplier
             end) as estimated_arr_forecast_{{ opportunity_type }}
             {% if not loop.last %}
                 ,
