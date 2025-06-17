@@ -9,7 +9,7 @@
 with final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['country', 'job_title', 'seniority_level', 'saved_at']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['country', 'job_title', 'seniority_level', 'calculated_at']) }} as unique_key,
 
         -- Strings
         country,
@@ -28,6 +28,7 @@ with final as (
         -- Booleans
 
         -- Timestamps
+        calculated_at::date as calculated_at,
         saved_at::date as saved_at,
 
         -- Semi-structured
