@@ -11,8 +11,8 @@ with final as (
     select
         _row as pk,
         field as field_name,
-        field_value,
-        group_category,
+        fieldvalue as field_value,
+        groupcategory as group_category,
         inserted_at
 
     from
