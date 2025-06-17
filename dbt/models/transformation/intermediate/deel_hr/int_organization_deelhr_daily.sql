@@ -295,11 +295,7 @@ time_off_activity_base as (
         coalesce(owi.has_time_off_sync_last_90d, false) as has_time_off_sync_last_90d,
         coalesce(count(distinct tod.contract_id), 0) as count_active_workers_contract_type,
         coalesce(count(distinct case when tod.count_time_offs_received_on_date > 0 then tod.recipient_profile_id end), 0) as count_recipients_on_date,
-        sum(count_recipients_on_date)
-            over (
-                partition by tod.organization_id, tod.contract_type_main
-                order by tod.reporting_date asc rows between 180 preceding and current row
-            )
+        coalesce(count(distinct case when tod.has_time_off_activity_last_180d then tod.recipient_profile_id end), 0)
             as count_recipients_last_6_months
     from {{ ref('int_contract_time_off_daily') }} as tod
         left join orgs_with_integrations as owi

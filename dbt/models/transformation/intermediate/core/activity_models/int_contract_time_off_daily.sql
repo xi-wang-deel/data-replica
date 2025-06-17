@@ -42,33 +42,16 @@ time_offs as (
     --only want one row per time off per contract
 ),
 
-deel_hr_orgs as ( --getting all orgs with eor and gp contracts
-    select
-        aca.organization_id,
-        aca.contract_id,
-        aca.contract_type_main,
-        count(distinct case when aca.contract_type_main = 'eor' then aca.contract_id end)
-            over (partition by aca.organization_id) as count_org_eor_contracts_active,
-        count(distinct case when aca.contract_type_main = 'gp' then aca.contract_id end)
-            over (partition by aca.organization_id) as count_org_gp_contracts_active
-    from
-        {{ ref('int_contracts') }} as aca
-    group by 1, 2, 3
-),
-
 contract_dates as (
     select
-        dho.organization_id,
-        dho.contract_id,
-        dho.contract_type_main,
+        c.organization_id,
+        c.contract_id,
+        c.contract_type_main,
         date(least_ignore_nulls(c.created_at, mile.activated_at)) as custom_start_date,
         date(greatest_ignore_nulls(c.termination_end_date, coalesce(mile.deactivated_at, current_date()))) as custom_end_date
-    from deel_hr_orgs as dho
-        left join {{ ref('int_contracts') }} as c
-            on dho.contract_id = c.contract_id
+    from {{ ref('int_contracts') }} as c
         left join {{ ref('int_contract_milestone_dates') }} as mile
             on c.contract_oid = mile.contract_oid
-    where (dho.count_org_eor_contracts_active + dho.count_org_gp_contracts_active) >= 1 --time off only considers gp and eor contracts
 ),
 
 timeoff_contract_date_spine as ( -- create spine using start and end dates for each contract
