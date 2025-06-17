@@ -157,10 +157,10 @@ final as (
             {{ ref('stg_deel_benefits__benefit_provider_plans') }} as employee_plan
             on ecb.selected_benefit_provider_plan_id = employee_plan.ba_benefit_provider_plan_id
         left join {{ ref('stg_deel_benefits__benefit_providers') }} as employee_provider on employee_provider.ba_benefit_provider_id::varchar = ecb.selected_benefit_provider_id::varchar -- Double-check this; it's a UUID joined to an ID
-        left join {{ ref('stg_deel_public__benefits') }} as employee_benefit on employee_provider.benefit_id = employee_benefit.benefit_id
+        left join {{ ref('stg_deel_benefits__benefits') }} as employee_benefit on employee_provider.benefit_id = employee_benefit.benefit_id
         left join {{ ref('stg_deel_benefits__open_enrollments') }} as oe on employee_provider.ba_benefit_provider_id = oe.benefit_provider_id
         left join {{ ref('stg_deel_benefits__benefit_providers') }} as client_provider on client_provider.ba_benefit_provider_id::varchar = bo.provider_id::varchar -- Double-check this; it's a UUID joined to an ID
-        left join {{ ref('stg_deel_public__benefits') }} as client_benefit on client_provider.benefit_id = client_benefit.benefit_id
+        left join {{ ref('stg_deel_benefits__benefits') }} as client_benefit on client_provider.benefit_id = client_benefit.benefit_id
 
         -- US Benefits
         left join

@@ -6,6 +6,9 @@
     tags = ['daily', 'eor']
 ) }}
 
+-- General model logic:
+-- Get daily history model and condense it into monthly. Prioritize ENROLLED records.
+-- Then, join on Premiums to get monthly revenue estimates
 
 with fx_conversion as (
     select
@@ -18,151 +21,33 @@ with fx_conversion as (
         and from_currency = 'USD'
 ),
 
-months as (
-
-    select distinct date_trunc(month, date) as month
-    from {{ ref('int_date') }}
-    where date between '2023-08-01' and current_date
-
-),
-
-benefits_snapshots as (
+-- Get most recent record per month, prioritizing ENROLLED records
+benefits_history as (
 
     select
-        ba_contract_benefit_id,
-        employee_selected_provider_id,
-        date_trunc(month, effective_from) as month,
-        contract_id,
-        contract_type,
-        employee_period_contribution, -- Column ideally not needed, but kept for cross-checking purposes
-        employee_total_contribution as total_period_contribution, -- Actual column used for contribution calculations
-        client_total_contribution, -- Needed to calculate an exception for US data on Feb 2024
-        effective_from,
-        status,
-        ended_at,
-        deleted_at,
-        effective_to
-    from {{ ref('int_ba_contract_benefits_history_unified') }}
-
-),
-
-unique_benefits as (
-
-    select distinct ba_contract_benefit_id
-    from benefits_snapshots
-
-),
-
-month_benefit_combos as (
-
-    select distinct
-        months.month,
-        unique_benefits.ba_contract_benefit_id
-    from months, unique_benefits
-
-),
-
--- Estimate each enrollment date as the first snapshot wherein the benefit appeared as ENROLLED
-enrolled_at_estimates as (
-
-    select
-        ba_contract_benefit_id,
-        min(case when status = 'ENROLLED' then effective_from end) as estimated_enrolled_at,
-        least(
-            min(coalesce(deleted_at, '2100-01-01')),
-            min(coalesce(ended_at, '2100-01-01')),
-            max(coalesce(effective_to, '2100-01-01')) -- Use max to account for cases where the latest record is still active, i.e. effective_to is null
-        ) as ended_at
-    from benefits_snapshots
-    group by 1
-
-),
-
--- Consider benefits enrolled on a particular month if:
--- status = 'ENROLLED' for at least one snapshot in that month, and
--- The benefit was not deleted/ended within 1 month of having been enrolled
--- Note: Doesn't handle the following edge-case:
--- Contract was enrolled on month 1, then unenrolled at the tail-end of month 2
--- Should contract still count as enrolled for month 2?
-enrolled_months as (
-
-    select distinct
-        date_trunc(month, snap.effective_from) as month,
-        snap.ba_contract_benefit_id,
-        e.estimated_enrolled_at,
-        e.ended_at
-    from benefits_snapshots as snap
-        left join enrolled_at_estimates as e
-            on snap.ba_contract_benefit_id = e.ba_contract_benefit_id
-    where
-        snap.status = 'ENROLLED'
-        and datediff(month, e.estimated_enrolled_at, e.ended_at) >= 1
-
-),
-
-monthly_snapshots as (
-
-    select
-        ba_contract_benefit_id,
-        employee_selected_provider_id,
-        month,
-        contract_id,
-        contract_type,
-        employee_period_contribution,
-        total_period_contribution,
-        client_total_contribution,
-        effective_from,
-        ended_at,
-        deleted_at,
-        effective_to,
-        status
-    from benefits_snapshots
-    where effective_from < date_trunc(month, current_date)
+        date_trunc(month, date) as month,
+        *
+    from {{ ref('int_ba_benefit_enrollment_history_daily') }}
     qualify
         row_number()
-            over (partition by ba_contract_benefit_id, date_trunc(month, effective_from) order by effective_from desc)
+            over (partition by
+            -- Edge-case: Remove duplicates for UnitedHealthcare 2024 in October 2024.
+            -- These records have null benefit_id's, so remove them from the surrogate key.
+            -- Future long-term fix: Remove all edge-cases wherein contracts have duplicate providers per month.
+            -- This requires investigating which edge-cases are legitimate vs. otherwise
+
+                case
+                    when employee_selected_provider_id = 'daf1a83b-97da-40f0-bbec-76790a9cc67f' and month = '2024-10-01'
+                        then {{ dbt_utils.generate_surrogate_key(['employee_selected_provider_id', 'contract_id']) }}
+                    else {{ dbt_utils.generate_surrogate_key(['employee_selected_provider_id', 'contract_id', 'benefit_id']) }}
+                end,
+                month
+            order by status = 'ENROLLED' desc nulls last, date desc)
         = 1
 
-    union all
-
-    select
-        ba_contract_benefit_id,
-        employee_selected_provider_id as employee_selected_provider_id,
-        date_trunc(month, current_date) as month,
-        contract_id,
-        contract_type,
-        employee_period_contribution,
-        employee_total_contribution as total_period_contribution,
-        client_total_contribution,
-        current_timestamp as effective_from,
-        ended_at,
-        deleted_at,
-        '2100-01-01' as effective_to,
-        status
-    from {{ ref('int_ba_benefits') }}
-
 ),
 
--- Use this to fill the last non-null value per benefit
-last_value_keys as (
-
-    select
-        m.month,
-        m.ba_contract_benefit_id,
-        last_value(s.month ignore nulls)
-            over (partition by m.ba_contract_benefit_id order by m.month rows between unbounded preceding and current row)
-            as month_join_key,
-        last_value(s.ba_contract_benefit_id ignore nulls)
-            over (partition by m.ba_contract_benefit_id order by m.month rows between unbounded preceding and current row)
-            as id_join_key
-    from month_benefit_combos as m
-        left join monthly_snapshots as s
-            on
-                m.month = s.month
-                and m.ba_contract_benefit_id = s.ba_contract_benefit_id
-
-),
-
+-- Prepare data on individual providers and the benefits they provide
 ba_benefit_providers as (
 
     select
@@ -172,141 +57,123 @@ ba_benefit_providers as (
         replace(upper(b.name), ' ', '_') as benefit_name,
         p.benefit_provider_name
     from {{ ref('stg_deel_benefits__benefit_providers') }} as p
-        left join {{ ref('stg_deel_public__benefits') }} as b
+        left join {{ ref('stg_deel_benefits__benefits') }} as b
             on p.benefit_id = b.benefit_id
 
 ),
 
+-- List active contracts per month. Use this as a safeguard to make sure that enrolled benefits are not recorded for inactive contracts.
 monthly_active_contracts as (
 
     select distinct
-        date_trunc(month, date) as month,
+        date_trunc(month, date) as act_month,
         contract_id
     from {{ ref('int_contract_activity_daily') }}
     where is_active_on_date = true
 
 ),
 
+-- Main join
 final as (
 
     select distinct
-        k.month,
-        k.ba_contract_benefit_id,
-        m.employee_selected_provider_id,
-        m.contract_id,
-        c.contract_oid,
-        convert_timezone('UTC', c.timezone, c.completed_at::timestamp_ntz) as contract_end_at_estimated,
+        month,
+        hist.enrollment_to_employee_selection_id,
+        hist.enrollment_id,
+        hist.ba_contract_benefit_id,
+        hist.employee_selected_provider_id,
+        hist.contract_id,
+        hist.contract_oid,
+        convert_timezone('UTC', c_stg.timezone, c_stg.completed_at::timestamp_ntz) as contract_end_at_estimated,
         case
             when day(contract_end_at_estimated) != 1 then contract_end_at_estimated
 
             -- When the Contract End date is on the 1st of the month but the anticipated end date is the last day of the
             -- previous month, use the latter. This assures no monthly history is present for the current month.
-            when datediff(day, c.completion_date, contract_end_at_estimated) = 1 then c.completion_date
+            when datediff(day, c_stg.completion_date, contract_end_at_estimated) = 1 then c_stg.completion_date
             when
-                datediff(day, eor.end_date, contract_end_at_estimated) = 1
-                then eor.end_date
+                datediff(day, c.end_date, contract_end_at_estimated) = 1
+                then c.end_date
             else contract_end_at_estimated
         end as contract_end_at,
-        e.estimated_enrolled_at,
-        m.contract_type,
-        case -- Specific modifications to Status
-            when contract_end_at < k.month then 'NOT_ENROLLED' -- If contract is terminated, NOT_ENROLLED
-            when
-                m.status not in ('OPTED_OUT_PENDING_PROCESS', 'OPTED_OUT', 'EXPIRED')
-                and (
-                    convert_timezone('UTC', c.timezone, m.ended_at::timestamp_ntz) < k.month
-                    or convert_timezone('UTC', c.timezone, m.deleted_at::timestamp_ntz) < k.month
-                    or convert_timezone('UTC', c.timezone, m.effective_to::timestamp_ntz) < k.month
-                ) then 'NOT_ENROLLED'
-            when e.ba_contract_benefit_id is not null then 'ENROLLED' -- If contract has at least an enrolled snapshot that month
-            else m.status
-        end as status_final,
-        c.country,
-        c.currency,
+        hist.estimated_enrolled_at,
+        hist.contract_type,
+        hist.status,
+        c_stg.country,
+        c_stg.currency,
         iff(
-            eor.eor_contract_id is not null or m.contract_type = 'EOR',
+            hist.contract_type = 'eor',
             b.benefit_name,
             b.benefit_type
         ) as benefit_type_final,
-        b.ba_benefit_provider_id,
+        coalesce(hist.employee_selected_provider_id, hist.client_selected_provider_id) as ba_benefit_provider_id, -- TO-DO: Check if this is needed
         b.benefit_provider_name,
-        csm.provider_id is not null as is_offered,
+        hist.is_offered,
         act.contract_id is not null as is_active,
-        m.employee_period_contribution,
-        m.client_total_contribution,
+        hist.employee_period_contribution,
+        hist.client_total_contribution,
         case -- Exception: For US clients on Feb 2024, total contribution = total_period_contribution + client_total_contribution
             when
-                b.benefit_provider_name = 'UnitedHealthcare' and c.country = 'US' and k.month = '2024-02-01'
-                then m.total_period_contribution + m.client_total_contribution
-            else m.total_period_contribution
+                b.benefit_provider_name = 'UnitedHealthcare' and c_stg.country = 'US' and hist.month = '2024-02-01'
+                then hist.employee_total_contribution + hist.client_total_contribution
+            else hist.employee_total_contribution -- For all other cases, employee_total_contribution is a misnomer; actually is the total contribution
         end as total_period_contribution_final,
         total_period_contribution_final / fx.fx_rate as total_period_contribution_usd,
         p.premium_percent,
-        iff(status_final = 'ENROLLED', total_period_contribution_final * p.premium_percent, null) as revenue_share_amount,
+        iff(
+            hist.status = 'ENROLLED'
+            and not (datediff(
+                month,
+                coalesce(int_b.estimated_enrolled_at, '2000-01-01'),
+                coalesce(int_b.ended_or_opted_out_at, '2100-01-01')
+            ) = 1
+            and hist.month != date_trunc(month, int_b.estimated_enrolled_at)),
+            total_period_contribution_final * p.premium_percent,
+            null
+        ) as revenue_share_amount,
         revenue_share_amount / fx.fx_rate as revenue_share_amount_usd
-    from last_value_keys as k
-        left join monthly_snapshots as m
-            on
-                k.month_join_key = m.month
-                and k.id_join_key = m.ba_contract_benefit_id
-        left join enrolled_months as e
-            on
-                k.month = e.month
-                and k.ba_contract_benefit_id = e.ba_contract_benefit_id
-        left join {{ ref('stg_deel_benefits__contract_benefit_offerings') }} as csm
-            on m.ba_contract_benefit_id = csm.ba_contract_benefit_id
+    from benefits_history as hist
         left join ba_benefit_providers as b
-            on coalesce(m.employee_selected_provider_id, csm.provider_id) = b.ba_benefit_provider_id
-        left join {{ ref('stg_deel_public__contract') }} as c
-            on m.contract_id = c.contract_id
-        left join {{ ref('int_eor_contracts') }} as eor
-            on m.contract_id = eor.contract_id
+            on coalesce(hist.employee_selected_provider_id, hist.client_selected_provider_id) = b.ba_benefit_provider_id
+        left join {{ ref('stg_deel_public__contract') }} as c_stg
+            on hist.contract_id = c_stg.contract_id
+        left join {{ ref('int_contracts') }} as c
+            on hist.contract_id = c.contract_id
+        left join {{ ref('int_ba_benefits') }} as int_b
+            on hist.enrollment_to_employee_selection_id = int_b.enrollment_to_employee_selection_id
         left join monthly_active_contracts as act
             on
-                m.contract_id = act.contract_id
-                and k.month = act.month
+                hist.contract_id = act.contract_id
+                and hist.month = act.act_month
         left join {{ ref('benefits_premiums') }} as p
             on
                 b.benefit_provider_name = p.benefit_provider_name
                 and benefit_type_final = p.benefit_type
-                and (p.country_code = 'GLOBAL' or c.country = p.country_code)
+                and (p.country_code = 'GLOBAL' or c_stg.country = p.country_code)
+                and hist.month between coalesce(p.premium_start_date, '2000-01-01') and coalesce(p.premium_end_date, current_date)
         left join fx_conversion as fx
-            on c.currency = fx.to_currency
-    --     where k.month between coalesce(p.premium_start_date, '2000-01-01') and coalesce(p.premium_end_date, current_date)
-    qualify
-        row_number()
-            over (partition by
-                -- Edge-case: Remove duplicates for UnitedHealthcare 2024 in October 2024
-                -- Future long-term fix: Remove all edge-cases wherein contracts have duplicate providers per month.
-                -- This requires investigating which edge-cases are legitimate vs. otherwise
+            on c_stg.currency = fx.to_currency
 
-                case
-                    when m.employee_selected_provider_id = 'daf1a83b-97da-40f0-bbec-76790a9cc67f' and k.month = '2024-10-01'
-                        then {{ dbt_utils.generate_surrogate_key(['m.employee_selected_provider_id', 'm.contract_id']) }}
-                    when status_final = 'ENROLLED'
-                        then {{ dbt_utils.generate_surrogate_key(['m.employee_selected_provider_id', 'm.contract_id', 'benefit_type_final']) }}
-                    else k.ba_contract_benefit_id
-                end,
-                k.month
-            order by m.effective_to desc, revenue_share_amount desc nulls last)
-        = 1
 
 )
 
 select
 
     -- Primary Key
-    {{ dbt_utils.generate_surrogate_key(['month', 'ba_contract_benefit_id']) }} as unique_key,
+    {{ dbt_utils.generate_surrogate_key(['month', 'enrollment_to_employee_selection_id']) }} as unique_key,
 
     -- IDs
+    enrollment_to_employee_selection_id,
+    enrollment_id,
     ba_contract_benefit_id,
     ba_benefit_provider_id,
+    employee_selected_provider_id,
     contract_id,
     contract_oid,
 
     -- Strings
     contract_type,
-    status_final as status,
+    status,
     country,
     currency,
     benefit_type_final as benefit_type,

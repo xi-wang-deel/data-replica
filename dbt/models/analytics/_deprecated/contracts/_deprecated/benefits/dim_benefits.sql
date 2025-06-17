@@ -12,4 +12,4 @@ select
     description,
     created_at,
     updated_at
-from {{ ref('stg_deel_public__benefits') }}
+from {{ ref('stg_deel_benefits__benefits') }}

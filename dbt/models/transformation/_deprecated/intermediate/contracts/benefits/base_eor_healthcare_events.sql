@@ -104,7 +104,7 @@ healthcare_enrollments_monthly as (
             on ecb.client_selected_plan_id = pp.provider_plan_id
         left join {{ ref('stg_deel_public__benefit_providers') }} as bp
             on pp.benefit_provider_id = bp.benefit_provider_id
-        left join {{ ref('stg_deel_public__benefits') }} as ben
+        left join {{ ref('stg_deel_benefits__benefits') }} as ben
             on bp.benefit_id = ben.benefit_id
         inner join dates
     where

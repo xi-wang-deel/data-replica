@@ -17,6 +17,8 @@ For any future changes, remove 2023-03-16 dim_eor_healthcare_enrolments.sql from
 to clean it up
 */
 
+-- DON'T FORGET: All necessary re-factors for other reports, i.e. Airflow
+
 select
     -- All enrolments
     {{ dbt_utils.generate_surrogate_key(['ec.contract_id', 'baben.ba_contract_benefit_id']) }} as primary_key,

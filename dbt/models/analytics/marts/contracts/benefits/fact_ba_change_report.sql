@@ -47,8 +47,6 @@ with final as (
         ben.employee_selected_provider_currency,
         ben.employee_selected_plan_name,
         ben.employee_contribution_type,
-        ben.client_employee_contribution_type,
-        ben.client_dependent_contribution_type,
         ben.beneficiary_type,
         ben.qle_event,
         ben.qle_status,
@@ -64,8 +62,6 @@ with final as (
         ben.client_period_contribution,
         ben.total_period_contribution,
         ben.total_annual_contribution,
-        ben.client_employee_contribution_value,
-        ben.client_dependent_contribution_value,
         ben.beneficiary_amount,
         ben.dependent_benefit_amount,
 

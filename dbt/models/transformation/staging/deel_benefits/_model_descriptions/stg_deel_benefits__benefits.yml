@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: stg_deel_public__benefits
+  - name: stg_deel_benefits__benefits
     config:
       group: contracts
     description:  |

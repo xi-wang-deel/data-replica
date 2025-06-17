@@ -19,31 +19,16 @@ with spine as (
     {% endif %} --noqa
 ),
 
-contracts_benefits as (
-
-    select
-        b.contract_id,
-        min(b.estimated_enrolled_at) as start_date,
-        -- b.ended_at refers to opt-out date. Naming to be re-factored
-        max(coalesce(b.ended_or_opted_out_at, current_date)) as end_date
-    from {{ ref('int_ba_benefits') }} as b
-    where
-        b.contract_type = 'EOR' -- this metric is only for EOR benefits
-        and b.benefit_type = 'HEALTHCARE'
-    group by all
-
-),
-
 aggregated_on_orga as ( -- initial aggregation for EOR Benefits Feature metrics
     select
-        cfd.date as reporting_date,
-        cfd.organization_id,
-        count(icfd.contract_id) as count_eor_contracts_w_benefits
-    from {{ ref('int_contract_activity_daily') }} as cfd
-        left join contracts_benefits as icfd
-            on
-                cfd.contract_id = icfd.contract_id
-                and cfd.date between icfd.start_date and icfd.end_date
+        date as reporting_date,
+        organization_id,
+        count(contract_id) as count_eor_contracts_w_benefits
+    from {{ ref('int_ba_benefit_enrollment_history_daily') }}
+    where
+        status = 'ENROLLED'
+        and contract_type = 'eor'
+        and benefit_id = 1 -- Healthcare
     group by 1, 2
 ),
 

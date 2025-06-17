@@ -288,12 +288,6 @@ view: fact_ba_change_report {
     description: "Client period contribution + employee period contribution"
   }
 
-  dimension: client_employee_contribution_value {
-    type: number
-    sql: ${TABLE}.client_employee_contribution_value ;;
-    description: "The value of the contribution the client pays for the employee."
-  }
-
   dimension_group: enrolled {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]

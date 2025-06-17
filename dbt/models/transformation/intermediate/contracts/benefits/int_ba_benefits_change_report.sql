@@ -6,6 +6,11 @@
     tags = ['hourly', 'eor']
 ) }}
 
+-- General Model Logic:
+-- Get all benefits data from int_ba_benefits. Union this with data on each benefit's dependents, and join with data
+-- on each beneficiary's contract/personal information.
+-- TO-DO: Think about how to handle PII here.
+
 with benefit_base as (
 
     select
@@ -15,11 +20,10 @@ with benefit_base as (
         contract_type,
         created_at,
         updated_at,
-        null as is_full_time_student,
         is_employee_tobacco_user,
         has_employee_disability,
         start_at,
-        end_at,
+        end_at, --TO-DO: Check if this is the field needed
         status as enrollment_status,
         benefit_type as benefit_type,
         employee_selected_provider_id,
@@ -40,10 +44,6 @@ with benefit_base as (
         ended_at,
         offered_through_qle_id,
         offered_through_oe_id,
-        client_employee_contribution_type,
-        client_dependent_contribution_type,
-        client_employee_contribution_value,
-        client_dependent_contribution_value,
         enrolled_at,
         coverage_start_at,
         billing_ended_at
@@ -182,7 +182,6 @@ ba_contract_benefit_base as (
         contract_base.zip,
         contract_base.home_phone,
         null as work_phone,
-        benefit_base.is_full_time_student,
         benefit_base.is_employee_tobacco_user as is_tobacco_user,
         benefit_base.has_employee_disability as has_disability,
         benefit_base.start_at,
@@ -207,10 +206,6 @@ ba_contract_benefit_base as (
         benefit_base.client_period_contribution,
         benefit_base.total_period_contribution,
         benefit_base.total_annual_contribution,
-        benefit_base.client_employee_contribution_type,
-        benefit_base.client_dependent_contribution_type,
-        benefit_base.client_employee_contribution_value,
-        benefit_base.client_dependent_contribution_value,
         null as beneficiary_type,
         null as beneficiary_amount,
         null as qle_event,
@@ -232,6 +227,7 @@ ba_benefit_dependent_base as (
     select
 
         'DEPENDENT' as union_table,--for debugging data
+        contract_dependent.dependent_id,
         contract_dependent.ba_contract_benefit_id,
         ba_contract_benefit_base.offered_through_qle_id,
         ba_contract_benefit_base.offered_through_oe_id,
@@ -282,10 +278,6 @@ ba_benefit_dependent_base as (
         ba_contract_benefit_base.client_period_contribution,
         ba_contract_benefit_base.total_period_contribution,
         ba_contract_benefit_base.total_annual_contribution,
-        ba_contract_benefit_base.client_employee_contribution_type,
-        ba_contract_benefit_base.client_dependent_contribution_type,
-        ba_contract_benefit_base.client_employee_contribution_value,
-        ba_contract_benefit_base.client_dependent_contribution_value,
         dependent.beneficiary_type,
         dependent.benefit_percent as beneficiary_amount,
         null as qle_event,
@@ -300,7 +292,7 @@ ba_benefit_dependent_base as (
     from {{ ref('stg_deel_benefits__contract_benefit_dependents') }} as contract_dependent
         left join {{ ref('stg_deel_benefits__benefit_dependents') }} as dependent
             on contract_dependent.dependent_id = dependent.ba_benefit_dependent_id
-        left join ba_contract_benefit_base
+        inner join ba_contract_benefit_base
             on contract_dependent.ba_contract_benefit_id = ba_contract_benefit_base.ba_contract_benefit_id
 
 ),
@@ -313,6 +305,7 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['ba_contract_benefit_id', 'employee_id']) }}
             as unique_key,
         ba_contract_benefit_id,
+        null as dependent_id,
         contract_id,
         contract_oid,
         employee_id,
@@ -343,8 +336,6 @@ final as (
         is_employee_selected_provider_administered_by_deel,
         employee_selected_plan_name,
         employee_contribution_type,
-        client_employee_contribution_type,
-        client_dependent_contribution_type,
         beneficiary_type,
         qle_event,
         qle_status,
@@ -360,13 +351,11 @@ final as (
         client_period_contribution,
         total_period_contribution,
         total_annual_contribution,
-        client_employee_contribution_value,
-        client_dependent_contribution_value,
         beneficiary_amount,
         null as dependent_benefit_amount,
 
         -- Booleans
-        is_full_time_student,
+        null as is_full_time_student,
         is_tobacco_user,
         has_disability,
 
@@ -396,6 +385,7 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['ba_contract_benefit_id', 'ba_contract_benefit_dependent_id']) }}
             as unique_key,
         ba_contract_benefit_id,
+        dependent_id,
         contract_id,
         contract_oid,
         employee_id,
@@ -426,8 +416,6 @@ final as (
         is_employee_selected_provider_administered_by_deel,
         employee_selected_plan_name,
         employee_contribution_type,
-        client_employee_contribution_type,
-        client_dependent_contribution_type,
         beneficiary_type,
         qle_event,
         qle_status,
@@ -443,8 +431,6 @@ final as (
         client_period_contribution,
         total_period_contribution,
         total_annual_contribution,
-        client_employee_contribution_value,
-        client_dependent_contribution_value,
         beneficiary_amount,
         dependent_benefit_amount,
 

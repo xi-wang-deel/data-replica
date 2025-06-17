@@ -1,4 +1,4 @@
-# stg_deel_public__benefits
+# stg_deel_benefits__benefits
 
 {% docs deel_public_eor__benefits_benefit_id %}
 Unique id for each benefit
