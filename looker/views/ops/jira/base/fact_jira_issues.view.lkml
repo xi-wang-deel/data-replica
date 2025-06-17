@@ -4053,7 +4053,7 @@ dimension_group: sla_starting_timer{
   }
 
   dimension: customfield_14061_select_the_applicable_solution {
-    label: "RFP - Number of questions Escalated "
+    label: "Select Applicable Solution "
     group_label: "RSD"
     type: string
     sql: ${TABLE}.customfield_14061_select_the_applicable_solution;;
