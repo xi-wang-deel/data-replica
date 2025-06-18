@@ -104,7 +104,7 @@ active_months as (
         spined.build_method,
         coalesce(spined.is_activated, syncs.was_active, false) as is_active_filled,
 
-        case
+        coalesce(case
             -- active if activated this month or in rolling 3 months synced
             when spined.integration_category = 'ats'
                 then
@@ -125,7 +125,7 @@ active_months as (
                         rows between 2 preceding and current row
                     )
             else is_active_filled
-        end as is_active,
+        end, false) as is_active,
         iff(spined.is_activated = true, spined.integration_activated_at::date, syncs.first_sync_date) as monthly_first_sync_date,
         spined.activity_month,
         spined.deleted_month
