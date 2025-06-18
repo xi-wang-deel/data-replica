@@ -8,34 +8,12 @@
 ) }}
 
 with final as (
-    select
-        -- IDs
-        {{ dbt_utils.generate_surrogate_key(['unique_key', 'direction']) }} as unique_key,
-        unique_key as upstream_unique_key,
-
-        -- Strings
-        direction,
-        source,
-        match_case_description,
-
-        -- Numerics
-        amount_usd,
-        ns_amount_usd,
-        diff_usd,
-
-        -- Booleans
-
-        -- Dates
-        platform_date,
-        ns_transaction_date
-
-
-        -- Timestamps
-
-        -- Semi-structured data
-
-    from {{ ref('int_netsuite_reconciliation_contractor_union') }}
+     {{ dbt_utils.union_relations([ref('int_netsuite_reconciliation_contractor_union'),ref('reconciliation_contractor_union_snapshot')]) }} --noqa
 )
 
-select *
+select
+    {{ dbt_utils.generate_surrogate_key(['unique_key','_dbt_source_relation','dbt_valid_from']) }} as surrogate_key,
+    iff(_dbt_source_relation like '%snapshot%', 'snapshot', 'live') as report_type,
+    * exclude (_dbt_source_relation)
 from final
+where report_type = 'live'
