@@ -99,6 +99,8 @@ view: +deel_hr_activation {
   }
 
   dimension: percentage_workers_on_deel_bucket {
+    group_label: "3) Org Data"
+    description: "Percentage of workers on Deel, binned by intervals of 20%"
     case: {
       when: {
         sql: ${percentage_workers_on_deel} <= 0.2;;

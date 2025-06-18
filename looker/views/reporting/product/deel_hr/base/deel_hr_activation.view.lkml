@@ -256,7 +256,7 @@ view: deel_hr_activation {
   }
 
   dimension: current_workforce_source {
-    type: number
+    type: string
     group_label: "3) Org Data"
     description: "The source of the total workforce information (e.g. cognism, user inputed data)"
     sql: ${TABLE}."CURRENT_WORKFORCE_SOURCE" ;;
