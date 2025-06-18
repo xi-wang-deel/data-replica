@@ -91,6 +91,12 @@ explore: reconciliation_contractor_balance {
   view_label: "» Contractor Balance Reconciliation"
 }
 
+explore: reconciliation_contractor_union {
+  description: "This table union reconciliation_contractor_payins and reconciliation_revenue_contractor_withdrawals."
+  label: "NetSuite | Contractor Union Reconciliation"
+  view_label: "» Contractor Union Reconciliation"
+}
+
 explore: reconciliation_contractor_clearing {
   description: "This table reconciles contractor clearing account data with NetSuite transaction lines."
   label: "NetSuite | Contractor Clearing Reconciliation"
