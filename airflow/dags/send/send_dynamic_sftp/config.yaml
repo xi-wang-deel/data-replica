@@ -63,8 +63,8 @@
   encrypt_data: true
   data_filters:
     - dsp_country='australia'
-    - date_trunc('day', fep.cycle_start_date::date) = dateadd(day, -11, current_date::date)
-    - date_trunc('day', fep.cycle_end_date::date) = dateadd(day, -5, current_date::date)
+    - date_trunc('day', cycle_start_date::date) >= '2025-05-04'
+    - date_trunc('day', cycle_end_date::date) <= '2025-06-08'
   exclude_columns:
     - dsp_country
 
@@ -77,7 +77,7 @@
   schema: dbt_customer_analytics
   table: deel_dsp_employee_profile_report
   sftp_folder_name: ""
-  file_prefix: deel_au_employee_profile_report
+  file_prefix: deel_au_employee_profile
   date_format: "%Y%m%d"
   encrypt_data: true
   data_filters:
@@ -94,13 +94,13 @@
   schema: dbt_customer_analytics
   table: deel_dsp_payroll_pto_report
   sftp_folder_name: ""
-  file_prefix: deel_au_payroll_pto_report
+  file_prefix: deel_au_payroll_pto
   date_format: "%Y%m%d"
   encrypt_data: true
   data_filters:
     - dsp_country='australia'
-    - date_trunc('day', cycle_start_date::date) = dateadd(day, -11, current_date::date)
-    - date_trunc('day', cycle_end_date::date) = dateadd(day, -5, current_date::date)
+    - date_trunc('day', cycle_start_date::date) >= '2025-05-04'
+    - date_trunc('day', cycle_end_date::date) <= '2025-06-08'
   exclude_columns:
     - dsp_country
 

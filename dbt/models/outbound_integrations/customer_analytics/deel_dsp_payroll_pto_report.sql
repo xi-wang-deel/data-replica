@@ -31,7 +31,7 @@ taa_data_base as (
         ss.contract_id,
         ss.description as leave_type,
         ss.shift_date,
-        ss.summary['totalPayableHours']::numeric as leave_hours_taken,
+        ss.summary['totalPayableHours']::float as leave_hours_taken,
         ss.effective_date
     from {{ ref('stg_deel_time_and_attendance__shifts') }} as ss
     where ss.description not ilike 'RTDA%'
@@ -104,4 +104,5 @@ final as (
 
 select *
 from final
+where leave_hours_taken is not null
 order by contract_id

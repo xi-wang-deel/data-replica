@@ -17,6 +17,20 @@ with dsp_orgs as (
             on seed.dsp_organization_uuid = o.organization_uuid
 ),
 
+employment_type as (
+    select
+        c.contract_oid,
+        et.type as employment_type
+    from {{ ref('stg_deel_public_stream__contract') }} as c
+        left join {{ ref('stg_deel_employments_stream__employments') }} as emp
+            on c.contract_oid = emp.contract_oid
+        left join {{ ref('stg_deel_employments_stream__employment_terms') }} as et
+            on
+                emp.employment_id = et.employment_id
+                and et.status in ('ACTIVE', 'ENDED')
+    qualify row_number() over (partition by c.contract_oid order by et.effective_date desc) = 1
+),
+
 final as (
     select
         dsp_orgs.dsp_country,
@@ -42,6 +56,9 @@ final as (
         null as license_certification_expiration_date, -- we don't have this data
         w.compensation_rate,
         w.compensation_scale,
+        tts.work_hours_per_week as work_schedule_hours,
+        et.employment_type,
+        c.data['additionalInfo']['paidBasis']::text as au_basis_of_work,
         wc.termination_end_date::date as termination_end_date,
         wt.termination_reason,
         wc.first_work_date::date as first_work_date,
@@ -54,6 +71,12 @@ final as (
             on w.contract_id = wc.contract_id
         left join {{ ref('dim_worker_terminations_source') }} as wt
             on wc.contract_id = wt.contract_id
+        left join {{ ref('stg_deel_public_stream__contract') }} as c
+            on w.contract_id = c.contract_oid
+        left join {{ ref('dim_time_tracking_schedules_source') }} as tts
+            on wc.contract_id = tts.contract_id
+        left join employment_type as et
+            on wc.contract_id = et.contract_oid
 )
 
 select *
