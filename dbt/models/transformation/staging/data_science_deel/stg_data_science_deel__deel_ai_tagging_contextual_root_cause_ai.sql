@@ -18,6 +18,8 @@ with final as (
         lower(contextual_subcategory) as ai_root_cause_subcategory,
 
         -- Numerics
+        contextual_root_cause_probability as ai_root_cause_category_probability,
+        contextual_subcategory_probability as ai_root_cause_subcategory_probability,
         -- Booleans
         -- Dates
 

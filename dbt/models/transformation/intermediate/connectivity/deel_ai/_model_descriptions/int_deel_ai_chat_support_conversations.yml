@@ -112,6 +112,14 @@ models:
         description: |
           {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_subcategory") }}
 
+      - name: ai_root_cause_category_probability
+        description: |
+         {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_category_probability") }}
+
+      - name: ai_root_cause_subcategory_probability
+        description: |
+         {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_subcategory_probability") }}
+
       - name: issue_summary
         description: |
           {{ doc("stg_data_science_deel__deel_ai_conversation_summary__issue_summary") }}
