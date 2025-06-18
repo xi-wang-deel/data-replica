@@ -1,77 +1,83 @@
 view: derived_gp_msa_sla_by_clients {
 derived_table: {
-  sql: with jira as (
-        select
-          i.*,
-          s.sla_name,
-          s.is_sla_breached
-        from
-          analytics.jira.fact_jira_issues i
-          left join analytics.jira.fact_jira_slas s on i.issue_id = s.issue_id
-        where
-          i.issue_type in (
-            'Competitor Escalations', 'Global Client Escalations',
-            'Client Escalation'
+  sql:
+    with jira as (
+            select
+              i.*,
+              s.sla_name,
+              s.is_sla_breached
+            from
+              analytics.jira.fact_jira_issues i
+              left join analytics.jira.fact_jira_slas s on i.issue_id = s.issue_id
+            where
+              i.issue_type in (
+                'Competitor Escalations', 'Global Client Escalations',
+                'Client Escalation'
+              )
+          ),
+          quality as (
+            select
+            distinct
+              ql.contract_oid,
+              ql.payroll_event_id,
+              pc.payroll_legal_entity_id,
+              pc.payroll_legal_entity_country_code,
+              ql.cycle_start_date,
+              ql.cycle_end_date,
+              ql.was_payroll_submission_late,
+              ql.payment_request_status,
+              ql.rerun_driver,
+              pc.funding_payment_completed_at,
+              pc.expected_payroll_funding_date,
+              pc.funding_status,
+              pri.total_usd,
+              pri.count_cycles_in_invoice,
+              coalesce(
+                pc.funding_payment_completed_at > pc.expected_payroll_funding_date,
+                false
+              ) as was_funding_late,
+              case when ql.payment_request_status = 'late'
+              and coalesce(
+                pc.funding_payment_completed_at > pc.expected_payroll_funding_date,
+                false
+              ) = false
+              and ql.was_payroll_submission_late = false
+              and (
+                ql.rerun_driver not in ('Client Driven', 'Both')
+                or ql.rerun_driver is null
+              ) then true else false end as is_late_payment_post_justifed,
+              case when ql.has_net_pay_variance_post_approval = true
+              and (
+                ql.rerun_driver not in ('Client Driven', 'Both')
+                or ql.rerun_driver is null
+              ) then true else false end as is_payslip_inaccurate,
+              en.organization_id,
+              case when j.is_sla_breached = true then true else false end as is_ticket_sla_breached
+            from
+              analytics.rpt_payroll.rpt_payroll_quality_by_contract ql
+              left join analytics.payroll.fact_payroll_cycles pc on ql.payroll_event_id = pc.payroll_event_id
+              left join analytics.payroll.dim_gp_entities en on ql.payroll_legal_entity_id = en.payroll_legal_entity_id
+              left join jira j on en.organization_id = j.opsf_org_id
+              and j.created_at between ql.cycle_start_date
+              and ql.cycle_end_date
+              left join analytics.rpt_payroll.rpt_payroll_pricing_and_billing_by_contract pri
+              on ql.payroll_event_id = pri.payroll_event_id
+            where
+              ql.experience_type = 'GP'
+              and ql.cycle_start_date between '2024-01-01'
+              and current_date()
           )
-      ),
-      quality as (
-        select
-          ql.contract_oid,
-          ql.payroll_event_id,
-          pc.payroll_legal_entity_id,
-          pc.payroll_legal_entity_country_code,
-          ql.cycle_start_date,
-          ql.cycle_end_date,
-          ql.was_payroll_submission_late,
-          ql.payment_request_status,
-          ql.rerun_driver,
-          pc.funding_payment_completed_at,
-          pc.expected_payroll_funding_date,
-          pc.funding_status,
-          coalesce(
-            pc.funding_payment_completed_at > pc.expected_payroll_funding_date,
-            false
-          ) as was_funding_late,
-          case when ql.payment_request_status = 'late'
-          and coalesce(
-            pc.funding_payment_completed_at > pc.expected_payroll_funding_date,
-            false
-          ) = false
-          and ql.was_payroll_submission_late = false
-          and (
-            ql.rerun_driver not in ('Client Driven', 'Both')
-            or ql.rerun_driver is null
-          ) then true else false end as is_late_payment_post_justifed,
-          case when ql.has_net_pay_variance_post_approval = true
-          and (
-            ql.rerun_driver not in ('Client Driven', 'Both')
-            or ql.rerun_driver is null
-          ) then true else false end as is_payslip_inaccurate,
-          en.organization_id,
-          case when j.is_sla_breached = true then true else false end as is_ticket_sla_breached
-        from
-          analytics.rpt_payroll.rpt_payroll_quality_by_contract ql
-          left join analytics.payroll.fact_payroll_cycles pc on ql.payroll_event_id = pc.payroll_event_id
-          left join analytics.payroll.dim_gp_entities en on ql.payroll_legal_entity_id = en.payroll_legal_entity_id
-          left join jira j on en.organization_id = j.opsf_org_id
-          and j.created_at between ql.cycle_start_date
-          and ql.cycle_end_date
-        where
-          ql.experience_type = 'GP'
-          and ql.cycle_start_date between '2024-01-01'
-          and current_date()
-      )
-      select
-        *,
-        case when is_late_payment_post_justifed = true
-          or is_payslip_inaccurate = true
-          or is_ticket_sla_breached = true
-          then true
-          else false
-          end
-          as is_client_msa_sla_breached
-      from
-        quality ;;
+          select
+            *,
+            case when is_late_payment_post_justifed = true
+              or is_payslip_inaccurate = true
+              or is_ticket_sla_breached = true
+              then true
+              else false
+              end
+              as is_client_msa_sla_breached
+          from
+            quality;;
 }
 
 dimension: contract_oid {
@@ -180,6 +186,26 @@ dimension: is_client_msa_sla_breached {
   sql: ${TABLE}."IS_CLIENT_MSA_SLA_BREACHED" ;;
 }
 
+dimension: total_usd{
+  type: number
+  sql: ${TABLE}.total_usd ;;
+  value_format: "$0.00"
+  description: "The total amount of the invoice's line item in USD"
+}
+
+dimension: count_cycles_in_invoice {
+  type: number
+  sql: ${TABLE}.count_cycles_in_invoice ;;
+  description: "The number of cycles that each invoice is charging"
+}
+
+dimension: amount_per_cycle {
+  type: number
+  sql: ${total_usd}/${count_cycles_in_invoice} ;;
+  description: "The total amount of the invoice's line item in USD divided by the number of cycles in the invoice"
+  value_format: "$###,###"
+}
+
 #}
 
 ##################
@@ -225,6 +251,27 @@ measure: count_clients_msa_slas_breached {
     filters: [is_ticket_sla_breached: "yes"]
     drill_fields: [detail*]
   }
+
+  measure: total_fee_of_breached_clients {
+    type: sum_distinct
+    sql_distinct_key: ${payroll_event_id} ;;
+    sql: ${amount_per_cycle} ;;
+    filters: [is_client_msa_sla_breached: "yes"]
+    value_format: "$#,##0.00"
+  }
+
+  measure: total_fee_of_breached_clients_2pct {
+    type: number
+    sql: ${total_fee_of_breached_clients} * 0.02 ;;
+    value_format_name: usd
+  }
+
+  measure: total_fee_of_breached_clients_5pct {
+    type: number
+    sql: ${total_fee_of_breached_clients} * 0.05 ;;
+    value_format_name: usd
+  }
+
 
 set: detail {
   fields: [
