@@ -34,11 +34,11 @@ def generate_sql_grants_from_config(dev_env_name, yaml_config):
     log.info(f"Generating SQL grants from config: {yaml_config}")
     data = read_yaml_file(yaml_config)
     sql_statements = []
-    for schema in data.get('schemas', []):
-        schema_name = schema.get('schema_name')
-        for table in schema.get('tables', []):
-            table_name = table.get('table_name')
-            roles = table.get('roles', [])
+    for schema in data.get("schemas", []):
+        schema_name = schema.get("schema_name")
+        for table in schema.get("tables", []):
+            table_name = table.get("table_name")
+            roles = table.get("roles", [])
 
             if table_name and roles:
                 for role in roles:
@@ -90,24 +90,56 @@ def re_create_stages(destination_db, all_stages):
     return all_sql
 
 
-def get_revoke_statements(db):
+def get_revoke_statement(schema_name: str, object_type: str, role_name: str) -> str:
     """
-    Get the revoke statements for the future grants at schema level.
+    Generate a revoke statement for future grants on a specific schema and object type.
     """
-    log.info("Generating revoke statements for future grants.")
-    raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
-    sql = f"""select revoke_sql
-                from {raw_db}.data_team.dev_dbs_future_grants_revoke
-                where db_name = upper('{db}')
-                and revoke_sql is not null;
-            """
-    res = execute_query(sql, returns_results=True)
+    if object_type.lower() not in ["table", "view"]:
+        raise ValueError(f"Unsupported object type: {object_type}. Supported types are 'table' and 'view'.")
 
-    if not res:
-        log.info(f"No revoke statements found for {db}.")
-        return ""
+    object_type_plural = object_type.upper() + "S"
+    return f"""REVOKE ALL PRIVILEGES ON FUTURE {object_type_plural} IN SCHEMA {schema_name} FROM ROLE {role_name};"""
 
-    return "\n".join([qry["REVOKE_SQL"] for qry in res])
+
+def get_all_schemas_in_db(db_name: str) -> list:
+    """
+    Retrieve all schemas in a given database.
+    """
+    sql = f"""
+    SELECT CONCAT_WS('.', catalog_name, schema_name) AS full_schema_name
+    FROM {db_name}.information_schema.schemata
+    WHERE catalog_name = '{db_name}'
+    """
+    return [
+        schema["FULL_SCHEMA_NAME"]
+        for schema in execute_query(sql, returns_results=True)
+    ]
+
+
+def get_revoke_future_grants_on_schemas_sql(db_name: str):
+    """
+    Generate revoke statements for all schemas in a given database.
+    """
+    prod_db = db_name.upper().replace("DEV_", "")
+    schemas = get_all_schemas_in_db(prod_db)
+    revoke_statements = []
+
+    for schema in schemas:
+        # we get the schemas from prod db, but we revoke on the dev db.
+        dev_schema = schema.upper().replace(prod_db, db_name)
+        future_grants = execute_query(
+            f"SHOW FUTURE GRANTS IN SCHEMA {schema}", returns_results=True
+        )
+        if future_grants:
+            revoke_statements += [
+                get_revoke_statement(
+                    dev_schema, grant["grant_on"], grant["grantee_name"]
+                )
+                for grant in future_grants
+                if grant["grant_on"] in ["TABLE", "VIEW"]
+            ]
+
+    return revoke_statements
 
 
 def create_dev_stages(db, destination_db=None):
@@ -203,14 +235,14 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
         set dev_env = '{dev_env_name}';
     """
 
-    revoke_future_grants_on_schemas = get_revoke_statements(dev_env_name)
+    revoke_future_grants_on_schemas_sql = "\n".join(get_revoke_future_grants_on_schemas_sql(dev_env_name))
 
     clone_sql = f"""
         use role cloner;
         use warehouse dev;
         drop database if exists IDENTIFIER($dev_env);
         create database if not exists IDENTIFIER($dev_env) clone IDENTIFIER($db);
-        {revoke_future_grants_on_schemas}
+        {revoke_future_grants_on_schemas_sql}
     """
 
     developer_grants = f"""
@@ -374,7 +406,9 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
             os.path.dirname(os.path.abspath(__file__)),
             "people_analytics_shared_schema_map.yaml",
         )
-        sql_shared_schema = "\n".join(generate_sql_grants_from_config(dev_env_name, people_analytics_yaml))
+        sql_shared_schema = "\n".join(
+            generate_sql_grants_from_config(dev_env_name, people_analytics_yaml)
+        )
 
         sql += (
             clone_sql
