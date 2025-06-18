@@ -242,3 +242,43 @@ models:
       - name: sales_accepted_date
         description: |
           {{ doc("stg_salesforce_deel_contacts__sales_accepted_date") }}
+
+      - name: vendor_department
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__vendor_department") }}
+
+      - name: vendor_education
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__vendor_education") }}
+
+      - name: vendor_hire_date
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__vendor_hire_date") }}
+
+      - name: vendor_job_title
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__vendor_job_title") }}
+
+      - name: vendor_linkedin_url
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__vendor_linkedin_url") }}
+
+      - name: vendor_location
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__vendor_location") }}
+
+      - name: vendor_phone_number
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__vendor_phone_number") }}
+
+      - name: vendor_previous_company
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__vendor_previous_company") }}
+
+      - name: vendor_seniority
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__vendor_seniority") }}
+
+      - name: vendor_skills
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__vendor_skills") }}

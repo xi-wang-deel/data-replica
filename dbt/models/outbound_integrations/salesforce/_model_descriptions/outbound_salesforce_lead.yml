@@ -31,3 +31,44 @@ models:
         description: |
           {{ doc("int_account_user_marketing_qualification__products_of_interest") }}
 
+
+
+      - name: job_title_enriched
+        description: |
+          {{ doc("int_account_user_enriched__job_title_enriched") }}
+
+      - name: management_level_enriched
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_management_level") }}
+
+      - name: direct_phone_number_enriched
+        description: |
+          {{ doc("int_account_user_enriched__zoominfo_direct_phone_number") }}
+
+      - name: department_enriched
+        description: |
+          {{ doc("int_account_user_enriched__department_enriched") }}
+
+      - name: country_enriched
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_country") }}
+
+      - name: linkedin_profile_url_enriched
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_linkedin_profile_url") }}
+
+      - name: education_list_enriched
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_prospect_education") }}
+
+      - name: skills_list_enriched
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_prospect_skills") }}
+
+      - name: previous_accounts_list_enriched
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_prospect_previous_accounts") }}
+
+      - name: hire_date_enriched
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_prospect_current_position_start_date") }}

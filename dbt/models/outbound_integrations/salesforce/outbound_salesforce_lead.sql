@@ -25,8 +25,9 @@ with salesforce_leads as (
         upper(mql_product_category) as mql_product_category_adjusted, -- make sure it aligns in the key
         sales_ready_at::timestamp_ntz(0) as sales_ready_at_ntz,
         {{ dbt_utils.generate_surrogate_key(
-            ['sales_ready_at_ntz', 'sales_accepted_date', 'mql_reason', 'mql_reason_details', 'mql_product_category_adjusted']
-        ) }} as last_mql_reason_key
+            ['sales_ready_at_ntz', 'sales_accepted_date', 'mql_reason', 'mql_reason_details', 'mql_product_category_adjusted',
+            'vendor_job_title', 'vendor_linkedin_url', 'vendor_location', 'vendor_phone_number', 'vendor_previous_company',
+            'vendor_seniority', 'vendor_skills']) }} as unique_key
     from {{ ref('stg_salesforce_deel__leads') }}
 ),
 
@@ -40,7 +41,7 @@ primary_products as (
 ),
 
 mqls as (
-    select * from {{ ref('int_account_user_conversions') }} as iauc
+    select * from {{ ref('int_account_user_conversions') }}
     where marketing_qualified_at is not null
 ),
 
@@ -56,22 +57,46 @@ mql_details as (
             on m.products_of_interest = pp.primary_product_code
 ),
 
+enrichment as (
+    select *
+    from {{ ref('int_account_user_enriched') }}
+),
+
 modified as (
     select
+        -- IDs
         iau.lead_id,
-        md.marketing_qualified_at::timestamp_ntz(0) as account_user_last_marketing_qualified_at_ntz,
-        iff(md.first_sales_activity_at >= md.marketing_qualified_at, md.first_sales_activity_at::date, null) as sales_accepted_date,
-        to_varchar(md.marketing_qualified_at, 'yyyy-MM-ddTHH:mi:ss.000000Z') as last_marketing_qualified_at,
+
+        -- Strings
+        e.department_enriched,
+        e.education_list_enriched,
+        e.hire_date_enriched,
+        e.job_title_enriched,
+        e.linkedin_profile_url_enriched,
+        e.country_enriched,
+        e.direct_phone_number_enriched,
+        e.previous_accounts_list_enriched,
+        e.management_level_enriched,
+        e.skills_list_enriched,
+        e.city_enriched,
         md.marketing_qualified_reason as last_marketing_qualified_reason,
         md.qualifying_event_category as last_marketing_qualified_reason_details,
         md.mql_product_category,
+
+        md.marketing_qualified_at::timestamp_ntz(0) as account_user_last_marketing_qualified_at_ntz,
+        to_varchar(md.marketing_qualified_at, 'yyyy-MM-ddTHH:mi:ss.000000Z') as last_marketing_qualified_at,
+        iff(md.first_sales_activity_at >= md.marketing_qualified_at, md.first_sales_activity_at::date, null) as sales_accepted_date,
         {{ dbt_utils.generate_surrogate_key(
-            ['account_user_last_marketing_qualified_at_ntz', 'sales_accepted_date', 'md.marketing_qualified_reason', 'md.qualifying_event_category', 'mql_product_category']
-        ) }} as last_mql_reason_key
+            ['account_user_last_marketing_qualified_at_ntz', 'sales_accepted_date', 'md.marketing_qualified_reason', 'md.qualifying_event_category', 'mql_product_category',
+            'e.job_title_enriched', 'e.linkedin_profile_url_enriched', 'e.country_enriched', 'e.direct_phone_number_enriched',
+            'e.previous_accounts_list_enriched', 'e.management_level_enriched', 'e.skills_list_enriched']
+        ) }} as unique_key
     from
         account_users as iau
-        inner join mql_details as md
+        left join mql_details as md
             on iau.account_user_id = md.account_user_id
+        left join enrichment as e
+            on iau.lead_id = e.lead_id
     -- only take the most recent MQL for each lead
     qualify row_number() over (partition by iau.lead_id order by md.marketing_qualified_at desc) = 1
 ),
@@ -85,7 +110,7 @@ final as (
     {% if is_incremental() %} --noqa
             left join salesforce_leads as sc
                 on m.lead_id = sc.lead_id
-    where m.last_mql_reason_key != sc.last_mql_reason_key
+        where m.unique_key != sc.unique_key
     {% endif %} --noqa
 )
 

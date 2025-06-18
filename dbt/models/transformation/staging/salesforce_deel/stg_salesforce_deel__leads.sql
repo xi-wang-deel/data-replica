@@ -100,6 +100,13 @@ with final as (
         utm_place_c as utm_place,
         meeting_type_cp_c as meeting_type_booked,
         booking_status_cp_c as demo_booking_status,
+        job_title_data_vendor_c as vendor_job_title,
+        linkedin_url_data_vendor_c as vendor_linkedin_url,
+        location_data_vendor_c as vendor_location,
+        phone_number_data_vendor_c as vendor_phone_number,
+        previous_company_data_vendor_c as vendor_previous_company,
+        seniority_data_vendor_c as vendor_seniority,
+        skills_data_vendor_c as vendor_skills,
 
         -- Ints
         of_scheduled_demos_c as num_scheduled_demos,
