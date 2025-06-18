@@ -282,3 +282,7 @@ models:
       - name: vendor_skills
         description: |
           {{ doc("stg_salesforce_deel_contacts__vendor_skills") }}
+
+      - name: vendor_city
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__vendor_city") }}

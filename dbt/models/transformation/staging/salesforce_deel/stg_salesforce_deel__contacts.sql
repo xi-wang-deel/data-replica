@@ -104,6 +104,7 @@ with final as (
         previous_company_data_vendor_c as vendor_previous_company,
         seniority_data_vendor_c as vendor_seniority,
         skills_data_vendor_c as vendor_skills,
+        city_data_vendor_c as vendor_city,
 
         -- Ints
         of_scheduled_demos_c as num_scheduled_demos,

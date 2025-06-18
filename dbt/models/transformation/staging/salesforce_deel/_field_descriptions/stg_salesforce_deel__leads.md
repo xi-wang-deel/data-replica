@@ -276,6 +276,21 @@ Cognism Id of the lead
 The date when the lead had its first activity with our sales team after being marketing qualified 
 {% enddocs %}
 
+{% docs stg_salesforce_deel_leads__vendor_department %}
+Target field for enriched department on Salesforce. Used for checking whether current value in the enrichment engine differs 
+from current value on the object in Salesforce 
+{% enddocs %}
+
+{% docs stg_salesforce_deel_leads__vendor_education %}
+Target field for enriched education on Salesforce. Used for checking whether current value in the enrichment engine differs 
+from current value on the object in Salesforce 
+{% enddocs %}
+
+{% docs stg_salesforce_deel_leads__vendor_hire_date %}
+Target field for enriched start date (current role) on Salesforce. Used for checking whether current value in the enrichment engine differs 
+from current value on the object in Salesforce 
+{% enddocs %}
+
 {% docs stg_salesforce_deel_leads__vendor_job_title %}
 Target field for enriched job title on Salesforce. Used for checking whether current value in the enrichment engine differs 
 from current value on the object in Salesforce 
@@ -308,5 +323,10 @@ from current value on the object in Salesforce
 
 {% docs stg_salesforce_deel_leads__vendor_skills %}
 Target field for enriched list of skills on Salesforce. Used for checking whether current value in the enrichment engine differs 
+from current value on the object in Salesforce 
+{% enddocs %}
+
+{% docs stg_salesforce_deel_leads__vendor_city %}
+Target field for enriched city on Salesforce. Used for checking whether current value in the enrichment engine differs 
 from current value on the object in Salesforce 
 {% enddocs %}

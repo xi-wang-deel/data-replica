@@ -100,6 +100,9 @@ with final as (
         utm_place_c as utm_place,
         meeting_type_cp_c as meeting_type_booked,
         booking_status_cp_c as demo_booking_status,
+        department_data_vendor_c as vendor_department,
+        education_data_vendor_c as vendor_education,
+        hire_date_data_vendor_c as vendor_hire_date,
         job_title_data_vendor_c as vendor_job_title,
         linkedin_url_data_vendor_c as vendor_linkedin_url,
         location_data_vendor_c as vendor_location,
@@ -107,6 +110,7 @@ with final as (
         previous_company_data_vendor_c as vendor_previous_company,
         seniority_data_vendor_c as vendor_seniority,
         skills_data_vendor_c as vendor_skills,
+        --         city_data_vendor_c as vendor_city, -- commented out as we don't have access to the field yet, will add back shortly
 
         -- Ints
         of_scheduled_demos_c as num_scheduled_demos,

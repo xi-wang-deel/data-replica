@@ -27,7 +27,7 @@ with salesforce_contacts as (
         {{ dbt_utils.generate_surrogate_key(
             ['sales_ready_at_ntz', 'sales_accepted_date', 'mql_reason', 'mql_reason_details', 'mql_product_category_adjusted',
             'vendor_department', 'vendor_education', 'vendor_hire_date', 'vendor_job_title', 'vendor_linkedin_url', 'vendor_location',
-            'vendor_phone_number', 'vendor_previous_company', 'vendor_seniority', 'vendor_skills']) }} as unique_key
+            'vendor_phone_number', 'vendor_previous_company', 'vendor_seniority', 'vendor_skills', 'vendor_city']) }} as unique_key
     from {{ ref('stg_salesforce_deel__contacts') }}
 ),
 
@@ -103,7 +103,7 @@ modified as (
             ['account_user_last_marketing_qualified_at_ntz', 'sales_accepted_date', 'md.marketing_qualified_reason', 'md.qualifying_event_category', 'mql_product_category',
             'e.department_enriched', 'e.education_list_enriched', 'e.hire_date_enriched', 'e.job_title_enriched', 'e.linkedin_profile_url_enriched',
             'e.country_enriched', 'e.direct_phone_number_enriched', 'e.previous_accounts_list_enriched', 'e.management_level_enriched',
-            'e.skills_list_enriched']
+            'e.skills_list_enriched', 'e.city_enriched']
         ) }} as unique_key
 
     from

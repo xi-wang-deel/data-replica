@@ -329,3 +329,8 @@ from current value on the object in Salesforce
 Target field for enriched list of skills on Salesforce. Used for checking whether current value in the enrichment engine differs 
 from current value on the object in Salesforce 
 {% enddocs %}
+
+{% docs stg_salesforce_deel_contacts__vendor_city %}
+Target field for enriched city on Salesforce. Used for checking whether current value in the enrichment engine differs 
+from current value on the object in Salesforce 
+{% enddocs %}
