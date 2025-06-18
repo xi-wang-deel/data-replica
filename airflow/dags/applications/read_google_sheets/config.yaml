@@ -203,3 +203,129 @@
   named_range: main
   schedule: MINUTES_15
   owner: data_platform
+
+- table_name: help_support_fast_lane
+  sheet_url: https://docs.google.com/spreadsheets/d/1E-ENuW3BGnb6GDamPJyXvJP1jGA1XBNDmVaFYDdOlSU/edit?gid=1494063400#gid=1494063400
+  named_range: fast_lane_approvals
+  schedule: HOURS_06
+  owner: ops
+
+- table_name: compensation_data
+  sheet_url: https://docs.google.com/spreadsheets/d/140Ugw9pJV-NqNP-JA_W80WsADIX2gSEg1LYMwHB_zCk/edit?gid=2051872852#gid=2051872852
+  named_range: IngestRange
+  schedule: HOURS_06
+  owner: people
+
+- table_name: compensation_ranges
+  sheet_url: https://docs.google.com/spreadsheets/d/1FcbMyGQkvmAQzJTfQHSsILU1HZfevTZdBmZd3YKbN8U/edit?gid=2051872852#gid=2051872852
+  named_range: Ingestion
+  schedule: HOURS_06
+  owner: people
+
+- table_name: country_cost_grid
+  sheet_url: https://docs.google.com/spreadsheets/d/1XGHDI-cR2Yl6etlrOkwTkSQEa1bdf10N1xQGxiW0__U/edit?gid=525944857#gid=525944857
+  named_range: Ingest
+  schedule: DAYS_01
+  owner: people
+
+- table_name: department_lookup
+  sheet_url: https://docs.google.com/spreadsheets/d/1Ot5M3ZX5dZHhnqWAW_Lgpyywm-f3Yp6WoeLCvytLZdM/edit?gid=1193379104#gid=1193379104
+  named_range: ingestion
+  schedule: DAYS_01
+  owner: people
+
+- table_name: hcp_requests
+  sheet_url: https://docs.google.com/spreadsheets/d/1w2YsKWucfWulucQhjUeutWXNmKXJFo9E-3pf0cXPdCE/edit?gid=1893815590#gid=1893815590
+  named_range: HCP_Ingestion
+  schedule: HOURS_06
+  owner: people
+
+- table_name: headcount_tracker
+  sheet_url: https://docs.google.com/spreadsheets/d/1A7oCc5k695HMLbgscVdXZH2YH-8Gc7XGpkjPVkh1afY/edit?gid=1893815590#gid=1893815590
+  named_range: Ingestion
+  schedule: HOURS_06
+  owner: people
+
+- table_name: historical_pmc
+  sheet_url: https://docs.google.com/spreadsheets/d/1cUjAEcFqIq5QyQ_AsB85WFx795_LJ5CrOlZxB4PbWic/edit?gid=0#gid=0
+  named_range: Ingestion
+  schedule: HOURS_06
+  owner: people
+
+- table_name: horseman_subregion_sqo_targets_2025
+  sheet_url: https://docs.google.com/spreadsheets/d/1ePxGcUB0O_Rw3k63xa7iyanjdZ1zqF0cCwOFl4Kxut4/edit?gid=618361053#gid=618361053
+  named_range: horseman_subregion_sqo_targets_2025
+  schedule: HOURS_06
+  owner: marketing
+
+- table_name: hris_profiles_change_requests
+  sheet_url: https://docs.google.com/spreadsheets/d/1Ht2S6tC1ZEFuLnQI5DFhU1fuyTOGzNc_vcxrPwcuvx0/edit?gid=0#gid=0
+  named_range: Ingestion
+  schedule: HOURS_06
+  owner: people
+
+- table_name: ipo_requests
+  sheet_url: https://docs.google.com/spreadsheets/d/1w2YsKWucfWulucQhjUeutWXNmKXJFo9E-3pf0cXPdCE/edit?gid=1893815590#gid=1893815590&fvid=1744854277
+  named_range: IPO_Ingestion
+  schedule: HOURS_06
+  owner: people
+
+- table_name: manual_margins_fintech_monthly
+  sheet_url: https://docs.google.com/spreadsheets/d/1p3RSOEizG6QtVvNMkvx5ApFksvx4z6ysN5H0QPeB-is/edit?gid=1156347419#gid=1156347419
+  named_range: manual_margins_fintech_monthly
+  schedule: DAYS_01
+  owner: finance
+
+- table_name: paid_channels_budget_target
+  sheet_url: https://docs.google.com/spreadsheets/d/1z9Ul7Ehnz_QvR0-BuJwAEC5PuSHr3evPG7E3TxjMAOM/edit?gid=0#gid=0
+  named_range: NamedRange1
+  schedule: DAYS_01
+  owner: marketing
+
+- table_name: paid_channels_subregion_sqo_target
+  sheet_url: https://docs.google.com/spreadsheets/d/1z9Ul7Ehnz_QvR0-BuJwAEC5PuSHr3evPG7E3TxjMAOM/edit?gid=1030296837#gid=1030296837
+  named_range: NamedRange2
+  schedule: HOURS_06
+  owner: marketing
+
+- table_name: paid_platforms_manual_inputs
+  sheet_url: https://docs.google.com/spreadsheets/d/1V2Ze4vllcyF59x1bes7XLZPaRQ1dOmITTLvCV17jLVE/edit?gid=0#gid=0
+  named_range: FivetranImport
+  schedule: HOURS_06
+  owner: marketing
+
+- table_name: paid_platforms_manual_inputs_demandbase_company_breakdown
+  sheet_url: https://docs.google.com/spreadsheets/d/1RBFJt4OjNNpf_HHqd27xLwCa963GtU1GNu1DvXtCYVE/edit?gid=0#gid=0
+  named_range: FivetranImport
+  schedule: HOURS_06
+  owner: marketing
+
+- table_name: prp_case_logs
+  sheet_url: https://docs.google.com/spreadsheets/d/1DDvFx-dW9I4NVFA6tCD25HEiyg_68sndwdJla0H7CMs/edit?gid=0#gid=0
+  named_range: ingestionHeaders
+  schedule: HOURS_06
+  owner: people
+
+- table_name: region_segment_new_logo_targets
+  sheet_url: https://docs.google.com/spreadsheets/d/1EZdxRz_X_RICbB1ZTvNx9maj9mfzQaLCiQeWNYHdGbw/edit?gid=2061903655#gid=2061903655
+  named_range: NewLogoTargets
+  schedule: HOURS_06
+  owner: marketing
+
+- table_name: region_segment_product_revenue_targets
+  sheet_url: https://docs.google.com/spreadsheets/d/1EZdxRz_X_RICbB1ZTvNx9maj9mfzQaLCiQeWNYHdGbw/edit?gid=719274276#gid=719274276
+  named_range: RevenueTargets
+  schedule: HOURS_06
+  owner: marketing
+
+- table_name: subregion_revenue_targets_2025
+  sheet_url: https://docs.google.com/spreadsheets/d/1ePxGcUB0O_Rw3k63xa7iyanjdZ1zqF0cCwOFl4Kxut4/edit?gid=1875250721#gid=1875250721
+  named_range: subregion_revenue_targets_2025
+  schedule: HOURS_06
+  owner: marketing
+
+- table_name: termination_tracker
+  sheet_url: https://docs.google.com/spreadsheets/d/1h0T97H_NCmBYkURzP8TI-RQgMRNcaVLWMecGkXy1nVw/edit?gid=0#gid=0
+  named_range: Ingestion
+  schedule: HOURS_06
+  owner: people

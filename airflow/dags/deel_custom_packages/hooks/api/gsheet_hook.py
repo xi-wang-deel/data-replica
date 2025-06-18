@@ -2,13 +2,13 @@ from airflow.hooks.base import BaseHook
 from functools import wraps
 from google.oauth2.service_account import Credentials
 from itertools import zip_longest
-from tenacity import retry, stop_after_attempt, wait_fixed, retry_if_exception, before_sleep_log
+from tenacity import retry, stop_after_attempt, wait_fixed, before_sleep_log
 import gspread
 import logging
 import re
 
-MAX_RETRIES = 3
-WAIT_TIME = 60
+MAX_RETRIES = 5
+WAIT_TIME = 120
 log = logging.getLogger("airflow.task")
 
 
@@ -18,8 +18,7 @@ def gspread_retry():
         @retry(
             stop=stop_after_attempt(MAX_RETRIES),
             wait=wait_fixed(WAIT_TIME),
-            retry=retry_if_exception(gspread.exceptions.APIError),
-            before_sleep=before_sleep_log(log, log.warning),
+            before_sleep=before_sleep_log(log, logging.WARNING),
         )
         @wraps(func)
         def wrapper(*args, **kwargs):
