@@ -11,22 +11,9 @@ view: fact_mobility_process_stage_duration {
 #{
 
 ## Owner:'JAVIER_DIEZ' ;;
-## Created date:04/01/24;;
-## Updated date:04/01/24;;
+## Created date:06/17/25;;
+## Updated date:06/17/25;;
 ## Description:'';;
-
-#}
-
-##################
-#------SETS------#
-##################
-
-#{
-
-  set: detail {
-    fields: [
-    ]
-  }
 
 #}
 
@@ -46,7 +33,13 @@ view: fact_mobility_process_stage_duration {
   dimension: process_id {
     type: string
     sql: ${TABLE}.process_id ;;
-    description: "Unique ID for the process"
+    description: "Unique ID for the record"
+  }
+
+  dimension: process_status_id {
+    type: string
+    sql: ${TABLE}.process_status_id ;;
+    description: "Unique Id for the stage"
   }
 
   dimension: process_status_name {
@@ -55,25 +48,19 @@ view: fact_mobility_process_stage_duration {
     description: "Name of the process status"
   }
 
+  dimension: is_last_stage {
+    type: yesno
+    sql: ${TABLE}.is_last_stage ;;
+    description: "if the current stage means it is the last in the process"
+  }
+
   dimension: process_status_order {
     type: number
     sql: ${TABLE}.process_status_order ;;
     description: "Order of the process status"
   }
 
-  dimension: is_sla_breached {
-    type: yesno
-    sql: ${TABLE}.is_sla_breached ;;
-    description: "Boolean for the process stage not being completed inside the sla range"
-  }
-
-  dimension: sla_days {
-    type: number
-    sql: ${TABLE}.sla_days ;;
-    description: "days it should take the agent to complete the process"
-  }
-
-  dimension_group: due {
+  dimension_group: created_at {
     type: time
     timeframes: [
       raw,
@@ -84,14 +71,35 @@ view: fact_mobility_process_stage_duration {
       quarter,
       year
     ]
+    sql: ${TABLE}.created_at ;;
+    description: "Timestamp for stage start"
+  }
+
+  dimension: due_date {
+    type: date
     sql: ${TABLE}.due_date ;;
     description: "date the process should be delivered"
   }
 
-  dimension: is_last_stage {
-    type: yesno
-    sql: ${TABLE}.is_last_stage ;;
-    description: "if the current stage means it is the last in the process"
+  dimension: sla_days {
+    type: number
+    sql: ${TABLE}.sla_days ;;
+    description: "days it should take the agent to complete the process"
+  }
+
+  dimension_group: sla_due_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.sla_due_date ;;
+    description: "Due date based on SLA days"
   }
 
   dimension: next_status {
@@ -121,10 +129,22 @@ view: fact_mobility_process_stage_duration {
     description: "how many minutes has the process been in this status"
   }
 
-   dimension: processing_agent_name {
+  dimension: is_sla_breached {
+    type: yesno
+    sql: ${TABLE}.is_sla_breached ;;
+    description: "Boolean for the process stage not being completed inside the sla range"
+  }
+
+  dimension: is_stage_completed {
+    type: yesno
+    sql: ${TABLE}.is_stage_completed ;;
+    description: "Boolean for the stage being completed"
+  }
+
+  dimension: processing_agent_name {
     type: string
     sql: ${TABLE}.processing_agent_name ;;
-    description: "name of the agent assigned to the case when it was completed"
+    description: "Agent assigned to the process when it changed stages"
   }
 
 #}
@@ -138,7 +158,6 @@ view: fact_mobility_process_stage_duration {
   measure: count {
     hidden: no
     type: count
-    drill_fields: [detail*]
   }
 
 #}

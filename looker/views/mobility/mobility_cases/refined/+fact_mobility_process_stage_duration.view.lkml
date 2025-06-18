@@ -21,6 +21,11 @@ view: +fact_mobility_process_stage_duration {
 
 #{
 
+  dimension: is_current_stage {
+    type: yesno
+    sql: ${TABLE}.is_last_stage = false ;;
+    description: "Boolean for the stage being currently in progress"
+  }
 
 #}
 

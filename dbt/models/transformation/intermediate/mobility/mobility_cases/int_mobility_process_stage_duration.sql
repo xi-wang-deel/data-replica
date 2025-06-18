@@ -58,16 +58,19 @@ clean_process_updates as (
 status as (
     select
         updates.process_id,
+        updates.process_status_id,
         status.process_status_name,
         contains(lower(status.process_status_kind), 'final') as is_last_stage,
         status.process_status_order,
         updates.created_at,
         updates.due_date,
         updates.sla_days,
+        dateadd('days', sla_days, updates.created_at) as sla_due_date,
         lag(status.process_status_name, 1) over (partition by updates.process_id order by updates.created_at desc) as next_status,
         lag(updates.created_at, 1) over (partition by updates.process_id order by updates.created_at desc) as next_status_updated_at, -- 23-05-2025 changed to using created_at. Future: change field_name
         datediff('minutes', updates.created_at, coalesce(next_status_updated_at, current_timestamp)) as minutes_in_status,
-        datediff('days', updates.created_at, coalesce(next_status_updated_at, current_timestamp)) > updates.sla_days as is_sla_breached
+        datediff('days', updates.created_at, coalesce(next_status_updated_at, current_timestamp)) > updates.sla_days as is_sla_breached,
+        next_status is not null as is_stage_completed
     from clean_process_updates as updates
         inner join {{ ref('stg_deel_mobility__process_statuses') }} as status
             on updates.process_status_id = status.process_status_id
@@ -118,18 +121,7 @@ joined as (
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['process_id', 'process_status_name', 'created_at', 'next_status']) }} as process_state_duration_id,
-        process_id,
-        process_status_name,
-        is_last_stage,
-        process_status_order,
-        due_date,
-        sla_days,
-        created_at,
-        next_status,
-        next_status_updated_at,
-        minutes_in_status,
-        is_sla_breached,
-        processing_agent_name
+        *
     from joined
 )
 

@@ -326,12 +326,13 @@ explore:  deel_mobility_visa_applicants {
     sql_on: ${processes.process_id} = ${process_stage_duration.process_id};;
   }
 
+
   join: process_stages {
     from: fact_mobility_process_stages
     view_label: "MBP Process Stages Aggregate"
     type: left_outer
-    relationship: one_to_many
-    sql_on: ${processes.process_id} = ${process_stages.process_id};;
+    relationship: many_to_one
+    sql_on: ${process_stage_duration.process_id} = ${process_stages.process_id} and ${process_stage_duration.process_status_name} = ${process_stages.process_status_name} ;;
   }
 
   join: process_quotes {

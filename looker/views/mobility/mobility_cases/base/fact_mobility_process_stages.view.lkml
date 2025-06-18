@@ -10,9 +10,9 @@ view: fact_mobility_process_stages {
 
 #{
 
-## Owner:'FLORIS_EEKEN' ;;
-## Created date:05/13/25;;
-## Updated date:05/13/25;;
+## Owner:'JAVIER_DIEZ' ;;
+## Created date:06/17/25;;
+## Updated date:06/17/25;;
 ## Description:'';;
 
 #}
@@ -25,10 +25,10 @@ view: fact_mobility_process_stages {
 
   dimension: process_stage_id {
     type: string
-    sql: ${TABLE}.process_stage_id ;;
     primary_key: yes
+    sql: ${TABLE}.process_stage_id ;;
     description: "Unique ID for the record, generated from the process ID and process status name.
-    Ensures one row per process + status combination."
+Ensures one row per process + status combination."
   }
 
   dimension: process_id {
@@ -71,13 +71,13 @@ view: fact_mobility_process_stages {
     ]
     sql: ${TABLE}.stage_completion_date ;;
     description: "Timestamp of when the process moved out of this status, based on the latest `next_status_updated_at`.
-  May be null if the process is currently in this status."
+May be null if the process is currently in this status."
   }
 
-  dimension: stage_completed {
+  dimension: is_stage_completed {
     type: yesno
-    sql: ${TABLE}.stage_completed ;;
-    description: "Boolean flag indicating whether the stage was exited (i.e., moved to another stage)."
+    sql: ${TABLE}.is_stage_completed ;;
+    description: "Boolean for the stage being completed"
   }
 
   dimension: minutes_in_status {
@@ -90,24 +90,6 @@ view: fact_mobility_process_stages {
     type: string
     sql: ${TABLE}.processing_agent_name ;;
     description: "The name of the agent responsible for processing the current stage."
-  }
-
-  dimension: gm_agent {
-    type: string
-    sql: ${TABLE}.gm_agent ;;
-    description: "The name of the GM agent"
-  }
-
-  dimension: gm_agent_manager_name {
-    type: string
-    sql: ${TABLE}.gm_agent_manager_name ;;
-    description: "The name of the GM's agent manager"
-  }
-
-  dimension: is_current_stage {
-    type: yesno
-    sql: ${TABLE}.is_current_stage ;;
-    description: "Is the stage the current stage the process is on as of now"
   }
 
 #}

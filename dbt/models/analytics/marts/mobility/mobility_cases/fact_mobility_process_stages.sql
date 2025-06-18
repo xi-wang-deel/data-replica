@@ -30,7 +30,7 @@ aggregated as (
         process_status_name,
         min(created_at) as stage_start_date,
         max(case when rn = 1 then next_status_updated_at end) as stage_completion_date,
-        max(case when rn = 1 and next_status_updated_at is not null then 1 else 0 end) = 1 as stage_completed,
+        max(case when rn = 1 then is_stage_completed end) = 1 as is_stage_completed,
         sum(minutes_in_status) as minutes_in_status,
         max(case when rn = 1 then processing_agent_name end) as processing_agent_name
 
@@ -39,26 +39,12 @@ aggregated as (
 
 ),
 
-add_agent_process_info as (
-
-    select
-        aggregated.*,
-        process.gm_agent,
-        process.gm_agent_manager_name,
-        (coalesce(process.process_status_name = aggregated.process_status_name, false)) as is_current_stage
-
-    from aggregated
-        left join {{ ref('int_mobility_processes') }} as process
-            on aggregated.process_id = process.process_id
-
-),
-
 final as (
 
     select
         {{ dbt_utils.generate_surrogate_key(['process_id', 'process_status_name']) }} as process_stage_id,
         *
-    from add_agent_process_info
+    from aggregated
 )
 
 select * from final
