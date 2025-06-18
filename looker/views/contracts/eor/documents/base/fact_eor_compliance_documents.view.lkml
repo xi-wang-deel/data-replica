@@ -135,6 +135,12 @@ view: fact_eor_compliance_documents {
     description: "First rejection detailed reason for given a document requirement"
   }
 
+  dimension: ai_override_justification {
+    type: string
+    sql: ${TABLE}."AI_OVERRIDE_JUSTIFICATION" ;;
+    description: "Reason inserted by agent in the feedback loop for overriding AI rejection/approval of the file"
+  }
+
   dimension: file_status {
     type: string
     sql: ${TABLE}."FILE_STATUS" ;;

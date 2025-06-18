@@ -518,7 +518,7 @@ view: dim_eor_contracts {
   dimension: job_code {
     type: string
     group_label: "Onboarding Info"
-    description: "Job Scope"
+    description: "Job Code"
     sql: ${TABLE}.sow_job_code ;;
 
   }
