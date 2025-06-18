@@ -42,7 +42,7 @@ view: fact_parallel_run {
     type: time
     group_label: "Timestamps"
     timeframes: [raw, time, date, week, month, quarter, year]
-    sql: CAST(${TABLE}."comparison_run_completed_at AS TIMESTAMP_NTZ);;
+    sql: CAST(${TABLE}.comparison_run_completed_at AS TIMESTAMP_NTZ);;
     description: "Timestamp indicating when the comparison run was completed"
   }
   dimension: comparison_run_id {
