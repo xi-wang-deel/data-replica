@@ -59,6 +59,8 @@ final as (
         integrations.build_method,
         true as is_active,
         false as is_sync_based_integration,
+        false as is_hris_gp_synced,
+        false as is_hris_non_gp_synced,
         null as monthly_first_sync_date,  -- no syncs for these integrations
         calendar.date_month as activity_month,
         integrations.deleted_month

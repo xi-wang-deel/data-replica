@@ -17,3 +17,10 @@ Date when the integration was first synced in a given month.
 Indicates whether the integration requires ongoing syncs (e.g. HRIS, ATS, Accounting).
 {% enddocs %}
 
+{% docs int_integration_sync_activities__is_hris_gp_synced %}
+True if any GP-related HRIS resources were synced in a month.
+{% enddocs %}
+
+{% docs int_integration_sync_activities__is_hris_non_gp_synced %}
+True if any non-GP HRIS resources were synced in a month.
+{% enddocs %}

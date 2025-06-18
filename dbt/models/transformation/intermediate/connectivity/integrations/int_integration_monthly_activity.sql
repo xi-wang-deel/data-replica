@@ -57,6 +57,8 @@ final as (
         integration_activity.build_method,
         integration_activity.is_active,
         integration_activity.is_sync_based_integration,
+        integration_activity.is_hris_gp_synced,
+        integration_activity.is_hris_non_gp_synced,
         accounting_churned_activity.is_accounting_integration_churned,
         accounting_churned_activity.is_accounting_integration_reactivated,
         integration_activity.first_active_month,

@@ -41,6 +41,8 @@ syncs as (
         -- Sync type flags
         max(case when is_invoice = true then true else false end) as has_invoice_this_month,  -- noqa: ST02
         max(case when sync_item = 'journal_entry' then true else false end) as has_journal_entry_this_month,  -- noqa: ST02
+        max(case when is_gp_resource = true and integration_category = 'hris' then true else false end) as is_hris_gp_synced, -- noqa: ST02
+        max(case when is_gp_resource = false and integration_category = 'hris' then true else false end) as is_hris_non_gp_synced, -- noqa: ST02
 
         date_trunc('month', sync_created_at)::date as activity_month,
         min(sync_created_at)::date as first_sync_date
@@ -102,6 +104,9 @@ active_months as (
         spined.integration_built_by,
         spined.integration_managed_by,
         spined.build_method,
+
+        coalesce(syncs.is_hris_gp_synced, false) as is_hris_gp_synced,
+        coalesce(syncs.is_hris_non_gp_synced, false) as is_hris_non_gp_synced,
         coalesce(spined.is_activated, syncs.was_active, false) as is_active_filled,
 
         coalesce(case
@@ -150,6 +155,8 @@ final as (
         build_method,
         is_active,
         true as is_sync_based_integration,
+        is_hris_gp_synced,
+        is_hris_non_gp_synced,
         monthly_first_sync_date,
         activity_month,
         deleted_month

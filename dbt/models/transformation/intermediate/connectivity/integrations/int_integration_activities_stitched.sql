@@ -45,6 +45,8 @@ final as (
         build_method,
         is_active,
         is_sync_based_integration,
+        is_hris_gp_synced,
+        is_hris_non_gp_synced,
         activity_month,
         monthly_first_sync_date,
         first_active_month,

@@ -70,3 +70,11 @@ models:
       - name: is_sync_based_integration
         description: |
           {{ doc("int_integration_sync_activities__is_sync_based_integration") }}
+
+      - name: is_hris_gp_synced
+        description: |
+          {{ doc("int_integration_sync_activities__is_hris_gp_synced") }}
+      
+      - name: is_hris_non_gp_synced
+        description: |
+          {{ doc("int_integration_sync_activities__is_hris_non_gp_synced") }}
