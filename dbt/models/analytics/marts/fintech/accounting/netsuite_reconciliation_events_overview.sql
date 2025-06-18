@@ -53,6 +53,13 @@ with date_spine as (
         'netsuite_filter': 'usd_amount < 0'
     },
     {
+        'table': 'int_netsuite_reconciliation_contractor_union',
+        'date_col': 'platform_date',
+        'amount_col': 'amount_usd',
+        'event': 'contractor_union',
+        'netsuite_account_number': ['132001', '132000']
+    },
+    {
         'table': 'int_netsuite_reconciliation_contractor_clearing',
         'date_col': 'platform_at',
         'amount_col': 'platform_amount_usd',
