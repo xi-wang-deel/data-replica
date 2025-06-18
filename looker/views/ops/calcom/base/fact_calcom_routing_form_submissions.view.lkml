@@ -25,6 +25,7 @@ view: fact_calcom_routing_form_submissions {
 
   dimension: form_submission_id {
     type: string
+    group_label: "IDs"
     primary_key: yes
     sql: ${TABLE}.form_submission_id ;;
     description: "Unique identifier for each form submission."
@@ -32,6 +33,7 @@ view: fact_calcom_routing_form_submissions {
 
   dimension: routed_to_booking_uid {
     label: "Submission Booking ID"
+    group_label: "IDs"
     type: string
     sql: ${TABLE}.routed_to_booking_uid ;;
     description: "The booking ID the form submission is linked to."
@@ -62,10 +64,18 @@ view: fact_calcom_routing_form_submissions {
 
   dimension: email_id {
     hidden: yes
-    group_label: "Form Fields"
+    group_label: "IDs"
     type: string
     sql: ${TABLE}.email_id ;;
     description: "Hashed email of the form filler."
+  }
+
+  dimension: email_date_id {
+    hidden: yes
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}.email_id ;;
+    description: "The unique identifier per email per date, used to track unique form submissions."
   }
 
   dimension: country {
