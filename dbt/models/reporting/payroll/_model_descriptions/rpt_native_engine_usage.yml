@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: rpt_native_engine_usage
+    config:
+      group: payroll
+    description:  |
+
+      Reporting model to measure native engine / deel local usage
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_native_engine_usage__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("rpt_native_engine_usage__payroll_event_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("rpt_native_engine_usage__payroll_legal_entity_id") }}
+
+      - name: date
+        description: |
+          {{ doc("rpt_native_engine_usage__date") }}
+
+      - name: experience_type
+        description: |
+          {{ doc("rpt_native_engine_usage__experience_type") }}
+
+      - name: has_contract_onboarded_dl
+        description: |
+          {{ doc("rpt_native_engine_usage__has_contract_onboarded_dl") }}
+
+      - name: has_data_update_dl
+        description: |
+          {{ doc("rpt_native_engine_usage__has_data_update_dl") }}
+
+      - name: has_payslip_retrieval_dl
+        description: |
+          {{ doc("rpt_native_engine_usage__has_payslip_retrieval_dl") }}
+
+      - name: has_rtp_successful_sync_dl
+        description: |
+          {{ doc("rpt_native_engine_usage__has_rtp_successful_sync_dl") }}
+
+      - name: has_rtp_sync_dl
+        description: |
+          {{ doc("rpt_native_engine_usage__has_rtp_sync_dl") }}
+
+      - name: payroll_event_type
+        description: |
+          {{ doc("rpt_native_engine_usage__payroll_event_type") }}
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("rpt_native_engine_usage__cycle_end_date") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("rpt_native_engine_usage__cycle_start_date") }}
