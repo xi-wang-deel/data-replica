@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: int_netsuite_reconciliation_contractor_union
+    config:
+      group: finance
+    description:  |
+
+      Union model of int_netsuite_reconciliation_contractor_payins and int_netsuite_reconciliation_contractor_withdrawals. Helps the reporting in Looker.
+
+    columns:
+      - name: amount_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__amount_usd") }}
+
+      - name: diff_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__diff_usd") }}
+
+      - name: direction
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_union__direction") }}
+
+      - name: match_case_description
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__match_case_description") }}
+
+      - name: ns_amount_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_amount_usd") }}
+
+      - name: source
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__source") }}
+
+      - name: unique_key
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__unique_key") }}
+
+      - name: upstream_unique_key
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_union__upstream_unique_key") }}
+
+      - name: ns_transaction_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_transaction_date") }}
+
+      - name: platform_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__platform_date") }}

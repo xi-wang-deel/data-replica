@@ -664,18 +664,12 @@ joined_platform_profile_id as (
         left join unique_contractor_profile as p on u.ns_profile_id = p.profile_id
 ),
 
-filter_transactions as (
-    select *
-    from joined_platform_profile_id
-    where source != 'lc_pair_advance_out'
-),
-
 date_match as (
     select
         coalesce(ns_transaction_date::date = platform_date::date, false) as is_date_match,
         *
 
-    from filter_transactions
+    from joined_platform_profile_id
 ),
 
 final as ( /* final table */
