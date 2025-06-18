@@ -835,6 +835,7 @@ final as (
         has_timeoff_completed_ontime,
         has_datachange_completed_ontime,
         was_payroll_published_ontime,
+        was_payroll_published_ontime_check,
         was_payroll_not_published,
         was_payroll_published_late_1day_plus,
         has_net_pay_variance_post_approval,
