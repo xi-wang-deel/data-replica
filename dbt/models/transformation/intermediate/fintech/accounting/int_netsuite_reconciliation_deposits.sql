@@ -30,17 +30,47 @@ stg_deel_public__invoice as (
 ),
 
 int_deposits as (
-    select
-        *,
-        case
-            when transaction_type = 'deposit' then null
-            when is_from_client_balance = false and type = 'shield' and transaction_type = 'refund' then 'credit_note'
-            when parent_invoice_id is null then 'credit_note'
-            when parent_invoice_id is not null then 'refund_statement'
-        end as refund_type
+    select *
+    from {{ ref('int_deposits') }}
+),
+
+int_deposits_credited as (
+    select *
     from {{ ref('int_deposits') }}
     where
-        status in ('paid', 'processing', 'refunded', 'processed', 'pending', 'credited')
+        status = 'credited'
+),
+
+int_deposits_credited_bool as ( /* identify deposits and refunds with credited status, and if they were deposit/refunded in the quarter */
+    select
+        r.invoice_id,
+        r.refund_for_invoice_id,
+        true as is_credited_deposit,
+        date_trunc(quarter, d.transacted_date) = date_trunc(quarter, r.transacted_date) as is_same_quarter_deposit_refund
+    from int_deposits as r
+        inner join int_deposits_credited as d
+            on r.refund_for_invoice_id = d.invoice_id
+),
+
+int_deposits_enriched as (
+    select
+        d.*,
+        case
+            when d.transaction_type = 'deposit' then null
+            when d.is_from_client_balance = false and d.type = 'shield' and d.transaction_type = 'refund' then 'credit_note'
+            when d.parent_invoice_id is null then 'credit_note'
+            when d.parent_invoice_id is not null then 'refund_statement'
+        end as refund_type,
+        coalesce(db.is_credited_deposit, rb.is_credited_deposit) as is_credited_deposit,
+        coalesce(db.is_same_quarter_deposit_refund, rb.is_same_quarter_deposit_refund) as is_same_quarter_deposit_refund
+
+    from int_deposits as d
+        left join int_deposits_credited_bool as db
+            on d.invoice_id = db.invoice_id
+        left join int_deposits_credited_bool as rb
+            on d.invoice_id = rb.refund_for_invoice_id
+    where
+        d.status in ('paid', 'processing', 'refunded', 'processed', 'pending', 'credited')
 ),
 
 int_fintech_child_invoices_shield as (
@@ -130,7 +160,7 @@ deposits_contract_balance as (
     select
         contract_id,
         sum(amount) as contract_deposit_balance_lc
-    from int_deposits
+    from int_deposits_enriched
     group by all
 ),
 
@@ -152,11 +182,13 @@ base_deposits as (
         ci.payment_currency,
 
         min(l.transacted_date) as transacted_date,
+        l.is_credited_deposit,
+        l.is_same_quarter_deposit_refund,
         sum(l.amount) as lc_amount,
         sum(l.amount_usd) as usd_amount,
         array_agg(distinct l.invoice_id) as invoice_id_array
 
-    from int_deposits as l
+    from int_deposits_enriched as l
         left join child_invoices as ci
             on l.invoice_id = ci.invoice_id
         left join int_fintech_child_invoices_shield as s
@@ -182,12 +214,14 @@ int_deposits_refunds__refund_statement as (
         array_agg(distinct l.refund_source_deposit_status)[0]::string as refund_source_deposit_status,
         array_agg(distinct l.data_source)[0]::string as data_source,
         array_agg(distinct l.data_description)[0]::string as data_description,
+        l.is_credited_deposit,
+        l.is_same_quarter_deposit_refund,
         l.type,
         l.transaction_type,
         max(l.transacted_date) as transacted_date,
         array_agg(distinct l.invoice_id) as invoice_id_array
 
-    from int_deposits as l
+    from int_deposits_enriched as l
         left join int_fintech_child_invoices_shield as cis
             on l.invoice_id = cis.invoice_id
     where
@@ -213,11 +247,14 @@ int_deposits_refunds__credit_note as (
 
         max(l.transacted_date) as transacted_date,
 
+        l.is_credited_deposit,
+        l.is_same_quarter_deposit_refund,
+
         sum(l.amount) as lc_amount,
         sum(l.amount_usd) as usd_amount,
 
         array_agg(distinct l.invoice_id) as invoice_id_array
-    from int_deposits as l
+    from int_deposits_enriched as l
     where
         l.transaction_type = 'refund'
         and l.refund_type = 'credit_note'
@@ -239,6 +276,9 @@ base_refunds as (
         rs.currency as deposit_currency,
         rs.payment_currency as payment_currency,
         max(coalesce(rs.money_received_at, l.transacted_date)) as transacted_date,
+
+        l.is_credited_deposit,
+        l.is_same_quarter_deposit_refund,
 
         /* need to double check if we should use the amount of the credit note, or always use the deposits table as SoT*/
         sum(rs.amount) as lc_amount,
@@ -268,6 +308,9 @@ base_refunds as (
         payment_currency,
         transacted_date,
 
+        is_credited_deposit,
+        is_same_quarter_deposit_refund,
+
         lc_amount,
         usd_amount,
 
@@ -290,6 +333,8 @@ base_deposits_joined_ns as ( /* join ns and deposit liabilities*/
         l.data_description,
         l.lc_amount,
         l.usd_amount,
+        l.is_credited_deposit,
+        l.is_same_quarter_deposit_refund,
         l.transacted_date as money_received_at,
         l.transacted_date,
         l.payment_currency,
@@ -344,6 +389,8 @@ base_refunds_joined_ns as (
         l.data_description,
         l.lc_amount,
         l.usd_amount,
+        l.is_credited_deposit,
+        l.is_same_quarter_deposit_refund,
         l.transacted_date as money_received_at,
         l.transacted_date,
         l.payment_currency,
@@ -406,6 +453,8 @@ only_ns as ( /* union NS JE that were not able to join in the CTE above, many ca
         null as data_description,
         null as lc_amount,
         null as usd_amount,
+        null as is_credited_deposit,
+        null as is_same_quarter_deposit_refund,
         null as money_received_at,
         null as transacted_date,
         null as payment_currency,
@@ -524,6 +573,10 @@ final as ( /* add categorical fields and booleans descriptions */
             case
                 when ns_journal_entry_id = 'JEINC71826449' then '04.04 netsuite only: manual JE revaluation'
                 when is_ns_automated_creation = false and source = 'netsuite' then '04.04 netsuite only: manual JE'
+                when source = 'deposit' and is_credited_deposit = true and is_same_quarter_deposit_refund = true
+                    then '03.01 platform only | credited'
+                when source = 'deposit' and is_credited_deposit = true and is_same_quarter_deposit_refund = false
+                    then '03.02 platform only | credited | diff quarters'
                 when source = 'deposit' then '03.00 platform only'
                 when source = 'netsuite' and ns_invoice_id is null and transaction_type = 'refund'
                     then '04.01 netsuite only: refund without invoice_id'
@@ -540,6 +593,10 @@ final as ( /* add categorical fields and booleans descriptions */
                     then '01.03 match without issues: lc or usd close amount matching'
                 when is_usd_amount_approximate_match = false and is_lc_amount_approximate_match = false and is_ns_automated_creation = false
                     then '02.02 match with issues: amount not matching | manual JE'
+                when is_usd_amount_approximate_match = false and abs(ns_usd_amount) < 1
+                    then '02.03 match with issues: amount not matching | abs(ns_usd_amount) < 1'
+                when is_usd_amount_approximate_match = false and (abs(ns_usd_amount + usd_amount) < 1 or abs(ns_lc_amount + lc_amount) < 1)
+                    then '02.04 match with issues: amount not matching | ns opposite sign'
                 when is_usd_amount_approximate_match = false and is_lc_amount_approximate_match = false
                     then '02.01 match with issues: amount not matching'
                 else 'Case 99: other'
