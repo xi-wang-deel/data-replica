@@ -10,7 +10,7 @@ view: rpt_treasury_financial_accounts {
 
 #{
 
-## Owner:'HENRIQUE_MIYAMOTO' ;;
+## Owner:'ANTONIN_JANMOT' ;;
 ## Created date:11/21/23;;
 ## Updated date:11/21/23;;
 ## Description:'';;
@@ -263,7 +263,13 @@ view: rpt_treasury_financial_accounts {
     group_label: " Booleans"
     description: " Exclude financial accounts the finance analytics team is not tracking."
     sql: ${TABLE}.is_finance_analytics_tracked;;
+  }
 
+  dimension: is_deel_scope {
+    type: yesno
+    group_label: " Booleans"
+    description: " Exclude financial accounts not in Deel's scope."
+    sql: ${TABLE}.is_deel_scope;;
   }
 
   dimension_group: opening_date {
