@@ -3,7 +3,7 @@ version: 2
 models:
   - name: int_organization_revenues_monthly
     config:
-      group: revenue
+      group: finance
     description: |
       {{ doc("revenues_monthly") }}
 

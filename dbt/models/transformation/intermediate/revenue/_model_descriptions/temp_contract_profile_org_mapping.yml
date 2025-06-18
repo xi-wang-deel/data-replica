@@ -3,7 +3,7 @@ version: 2
 models:
   - name: temp_contract_profile_org_mapping
     config:
-      group: revenue
+      group: finance
     columns:
       - name: unique_key
         data_tests:

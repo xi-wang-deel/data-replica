@@ -3,7 +3,7 @@ version: 2
 models:
   - name: revenue_summary
     config:
-      group: revenue
+      group: finance
     description: |
 
       Model to compare actual revenues and revenue targets, by month and revenue stream.

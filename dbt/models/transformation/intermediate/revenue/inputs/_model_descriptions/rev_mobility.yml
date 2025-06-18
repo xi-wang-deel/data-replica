@@ -3,7 +3,7 @@ version: 2
 models:
   - name: rev_mobility
     config:
-      group: revenue
+      group: finance
     description: |
       Input model responsible for bringing all the revenues for mobilities
     columns:

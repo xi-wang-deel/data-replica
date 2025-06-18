@@ -1,4 +1,4 @@
--- rev_hofy_equipment_service_report
+--rev_hofy_upfront_subs_service_report.sql
 {{
   config(
     materialized = 'table',

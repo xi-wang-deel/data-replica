@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_google_sheets_deel__revenues_manual_input
     config:
-      group: revenue
+      group: finance
     description: |
       This model is for staging the google sheet data containing manual revenue inputs.
       

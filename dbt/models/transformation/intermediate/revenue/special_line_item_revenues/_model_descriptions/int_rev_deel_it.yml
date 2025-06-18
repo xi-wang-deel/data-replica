@@ -3,7 +3,7 @@ version: 2
 models:
   - name: int_rev_deel_it
     config:
-      group: revenue
+      group: finance
     description: |
       Intermediate model dedicated to the recognition of Deel IT invoices under line items 
 

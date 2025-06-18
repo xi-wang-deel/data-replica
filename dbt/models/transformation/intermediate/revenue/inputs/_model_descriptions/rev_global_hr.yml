@@ -3,7 +3,7 @@ version: 2
 models:
   - name: rev_global_hr
     config:
-      group: revenue
+      group: finance
     description: |
       Input model where we bring together the global hr revenues. They are:
         1- revenue_stream id 48 | Global HR Consulting Monthly Fee

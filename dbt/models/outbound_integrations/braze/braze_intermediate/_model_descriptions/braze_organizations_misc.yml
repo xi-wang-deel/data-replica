@@ -3,7 +3,7 @@ version: 2
 models:
   - name: braze_organizations_misc
     config:
-      group: revenue
+      group: finance
     description: |
     
       This model assembles datapoints from various areas in Deel's production database to enable us to send to Braze for customized communications

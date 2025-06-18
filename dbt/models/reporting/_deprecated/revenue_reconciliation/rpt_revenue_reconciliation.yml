@@ -3,7 +3,7 @@ version: 2
 models:
   - name: rpt_revenue_reconciliation
     config:
-      group: revenue
+      group: finance
     description: |
       
       Data Owner: Revenue

@@ -1,7 +1,7 @@
 -- revenue_summary.sql
 
 {{ config(
-    materialized = "table",
+    materialized = "table", 
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "revenue",
     tags = ["hourly", "revenue"]

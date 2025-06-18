@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_google_sheets_deel__revenue_forecast_input
     config:
-      group: revenue
+      group: finance
     description: |
       Data Owner: Sales Analytics Team
 

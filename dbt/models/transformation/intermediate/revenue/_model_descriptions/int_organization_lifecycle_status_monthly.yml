@@ -3,7 +3,7 @@ version: 2
 models:
   - name: int_organization_lifecycle_status_monthly
     config:
-      group: revenue
+      group: finance
     description: |
       This model is a intermediate model that is used to trigger the organization lifecycle status in revenue models. Currently There are three classifications on revenue:
       1. New logo - First month SaaS generating - where customer did not generate revenue for 6 months or it’s generating SaaS for the first time

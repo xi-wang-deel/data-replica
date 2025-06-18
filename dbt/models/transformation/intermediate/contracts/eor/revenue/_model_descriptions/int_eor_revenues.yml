@@ -3,7 +3,7 @@ version: 2
 models:
   - name: int_eor_revenues
     config:
-      group: revenue
+      group: finance
     description: |
       Data Owner: Kevyn Borges, GTM Analytics team
 

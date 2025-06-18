@@ -3,7 +3,7 @@ version: 2
 models:
   - name: rev_eor_revenues
     config:
-      group: revenue
+      group: finance
     description: |
       Input model responsible for bringing all revenues linked to EOR
     columns:

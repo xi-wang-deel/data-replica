@@ -3,7 +3,7 @@ version: 2
 models:
   - name: rev_safeguard
     config:
-      group: revenue
+      group: finance
     description: |
       Input model responsible for the safeguard revenues inputs
     columns:

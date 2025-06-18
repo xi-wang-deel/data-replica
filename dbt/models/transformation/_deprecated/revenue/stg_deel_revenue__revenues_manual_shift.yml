@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_revenue__revenues_manual_shift
     config:
-      group: revenue
+      group: finance
     description: |
       The purpose of this model is to storage all the data revenue shifts requested by executive stakeholders
 

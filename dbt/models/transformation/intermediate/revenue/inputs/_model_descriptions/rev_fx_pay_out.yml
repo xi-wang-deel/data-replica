@@ -3,7 +3,7 @@ version: 2
 models:
   - name: rev_fx_pay_out
     config:
-      group: revenue
+      group: finance
     description: |
       Input model where we bring together the payout revenues. They are:
         1- revenue_stream id 17 | Payout FX Spread

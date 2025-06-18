@@ -3,7 +3,7 @@ version: 2
 models:
   - name: fact_revenues
     config:
-      group: revenue
+      group: finance
     description: Revenue records
     columns:
       - name: revenue_key

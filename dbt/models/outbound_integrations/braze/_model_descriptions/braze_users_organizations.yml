@@ -3,7 +3,7 @@ version: 2
 models:
   - name: braze_users_organizations
     config:
-        group: revenue
+        group: finance
     description: |
       Outbound integration model to send internal Deel data from Snowflake to Braze for targeted campaigns and 
       messaging. This model gathers data on profile and organization level; as Braze only accepts entities with one

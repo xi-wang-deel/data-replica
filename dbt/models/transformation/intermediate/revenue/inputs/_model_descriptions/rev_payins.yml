@@ -3,7 +3,7 @@ version: 2
 models:
   - name: rev_payins
     config:
-      group: revenue
+      group: finance
     description: |
       Input model responsible for bringing the revenue stream id 16 - Payin spread. This revenue stream is produced 
       when we have a payment currency different than the currency from the invoice, so Deel will collect a fee called 

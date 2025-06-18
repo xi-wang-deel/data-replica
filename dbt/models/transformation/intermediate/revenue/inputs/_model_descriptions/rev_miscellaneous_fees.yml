@@ -3,7 +3,7 @@ version: 2
 models:
   - name: rev_miscellaneous_fees
     config:
-      group: revenue
+      group: finance
     description: |
       Input model responsible for bringing all the miscelaneous revenues
     columns:

@@ -3,7 +3,7 @@ version: 2
 models:
   - name: rev_contractual_rev
     config:
-      group: revenue
+      group: finance
     description: |
       Input model responsible for bringing the revenue stream ID 7 - DPA Agreement and 11 Equipment Shift.
     columns:

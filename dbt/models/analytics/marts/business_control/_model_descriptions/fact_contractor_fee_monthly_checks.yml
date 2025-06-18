@@ -3,7 +3,7 @@ version: 2
 models:
   - name: fact_contractor_fee_monthly_checks
     config:
-      group: revenue
+      group: finance
     description: |
       This model brings the business controls monthly checks for on going contracts.
 

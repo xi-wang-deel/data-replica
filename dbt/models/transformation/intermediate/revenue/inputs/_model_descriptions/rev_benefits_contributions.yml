@@ -3,7 +3,7 @@ version: 2
 models:
   - name: rev_benefits_contributions
     config:
-      group: revenue
+      group: finance
     description: |
       Input model where we model the revenues regarding the contributions of Premium Benefits. We can recognize from two ways currently,
       one multiplying the markup to the total charge that will generate Benefits Premium Markup revenues or when we don't have the 

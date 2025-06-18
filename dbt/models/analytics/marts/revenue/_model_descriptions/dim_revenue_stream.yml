@@ -3,7 +3,7 @@ version: 2
 models:
   - name: dim_revenue_stream
     config:
-      group: revenue
+      group: finance
     description: |
       Dictionary of all possible revenue streams and their category.
     columns:

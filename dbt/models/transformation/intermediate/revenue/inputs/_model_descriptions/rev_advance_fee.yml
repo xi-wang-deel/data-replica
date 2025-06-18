@@ -3,7 +3,7 @@ version: 2
 models:
   - name: rev_advance_fee
     config:
-      group: revenue
+      group: finance
     description: |
       Input model responsible for bringing the revenue stream id 1 = Contractor Cash Advance.
     columns:

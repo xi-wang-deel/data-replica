@@ -3,7 +3,7 @@ version: 2
 models:
   - name: month_metrics
     config:
-      group: revenue
+      group: finance
     description: |
       Owner: Anthony Li  
       Key Deel metrics aggregated by month to help business control function apply checks.

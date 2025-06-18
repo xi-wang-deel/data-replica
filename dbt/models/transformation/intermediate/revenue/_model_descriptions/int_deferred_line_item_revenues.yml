@@ -3,7 +3,7 @@ version: 2
 models:
   - name: int_deferred_line_item_revenues
     config:
-      group: revenue
+      group: finance
     description: |
       Intermediate model using the line items as source of revenues for deferred revenues. The deferred revenues 
       are all the revenues that we receive the amount at once for subscriptions. When this happens, we split the whole amount 

@@ -3,7 +3,7 @@ version: 2
 snapshots:
   - name: revenue_reconciliation_snapshot
     config:
-      group: revenue
+      group: finance
     description: |
       
       Reconciliation model between Fact Revenues and NetSuite Transaction Lines.

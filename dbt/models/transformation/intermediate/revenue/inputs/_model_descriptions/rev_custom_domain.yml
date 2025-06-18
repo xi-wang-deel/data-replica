@@ -3,7 +3,7 @@ version: 2
 models:
   - name: rev_custom_domain
     config:
-      group: revenue
+      group: finance
     columns:
       - name: report_id
         data_tests:

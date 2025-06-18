@@ -3,7 +3,7 @@ version: 2
 models:
   - name: int_rev_eor_monthly_fee
     config:
-      group: revenue
+      group: finance
     description: |
       Intermediate model dedicated to the calculation revenues dedicated to EOR Monthly Fee
 

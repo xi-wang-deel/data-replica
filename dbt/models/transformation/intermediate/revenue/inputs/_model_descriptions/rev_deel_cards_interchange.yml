@@ -3,7 +3,7 @@ version: 2
 models:
   - name: rev_deel_cards_interchange
     config:
-      group: revenue
+      group: finance
     description: |
       Input model where we bring together the revenue stream 3 - Card Interchange. This revenue happens when contractors loads the Deel card with their earnings and Deel collect a fee for that transaction.
     columns:

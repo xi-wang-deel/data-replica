@@ -3,7 +3,7 @@ version: 2
 models:
   - name: rev_transferwise_fee
     config:
-      group: revenue
+      group: finance
     columns:
       - name: transaction_id
         data_tests:

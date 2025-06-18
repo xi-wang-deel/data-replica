@@ -3,7 +3,7 @@ version: 2
 models:
   - name: fact_eor_benefit_revenues
     config:
-      group: revenue
+      group: finance
     description: |
       Table contains details around one revenue stream - eor benefits admin (pension and health benefits).
       Fact_revenues table contains only high level info about all revenue streams, but sometimes it's required to go deeper

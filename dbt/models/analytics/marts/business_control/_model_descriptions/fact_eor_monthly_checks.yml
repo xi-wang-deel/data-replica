@@ -3,7 +3,7 @@ version: 2
 models:
   - name: fact_eor_monthly_checks
     config:
-      group: revenue
+      group: finance
     description: |
       This model is used by business controls teams to automate the checks of each eor contract against the monthly price making 
       sure all the contracts is charged monthly correctly

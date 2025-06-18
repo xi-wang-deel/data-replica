@@ -3,7 +3,7 @@ version: 2
 models:
   - name: rev_pay_in_provider
     config:
-      group: revenue
+      group: finance
     columns:
       - name: unique_key
         data_tests:

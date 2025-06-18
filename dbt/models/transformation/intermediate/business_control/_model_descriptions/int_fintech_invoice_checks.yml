@@ -3,7 +3,7 @@ version: 2
 models:
   - name: int_fintech_invoice_checks
     config:
-      group: revenue
+      group: finance
     description: | 
       Intermediate model created to business controls containing the logic for the fintech automated checks. This checks is responsible to compare the invoices fintech revenues vs fact revenues and make sure they match
 

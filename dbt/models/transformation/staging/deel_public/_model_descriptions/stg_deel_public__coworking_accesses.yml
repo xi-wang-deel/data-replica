@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_public__coworking_accesses
     config:
-      group: revenue
+      group: finance
     description: |
       
       Staging model storing the subscription of coworking spaces. Previously we used wework_access to concentrate this data and dev introduced this

@@ -3,7 +3,7 @@ version: 2
 models:
   - name: int_invoice_line_item_revenues_base
     config:
-      group: revenue
+      group: finance
     description: |
       Fact model using the line items as source of revenues for standard revenues. The standard revenues 
       are the ones not part as deferrals, non-line item revenues or any other revenue stream that we don't recognize 

@@ -3,7 +3,7 @@ version: 2
 models:
   - name: rev_shield_new_model
     config:
-      group: revenue
+      group: finance
     columns:
       - name: report_id
         data_tests:

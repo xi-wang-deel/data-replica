@@ -3,7 +3,7 @@ version: 2
 models:
   - name: fact_revenues_base
     config:
-      group: revenue
+      group: finance
     meta:
       impact_analysis_arguments: {
         dimension: "business_unit",

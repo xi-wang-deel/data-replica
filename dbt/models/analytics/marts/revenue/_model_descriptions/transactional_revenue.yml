@@ -3,7 +3,7 @@ version: 2
 models:
   - name: transactional_revenue
     config:
-      group: revenue
+      group: finance
     description: |
       Table has all revenue transaction aggregated by unique identifier (without team split) - Used to compare revenue with Netsuite
     columns:

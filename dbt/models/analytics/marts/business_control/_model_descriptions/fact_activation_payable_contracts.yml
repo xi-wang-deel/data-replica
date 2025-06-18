@@ -3,7 +3,7 @@ version: 2
 models:
   - name: fact_activation_payable_contracts
     config:
-      group: revenue
+      group: finance
     description: |
       This model is responsible for concentrating the activation/deactivation of payable_contracts
     columns:

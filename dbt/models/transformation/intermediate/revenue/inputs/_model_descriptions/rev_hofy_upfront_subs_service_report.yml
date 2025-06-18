@@ -3,7 +3,7 @@ version: 2
 models:
   - name: rev_hofy_upfront_subs_service_report
     config:
-      group: revenue
+      group: finance
     columns:
       - name: unique_key
         data_tests:

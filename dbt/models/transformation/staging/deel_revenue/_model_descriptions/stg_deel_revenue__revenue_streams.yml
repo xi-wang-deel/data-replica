@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_revenue__revenue_streams
     config:
-      group: revenue
+      group: finance
     description: |
       Data Owner: Kevyn Borges, GTM Data Analytics 
 

@@ -3,7 +3,7 @@ version: 2
 models:
   - name: base_revops_monthly_product_metrics
     config:
-      group: revenue
+      group: finance
     columns:
       - name: unique_key
         description: ""

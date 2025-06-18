@@ -3,7 +3,7 @@ version: 2
 models:
   - name: int_revenue_reports
     config:
-      group: revenue
+      group: finance
     description: |
       Model unifying the service and hourly report structures for revenue modeling
     columns:
