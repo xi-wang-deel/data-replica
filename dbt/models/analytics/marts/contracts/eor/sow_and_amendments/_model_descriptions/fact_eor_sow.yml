@@ -168,3 +168,7 @@ models:
       - name: is_last_amendment
         description: |
             {{ doc("fact_eor_sow__is_last_amendment") }}
+
+      - name: job_code
+        description: |
+            {{ doc("stg_deel_public_eor__eor_sow__job_code") }}

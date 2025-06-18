@@ -5168,3 +5168,7 @@ models:
       - name: termination_is_automated_resignation_flow_enabled_on_country
         description: |
             {{ doc("stg_deel_eor_experience__termination_flows__is_automated_resignation_flow_enabled_on_country") }}
+
+      - name: sow_job_code
+        description: |
+            {{ doc("stg_deel_public_eor__eor_sow__job_code") }}

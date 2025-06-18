@@ -255,3 +255,7 @@ Standardized job category classification based on job title and/or description (
 {% docs stg_deel_public_eor__eor_sow__job_categorisation_validated_by_ai_at %}
 Timestamp of AI job classification validation. Null means either manual classification or not validated by AI system.
 {% enddocs %}
+
+{% docs stg_deel_public_eor__eor_sow__job_code %}
+Country-specific occupation code used for legal and compliance purposes. Not available for all contracts.
+{% enddocs %}

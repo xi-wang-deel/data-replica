@@ -1,3 +1,5 @@
+-- int_eor_sow.sql
+
 {{ config(
     materialized = 'table',
     schema = 'contracts',
@@ -42,6 +44,7 @@ select
     u.email as actioner_email,
     p.name as requester_name,
     p.email as requester_email,
+    sow.job_code,
 
     -- Numerics
     sow.employer_cost,

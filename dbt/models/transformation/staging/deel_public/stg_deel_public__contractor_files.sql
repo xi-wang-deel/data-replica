@@ -32,6 +32,7 @@ final as (
         cf.update_notes,
         cf.source,
         cf.documenttype as document_type,
+        cf.ai_override_justification,
 
         -- Numerics
 

@@ -95,3 +95,7 @@ models:
 
       - name: is_submitted_on_platform
         description: whether the compliance was submitted on the Deel app as opposed to uploaded manually
+
+      - name: ai_override_justification
+        description: |
+          {{ doc("deel_public_contractor_files__ai_override_justification") }}

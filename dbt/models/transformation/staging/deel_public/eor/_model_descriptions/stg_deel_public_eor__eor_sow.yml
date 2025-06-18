@@ -261,3 +261,7 @@ models:
       - name: job_categorisation_validated_by_ai_at
         description: |
             {{ doc("stg_deel_public_eor__eor_sow__job_categorisation_validated_by_ai_at") }}
+
+      - name: job_code
+        description: |
+            {{ doc("stg_deel_public_eor__eor_sow__job_code") }}

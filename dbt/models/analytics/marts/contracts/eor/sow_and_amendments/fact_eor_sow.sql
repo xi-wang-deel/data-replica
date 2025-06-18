@@ -1,3 +1,5 @@
+-- fact_eor_sow.sql
+
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -41,6 +43,7 @@ select
     actioner_email,
     requester_name,
     requester_email,
+    job_code,
 
     -- Numerics
     employer_cost,

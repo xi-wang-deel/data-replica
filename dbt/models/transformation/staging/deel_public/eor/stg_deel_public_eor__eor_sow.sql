@@ -43,6 +43,7 @@ with final as (
         timeofftype as time_off_type,
         currency,
         job_category,
+        job_code,
 
         -- Numerics
         employercost as employer_cost,

@@ -60,6 +60,7 @@ final as (
         cf.status as file_status,
         cf.document_type as file_document_type,
         cf.file_id,
+        cf.ai_override_justification,
         iff(coalesce(cf.created_at, ctf.created_at) is null, false, true) as is_delivered,
         iff(edd.contract_requirement_id is null, false, true) as is_submitted_on_platform
 

@@ -50,3 +50,6 @@ models:
       - name: updated_at
         description: |
           {{ doc("deel_public_contractor_files__updated_at") }}
+      - name: ai_override_justification
+        description: |
+          {{ doc("deel_public_contractor_files__ai_override_justification") }}
