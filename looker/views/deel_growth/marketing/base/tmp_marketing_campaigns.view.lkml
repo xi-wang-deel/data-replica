@@ -261,14 +261,14 @@ view: tmp_marketing_campaigns {
     type: string
     group_label: "Paid Ads OKRs: Groups"
     sql: case
-        when ${marketing_program_source} in ('paid_other / shrm','paid_other / hrdive','paid_other / hr-brew','paid_other / cfodive') then 'sponsored_post'
-        when ${marketing_program_source} in ('paid_other / beehiiv','paid_other / hrpronews','paid_other / shrm','paid_other / hrci','paid_other / culturerh',
-                                          'paid_other / accountingtoday','paid_other / hr-brew','paid_other / nickday','paid_other / hrdive','paid_other / cfodive',
-                                          'paid_other / shortsqueeze','paid_other / tldrfounder','paid_other / hrd','paid_other / peoplemanagingpeople',
-                                          'paid_other / hrm','paid_other / hrzone','paid_other / smartbrief','paid_other / founderspass','paid_other / sifted',
-                                          'paid_other / hrjolt','paid_other / hr-grapevine','paid_other / startupscaleup','paid_other / leadershipintech',
-                                          'paid_other / ihateithere','paid_other / chainofthought','paid_other / personnel-today','paid_other / napkinmath',
-                                          'paid_other / cfotrends','paid_other / emergingtechupdate','paid_other / ceotrends','listicle_leadbuy_listing / payrollorg') then 'sponsored_newsletter'
+        when ${marketing_program_source} in ('paid_sponsorship / shrm','paid_sponsorship / hrdive','paid_sponsorship / hr-brew','paid_sponsorship / cfodive') then 'sponsored_post'
+        when ${marketing_program_source} in ('paid_sponsorship / beehiiv','paid_sponsorship / hrpronews','paid_sponsorship / hrci','paid_sponsorship / culturerh',
+                                          'paid_sponsorship / accountingtoday','paid_sponsorship / nickday',
+                                          'paid_sponsorship / shortsqueeze','paid_sponsorship / tldrfounder','paid_sponsorship / hrd','paid_sponsorship / peoplemanagingpeople',
+                                          'paid_sponsorship / hrm','paid_sponsorship / hrzone','paid_sponsorship / smartbrief','paid_sponsorship / founderspass','paid_sponsorship / sifted',
+                                          'paid_sponsorship / hrjolt','paid_sponsorship / hr-grapevine','paid_sponsorship / startupscaleup','paid_sponsorship / leadershipintech',
+                                          'paid_sponsorship / ihateithere','paid_sponsorship / chainofthought','paid_sponsorship / personnel-today','paid_sponsorship / napkinmath',
+                                          'paid_sponsorship / cfotrends','paid_sponsorship / emergingtechupdate','paid_sponsorship / ceotrends','listicle_leadbuy_listing / payrollorg') then 'sponsored_newsletter'
         when ${marketing_program_source} in ('paid_social / linkedin','abm / linkedin') then 'paid_social / linkedin'
         when ${marketing_program_source} in ('paid_social / facebook','abm / facebook') then 'paid_social / facebook'
         when ${marketing_program_source} in ('paid_search / bing','paid_brand_search / bing') then 'paid_search / bing'
@@ -286,8 +286,8 @@ view: tmp_marketing_campaigns {
         when ${marketing_program_source} in ('listicle_leadbuy_listing / capterra','listicle_leadbuy_listing / g2','listicle_leadbuy_listing / shrm',
                                           'listicle_leadbuy_listing / chatgpt.com','listicle_leadbuy_listing / perplexity') then 'paid_company_listing'
         when ${marketing_program_source} in ('paid_social / whatsappbtn','paid_social / global-hiring-toolkit','paid_social / partner','paid_social / chatgpt.com', 'paid_social / other') then 'other_paid_social'
-        when ${marketing_program_source} in ('paid_other / anteriad','paid_other / google','paid_other / youtube','paid_other / nytimes','paid_other / demand-works',
-                                          'paid_other / ggmj', 'paid_other / employeeexperiencepro', 'paid_other / cashnut', 'paid_other / entbusinessnews', 'paid_other / techcrunch') then 'other_paid'
+        when ${marketing_program_source} in ('paid_sponsorship / anteriad','paid_sponsorship / google','paid_sponsorship / youtube','paid_sponsorship / nytimes','paid_sponsorship / demand-works',
+                                          'paid_sponsorship / ggmj', 'paid_sponsorship / employeeexperiencepro', 'paid_sponsorship / cashnut', 'paid_sponsorship / entbusinessnews', 'paid_sponsorship / techcrunch') then 'other_paid'
     end ;;
     description: "Grouping of program and sources for paid team s pl"
   }

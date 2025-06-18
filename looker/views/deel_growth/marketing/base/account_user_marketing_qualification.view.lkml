@@ -132,7 +132,7 @@ view: account_user_marketing_qualification {
       year
     ]
     sql: ${TABLE}.marketing_qualified_at ;;
-    label: "Sales Ready"
+    label: "Marketing Qualified"
     description: "The timestamp of when the account user stamped with the property assigned."
   }
 
@@ -279,7 +279,7 @@ view: account_user_marketing_qualification {
 
 
   set: drill_set {
-    fields: [account_user_id, dim_account_user_enriched.contact_id, dim_account_user_enriched.lead_id, lifecycle_status, marketing_qualified_reason, qualifying_event_category, qualifying_event_label, marketing_qualified_date, num_sales_accepted, num_demos_booked, num_demos_occurred, num_sales_qualified]
+    fields: [account_user_id, dim_account_user_enriched.contact_id, dim_account_user_enriched.lead_id, lifecycle_status, marketing_qualified_reason, qualifying_event_category, qualifying_event_label, marketing_qualified_date, num_marketing_qualified, num_sales_accepted, num_demos_booked, num_demos_occurred, num_sales_qualified]
   }
 
   measure: num_account_users {
