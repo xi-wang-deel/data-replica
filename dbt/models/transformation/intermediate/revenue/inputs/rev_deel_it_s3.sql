@@ -7,7 +7,6 @@
     tags = ['revenue', 'daily']
   )
 }}
-
 /*
 Fetch the Hofy revenue. We explicitly only include revenue from AFTER the
 23th July 2024 as this was the date the Hofy acquisition was completed.

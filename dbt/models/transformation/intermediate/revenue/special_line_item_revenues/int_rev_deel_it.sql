@@ -139,5 +139,4 @@ final as (
 select
     *,
     {{ dbt_utils.generate_surrogate_key(['line_item_id', 'invoice_id', 'revenue_date']) }} as unique_key
-
 from final
