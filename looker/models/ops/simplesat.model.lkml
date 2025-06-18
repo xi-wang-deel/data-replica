@@ -16,6 +16,8 @@ include: "/looker/views/core/*/*dim_organization.view.lkml"
 
 include: "/looker/views/ops/zendesk/*/*tickets.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/salesforce_users.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/salesforce_accounts.view.lkml"
+
 
 
 
@@ -48,6 +50,13 @@ explore: simplesat_hrx_nps_surveys {
     type: left_outer
     sql_on: ${simplesat_hrx_nps_surveys.organization_id} = ${organization.id} ;;
     relationship: many_to_one
+  }
+
+  join: salesforce_accounts {
+    relationship: one_to_one
+    fields: [is_opted_out_of_client_testimonial]
+    sql_on: ${organization.account_id} = ${salesforce_accounts.account_id} ;;
+
   }
 
  join: fact_contracts {
