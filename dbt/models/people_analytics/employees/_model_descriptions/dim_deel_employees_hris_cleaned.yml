@@ -215,10 +215,6 @@ models:
         description: |
           {{ doc("ddd_int_employment_terms__is_primary") }}
 
-      - name: contract_category
-        description: |
-          {{ doc("ddd_int_worker_contracts__contract_category") }}
-
       - name: termination_impact
         description: |
           {{ doc("ddd_int_terminations__termination_impact") }}
@@ -499,7 +495,6 @@ models:
         description: |
           {{ doc('contract_terminations__termination_type') }}
 
-          
       - name: acquired_org
         description: |
           {{ doc('dim_deel_employees_hris__acquired_org') }}
@@ -553,9 +548,9 @@ models:
           {{ doc('dim_deel_employees_hris__department_top_level')}}
         data_tests:
           - accepted_values:
+              name: not_allowed_department_top_level
               values: ['S&M', 'R&D', 'Local Payroll', 'Hofy', 'G&A', 'COGS' ]
               config:
-                name: not_allowed_department_top_level
                 severity: warn
                 meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
@@ -713,3 +708,7 @@ models:
       - name: company_tax_id
         description: |
           {{ doc("stg_deel_public__profile__company_tax_id") }}
+
+      - name: cleaned__division
+        description: |
+          {{ doc("dim_deel_employees_hris_cleaned__division") }}

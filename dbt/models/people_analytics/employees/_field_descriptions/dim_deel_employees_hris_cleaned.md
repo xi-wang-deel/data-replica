@@ -60,3 +60,7 @@ How many years the worker is in the current role
 {% docs dim_deel_employees_hris_cleaned__time_in_role_bucket %}
 The category of the time in role
 {% enddocs %}
+
+{% docs dim_deel_employees_hris_cleaned__division %}
+Org structure which will be used to map General Manager Business Units. This will be used to map workers who fall outside of direct orgs/reporting lines but support GM-led initiatives
+{% enddocs %}

@@ -276,6 +276,8 @@ org_structure_base_route as ( -- The base of org structure, regarding department
             as org_department,
         max(case when ht.hris_team_id = p.hris_team_id and org.org_structure_name = 'Finance Department' then ht.hris_team_name end)
             as finance_department,
+        max(case when ht.hris_team_id = p.hris_team_id and org.org_structure_name = 'Division' then ht.hris_team_name end)
+            as division,
         case when ht.hris_team_id = p.hris_team_id then ht.hris_team_name_route end as department_route_base
 
     from {{ ref('stg_deel_public__hris_teams') }} as ht
@@ -290,7 +292,7 @@ org_structure_base_route as ( -- The base of org structure, regarding department
     where
         org.organization_id = 3536
         and p.hris_position_id is not null
-        and (org.org_structure_name = 'Org Department' or org.org_structure_name = 'Finance Department')
+        and (org.org_structure_name in ('Org Department', 'Finance Department', 'Division'))
         and p.is_supportive = false
     group by all
 ),
@@ -302,6 +304,7 @@ org_structure_base as (
         last_name,
         max(org_department) as org_department,
         max(finance_department) as finance_department,
+        max(division) as division,
         max(case when trim(split_part(department_route_base, ' / ', -1)) = trim(org_department) then department_route_base end) as department_route,
         trim(split_part(department_route, ' / ', 1)) as department_top_level,
         {%- for i in range (2,10) %}
@@ -321,6 +324,7 @@ org_structure as ( -- Get Org Chart fields from HRIS for Deelers
         {%- endfor %}
         max(org_department) as org_department,
         max(finance_department) as finance_department,
+        max(division) as division,
         max(case when org_department is not null then department_route end) as department_route,
         trim(max(case when org_department is not null then department_top_level end)) as department_top_level
     from org_structure_base
@@ -733,6 +737,7 @@ final as (
         cf.original_start_date,
         case when ci.contract_type_main = 'ic' then 'contractor' else 'fte' end as type,
         ddl.parent_department,
+        org.division,
         org.org_department as department,
         org.finance_department,
         org.department_top_level,
