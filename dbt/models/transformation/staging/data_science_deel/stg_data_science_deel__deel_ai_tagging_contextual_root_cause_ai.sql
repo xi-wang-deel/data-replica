@@ -33,4 +33,4 @@ with final as (
 
 select *
 from final
-qualify row_number() over (partition by conversation_id order by saved_at) = 1 -- this is patch work until we decide how to report on multiple categories for a single conversation id
+qualify row_number() over (partition by conversation_id order by ai_root_cause_category_probability desc, ai_root_cause_subcategory_probability desc, saved_at asc) = 1 -- this is patch work until we decide how to report on multiple categories for a single conversation id
