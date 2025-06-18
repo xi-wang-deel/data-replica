@@ -227,67 +227,67 @@ view: deel_hr_activation {
     type: yesno
     group_label: "4) Moments"
     description: "Whether the org ever reached Setup Moment"
-    sql: ${TABLE}."has_reached_setup_moment" ;;
+    sql: ${TABLE}."HAS_REACHED_SETUP_MOMENT" ;;
   }
   dimension: has_reached_aha_moment {
     type: yesno
     group_label: "4) Moments"
     description: "Whether the org ever reached Aha Moment"
-    sql: ${TABLE}."has_reached_aha_moment" ;;
+    sql: ${TABLE}."HAS_REACHED_AHA_MOMENT" ;;
   }
   dimension: has_reached_habit_moment {
     type: yesno
     group_label: "4) Moments"
     description: "Whether the org ever reached Habit Moment"
-    sql: ${TABLE}."has_reached_habit_moment" ;;
+    sql: ${TABLE}."HAS_REACHED_HABIT_MOMENT" ;;
   }
 
   dimension: current_total_workforce {
     type: number
     group_label: "3) Org Data"
-    sql: ${TABLE}."current_total_workforce" ;;
+    sql: ${TABLE}."CURRENT_TOTAL_WORKFORCE" ;;
   }
 
   dimension: percentage_workers_on_deel {
     type: number
     group_label: "3) Org Data"
     description: "Current active workers on deel / current total_workforce"
-    sql: ${TABLE}."percentage_workers_on_deel" ;;
+    sql: ${TABLE}."PERCENTAGE_WORKERS_ON_DEEL" ;;
   }
 
   dimension: current_workforce_source {
     type: number
     group_label: "3) Org Data"
     description: "The source of the total workforce information (e.g. cognism, user inputed data)"
-    sql: ${TABLE}."current_workforce_source" ;;
+    sql: ${TABLE}."CURRENT_WORKFORCE_SOURCE" ;;
   }
 
   dimension: setup_reached_reason {
     type: string
     group_label: "4) Moments"
     description: "The cause of the Setup moment achievement"
-    sql: ${TABLE}."setup_reached_reason" ;;
+    sql: ${TABLE}."SETUP_REACHED_REASON" ;;
   }
 
   dimension: workforce_source_on_setup_date {
     type: string
     group_label: "4) Moments"
     description: "Workforce source on the date the company reached Setup moment"
-    sql: ${TABLE}."workforce_source_on_setup_date" ;;
+    sql: ${TABLE}."WORKFORCE_SOURCE_ON_SETUP_DATE" ;;
   }
 
   dimension: is_percentage_workers_on_deel_above_threshold {
     type: yesno
     group_label: "4) Moments"
     description: "Whether the active workers are >=80% of the workforce (for SMBs) or >=100% of the workforce (other segments)"
-    sql: ${TABLE}."is_percentage_workers_on_deel_above_threshold" ;;
+    sql: ${TABLE}."IS_PERCENTAGE_WORKERS_ON_DEEL_ABOVE_THRESHOLD" ;;
   }
 
   dimension: is_num_habit_features_used_above_threshold {
     type: yesno
     group_label: "4) Moments"
     description: "Whether the organization has used/adopted enough Habit features in last 30 days to qualify for Habit moment."
-    sql: ${TABLE}."is_num_habit_features_used_above_threshold" ;;
+    sql: ${TABLE}."IS_NUM_HABIT_FEATURES_USED_ABOVE_THRESHOLD" ;;
   }
 
   measure: count {

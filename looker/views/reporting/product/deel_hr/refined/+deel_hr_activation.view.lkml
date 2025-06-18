@@ -98,6 +98,32 @@ view: +deel_hr_activation {
     sql_end: ${habit_date_date} ;;
   }
 
+  dimension: percentage_workers_on_deel_bucket {
+    case: {
+      when: {
+        sql: ${percentage_workers_on_deel} <= 0.2;;
+        label: "<=20%"
+      }
+      when: {
+        sql: ${percentage_workers_on_deel} > 0.2 AND ${percentage_workers_on_deel} <= 0.4;;
+        label: "20-40%"
+      }
+      when: {
+        sql: ${percentage_workers_on_deel} > 0.4 AND ${percentage_workers_on_deel} <= 0.6;;
+        label: "40-60%"
+      }
+      when: {
+        sql: ${percentage_workers_on_deel} > 0.6 AND ${percentage_workers_on_deel} <= 0.8;;
+        label: "60-80%"
+      }
+      when: {
+        sql: ${percentage_workers_on_deel} > 0.8;;
+        label: ">80%"
+      }
+      else:"Unknown"
+    }
+  }
+
 #{
 
 
