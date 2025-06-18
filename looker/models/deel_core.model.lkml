@@ -8,7 +8,7 @@ include: "/looker/views/core/*/*/*.view.lkml"
 # Specific other schemas includes, order alphabetically
 
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
-
+include: "/looker/views/deel_growth/sales/*/*.view.lkml"
 
 
 
@@ -59,6 +59,12 @@ explore: fact_organization_product_monthly {
     relationship: many_to_one
     sql_on: ${dim_organization.csm_id} = ${dim_salesforce_user_csm.user_id} ;;
   }
+  join: dim_account_enriched {
+    view_label: ">>> Organization Enrichment"
+    relationship: many_to_one
+    sql_on: ${dim_organization.account_id} = ${dim_account_enriched.account_id} ;;
+  }
+
 }
 
 
