@@ -867,8 +867,8 @@ class SnowflakeEstuaryPersistenceHook():
                                     ((source.flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz) >= ((target.flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz)
                                 or ((source.flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz is not null and (target.flow_document:_meta:source:ts_ms/1000)::integer::timestamp_tz is null)
                             )
-                        then update set {update_values_statement}, target.flow_document = source.flow_document, target._record_merged_at = current_timestamp(), target.flow_published_at = source.flow_published_at, target."_meta/op" = source."_meta/op"
-                        when not matched then insert ({primary_keys_statement}, {table_columns_statement}, flow_document, flow_published_at, "_meta/op", _record_merged_at) values ({insert_primary_keys_values_statement}, {insert_values_statement}, source.flow_document, source.flow_published_at, source."_meta/op", current_timestamp())
+                        then update set {update_values_statement + ', '} target.flow_document = source.flow_document, target._record_merged_at = current_timestamp(), target.flow_published_at = source.flow_published_at, target."_meta/op" = source."_meta/op"
+                        when not matched then insert ({primary_keys_statement}, {table_columns_statement + ', '} flow_document, flow_published_at, "_meta/op", _record_merged_at) values ({insert_primary_keys_values_statement}, {insert_values_statement + ', '} source.flow_document, source.flow_published_at, source."_meta/op", current_timestamp())
                     """  # noqa: E501
 
                     executor_tasks.append(
