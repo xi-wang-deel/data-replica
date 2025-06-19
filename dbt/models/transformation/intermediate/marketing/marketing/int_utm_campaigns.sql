@@ -14,18 +14,18 @@
 
 with sf_campaigns as (
     select
-        platform_source as utm_source,
-        platform_medium as utm_medium,
+        utm_source,
+        utm_medium,
         null as campaign_id,
-        campaign_name,
-        campaign_join_key,
-        min(traffic_date) as created_at,
-        max(traffic_date) as last_seen_at
-    from {{ ref('int_paid_platforms_salesforce_campaigns') }}
+        utm_campaign as campaign_name,
+        utm_campaign as campaign_join_key,
+        min(coalesce(event_date, created_at::date)) as created_at,
+        max(coalesce(event_date, created_at::date)) as last_seen_at
+    from {{ ref('stg_salesforce_deel__campaign_members') }}
     -- Filter out the main sources as they are already covered
     where
-        traffic_date >= '2023-01-01'
-        and (platform_source not in {{ main_sources }} or platform_source is null)
+        coalesce(event_date, created_at::date) >= '2023-01-01'
+        and (utm_source not in {{ main_sources }} or utm_source is null)
     group by all
 ),
 
