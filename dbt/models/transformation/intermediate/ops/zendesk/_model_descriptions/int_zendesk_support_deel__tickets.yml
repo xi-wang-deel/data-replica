@@ -1330,5 +1330,116 @@ models:
       - name: requester_role
         description: |
           {{ doc("int_zendesk_support_deel_tickets__requester_role") }}
-          
+
+      - name: agent_comments_list
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__agent_comments_list") }}
+
+      - name: all_comments_list
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__all_comments_list") }}
+
+      - name: number_of_agent_public_comments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_agent_public_comments") }}
+
+      - name: number_of_hrx_public_comments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_hrx_public_comments") }}
+
+      - name: number_of_public_comments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_public_comments") }}
+
+      - name: number_of_requester_public_comments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_requester_public_comments") }}
+
+      - name: requester_comments_list
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__requester_comments_list") }}
+
+      - name: first_agent_comment_created_at
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__first_agent_comment_created_at") }}
+
+      - name: first_agent_public_comment_created_at
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__first_agent_public_comment_created_at") }}
+
+      - name: first_comment_created_at
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__first_comment_created_at") }}
+
+      - name: first_public_comment_created_at
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__first_public_comment_created_at") }}
+
+      - name: first_requester_comment_created_at
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__first_requester_comment_created_at") }}
+
+      - name: first_requester_public_comment_created_at
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__first_requester_public_comment_created_at") }}
+
+      - name: last_agent_comment_created_at
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__last_agent_comment_created_at") }}
+
+      - name: last_agent_public_comment_created_at
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__last_agent_public_comment_created_at") }}
+
+      - name: last_comment_created_at
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__last_comment_created_at") }}
+
+      - name: last_cx_public_comment_created_at
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__last_cx_public_comment_created_at") }}
+
+      - name: last_hrx_public_comment_created_at
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__last_hrx_public_comment_created_at") }}
+
+      - name: last_payroll_public_comment_created_at
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__last_payroll_public_comment_created_at") }}
+
+      - name: last_public_comment_created_at
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__last_public_comment_created_at") }}
+
+      - name: last_requester_comment_created_at
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__last_requester_comment_created_at") }}
+
+      - name: last_requester_public_comment_created_at
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__last_requester_public_comment_created_at") }}
+
+      - name: number_of_internal_comments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_internal_comments") }}
+
+      - name: number_of_requester_internal_comments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_requester_internal_comments") }}
+
+      - name: number_of_agent_internal_comments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_agent_internal_comments") }}
+
+      - name: number_of_attachments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_attachments") }}
+
+      - name: number_of_agent_attachments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_agent_attachments") }}
+
+      - name: number_of_requester_attachments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_requester_attachments") }}
 

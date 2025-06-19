@@ -279,3 +279,35 @@ models:
       - name: ai_root_cause_subcategory
         description: |
           {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_subcategory") }}
+
+      - name: zd_number_of_public_comments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_public_comments") }}
+
+      - name: zd_number_of_agent_public_comments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_agent_public_comments") }}
+
+      - name: zd_number_of_requester_public_comments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_requester_public_comments") }}
+
+      - name: zd_number_of_internal_comments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_internal_comments") }}
+
+      - name: zd_number_of_agent_internal_comments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_agent_internal_comments") }}
+
+      - name: zd_number_of_requester_internal_comments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_requester_internal_comments") }}
+
+      - name: jira_number_of_agent_internal_comments
+        description: |
+          {{ doc("int_jira_deel_issues__number_of_comments") }}  
+
+      - name: ai_number_of_requester_public_comments
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversations__messages") }}

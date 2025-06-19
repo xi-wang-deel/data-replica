@@ -127,3 +127,7 @@ models:
       - name: issue_itemised
         description: |
           {{ doc("stg_data_science_deel__deel_ai_conversation_summary__issue_itemised") }}
+
+      - name: messages
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversations__messages") }}

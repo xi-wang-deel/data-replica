@@ -276,3 +276,31 @@ models:
       - name: ai_ticket_issue_itemised
         description: |
           {{ doc("stg_data_science_deel__zendesk_ticket_summary__issue_itemised") }}
+
+      - name: number_of_public_comments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_public_comments") }}
+
+      - name: number_of_agent_public_comments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_agent_public_comments") }}
+
+      - name: number_of_requester_public_comments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_requester_public_comments") }}
+
+      - name: number_of_internal_comments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_internal_comments") }}
+
+      - name: number_of_agent_internal_comments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_agent_internal_comments") }}
+
+      - name: number_of_requester_internal_comments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_requester_internal_comments") }}
+
+      - name: jira_number_of_agent_internal_comments
+        description: |
+          {{ doc("int_jira_deel_issues__number_of_comments") }}         

@@ -55,6 +55,11 @@ ai_zendesk_ticket_summary as (
     from {{ ref('stg_data_science_deel__zendesk_ticket_summary') }}
 ),
 
+zendesk_ticket_comments as (
+    select *
+    from {{ ref('int_zendesk_support_deel__ticket_comments_aggregated') }}
+),
+
 satisfaction_ratings as (
     select
         csat.*,
@@ -545,9 +550,35 @@ final as (
         pcc.legal_entity_id,
         pcc.affected_employee_contract_id,
         pcc.payroll_event_id,
-        pae.payroll_affected_employee_email
-
-
+        pae.payroll_affected_employee_email,
+        comments.number_of_public_comments,
+        comments.number_of_agent_public_comments,
+        comments.number_of_requester_public_comments,
+        comments.number_of_hrx_public_comments,
+        comments.number_of_internal_comments,
+        comments.number_of_agent_internal_comments,
+        comments.number_of_requester_internal_comments,
+        comments.first_public_comment_created_at,
+        comments.first_agent_public_comment_created_at,
+        comments.first_requester_public_comment_created_at,
+        comments.last_public_comment_created_at,
+        comments.last_agent_public_comment_created_at,
+        comments.last_requester_public_comment_created_at,
+        comments.last_cx_public_comment_created_at,
+        comments.last_hrx_public_comment_created_at,
+        comments.last_payroll_public_comment_created_at,
+        comments.first_comment_created_at,
+        comments.first_agent_comment_created_at,
+        comments.first_requester_comment_created_at,
+        comments.last_comment_created_at,
+        comments.last_agent_comment_created_at,
+        comments.last_requester_comment_created_at,
+        comments.agent_comments_list,
+        comments.requester_comments_list,
+        comments.all_comments_list,
+        comments.number_of_attachments,
+        comments.number_of_agent_attachments,
+        comments.number_of_requester_attachments
     from
         tickets_base as t
         left join mapped_tagged_events as tg
@@ -574,6 +605,8 @@ final as (
             on t.ticket_id = pcc.zendesk_ticket_id
         left join payroll_affected_employee as pae
             on t.ticket_id = pae.ticket_id
+        left join zendesk_ticket_comments as comments
+            on t.ticket_id = comments.ticket_id
 )
 
 select

@@ -120,8 +120,14 @@ ticket_movement_and_linked_ticket_metrics as (
         sum(t.ai_aisat_score) as ai_aisat_total_score,
         sum(t.ticket_aisat_count) as aisats_submitted,
         negative_agent_aisats_submitted + negative_ai_aisats_submitted as negative_aisats_submitted,
-        sum(t.total_final_aisat_score) as aisat_total_score
-
+        sum(t.total_final_aisat_score) as aisat_total_score,
+        sum(t.number_of_public_comments) number_of_public_comments,
+        sum(t.number_of_agent_public_comments) number_of_agent_public_comments,
+        sum(t.number_of_requester_public_comments) number_of_requester_public_comments,
+        sum(t.number_of_internal_comments) number_of_internal_comments,
+        sum(t.number_of_agent_internal_comments) number_of_agent_internal_comments,
+        sum(t.number_of_requester_internal_comments) number_of_requester_internal_comments,
+        sum(ji.number_of_comments) jira_number_of_agent_internal_comments
     from
         int_events_history as e
         left join int_tickets as t
@@ -258,6 +264,14 @@ final as (
         deel_ai.conversation_ai_cost_usd,
         om.reopenings_by_end_user,
         om.openings_from_hold,
+
+        tm.number_of_public_comments,
+        tm.number_of_agent_public_comments,
+        tm.number_of_requester_public_comments,
+        tm.number_of_internal_comments,
+        tm.number_of_agent_internal_comments,
+        tm.number_of_requester_internal_comments,
+        tm.jira_number_of_agent_internal_comments,
 
         -- Booleans
         (root_ticket.deel_ai_conversation_id is not null) as was_started_in_ai,

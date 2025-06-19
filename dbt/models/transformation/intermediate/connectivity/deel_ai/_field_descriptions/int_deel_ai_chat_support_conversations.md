@@ -44,3 +44,7 @@ Number of negative feedbacks submitted for this conversation
 Total cost of AI chat (sum of all messages cost)
 {% enddocs %}
 
+{% docs int_deel_ai_chat_support_conversations__messages %}
+Number of messages exchanged within the AI conversation
+{% enddocs %}
+

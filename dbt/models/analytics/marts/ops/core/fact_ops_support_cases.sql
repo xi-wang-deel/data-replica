@@ -97,8 +97,15 @@ joined as (
         zd.ai_ticket_issue_itemised,
         -- the below root causes are not currently available for non AI handled chats
         coalesce(deel_ai.ai_root_cause_category, null) as ai_root_cause_category,
-        coalesce(deel_ai.ai_root_cause_subcategory, null) as ai_root_cause_subcategory
-
+        coalesce(deel_ai.ai_root_cause_subcategory, null) as ai_root_cause_subcategory,
+        zd.number_of_public_comments as zd_number_of_public_comments,
+        zd.number_of_agent_public_comments as zd_number_of_agent_public_comments,
+        zd.number_of_requester_public_comments as zd_number_of_requester_public_comments,
+        zd.number_of_internal_comments as zd_number_of_internal_comments,
+        zd.number_of_agent_internal_comments as zd_number_of_agent_internal_comments,
+        zd.number_of_requester_internal_comments as zd_number_of_requester_internal_comments,
+        zd.jira_number_of_agent_internal_comments,
+        deel_ai.messages as ai_number_of_requestor_public_comments
     from
         int_zendesk_support_cases as zd
 
@@ -187,8 +194,15 @@ joined as (
         issue_summary as ai_ticket_issue_summary,
         issue_itemised as ai_ticket_issue_itemised,
         ai_root_cause_category,
-        ai_root_cause_subcategory
-
+        ai_root_cause_subcategory,
+        null as zd_number_of_public_comments,
+        null as zd_number_of_agent_public_comments,
+        null as zd_number_of_requester_public_comments,
+        null as zd_number_of_internal_comments,
+        null as zd_number_of_agent_internal_comments,
+        null as zd_number_of_requester_internal_comments,
+        null as jira_number_of_agent_internal_comments,
+        messages as ai_number_of_requestor_public_comments
     from
         int_deel_ai_conversations
 
@@ -282,6 +296,14 @@ final as (
         joined.distinct_agents_root_ticket,
         joined.distinct_agents_escalated_tickets,
         joined.conversation_ai_cost_usd,
+        joined.zd_number_of_public_comments,
+        joined.zd_number_of_agent_public_comments,
+        joined.zd_number_of_requester_public_comments,
+        joined.zd_number_of_internal_comments,
+        joined.zd_number_of_agent_internal_comments,
+        joined.zd_number_of_requester_internal_comments,
+        joined.jira_number_of_agent_internal_comments,
+        joined.ai_number_of_requestor_public_comments,
 
         -- Timestamps
         joined.created_at,

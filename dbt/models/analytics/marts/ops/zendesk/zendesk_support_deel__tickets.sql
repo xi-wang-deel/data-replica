@@ -17,11 +17,6 @@ zd_users as (
     from {{ ref('int_zendesk_support_deel__users') }}
 ),
 
-comments_aggregated as (
-    select *
-    from {{ ref('int_zendesk_support_deel__ticket_comments_aggregated') }}
-),
-
 ticket_metrics as (
     select *
     from {{ ref('int_zendesk_support_deel__ticket_metrics') }}
@@ -436,16 +431,16 @@ select
     t.ai_sentiment_comment_count,
     tsd.hold_status_duration_hours,
     reopens.times_reopened,
-    comments.number_of_public_comments,
-    comments.number_of_agent_public_comments,
-    comments.number_of_requester_public_comments,
-    comments.number_of_internal_comments,
-    comments.number_of_agent_internal_comments,
-    comments.number_of_requester_internal_comments,
-    comments.number_of_hrx_public_comments,
-    comments.number_of_attachments,
-    comments.number_of_agent_attachments,
-    comments.number_of_requester_attachments,
+    t.number_of_public_comments,
+    t.number_of_agent_public_comments,
+    t.number_of_requester_public_comments,
+    t.number_of_internal_comments,
+    t.number_of_agent_internal_comments,
+    t.number_of_requester_internal_comments,
+    t.number_of_hrx_public_comments,
+    t.number_of_attachments,
+    t.number_of_agent_attachments,
+    t.number_of_requester_attachments,
     metric.agent_work_time_sla_instances,
     metric.requester_wait_time_sla_instances,
     metric.first_reply_time_sla_instances,
@@ -497,9 +492,9 @@ select
     coalesce(internal_help.internal_help_escalations, 0) as internal_help_escalations_on_this_ticket,
     t.seconds_spent_on_last_ticket_update,
     t.total_seconds_spent_on_ticket,
-    {{ datediff_seconds_excluding_weekends('t.first_assigned_at', 'comments.first_agent_public_comment_created_at') }}
+    {{ datediff_seconds_excluding_weekends('t.first_assigned_at', 't.first_agent_public_comment_created_at') }}
         as speed_of_answer_business_seconds,
-    datediff('second', t.first_assigned_at, comments.first_agent_public_comment_created_at) as speed_of_answer_calendar_seconds,
+    datediff('second', t.first_assigned_at, t.first_agent_public_comment_created_at) as speed_of_answer_calendar_seconds,
     coalesce(assignments.assignments, 0) as assignments,
     coalesce(assignments.distinct_assignees, 0) as distinct_assignees,
     coalesce(assignments.handlings, 0) as handlings,
@@ -605,21 +600,21 @@ select
     t.tag_l1_incident_reviewed_at,
     rpt.requester_previous_ticket_created_at,
     movements_from_orig.first_escalated_at,
-    comments.first_public_comment_created_at,
-    comments.last_public_comment_created_at,
-    comments.first_agent_public_comment_created_at,
-    comments.last_agent_public_comment_created_at,
-    comments.first_requester_public_comment_created_at,
-    comments.last_requester_public_comment_created_at,
-    comments.last_cx_public_comment_created_at,
-    comments.last_hrx_public_comment_created_at,
-    comments.last_payroll_public_comment_created_at,
-    comments.first_comment_created_at,
-    comments.last_comment_created_at,
-    comments.first_agent_comment_created_at,
-    comments.last_agent_comment_created_at,
-    comments.first_requester_comment_created_at,
-    comments.last_requester_comment_created_at,
+    t.first_public_comment_created_at,
+    t.last_public_comment_created_at,
+    t.first_agent_public_comment_created_at,
+    t.last_agent_public_comment_created_at,
+    t.first_requester_public_comment_created_at,
+    t.last_requester_public_comment_created_at,
+    t.last_cx_public_comment_created_at,
+    t.last_hrx_public_comment_created_at,
+    t.last_payroll_public_comment_created_at,
+    t.first_comment_created_at,
+    t.last_comment_created_at,
+    t.first_agent_comment_created_at,
+    t.last_agent_comment_created_at,
+    t.first_requester_comment_created_at,
+    t.last_requester_comment_created_at,
     escalated_from.created_at as ticket_escalated_from_created_at,
     metric.agent_work_time_breached_at,
     metric.requester_wait_time_breached_at,
@@ -639,9 +634,9 @@ select
     t.first_open_at,
 
     -- Semi-structured data
-    comments.agent_comments_list,
-    comments.requester_comments_list,
-    comments.all_comments_list
+    t.agent_comments_list,
+    t.requester_comments_list,
+    t.all_comments_list
 
 from
     zd_tickets as t
@@ -672,8 +667,6 @@ from
         on t.group_id = g.group_id
     left join first_ever_assignee as first_assignee
         on t.ticket_id = first_assignee.ticket_id
-    left join comments_aggregated as comments
-        on t.ticket_id = comments.ticket_id
     left join {{ ref('int_zendesk_support_deel__tickets_abandoned_chats') }} as ab
         on t.ticket_id = ab.ticket_id
     left join {{ ref('int_zendesk_support_deel__tickets_status_duration') }} as tsd
