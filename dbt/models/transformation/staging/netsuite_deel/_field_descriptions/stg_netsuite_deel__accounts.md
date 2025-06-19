@@ -32,6 +32,10 @@ NetSuite account description
 NetSuite account name
 {% enddocs %}
 
+{% docs stg_netsuite_deel__accounts__subsidiary_name %}
+NetSuite account subsidiary
+{% enddocs %}
+
 {% docs stg_netsuite_deel__accounts__account_type %}
 NetSuite account type
 {% enddocs %}

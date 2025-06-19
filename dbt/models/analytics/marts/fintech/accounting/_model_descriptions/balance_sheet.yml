@@ -35,6 +35,11 @@ models:
           {{ doc("stg_netsuite_deel__accounts__account_name") }}
         data_type: varchar
 
+      - name: transaction_subsidiary_name
+        description: |
+          {{ doc("int_netsuite_transaction_lines__transaction_subsidiary_name") }}
+        data_type: varchar
+
       - name: account_type
         description: |
           {{ doc("stg_netsuite_deel__accounts__account_type") }}

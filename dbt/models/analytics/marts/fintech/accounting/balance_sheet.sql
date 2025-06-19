@@ -16,6 +16,7 @@ with final as (
         account_name,
         account_type,
         account_description,
+        transaction_subsidiary_name,
 
         -- Numerics
         je_standard_balance_usd,

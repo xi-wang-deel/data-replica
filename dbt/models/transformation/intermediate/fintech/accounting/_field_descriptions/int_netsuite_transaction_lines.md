@@ -75,3 +75,35 @@ When the external_id type is in contractor, internal_contractor or vendor, then 
 {% docs int_netsuite_transaction_lines__is_ns_automated_creation %}
 Boolean, checks if transaction line was automated or manual
 {% enddocs %}
+
+{% docs int_netsuite_transaction_lines__unified_profile_id %}
+Profile ID unified between the different type of profiles in netsuite (customer, employee, vendor...)
+{% enddocs %}
+
+{% docs int_netsuite_transaction_lines__legacy_profile_id %}
+Legacy profile ID from customers
+{% enddocs %}
+
+{% docs int_netsuite_transaction_lines__customer_external_id_type %}
+External ID type from customer table
+{% enddocs %}
+
+{% docs int_netsuite_transaction_lines__customer_external_id %}
+External ID from customer table
+{% enddocs %}
+
+{% docs int_netsuite_transaction_lines__employee_external_id_type %}
+External ID type from employee table
+{% enddocs %}
+
+{% docs int_netsuite_transaction_lines__employee_external_id %}
+External ID from employee table
+{% enddocs %}
+
+{% docs int_netsuite_transaction_lines__vendor_external_id_type %}
+External ID type from vendor table
+{% enddocs %}
+
+{% docs int_netsuite_transaction_lines__vendor_external_id %}
+External ID from vendor table
+{% enddocs %}

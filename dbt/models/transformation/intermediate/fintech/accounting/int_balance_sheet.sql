@@ -32,6 +32,7 @@ cumulative as (
         f.account_name,
         f.account_type,
         f.account_description,
+        f.transaction_subsidiary_name,
 
         d.date as balance_date,
         sum(case when f.transaction_type = 'je_standard' then f.usd_amount else 0 end) as je_standard_balance_usd,
@@ -56,13 +57,14 @@ cumulative as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['account_number', 'account_id', 'balance_date']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['account_number', 'account_id', 'transaction_subsidiary_name', 'balance_date']) }} as unique_key,
         account_number,
 
         -- Strings
         account_name,
         account_type,
         account_description,
+        transaction_subsidiary_name,
 
         -- Numerics
         je_standard_balance_usd,

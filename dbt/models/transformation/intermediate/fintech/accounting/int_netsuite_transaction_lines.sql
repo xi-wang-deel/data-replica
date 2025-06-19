@@ -34,11 +34,19 @@ final as (
         tl.transaction_line_invoice_id,
         tl.subsidiary_id,
         t.entity_id as transaction_entity_id,
+        custentity_deel_legacy_id as legacy_profile_id,
+        cu.external_id_type as customer_external_id_type,
+        cu.external_id as customer_external_id,
+        et.external_id_type as employee_external_id_type,
+        et.external_id as employee_external_id,
+        ve.external_id_type as vendor_external_id_type,
+        ve.external_id as vendor_external_id,
         case
             when cu.external_id_type in ('contractor', 'client') then cu.external_id
             when et.external_id_type in ('internal_contractor') then split_part(et.external_id, ':', 2)
             when ve.external_id_type in ('vendor') then split_part(ve.external_id, ':', 2)
-        end as profile_id,
+        end as unified_profile_id,
+        coalesce(unified_profile_id, cu.custentity_deel_legacy_id) as profile_id,
         iff(cu.external_id_type in ('organization'), cu.external_id, null) as organization_id,
         case
             when cu.details_external_id is null and et.external_id is null then cu.custentity_deel_legacy_id
