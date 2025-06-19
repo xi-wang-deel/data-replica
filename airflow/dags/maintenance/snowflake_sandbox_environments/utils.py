@@ -235,7 +235,10 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
         set dev_env = '{dev_env_name}';
     """
 
-    revoke_future_grants_on_schemas_sql = "\n".join(get_revoke_future_grants_on_schemas_sql(dev_env_name))
+    revoke_future_grants_on_schemas_sql = ""
+
+    if not dev_env_name.lower().startswith("sand_"):
+        revoke_future_grants_on_schemas_sql = "\n".join(get_revoke_future_grants_on_schemas_sql(dev_env_name))
 
     clone_sql = f"""
         use role cloner;
