@@ -39,7 +39,7 @@ models:
           {{ doc("stg_deel_notifications__template_versions__channels") }}
         data_tests:
           - accepted_values:
-              values: ['in-app', 'push', 'in-app, push']
+              values: ['in-app', 'push', 'in-app, push', 'instant_email_notification']
               config:
                 severity: warn
                 meta: {'slack_channel_id': 'C089V7M657X'}
