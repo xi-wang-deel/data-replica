@@ -55,7 +55,7 @@ benefits_history as (
         client_total_contribution
     from {{ ref('int_ba_contract_benefits_history_unified') }}
     {% if is_incremental() %}
-        where effective_from between (select max(date) from {{ this }}) and current_date
+        where effective_from::date between (select max(date) from {{ this }}) and current_date
 
         union all
 
