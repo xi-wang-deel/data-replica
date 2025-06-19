@@ -329,3 +329,15 @@
   named_range: Ingestion
   schedule: HOURS_06
   owner: people
+
+- table_name: liquidity_manual_adjustments
+  sheet_url: https://docs.google.com/spreadsheets/d/1UWGMr1s52iEKMIyc_u0kHIOwe6nW3n_QfvTL_kH6Lfo/edit?gid=0#gid=0
+  named_range: liquidity_manual_adjustments_range
+  schedule: HOURS_06
+  owner: finance
+
+- table_name: master_country_teams
+  sheet_url: https://docs.google.com/spreadsheets/d/1knwkxapT0FExpBw4S66R_CeGOn7BDrOYyCHASeXEVU8/edit?gid=0#gid=0
+  named_range: fivetran_import
+  schedule: DAYS_01
+  owner: data_platform
