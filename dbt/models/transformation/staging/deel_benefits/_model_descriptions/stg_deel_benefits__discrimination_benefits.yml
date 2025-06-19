@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: stg_deel_benefits__discrimination_benefits
+    config:
+      group: eor
+    description:  |
+
+      Table indicating if discrimination is ON for clients. If they have a row in this table, that means discrimination is ON.
+
+    columns:
+
+      - name: discrimination_benefit_id
+        description: |
+          {{ doc("stg_deel_benefits__discrimination_benefits__discrimination_benefit_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: benefit_id
+        description: |
+          {{ doc("stg_deel_benefits__discrimination_benefits__benefit_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_benefits__discrimination_benefits__legal_entity_id") }}
+
+      - name: from_work_hours_per_week
+        description: |
+          {{ doc("stg_deel_benefits__discrimination_benefits__from_work_hours_per_week") }}
+
+      - name: is_for_part_time_contracts
+        description: |
+          {{ doc("stg_deel_benefits__discrimination_benefits__is_for_part_time_contracts") }}
+
+      - name: to_work_hours_per_week
+        description: |
+          {{ doc("stg_deel_benefits__discrimination_benefits__to_work_hours_per_week") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_benefits__discrimination_benefits__updated_at") }}

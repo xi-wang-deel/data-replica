@@ -359,7 +359,7 @@ main_join as (
         end as eligibility_start_date,
         last_day(least_ignore_nulls(ba_contract_benefits.offering_ended_at, contracts.contract_end_date), month)::date as eligibility_end_date,
 
-        coalesce(be.is_skip_discrimination_enabled, false) as is_benefit_exception
+        coalesce(be.is_skip_discrimination_enabled and db.benefit_id is not null, false) as is_benefit_exception
 
 
     from ba_contract_benefits
@@ -395,6 +395,12 @@ main_join as (
                 and contracts.country = be.country_code
                 and contracts.work_hours_per_week between be.from_work_hours_per_week and be.to_work_hours_per_week
                 and be.is_skip_discrimination_enabled = true
+        left join {{ ref('stg_deel_benefits__discrimination_benefits') }} as db
+            on
+                ba_contract_benefits.benefit_id = db.benefit_id
+                and csp.legal_entity_id = db.legal_entity_id
+                and contracts.is_part_time = db.is_for_part_time_contracts
+                and contracts.work_hours_per_week between db.from_work_hours_per_week and db.to_work_hours_per_week
 ),
 
 final as (

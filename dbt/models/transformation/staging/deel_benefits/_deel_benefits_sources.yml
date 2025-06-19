@@ -15,5 +15,6 @@ sources:
       - name: contract_benefit_ingests
       - name: contract_benefit_dependents
       - name: contract_benefit_offerings
+      - name: discrimination_benefits
       - name: open_enrollments
       - name: qualifying_life_events
