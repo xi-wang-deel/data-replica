@@ -977,6 +977,20 @@
     cc: <@U051BQY2EF4> <@U08JVUEA6G6> <@U03BFGDE4NS>
   model: alert_onboarding_step_changes
 
+- name: adopt_parsing_engine
+  owner: payroll
+  type: send_query_results_loop
+  schedule_interval: '@daily'
+  channel: C08JC9GPB2Q
+  message: |
+    :alarm_clock: *Save Time! Use the Parsing Engine tool to extract data!* :alarm_clock:
+
+    *Go to Parsing Engine :arrow_right: <https://admin.deel.network/payroll/data-parsing|"Click here">*
+    _Need help? Check out <https://wiki.deel.network/i/35349|"this article"> for the SOP and support contact details_
+  model: alert_entities_to_adopt_parsing_engine
+  slack_users_column: pim_slack_user_id
+  slack_users_column_type: array
+
 - name: alert_fintech_revenue_stream_anomaly
   owner: finance
   type: send_query_results
