@@ -833,6 +833,18 @@ view: rpt_payroll_quality_by_contract {
     description: "The drivers of the rerun if applicable. E.g, Deel Driven, or Client Driven"
   }
 
+  dimension: cycle_rerun_driver {
+    type: string
+    sql: ${TABLE}.cycle_rerun_driver ;;
+    description: "The rerun driver of the entire cycle, if the cycle has a balance split between Client and Deel rerun it will be marked as Neutral"
+  }
+
+  dimension: was_payroll_published_ontime_quality {
+    type: yesno
+    sql: ${TABLE}.was_payroll_published_ontime_check ;;
+    description: "The actual payroll published ontime flag with conditions for final quality evaluation."
+  }
+
   dimension: count_variances_post_approval {
     type: number
     sql: ${TABLE}.count_variances_post_approval ;;
@@ -1111,6 +1123,15 @@ view: rpt_payroll_quality_by_contract {
     sql: ${TABLE}.payroll_event_id ;;
     description: "Count distinct payroll cycles that were published ontime"
     filters: [ was_payroll_published_ontime: "yes"]
+    drill_fields: [cycle_details*]
+  }
+
+  measure: count_payroll_cycles_published_ontime_justified {
+    type: count_distinct
+    group_label: "Perfect Cycles"
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Count distinct payroll cycles that were published ontime considering the v3 quality conditions"
+    filters: [ was_payroll_published_ontime_quality: "yes"]
     drill_fields: [cycle_details*]
   }
 
