@@ -350,6 +350,8 @@ main_join as (
         ba_contract_benefits.first_billing_at,
         ba_contract_benefits.coverage_start_at,
         ba_contract_benefits.billing_ended_at,
+        ba_contract_benefits.effective_from,
+        ba_contract_benefits.effective_to,
         to_char(end_at, 'DD-MM-YYYY') as confirmed_end_date_dd_mm_yyyy, -- Double-check this; was incorrectly using start date
         case
             when date_part(day, start_at) = 1 then start_at::date
@@ -496,7 +498,9 @@ final as (
         billing_ended_at,
         confirmed_end_date_dd_mm_yyyy,
         eligibility_start_date,
-        eligibility_end_date
+        eligibility_end_date,
+        effective_from,
+        effective_to
 
     from main_join
 

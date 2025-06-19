@@ -83,7 +83,9 @@ with final as (
         ben.updated_at,
         ben.enrolled_at,
         ben.coverage_start_at,
-        ben.billing_ended_at
+        ben.billing_ended_at,
+        ben.effective_from,
+        ben.effective_to
 
     from {{ ref('int_ba_benefits_change_report') }} as ben
         left join {{ ref('stg_sensitive_internal__contract_personal_information') }} as pii

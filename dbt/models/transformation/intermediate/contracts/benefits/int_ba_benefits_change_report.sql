@@ -46,7 +46,9 @@ with benefit_base as (
         offered_through_oe_id,
         enrolled_at,
         coverage_start_at,
-        billing_ended_at
+        billing_ended_at,
+        effective_from,
+        effective_to
 
     from {{ ref('int_ba_benefits') }}
 ),
@@ -213,7 +215,9 @@ ba_contract_benefit_base as (
         null as qle_status,
         benefit_base.enrolled_at,
         benefit_base.coverage_start_at,
-        benefit_base.billing_ended_at
+        benefit_base.billing_ended_at,
+        benefit_base.effective_from,
+        benefit_base.effective_to
 
     from benefit_base
         left join contract_base
@@ -287,7 +291,9 @@ ba_benefit_dependent_base as (
         contract_dependent.coverage_start_date as coverage_start_at,
         contract_dependent.dependent_benefit_amount,
         contract_dependent.ba_contract_benefit_dependent_id,
-        null as billing_ended_at
+        null as billing_ended_at,
+        ba_contract_benefit_base.effective_from,
+        ba_contract_benefit_base.effective_to
 
     from {{ ref('stg_deel_benefits__contract_benefit_dependents') }} as contract_dependent
         left join {{ ref('stg_deel_benefits__benefit_dependents') }} as dependent
@@ -372,7 +378,9 @@ final as (
         updated_at,
         enrolled_at,
         coverage_start_at,
-        billing_ended_at
+        billing_ended_at,
+        effective_from,
+        effective_to
 
 
     from ba_contract_benefit_base
@@ -452,7 +460,9 @@ final as (
         updated_at,
         enrolled_at,
         coverage_start_at,
-        billing_ended_at
+        billing_ended_at,
+        effective_from,
+        effective_to
 
     from ba_benefit_dependent_base
 

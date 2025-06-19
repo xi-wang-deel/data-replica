@@ -227,3 +227,11 @@ models:
       - name: client_dependent_contribution_value
         description: |
           {{ doc("stg_deel_benefits__benefit_provider_plan_contribution_rules__dependent_contribution_value") }}
+
+      - name: effective_from
+        description: |
+          {{ doc("int_ba_contract_benefits_history_unified__effective_from") }}
+
+      - name: effective_to
+        description: |
+          {{ doc("int_ba_contract_benefits_history_unified__effective_to") }}

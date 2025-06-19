@@ -242,3 +242,11 @@ models:
       - name: total_annual_contribution
         description: |
           {{ doc("int_ba_benefits__total_annual_contribution") }}
+
+      - name: effective_from
+        description: |
+          {{ doc("int_ba_contract_benefits_history_unified__effective_from") }}
+
+      - name: effective_to
+        description: |
+          {{ doc("int_ba_contract_benefits_history_unified__effective_to") }}

@@ -334,6 +334,21 @@ view: fact_ba_change_report {
     description: "The time when the employee benefit billing started."
   }
 
+  dimension_group: effective_from {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.effective_from ;;
+    description: "Timestamp when the row's data is valid from."
+  }
+
   dimension_group: billing_ended {
     type: time
     label: "Benefit Billing End"
