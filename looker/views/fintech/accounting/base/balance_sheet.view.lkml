@@ -55,6 +55,12 @@ view: balance_sheet {
     description: "Netsuite account type"
   }
 
+  dimension: transaction_subsidiary_name {
+    type: string
+    sql: ${TABLE}.transaction_subsidiary_name ;;
+    description: "Netsuite transaction subsidiary name"
+  }
+
   dimension: je_standard_balance_usd {
     type: number
     value_format_name: decimal_1
