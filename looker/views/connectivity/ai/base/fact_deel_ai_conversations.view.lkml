@@ -799,6 +799,21 @@ sql_table_name:
   description: "Detailed subcategory within the AI-inferred root cause category."
   }
 
+  dimension: ai_root_cause_category_probability {
+  type: number
+  group_label: "AI determined contextual root cause"
+  sql: ${TABLE}.ai_root_cause_category_probability ;;
+  description: "Model-assigned confidence score (ranging from 0 to 1) for the AI-inferred high-level root cause category. This probability indicates how certain the model is that the identified category accurately represents the primary root cause discussed in the conversation."
+  }
+
+  dimension: ai_root_cause_subcategory_probability {
+  type: number
+  group_label: "AI determined contextual root cause"
+  sql: ${TABLE}.ai_root_cause_subcategory_probability ;;
+  description: "Model-assigned confidence score (ranging from 0 to 1) for the AI-inferred high-level root cause subcategory. This probability indicates how certain the model is that the identified category accurately represents the primary root cause discussed in the conversation."
+  }
+
+
 
 #################
 #--- MEASURES ---#
