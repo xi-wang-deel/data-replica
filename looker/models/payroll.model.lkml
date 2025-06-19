@@ -2861,3 +2861,16 @@ explore: fact_g2n_retrieval {
   }
 
 }
+
+explore: rpt_native_engine_usage {
+  label: "Deel Local Reporting"
+  view_label: "» Deel Local Reporting"
+  description: "Reporting table to calculate Deel Local usage and adoption"
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_native_engine_usage.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+}
