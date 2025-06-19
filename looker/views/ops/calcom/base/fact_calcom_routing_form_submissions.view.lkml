@@ -74,7 +74,7 @@ view: fact_calcom_routing_form_submissions {
     hidden: yes
     group_label: "IDs"
     type: string
-    sql: ${TABLE}.email_id ;;
+    sql: ${TABLE}.email_date_id ;;
     description: "The unique identifier per email per date, used to track unique form submissions."
   }
 
