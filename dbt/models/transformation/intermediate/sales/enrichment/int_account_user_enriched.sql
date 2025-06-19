@@ -96,6 +96,7 @@ last_revenue_date as (
 amplitude_cities as (
     select
         profile_id,
+        max_by(country, event_at) as country,
         max_by(city, event_at) as city
     from amplitude_events
     group by 1
@@ -134,7 +135,7 @@ final as (
         case
             when zc.zoominfo_country is not null then zc.zoominfo_city
             when cc.cognism_prospect_country is not null then cc.cognism_prospect_city
-            else ac.city
+            when ac.country is not null then ac.city
         end as city_enriched,
 
         case
@@ -147,7 +148,7 @@ final as (
             when cc.cognism_prospect_country is not null then cc.cognism_prospect_zip
         end as zip_code_enriched,
 
-        coalesce(zc.zoominfo_country, cc.cognism_prospect_country) as country_enriched,
+        coalesce(zc.zoominfo_country, cc.cognism_prospect_country, ac.country) as country_enriched,
         c.sub_region as sub_region_enriched,
         c.deel_region as region_enriched,
 
@@ -159,8 +160,10 @@ final as (
         cc.cognism_prospect_education as education_list_enriched,
         cc.cognism_prospect_skills as skills_list_enriched,
         cc.cognism_prospect_previous_accounts as previous_accounts_list_enriched,
-        cc.cognism_prospect_current_position_start_date as hire_date_enriched,
-
+        date_from_parts(
+            regexp_substr(cc.cognism_prospect_current_position_start_date, '\\d{4}'),
+            coalesce(month(to_date(regexp_substr(cc.cognism_prospect_current_position_start_date, '^[A-Za-z]+') || '-01', 'MMMM-DD')), 1), 1
+        ) as hire_date_enriched,
         iff(
             datediff('days', lrd.max_account_revenue_date, au.account_user_created_at::date) <= 180, 'existing', 'new'
         ) as account_user_lifecycle_status,
