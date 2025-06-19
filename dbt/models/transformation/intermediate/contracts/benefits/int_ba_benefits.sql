@@ -337,7 +337,11 @@ main_join as (
         ba_contract_benefits.enrolled_at,
         ba_contract_benefits.estimated_enrolled_at,
         ba_contract_benefits.deleted_at,
-        greatest_ignore_nulls(ba_contract_benefits.offered_at, contracts.start_date) as start_at,
+        iff(
+            ba_contract_benefits.estimated_enrolled_at is not null,
+            greatest_ignore_nulls(ba_contract_benefits.offered_at, contracts.start_date),
+            null
+        ) as start_at,
         least_ignore_nulls(
             ba_contract_benefits.offering_ended_at, ba_contract_benefits.effective_to, contracts.contract_end_date, ba_contract_benefits.ended_at
         ) as ended_or_opted_out_at,
