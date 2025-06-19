@@ -113,11 +113,11 @@ A profile is considered demo if it appears in stg_deel_demo__profile.
 {% enddocs %}
 
 {% docs int_profile__count_ic_mass_work_uploads %}
-Number of csv uploads made by the client for the new mass work statement upload feature
+Number of csv uploads made by the client for the mass work statement upload feature for work submissions (hourly report)
 {% enddocs %}
 
 {% docs int_profile__count_ic_mass_work_uploads_with_errors %}
-Number of csv uploads that returned errors after upload that is made by the client for the new mass work statement upload feature.
+Number of csv uploads that returned errors after upload that is made by the client for the new mass work statement upload feature for work submissions (hourly report).
 {% enddocs %}
 
 {% docs int_profile__first_name_english_characters %}
@@ -131,4 +131,3 @@ Last name with non-English characters translated to English characters
 {% docs int_profile__is_expense_card_enabled %}
 Taking the profile + status from expense cards data, this boolean indicates if an expense card is enabled for that profile
 {% enddocs %}
-

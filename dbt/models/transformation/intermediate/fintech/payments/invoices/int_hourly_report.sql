@@ -46,6 +46,15 @@ conversion as (
         to_currency,
         fx_rate as forex_fx_rate
     from {{ ref('int_forex') }}
+),
+
+ic_mass_uploads as (
+    select
+        hi.hourly_report_id,
+        coalesce(h.async_task_id::string, h.etl_job_id::string) as ic_mass_csv_upload_id, -- both new and old csv uploads
+    from {{ ref('stg_deel_public__mass_upload_history_items') }} as hi
+        left join {{ ref('stg_deel_public__mass_upload_histories') }} as h
+            on hi.mass_upload_history_id = h.mass_upload_history_id
 )
 
 select
@@ -66,7 +75,7 @@ select
     hr.invoice_report_category_id,
     hr.service_report_id,
     hr.approval_request_id,
-    mass_uploads.mass_upload_history_id,
+    ic_mass_uploads.ic_mass_csv_upload_id,
 
     -- Strings
     hr.description,
@@ -100,7 +109,6 @@ select
     hr.is_confirmed,
     hr.was_amount_edited,
     hr.invoice_report_category_id is not null as is_custom_category,
-    coalesce(mass_uploads.mass_upload_history_item_id is not null, false) as is_via_mass_upload,
 
     -- Dates
     hr.service_period,
@@ -133,5 +141,5 @@ from
             and coalesce(i.paid_at, i.updated_at)::date = c.conversion_date
     left join {{ ref('stg_deel_public__shield_au_taxes') }} as shield_au_taxes
         on hr.hourly_report_id = shield_au_taxes.hourly_report_id
-    left join {{ ref('stg_deel_public__mass_upload_history_items') }} as mass_uploads
-        on hr.hourly_report_id = mass_uploads.hourly_report_id
+    left join ic_mass_uploads
+        on hr.hourly_report_id = ic_mass_uploads.hourly_report_id

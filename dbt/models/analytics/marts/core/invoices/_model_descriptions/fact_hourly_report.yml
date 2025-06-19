@@ -152,12 +152,8 @@ models:
       - name: shield_au_super_amount
         description: |
           {{ doc("stg_deel_public__shield_au_taxes__super_amount") }}
-
-      - name: is_via_mass_upload
+      
+      - name: ic_mass_csv_upload_id
         description: |
-          {{ doc("int_hourly_report__is_via_mass_upload") }}
-
-      - name: mass_upload_history_id
-        description: |
-          {{ doc("int_hourly_report__mass_upload_history_id") }}
+          {{ doc("int_hourly_report__ic_mass_csv_upload_id") }}
 

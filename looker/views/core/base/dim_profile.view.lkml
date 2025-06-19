@@ -604,20 +604,6 @@ view: dim_profile {
     group_label: "Client dimensions"
   }
 
-  dimension: count_ic_mass_work_uploads {
-    type: number
-    sql: ${TABLE}.count_ic_mass_work_uploads ;;
-    description: "Number of csv uploads made by the client for mass work statement upload feature"
-    group_label: "Client dimensions"
-  }
-
-  dimension: count_ic_mass_work_uploads_with_errors {
-    type: number
-    sql: ${TABLE}.count_ic_mass_work_uploads_with_errors ;;
-    description: "Number of csv uploads that returned errors after upload that is made by the client for mass work statement upload feature."
-    group_label: "Client dimensions"
-  }
-
   dimension: poc_type {
     type: string
     description: "The type of POC, e.g. HR, main, financial. There can be multiple POCs per each type for an organization (depending on the size of the organization)."
@@ -693,6 +679,20 @@ view: dim_profile {
       year
     ]
     sql: ${TABLE}."EMAIL_ONBOARDED_AT" ;;
+  }
+
+  dimension: count_ic_mass_work_uploads {
+    type: number
+    sql: ${TABLE}.count_ic_mass_work_uploads ;;
+    description: "Number of csv uploads made by the client for mass work statement upload feature for work submissions (hourly report)"
+    group_label: "Client dimensions"
+  }
+
+  dimension: count_ic_mass_work_uploads_with_errors {
+    type: number
+    sql: ${TABLE}.count_ic_mass_work_uploads_with_errors ;;
+    description: "Number of csv uploads that returned errors after upload that is made by the client for mass work statement upload feature for work submissions  (hourly report)"
+    group_label: "Client dimensions"
   }
 
 
@@ -791,6 +791,21 @@ view: dim_profile {
     drill_fields: [detail*]
     filters: [is_eligible_for_advance: "yes"]
     description: "The number of contractors eligible for deel advance"
+  }
+
+
+  measure: sum_ic_mass_work_uploads {
+    type: sum
+    sql: ${count_ic_mass_work_uploads} ;;
+    drill_fields: [detail*]
+    description: "The sum of all mass csv work uploads for contractors"
+  }
+
+  measure: sum_ic_mass_work_uploads_with_errors {
+    type: sum
+    sql: ${count_ic_mass_work_uploads_with_errors} ;;
+    drill_fields: [detail*]
+    description: "The sum of all mass csv work uploads for contractors that has errors"
   }
 
   measure: contractor_profiles {

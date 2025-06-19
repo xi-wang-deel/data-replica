@@ -22,7 +22,7 @@ select
     recurring_report_id,
     invoice_report_category_id,
     service_report_id,
-    mass_upload_history_id,
+    ic_mass_csv_upload_id,
 
     -- Strings
     description,
@@ -47,7 +47,6 @@ select
     is_confirmed,
     was_amount_edited,
     is_custom_category,
-    is_via_mass_upload,
 
     -- Dates
     -- Timestamps

@@ -81,10 +81,11 @@ view: fact_hourly_report {
     sql: ${TABLE}."HOURLY_REPORT_ID" ;;
   }
 
-  dimension: mass_upload_history_id {
+  dimension: ic_mass_csv_upload_id {
     type: number
-    sql: ${TABLE}."MASS_UPLOAD_HISTORY_ID" ;;
-    description: "Id of the mass hourly report upload. FK to mass_upload_history table."
+    group_label: "IC Mass Work Uploads"
+    sql: ${TABLE}."IC_MASS_CSV_UPLOAD_ID" ;;
+    description: "FK to the async task table. If not null, it means that the hourly report was submitted via mass upload flow. Each ic_mass_csv_upload_id is a single csv upload and each csv can have multiple work submissions (hourly reports). Many to 1 relationship."
   }
 
   dimension: invoice_id {
@@ -213,12 +214,6 @@ view: fact_hourly_report {
     description: "References public.contract.id. This is the contract ID of the COR worker rather than the MSA contract ID."
   }
 
-  dimension: is_via_mass_upload {
-    type: yesno
-    sql: ${TABLE}.IS_VIA_MASS_UPLOAD ;;
-    description: "Flags if an hourly report was uploaded via mass upload feature"
-  }
-
   dimension_group: eor_mid_month {
     type: time
     timeframes: [
@@ -287,6 +282,22 @@ view: fact_hourly_report {
     type: count
     drill_fields: [contract_id, contractor.first_name, contractor.last_name,
       hourly_report_id, type, created_date, status, total, description ]
+  }
+
+  measure: count_distinct_mass_work_submissions {
+    type: count_distinct
+    sql:  case when ${ic_mass_csv_upload_id} is not null then ${hourly_report_id} end ;;
+    label: "Count IC mass work submissions"
+    group_label: "IC Mass Work Uploads"
+    description: "Count of distinct IC mass work submissions"
+  }
+
+  measure: count_distinct_mass_csv_uploads {
+    type: count_distinct
+    sql:  ${ic_mass_csv_upload_id} ;;
+    label: "Count IC CSV Uploads"
+    group_label: "IC Mass Work Uploads"
+    description: "Count distinct IC CSV Upload"
   }
 
   measure: count_immigration_fees {

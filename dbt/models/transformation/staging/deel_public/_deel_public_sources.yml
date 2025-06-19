@@ -421,3 +421,4 @@ sources:
       - name: health_insurance_enrollment_dependents
       - name: white_label_custom_domain_requests
       - name: my_sales_ops_workbench_extras
+      - name: mass_upload_histories

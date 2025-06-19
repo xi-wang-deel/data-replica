@@ -372,6 +372,7 @@ demo_profiles as (
     group by 1
 ),
 
+-- csv mass uploads for ic contractor work submissions (hourly report)
 mass_uploads as (
     select
         ej.creator_id as profile_id,
