@@ -5454,7 +5454,7 @@ view: dim_eor_contracts {
     type: yesno
     group_label: "Onboarding flags"
     description: "Indicates if the contract has a mobility visa"
-    sql: ${TABLE}."onboarding_has_mobility_visa" ;;
+    sql: ${TABLE}."ONBOARDING_HAS_MOBILITY_VISA" ;;
   }
   dimension: onboarding_has_ea_client_review {
     hidden: yes
