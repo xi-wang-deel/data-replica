@@ -2753,7 +2753,8 @@ measure: pct_ttc_below_24h {
   measure: p95_number_of_agent_internal_comments {
     group_label: "Messages"
     label: "P95 Agent Internal Comments"
-    type: average
+    type: percentile
+    percentile: 95
     sql: ${number_of_agent_internal_comments} ;;
     description: "P95 of all internal agent messages from both Zendesk and Jira, linked to the root ticket."
     value_format: "0.##"
@@ -2762,7 +2763,8 @@ measure: pct_ttc_below_24h {
   measure: p95_number_of_agent_comments {
     group_label: "Messages"
     label: "P95 Agent Comments"
-    type: average
+    type: percentile
+    percentile: 95
     sql: ${number_of_agent_comments} ;;
     description: "P95 of all internal and external agent messages from both Zendesk and Jira, linked to the root ticket."
     value_format: "0.##"
@@ -2775,6 +2777,111 @@ measure: pct_ttc_below_24h {
     percentile: 95
     sql: ${number_of_requester_public_comments} ;;
     description: "95th Percentile of all requester public comments across all zendesk and AI tickets linked to the root ticket."
+    value_format: "0.##"
+  }
+
+
+######################################################
+#  Comments - Medians
+######################################################
+
+
+  measure: Median_zd_number_of_public_comments {
+    group_label: "Messages"
+    label: "Median ZD Public Comments"
+    type: median
+    sql: ${zd_number_of_public_comments} ;;
+    description: "Median of all public comments across all zendesk tickets linked to the root ticket."
+    value_format: "0.##"
+  }
+
+  measure: Median_zd_number_of_agent_public_comments {
+    group_label: "Messages"
+    label: "Median ZD Agent Public Comments"
+    type: median
+    sql: ${zd_number_of_agent_public_comments} ;;
+    description: "Median of all public agent comments across all zendesk tickets linked to the root ticket."
+    value_format: "0.##"
+  }
+
+  measure: Median_zd_number_of_requester_public_comments {
+    group_label: "Messages"
+    label: "Median  ZD Requester Public Comments"
+    type: median
+    sql: ${zd_number_of_requester_public_comments} ;;
+    description: "Median of all customer public comments across all zendesk tickets linked to the root ticket."
+    value_format: "0.##"
+  }
+
+  measure: Median_zd_number_of_internal_comments {
+    group_label: "Messages"
+    label: "Median  ZD Internal Comments"
+    type: median
+    sql: ${zd_number_of_internal_comments} ;;
+    description: "Median of all internal comments across all zendesk tickets linked to the root ticket."
+    value_format: "0.##"
+  }
+
+  measure: Median_zd_number_of_agent_internal_comments {
+    group_label: "Messages"
+    label: "Median ZD Agent Internal Comments"
+    type: median
+    sql: ${zd_number_of_agent_internal_comments} ;;
+    description: "Median of all internal agent comments across all zendesk tickets linked to the root ticket."
+    value_format: "0.##"
+  }
+
+  measure: Median_zd_number_of_requester_internal_comments {
+    group_label: "Messages"
+    label: "Median ZD Requester Internal Comments"
+    type: median
+    sql: ${zd_number_of_requester_internal_comments} ;;
+    description: "Median of all internal customer comments across all zendesk tickets linked to the root ticket. These are typically not actual customer comments, but rather comments generated on customer behalf, such as AI ticket summary."
+    value_format: "0.##"
+  }
+
+  measure: Median_jira_number_of_agent_internal_comments {
+    group_label: "Messages"
+    label: "Median Jira Agent Internal Comments"
+    type: median
+    sql: ${jira_number_of_agent_internal_comments} ;;
+    description: "Median of all comments across all jira tickets linked to the root ticket."
+    value_format: "0.##"
+  }
+
+  measure: Median_ai_number_of_requester_public_comments {
+    group_label: "Messages"
+    label: "Median AI Requester Public Comments"
+    type: median
+    sql: ${ai_number_of_requester_public_comments} ;;
+    description: "Median of all messages from the AI conversation linked to the root ticket. This can be used to count both either number of customer messages with AI or AI messages sent to the customer, as relationship between those is always 1 to 1."
+    value_format: "0.##"
+  }
+
+  measure: Median_number_of_agent_internal_comments {
+    group_label: "Messages"
+    label: "Median Agent Internal Comments"
+    type: median
+    sql: ${number_of_agent_internal_comments} ;;
+    description: "Median of all internal agent messages from both Zendesk and Jira, linked to the root ticket."
+    value_format: "0.##"
+  }
+
+  measure: Median_number_of_agent_comments {
+    group_label: "Messages"
+    label: "Median Agent Comments"
+    type: median
+    sql: ${number_of_agent_comments} ;;
+    description: "Median of all internal and external agent messages from both Zendesk and Jira, linked to the root ticket."
+    value_format: "0.##"
+  }
+
+  measure: Median_number_of_requester_public_comments {
+    group_label: "Messages"
+    label: "Median Requester Public Comments"
+    type: median
+    sql: ${number_of_requester_public_comments} ;;
+    description: "Median of all requester public comments across all zendesk and AI tickets linked to the root ticket."
     value_format: "0.##"
   }
 
