@@ -110,7 +110,10 @@ terminations as (
             on contract_terminations.contract_id = sdf.contract_id
         left join {{ ref('stg_deel_public_stream__termination_letters_live') }} as letters
             on contract_terminations.termination_letter_id = letters.termination_letter_id
-    where coalesce(contract_terminations.version_status, 'ACTUAL') = 'ACTUAL'
+    where
+        coalesce(contract_terminations.version_status, 'ACTUAL') = 'ACTUAL'
+        and contract_terminations.contract_id != 1685477 -- Hotfix for an edge-case where this contract appears in both IC and HRIS queries.
+    -- If the issue persists in the future, we need to tackle the problem at the root.
 
     union all
 
