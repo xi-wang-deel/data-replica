@@ -84,6 +84,12 @@ view: fact_integration_syncs {
     description: "Legal entity ID associated with the sync."
   }
 
+  dimension: contract_id {
+    type: string
+    sql: ${TABLE}.contract_id ;;
+    description: "ID of the contract associated with the sync."
+  }
+
   dimension: integration_name {
     type: string
     sql: ${TABLE}.integration_name ;;
@@ -222,6 +228,14 @@ view: fact_integration_syncs {
     sql: ${legal_entity_id} ;;
     drill_fields: [detail*]
   }
+
+  measure: count_contract_id {
+    type: count_distinct
+    description: "Count unique contract id"
+    sql: ${contract_id} ;;
+    drill_fields: [detail*]
+  }
+
 
   measure: number_of_integrations_with_sync_attempts {
     group_label: "Count integrations"
