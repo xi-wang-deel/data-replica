@@ -152,3 +152,11 @@ Service period for invoices created using the one off invoice tool. `null` other
 {% docs int_invoice_attributes__has_payment_adjustment %}
 This boolean identifies invoices which have had payment adjustments
 {% enddocs %}
+
+{% docs int_invoice_attributes__product_categories %}
+Extra product categorization per invoice in order to use for payout status
+{% enddocs %}
+
+{% docs int_invoice_attributes__payout_status %}
+Payout status of the invoice, based on product category
+{% enddocs %}

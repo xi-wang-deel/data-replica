@@ -5,7 +5,8 @@
     materialized = 'table',
     unique_key = 'payout_package_id',
     schema = 'fintech',
-    tags = ['daily']
+    tags = ['daily'],
+    enabled = false
   )
 }}
 

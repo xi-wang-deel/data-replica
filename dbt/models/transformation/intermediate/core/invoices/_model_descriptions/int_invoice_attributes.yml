@@ -179,3 +179,11 @@ models:
       - name: has_payment_adjustment
         description: |
           {{ doc("int_invoice_attributes__has_payment_adjustment") }}
+
+      - name: product_categories
+        description: |
+          {{ doc("int_invoice_attributes__product_categories") }}
+
+      - name: payout_status
+        description: |
+          {{ doc("int_invoice_attributes__payout_status") }}

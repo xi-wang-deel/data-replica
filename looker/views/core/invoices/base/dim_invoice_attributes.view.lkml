@@ -250,6 +250,18 @@ view: dim_invoice_attributes {
             Real invoice status (pending / processing / overdue) that matches what client sees in the platform"
   }
 
+  dimension: product_categories {
+    type: string
+    sql: ${TABLE}."PRODUCT_CATEGORIES" ;;
+    description: "Extra product categorization per invoice in order to use for payout status"
+  }
+
+  dimension: payout_status {
+    type: string
+    sql: ${TABLE}."PAYOUT_STATUS" ;;
+    description: "Payout status of the invoice, based on product category"
+  }
+
   ##################
   #---MEASURES---#
   ##################

@@ -37,6 +37,8 @@ with final as (
         payload_action,
         failure_code,
         failure_description,
+        product_categories,
+        payout_status,
 
         -- Numerics
         pro_rata,

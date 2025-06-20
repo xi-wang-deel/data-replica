@@ -46,7 +46,11 @@ invoices as (
         organization_payment_terms_id is not null as is_net_payment_terms,
         automation_rule_id,
         iff(is_parent_invoice, invoice_id, parent_invoice_id) as consolidated_invoice_id,
-        shield_shielded_status
+        shield_shielded_status,
+        domain,
+        contract_type,
+        is_paid_to_contractor,
+        processed_at
     from base_invoices
 ),
 
@@ -62,6 +66,7 @@ contracts as (
         c.contractor_profile_id,
         c.client_profile_id,
         c.team_id,
+        c.name,
         c.contract_type,
         c.contract_type_main,
         coalesce(scs.contract_id is not null, false) as is_contract_shielded
@@ -341,7 +346,43 @@ payment_statement_failure_reason as (
         or payload['action'] in ('failed', 'cancelled', 'charged_back', 'customer_approval_denied')
         or payload['status'] in ('FAILED')
     )
-    qualify row_number() over(partition by invoice_oid order by updated_at desc) = 1
+    qualify row_number() over (partition by invoice_oid order by updated_at desc) = 1
+),
+
+eor_gp_payout_status as (
+    select
+        i.invoice_id,
+        max(pr.status) as eor_payout_status,
+        max(gp_pr.status) as gp_payout_status
+    from invoices as i
+        left join {{ ref('int_invoice_payroll_mapping') }} as im
+            on i.invoice_id = im.invoice_id
+        left join {{ ref('int_payment_requests') }} as pr
+            on im.payroll_event_id = pr.payroll_event_id
+        left join {{ ref('stg_deel_public__payroll_funding') }} as pf
+            on i.invoice_id = pf.funding_invoice_id
+        left join {{ ref('int_payment_requests') }} as gp_pr
+            on pf.payroll_event_external_id = gp_pr.payroll_event_id
+    where
+        i.status in ('pending', 'processing')
+        and i.amount > 0
+    group by all
+),
+
+peo_payment_request_status as (
+    select
+        i.invoice_id,
+        pp.status as peo_payout_status
+    from {{ ref('stg_deel_payments__payment_packages') }} as pp
+        left join {{ ref('stg_deel_employment__payroll_events_to_payment_packages') }} as petpp
+            on pp.client_ref = petpp.payment_package_client_ref
+        left join {{ ref('stg_deel_public__payroll_funding') }} as pf
+            on petpp.payroll_event_id = pf.payroll_event_external_id
+        left join invoices as i
+            on pf.funding_invoice_id = i.invoice_id
+    where
+        i.status in ('pending', 'processing')
+        and i.amount > 0
 ),
 
 invoice_contract_type_attributes as (
@@ -415,7 +456,7 @@ invoice_contract_type_attributes as (
             case
                 when cs.is_contract_shielded = true then 'Shield' else coalesce(pc.product_category, pc2.product_category, 'Deel Fee')
             end, 'Unknown'
-        ) as product_category,
+        ) as product_category_custom,
         iff(
             is_covered_by_credit_control = true,
             coalesce(ic.invoice_category, 'Deel Fee'), 'Unknown'
@@ -521,6 +562,40 @@ invoice_contract_type_attributes as (
             when cs.contract_type = 'gp_client_agreement' and initial_receivable_status = 'processing' then null
             else initial_receivable_status
         end as receivable_status,
+        iff(i.contract_id < 0, cs.name, i.contract_type) as custom_contract_type,
+        case
+            when invoice_category = 'Unknown' and i.contract_id > 0 then 'Work'
+            when i.contract_id < 0 then 'Fee'
+            when custom_contract_type = 'eor' and i.type = 'PAYMENT' then 'Work'
+            when product_category_custom = 'EOR' and i.type != 'PAYMENT' and invoice_category != 'Deposit' then 'Fee'
+            when custom_contract_type = 'Background Check standalone payment contract' then 'Fee'
+            when i.domain = 'HOFY_EQUIPMENT' then 'Fee'
+            when invoice_category = 'Deel Fee' then 'Fee' else invoice_category
+        end as invoice_categories,
+        case
+            when product_category_custom = 'Unknown' and i.domain = 'IC' then 'Contractor Payout'
+            when i.type = 'PAYGROUP' then 'Paygroup'
+            when i.type in ('PREPAID_BILLING', 'PREPAID_BILLING_FUNDING_STATEMENT') then 'Prepaid Billing'
+            when i.type in ('PREPAID_BILLING_FUNDING_STATEMENT', 'PREPAID_FUNDING_STATEMENT') then 'Prepaid Funding'
+            when i.type in ('IMPLEMENTATION_DELAY') then 'Implementation Delay'
+            when i.domain in ('HOFY_EQUIPMENT') then 'Hofy'
+            when i.domain in ('SHIELD') then 'Shield'
+            when product_category_custom = 'Unknown' then 'Other'
+            else product_category_custom
+        end as product_categories,
+        case
+            when invoice_categories = 'Work' then 'Payroll'
+            when invoice_categories = 'Fee' then 'Fees'
+            when invoice_categories = 'Deposit' then 'Deposit'
+        end as pay_in_type,
+        case
+            when product_category_custom = 'EOR' and ps1.eor_payout_status != 'NEW' and ps1.eor_payout_status is not null then 'Paid Out to Worker'
+            when i.is_paid_to_contractor and pay_in_type = 'Payroll' then 'Paid Out to Worker'
+            when product_category_custom = 'PEO' and ps2.peo_payout_status != 'NEW' and ps2.peo_payout_status is not null then 'Paid Out to Worker'
+            when product_category_custom = 'Global Payroll' and ps1.gp_payout_status != 'NEW' and ps1.gp_payout_status is not null
+                then 'Paid Out to Worker'
+            when pay_in_type = 'Payroll' then 'Not Paid Out to Worker'
+        end as payout_status,
         coalesce(invoice_po_number.po_number, contract_po_number.po_number) as po_number,
         gp_one_off_invoice.reason as gp_one_off_invoice_reason,
         one_off_invoice.invoice_id is not null as is_one_off_invoice,
@@ -536,7 +611,10 @@ invoice_contract_type_attributes as (
         psfr.payload_action,
         psfr.failure_code,
         psfr.failure_description,
-        psfr.payload
+        psfr.payload,
+        i.issued_at,
+        i.status,
+        i.amount
 
     from invoices as i
         left join deel_fees_related_contract_id as dfrci
@@ -593,6 +671,10 @@ invoice_contract_type_attributes as (
             on i.invoice_id = pa.settlement_invoice_id
         left join payment_statement_failure_reason as psfr
             on i.invoice_oid = psfr.invoice_oid
+        left join eor_gp_payout_status as ps1
+            on i.invoice_id = ps1.invoice_id
+        left join peo_payment_request_status as ps2
+            on i.invoice_id = ps2.invoice_id
 ),
 
 final as (
@@ -614,7 +696,7 @@ final as (
         internal_invoice_contract_type,
         final_invoice_contract_type,
         primary_product_code,
-        product_category,
+        product_category_custom as product_category,
         invoice_category,
         payment_method_custom,
         billing_frequency,
@@ -631,6 +713,11 @@ final as (
         payload_action,
         failure_code,
         failure_description,
+        product_categories,
+        payout_status,
+        issued_at,
+        status,
+        amount,
 
         -- Numerics
         pro_rata,
