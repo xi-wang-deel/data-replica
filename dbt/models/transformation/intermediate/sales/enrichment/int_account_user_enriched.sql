@@ -110,6 +110,7 @@ final as (
         au.contact_id,
         au.lead_id,
         au.sdr_owner_id,
+        au.deel_client_profile_id,
 
         --Strings
         au.account_user_email,

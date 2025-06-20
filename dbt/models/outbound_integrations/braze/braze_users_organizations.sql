@@ -29,34 +29,15 @@
      'recommended_product_list_1', 'recommended_product_list_2', 'has_active_integration', 'account_owner_region', 'healthcare_benefit_available_country_list',
     'life_insurance_benefit_available_country_list', 'pension_benefit_available_country_list', 'meal_voucher_benefit_available_country_list', 'fertility_benefit_available_country_list',
     'mental_health_benefit_available_country_list', 'healthcare_benefit_mandatory_country_list', 'life_insurance_benefit_mandatory_country_list', 'pension_benefit_mandatory_country_list',
-    'meal_voucher_benefit_mandatory_country_list', 'fertility_benefit_mandatory_country_list', 'mental_health_benefit_mandatory_country_list'] %}
+    'meal_voucher_benefit_mandatory_country_list', 'fertility_benefit_mandatory_country_list', 'mental_health_benefit_mandatory_country_list', 'department', 'hire_date',
+     'city', 'management_level'] %}
 
 {% set old_column_names = get_column_names_in_table(this) %}
 
-with profiles as (
+with enriched_profiles as (
     select
-        user_id,
-        email,
-        first_name,
-        last_name,
-        profile_id,
-        profile_type,
-        is_employee,
-        country as profile_country,
-        is_eligible_for_advance,
-        kyc,
-        tax_residence_country
-    from {{ ref('dim_profile') }}
-    where not is_unsubscribed
-),
-
-roles as (
-    select
-        profile_id,
-        organization_id,
-        role,
-        job_title
-    from {{ ref('stg_deel_public__organization_profiles') }}
+        *
+    from {{ ref('int_braze_outbound_users') }}
 ),
 
 organizations as (
@@ -187,21 +168,25 @@ organization_properties as (
 
 users_all_orgs as (
     select
-        profiles.user_id,
-        profiles.profile_id,
-        roles.organization_id,
-        profiles.email,
-        coalesce(profiles.first_name, '') as first_name,
-        coalesce(profiles.last_name, '') as last_name,
-        coalesce(roles.role, '') as role,
-        coalesce(roles.job_title, '') as job_title,
-        coalesce(profiles.profile_type, '') as profile_type,
-        coalesce(profiles.is_employee, false) as is_employee,
-        coalesce(profiles.profile_country, '') as profile_country,
-        coalesce(profiles.kyc, '') as kyc,
-        coalesce(profiles.tax_residence_country, '') as tax_residence_country,
+        ep.user_id,
+        ep.profile_id,
+        ep.organization_id,
+        ep.email,
+        coalesce(ep.first_name, '') as first_name,
+        coalesce(ep.last_name, '') as last_name,
+        coalesce(ep.role, '') as role,
+        coalesce(ep.job_title_enriched, '') as job_title,
+        coalesce(ep.profile_type, '') as profile_type,
+        coalesce(ep.is_employee, false) as is_employee,
+        coalesce(ep.country_enriched, '') as profile_country,
+        coalesce(ep.kyc, '') as kyc,
+        coalesce(ep.tax_residence_country, '') as tax_residence_country,
+        coalesce(ep.department_enriched, '') as department,
+        ep.hire_date_enriched as hire_date,
+        coalesce(ep.city_enriched, '') as city,
+        coalesce(ep.management_level_enriched, '') as management_level,
         coalesce(organization_properties.has_multiple_entities, false) as has_multiple_entities,
-        coalesce(profiles.is_eligible_for_advance, false) as is_eligible_for_advance,
+        coalesce(ep.is_eligible_for_advance, false) as is_eligible_for_advance,
         coalesce(organization_properties.salesforce_account_name, '') as salesforce_account_name,
         coalesce(organization_properties.account_company_hq_country_name, '') as account_company_hq_country_name,
         coalesce(organization_properties.company_size, '') as company_size,
@@ -283,19 +268,17 @@ users_all_orgs as (
         organization_properties.dhr_aha_date as dhr_aha_date,
         organization_properties.dhr_habit_date as dhr_habit_date,
         organization_properties.onboarding_completed_at,
-        coalesce(profiles.profile_id = organization_properties.poc_profile_id, false) as is_main_poc,
-        roles.profile_id is not null
+        coalesce(ep.profile_id = organization_properties.poc_profile_id, false) as is_main_poc,
+        ep.profile_id is not null
         or is_main_poc as is_poc
     from
-        profiles
-        left join roles
-            on profiles.profile_id = roles.profile_id
+        enriched_profiles ep
         left join organization_properties
             on
-                roles.organization_id = organization_properties.organization_id
-                and roles.role = 'ORGANIZATION_ADMIN'
+                ep.organization_id = organization_properties.organization_id
+                and ep.role = 'ORGANIZATION_ADMIN'
         left join user_contracts
-            on profiles.profile_id = user_contracts.contractor_profile_id
+            on ep.profile_id = user_contracts.contractor_profile_id
     where
         organization_properties.organization_id is not null
         or user_contracts.contractor_profile_id is not null

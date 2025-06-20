@@ -107,44 +107,16 @@ legal_entity_country as (
     group by 1
 ),
 
-revenue_generating_products as (
-    select feature_name
-    from
-        {{ ref('dim_product_features') }}
-    where
-        is_revenue_generating
-),
-
-recomendation_engine as (
-    select *
-    from
-        {{ ref('product_recs') }}
-    where
-        adoption_status = 'no_adoption'
-),
-
-
-recomendation_engine_filtered as (
-    select
-        prod_recs.organization_id,
-        prod_recs.product,
-        row_number() over (partition by prod_recs.organization_id order by prod_recs.recommendation_score desc) as rec_rank
-    from
-        recomendation_engine as prod_recs
-        inner join
-            revenue_generating_products as rev_gen_prod
-            on
-                prod_recs.product = rev_gen_prod.feature_name
-),
-
 recomendation_engine_lists as (
     select
         organization_id,
-        listagg(case when rec_rank = 1 then product end, ', ') within group (order by product) as recommended_product_list_1,
-        listagg(case when rec_rank <= 2 then product end, ', ') within group (order by product) as recommended_product_list_2,
-        listagg(case when rec_rank <= 3 then product end, ', ') within group (order by product) as recommended_product_list_3
+        listagg(case when recommendation_rank = 1 then product end, ', ') within group (order by product) as recommended_product_list_1,
+        listagg(case when recommendation_rank <= 2 then product end, ', ') within group (order by product) as recommended_product_list_2,
+        listagg(case when recommendation_rank <= 3 then product end, ', ') within group (order by product) as recommended_product_list_3
     from
-        recomendation_engine_filtered
+        {{ ref('sales_product_recs') }}
+    where
+        adoption_status = 'not_purchased'
     group by
         all
 ),

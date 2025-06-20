@@ -1,0 +1,93 @@
+-- int_braze_outbound_users
+
+{{
+  config(
+    materialized = 'table',
+    schema       = 'marketing',
+    tags         = ['bi_daily']
+  )
+}}
+
+with unsubscribe_info as (
+    select distinct email
+    from {{ ref('unsubscribe_list') }}
+),
+
+profiles as (
+    select
+        i.user_id,
+        i.email,
+        i.first_name,
+        i.last_name,
+        i.profile_id,
+        i.profile_type,
+        i.is_employee,
+        i.country as profile_country,
+        i.is_eligible_for_advance,
+        i.kyc,
+        i.tax_residence_country,
+        iff(ui.email is not null, true, false) as is_unsubscribed
+    from
+        {{ ref('int_profile') }} as i
+        left join unsubscribe_info as ui
+            on i.email = ui.email
+    where not is_unsubscribed
+),
+
+roles as (
+    select
+        profile_id,
+        organization_id,
+        role,
+        job_title
+    from {{ ref('stg_deel_public__organization_profiles') }}
+),
+
+enriched_fields as (
+    select
+        deel_client_profile_id,
+        department_enriched,
+        hire_date_enriched,
+        job_title_enriched,
+        linkedin_profile_url_enriched,
+        country_enriched,
+        city_enriched,
+        direct_phone_number_enriched,
+        management_level_enriched
+    from {{ ref('int_account_user_enriched') }}
+    qualify row_number() over (
+        partition by deel_client_profile_id
+        order by account_user_created_at asc
+    ) = 1
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key([
+            'p.user_id',
+            'p.profile_id',
+            'r.organization_id'
+        ]) }} as user_profile_org_key,
+        p.*,
+        r.organization_id,
+        r.role,
+        r.job_title,
+        e.department_enriched,
+        e.hire_date_enriched,
+        e.job_title_enriched,
+        e.linkedin_profile_url_enriched,
+        e.country_enriched,
+        e.city_enriched,
+        e.direct_phone_number_enriched,
+        e.management_level_enriched
+
+    from profiles as p
+
+        left join roles as r
+            on p.profile_id = r.profile_id
+
+        left join enriched_fields as e
+            on p.profile_id = e.deel_client_profile_id
+)
+
+select * from final
