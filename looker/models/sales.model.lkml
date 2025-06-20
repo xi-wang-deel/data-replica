@@ -264,7 +264,12 @@ explore: sales_crediting_arr {
     relationship: many_to_one
     sql_on: ${sales_crediting_arr.revenue_stream_id} = ${revenue_stream.revenue_stream_id} ;;
   }
+}
 
+explore: sales_crediting_partners_arr {
+  label: "Sales Crediting Partners ARR"
+  view_name: sales_crediting_partners_arr
+  view_label: "» Sales Crediting Partners ARR"
 }
 
 explore: sales_user_comp_daily {
