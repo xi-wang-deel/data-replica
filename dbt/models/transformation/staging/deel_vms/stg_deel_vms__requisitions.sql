@@ -52,6 +52,7 @@ with final as (
         {{ source('deel_vms', 'requisitions') }}
     where
         _fivetran_deleted = false
+        and organization_id != '34305'
 )
 
 select *
