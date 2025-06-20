@@ -82,6 +82,9 @@ touchpoints_opportunities as (
         o.opportunity_owner_region,
         o.opportunity_owner_sub_region,
         o.opportunity_owner_segment,
+        o.lost_reason,
+        o.lost_sub_reason,
+        o.loss_detail,
         twoi.* exclude (opportunity_id, account_id),
         coalesce(count(twoi.touchpoint_id) over (partition by twoi.opportunity_id), 1) as opportunity_num_touches
     from
@@ -112,6 +115,9 @@ touchpoints_conversions as (
         topp.salesforce_campaign_name,
         topp.touchpoint_source,
         topp.qualifying_source_category,
+        topp.lost_reason,
+        topp.lost_sub_reason,
+        topp.loss_detail,
         coalesce(oli.opportunity_type_gtm, 'no_products') as opportunity_type_gtm,
         coalesce(oli.business_unit, 'no_business_unit_attributed') as business_unit,
         coalesce(oli.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
