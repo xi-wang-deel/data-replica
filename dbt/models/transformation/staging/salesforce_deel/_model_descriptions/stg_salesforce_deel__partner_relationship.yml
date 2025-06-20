@@ -103,7 +103,7 @@ models:
 
       - name: partner_manager_attribution_value
         description: |
-          {{ doc("stg_salesforce_deel_partner_relationship__partner_attribution_value") }}
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_manager_attribution_value") }}
 
       - name: partner_relationship_name
         description: |

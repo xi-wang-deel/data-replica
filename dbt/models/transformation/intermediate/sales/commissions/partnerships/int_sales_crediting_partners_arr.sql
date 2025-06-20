@@ -72,7 +72,7 @@ final as ( -- the order here has been requested by the stakeholder
         ac.revenue_stream_id,
         case
             when fcp.first_credit_date is not null then 'cross_sell'
-            else 'exisiting_product'
+            else 'existing_product'
         end as revenue_type,
         ac.crediting_value_rule,
         p.primary_product_code,
@@ -114,7 +114,8 @@ final as ( -- the order here has been requested by the stakeholder
         end as is_partner_credit_due,
         ac.credited_arr,
         ac.credited_mrr,
-        iff(is_partner_credit_due, ac.credited_arr * dp.partner_manager_attribution_value, 0) as partner_crediting_arr
+        iff(is_partner_credit_due, ac.credited_arr * dp.partner_manager_attribution_value, 0) as partner_crediting_arr,
+        dp.partner_account_id
 
     from arr_comp as ac
 

@@ -91,6 +91,10 @@ Boolean field, will be true when it's a qualifying source
 Field used to measure the attribution revenue for a partner manager. It's used for managing partner crediting.
 {% enddocs %}
 
+{% docs stg_salesforce_deel_partner_relationship__partner_manager_attribution_value %}
+Percent attribution, used for partner crediting. Ranges from 0 to 1.
+{% enddocs %}
+
 {% docs stg_salesforce_deel_partner_relationship__partner_relationship_name %}
 Name in Salesforce of the PRO
 {% enddocs %}
