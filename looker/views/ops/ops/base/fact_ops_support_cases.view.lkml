@@ -671,6 +671,69 @@ view: fact_ops_support_cases {
     description: "AI Generated contextual root cause subcategory of the root ticket. For this the Data Science team have a base list of sub-categories which we try to match too, but the model also tries to come up with new ones where it deems appropriate."
   }
 
+  dimension: zd_number_of_public_comments {
+    group_label: "Messages"
+    type: number
+    hidden: yes
+    sql: ${TABLE}.zd_number_of_public_comments ;;
+    description: "Total of all public comments across all zendesk tickets linked to the root ticket."
+  }
+
+  dimension: zd_number_of_agent_public_comments {
+    group_label: "Messages"
+    type: number
+    hidden: yes
+    sql: ${TABLE}.zd_number_of_agent_public_comments ;;
+    description: "Total of all public agent comments across all zendesk tickets linked to the root ticket."
+  }
+
+  dimension: zd_number_of_requester_public_comments {
+    group_label: "Messages"
+    type: number
+    hidden: yes
+    sql: ${TABLE}.zd_number_of_requester_public_comments ;;
+    description: "Total of all customer public comments across all zendesk tickets linked to the root ticket."
+  }
+
+  dimension: zd_number_of_internal_comments {
+    group_label: "Messages"
+    type: number
+    hidden: yes
+    sql: ${TABLE}.zd_number_of_internal_comments ;;
+    description: "Total of all internal comments across all zendesk tickets linked to the root ticket."
+  }
+
+  dimension: zd_number_of_agent_internal_comments {
+    group_label: "Messages"
+    type: number
+    hidden: yes
+    sql: ${TABLE}.zd_number_of_agent_internal_comments ;;
+    description: "Total of all internal agent comments across all zendesk tickets linked to the root ticket."
+  }
+
+  dimension: zd_number_of_requester_internal_comments {
+    group_label: "Messages"
+    type: number
+    hidden: yes
+    sql: ${TABLE}.zd_number_of_requester_internal_comments ;;
+    description: "Total of all internal customer comments across all zendesk tickets linked to the root ticket. These are typically not actual customer comments, but rather comments generated on customer behalf, such as AI ticket summary."
+  }
+
+  dimension: jira_number_of_agent_internal_comments {
+    group_label: "Messages"
+    type: number
+    hidden: yes
+    sql: ${TABLE}.jira_number_of_agent_internal_comments ;;
+    description: "Total of all comments across all jira tickets linked to the root ticket."
+  }
+
+  dimension: ai_number_of_requester_public_comments {
+    group_label: "Messages"
+    type: number
+    hidden: yes
+    sql: ${TABLE}.ai_number_of_requestor_public_comments ;;
+    description: "Total of all messages from the AI conversation linked to the root ticket. This can be used to count both either number of customer messages with AI or AI messages sent to the customer, as relationship between those is always 1 to 1."
+  }
 
 #}
 

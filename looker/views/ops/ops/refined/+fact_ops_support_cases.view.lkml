@@ -534,6 +534,32 @@ view: +fact_ops_support_cases {
     description: "Hours between AI support created at and AI support solved at, including weekends"
     value_format_name: decimal_1
   }
+
+  dimension: number_of_requester_public_comments {
+    group_label: "Messages"
+    type: number
+    hidden: yes
+    sql: ${ai_number_of_requester_public_comments} + ${zd_number_of_requester_public_comments} ;;
+    description: "Total of all public messages sent by the customer across both AI conversations and Zendesk tickets, linked to the root ticket."
+  }
+
+  dimension: number_of_agent_internal_comments {
+    group_label: "Messages"
+    type: number
+    hidden: yes
+    sql: ${zd_number_of_agent_internal_comments} + ${jira_number_of_agent_internal_comments} ;;
+    description: "Total of all internal agent messages from both Zendesk and Jira, linked to the root ticket."
+  }
+
+  dimension: number_of_agent_comments {
+    group_label: "Messages"
+    type: number
+    hidden: yes
+    sql: ${zd_number_of_agent_internal_comments} + ${jira_number_of_agent_internal_comments} + ${zd_number_of_agent_public_comments} ;;
+    description: "Total of both public and internal messages from agents across Zendesk and Jira, linked to the root ticket."
+  }
+
+
 #}
 
 #################
@@ -2397,7 +2423,7 @@ measure: pct_ttc_below_24h {
   measure: avg_total_time_open {
     label: "Hs Open Avg"
     group_label: "Time Open"
-    type: number
+    type: average
     value_format: "[hh]:mm:ss"
     sql: ${time_open} ;;
     description: "Calculates the total time a case remained open. If the case is still open, it calculates from `created_at` to the current timestamp; otherwise, from `created_at` to `closed_at`."
@@ -2406,7 +2432,7 @@ measure: pct_ttc_below_24h {
   measure: avg_total_days_open_formatted {
     label: "Days Open Avg"
     group_label: "Time Open"
-    type: number
+    type: average
     value_format: "[>=1]d\"days\" h\"h\" m\"m\" s\"s\";h\"h\" m\"m\" s\"s\"; 0s"
     sql: ${days_open_formatted} ;;
     description: "Displays the total days a case remained open with a formatted output. If the case is still open, the duration is calculated from `created_at` to the current timestamp; otherwise, from `created_at` to `closed_at`."
@@ -2534,6 +2560,224 @@ measure: pct_ttc_below_24h {
     description: "Percentage of tickets closed within 24h, filtered by the selected rolling window days)."
 
     }
+
+######################################################
+#  Comments - Averages
+######################################################
+
+
+  measure: avg_zd_number_of_public_comments {
+    group_label: "Messages"
+    label: "Avg ZD Public Comments"
+    type: average
+    sql: ${zd_number_of_public_comments} ;;
+    description: "Average of all public comments across all zendesk tickets linked to the root ticket."
+    value_format: "0.##"
+  }
+
+  measure: avg_zd_number_of_agent_public_comments {
+    group_label: "Messages"
+    label: "Avg ZD Agent Public Comments"
+    type: average
+    sql: ${zd_number_of_agent_public_comments} ;;
+    description: "Average of all public agent comments across all zendesk tickets linked to the root ticket."
+    value_format: "0.##"
+  }
+
+  measure: avg_zd_number_of_requester_public_comments {
+    group_label: "Messages"
+    label: "Avg ZD Requester Public Comments"
+    type: average
+    sql: ${zd_number_of_requester_public_comments} ;;
+    description: "Average of all customer public comments across all zendesk tickets linked to the root ticket."
+    value_format: "0.##"
+  }
+
+  measure: avg_zd_number_of_internal_comments {
+    group_label: "Messages"
+    label: "Avg ZD Internal Comments"
+    type: average
+    sql: ${zd_number_of_internal_comments} ;;
+    description: "Average of all internal comments across all zendesk tickets linked to the root ticket."
+    value_format: "0.##"
+  }
+
+  measure: avg_zd_number_of_agent_internal_comments {
+    group_label: "Messages"
+    label: "Avg ZD Agent Internal Comments"
+    type: average
+    sql: ${zd_number_of_agent_internal_comments} ;;
+    description: "Average of all internal agent comments across all zendesk tickets linked to the root ticket."
+    value_format: "0.##"
+  }
+
+  measure: avg_zd_number_of_requester_internal_comments {
+    group_label: "Messages"
+    label: "Avg ZD Requester Internal Comments"
+    type: average
+    sql: ${zd_number_of_requester_internal_comments} ;;
+    description: "Average of all internal customer comments across all zendesk tickets linked to the root ticket. These are typically not actual customer comments, but rather comments generated on customer behalf, such as AI ticket summary."
+    value_format: "0.##"
+  }
+
+  measure: avg_jira_number_of_agent_internal_comments {
+    group_label: "Messages"
+    label: "Avg Jira Agent Internal Comments"
+    type: average
+    sql: ${jira_number_of_agent_internal_comments} ;;
+    description: "Average of all comments across all jira tickets linked to the root ticket."
+    value_format: "0.##"
+  }
+
+  measure: avg_ai_number_of_requester_public_comments {
+    group_label: "Messages"
+    label: "Avg AI Requester Public Comments"
+    type: average
+    sql: ${ai_number_of_requester_public_comments} ;;
+    description: "Average of all messages from the AI conversation linked to the root ticket. This can be used to count both either customer messages with AI or AI messages sent to the customer, as relationship between those is always 1 to 1."
+    value_format: "0.##"
+  }
+
+  measure: avg_number_of_agent_internal_comments {
+    group_label: "Messages"
+    label: "Avg Agent Internal Comments"
+    type: average
+    sql: ${number_of_agent_internal_comments} ;;
+    description: "Average of all internal agent messages from both Zendesk and Jira, linked to the root ticket."
+    value_format: "0.##"
+  }
+
+  measure: avg_number_of_agent_comments {
+    group_label: "Messages"
+    label: "Avg Agent Comments"
+    type: average
+    sql: ${number_of_agent_comments} ;;
+    description: "Average of all internal and external agent messages from both Zendesk and Jira, linked to the root ticket."
+    value_format: "0.##"
+  }
+
+  measure: avg_number_of_requester_public_comments {
+    group_label: "Messages"
+    label: "Avg Requester Public Comments"
+    type: average
+    sql: ${number_of_requester_public_comments} ;;
+    description: "Average of all requester public comments across all zendesk and AI tickets linked to the root ticket."
+    value_format: "0.##"
+  }
+
+######################################################
+#  Comments - P95
+######################################################
+
+
+  measure: p95_zd_number_of_public_comments {
+    group_label: "Messages"
+    label: "P95 ZD Public Comments"
+    type: percentile
+    percentile: 95
+    sql: ${zd_number_of_public_comments} ;;
+    description: "95th Percentile of all public comments across all zendesk tickets linked to the root ticket."
+    value_format: "0.##"
+  }
+
+  measure: p95_zd_number_of_agent_public_comments {
+    group_label: "Messages"
+    label: "P95 ZD Agent Public Comments"
+    type: percentile
+    percentile: 95
+    sql: ${zd_number_of_agent_public_comments} ;;
+    description: "95th Percentile of all public agent comments across all zendesk tickets linked to the root ticket."
+    value_format: "0.##"
+  }
+
+  measure: p95_zd_number_of_requester_public_comments {
+    group_label: "Messages"
+    label: "P95  ZD Requester Public Comments"
+    type: percentile
+    percentile: 95
+    sql: ${zd_number_of_requester_public_comments} ;;
+    description: "95th Percentile of all customer public comments across all zendesk tickets linked to the root ticket."
+    value_format: "0.##"
+  }
+
+  measure: p95_zd_number_of_internal_comments {
+    group_label: "Messages"
+    label: "P95  ZD Internal Comments"
+    type: percentile
+    percentile: 95
+    sql: ${zd_number_of_internal_comments} ;;
+    description: "95th Percentile of all internal comments across all zendesk tickets linked to the root ticket."
+    value_format: "0.##"
+  }
+
+  measure: p95_zd_number_of_agent_internal_comments {
+    group_label: "Messages"
+    label: "P95 ZD Agent Internal Comments"
+    type: percentile
+    percentile: 95
+    sql: ${zd_number_of_agent_internal_comments} ;;
+    description: "95th Percentile of all internal agent comments across all zendesk tickets linked to the root ticket."
+    value_format: "0.##"
+  }
+
+  measure: p95_zd_number_of_requester_internal_comments {
+    group_label: "Messages"
+    label: "P95 ZD Requester Internal Comments"
+    type: percentile
+    percentile: 95
+    sql: ${zd_number_of_requester_internal_comments} ;;
+    description: "95th Percentile of all internal customer comments across all zendesk tickets linked to the root ticket. These are typically not actual customer comments, but rather comments generated on customer behalf, such as AI ticket summary."
+    value_format: "0.##"
+  }
+
+  measure: p95_jira_number_of_agent_internal_comments {
+    group_label: "Messages"
+    label: "P95 Jira Agent Internal Comments"
+    type: percentile
+    percentile: 95
+    sql: ${jira_number_of_agent_internal_comments} ;;
+    description: "95th Percentile of all comments across all jira tickets linked to the root ticket."
+    value_format: "0.##"
+  }
+
+  measure: p95_ai_number_of_requester_public_comments {
+    group_label: "Messages"
+    label: "P95 AI Requester Public Comments"
+    type: percentile
+    percentile: 95
+    sql: ${ai_number_of_requester_public_comments} ;;
+    description: "95th Percentile of all messages from the AI conversation linked to the root ticket. This can be used to count both either number of customer messages with AI or AI messages sent to the customer, as relationship between those is always 1 to 1."
+    value_format: "0.##"
+  }
+
+  measure: p95_number_of_agent_internal_comments {
+    group_label: "Messages"
+    label: "P95 Agent Internal Comments"
+    type: average
+    sql: ${number_of_agent_internal_comments} ;;
+    description: "P95 of all internal agent messages from both Zendesk and Jira, linked to the root ticket."
+    value_format: "0.##"
+  }
+
+  measure: p95_number_of_agent_comments {
+    group_label: "Messages"
+    label: "P95 Agent Comments"
+    type: average
+    sql: ${number_of_agent_comments} ;;
+    description: "P95 of all internal and external agent messages from both Zendesk and Jira, linked to the root ticket."
+    value_format: "0.##"
+  }
+
+  measure: p95_number_of_requester_public_comments {
+    group_label: "Messages"
+    label: "P95 Requester Public Comments"
+    type: percentile
+    percentile: 95
+    sql: ${number_of_requester_public_comments} ;;
+    description: "95th Percentile of all requester public comments across all zendesk and AI tickets linked to the root ticket."
+    value_format: "0.##"
+  }
+
 
 #}
 }
