@@ -776,10 +776,10 @@ final as (
         contract_payments.latest_hourly_report_type,
         contract_payments.latest_hourly_report_status,
         contract_payments.latest_hourly_report_reported_at,
-        case
-            when date(contracts.created_at) < '2021-11-29' then null  -- not in product before this date
-            else iff(salary_insights.job_title is not null, true, false)
-        end as is_salary_insight_match,
+        -- Salary Insights Fields
+        -- Fields related to evaluating the performance of Salary Insights
+        salary_insights.is_salary_insight_match,
+        salary_insights.salary_insight_evaluation_score,
         salary_insights.confidence,
 
         -- Worker Fields
@@ -989,13 +989,6 @@ final as (
             on coalesce(contracts.seniority_id, eor_sow.seniority_id) = seniority.seniority_id
         left join {{ ref('stg_deel_mobility__subscriptions') }} as sub
             on contracts.contract_oid = sub.contract_oid
-        left join {{ ref('stg_deel_public__salary_insights') }} as salary_insights
-            on
-                lower(salary_insights.job_title) = lower(contracts.job_title_name)
-                and salary_insights.seniority_level = iff(contracts.seniority_id = 34, 2, contracts.seniority_id)
-                and contracts.country = salary_insights.country
-                and date(contracts.created_at) >= '2021-11-29'
-                and contracts.created_at >= salary_insights.created_at
         left join {{ ref('stg_deel_public__work_statements') }} as work_statments
             on
                 contracts.contract_id = work_statments.contract_id
@@ -1082,6 +1075,8 @@ final as (
                 and date_trunc('month', current_date) = cpm.reporting_month
         left join {{ ref('int_fake_contract_flags') }} as fake
             on contracts.contract_id = fake.contract_id
+        left join {{ ref('int_salary_insights_evaluation') }} as salary_insights
+            on contracts.contract_id = salary_insights.contract_id
 
         -- Joins on CTE's
         left join tags

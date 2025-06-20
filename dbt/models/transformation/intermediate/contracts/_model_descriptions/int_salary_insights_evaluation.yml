@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: int_salary_insights_evaluation
+    config:
+      group: contracts
+      tags: ['hourly']
+    description: |
+      
+      Produces a score that measures how closely a contract’s annualised pay aligns with
+      the market-median salary insight for the same job title, country, and seniority
+      at the time the contract was created.  
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("int_salary_insights_evaluation__contract_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: salary_insight_evaluation_score
+        description: |
+          {{ doc("int_salary_insights_evaluation__salary_insight_evaluation_score") }}
+
+      - name: is_salary_insight_match
+        description: |
+          {{ doc("int_salary_insights_evaluation__is_salary_insight_match") }}
+
+      - name: confidence
+        description: |
+          {{ doc("int_salary_insights_evaluation__confidence") }}
