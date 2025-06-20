@@ -363,5 +363,12 @@ view: +fact_workers_daily_activity {
     type: average
     sql: case when ${was_active_first_day_of_month} then ${ote_usd} else 0 end ;;
   }
+
+    measure: worker_costs_sum {
+    label: "Total Worker Costs"
+    value_format: "#,##0.00"
+    type: sum
+    sql: case when ${was_active_first_day_of_month} and date_trunc(month, to_date(${base_date})) = to_date(${base_date}) then ${worker_cost_usd_estimated} else 0 end ;;
+  }
   
  }

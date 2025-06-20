@@ -503,6 +503,13 @@ view: fact_workers_daily_activity {
     description: ""
   }
 
+  dimension: division {
+    type: string
+    sql: ${TABLE}.division ;;
+    description: "Org structure which will be used to map General Manager Business Units.
+    This will be used to map workers who fall outside of direct orgs/reporting lines but support GM-led initiatives"
+  }
+  
 #}
 
 }

@@ -1041,6 +1041,13 @@ view: dim_deel_employees_hris_cleaned {
     sql: ${TABLE}.residence_deel_sub_region ;;
     description: "The sub region of the residence country"
   }
+  
+  dimension: division {
+    type: string
+    sql: ${TABLE}.division ;;
+    description: "Org structure which will be used to map General Manager Business Units. 
+    This will be used to map workers who fall outside of direct orgs/reporting lines but support GM-led initiatives"
+  }
 
 #}
 

@@ -58,6 +58,7 @@ deelers_data as (
         hr_business_partner,
         dept_head,
         base_annual_compensation,
+        base_pay_currency,
         round(coalesce(et_annualized_compensation_estimated_usd, estimated_usd_base_annual_compensation, 0) / 12, 2)
             as monthly_compensation_estimated_usd,
         coalesce(target_bonus_annual_amount_estimated_usd, 0) / 12 as on_target_bonus_monthly_usd,
@@ -129,6 +130,7 @@ final as (
                 ''
             )
         ))) as simplified_job_title,
+        hc.division,
         org.department_top_level,
         ddl.parent_department,
         org.department,
@@ -210,7 +212,6 @@ final as (
                     round(coalesce(cr.annual_benefits_plan_cost_usd, 0) / 12, 2)
             else 0
         end as monthly_benefits_plan_cost_usd,
-        (ote_usd * flc_multiplier + monthly_benefits_plan_cost_usd) as worker_cost_usd_estimated,
         row_number() over (partition by dd.worker_id order by d.base_date desc) = 1
         and (dd.termination_end_date is not null or dd.completion_date is not null) as is_last_row,
         coalesce(dd.et_effective_from > d.base_date, false) as is_amendment_extrapolated
@@ -286,10 +287,13 @@ final as (
                 )
         left join {{ ref('dim_department_lookup') }} as ddl
             on lower(org.department) = lower(ddl.department_hr)
+        left join {{ ref('dim_deel_employees_hris_cleaned') }} as hc
+            on dd.worker_id = hc.worker_id
 )
 
 select
     *,
+    round((ote_usd * flc_multiplier + monthly_benefits_plan_cost_usd), 2) as worker_cost_usd_estimated,
     max(was_department_route_changed_this_day) over (partition by worker_id, base_month) as was_department_route_changed_this_month,
     max(was_department_route_changed_this_day) over (partition by worker_id, base_quarter) as was_department_route_changed_this_quarter,
     max(was_department_route_changed_this_day) over (partition by worker_id, base_year) as was_department_route_changed_this_year,
