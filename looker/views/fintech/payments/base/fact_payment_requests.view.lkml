@@ -518,7 +518,7 @@ view: fact_payment_requests {
   }
 
   dimension: is_payment_request_blocked {
-    type: string
+    type: yesno
     sql: ${TABLE}."IS_PAYMENT_REQUEST_BLOCKED" ;;
     description: "Flags if the payment has been blocked by CC"
   }
