@@ -712,3 +712,7 @@ models:
       - name: cleaned__division
         description: |
           {{ doc("dim_deel_employees_hris_cleaned__division") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("deel_public_hris_profiles__hris_profile_id") }}

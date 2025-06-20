@@ -649,9 +649,18 @@ consolidated_comp_source as (
     from {{ ref('dim_deel__consolidated_comp') }}
 ),
 
+hris_profiles as (
+    select
+        hris_profile_id,
+        worker_id
+    from {{ ref('stg_deel_public__hris_profiles') }}
+    where organization_id = 3536
+),
+
 final as (
     select
         wi.* exclude gender,
+        hp.hris_profile_id,
         sf.sfdc_user_id,
         jc.role_change_date,
         case
@@ -846,6 +855,8 @@ final as (
             on wi.contract_id = ip.contract_id
         left join consolidated_comp_source as cs
             on wi.worker_id = cs.worker_id::number
+        left join hris_profiles as hp
+            on wi.worker_id = hp.worker_id
     where
         wi.contract_status not in ('cancelled', 'rejected')
         and coalesce(ci.actual_end_date > wi.contract_start_date, true)
