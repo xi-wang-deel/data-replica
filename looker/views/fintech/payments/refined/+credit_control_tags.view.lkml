@@ -48,6 +48,27 @@ dimension: is_updated {
   description: "True if tag created date != updated date"
 }
 
+dimension: is_breached_screening_sla {
+  type: yesno
+  sql: ${next_screening_raw} < current_timestamp ;;
+  description: "True if tag wasn't reviewed before screening SLA"
+}
+
+dimension_group: next_screening {
+  type: time
+  timeframes: [
+    raw,
+    time,
+    date,
+    week,
+    month,
+    quarter,
+    year
+  ]
+  sql: dateadd(hour, ${screening_cadence_in_hours}, ${updated_date});;
+  description: "Timestamp when the tag has to be screened by CC team."
+}
+
 
 #}
 

@@ -421,6 +421,13 @@ explore: overdue_invoices {
     relationship: many_to_one
     sql_on: ${overdue_invoices.invoice_id} = ${dim_child_invoices.invoice_id} ;;
   }
+  join: dim_invoice_attributes {
+    from: dim_invoice_attributes
+    view_label: "Child Invoices Attributes"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_child_invoices.invoice_id} = ${dim_invoice_attributes.invoice_id} ;;
+  }
   join: team {
     from: dim_team
     view_label: "Team"

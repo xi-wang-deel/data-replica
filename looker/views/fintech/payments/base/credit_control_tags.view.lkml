@@ -60,6 +60,12 @@ view: credit_control_tags {
     description: "Human readable tag label."
   }
 
+  dimension: screening_cadence_in_hours {
+    type: string
+    sql: ${TABLE}.screening_cadence_in_hours ;;
+    description: "Shows in how many hours tag needs to be reviewed. If it's null it means we haven't set a screening cadence for the tag."
+  }
+
   dimension_group: created {
     type: time
     timeframes: [
