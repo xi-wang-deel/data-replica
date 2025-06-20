@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: int_bigdot_compliance_courses
+    config:
+      group: people
+    description: |
+      Filtered model containing the core fields for Deel internal workers' compliance courses.
+    columns:
+      tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - user_id
+            - course_name
+            - enrollment_date
+          config:
+            severity: warn
+            meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+    columns:
+      - name: user_id
+        description: |
+          {{ doc('stg_deel_hr_suite__assignments__assignee_hris_organization_user_id') }}
+          
+      - name: work_email
+        description: |
+          {{ doc('deel_public_hris_profiles__work_email') }}
+      
+      - name: bigdot_email
+        description: |
+          {{ doc("int_bigdot_compliance_courses__bigdot_email") }}
+
+      - name: course_name
+        description: |
+          {{ doc("stg_bigdot_deel__courses__course_name") }}
+      
+      - name: enrollment_date
+        description: |
+          {{ doc("int_bigdot_compliance_courses__enrollment_date") }}
+
+      - name: completion_date
+        description: |
+          {{ doc("stg_bigdot_deel__courses__completion_date") }}
+
+      - name: percentage
+        description: |
+          {{ doc("int_bigdot_compliance_courses__percentage") }}
+      

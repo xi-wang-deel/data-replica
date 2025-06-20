@@ -1,0 +1,88 @@
+version: 2
+
+models:
+  - name: fact_compliance_certification
+    config:
+      group: people
+    description: |
+      Table containing the core fields for Deel internal workers.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - user_id
+            - course_name
+            - source
+            - enrollment_date
+          config:
+            severity: warn
+            meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+    columns:
+      - name: user_id
+        description: |
+          {{ doc('stg_deel_hr_suite__assignments__assignee_hris_organization_user_id') }}
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+          
+
+      - name: worker_id
+        description: |
+          {{ doc('deel_hr__hris_profiles__worker_id') }}
+
+      - name: preferred_name
+        description: |
+          {{ doc('deel_employment_employees__preferred_name') }}
+
+      - name: work_email
+        description: |
+          {{ doc('deel_public_hris_profiles__work_email') }}
+
+      - name: status
+        description: |
+          {{ doc('dim_deel_employees_hris__status') }}
+        tests:
+          - accepted_values:
+              values: ['Completed', 'In Progress', 'Not Started', 'Overdue']
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+      
+      - name: course_name
+        description: |
+          {{ doc('fact_compliance_certification__course_name') }}
+        tests:
+          - accepted_values:
+              values: ['Anti-Corruption', 'Anti-Money Laundering', 'Risk Reporting', 'Privacy and Data Protection', 'Code of Conduct Policy', 'Acceptable Use Policy']
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+      - name: source
+        description: |
+          {{ doc('fact_compliance_certification__source') }}
+        tests:
+          - accepted_values:
+              values: ['Big DOT', 'Deel Journeys', 'Deel Learning - Single Courses', 'Safeguard', 'Atlantic Money', 'EAG']
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+      - name: enrollment_date
+        description: |
+          {{ doc('fact_compliance_certification__enrollment_date') }}
+
+      - name: completion_date
+        description: |
+          {{ doc('fact_compliance_certification__completion_date') }}
+      
+      - name: to_renew_in
+        description: |
+          {{ doc('fact_compliance_certification__to_renew_in') }}
+
+      - name: completion_status
+        description: |
+          {{ doc('fact_compliance_certification__completion_status') }}
+

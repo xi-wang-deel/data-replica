@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: stg_bigdot_deel__courses
+    config:
+      group: people
+    description: |
+      This staging file is for preparing the people_analytics_raw.google_sheets_inhouse_ingestion.big_dot source for downstream data modeling.
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: user_id
+        description: |
+          {{ doc("stg_bigdot_deel__courses__user_id") }}
+      
+      - name: course_id
+        description: |
+          {{ doc("stg_bigdot_deel__courses__course_id") }}
+      
+      - name: username
+        description: |
+          {{ doc("stg_bigdot_deel__courses__username") }}
+      
+      - name: course_type
+        description: |
+          {{ doc("stg_bigdot_deel__courses__course_type") }}
+      
+      - name: full_name
+        description: |
+          {{ doc("stg_bigdot_deel__courses__full_name") }}
+      
+      - name: course_code
+        description: |
+          {{ doc("stg_bigdot_deel__courses__course_code") }}
+      
+      - name: course_name
+        description: |
+          {{ doc("stg_bigdot_deel__courses__course_name") }}
+      
+      - name: user_status
+        description: |
+          {{ doc("stg_bigdot_deel__courses__user_status") }}
+      
+      - name: _row
+        description: |
+          {{ doc("stg_bigdot_deel__courses___row") }}
+
+      - name: is_overdue
+        description: |
+          {{ doc("stg_bigdot_deel__courses__is_overdue") }}
+
+      - name: end_of_validity
+        description: |
+          {{ doc("stg_bigdot_deel__courses__end_of_validity") }}
+
+      - name: first_access_date
+        description: |
+          {{ doc("stg_bigdot_deel__courses__first_access_date") }}
+      
+      - name: completion_date
+        description: |
+          {{ doc("stg_bigdot_deel__courses__completion_date") }}
+      
+      - name: inserted_at
+        description: |
+          {{ doc("stg_bigdot_deel__courses__inserted_at") }}
+      
+      - name: enrollment_at
+        description: |
+          {{ doc("stg_bigdot_deel__courses__enrollment_at") }}
+      
