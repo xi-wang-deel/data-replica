@@ -86,7 +86,7 @@ organizations as (
     from {{ ref('stg_deel_public__organizations') }}
 ),
 
-final as (
+base_data as (
     select
         -- IDs
         payslips.payslip_id,
@@ -146,6 +146,63 @@ final as (
                 and payroll_events.cycle_start_date::date = fx.conversion_date
     where
         payslips.contract_category is not null
+),
+
+-- Create ranking for approved payslips by contract
+payslip_ranking as (
+    select
+        *,
+        case
+            when payslip_status = 'published' then
+                row_number() over (
+                    partition by contract_id
+                    order by pay_date desc, payslip_created_at desc
+                )
+            else null
+        end as approved_payslip_rank
+    from base_data
+),
+
+final as (
+    select
+        -- All existing fields
+        payslip_id,
+        payroll_event_external_id,
+        contract_id,
+        deel_people_id,
+        organization_id,
+        contract_type,
+        contract_category,
+        payslip_status,
+        payroll_event_type,
+        compensation_currency,
+        net_pay_usd,
+        gross_pay_usd,
+        base_salary_usd,
+        employer_cost_usd,
+        employer_contribution_usd,
+        employer_other_liabilities_usd,
+        cycle_start_date,
+        cycle_end_date,
+        pay_date,
+        payslip_created_at,
+        payslip_rejected_at,
+        payslip_uploaded_at,
+        payslip_published_at,
+        payslip_updated_at,
+
+        -- Boolean fields
+        case
+            when approved_payslip_rank = 1 then true
+            else false
+        end as is_current_paid_payslip,
+
+        case
+            when approved_payslip_rank = 2 then true
+            else false
+        end as is_previous_paid_payslip
+
+    from payslip_ranking
 )
 
 select *
