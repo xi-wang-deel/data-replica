@@ -11,6 +11,11 @@ view: dim_legal_entity {
     sql: ${TABLE}."LEGAL_ENTITY_ID" ;;
   }
 
+  dimension: legal_entity_uuid {
+    type: number
+    sql: ${TABLE}."LEGAL_ENTITY_UUID" ;;
+  }
+
   dimension: organization_id {
     type: number
     sql: ${TABLE}."ORGANIZATION_ID" ;;

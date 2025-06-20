@@ -62,6 +62,13 @@ view: dim_organization_document_status {
     description: "unique id for the submission"
   }
 
+  dimension: legal_entity_document_submissions_oid {
+    type: string
+    label: "Document Submissions OID"
+    sql: ${TABLE}.legal_entity_document_submissions_oid ;;
+    description: "unique oid for the submission"
+  }
+
   dimension: legal_entity_document_requirements_id {
     type: number
     label: "Document Requirements ID"

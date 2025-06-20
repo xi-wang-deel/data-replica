@@ -13,6 +13,7 @@ with final as (
     select
         -- IDs
         legal_entity_id,
+        legal_entity_uuid,
         organization_id,
         vat_id,
         insurance_buyer_id,

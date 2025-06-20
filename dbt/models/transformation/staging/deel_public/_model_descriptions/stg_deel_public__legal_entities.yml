@@ -24,6 +24,10 @@ models:
           - unique
           - not_null
 
+      - name: legal_entity_uuid
+        description: |
+          {{ doc("stg_deel_public__legal_entities__legal_entity_uuid") }}
+
       - name: organization_id
         description: |
           {{ doc("stg_deel_public__legal_entities__organization_id") }}

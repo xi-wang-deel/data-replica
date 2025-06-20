@@ -225,6 +225,7 @@ final as (
     select
         -- IDs
         le.legal_entity_id,
+        le.legal_entity_uuid,
         le.organization_id,
         le.vat_id,
         cs.insurance_buyer_id,

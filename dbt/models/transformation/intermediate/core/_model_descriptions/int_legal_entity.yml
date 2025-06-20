@@ -97,6 +97,10 @@ models:
       - name: insurance_buyer_id
         description: "This is the number we will use to identify the client for insurance purposes"
 
+      - name: legal_entity_uuid
+        description: |
+          {{ doc("stg_deel_public__legal_entities__legal_entity_uuid") }}
+
       - name: postal_address_city
         description: |
           {{ doc("stg_deel_public__legal_entities__postaladdress_city") }}

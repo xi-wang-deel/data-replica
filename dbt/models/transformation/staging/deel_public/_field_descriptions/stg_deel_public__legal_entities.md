@@ -12,6 +12,10 @@ individual profile id
 legal entity id
 {% enddocs %}
 
+{% docs stg_deel_public__legal_entities__legal_entity_uuid %}
+legal entity uuid
+{% enddocs %}
+
 {% docs stg_deel_public__legal_entities__organization_id %}
 organization id
 {% enddocs %}

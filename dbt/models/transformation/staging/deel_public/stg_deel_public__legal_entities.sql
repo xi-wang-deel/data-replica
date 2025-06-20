@@ -12,6 +12,7 @@ with final as (
     select
         -- IDs
         le.id as legal_entity_id,
+        le.public_id as legal_entity_uuid,
         le.organizationid as organization_id,
         le.vatid as vat_id,
         le.creatorid as creator_profile_id,

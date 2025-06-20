@@ -52,6 +52,7 @@ final as (
         ledrl.province as legal_entity_document_requirement_locations_province,
         leds.created_at as legal_entity_document_submission_created_at,
         leds.legal_entity_document_submissions_id,
+        leds.legal_entity_document_submissions_oid,
         leds.rejection_reason,
         leds.reviewed_by_user_id,
         leds.status,
