@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: int_deel_compensation_org_users
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      The model combines organization and user data, linking them with custom currency details and timestamps. It generates a unique key for each organization-user pair to support analysis in compensation management.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_deel_compensation_org_users__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_compensation_org_users__organization_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("int_deel_compensation_org_users__user_id") }}
+
+      - name: is_admin_user
+        description: |
+          {{ doc("int_deel_compensation_org_users__is_admin_user") }}
+
+      - name: is_using_custom_currencies
+        description: |
+          {{ doc("int_deel_compensation_org_users__is_using_custom_currencies") }}
+
+      - name: organization_custom_currency_count
+        description: |
+          {{ doc("int_deel_compensation_org_users__organization_custom_currency_count") }}
+
+      - name: organization_default_currency
+        description: |
+          {{ doc("int_deel_compensation_org_users__organization_default_currency") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("int_deel_compensation_org_users__organization_name") }}
+
+      - name: user_email
+        description: |
+          {{ doc("int_deel_compensation_org_users__user_email") }}
+
+      - name: user_name
+        description: |
+          {{ doc("int_deel_compensation_org_users__user_name") }}
+
+      - name: org_created_at
+        description: |
+          {{ doc("int_deel_compensation_org_users__org_created_at") }}
+
+      - name: org_updated_at
+        description: |
+          {{ doc("int_deel_compensation_org_users__org_updated_at") }}
+
+      - name: user_created_at
+        description: |
+          {{ doc("int_deel_compensation_org_users__user_created_at") }}
+
+      - name: user_disabled_at
+        description: |
+          {{ doc("int_deel_compensation_org_users__user_disabled_at") }}
+
+      - name: user_updated_at
+        description: |
+          {{ doc("int_deel_compensation_org_users__user_updated_at") }}

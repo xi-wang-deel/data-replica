@@ -25,6 +25,8 @@ include: "/looker/views/core/*/*dim_user.view.lkml"
 include: "/looker/views/success/*/*cs_tech_stack.view.lkml"
 include: "/looker/views/core/utilities/base/dim_date.view.lkml"
 include: "/looker/views/core/utilities/base/dim_country.view.lkml"
+include: "/looker/views/deel_hr/compensation_management/base/fact_compensation_org_metrics.view.lkml"
+include: "/looker/views/deel_hr/compensation_management/base/fact_compensation_cycles.view.lkml"
 
 include: "/looker/views/reporting/product/deel_hr/*/*deel_hr_activation.view.lkml"
 
@@ -641,6 +643,22 @@ explore: deel_hr {
     type: left_outer
     relationship: one_to_many
     sql_on: ${fact_hiring_salary_insight_reports.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+    join: fact_compensation_org_metrics {
+
+    view_label: "Compensation Management - Org Metrics"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_compensation_org_metrics.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+    join: fact_compensation_cycles {
+
+    view_label: "Compensation Management - Cycles"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_compensation_cycles.organization_id} = ${deel_hr.organization_id} ;;
   }
 
   ######## 3. VIEWS JOINED AT HRIS PROFILE LEVEL

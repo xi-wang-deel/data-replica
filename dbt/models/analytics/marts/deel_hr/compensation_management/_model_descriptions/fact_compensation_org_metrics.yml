@@ -1,0 +1,54 @@
+
+version: 2
+
+models:
+  - name: fact_compensation_org_metrics
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      The model aggregates organization-level metrics, including user counts, administrative users, custom currency usage, and compensation cycle statistics. It enables analysis of organizational performance and compensation management trends.
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("fact_compensation_org_metrics__organization_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: is_using_custom_currencies
+        description: |
+          {{ doc("fact_compensation_org_metrics__is_using_custom_currencies") }}
+
+      - name: organization_custom_currency_count
+        description: |
+          {{ doc("fact_compensation_org_metrics__organization_custom_currency_count") }}
+
+      - name: organization_default_currency
+        description: |
+          {{ doc("fact_compensation_org_metrics__organization_default_currency") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("fact_compensation_org_metrics__organization_name") }}
+
+      - name: total_admin_users
+        description: |
+          {{ doc("fact_compensation_org_metrics__total_admin_users") }}
+
+      - name: total_comp_cycles_closed
+        description: |
+          {{ doc("fact_compensation_org_metrics__total_comp_cycles_closed") }}
+
+      - name: total_comp_cycles_created
+        description: |
+          {{ doc("fact_compensation_org_metrics__total_comp_cycles_created") }}
+
+      - name: total_users
+        description: |
+          {{ doc("fact_compensation_org_metrics__total_users") }}
+
+      - name: org_created_at
+        description: |
+          {{ doc("fact_compensation_org_metrics__org_created_at") }}
