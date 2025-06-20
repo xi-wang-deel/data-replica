@@ -52,6 +52,11 @@ int_contracts as (
     from {{ ref('int_contracts') }}
 ),
 
+int_refund_statements as (
+    select *
+    from {{ ref('int_refund_statements') }}
+),
+
 int_contracts_union as (
     select
         contract_id,
@@ -611,7 +616,12 @@ final as (
         -- Timestamps
         i.issued_at, --this is capturing the deposit.invoice_id for shield refunds
         i.paid_at,
-        iff(hr.transaction_type = 'deposit', i.issued_at, coalesce(i.money_received_at, i.issued_at)) as transacted_date
+        case
+            when hr.transaction_type = 'deposit' then i.issued_at
+            when hr.transaction_type = 'refund' and hr.type = 'shield' then coalesce(i.paid_at, i.issued_at)
+            when hr.transaction_type = 'refund' and i.parent_invoice_id is not null then coalesce(rs.paid_at, rs.issued_at) /* use the refund statement date */
+            when hr.transaction_type = 'refund' and i.parent_invoice_id is null then coalesce(i.paid_at, i.issued_at)
+        end as accounting_transaction_at
         -- Semi-structured data
 
     from unioned_deposits_refunds as hr
@@ -623,6 +633,8 @@ final as (
             on hr.contract_id = c.contract_id
         left join int_client_balance_transactions as cb
             on i.parent_invoice_id = cb.invoice_id
+        left join int_refund_statements as rs
+            on i.parent_invoice_id = rs.invoice_id
     where
         i.status not in ('cancelled', 'failed')
 )

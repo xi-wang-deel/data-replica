@@ -39,7 +39,7 @@ with final as (
         -- Dates
         -- Timestamps
         issued_at,
-        transacted_date
+        accounting_transaction_at
         -- Semi-structured data
     from {{ ref('int_deposits') }}
 )

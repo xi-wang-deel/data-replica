@@ -30,13 +30,15 @@ stg_deel_public__invoice as (
 ),
 
 int_deposits as (
-    select *
+    select
+        *,
+        accounting_transaction_at as transacted_date
     from {{ ref('int_deposits') }}
 ),
 
 int_deposits_credited as (
     select *
-    from {{ ref('int_deposits') }}
+    from int_deposits
     where
         status = 'credited'
 ),

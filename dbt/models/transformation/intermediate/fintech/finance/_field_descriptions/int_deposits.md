@@ -92,6 +92,6 @@ Timestamp when the invoice was issued
 Timestamp when the invoice was paid
 {% enddocs %}
 
-{% docs int_deposits__transacted_date %}
+{% docs int_deposits__accounting_transaction_at %}
 Date used in NS for the posting date
 {% enddocs %}

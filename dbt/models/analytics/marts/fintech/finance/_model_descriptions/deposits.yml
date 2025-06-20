@@ -103,6 +103,6 @@ models:
         description: |
           {{ doc("int_deposits__paid_at") }}
 
-      - name: transacted_date
+      - name: accounting_transaction_at
         description: |
-          {{ doc("int_deposits__transacted_date") }}          
+          {{ doc("int_deposits__accounting_transaction_at") }}          
