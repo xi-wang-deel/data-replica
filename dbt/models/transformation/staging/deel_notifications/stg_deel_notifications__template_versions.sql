@@ -27,12 +27,14 @@ channels_extracted as (
                 case f.value::string
                     when 'IN_APP_NOTIFICATION' then 'in-app'
                     when 'PUSH_NOTIFICATION' then 'push'
+                    when 'INSTANT_EMAIL_NOTIFICATION' then 'email'
                     else lower(f.value::string)
                 end
             ) within group (
                 order by case f.value::string
                     when 'IN_APP_NOTIFICATION' then 'in-app'
                     when 'PUSH_NOTIFICATION' then 'push'
+                    when 'INSTANT_EMAIL_NOTIFICATION' then 'email'
                     else lower(f.value::string)
                 end
             ),

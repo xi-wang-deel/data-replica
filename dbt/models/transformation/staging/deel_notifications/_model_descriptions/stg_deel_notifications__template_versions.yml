@@ -5,7 +5,7 @@ models:
     config:
       group: connectivity
     description: |
-      This model returns template versions for in-app and push notifications.
+      This model returns notification templates versions.
 
     columns:
       - name: template_version_id
@@ -39,7 +39,7 @@ models:
           {{ doc("stg_deel_notifications__template_versions__channels") }}
         data_tests:
           - accepted_values:
-              values: ['in-app', 'push', 'in-app, push', 'instant_email_notification']
+              values: ['in-app', 'push', 'in-app, push', 'email']
               config:
                 severity: warn
                 meta: {'slack_channel_id': 'C089V7M657X'}
