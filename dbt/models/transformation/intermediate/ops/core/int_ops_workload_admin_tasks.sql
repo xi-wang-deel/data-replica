@@ -40,6 +40,7 @@ mobility_tasks as (
         null as task_subtype,
         created_at as started_at,
         completed_at,
+        null as assignee_id,
         datediff(second, created_at, completed_at) as time_to_complete_calendar_seconds,
         {{ datediff_seconds_excluding_weekends('created_at', 'completed_at') }} as time_to_complete_business_seconds,
         time_to_complete_calendar_seconds as processing_time_calendar_seconds,
@@ -60,6 +61,7 @@ hrx_onboarding_tasks as (
         null as task_subtype,
         client_signed_at as started_at,
         eor_signed_ea_at as completed_at,
+        null as assignee_id,
         datediff(second, client_signed_at, eor_signed_ea_at) as time_to_complete_calendar_seconds,
         {{ datediff_seconds_excluding_weekends('client_signed_at', 'eor_signed_ea_at') }} as time_to_complete_business_seconds,
         time_to_complete_calendar_seconds as processing_time_calendar_seconds,
@@ -78,6 +80,7 @@ hrx_offboarding_tasks as (
         t.type as task_subtype,
         t.created_at as started_at,
         t.end_date as completed_at,
+        null as assignee_id,
         datediff(second, t.created_at, t.end_date) as time_to_complete_calendar_seconds,
         {{ datediff_seconds_excluding_weekends('t.created_at', 't.end_date') }} as time_to_complete_business_seconds,
         iff(t.end_date is null, null, t.employee_experience_processing_time_hours) * 3600 as processing_time_calendar_seconds,
@@ -97,6 +100,7 @@ hrx_amendment_tasks as (
         null as task_subtype,
         coalesce(a.amendment_submitted_by_client_timestamp, a.created_at) as started_at,
         a.amendment_ea_sent_signed_by_employee_timestamp as completed_at,
+        null as assignee_id,
         datediff(second, started_at, a.amendment_ea_sent_signed_by_employee_timestamp) as time_to_complete_calendar_seconds,
         {{ datediff_seconds_excluding_weekends('started_at', 'a.amendment_ea_sent_signed_by_employee_timestamp') }} as time_to_complete_business_seconds,
         datediff(second, started_at, a.amendment_ea_sent_to_employee_first_timestamp) as processing_time_calendar_seconds,
@@ -116,6 +120,7 @@ payment_ops_events as (
         null as task_subtype,
         created_at as started_at,
         created_at as completed_at, --using this as a proxy until we configure out an actual completed timestamp
+        null as assignee_id,
         datediff(second, created_at, completed_at) as time_to_complete_calendar_seconds,
         time_to_complete_calendar_seconds as time_to_complete_business_seconds,
         time_to_complete_calendar_seconds as processing_time_calendar_seconds,
@@ -145,6 +150,7 @@ gsc_expenses as (
         null as task_subtype,
         adj.reviewed_at as started_at,
         adj.last_verified_at as completed_at,
+        null as assignee_id,
         datediff(second, adj.reviewed_at, adj.last_verified_at) as time_to_complete_calendar_seconds,
         {{ datediff_seconds_excluding_weekends('adj.reviewed_at', 'adj.last_verified_at') }} as time_to_complete_business_seconds,
         iff(
@@ -179,6 +185,7 @@ gsc_payslips as (
             when payslip.contract_type_main = 'gp' then calendar.last_payroll_approved_at
         end as started_at,
         payslip.last_manual_approval_at as completed_at,
+        null as assignee_id,
         datediff(second, started_at, completed_at) as time_to_complete_calendar_seconds,
         {{ datediff_seconds_excluding_weekends('started_at', 'completed_at') }} as time_to_complete_business_seconds,
         time_to_complete_calendar_seconds as processing_time_calendar_seconds,
@@ -204,6 +211,7 @@ gsc_tax_documents as (
         null as task_subtype,
         doc.created_at as started_at,
         doc.last_approval_at as completed_at,
+        doc.last_approval_user_id as assignee_id,
         datediff(second, doc.created_at, completed_at) as time_to_complete_calendar_seconds,
         {{ datediff_seconds_excluding_weekends('doc.created_at', 'completed_at') }} as time_to_complete_business_seconds,
         time_to_complete_calendar_seconds as processing_time_calendar_seconds,
@@ -231,6 +239,7 @@ gsc_i9_section_1 as (
         'i9_section_1' as task_subtype,
         i9_1.created_at as started_at,
         greatest_ignore_nulls(i9_1.approved_at, i9_1.rejected_at) as completed_at,
+        null as assignee_id,
         datediff(second, i9_1.created_at, completed_at) as time_to_complete_calendar_seconds,
         {{ datediff_seconds_excluding_weekends('i9_1.created_at', 'completed_at') }} as time_to_complete_business_seconds,
         time_to_complete_calendar_seconds as processing_time_calendar_seconds,
@@ -238,6 +247,7 @@ gsc_i9_section_1 as (
     from {{ ref('stg_deel_public__i9_sections_1') }} as i9_1
         inner join int_eor_contracts as e
             on i9_1.contract_id = e.eor_employee_contract_id
+    where i9_1.created_at < '2025-06-09' -- switched to WB on this date
 ),
 
 gsc_i9_section_2 as (
@@ -250,6 +260,7 @@ gsc_i9_section_2 as (
         'i9_section_2' as task_subtype,
         i9_2.created_at as started_at,
         greatest_ignore_nulls(i9_2.approved_at, i9_2.rejected_at) as completed_at,
+        null as assignee_id,
         datediff(second, i9_2.created_at, completed_at) as time_to_complete_calendar_seconds,
         {{ datediff_seconds_excluding_weekends('i9_2.created_at', 'completed_at') }} as time_to_complete_business_seconds,
         time_to_complete_calendar_seconds as processing_time_calendar_seconds,
@@ -257,6 +268,7 @@ gsc_i9_section_2 as (
     from {{ ref('stg_deel_public__i9_sections_2') }} as i9_2
         inner join int_eor_contracts as e
             on i9_2.contract_id = e.eor_employee_contract_id
+    where i9_2.created_at < '2025-06-09' -- switched to WB on this date
 ),
 
 unioned_tasks as (
@@ -313,6 +325,8 @@ final as (
     select
         -- IDs
         t.task_id,
+        t.assignee_id::string as tool_assignee_id,
+        t.assignee_id::string as deel_user_assignee_id,
 
         -- Strings
         'admin' as tool,
@@ -321,6 +335,9 @@ final as (
         t.operational_unit,
         t.task_type,
         t.task_subtype,
+        null as resolution_time_sla_name,
+        'Manually Set in Google Sheet' as processing_time_sla_name,
+        null as assignee_email,
 
         -- Numerics
         t.time_to_complete_calendar_seconds,

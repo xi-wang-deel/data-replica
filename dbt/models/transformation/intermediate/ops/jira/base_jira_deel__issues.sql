@@ -125,6 +125,7 @@ final as (
         issue_type.issue_type,
         replace(split(issue_type.issue_type, ' - ')[0]::text, ' ', '_') as custom_issue_type,
         request_type.name as form_name,
+        issues.assignee as assignee_id,
         assignee.user_name as assignee_name,
         assignee.email as assignee_email,
         assignee.is_user_account_deactivated as is_assignee_account_deactivated,

@@ -38,6 +38,10 @@ Source: JIRA  -1st customfield_10020 time in issue_multiselect_history -
 Business Owner: .
 {% enddocs %}
 
+{% docs base_jira_deel_issues__assignee_id %}
+Unique ID of the jira user currently assigned to the issue
+{% enddocs %}
+
 {% docs jira_deel_issue__custom_issue_type %}
 A normalized version of the issue type name, used for grouping issues by teams at a higher level.
 

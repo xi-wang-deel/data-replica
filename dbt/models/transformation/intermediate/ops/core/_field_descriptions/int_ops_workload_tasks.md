@@ -49,6 +49,14 @@ Number of target seconds for the resolution time SLA.
 Number of target seconds for the processing time SLA.
 {% enddocs %}
 
+{% docs int_ops_workload_tasks__resolution_time_sla_name %}
+Name of the resolution time SLA.
+{% enddocs %}
+
+{% docs int_ops_workload_tasks__processing_time_sla_name %}
+Name of the processing time SLA.
+{% enddocs %}
+
 {% docs int_ops_workload_tasks__is_resolution_time_sla_target_in_business_hours %}
 Boolean to indicate if the resolution time SLA is measured in business hours. False if measured in calendar hours.
 {% enddocs %}
@@ -95,5 +103,13 @@ Timestamp when the task was completed
 
 {% docs int_ops_workload_tasks__started_at %}
 Timestamp when the task was started
+{% enddocs %}
+
+{% docs int_ops_workload_tasks__tool_assignee_id %}
+Unique ID of the current assignee of the task, in the format of the tool's user ID. eg for zendesk tasks this is the user_id in ZD
+{% enddocs %}
+
+{% docs int_ops_workload_tasks__deel_user_assignee_id %}
+Unique Deel user ID of the current assignee of the task
 {% enddocs %}
 

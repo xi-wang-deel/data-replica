@@ -29,4 +29,12 @@ models:
       - name: task_type_comparison
         description: |
           {{ doc("stg_google_sheets_deel__gsheet_ops_workbench_tasks__task_type_comparison") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("stg_google_sheets_deel__gsheet_ops_workbench_tasks__activated_at") }}
+
+      - name: deactivated_at
+        description: |
+          {{ doc("stg_google_sheets_deel__gsheet_ops_workbench_tasks__deactivated_at") }}
       

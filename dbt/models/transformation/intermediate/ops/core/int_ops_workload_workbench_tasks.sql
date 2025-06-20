@@ -13,7 +13,9 @@
         trim(workbench_team_name) as workbench_team_name,
         task_type_comparison,
         operational_unit,
-        is_assignee_required
+        is_assignee_required,
+        activated_at,
+        deactivated_at
      from {{ ref('stg_google_sheets_deel__gsheet_ops_workbench_tasks') }}
 {% endset %}
 
@@ -69,23 +71,33 @@ tasks_from_google_sheet as (
         case
             {% for row in task_mapping %}
                 {% if row[3] == 'equals' %}
-                    when team_name_cleaned = '{{ row[2] }}' and task_type_name = '{{ row[1] }}' and (has_assignee_id or not {{ row[5] }}) -- if assignee id is required then has_assignee_id needs to be true, otherwise it can be true or false
-                        then '{{ row[0] }}'
+                    when
+                        team_name_cleaned = '{{ row[2] }}'
+                        and task_type_name = '{{ row[1] }}'
                 {% elif row[3] == 'contains' %}
-                    when team_name_cleaned = '{{ row[2] }}' and task_type_name ilike '%{{ row[1] | replace("'", "") }}%' and (has_assignee_id or not {{ row[5] }})
-                        then '{{ row[0] }}'
+                    when
+                        team_name_cleaned = '{{ row[2] }}'
+                        and task_type_name ilike '%{{ row[1] | replace("'", "") }}%'
                 {% elif row[3] == 'list' %}
-                    when team_name_cleaned = '{{ row[2] }}' and task_type_name in {{ row[1] }} and (has_assignee_id or not {{ row[5] }})
-                        then '{{ row[0] }}'
+                    when
+                        team_name_cleaned = '{{ row[2] }}'
+                        and task_type_name in {{ row[1] }}
                 {% elif row[3] == 'any' %}
-                    when team_name_cleaned = '{{ row[2] }}' and (has_assignee_id or not {{ row[5] }})
-                        then '{{ row[0] }}'
+                    when
+                        team_name_cleaned = '{{ row[2] }}'
                 {% endif %}
+                    -- these are common filters required for all task types
+                    and (has_assignee_id or not {{ row[5] }}) -- if assignee id is required then has_assignee_id needs to be true, otherwise it can be true or false
+                    and created_at between '{{ row[6] }}' and '{{ row[7] }}' -- was the task created after the process was activated and before it was deactivated
+                    then '{{ row[0] }}'
             {% endfor %}
         end as task_type,
         task_type_name as task_subtype,
         created_at as started_at,
         resolution_time_end_at as completed_at,
+        assignee_id,
+        assignee_user_id,
+        assignee_email,
         time_to_complete_calendar_seconds,
         resolution_time_calendar_seconds,
         processing_time_calendar_seconds,
@@ -111,6 +123,9 @@ fincrime_tasks as (
         null as task_subtype,
         created_at as started_at,
         resolution_time_end_at as completed_at,
+        assignee_id,
+        assignee_user_id,
+        assignee_email,
         time_to_complete_calendar_seconds,
         resolution_time_calendar_seconds,
         processing_time_calendar_seconds,
@@ -139,6 +154,9 @@ fincrime_transaction_monitoring as (
         end as task_subtype,
         created_at as started_at,
         resolution_time_end_at as completed_at,
+        assignee_id,
+        assignee_user_id,
+        assignee_email,
         time_to_complete_calendar_seconds,
         resolution_time_calendar_seconds,
         processing_time_calendar_seconds,
@@ -165,6 +183,9 @@ fintech_operations as (
         name as task_subtype,
         created_at as started_at,
         resolution_time_end_at as completed_at,
+        assignee_id,
+        assignee_user_id,
+        assignee_email,
         time_to_complete_calendar_seconds,
         resolution_time_calendar_seconds,
         processing_time_calendar_seconds,
@@ -205,6 +226,8 @@ final as (
     select
         -- IDs
         task_id,
+        assignee_id::string as tool_assignee_id,
+        assignee_user_id::string as deel_user_assignee_id,
 
         -- Strings
         'workbench' as tool,
@@ -213,6 +236,9 @@ final as (
         operational_unit,
         task_type,
         task_subtype,
+        null as resolution_time_sla_name,
+        'Workbench Task Configuration SLA' as processing_time_sla_name,
+        assignee_email,
 
         -- Numerics
         time_to_complete_calendar_seconds,

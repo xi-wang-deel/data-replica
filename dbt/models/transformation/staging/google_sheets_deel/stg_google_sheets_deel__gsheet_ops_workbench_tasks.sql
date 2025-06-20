@@ -28,6 +28,8 @@ with final as (
         assignee_required as is_assignee_required,
 
         -- Dates
+        coalesce(activated_at, '1970-01-01')::timestamp as activated_at, -- if no activated timestamp given, default to earliest possible date
+        coalesce(deactivated_at, '9099-12-31')::timestamp as deactivated_at, -- if no deactivate timestamp given, default to latest possible
 
         -- Timestamps
         _fivetran_synced

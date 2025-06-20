@@ -2849,3 +2849,7 @@ models:
       - name: customfield_20281_gap
         description: |
           {{ doc("int_jira_deel_issues__customfield_20281_gap") }}
+
+      - name: assignee_id
+        description: |
+          {{ doc("base_jira_deel_issues__assignee_id") }}

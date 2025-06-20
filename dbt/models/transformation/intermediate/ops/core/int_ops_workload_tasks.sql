@@ -27,21 +27,33 @@ int_workbench_tasks as (
 ),
 
 unioned_tasks as (
-    select *
+    select
+        * exclude (tool_assignee_id, deel_user_assignee_id),
+        tool_assignee_id::string as tool_assignee_id_string,
+        deel_user_assignee_id::string as deel_user_assignee_id_string
     from int_admin_tasks
 
     union all
-    select *
+    select
+        * exclude (tool_assignee_id, deel_user_assignee_id),
+        tool_assignee_id::string as tool_assignee_id_string,
+        deel_user_assignee_id::string as deel_user_assignee_id_string
     from int_jira_tasks
 
     union all
 
-    select *
+    select
+        * exclude (tool_assignee_id, deel_user_assignee_id),
+        tool_assignee_id::string as tool_assignee_id_string,
+        deel_user_assignee_id::string as deel_user_assignee_id_string
     from int_zendesk_tasks
 
     union all
 
-    select *
+    select
+        * exclude (tool_assignee_id, deel_user_assignee_id),
+        tool_assignee_id::string as tool_assignee_id_string,
+        deel_user_assignee_id::string as deel_user_assignee_id_string
     from int_workbench_tasks
 ),
 
@@ -50,6 +62,8 @@ final as (
         -- IDs
         unique_key,
         task_id,
+        tool_assignee_id_string as tool_assignee_id,
+        deel_user_assignee_id_string as deel_user_assignee_id,
 
         -- Strings
         task_id_type,
@@ -58,6 +72,9 @@ final as (
         operational_unit,
         task_type,
         task_subtype,
+        assignee_email,
+        processing_time_sla_name,
+        resolution_time_sla_name,
 
         -- Numerics
         time_to_complete_calendar_seconds,

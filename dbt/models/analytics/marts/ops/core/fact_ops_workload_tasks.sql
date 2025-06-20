@@ -19,6 +19,8 @@ final as (
         -- IDs
         task_id,
         unique_key,
+        tool_assignee_id,
+        deel_user_assignee_id,
 
         -- Strings
         task_id_type,
@@ -27,6 +29,9 @@ final as (
         operational_unit,
         task_type,
         coalesce(task_subtype, task_type) as task_subtype,
+        assignee_email,
+        processing_time_sla_name,
+        resolution_time_sla_name,
 
         -- Numerics
         time_to_complete_calendar_seconds,

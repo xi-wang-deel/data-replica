@@ -139,3 +139,7 @@ models:
       - name: first_sprint_added_time
         description: |
           {{ doc("base_jira_deel_issues__first_sprint_added_time") }}
+
+      - name: assignee_id
+        description: |
+          {{ doc("base_jira_deel_issues__assignee_id") }}

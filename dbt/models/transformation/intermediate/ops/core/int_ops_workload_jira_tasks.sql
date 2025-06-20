@@ -14,6 +14,11 @@ with int_jira_issues as (
     from {{ ref('int_jira_deel__issues') }}
 ),
 
+int_deel_employees as (
+    select *
+    from {{ ref('int_deel_employees') }}
+),
+
 int_jira_slas as (
     select
         *,
@@ -73,6 +78,8 @@ hrx_redline_requests as (
         null as task_subtype,
         created_at as started_at,
         resolved_at as completed_at,
+        assignee_id,
+        assignee_email,
         seconds_to_resolution as time_to_complete_calendar_seconds,
         resolution_time_calendar_seconds,
         processing_time_calendar_seconds,
@@ -102,6 +109,8 @@ techops_requests as (
         null as task_subtype,
         created_at as started_at,
         resolved_at as completed_at,
+        assignee_id,
+        assignee_email,
         seconds_to_resolution as time_to_complete_calendar_seconds,
         resolution_time_calendar_seconds,
         processing_time_calendar_seconds,
@@ -129,6 +138,8 @@ fincrime_cases as (
         null as task_subtype,
         created_at as started_at,
         resolved_at as completed_at,
+        assignee_id,
+        assignee_email,
         seconds_to_resolution as time_to_complete_calendar_seconds,
         resolution_time_calendar_seconds,
         processing_time_calendar_seconds,
@@ -155,6 +166,8 @@ fincrime_fti_accounts as (
         null as task_subtype,
         i.created_at as started_at,
         i.resolved_at as completed_at,
+        i.assignee_id,
+        i.assignee_email,
         i.seconds_to_resolution as time_to_complete_calendar_seconds,
         i.resolution_time_calendar_seconds,
         i.processing_time_calendar_seconds,
@@ -186,6 +199,8 @@ fintech_operations_cases as (
         null as task_subtype,
         created_at as started_at,
         resolved_at as completed_at,
+        assignee_id,
+        assignee_email,
         seconds_to_resolution as time_to_complete_calendar_seconds,
         resolution_time_calendar_seconds,
         processing_time_calendar_seconds,
@@ -210,6 +225,8 @@ hrx_verification_letters as (
         null as task_subtype,
         created_at as started_at,
         resolved_at as completed_at,
+        assignee_id,
+        assignee_email,
         seconds_to_resolution as time_to_complete_calendar_seconds,
         resolution_time_calendar_seconds,
         processing_time_calendar_seconds,
@@ -238,6 +255,8 @@ gsc_cases as (
         null as task_subtype,
         created_at as started_at,
         resolved_at as completed_at,
+        assignee_id,
+        assignee_email,
         seconds_to_resolution as time_to_complete_calendar_seconds,
         resolution_time_calendar_seconds,
         processing_time_calendar_seconds,
@@ -292,39 +311,47 @@ unioned_tasks as (
 final as (
     select
         -- IDs
-        issue_id as task_id,
+        t.issue_id as task_id,
+        t.assignee_id::string as tool_assignee_id,
+        e.deel_user_id::string as deel_user_assignee_id,
 
         -- Strings
         'jira' as tool,
         'issue_key' as task_id_type,
-        team,
-        operational_unit,
-        task_type,
-        task_subtype,
+        t.team,
+        t.operational_unit,
+        t.task_type,
+        t.task_subtype,
+        t.resolution_time_sla_name,
+        t.processing_time_sla_name,
+        t.assignee_email,
 
         -- Numerics
-        time_to_complete_calendar_seconds,
-        resolution_time_calendar_seconds,
-        processing_time_calendar_seconds,
-        resolution_time_business_seconds,
-        processing_time_business_seconds,
-        resolution_time_sla_target_seconds,
-        processing_time_sla_target_seconds,
+        t.time_to_complete_calendar_seconds,
+        t.resolution_time_calendar_seconds,
+        t.processing_time_calendar_seconds,
+        t.resolution_time_business_seconds,
+        t.processing_time_business_seconds,
+        t.resolution_time_sla_target_seconds,
+        t.processing_time_sla_target_seconds,
 
         -- Timestamps
-        started_at,
-        completed_at,
+        t.started_at,
+        t.completed_at,
 
         -- Booleans
-        iff(resolution_time_sla_target_seconds is null, null, true) as is_resolution_time_sla_target_in_business_hours, -- always true as calendar seconds is inaccurate
-        iff(processing_time_sla_target_seconds is null, null, true) as is_processing_time_sla_target_in_business_hours, -- always true as calendar seconds is inaccurate
-        is_resolution_time_sla_breached,
-        is_processing_time_sla_breached,
+        iff(t.resolution_time_sla_target_seconds is null, null, true) as is_resolution_time_sla_target_in_business_hours, -- always true as calendar seconds is inaccurate
+        iff(t.processing_time_sla_target_seconds is null, null, true) as is_processing_time_sla_target_in_business_hours, -- always true as calendar seconds is inaccurate
+        t.is_resolution_time_sla_breached,
+        t.is_processing_time_sla_breached,
 
         -- Primary key
-        {{ dbt_utils.generate_surrogate_key(['task_id', 'task_id_type', 'task_type']) }} as unique_key
+        {{ dbt_utils.generate_surrogate_key(['task_id', 'task_id_type', 't.task_type']) }} as unique_key
 
-    from unioned_tasks
+    from unioned_tasks as t
+
+        left join int_deel_employees as e
+            on t.assignee_id = e.jira_user_id
 )
 
 select *

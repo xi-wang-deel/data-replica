@@ -15,3 +15,11 @@ WB team that carries out the task
 {% docs stg_google_sheets_deel__gsheet_ops_workbench_tasks__task_type_comparison %}
 Type of comparison between the task type and the value; equals, contains or list
 {% enddocs %}
+
+{% docs stg_google_sheets_deel__gsheet_ops_workbench_tasks__activated_at %}
+Timestamp when this process was activated. If not filled then this defaults to 1970-01-01
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__gsheet_ops_workbench_tasks__deactivated_at %}
+Timestamp when this process was deactivated. If not filled then this defaults to 9099-12-31
+{% enddocs %}
