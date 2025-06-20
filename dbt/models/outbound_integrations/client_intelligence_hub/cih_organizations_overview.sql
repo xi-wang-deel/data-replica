@@ -17,7 +17,8 @@ with organizations as (
         csm,
         concat('https://deel.lightning.force.com/', account_id) as salesforce_link,
         concat('https://admin.deel.network/organizations/', organization_id, '/overview') as admin_link,
-        coalesce(linkedin_url, concat('https://www.linkedin.com/search/results/all/?keywords=',replace(organization_name,' ','%20'))) as linkedin_url
+        coalesce(linkedin_url, concat('https://www.linkedin.com/search/results/all/?keywords=', replace(organization_name, ' ', '%20')))
+            as linkedin_url
     from {{ ref('base_organization') }}
 ),
 
@@ -186,49 +187,53 @@ organizations_last_call_infos as (
 
 organizations_golden_deel as (
 
-select organization_id,
-    is_golden_organization,
-    golden_threshold,
-    total_points
-from {{ ref('golden_deel') }}
+    select
+        organization_id,
+        is_golden_organization,
+        golden_threshold,
+        total_points
+    from {{ ref('golden_deel') }}
 
 ),
 
 organizations_escalations as (
     select
         organization_id,
-        total_escalations,
-        open_escalations,
-        closed_escalations
-        from {{ ref('fact_success_organization_monthly') }}
-        where reporting_month = dateadd(month,-1,date_trunc(month,current_date))
+        sum(total_escalations) as total_escalations,
+        sum(open_escalations) as open_escalations,
+        sum(closed_escalations) as closed_escalations
+    from {{ ref('fact_success_organization_monthly') }}
+    group by organization_id
 ),
 
 organizations_all_activities as (
-    select date_trunc(week,a.completed_at) as completed_week,
-    o.organization_id,
-    coalesce(a.activity_type,'Other') as activity_type,
-    coalesce(a.activity_owner_role,'Other') as activity_owner_role,
-    count(a.activity_id) as count_activities
-    from {{ ref('salesforce_activities') }} a
-    left join {{ ref('dim_organization') }} as o
-    on a.account_id = o.account_id
-    where a.is_past
-    and a.account_id is not null
-    and a.completed_at >= dateadd(week,-7,date_trunc(week,current_date))
+    select
+        date_trunc(week, a.completed_at) as completed_week,
+        o.organization_id,
+        coalesce(a.activity_type, 'Other') as activity_type,
+        coalesce(a.activity_owner_role, 'Other') as activity_owner_role,
+        count(a.activity_id) as count_activities
+    from {{ ref('salesforce_activities') }} as a
+        left join {{ ref('dim_organization') }} as o
+            on a.account_id = o.account_id
+    where
+        a.is_past
+        and a.account_id is not null
+        and a.completed_at >= dateadd(week, -7, date_trunc(week, current_date))
     group by all
 ),
 
 organizations_weekly_activities as (
-    select organization_id,
-    array_agg(object_construct(
+    select
+        organization_id,
+        array_agg(object_construct(
             'type', activity_type,
             'role', activity_owner_role,
             'week', completed_week,
             'activities', to_number(count_activities, 38, 2)
         )) as activities_json
-from organizations_all_activities
-group by all
+    from organizations_all_activities
+    group by all
 ),
 
 final as (
