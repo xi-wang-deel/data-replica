@@ -1001,3 +1001,14 @@
     
     cc: <@U044KT6KV9R> <@U055JM3494J>
   model: alert_fintech_revenue_stream_anomaly
+
+- name: alert_revenue_eor_monthly_fee
+  owner: finance
+  type: send_query_results
+  schedule_interval: '0 9 * * *'
+  channel: C08UM8K15E1
+  message: |
+    EOR Monthly Fee Revenue Stream has experienced a variance of +/- 5% or more:
+    
+    cc: <@U044KT6KV9R> <@U055JM3494J>
+  model: alert_revenue_eor_monthly_fee
