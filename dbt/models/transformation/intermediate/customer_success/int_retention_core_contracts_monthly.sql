@@ -32,6 +32,7 @@ contracts_monthly as (
         lag(last_retained_date_in_month, 1) over (partition by contract_id order by reporting_month) as last_retained_date_past_month
     from contracts_daily
     group by 1, 2, 3, 4
+    qualify (row_number() over (partition by reporting_month, contract_id, primary_product_code order by organization_id nulls last)) = 1
 ),
 
 -- Add monthly retention flags
