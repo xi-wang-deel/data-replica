@@ -539,7 +539,7 @@ view: +fact_ops_support_cases {
     group_label: "Messages"
     type: number
     hidden: yes
-    sql: ${ai_number_of_requester_public_comments} + ${zd_number_of_requester_public_comments} ;;
+    sql: coalesce(${ai_number_of_requester_public_comments}, 0) + coalesce(${zd_number_of_requester_public_comments}, 0) ;;
     description: "Total of all public messages sent by the customer across both AI conversations and Zendesk tickets, linked to the root ticket."
   }
 
@@ -547,7 +547,7 @@ view: +fact_ops_support_cases {
     group_label: "Messages"
     type: number
     hidden: yes
-    sql: ${zd_number_of_agent_internal_comments} + ${jira_number_of_agent_internal_comments} ;;
+    sql: coalesce(${zd_number_of_agent_internal_comments}, 0) + coalesce(${jira_number_of_agent_internal_comments}, 0) ;;
     description: "Total of all internal agent messages from both Zendesk and Jira, linked to the root ticket."
   }
 
@@ -555,7 +555,7 @@ view: +fact_ops_support_cases {
     group_label: "Messages"
     type: number
     hidden: yes
-    sql: ${zd_number_of_agent_internal_comments} + ${jira_number_of_agent_internal_comments} + ${zd_number_of_agent_public_comments} ;;
+    sql: coalesce(${zd_number_of_agent_internal_comments}, 0) + coalesce(${jira_number_of_agent_internal_comments}, 0) + coalesce(${zd_number_of_agent_public_comments}, 0) ;;
     description: "Total of both public and internal messages from agents across Zendesk and Jira, linked to the root ticket."
   }
 
