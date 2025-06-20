@@ -196,7 +196,7 @@ view: fact_ops_workload_tasks {
   dimension: resolution_time_sla_name {
     group_label: "TRT"
     group_item_label: "SLA Name"
-    type: number
+    type: string
     sql: ${TABLE}.resolution_time_sla_name ;;
     description: "Name of the TRT SLA applied"
   }
@@ -204,7 +204,7 @@ view: fact_ops_workload_tasks {
   dimension: processing_time_sla_name {
     group_label: "TPT"
     group_item_label: "SLA Name"
-    type: number
+    type: string
     sql: ${TABLE}.processing_time_sla_name ;;
     description: "Name of the TPT SLA applied"
   }
