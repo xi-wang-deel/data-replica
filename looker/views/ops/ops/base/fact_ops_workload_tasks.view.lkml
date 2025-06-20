@@ -61,6 +61,20 @@ view: fact_ops_workload_tasks {
     description: "Type of ID that the task id refers to eg ticket_id, contract_id"
   }
 
+  dimension: tool_assignee_id {
+    group_label: "Assignee"
+    type: string
+    sql: ${TABLE}.tool_assignee_id ;;
+    description: "Unique ID of the current assignee as defined in the tool (eg for Zendesk tasks, its the zendesk ID)"
+  }
+
+  dimension: deel_user_assignee_id {
+    group_label: "Assignee"
+    type: string
+    sql: ${TABLE}.deel_user_assignee_id ;;
+    description: "Unique Deel User ID of the current assignee"
+  }
+
   dimension: tool {
     group_label: "Task"
     type: string
@@ -94,6 +108,13 @@ view: fact_ops_workload_tasks {
     type: string
     sql: ${TABLE}.task_subtype ;;
     description: "Subtype of the task, specific to each task type"
+  }
+
+  dimension: assignee_email {
+    group_label: "Assignee"
+    type: string
+    sql: ${TABLE}.assignee_email ;;
+    description: "Work email of the current assignee"
   }
 
   dimension: time_to_complete_calendar_seconds {
@@ -170,6 +191,22 @@ view: fact_ops_workload_tasks {
     type: number
     sql: ${TABLE}.processing_time_sla_target_seconds ;;
     description: "Number of target seconds for the processing time SLA."
+  }
+
+  dimension: resolution_time_sla_name {
+    group_label: "TRT"
+    group_item_label: "SLA Name"
+    type: number
+    sql: ${TABLE}.resolution_time_sla_name ;;
+    description: "Name of the TRT SLA applied"
+  }
+
+  dimension: processing_time_sla_name {
+    group_label: "TPT"
+    group_item_label: "SLA Name"
+    type: number
+    sql: ${TABLE}.processing_time_sla_name ;;
+    description: "Name of the TPT SLA applied"
   }
 
   dimension_group: started_at {
