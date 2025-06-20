@@ -227,6 +227,14 @@ explore: hris_termination_details {
     sql_on: ${dim_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 
+  join: dim_country {
+    view_label: "Dim Country - Entity Country"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_legal_entity.country_code} = ${dim_country.alpha_2} ;;
+  }
+
+
 }
 
 explore: deel_hr_activation {
