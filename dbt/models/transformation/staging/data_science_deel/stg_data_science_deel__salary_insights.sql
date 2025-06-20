@@ -15,8 +15,10 @@ with final as (
         country,
         currency,
         job_title,
+        job_cluster,
         seniority_level,
         confidence,
+        confidence_value,
         inference,
 
         -- Numbers

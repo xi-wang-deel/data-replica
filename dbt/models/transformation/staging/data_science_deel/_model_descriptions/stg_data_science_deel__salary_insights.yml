@@ -5,7 +5,8 @@ models:
     config:
       group: data_science
     description: |
-      The final output salary insights table
+      Staging model for salary insights used in data science workflows. 
+      Contains information on country, job title, salary metrics, confidence levels, and distribution statistics.
     columns:
       - name: unique_key
         description: |
@@ -13,3 +14,71 @@ models:
         data_tests:
           - not_null
           - unique
+
+      - name: country
+        description: |
+          {{ doc("stg_data_science_deel__salary_insights__country") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_data_science_deel__salary_insights__currency") }}
+
+      - name: job_title
+        description: |
+          {{ doc("stg_data_science_deel__salary_insights__job_title") }}
+
+      - name: job_cluster
+        description: | 
+          {{ doc("stg_data_science_deel__salary_insights__job_cluster") }}
+
+      - name: seniority_level
+        description: |
+          {{ doc("stg_data_science_deel__salary_insights__seniority_level") }}
+
+      - name: confidence
+        description: |
+          {{ doc("stg_data_science_deel__salary_insights__confidence") }}
+
+      - name: confidence_value
+        description: |
+          {{ doc("stg_data_science_deel__salary_insights__confidence_value") }}
+
+      - name: inference
+        description: |
+          {{ doc("stg_data_science_deel__salary_insights__inference") }}
+
+      - name: original_salary_count
+        description: |
+          {{ doc("stg_data_science_deel__salary_insights__original_salary_count") }}
+
+      - name: combined_salary_count
+        description: |
+          {{ doc("stg_data_science_deel__salary_insights__combined_salary_count") }}
+
+      - name: median
+        description: |
+          {{ doc("stg_data_science_deel__salary_insights__median") }}
+
+      - name: d1
+        description: |
+          {{ doc("stg_data_science_deel__salary_insights__d1") }}
+
+      - name: d9
+        description: |
+          {{ doc("stg_data_science_deel__salary_insights__d9") }}
+
+      - name: calculated_at
+        description: |
+          {{ doc("stg_data_science_deel__salary_insights__calculated_at") }}
+
+      - name: saved_at
+        description: |
+          {{ doc("stg_data_science_deel__salary_insights__saved_at") }}
+
+      - name: histogram
+        description: |
+          {{ doc("stg_data_science_deel__salary_insights__histogram") }}
+
+      - name: deciles
+        description: |
+          {{ doc("stg_data_science_deel__salary_insights__deciles") }}
