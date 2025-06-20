@@ -22,6 +22,7 @@ with final as (
         description,
         attachment_key,
         attachment_filename,
+        type,
 
         -- Numbers
         rate,

@@ -117,6 +117,24 @@ first_contract_of_org as (
         activated_at is not null
 ),
 
+-- Paygo multirate and reporting projects
+contract_projects as (
+    select
+        c.contract_id,
+        count(reporting_projects.hourly_report_preset_id) as count_reporting_projects,
+        count(multirate_projects.hourly_report_preset_id) as count_multirate_projects
+    from {{ ref('int_contracts') }} as c
+        left join {{ ref('stg_deel_public__hourly_report_presets') }} as reporting_projects
+            on
+                c.contract_id = reporting_projects.contract_id
+                and reporting_projects.type = 'TRACKING'
+        left join {{ ref('stg_deel_public__hourly_report_presets') }} as multirate_projects
+            on
+                c.contract_id = multirate_projects.contract_id
+                and multirate_projects.type = 'RATE'
+    group by all
+),
+
 base_contracts as (
     select
         -- Fields taken directly from int_contracts
@@ -151,6 +169,8 @@ base_contracts as (
         end as contract_creator_profile_type,
         coalesce(fco.is_first_activated_contract_of_organization, false) as is_first_activated_contract_of_organization,
         coalesce(contract_copies.target_contract_id is not null, true, false) as is_contract_created_via_copy,
+        cp.count_reporting_projects,
+        cp.count_multirate_projects,
 
         -- Client fields
         le.name as client_entity_name,
@@ -262,6 +282,8 @@ base_contracts as (
             on c.contract_id = lmr.contract_id
         left join first_contract_of_org as fco
             on c.contract_id = fco.contract_id
+        left join contract_projects as cp
+            on c.contract_id = cp.contract_id
     where c.contract_type_main = 'ic'
 ),
 

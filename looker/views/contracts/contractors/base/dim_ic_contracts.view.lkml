@@ -508,6 +508,20 @@ view: dim_ic_contracts {
     description: "I9 section 2 status"
   }
 
+  dimension: count_reporting_projects {
+    type: string
+    group_label: "Contract Core Info"
+    sql: ${TABLE}.count_reporting_projects ;;
+    description: "I9 section 1 status"
+  }
+
+  dimension: count_multirate_projects {
+    type: string
+    group_label: "Contract Core Info"
+    sql: ${TABLE}.count_multirate_projects ;;
+    description: "I9 section 2 status"
+  }
+
   dimension: was_in_mass_upload {
     type: yesno
     group_label: "Product/Feature activation"

@@ -115,3 +115,11 @@ Boolean showing true if the given contract is the first ever activated contract 
 {% docs int_ic_contracts__is_contract_created_via_copy %}
 Boolean showing true if the given contract was created using the contract duplication feature based on a previously existing contract.
 {% enddocs %}
+
+{% docs int_ic_contracts__count_reporting_projects %}
+Count of reporting projects attached to this contract.
+{% enddocs %}
+
+{% docs int_ic_contracts__count_multirate_projects %}
+Count of multirate projects attached to this contract.
+{% enddocs %}

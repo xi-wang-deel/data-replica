@@ -65,3 +65,7 @@ models:
       - name: attachment_updated_at
         description: |
           {{ doc("deel_public__hourly_report_presets__attachment_updated_at") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public__hourly_report_presets__type") }}

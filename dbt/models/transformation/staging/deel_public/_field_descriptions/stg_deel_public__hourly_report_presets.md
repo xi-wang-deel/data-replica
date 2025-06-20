@@ -50,4 +50,8 @@ Timestamp when the record was updated
 
 {% docs deel_public__hourly_report_presets__attachment_updated_at %}
 Timestamp when attachment was changed
+{% enddocs %}]
+
+{% docs deel_public__hourly_report_presets__type %}
+	Type of hourly report preset
 {% enddocs %}

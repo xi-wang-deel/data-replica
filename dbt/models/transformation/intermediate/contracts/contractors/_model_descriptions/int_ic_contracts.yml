@@ -1240,7 +1240,12 @@ models:
         description: |
           {{ doc("int_ic_contracts__is_contract_created_via_copy") }}
 
-
-
+      - name: count_reporting_projects
+        description: |
+          {{ doc("int_ic_contracts__count_reporting_projects") }}
+    
+      - name: count_multirate_projects
+        description: |
+          {{ doc("int_ic_contracts__count_multirate_projects") }}
 
 
