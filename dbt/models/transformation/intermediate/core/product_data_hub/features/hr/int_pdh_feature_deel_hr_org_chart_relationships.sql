@@ -72,7 +72,81 @@ events as (
             on events.profile_id = profiles.profile_id
     where
         contains(events.page_url, 'organization-chart')
-        and events.is_deel_internal = false
+
+        -- exclude deel_internal except for whitelisted events
+        and (
+            events.is_deel_internal = false
+            or (
+                events.is_deel_internal = true
+                and events.event_action in
+                (
+
+                    'Click on Add Manager',
+                    'Confirm Assigned Manager',
+                    'Continue Assigning Manager',
+                    'Click on Assign Manager from Org Chart',
+                    'Click on Add worker account',
+                    'Start Assigning Manager',
+                    'Edit worker relation assignment',
+                    'Click on Export',
+                    'Group By Reporters',
+                    'Find me',
+                    'Choose a Group',
+                    'Rate',
+                    'Assign Manager To Orphan',
+                    'Search Results Opened',
+                    'Choose Profile Account Type Switcher',
+                    'Select Group By',
+                    'Settings',
+                    'User Login',
+                    'Click on Hide Icon',
+                    'Send',
+                    'Click on Individual Notification CTA',
+                    'Select Filters',
+                    'Group Switcher Settings',
+                    'Send Message',
+                    'Open Chat',
+                    'Click Help and Resources',
+                    'Added Orphan To Group',
+                    'Close',
+                    'Checklist',
+                    'Click on Notification Menu CTA',
+                    'Closed',
+                    'Save settings',
+                    'Assign worker relation',
+                    'Click on Dropdown',
+                    'Filter',
+                    'Switch Search Type',
+                    'Click on Profile Type Switcher',
+                    'Search Suggestion Selected',
+                    'Language Switch',
+                    'Start a Step',
+                    'Visualised',
+                    'Onboarding Completed',
+                    'Add a New Group',
+                    'Orgchart with vacant positions',
+                    'Open position drawer from OrgChart',
+                    'Click on Load More',
+                    'Click on Discover HRIS',
+                    'Start Uploading documents',
+                    'Open Past Conversation',
+                    'Set Zoom Value',
+                    'Expand Deel AI Chat',
+                    'Add a photo',
+                    'Document Type for Manual Verification',
+                    'Click referral link',
+                    'Start Veriff Verification',
+                    'Click on CTA',
+                    'Answer',
+                    'Search Suggestion Cleared',
+                    'Canceled Change Email Flow',
+                    'Scroll Depth',
+                    'Click on the People BETA button in the sidebar'
+
+
+                )
+            )
+        )
 ),
 
 joined as (

@@ -45,7 +45,74 @@ reports as (
             or contains(lower(events.page_url), 'analytics/reports')
         )
         and events.page_domain = 'app.deel.com'
-        and events.is_deel_internal = false
+
+        -- exclude deel_internal except for whitelisted events
+        and (
+            events.is_deel_internal = false
+            or (
+                events.is_deel_internal = true
+                and events.event_action in
+                (
+
+                    'Download Report',
+                    'Download report',
+                    'Edit columns',
+                    'Select report frequency',
+                    'Create report',
+                    'Generate report',
+                    'Rate',
+                    'Native Reports - Save Report',
+                    'User Login',
+                    'Choose Profile Account Type Switcher',
+                    'Click to expand a variance',
+                    'Close',
+                    'Click on Individual Notification CTA',
+                    'View variances',
+                    'Apply Filter',
+                    'Send',
+                    'Click on Notification Menu CTA',
+                    'Run query',
+                    'EORVariancesActions.ClickOnEmployee',
+                    'Group Switcher Settings',
+                    'Complete Customization',
+                    'Search People',
+                    'Language Switch',
+                    'Start Customization',
+                    'Start Onboarding Visualized',
+                    'Open Contract View',
+                    'Open Past Conversation',
+                    'Select example',
+                    'Click on Start Tour',
+                    'Click on Load More',
+                    'Expand Deel AI Chat',
+                    'Click on Profile Type Switcher',
+                    'Click on Pop Up CTA',
+                    'Notifications',
+                    'Onboarding Completed',
+                    'Click on CTA',
+                    'Checklist',
+                    'Open as Full Screen',
+                    'Search Suggestion Cleared',
+                    'Search Closed',
+                    'Theme Selection',
+                    'Tour Step Visualized',
+                    'Click on Next Tour Step',
+                    'Deel AI - Click "Report" button in Deel AI message box',
+                    'Click on Hide Icon',
+                    'Successfully Book a Call',
+                    'Switch Back Initiated',
+                    'Download DQL report',
+                    'Visualised',
+                    'Learn more',
+                    'Closed',
+                    'Switch Back Confirmation',
+                    'Compare to same cycle last month',
+                    'Add a New Group',
+                    'Answer',
+                    'Start a Step'
+                )
+            )
+        )
 ),
 
 joined as (
