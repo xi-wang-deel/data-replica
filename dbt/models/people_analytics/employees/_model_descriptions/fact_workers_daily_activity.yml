@@ -742,3 +742,16 @@ models:
       - name: manager_route
         description: |
           {{ doc("dim_deel_employees_hris__manager_route") }}
+
+      - name: worker_cost_usd_estimated
+        data_tests:
+          - dbt_utils.expression_is_true:
+              name: test_worker_cost
+              expression: '= round(ote_usd * flc_multiplier + monthly_benefits_plan_cost_usd,2)'
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+      - name: division
+        description: |
+          {{ doc("dim_deel_employees_hris_cleaned__division") }}

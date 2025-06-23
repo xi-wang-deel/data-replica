@@ -709,7 +709,7 @@ models:
         description: |
           {{ doc("stg_deel_public__profile__company_tax_id") }}
 
-      - name: cleaned__division
+      - name: division
         description: |
           {{ doc("dim_deel_employees_hris_cleaned__division") }}
 
