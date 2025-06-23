@@ -6,14 +6,78 @@ view: +fact_organization_product_monthly {
 #----CUSTOM DIMENSIONS----#
 ##################
 
+  parameter: dimension_selection {
+    group_label: "Self Service"
+    description: "Lets a user pick a segmentation to break down charts/tables by, e.g. Business Unit"
+    type: string
+    allowed_value: {value: "Organization ID"}
+    allowed_value: {value: "Region"}
+    allowed_value: {value: "Sub-Region"}
+    allowed_value: {value: "Segment"}
+    allowed_value: {value: "Business Unit"}
+    allowed_value: {value: "Primary Product"}
+    allowed_value: {value: "All Dimensions"}
+  }
+
+    dimension: selected_dimension {
+    group_label: "Self Service"
+    description: "Dynamic grouping based on the Segmentation value"
+    type: string
+    sql:
+      case
+        when {% parameter dimension_selection %} = 'Organization ID' then  ${organization_id}
+        when {% parameter dimension_selection %} = 'Region' then  ${region}
+        when {% parameter dimension_selection %} = 'Sub-Region' then ${sub_region}
+        when {% parameter dimension_selection %} = 'Segment' then ${segment}
+        when {% parameter dimension_selection %} = 'Business Unit' then  ${business_unit}
+        when {% parameter dimension_selection %} = 'Primary Product' then ${primary_product_code}
+        else null
+      end ;;
+  }
+
   dimension: has_product {
     hidden: yes
     type: yesno
-    sql: {% if primary_product_code._is_selected or primary_product_code._is_filtered or business_unit._is_selected or business_unit._is_filtered %}
+    sql: {% if primary_product_code._is_selected or primary_product_code._is_filtered or business_unit._is_selected or business_unit._is_filtered
+       or (selected_dimension._is_selected and (dimension_selection._parameter_value == "'Primary Product'" or dimension_selection._parameter_value == "'Business Unit'"))
+           %}
           true
         {% else %}
           false
         {% endif %} ;;
+  }
+
+  dimension: default_value {
+    hidden: yes
+    type: string
+    sql: {% if organization_id._is_selected or (selected_dimension._is_selected and dimension_selection._parameter_value == "'Organization ID'") %}
+      'no_region_attributed'
+    {% elsif region._is_selected or (selected_dimension._is_selected and dimension_selection._parameter_value == "'Region'") %}
+      'no_region_attributed'
+    {% elsif sub_region._is_selected or (selected_dimension._is_selected and dimension_selection._parameter_value == "'Sub-Region'") %}
+      'no_sub_region_attributed'
+    {% elsif segment._is_selected or (selected_dimension._is_selected and dimension_selection._parameter_value == "'Segment'") %}
+      'no_segment_attributed'
+    {% elsif business_unit._is_selected or (selected_dimension._is_selected and dimension_selection._parameter_value == "'Business Unit'") %}
+      'no_business_unit_attributed'
+    {% elsif primary_product_code._is_selected or (selected_dimension._is_selected and dimension_selection._parameter_value == "'Primary Product'") %}
+      'no_primary_product_attributed'
+    {% else %}
+      'no_dimension_selected'
+    {% endif %} ;;
+    description: "This field stores the default values for each of our main dims, can be used for excluding default values as a dashboard filter"
+  }
+
+  dimension: exclude_unattributed {
+    group_label: "Booleans"
+    type: yesno
+    sql: ${organization_id} != ${default_value}
+          and ${region} != ${default_value}
+          and ${sub_region} != ${default_value}
+          and ${segment} != ${default_value}
+          and ${business_unit} != ${default_value}
+          and ${primary_product_code} != ${default_value} ;;
+    description: "Set to Yes to exclude default values, e.g. 'no_region_attributed'"
   }
 
   dimension: is_current_quarter {
@@ -1336,22 +1400,6 @@ view: +fact_organization_product_monthly {
 ##################
 #{
 
-  parameter: grouping_option_param {
-    type: unquoted
-    allowed_value: {
-      label: "Aggregate"
-      value: "aggregate"
-    }
-    allowed_value: {
-      label: "Business Unit"
-      value: "business_unit"
-    }
-    allowed_value: {
-      label: "Primary Product Code"
-      value: "primary_product_code"
-    }
-  }
-
   parameter: date_granularity_param {
     type: unquoted
     allowed_value: {value: "Daily"}
@@ -1368,22 +1416,6 @@ view: +fact_organization_product_monthly {
 #---- Dynamic Behavior ----#
 ##################
 #{
-
-  dimension: grouping_option_dynamic {
-    group_label: "Dynamic Dimensions"
-    description: ""
-    type: string
-    sql:
-      {% if grouping_option_param._parameter_value == "aggregate" %}
-        'Aggregate'
-      {% elsif grouping_option_param._parameter_value == "business_unit" %}
-        ${business_unit}
-      {% elsif grouping_option_param._parameter_value == "primary_product_code" %}
-        ${primary_product_code}
-      {% else %}
-        'Aggregate'
-      {% endif %} ;;
-  }
 
   dimension: date_granularity_dynamic {
     group_label: "Dynamic Dimensions"
