@@ -6,6 +6,8 @@
     tags = ['daily'],
 ) }}
 
+{% set business_units = ["contractor", "deel_it", "hris"] %}
+
 with accounts as (
     select *
     from {{ ref('stg_salesforce_deel__accounts') }}
@@ -42,24 +44,17 @@ business_unit_revenue as (
     select
         base.organization_id,
         -- Total ARR for the business unit, using revenue from the prior reporting month.
-        sum(
-            case
-                when
-                    lower(rev_stream.business_unit) = 'contractor'
-                    and date_trunc('month', base.revenue_date) = date_trunc('month', dateadd(month, -1, current_date()))
-                    then base.arr_in_usd
-                else 0
-            end
-        ) as contractor_arr_saas,
-        sum(
-            case
-                when
-                    lower(rev_stream.business_unit) = 'deel_it'
-                    and date_trunc('month', base.revenue_date) = date_trunc('month', dateadd(month, -1, current_date()))
-                    then base.arr_in_usd
-                else 0
-            end
-        ) as deel_it_arr_saas
+        {% for bu in business_units %}
+            sum(
+                case
+                    when
+                        lower(rev_stream.business_unit) = '{{ bu }}'
+                        and date_trunc('month', base.revenue_date) = date_trunc('month', dateadd(month, -1, current_date()))
+                        then base.arr_in_usd
+                    else 0
+                end
+            ) as {{ bu }}_arr_saas {% if not loop.last %} , {% endif %}
+        {% endfor %}
     from {{ ref('fact_revenues_base') }} as base
         inner join {{ ref('stg_deel_revenue__revenue_streams') }} as rev_stream
             on base.revenue_stream_id = rev_stream.revenue_stream_id
@@ -78,7 +73,9 @@ arr_saas as (
         orm.organization_id,
         round(orm.arr_in_usd) as total_arr,
         round(orm.non_saas_arr_in_usd) as total_arr_non_saas,
-        round(orm.saas_arr_in_usd, 2) as total_arr_saas,
+        round(orm.saas_arr_in_usd, 2) as saas_arr,
+        round(bu_rev.hris_arr_saas, 2) as total_hris_arr_saas,
+        saas_arr - total_hris_arr_saas as total_arr_saas,
         round(bu_rev.deel_it_arr_saas, 2) as total_deel_it_arr_saas,
         round(bu_rev.contractor_arr_saas, 2) as total_contractor_saas_arr,
         round(orm.saas_arr_in_usd, 2) - coalesce(round(bu_rev.deel_it_arr_saas, 2), 0) as total_saas_arr_without_deel_it
@@ -153,7 +150,7 @@ csm_segment_calculation as (
         csb.*,
         case
             -- EOR-only special case for SMB and MM ---
-            when csb.is_one_eor_only and csb.segment_enriched in ('SMB', 'MM') then 'Pooled Scale'
+            when csb.is_one_eor_only then 'L3'
             -- ARR ≥ $159K → L1 ---
             when csb.total_saas_arr_without_deel_it >= 159000
                 then 'L1'
