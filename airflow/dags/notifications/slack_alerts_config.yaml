@@ -841,7 +841,7 @@
   owner: data_platform
   type: send_query_results
   schedule_interval: '0 2 * * 1' # Every Monday at 0200 UTC
-  channel: U07RTLV7D50 # User ID for Marietta Davis, ONB Manager for AU DSPs
+  channel: U02JMB8TLGM # User ID for Luke Bethel, Sr CSM for AU DSPs
   message: |
     Here is the weekly report on AU DSPs that are missing key datapoints
   model: alert_amazon_au_dsp_missing_data
@@ -1012,3 +1012,14 @@
     
     cc: <@U044KT6KV9R> <@U055JM3494J>
   model: alert_revenue_eor_monthly_fee
+
+- name: ddd_l3_data_freshness
+  owner: data_platform
+  type: send_query_results
+  schedule_interval: 0/15 * * * *
+  channel: C06FPFFQKS9
+  message: |
+    :red-siren: :snowflake: *L3 Freshness Monitoring* - :warning: *A Data Transformation Lag Has Been Identified*
+
+    Hey @data-platform-oncall-engineers, We've identified stale L3 models in the `customer_analytics_reporting` database, please check the list below:
+  model: alert_ddd_l3_model_freshness
