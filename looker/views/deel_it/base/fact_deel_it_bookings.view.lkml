@@ -444,8 +444,6 @@ view: fact_deel_it_bookings {
     label: "Cohort Start "
     group_label: "Customers"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -461,8 +459,6 @@ view: fact_deel_it_bookings {
     label: "First Order "
     group_label: "Customers"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -478,8 +474,6 @@ view: fact_deel_it_bookings {
     label: "FX Rate "
     group_label: "Sales"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -495,8 +489,6 @@ view: fact_deel_it_bookings {
     label: "Handover "
     group_label: "Sales"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -511,33 +503,17 @@ view: fact_deel_it_bookings {
     type: time
     label: "Reporting "
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
       quarter,
-      year
+      year,
+      day_of_month
     ]
     sql: ${TABLE}.reporting_date ;;
     description: "The calendar reporting date for Hofy's revenue and ARR. This is computed daily for products and services for which we have a daily revenue recognition process, and monthly for products and services where we only recognise the revenue at point of invoice."
   }
 
-  dimension_group: reporting_quarter {
-    type: time
-    label: "Hofy Reporting Quarter "
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.reporting_quarter ;;
-    description: "The Hofy quarter in which the reporting_date falls"
-  }
 
 #}
 
