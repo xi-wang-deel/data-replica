@@ -391,6 +391,8 @@ final as (
         issues.customfield_14534_sop_team_lead,
         issues.customfield_14542_sop_central_qa_poc,
         issues.customfield_15989_l3_assignee,
+        issues.customfield_21993_l3_decline_reason,
+        issues.customfield_21994_l3_resolution_reason,
         issues.sop_team,
         issues.sop_escalate_to,
         issues.cxaa_request_type,

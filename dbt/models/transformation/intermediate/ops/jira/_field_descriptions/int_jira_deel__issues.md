@@ -77,6 +77,20 @@ Source: JIRA  -customfield_15989 -
 Business Owner: efosa.emuze@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_21993_l3_decline_reason %}
+OSHD Project: L3 Decline Reason
+label: L3 Decline Reason - 
+Source: JIRA  -customfield_21993 - 
+Business Owner: efosa.emuze@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_21994_l3_resolution_reason %}
+OSHD Project: L3 Resolution Reason
+label: L3 Resolution Reason - 
+Source: JIRA  -customfield_21994 - 
+Business Owner: efosa.emuze@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__customfield_10089_satisfaction_rating %}
 OSHD Project: Satisfaction (CSAT)
 label: Satisfaction (CSAT) - 

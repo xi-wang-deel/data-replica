@@ -193,6 +193,14 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_15989_l3_assignee") }}
 
+      - name: customfield_21993_l3_decline_reason
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_21993_l3_decline_reason") }}
+
+      - name: customfield_21994_l3_resolution_reason
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_21994_l3_resolution_reason") }}
+
       - name: customfield_10089_satisfaction_rating
         description: |
           {{ doc("int_jira_deel_issues__customfield_10089_satisfaction_rating") }}

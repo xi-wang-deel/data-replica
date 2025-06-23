@@ -419,7 +419,7 @@ select
         when is_l1_customer_support_ticket = true
             then movements_from_orig.last_escalated_to_group
     end as absorbed_by_group,
-    coalesce(req.worker_type, 'Unkown') as worker_type,
+    coalesce(req.worker_type, 'Unknown') as worker_type,
     ine.intryc_reviewee_name,
 
     -- Numerics

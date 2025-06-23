@@ -138,7 +138,7 @@ fincrime_tasks as (
         is_breached_sla
     from int_workbench_tasks
     where
-        task_type_name in ('Entity CDD', 'Contractor Entity CDD', 'US PAYROLL RFI')
+        task_type_name in ('Entity CDD', 'Contractor Entity CDD', 'US PAYROLL RFI', 'AML Screening')
 ),
 
 fincrime_transaction_monitoring as (

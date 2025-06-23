@@ -562,6 +562,8 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_14534_sop_team_lead,
         aifhf.customfield_14542_sop_central_qa_poc,
         aifhf.customfield_15989_l3_assignee,
+        aifhf.customfield_21993_l3_decline_reason,
+        aifhf.customfield_21994_l3_resolution_reason,
         try_to_number(aifhf.customfield_10089_satisfaction_rating) as customfield_10089_satisfaction_rating,
         try_to_date(aifhf.customfield_10090_satisfaction_rating_date) as customfield_10090_satisfaction_rating_date,
         csat.assigned_user_id as satisfaction_rating_agent_user_id,
