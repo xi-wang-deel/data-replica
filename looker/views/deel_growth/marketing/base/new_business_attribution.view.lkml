@@ -216,6 +216,27 @@ view: new_business_attribution {
     description: "Qualifying Source Category of the opportunity on Salesforce"
   }
 
+  dimension: lost_reason {
+    type: string
+    group_label: "Opportunity Details"
+    sql: ${TABLE}.lost_reason ;;
+    description: "Lost reason of the opportunity on Salesforce"
+  }
+
+  dimension: lost_sub_reason {
+    type: string
+    group_label: "Opportunity Details"
+    sql: ${TABLE}.lost_sub_reason ;;
+    description: "Lost subreason of the opportunity on Salesforce"
+  }
+
+  dimension: loss_detail {
+    type: string
+    group_label: "Opportunity Details"
+    sql: ${TABLE}.loss_detail ;;
+    description: "Detail of loss of the opportunity on Salesforce"
+  }
+
   dimension: opportunity_owner_region {
     type: string
     sql: ${TABLE}.opportunity_owner_region ;;
