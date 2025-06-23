@@ -11,12 +11,10 @@
 
 with workers as (
     select distinct
-        o.hris_organization_user_id as user_id,
+        e.worker_id,
         e.work_email
     from {{ ref('dim_deel_employees_hris_cleaned') }} as e
-        left join {{ ref('dim_hris_organization_users') }} as o
-            on e.hris_profile_id = o.hris_profile_id
-    where worker_status in ('active', 'onboarding', 'terminated')
+    where e.worker_status in ('active', 'onboarding', 'terminated')
 ),
 
 cleaned as (
@@ -28,7 +26,7 @@ cleaned as (
 
 final as (
     select
-        w.user_id,
+        w.worker_id,
         w.work_email,
         bigdot_email,
         course_name,

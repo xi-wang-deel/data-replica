@@ -9,7 +9,7 @@ models:
     tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
-            - user_id
+            - worker_id
             - course_name
             - source
             - enrollment_date
@@ -17,35 +17,38 @@ models:
             severity: warn
             meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
-    columns:
+    columns:          
       - name: user_id
         description: |
           {{ doc('stg_deel_hr_suite__assignments__assignee_hris_organization_user_id') }}
+      
+      - name: worker_id
+        description: |
+          {{ doc('deel_hr__hris_profiles__worker_id') }}
         data_tests:
           - not_null:
               config:
                 severity: warn
                 meta: {'slack_channel_id': 'C08UCT8NFU1'}
-          
-
-      - name: worker_id
-        description: |
-          {{ doc('deel_hr__hris_profiles__worker_id') }}
-
-      - name: preferred_name
-        description: |
-          {{ doc('deel_employment_employees__preferred_name') }}
 
       - name: work_email
         description: |
           {{ doc('deel_public_hris_profiles__work_email') }}
 
-      - name: status
+      - name: preferred_name
         description: |
-          {{ doc('dim_deel_employees_hris__status') }}
+          {{ doc('deel_employment_employees__preferred_name') }}
+
+      - name: worker_status
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_status') }}
         tests:
           - accepted_values:
-              values: ['Completed', 'In Progress', 'Not Started', 'Overdue']
+              values: ['active', 'onboarding', 'terminated']
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+          - not_null:
               config:
                 severity: warn
                 meta: {'slack_channel_id': 'C08UCT8NFU1'}
@@ -56,6 +59,24 @@ models:
         tests:
           - accepted_values:
               values: ['Anti-Corruption', 'Anti-Money Laundering', 'Risk Reporting', 'Privacy and Data Protection', 'Code of Conduct Policy', 'Acceptable Use Policy']
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+          - not_null:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+      - name: course_category
+        description: |
+          {{ doc('fact_compliance_certification__course_category') }}
+        tests:
+          - accepted_values:
+              values: ['Compliance at Deel', 'Deel Policies']
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+          - not_null:
               config:
                 severity: warn
                 meta: {'slack_channel_id': 'C08UCT8NFU1'}
@@ -82,7 +103,17 @@ models:
         description: |
           {{ doc('fact_compliance_certification__to_renew_in') }}
 
-      - name: completion_status
+      - name: status
         description: |
-          {{ doc('fact_compliance_certification__completion_status') }}
+          {{ doc('fact_compliance_certification__status') }}
+        tests:
+          - accepted_values:
+              values: ['Completed', 'In Progress', 'Not Started', 'Overdue']
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+          - not_null:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
 

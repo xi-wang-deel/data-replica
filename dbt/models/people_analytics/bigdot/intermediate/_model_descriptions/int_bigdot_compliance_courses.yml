@@ -10,7 +10,7 @@ models:
       tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
-            - user_id
+            - worker_id
             - course_name
             - enrollment_date
           config:
@@ -18,9 +18,9 @@ models:
             meta: {'slack_channel_id': 'C08UCT8NFU1'}
 
     columns:
-      - name: user_id
+      - name: worker_id
         description: |
-          {{ doc('stg_deel_hr_suite__assignments__assignee_hris_organization_user_id') }}
+          {{ doc('deel_hr__hris_profiles__worker_id') }}
           
       - name: work_email
         description: |

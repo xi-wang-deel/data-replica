@@ -43,6 +43,14 @@ course_standardization_map as (
         as mapping (course_name, cleaned_course_name, course_category)
 ),
 
+
+course_categorization_map as (
+    select distinct
+        cleaned_course_name,
+        course_category
+    from course_standardization_map
+),
+
 workers_courses as (
     select
         w.*,
@@ -50,10 +58,7 @@ workers_courses as (
         course_category,
         'Not Started' as status
     from workers as w
-        cross join (select distinct
-            cleaned_course_name,
-            course_category
-        from course_standardization_map)
+        cross join course_categorization_map
 ),
 
 filtered_journeys as (
@@ -120,7 +125,7 @@ latest_completions as (
 
 engage_courses as (
     select
-        a.assignee_hris_organization_user_id as user_id,
+        w.worker_id,
         w.work_email,
         a.step_title as course_name,
         a.source,
@@ -137,7 +142,7 @@ engage_courses as (
 
 bigdot_courses as (
     select
-        user_id,
+        worker_id,
         bigdot_email as work_email,
         course_name,
         'Big DOT' as source,
@@ -155,25 +160,36 @@ all_courses as (
 
 standard_courses as (
     select
-        user_id,
+        worker_id,
         work_email,
         cleaned_course_name as course_name,
         source,
         enrollment_date,
         completion_date,
         percentage,
-        dateadd(day, 365, completion_date) as to_renew_in
+        dateadd(day, 365, completion_date) as to_renew_in,
+        case
+            when current_date() > to_renew_in then 'Overdue'
+            when percentage = 100 then 'Completed'
+            when percentage > 0 then 'In Progress'
+            else 'Not Started'
+        end as status,
+        case
+            when status = 'Completed' then 1
+            when status = 'Not Started' then 2
+            when status = 'In Progress' then 3
+            when status = 'Overdue' then 4
+        end as status_order
     from all_courses as a
         left join course_standardization_map as m on a.course_name = m.course_name
-    qualify
-        row_number() over (partition by user_id, cleaned_course_name order by completion_date desc nulls last, enrollment_date desc nulls last) = 1
+    qualify row_number() over (partition by worker_id, cleaned_course_name order by status_order asc nulls last) = 1
 ),
 
 final as (
     select
         w.user_id,
-        w.work_email,
         w.worker_id,
+        w.work_email,
         w.preferred_name,
         w.worker_status,
         w.course_name,
@@ -182,14 +198,9 @@ final as (
         s.enrollment_date,
         s.completion_date,
         s.to_renew_in,
-        case
-            when current_date() > s.to_renew_in then 'Overdue'
-            when s.percentage = 100 then 'Completed'
-            when s.percentage > 0 then 'In Progress'
-            else 'Not Started'
-        end as status
+        coalesce(s.status, 'Not Started') as status
     from workers_courses as w
-        left join standard_courses as s on w.user_id = s.user_id and w.course_name = s.course_name
+        left join standard_courses as s on w.worker_id = s.worker_id and w.course_name = s.course_name
 )
 
 select * from final
