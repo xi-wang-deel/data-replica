@@ -52,3 +52,7 @@ sources:
     database: raw
     tables:
       - name: liquidity_manual_adjustments
+  - name: google_sheets_inhouse_ingestion
+    database: raw
+    tables:
+      - name: liquidity_manual_adjustments

@@ -8,3 +8,11 @@ sources:
       - name: headcount_tracker
       - name: hris_profiles_change_requests
       - name: historical_pmc
+
+  - name: google_sheets_inhouse_ingestion
+    database: people_analytics_raw
+    tables:
+      - name: termination_tracker
+      - name: headcount_tracker
+      - name: hris_profiles_change_requests
+      - name: historical_pmc

@@ -17,3 +17,11 @@ sources:
     database: people_analytics_raw
     tables:
       - name: consolidated_comp
+      - name: country_cost_grid
+      - name: department_lookup
+      - name: compensation_data
+      - name: prp_case_logs
+      - name: deel_jobs_list
+      - name: compensation_ranges
+      - name: hcp_requests
+      - name: ipo_requests
