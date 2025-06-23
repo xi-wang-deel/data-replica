@@ -1041,6 +1041,26 @@ view: fact_jira_issues {
     Business Owner: efosa.emuze@deel.com."
   }
 
+  dimension: customfield_21993_l3_decline_reason {
+    label: "L3 Decline Reason"
+    type: string
+    sql: ${TABLE}.customfield_21993_l3_decline_reason ;;
+    description: "OSHD Project: L3 Decline Reason
+    label: L3 Assignee -
+    Source: JIRA  -customfield_21993 -
+    Business Owner: efosa.emuze@deel.com."
+  }
+
+  dimension: customfield_21994_l3_resolution_reason {
+    label: "L3 Resolution Reason"
+    type: string
+    sql: ${TABLE}.customfield_21994_l3_resolution_reason ;;
+    description: "OSHD Project: L3 Resolution Reason
+    label: L3 Assignee -
+    Source: JIRA  -customfield_21994 -
+    Business Owner: efosa.emuze@deel.com."
+  }
+
   dimension: customfield_10089_satisfaction_rating {
     label: "Satisfaction (CSAT) Score"
     group_label: "Satisfaction (CSAT)"
