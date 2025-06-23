@@ -35,15 +35,20 @@ sso,open_id
 sso,saml2
 sso,okta api service
 sftp,sftp
-benefits administration,employee navigator
 accounting,fizard - datev sync
 accounting,puzzle
+accounting,puzzle financial
+accounting,quanta
+accounting,datev export
 aggregator,affix api
 aggregator,finch
 aggregator,kombo
 aggregator,merge
+analytics,charthop
+analytics,companydna
 analytics,tresio (production)
 analytics,tresio (vlad.tresio.ch)
+ats,fountain hire
 ats,jazzhr
 ats,jobzmall
 ats,jove
@@ -55,8 +60,21 @@ ats,webstarted
 automation,make
 automation,scytale
 automation,zapier
+benefits,human interest
+benefits,guideline
+benefits,employee navigator
+compliance,drata
+compliance,secureframe
+compliance,secureframe preview
+compliance,secureframe uk
+compliance,sprinto
+compliance,thoropass
+equity,liquifi
+equity,pulley
 equity,easop
 expense management,navan
+finance,abacum
+finance,mercury
 hris,deel engage
 hris,embark - int
 hris,embark by hermis
@@ -65,14 +83,18 @@ hris,gifted
 hris,giftedfyi
 hris,giftedwtf
 hris,jobadder
-hris,qlearsite
 hris,pave
+hris,qlearsite
+hris,revolut people
 hris,siit
 hris,slack connector for deel
 hris,snappy gifts
+hris,sequoia people platform
 hris,zelt
+insurance,safetywing
 internal,deel community
 learning management,workademy
+security,docontrol
 sso,15five
 sso,guru
 sso,okta workflows
@@ -84,5 +106,7 @@ time tracking,harvest
 time tracking,hubstaff
 time tracking,jibble
 time tracking,tackle
+time tracking,time doctor
 time tracking,timetackle
 time tracking,webwork time tracker organization app
+unified api,apideck
