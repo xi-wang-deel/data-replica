@@ -46,6 +46,9 @@ services:
             - type: bind
               source: "../../.env"
               target: "/usr/local/.env"
+            - type: bind
+              source: "~/sf_dev_personal_rsa_key.p8"
+              target: "/usr/local/deel_user_files/sf_dev_personal_rsa_key.p8"
         ports:
             - "8080:8080"
         command: local-runner

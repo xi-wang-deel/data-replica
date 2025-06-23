@@ -44,15 +44,19 @@ class SnowflakeConnection:
     ) -> bytes:
         """Get the Snowflake Private Key"""
         p_key = ""
+        if passphrase:
+            passphrase_encoded = passphrase.encode()
+        else:
+            passphrase_encoded = None
         if key_path:
             with open(key_path, "rb") as key:
                 p_key = serialization.load_pem_private_key(
-                    key.read(), password=passphrase.encode(), backend=default_backend()
+                    key.read(), password=passphrase_encoded, backend=default_backend()
                 )
         elif key_content:
             p_key = serialization.load_pem_private_key(
                 key_content.encode(),
-                password=passphrase.encode(),
+                password=passphrase_encoded,
                 backend=default_backend(),
             )
 

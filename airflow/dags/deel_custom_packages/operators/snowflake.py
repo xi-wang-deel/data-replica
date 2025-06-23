@@ -7,6 +7,7 @@ from functools import partial
 import json
 import random
 import re
+import time
 
 
 class SnowflakeObjectSyncOperator(BaseOperator):
@@ -78,7 +79,9 @@ class SnowflakeObjectSyncOperator(BaseOperator):
         failed_views = []
         ddls = self._get_ddl(self.object_type, self.object_name)
         target_query_executor = partial(
-            self.target_conn.execute_query, role=self.target_role, warehouse=self.target_warehouse
+            self._execute_target_conn_query_with_failure_collection,
+            role=self.target_role,
+            warehouse=self.target_warehouse
         )
 
         if ddls["create_db"]:
@@ -88,7 +91,45 @@ class SnowflakeObjectSyncOperator(BaseOperator):
             run_in_parallel(func=target_query_executor, args=ddls["create_schemas"], task_name="Create Schema")
 
         if ddls["create_tables"]:
-            run_in_parallel(func=target_query_executor, args=ddls["create_tables"], task_name="Create Table")
+            remaining = ddls["create_tables"]
+            retry_wait = 15
+            max_all_fail_retries = 5
+            all_fail_count = 0
+
+            while True:
+                """
+                Executes CREATE TABLE DDLs with retries:
+                - Retries failed queries.
+                - If all queries fail in a pass, retry up to `max_all_fail_retries` times.
+                - If any query succeeds, reset the retry counter.
+                """
+                log.info(f"Executing {len(remaining)} CREATE TABLE queries.")
+                results = run_in_parallel(func=target_query_executor, args=remaining, task_name="Create Table")
+                failed = [q for q in results if isinstance(q, str)]
+                if not failed:
+                    log.info("✅ All table creation queries succeeded.")
+                    return
+
+                if len(failed) == len(remaining):
+                    all_fail_count += 1
+                    if all_fail_count >= max_all_fail_retries:
+                        log.error(f"❌ All queries failed in {all_fail_count} consecutive attempts. Giving up.")
+                        return
+                    else:
+                        log.warning(
+                            f"⚠️ All {len(remaining)} queries failed (attempt {all_fail_count}/{max_all_fail_retries})."
+                            f" Retrying in {retry_wait} seconds..."
+                        )
+                        time.sleep(retry_wait)
+                else:
+                    log.warning(
+                        f"↻ {len(failed)} of {len(remaining)} queries failed. "
+                        "Retrying failed queries after short wait..."
+                    )
+                    time.sleep(retry_wait)
+                    all_fail_count = 0
+
+                remaining = failed
 
         if ddls["create_views"]:
             try:
@@ -239,6 +280,14 @@ class SnowflakeObjectSyncOperator(BaseOperator):
         else:
             log.info(f"Table {database}.{schema}.{table_name} does not exist or cols do not match in target account.")
             return False
+
+    def _execute_target_conn_query_with_failure_collection(self, query: str, role: str, warehouse: str):
+        try:
+            return self.target_conn.execute_query(query, returns_results=True, role=role, warehouse=warehouse)
+        except Exception as e:
+            log.error(f"Failed to execute query: {query}")
+            log.error(f"Error: {e}")
+            return query
 
 
 class SnowflakeFakerOperator(BaseOperator):
