@@ -77,6 +77,7 @@ class SnowflakeObjectSyncOperator(BaseOperator):
 
     def execute(self):
         failed_views = []
+        execution_failed = False
         ddls = self._get_ddl(self.object_type, self.object_name)
         target_query_executor = partial(
             self._execute_target_conn_query_with_failure_collection,
@@ -108,13 +109,14 @@ class SnowflakeObjectSyncOperator(BaseOperator):
                 failed = [q for q in results if isinstance(q, str)]
                 if not failed:
                     log.info("✅ All table creation queries succeeded.")
-                    return
+                    break
 
                 if len(failed) == len(remaining):
                     all_fail_count += 1
                     if all_fail_count >= max_all_fail_retries:
                         log.error(f"❌ All queries failed in {all_fail_count} consecutive attempts. Giving up.")
-                        return
+                        execution_failed = True
+                        break
                     else:
                         log.warning(
                             f"⚠️ All {len(remaining)} queries failed (attempt {all_fail_count}/{max_all_fail_retries})."
@@ -124,7 +126,7 @@ class SnowflakeObjectSyncOperator(BaseOperator):
                 else:
                     log.warning(
                         f"↻ {len(failed)} of {len(remaining)} queries failed. "
-                        "Retrying failed queries after short wait..."
+                        f"Retrying failed queries after {retry_wait} seconds..."
                     )
                     time.sleep(retry_wait)
                     all_fail_count = 0
@@ -137,6 +139,9 @@ class SnowflakeObjectSyncOperator(BaseOperator):
             except Exception as e:
                 log.error(f"Error creating view: {e}")
                 failed_views.append(ddls["create_views"])
+
+        if execution_failed:
+            raise Exception("❌ One or more queries failed.")
 
         log.info(f"Failed views: {failed_views}")
 
