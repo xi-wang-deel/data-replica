@@ -91,7 +91,7 @@ action_counts as (
         action_type,
         count(*) as action_count,
         row_number() over (
-            partition by user_id, profile_id
+            partition by user_id, profile_id, action_type
             order by count(*) desc
         ) as rank_within_user_profile
     from unioned_actions
