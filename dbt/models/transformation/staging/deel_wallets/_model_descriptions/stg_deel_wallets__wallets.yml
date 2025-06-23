@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_deel_wallets__wallets
+    config:
+      group: payments
+    description: |
+      This staging file is for preparing the raw.deel_wallets.wallets source for downstream data modeling.
+    columns:
+      - name: wallet_id
+        description: |
+          {{ doc("stg_deel_wallets__wallets__wallet_id") }}
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: account_id
+        description: |
+          {{ doc("stg_deel_wallets__wallets__account_id") }}
+      
+      - name: provider_account_id
+        description: |
+          {{ doc("stg_deel_wallets__wallets__provider_account_id") }}
+      
+      - name: purpose
+        description: |
+          {{ doc("stg_deel_wallets__wallets__purpose") }}
+      
+      - name: currency
+        description: |
+          {{ doc("stg_deel_wallets__wallets__currency") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_wallets__wallets__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_wallets__wallets__created_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_wallets__wallets___fivetran_synced") }}
+      

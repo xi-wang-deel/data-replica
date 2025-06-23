@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: stg_deel_wallets__transactions
+    config:
+      group: payments
+    description: |
+      This staging file is for preparing the raw.deel_wallets.transactions source for downstream data modeling.
+    columns:
+      - name: operation_id
+        description: |
+          {{ doc("stg_deel_wallets__transactions__operation_id") }}
+      
+      - name: wallet_id
+        description: |
+          {{ doc("stg_deel_wallets__transactions__wallet_id") }}
+      
+      - name: transaction_id
+        description: |
+          {{ doc("stg_deel_wallets__transactions__transaction_id") }}
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: transaction_group_id
+        description: |
+          {{ doc("stg_deel_wallets__transactions__transaction_group_id") }}
+      
+      - name: transaction_type
+        description: |
+          {{ doc("stg_deel_wallets__transactions__transaction_type") }}
+      
+      - name: operation_key
+        description: |
+          {{ doc("stg_deel_wallets__transactions__operation_key") }}
+      
+      - name: state
+        description: |
+          {{ doc("stg_deel_wallets__transactions__state") }}
+      
+      - name: currency
+        description: |
+          {{ doc("stg_deel_wallets__transactions__currency") }}
+      
+      - name: amount
+        description: |
+          {{ doc("stg_deel_wallets__transactions__amount") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_wallets__transactions___fivetran_synced") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_wallets__transactions__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_wallets__transactions__updated_at") }}
+      
+      - name: metadata
+        description: |
+          {{ doc("stg_deel_wallets__transactions__metadata") }}
+      

@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: deel_wallets
+    database: raw
+    tables:
+      - name: accounts
+      - name: transactions
+      - name: provider_accounts
+      - name: wallets
