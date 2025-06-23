@@ -13,10 +13,10 @@
 -- We could use a loop to simplify the unions
 
 with revenue_union as (
-       select
+    select
         unique_key,
         null as report_id,
-        null transaction_id,
+        null as transaction_id,
         invoice_id,
         null as invoice_oid,
         contract_id,
@@ -36,8 +36,10 @@ with revenue_union as (
         invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('int_invoice_line_item_revenues_base') }}
-    where revenue_stream_id in (9, 28, 34)
-    and revenue_date >= '2025-01-01'
+    where
+        revenue_stream_id in (9, 28, 34)
+        and revenue_in_usd != 0
+        and revenue_date >= '2025-01-01'
 
     union all
 
@@ -370,7 +372,7 @@ with revenue_union as (
 
     union all
 
-        select
+    select
         unique_key,
         report_id,
         transaction_id,
