@@ -48,6 +48,10 @@ Transaction date
 TBD
 {% enddocs %}
 
+{% docs stg_netsuite_deel__transactions__created_at %}
+Creation timestamp of the transaction in Netsuite
+{% enddocs %}
+
 {% docs stg_netsuite_deel__transactions__entity_id %}
 NetSuite entity id
 {% enddocs %}

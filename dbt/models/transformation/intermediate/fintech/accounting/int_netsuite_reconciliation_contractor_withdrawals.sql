@@ -21,7 +21,7 @@ netsuite_by_reconciliation as ( /* ns group by reconcilation and transaction */
         profile_id as ns_profile_id,
         reconciliation_id as ns_reconciliation_id,
         transaction_date as ns_transaction_date,
-        is_ns_automated_creation as ns_is_ns_automated_creation,
+        boolor_agg(is_ns_automated_creation) as ns_is_ns_automated_creation,
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
         array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
@@ -40,7 +40,7 @@ netsuite_by_repayment as ( /* ns group by repayment and transaction */
         profile_id as ns_profile_id,
         transaction_id as ns_transaction_id,
         transaction_date as ns_transaction_date,
-        is_ns_automated_creation as ns_is_ns_automated_creation,
+        boolor_agg(is_ns_automated_creation) as ns_is_ns_automated_creation,
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
         array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
@@ -59,7 +59,7 @@ netsuite_by_payout_fee as ( /* ns group by early payout fee id and transaction *
         profile_id as ns_profile_id,
         transaction_id as ns_transaction_id,
         transaction_date as ns_transaction_date,
-        is_ns_automated_creation as ns_is_ns_automated_creation,
+        boolor_agg(is_ns_automated_creation) as ns_is_ns_automated_creation,
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
         array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
@@ -77,7 +77,7 @@ netsuite_by_advance_repayment as ( /* ns group by early payout fee id and transa
         external_id as ns_external_id,
         profile_id as ns_profile_id,
         transaction_date as ns_transaction_date,
-        is_ns_automated_creation as ns_is_ns_automated_creation,
+        boolor_agg(is_ns_automated_creation) as ns_is_ns_automated_creation,
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
         array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
@@ -176,6 +176,7 @@ payout_withdrawals as (  /* source: payout_withdrawals -  contractor withdrawals
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
         iff(count(distinct b.tms_reconciliation_id) over (partition by b.transaction_id) > 1, true, false) as is_withdrawal_with_many_reconciliations,
         null as is_netsuite_only_with_existing_reconciliation,
+        null as is_netsuite_only_with_failed_withdrawal,
 
         -- Dates
         ns.ns_transaction_date,
@@ -233,6 +234,7 @@ payout_client_refund as ( /* source: payout_client_refund - refunds joined with 
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
         false as is_withdrawal_with_many_reconciliations,
         null as is_netsuite_only_with_existing_reconciliation,
+        null as is_netsuite_only_with_failed_withdrawal,
 
         -- Dates
         ns.ns_transaction_date,
@@ -294,6 +296,7 @@ early_payout_revenue as ( /* source: early_payout_revenues -  */
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
         false as is_withdrawal_with_many_reconciliations,
         null as is_netsuite_only_with_existing_reconciliation,
+        null as is_netsuite_only_with_failed_withdrawal,
 
         -- Dates
         ns.ns_transaction_date,
@@ -350,6 +353,7 @@ deel_advance_payout_and_fee as ( /* source: deel_advance_payout_and_fee -  */
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
         false as is_withdrawal_with_many_reconciliations,
         null as is_netsuite_only_with_existing_reconciliation,
+        null as is_netsuite_only_with_failed_withdrawal,
 
         -- Dates
         ns.ns_transaction_date,
@@ -405,6 +409,7 @@ payout_null_subtype as ( /* source: payout_null_subtype  */
         false as is_amount_consistent,
         false as is_withdrawal_with_many_reconciliations,
         null as is_netsuite_only_with_existing_reconciliation,
+        null as is_netsuite_only_with_failed_withdrawal,
 
         -- Dates
         null as ns_transaction_date,
@@ -461,6 +466,7 @@ lc_pair_advance_out as ( /* source: lc_pair_advance_out  */
         false as is_amount_consistent,
         false as is_withdrawal_with_many_reconciliations,
         null as is_netsuite_only_with_existing_reconciliation,
+        null as is_netsuite_only_with_failed_withdrawal,
 
         -- Dates
         null as ns_transaction_date,
@@ -536,6 +542,7 @@ payout_transaction_not_implemented as (
         false as is_amount_consistent,
         false as is_withdrawal_with_many_reconciliations,
         null as is_netsuite_only_with_existing_reconciliation,
+        null as is_netsuite_only_with_failed_withdrawal,
 
         -- Dates
         null as ns_transaction_date,
@@ -559,25 +566,6 @@ netsuite_transaction_in_platform as (
 
     from unioned_platform as u,
         lateral flatten(input => split(u.ns_list_transaction_id, ',')) as f
-),
-
-netsuite_failed_withdrawals_fees_recognition as (
-    select
-        split_part(external_id, ':', 2) as withdrawal_id,
-        *
-
-    from load_netsuite
-    where external_id like 'CONTRACTOR_WITHDRAWAL_FAILED_PAYMENT_FEES_RECOGNITION:%'
-),
-
-netsuite_failed_withdrawals as (
-    select
-        r.sender_id as withdrawal_reconciliation_id,
-        ns.*
-
-    from load_netsuite as ns
-        left join {{ ref('int_treasury_reconciliations') }} as r on ns.reconciliation_id = r.reconciliation_id
-    where ns.external_id like 'CONTRACTOR_WITHDRAWAL_FAILED_PAYMENT:%'
 ),
 
 transaction_netsuite_only as (
@@ -620,6 +608,7 @@ transaction_netsuite_only as (
         null as is_amount_consistent,
         false as is_withdrawal_with_many_reconciliations,
         iff(r.reconciliation_id is not null, true, false) as is_netsuite_only_with_existing_reconciliation,
+        iff(w.status in ('cancelled', 'failed'), true, false) as is_netsuite_only_with_failed_withdrawal,
 
         -- Dates
         ns.transaction_date as ns_transaction_date,
@@ -639,6 +628,10 @@ transaction_netsuite_only as (
         left join {{ ref('int_treasury_reconciliations') }} as r
             on
                 ns.reconciliation_id = r.reconciliation_id
+        left join {{ ref('fact_withdrawals') }} as w
+            on
+                w.withdrawal_id::varchar = ns.external_id_suffix::varchar
+                and ns.external_id_prefix = 'CONTRACTOR_WITHDRAWAL_REQUEST'
     where
         t.ns_transaction_id is null
         and ns.usd_amount < 0
@@ -745,18 +738,17 @@ final as ( /* final table */
                         when has_same_profile_id = true then 'Case 11: USD Amount Matching | Currency not matching | Same profile'
                         when has_same_profile_id = false then 'Case 12: USD Amount Matching | Currency not matching | Not matching profile'
                     end
-            when
-                ns_external_id like 'CONTRACTOR_WITHDRAWAL_FEES_RECOGNITION:%' or ns_external_id like 'CONTRACTOR_WITHDRAWAL:%'
-                then 'Case 13: Possible failed withdrawal un-matched'
             when ns_external_id like 'CARD_ORDERED:%' then 'Case 14: Card ordered transaction'
             when source = 'netsuite_only' and failed_payout_financial_transaction_id is not null then 'Case 15: Failed withdrawal match'
-            when is_netsuite_profile_in_contractor_balance = false then
-                case
-                    when ns_is_ns_automated_creation = false then 'Case 16.00: Netsuite profile_id not in contractor balance (manual upload)'
-                    when ns_profile_id = 94040 then 'Case 16.01: Netsuite profile_id not in contractor balance (shield profile)'
-                    else 'Case 16.02: Netsuite profile_id not in contractor balance (others)'
-                end
+            when is_netsuite_profile_in_contractor_balance = false
+                then
+                    case
+                        when ns_is_ns_automated_creation = false then 'Case 16.00: Netsuite profile_id not in contractor balance (manual upload)'
+                        when ns_profile_id = 94040 then 'Case 16.01: Netsuite profile_id not in contractor balance (shield profile)'
+                        else 'Case 16.02: Netsuite profile_id not in contractor balance (others)'
+                    end
             when source = 'netsuite_only' and is_netsuite_only_with_existing_reconciliation = false then 'Case 17: Un-valid tms reconciliation_id'
+            when source = 'netsuite_only' and is_netsuite_only_with_failed_withdrawal = true then 'Case 18: Failed withdrawal without tms return'
             else 'Case 99: other'
         end as match_case_description,
 
@@ -777,6 +769,7 @@ final as ( /* final table */
         is_date_match,
         is_withdrawal_with_many_reconciliations,
         is_netsuite_only_with_existing_reconciliation,
+        is_netsuite_only_with_failed_withdrawal,
 
         -- Dates
         ns_transaction_date,

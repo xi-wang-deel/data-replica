@@ -36,7 +36,9 @@ with final as (
         reversaldate::date as reversal_date,
 
         -- Timestamps
-        _fivetran_synced
+        createddate as created_at,
+        _fivetran_synced,
+
 
 
         -- Semi-structured data

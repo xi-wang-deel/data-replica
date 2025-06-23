@@ -957,9 +957,6 @@ final as (
                         when has_same_profile_id = true then 'Case 11: USD Amount Matching | Currency not matching | Same profile'
                         when has_same_profile_id = false then 'Case 12: USD Amount Matching | Currency not matching | Not matching profile'
                     end
-            when
-                ns_external_id like 'CONTRACTOR_WITHDRAWAL_FEES_RECOGNITION:%' or ns_external_id like 'CONTRACTOR_WITHDRAWAL:%'
-                then 'Case 13: Possible failed withdrawal un-matched'
             when source = 'netsuite_only' and return_financial_transaction_id is not null then 'Case 15: Failed withdrawal match'
             when is_netsuite_profile_in_contractor_balance = false
                 then

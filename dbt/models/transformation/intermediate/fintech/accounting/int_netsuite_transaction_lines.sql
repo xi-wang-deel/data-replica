@@ -81,12 +81,14 @@ final as (
         iff(created_by_email = 'felix@deel.com', true, false) as is_ns_automated_creation,
 
         -- Dates
-
-        -- Timestamps
-        tl._fivetran_synced,
         t.transaction_date,
         t.reversal_date,
-        ap.posting_date
+        ap.posting_date,
+
+        -- Timestamps
+        t.created_at as transaction_created_at,
+        tl._fivetran_synced
+
         -- Semi-structured data
 
     from

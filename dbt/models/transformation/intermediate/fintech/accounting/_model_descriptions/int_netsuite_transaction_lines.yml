@@ -225,3 +225,7 @@ models:
       - name: vendor_entity_name
         description: |
           {{ doc("int_netsuite_transaction_lines__vendor_entity_name") }}          
+
+      - name: transaction_created_at
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__created_at") }}

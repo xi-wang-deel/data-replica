@@ -41,6 +41,10 @@ models:
         description: |
           {{ doc("stg_netsuite_deel__transactions__type") }}
 
+      - name: created_at
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__created_at") }}
+
       - name: posting_period
         description: |
           {{ doc("stg_netsuite_deel__accounting_period__posting_date") }}     

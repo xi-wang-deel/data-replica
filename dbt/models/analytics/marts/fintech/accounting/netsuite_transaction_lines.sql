@@ -47,12 +47,14 @@ with final as (
         link_to_inv,
         -- Booleans
         is_ns_automated_creation,
-        -- Dates
 
-        -- Timestamps
+        -- Dates
         transaction_date,
         posting_date,
-        reversal_date
+        reversal_date,
+
+        -- Timestamps
+        transaction_created_at
 
         -- Semi-structured data
 
