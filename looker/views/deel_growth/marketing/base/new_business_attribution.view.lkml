@@ -278,6 +278,13 @@ view: new_business_attribution {
     description: "The time the user was influenced by the campaign in question"
   }
 
+  dimension_group: opportunity_created {
+    type: time
+    timeframes: [raw, time, day_of_week, date, week, month, quarter, year]
+    sql: ${TABLE}.opportunity_created_at ;;
+    description: "Timestamp when the opportunity was created"
+  }
+
   dimension_group: sales_qualified {
     type: time
     timeframes: [raw, date, day_of_week, week, month, quarter, year]
