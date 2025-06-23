@@ -1,9 +1,7 @@
 -- int_ba_benefit_enrollment_history_daily
 
 {{ config(
-    materialized = 'incremental',
-    incremental_strategy = 'merge',
-    unique_key = 'unique_key',
+    materialized = 'table',
     transient = false,
     schema = 'contracts',
     tags = ['daily', 'eor']
