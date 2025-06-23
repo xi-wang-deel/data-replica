@@ -1762,6 +1762,13 @@ for the last three months from the last paid invoice. The field is pulled from i
       description: "Sub-region the billing organization country is in, as defined by the RevOps team"
     }
 
+    dimension: has_paygroup_tag {
+      group_label: "Organizations"
+      type: string
+      sql: ${TABLE}.has_paygroup_tag ;;
+      description: "Boolean, whether the organization has pay group customer tag in the admin platform."
+    }
+
     dimension: org_first_payment_date {
       group_label: "Organizations"
       type: date

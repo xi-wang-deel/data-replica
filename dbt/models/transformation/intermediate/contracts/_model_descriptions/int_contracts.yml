@@ -1331,3 +1331,7 @@ models:
       - name: rank_of_contract
         description: |
           {{ doc("int_contracts__rank_of_contract") }}
+
+      - name: has_paygroup_tag
+        description: |
+          {{ doc("base_organization__has_paygroup_tag") }}

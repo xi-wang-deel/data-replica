@@ -855,6 +855,7 @@ final as (
         org_country.official_name as org_country_official_name,
         org_country.deel_region as org_country_deel_region,
         org_country.sub_region as org_country_sub_region,
+        org.has_paygroup_tag,
         org.first_payment_date as org_first_payment_date,
         org.deel_hr_access_status_changed_at,
         datediff('day', le.created_at, contracts.created_at) as time_from_client_entity_to_contract_creation_days,
