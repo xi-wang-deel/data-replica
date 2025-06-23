@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: int_credit_control_tags
+    config:
+      group: payments
+    description:  |
+
+      Table containing credit control tags currently applied to organizations.
+
+    columns:
+      - name: tag_record_id
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_control_tags__tag_record_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: tag_id
+        description: |
+          {{ doc("stg_deel_credit_control__credit_control_tags__tag_id") }}
+
+      - name: tagger_profile_id
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_control_tags__tagger_profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_control_tags__organization_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_control_tags__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_control_tags__updated_at") }}
+
+      - name: tag_key
+        description: |
+          {{ doc("stg_deel_credit_control__credit_control_tags__tag_key") }}
+
+      - name: tag_label
+        description: |
+          {{ doc("stg_deel_credit_control__credit_control_tags__tag_label") }}

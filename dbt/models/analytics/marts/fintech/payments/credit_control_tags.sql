@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'view',
     unique_key = 'tag_record_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payments',
@@ -13,24 +13,22 @@
 with final as (
     select
         -- IDs
-        entities.tag_record_id,
-        tags.tag_id,
-        entities.tagger_profile_id,
-        entities.organization_id,
+        tag_record_id,
+        tag_id,
+        tagger_profile_id,
+        organization_id,
         -- Strings
-        tags.tag_key,
-        tags.tag_label,
+        tag_key,
+        tag_label,
         -- Numerics
+        screening_cadence_in_hours,
         -- Booleans
         -- Dates
         -- Timestamps
-        entities.created_at,
-        entities.updated_at
+        created_at,
+        updated_at
         -- Semi-structured data
-    from {{ ref('stg_deel_credit_control__credit_control_tags') }} as tags
-        inner join {{ ref('stg_deel_credit_control__entity_credit_control_tags') }} as entities
-            on tags.tag_id = entities.tag_id
-    group by all
+    from {{ ref('int_credit_control_tags') }}
 )
 
 select *

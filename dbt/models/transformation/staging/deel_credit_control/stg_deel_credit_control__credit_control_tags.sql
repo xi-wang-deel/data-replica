@@ -16,6 +16,7 @@ with final as (
         key as tag_key,
         label as tag_label,
         -- Numerics
+        screening_cadence_in_hours,
         -- Booleans
         -- Dates
         -- Timestamps
