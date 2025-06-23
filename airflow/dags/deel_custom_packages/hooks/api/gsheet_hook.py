@@ -164,9 +164,19 @@ class GoogleSheetClient(BaseHook):
                     f"Please use a URL from the specific worksheet to be ingested"
                     )
             worksheet_name = self.get_worksheet_name(sheet_url=sheet_url, worksheet_id=worksheet_id)
-            start_range = target["range"]["startColumnIndex"]
-            end_range = target["range"]["endColumnIndex"]
-            range_a1_notation = self.__range_to_a1_notation(start_range, end_range)
+            start_column_range = target["range"]["startColumnIndex"]
+            end_column_range = target["range"]["endColumnIndex"]
+            start_row_range = target["range"].get("startRowIndex")
+            end_row_range = target["range"].get("endRowIndex")
+            start_row = start_row_range + 1 if start_row_range else None
+            end_row = end_row_range + 1 if end_row_range else None
+            range_a1_notation = self.__range_to_a1_notation(
+                start_col=start_column_range,
+                end_col=end_column_range,
+                start_row=start_row,
+                end_row=end_row,
+            )
+            log.info(f"Getting data from worksheet {worksheet_name} and range: {range_a1_notation}")
             data_list = self.get_worksheet(sheet_url=sheet_url, worksheet_title=worksheet_name).get(range_a1_notation)
             data = self.__list_to_dict(data_list=data_list)
 
@@ -183,15 +193,28 @@ class GoogleSheetClient(BaseHook):
             result = chr(65 + remainder) + result
         return result
 
-    def __range_to_a1_notation(self, start_col: int, end_col: int) -> str:
+    def __range_to_a1_notation(self, start_col: int, end_col: int, start_row: int = None, end_row: int = None) -> str:
         """
-        Convert a column range (0-based, end exclusive) to A1 notation.
-        Example: start=0, end=2 => 'A:B'
+        Convert a column and optional row range to A1 notation.
+
+        Examples:
+            start_col=0, end_col=2 => 'A:B'
+            start_col=0, end_col=2, start_row=1, end_row=10 => 'A1:B10'
+            start_col=3, end_col=4, start_row=5 => 'D5:D' (open-ended row)
         """
         start_letter = self.__column_index_to_letter(index=start_col)
         end_letter = self.__column_index_to_letter(index=end_col - 1)
 
-        return f"{start_letter}:{end_letter}"
+        if start_row is None and end_row is None:
+            return f"{start_letter}:{end_letter}"
+
+        if start_row is not None and end_row is None:
+            return f"{start_letter}{start_row}:{end_letter}"
+
+        if start_row is None and end_row is not None:
+            return f"{start_letter}:{end_letter}{end_row}"
+
+        return f"{start_letter}{start_row}:{end_letter}{end_row}"
 
     def __format_column_name(self, name) -> str:
         """
