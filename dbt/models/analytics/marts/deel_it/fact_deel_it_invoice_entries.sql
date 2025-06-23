@@ -27,6 +27,7 @@ with final as (
         deel_invoice_id,
         invoicing_subsidiary_id,
         revenue_stream_id,
+        deel_organization_uuid,
 
         -- strings
         billing_entity_address_state,
@@ -82,6 +83,8 @@ with final as (
         has_overlap_at_deel_invoices,
         is_deferred_and_service_end_date_defaulted,
         is_deferred_and_service_start_date_defaulted,
+        is_deel,
+        is_organization_on_deel,
 
         -- dates
         created_at,

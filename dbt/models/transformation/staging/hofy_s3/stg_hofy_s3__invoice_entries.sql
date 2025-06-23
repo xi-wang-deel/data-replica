@@ -85,7 +85,10 @@ final as (
         "tax_code" as tax_code,
         "tax_rate" as tax_rate,
         "tax_vat_code" as tax_vat_code,
-        "vat_number" as vat_number
+        "vat_number" as vat_number,
+        "is_deel" as is_deel,
+        "deel_uuid" as deel_organization_uuid,
+        "is_deel_it_organization" as is_organization_on_deel
 
     from source
 

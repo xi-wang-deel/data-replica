@@ -283,3 +283,15 @@ models:
       - name: is_deferred_and_service_end_date_defaulted
         description: |
           {{ doc("stg_hofy_s3__invoice_entries__is_deferred_and_service_end_date_defaulted") }}
+
+      - name: is_deel
+        description: |
+          {{ doc("stg_hofy_s3__invoice_entries__is_deel") }}
+
+      - name: deel_organization_uuid
+        description: |
+          {{ doc("stg_hofy_s3__invoice_entries__deel_organization_uuid") }}
+        
+      - name: is_organization_on_deel
+        description: |
+          {{ doc("stg_hofy_s3__invoice_entries__is_organization_on_deel") }}
