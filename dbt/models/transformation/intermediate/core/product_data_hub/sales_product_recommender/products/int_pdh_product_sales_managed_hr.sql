@@ -45,7 +45,7 @@ revenue as (
                 and revenue.status = 'paid'
                 and revenue.revenue_in_usd > 0
                 and revenue.revenue_date between date_trunc('month', spine.reporting_date)
-                - interval '1 month' and date_trunc('month', spine.reporting_date)
+                - interval '2 month' and spine.reporting_date
     group by all
 ),
 
