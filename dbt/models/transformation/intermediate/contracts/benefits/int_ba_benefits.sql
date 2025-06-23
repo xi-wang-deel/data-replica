@@ -15,9 +15,13 @@ ba_contract_benefits_pre_filter as (
 
     select
         *,
-        row_number() over (
+        case
+            when source = 'bitemporal_model' then 1
+            else 2
+        end as source_custom_order, -- Make a custom ordering column that treats rows from the bitemporal model as first priority
+        row_number() over ( -- Then, make sure to label rows from the bitemporal model as row 1 if they exist
             partition by enrollment_id
-            order by effective_from desc, effective_to desc nulls first
+            order by source_custom_order asc, effective_from desc, effective_to desc nulls first
         ) as event_rn -- Row number when NOT considering employee-selected provider. This will be used to filter null cases before enrollment. (see next CTE)
     from {{ ref('int_ba_contract_benefits_history_unified') }}
     -- Use this qualify to obtain only the most recent row per enrollment
