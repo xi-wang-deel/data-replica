@@ -1,5 +1,5 @@
 view: fact_deel_it_invoice_entries {
-  sql_table_name: 
+  sql_table_name:
    -- if dev -- dev_analytics.deel_it.fact_deel_it_invoice_entries
    -- if prod -- analytics.deel_it.fact_deel_it_invoice_entries
    ;;
@@ -7,7 +7,7 @@ view: fact_deel_it_invoice_entries {
 ##################
 #---VIEW ADMIN---#
 ##################
-    
+
 #{
 
 ## Owner:'Alcan Sng' ;;
@@ -20,7 +20,7 @@ view: fact_deel_it_invoice_entries {
 ##################
 #---DIMENSIONS---#
 ##################
-    
+
 #{
 
   dimension: billing_entity_id {
@@ -449,6 +449,70 @@ view: fact_deel_it_invoice_entries {
     description: "The Deel revenue stream name that this invoice entry belongs to — is used for revenue reporting."
   }
 
+  dimension: invoice_entry_id_generated {
+    type: string
+    group_label: "IDs"
+    sql: ${TABLE}.invoice_entry_id_generated;;
+    description: "This is largely for invoice entries with deferred billing as we have 'deferred', and thus, repeated a single entry into the number of fanned months. "
+  }
+
+  dimension: deel_organization_uuid {
+    type: string
+    group_label: "IDs"
+    sql: ${TABLE}.deel_organization_uuid;;
+    description: "Unique identifier that allows us to identify same organization between Hofy and Deel platforms."
+  }
+
+  dimension: actual_fanned_months {
+    type: number
+    group_label: "Revenue"
+    sql: ${TABLE}.actual_fanned_months;;
+    description: "How many months a deferred invoice entry was fanned across if it is fanned across multple service periods."
+  }
+
+  dimension: is_deferred_and_service_end_date_defaulted {
+    type: yesno
+    group_label: "Revenue"
+    sql: ${TABLE}.is_deferred_and_service_end_date_defaulted;;
+    description: "Boolean that indicates if a deferred invoice entry's service_end_date was unavailable and invoice_time was used as a backup instead."
+  }
+
+  dimension: is_deferred_and_service_start_date_defaulted {
+    type: yesno
+    group_label: "Revenue"
+    sql: ${TABLE}.is_deferred_and_service_start_date_defaulted;;
+    description: "Boolean that indicates if a deferred invoice entry's service_start_date was unavailable and invoice_time was used as a backup instead."
+  }
+
+  dimension: is_deel {
+    type: yesno
+    group_label: "Customer"
+    sql: ${TABLE}.is_deel;;
+    description: "If the organization is Deel, then returns true. Used to exclude revenue from Deel."
+  }
+
+  dimension: is_organization_on_deel {
+    type: yesno
+    group_label: "Customer"
+    sql: ${TABLE}.is_organization_on_deel;;
+    description: "If the deel_organization_uuid is not null, then it returns true. I.e. if no identifier, then the organization is on Hofy platform only. "
+  }
+
+  dimension_group: revenue_date {
+    type: time
+    label: "Revenue Dates"
+    group_label: "Invoice"
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.revenue_date ;;
+    description: "When the revenue is recognised, usually at the end of a given month"
+  }
+
   dimension_group: created_at {
     type: time
     label: "Created "
@@ -503,4 +567,3 @@ view: fact_deel_it_invoice_entries {
 #}
 
 }
-
