@@ -4,7 +4,8 @@
   config(
     materialized = 'view',
     schema = 'deel_public',
-    tags = ['bi_daily']
+    tags = ['bi_daily'],
+    enabled = false
   )
 }}
 
@@ -33,8 +34,9 @@ with final as (
 
 
     from {{ source('deel_public', 'partner_portal_organizations') }}
-    where _fivetran_deleted = false
-    and {{ filter_out_test_org_id('partner_organization_id') }}
+    where
+        _fivetran_deleted = false
+        and {{ filter_out_test_org_id('partner_organization_id') }}
 
 )
 

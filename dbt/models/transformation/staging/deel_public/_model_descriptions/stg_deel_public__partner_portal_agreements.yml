@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: stg_deel_public__partner_portal_agreements
+    config:
+      group: connectivity
+    description: |
+      This models shows Partner Portal agreements for Deel's partner organizations.
+
+    columns:
+      - name: partner_portal_agreement_id
+        description: |
+          {{ doc("stg_deel_public__partner_portal_agreements__partner_portal_agreement_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__partner_portal_agreements__organization_id") }}
+
+      - name: created_by_profile_id
+        description: |
+          {{ doc("stg_deel_public__partner_portal_agreements__created_by_profile_id") }}
+
+      - name: sfdc_partner_id
+        description: |
+          {{ doc("stg_deel_public__partner_portal_agreements__sfdc_partner_id") }}
+
+      - name: agreement_type
+        description: |
+          {{ doc("stg_deel_public__partner_portal_agreements__agreement_type") }}
+        data_tests:
+          - accepted_values:
+              values: ['revenue_share']
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C089V7M657X'}
+
+      - name: partner_manager_email
+        description: |
+          {{ doc("stg_deel_public__partner_portal_agreements__partner_manager_email") }}
+
+      - name: revenue_share_percentage
+        description: |
+          {{ doc("stg_deel_public__partner_portal_agreements__revenue_share_percentage") }}
+
+      - name: revenue_share_months
+        description: |
+          {{ doc("stg_deel_public__partner_portal_agreements__revenue_share_months") }}
+
+      - name: is_partner_portal_enabled
+        description: |
+          {{ doc("stg_deel_public__partner_portal_agreements__is_partner_portal_enabled") }}
+
+      - name: is_reseller_program_active
+        description: |
+          {{ doc("stg_deel_public__partner_portal_agreements__is_reseller_program_active") }}
+
+      - name: agreement_start_date
+        description: |
+          {{ doc("stg_deel_public__partner_portal_agreements__agreement_start_date") }}
+    
+      - name: agreement_end_date
+        description: |
+          {{ doc("stg_deel_public__partner_portal_agreements__agreement_end_date") }}
+
+      - name: partner_portal_enabled_at
+        description: |
+          {{ doc("stg_deel_public__partner_portal_agreements__partner_portal_enabled_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}

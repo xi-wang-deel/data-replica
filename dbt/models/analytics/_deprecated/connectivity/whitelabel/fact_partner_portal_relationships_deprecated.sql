@@ -1,10 +1,11 @@
--- fact_partner_portal_relationships
+-- fact_partner_portal_relationships_deprecated
 
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'connectivity',
-    tags = ['bi_daily']
+    tags = ['bi_daily'],
+    enabled = false
 ) }}
 
 with final as (
