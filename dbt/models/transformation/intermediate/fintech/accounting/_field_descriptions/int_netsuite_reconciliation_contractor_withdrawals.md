@@ -133,6 +133,10 @@ Unique key generated from transaction_id, tms_reconciliation_id, ns_journal_entr
 netsuite transaction data
 {% enddocs %}
 
+{% docs int_netsuite_reconciliation_contractor_withdrawals__ns_reversal_date %}
+Netsuite reversal date, only applicable for fx reevaluation
+{% enddocs %}
+
 {% docs int_netsuite_reconciliation_contractor_withdrawals__platform_date %}
 Date used from platform, aligned with the timestamps used in Netsuite
 {% enddocs %}

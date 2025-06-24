@@ -18,6 +18,7 @@ with payins as (
         amount_usd,
         platform_date,
         ns_transaction_date,
+        ns_reversal_date,
         ns_amount_usd,
         diff_usd
 
@@ -33,6 +34,7 @@ payouts as (
         amount_usd,
         platform_date,
         ns_transaction_date,
+        ns_reversal_date,
         ns_amount_usd,
         diff_usd
 
@@ -67,7 +69,8 @@ final as (
 
         -- Dates
         platform_date,
-        ns_transaction_date
+        ns_transaction_date,
+        ns_reversal_date
 
         -- Timestamps
 

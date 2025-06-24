@@ -145,6 +145,10 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_transaction_date") }}
 
+      - name: ns_reversal_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_reversal_date") }}
+
       - name: platform_date
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__platform_date") }}

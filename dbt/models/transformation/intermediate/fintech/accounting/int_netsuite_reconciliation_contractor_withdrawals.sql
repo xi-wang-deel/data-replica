@@ -16,6 +16,12 @@ with load_netsuite as ( /* ns transactions */
         and reversal_date is null
 ),
 
+load_netsuite_fx_reevaluation as (
+    select *
+    from {{ ref('int_netsuite_fx_reevaluation') }}
+    where account_number in ('132001', '132000')
+),
+
 netsuite_by_reconciliation as ( /* ns group by reconcilation and transaction */
     select
         profile_id as ns_profile_id,
@@ -180,6 +186,7 @@ payout_withdrawals as (  /* source: payout_withdrawals -  contractor withdrawals
 
         -- Dates
         ns.ns_transaction_date,
+        null as ns_reversal_date,
         b.tms_transaction_date,
         b.accounting_transaction_at::date as platform_date,
 
@@ -238,6 +245,7 @@ payout_client_refund as ( /* source: payout_client_refund - refunds joined with 
 
         -- Dates
         ns.ns_transaction_date,
+        null as ns_reversal_date,
         b.tms_transaction_date,
         b.accounting_transaction_at::date as platform_date,
 
@@ -300,6 +308,7 @@ early_payout_revenue as ( /* source: early_payout_revenues -  */
 
         -- Dates
         ns.ns_transaction_date,
+        null as ns_reversal_date,
         b.tms_transaction_date,
         b.accounting_transaction_at::date as platform_date,
 
@@ -357,6 +366,7 @@ deel_advance_payout_and_fee as ( /* source: deel_advance_payout_and_fee -  */
 
         -- Dates
         ns.ns_transaction_date,
+        null as ns_reversal_date,
         b.tms_transaction_date,
         b.accounting_transaction_at::date as platform_date,
 
@@ -413,6 +423,7 @@ payout_null_subtype as ( /* source: payout_null_subtype  */
 
         -- Dates
         null as ns_transaction_date,
+        null as ns_reversal_date,
         b.tms_transaction_date,
         b.accounting_transaction_at::date as platform_date,
 
@@ -470,6 +481,7 @@ lc_pair_advance_out as ( /* source: lc_pair_advance_out  */
 
         -- Dates
         null as ns_transaction_date,
+        null as ns_reversal_date,
         b.tms_transaction_date,
         b.accounting_transaction_at::date as platform_date,
 
@@ -546,6 +558,7 @@ payout_transaction_not_implemented as (
 
         -- Dates
         null as ns_transaction_date,
+        null as ns_reversal_date,
         b.tms_transaction_date,
         b.accounting_transaction_at::date as platform_date,
 
@@ -580,7 +593,7 @@ transaction_netsuite_only as (
         ns.transaction_id as ns_transaction_id,
         ns.unique_key as ns_transaction_line_id,
         ns.external_id as ns_external_id,
-        null as ns_list_transaction_id,
+        ns.transaction_id::varchar as ns_list_transaction_id,
         iff(ns.external_id like 'CLIENT_BALANCE_REFUND%', regexp_substr(ns.external_id, '[0-9]+')::int, null) as ns_repayment_id,
         iff(ns.external_id like 'EARLY_PAYOUT_FEE%', regexp_substr(ns.external_id, '[0-9]+')::int, null) as ns_payout_fee_id,
         iff(ns.external_id like 'ADVANCE_REPAYMENT%', regexp_substr(ns.external_id, '[0-9]+')::int, null) as ns_advance_repayment_id,
@@ -612,13 +625,14 @@ transaction_netsuite_only as (
 
         -- Dates
         ns.transaction_date as ns_transaction_date,
+        ns.reversal_date as ns_reversal_date,
         null as tms_transaction_date,
         null::date as platform_date,
 
         -- Timestamps
         null as paid_at
 
-    -- Semi-structured data
+        -- Semi-structured data
 
     from load_netsuite as ns
         left join netsuite_transaction_in_platform as t on ns.transaction_id = t.ns_transaction_id
@@ -637,7 +651,67 @@ transaction_netsuite_only as (
         and ns.usd_amount < 0
 ),
 
+netsuite_only_fx_reevaluation as (
+    select
+        -- IDs
+        null as transaction_id,
+        null as profile_id,
+        null as tms_reconciliation_id,
+        null as failed_payout_financial_transaction_id,
+        journal_entry_id as ns_journal_entry_id,
+        profile_id as ns_profile_id,
+        transaction_id as ns_transaction_id,
+        transaction_line_id as ns_transaction_line_id,
+        null as ns_external_id,
+        null as ns_list_transaction_id,
+        null as ns_repayment_id,
+        null as ns_payout_fee_id,
+        null as ns_advance_repayment_id,
+
+
+        -- Strings
+        'netsuite_only_fx_reevaluation' as source,
+        null as transaction_currency,
+        null as contract_contractor_type,
+        transaction_currency as ns_currency,
+
+        -- Numerics
+        null as amount_lc,
+        null as amount_usd,
+        null as ns_amount_lc,
+        usd_amount as ns_amount_usd,
+        null as diff_lc,
+        -usd_amount as diff_usd,
+
+        -- Booleans
+        null as is_contractor_blocked,
+        true as ns_is_ns_automated_creation,
+        null as has_same_profile_id,
+        null as is_tms_reconciled,
+        null as is_amount_consistent,
+        null as is_withdrawal_with_many_reconciliations,
+        null as is_netsuite_only_with_existing_reconciliation,
+        null as is_netsuite_only_with_failed_withdrawal,
+
+        -- Dates
+        transaction_date as ns_transaction_date,
+        null as ns_reversal_date,
+        null as tms_transaction_date,
+        null::date as platform_date,
+
+        -- Timestamps
+        null as paid_at
+
+        -- Semi-structured data
+
+    from load_netsuite_fx_reevaluation
+    where usd_amount < 0
+),
+
 unioned_platform_and_netsuite as (
+    select *
+    from netsuite_only_fx_reevaluation
+    union all
     select *
     from payout_transaction_not_implemented
     union all
@@ -740,7 +814,7 @@ final as ( /* final table */
                     end
             when ns_external_id like 'CARD_ORDERED:%' then 'Case 14: Card ordered transaction'
             when source = 'netsuite_only' and failed_payout_financial_transaction_id is not null then 'Case 15: Failed withdrawal match'
-            when is_netsuite_profile_in_contractor_balance = false
+            when source = 'netsuite_only' and is_netsuite_profile_in_contractor_balance = false
                 then
                     case
                         when ns_is_ns_automated_creation = false then 'Case 16.00: Netsuite profile_id not in contractor balance (manual upload)'
@@ -749,6 +823,7 @@ final as ( /* final table */
                     end
             when source = 'netsuite_only' and is_netsuite_only_with_existing_reconciliation = false then 'Case 17: Un-valid tms reconciliation_id'
             when source = 'netsuite_only' and is_netsuite_only_with_failed_withdrawal = true then 'Case 18: Failed withdrawal without tms return'
+            when source = 'netsuite_only_fx_reevaluation' then 'Case 98: Automated fx reevaluation'
             else 'Case 99: other'
         end as match_case_description,
 
@@ -773,6 +848,7 @@ final as ( /* final table */
 
         -- Dates
         ns_transaction_date,
+        ns_reversal_date,
         platform_date,
         tms_transaction_date,
 

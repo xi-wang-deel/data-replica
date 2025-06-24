@@ -16,6 +16,13 @@ with load_netsuite as ( /* ns transactions */
         and reversal_date is null
 ),
 
+load_netsuite_fx_reevaluation as (
+    select *
+
+    from {{ ref('int_netsuite_fx_reevaluation') }}
+    where account_number in ('132001', '132000')
+),
+
 netsuite_by_invoice as ( /* ns group by invoice_id */
     select
         invoice_id as ns_invoice_id,
@@ -191,6 +198,7 @@ payin_invoice as (
 
         -- Dates
         ns.ns_transaction_date,
+        null as ns_reversal_date,
         b.invoice_paid_date,
         b.paid_date,
         b.accounting_transaction_at::date as platform_date,
@@ -253,6 +261,7 @@ payin_invoice_reconciled_by_transaction as (
 
         -- Dates
         ns.ns_transaction_date,
+        null as ns_reversal_date,
         b.invoice_paid_date,
         b.paid_date,
         b.accounting_transaction_at::date as platform_date,
@@ -316,6 +325,7 @@ pay_in_commission_microverse as (
 
         -- Dates
         ns.ns_transaction_date,
+        null as ns_reversal_date,
         b.invoice_paid_date,
         b.paid_date,
         b.accounting_transaction_at::date as platform_date,
@@ -377,6 +387,7 @@ payin_deel_advance as (
 
         -- Dates
         ns.ns_transaction_date,
+        null as ns_reversal_date,
         b.invoice_paid_date,
         b.paid_date,
         b.accounting_transaction_at::date as platform_date,
@@ -437,6 +448,7 @@ payin_funding_transaction as (
 
         -- Dates
         ns.ns_transaction_date,
+        null as ns_reversal_date,
         b.invoice_paid_date,
         b.paid_date,
         b.accounting_transaction_at::date as platform_date,
@@ -495,6 +507,7 @@ payin_deel_advance as (
 
         -- Dates
         ns.ns_transaction_date,
+        null as ns_reversal_date,
         b.invoice_paid_date,
         b.paid_date,
         b.accounting_transaction_at::date as platform_date,
@@ -556,6 +569,7 @@ payin_null_subtype as (
 
         -- Dates
         null as ns_transaction_date,
+        null as ns_reversal_date,
         b.invoice_paid_date,
         b.paid_date,
         b.accounting_transaction_at::date as platform_date,
@@ -615,6 +629,7 @@ lc_pair_advance_in as (
 
         -- Dates
         null as ns_transaction_date,
+        null as ns_reversal_date,
         b.invoice_paid_date,
         b.paid_date,
         b.accounting_transaction_at::date as platform_date,
@@ -675,6 +690,7 @@ pay_in_refund_to_contractor as (
 
         -- Dates
         null as ns_transaction_date,
+        null as ns_reversal_date,
         b.invoice_paid_date,
         b.paid_date,
         b.accounting_transaction_at::date as platform_date,
@@ -760,6 +776,7 @@ payin_transaction_not_implemented as (
 
         -- Dates
         null as ns_transaction_date,
+        null as ns_reversal_date,
         b.invoice_paid_date,
         b.paid_date,
         b.accounting_transaction_at::date as platform_date,
@@ -798,7 +815,7 @@ transaction_netsuite_only as (
         ns.transaction_id as ns_transaction_id,
         ns.unique_key as ns_transaction_line_id,
         ns.external_id as ns_external_id,
-        null as ns_list_transaction_id,
+        ns.transaction_id::varchar as ns_list_transaction_id,
         iff(ns.external_id like 'ADVANCE%', regexp_substr(ns.external_id, '[0-9]+')::int, null) as ns_advance_id,
         iff(ns.external_id like 'INVOICE_PAID_TO_CONTRACTOR%', regexp_substr(ns.external_id, '[0-9]+')::int, null)
             as ns_invoice_paid_to_contractor_id,
@@ -827,6 +844,7 @@ transaction_netsuite_only as (
 
         -- Dates
         ns.transaction_date as ns_transaction_date,
+        ns.reversal_date as ns_reversal_date,
         null as invoice_paid_date,
         null as paid_date,
         null as platform_date,
@@ -836,7 +854,7 @@ transaction_netsuite_only as (
         null as invoice_paid_at,
         null as paid_at
 
-    -- Semi-structured data
+        -- Semi-structured data
 
     from load_netsuite as ns
         left join netsuite_transaction_in_platform as t on ns.transaction_id = t.ns_transaction_id
@@ -851,7 +869,69 @@ transaction_netsuite_only as (
         and ns.usd_amount > 0
 ),
 
+netsuite_only_fx_reevaluation as (
+    select
+        -- IDs
+        null as transaction_id,
+        null as profile_id,
+        null as invoice_id,
+        null as tms_reconciliation_id,
+        null as ns_invoice_id,
+        null as failed_payout_financial_transaction_id,
+        null as return_financial_transaction_id,
+        journal_entry_id::varchar as ns_journal_entry_id,
+        profile_id::varchar as ns_profile_id,
+        transaction_id::varchar as ns_transaction_id,
+        transaction_line_id as ns_transaction_line_id,
+        null as ns_external_id,
+        ns_transaction_id::varchar as ns_list_transaction_id,
+        null as ns_advance_id,
+        null as ns_invoice_paid_to_contractor_id,
+
+        -- Strings
+        'netsuite_only_fx_reevaluation' as source,
+        null as transaction_currency,
+        null as contract_contractor_type,
+        transaction_currency as ns_currency,
+
+        -- Numerics
+        null as amount_lc,
+        null as amount_usd,
+        null as ns_amount_lc,
+        usd_amount as ns_amount_usd,
+        null as diff_lc,
+        -usd_amount as diff_usd,
+
+        -- Booleans
+        null as is_contractor_blocked,
+        true as ns_is_ns_automated_creation,
+        null as has_same_profile_id,
+        null as is_tms_reconciled,
+        null as is_amount_consistent,
+        null as is_valid_child_invoice,
+
+        -- Dates
+        transaction_date as ns_transaction_date,
+        null as ns_reversal_date,
+        null as invoice_paid_date,
+        null as paid_date,
+        null as platform_date,
+        null as tms_transaction_date,
+
+        -- Timestamps
+        null as invoice_paid_at,
+        null as paid_at
+
+        -- Semi-structured data
+
+    from load_netsuite_fx_reevaluation
+    where usd_amount > 0
+),
+
 unioned_platform_and_netsuite as (
+    select *
+    from netsuite_only_fx_reevaluation
+    union all
     select *
     from payin_transaction_not_implemented
     union all
@@ -889,6 +969,7 @@ final as (
                                             'return_financial_transaction_id',
                                             'ns_transaction_line_id',
                                             'ns_journal_entry_id',
+                                            'ns_transaction_id',
                                             'ns_transaction_date',
                                             'paid_date']) }} as unique_key,
         transaction_id,
@@ -958,7 +1039,7 @@ final as (
                         when has_same_profile_id = false then 'Case 12: USD Amount Matching | Currency not matching | Not matching profile'
                     end
             when source = 'netsuite_only' and return_financial_transaction_id is not null then 'Case 15: Failed withdrawal match'
-            when is_netsuite_profile_in_contractor_balance = false
+            when source = 'netsuite_only' and is_netsuite_profile_in_contractor_balance = false
                 then
                     case
                         when ns_is_ns_automated_creation = false then 'Case 16.00: Netsuite profile_id not in contractor balance (manual upload)'
@@ -972,6 +1053,7 @@ final as (
                 source = 'netsuite_only' and ns_external_id like 'INVOICE_PAID_TO_CONTRACTOR:%' and ns_invoice_id is null
                 then 'Case 30: INVOICE_PAID_TO_CONTRACTOR missing invoice_id'
             when source = 'netsuite_only' and is_valid_child_invoice = false then 'Case 90: Invalid child invoice_id'
+            when source = 'netsuite_only_fx_reevaluation' then 'Case 98: Automated fx reevaluation'
             else 'Case 99: other'
         end as match_case_description,
 
@@ -993,6 +1075,7 @@ final as (
 
         -- Dates
         ns_transaction_date,
+        ns_reversal_date,
         platform_date,
         invoice_paid_date,
         paid_date,
