@@ -135,6 +135,30 @@ contract_projects as (
     group by all
 ),
 
+-- Type of the profile that created the given contract
+contract_creator_profile_type as (
+    select
+        c.contract_id,
+        case
+            -- check if the creator profile matches the worker profile (worker created the contract themselves)
+            when c.creator_profile_id = c.worker_profile_id then 'worker'
+            -- check if the creator profile matches the client profile (client created the contract)
+            when c.creator_profile_id = c.client_profile_id then 'contract_responsible_client'
+            -- check if the creator profile matches the another client profile (another client from the same organization created the contract)
+            when exists (
+                select 1 from {{ ref('int_profile') }} as p
+                where creator.email = p.email and p.profile_type = 'client'
+            ) then 'other_client_of_org'
+            -- check if creator_profile_id is null
+            when c.creator_profile_id is null then 'null_creator_profile'
+            else 'other'
+        end as contract_creator_profile_type
+    from {{ ref('int_contracts') }} as c
+        left join {{ ref('int_profile') }} as creator
+            on c.creator_profile_id = creator.profile_id
+    where c.contract_type_main = 'ic'
+),
+
 base_contracts as (
     select
         -- Fields taken directly from int_contracts
@@ -161,12 +185,7 @@ base_contracts as (
         saasfee.amount as contract_price,
         saasfee.type as contract_price_type,
         saasfee.trial_end_at as trial_end_at,
-        case
-            when c.creator_profile_id = c.worker_profile_id then 'worker'
-            when c.creator_profile_id = c.client_profile_id then 'client'
-            when c.creator_profile_id is null then null
-            else 'service_account'
-        end as contract_creator_profile_type,
+        ccpt.contract_creator_profile_type,
         coalesce(fco.is_first_activated_contract_of_organization, false) as is_first_activated_contract_of_organization,
         coalesce(contract_copies.target_contract_id is not null, true, false) as is_contract_created_via_copy,
         cp.count_reporting_projects,
@@ -284,6 +303,8 @@ base_contracts as (
             on c.contract_id = fco.contract_id
         left join contract_projects as cp
             on c.contract_id = cp.contract_id
+        left join contract_creator_profile_type as ccpt
+            on c.contract_id = ccpt.contract_id
     where c.contract_type_main = 'ic'
 ),
 
