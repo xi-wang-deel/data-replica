@@ -131,6 +131,8 @@ csm_segment_base as (
         case when arr_saas.total_arr_saas = arr_saas.total_deel_it_arr_saas and arr_saas.total_arr_saas != 0 then true end as is_org_it_only,
         case when ac.count_eor_contracts_active = 1 and ac.count_total_contracts_active = ac.count_eor_contracts_active then true end
             as is_one_eor_only,
+        case when ac.count_eor_contracts_active > 1 and ac.count_total_contracts_active = ac.count_eor_contracts_active then true end
+            as is_multiple_eor,
         case when deel_engage.total_deel_engage_arr = arr_saas.total_arr_saas and arr_saas.total_arr_saas != 0 then true end as is_deel_engage_only
     from accounts as a
         left join accounts_enriched as ae
@@ -149,8 +151,10 @@ csm_segment_calculation as (
     select
         csb.*,
         case
-            -- EOR-only special case for SMB and MM ---
-            when csb.is_one_eor_only then 'L3'
+            -- 1 single EOR and EOR-only always Pooled Scale ---
+            when csb.is_one_eor_only then 'Pooled Scale'
+            -- More than 1 EOR and EOR-only always L3 ---
+            when csb.is_multiple_eor then 'L3'
             -- ARR ≥ $159K → L1 ---
             when csb.total_saas_arr_without_deel_it >= 159000
                 then 'L1'

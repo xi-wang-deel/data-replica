@@ -6,8 +6,8 @@ Segments can be: L1, L2, L3 & Pooled Scale combined with the segment enriched va
 Overall the rules are defined as followed:
 - L1: High-value accounts with ARR ≥ $159K
 - L2: Mid-tier accounts with ARR between $35K and $159K, or accounts using PEO/GP products below $159K.
-- L3: Smaller accounts with ARR between $7.5K and $35K, including IC-only accounts between $20K and $35K.
-- Pooled Scale: Low-ARR accounts (mostly SMB/MM) with ARR below $20K or $7.5K depending on product type (e.g., IC-only, EOR, SHIELD/COR, Deel IT).
+- L3: Smaller accounts with ARR between $7.5K and $35K, including IC-only accounts between $20K and $35K. Also accounts that have only EOR, but more than 1 contract.
+- Pooled Scale: Low-ARR accounts (mostly SMB/MM) with ARR below $20K or $7.5K depending on product type (e.g., IC-only, EOR, SHIELD/COR, Deel IT). Also accounts with 1 single EOR.
 The final values can be: ENT L1, ENT L2, etc. Except for Scale Pooled, which are always classified as SMB Scaled Pooled.
 {% enddocs %}
 
