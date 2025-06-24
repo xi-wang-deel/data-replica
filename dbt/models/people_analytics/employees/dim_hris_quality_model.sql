@@ -138,6 +138,7 @@ manager_worker_data as (
         hc.worker_id,
         hc.preferred_name,
         hc.acquired_org,
+        hc.group_name,
         hc.department,
         hc.department_top_level,
         hc.worker_start_date,
@@ -164,6 +165,7 @@ manager_worker_data as (
             worker_start_date,
             worker_status,
             acquired_org,
+            group_name,
             'Missing {{ field }}' as error_type,
             'The field {{ field }} does not have a value set' as error_description,
             null::text as failing_value,
@@ -185,6 +187,7 @@ manager_worker_data as (
             worker_start_date,
             worker_status,
             acquired_org,
+            group_name,
             'Field {{ field }} is null' as error_type,
             'The worker was terminated and the field {{ field }} does not have a value set' as error_description,
             null::text as failing_value,
@@ -206,6 +209,7 @@ manager_worker_data as (
                 worker_start_date,
                 worker_status,
                 acquired_org,
+                group_name,
                 'Field {{ field }} is falsely set' as error_type,
                 'The worker was not terminated and the field {{ field }} has a value set' as error_description,
                 {{ field }}::text as failing_value,
@@ -226,6 +230,7 @@ manager_worker_data as (
             worker_start_date,
             worker_status,
             acquired_org,
+            group_name,
             'Wrong {{ field_name }} value' as error_type,
             'The value of the field {{ field_name }} is not in the allowed list' as error_description,
             {{ checked_column }}::text as failing_value,
@@ -245,6 +250,7 @@ wrong_value_finance_department as (
         worker_start_date,
         worker_status,
         acquired_org,
+        group_name,
         'Wrong Finance Department' as error_type,
         'The Finance Department value differs from the Deel Org Hierarchy Structure' as error_description,
         finance_department::text as failing_value,
@@ -262,6 +268,7 @@ is_manager_inactive as (
         hc.worker_start_date,
         hc.worker_status,
         hc.acquired_org,
+        hc.group_name,
         'Manager is inactive' as error_type,
         'The assigned manager is inactive' as error_description,
         hc.manager_preferred_name::text as failing_value,
@@ -281,6 +288,7 @@ is_manager_diff_tier_2 as (
         hc.worker_start_date,
         hc.worker_status,
         hc.acquired_org,
+        hc.group_name,
         'Department Tier 2 Mismatch' as error_type,
         'The Departments Tier 2 of the worker and their manager do not match. 
         It is expected that the worker has the same Department Tier 2 as their manager'
@@ -304,6 +312,7 @@ is_outside_age_threshold as (
         worker_start_date,
         worker_status,
         acquired_org,
+        group_name,
         'Age outside threshold' as error_type,
         'The person age is outside the range of 18 to 80. As this is not an error per se, 
         it should be viewed as a warning. The range threshold can be changed'
@@ -324,6 +333,7 @@ wrong_bonus_currency as (
         worker_start_date,
         worker_status,
         acquired_org,
+        group_name,
         'Mismatch Bonus Currency' as error_type,
         'The bonus currency does not match the base pay currency. 
         It is expected that the bonus currency is the same as the base pay currency'
@@ -344,6 +354,7 @@ wrong_commission_currency as (
         worker_start_date,
         worker_status,
         acquired_org,
+        group_name,
         'Mismatch Commission Currency' as error_type,
         'The commission currency does not match the base pay currency. 
         It is expected that the commission currency is the same as the base pay currency'
@@ -364,6 +375,7 @@ has_different_countries as (
         worker_start_date,
         worker_status,
         acquired_org,
+        group_name,
         'Mismatch Residence and Contract Countries' as error_type,
         'The residence country does not match the contract country. It is expected that the residence and contract countries are the same'
             as error_description,
@@ -383,6 +395,7 @@ has_conflicting_status as (
         worker_start_date,
         worker_status,
         acquired_org,
+        group_name,
         'Conflicting Worker Status' as error_type,
         'Worker status (derived field) is "active" but the Status from Deel is Inactive ' as error_description,
         worker_status::text as failing_value,
@@ -401,6 +414,7 @@ ic_as_manager as (
         worker_start_date,
         worker_status,
         acquired_org,
+        group_name,
         'IC Job Level as Manager' as error_type,
         'The worker is flagged as a Manager, but the Job Level does not correspond to a Managerial Role' as error_description,
         job_level::text as failing_value,
@@ -419,6 +433,7 @@ no_reports_manager as (
         worker_start_date,
         worker_status,
         acquired_org,
+        group_name,
         'Manager Role with no Reports' as error_type,
         'The worker has a Managerial Role, but the does not have any direct reports' as error_description,
         job_level::text as failing_value,
@@ -437,6 +452,7 @@ currency_mismatch as (
         hc.worker_start_date,
         hc.worker_status,
         hc.acquired_org,
+        hc.group_name,
         'Paying Currency Mismatch' as error_type,
         'The currecy that the worker is paid with is different from the currency in the HRIS table' as error_description,
         hc.base_pay_currency::text as failing_value,
@@ -457,6 +473,7 @@ tier_mismatch as (
         worker_start_date,
         worker_status,
         acquired_org,
+        group_name,
         'Tier level Mismatch' as error_type,
         'The worker is in an upper tier than their manager' as error_description,
         worker_route::text as failing_value,
@@ -476,6 +493,7 @@ ssn_check as (
         worker_start_date,
         worker_status,
         acquired_org,
+        group_name,
         'Missing SSN' as error_type,
         'The worker has a contract in the USA, is a full time employee and does not have a SSN set' as error_description,
         null::text as failing_value,
@@ -495,6 +513,7 @@ email_special_characters as (
         worker_start_date,
         worker_status,
         acquired_org,
+        group_name,
         'Special Characters in Email' as error_type,
         'The worker email has some kind of special character (e.g. ã, ó, ç) which are not allowed ' as error_description,
         work_email::text as failing_value,
@@ -520,6 +539,7 @@ unioned_ctes as (
             failing_value,
             expected_value
         from is_missing_{{ field }}
+        where group_name != 'Statutory Hires'
 
         union all
     {% endfor %}
@@ -539,7 +559,7 @@ unioned_ctes as (
                 failing_value,
                 expected_value
             from {{ field }}_falsely_set
-
+            where group_name != 'Statutory Hires'
             union all
         {% endif %}
 
@@ -556,7 +576,7 @@ unioned_ctes as (
             failing_value,
             expected_value
         from is_missing_{{ field }}
-
+        where group_name != 'Statutory Hires'
         union all
     {% endfor %}
 
@@ -574,7 +594,7 @@ unioned_ctes as (
             failing_value,
             expected_value
         from wrong_value_{{ field_name }}
-
+        where group_name != 'Statutory Hires'
         union all
     {% endfor %}
 
@@ -592,7 +612,7 @@ unioned_ctes as (
             failing_value,
             expected_value
         from {{ cte }}
-
+        where group_name != 'Statutory Hires'
         {% if not loop.last %} union all {% endif %}
     {% endfor %}
 )
