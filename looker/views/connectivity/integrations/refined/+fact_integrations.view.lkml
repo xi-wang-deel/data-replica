@@ -144,7 +144,7 @@ measure: count_activated_integration {
 
   measure: total_enabled_gp_entities {
     type: sum_distinct
-    sql_distinct_key: ${organization_id} ;;
+    sql_distinct_key: ${integration_id} ;;
     description: "total enabled unique gp entities"
     sql: ${count_of_enabled_gp_entities};;
     drill_fields: [detail*]
