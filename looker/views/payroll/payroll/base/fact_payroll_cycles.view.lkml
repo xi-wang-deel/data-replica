@@ -92,6 +92,13 @@ view: fact_payroll_cycles {
     description: "FK for ICP database"
   }
 
+  dimension: icp_name {
+    type: string
+    group_label: "Payroll Information"
+    sql: ${TABLE}.icp_name ;;
+    description: "Name for ICP database"
+  }
+
   dimension: payroll_calendar_id {
     type: string
     group_label: "Payroll IDs"
