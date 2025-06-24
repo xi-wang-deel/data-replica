@@ -48,17 +48,15 @@ with revenue as (
 
 revenue_credits_working as (
     select
-        {{ dbt_utils.generate_surrogate_key([
-            'r.organization_id', 'r.contract_id', 'r.crediting_value_rule_adjusted', 'r.revenue_stream_id', 'r.invoice_id']) }}
-            as uid,
-        r.organization_id,
-        r.contract_id,
+        r.organization_id::int::text as organization_id,
+        r.contract_id::int::text as contract_id,
         r.contract_category,
-        r.revenue_stream_id,
+        r.revenue_stream_id::int::text as revenue_stream_id,
         r.revenue_stream_type_adjusted as revenue_stream_type,
         r.crediting_value_rule_adjusted as crediting_value_rule,
         isd.time_to_pay_hours,
         iff(r.is_payment_credit_date and not isd.is_within_payment_window and not isd.is_paid_within_x_hours, isd.money_received_at, r.sales_revenue_date) as crediting_date, -- this is to ensure we are only crediting when the money has been recieved by Deel.
+        r.invoice_id::int::text as invoice_id,
         r.revenue_in_usd,
 
         -- credit up to $15 for each type in eor_benefits, eor_meal_voucher, eor_mental_health, and eor_fertility_fee, but only if it is not mandatory
@@ -105,10 +103,11 @@ revenue_credits_working as (
 
 final as (
     select
-        uid,
+        {{ dbt_utils.generate_surrogate_key([
+            'organization_id', 'contract_id', 'crediting_value_rule', 'revenue_stream_id', 'invoice_id']) }}
+            as uid,
         organization_id,
         contract_id,
-        contract_id::string as contract_id_str, -- added to allow for deel it string contract ids and not disrupt the daily snapshot
         contract_category,
         revenue_stream_id,
         crediting_value_rule,

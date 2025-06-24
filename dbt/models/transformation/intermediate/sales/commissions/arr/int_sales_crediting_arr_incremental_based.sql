@@ -26,8 +26,11 @@ frb as (
             when cs.is_payment_credit_date and not i.is_within_payment_window and not i.is_paid_within_x_hours then i.money_received_at
             else rb.sales_revenue_date
         end as crediting_sales_revenue_date,
-        rb.* exclude (revenue_stream_id),
-        rb.revenue_stream_id::int as revenue_stream_id -- temp fix
+        rb.revenue_date,
+        rb.organization_id::int::text as organization_id,
+        rb.contract_id::int::text as contract_id,
+        rb.revenue_stream_id::int::text as revenue_stream_id,
+        rb.revenue_in_usd
     from {{ ref('fact_revenues_base') }} as rb
 
         left join {{ ref('int_sales_invoice_settlement') }} as i
@@ -43,7 +46,7 @@ frb as (
 monthly_revenue as (
     select
         frb.organization_id,
-        frb.contract_id::int as contract_id,
+        frb.contract_id,
         frb.revenue_stream_id,
         date_trunc(month, frb.crediting_sales_revenue_date) as mrr_month,
         max(frb.crediting_sales_revenue_date) as monthly_sales_rev_date,
@@ -146,7 +149,7 @@ incremental_mrr_crediting as (
 int_organization_contracts_monthly as (
     select
         reporting_month,
-        organization_id::numeric as organization_id,
+        organization_id::int::text as organization_id,
         sum(contracts_active_monthly) as total_contracts_active
     from {{ ref('int_organization_contracts_monthly') }}
     where organization_id != 'no_organization_attributed'
@@ -156,7 +159,7 @@ int_organization_contracts_monthly as (
 hris_usage as ( -- Supporting CTE to get the % of HRIS adoption per organization on the last day of each month
     select
         date_trunc('month', hr.snapshot_date) as crediting_month,
-        cast(hr.organization_id as string) as organization_id, --update org id back to string so it wont impact downstream snapshot table
+        hr.organization_id::int::text as organization_id, --update org id back to string so it wont impact downstream snapshot table
         hr.snapshot_date as reporting_date,
         hr.active_count,
         div0(hr.active_count, oa.total_contracts_active) as perc_adoption
@@ -176,7 +179,7 @@ hris_crediting as ( -- Gets the crediting value for HRIS per organization based 
         null as contract_id,
         cv.contract_category,
         cv.comparison_revenue_stream_id,
-        -1 as revenue_stream_id,
+        '-1' as revenue_stream_id,
         cv.crediting_value_rule,
         hu.reporting_date as crediting_date,
         iff(
@@ -197,7 +200,6 @@ final as (
         imc.uid,
         imc.organization_id,
         imc.contract_id,
-        imc.contract_id::string as contract_id_str,-- added to allow for deel it string contract ids and not disrupt the daily snapshot
         imc.contract_category,
         imc.revenue_stream_id,
         imc.crediting_value_rule,
@@ -213,7 +215,6 @@ final as (
         hc.uid,
         hc.organization_id,
         hc.contract_id,
-        hc.contract_id::string as contract_id_str,-- added to allow for deel it string contract ids and not disrupt the daily snapshot
         hc.contract_category,
         hc.revenue_stream_id,
         hc.crediting_value_rule,

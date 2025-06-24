@@ -27,7 +27,7 @@ models:
       - name: organization_id
         description: |
           {{ doc("int_sales_crediting_arr_contract_based__organization_id") }}
-        data_type: number
+        data_type: varchar
 
       - name: crediting_owner_id
         description: |
@@ -62,7 +62,7 @@ models:
       - name: revenue_stream_id
         description: |
           {{ doc("int_sales_crediting_arr_contract_based__revenue_stream_id") }}
-        data_type: number
+        data_type: varchar
 
       - name: crediting_value_rule
         description: |

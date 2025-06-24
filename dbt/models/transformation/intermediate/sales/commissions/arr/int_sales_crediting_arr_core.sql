@@ -10,7 +10,7 @@ with
 
 first_payments as (
     select
-        contract_id,
+        contract_id::text as contract_id,
         min(case when is_paid_within_x_hours or is_within_payment_window then paid_at else money_received_at end) as first_payment_date,
         min(
             case
@@ -64,8 +64,8 @@ contractor_revenue as (
 
 core_credits_working as (
     select
-        ct.organization_id,
-        ct.contract_id,
+        ct.organization_id::int::text as organization_id,
+        ct.contract_id::int::text as contract_id,
         ct.contract_category,
         iff(sp.platform_fee_type = 'fixed', sp.platform_fee, null) as shield_fixed_fee,
         iff(sp.platform_fee_type = 'percentage', sp.platform_fee / 100, null) as shield_percentage_fee,
@@ -123,9 +123,8 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['c.organization_id', 'c.contract_id', 'c.crediting_value_rule']) }} as uid,
         c.organization_id,
         c.contract_id,
-        c.contract_id::string as contract_id_str,-- added to allow for deel it string contract ids and not disrupt the daily snapshot
         c.contract_category,
-        cv.revenue_stream_id,
+        cv.revenue_stream_id::int::text as revenue_stream_id,
         c.crediting_value_rule,
         c.crediting_date::date as crediting_date,
         c.crediting_mrr

@@ -142,8 +142,7 @@ final as (
         case
             when c.t_crediting_date > la.max_attribution_date then la.max_attribution_date -- Sometimes current and previous day might be missing form the Accts daily model
             else c.t_crediting_date
-        end as current_date_crediting_date, -- this is needed to make sure we have data for the current day. We need the data at the end of each day but for the current day we take the latest snapshot in daily
-        c.contract_id_str
+        end as current_date_crediting_date -- this is needed to make sure we have data for the current day. We need the data at the end of each day but for the current day we take the latest snapshot in daily
 
     from credits_core_sc as c
 

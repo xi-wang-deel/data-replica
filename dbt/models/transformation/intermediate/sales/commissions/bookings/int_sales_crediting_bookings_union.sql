@@ -232,7 +232,7 @@ union_data as (
         crediting_owner_subtype,
 
         --IDs
-        organization_id,
+        organization_id::int::text as organization_id,
         account_id,
         opportunity_id,
         opportunity_owner_id,

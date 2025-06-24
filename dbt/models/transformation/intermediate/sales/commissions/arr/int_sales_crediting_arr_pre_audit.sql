@@ -31,7 +31,7 @@ new_infra_pre_audit as (
         c.core_credit_id,
 
         -- credit info 
-        coalesce(round(c.contract_id, 0)::string, c.contract_id_str) as contract_id, -- needed to pull in the contract_id for deel it which is a string
+        c.contract_id,
         c.crediting_date::date as crediting_date,
         c.crediting_month::date as crediting_month,
         c.contract_category,

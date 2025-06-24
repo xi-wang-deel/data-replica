@@ -51,7 +51,7 @@ models:
           {{ doc("int_sales_crediting_bookings_live__crediting_month") }}
 
       - name: organization_id
-        data_type: number
+        data_type: text
 
       - name: company_name
         data_type: text

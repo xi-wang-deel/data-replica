@@ -20,7 +20,7 @@ distinct_crediting_seed as (
         min(is_payment_credit_date) as is_payment_credit_date
     from crediting_seed
     group by 1
-), -- needed as we have mutliple crediting value rules for one rev stream
+), -- needed as we have multiple crediting value rules for one rev stream
 
 frb as (
     select
@@ -30,8 +30,7 @@ frb as (
             when cs.is_payment_credit_date and not i.is_paid_within_x_hours and not i.is_within_payment_window then i.money_received_at
             else rb.sales_revenue_date
         end as crediting_sales_revenue_date,
-        rb.* exclude (revenue_stream_id),
-        rb.revenue_stream_id::int as revenue_stream_id -- temp fix
+        rb.*
     from {{ ref('fact_revenues_base') }} as rb
 
         left join {{ ref('int_sales_invoice_settlement') }} as i
@@ -59,12 +58,12 @@ revenue as (
 
 contract_credits_working as (
     select
-        {{ dbt_utils.generate_surrogate_key(['c.organization_id', 'c.contract_id', 'cv.crediting_value_rule', 'rb.invoice_id']) }} as uid,
-        c.organization_id,
-        c.contract_id,
+        c.organization_id::int::text as organization_id,
+        c.contract_id::int::text as contract_id,
         c.contract_category,
         cv.crediting_value_rule,
-        rb.revenue_stream_id,
+        rb.revenue_stream_id::int::text as revenue_stream_id,
+        rb.invoice_id::int::text as invoice_id,
         case
             when rb.revenue_stream_id = 29 then rb.crediting_sales_revenue_date
             else rb.first_payment_date
@@ -96,10 +95,9 @@ contract_credits_working as (
 
 final_core as (
     select
-        uid,
+        {{ dbt_utils.generate_surrogate_key(['organization_id', 'contract_id', 'crediting_value_rule', 'invoice_id']) }} as uid,
         organization_id,
         contract_id,
-        contract_id::string as contract_id_str,-- added to allow for deel it string contract ids and not disrupt the daily snapshot
         contract_category,
         revenue_stream_id,
         crediting_value_rule,
@@ -128,7 +126,7 @@ deel_it_first_fully_paid_invoice_by_contract as ( -- deel_it credits on contract
 
 deel_it_contracts as (
     select
-        public_id::string as contract_id,
+        public_id::text as contract_id,
         id as deel_it_contract_id,
         organization_id,
         case
@@ -147,12 +145,11 @@ deel_it_contracts as (
 
 deel_it_crediting as (
     select
-        {{ dbt_utils.generate_surrogate_key(['o.organization_id', 'c.deel_it_contract_id']) }} as uid,
-        o.organization_id,
-        try_cast(c.contract_id as integer) as contract_id,
-        c.contract_id as contract_id_str,
+        {{ dbt_utils.generate_surrogate_key(['o.organization_id::int::text', 'c.deel_it_contract_id']) }} as uid,
+        o.organization_id::int::text as organization_id,
+        c.contract_id,
         cv.contract_category,
-        cv.revenue_stream_id,
+        cv.revenue_stream_id::int::text as revenue_stream_id,
         c.crediting_value_rule,
         i.invoice_paid_date as crediting_date,
         case

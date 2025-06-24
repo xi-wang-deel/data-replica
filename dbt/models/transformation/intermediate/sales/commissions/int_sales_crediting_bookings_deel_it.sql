@@ -17,7 +17,7 @@ line_items as (
     select
         b.*,
         a.account_owner_id,
-        bo.organization_id,
+        bo.organization_id::int::text as organization_id,
         coalesce(bo.account_name, a.account_name, bo.name) as company_name,
         coalesce(li.order_form_start_date, b.order_form_start_date) as product_start_date,
         coalesce(li.order_form_end_date, b.order_form_start_date) as product_end_date,
