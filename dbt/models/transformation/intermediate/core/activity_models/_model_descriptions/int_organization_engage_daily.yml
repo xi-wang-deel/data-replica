@@ -240,3 +240,59 @@ models:
       - name: count_ai_created_career_development_plan
         description: |
           {{ doc("int_organization_engage_daily__count_ai_created_career_development_plan") }}
+
+      - name: count_active_users_engage
+        description: |
+          {{ doc("int_organization_engage_daily__count_active_users_engage") }}
+
+      - name: count_active_users_career
+        description: |
+          {{ doc("int_organization_engage_daily__count_active_users_career") }}
+
+      - name: count_active_users_learning
+        description: |
+          {{ doc("int_organization_engage_daily__count_active_users_learning") }}
+
+      - name: count_active_users_performance
+        description: |
+          {{ doc("int_organization_engage_daily__count_active_users_performance") }}
+
+      - name: count_active_users_surveys
+        description: |
+          {{ doc("int_organization_engage_daily__count_active_users_surveys") }}
+
+      - name: count_users_created_learning_program_assignments
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_created_learning_program_assignments") }}
+
+      - name: count_users_created_assignments
+        description: |
+          {{ doc("int_organization_engage_daily__count_users_created_assignments") }}
+
+      - name: count_assignees_career_assignments
+        description: |
+          {{ doc("int_organization_engage_daily__count_assignees_career_assignments") }}
+
+      - name: count_assignees_goal_assignments
+        description: |
+          {{ doc("int_organization_engage_daily__count_assignees_goal_assignments") }}
+
+      - name: count_assignees_journey_assignments
+        description: |
+          {{ doc("int_organization_engage_daily__count_assignees_journey_assignments") }}
+
+      - name: count_assignees_survey_assignments
+        description: |
+          {{ doc("int_organization_engage_daily__count_assignees_survey_assignments") }}
+
+      - name: count_assignees_review_assignments
+        description: |
+          {{ doc("int_organization_engage_daily__count_assignees_review_assignments") }}
+
+      - name: count_assignees_learning_program_assignments
+        description: |
+          {{ doc("int_organization_engage_daily__count_assignees_learning_program_assignments") }}
+
+      - name: count_assignees_assignments
+        description: |
+          {{ doc("int_organization_engage_daily__count_assignees_assignments") }}

@@ -219,3 +219,59 @@ The number of AI-created career competencies for the organization
 {% docs int_organization_engage_daily__count_ai_created_career_development_plan %}
 The number of AI-created development plans for the organization
 {% enddocs %}
+
+{% docs int_organization_engage_daily__count_active_users_engage %}
+The number of distinct users who performed any Engage-related action for the organization on the given date.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_active_users_career %}
+The number of distinct users who performed any Career-related action on the given date, including AI-assisted and manual activity and career assignments.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_active_users_learning %}
+The number of distinct users who performed any Learning-related action on the given date, including journeys and learning program assignments.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_active_users_performance %}
+The number of distinct users who performed any Performance-related action on the given date, including goal management, feedback, and review assignments.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_active_users_surveys %}
+The number of distinct users who performed any Survey-related action on the given date, including creation, submission, and related assignments.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_users_created_learning_program_assignments %}
+The number of users who created learning program assignments for the organization.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_users_created_assignments %}
+The total number of unique users who created any type of assignment for the organization.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_assignees_career_assignments %}
+The number of unique assignees who received career assignments for the organization.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_assignees_goal_assignments %}
+The number of unique assignees who received goal assignments for the organization.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_assignees_journey_assignments %}
+The number of unique assignees who received journey assignments for the organization.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_assignees_survey_assignments %}
+The number of unique assignees who received survey assignments for the organization.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_assignees_review_assignments %}
+The number of unique assignees who received review assignments for the organization.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_assignees_learning_program_assignments %}
+The number of unique assignees who received learning program assignments for the organization.
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_assignees_assignments %}
+The total number of unique assignees who received any type of assignment for the organization.
+{% enddocs %}

@@ -79,6 +79,22 @@ with final as (
         count_users_created_journey_assignments,
         count_users_created_survey_assignments,
         count_users_created_review_assignments,
+        count_users_created_learning_program_assignments,
+        count_users_created_assignments,
+        count_assignees_career_assignments,
+        count_assignees_goal_assignments,
+        count_assignees_journey_assignments,
+        count_assignees_survey_assignments,
+        count_assignees_review_assignments,
+        count_assignees_learning_program_assignments,
+        count_assignees_assignments,
+
+        -- engage active users
+        count_active_users_engage,
+        count_active_users_career,
+        count_active_users_learning,
+        count_active_users_performance,
+        count_active_users_surveys,
 
         -- misc
         total_active_worker_users_count,
