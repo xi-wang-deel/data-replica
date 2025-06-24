@@ -208,11 +208,11 @@ class GoogleSheetClient(BaseHook):
         if start_row is None and end_row is None:
             return f"{start_letter}:{end_letter}"
 
-        if start_row is not None and end_row is None:
-            return f"{start_letter}{start_row}:{end_letter}"
-
         if start_row is None and end_row is not None:
-            return f"{start_letter}:{end_letter}{end_row}"
+            return f"{start_letter}1:{end_letter}{end_row}"
+
+        if start_row is not None and end_row is None:
+            raise Exception("End row must be provided if start row is provided.")
 
         return f"{start_letter}{start_row}:{end_letter}{end_row}"
 
