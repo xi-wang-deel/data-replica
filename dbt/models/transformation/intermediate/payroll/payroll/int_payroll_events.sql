@@ -177,7 +177,8 @@ final as (
         pe.is_eligible_for_pts_report,
         coalesce(entry_syncs.total_sync = entry_syncs.successful_sync, false) as is_rtp_automated,
         vm.legal_entity_id is not null as has_payroll_vendor_integration,
-        {{ dict_deel_local_enabled_countries('le.country_code') }}--should migrate it in Q3 for a entity payroll model
+        --should migrate it in Q3 for a entity payroll model and tiles in dashboard move x-axis to time agnostic
+        {{ dict_deel_local_enabled_countries('le.country_code', 'pe.cycle_start_date') }}
             as is_entity_country_deel_enabled,
         {{ dict_deel_local_enabled_countries('le.country_code', 'pe.cycle_start_date', 'vm.vendor') }} as has_deel_local_enabled,
 
