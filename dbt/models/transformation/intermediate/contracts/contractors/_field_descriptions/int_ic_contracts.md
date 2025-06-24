@@ -123,3 +123,15 @@ Count of reporting projects attached to this contract.
 {% docs int_ic_contracts__count_multirate_projects %}
 Count of multirate projects attached to this contract.
 {% enddocs %}
+
+{% docs int_ic_contracts__is_cor_deposit_required %}
+Booleans shows whether the cor deposit is required for the fiven contract.
+{% enddocs %}
+
+{% docs int_ic_contracts__cor_deposit_latest_status %}
+Latest status of the COR deposit (paid, refunded etc.) for the given contract.
+{% enddocs %}
+
+{% docs int_ic_contracts__cor_total_deposit_amount_usd %}
+The total amount of cor deposit for the given contract.
+{% enddocs %}

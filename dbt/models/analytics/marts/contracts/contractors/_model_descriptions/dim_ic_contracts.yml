@@ -1248,6 +1248,18 @@ models:
         description: |
           {{ doc("int_ic_contracts__count_multirate_projects") }}
 
+      - name: is_cor_deposit_required
+        description: |
+          {{ doc("int_ic_contracts__is_cor_deposit_required") }}
+
+      - name: cor_deposit_latest_status
+        description: |
+          {{ doc("int_ic_contracts__cor_deposit_latest_status") }}
+    
+      - name: cor_total_deposit_amount_usd
+        description: |
+          {{ doc("int_ic_contracts__cor_total_deposit_amount_usd") }}
+
 
 
 

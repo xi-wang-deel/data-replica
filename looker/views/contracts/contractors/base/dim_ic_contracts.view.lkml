@@ -2502,6 +2502,27 @@ view: dim_ic_contracts {
     description: "Reflect that Superannuation taxes are applicable to the contract or not"
   }
 
+  dimension: is_cor_deposit_required {
+    type: yesno
+    group_label: "COR"
+    sql: ${TABLE}.is_cor_deposit_required ;;
+    description: "Booleans shows whether the cor deposit is required for the fiven contract."
+  }
+
+  dimension: cor_deposit_latest_status {
+    type: string
+    group_label: "COR"
+    sql: ${TABLE}.cor_deposit_latest_status ;;
+    description: "Latest status of the COR deposit (paid, refunded etc.) for the given contract."
+  }
+
+  dimension: cor_total_deposit_amount_usd {
+    type: number
+    group_label: "COR"
+    sql: ${TABLE}.cor_total_deposit_amount_usd ;;
+    description: "The total amount of cor deposit for the given contract."
+  }
+
   dimension: fee_revenue_last_complete_month {
     type: number
     group_label: "Contract Revenue"

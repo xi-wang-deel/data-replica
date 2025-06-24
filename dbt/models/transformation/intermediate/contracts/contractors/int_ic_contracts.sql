@@ -159,6 +159,32 @@ contract_creator_profile_type as (
     where c.contract_type_main = 'ic'
 ),
 
+-- COR deposits
+latest_cor_deposit as (
+    select
+        c.contract_id,
+        d.status as cor_deposit_latest_status
+    from {{ ref('int_contracts') }} as c
+        left join {{ ref('int_deposit_liabilities') }} as d
+            on c.contract_id = d.contract_id
+    where c.is_shielded
+    qualify row_number() over (partition by c.contract_id order by d.transacted_date desc) = 1
+),
+
+all_cor_deposits as (
+    select
+        cor_deposits.contract_id,
+        s.is_deposit_required as is_cor_deposit_required,
+        cor_deposits.cor_deposit_latest_status,
+        sum(d.invoice_amount_usd) as cor_total_deposit_amount_usd
+    from latest_cor_deposit as cor_deposits
+        inner join {{ ref('stg_deel_public__shield_contracts') }} as s
+            on cor_deposits.contract_id = s.contract_id
+        left join {{ ref('int_deposit_liabilities') }} as d
+            on cor_deposits.contract_id = d.contract_id
+    group by all
+),
+
 base_contracts as (
     select
         -- Fields taken directly from int_contracts
@@ -227,6 +253,9 @@ base_contracts as (
         shield_taxes.super_value as shield_au_super_value,
         shield_taxes.is_prt_applicable as is_shield_au_prt_applicable,
         shield_taxes.is_super_applicable as is_shield_au_super_applicable,
+        all_cor_deposits.is_cor_deposit_required,
+        all_cor_deposits.cor_total_deposit_amount_usd,
+        all_cor_deposits.cor_deposit_latest_status,
 
         -- Revenue
         round(coalesce(lmr.fee_revenue_last_complete_month, 0), 0) as fee_revenue_last_complete_month
@@ -277,7 +306,6 @@ base_contracts as (
         left join {{ ref('stg_deel_public__contract_copies') }} as contract_copies
             on c.contract_id = contract_copies.target_contract_id
 
-
         -- Join to CTEs
         left join active_work_statements as ws
             on c.contract_id = ws.contract_id
@@ -305,6 +333,8 @@ base_contracts as (
             on c.contract_id = cp.contract_id
         left join contract_creator_profile_type as ccpt
             on c.contract_id = ccpt.contract_id
+        left join all_cor_deposits
+            on c.contract_id = all_cor_deposits.contract_id
     where c.contract_type_main = 'ic'
 ),
 
