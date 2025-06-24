@@ -671,6 +671,22 @@ The roles considered as PIM are: PIM, PIM Backup and PIM Team Lead"
     description: "TRUE for cycles with payslip retrieval for Deel Local (PAYSPACE)"
   }
 
+  dimension: is_rtp_automated {
+    label: "Is RTP Automated"
+    type: yesno
+    group_label: "Deel Local Dimensions"
+    sql: ${TABLE}.is_rtp_automated ;;
+    description: "TRUE for payroll cycles with all sync attempts with Deel Local (PAYSPACE) payroll software successful.There are cycles with syncing errors and PRMs need to manually input data on Native Engine aka Payspace"
+  }
+
+  dimension: has_deel_local_enabled {
+    label: "Has Deel Local Enabled"
+    type: yesno
+    group_label: "Deel Local Dimensions"
+    sql: ${TABLE}.has_deel_local_enabled ;;
+    description: "TRUE for payroll cycles running for an entity in a country with Deel Local enabled and PAYSPACE vendor"
+  }
+
   dimension: count_data_changes_in_contracts {
     type: number
     group_label: "Payroll Information"
@@ -1418,7 +1434,7 @@ The roles considered as PIM are: PIM, PIM Backup and PIM Team Lead"
     ]
     sql: ${TABLE}.rtp_integration_created_at ;;
     description: "Date and time when the rtp integration was set as TRUE"
-    group_label: "RTP Timestamps"
+    group_label: "Deel Local Dimensions"
   }
 
   dimension_group: vendor_entity_created {
@@ -1513,7 +1529,7 @@ For SELF payment cycles the right order is: cycle start date > publishing/proces
   dimension: has_rtp_enabled {
     type: yesno
     sql: ${TABLE}.has_rtp_enabled ;;
-    description: "TRUE if the entity has Real Time Payroll (RTP) enabled"
+    description: "TRUE if the entity has Real Time Payroll (RTP) enabled.In order to use RTP, each entity needs to be configured and turned on"
   }
 
   dimension: invoice_id {
