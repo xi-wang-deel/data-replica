@@ -558,6 +558,7 @@ view: +reconciliation_account_receivable {
     type: string
     group_label: "Aging metrics"
     sql: case
+            when ${due_date} is null then '08. Missing due date'
             when ${days_due_to_paid} < 0 then '01. < 0'
             when ${days_due_to_paid} <= 30 then '02. 0-30'
             when ${days_due_to_paid} <= 60 then '03. 31-60'
