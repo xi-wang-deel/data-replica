@@ -687,6 +687,15 @@ The roles considered as PIM are: PIM, PIM Backup and PIM Team Lead"
     description: "TRUE for payroll cycles running for an entity in a country with Deel Local enabled and PAYSPACE vendor"
   }
 
+  dimension: is_entity_country_deel_enabled {
+    label: "Is Entity Country Deel Enabled"
+    type: yesno
+    group_label: "Deel Local Dimensions"
+    sql: ${TABLE}.is_entity_country_deel_enabled ;;
+    description: "Useful to identify the entity of the payroll cycle has Deel Local enabled. An entity can have DL activated,
+but some cycles do not have the service enabled at the time the cycle is taking place"
+  }
+
   dimension: count_data_changes_in_contracts {
     type: number
     group_label: "Payroll Information"
