@@ -73,7 +73,7 @@ view: +balance_sheet_transactions {
     group_label: " Boolean - Financial Report"
     sql:
       ${posting_raw} <= {% parameter balance_as_of %}
-      and (${reversal_raw} > {% parameter balance_as_of %} or ${reversal_raw} is null) ;;
+      and (${reversal_raw} >= {% parameter balance_as_of %} or ${reversal_raw} is null) ;;
     description: "Use this field to select the balance sheet as of date"
   }
 
@@ -102,6 +102,11 @@ view: +balance_sheet_transactions {
     description: "First number of the financial account"
   }
 
+  dimension: month_diff_posting_reversal {
+    type: string
+    sql: datediff('month', ${posting_raw}, ${reversal_raw}) ;;
+    description: "Diff in months between the posting date and reversal date"
+  }
 
   dimension: amount_usd_negative {
     type: number
