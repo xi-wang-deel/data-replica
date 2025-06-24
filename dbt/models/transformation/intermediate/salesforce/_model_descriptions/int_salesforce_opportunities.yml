@@ -390,3 +390,7 @@ models:
       - name: winn_ai_economic_buyer
         description: |
           {{ doc("stg_salesforce_deel_opportunities__winn_ai_economic_buyer") }}
+
+      - name: benefit_referrals_benefit_category_type
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__benefit_referrals_benefit_category_type") }}

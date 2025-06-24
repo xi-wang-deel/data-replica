@@ -298,6 +298,7 @@ final as (
         opportunities.partnership_sub_type,
         opportunities.winn_ai_champion,
         opportunities.winn_ai_economic_buyer,
+        opportunities.benefit_referrals_benefit_category_type,
 
         -- Numeric
         opportunity_line_items_aggregated.num_products,

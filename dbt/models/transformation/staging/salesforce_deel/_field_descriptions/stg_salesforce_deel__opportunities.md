@@ -462,3 +462,7 @@ Field enriched by WINN AI with the economic buyer based on a call linked to the 
 {% docs stg_salesforce_deel_opportunities__opportunity_record_type_id %}
 Id of the record type for the opportunity, used to identify specific types of opportunities like Benefit Referrals
 {% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__benefit_referrals_benefit_category_type %}
+The category of the benefit referral, used to identify the type of benefit being referred.
+{% enddocs %}
