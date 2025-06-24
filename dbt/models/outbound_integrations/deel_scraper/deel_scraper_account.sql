@@ -65,12 +65,12 @@ final as (
         a.account_name,
         sa.linkedin_url,
         case
-            when auc.had_demo_request_last_90 then 0
-            when auc.had_mql_last_90 then 1
-            when so.account_id is not null then 2
-            when a.account_type = 'customer' then 3
-            when su.sales_role is not null then 4
-            else 5
+            when auc.had_demo_request_last_90 then 5
+            when auc.had_mql_last_90 then 4
+            when so.account_id is not null then 3
+            when a.account_type = 'customer' then 2
+            when su.sales_role is not null then 1
+            else 0
         end as account_priority,
         ca.account_id is not null as has_fresh_data_cognism,
         lia.account_id is not null as has_fresh_data_linkedin
