@@ -275,21 +275,6 @@ last_icp_g2n as (
     group by payroll_event_external_id
 ),
 
-vendor_mapping as (
-    select
-        pe.payroll_event_id,
-        vm.legal_entity_id,
-        vm.vendor_entity_created_at,
-        vm.vendor
-    from int_payroll_events as pe
-        inner join {{ ref('int_vendor_entities_history') }} as vm
-            on
-                pe.payroll_legal_entity_id = vm.legal_entity_id
-                and pe.cycle_start_date between vm.vendor_entity_created_at::date and vm.lead_vendor_integrated_at::date
-    -- some entities has multiples vendor records in the same day
-    qualify row_number() over (partition by pe.payroll_event_id order by vm.vendor_entity_created_at desc) = 1
-),
-
 /* PCC cycle activity status */
 last_cycle_activity as (
     select
@@ -574,26 +559,21 @@ dim_child_invoices as (
         invoice_id,
         issued_at::date as issued_date,
         paid_at::date as paid_date
-
     from
         {{ ref('dim_child_invoices') }}
 ),
 
 salary_payout_package as (
-    select distinct
+    select
         payroll_event_id,
         min(updated_at::date) as updated_date
-
     from
         {{ ref('fact_payout_packages') }}
-
     where
         payout_type in ('GP_SALARY', 'EOR_SALARY')
         and deleted_at is null
         and status = 'COMPLETED'
-
-    group by
-        1
+    group by all
 ),
 
 final as (
@@ -632,7 +612,7 @@ final as (
         pe.payroll_legal_entity_country_code,
         prms.prm_list,
         prms.prm_backup_list,
-        vm.vendor,
+        pe.vendor,
         ca.last_cycle_status_action,
         funding.funding_status,
         pe.fx_destination_currency,
@@ -720,7 +700,7 @@ final as (
         iff(has_payroll_milestone_due_today = true or has_payment_milestone_due_today = true, true, false) as has_milestone_due_today,
         iff(has_payroll_milestone_overdue = true or has_payment_milestone_overdue = true, true, false) as has_milestone_overdue,
         coalesce(date_trunc(day, pe.payroll_setting_deactivated_at) <= pe.cycle_start_date, false) as is_cycle_post_deactivation,
-        vm.legal_entity_id is not null as has_payroll_vendor_integration,
+        pe.has_payroll_vendor_integration,
         coalesce(ca.is_active = false, false) as is_pcc_cycle_deactivated,
         iff(crc.count_client_report_contracts is not null, true, false) as has_client_payroll_report,
         iff(items.employments_w_recurring_items is not null, true, false) as has_recurring_payroll_items_report,
@@ -739,8 +719,10 @@ final as (
         cc.has_payroll_calendar_issue,
         frac.payroll_event_id is not null as is_first_regular_cycle_approved,
         rtp.legal_entity_id is not null as has_rtp_enabled, -- temporary entity level field added due to looker merge table. To be removed in the next 2 weeks
-        coalesce(has_payslip_retrieval_dl, false) as has_payslip_retrieval_dl,
+        coalesce(payslip_dl.has_payslip_retrieval_dl, false) as has_payslip_retrieval_dl,
         pe.is_eligible_for_pts_report,
+        pe.is_rtp_automated,
+        pe.has_deel_local_enabled,
 
         -- Dates
         pe.cycle_start_date,
@@ -794,7 +776,7 @@ final as (
         pe.payroll_setting_deactivated_at,
         g.first_icp_g2n_uploaded_at,
         g.last_icp_g2n_uploaded_at,
-        vm.vendor_entity_created_at,
+        pe.vendor_entity_created_at,
         ca.last_status_changed_at,
         rtp.rtp_integration_created_at
 
@@ -827,8 +809,6 @@ final as (
                 and pe.payroll_legal_entity_country_code = zpt.country
         left join last_icp_g2n as g
             on pe.payroll_event_id = g.payroll_event_external_id
-        left join vendor_mapping as vm
-            on pe.payroll_event_id = vm.payroll_event_id
         left join last_cycle_activity as ca
             on pe.payroll_event_id = ca.payroll_event_id
         left join funding

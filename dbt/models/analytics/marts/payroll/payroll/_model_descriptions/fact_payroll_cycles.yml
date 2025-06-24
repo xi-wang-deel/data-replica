@@ -432,7 +432,7 @@ models:
 
       - name: has_payroll_vendor_integration
         description: |
-          {{ doc("fact_payroll_cycles__has_payroll_vendor_integration") }}
+          {{ doc("int_payroll_events___has_payroll_vendor_integration") }}
 
       - name: vendor
         description: |
@@ -653,3 +653,11 @@ models:
       - name: icp_name
         description: |
           {{ doc("fact_payroll_cycles__icp_name") }}
+
+      - name: is_rtp_automated
+        description: |
+          {{ doc("int_payroll_events__is_rtp_automated") }}
+
+      - name: has_deel_local_enabled
+        description: |
+          {{ doc("int_payroll_events__has_deel_local_enabled") }}

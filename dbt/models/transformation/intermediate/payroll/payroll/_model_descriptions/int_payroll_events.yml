@@ -167,3 +167,23 @@ models:
       - name: is_eligible_for_pts_report
         description: |
           {{ doc("stg_deel_employment__payroll_events___is_eligible_for_pts_report") }}
+
+      - name: vendor_entity_created_at
+        description: |
+          {{ doc("int_vendor_entities_history__vendor_entity_created_at") }}
+
+      - name: has_payroll_vendor_integration
+        description: |
+          {{ doc("int_payroll_events___has_payroll_vendor_integration") }}
+
+      - name: vendor
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__vendor_mapping_history__vendor") }}
+
+      - name: is_rtp_automated
+        description: |
+          {{ doc("int_payroll_events__is_rtp_automated") }}
+
+      - name: has_deel_local_enabled
+        description: |
+          {{ doc("int_payroll_events__has_deel_local_enabled") }}

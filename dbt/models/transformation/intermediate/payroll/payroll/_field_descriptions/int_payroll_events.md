@@ -158,3 +158,16 @@ Cycles with payment in a currency other than the local currency will proceed wit
 {% docs int_payroll_events__off_cycle_type %}
 The type of the cycle when it is Offcycle. E.g, ESTIMATED
 {% enddocs %}
+
+{% docs int_payroll_events___has_payroll_vendor_integration %}
+TRUE when the payroll cycle was created for an entity with payroll vendor integrated
+{% enddocs %}
+
+{% docs int_payroll_events__is_rtp_automated %}
+TRUE for payroll cycles with all sync attempts with Deel Local (PAYSPACE) payroll software successful.
+There are cycles with syncing errors and PRMs need to manually input data on Native Engine aka Payspace
+{% enddocs %}
+
+{% docs int_payroll_events__has_deel_local_enabled %}
+TRUE for payroll cycles running for an entity in a country with Deel Local enabled and PAYSPACE vendor
+{% enddocs %}

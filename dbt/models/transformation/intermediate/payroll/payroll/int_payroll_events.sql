@@ -9,7 +9,24 @@
   )
 }}
 
-with general_ledger_report as (
+with payroll_events as (
+    select
+        pe.*,
+        ps.payroll_legal_entity_id,
+        ps.icp_id,
+        ps.experience_type,
+        ps.payroll_settings_name,
+        ps.cycle_type,
+        ps.is_payroll_entity_setting_active,
+        ps.is_soft_gp_enabled,
+        ps.has_embedded_payroll_enabled,
+        ps.deactivated_at as payroll_setting_deactivated_at
+    from {{ ref('stg_deel_employment__payroll_events') }} as pe
+        inner join {{ ref('stg_deel_employment__payroll_settings') }} as ps
+            on pe.payroll_settings_id = ps.payroll_settings_id
+),
+
+general_ledger_report as (
     select
         payroll_event_id,
         listagg(global_ledger_report_id::text, ' - ') as gl_report_id_list
@@ -91,6 +108,31 @@ last_payroll_event_state as (
     qualify row_number() over (partition by payroll_event_id order by created_at desc) = 1
 ),
 
+entry_syncs as (
+    -- model with sync results with Deel Local (PAYSPACE) payroll software
+    select
+        payroll_event_id,
+        count(*) as total_sync,
+        count_if(is_success = true) as successful_sync
+    from {{ ref('stg_deel_payroll_data_sync_hub__payroll_entry_sync_results') }}
+    group by all
+),
+
+vendor_mapping as (
+    select
+        pe.payroll_event_id,
+        vm.legal_entity_id,
+        vm.vendor_entity_created_at,
+        vm.vendor
+    from payroll_events as pe
+        inner join {{ ref('int_vendor_entities_history') }} as vm
+            on
+                pe.payroll_legal_entity_id = vm.legal_entity_id
+                and pe.cycle_start_date between vm.vendor_entity_created_at::date and vm.lead_vendor_integrated_at::date
+    -- some entities has multiples vendor records in the same day
+    qualify row_number() over (partition by pe.payroll_event_id order by vm.vendor_entity_created_at desc) = 1
+),
+
 final as (
     select
         -- IDs
@@ -98,40 +140,44 @@ final as (
         pe.payroll_settings_id,
         pe.payroll_schedule_id,
         pe.payroll_calendar_id,
-        ps.payroll_legal_entity_id,
+        pe.payroll_legal_entity_id,
         le.organization_id as payroll_organization_id,
-        ps.icp_id,
+        pe.icp_id,
         pe.global_ledger_log_id,
 
         -- Strings
         gl.gl_report_id_list,
         le.name as payroll_legal_entity_name,
         le.country_code as payroll_legal_entity_country_code,
-        iff(ps.experience_type = 'EOR', 'DEEL', coalesce(pe.payroll_payment_method, le.payment_method)) as payroll_payment_method,
+        iff(pe.experience_type = 'EOR', 'DEEL', coalesce(pe.payroll_payment_method, le.payment_method)) as payroll_payment_method,
         pe.payroll_cycle_reference,
         pe.state as cycle_state,
         pe.action_state as cycle_action_state,
         last_step_state.payroll_last_step_state,
-        ps.payroll_settings_name,
-        ps.cycle_type,
+        pe.payroll_settings_name,
+        pe.cycle_type,
         pe.payroll_event_type,
-        ps.experience_type,
+        pe.experience_type,
         cycle_steps_prm_users.payroll_cycle_prm,
         cycle_steps_pim_users.payroll_cycle_pim,
         pe.metadata:centralBankFxRate.destinationCurrency::string as fx_destination_currency,
         pe.metadata:centralBankFxRate.sourceCurrency::string as fx_source_currency,
         pe.metadata['offCycleType']::string as off_cycle_type,
+        vm.vendor,
 
         -- Numerics
         pe.payroll_current_version,
         to_number(pe.metadata:centralBankFxRate.rate::string, 12, 4) as fx_rate,
 
         -- Booleans
-        ps.is_payroll_entity_setting_active,
-        ps.is_soft_gp_enabled,
-        ps.has_embedded_payroll_enabled,
+        pe.is_payroll_entity_setting_active,
+        pe.is_soft_gp_enabled,
+        pe.has_embedded_payroll_enabled,
         pe.is_created_by_admin,
         pe.is_eligible_for_pts_report,
+        entry_syncs.total_sync = entry_syncs.successful_sync as is_rtp_automated,
+        vm.legal_entity_id is not null as has_payroll_vendor_integration,
+        {{ dict_deel_local_enabled_countries('le.country_code', 'pe.cycle_start_date', 'vm.vendor') }} as has_deel_local_enabled,
 
         /* flag with accurate information from 16th Feb, the date when the database in the backend was created */
         pe.global_ledger_log_id is not null and gl.gl_report_id_list is null as has_gl_generation_error,
@@ -145,13 +191,12 @@ final as (
         pe.cycle_lock_at,
         iff(pe.state = 'CLOSED', pe.updated_at, null) as cycle_closed_at,
         pe.created_at as payroll_event_created_at,
-        ps.deactivated_at as payroll_setting_deactivated_at
+        pe.payroll_setting_deactivated_at,
+        vm.vendor_entity_created_at
 
-    from {{ ref('stg_deel_employment__payroll_events') }} as pe
-        inner join {{ ref('stg_deel_employment__payroll_settings') }} as ps
-            on pe.payroll_settings_id = ps.payroll_settings_id
+    from payroll_events as pe
         left join {{ ref('stg_deel_public__legal_entities') }} as le
-            on ps.payroll_legal_entity_id = le.legal_entity_id
+            on pe.payroll_legal_entity_id = le.legal_entity_id
         left join general_ledger_report as gl
             on pe.payroll_event_id = gl.payroll_event_id
         left join cycle_steps_prm_users
@@ -160,6 +205,10 @@ final as (
             on pe.payroll_event_id = cycle_steps_pim_users.payroll_event_id
         left join last_payroll_event_state as last_step_state
             on pe.payroll_event_id = last_step_state.payroll_event_id
+        left join entry_syncs
+            on pe.payroll_event_id = entry_syncs.payroll_event_id
+        left join vendor_mapping as vm
+            on pe.payroll_event_id = vm.payroll_event_id
 )
 
 select *
