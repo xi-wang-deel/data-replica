@@ -40,6 +40,16 @@ view: account_user_lead_scoring_events {
     description: "Surrogate key generated from lead_id if one exists, otherwise contact_id"
   }
 
+  dimension: account_id {
+    type: string
+    sql: ${TABLE}.account_id ;;
+    description: "Account ID tied to the user's Contact on Salesforce"
+    link: {
+      label: "View Account in Salesforce"
+      url: "https://deel.lightning.force.com/lightning/r/Account/{{ value }}/view"
+    }
+  }
+
   dimension: event_action {
     group_label: "Event History"
     type: string

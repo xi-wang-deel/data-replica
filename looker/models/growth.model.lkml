@@ -804,6 +804,11 @@ explore: rpt_paid_marketing_abm_performance {
 
 explore: account_user_lead_scoring_events {
   view_label: "Account Users Lead Scoring Events"
+  join: dim_account_user_enriched {
+    view_label: "Enrichment: Account Users"
+    relationship: many_to_one
+    sql_on: ${account_user_lead_scoring_events.account_user_id} = ${dim_account_user_enriched.account_user_id} ;;
+  }
 }
 
 explore: paid_channels_subregion_sqo_targets {
