@@ -294,6 +294,7 @@ final as (
             when cb.transaction_type = 'pay_out' and cb.contract_id = -218 then 'payout client refund'
             when cb.transaction_type = 'pay_out' and cb.contract_id = -201 and cb.withdrawal_id is null then 'pay_out unretrievable withdrawal'
             when cb.transaction_type = 'pay_out' and cb.contract_id = -205 then 'pay_out alviere migration'
+            when cb.transaction_type = 'pay_out' and cb.contract_id = -216 then 'pay_out manual deduction from contractor'
             when cb.transaction_type = 'pay_in' and cb.invoice_id is not null then 'pay_in invoice'
             when cb.transaction_type = 'pay_in' and (r.deel_platform_id is not null or cb.contract_id = -231) then 'pay_in funding transaction'
             when cb.transaction_type = 'pay_in' and cb.payment_method = 'internal' then 'pay_in deel shield'
