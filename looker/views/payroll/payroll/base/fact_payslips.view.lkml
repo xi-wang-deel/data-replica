@@ -374,6 +374,13 @@ view: fact_payslips {
     description: "Time when the payslip was last approved"
   }
 
+  dimension: net_pay {
+    type: number
+    description: "Net pay is the amount of money an employee takes home after all deductions have been made from the gross pay.
+This includes taxes, social security contributions, and other withholdings."
+    sql: ${TABLE}.net_pay ;;
+  }
+
   #####################
   #       MEASURES    #
   #####################
