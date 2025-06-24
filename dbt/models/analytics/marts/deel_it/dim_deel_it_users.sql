@@ -19,9 +19,9 @@ with final as (
         -- strings
         country_code,
         country_name,
-        email_address,
+        work_email_address,
+        personal_email_address,
         email_target,
-        email_type,
         hardware_allowance_currency,
         hardware_policy_name,
         organization_name,

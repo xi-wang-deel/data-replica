@@ -47,17 +47,17 @@ models:
         description: |
           {{ doc("stg_hofy_s3__users__dse_completed") }}
 
-      - name: email_address
+      - name: work_email_address
         description: |
-          {{ doc("stg_hofy_s3__users__email_address") }}
+          {{ doc("stg_hofy_s3__users__work_email_address") }}
+
+      - name: personal_email_address
+        description: |
+          {{ doc("stg_hofy_s3__users__personal_email_address") }}
 
       - name: email_target
         description: |
           {{ doc("stg_hofy_s3__users__email_target") }}
-
-      - name: email_type
-        description: |
-          {{ doc("stg_hofy_s3__users__email_type") }}
 
       - name: hardware_allowance_amount
         description: |

@@ -36,16 +36,16 @@ Country name for the users declared home address
 Whether the user has completed a DSE (workstation safety) assessment
 {% enddocs %}
 
-{% docs stg_hofy_s3__users__email_address %}
+{% docs stg_hofy_s3__users__work_email_address %}
 Users latest work email address
+{% enddocs %}
+
+{% docs stg_hofy_s3__users__personal_email_address %}
+Users latest personal email address
 {% enddocs %}
 
 {% docs stg_hofy_s3__users__email_target %}
 When emailing the user should we email their work email, personal email or both.
-{% enddocs %}
-
-{% docs stg_hofy_s3__users__email_type %}
-Type of email address - always work here. In the hofy platform users could enter both work and personal email addresses. Personal email addresses are used before start and after end of employment for equipment delivery and collection arrangement.
 {% enddocs %}
 
 {% docs stg_hofy_s3__users__hardware_allowance_amount %}

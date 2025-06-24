@@ -20,9 +20,9 @@ with final as (
         -- strings
         "country_code" as country_code,
         "country_name" as country_name,
-        "email_address" as email_address,
+        "work_email" as work_email_address,
+        "personal_email" as personal_email_address,
         "email_target" as email_target,
-        "email_type" as email_type,
         "hardware_allowance_currency" as hardware_allowance_currency,
         "hardware_policy_name" as hardware_policy_name,
         "organization_name" as organization_name,
