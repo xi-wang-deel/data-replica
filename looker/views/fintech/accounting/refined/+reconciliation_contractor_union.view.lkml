@@ -72,9 +72,10 @@ view: +reconciliation_contractor_union {
 
   dimension: is_ns_date_within_parameters {
     type: yesno
-    sql: (${ns_transaction_date} is not null and
+    sql: ((${ns_transaction_date} is not null and
           coalesce({% parameter min_date_parameter %} <= ${ns_transaction_date}, true) and
-          coalesce({% parameter max_date_parameter %} > ${ns_transaction_date}, true)) ;;
+          coalesce({% parameter max_date_parameter %} > ${ns_transaction_date}, true))
+          and (${ns_reversal_date} is null or ${ns_reversal_date} >= {% parameter max_date_parameter %})) ;;
     description: "Is the NS Date within the Min/Max Date Parameters."
   }
 

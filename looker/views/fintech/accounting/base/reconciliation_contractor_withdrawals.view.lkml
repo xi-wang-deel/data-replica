@@ -251,6 +251,19 @@ It can compare amounts for: margin models, deel cards (TMS amount), and deel adv
     description: "withdrawal paid at date"
   }
 
+  dimension_group: ns_reversal {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.ns_reversal_date ;;
+    description: "Date of the reversal, only for fx reevaluation"
+  }
+
   dimension_group: ns_transaction_at {
     type: time
     timeframes: [

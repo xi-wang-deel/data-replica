@@ -294,6 +294,19 @@ view: reconciliation_contractor_payins {
     description: "Invoice paid at"
   }
 
+  dimension_group: ns_reversal {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.ns_reversal_date ;;
+    description: "Date of the reversal, only for fx reevaluation"
+  }
+
   dimension_group: dbt_valid_from {
     type: time
     timeframes: [
