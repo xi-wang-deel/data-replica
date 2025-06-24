@@ -31,6 +31,7 @@ with final as (
         1 - net_price_per_unit_for_consumption_c / nullif(unit_price / nullif(dealhub_duration_c, 0), 0) as discount,
         total_price,
         expected_mrr_currency_c as expected_mrr,
+        one_time_revenue_currency_c as one_time_revenue,
         minimum_payment_c as order_form_minimum_payment,
         dealhub_duration_c as order_form_duration,
         count_parallel_runs_c as count_parallel_runs,

@@ -25,10 +25,9 @@ revenue as (
 line_item_prices as (
     select
         opportunity_id,
-        expected_mrr as initial_price,
-        case when product_code like 'ESU%' then 1 else 12 end as yearly_multiplier,
-        initial_price * yearly_multiplier as arr_forecast
+        sum((coalesce(expected_mrr, 0) * 12) + (coalesce(one_time_revenue, 0) * 0.5)) as arr_forecast --TODO: change name to estimated_12m_revenue
     from line_items
+    group by opportunity_id
 ),
 
 opportunity_forecasts as (

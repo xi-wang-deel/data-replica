@@ -9,15 +9,7 @@
 
 {% set product_codes = ['ic', 'eor', 'gp', 'cor', 'eng', 'mob', 'peo', 'usp', 'it'] %}
 
-with opportunities as (
-    select
-        *,
-        coalesce(expected_mrr > 3000, false) as is_big_deal_size,
-        coalesce(opportunity_type = 'New Business', false) as is_new_business
-    from {{ ref('stg_salesforce_deel__opportunities') }}
-),
-
-opportunity_line_items as (
+with opportunity_line_items as (
     select
         *,
         nullif(primary_product_code, 'no_primary_product_attributed') as primary_product_code_adjusted
@@ -79,6 +71,18 @@ opportunity_line_items_aggregated as ( -- Get line item info. Note - if an oppor
     group by 1
 ),
 
+opportunities as (
+    select
+        o.*,
+        coalesce(o.expected_mrr > 3000, false) as is_big_deal_size,
+        coalesce(opportunity_line_items_aggregated.opportunity_type_gtm = 'new_logo', false) as is_new_logo,
+        coalesce(opportunity_line_items_aggregated.opportunity_type_gtm = 'cross_sell', false) as is_cross_sell,
+        coalesce(opportunity_line_items_aggregated.opportunity_type_gtm = 'expansion', false) as is_expansion
+    from {{ ref('stg_salesforce_deel__opportunities') }} as o
+        left join opportunity_line_items_aggregated
+            on o.opportunity_id = opportunity_line_items_aggregated.opportunity_id
+),
+
 opportunity_contact_roles as (
     select distinct opportunity_id from {{ ref('stg_salesforce_deel__opportunity_contact_roles') }}
 ),
@@ -101,24 +105,32 @@ date_spine as (
     select distinct
         dim_date.date,
         b1.boolean_value as is_big_deal_size,
-        b2.boolean_value as is_new_business
+        b2.boolean_value as is_new_logo,
+        b3.boolean_value as is_cross_sell,
+        b4.boolean_value as is_expansion
     from
         dim_date
         cross join booleans as b1
         cross join booleans as b2
+        cross join booleans as b3
+        cross join booleans as b4
 ),
 
 sqo_to_closed_won as (
     select
         date_spine.date as opportunity_close_date,
         date_spine.is_big_deal_size,
-        date_spine.is_new_business,
+        date_spine.is_new_logo,
+        date_spine.is_cross_sell,
+        date_spine.is_expansion,
         sum(opportunity_revenue.pipeline_arr_generated) as sqo_arr,
         sum(opportunity_revenue.closed_won_arr_forecast) as closed_won_arr,
         sum(sqo_arr) over (
             partition by
                 date_spine.is_big_deal_size,
-                date_spine.is_new_business
+                date_spine.is_new_logo,
+                date_spine.is_cross_sell,
+                date_spine.is_expansion
             order by
                 date_spine.date
             rows between 31 preceding and 1 preceding
@@ -126,7 +138,9 @@ sqo_to_closed_won as (
         sum(closed_won_arr) over (
             partition by
                 date_spine.is_big_deal_size,
-                date_spine.is_new_business
+                date_spine.is_new_logo,
+                date_spine.is_cross_sell,
+                date_spine.is_expansion
             order by
                 date_spine.date
             rows between 31 preceding and 1 preceding
@@ -137,12 +151,14 @@ sqo_to_closed_won as (
         left join opportunities
             on
                 date_spine.date = opportunities.opportunity_close_date
-                and date_spine.is_new_business = opportunities.is_new_business
+                and date_spine.is_new_logo = opportunities.is_new_logo
+                and date_spine.is_cross_sell = opportunities.is_cross_sell
+                and date_spine.is_expansion = opportunities.is_expansion
                 and date_spine.is_big_deal_size = opportunities.is_big_deal_size
                 and opportunities.stage_name in ('Closed Won', 'Closed Lost')
         left join opportunity_revenue
             on opportunities.opportunity_id = opportunity_revenue.opportunity_id
-    group by 1, 2, 3
+    group by 1, 2, 3, 4, 5
 ),
 
 quote_status_changes as (
@@ -453,7 +469,9 @@ final as (
             on
                 opportunities.sales_qualified_date = sqo_to_closed_won.opportunity_close_date
                 and opportunities.is_big_deal_size = sqo_to_closed_won.is_big_deal_size
-                and opportunities.is_new_business = sqo_to_closed_won.is_new_business
+                and opportunities.is_new_logo = sqo_to_closed_won.is_new_logo
+                and opportunities.is_cross_sell = sqo_to_closed_won.is_cross_sell
+                and opportunities.is_expansion = sqo_to_closed_won.is_expansion
         left join quotes
             on
                 opportunities.opportunity_id = quotes.opportunity_id

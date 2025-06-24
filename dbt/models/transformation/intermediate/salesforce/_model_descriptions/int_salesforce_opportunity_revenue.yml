@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: int_salesforce_opportunity_revenue
+    config:
+      group: marketing
     columns:
       - name: opportunity_id
         data_tests:
