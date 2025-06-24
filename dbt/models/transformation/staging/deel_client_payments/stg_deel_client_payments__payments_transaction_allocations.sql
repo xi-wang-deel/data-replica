@@ -15,9 +15,10 @@ with final as (
         payments_transaction_id,
         resource_type,
         resource_id as invoice_id,
-
+        external_resource_id,
         -- Strings
-
+        reason,
+        note,
         -- Numerics
         amount,
         -- Booleans

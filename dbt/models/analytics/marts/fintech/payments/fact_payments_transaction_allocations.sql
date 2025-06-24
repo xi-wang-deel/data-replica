@@ -14,9 +14,10 @@ with final as (
         payments_transaction_id,
         resource_type,
         invoice_id,
-
+        external_resource_id,
         -- Strings
-
+        reason,
+        note,
         -- Numerics
         amount,
         amount_allocated_to_ps,

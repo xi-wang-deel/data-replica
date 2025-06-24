@@ -105,6 +105,24 @@ view: fact_payments_transaction_allocations {
     description: "Boolean, true if the payment transaction for that invoice was automatically reconciled (not manually by payment ops)"
   }
 
+  dimension: external_resource_id {
+    type: yesno
+    sql: ${TABLE}.external_resource_id ;;
+    description: "Optional ID of an external resource to which the allocation is related."
+  }
+
+  dimension: reason {
+    type: yesno
+    sql: ${TABLE}.reason ;;
+    description: "Reason for allocating the amount to the said resourceType."
+  }
+
+  dimension: note {
+    type: yesno
+    sql: ${TABLE}.note ;;
+    description: "Supplementary notes for the allocation."
+  }
+
   dimension_group: created {
     type: time
     timeframes: [

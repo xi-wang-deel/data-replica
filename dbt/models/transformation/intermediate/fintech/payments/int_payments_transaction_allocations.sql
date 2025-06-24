@@ -69,9 +69,10 @@ final as (
         pta.payments_transaction_id,
         pta.resource_type,
         pta.invoice_id,
-
+        pta.external_resource_id,
         -- Strings
-
+        pta.reason,
+        pta.note,
         -- Numerics
         pta.amount,
         ps.amount_allocated_to_ps,

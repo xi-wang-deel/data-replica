@@ -40,6 +40,14 @@ models:
         description: |
           {{ doc("common_fields__updated_at") }}
 
-      - name: _fivetran_synced
+      - name: reason
         description: |
-          {{ doc("common_fields__fivetran_synced_at") }}
+          {{ doc("stg_deel_client_payments__payments_transaction_allocations__reason") }}
+
+      - name: note
+        description: |
+          {{ doc("stg_deel_client_payments__payments_transaction_allocations__note") }}
+
+      - name: external_resource_id
+        description: |
+          {{ doc("stg_deel_client_payments__payments_transaction_allocations__external_resource_id") }}
