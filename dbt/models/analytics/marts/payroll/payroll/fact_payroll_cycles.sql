@@ -722,6 +722,7 @@ final as (
         coalesce(payslip_dl.has_payslip_retrieval_dl, false) as has_payslip_retrieval_dl,
         pe.is_eligible_for_pts_report,
         pe.is_rtp_automated,
+        pe.is_entity_country_deel_enabled,
         pe.has_deel_local_enabled,
 
         -- Dates

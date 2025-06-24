@@ -175,8 +175,10 @@ final as (
         pe.has_embedded_payroll_enabled,
         pe.is_created_by_admin,
         pe.is_eligible_for_pts_report,
-        entry_syncs.total_sync = entry_syncs.successful_sync as is_rtp_automated,
+        coalesce(entry_syncs.total_sync = entry_syncs.successful_sync, false) as is_rtp_automated,
         vm.legal_entity_id is not null as has_payroll_vendor_integration,
+        {{ dict_deel_local_enabled_countries('le.country_code') }}--should migrate it in Q3 for a entity payroll model
+            as is_entity_country_deel_enabled,
         {{ dict_deel_local_enabled_countries('le.country_code', 'pe.cycle_start_date', 'vm.vendor') }} as has_deel_local_enabled,
 
         /* flag with accurate information from 16th Feb, the date when the database in the backend was created */

@@ -187,3 +187,7 @@ models:
       - name: has_deel_local_enabled
         description: |
           {{ doc("int_payroll_events__has_deel_local_enabled") }}
+
+      - name: is_entity_country_deel_enabled
+        description: |
+          {{ doc("int_payroll_events__is_entity_country_deel_enabled") }}

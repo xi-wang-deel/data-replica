@@ -1,24 +1,39 @@
 /*
     -- dict_deel_local_enabled_countries.sql
 
-    This macro returns TRUE/FALSE values base on whether a given country, date and vendor satisfy
-        a set of conditions defined in a static mapping.
-    The macro takes three column references as arguments:
-        - country_col: the name of the columns containing the alpha-2 country code
-        - date_col: the name of column containing the date
-        - vendor_col: the name of column containing the PAYSPACE vendor
-    If the country matches a key in the dictionary, the date is equal to
-        or greater than the associated reference date and the vendor is PAYSPACE, the macro
-        returns `true`. Otherwise, it returns `false`.
+    This macro, dict_deel_local_enabled_countries, determines whether a given country is
+    considered "enabled" for Deel Local services based on a reference date and optional
+    conditions.
+
+    Parameters:
+    - country_col (required): The column representing the country code (e.g., 'AE', 'ZA').
+    - date_col (optional): A column containing dates. If provided, a country is only considered
+      enabled if the date is on or after the configured launch date for that country.
+    - vendor_col (optional): A column representing the vendor. If provided, a country is only
+      enabled if the vendor is 'PAYSPACE'.
+
+    Behavior:
+    - The macro returns a `case` statement that checks if the provided country is in a predefined
+      mapping with its corresponding enablement date.
+    - If `date_col` is provided, the condition ensures the date is after the enablement date.
+    - If `vendor_col` is provided, the condition ensures the vendor is 'PAYSPACE'.
+    - Returns `true` if all conditions are met for a country; otherwise, returns `false`.
+
+    Macro Objective:
+    - This macro was created to identify if an entity or a payroll cycle has Deel Local enabled.
+    - To check if the entity has DL enabled, just need to check the country of the entity
+    - To check if the payroll cycle has DL enabled, need to check the country of entity, the cycle start date and the payroll cycle vendor
+
     You can update the country-date mappings directly in the macro as needed
     Macro with hard-coded dictionary with countries with Deel Local (payspace) enabled and
         the date when the DL was enabled.
     Sheets with values to update on a quarterly basis:
         https://docs.google.com/spreadsheets/d/1ybHwOoa_0VMuxKTj_s4Xqf8NexIPlRiRmG7b030-x8Y/edit?gid=1847545775#gid=1847545775
     Slack channel: #temp-native-engines-payroll-dashboard
+
  */
 
-{% macro dict_deel_local_enabled_countries(country_col, date_col, vendor_col) %}
+{% macro dict_deel_local_enabled_countries(country_col, date_col=None, vendor_col=None) %}
     {% set mapping = {
         'AE': '2023-06-01',
         'AO': '2025-05-01',
@@ -44,8 +59,12 @@
     case
         {% for country, ref_date in mapping.items() %}
             when {{ country_col }} = '{{ country }}'
-                 and {{ date_col }} >= '{{ ref_date }}'
-                 and {{ vendor_col }} = 'PAYSPACE'
+                {% if date_col is not none %}
+                    and {{ date_col }} >= '{{ ref_date }}'
+                {% endif %}
+                {% if vendor_col is not none %}
+                    and {{ vendor_col }} = 'PAYSPACE'
+                {% endif %}
             then true
         {% endfor %}
         else false

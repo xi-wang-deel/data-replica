@@ -171,3 +171,8 @@ There are cycles with syncing errors and PRMs need to manually input data on Nat
 {% docs int_payroll_events__has_deel_local_enabled %}
 TRUE for payroll cycles running for an entity in a country with Deel Local enabled and PAYSPACE vendor
 {% enddocs %}
+
+{% docs int_payroll_events__is_entity_country_deel_enabled %}
+Useful to identify the entity of the payroll cycle has Deel Local enabled. An entity can have DL activated,
+but some cycles do not have the service enabled at the time the cycle is taking place
+{% enddocs %}
