@@ -36,6 +36,13 @@ int_deposits as (
     from {{ ref('int_deposits') }}
 ),
 
+int_fintech_refund_payin as (
+    select *
+    from {{ ref('int_fintech_refund_payin') }}
+    where
+        unique_invoice_filter
+),
+
 int_deposits_credited as (
     select *
     from int_deposits
@@ -510,7 +517,8 @@ unioned_data_with_invoice_categorization as ( /* bring invoice field to categori
             when ud.transaction_type = 'deposit' and ud.ns_lc_amount > 0 then 1
             when ud.transaction_type = 'deposit' and ud.ns_lc_amount < 0 then 2
         end as rn_order_by,
-        cb.contract_deposit_balance_lc
+        cb.contract_deposit_balance_lc,
+        rf.is_paired as is_refund_tms_paired
     from unioned_data as ud
         left join int_payment_statements as ps
             on ud.ns_invoice_id = ps.invoice_id
@@ -518,6 +526,10 @@ unioned_data_with_invoice_categorization as ( /* bring invoice field to categori
             on coalesce(ud.invoice_id, ud.ns_invoice_id) = i.invoice_id
         left join deposits_contract_balance as cb
             on ud.contract_id = cb.contract_id
+        left join int_fintech_refund_payin as rf
+            on
+                ud.transaction_type = 'refund'
+                and coalesce(i.root_invoice_id, ud.invoice_id) = rf.invoice_id /*some refunds use credit notes, others use refund statement IDs*/
 ),
 
 final as ( /* add categorical fields and booleans descriptions */
@@ -575,10 +587,12 @@ final as ( /* add categorical fields and booleans descriptions */
             case
                 when ns_journal_entry_id = 'JEINC71826449' then '04.04 netsuite only: manual JE revaluation'
                 when is_ns_automated_creation = false and source = 'netsuite' then '04.04 netsuite only: manual JE'
+                when source = 'deposit' and is_refund_tms_paired = false
+                    then '03.01 platform only | refunds not yet TMS/CB reconciled'
                 when source = 'deposit' and is_credited_deposit = true and is_same_quarter_deposit_refund = true
-                    then '03.01 platform only | credited'
+                    then '03.02 platform only | credited'
                 when source = 'deposit' and is_credited_deposit = true and is_same_quarter_deposit_refund = false
-                    then '03.02 platform only | credited | diff quarters'
+                    then '03.03 platform only | credited | diff quarters'
                 when source = 'deposit' then '03.00 platform only'
                 when source = 'netsuite' and ns_invoice_id is null and transaction_type = 'refund'
                     then '04.01 netsuite only: refund without invoice_id'
