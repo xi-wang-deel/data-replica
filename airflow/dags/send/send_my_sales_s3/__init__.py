@@ -1,7 +1,8 @@
-import os
 import logging
+
 from datetime import datetime
-from airflow.decorators import dag, task
+
+from airflow.decorators import dag, task, branch_task
 from airflow.utils.task_group import TaskGroup
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from airflow.providers.amazon.aws.operators.s3 import (
@@ -18,45 +19,18 @@ from deel_custom_packages.utils.dbt_utils import (
     dbt_post_execution_callback,
 )
 
-CONFIG = {
-    "admin_panel_sales_crediting_bookings_live": {
-        "s3_path": "external_data/admin_panel/admin_panel_sales_crediting_bookings_live",
-        "file_format": "csv_format",
-        "schema": "dbt_deel_admin_panel",
-    },
-    "admin_panel_sales_crediting_new_logos": {
-        "s3_path": "external_data/admin_panel/admin_panel_sales_crediting_new_logos",
-        "file_format": "csv_format",
-        "schema": "dbt_deel_admin_panel",
-    },
-    "admin_panel_sales_crediting_arr_live": {
-        "s3_path": "external_data/admin_panel/admin_panel_sales_crediting_arr_live",
-        "file_format": "csv_format",
-        "schema": "dbt_deel_admin_panel",
-    },
-}
-
-OUTBOUND_INTEGRATIONS = os.getenv("SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB", "OUTBOUND_INTEGRATIONS")
-RAW = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
-STAGE = f"{RAW}.API.S3_STAGE_LOOKER_EXPORTS"
-
-
-sql = """
-        COPY INTO @{stage}/{s3_path}/{table}
-        from {db}.{schema}.{table}
-        FILE_FORMAT = (
-            FORMAT_NAME = '{file_format}'
-            FIELD_OPTIONALLY_ENCLOSED_BY = '"'
-            COMPRESSION = NONE
-        )
-        OVERWRITE = TRUE
-        SINGLE = FALSE
-        HEADER = TRUE
-        max_file_size=10485760;
-"""
+from send.send_my_sales_s3.config import (
+    OUTBOUND_INTEGRATIONS,
+    RAW,
+    STAGE,
+    CONFIG,
+    get_record_count_sql,
+    get_unload_sql
+)
 
 
 log = logging.getLogger("airflow.task")
+
 default_args = {
     "owner": get_owner("data_platform"),
     "retries": 1,
@@ -86,9 +60,13 @@ def main():
     def start_task():
         log.info("Starting the DAG")
 
-    @task
+    @task(trigger_rule="none_failed")
     def end_task():
         log.info("Ending the DAG")
+
+    @task(trigger_rule="none_failed")
+    def finish_unload():
+        log.info("Finishing Data")
 
     dbt_build = DbtCoreOperator(
         task_id="dbt_build",
@@ -96,16 +74,69 @@ def main():
         on_failure_callback=dbt_post_execution_callback,
         on_success_callback=dbt_post_execution_callback,
     )
+
+    @branch_task()
+    def validate_table_count(task_group: str, snowflake_results: list[dict], keep_files_if_empty: bool = False):
+        """
+        Branch task to check the record count in Snowflake tables.
+
+        Args:
+            task_group (str): The task group ID to which this task belongs.
+            snowflake_results (list[dict]): Results from the Snowflake query.
+            keep_if_empty (bool): If True, will not delete files if the source table is empty
+
+        Returns:
+            str: The task ID to execute next based on the record count.
+        """
+
+        logging.info("Checking record count in Snowflake tables")
+
+        snowflake_results = snowflake_results[0]
+        result_count = snowflake_results.get("RECORD_COUNT", 0)
+
+        if result_count > 0:
+            log.info(f"Table has {result_count} records, deleting existing files before proceeding.")
+            return f"{task_group}.list_files_to_delete"
+        elif not keep_files_if_empty:
+            log.info("Table is empty, but there is no rule to keep files.")
+            return f"{task_group}.list_files_to_delete"
+        else:
+            log.info("Table is empty, keeping files as per configuration.")
+            return "end_task"
+
     tgs = []
+
     for table, config in CONFIG.items():
+
         group_id = f"{table}_s3_operations"
+
         with TaskGroup(group_id=group_id) as tg:
+
             files_to_delete = S3ListOperator(
                 task_id="list_files_to_delete",
                 bucket="{{ var.value.get('s3_bucket') }}",
                 prefix=f"looker_exports/{config['s3_path']}/{table}*",
                 aws_conn_id="s3_conn",
                 apply_wildcard=True,
+            )
+
+            check_table_count = SnowflakeOperator(
+                task_id="check_table_count",
+                sql=get_record_count_sql(
+                    table=table,
+                    database=OUTBOUND_INTEGRATIONS,
+                    schema=config["schema"]
+                ),
+                snowflake_conn_id="snowflake_load_conn",
+                schema="API",
+                database=RAW,
+                do_xcom_push=True,
+            )
+
+            t_validate_table_count = validate_table_count(
+                snowflake_results=f"{{{{ ti.xcom_pull(task_ids='{group_id}.check_table_count') }}}}",
+                keep_files_if_empty=config.get("keep_files_if_empty", False),
+                task_group=group_id
             )
 
             delete_files = S3DeleteObjectsOperator(
@@ -117,20 +148,22 @@ def main():
 
             unload_data = SnowflakeOperator(
                 task_id="unload_data",
-                sql=sql.format(
-                    stage=STAGE,
-                    s3_path=config["s3_path"],
-                    db=OUTBOUND_INTEGRATIONS,
-                    schema=config["schema"],
+                sql=get_unload_sql(
                     table=table,
+                    s3_path=config["s3_path"],
                     file_format=config["file_format"],
+                    stage=STAGE,
+                    db=OUTBOUND_INTEGRATIONS,
+                    schema=config["schema"]
                 ),
                 snowflake_conn_id="snowflake_load_conn",
                 schema="API",
                 database=RAW,
             )
 
+            check_table_count >> t_validate_table_count >> files_to_delete
             files_to_delete >> delete_files >> unload_data
+
         tgs.append(tg)
 
     start_task() >> dbt_build >> tgs >> end_task()
