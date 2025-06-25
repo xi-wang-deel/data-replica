@@ -106,7 +106,7 @@ class SnowflakeToSalesforceOperator(BaseOperator):
         self.model_name = model_name
         self.salesforce_object = salesforce_object
         self.operation = operation
-        self.max_csv_size = 70 * 1024 * 1024  # 70 MB max approximately
+        self.max_csv_size = 50 * 1024 * 1024  # 50 MB max approximately
         self.field_size_limit = 100000000
         self.AUTH_URL = (
             f"https://{SALESFORCE_SANDBOX}.my.salesforce.com/services/oauth2/token"
