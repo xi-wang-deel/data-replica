@@ -284,6 +284,22 @@ explore: fact_partner_portal_relationships {
   }
 }
 
+explore: fact_partner_portal_agreements {
+  label: "Partner Portal Agreements"
+  group_label: "Connectivity - Partner Portals"
+  from: fact_partner_portal_agreements
+  view_label: "» Partner Portal Agreements"
+  description: "This models shows Partner Portal agreements for Deel's partner organizations."
+
+  join: partner_organization {
+    from: dim_organization
+    relationship: one_to_many
+    view_label: "Partner Organization Details"
+    type: left_outer
+    sql_on: ${partner_organization.organization_id} = ${fact_partner_portal_agreements.organization_id} ;;
+  }
+}
+
 explore: fact_api_requests {
   label: "API Activity"
   group_label: "Connectivity - API"
