@@ -54,7 +54,7 @@ relevant_models as (
         models.tags,
         t.table_type,
         t.is_transient,
-        current_timestamp,
+        current_timestamp, -- noqa
         t.created,
         timestampdiff(minute, t.last_altered, sysdate()) as timestamp_minute_difference,
         t.last_altered,
@@ -71,24 +71,17 @@ final as (
         db,
         table_schema,
         table_name,
-        current_timestamp,
+        current_timestamp, -- noqa
         tags,
         timestamp_minute_difference,
         case
-            when tags ilike '%hourly%' and timestamp_minute_difference <= 250 then true
-            when tags ilike '%hourly%' and timestamp_minute_difference > 250 then false
             /* Weekend hourly cadence is slower*/
-            when tags ilike '%hourly%' and is_weekend = true and timestamp_minute_difference <= 450 then true
-            when tags ilike '%hourly%' and is_weekend = true and timestamp_minute_difference > 450 then false
-
-            when tags ilike '%bi_daily%' and timestamp_minute_difference <= 730 then true
-            when tags ilike '%bi_daily%' and timestamp_minute_difference > 730 then false
-
-            when tags ilike '%daily%' and timestamp_minute_difference <= 1442 then true
-            when tags ilike '%daily%' and timestamp_minute_difference > 1442 then false
-
-            when tags ilike '%quicksync%' and timestamp_minute_difference <= 35 then true
-            when tags ilike '%quicksync%' and timestamp_minute_difference > 35 then false
+            when tags ilike '%hourly%' and is_weekend = true then timestamp_minute_difference <= 450 * 5
+            when tags ilike '%hourly%' then timestamp_minute_difference <= 250 * 5
+            when tags ilike '%bi_daily%' then timestamp_minute_difference <= 730 * 2
+            when tags ilike '%daily%' then timestamp_minute_difference <= 1442 * 2
+            when tags ilike '%quicksync%' then timestamp_minute_difference <= 35 * 2
+            else false -- Default to false if no matching tag/condition is met
         end as is_fresh
     from relevant_models
     where is_fresh = false

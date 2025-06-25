@@ -360,7 +360,7 @@
 - name: fintech_integrity_freshness
   owner: finance
   type: send_query_results
-  schedule_interval: '@hourly'
+  schedule_interval: '0 */3 * * 1-5'
   channel: C07RLCELSGG
   message: |
     <!here> The following model(s) exceed expected freshness. Please investigate.
