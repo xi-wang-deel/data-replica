@@ -12,11 +12,11 @@ with final as (
         uid,
         id,
         account_id,
-        organization_id,
-        contract_id,
+        organization_id::int::text as organization_id,
+        contract_id::int::text as contract_id,
         'CORE' as crediting_owner_type,
         credited_owner_id as crediting_owner_id,
-        revenue_stream_id,
+        revenue_stream_id::int::text as revenue_stream_id,
 
         -- Strings
         company_name,

@@ -2,7 +2,7 @@
 {{ config(
     materialized = 'table',
     schema = 'sales',
-    tags = ['daily']
+    tags = ['salesforce']
 ) }}
 
 with deel_it_bookings as (
