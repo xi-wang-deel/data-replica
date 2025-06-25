@@ -342,10 +342,14 @@ main_join as (
         ba_contract_benefits.estimated_enrolled_at,
         ba_contract_benefits.deleted_at,
         iff(
-            ba_contract_benefits.estimated_enrolled_at is not null,
-            greatest_ignore_nulls(ba_contract_benefits.offered_at, contracts.start_date),
+            ba_contract_benefits.estimated_enrolled_at is not null -- If the benefit has been enrolled
+            or ( -- Or the contract start date / offering date is in the future and the benefit has not been opted-out / expired
+                greatest_ignore_nulls(ba_contract_benefits.offered_at, contracts.start_date)::date > current_date
+                and ba_contract_benefits.status not in ('OPTED_OUT_PENDING_PROCESS', 'OPTED_OUT', 'EXPIRED')
+            ),
+            greatest_ignore_nulls(ba_contract_benefits.offered_at, contracts.start_date), -- Then return the greatest between offering / contract start date
             null
-        ) as start_at,
+        ) as start_at, -- Name can be misleading because it implies enrollment. Name change in-progress in another re-factoring PR
         least_ignore_nulls(
             ba_contract_benefits.offering_ended_at, ba_contract_benefits.effective_to, contracts.contract_end_date, ba_contract_benefits.ended_at
         ) as ended_or_opted_out_at,
