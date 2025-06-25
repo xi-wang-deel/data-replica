@@ -591,6 +591,35 @@
         where task_source_type in ('GSC_CC_CHURNED_CLIENTS_AUTOMATED_SURVEY_EMAIL', 'MANUAL_FOLLOW_UP_CALL', 'MANUAL_FOLLOW_UP_CLOSURE_EMAIL')
     ),
 
+    payroll_cycle as (
+        -- event to flag if an organizations created more than 10 support cases per cycle
+        select
+            date_trunc('month', fpc.cycle_end_date) as cycle_end_month,
+            fpp.client_organization_name as organization_name,
+            fpp.client_organization_id as organization_id,
+            count(
+                distinct
+                case
+                    when
+                        not fosc.is_outbound
+                        and fosc.final_group_category = 'Payroll'
+                        then fosc.support_case_id
+                end
+            ) as total_inbound_payroll_support_cases
+        from {{ ref('fact_payroll_cycles') }} as fpc
+            left join {{ ref('fact_payroll_processing') }} as fpp
+                on fpc.payroll_event_id = fpp.payroll_event_id
+            left join {{ ref('fact_ops_support_cases') }} as fosc
+                on
+                    fpc.payroll_event_id = fosc.payroll_event_id
+                    and fpp.client_organization_id = fosc.organization_id
+        where
+            fpc.cycle_state = 'CLOSED'
+            and fpc.payroll_event_type = 'REGULAR'
+        group by 1, 2, 3
+        having total_inbound_payroll_support_cases >= 10
+    ),
+
     -----------------------
     -----------------------
 
@@ -1330,6 +1359,24 @@
                 'Task updated at', task_updated_at
             ) as meta_data
         from workbench_task_enriched
+
+        union all
+
+        select
+            'Payroll Support Cases > 10' as event,
+            cycle_end_month as timestamp,
+            organization_id,
+            null as profile_id,
+            (regexp_replace(cycle_end_month, '[^0-9_]') || organization_id)::int as tech_id,
+            null as events_count,
+            'https://admin.deel.network/organizations/' || organization_id as admin_link,
+            object_construct(
+                'Total support cases', total_inbound_payroll_support_cases,
+                'Organization ID', organization_id,
+                'Organization name', organization_name,
+                'Cycle end month', cycle_end_month
+            ) as meta_data
+        from payroll_cycle
     )
 
     select
