@@ -221,7 +221,7 @@ class GoogleSheetClient(BaseHook):
         Convert a string to snake case to make it snowflake column name compatible.
         """
         # replace all hypens with space and brackets with space
-        name = name.replace("-", " ").replace("(", " ").replace(")", " ")
+        name = name.replace("-", " ").replace("(", " ").replace(")", " ").replace("_", " ")
 
         # Remove all special characters except letters, numbers, and spaces
         name = re.sub(r'[^A-Za-z0-9 ]+', "", name)
