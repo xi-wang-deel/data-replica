@@ -29,24 +29,24 @@ with final as (
         ote,
 
         -- Numerics
-        min as min_point_comp,
+        min::float as min_point_comp,
         _row,
-        country_tier,
-        mid as mid_point_comp,
-        max as max_point_comp,
+        country_tier::number as country_tier,
+        mid::float as mid_point_comp,
+        max::float as max_point_comp,
 
         -- Booleans
 
         -- Dates
 
         -- Timestamps
-        _fivetran_synced
+        inserted_at as _fivetran_synced
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('google_sheets', 'compensation_ranges') }}
+    from {{ source('google_sheets_inhouse_ingestion', 'compensation_ranges') }}
 )
 
 select *
