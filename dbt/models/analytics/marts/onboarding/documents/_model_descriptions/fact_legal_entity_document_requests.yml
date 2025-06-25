@@ -103,3 +103,7 @@ models:
       - name: legal_entity_document_requirements_product_type
         description: |
           {{ doc("stg_deel_public__legal_entity_document_requirements__product_type") }}
+
+      - name: ai_review_result
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submissions__ai_review_result") }}

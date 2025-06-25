@@ -26,6 +26,7 @@ with final as (
         rejection_reason,
         status,
         source,
+        ai_review_result,
 
         -- Numerics
 
@@ -37,9 +38,7 @@ with final as (
         created_at,
         updated_at,
         archived_at,
-        reviewed_at,
-        _fivetran_synced
-
+        reviewed_at
         -- Semi-structured data
     from {{ source('deel_public', 'legal_entity_document_submissions') }}
     where

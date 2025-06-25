@@ -178,3 +178,7 @@ models:
       - name: legal_entity_document_submission_created_at
         description: |
           {{ doc("dim_organization_document_status__legal_entity_document_submission_created_at") }}
+
+      - name: ai_review_result
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submissions__ai_review_result") }}

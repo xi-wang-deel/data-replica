@@ -27,6 +27,7 @@ with final as (
         document_submissions.submission_reason,
         document_submissions.rejection_reason,
         document_submissions.source as submission_source,
+        document_submissions.ai_review_result[0]::varchar as ai_review_result,
         dim_user.email as reviewed_by_user_email,
         dim_profile.email as submitted_by_profile_email,
 

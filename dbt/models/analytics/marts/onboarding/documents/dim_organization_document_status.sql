@@ -56,6 +56,7 @@ final as (
         leds.rejection_reason,
         leds.reviewed_by_user_id,
         leds.status,
+        leds.ai_review_result[0]::varchar as ai_review_result,
         leds.submission_reason,
         leds.submitted_by_profile_id,
         leds.source as submission_source,

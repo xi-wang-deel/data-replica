@@ -132,6 +132,12 @@ view: fact_legal_entity_document_requests {
     description: "Notes how the user submitted the file"
   }
 
+  dimension: ai_review_result {
+    type: string
+    sql: ${TABLE}.ai_review_result ;;
+    description: "Indicates the result of the AI review"
+  }
+
   dimension: rejection_reason {
     type: string
     sql: ${TABLE}.rejection_reason ;;

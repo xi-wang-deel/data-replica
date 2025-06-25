@@ -75,6 +75,6 @@ models:
         description: |
           {{ doc("stg_deel_public__legal_entity_document_submissions__updated_at") }}
 
-      - name: _fivetran_synced
+      - name: ai_review_result
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_submissions__fivetran_synced") }}
+          {{ doc("stg_deel_public__legal_entity_document_submissions__ai_review_result") }}

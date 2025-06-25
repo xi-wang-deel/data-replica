@@ -59,6 +59,6 @@ when the document was reviewed
 when was the last update of the entry
 {% enddocs %}
 
-{% docs stg_deel_public__legal_entity_document_submissions__fivetran_synced %}
-x
+{% docs stg_deel_public__legal_entity_document_submissions__ai_review_result %}
+AI response from FirstWork
 {% enddocs %}
