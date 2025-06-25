@@ -104,6 +104,24 @@
   exclude_columns:
     - dsp_country
 
+- name: amazon_dsp_deel_au_timesheet_report
+  description: Send Deel Australia DSP timesheet report to Amazon SFTP bucket on weekly basis
+  owner: data_platform
+  schedule_interval: '0 12 * * 4' # Every Thursday at 1200 UTC
+  secret: AMAZON_DEEL_AU_SFTP
+  schema: dbt_customer_analytics
+  table: deel_dsp_timesheet_report
+  sftp_folder_name: ""
+  file_prefix: deel_au_timesheet_report
+  date_format: "%Y%m%d"
+  encrypt_data: true
+  data_filters:
+    - dsp_country='australia'
+    - date_trunc('day', pay_period_start_date::date) = dateadd(day, -11, current_date::date)
+    - date_trunc('day', pay_period_end_date::date) = dateadd(day, -5, current_date::date)
+  exclude_columns:
+    - dsp_country
+
 
 - name: amazon_dsp_deel_nl_payroll_report
   description: Send Deel Netherlands DSP payroll report to Amazon SFTP bucket

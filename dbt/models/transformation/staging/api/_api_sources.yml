@@ -85,6 +85,7 @@ sources:
       - name: jira_audit_logs
       - name: zd_ticket_audit_logs
       - name: api_audit_log
+      - name: jiffy_trc
 
   - name: slack_api
     database: RAW
