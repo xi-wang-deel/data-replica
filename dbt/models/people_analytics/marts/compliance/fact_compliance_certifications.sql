@@ -1,4 +1,4 @@
--- fact_compliance_certification
+-- fact_compliance_certifications
 
 {{
   config(
@@ -167,9 +167,9 @@ standard_courses as (
         enrollment_date,
         completion_date,
         percentage,
-        dateadd(day, 365, completion_date) as to_renew_in,
+        dateadd(day, 365, completion_date) as renewal_date,
         case
-            when current_date() > to_renew_in then 'Overdue'
+            when current_date() > renewal_date then 'Overdue'
             when percentage = 100 then 'Completed'
             when percentage > 0 then 'In Progress'
             else 'Not Started'
@@ -197,8 +197,8 @@ final as (
         s.source,
         s.enrollment_date,
         s.completion_date,
-        s.to_renew_in,
-        coalesce(s.status, 'Not Started') as status
+        s.renewal_date,
+        coalesce(s.status, 'Not Started') as course_status
     from workers_courses as w
         left join standard_courses as s on w.worker_id = s.worker_id and w.course_name = s.course_name
 )

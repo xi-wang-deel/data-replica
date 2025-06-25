@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: fact_compliance_certification
+  - name: fact_compliance_certifications
     config:
       group: people
     description: |
@@ -55,7 +55,7 @@ models:
       
       - name: course_name
         description: |
-          {{ doc('fact_compliance_certification__course_name') }}
+          {{ doc('fact_compliance_certifications__course_name') }}
         tests:
           - accepted_values:
               values: ['Anti-Corruption', 'Anti-Money Laundering', 'Risk Reporting', 'Privacy and Data Protection', 'Code of Conduct Policy', 'Acceptable Use Policy']
@@ -69,7 +69,7 @@ models:
 
       - name: course_category
         description: |
-          {{ doc('fact_compliance_certification__course_category') }}
+          {{ doc('fact_compliance_certifications__course_category') }}
         tests:
           - accepted_values:
               values: ['Compliance at Deel', 'Deel Policies']
@@ -83,7 +83,7 @@ models:
 
       - name: source
         description: |
-          {{ doc('fact_compliance_certification__source') }}
+          {{ doc('fact_compliance_certifications__source') }}
         tests:
           - accepted_values:
               values: ['Big DOT', 'Deel Journeys', 'Deel Learning - Single Courses', 'Safeguard', 'Atlantic Money', 'EAG']
@@ -93,19 +93,19 @@ models:
 
       - name: enrollment_date
         description: |
-          {{ doc('fact_compliance_certification__enrollment_date') }}
+          {{ doc('fact_compliance_certifications__enrollment_date') }}
 
       - name: completion_date
         description: |
-          {{ doc('fact_compliance_certification__completion_date') }}
+          {{ doc('fact_compliance_certifications__completion_date') }}
       
-      - name: to_renew_in
+      - name: renewal_date
         description: |
-          {{ doc('fact_compliance_certification__to_renew_in') }}
+          {{ doc('fact_compliance_certifications__renewal_date') }}
 
-      - name: status
+      - name: course_status
         description: |
-          {{ doc('fact_compliance_certification__status') }}
+          {{ doc('fact_compliance_certifications__course_status') }}
         tests:
           - accepted_values:
               values: ['Completed', 'In Progress', 'Not Started', 'Overdue']
