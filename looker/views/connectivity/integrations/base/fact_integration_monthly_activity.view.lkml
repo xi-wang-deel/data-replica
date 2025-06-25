@@ -90,6 +90,24 @@ view: fact_integration_monthly_activity {
     For ATS integrations 3-month rolling activity is applied. For other integrations, monthly activity is applied."
   }
 
+  dimension: is_sync_based_integration {
+    type: yesno
+    sql: ${TABLE}.is_sync_based_integration ;;
+    description: "Indicates whether the integration requires ongoing syncs (e.g. HRIS, ATS, Accounting)."
+  }
+
+  dimension: is_hris_gp_synced {
+    type: yesno
+    sql: ${TABLE}.is_hris_gp_synced ;;
+    description: "True if any GP-related HRIS resources were synced in a month."
+  }
+
+  dimension: is_hris_non_gp_synced {
+    type: yesno
+    sql: ${TABLE}.is_hris_non_gp_synced ;;
+    description: "True if any non-GP HRIS resources were synced in a month."
+  }
+
   dimension: is_accounting_integration_churned {
     type: yesno
     sql: ${TABLE}.is_accounting_integration_churned ;;
@@ -113,6 +131,12 @@ view: fact_integration_monthly_activity {
     ]
     description: "The month of activity."
 
+  }
+
+  dimension: monthly_first_sync_date {
+    type: date
+    sql: ${TABLE}.monthly_first_sync_date ;;
+    description: "Date when the integration was first synced in a given month."
   }
 
   dimension_group: first_active_month {

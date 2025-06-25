@@ -105,6 +105,34 @@ view: +fact_integration_monthly_activity {
     description: "Count unique active integrations that is partner built."
   }
 
+  measure: count_hris_integrations_syncing_both {
+    type: count_distinct
+    group_label: "HRIS Integrations"
+    sql: ${integration_id} ;;
+    filters: [is_hris_gp_synced: "yes", is_hris_non_gp_synced: "yes"]
+    drill_fields: [detail*]
+    description: "Count unique active integrations that sync gp and non-gp resources."
+  }
+
+  measure: count_hris_integrations_gp_sync_only {
+    type: count_distinct
+    group_label: "HRIS Integrations"
+    sql: ${integration_id} ;;
+    filters: [is_hris_gp_synced: "yes", is_hris_non_gp_synced: "no"]
+    drill_fields: [detail*]
+    description: "Count unique active integrations with gp syncs only."
+  }
+
+  measure: count_hris_integrations_non_gp_sync_only {
+    type: count_distinct
+    group_label: "HRIS Integrations"
+    sql: ${integration_id} ;;
+    filters: [is_hris_gp_synced: "no", is_hris_non_gp_synced: "yes"]
+    drill_fields: [detail*]
+    description: "Count unique active integrations with non-gp syncs only."
+  }
+
+
   measure: count_organizations {
     type: count_distinct
     sql: ${organization_id} ;;
