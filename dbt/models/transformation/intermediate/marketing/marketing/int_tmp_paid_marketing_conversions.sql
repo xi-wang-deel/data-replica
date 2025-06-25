@@ -6,7 +6,7 @@
     tags = ['bi_daily']
 ) }}
 
-{% set opportunity_types = ['new_logo', 'expansion', 'cross_sell'] %}
+{% set opportunity_types = ['new_logo', 'expansion', 'cross_sell', 'returning_logo', 'no_products'] %}
 
 -- Import CTEs
 with date_base as (
