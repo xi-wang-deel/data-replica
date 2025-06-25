@@ -6,12 +6,12 @@ include: "/looker/views/deel_it/*/*.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/connectivity/integrations/base/fact_integrations.view.lkml"
 include: "/looker/views/connectivity/integrations/refined/+fact_integrations.view.lkml"
-
+include: "/looker/views/data/base/dim_deelers_categorization.view.lkml"
 
 # restrict PII fields
 access_grant: pii_field_access {
   user_attribute: can_access_pii_data
-  allowed_values: ["yes"] 
+  allowed_values: ["yes"]
 }
 
 ################
@@ -28,7 +28,7 @@ explore: fact_deel_it_acquisition_monthly {
 
 explore: fact_deel_it_assignments {
   view_label: "» Deel IT Assignments"
-  description: "Explore for all Deel IT equipment assignments. An assignment is "
+  description: "Explore for all Deel IT equipment assignments. We assign equipment etc to users as a core business of Deel IT "
 
   join: dim_deel_it_users {
     view_label: "Deel IT Users"
@@ -38,11 +38,24 @@ explore: fact_deel_it_assignments {
     sql_on: ${fact_deel_it_assignments.user_id} = ${dim_deel_it_users.user_id} ;;
     fields: [
       dim_deel_it_users.user_name,
-      dim_deel_it_users.is_manager,
-      dim_deel_it_users.work_email_address
+      dim_deel_it_users.work_email_address,
+      dim_deel_it_users.personal_email_address,
+      dim_deel_it_users.hardware_policy_name,
+      dim_deel_it_users.deel_hris_profile_uuid
     ]
   }
 
+  join: dim_deelers_categorization {
+    view_label: "Deelers"
+
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_deelers_categorization.hris_employment_id} = ${dim_deel_it_users.deel_hris_profile_uuid} ;;
+    fields: [
+      dim_deelers_categorization.manager_work_email,
+      dim_deelers_categorization.department
+    ]
+  }
 }
 
 explore: fact_deel_it_arr_contributions {
