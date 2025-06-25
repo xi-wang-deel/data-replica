@@ -49,6 +49,8 @@ final as (
         tal.transaction_line_id,
         t.journal_entry_id,
         nsacc.parent_account_number,
+        t.reversal_transaction_id,
+
         -- Strings
         nsacc.account_description,
         nsacc.account_name,

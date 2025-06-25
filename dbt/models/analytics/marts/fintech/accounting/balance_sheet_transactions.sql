@@ -14,6 +14,8 @@ with final as (
         transaction_id,
         journal_entry_id,
         parent_account_number,
+        reversal_transaction_id,
+
         -- Strings
         account_name,
         account_type,

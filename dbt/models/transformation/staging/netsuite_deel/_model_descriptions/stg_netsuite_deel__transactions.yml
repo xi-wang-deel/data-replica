@@ -37,6 +37,10 @@ models:
         description: |
           {{ doc("stg_netsuite_deel__transactions__created_by_employee_id") }}
 
+      - name: reversal_transaction_id
+        description: |
+          {{ doc("stg_netsuite_deel__reversal_transaction_id") }}          
+
       - name: type
         description: |
           {{ doc("stg_netsuite_deel__transactions__type") }}

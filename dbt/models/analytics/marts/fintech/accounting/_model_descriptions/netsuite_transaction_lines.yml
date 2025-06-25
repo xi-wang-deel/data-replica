@@ -48,6 +48,10 @@ models:
           {{ doc("stg_netsuite_deel__transaction_lines__entity_id") }}
         data_type: varchar
 
+      - name: reversal_transaction_id
+        description: |
+          {{ doc("stg_netsuite_deel__reversal_transaction_id") }}
+
       - name: external_id_prefix
         description: |
           {{ doc("int_netsuite_transaction_lines__external_id_prefix") }}

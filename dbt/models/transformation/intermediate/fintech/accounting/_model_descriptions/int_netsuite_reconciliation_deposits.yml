@@ -39,6 +39,10 @@ models:
         description: |
           {{ doc("int_deposits__recipient_legal_entity_id") }}
 
+      - name: reversal_transaction_id
+        description: |
+          {{ doc("stg_netsuite_deel__reversal_transaction_id") }}
+
       - name: ns_created_by_email
         description: |
           {{ doc("int_netsuite_transaction_lines__created_by_email") }}          

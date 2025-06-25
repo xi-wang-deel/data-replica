@@ -21,7 +21,7 @@ with final as (
         createdby as created_by_employee_id,
         postingperiod as posting_period_id,
         entity as entity_id,
-
+        reversal as reversal_transaction_id,
         -- Strings
         custbody_deel_link_to_inv as link_to_inv,
         type,
@@ -37,7 +37,7 @@ with final as (
 
         -- Timestamps
         createddate as created_at,
-        _fivetran_synced,
+        _fivetran_synced
 
 
 

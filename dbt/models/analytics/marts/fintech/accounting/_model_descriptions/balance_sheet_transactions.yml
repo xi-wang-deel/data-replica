@@ -28,6 +28,10 @@ models:
         description: |
           {{ doc("int_netsuite_transaction_lines__parent_account_number") }}
 
+      - name: reversal_transaction_id
+        description: |
+          {{ doc("stg_netsuite_deel__reversal_transaction_id") }}
+
       - name: account_subsidiary_name
         description: |
           {{ doc("int_netsuite_transaction_lines__account_subsidiary_name") }}

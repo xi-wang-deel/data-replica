@@ -21,6 +21,7 @@ with final as (
         organization_id,
         internal_org_id,
         transaction_entity_id,
+        reversal_transaction_id,
         entity_id,
         -- Strings
         account_description,

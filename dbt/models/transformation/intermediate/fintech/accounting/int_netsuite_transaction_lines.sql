@@ -34,6 +34,7 @@ final as (
         tl.transaction_line_invoice_id,
         tl.subsidiary_id,
         t.entity_id as transaction_entity_id,
+        t.reversal_transaction_id,
         custentity_deel_legacy_id as legacy_profile_id,
         cu.external_id_type as customer_external_id_type,
         cu.external_id as customer_external_id,
@@ -53,6 +54,7 @@ final as (
             when cu.details_external_id is null then regexp_substr(et.external_id, '[0-9]+')
             else regexp_substr(cu.details_external_id, '[0-9]+')
         end as internal_org_id,
+
 
         -- Strings
         nsacc.account_description,

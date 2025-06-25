@@ -598,8 +598,6 @@ final as ( /* add categorical fields and booleans descriptions */
                     then '04.01 netsuite only: refund without invoice_id'
                 when source = 'netsuite' and ns_invoice_id is null then '04.01 netsuite only: without invoice_id'
                 when source = 'netsuite' and is_parent_invoice = true then '04.02 netsuite only: ns input is parent invoice'
-                when source = 'netsuite' and ns_only_invoice_status in ('credited', 'pending')
-                    then '04.03 netsuite only: not paid invoice | credited, pending'
                 when source = 'netsuite' and ns_only_invoice_status in ('failed', 'cancelled')
                     then '04.03 netsuite only: not paid invoice | failed, cancelled'
                 when source = 'netsuite' then '04.00 netsuite only'

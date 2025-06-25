@@ -24,6 +24,10 @@ NetSuite currency id
 NetSuite external id
 {% enddocs %}
 
+{% docs stg_netsuite_deel__reversal_transaction_id %}
+Netsuite transaction_id that pairs the reversal
+{% enddocs %}
+
 {% docs stg_netsuite_deel__transactions__type %}
 NetSuite type
 {% enddocs %}

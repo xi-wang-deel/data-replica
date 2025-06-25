@@ -14,6 +14,7 @@ with data_union as ( /* union JE and FX revaluations */
         cast(unique_key as string) as unique_key,
         transaction_id,
         journal_entry_id,
+        reversal_transaction_id,
 
         account_number,
         year(transaction_date) as transaction_year,
@@ -46,6 +47,7 @@ with data_union as ( /* union JE and FX revaluations */
         cast(unique_key as string) as unique_key,
         transaction_id,
         journal_entry_id,
+        reversal_transaction_id,
 
         account_number,
         year(transaction_date) as transaction_year,
@@ -80,6 +82,7 @@ final as (
         transaction_id,
         journal_entry_id,
         parent_account_number,
+        reversal_transaction_id,
         -- Strings
         account_name,
         account_type,
