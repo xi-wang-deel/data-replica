@@ -260,12 +260,13 @@ class Snowflake:
         table_name: str,
         col_name: str,
         role: str = None,
+        data_type: str = "VARCHAR",
     ):
         """
         Add missing column in table
         """
         qry = f"""
-        ALTER TABLE {database}.{schema_name}.{table_name} ADD COLUMN {col_name} VARCHAR
+        ALTER TABLE {database}.{schema_name}.{table_name} ADD COLUMN IF NOT EXISTS {col_name} {data_type}
         """
         with self._snowflake_connection() as con:
             logging.info("Adding Column : ")
@@ -1078,6 +1079,21 @@ class Snowflake:
                 f". Error on creation the Snowflake stream {full_snowflake_stream_name}"
                 f". Details: {ex}."
             )
+
+    def cast_columns_to_text(self, db: str, schema: str, table_name: str, role: str = None, warehouse: str = None):
+        ddl_query = f"""
+            SELECT
+            'create or replace table {db}.{schema}.{table_name} AS select ' ||
+            listagg('cast("' || column_name || '" AS text) AS "' || column_name || '"', ', ')
+                within group (order by ordinal_position) ||
+            ' from {db}.{schema}.{table_name};'
+            AS ddl
+            from {db}.information_schema.columns
+            WHERE table_schema = upper('{schema}')
+            AND table_name = upper('{table_name}')
+        """
+        query = self.execute_query(query=ddl_query, returns_results=True, role=role, warehouse=warehouse)[0]["DDL"]
+        self.execute_query(query=query, role=role, warehouse=warehouse)
 
 
 sf_prod_conn = Snowflake(account="prod")

@@ -1,0 +1,6 @@
+- name: jiffy_trc
+  schedule_interval: 5 4 * * 1
+  s3_bucket: deel-data-import
+  file_path: jiffi/
+  file_pattern: ".*_ts_report_WE.*.csv"
+  stage_name: jiffy
