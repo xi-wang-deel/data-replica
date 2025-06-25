@@ -178,6 +178,17 @@ explore: dim_deel_employees_hris_cleaned {
     }
   }
 
+  explore: fact_compliance_certifications {
+    label: "Learning"
+    view_label: "Compliance Certification"
+
+    join: dim_deel_employees_hris_cleaned {
+      view_label: "Worker Data"
+      relationship: many_to_one
+      sql_on: ${fact_compliance_certifications.worker_id} = ${dim_deel_employees_hris_cleaned.worker_id} ;;
+    }
+  }
+
   ### SHARED SCHEMA EXPLORES ###
   
 explore: fact_internal_department_costs {
