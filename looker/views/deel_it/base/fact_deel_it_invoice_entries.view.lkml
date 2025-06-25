@@ -52,10 +52,18 @@ view: fact_deel_it_invoice_entries {
     description: "UUID for the hofy subsidiary that is making the sales"
   }
 
-  dimension: id {
+  dimension: invoice_entry_id_generated {
     primary_key: yes
+    label: "Invoice Entry ID (PK with deferral)"
     type: string
-    label: "Invoice Entry ID (PK)"
+    group_label: "IDs"
+    sql: ${TABLE}.invoice_entry_id_generated;;
+    description: "This is largely for invoice entries with deferred billing as we have 'deferred', and thus, repeated a single entry into the number of fanned months. "
+  }
+
+  dimension: id {
+    type: string
+    label: "Invoice Entry ID (non-deferred, can repeat if using revenue usd )"
     group_label: "IDs"
     sql: ${TABLE}.id ;;
     description: "Primary key"
@@ -329,16 +337,10 @@ view: fact_deel_it_invoice_entries {
     sql: ${TABLE}.quantity ;;
     description: "Usually 1, this is the quantity of items being invoiced for. E.g. SaaS license we say how many seats here."
   }
-
-  dimension: revenue {
-    type: number
-    group_label: "Revenue"
-    sql: ${TABLE}.revenue ;;
-    description: "Revenue realised from this invoice entry"
-  }
-
+  
   dimension: revenue_eur {
     type: number
+    label: "Revenue EUR" 
     group_label: "Revenue"
     sql: ${TABLE}.revenue_eur ;;
     description: "Revenue realised from this invoice entry in EUR"
@@ -346,6 +348,7 @@ view: fact_deel_it_invoice_entries {
 
   dimension: revenue_gbp {
     type: number
+    label: "Revenue GBP" 
     group_label: "Revenue"
     sql: ${TABLE}.revenue_gbp ;;
     description: "Revenue realised from this invoice entry in GBP"
@@ -353,6 +356,7 @@ view: fact_deel_it_invoice_entries {
 
   dimension: revenue_usd {
     type: number
+    label: "Revenue USD" 
     group_label: "Revenue"
     sql: ${TABLE}.revenue_usd ;;
     description: "Revenue realised from this invoice entry in USD"
@@ -449,12 +453,6 @@ view: fact_deel_it_invoice_entries {
     description: "The Deel revenue stream name that this invoice entry belongs to — is used for revenue reporting."
   }
 
-  dimension: invoice_entry_id_generated {
-    type: string
-    group_label: "IDs"
-    sql: ${TABLE}.invoice_entry_id_generated;;
-    description: "This is largely for invoice entries with deferred billing as we have 'deferred', and thus, repeated a single entry into the number of fanned months. "
-  }
 
   dimension: deel_organization_uuid {
     type: string
@@ -500,8 +498,8 @@ view: fact_deel_it_invoice_entries {
 
   dimension_group: revenue_date {
     type: time
-    label: "Revenue Dates"
-    group_label: "Invoice"
+    label: "Revenue"
+    group_label: "Revenue Date"
     timeframes: [
       date,
       week,
@@ -516,10 +514,8 @@ view: fact_deel_it_invoice_entries {
   dimension_group: created_at {
     type: time
     label: "Created "
-    group_label: "Invoice"
+    group_label: "Invoice Created Date"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -550,10 +546,8 @@ view: fact_deel_it_invoice_entries {
   dimension_group: invoice_date {
     type: time
     label: "Invoice "
-    group_label: "Invoice"
+    group_label: "Invoice Date"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,

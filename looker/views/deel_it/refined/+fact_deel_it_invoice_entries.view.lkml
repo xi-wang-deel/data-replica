@@ -43,5 +43,38 @@ view: +fact_deel_it_invoice_entries{
     value_format: "#,##0.00"
   }
 
+  measure: sum_revenue_usd {
+    label: "Revenue USD"
+    description: "Used to get the revenue amount from invoice lines. Is built to use the deferral logic by default"
+    type: sum
+    sql: ${revenue_usd} ;;
+    value_format: "#,##0.00"
+  }
+
+  measure: count_invoices {
+    label: "Count Invoices"
+    description: "Count number of distinct invoices"
+    type: count_distinct
+    sql_distinct_key: ${invoice_id} ;;
+    sql: ${invoice_id};;
+    value_format: "#"
+  }
+
+  measure: count_invoice_entries {
+    label: "Count Invoice Entries (no Deel deferral logic applied)"
+    description: "Used to count distinct invoice entries but without the deferred fan out"
+    type: count_distinct
+    sql_distinct_key: ${id} ;;
+    sql: {id} ;;
+    value_format: "#"
+  }
+
+  measure: count_invoice_entries {
+    label: "Count Invoice Entries ((no Deel deferral logic applied))"
+    description: "Used to count distinct invoice entries but without the deferred fan out"
+    type: count
+    value_format: "#"
+  }
+
   #}
 }
