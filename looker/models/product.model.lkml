@@ -254,6 +254,7 @@ explore: fact_organization_whitelabel_monthly  {
 }
 
 explore: fact_partner_portal_relationships {
+  hidden: yes
   label: "Partner Portal Relationships"
   group_label: "Connectivity - Partner Portals"
   from: fact_partner_portal_relationships
