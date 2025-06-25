@@ -326,3 +326,117 @@ UK - Skilled Worker Visa (Deel Sponsored),mob,mobility,FALSE,FALSE,OTHER,FALSE,F
 US - Consular Support - Promotion,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
 US - I-485 Filing Fees - Child Under 14 Years Old,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
 US - Consular Support (Basic),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+GP Bank File,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GL_Customized Configurations & Integrations,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GL_Base_Integrations,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+P11d_P11db,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+P11d,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GL_Base_Integrations_Standard,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GL_Base_Integrations_Premium,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GP-DEU-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GP-NLD-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GP-ITA-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GP-BEL-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GP-POL-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GP-DNK-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GP-AUT-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GP-FIN-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GP-NOR-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GP-SVN-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GP-HUN-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GP-SVK-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GP-LTU-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GP-EST-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GP-HRV-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GP-CYP-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GP-MLT-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GP-LVA-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GP-GRC-O-C-A1,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GP_Provident_Fund_Registration,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+DE-JAE,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+DE-VBG,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+DE-STATISTIC,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+DE-SCHWERB,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+DE-KSVG,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+DE-AUDIT,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+BEL-M-C-Compte individuel,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+PAY-RISK,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+SGP-O-C-Government Paid Maternity Leave,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+SGP-O-C-Year End Tax Reporting,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+SGP-O-C-Government Paid Paternity Leave,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+DNK-O-C-Leave reporting,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+DNK-O-C-Pension enrolment,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+DE_Soka_bau_maintain,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+DE_Soka_Bau_register,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+DE_Soka_bau_consulting,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+SK_vendor_contact_for_new_hire,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+SK_DC_Pension_calculation_and_payment,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+SK-O-C-statutory-payments,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GRC-O-C-Visiting the Social Security C,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GRC-O-C-Additional Non automated lodgement,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GRC-O-C-Visiting the Tax Authority,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GRC-O-C-Advance payment and loans,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GRC-O-C-Meal vouchers management,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GRC-O-C-report to the tax office monthly retention,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+GRC-O-C-Visiting the Social Security M,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+TWN-O-C-Additional-End-of-Year-Report,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+TWN-O-C-De-registration-of-employee-account,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+TWN-O-C-Statutory-insurance,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+PAYE,gp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Pension_fund_management,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-770_data_part_DP,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-UNILAV,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Payment_F24,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Annual-INAIL,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Conservation_of_LUL,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-INAIL,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Individual_CU_form,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-IRAP_ISA_Report,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Disabled_Employees_communication,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Generic_Change_Request,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-770 "AUTONOMI",it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-CU "AUTONOMI",it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-DURF and DURC: official request through the INPS website,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Opening of insurance position at INAIL,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Opening of a social security position at INPS,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-A1 (Management for posted workers),it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Management of PEC (Certified Email) on behalf of the company,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Smart Working (Remote Work) Communication to the authorities,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Payment to the authorities and to third parties on behalf of the client,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Other Ad-Hoc tasks to be quoted upon request,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Provide Employee Agreement in Italian,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Provide Employee Agreement in Italian plus English,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+IT-Company_Registration_with_Pension_Funds,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+U-PLT-10pepm,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+RRS_DEEL_IT,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+Laptop,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+SE - Standard Work Permit (SWP),it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+ED_DEEL_IT,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+CCD_DEEL_IT,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+U-IAM-DEELIT,it,deel_it,TRUE,FALSE,OTHER,FALSE,FALSE
+BYOD_DEEL_IT,it,deel_it,FALSE,FALSE,OTHER,FALSE,FALSE
+PSP-ET,lp,payroll,FALSE,FALSE,OTHER,FALSE,FALSE
+CH - B EU/EFTA Permit,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+HK - Visa extension same employer,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+Mobility_Agent_Fee,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+UK - Dependent Visa,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - E-2 Filing Fees (<25 FTE),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+EU Temporary Protection Permit (WAV) (Ukrainian Nationals Only),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+US - Consular Green Card,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+AE - Job title amendment in the standard visa,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+CO - Registration SIRE (Immigration) + RUTEC (labour) registration: any non-Colombian employee,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+UK - Skilled Worker Visa (Client Sponsored),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+AU - New Temporary Skill Shortage Visa 482 application (TSS Nomination + Visa Application),mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+DK - Work and Residence Permit,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+PL - Renewal/Extension,mob,mobility,FALSE,FALSE,OTHER,FALSE,FALSE
+PEO_Delivery Fee,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
+PEO_Payroll_Frequency,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
+PEO_Admin_fees,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
+PEO_401k_Admin_Fee,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
+PEO_COBRA_Fee,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
+PEO_Retroactive_Fees_or_Charges,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
+PEO_Late_Payment_Fee_Interest_Fee,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
+PEO_Timeco_Fee,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
+PEO_401k_Establishment_Fee,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
+PEO_Early_Termination_Fee,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
+PEO_Global_rerun,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
