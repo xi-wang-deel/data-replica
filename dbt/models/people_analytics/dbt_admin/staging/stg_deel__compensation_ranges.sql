@@ -16,7 +16,6 @@ with final as (
         -- IDs
 
         -- Strings
-        new_hire_grant_amount,
         department,
         new_hire_grant,
         trim(job_title) as job_title,
@@ -29,11 +28,12 @@ with final as (
         ote,
 
         -- Numerics
-        min::float as min_point_comp,
+        try_to_decimal(replace(replace(new_hire_grant_amount, '$'), ',')) as new_hire_grant_amount,
+        try_to_decimal(replace(replace(min, '$'), ',')) as min_point_comp,
         _row,
-        country_tier::number as country_tier,
-        mid::float as mid_point_comp,
-        max::float as max_point_comp,
+        try_to_decimal(country_tier) as country_tier,
+        try_to_decimal(replace(replace(mid, '$'), ',')) as mid_point_comp,
+        try_to_decimal(replace(replace(max, '$'), ',')) as max_point_comp,
 
         -- Booleans
 
