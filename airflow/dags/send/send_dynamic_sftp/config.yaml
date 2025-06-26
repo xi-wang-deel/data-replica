@@ -20,21 +20,6 @@
   file_delimeter: ";"
   description: send Verzuimmakelaar employees report via sftp
 
-- name: amazon_dsp_deel_be_payroll_report
-  description: Send Deel Belgium DSP payroll report to Amazon SFTP bucket
-  owner: data_platform
-  schedule_interval: '0 0 3 * *' # 3rd day of month
-  secret: AMAZON_DEEL_BE_SFTP
-  schema: dbt_customer_analytics
-  table: deel_payroll_report_test
-  sftp_folder_name: "/"
-  file_prefix: test_deel_be_payroll
-  date_format: "%Y%m%d"
-  encrypt_data: true
-  data_filters:
-    - dsp_country='belgium'
-
-
 - name: amazon_dsp_deel_it_payroll_report
   description: Send Deel Italy DSP payroll report to Amazon SFTP bucket
   owner: data_platform
@@ -129,10 +114,20 @@
   schedule_interval: '0 0 3 * *' # 3rd day of month
   secret: AMAZON_DEEL_NL_SFTP
   schema: dbt_customer_analytics
-  table: deel_payroll_report_test
+  table: deel_nl_payroll_report_test
   sftp_folder_name: "/"
-  file_prefix: test_deel_nl_payroll
+  file_prefix: deel_nl_payroll_report_test
   date_format: "%Y%m%d"
   encrypt_data: true
-  data_filters:
-    - dsp_country='netherlands'
+
+- name: amazon_dsp_deel_be_payroll_report
+  description: Send Deel Belgium DSP payroll report to Amazon SFTP bucket
+  owner: data_platform
+  schedule_interval: '0 0 3 * *' # 3rd day of month
+  secret: AMAZON_DEEL_BE_SFTP
+  schema: dbt_customer_analytics
+  table: deel_be_payroll_report_test
+  sftp_folder_name: "/"
+  file_prefix: deel_be_payroll_report_test
+  date_format: "%Y%m%d"
+  encrypt_data: true
