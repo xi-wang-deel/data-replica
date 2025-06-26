@@ -10,7 +10,7 @@ include: "/looker/views/deel_hr/*/*/*.view.lkml"
 # Specific other schemas includes, order alphabetically
 
 include: "/looker/views/contracts/eor/*/*dim_eor_contracts.view.lkml"
-
+include: "/looker/views/contracts/*/*hris_and_gp_contract_amendments.view.lkml"
 include: "/looker/views/core/*/*dim_contracts.view.lkml"
 include: "/looker/views/core/*/*contract_personal_information.view.lkml"
 include: "/looker/views/core/*/*fact_organization_monthly.view.lkml"
@@ -701,6 +701,14 @@ explore: deel_hr {
     type: left_outer
     relationship: one_to_many
     sql_on: ${dim_contract_work_location_addresses.contract_id} = ${dim_contracts.contract_id} ;;
+  }
+
+  join: hris_and_gp_contract_amendments {
+
+    view_label: "Contract Amendments (HRIS and GP)"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${hris_and_gp_contract_amendments.contract_oid} = ${dim_contracts.contract_oid} ;;
   }
 
   ####### 6. MISC: TABLES THAT ARE JOINED AT OTHER LEVELS
