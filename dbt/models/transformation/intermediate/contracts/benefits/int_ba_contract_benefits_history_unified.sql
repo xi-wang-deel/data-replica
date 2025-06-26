@@ -298,7 +298,10 @@ final as (
         main_union.ended_at,
         main_union.created_at,
         main_union.updated_at,
-        main_union.enrolled_at,
+        case
+            when lower(main_union.contract_type) = 'gp' and main_union.created_at >= '2024-11-01' then main_union.enrolled_at
+            else min_bitemporal.estimated_enrolled_at
+        end as enrolled_at,
         main_union.deleted_at,
         main_union.benefit_enrollment_window_starts_at,
         main_union.benefit_enrollment_window_ends_at,
