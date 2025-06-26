@@ -70,10 +70,6 @@ models:
       - name: is_active_in_month
         description: |
           {{ doc("int_organization_engagement_daily__is_active_in_month") }}
-
-      - name: is_onboarding_complete
-        description: |
-          {{ doc("int_cs_tech_stack_daily__is_onboarding_complete") }}
       
       - name: is_month_last_day_or_yesterday
         description: |
@@ -82,10 +78,6 @@ models:
       - name: reporting_date
         description: |
           {{ doc("int_partition_date") }}
-
-      - name: onboarding_completion_date
-        description: |
-          {{ doc("int_cs_tech_stack_daily__onboarding_completion_date") }}
       
       - name: open_opportunities
         description: |

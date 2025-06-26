@@ -35,10 +35,6 @@ models:
         description: |
           {{ doc("int_partition_date") }}
 
-      - name: onboarding_completion_date
-        description: |
-          {{ doc("int_cs_tech_stack_daily__onboarding_completion_date") }}
-
       - name: last_hris_provider_update
         description: |
           {{ doc("cs_tech_stack__last_hris_provider_update") }}
@@ -66,10 +62,6 @@ models:
       - name: is_active_in_month
         description: |
           {{ doc("int_organization_engagement_daily__is_active_in_month") }}
-
-      - name: is_onboarding_complete
-        description: |
-          {{ doc("int_cs_tech_stack_daily__is_onboarding_complete") }}
 
       - name: is_escalations_only
         description: |

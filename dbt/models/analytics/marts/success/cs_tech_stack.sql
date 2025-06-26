@@ -177,7 +177,6 @@ tech_stack_base as (
                 oe.reporting_date >= '2025-01-01'
                 or ch.csm_segment not like '%scale%'
             )
-            and oe.is_onboarding_complete
             and (
                 lower(oe.csm_name) = 'csm urgent assist'
                 or not ch.is_escalations_only
@@ -560,7 +559,6 @@ final as (
 
         -- Dates / Timestamps --
         c.reporting_date,
-        c.onboarding_completion_date,
         c.last_hris_provider_update,
         c.last_contractor_eor_provider_update,
         c.last_global_payroll_provider_update,
@@ -569,7 +567,6 @@ final as (
 
         -- Booleans --
         c.is_active_in_month,
-        c.is_onboarding_complete,
         c.is_escalations_only,
         c.is_month_last_day_or_yesterday,
         c.is_included_in_portfolio,

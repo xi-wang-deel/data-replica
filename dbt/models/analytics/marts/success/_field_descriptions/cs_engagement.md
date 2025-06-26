@@ -52,10 +52,6 @@ Boolean that flags if the reporting date corresponds to the first date of the re
 Boolean that flags if Organization was considered Active in the last day of the previous quarter from the reporting date. Organizations flagged as True are also included in reporting for target comparison purposes.
 {% enddocs %}
 
-{% docs cs_engagement__was_onboarding_complete_end_last_quarter %}
-Defines if organization had completed the onboarding process by the end of the previous quarter.
-{% enddocs %}
-
 {% docs cs_engagement__was_escalations_only_end_last_quarter %}
 Defines if the organization's CSM journey was 'Escalations Only' at the end of the previous quarter.
 {% enddocs %}
@@ -86,14 +82,6 @@ Boolean that flags whether or not the organization should have been included in 
 
 {% docs cs_engagement__is_included_in_report %}
 Boolean that flags whether or not the organization should be included in any reports (is_included_in_portfolio or (was_included_in_portfolio_end_last_quarter AND was_csm_scaled_pooled_end_last_quarter)).
-{% enddocs %}
-
-{% docs cs_engagement__onboarding_completion_date %}
-Date when the organization completed the onboarding process.
-{% enddocs %}
-
-{% docs cs_engagement__is_onboarding_complete %}
-Defines if organization has completed the onboarding process by the reporting date.
 {% enddocs %}
 
 {% docs cs_engagement__first_date_reporting_quarter %}

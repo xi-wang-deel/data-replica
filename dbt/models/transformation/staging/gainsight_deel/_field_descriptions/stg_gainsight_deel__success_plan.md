@@ -382,7 +382,7 @@ Target start date as confirmed by the OBM with the client at the commencement of
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__target_go_live_date %}
-Confirmed Target Go-live Date by Onboarding Team at the start of a project.
+Confirmed Target Go-live Date by Onboarding Team at the start of a project (defaults to OF Expected Go-Live Date in case it's not specified).
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__is_benefit_included %}

@@ -121,12 +121,12 @@ with final as (
         case
             when target_go_live_date_gc::date <= expected_first_payroll_start_date_gc::date
                 then 0
-            else datediff(day, expected_first_payroll_start_date_gc::date, target_go_live_date_gc::date) 
+            else datediff(day, expected_first_payroll_start_date_gc::date, target_go_live_date_gc::date)
         end as target_gld_delta,
         case
             when closed_date::date <= active_date::date
                 then null
-            else datediff(day, active_date::date, closed_date::date) 
+            else datediff(day, active_date::date, closed_date::date)
         end as days_onboarding_closure,
         onboarding_complexity_score_gc as onboarding_complexity_score,
 
@@ -146,7 +146,7 @@ with final as (
         closed_date::date as closed_date,
         expected_first_payroll_start_date_gc::date as of_expected_go_live_date,
         coalesce(actual_go_live_date_gc::date, expected_first_payroll_start_date_gc::date) as current_expected_go_live_date,
-        target_go_live_date_gc::date as target_go_live_date,
+        coalesce(target_go_live_date_gc::date, expected_first_payroll_start_date_gc::date) as target_go_live_date,
         target_first_payment_date_gc::date as target_first_payment_date,
         onboarding_project_created_date_gc::date as onboarding_project_created_date,
         target_start_date_gc as target_start_date,

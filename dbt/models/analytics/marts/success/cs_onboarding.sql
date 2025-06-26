@@ -100,7 +100,6 @@ sp_enriched_by_entity as (
         case
             when lower(sp.success_plan_type) in ('gp', 'embedded payroll', 'managed usp') then dge.first_regular_approved_cycle_start_date::date
             when lower(sp.success_plan_type) = 'peo' then dle.first_peo_regular_cycle_start_date::date
-            else null
         end as actual_go_live_date,
 
         -- Since there is no direct way to connect success plans with contracts, we must use a date based approach
@@ -120,7 +119,10 @@ sp_enriched_by_entity as (
                         sp.current_expected_go_live_date,
                         sp.of_expected_go_live_date
                     ),
-                    sp.closed_date
+                    coalesce(
+                        sp.closed_date,
+                        '1900-01-01'
+                    )
                 )
             )
         ) as attribution_window_end_payroll,
@@ -205,19 +207,19 @@ contracts_activity as (
         -- For payroll contracts, the most relevant date is the First Contract Cycle Date
         -- (fallback to First Revenue Date / Activated Date / Created Date)
         coalesce(
-            first_contract_cycle_date,
-            first_revenue_date,
-            activated_date,
-            created_date
+            fr.first_contract_cycle_date,
+            ic.first_revenue_date::date,
+            ic.activated_at::date,
+            ic.created_at::date
         ) as contract_attribution_date_payroll,
         date_trunc(month, contract_attribution_date_payroll) as contract_attribution_month_payroll,
 
         -- For other contracts, the most relevant date is the Start Date
         -- (fallback to First Contract Cycle Date / First Revenue Date)
         coalesce(
-            start_date,
-            first_contract_cycle_date,
-            first_revenue_date
+            ic.start_date::date,
+            fr.first_contract_cycle_date,
+            ic.first_revenue_date::date
         ) as contract_attribution_date_other,
         date_trunc(month, contract_attribution_date_other) as contract_attribution_month_other
 
@@ -241,28 +243,23 @@ spee_enriched_by_contract_payroll as (
         count(distinct contracts.contract_id) as activated_contracts,
         count(distinct case
             when
-                contract_attribution_month_payroll <= date_trunc(
+                contracts.contract_attribution_month_payroll <= date_trunc(
                     month,
                     greatest(
+                        spee.actual_go_live_date,
                         coalesce(
-                            spee.actual_go_live_date,
-                            spee.current_expected_go_live_date,
-                            spee.of_expected_go_live_date
-                        ),
-                        spee.closed_date
+                            spee.closed_date,
+                            '1900-01-01'
+                        )
                     )
                 )
                 then contracts.contract_id
         end) as activated_contracts_project_duration,
         count(distinct case
             when
-                contract_attribution_month_payroll <= date_trunc(
+                contracts.contract_attribution_month_payroll <= date_trunc(
                     month,
-                    coalesce(
-                        spee.actual_go_live_date,
-                        spee.current_expected_go_live_date,
-                        spee.of_expected_go_live_date
-                    )
+                    spee.actual_go_live_date
                 )
                 then contracts.contract_id
         end) as activated_contracts_first_cycle
@@ -276,7 +273,7 @@ spee_enriched_by_contract_payroll as (
                 spee.entity_id = contracts.client_legal_entity_id
                 or spee.country_code = contracts.country
             )
-            and contract_attribution_date_payroll <= attribution_window_end_payroll
+            and spee.attribution_window_end_payroll >= contracts.contract_attribution_date_payroll
 
     where
         spee.product in ('gp', 'peo', 'usp')
@@ -293,7 +290,7 @@ spee_enriched_by_contract_payroll as (
 spee_enriched_by_contract_other_stg1 as (
     select
         spee.* exclude (actual_go_live_date),
-        min(contract_attribution_date_other) as actual_go_live_date,
+        min(contracts.contract_attribution_date_other) as actual_go_live_date,
         count(distinct contracts.contract_id) as activated_contracts
 
     from
@@ -301,7 +298,8 @@ spee_enriched_by_contract_other_stg1 as (
         left join contracts_activity as contracts on
             spee.organization_id = contracts.organization_id
             and spee.product = contracts.contract_type_main_adjusted
-            and contract_attribution_date_other between attribution_window_beginning_other and attribution_window_end_other
+            and spee.attribution_window_beginning_other <= contracts.contract_attribution_date_other
+            and spee.attribution_window_end_other >= contracts.contract_attribution_date_other
 
     where
         spee.product not in ('gp', 'peo', 'usp')
@@ -314,26 +312,28 @@ spee_enriched_by_contract_other_stg2 as (
     select
         speeeco1.*,
         count(distinct case
-            when contract_attribution_month_other between date_trunc(
-                month,
-                least(
-                    speeeco1.actual_go_live_date,
-                    speeeco1.closed_date
+            when
+                contracts.contract_attribution_month_other between date_trunc(
+                    month,
+                    least(
+                        speeeco1.actual_go_live_date,
+                        speeeco1.closed_date
+                    )
+                ) and date_trunc(
+                    month,
+                    greatest(
+                        speeeco1.actual_go_live_date,
+                        speeeco1.closed_date
+                    )
                 )
-            ) and date_trunc(
-                month,
-                greatest(
-                    speeeco1.actual_go_live_date,
-                    speeeco1.closed_date
-                )
-            )
                 then contracts.contract_id
         end) as activated_contracts_project_duration,
         count(distinct case
-            when contract_attribution_month_other = date_trunc(
-                month,
-                actual_go_live_date
-            )
+            when
+                contracts.contract_attribution_month_other = date_trunc(
+                    month,
+                    speeeco1.actual_go_live_date
+                )
                 then contracts.contract_id
         end) as activated_contracts_first_cycle
 
@@ -342,7 +342,8 @@ spee_enriched_by_contract_other_stg2 as (
         left join contracts_activity as contracts on
             speeeco1.organization_id = contracts.organization_id
             and speeeco1.product = contracts.contract_type_main_adjusted
-            and contract_attribution_date_other between attribution_window_beginning_other and attribution_window_end_other
+            and speeeco1.attribution_window_beginning_other <= contracts.contract_attribution_date_other
+            and speeeco1.attribution_window_end_other >= contracts.contract_attribution_date_other
 
     group by all
 ),
@@ -435,7 +436,7 @@ spee_enriched_by_contract as (
                 then 0
             when lower(success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
                 then datediff(day, target_go_live_date, coalesce(actual_go_live_date, current_date))
-        end as days_onboarding_delay_full,
+        end as days_onboarding_delay_full
 
     from
         spee_enriched_by_contract_union

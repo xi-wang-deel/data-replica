@@ -14,24 +14,6 @@ with salesforce_users as (
     from {{ ref('salesforce_users') }}
 ),
 
-cs_onboarding as (
-    select
-        organization_id,
-        min(actual_go_live_date) as actual_go_live_date
-    from {{ ref('cs_onboarding') }}
-    group by 1
-),
-
-onboarding_dates as ( -- First onboarding_completion_date record per org
-    select
-        organization_id,
-        min(onboarding_completed_at) as onboarding_completed_at
-    from {{ ref('int_gs_company_history') }}
-    where
-        onboarding_completed_at is not null
-    group by 1
-),
-
 engagement_daily as (
     select
         reporting_date,
@@ -115,8 +97,6 @@ organization_enriched as (
         su2.name as csm_name,
         su2.manager_name as csm_manager_name,
         ed.is_active_in_month,
-        coalesce(cso.actual_go_live_date, od.onboarding_completed_at) as onboarding_completion_date,
-        onboarding_completion_date is not null as is_onboarding_complete,
         ed.engagement_framework_status,
         ed.engagement_framework_score,
         (
@@ -144,17 +124,6 @@ organization_enriched as (
             on bo.csm_id = su1.user_id
         left join salesforce_users as su2
             on isad.account_csm_id = su2.user_id
-        left join cs_onboarding as cso
-            on
-                bo.organization_id = cso.organization_id
-                -- need to ensure that cso.organization_id is not null (if the organization actually exists in cso) even if cso.actual_go_live_date is null
-                and isad.partition_date >= coalesce(cso.actual_go_live_date, '1900-01-01')
-        left join onboarding_dates as od
-            on
-                bo.organization_id = od.organization_id
-                -- this join should only happen for self-onboarding companies (that don't exist in cs_onboarding)
-                and cso.organization_id is null
-                and isad.partition_date >= od.onboarding_completed_at
         left join engagement_daily as ed
             on
                 isad.partition_date = ed.reporting_date

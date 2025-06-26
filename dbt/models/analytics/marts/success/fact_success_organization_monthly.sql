@@ -66,7 +66,11 @@ dim_date as (
         {{ ref('dim_date') }}
 
     where
-        is_month_last_day_or_now = 1
+        (
+            is_month_last_day_or_now = 1
+            or date = dateadd(day, -1, current_date)
+        )
+        and date < current_date
 ),
 
 -- Retrieve information on org Engagement

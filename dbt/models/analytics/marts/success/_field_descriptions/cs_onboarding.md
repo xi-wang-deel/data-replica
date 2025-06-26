@@ -8,13 +8,13 @@ Number of activated contracts within the success plan scope (by product):
 
 {% docs cs_onboarding__activated_contracts_project_duration %}
 Number of activated contracts within the duration of the success plan (by product):
-* GP, PEO, USP: First Contract Cycle Date (default to First Revenue Date / Activated Date / Created Date) is on the same month or before the month of Actual Go-Live Date (default to Current Expected Go-Live Date / OF Expected Go-Live Date) or Closed Date - whichever is greater.
+* GP, PEO, USP: First Contract Cycle Date (default to First Revenue Date / Activated Date / Created Date) is on the same month or before the month of Actual Go-Live Date or Closed Date - whichever is greater.
 * Other: Start Date (default to First Contract Cycle Date / First Revenue Date) is between the first day of the month of Actual Go-Live Date or Closed Date - whichever is lesser - and the last day of the month of Actual Go-Live Date or Closed Date - whichever is greater.
 {% enddocs %}
 
 {% docs cs_onboarding__activated_contracts_first_cycle %}
 Number of activated contracts within the first cycle of the success plan (by product):
-* GP, PEO, USP: First Contract Cycle Date (default to First Revenue Date / Activated Date / Created Date) is on or before the month of Actual Go-Live Date (default to Current Expected Go-Live Date / OF Expected Go-Live Date).
+* GP, PEO, USP: First Contract Cycle Date (default to First Revenue Date / Activated Date / Created Date) is on or before the month of Actual Go-Live Date.
 * Other: Start Date (default to First Contract Cycle Date / First Revenue Date) is within the month of Actual Go-Live Date.
 {% enddocs %}
 

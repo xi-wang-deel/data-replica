@@ -85,10 +85,6 @@ models:
         description: |
           {{ doc("cs_engagement__date_end_last_quarter") }}
 
-      - name: onboarding_completion_date
-        description: |
-          {{ doc("cs_engagement__onboarding_completion_date") }}
-
       - name: last_activity_date
         description: |
           {{ doc("int_organization_engagement_daily__last_activity_date") }}
@@ -156,14 +152,6 @@ models:
       - name: is_golden_organization
         description: |
           {{ doc("int_organization_engagement_daily__is_golden_organization") }}
-
-      - name: is_onboarding_complete
-        description: |
-          {{ doc("cs_engagement__is_onboarding_complete") }}
-
-      - name: was_onboarding_complete_end_last_quarter
-        description: |
-          {{ doc("cs_engagement__was_onboarding_complete_end_last_quarter") }}
 
       - name: has_slack_channel
         description: |
