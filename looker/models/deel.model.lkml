@@ -2724,11 +2724,6 @@ explore: client_wallets {
   join: dim_legal_entity {
     view_label: "Legal Entity"
     sql_on: ${dim_legal_entity.legal_entity_id} = ${client_wallets.legal_entity_id};;
-    fields: [
-      dim_legal_entity.created_at_date,
-      dim_legal_entity.country_code,
-      dim_legal_entity.legal_entity_name,
-      dim_legal_entity.organization_id]
     relationship: one_to_one
   }
 
