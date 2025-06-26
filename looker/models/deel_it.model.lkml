@@ -50,7 +50,7 @@ explore: fact_deel_it_assignments {
 
     type: left_outer
     relationship: one_to_one
-    sql_on: ${dim_deelers_categorization.hris_employment_id} = ${dim_deel_it_users.deel_hris_profile_uuid} ;;
+    sql_on: ${dim_deelers_categorization.work_email} = ${dim_deel_it_users.work_email_address} ;;
     fields: [
       dim_deelers_categorization.manager_work_email,
       dim_deelers_categorization.department

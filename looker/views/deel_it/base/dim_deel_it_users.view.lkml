@@ -90,7 +90,7 @@ view: dim_deel_it_users {
 
   dimension: work_email_address {
     type: string
-    label: "User Email Address"
+    label: "User Work Email Address"
     group_label: "User"
     sql: ${TABLE}.work_email_address ;;
     description: "Users latest work email address"
@@ -98,7 +98,7 @@ view: dim_deel_it_users {
 
   dimension: personal_email_address {
     type: string
-    label: "User Email Address"
+    label: "User Personal Email Address"
     group_label: "User"
     sql: ${TABLE}.personal_email_address ;;
     required_access_grants: [pii_field_access]
