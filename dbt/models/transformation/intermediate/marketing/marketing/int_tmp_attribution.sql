@@ -30,7 +30,7 @@ opportunity_line_items as (
         opportunity_type_gtm,
         count(primary_product_code) over (partition by opportunity_id) as opportunity_num_items,
         sum(expected_mrr) as expected_mrr,
-        sum(expected_mrr * 12) as expected_arr
+        sum((expected_mrr * 12) + expected_one_time_revenue) as expected_arr
     from {{ ref('int_salesforce_opportunity_line_items') }}
     group by 1, 2, 3, 4
 ),
