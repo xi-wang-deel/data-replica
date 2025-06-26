@@ -141,6 +141,8 @@ explore: dim_ic_contracts {
       organization.created_at_quarter,
       organization.created_at_week,
       organization.created_at_year,
+      organization.is_whitelabel_enabled,
+      organization.has_reseller_tag
       ]
   }
   join: profiles_via_invited_client_email {
