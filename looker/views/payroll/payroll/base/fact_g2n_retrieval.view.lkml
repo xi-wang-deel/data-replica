@@ -28,6 +28,7 @@ view: fact_g2n_retrieval {
       group_label: "IDs"
       sql: ${TABLE}.history_log_record_id ;;
       description: "Table PK"
+      primary_key: yes
       hidden: yes
     }
 
@@ -44,6 +45,21 @@ view: fact_g2n_retrieval {
       sql: ${TABLE}.legal_entity_id ;;
       description: "ID of the Legal Entity associated with the record as per the public.LegalEntities table"
     }
+
+    dimension: payroll_tracking_cycles_id {
+      type: string
+      group_label: "IDs"
+      sql: ${TABLE}.payroll_tracking_cycles_id ;;
+      description: "Reference to deel_payroll_control_center.payroll_tracking_cycles table"
+    }
+
+    dimension: payroll_event_id {
+      type: string
+      group_label: "IDs"
+      sql: ${TABLE}.payroll_event_id ;;
+      description: "Identification of payroll cycles"
+    }
+
 
     dimension: source {
       type: string

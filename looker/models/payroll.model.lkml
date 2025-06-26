@@ -2859,6 +2859,20 @@ explore: fact_g2n_retrieval {
     fields: [dim_profile.email]
   }
 
+  join: fact_payroll_cycles {
+    view_label: "Payroll cycle dimensions"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_g2n_retrieval.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
+  join: fact_payroll_entry_sync_results {
+    view_label: "Payroll sync results"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_payroll_entry_sync_results.payroll_event_id} ;;
+  }
+
 }
 
 explore: rpt_native_engine_usage {
