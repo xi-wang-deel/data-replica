@@ -15,21 +15,21 @@ with final as (
 
         -- IDs
         req_id,
-        eid as worker_id,
+        nullif(eid, '')::number as worker_id,
 
         -- Strings
         summary,
         type_of_change_to_existing_approved_headcount,
         hiring_manager,
-        department_head_text_ as department_head,
+        department_head_text as department_head,
         key,
         finance_department,
-        sales_product_line_text_ as sales_product_line,
-        sales_sub_region_text_ as sales_sub_region,
+        sales_product_line_text as sales_product_line,
+        sales_sub_region_text as sales_sub_region,
         status,
         updated_month,
-        region_tech_ as region,
-        sales_region_text_ as sales_region,
+        region_tech as region,
+        sales_region_text as sales_region,
         team_member_full_name,
         backfill_type,
         resolved as resolved_at,
@@ -37,26 +37,26 @@ with final as (
         created as created_at,
         job_title,
         country,
-        sales_segment_text_ as sales_segment,
+        sales_segment_text as sales_segment,
         reason_for_role,
 
         -- Numerics
-        number_of_headcount_requested,
-        _row,
-        market_tier,
+        nullif(number_of_headcount_requested, '')::number as number_of_headcount_requested,
+        _row::number as _row,
+        nullif(market_tier, '')::number as market_tier,
 
         -- Booleans
 
         -- Dates
 
         -- Timestamps
-        _fivetran_synced
+        inserted_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('google_sheets', 'hcp_requests') }}
+    from {{ source('google_sheets_inhouse_ingestion', 'hcp_requests') }}
 )
 
 select *
