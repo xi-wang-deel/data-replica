@@ -21,12 +21,51 @@ aux as (
     from daily_engagement
 ),
 
+cs_onboarding as (
+    select
+        organization_id,
+        min(actual_go_live_date) as actual_go_live_date
+
+    from {{ ref('cs_onboarding') }}
+    group by 1
+),
+
+onboarding_dates as ( -- First onboarding_completion_date record per org
+    select
+        organization_id,
+        min(onboarding_completed_at) as onboarding_completed_at
+    from {{ ref('int_gs_company_history') }}
+    where onboarding_completed_at is not null
+    group by 1
+),
+
+daily_engagement_with_framework as (
+    select
+        de.*,
+        coalesce(cso.actual_go_live_date, od.onboarding_completed_at) as onboarding_completion_date,
+        coalesce(onboarding_completion_date is not null, false) as is_onboarding_complete
+    from
+        daily_engagement as de
+        left join cs_onboarding as cso
+            on
+                de.organization_id = cso.organization_id
+                -- need to ensure that cso.organization_id is not null (if the organization actually exists in cso) even if cso.actual_go_live_date is null
+                and de.reporting_date >= coalesce(cso.actual_go_live_date, '1900-01-01')
+        left join onboarding_dates as od
+            on
+                de.organization_id = od.organization_id
+                -- this join should only happen for self-onboarding companies (that don't exist in cs_onboarding)
+                and cso.organization_id is null
+                and de.reporting_date >= od.onboarding_completed_at
+),
+
 quarterly_target_baseline as (
     select
         organization_id,
         account_csm_id as account_csm_id_end_last_quarter,
         reporting_date as date_end_last_quarter,
         date_trunc('quarter', reporting_date + interval '1 day') as reporting_quarter, -- Adds a day to report on the following quarter
+        is_onboarding_complete as was_onboarding_complete_end_last_quarter,
         is_escalations_only as was_escalations_only_end_last_quarter,
         is_csm_scaled_pooled as was_csm_scaled_pooled_end_last_quarter,
         account_csm_name as account_csm_name_end_last_quarter,
@@ -35,7 +74,7 @@ quarterly_target_baseline as (
         csm_client_segment_at_date as csm_client_segment_end_last_quarter
 
     from
-        daily_engagement
+        daily_engagement_with_framework
 
     where
         reporting_date = last_day(reporting_date, 'QUARTER') -- Reports last day of the quarter
@@ -162,6 +201,8 @@ final as (
         de.is_low_engagement,
         de.is_high_engagement,
         de.is_golden_organization,
+        de.is_onboarding_complete,
+        tb.organization_id is not null and tb.was_onboarding_complete_end_last_quarter as was_onboarding_complete_end_last_quarter,
         de.has_slack_channel,
         de.is_escalations_only,
         de.is_csm_scaled_pooled,
@@ -178,6 +219,7 @@ final as (
                 de.reporting_date >= '2025-01-01'
                 or coalesce(lower(de.csm_client_segment_at_date), '') not like '%scale%'
             )
+            and de.is_onboarding_complete
             and (
                 de.account_csm_name = 'csm urgent assist'
                 or not de.is_escalations_only
@@ -190,6 +232,7 @@ final as (
                 tb.date_end_last_quarter >= '2024-12-31'
                 or coalesce(lower(tb.csm_client_segment_end_last_quarter), '') not like '%scale%'
             )
+            and tb.was_onboarding_complete_end_last_quarter
             and (
                 tb.account_csm_name_end_last_quarter = 'csm urgent assist'
                 or not tb.was_escalations_only_end_last_quarter
@@ -221,6 +264,7 @@ final as (
         de.reporting_date,
         date_trunc('quarter', de.reporting_date) as first_date_reporting_quarter,
         tb.date_end_last_quarter,
+        de.onboarding_completion_date,
         de.last_activity_date,
         de.last_non_email_activity_date,
         de.latest_order_form_end_date
@@ -228,7 +272,7 @@ final as (
         -- Timestamps
         -- Semi-structured data
     from
-        daily_engagement as de
+        daily_engagement_with_framework as de
         left join aux
             on de.reporting_date = aux.max_reporting_date
         left join quarterly_target_baseline as tb
