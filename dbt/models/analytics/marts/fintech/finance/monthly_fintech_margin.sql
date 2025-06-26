@@ -22,6 +22,11 @@ int_contractor_withdrawals_fintech_margin as (
     from {{ ref('int_contractor_withdrawals_fintech_margin') }}
 ),
 
+int_client_withdrawals_refund as (
+    select *
+    from {{ ref('int_client_withdrawals_refund') }}
+),
+
 int_fintech_parent_invoices as (
     select *
     from {{ ref('int_fintech_parent_invoices') }}
@@ -121,6 +126,26 @@ payout_null_provider as (
         not is_deel_card
         and tms_provider_name is null
     group by 1, 2
+),
+
+client_balance_withdrawal as (
+    select
+        date_trunc('month', withdrawal_paid_at) as month,
+        provider,
+        round(sum(final_withdrawal_amount_usd), 2) as total_volumes_usd,
+        round(sum(revenue_usd), 2) as revenue_usd,
+        round(sum(tms_fee_usd + extra_cost_usd), 2) as cost_usd,
+        round(sum(revenue_usd - (tms_fee_usd + extra_cost_usd)), 2) as margin_usd,
+        round(sum(payout_exchange_fixed_revenue_usd), 2) as payment_exchange_fixed_revenue_usd,
+        round(sum(iff(initial_withdrawal_currency = final_withdrawal_currency, 0, final_withdrawal_amount_usd)), 2) as fx_final_usd_amount,
+        count(distinct transaction_id) as count_transactions,
+        false as is_not_paid_revenue
+
+    from int_client_withdrawals_refund
+    where
+        is_client_balance_paired = true
+        and unique_withdrawal_filter = true
+    group by all
 ),
 
 paysend_contractor_withdrawal as (
@@ -578,6 +603,7 @@ unioned as (
     where month is not null
 
     union all
+
     select
         'payout_margin' as type,
         'cards_margin' as sub_type,
@@ -631,6 +657,25 @@ unioned as (
         is_not_paid_revenue
 
     from intercompany
+    where month is not null
+
+    union all
+
+    select
+        'payout_margin' as type,
+        'client_balance_withdrawals' as sub_type,
+        month,
+        provider,
+        total_volumes_usd,
+        revenue_usd,
+        cost_usd,
+        margin_usd,
+        payment_exchange_fixed_revenue_usd,
+        fx_final_usd_amount,
+        count_transactions,
+        is_not_paid_revenue
+
+    from client_balance_withdrawal
     where month is not null
 
     union all

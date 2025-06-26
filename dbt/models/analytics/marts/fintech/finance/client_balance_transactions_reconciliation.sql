@@ -31,7 +31,6 @@ with final as (
         -- Numerics
         amount,
         amount_usd,
-        withdrawal_settlement_amount,
         revenue_lc,
         revenue_usd,
         tms_fee_usd,

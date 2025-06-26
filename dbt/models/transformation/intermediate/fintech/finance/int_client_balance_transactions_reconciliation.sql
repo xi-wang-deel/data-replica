@@ -45,66 +45,9 @@ credit_notes__credit_statement as (
         type = 'CREDIT_STATEMENT'
 ),
 
-int_treasury_transactions as (
-    select *
-    from {{ ref('int_treasury_transactions') }}
-),
-
-int_treasury_reconciliations as (
-    select *
-    from {{ ref('int_treasury_reconciliations') }}
-),
-
-fact_revenues_base as (
-    select
-        transaction_id,
-        sum(revenue_in_usd) as revenue_usd,
-        sum(revenue_in_local_currency) as revenue_lc
-    from {{ ref('fact_revenues_base') }}
-    group by all
-),
-
-int_treasury_transactions_reconciliations as (
-    select
-        r.deel_platform_id as withdrawal_id,
-        r.deel_platform_type,
-        r.reconciliation_id,
-        t.financial_transaction_id,
-
-        sum(t.amount) as tms_amount,
-        sum(t.usd_amount) as tms_usd_amount,
-        sum(t.fee * div0(t.usd_amount, t.amount)) as tms_fee_usd
-
-    from int_treasury_transactions as t
-        left join int_treasury_reconciliations as r
-            on t.reconciliation_id = r.reconciliation_id
-    where
-        r.is_processed = true
-        and r.deel_platform_type = 'Withdrawal'
-    group by all
-),
-
 base_client_withdrawals as ( /* client withdrawals */
-    select
-        w.withdrawal_id,
-        w.settlement_amount,
-        w.settlement_currency,
-
-        itr.reconciliation_id,
-        itr.financial_transaction_id,
-        itr.deel_platform_type,
-
-        itr.tms_amount,
-        itr.tms_usd_amount,
-        itr.tms_fee_usd,
-
-        r.revenue_usd,
-        r.revenue_lc
-    from fact_withdrawals as w
-        left join int_treasury_transactions_reconciliations as itr
-            on w.withdrawal_id = itr.withdrawal_id
-        left join fact_revenues_base as r
-            on w.transaction_id = r.transaction_id
+    select *
+    from {{ ref('int_client_withdrawals_refund') }}
 ),
 
 int_fintech_refund_payin as (
@@ -168,15 +111,11 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         cb.available_at,
         cb.created_at,
         w.financial_transaction_id,
-        w.settlement_currency as withdrawal_settlement_currency,
+        w.initial_withdrawal_currency as withdrawal_settlement_currency,
         w.revenue_usd,
         w.revenue_lc,
         w.tms_fee_usd,
-        cb.amount_usd + w.revenue_usd + w.tms_fee_usd + w.tms_usd_amount as extra_cost_usd,
-        case
-            when w.settlement_amount is not null then w.settlement_amount
-            when withdrawal_settlement_currency = cb.currency then cb.amount /* there are many cases when settlement_amount is null, if this is the case and the currencies are the same, the code will use the amount_lc */
-        end as withdrawal_settlement_amount,
+        w.extra_cost_usd,
         case
             when cb.adjusted_type = 'BALANCE_TRANSFER' then 'payments_transaction_allocations'
             when cb.adjusted_type in ('EOR_FUNDING_PAY_OUT') and cs.invoice_id is not null then 'dim_credit_notes'
@@ -189,7 +128,7 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         pa.payments_transaction_id is not null as is_payments_transaction_allocations,
         fi.invoice_id is not null as is_payin,
         ci.invoice_id is not null or coalesce(ci.type = 'EOR_FUNDING_STATEMENT', false) as is_child_invoice,
-        w.deel_platform_type is not null as is_tms_withdrawal,
+        w.financial_transaction_id is not null as is_tms_withdrawal,
         fmr.invoice_id is not null as is_refund_invoice,
         cs.invoice_id is not null as is_credit_note,
         coalesce(tr.count_adjusted_type > 1, false) as is_netting_payment,
@@ -204,7 +143,7 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         /* only calculate the amount_diff for TMS. the other models already have a formula to calculate the amount diff */
             when is_paired and join_type in ('payments_transaction_allocations', 'fintech__margin_payin', 'fintech_margin_refund_payin') then 0
             when join_type = 'fintech_child_invoices' then abs(cb.amount) - abs(ci.amount)
-            when join_type = 'tms_withdrawls' then abs(w.tms_amount) - abs(w.settlement_amount)
+            when join_type = 'tms_withdrawls' then w.amount_diff
             when join_type = 'dim_credit_notes' then abs(cb.amount) - abs(cs.amount)
             when join_type = 'client_balance_netting' then tr.transactions_netting_amount_diff_lc
         end as amount_diff_lc,
@@ -272,7 +211,6 @@ final as (
         -- Numerics
         amount,
         amount_usd,
-        withdrawal_settlement_amount,
         revenue_lc,
         revenue_usd,
         tms_fee_usd,
