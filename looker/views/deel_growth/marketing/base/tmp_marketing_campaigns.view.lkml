@@ -278,7 +278,7 @@ view: tmp_marketing_campaigns {
                                           'listicle_leadbuy_listing / techno-advice','listicle_leadbuy_listing / fadv','listicle_leadbuy_listing / businesscom',
                                           'listicle_leadbuy_listing / appvizer','listicle_leadbuy_listing / comparisun','listicle_leadbuy_listing / recruiterslineup',
                                           'listicle_leadbuy_listing / ryzebeyond','listicle_leadbuy_listing / hrlineup','listicle_leadbuy_listing / shortlister',
-                                          'listicle_leadbuy_listing / chatgpt.com','listicle_leadbuy_listing / softwaresuggest','listicle_leadbuy_listing / omr','listicle_leadbuy_listing / natural_intelligence') then 'paid_listicle'
+                                          'listicle_leadbuy_listing / chatgpt.com','listicle_leadbuy_listing / softwaresuggest','listicle_leadbuy_listing / omr','listicle_leadbuy_listing / natural_intelligence', 'listicle_leadbuy_listing / producthunt') then 'paid_listicle'
         when ${marketing_program_source} in ('listicle_leadbuy_listing / shrm','listicle_leadbuy_listing / select','listicle_leadbuy_listing / softwareadvice',
                                           'listicle_leadbuy_listing / prospectpath','listicle_leadbuy_listing / peoplemanagingpeople',
                                           'listicle_leadbuy_listing / ryzebeyond','listicle_leadbuy_listing / betterbuys',
@@ -287,7 +287,7 @@ view: tmp_marketing_campaigns {
                                           'listicle_leadbuy_listing / chatgpt.com','listicle_leadbuy_listing / perplexity') then 'paid_company_listing'
         when ${marketing_program_source} in ('paid_social / whatsappbtn','paid_social / global-hiring-toolkit','paid_social / partner','paid_social / chatgpt.com', 'paid_social / other') then 'other_paid_social'
         when ${marketing_program_source} in ('paid_sponsorship / anteriad','paid_sponsorship / google','paid_sponsorship / youtube','paid_sponsorship / nytimes','paid_sponsorship / demand-works',
-                                          'paid_sponsorship / ggmj', 'paid_sponsorship / employeeexperiencepro', 'paid_sponsorship / cashnut', 'paid_sponsorship / entbusinessnews', 'paid_sponsorship / techcrunch') then 'other_paid'
+                                          'paid_sponsorship / ggmj', 'paid_sponsorship / employeeexperiencepro', 'paid_sponsorship / cashnut', 'paid_sponsorship / entbusinessnews', 'paid_sponsorship / techcrunch', 'paid_awareness / worklife', 'paid_awareness / nytimes') then 'other_paid'
     end ;;
     description: "Grouping of program and sources for paid team s pl"
   }
