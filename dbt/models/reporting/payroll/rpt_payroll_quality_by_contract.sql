@@ -407,6 +407,15 @@ deelers as (
             on d.hris_profile_id = c.hris_profile_id
 ),
 
+payroll_comp as (
+    select
+        payroll_legal_entity_id,
+        min(entity_mapped_at) as first_entity_mapped_at
+    from {{ ref('fact_payroll_components') }}
+    where entity_mapped_at is not null
+    group by payroll_legal_entity_id
+),
+
 quality_join as (
     select
         pp.* exclude (unique_key),
@@ -550,7 +559,14 @@ quality_join as (
         ea.prm_assigned_name,
         cre.count_rejection_events,
         coalesce(pc.first_payroll_approved_at is not null or pc.experience_type = 'EOR', false) as was_payroll_cycle_approved,
-        rl.cycle_rerun_driver
+        rl.cycle_rerun_driver,
+        case
+            when com.first_entity_mapped_at is null then false
+            when com.first_entity_mapped_at > pp.cycle_end_date then false
+            when com.first_entity_mapped_at <= pp.cycle_end_date then true
+        end as has_payroll_component_enabled,
+        com.first_entity_mapped_at as first_payroll_component_enabled_at
+
     from
         {{ ref('fact_payroll_processing') }} as pp
         left join
@@ -618,6 +634,8 @@ quality_join as (
             on pp.contract_oid = dl.contract_oid
         left join rerun_label as rl
             on pp.payroll_event_id = rl.payroll_event_id
+        left join payroll_comp as com
+            on pp.payroll_legal_entity_id = com.payroll_legal_entity_id
     -- filtering out internal Deel contracts
     where dl.contract_oid is null
 ),
@@ -840,6 +858,7 @@ final as (
         was_payroll_published_late_1day_plus,
         has_net_pay_variance_post_approval,
         was_payroll_cycle_approved,
+        has_payroll_component_enabled,
 
         -- DATES
         /* employee / employment fields */
@@ -861,6 +880,7 @@ final as (
         /* employee / employment fields */
         /* payroll cycle fields */
         payroll_event_created_at,
+        first_payroll_component_enabled_at,
         /* client fields */
         /* G2N fields */
         /* payout request fields */

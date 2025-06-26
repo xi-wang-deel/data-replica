@@ -497,3 +497,11 @@ The rerun driver of the entire cycle, if the cycle has a balance split between C
 {% docs rpt_payroll_quality_by_contract__was_payroll_published_ontime_check%}
 The actual payroll published ontime flag with conditions for final quality evaluation.
 {% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__has_payroll_component_enabled%}
+The boolean flagged if the cycle has payroll component enabled or not
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__first_payroll_component_enabled_at%}
+The timestamp of the first time the entity is mapped to a payroll component
+{% enddocs %}
