@@ -423,3 +423,6 @@ sources:
       - name: my_sales_ops_workbench_extras
       - name: mass_upload_histories
       - name: partner_portal_agreements
+      - name: equity_grant_events
+      - name: equity_tax_events
+      - name: equity_payroll_cycles

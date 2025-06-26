@@ -1302,3 +1302,11 @@ models:
       - name: has_paygroup_tag
         description: |
           {{ doc("base_organization__has_paygroup_tag") }}
+
+      - name: count_equity_tax_events_by_client
+        description: |
+          {{ doc("int_contracts__count_equity_tax_events_by_client") }}
+
+      - name: count_equity_tax_events_by_deel_admin
+        description: |
+          {{ doc("base_organization__count_equity_tax_events_by_deel_admin") }}

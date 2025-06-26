@@ -500,6 +500,32 @@ abandoned_ic_contract as (
     group by all
 ),
 
+-- Equity Tax Events
+client_submitted_equity_tax_events as (
+    select
+        contract_id,
+        count(distinct equity_tax_event_id) as count_equity_tax_events_by_client
+    from {{ ref('stg_deel_public__equity_tax_events') }}
+    where verification_status = 'SENT_FOR_PROCESSING'
+    group by all
+),
+
+admin_submitted_equity_tax_events as (
+    select
+        ege.contract_id,
+        count(distinct ege.equity_grant_event_id) as count_equity_tax_events_by_deel_admin
+    from {{ ref('stg_deel_public__equity_grant_events') }} as ege
+        inner join {{ ref('stg_deel_public__equity_payroll_cycles') }} as epc
+            on ege.equity_payroll_cycle_id = epc.equity_payroll_cycle_id
+    where
+        ege.equity_grant_event_id not in (
+            select ete.equity_grant_event_id
+            from {{ ref('stg_deel_public__equity_tax_events') }} as ete
+            where ete.verification_status = 'SENT_FOR_PROCESSING'
+        )
+    group by all
+),
+
 final as (
     select
         -- Grouping is made according to context except IDs.
@@ -957,7 +983,11 @@ final as (
         movements.reactivation_is_within_abs90_days,
         movements.is_activated_before_reactivation,
         movements.deactivated_at_next,
-        movements.activated_at_next
+        movements.activated_at_next,
+
+        -- Equity
+        client_equity_tax.count_equity_tax_events_by_client,
+        admin_equity_tax.count_equity_tax_events_by_deel_admin
 
     from
         -- Main Table
@@ -1138,6 +1168,10 @@ final as (
 
         left join abandoned_ic_contract
             on contracts.contract_id = abandoned_ic_contract.contract_id
+        left join client_submitted_equity_tax_events as client_equity_tax
+            on contracts.contract_id = client_equity_tax.contract_id
+        left join admin_submitted_equity_tax_events as admin_equity_tax
+            on contracts.contract_id = admin_equity_tax.contract_id
 
         -- Joins on Seeds
         left join {{ ref('stg_seeds_countries') }} as org_country

@@ -445,15 +445,31 @@ view: +dim_contracts {
       drill_fields: [detail*]
     }
 
-  measure: ic_avg_onboaring_duration_days {
-    type: average
-    label: "IC AVG onboarding duration [days]."
-    group_label: "Contract Info measures"
-    sql: ${time_contractor_invited_to_contract_start} ;;
-    value_format: "0.00"
-    description: "AVG duration of employee onboarding in days. Calculated as a difference between the moment the contractor is invited to the moment the contract starts."
-  }
+    measure: ic_avg_onboaring_duration_days {
+      type: average
+      label: "IC AVG onboarding duration [days]."
+      group_label: "Contract Info measures"
+      sql: ${time_contractor_invited_to_contract_start} ;;
+      value_format: "0.00"
+      description: "AVG duration of employee onboarding in days. Calculated as a difference between the moment the contractor is invited to the moment the contract starts."
+    }
 
+    measure: sum_equity_tax_events_by_client {
+      group_label: "Equity"
+      type: sum
+      label: "Sum of equity tax events by client"
+      description: "Sum of equity tax events created by client"
+      sql: ${count_equity_tax_events_by_client} ;;
+      drill_fields: [detail*]
+    }
+    measure: sum_equity_tax_events_by_deel_admin {
+      group_label: "Equity"
+      type: sum
+      label: "Sum of equity tax events by deel admin"
+      description: "Sum of equity tax events created by deel admin"
+      sql: ${count_equity_tax_events_by_deel_admin} ;;
+      drill_fields: [detail*]
+    }
 
 #}
 }

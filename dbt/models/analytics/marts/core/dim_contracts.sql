@@ -369,7 +369,11 @@ with final as (
         contracts.reactivation_is_within_abs90_days,
         contracts.is_activated_before_reactivation,
         contracts.deactivated_at_next,
-        contracts.activated_at_next
+        contracts.activated_at_next,
+
+        -- Equity
+        contracts.count_equity_tax_events_by_client,
+        contracts.count_equity_tax_events_by_deel_admin
 
     from
         {{ ref('int_contracts') }} as contracts

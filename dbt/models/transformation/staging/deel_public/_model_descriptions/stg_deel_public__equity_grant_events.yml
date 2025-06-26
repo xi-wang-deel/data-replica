@@ -1,0 +1,104 @@
+version: 2
+
+models:
+  - name: stg_deel_public__equity_grant_events
+    config:
+      group: contractors
+    description: |
+      This staging file is for preparing the raw.deel_public.equity_grant_events source for downstream data modeling.
+    columns:
+      - name: equity_grant_event_id
+        description: |
+          {{ doc("stg_deel_public__equity_grant_events__equity_grant_event_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: file_id
+        description: |
+          {{ doc("stg_deel_public__equity_grant_events__file_id") }}
+      
+      - name: external_payroll_event_id
+        description: |
+          {{ doc("stg_deel_public__equity_grant_events__external_payroll_event_id") }}
+      
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__equity_grant_events__public_id") }}
+      
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__equity_grant_events__contract_id") }}
+      
+      - name: client_withholding_tax_invoice_id
+        description: |
+          {{ doc("stg_deel_public__equity_grant_events__client_withholding_tax_invoice_id") }}
+      
+      - name: equity_payroll_cycle_id
+        description: |
+          {{ doc("stg_deel_public__equity_grant_events__equity_payroll_cycle_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__equity_grant_events__organization_id") }}
+      
+      - name: note
+        description: |
+          {{ doc("stg_deel_public__equity_grant_events__note") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__equity_grant_events__status") }}
+      
+      - name: payroll_currency
+        description: |
+          {{ doc("stg_deel_public__equity_grant_events__payroll_currency") }}
+      
+      - name: tax_jurisdiction_id
+        description: |
+          {{ doc("stg_deel_public__equity_grant_events__tax_jurisdiction_id") }}
+      
+      - name: plan_currency
+        description: |
+          {{ doc("stg_deel_public__equity_grant_events__plan_currency") }}
+      
+      - name: method_of_tax_coverage
+        description: |
+          {{ doc("stg_deel_public__equity_grant_events__method_of_tax_coverage") }}
+      
+      - name: fx_rate
+        description: |
+          {{ doc("stg_deel_public__equity_grant_events__fx_rate") }}
+      
+      - name: benefit_in_kind_local_currency
+        description: |
+          {{ doc("stg_deel_public__equity_grant_events__benefit_in_kind_local_currency") }}
+      
+      - name: taxable_gain_or_loss
+        description: |
+          {{ doc("stg_deel_public__equity_grant_events__taxable_gain_or_loss") }}
+      
+      - name: total_taxes_withheld
+        description: |
+          {{ doc("stg_deel_public__equity_grant_events__total_taxes_withheld") }}
+      
+      - name: withheld_tax_local_currency
+        description: |
+          {{ doc("stg_deel_public__equity_grant_events__withheld_tax_local_currency") }}
+     
+      - name: settlement_date
+        description: |
+          {{ doc("stg_deel_public__equity_grant_events__settlement_date") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__equity_grant_events__created_at") }}
+      
+      - name: processed_at
+        description: |
+          {{ doc("stg_deel_public__equity_grant_events__processed_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__equity_grant_events__updated_at") }}
+      

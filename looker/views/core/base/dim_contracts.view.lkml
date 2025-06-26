@@ -2365,6 +2365,21 @@ for the last three months from the last paid invoice. The field is pulled from i
       description: "Timestamp when the next contract is deactivated"
     }
 
+    dimension: count_equity_tax_events_by_client {
+      group_label: "Equity"
+      type: number
+      sql: ${TABLE}.count_equity_tax_events_by_client ;;
+      description: "Number of equity tax events created by the client per given contract."
+    }
+
+    dimension: count_equity_tax_events_by_deel_admin {
+      group_label: "Equity"
+      type: number
+      sql: ${TABLE}.count_equity_tax_events_by_deel_admin ;;
+      description: "Number of equity tax events created by Deel admin per given contract."
+    }
+
+
 #}
 
   }

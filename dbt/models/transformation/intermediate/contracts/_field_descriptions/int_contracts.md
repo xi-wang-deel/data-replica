@@ -546,3 +546,10 @@ even when the hris_profile_id, user_id, profile_id changes.
 Rank of contracts per worker_name_birthdate_id based on the activation date of the contracts.
 {% enddocs %}
 
+{% docs int_contracts__count_equity_tax_events_by_client %}
+Number of equity tax events created by the client per given contract.
+{% enddocs %}
+
+{% docs base_organization__count_equity_tax_events_by_deel_admin %}
+Number of equity tax events created by Deel admin per given contract.
+{% enddocs %}

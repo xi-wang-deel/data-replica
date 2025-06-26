@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_deel_public__equity_payroll_cycles
+    config:
+      group: contractors
+    description: |
+      This staging file is for preparing the raw.deel_public.equity_payroll_cycles source for downstream data modeling.
+    columns:
+      - name: equity_payroll_cycle_id
+        description: |
+          {{ doc("stg_deel_public__equity_payroll_cycles__equity_payroll_cycle_id") }}
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__equity_payroll_cycles__public_id") }}
+      
+      - name: period
+        description: |
+          {{ doc("stg_deel_public__equity_payroll_cycles__period") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__equity_payroll_cycles__status") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__equity_payroll_cycles__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__equity_payroll_cycles__created_at") }}
+      
