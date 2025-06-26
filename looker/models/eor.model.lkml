@@ -821,9 +821,14 @@ explore: eor_contracts {
     sql_on: ${eor_contracts_base.organization_id} = ${fact_background_check_settings.organization_id} and ${eor_contracts_base.created_at_date} > ${fact_background_check_settings.created_at_date};;
   }
   join: dim_ba_benefit_providers_per_country {
-    view_label: "Benfits providers per country"
+    view_label: "Benefits providers per country"
     relationship: one_to_many
     sql_on: ${dim_ba_benefit_providers_per_country.legal_entity_id} = ${eor_contracts_base.eor_legal_entity_id} ;;
+  }
+  join: dim_ba_benefit_providers {
+    view_label: "Benefit providers (employee selected)"
+    relationship: one_to_many
+    sql_on: ${dim_ba_benefit_providers.ba_benefit_provider_id} = ${fact_ba_benefits.employee_selected_provider_id} ;;
   }
   join: csm {
     view_label: "CSM"

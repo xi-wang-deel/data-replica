@@ -398,12 +398,4 @@ view: fact_ba_benefits {
     description: "Flag (Y/N) that indicates if an employee has active offering (contract is not terminated or will terminate in the future)."
     hidden: no
   }
-  measure: benefit_count {
-    type: count
-    drill_fields: [client_selected_plan_name, client_selected_provider_name, employee_selected_plan_name, employee_selected_provider_name]
-  }
-  measure: contract_count {
-    type: count_distinct
-    sql: ${contract_id} ;;
-  }
 }
