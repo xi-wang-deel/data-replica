@@ -7,17 +7,48 @@
  )
 }}
 
+-- The date Snowflake source lead scoring starts from
+{% set start_date = '2025-03-10' %}
 {% set marketing_qualified_score_threshold = 100 %}
 {% set demo_lookback_window = 30 %}
 {% set other_lookback_window = 90 %}
 
 with events as (
     select * from {{ ref('int_lead_scoring_events') }}
+    where event_at >= '{{ start_date }}'
 ),
 
 account_users as (
     select * from {{ ref('int_account_users') }}
     where has_excluded_email_domain = false -- only include users with accepted email domains
+),
+
+-- Historical contacts and leads who were MQLed before we started Lead Scoring in Snowflake
+marketing_qualified_historical as (
+    select
+        au.account_user_id,
+        cb.sales_ready_at as marketing_qualified_at,
+        cb.mql_reason as marketing_qualified_reason,
+        cb.mql_reason_details as event_category,
+        cb.mql_product_category as products_of_interest
+    from {{ ref('stg_salesforce_deel__contacts_backup') }} as cb
+        inner join account_users as au
+            on cb.contact_id = au.contact_id
+    where cb.sales_ready_date < '{{ start_date }}'
+
+    union all
+
+    select
+        au.account_user_id,
+        lb.sales_ready_at as marketing_qualified_at,
+        lb.mql_reason as marketing_qualified_reason,
+        lb.mql_reason_details as event_category,
+        lb.mql_product_category as products_of_interest
+    from {{ ref('stg_salesforce_deel__leads_backup') }} as lb
+        inner join account_users as au
+            on lb.lead_id = au.lead_id
+    where lb.sales_ready_date < '{{ start_date }}'
+        and lb.contact_id is null
 ),
 
 open_opportunities as (
@@ -75,9 +106,8 @@ with_previous_events as (
     group by all
 ),
 
-final as (
+marketing_qualified_current as (
     select
-        {{ dbt_utils.generate_surrogate_key(['account_user_id', 'marketing_qualified_at']) }} as unique_key,
         account_user_id,
         utm_campaign,
         utm_source,
@@ -94,6 +124,21 @@ final as (
     where
         is_mql = true
         and coalesce(marketing_qualified_reason, last_qualifying_marketing_qualified_reason) is not null
+),
+
+marketing_qualified as (
+    select * from marketing_qualified_current
+
+    union by name
+
+    select * from marketing_qualified_historical
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['account_user_id', 'marketing_qualified_at']) }} as unique_key,
+        *
+    from marketing_qualified
 )
 
 select * from final

@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: stg_salesforce_deel__leads_backup
+    config:
+      group: marketing
+    description: |
+      
+      Snapshot of Leads from Salesforce in 2025-06-19 as back up against the data loss.
+      Should not be used for any analysis or reporting, except for data recovery purposes for lead scoring.
+
+    columns:
+      - name: lead_id
+        data_tests:
+          - unique
+          - not_null
+        description: |
+          {{ doc("stg_salesforce_deel_leads__lead_id") }}
+
+      - name: contact_id
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__contact_id") }}
+
+      - name: mql_product_category
+        description: |
+          {{ doc("stg_salesforce_deel_leads__mql_product_category") }}
+
+      - name: mql_reason
+        description: |
+          {{ doc("stg_salesforce_deel_leads__mql_reason") }}
+
+      - name: mql_reason_details
+        description: |
+          {{ doc("stg_salesforce_deel_leads__mql_reason_details") }}
+
+      - name: sales_ready_date
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__sales_ready_date") }}
+
+      - name: sales_ready_at  
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__sales_ready_date") }}

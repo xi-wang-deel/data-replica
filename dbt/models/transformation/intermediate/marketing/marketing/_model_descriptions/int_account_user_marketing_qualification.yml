@@ -28,8 +28,6 @@ models:
       - name: marketing_qualified_reason
         description: |
           {{ doc("int_account_user_marketing_qualification__marketing_qualified_reason") }}
-        data_tests:
-          - not_null
 
       - name: marketing_qualified_at
         description: |

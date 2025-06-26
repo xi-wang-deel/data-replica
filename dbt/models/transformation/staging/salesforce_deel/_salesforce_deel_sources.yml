@@ -5,9 +5,11 @@ sources:
     database: RAW
     tables:
       - name: lead
+      - name: lead_20250619
       - name: opportunity
       - name: account
       - name: contact
+      - name: contact_20250619
       - name: user
       - name: account_history
       - name: event
