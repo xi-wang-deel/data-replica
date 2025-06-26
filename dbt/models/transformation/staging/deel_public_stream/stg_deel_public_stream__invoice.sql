@@ -129,8 +129,23 @@ with final as (
         -- Dates
         -- Timestamps
         paid_at,
+        money_received_at,
+        processed_at,
+        deleted_at,
+        locked_for_payment_at,
+        issued_at,
+        archived_at,
+        payment_processed_at,
+        due_date,
+        cancelled_at,
+        flow_published_at,
+        created_at,
+        period_start,
+        released_by_date,
+        period_end,
+        updated_at,
 
-            -- Semi-structured data
+        -- Semi-structured data
         pdf_data,
         extra_data,
         payment_fees,
@@ -140,26 +155,10 @@ with final as (
         exchange_fees,
         line_item_rates,
         fx_fees_params,
-
         payment_method_fees,
 
         -- Other
         charge_back,
-        archived_at,
-        payment_processed_at,
-        due_date,
-        cancelled_at,
-        flow_published_at,
-        created_at,
-        period_start,
-        money_received_at,
-        processed_at,
-        deleted_at,
-        locked_for_payment_at,
-        issued_at,
-        released_by_date,
-        period_end,
-        updated_at
 
     from {{ source('deel_public_stream', 'invoice') }}
     where meta_op != 'd'

@@ -58,6 +58,7 @@ final as (
         combined.report_public_id,
         contracts.contract_oid as contract_id,
         contracts_shd.contract_oid as shield_worker_contract_id,
+        coalesce(contracts_shd.hris_profile_id, contracts.hris_profile_id) as hris_profile_id,
         combined.invoice_id,
         combined.type,
         combined.description,

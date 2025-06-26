@@ -8,6 +8,13 @@ models:
        Each line in this table represents an invoice statement line item from Deel's platform
 
    columns:
+     - name: unique_key
+       description: |
+         {{ doc("report_invoice_ledger_source__unique_key") }}
+       data_tests:
+           - unique
+           - not_null
+
      - name: statement_id
        description: |
          {{ doc("report_invoice_ledger_source__statement_id") }}
@@ -47,6 +54,10 @@ models:
      - name: issued_date
        description: |
          {{ doc("report_invoice_ledger_source__issued_date") }}
+
+     - name: payment_received_date
+       description: |
+          {{ doc("report_invoice_ledger_source__payment_received_date") }}
 
      - name: invoice_currency
        description: |

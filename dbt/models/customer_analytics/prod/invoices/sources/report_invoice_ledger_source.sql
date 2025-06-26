@@ -95,6 +95,7 @@ all_line_items as ( -- We join the FX exchange fee into the line item object and
 child_invoices as ( -- Getting all child invoices, and joining in payment_statement info, all line items, fee credits, and worker contracts
     select
         -- IDs
+        items.line_item_id,
         ps.payment_statement_id as statement_id,
         coalesce(ps.organization_id, inv.organization_id) as organization_id,
         ps.invoice_document as statement_document_identifier,
@@ -106,6 +107,7 @@ child_invoices as ( -- Getting all child invoices, and joining in payment_statem
         coalesce(items.contract_id, inv.contract_id) as contract_id,
 
         ps.issued_date,
+        ps.payment_received_date,
         inv.currency as invoice_currency,
         ps.payment_currency,
         inv.type as invoice_type,
@@ -136,6 +138,7 @@ child_invoices as ( -- Getting all child invoices, and joining in payment_statem
 
 credit_notes as ( -- Selecting all credit notes, this is like selecting all child invoices, as its the credit side of the relationship
     select
+        items.line_item_id,
         dc.refund_statement_id as statement_id,
         coalesce(rs.organization_id, dc.organization_id) as organization_id,
         rs.invoice_document as statement_document_identifier,
@@ -147,6 +150,7 @@ credit_notes as ( -- Selecting all credit notes, this is like selecting all chil
         coalesce(items.contract_id, dc.contract_id) as contract_id,
 
         dc.issued_date,
+        null as payment_received_date,
         dc.currency as invoice_currency,
         dc.payment_currency,
         dc.type as invoice_type,
@@ -182,7 +186,9 @@ combine_objects as (
 ),
 
 final as ( -- Filter out internal shield records
-    select cob.*
+    select
+        {{ dbt_utils.generate_surrogate_key(['cob.line_item_id', 'cob.invoice_id']) }} as unique_key,
+        cob.* exclude (line_item_id)
     from combine_objects as cob
         left join {{ ref('dim_worker_contracts_source') }} as wc
             on cob.contract_id = wc.contract_id

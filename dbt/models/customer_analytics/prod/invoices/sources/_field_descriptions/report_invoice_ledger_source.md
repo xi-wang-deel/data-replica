@@ -1,5 +1,9 @@
 # report_invoice_ledger_source
 
+{% docs report_invoice_ledger_source__unique_key %}
+Unique identifier for each row (aka line item) in this table
+{% enddocs %}
+
 {% docs report_invoice_ledger_source__statement_id %}
 Unique identifier for a single payment statement or refund_statement on Deel
 {% enddocs %}
@@ -34,6 +38,10 @@ Unique identifier for the contract associated with this line item
 
 {% docs report_invoice_ledger_source__issued_date %}
 The date when the statement was issued to the Client
+{% enddocs %}
+
+{% docs report_invoice_ledger_source__payment_received_date %}
+The date when the payment from the Client was received by Deel
 {% enddocs %}
 
 {% docs report_invoice_ledger_source__invoice_currency %}

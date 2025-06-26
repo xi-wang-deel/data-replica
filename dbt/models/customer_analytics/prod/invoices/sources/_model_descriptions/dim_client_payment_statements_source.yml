@@ -107,6 +107,10 @@ models:
         description: |
           {{ doc("dim_work_invoices_source__paid_date") }}
 
+      - name: payment_received_date
+        description: |
+          {{ doc("dim_client_payment_statements__payment_received_date") }}
+
       - name: is_record_deleted
         description: |
           {{ doc("dim_work_invoices_source___is_record_deleted") }}

@@ -48,6 +48,10 @@ models:
        description: |
          {{ doc("report_invoice_ledger_source__issued_date") }}
 
+     - name: payment_received_date
+       description: |
+          {{ doc("report_invoice_ledger_source__payment_received_date") }}
+
      - name: invoice_currency
        description: |
          {{ doc("report_invoice_ledger_source__invoice_currency") }}

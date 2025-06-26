@@ -390,3 +390,7 @@ Timestamp of when the record was synced via Fivetran
 {% docs dim_client_payment_statements_source__deeL_reference %}
 External invoice reference that is on the customer Payment Statement from Deel
 {% enddocs %}
+
+{% docs dim_client_payment_statements__payment_received_date %}
+Date that Deel received the money in a given Bank account for a client's payment
+{% enddocs %}

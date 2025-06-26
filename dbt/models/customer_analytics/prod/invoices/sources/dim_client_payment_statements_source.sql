@@ -94,6 +94,7 @@ final as (
         i.paid_at::date as paid_date,
         i.charge_back::date as chargeback_date,
         i.cancelled_at::date as cancelled_date,
+        i.money_received_at::date as payment_received_date,
 
         -- Timestamps
         i.flow_published_at as synced_at
