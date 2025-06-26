@@ -1005,7 +1005,7 @@
 - name: alert_upcoming_employee_start
   owner: deelhr_engage_onboarding
   type: query_output_to_message
-  schedule_interval: '0 9 * * 1-5'
+  schedule_interval: '0 6 * * 1-5'
   channel: C093NU9BB6C
   message: ''
   model: alert_upcoming_employee_start
