@@ -139,7 +139,7 @@ logo_points as (
         count(distinct uid) as logo_points,
         'Logo Points' as quota_category,
         'new_logo' as quota_sub_category
-    from {{ ref('rpt_sales_crediting_new_logos') }}
+    from {{ ref('int_sales_crediting_new_logos_live_outbound') }}
     group by all
 ),
 

@@ -1,0 +1,94 @@
+version: 2
+
+models:
+  - name: sales_crediting_new_logos
+    config:
+      group: sales
+    description: |
+      Data Owner: Sales Analytics
+
+      Description: Query for New Logos Sales Crediting used in commisisons calculation & Deel Admin MySales.
+
+    columns:
+      - name: uid
+        description: |
+            {{ doc("int_sales_crediting_new_logos_live_outbound__uid") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: source
+        description: |
+            {{ doc("int_sales_crediting_new_logos_live_outbound__source") }}
+
+      - name: original_record_uid
+        description: |
+            {{ doc("int_sales_crediting_new_logos_live_outbound__original_record_uid") }}
+
+      - name: crediting_month
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__crediting_month") }}
+
+      - name: account_id
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__account_id") }}
+
+      - name: organization_id
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__organization_id") }}
+
+      - name: company_name
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__company_name") }}
+
+      - name: opportunity_id
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__opportunity_id") }}
+
+      - name: contract_ids
+        description: |
+            {{ doc("int_sales_crediting_new_logos_live_outbound__contract_ids") }}
+
+      - name: credit_at
+        description: |
+            {{ doc("rpt_sales_crediting_arr__credit_at") }}
+
+      - name: contract_category
+        description: |
+            {{ doc("rpt_sales_crediting_arr__contract_category") }}
+
+      - name: product
+        description: |
+            {{ doc("int_sales_crediting_new_logos_live_outbound__product") }}
+
+      - name: is_product_sor
+        description: |
+            {{ doc("int_sales_crediting_new_logos_live_outbound__is_product_sor") }}
+
+      - name: credited_owner_id
+        description: |
+            {{ doc("int_sales_crediting_new_logos_live_outbound__credited_owner_id") }}
+
+      - name: credited_owner_name
+        description: |
+            {{ doc("int_sales_crediting_new_logos_live_outbound__credited_owner_name") }}
+
+      - name: credited_owner_email
+        description: |
+            {{ doc("int_sales_crediting_new_logos_live_outbound__credited_owner_email") }}
+
+      - name: last_payment
+        description: |
+            {{ doc("int_sales_crediting_new_logos_live_outbound__last_payment") }}
+
+      - name: months_since_last_payment
+        description: |
+            {{ doc("int_sales_crediting_new_logos_live_outbound__months_since_last_payment") }}
+
+      - name: last_credit_at
+        description: |
+            {{ doc("int_sales_crediting_new_logos_live_outbound__last_credit_at") }}
+
+      - name: month_since_last_credit
+        description: |
+            {{ doc("int_sales_crediting_new_logos_live_outbound__month_since_last_credit") }}

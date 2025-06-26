@@ -7,7 +7,7 @@ models:
       contract:
         enforced: true
     description: |
-      This model is the S3 outbound_integration version of sales_crediting_bookings. It keeps the exact same structure as the referenced table.
+      This model is the S3 outbound_integration version of sales_crediting_new_logos. It keeps the exact same structure as the referenced table.
       Data Owner: Sales Analytics
       Description: Query for New Logos Sales Crediting used in commissions calculation & Deel Admin MySales.
 
@@ -18,27 +18,22 @@ models:
           - unique
           - not_null
         description: |
-          {{ doc("rpt_sales_crediting_new_logos__uid") }}
+          {{ doc("int_sales_crediting_new_logos_live_outbound__uid") }}
 
       - name: source
         data_type: text
         description: |
-          {{ doc("rpt_sales_crediting_new_logos__source") }}
+          {{ doc("int_sales_crediting_new_logos_live_outbound__source") }}
 
       - name: original_record_uid
         data_type: text
         description: |
-          {{ doc("rpt_sales_crediting_new_logos__original_record_uid") }}
+          {{ doc("int_sales_crediting_new_logos_live_outbound__original_record_uid") }}
 
       - name: crediting_month
         data_type: text
         description: |
-          {{ doc("rpt_sales_crediting_bookings__crediting_month") }}
-
-      - name: account_id
-        data_type: text
-        description: |
-          {{ doc("rpt_sales_crediting_bookings__account_id") }}      
+          {{ doc("rpt_sales_crediting_bookings__crediting_month") }}    
 
       - name: organization_id
         data_type: number
@@ -58,7 +53,7 @@ models:
       - name: contract_ids
         data_type: text
         description: |
-          {{ doc("rpt_sales_crediting_new_logos__contract_ids") }}
+          {{ doc("int_sales_crediting_new_logos_live_outbound__contract_ids") }}
 
       - name: credit_date
         data_type: date
@@ -73,45 +68,45 @@ models:
       - name: product
         data_type: text
         description: |
-          {{ doc("rpt_sales_crediting_new_logos__product") }}
+          {{ doc("int_sales_crediting_new_logos_live_outbound__product") }}
 
       - name: is_product_sor
         data_type: boolean
         description: |
-          {{ doc("rpt_sales_crediting_new_logos__is_product_sor") }}
+          {{ doc("int_sales_crediting_new_logos_live_outbound__is_product_sor") }}
 
       - name: credited_owner_id
         data_type: text
         description: |
-          {{ doc("rpt_sales_crediting_new_logos__credited_owner_id") }}
+          {{ doc("int_sales_crediting_new_logos_live_outbound__credited_owner_id") }}
 
       - name: credited_owner_name
         data_type: text
         description: |
-          {{ doc("rpt_sales_crediting_new_logos__credited_owner_name") }}      
+          {{ doc("int_sales_crediting_new_logos_live_outbound__credited_owner_name") }}      
 
       - name: credited_owner_email
         data_type: text
         description: |
-          {{ doc("rpt_sales_crediting_new_logos__credited_owner_email") }}
+          {{ doc("int_sales_crediting_new_logos_live_outbound__credited_owner_email") }}
 
       - name: last_payment
         data_type: timestamp_ntz
         description: |
-          {{ doc("rpt_sales_crediting_new_logos__last_payment") }}      
+          {{ doc("int_sales_crediting_new_logos_live_outbound__last_payment") }}      
 
       - name: months_since_last_payment
         data_type: number
         description: |
-          {{ doc("rpt_sales_crediting_new_logos__months_since_last_payment") }}      
+          {{ doc("int_sales_crediting_new_logos_live_outbound__months_since_last_payment") }}      
 
       - name: last_credit_date
         data_type: date
         description: |
-          {{ doc("rpt_sales_crediting_new_logos__last_credit_at") }}
+          {{ doc("int_sales_crediting_new_logos_live_outbound__last_credit_at") }}
 
       - name: month_since_last_credit
         data_type: number
         description: |
-          {{ doc("rpt_sales_crediting_new_logos__month_since_last_credit") }}
+          {{ doc("int_sales_crediting_new_logos_live_outbound__month_since_last_credit") }}
         

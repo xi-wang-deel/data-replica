@@ -13,12 +13,11 @@ select
     source,
     original_record_uid,
     to_varchar(crediting_month, 'YYYY-mm') as crediting_month,
-    account_id,
     organization_id,
     company_name,
     opportunity_id,
     contract_ids,
-    crediting_date as credit_date, -- this will be removed once the backend devs have made adjustments their side
+    crediting_date as credit_date,
     contract_category,
     product,
     is_product_sor,
@@ -29,4 +28,4 @@ select
     months_since_last_payment,
     last_crediting_date as last_credit_date,
     month_since_last_credit
-from {{ ref('rpt_sales_crediting_new_logos') }}
+from {{ ref('int_sales_crediting_new_logos_live_outbound') }}
