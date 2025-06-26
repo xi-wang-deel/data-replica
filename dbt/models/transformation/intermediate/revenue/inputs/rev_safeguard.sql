@@ -6,11 +6,11 @@
 ) }}
 
 with input_source as (
-    select * from {{ source('google_sheets', 'historic_safeguard_revenues') }}
+    select * from {{ source('google_sheets_inhouse_ingestion', 'historic_safeguard_revenues') }}
 
     union all
 
-    select * from {{ source('google_sheets', 'rpt_safeguard_revenues') }}
+    select * from {{ source('google_sheets_inhouse_ingestion', 'rpt_safeguard_revenues') }}
 ),
 
 source_with_date_transform as (
@@ -18,8 +18,13 @@ source_with_date_transform as (
     select
         split_part(month, '/', 1) as year_number,
         try_to_number(split_part(month, '/', 2)) as month_number,
-        case when total_usd = '-' then 0 else total_usd end as total_standard_usd,
-        *
+        case when total_usd = '-' then 0 else replace(total_usd, ',', '')::float end as total_standard_usd,
+        month,
+        total_usd,
+        client,
+        country,
+        revenue_stream,
+        billing_country
     from input_source
 ),
 
