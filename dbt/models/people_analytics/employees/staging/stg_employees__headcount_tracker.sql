@@ -15,10 +15,10 @@ with final as (
 
         -- IDs
         req_id,
-        eid,
+        nullif(eid, '')::number as eid,
 
         -- Strings
-        hc_type_clean_,
+        hc_type_clean as hc_type_clean_,
         created_month,
         hiring_manager,
         updated_month,
@@ -30,35 +30,35 @@ with final as (
         finance_department,
         country,
         resolved,
-        sales_sub_region_text_,
-        sales_product_line_text_,
-        sales_region_text_,
+        sales_sub_region_text as sales_sub_region_text_,
+        sales_product_line_text as sales_product_line_text_,
+        sales_region_text as sales_region_text_,
         type_of_change_to_existing_approved_headcount,
-        department_head_text_,
+        department_head_text as department_head_text_,
         key,
         summary,
         current_department,
-        sales_segment_text_,
+        sales_segment_text as sales_segment_text_,
         duplicate,
-        region_tech_,
+        region_tech as region_tech_,
 
         -- Numerics
-        market_tier,
-        number_of_headcount_requested,
-        _row,
+        nullif(market_tier, '')::number as market_tier,
+        nullif(number_of_headcount_requested, '')::number as number_of_headcount_requested,
+        _row::number as _row,
 
         -- Booleans
 
         -- Dates
 
         -- Timestamps
-        _fivetran_synced
+        inserted_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('google_sheets', 'headcount_tracker') }}
+    from {{ source('google_sheets_inhouse_ingestion', 'headcount_tracker') }}
 )
 
 select *
