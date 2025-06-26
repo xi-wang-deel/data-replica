@@ -5,7 +5,7 @@
     materialized = 'incremental',
     schema = 'fintech',
     unique_key = 'contractor_balances_daily_id',
-    incremental_strategy = 'delete+insert',
+    incremental_strategy = 'merge',
     on_schema_change = 'sync_all_columns',
     transient = false,
     tags = ['hourly', 'weekly_full_refresh']
@@ -31,7 +31,7 @@ with base_balances as ( -- table of transactions & profile balances from 2019-01
 
 -- we want to incrementalize based on the last synced for each profile / currency
 -- so we only get balances for those
-base_profiles_min_max as ( -- contractor profile balance date range. it will be used to filter the dates the contractor had a balance <> 0
+updated_profiles as ( -- contractor profile balance date range. it will be used to filter the dates the contractor had a balance <> 0
     select
         profile_id,
         transaction_currency,
@@ -46,6 +46,18 @@ base_profiles_min_max as ( -- contractor profile balance date range. it will be 
     {% endif %}
 ),
 
+-- we will only get all data for the affected profile / currency keys, and recompute all of the balances for each pair
+-- the insert_overwrite strategy will take care of deleting the balances for the affected pairs,
+-- and then will add all of the recomputed data
+base_balances_filtered as (
+    select bb.*
+    from base_balances as bb
+        inner join updated_profiles as up
+            on
+                bb.profile_id = up.profile_id
+                and bb.transaction_currency = up.transaction_currency
+),
+
 base_profiles as ( -- filter only eod balances for each contractor
     select
         base_profiles.profile_id,
@@ -54,8 +66,8 @@ base_profiles as ( -- filter only eod balances for each contractor
         iff(base_balances.cumulative_sum_amount_usd = 0, base_profiles.max_date, current_date()) as max_date,
         base_profiles.last_synced
 
-    from base_profiles_min_max as base_profiles
-        left join base_balances as base_balances
+    from updated_profiles as base_profiles
+        left join base_balances_filtered as base_balances
             on
                 base_profiles.profile_id = base_balances.profile_id
                 and base_profiles.transaction_currency = base_balances.transaction_currency
@@ -112,7 +124,7 @@ balances_eod_fix as ( -- filling contractor balances with previous balance for d
         coalesce(base.deel_cumulative_sum_amount_local_currency, lag_deel_balance_eod_lc) as deel_balance_eod_lc
 
     from base_dates_profiles as dd
-        left join base_balances as base
+        left join base_balances_filtered as base
             on
                 dd.date = base.paid_date
                 and dd.profile_id = base.profile_id
