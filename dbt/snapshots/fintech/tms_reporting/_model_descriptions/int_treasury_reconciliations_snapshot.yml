@@ -1,0 +1,38 @@
+version: 2
+
+snapshots:
+  - name: int_treasury_reconciliations_snapshot
+    config:
+      group: finance
+    description:  |
+
+       Used to track changes in a TMS reconciliation once it has been created in netsuite.
+
+    columns:
+      - name: reconciliation_id
+        description: |
+            {{ doc("int_treasury_reconciliations__reconciliation_id") }}
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: type
+        description: |
+            {{ doc("int_treasury_reconciliations__type") }}
+
+      - name: deel_platform_id
+        description: |
+            {{ doc("int_treasury_reconciliations__deel_platform_id") }}
+
+      - name: sender_id
+        description: |
+            {{ doc("int_treasury_reconciliations__sender_id") }}
+
+      - name: receiver_id
+        description: |
+            {{ doc("int_treasury_reconciliations__receiver_id") }}
+
+      - name: deel_platform_type
+        description: |
+            {{ doc("int_treasury_reconciliations__deel_platform_type") }}
