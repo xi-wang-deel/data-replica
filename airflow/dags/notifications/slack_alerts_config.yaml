@@ -1002,6 +1002,14 @@
     cc: <@U044KT6KV9R> <@U055JM3494J>
   model: alert_fintech_revenue_stream_anomaly
 
+- name: alert_upcoming_employee_start
+  owner: deelhr_engage_onboarding
+  type: query_output_to_message
+  schedule_interval: '0 9 * * 1-5'
+  channel: C093NU9BB6C
+  message: ''
+  model: alert_upcoming_employee_start
+
 - name: alert_revenue_eor_monthly_fee
   owner: finance
   type: send_query_results
