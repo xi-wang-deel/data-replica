@@ -192,6 +192,15 @@ explore: contractor_withdrawals_fintech_margin {
     sql_on: ${contractor_profile.country} = ${contractor_country.alpha_2} ;;
     relationship: many_to_one
   }
+
+  join: dim_treasury_account {
+    from: dim_treasury_account
+    type: left_outer
+    view_label: "Treasury Account"
+    sql_on: ${contractor_withdrawals_fintech_margin.tms_financial_account_id} = ${dim_treasury_account.financial_account_id} ;;
+    relationship: one_to_one
+  }
+
 }
 
 explore: contractor_balances_daily {
