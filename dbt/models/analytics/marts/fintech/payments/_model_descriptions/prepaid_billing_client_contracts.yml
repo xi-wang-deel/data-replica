@@ -71,16 +71,16 @@ models:
 
       - name: client_billing_entity_id
         description: |
-          {{ doc("stg_deel_public__client_billing_entity_id") }}
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__client_billing_entity_id") }}
 
       - name: billing_frequency
         description: |
-          {{ doc("stg_deel_public__billing_frequency") }}
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__billing_frequency") }}
 
       - name: sync_reference
         description: |
-          {{ doc("stg_deel_public__sync_reference") }}
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__sync_reference") }}
 
       - name: creation_method
         description: |
-          {{ doc("stg_deel_public__creation_method") }}  
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__creation_method") }}  

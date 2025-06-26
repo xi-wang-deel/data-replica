@@ -52,19 +52,19 @@ Timestamp when the agreement was canceled
 Timestamp when the agreement record was last updated
 {% enddocs %}
 
-{% docs stg_deel_public__client_billing_entity_id %}
+{% docs stg_deel_public__prepaid_billing_client_contracts__client_billing_entity_id %}
 Client legal entity id used for billing
 {% enddocs %}
 
-{% docs stg_deel_public__billing_frequency %}
+{% docs stg_deel_public__prepaid_billing_client_contracts__billing_frequency %}
 The frequency with which the prepaid billing statement is issued
 {% enddocs %}
 
-{% docs stg_deel_public__sync_reference %}
+{% docs stg_deel_public__prepaid_billing_client_contracts__sync_reference %}
 The Salesforce synchronization reference key to match each contract with its opportunity
 {% enddocs %}
 
-{% docs stg_deel_public__creation_method %}
+{% docs stg_deel_public__prepaid_billing_client_contracts__creation_method %}
 Can get two values AUTOMATICALLY and MANUALLY
 {% enddocs %}
 
@@ -74,4 +74,20 @@ The Salesforce synchronization reference key of the superseded deal to match eac
 
 {% docs stg_deel_public__prepaid_billing_client_contracts__is_superseding %}
 Boolean that marks if the contract is originated by a superseding deal
+{% enddocs %}
+
+{% docs stg_deel_public__prepaid_billing_client_contracts__has_auto_renewal %}
+Boolean for whether the contract has the auto-renewal clause in the order form terms
+{% enddocs %}
+
+{% docs stg_deel_public__prepaid_billing_client_contracts__auto_renewal_opt_out_days %}
+Number of days of notice that the client must give to opt out of auto-renewing this contract
+{% enddocs %}
+
+{% docs stg_deel_public__prepaid_billing_client_contracts__has_credit_rollover %}
+Boolean for whether the contract has the credit rollover clause in the order form terms 
+{% enddocs %}
+
+{% docs stg_deel_public__prepaid_billing_client_contracts__credit_rollover_percent %}
+Specifies the percentage of the yearly order form cost than can be rolled over into the next year. Value is between 0 and 1.
 {% enddocs %}

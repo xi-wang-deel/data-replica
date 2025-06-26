@@ -31,10 +31,12 @@ with final as (
         loyalty_credits::number(10, 2) as loyalty_credits,
         partner_credits::number(10, 2) as partner_credits,
         auto_renewal_opt_out_days::int as auto_renewal_opt_out_days,
+        credit_rollover_percent / 100 as credit_rollover_percent,
 
         -- Booleans
         is_superseding,
         has_auto_renewal,
+        has_credit_rollover,
 
         -- Dates
         start_date::timestamp_tz as start_date,

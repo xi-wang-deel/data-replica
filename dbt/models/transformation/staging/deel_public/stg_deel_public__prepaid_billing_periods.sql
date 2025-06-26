@@ -15,6 +15,9 @@ with final as (
         prepaid_billing_client_contract_id::int as prepaid_billing_client_contract_id,
         invoice_id::int as invoice_id,
 
+        -- Numerics
+        amount,
+
         -- Dates
         start_date::date as start_date,
         end_date::date as end_date,

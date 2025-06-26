@@ -12,6 +12,10 @@ Reference to the prepaid billing contract ID in `prepaid_billing_client_contract
 Reference to the installment invoice created to charge the client
 {% enddocs %}
 
+{% docs stg_deel_public__prepaid_billing_periods__amount %}
+Installment amount
+{% enddocs %}
+
 {% docs stg_deel_public__prepaid_billing_periods__start_date %}
 The start date of the period which this installment relates to. Depends on the contract's billing frequency.
 {% enddocs %}

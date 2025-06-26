@@ -46,7 +46,7 @@ models:
 
       - name: billing_frequency
         description: |
-          {{ doc("stg_deel_public__billing_frequency") }}       
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__billing_frequency") }}       
 
       - name: due_date
         description: |

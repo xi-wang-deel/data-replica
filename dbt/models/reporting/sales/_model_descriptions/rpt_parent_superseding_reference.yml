@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: rpt_parent_superseding_reference
+    config:
+      group: sales
+    description: |
+      Data Owner: GTM Analytics
+
+      Description: For each opportunity_id (child), lists the maximal superseding opportunity_id (parent).
+      If there is no superseding reference, the child and parent are the same opportunity_id.
+      Includes all sync_references which are not null.
+
+    columns:
+      - name: child
+        description: |
+          {{ doc("rpt_order_form_line_items__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: parent
+        description: |
+          {{ doc("rpt_parent_superseding_reference__parent") }}
+
+      - name: parent_prepaid_billing_client_contract_id
+        description: |
+          {{ doc("rpt_parent_superseding_reference__parent_prepaid_billing_client_contract_id") }}
+
+      - name: level
+        description: |
+          {{ doc("rpt_parent_superseding_reference__level") }}

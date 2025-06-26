@@ -24,6 +24,10 @@ models:
         description: |
           {{ doc("stg_deel_public__prepaid_billing_periods__invoice_id") }}
 
+      - name: amount
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_periods__amount") }}
+
       - name: start_date
         description: |
           {{ doc("stg_deel_public__prepaid_billing_periods__start_date") }}
