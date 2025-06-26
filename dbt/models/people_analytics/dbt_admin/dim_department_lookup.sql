@@ -21,7 +21,7 @@ with final as (
         finance_department_mapping
 
 
-    from {{ source('google_sheets','department_lookup') }}
+    from {{ source('google_sheets_inhouse_ingestion','department_lookup') }}
 )
 
 select * from final
