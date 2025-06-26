@@ -66,3 +66,11 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_payroll_data_sync_hub__history_log_records__updated_at") }}
+
+      - name: payroll_tracking_cycles_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__payroll_tracking_cycles_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("deel_employment_payroll_events__id") }}          

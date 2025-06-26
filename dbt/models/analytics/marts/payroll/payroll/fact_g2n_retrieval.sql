@@ -28,6 +28,8 @@ final as (
         gr.history_log_record_id,
         gr.triggered_by_profile_id,
         gr.legal_entity_id,
+        gr.payroll_tracking_cycles_id,
+        ptc.cycle_id as payroll_event_id,
 
         -- Strings
         gr.source,
@@ -52,6 +54,8 @@ final as (
     from g2n_retrieval as gr
         inner join entity_type as et
             on gr.legal_entity_id = et.payroll_legal_entity_id
+        left join {{ ref('stg_deel_payroll_control_center__payroll_tracking_cycles') }} as ptc
+            on gr.payroll_tracking_cycles_id = ptc.pcc_payroll_tracking_cycles_id
 )
 
 select *

@@ -55,3 +55,7 @@ Timestamp when the record was created
 {% docs stg_deel_payroll_data_sync_hub__history_log_records__updated_at %}
 Timestamp when the record was last updated
 {% enddocs %}
+
+{% docs stg_deel_payroll_data_sync_hub__payroll_tracking_cycles_id %}
+Reference to deel_payroll_control_center.payroll_tracking_cycles table
+{% enddocs %}
