@@ -54,12 +54,13 @@ contracts_base as (
         and c.contract_type = 'eor'
         and not c.has_work_visa
         and c.worker_last_login_at is not null
+        and c.organization_id != 3536
 ),
 
 contracts as (
     select *
     from contracts_base
-    where contract_start_date = {{ add_minutes_excluding_weekends('current_date', 'ea_signing_lead_time * 1440') }}
+    where contract_start_date = {{ add_minutes_excluding_weekends('current_date', '(1 + ea_signing_lead_time) * 1440') }}
 ),
 
 joined as (
