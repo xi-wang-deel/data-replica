@@ -28,6 +28,7 @@ with final as (
         invoicing_subsidiary_id,
         revenue_stream_id,
         deel_organization_uuid,
+        partner_organization_id,
 
         -- strings
         billing_entity_address_state,
@@ -91,7 +92,9 @@ with final as (
         exchange_rate_date,
         invoice_date,
         invoice_time,
-        revenue_date
+        revenue_date, 
+        date_service_start, 
+        date_service_end
 
     from {{ ref('stg_hofy_s3__invoice_entries') }}
 

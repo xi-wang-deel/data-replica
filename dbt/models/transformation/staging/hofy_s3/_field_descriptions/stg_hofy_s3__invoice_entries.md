@@ -286,3 +286,15 @@ Unique identifier that allows us to identify same organization between Hofy and 
 {% docs stg_hofy_s3__invoice_entries__is_organization_on_deel %}
 If the deel_organization_uuid is not null, then it returns true. I.e. if no identifier, then the organization is on Hofy platform only. 
 {% enddocs %}
+
+{% docs stg_hofy_s3__invoice_entries__partner_organization_id %}
+If using Deel API or other partners, this will be populated
+{% enddocs %}
+
+{% docs stg_hofy_s3__invoice_entries__date_service_start %}
+The start date which the service is recognised as revenue for.  
+{% enddocs %}
+
+{% docs stg_hofy_s3__invoice_entries__date_service_end %}
+The end date which the service is recognised as revenue for. 
+{% enddocs %}

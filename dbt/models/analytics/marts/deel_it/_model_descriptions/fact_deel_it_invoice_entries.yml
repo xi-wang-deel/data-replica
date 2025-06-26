@@ -295,3 +295,16 @@ models:
       - name: is_organization_on_deel
         description: |
           {{ doc("stg_hofy_s3__invoice_entries__is_organization_on_deel") }}
+
+      - name: partner_organization_id
+        description: |
+          {{ doc("stg_hofy_s3__invoice_entries__partner_organization_id") }}
+
+      - name: date_service_start
+        description: |
+          {{ doc("stg_hofy_s3__invoice_entries__date_service_start") }}
+
+      - name: date_service_end
+        description: |
+          {{ doc("stg_hofy_s3__invoice_entries__date_service_end") }}
+    

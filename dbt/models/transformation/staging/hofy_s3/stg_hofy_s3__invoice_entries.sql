@@ -56,6 +56,8 @@ final as (
         "is_billing_entity_country_core" as is_billing_entity_country_core,
         "is_deferred_and_service_end_date_defaulted" as is_deferred_and_service_end_date_defaulted,
         "is_deferred_and_service_start_date_defaulted" as is_deferred_and_service_start_date_defaulted,
+        "revenue_recognition_start_on" as date_service_start,
+        "revenue_recognition_end_on" as date_service_end,
         "is_end_user_country_core" as is_end_user_country_core,
         "is_invoiced" as is_invoiced,
         "is_two_invoice" as is_two_invoice,
@@ -88,7 +90,8 @@ final as (
         "vat_number" as vat_number,
         "is_deel" as is_deel,
         "deel_uuid" as deel_organization_uuid,
-        "is_deel_it_organization" as is_organization_on_deel
+        "is_deel_it_organization" as is_organization_on_deel, 
+        "partner_organization_id" as partner_organization_id 
 
     from source
 
