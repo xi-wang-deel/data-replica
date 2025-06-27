@@ -391,7 +391,7 @@ variable_compensation_base as ( -- CTE to build variable compensation base for D
             on ws.contract_id = c2.contract_id
         left join {{ ref('stg_deel_public__hris_profiles') }} as hp2
             on c2.hris_profile_id = hp2.hris_profile_id
-    where (hp1.organization_id = 3536 or hp2.organization_id = 3536) and lower(cvc.status) = 'active'
+    where hp1.organization_id = 3536 or hp2.organization_id = 3536
 
     union all
 
@@ -413,14 +413,23 @@ variable_compensation_base as ( -- CTE to build variable compensation base for D
         left join {{ ref('dim_eor_contracts') }} as e_con on e_sow.eor_contract_id = e_con.eor_contract_id
         left join {{ ref('stg_deel_public__contract') }} as c on e_con.contract_id = c.contract_id
         left join {{ ref('stg_deel_public__hris_profiles') }} as hp on c.hris_profile_id = hp.hris_profile_id
-    where hp.organization_id = 3536 and lower(e_sow.status) = 'active'
+    where hp.organization_id = 3536
 ),
 
 last_variable_compensation as ( -- As we don't have an 'inactive' status for bonus and commissions and a worker can just have one of them at time, we need to get the last entry
-    select * from variable_compensation_base
-    where lower(title) in ('bonus', 'commission', 'commissions')
-    qualify row_number() over (partition by contract_oid order by effective_date desc, updated_at desc) = 1
-
+    select b.*
+    from variable_compensation_base as b
+        left join {{ ref('ddd_int_employment_terms') }} as et
+            on b.work_statement_id = et.work_statement_id
+    where
+        lower(b.title) in ('bonus', 'commission', 'commissions')
+        and (
+            (lower(b.status) = 'active' and coalesce(et.employment_term_status, '') != 'outdated')
+            or (lower(b.status) = 'pending' and et.employment_term_status = 'active')
+        )
+    -- This will retrieve all the variable compensation where their status is active and the associated employment term is not outdated
+    -- or when the variable compensation is pending but the employment term is already active
+    qualify row_number() over (partition by b.contract_oid order by b.effective_date desc, b.updated_at desc) = 1
 ),
 
 bonuses as ( -- CTE to extract out just Bonuses from variable compensation base and apply transformations
