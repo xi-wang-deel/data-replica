@@ -666,6 +666,21 @@ explore: fact_g2n_generation {
 
 }
 
+explore: fact_sync_contracts {
+  label: "Contract (Employee) Syncs"
+  view_label: "» Contract (Employee) Syncs"
+  description: "Explore with the resources and status a single employment synchronization (employee sync) with PAYSPACE vendor."
+
+  join: dim_legal_entity {
+    view_label: "Dim Legal Entity Data"
+    type: inner
+    relationship: many_to_one
+    sql_on: ${fact_sync_contracts.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
+}
+
+
 
 
 ################
