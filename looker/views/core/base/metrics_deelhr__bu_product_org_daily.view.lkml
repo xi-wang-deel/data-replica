@@ -10,9 +10,9 @@ view: metrics_deelhr__bu_product_org_daily {
 
 #{
 
-## Owner:'LEONARDO RABAJOLI' ;;
+## Owner:'FLORIS_EEKEN' ;;
 ## Created date:06/25/24;;
-## Updated date:11/21/24;;
+## Updated date:06/26/25;;
 ## Description:'Daily model for Deel HR metrics at organization level';;
 
 #}
@@ -640,6 +640,30 @@ view: metrics_deelhr__bu_product_org_daily {
     group_label: "Deel HR Measures"
     sql: ${TABLE}.count_custom_role_assignments  ;;
     description: "count of custom role assignments"
+  }
+
+  dimension: time_tracking_shift_entries {
+    type: number
+    sql: ${TABLE}.time_tracking_shift_entries ;;
+    description: "The total number of distinct shift entries created via the time tracking API."
+  }
+
+  dimension: time_tracking_api_base_url {
+    type: string
+    sql: ${TABLE}.time_tracking_api_base_url ;;
+    description: "The base URL of the API endpoint used for time tracking requests."
+  }
+
+  dimension: time_tracking_api_requests {
+    type: number
+    sql: ${TABLE}.time_tracking_api_requests ;;
+    description: "The total number of API requests made by the organization to the time tracking endpoint."
+  }
+
+  dimension: time_tracking_failed_api_requests {
+    type: number
+    sql: ${TABLE}.time_tracking_failed_api_requests ;;
+    description: "The total number of failed API requests made by the organization to the time tracking endpoint."
   }
 
 #}

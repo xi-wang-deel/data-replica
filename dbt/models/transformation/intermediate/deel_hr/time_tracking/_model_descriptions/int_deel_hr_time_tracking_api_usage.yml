@@ -1,0 +1,42 @@
+
+version: 2
+
+models:
+  - name: int_deel_hr_time_tracking_api_usage
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      The model aggregates data on API usage and shift entries for time tracking, providing insights into API request counts, failures, and organizational activity on date level.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_deel_hr_time_tracking_api_usage__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_hr_time_tracking_api_usage__organization_id") }}
+
+      - name: api_base_url
+        description: |
+          {{ doc("int_deel_hr_time_tracking_api_usage__api_base_url") }}
+
+      - name: count_api_requests
+        description: |
+          {{ doc("int_deel_hr_time_tracking_api_usage__count_api_requests") }}
+
+      - name: failed_api_requests
+        description: |
+          {{ doc("int_deel_hr_time_tracking_api_usage__failed_api_requests") }}
+
+      - name: shift_entries
+        description: |
+          {{ doc("int_deel_hr_time_tracking_api_usage__shift_entries") }}
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_deel_hr_time_tracking_api_usage__reporting_date") }}

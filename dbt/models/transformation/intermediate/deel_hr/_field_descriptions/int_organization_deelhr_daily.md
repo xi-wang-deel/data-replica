@@ -318,3 +318,19 @@ Boolean flag indicating if workflow features were used by the organization on th
 {% docs int_organization_deelhr_daily__daily_sum_features_used %}
 Total count of features used by an organization on the date.
 {% enddocs %}
+
+{% docs int_organization_deelhr_daily__time_tracking_shift_entries %}
+The total number of distinct shift entries created via the time tracking API for the organization on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__time_tracking_api_base_url %}
+The base URL of the time tracking API endpoint used for the organization's requests.
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__time_tracking_api_requests %}
+The total number of API requests made by the organization to the time tracking endpoint on the reporting date.
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__time_tracking_failed_api_requests %}
+The total number of failed API requests made by the organization to the time tracking endpoint on the reporting date.
+{% enddocs %}

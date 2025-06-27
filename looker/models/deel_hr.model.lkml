@@ -27,10 +27,10 @@ include: "/looker/views/core/utilities/base/dim_date.view.lkml"
 include: "/looker/views/core/utilities/base/dim_country.view.lkml"
 include: "/looker/views/deel_hr/compensation_management/base/fact_compensation_org_metrics.view.lkml"
 include: "/looker/views/deel_hr/compensation_management/base/fact_compensation_cycles.view.lkml"
-
+include: "/looker/views/connectivity/api/base/fact_api_requests.view.lkml"
 include: "/looker/views/reporting/product/deel_hr/*/*deel_hr_activation.view.lkml"
-
-
+include: "/looker/views/platform/*/*fact_admin_tags.view.lkml"
+include: "/looker/views/core/*/*fact_organization_product_monthly.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -661,6 +661,23 @@ explore: deel_hr {
     sql_on: ${fact_compensation_cycles.organization_id} = ${deel_hr.organization_id} ;;
   }
 
+    join: fact_admin_tags {
+
+    view_label: "Organization Admin Tags"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_admin_tags.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+    join: fact_organization_product_monthly {
+
+    view_label: "Organization Product Monthly"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_organization_product_monthly.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+
   ######## 3. VIEWS JOINED AT HRIS PROFILE LEVEL
   join: dim_hris_profile_demographics {
 
@@ -838,6 +855,16 @@ explore: deel_hr {
     type: left_outer
     relationship: one_to_many
     sql_on: ${dim_hris_job_positions.job_position_id} = ${dim_hris_job_position_integrations.hris_job_position_id} ;;
+  }
+
+  join: fact_api_requests {
+
+    view_label: "API Tracking logs - Time Tracking"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${metrics_deelhr__bu_product_org_daily.reporting_date} = ${fact_api_requests.requested_at_date}
+            and ${metrics_deelhr__bu_product_org_daily.organization_id} = ${fact_api_requests.organization_id}
+            and ${metrics_deelhr__bu_product_org_daily.time_tracking_api_base_url} = ${fact_api_requests.api_base_url} ;;
   }
 
 }

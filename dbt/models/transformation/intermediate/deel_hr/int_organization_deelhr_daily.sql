@@ -673,6 +673,10 @@ job_profiles as (
     group by all
 ),
 
+time_tracking_api as (
+    select * from {{ ref('int_deel_hr_time_tracking_api_usage') }}
+),
+
 aggregated_results as (
     select
         {{ dbt_utils.generate_surrogate_key(['cross_join.date',
@@ -872,7 +876,16 @@ aggregated_results as (
         iff(job_positions.organization_id is not null and cross_join.date >= job_positions.first_job_position_created_date, true, false)
             as has_created_first_job_position,
         iff(job_profiles.organization_id is not null and cross_join.date >= job_profiles.first_job_profile_created_date, true, false)
-            as has_created_first_job_profile
+            as has_created_first_job_profile,
+
+
+        --time_tracking_api
+        time_tracking_api.shift_entries as time_tracking_shift_entries,
+        time_tracking_api.api_base_url as time_tracking_api_base_url,
+        time_tracking_api.count_api_requests as time_tracking_api_requests,
+        time_tracking_api.failed_api_requests as time_tracking_failed_api_requests
+
+
     from cross_join
         left join active_workers
             on
@@ -978,6 +991,10 @@ aggregated_results as (
         left join workforce_planning_activations as wfp
             on
                 cross_join.organization_id = wfp.organization_id
+        left join time_tracking_api
+            on
+                cross_join.organization_id = time_tracking_api.organization_id
+                and cross_join.date = time_tracking_api.reporting_date
 ),
 
 final as (
@@ -1069,6 +1086,11 @@ final as (
         count_workers_eligible_for_gender_field,
         count_ethnicity_fields_filled_to_date,
         count_workers_eligible_for_ethnicity_field,
+
+        time_tracking_shift_entries,
+        time_tracking_api_base_url,
+        time_tracking_api_requests,
+        time_tracking_failed_api_requests,
 
         -- activation moments
         has_setup_moment_on_date,

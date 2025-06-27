@@ -143,6 +143,13 @@ view: fact_api_requests {
     - 5xx: server-side errors"
   }
 
+  dimension: api_base_url {
+    type: string
+    sql: ${TABLE}.api_base_url ;;
+    description: "Base url of the request.  
+    The base URL is the starting point for all API requests, providing the root domain where API endpoints are located."
+  }
+
   dimension: api_endpoint {
     type: string
     sql: ${TABLE}.api_endpoint ;;

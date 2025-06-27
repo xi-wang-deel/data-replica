@@ -289,3 +289,19 @@ models:
       - name: has_habit_moment_on_date
         description: |
           {{ doc("int_deel_hr_activation__has_habit_moment_on_date") }}
+
+      - name: time_tracking_api_base_url
+        description: |
+          {{ doc("int_organization_deelhr_daily__time_tracking_api_base_url") }}
+
+      - name: time_tracking_api_requests
+        description: |
+          {{ doc("int_organization_deelhr_daily__time_tracking_api_requests") }}
+
+      - name: time_tracking_failed_api_requests
+        description: |
+          {{ doc("int_organization_deelhr_daily__time_tracking_failed_api_requests") }}
+
+      - name: time_tracking_shift_entries
+        description: |
+          {{ doc("int_organization_deelhr_daily__time_tracking_shift_entries") }}

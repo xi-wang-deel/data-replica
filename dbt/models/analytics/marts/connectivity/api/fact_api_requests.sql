@@ -35,6 +35,7 @@ with final as (
             when status_code like '4%' then '4xx'
             when status_code like '5%' then '5xx'
         end as status_code_category,
+        base_url as api_base_url,
         raw_endpoint as api_endpoint,
 
         status_code,

@@ -109,7 +109,11 @@ with final as (
         user_workforce_size,
         csm_edited_workforce_size,
         total_workforce,
-        is_deel_plugins_enabled
+        is_deel_plugins_enabled,
+        time_tracking_shift_entries,
+        time_tracking_api_base_url,
+        time_tracking_api_requests,
+        time_tracking_failed_api_requests
 
     from {{ ref('int_organization_deelhr_daily') }}
 )

@@ -262,3 +262,19 @@ models:
       - name: has_created_first_job_profile
         description: |
           {{ doc('int_organization_deelhr_daily__has_created_first_job_profile') }}
+
+      - name: time_tracking_shift_entries
+        description: |
+          {{ doc("int_organization_deelhr_daily__time_tracking_shift_entries") }}
+
+      - name: time_tracking_api_base_url
+        description: |
+          {{ doc("int_organization_deelhr_daily__time_tracking_api_base_url") }}
+
+      - name: time_tracking_api_requests
+        description: |
+          {{ doc("int_organization_deelhr_daily__time_tracking_api_requests") }}
+
+      - name: time_tracking_failed_api_requests
+        description: |
+          {{ doc("int_organization_deelhr_daily__time_tracking_failed_api_requests") }}

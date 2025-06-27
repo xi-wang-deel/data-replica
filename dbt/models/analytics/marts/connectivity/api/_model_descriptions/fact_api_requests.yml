@@ -54,6 +54,10 @@ models:
         description: |
           {{ doc("int_api_logs_unioned__worker_id") }}
 
+      - name: api_base_url
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__base_url") }}
+
       - name: api_endpoint
         description: |
           {{ doc("stg_api__raw_datadog_logs__raw_endpoint") }}
