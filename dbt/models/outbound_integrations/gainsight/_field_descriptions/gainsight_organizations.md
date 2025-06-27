@@ -318,3 +318,11 @@ Number of DLM enrolled items per organization.
 Boolean flag to identify if the clients are sgp.
 The clients for which we will do payroll processing for but the front end is still SGP or the clients that have fully migrated on to Deel or the clients that include the sgp payment tag.
 {% enddocs %}
+
+{% docs gainsight_organizations__gsc_churn_reason %}
+Main churn reason. Retrieved from GSC project after workbench task created to reach out to POCs to obtain this information.
+{% enddocs %}
+
+{% docs gainsight_organizations__gsc_churn_sub_reason %}
+Additional detail for churn reason. Retrieved from GSC project after workbench task created to reach out to POCs to obtain this information.
+{% enddocs %}

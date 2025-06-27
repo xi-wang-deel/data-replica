@@ -557,38 +557,14 @@
             and fledr.status in ('REJECTED', 'REQUESTED')
     ),
 
-    workbench_custom_fields as (
+    gsc_churn_project as (
         select
-            task_id,
-            max(case when custom_field_name like '%GSID%' then custom_value end) as gsid,
-            max(case when custom_field_name = 'Churn reason' then custom_value end) as churn_reason,
-            max(case when custom_field_name = 'Org ID' then custom_value end) as organization_id,
-            max(case when custom_field_name = 'Organization Name' then custom_value end) as organization_name,
-            max(case when custom_field_name = 'Sub-Region' then custom_value end) as sub_region,
-            max(case when custom_field_name = 'SCM Client Segment' then custom_value end) as scm_client_segment,
-            max(case when custom_field_name = 'Region' then custom_value end) as region,
-            max(case when custom_field_name = 'Reporting month' then custom_value end) as reporting_month,
-            max(case when custom_field_name = 'Admin Org Link' then custom_value end) as admin_org_link,
-            max(case when custom_field_name = 'Investigation returned a clear churn reason? ' then custom_value end) as is_churn_reason_clear
-        from {{ ref('fact_ops_workbench_custom_fields') }}
-        group by 1
-    ),
-
-    workbench_task_enriched as (
-        select
-            tasks.source_id as unique_key,
-            (regexp_replace(to_time(tasks.created_at), '[^0-9_]') || workbench_custom_fields.organization_id)::int as tech_id,
-            tasks.name as task_name,
-            tasks.source_type as task_source_type,
-            tasks.status as task_status,
-            tasks.assignee_email as task_asignee_email,
-            tasks.created_at as task_created_at,
-            tasks.updated_at as task_updated_at,
-            workbench_custom_fields.*
-        from {{ ref('fact_ops_workbench_tasks') }} as tasks
-            left join workbench_custom_fields
-                on tasks.task_id = workbench_custom_fields.task_id
-        where task_source_type in ('GSC_CC_CHURNED_CLIENTS_AUTOMATED_SURVEY_EMAIL', 'MANUAL_FOLLOW_UP_CALL', 'MANUAL_FOLLOW_UP_CLOSURE_EMAIL')
+            organization_id,
+            gsid,
+            process_completed_at,
+            is_all_tasks_completed,
+            is_churn_reason_completed
+        from {{ ref('int_workbench_gainsight_tasks') }}
     ),
 
     payroll_cycle as (
@@ -1334,31 +1310,34 @@
         union all
 
         select
-            task_name as event,
-            task_updated_at as timestamp,
+            'GSC CTA GSID completed tasks' as event,
+            process_completed_at as timestamp,
             organization_id,
             null as profile_id,
-            tech_id,
+            (regexp_replace(to_time(process_completed_at), '[^0-9_]') || organization_id)::int as tech_id,
             null as events_count,
             'https://admin.deel.network/organizations/' || organization_id as admin_link,
             object_construct(
-                'GSID', gsid,
-                'Churn Reason', churn_reason,
-                'Organization ID', organization_id,
-                'Organization name', organization_name,
-                'Sub region', sub_region,
-                'Client segment', scm_client_segment,
-                'Region', region,
-                'Reporting month', reporting_month,
-                'Is churn reason clear?', is_churn_reason_clear,
-                'Admin org link', admin_org_link,
-                'Task source type', task_source_type,
-                'Task status', task_status,
-                'Task assignee', task_asignee_email,
-                'Task created at', task_created_at,
-                'Task updated at', task_updated_at
+                'GSID', gsid
             ) as meta_data
-        from workbench_task_enriched
+        from gsc_churn_project
+        where is_all_tasks_completed = true
+
+        union all
+
+        select
+            'GSC CTA GSID churn reason' as event,
+            process_completed_at as timestamp,
+            organization_id,
+            null as profile_id,
+            (regexp_replace(to_time(process_completed_at), '[^0-9_]') || organization_id)::int as tech_id,
+            null as events_count,
+            'https://admin.deel.network/organizations/' || organization_id as admin_link,
+            object_construct(
+                'GSID', gsid
+            ) as meta_data
+        from gsc_churn_project
+        where is_churn_reason_completed = true
 
         union all
 

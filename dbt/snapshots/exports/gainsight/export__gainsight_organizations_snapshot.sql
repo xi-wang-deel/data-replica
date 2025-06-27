@@ -646,6 +646,14 @@
         where reporting_month = date_trunc('month', current_date - interval '1 month')
     ),
 
+    gsc_churn_project as (
+        select
+            organization_id,
+            gsc_churn_reason,
+            gsc_churn_sub_reason
+        from {{ ref('int_workbench_gainsight_tasks') }}
+    ),
+
     -----------------------
     -----------------------
 
@@ -675,6 +683,8 @@
             o.key_client_tier_exception,
             csm_segment.csm_segment,
             sorg.csm_name,
+            gsc.gsc_churn_reason,
+            gsc.gsc_churn_sub_reason,
 
             -- Numbers
             -- Misc
@@ -920,6 +930,8 @@
                 on o.organization_id = sms.organization_id
             left join success_organization as sorg
                 on o.organization_id = sorg.organization_id
+            left join gsc_churn_project as gsc
+                on o.organization_id::text = gsc.organization_id
     )
 
     select *

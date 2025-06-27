@@ -53,7 +53,6 @@ final as (
         deel_it_organization_id,
         sf_account_id,
         slack_channel_id,
-
         -- Strings
         admin_link,
         organization_name,
@@ -70,6 +69,8 @@ final as (
         key_client_tier_exception,
         csm_segment,
         csm_name,
+        gsc_churn_reason,
+        gsc_churn_sub_reason,
         -- Numbers
         count_eor_overdue_invoices,
         -- Misc
