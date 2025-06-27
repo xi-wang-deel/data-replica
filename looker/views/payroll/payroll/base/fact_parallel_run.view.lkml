@@ -94,6 +94,12 @@ view: fact_parallel_run {
     sql: ${TABLE}.threshold_value ;;
     description: "Value past which a comparison is considered a failure"
   }
+  dimension: created_by_user_id {
+    type: string
+    group_label: "IDs"
+    sql: ${TABLE}.created_by_user_id ;;
+    description: "User ID of PIM that performed the parallel run comparison"
+  }
 
 
 #}

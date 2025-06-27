@@ -2698,6 +2698,14 @@ explore: fact_parallel_run {
       fact_payroll_cycles.cycle_end_year, fact_payroll_cycles.payroll_event_type,
       fact_payroll_cycles.experience_type, fact_payroll_cycles.count]
   }
+
+  join: dim_user {
+    view_label: "PIM Fields"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_parallel_run.created_by_user_id} = ${dim_user.user_id} ;;
+    fields: [dim_user.email]
+  }
 }
 
 explore: rpt_payroll_pricing_and_billing_by_contract {
