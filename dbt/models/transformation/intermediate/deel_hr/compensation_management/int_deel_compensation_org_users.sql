@@ -33,8 +33,21 @@ organizations as (
         organizations_base.*,
         count(distinct currencies.id) as currency_count
     from organizations_base
-    left join currencies on organizations_base.id = currencies.organization_id
+        left join currencies on organizations_base.id = currencies.organization_id
     group by all
+),
+
+organization_admin_users as (
+    select
+        organizations_base.deel_organization_id,
+        user_organizations.user_id
+    from organizations_base
+        inner join user_organizations on organizations_base.id = user_organizations.organization_id
+        inner join users on user_organizations.user_id = users.id
+        inner join {{ ref('int_organization_profiles') }} as p on
+            p.organization_id = organizations_base.deel_organization_id
+            and p.email = users.email
+    where upper(p.role) in ('ORGANIZATION_ADMIN', 'COMPENSATION_MANAGEMENT_ADMIN')
 ),
 
 final as (
@@ -48,7 +61,7 @@ final as (
         user_organizations.deel_user_id as user_id,
         users.name as user_name,
         users.email as user_email,
-        null as is_admin_user,
+        iff(organization_admin_users.user_id is not null, true, false) as is_admin_user,
 
         -- timestamps
         organizations.updated_at as org_updated_at,
@@ -60,6 +73,7 @@ final as (
     from organizations
         inner join user_organizations on organizations.id = user_organizations.organization_id
         inner join users on user_organizations.user_id = users.id
+        left join organization_admin_users on users.id = organization_admin_users.user_id
 )
 
 select *

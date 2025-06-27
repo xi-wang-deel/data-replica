@@ -11,8 +11,8 @@ view: fact_compensation_org_metrics {
 #{
 
 ## Owner:'FLORIS_EEKEN' ;;
-## Created date:06/20/25;;
-## Updated date:06/20/25;;
+## Created date:06/26/25;;
+## Updated date:06/26/25;;
 ## Description:'';;
 
 #}
@@ -91,6 +91,66 @@ view: fact_compensation_org_metrics {
     type: number
     sql: ${TABLE}.total_comp_cycles_closed ;;
     description: "The total number of compensation cycles that have been closed for the organization."
+  }
+
+  dimension: total_job_architectures {
+    type: number
+    sql: ${TABLE}.total_job_architectures ;;
+    description: "The total number of job architectures defined by the organization."
+  }
+
+  dimension_group: first_job_architecture_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_job_architecture_created_at ;;
+    description: "The timestamp when the first job architecture was created by the organization."
+  }
+
+  dimension: total_job_architecture_creation_uploads {
+    type: number
+    sql: ${TABLE}.total_job_architecture_creation_uploads ;;
+    description: "The total number of CSV uploads performed by the organization to create job architectures."
+  }
+
+  dimension: total_successful_job_architecture_creation_uploads {
+    type: number
+    sql: ${TABLE}.total_successful_job_architecture_creation_uploads ;;
+    description: "The total number of successful CSV uploads performed by the organization to create job architectures."
+  }
+
+  dimension: total_job_architecture_updating_uploads {
+    type: number
+    sql: ${TABLE}.total_job_architecture_updating_uploads ;;
+    description: "The total number of CSV uploads performed by the organization to update existing job architectures."
+  }
+
+  dimension: total_successful_job_architecture_updating_uploads {
+    type: number
+    sql: ${TABLE}.total_successful_job_architecture_updating_uploads ;;
+    description: "The total number of successful CSV uploads performed by the organization to update existing job architectures."
+  }
+
+  dimension_group: first_successful_csv_upload {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_successful_csv_upload ;;
+    description: "The first time where the organisation recorded a successful csv upload."
   }
 
 #}

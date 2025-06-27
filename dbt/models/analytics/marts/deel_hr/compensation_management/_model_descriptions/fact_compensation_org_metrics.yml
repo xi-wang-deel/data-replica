@@ -45,9 +45,37 @@ models:
         description: |
           {{ doc("fact_compensation_org_metrics__total_comp_cycles_created") }}
 
+      - name: total_job_architecture_creation_uploads
+        description: |
+          {{ doc("fact_compensation_org_metrics__total_job_architecture_creation_uploads") }}
+
+      - name: total_job_architecture_updating_uploads
+        description: |
+          {{ doc("fact_compensation_org_metrics__total_job_architecture_updating_uploads") }}
+
+      - name: total_job_architectures
+        description: |
+          {{ doc("fact_compensation_org_metrics__total_job_architectures") }}
+
+      - name: total_successful_job_architecture_creation_uploads
+        description: |
+          {{ doc("fact_compensation_org_metrics__total_successful_job_architecture_creation_uploads") }}
+
+      - name: total_successful_job_architecture_updating_uploads
+        description: |
+          {{ doc("fact_compensation_org_metrics__total_successful_job_architecture_updating_uploads") }}
+
       - name: total_users
         description: |
           {{ doc("fact_compensation_org_metrics__total_users") }}
+
+      - name: first_job_architecture_created_at
+        description: |
+          {{ doc("fact_compensation_org_metrics__first_job_architecture_created_at") }}
+
+      - name: first_successful_csv_upload
+        description: |
+          {{ doc("fact_compensation_org_metrics__first_successful_csv_upload") }}
 
       - name: org_created_at
         description: |

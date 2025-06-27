@@ -37,7 +37,7 @@ The email address of the user associated with the organization.
 {% enddocs %}
 
 {% docs int_deel_compensation_org_users__is_admin_user %}
-Indicates whether the user has administrative privileges. Currently set to `null`.
+Indicates whether the user has administrative privileges.
 {% enddocs %}
 
 {% docs int_deel_compensation_org_users__org_updated_at %}

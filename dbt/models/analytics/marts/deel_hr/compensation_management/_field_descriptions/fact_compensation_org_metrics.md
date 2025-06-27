@@ -32,8 +32,36 @@ The total number of compensation cycles that have been closed for the organizati
 The total number of compensation cycles that have been created for the organization.
 {% enddocs %}
 
+{% docs fact_compensation_org_metrics__total_job_architecture_creation_uploads %}
+The total number of CSV uploads performed by the organization to create job architectures.
+{% enddocs %}
+
+{% docs fact_compensation_org_metrics__total_job_architecture_updating_uploads %}
+The total number of CSV uploads performed by the organization to update existing job architectures.
+{% enddocs %}
+
+{% docs fact_compensation_org_metrics__total_job_architectures %}
+The total number of job architectures defined by the organization.
+{% enddocs %}
+
+{% docs fact_compensation_org_metrics__total_successful_job_architecture_creation_uploads %}
+The total number of successful CSV uploads performed by the organization to create job architectures.
+{% enddocs %}
+
+{% docs fact_compensation_org_metrics__total_successful_job_architecture_updating_uploads %}
+The total number of successful CSV uploads performed by the organization to update existing job architectures.
+{% enddocs %}
+
 {% docs fact_compensation_org_metrics__total_users %}
 The total number of users associated with the organization.
+{% enddocs %}
+
+{% docs fact_compensation_org_metrics__first_job_architecture_created_at %}
+The timestamp when the first job architecture was created by the organization.
+{% enddocs %}
+
+{% docs fact_compensation_org_metrics__first_successful_csv_upload %}
+The first time where the organisation recorded a successful csv upload.
 {% enddocs %}
 
 {% docs fact_compensation_org_metrics__org_created_at %}

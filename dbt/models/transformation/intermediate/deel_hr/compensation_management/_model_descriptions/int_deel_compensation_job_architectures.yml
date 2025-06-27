@@ -1,0 +1,59 @@
+
+version: 2
+
+models:
+  - name: int_deel_compensation_job_architectures
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+     The table tracks the creation and updating of job architectures by organizations through CSV uploads. It provides detailed insights into upload actions, statuses, and timestamps for monitoring organizational activity related to job architecture management
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_deel_compensation_job_architectures__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: csv_upload_id
+        description: |
+          {{ doc("int_deel_compensation_job_architectures__csv_upload_id") }}
+
+      - name: job_architecture_id
+        description: |
+          {{ doc("int_deel_compensation_job_architectures__job_architecture_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_compensation_job_architectures__organization_id") }}
+
+      - name: csv_upload_action
+        description: |
+          {{ doc("int_deel_compensation_job_architectures__csv_upload_action") }}
+
+      - name: csv_upload_status
+        description: |
+          {{ doc("int_deel_compensation_job_architectures__csv_upload_status") }}
+
+      - name: is_csv_upload_successful
+        description: |
+          {{ doc("int_deel_compensation_job_architectures__is_csv_upload_successful") }}
+
+      - name: job_architecture_name
+        description: |
+          {{ doc("int_deel_compensation_job_architectures__job_architecture_name") }}
+
+      - name: csv_upload_created_at
+        description: |
+          {{ doc("int_deel_compensation_job_architectures__csv_upload_created_at") }}
+
+      - name: job_architecture_created_at
+        description: |
+          {{ doc("int_deel_compensation_job_architectures__job_architecture_created_at") }}
+
+      - name: job_architecture_updated_at
+        description: |
+          {{ doc("int_deel_compensation_job_architectures__job_architecture_updated_at") }}
+
