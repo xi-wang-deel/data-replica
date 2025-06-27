@@ -152,3 +152,10 @@ Department within the organization. Applicable for Global Payroll contracts.
 Division within the organization. Applicable for Global Payroll contracts.
 {% enddocs %}
 
+{% docs ddd_int_employment_terms__work_statement_id %}
+Worker Statement ID related to the contract
+{% enddocs %}
+
+{% docs ddd_int_employment_terms__employment_term_status %}
+The status of the employment term. Can be one of the following: (active, outdated, declined, upcoming, initial, pending)
+{% enddocs %}
