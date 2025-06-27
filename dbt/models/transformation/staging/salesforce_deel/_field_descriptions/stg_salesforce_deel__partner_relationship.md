@@ -98,3 +98,7 @@ Percent attribution, used for partner crediting. Ranges from 0 to 1.
 {% docs stg_salesforce_deel_partner_relationship__partner_relationship_name %}
 Name in Salesforce of the PRO
 {% enddocs %}
+
+{% docs stg_salesforce_deel_partner_relationship__pro_created_date %}
+Created date of the PRO object in Salesforce
+{% enddocs %}

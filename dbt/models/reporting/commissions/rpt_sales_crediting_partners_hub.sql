@@ -25,7 +25,6 @@ pro_start as (
     from {{ ref('int_sales_crediting_resellers_pros') }} as pro
         left join {{ ref('int_salesforce_opportunities') }} as opp
             on pro.opportunity_id = opp.opportunity_id
-        left join {{ source('salesforce', 'account') }}
     group by all
     having pro_starting_date is not null
 ),
@@ -40,7 +39,7 @@ first_revenue_product as (
     from {{ ref('fact_revenues_base') }} as frb
         inner join pro_start as pro
             on frb.account_id = pro.account_id
-    where new_revenue_type = 'SaaS Subscription'
+    where frb.new_revenue_type = 'SaaS Subscription'
     group by all
 ),
 
@@ -52,64 +51,86 @@ first_revenue as (
     group by all
 ),
 
+-- Get the latest PRO per account
+latest_pros as (
+    select
+        account_id,
+        partner_account_id,
+        partner_account_name,
+        partner_relationship_name,
+        type,
+        pro_created_date
+    from {{ ref('salesforce_partner_relationship') }}
+    where partner_account_id is not null
+    qualify row_number() over (partition by account_id order by pro_created_date desc nulls last) = 1
+),
+
 base as (
     select
         frb.account_id,
+        bo.organization_id,
+        bo.account_name,
         frb.primary_product_code,
-        p.partner_account_name,
-        p.partner_relationship_name,
-        p.type,
-        acc.partner_commercial_model_c,
+        lp.partner_account_id,
+        lp.partner_account_name,
+        lp.partner_relationship_name,
+        lp.type,
+        lp.pro_created_date,
+        pac.partner_commercial_model_c as partner_commercial_model,
+        pac.partner_offer_amount_c,
         case
             when
-                acc.partner_commercial_model_c = 'Referral - Revenue Share'
-                and acc.partner_offer_amount_c is null
+                pac.partner_commercial_model_c = 'Referral - Revenue Share'
+                and pac.partner_offer_amount_c is null
                 then 0.2
             when
-                acc.partner_commercial_model_c = 'Referral - Revenue Share'
-                and acc.partner_offer_amount_c > 0.25
+                pac.partner_commercial_model_c = 'Referral - Revenue Share'
+                and pac.partner_offer_amount_c > 0.25
                 then 0.2
-            else acc.partner_offer_amount_c
+            else pac.partner_offer_amount_c
         end as partner_offer_amount,
         date_trunc('month', frb.revenue_date) as revenue_month,
         date_trunc('month', fr.first_revenue_date_after_pro) as first_revenue_month,
         sum(frb.mrr_in_usd) as credited_mrr,
         iff(frp.is_existing, 'exisiting_product', 'cross_sell') as revenue_type,
         case
-            when partner_commercial_model_c = 'Referral - Revenue Share'
+            when pac.partner_commercial_model_c = 'Referral - Revenue Share'
                 then credited_mrr * partner_offer_amount
-            when partner_commercial_model_c = 'Referral - Bonus' and revenue_month = first_revenue_month
-                then partner_offer_amount
+            when pac.partner_commercial_model_c = 'Referral - Bonus' and revenue_month = first_revenue_month
+                then pac.partner_offer_amount_c
             else 0
         end as partner_payout_amount
     from {{ ref('fact_revenues_base') }} as frb
-        left join {{ ref('salesforce_partner_relationship') }} as p
-            on frb.account_id = p.account_id
-        left join {{ source('salesforce', 'account') }} as acc
-            on p.partner_account_id = acc.id
-        left join {{ ref('dim_revenue_stream') }} as drs
-            on frb.revenue_stream_id = drs.revenue_stream_id
         inner join first_revenue as fr
             on frb.account_id = fr.account_id
         inner join first_revenue_product as frp
             on
                 frb.account_id = frp.account_id
                 and frb.primary_product_code = frp.primary_product_code
+        left join latest_pros as lp
+            on frb.account_id = lp.account_id
+        left join {{ source('salesforce', 'account') }} as pac
+            on lp.partner_account_id = pac.id
+        {# left join {{ ref('salesforce_accounts') }} as cac
+            on frb.account_id = cac.account_id #}
+        left join {{ ref('base_organization' ) }} as bo
+            on frb.account_id = bo.account_id
+        left join {{ ref('dim_revenue_stream') }} as drs
+            on frb.revenue_stream_id = drs.revenue_stream_id
     where
-        1 = 1
-        and frb.revenue_date between fr.first_revenue_date_after_pro
+        frb.revenue_date between fr.first_revenue_date_after_pro
         and fr.first_revenue_date_after_pro + interval '12 months'
         and (
-            p.type in ('Partner - Direct', 'Partner - Re-attribution')
+            lp.type in ('Partner - Direct', 'Partner - Re-attribution')
             or (
-                p.type in ('Partner - Expansion', 'Partner - Support - Expansion')
-                and revenue_type = 'cross_sell'
+                lp.type in ('Partner - Expansion', 'Partner - Support - Expansion')
+                and not frp.is_existing
             )
         )
         and (
-            acc.partner_commercial_model_c = 'Referral - Revenue Share'
+            pac.partner_commercial_model_c = 'Referral - Revenue Share'
             or (
-                acc.partner_commercial_model_c = 'Referral - Bonus'
+                pac.partner_commercial_model_c = 'Referral - Bonus'
                 and revenue_month = first_revenue_month
             )
         )

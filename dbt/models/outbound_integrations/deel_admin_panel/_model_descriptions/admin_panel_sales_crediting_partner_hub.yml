@@ -15,9 +15,24 @@ models:
             {{ doc("stg_salesforce_deel_accounts__account_id") }}
         data_type: varchar
 
+      - name: organization_id
+        description: |
+            {{ doc("base_organization__organization_id") }}
+        data_type: varchar
+
+      - name: account_name
+        description: |
+            {{ doc("stg_salesforce_deel_accounts__account_name") }}
+        data_type: varchar
+
       - name: primary_product_code
         description: |
             {{ doc("business_units__primary_product_code") }}
+        data_type: varchar
+
+      - name: partner_account_id
+        description: |
+            {{ doc("stg_salesforce_deel_partner_relationship__partner_account_id") }}
         data_type: varchar
 
       - name: partner_account_name
@@ -35,7 +50,12 @@ models:
             {{ doc("stg_salesforce_deel_partner_relationship__type") }}
         data_type: varchar
 
-      - name: partner_commercial_model_c
+      - name: pro_created_date
+        description: |
+            {{ doc("stg_salesforce_deel_partner_relationship__pro_created_date") }}
+        data_type: date
+
+      - name: partner_commercial_model
         description: |
             {{ doc("rpt_sales_crediting_partners_hub__partner_commercial_model_c") }}
         data_type: varchar

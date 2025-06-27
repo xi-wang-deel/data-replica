@@ -109,3 +109,6 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_partner_relationship__partner_relationship_name") }}
 
+      - name: pro_created_date
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__pro_created_date") }}
