@@ -538,8 +538,8 @@ view:  +cs_onboarding {
     type: sum
     sql: ${TABLE}.activated_contracts_project_duration ;;
     description: "Number of activated contracts contracts with first generated invoice within the duration of the success plan (by product). In case there are no generated invoices, default to First Revenue Date / Activation Date / Creation Date - in this order:
-    * GP, PEO, USP: Between Actual Go-Live Date (or Current Expected Go-Live Date) and Closed Date.
-    * Other: Between Current Expected Go-Live Date / OF Expected Go-Live Date and Closed Date."
+    * GP, PEO, USP: First Contract Cycle Date (default to First Revenue Date / Activated Date / Created Date) is on the same month or before the month of Actual Go-Live Date or Closed Date - whichever is greater.
+    * Other: Start Date (default to First Contract Cycle Date / First Revenue Date) is between the first day of the month of Actual Go-Live Date or Closed Date - whichever is lesser - and the last day of the month of Actual Go-Live Date or Closed Date - whichever is greater."
     drill_fields: [success_plan_detail_v3*]
     value_format_name: decimal_0
   }
@@ -559,8 +559,8 @@ view:  +cs_onboarding {
     type: sum
     sql: ${TABLE}.activated_contracts_first_cycle ;;
     description: "Number of activated contracts contracts with first generated invoice within the first cycle of the success plan (by product). In case there are no generated invoices, default to First Revenue Date / Activation Date / Creation Date - in this order:
-    * GP, PEO, USP: Within Actual Go-Live Month (or Current Expected Go-Live Month / OF Expected Go-Live Month).
-    * Other: Within Current Expected Go-Live Month."
+    * GP, PEO, USP: First Contract Cycle Date (default to First Revenue Date / Activated Date / Created Date) is on or before the month of Actual Go-Live Date.
+    * Other: Start Date (default to First Contract Cycle Date / First Revenue Date) is within the month of Actual Go-Live Date."
     drill_fields: [success_plan_detail_v3*]
     value_format_name: decimal_0
   }

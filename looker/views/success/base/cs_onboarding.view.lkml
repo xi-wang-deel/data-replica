@@ -560,7 +560,7 @@ view: cs_onboarding {
     type: number
     sql: ${TABLE}.activated_contracts_project_duration ;;
     description: "Number of activated contracts within the duration of the success plan (by product):
-    * GP, PEO, USP: First Contract Cycle Date (default to First Revenue Date / Activated Date / Created Date) is on the same month or before the month of Actual Go-Live Date (default to Current Expected Go-Live Date / OF Expected Go-Live Date) or Closed Date - whichever is greater.
+    * GP, PEO, USP: First Contract Cycle Date (default to First Revenue Date / Activated Date / Created Date) is on the same month or before the month of Actual Go-Live Date or Closed Date - whichever is greater.
     * Other: Start Date (default to First Contract Cycle Date / First Revenue Date) is between the first day of the month of Actual Go-Live Date or Closed Date - whichever is lesser - and the last day of the month of Actual Go-Live Date or Closed Date - whichever is greater."
   }
 
@@ -569,7 +569,7 @@ view: cs_onboarding {
     type: number
     sql: ${TABLE}.activated_contracts_first_cycle ;;
     description: "Number of activated contracts within the first cycle of the success plan (by product):
-    * GP, PEO, USP: First Contract Cycle Date (default to First Revenue Date / Activated Date / Created Date) is on or before the month of Actual Go-Live Date (default to Current Expected Go-Live Date / OF Expected Go-Live Date).
+    * GP, PEO, USP: First Contract Cycle Date (default to First Revenue Date / Activated Date / Created Date) is on or before the month of Actual Go-Live Date.
     * Other: Start Date (default to First Contract Cycle Date / First Revenue Date) is within the month of Actual Go-Live Date."
   }
 
@@ -934,7 +934,7 @@ view: cs_onboarding {
       year
     ]
     sql: ${TABLE}.target_go_live_date ;;
-    description: "Confirmed Target Go-live Date by Onboarding Team at the start of a project."
+    description: "Confirmed Target Go-live Date by Onboarding Team at the start of a project (defaults to OF Expected Go-Live Date in case it's not specified)."
   }
 
   dimension_group: latest_commitment {

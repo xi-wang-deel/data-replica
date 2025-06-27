@@ -21,7 +21,6 @@ view: +cs_tech_stack {
       organization_id,
       organization_name,
       is_active_in_month,
-      is_onboarding_complete,
       is_escalations_only,
       is_included_in_portfolio,
       data_score,

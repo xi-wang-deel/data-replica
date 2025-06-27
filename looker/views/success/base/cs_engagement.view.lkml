@@ -254,18 +254,6 @@ view: cs_engagement {
     description: "Defines if organization is golden in the reporting date."
   }
 
-  dimension: is_onboarding_complete {
-    type: yesno
-    sql: ${TABLE}.is_onboarding_complete ;;
-    description: "Defines if organization has completed the onboarding process by the reporting date."
-  }
-
-  dimension: was_onboarding_complete_end_last_quarter {
-    type: yesno
-    sql: ${TABLE}.was_onboarding_complete_end_last_quarter ;;
-    description: "Defines if organization had completed the onboarding process by the end of the previous quarter."
-  }
-
   dimension: is_csm_first_assigned_in_quarter {
     type: yesno
     hidden: yes
@@ -385,14 +373,6 @@ view: cs_engagement {
     hidden: no
     sql: ${TABLE}.date_end_last_quarter ;;
     description: "Last date of the previous quarter."
-  }
-
-  dimension: onboarding_completion_date {
-    type: date
-    allow_fill: no
-    hidden: no
-    sql: ${TABLE}.onboarding_completion_date ;;
-    description: "Date when the organization completed the onboarding process."
   }
 
   dimension: last_activity_date {

@@ -159,13 +159,6 @@ view: cs_tech_stack {
     description: "Defines if organization is classified as Active by CS standpoint. Has already generated SaaS revenue and is not churned or churning in the month of the reporting date."
   }
 
-  dimension: is_onboarding_complete {
-    group_label: "Organization Flags"
-    type: yesno
-    sql: ${TABLE}.is_onboarding_complete ;;
-    description: "Defines if organization has completed the onboarding process by the reporting date."
-  }
-
   dimension: is_escalations_only {
     type: yesno
     sql: ${TABLE}.is_escalations_only ;;
