@@ -509,17 +509,17 @@ view: dim_ic_contracts {
   }
 
   dimension: count_reporting_projects {
-    type: string
+    type: number
     group_label: "Contract Core Info"
     sql: ${TABLE}.count_reporting_projects ;;
-    description: "I9 section 1 status"
+    description: "Number of reporting projects attached to the contract"
   }
 
   dimension: count_multirate_projects {
-    type: string
+    type: number
     group_label: "Contract Core Info"
     sql: ${TABLE}.count_multirate_projects ;;
-    description: "I9 section 2 status"
+    description: "Number of multirate projects linked to the contract"
   }
 
   dimension: was_in_mass_upload {
