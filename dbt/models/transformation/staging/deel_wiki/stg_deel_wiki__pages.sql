@@ -21,8 +21,8 @@ with final as (
         hash as page_hash,
 
         -- Strings
-        title as page_title,
-        description as page_description,
+        trim(title) as page_title,
+        trim(description) as page_description,
         contenttype as page_content_type,
         editorkey as page_editor_key,
         localecode as page_locale_code,

@@ -12,6 +12,7 @@ sources:
       - name: jira_tickets
       - name: jira_ticket_status_changes
       - name: maintenance_cycles
+      - name: page_events
 
   - name: wikijs_public_stream
     database: RAW

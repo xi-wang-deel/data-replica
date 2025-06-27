@@ -87,3 +87,7 @@ The date of reporting.
 {% docs common_fields__unique_key %}
 Surrogate key with unique combination of fields 
 {% enddocs %}
+
+{% docs common_fields___record_synced_at %}
+Timestamp when the record was captured by Estuary.
+{% enddocs %}
