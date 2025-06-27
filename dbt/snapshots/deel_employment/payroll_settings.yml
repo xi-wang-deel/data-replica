@@ -41,3 +41,7 @@ snapshots:
       - name: is_active
         description: |
           {{ doc("deel_employment_payroll_settings__is_active") }}
+      
+      - name: payroll_package_policy_id
+        description: |
+          {{ doc("deel_employment_payroll_settings__payroll_package_policy_id") }}

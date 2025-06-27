@@ -78,4 +78,8 @@ models:
 
       - name: deactivation_reason_additional_details
         description: |
-          {{ doc("stg_deel_employment__payroll_settings___deactivation_reason_additional_details") }}          
+          {{ doc("stg_deel_employment__payroll_settings___deactivation_reason_additional_details") }}
+
+      - name: payroll_package_policy_id
+        description: |
+          {{ doc("deel_employment_payroll_settings__payroll_package_policy_id") }}          

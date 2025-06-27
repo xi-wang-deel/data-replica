@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'deel_employment',
     tags = ['hourly']
   )
@@ -15,6 +15,7 @@ with final as (
         ps.icp_id,
         ps.payroll_legal_entity_id,
         ps.deactivated_by as deactivated_by_user_id,
+        payroll_package_policy_id,
 
         -- Strings
         ps.name as payroll_settings_name,
@@ -47,12 +48,11 @@ with final as (
         -- Semi-structured data
 
     from {{ ref('deel_employment__payroll_settings_snapshot') }} as ps
-        left join {{ ref('bad_entities_data') }} as be
-            on ps.payroll_legal_entity_id = be.entity_id
     where
         ps._fivetran_deleted = false
         and {{ filter_out_test_entity_id('ps.payroll_legal_entity_id') }}
-        and be.entity_id is null
+        -- removing klarna fake entities
+        and ps.payroll_legal_entity_id not in ('55062', '44091')
         and ps.dbt_valid_to is null
 )
 

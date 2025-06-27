@@ -34,7 +34,7 @@ select
     deactivation_subreason,
     deactivation_reason_additional_details,
     try_cast(payroll_submission_policy_id as integer) as payroll_submission_policy_id,
-
+    cast(payroll_package_policy_id as string) as payroll_package_policy_id
 from
     {{ source('deel_employment', 'payroll_settings') }}
 

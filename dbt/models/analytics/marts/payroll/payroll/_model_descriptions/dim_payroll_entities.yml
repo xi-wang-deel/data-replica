@@ -103,3 +103,7 @@ models:
       - name: has_contract_oid_conversion_enabled
         description: |
           {{ doc("dim_payroll_entities__has_contract_oid_conversion_enabled") }}
+      
+      - name: payroll_package_policy_id
+        description: |
+          {{ doc("deel_employment_payroll_settings__payroll_package_policy_id") }}

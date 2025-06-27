@@ -45,6 +45,7 @@ final as (
         entity_settings.payroll_legal_entity_id,
         entity_settings.icp_id,
         entities.organization_id,
+        entity_settings.payroll_package_policy_id,
 
         -- Strings
         entity_settings.experience_type,
