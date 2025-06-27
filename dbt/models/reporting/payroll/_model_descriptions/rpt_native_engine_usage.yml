@@ -32,25 +32,21 @@ models:
         description: |
           {{ doc("rpt_native_engine_usage__experience_type") }}
 
-      - name: has_contract_onboarded_dl
+      - name: has_contract_onboarded_dl_automation
         description: |
-          {{ doc("rpt_native_engine_usage__has_contract_onboarded_dl") }}
+          {{ doc("rpt_native_engine_usage__has_contract_onboarded_dl_automation") }}
 
-      - name: has_data_update_dl
+      - name: has_data_update_dl_automation
         description: |
-          {{ doc("rpt_native_engine_usage__has_data_update_dl") }}
+          {{ doc("rpt_native_engine_usage__has_data_update_dl_automation") }}
 
-      - name: has_payslip_retrieval_dl
+      - name: has_payslip_retrieval_dl_automation
         description: |
-          {{ doc("rpt_native_engine_usage__has_payslip_retrieval_dl") }}
+          {{ doc("rpt_native_engine_usage__has_payslip_retrieval_dl_automation") }}
 
-      - name: has_rtp_successful_sync_dl
+      - name: has_rtp_sync_dl_automation
         description: |
-          {{ doc("rpt_native_engine_usage__has_rtp_successful_sync_dl") }}
-
-      - name: has_rtp_sync_dl
-        description: |
-          {{ doc("rpt_native_engine_usage__has_rtp_sync_dl") }}
+          {{ doc("rpt_native_engine_usage__has_rtp_sync_dl_automation") }}
 
       - name: payroll_event_type
         description: |
@@ -63,3 +59,55 @@ models:
       - name: cycle_start_date
         description: |
           {{ doc("rpt_native_engine_usage__cycle_start_date") }}
+
+      - name: has_g2n_retrieval_dl_automation
+        description: |
+          {{ doc("rpt_native_engine_usage__has_g2n_retrieval_dl_automation") }}
+
+      - name: cnt_total_contracts_onboarded
+        description: |
+          {{ doc("rpt_native_engine_usage__cnt_total_contracts_onboarded") }}
+
+      - name: cnt_dl_contracts_onboarded
+        description: |
+          {{ doc("rpt_native_engine_usage__cnt_dl_contracts_onboarded") }}
+
+      - name: cnt_total_data_logs
+        description: |
+          {{ doc("rpt_native_engine_usage__cnt_total_data_logs") }}
+
+      - name: cnt_dl_data_logs
+        description: |
+          {{ doc("rpt_native_engine_usage__cnt_dl_data_logs") }}
+
+      - name: cnt_success_dl_g2n_retrieved
+        description: |
+          {{ doc("rpt_native_engine_usage__cnt_success_dl_g2n_retrieved") }}
+
+      - name: cnt_dl_g2n_retrieved
+        description: |
+          {{ doc("rpt_native_engine_usage__cnt_dl_g2n_retrieved") }}
+
+      - name: cnt_total_rtp_sync
+        description: |
+          {{ doc("rpt_native_engine_usage__cnt_total_rtp_sync") }}
+
+      - name: vendor
+        description: |
+          {{ doc("rpt_native_engine_usage__vendor") }}
+
+      - name: cnt_success_rtp_sync
+        description: |
+          {{ doc("rpt_native_engine_usage__cnt_success_rtp_sync") }}
+
+      - name: cnt_total_employee_sync
+        description: |
+          {{ doc("rpt_native_engine_usage__cnt_total_employee_sync") }}
+
+      - name: cnt_dl_employee_sync
+        description: |
+          {{ doc("rpt_native_engine_usage__cnt_dl_employee_sync") }}
+
+      - name: has_employee_sync_integration_automation
+        description: |
+          {{ doc("rpt_native_engine_usage__has_employee_sync_integration_automation") }}
