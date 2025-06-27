@@ -30,6 +30,21 @@ stg_ops_sla_targets as (
     where sla_target_seconds is not null
 ),
 
+mobility_process_fields as ( -- CTE to get all relevant mobility case data for GSC
+    select
+        duration.*,
+        cases.country,
+        doc.document_type_name,
+        process.process_type_name
+    from {{ ref('int_mobility_process_stage_duration') }} as duration
+    left join {{ ref('int_mobility_processes') }} as process
+        on duration.process_id = process.process_id
+    left join {{ ref('int_mobility_cases') }} as cases
+        on process.case_id = process.case_id
+    left join {{ ref('stg_deel_mobility__document_types') }} as doc
+        on cases.document_type_id = doc.document_type_id
+),
+
 mobility_tasks as (
     select
         case_id::string as task_id,
@@ -59,15 +74,15 @@ hrx_onboarding_tasks as (
         team as operational_unit,
         'onboarding' as task_type,
         null as task_subtype,
-        client_signed_at as started_at,
+        quote_requested_at as started_at,
         eor_signed_ea_at as completed_at,
         null as assignee_id,
-        datediff(second, client_signed_at, eor_signed_ea_at) as time_to_complete_calendar_seconds,
-        {{ datediff_seconds_excluding_weekends('client_signed_at', 'eor_signed_ea_at') }} as time_to_complete_business_seconds,
-        time_to_complete_calendar_seconds as processing_time_calendar_seconds,
-        time_to_complete_business_seconds as processing_time_business_seconds
+        datediff(second, quote_requested_at, eor_signed_ea_at) as time_to_complete_calendar_seconds,
+        {{ datediff_seconds_excluding_weekends('quote_requested_at', 'eor_signed_ea_at') }} as time_to_complete_business_seconds,
+        datediff(second, additional_docs_submitted_date, eor_signed_ea_at) as processing_time_calendar_seconds,
+        {{ datediff_seconds_excluding_weekends('additional_docs_submitted_date', 'eor_signed_ea_at') }} as processing_time_business_seconds
     from int_eor_contracts
-    where client_signed_at is not null
+    where additional_docs_submitted_date is not null
 ),
 
 hrx_offboarding_tasks as (
@@ -271,6 +286,31 @@ gsc_i9_section_2 as (
     where i9_2.created_at < '2025-06-09' -- switched to WB on this date
 ),
 
+gsc_mobility_cases as (
+    select
+        process_id::string as task_id,
+        'process_id' as task_id_type,
+        'Global Service Center' as team,
+        'Immigration & Mobility' as operational_unit,
+        'us_application' as task_type,
+        document_type_name as task_subtype,
+        min(case when process_status_name = 'NEW' then created_at end) as started_at,
+        min(case when process_status_name = 'CASE_ASSIGNMENT' then created_at end) as completed_at,
+        null as assignee_id,
+        datediff(second, started_at, completed_at) as time_to_complete_calendar_seconds,
+        {{ datediff_seconds_excluding_weekends('started_at', 'completed_at') }} as time_to_complete_business_seconds,
+        time_to_complete_calendar_seconds as processing_time_calendar_seconds,
+        time_to_complete_business_seconds as processing_time_business_seconds
+    from mobility_process_fields
+    where
+        country = 'US'
+        and process_type_name = 'US_VISA_APPLICATION'
+        and document_type_name = 'O-1A'
+    group by all
+    having
+        started_at is not null
+),
+
 unioned_tasks as (
     select *
     from mobility_tasks
@@ -319,6 +359,11 @@ unioned_tasks as (
 
     select *
     from gsc_i9_section_2
+
+    union all
+
+    select *
+    from gsc_mobility_cases
 ),
 
 final as (
@@ -338,6 +383,7 @@ final as (
         null as resolution_time_sla_name,
         'Manually Set in Google Sheet' as processing_time_sla_name,
         null as assignee_email,
+        null as tool_status,
 
         -- Numerics
         t.time_to_complete_calendar_seconds,

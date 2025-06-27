@@ -36,6 +36,7 @@ all_tasks as (
         coalesce(g.operational_unit, team) as operational_unit,
         iff(t.is_long_process, 'long_process_support', 'regular_support') as task_type,
         'zendesk_' || t.via_channel_category as task_subtype,
+        t.status,
         t.created_at as started_at,
         t.solved_at as completed_at,
         t.assignee_id,
@@ -116,6 +117,7 @@ final as (
         t.resolution_time_sla_name,
         t.processing_time_sla_name,
         e.deel_work_email as assignee_email,
+        t.status as tool_status,
 
         -- Numerics
         t.time_to_complete_calendar_seconds,

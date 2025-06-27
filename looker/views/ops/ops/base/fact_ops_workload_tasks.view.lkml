@@ -117,6 +117,13 @@ view: fact_ops_workload_tasks {
     description: "Work email of the current assignee"
   }
 
+  dimension: tool_status {
+    group_label: "Status"
+    type: string
+    sql: ${TABLE}.tool_status ;;
+    description: "Status of the task as shown in the tool, eg for Zendesk tasks, ticket status in ZD"
+  }
+
   dimension: time_to_complete_calendar_seconds {
     hidden: yes
     group_label: "TTC"

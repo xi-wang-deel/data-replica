@@ -1361,6 +1361,7 @@ final as ( -- final to combine all CTEs
                 and aifhf.oshd_request_type2 != 'RFP Escalation'
                 and not array_contains('rfp_productivity'::variant, ilspr.labels_array)
                 and not array_contains('paygroup'::variant, ilspr.labels_array)
+                and not array_contains('declined'::variant, ilspr.labels_array)
                 then 'RFP'
         end as custom_gsc_ops_case_category,
         linked_if.caused_by_issue_financial_implications,

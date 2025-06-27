@@ -113,3 +113,7 @@ Unique ID of the current assignee of the task, in the format of the tool's user 
 Unique Deel user ID of the current assignee of the task
 {% enddocs %}
 
+{% docs int_ops_workload_tasks__tool_status %}
+Status of the task, specific to the tool. Eg for Zendesk ticket, the ticket status
+{% enddocs %}
+

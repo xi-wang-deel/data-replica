@@ -112,3 +112,7 @@ models:
       - name: resolution_time_sla_name
         description: |
           {{ doc("int_ops_workload_tasks__resolution_time_sla_name") }}
+
+      - name: tool_status
+        description: |
+          {{ doc("int_ops_workload_tasks__tool_status") }}

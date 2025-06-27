@@ -93,6 +93,7 @@ tasks_from_google_sheet as (
             {% endfor %}
         end as task_type,
         task_type_name as task_subtype,
+        status,
         created_at as started_at,
         resolution_time_end_at as completed_at,
         assignee_id,
@@ -121,6 +122,7 @@ fincrime_tasks as (
         team as operational_unit,
         task_type_name_cleaned as task_type,
         null as task_subtype,
+        status,
         created_at as started_at,
         resolution_time_end_at as completed_at,
         assignee_id,
@@ -152,6 +154,7 @@ fincrime_transaction_monitoring as (
             when name like '%Payments%' then 'payments'
             when name like '%Withdrawals%' then 'withdrawals'
         end as task_subtype,
+        status,
         created_at as started_at,
         resolution_time_end_at as completed_at,
         assignee_id,
@@ -181,6 +184,7 @@ fintech_operations as (
         team as operational_unit,
         task_type_name_cleaned as task_type,
         name as task_subtype,
+        status,
         created_at as started_at,
         resolution_time_end_at as completed_at,
         assignee_id,
@@ -239,6 +243,7 @@ final as (
         null as resolution_time_sla_name,
         'Workbench Task Configuration SLA' as processing_time_sla_name,
         assignee_email,
+        status as tool_status,
 
         -- Numerics
         time_to_complete_calendar_seconds,

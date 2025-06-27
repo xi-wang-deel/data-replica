@@ -76,6 +76,7 @@ hrx_redline_requests as (
         team as operational_unit,
         'redline_request' as task_type,
         null as task_subtype,
+        status_name,
         created_at as started_at,
         resolved_at as completed_at,
         assignee_id,
@@ -107,6 +108,7 @@ techops_requests as (
             ' ', '_'
         )) as task_type,
         null as task_subtype,
+        status_name,
         created_at as started_at,
         resolved_at as completed_at,
         assignee_id,
@@ -126,7 +128,7 @@ techops_requests as (
     where
         project_key = 'OSHD'
         and ops_service_help_desk_subgroup = 'TechOps - Product Bug Reporting & Technical Operations Request'
-        and customfield_16672_deel_payroll_product_line != 'PaySpace Payroll'
+        and coalesce(customfield_16672_deel_payroll_product_line, '') != 'PaySpace Payroll'
 ),
 
 fincrime_cases as (
@@ -136,6 +138,7 @@ fincrime_cases as (
         team as operational_unit,
         custom_fincrime_ops_case_category_cleaned as task_type,
         null as task_subtype,
+        status_name,
         created_at as started_at,
         resolved_at as completed_at,
         assignee_id,
@@ -164,6 +167,7 @@ fincrime_fti_accounts as (
         team as operational_unit,
         i.custom_fincrime_ops_case_category_cleaned as task_type,
         null as task_subtype,
+        i.status_name,
         i.created_at as started_at,
         i.resolved_at as completed_at,
         i.assignee_id,
@@ -197,6 +201,7 @@ fintech_operations_cases as (
             ' ', '_'
         )) as task_type,
         null as task_subtype,
+        status_name,
         created_at as started_at,
         resolved_at as completed_at,
         assignee_id,
@@ -213,7 +218,9 @@ fintech_operations_cases as (
         resolution_time_sla_name,
         processing_time_sla_name
     from jira_issues_and_slas
-    where sop_team in ('Fintech Support', 'Payments Operations')
+    where
+        sop_team in ('Fintech Support', 'Payments Operations')
+        and issue_type not like 'Credit Control%'
 ),
 
 hrx_verification_letters as (
@@ -223,6 +230,7 @@ hrx_verification_letters as (
         team as operational_unit,
         'verification_letter' as task_type,
         null as task_subtype,
+        status_name,
         created_at as started_at,
         resolved_at as completed_at,
         assignee_id,
@@ -253,6 +261,7 @@ gsc_cases as (
         end as operational_unit,
         custom_gsc_ops_case_category_cleaned as task_type,
         null as task_subtype,
+        status_name,
         created_at as started_at,
         resolved_at as completed_at,
         assignee_id,
@@ -271,6 +280,40 @@ gsc_cases as (
     from jira_issues_and_slas
     where
         custom_gsc_ops_case_category_cleaned is not null
+),
+
+credit_control_cases as (
+    select
+        issue_key::string as issue_id,
+        'Credit Control' as team,
+        team as operational_unit,
+        lower(replace(
+            replace(
+                coalesce(case when contains(oshd_request_type2, 'Deposit Exception') then 'Deposit Exception' end, 'other'),
+                ' ', '_'
+            ), '-', ''
+        )) as task_type,
+        null as task_subtype,
+        status_name,
+        created_at as started_at,
+        resolved_at as completed_at,
+        assignee_id,
+        assignee_email,
+        seconds_to_resolution as time_to_complete_calendar_seconds,
+        resolution_time_calendar_seconds,
+        processing_time_calendar_seconds,
+        resolution_time_business_seconds,
+        processing_time_business_seconds,
+        resolution_time_sla_target_seconds,
+        processing_time_sla_target_seconds,
+        is_resolution_time_sla_breached,
+        is_processing_time_sla_breached,
+        resolution_time_sla_name,
+        processing_time_sla_name
+    from jira_issues_and_slas
+    where
+        project_key in ('OSHD', 'COHD', 'FNNC', 'RSD', 'CRED')
+        and issue_type in ('Credit Control - Credit Control', 'Credit Control - Deel Advance Repayment', 'Credit Control - Escalations')
 ),
 
 unioned_tasks as (
@@ -306,6 +349,11 @@ unioned_tasks as (
 
     select *
     from gsc_cases
+
+    union all
+
+    select *
+    from credit_control_cases
 ),
 
 final as (
@@ -325,6 +373,7 @@ final as (
         t.resolution_time_sla_name,
         t.processing_time_sla_name,
         t.assignee_email,
+        t.status_name as tool_status,
 
         -- Numerics
         t.time_to_complete_calendar_seconds,
@@ -346,7 +395,7 @@ final as (
         t.is_processing_time_sla_breached,
 
         -- Primary key
-        {{ dbt_utils.generate_surrogate_key(['task_id', 'task_id_type', 't.task_type']) }} as unique_key
+        {{ dbt_utils.generate_surrogate_key(['task_id', 'task_id_type', 't.task_type', 't.team']) }} as unique_key
 
     from unioned_tasks as t
 
