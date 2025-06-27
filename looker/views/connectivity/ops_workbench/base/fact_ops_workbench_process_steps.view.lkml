@@ -351,5 +351,21 @@ view: fact_ops_workbench_process_steps {
     description: "The number of distinct steps"
     value_format_name: decimal_0
   }
+
+#{
+  measure: count_distinct_processes {
+    type: count_distinct
+    sql: ${process_id} ;;
+    description: "The number of distinct processes"
+    value_format_name: decimal_0
+  }
+
+#{
+  measure: count_distinct_tasks {
+    type: count_distinct
+    sql: ${task_id} ;;
+    description: "The number of distinct tasks"
+    value_format_name: decimal_0
+  }
 }
 #}
