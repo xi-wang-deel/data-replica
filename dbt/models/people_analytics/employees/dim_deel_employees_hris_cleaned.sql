@@ -41,7 +41,7 @@
     ]
 %}
 
-with workers_info as ( --DONE
+with workers_info as (
     select
         wi.hris_employment_id,
         wi.client_legal_entity_id,
@@ -761,6 +761,16 @@ final as (
         ddl.dept_head as department_head,
         ddl.finance_department_mapping as sot_finance_department,
         equal_null(lower(ddl.finance_department_mapping), lower(org.finance_department)) as is_correct_finance_department,
+        case
+            when coalesce(cs.job_level, jp.job_level) like any ('PM%', 'TM%', 'E%') then true
+            when
+                contains(wi.job_title, ',')
+                and not contains(wi.job_title, cf.acquired_org)
+                and not coalesce(cs.job_level, jp.job_level) like any ('P%', 'S%', 'T%')
+                then true
+            when wi.count_direct_reports > 0 then true
+            else false
+        end as has_manager_role,
         {%- for i in range(2,11) %}
             mm.manager_level_{{ i }},
         {% endfor %}

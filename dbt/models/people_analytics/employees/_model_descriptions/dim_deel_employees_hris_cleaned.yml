@@ -713,6 +713,10 @@ models:
         description: |
           {{ doc("dim_deel_employees_hris_cleaned__division") }}
 
+      - name: has_manager_role
+        description: |
+          {{ doc("dim_deel_employees_hris_cleaned__has_manager_role") }}
+
       - name: hris_profile_id
         description: |
           {{ doc("deel_public_hris_profiles__hris_profile_id") }}

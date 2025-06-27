@@ -64,3 +64,11 @@ The category of the time in role
 {% docs dim_deel_employees_hris_cleaned__division %}
 Org structure which will be used to map General Manager Business Units. This will be used to map workers who fall outside of direct orgs/reporting lines but support GM-led initiatives
 {% enddocs %}
+
+{% docs dim_deel_employees_hris_cleaned__has_manager_role %}
+Boolean indicating if the worker has a management role.
+The conditions are: 
+1 - Job Level includes PM, TM or E
+2 - Job title contains a comma (,), the Job Level does not include P, S, or T and the job title does not include their acquired org name
+3 - The worker has direct reports
+{% enddocs %}
