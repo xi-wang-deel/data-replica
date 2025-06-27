@@ -28,6 +28,7 @@ comparison_variance as (
     qualify row_number() over (partition by comparison_run_id order by created_at desc) = 1
 ),
 
+
 final as (
     select
 
@@ -36,6 +37,7 @@ final as (
         cr.comparison_id,
         cr.legal_entity_id,
         cds.payroll_event_id,
+        cr.created_by_user_id,
 
         -- Strings  
         cr.errors,

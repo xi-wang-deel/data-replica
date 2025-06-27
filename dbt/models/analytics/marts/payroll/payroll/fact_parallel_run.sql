@@ -16,6 +16,7 @@ with final as (
         comparison_id,
         legal_entity_id,
         payroll_event_id,
+        created_by_user_id,
 
         -- Strings  
         errors,

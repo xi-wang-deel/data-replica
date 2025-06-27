@@ -50,3 +50,7 @@ models:
       - name: icp_g2n_uploaded_at
         description: |
           {{ doc("fact_parallel_run__icp_g2n_uploaded_at") }}
+
+      - name: created_by_user_id
+        description: |
+          {{ doc("stg_deel_payroll_g2n__comparison_run__created_by_user_id") }}

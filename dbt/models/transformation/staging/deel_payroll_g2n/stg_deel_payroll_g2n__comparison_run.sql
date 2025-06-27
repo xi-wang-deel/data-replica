@@ -17,6 +17,7 @@ with final as (
         comparison_id,
         comparison_data_source_one_id,
         comparison_data_source_two_id,
+        created_by as created_by_user_id,
 
         -- Strings
         output:errors[0]::string as errors,

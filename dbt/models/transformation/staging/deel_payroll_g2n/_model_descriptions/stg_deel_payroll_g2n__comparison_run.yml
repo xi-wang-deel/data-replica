@@ -54,3 +54,7 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_payroll_g2n__comparison_run__updated_at") }}
+
+      - name: created_by_user_id
+        description: |
+          {{ doc("stg_deel_payroll_g2n__comparison_run__created_by_user_id") }}

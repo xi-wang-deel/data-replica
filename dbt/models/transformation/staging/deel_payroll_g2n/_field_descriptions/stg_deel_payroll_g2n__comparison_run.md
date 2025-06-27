@@ -44,3 +44,6 @@ The creation date
 The latest updated date
 {% enddocs %}
 
+{% docs stg_deel_payroll_g2n__comparison_run__created_by_user_id %}
+User ID of PIM that performed the parallel run comparison
+{% enddocs %}
