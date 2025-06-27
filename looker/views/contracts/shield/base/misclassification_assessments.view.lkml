@@ -163,8 +163,15 @@ view: misclassification_assessments {
     description: "Indicates the transition path from the previous to the new contract type."
   }
 
-  dimension: previous_contract_start_date {
-    type: date
+  dimension_group: previous_contract_start_date {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.previous_contract_start_date ;;
     description: "The start date of the previous contract."
   }
@@ -177,6 +184,19 @@ view: misclassification_assessments {
 
   dimension: new_contract_start_date {
     type: date
+    sql: ${TABLE}.new_contract_start_date ;;
+    description: "The start date of the new contract."
+  }
+
+  dimension_group: new_contract_start_date {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.new_contract_start_date ;;
     description: "The start date of the new contract."
   }
