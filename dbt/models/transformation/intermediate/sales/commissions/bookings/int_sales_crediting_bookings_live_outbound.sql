@@ -68,6 +68,7 @@ outbound_bookings as ( -- This CTE selects the required columns and only the lat
 final as ( -- CTE that defines which records should be sent out to the outbound table
     select
         bks.*,
+        cr.is_mass_change, -- Detects if the change rate is below the threshold
         case
             when bks.crediting_month = date_trunc('month', current_date) - interval '1 month' and current_date <= tbd.third_business_day
                 then true
@@ -76,6 +77,7 @@ final as ( -- CTE that defines which records should be sent out to the outbound 
             else false
         end as is_included_in_outbound
     from outbound_bookings as bks
+        cross join {{ ref('mnt_sales_crediting_bookings_change_rate') }} as cr
         cross join third_business_day as tbd
 )
 

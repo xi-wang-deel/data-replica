@@ -49,7 +49,7 @@ with final as (
         updated_at,
         is_deleted_uid
     from {{ ref('int_sales_crediting_bookings_live_outbound') }}
-    where is_included_in_outbound
+    where is_included_in_outbound and is_mass_change = false
 )
 
 select * from final

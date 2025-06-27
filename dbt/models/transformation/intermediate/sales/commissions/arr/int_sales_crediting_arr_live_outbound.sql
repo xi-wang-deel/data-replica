@@ -61,6 +61,7 @@ outbound_arr as ( -- This CTE selects the required columns and only the latest r
 final as ( -- CTE that defines which records should be sent out to the outbound table
     select
         arr.*,
+        cr.is_mass_change, -- Detects if the change rate is below the threshold
         case
             {% if relation_exists %}
                 when old.crediting_month < arr.crediting_month and current_date > tbd.third_business_day
@@ -77,7 +78,8 @@ final as ( -- CTE that defines which records should be sent out to the outbound 
             left join {{ this }} as old -- used to check the existing crediting month before update
                 on arr.uid = old.uid
         {% endif %}
-        cross join third_business_day as tbd
+        cross join {{ ref('mnt_sales_crediting_arr_change_rate') }} as cr
+        cross join third_business_day as tbd 
 )
 
 select * from final

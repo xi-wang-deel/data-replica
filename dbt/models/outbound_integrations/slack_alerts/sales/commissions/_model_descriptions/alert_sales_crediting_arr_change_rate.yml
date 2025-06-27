@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: alert_sales_crediting_arr_change_rate
+    config:
+      group: sales
+    description: |
+      This alert will check if the change rate for ARR Compensation lineage is above the threshold
+    columns:
+      - name: output
+        description: |
+          {{ doc("alert_sales_crediting_arr_change_rate__output") }}

@@ -1031,3 +1031,19 @@
 
     Hey @data-platform-oncall-engineers, We've identified stale L3 models in the `customer_analytics_reporting` database, please check the list below:
   model: alert_ddd_l3_model_freshness
+  
+- name: test_sales_crediting_arr_change_rate
+  owner: sales 
+  type: query_output_to_message
+  schedule_interval: '@hourly'
+  channel: C092GR0RJE4
+  message: ''
+  model: alert_sales_crediting_arr_change_rate
+
+- name: test_sales_crediting_bookings_change_rate
+  owner: sales 
+  type: query_output_to_message
+  schedule_interval: '@hourly'
+  channel: C092GR0RJE4
+  message: ''
+  model: alert_sales_crediting_bookings_change_rate

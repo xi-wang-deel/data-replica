@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: mnt_sales_crediting_bookings_change_rate
+    config:
+      group: sales
+    description: |
+      This model monitors changes in the Bookings compensation lineage records over time to detect potential mass updates or deletions.
+      It calculates insertion and deletion rates within a 24-hour window, and flags any significant deviations.
+      It is used to proactively interrupt downstream pipelines when abnormal patterns are detected.
+
+    columns:
+      - name: is_mass_change
+        description: |
+          {{ doc("mnt_sales_crediting_bookings_change_rate__is_mass_change") }}
+      - name: all_records
+        description: |
+          {{ doc("mnt_sales_crediting_bookings_change_rate__all_records") }}
+      - name: new_records
+        description: |
+          {{ doc("mnt_sales_crediting_bookings_change_rate__new_records") }}
+      - name: insertion_rate
+        description: |
+          {{ doc("mnt_sales_crediting_bookings_change_rate__insertion_rate") }}
+      - name: deleted_records
+        description: |
+          {{ doc("mnt_sales_crediting_bookings_change_rate__deleted_records") }}
+      - name: deletion_rate
+        description: |
+          {{ doc("mnt_sales_crediting_bookings_change_rate__deletion_rate") }}
+      - name: change_rate
+        description: |
+          {{ doc("mnt_sales_crediting_bookings_change_rate__change_rate") }}
+      - name: change_timestamp
+        description: |
+          {{ doc("mnt_sales_crediting_bookings_change_rate__change_timestamp") }}
+      - name: threshold
+        description: |
+          {{ doc("mnt_sales_crediting_bookings_change_rate__threshold") }}

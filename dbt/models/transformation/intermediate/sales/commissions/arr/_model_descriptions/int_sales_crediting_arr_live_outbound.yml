@@ -151,3 +151,7 @@ models:
         description: |
           {{ doc("int_sales_crediting_arr_pre_audit__core_credit_id") }}
         data_type: varchar
+
+      - name: is_mass_change
+        description: |
+          {{ doc("mnt_sales_crediting_arr_change_rate__is_mass_change") }}

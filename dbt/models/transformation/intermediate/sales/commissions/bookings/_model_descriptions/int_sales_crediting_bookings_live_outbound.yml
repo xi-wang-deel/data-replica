@@ -111,3 +111,7 @@ models:
       - name: is_deleted_uid
         description: |
           {{ doc("int_sales_crediting_bookings_live_outbound__is_deleted_uid") }}
+      
+      - name: is_mass_change
+        description: |
+          {{ doc("mnt_sales_crediting_bookings_change_rate__is_mass_change") }}
