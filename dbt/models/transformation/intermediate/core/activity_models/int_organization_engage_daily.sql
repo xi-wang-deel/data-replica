@@ -26,26 +26,6 @@ with date_spine as ( -- import date values for date spine
     where date <= current_date()
 ),
 
-deel_engage_performance_goals as ( -- count of goals
-    select
-        goals.organization_id,
-        goals.created_at::date as created_date,
-        count(goals.goal_id) as count_performance_goals,
-        count(distinct goals.created_by_hris_organization_user_id) as count_users_created_goals
-    from {{ ref('stg_deel_hr_suite__goals') }} as goals
-    group by 1, 2
-
-),
-
-goal_cycles as (
-    select
-        date(g.created_at) as reporting_date,
-        g.organization_id,
-        count(distinct g.created_by_hris_organization_user_id) as count_users_created_goal_cycles
-    from {{ ref('stg_deel_hr_suite__goal_cycles') }} as g
-    group by all
-),
-
 deel_engage_automations as ( -- count of automations
     select
         companies.deel_organization_id as organization_id,
@@ -267,7 +247,7 @@ engage_performance_locf as ( -- last observation carried forward for performance
             from engage_event_data
             where product = 'deel_engage_performance'
         ) as engage_performance_data
-            match_condition (joined_data_spine.reporting_date >= engage_performance_data.created_at)
+            match_condition(joined_data_spine.reporting_date >= engage_performance_data.created_at)
             on joined_data_spine.organization_id = engage_performance_data.organization_id
 ),
 
@@ -282,7 +262,7 @@ engage_career_locf as ( -- last observation carried forward for career product
             from engage_event_data
             where product = 'deel_engage_career'
         ) as engage_career_data
-            match_condition (joined_data_spine.reporting_date >= engage_career_data.created_at)
+            match_condition(joined_data_spine.reporting_date >= engage_career_data.created_at)
             on joined_data_spine.organization_id = engage_career_data.organization_id
 ),
 
@@ -297,7 +277,7 @@ engage_learning_locf as ( -- last observation carried forward for learning produ
             from engage_event_data
             where product = 'deel_engage_learning'
         ) as engage_learning_data
-            match_condition (joined_data_spine.reporting_date >= engage_learning_data.created_at)
+            match_condition(joined_data_spine.reporting_date >= engage_learning_data.created_at)
             on joined_data_spine.organization_id = engage_learning_data.organization_id
 ),
 
@@ -312,7 +292,7 @@ engage_survey_locf as ( -- last observation carried forward for surveys product
             from engage_event_data
             where product = 'deel_engage_surveys'
         ) as engage_survey_data
-            match_condition (joined_data_spine.reporting_date >= engage_survey_data.created_at)
+            match_condition(joined_data_spine.reporting_date >= engage_survey_data.created_at)
             on joined_data_spine.organization_id = engage_survey_data.organization_id
 ),
 
@@ -595,7 +575,11 @@ final as (
         engage_pricing.pricing_plan_fee,
         engage_pricing.minimum_seats,
         ei.invoice_month,
-        ei.invoiced_users,
+        case
+            when ei.invoiced_users >= engage_pricing.minimum_seats
+                then ei.invoiced_users
+            else engage_pricing.minimum_seats
+        end as invoiced_users,
         coalesce(deel_engage_automations.count_automations, 0) as count_automations
     from joined_data_spine
         left join engage_performance_locf
@@ -634,18 +618,10 @@ final as (
             on
                 joined_data_spine.reporting_date = deel_engage_automations.created_date
                 and joined_data_spine.organization_id = deel_engage_automations.organization_id
-        left join deel_engage_performance_goals
-            on
-                joined_data_spine.reporting_date = deel_engage_performance_goals.created_date
-                and joined_data_spine.organization_id = deel_engage_performance_goals.organization_id
         left join engage_invoices as ei
             on
                 joined_data_spine.reporting_date = ei.created_date
                 and joined_data_spine.organization_id = ei.organization_id
-        left join goal_cycles as gc
-            on
-                joined_data_spine.reporting_date = gc.reporting_date
-                and joined_data_spine.organization_id = gc.organization_id
         left join user_activity_daily as uad
             on
                 joined_data_spine.reporting_date = uad.reporting_date
