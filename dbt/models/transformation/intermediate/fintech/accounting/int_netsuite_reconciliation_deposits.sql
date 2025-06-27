@@ -508,6 +508,7 @@ unioned_data_with_invoice_categorization as ( /* bring invoice field to categori
         ps.invoice_id is not null as is_parent_invoice,
         iff(ud.invoice_id is null and ud.ns_invoice_id is not null, i.status, null) as ns_only_invoice_status,
         i.status as invoice_status,
+        i.type as invoice_type,
         i.updated_at as invoice_updated_at,
         case
         /* Sometimes the same refund appears in multiple JEs, which makes the sum of deposit_liabilities incorrect
@@ -518,7 +519,9 @@ unioned_data_with_invoice_categorization as ( /* bring invoice field to categori
             when ud.transaction_type = 'deposit' and ud.ns_lc_amount < 0 then 2
         end as rn_order_by,
         cb.contract_deposit_balance_lc,
-        rf.is_paired as is_refund_tms_paired
+        rf.is_paired as is_refund_tms_paired,
+        iff(i.status = 'credited', true, ud.is_credited_deposit) as is_credited_deposit_fixed, /*shield cases where the invoice_id was replaced by the shield_invoice_id*/
+        i.contract_id in (-218) and i.amount > 0 as is_refund_statement_with_positive_amount
     from unioned_data as ud
         left join int_payment_statements as ps
             on ud.ns_invoice_id = ps.invoice_id
@@ -585,22 +588,31 @@ final as ( /* add categorical fields and booleans descriptions */
         coalesce(deposit_currency = ns_currency, false) as is_currency_match,
         cast(
             case
-                when ns_journal_entry_id = 'JEINC71826449' then '04.04 netsuite only: manual JE revaluation'
+                when ns_journal_entry_id = 'JEINC71826449' then '04.05 netsuite only: manual JE revaluation'
                 when is_ns_automated_creation = false and source = 'netsuite' then '04.04 netsuite only: manual JE'
                 when source = 'deposit' and is_refund_tms_paired = false
                     then '03.01 platform only | refunds not yet TMS/CB reconciled'
-                when source = 'deposit' and is_credited_deposit = true and is_same_quarter_deposit_refund = true
+                when
+                    source = 'deposit'
+                    and is_credited_deposit_fixed = true
+                    and (is_same_quarter_deposit_refund = true or is_same_quarter_deposit_refund is null)
                     then '03.02 platform only | credited'
-                when source = 'deposit' and is_credited_deposit = true and is_same_quarter_deposit_refund = false
+                when source = 'deposit' and is_credited_deposit_fixed = true and is_same_quarter_deposit_refund = false
                     then '03.03 platform only | credited | diff quarters'
+                when source = 'deposit' and is_refund_statement_with_positive_amount = true
+                    then '03.04 platform only | refunds with positive amount'
+
                 when source = 'deposit' then '03.00 platform only'
                 when source = 'netsuite' and ns_invoice_id is null and transaction_type = 'refund'
-                    then '04.01 netsuite only: refund without invoice_id'
-                when source = 'netsuite' and ns_invoice_id is null then '04.01 netsuite only: without invoice_id'
-                when source = 'netsuite' and is_parent_invoice = true then '04.02 netsuite only: ns input is parent invoice'
+                    then '04.02 netsuite only: refund without invoice_id'
+                when source = 'netsuite' and ns_invoice_id is null then '04.02 netsuite only: without invoice_id'
+                when source = 'netsuite' and is_parent_invoice = true then '04.03 netsuite only: ns input is parent invoice'
                 when source = 'netsuite' and ns_only_invoice_status in ('failed', 'cancelled')
-                    then '04.03 netsuite only: not paid invoice | failed, cancelled'
-                when source = 'netsuite' then '04.00 netsuite only'
+                    then '04.06 netsuite only: not paid invoice | failed, cancelled'
+                when source = 'netsuite' and ns_only_invoice_status is null then '04.07 netsuite only | test invoices (null status)'
+                when source = 'netsuite' and invoice_type = 'PAYGROUP' then '04.08 netsuite only | paygroup'
+                when source = 'netsuite' and transaction_type = 'refund' then '04.01 netsuite only | refund'
+                when source = 'netsuite' and transaction_type = 'deposit' then '04.00 netsuite only | deposit'
                 when is_lc_amount_match = true and is_usd_amount_match = true then '01.01 match without issues: lc and usd amount matching'
                 when is_lc_amount_match = true or is_usd_amount_match = true then '01.02 match without issues: lc or usd amount matching'
                 when (is_lc_amount_approximate_match = true or is_usd_amount_approximate_match = true)

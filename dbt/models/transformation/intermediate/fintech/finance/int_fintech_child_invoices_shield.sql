@@ -293,6 +293,7 @@ final as (
         case
             when c.total_shield_deposit_lc = 0 then null
             when credit_note_invoice_id is not null then 'credit_note'
+            when shield_credit_note_invoice_id is not null then 'credit_note'
             when sdr.shield_deposit_refund_id is not null and sdr.refunded_off_platform = true then 'off_platform'
             /*contract_refund_paid and deposit_status are less reliable sources of refund categorization */
             when
@@ -322,7 +323,8 @@ final as (
         coalesce(sf.deel_shield_fee_lc, 0) as deel_shield_fee_lc,
         coalesce(sf.deel_shield_fee_usd, 0) as deel_shield_fee_usd,
         count(*) over (partition by c.shield_child_invoice_id) as count_shield_child_invoice,
-        row_number() over (partition by c.shield_child_invoice_id order by fi.issued_at) as rn_count_shield_child_invoice,
+        row_number() over (partition by c.shield_child_invoice_id order by abs(c.total_shield_deposit_lc) desc)
+            as rn_count_shield_child_invoice, --this is used to select the right credit note in int_deposits
         coalesce(sf_extra.deel_shield_fee_lc, 0) as deel_shield_extra_fee_lc,
         coalesce(sf_extra.deel_shield_fee_usd, 0) as deel_shield_extra_fee_usd,
 
