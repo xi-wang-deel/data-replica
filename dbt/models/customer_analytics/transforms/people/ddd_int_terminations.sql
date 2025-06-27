@@ -112,12 +112,6 @@ terminations as (
             on contract_terminations.termination_letter_id = letters.termination_letter_id
     where
         coalesce(contract_terminations.version_status, 'ACTUAL') = 'ACTUAL'
-        and contract_terminations.contract_id not in  -- Hotfix for an edge-case where this contract appears in both IC and HRIS queries.
-        (
-            1685477, 1215827, 1474730, 1311919, 1454555, 918715,
-            1217532, 700159, 1217792, 1082877, 1157621
-        )
-    -- If the issue persists in the future, we need to tackle the problem at the root.
 
     union all
 
@@ -264,7 +258,7 @@ terminations as (
             on t.executed_by = executed_by_profile.user_id
         inner join contracts as c
             on t.contract_id = c.contract_id
-    where t.status != 'CANCELED'
+    where t.status != 'CANCELED' and c.contract_type_main != 'ic'
     qualify row_number() over (
         partition by t.contract_id order by
             case
