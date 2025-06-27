@@ -52,7 +52,7 @@ final_paygroup as (
     select
         pg.month,
         'PayGroup' as company_name,
-        pg.pyg_subsidiary as subsidiary_name,
+        iff(pg.pyg_subsidiary = 'Astute', 'Astute - Gsheets Source', pg.pyg_subsidiary) as subsidiary_name,
         c.alpha_2 as country,
         count(distinct pg.company_group_name) as count_organizations,
         count(distinct pg.legal_entity_name) as count_entities,
