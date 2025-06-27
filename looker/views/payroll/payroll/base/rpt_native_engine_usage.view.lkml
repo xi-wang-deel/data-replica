@@ -12,7 +12,7 @@ view: rpt_native_engine_usage {
 
 ## Owner:Aleksandra Plentsova ;;
 ## Created date: 19/06/25;;
-## Updated date: 19/06/25;;
+## Updated date: 27/06/25;;
 ## Description: Reporting model to present OKR for Deel Local ;;
 
 #}
@@ -42,25 +42,29 @@ view: rpt_native_engine_usage {
     type: string
     sql: ${TABLE}."EXPERIENCE_TYPE" ;;
   }
-  dimension: has_contract_onboarded_dl {
+  dimension: has_contract_onboarded_dl_automation{
     type: yesno
-    sql: ${TABLE}."HAS_CONTRACT_ONBOARDED_DL" ;;
+    sql: ${TABLE}."HAS_CONTRACT_ONBOARDED_DL_AUTOMATION" ;;
   }
-  dimension: has_data_update_dl {
+  dimension: has_data_update_dl_automation {
     type: yesno
-    sql: ${TABLE}."HAS_DATA_UPDATE_DL" ;;
+    sql: ${TABLE}."HAS_DATA_UPDATE_DL_AUTOMATION" ;;
   }
   dimension: has_payslip_retrieval_dl {
     type: yesno
-    sql: ${TABLE}."HAS_PAYSLIP_RETRIEVAL_DL" ;;
-  }
-  dimension: has_rtp_successful_sync_dl {
-    type: yesno
-    sql: ${TABLE}."HAS_RTP_SUCCESSFUL_SYNC_DL" ;;
+    sql: ${TABLE}."HAS_PAYSLIP_RETRIEVAL_DL_AUTOMATION" ;;
   }
   dimension: has_rtp_sync_dl {
     type: yesno
-    sql: ${TABLE}."HAS_RTP_SYNC_DL" ;;
+    sql: ${TABLE}."HAS_RTP_SYNC_DL_AUTOMATION" ;;
+  }
+  dimension: has_g2n_retrieval_dl_automation {
+    type: yesno
+    sql: ${TABLE}."HAS_G2N_RETRIEVAL_DL_AUTOMATION" ;;
+  }
+  dimension: has_employee_sync_integration_automation {
+    type: yesno
+    sql: ${TABLE}."HAS_EMPLOYEE_SYNC_INTEGRATION_AUTOMATION" ;;
   }
   dimension: payroll_event_id {
     type: string
@@ -74,11 +78,51 @@ view: rpt_native_engine_usage {
     type: number
     sql: ${TABLE}."PAYROLL_LEGAL_ENTITY_ID" ;;
   }
-  dimension: unique_key {
+  dimension: vendor {
     type: string
-    sql: ${TABLE}."UNIQUE_KEY" ;;
+    sql: ${TABLE}."VENDOR" ;;
   }
   measure: count {
     type: count
+  }
+  measure: count_total_contracts_onboarded {
+    type: sum
+    sql: ${TABLE}.cnt_total_contracts_onboarded ;;
+  }
+  measure: cnt_dl_contracts_onboarded {
+    type: sum
+    sql: ${TABLE}.cnt_dl_contracts_onboarded ;;
+  }
+  measure: cnt_total_data_logs {
+    type: sum
+    sql: ${TABLE}.cnt_total_data_logs ;;
+  }
+  measure: cnt_dl_data_logs {
+    type: sum
+    sql: ${TABLE}.cnt_dl_data_logs ;;
+  }
+  measure: cnt_success_dl_g2n_retrieved {
+    type: sum
+    sql: ${TABLE}.cnt_success_dl_g2n_retrieved ;;
+  }
+  measure: cnt_dl_g2n_retrieved {
+    type: sum
+    sql: ${TABLE}.cnt_dl_g2n_retrieved ;;
+  }
+  measure: cnt_total_rtp_sync {
+    type: sum
+    sql: ${TABLE}.cnt_total_rtp_sync ;;
+  }
+  measure: cnt_success_rtp_sync {
+    type: sum
+    sql: ${TABLE}.cnt_success_rtp_sync ;;
+  }
+  measure: cnt_total_employee_sync {
+    type: sum
+    sql: ${TABLE}.cnt_total_employee_sync ;;
+  }
+  measure: cnt_dl_employee_sync {
+    type: sum
+    sql: ${TABLE}.cnt_dl_employee_sync ;;
   }
 }
