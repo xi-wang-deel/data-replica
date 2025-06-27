@@ -81,6 +81,10 @@ models:
         description: |
           {{ doc("int_deel_advances__has_been_overdue") }}
 
+      - name: is_paired_contractor_balance
+        description: |
+          {{ doc("int_fintech_deel_advances__is_paired_contractor_balance") }}
+
       - name: internal_repayment_amount
         description: |
           {{ doc("int_deel_advances__internal_repayment_amount") }}

@@ -124,27 +124,13 @@ base_repayment_rates as (
         f.key = r.transaction_currency
 ),
 
-coalesce_repayments as (
-    select
-        advance_id,
-        repayment_id
-    from int_transactions
-    where
-        advance_id is not null
-        and repayment_id is not null
-    group by all
-    qualify
-    /* only 1 case where a repayment_id has 2 advance_id, this needs to be fixed */
-        count(*) over (partition by repayment_id) = 1
-),
-
 base_contractors_balance as (
     select
         -- IDs
         cb.transaction_id,
         cb.profile_id,
         ft.contract_id,
-        coalesce(ft.advance_id, cr.advance_id) as advance_id,
+        cb.advance_id,
         ft.repayment_id,
         fi.invoice_id,
         fi.parent_invoice_id,
@@ -211,8 +197,6 @@ base_contractors_balance as (
     from int_contractor_balances_cumulative as cb
         left join int_transactions as ft
             on cb.transaction_id = ft.transaction_id
-        left join coalesce_repayments as cr
-            on ft.repayment_id = cr.repayment_id
         left join int_fintech_child_invoices as fi
             on
                 cb.transaction_id = fi.contractor_tx_id

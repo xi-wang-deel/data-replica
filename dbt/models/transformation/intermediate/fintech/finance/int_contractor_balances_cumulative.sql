@@ -48,18 +48,15 @@ int_contracts as (
     from {{ ref('int_contracts') }}
 ),
 
-contractor_withdrawals_fintech_margin as (
+contractor_withdrawals_fintech_margin as ( -- to resolve circular reference with contractor_withdrawals_fintech_margin
     select
-        contractor_profile_id,
         transaction_id,
-        initial_withdrawal_amount,
-        initial_withdrawal_amount_usd,
-        provider_cross_border_revenue,
-        provider_cross_border_revenue_usd,
-        withdrawal_paid_at
-    from {{ ref('int_contractor_withdrawals_fintech_margin') }}
-    /* qualify to remove duplicates. duplicates are due to issues in operations (e.g. 1 withdrawals reconciled with 2 financial transactions */
-    qualify row_number() over (partition by transaction_id order by withdrawal_created_at asc) = 1
+        paid_at as withdrawal_paid_at
+    from fact_withdrawals
+    where
+        status = 'paid'
+        and purpose in ('contractor_payment', 'nium_account_closure')
+        and withdrawal_id not in (24503, 116, 136, 2212, 6996, 6078, 6995) -- issue from 2019 & 2020. 7 withdrawal with $0 amounts. Not possible to withdraw 0 dollars
 ),
 
 contractor_profiles__profiles_with_balance_positive as ( /* profiles with at least one transaction with amount <> 0 */
@@ -155,10 +152,25 @@ active_contracts as (
     group by all
 ),
 
+coalesce_repayments as (
+    select
+        advance_id,
+        repayment_id
+    from int_transactions
+    where
+        advance_id is not null
+        and repayment_id is not null
+    group by all
+    qualify
+    /* only 1 case where a repayment_id has 2 advance_id, this needs to be fixed */
+        count(*) over (partition by repayment_id) = 1
+),
+
 transaction_history as ( /*base fact_transaction table excluding amount = 0 and negative profiles*/
     select
         t.transaction_id,
         t.profile_id,
+        coalesce(t.advance_id, cr.advance_id) as advance_id,
         t.transaction_type,
         t.currency as transaction_currency,
         cpl.contract_contractor_type,
@@ -189,6 +201,8 @@ transaction_history as ( /*base fact_transaction table excluding amount = 0 and 
             on t.transaction_id = w.transaction_id
         left join base_wallet as bw
             on t.profile_id = bw.profile_id
+        left join coalesce_repayments as cr
+            on t.repayment_id = cr.repayment_id
         inner join contractor_profiles as cpl
             on t.profile_id = cpl.contractor_profile_id
     where
@@ -201,6 +215,7 @@ transaction_history_with_cumulative_sums as (
     select
         profile_id,
         transaction_id,
+        advance_id,
         transaction_type,
         transaction_currency,
         contract_contractor_type,
@@ -231,6 +246,7 @@ cumulative_balances as (
     select
         profile_id,
         transaction_id,
+        advance_id,
 
         transaction_type,
         transaction_currency,
@@ -262,6 +278,7 @@ contractor_balances_ranking as (
     select
         profile_id,
         transaction_id,
+        advance_id,
         transaction_type,
         transaction_currency,
         contract_contractor_type,
@@ -293,6 +310,7 @@ contractor_balances_with_grouped_transactions as (
     select
         profile_id,
         transaction_id,
+        advance_id,
         transaction_type,
         transaction_currency,
         contract_contractor_type,
@@ -339,6 +357,7 @@ contractor_balances_with_consecutive_negative_balance_counter as (
     select
         profile_id,
         transaction_id,
+        advance_id,
         transaction_type,
         transaction_currency,
         contract_contractor_type,
@@ -372,6 +391,7 @@ final as (
         -- IDs
         cb.transaction_id,
         cb.profile_id,
+        cb.advance_id,
 
         -- Strings
         cb.transaction_type,

@@ -295,7 +295,15 @@ models:
 
       - name: is_duplicated_withdrawal
         description: |
-          {{ doc("int_contractor_withdrawals_fintech_margin__is_duplicated_withdrawal") }}          
+          {{ doc("int_contractor_withdrawals_fintech_margin__is_duplicated_withdrawal") }}
+
+      - name: is_paired_contractor_balance
+        description: |
+          {{ doc("int_contractor_withdrawals_fintech_margin__is_paired_contractor_balance") }}
+
+      - name: is_contractor_balance_amount_consistent
+        description: |
+          {{ doc("int_contractor_withdrawals_fintech_margin__is_contractor_balance_amount_consistent") }}
 
       - name: payment_created_at
         description: |

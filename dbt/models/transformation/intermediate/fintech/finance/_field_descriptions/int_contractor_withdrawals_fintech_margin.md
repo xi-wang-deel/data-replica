@@ -291,6 +291,14 @@ Boolean, True if the withdrawal payment method is deel_card
 Boolean, True count of withdrawals in the table > 1
 {% enddocs %}
 
+{% docs int_contractor_withdrawals_fintech_margin__is_paired_contractor_balance %}
+Boolean, True if transaction exists in int_contractor_balances_cumulative
+{% enddocs %}
+
+{% docs int_contractor_withdrawals_fintech_margin__is_contractor_balance_amount_consistent %}
+Boolean, to check if amount is consistent
+{% enddocs %}
+
 {% docs int_contractor_withdrawals_fintech_margin__payment_created_at %}
 Date of withdrawal, as per platfrom. It is null for Deel Card
 {% enddocs %}

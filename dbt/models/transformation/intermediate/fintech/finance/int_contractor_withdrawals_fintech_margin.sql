@@ -43,6 +43,12 @@ fact_payments as (
     from {{ ref('int_payments') }}
 ),
 
+int_contractor_balances_cumulative as (
+    select *
+    from {{ ref('int_contractor_balances_cumulative') }}
+    where transaction_type = 'pay_out'
+),
+
 tms_base as ( --base CTE with all TMS data
     select
         *,
@@ -478,6 +484,8 @@ final as (
         c.is_internal_deel_contractor,
         w.is_deel_card,
         count(*) over (partition by w.withdrawal_id) > 1 as is_duplicated_withdrawal,
+        cbc.transaction_id is not null as is_paired_contractor_balance,
+        coalesce(abs(case when cbc.transaction_id is not null then cbc.amount_local_currency + initial_withdrawal_amount end) < 1, false) as is_contractor_balance_amount_consistent,
         -- Dates
 
         -- Timestamps
@@ -500,6 +508,8 @@ final as (
             on p.transaction_id = r.transaction_id
         left join cte_to_flag_deel_contractors as c
             on w.withdrawer_profile_id = c.contractor_profile_id
+        left join int_contractor_balances_cumulative as cbc
+            on w.transaction_id = cbc.transaction_id
 
         /*deel cards*/
         left join cards_revenues as rcard

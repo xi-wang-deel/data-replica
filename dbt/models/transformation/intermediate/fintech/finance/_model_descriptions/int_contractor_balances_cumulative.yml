@@ -19,6 +19,10 @@ models:
         description: |
           {{ doc("int_contractor_balances_cumulative__profile_id") }}
 
+      - name: advance_id
+        description: |
+          {{ doc("stg_deel_public__transactions__advance_id") }}     
+
       - name: email
         description: |
           {{ doc("int_contractor_balances_cumulative__email") }}

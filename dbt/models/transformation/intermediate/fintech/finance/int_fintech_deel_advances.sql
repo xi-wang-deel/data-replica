@@ -8,7 +8,12 @@
   )
 }}
 
-with transaction_sums as (
+with int_contractor_balances_cumulative as (
+    select distinct advance_id
+    from {{ ref('int_contractor_balances_cumulative') }}
+),
+
+transaction_sums as (
     select
         t.advance_id,
         sum(r.revenue_in_usd) as total_revenue_usd
@@ -90,6 +95,7 @@ select
     -- Booleans
     a.has_been_overdue,
     a.has_been_paid,
+    cb.advance_id is not null as is_paired_contractor_balance,
     -- Dates
     a.settled_or_current_date,
     -- Timestamps
@@ -105,3 +111,5 @@ from
     base_advances as a
     left join transaction_sums as ts
         on a.advance_id = ts.advance_id
+    left join int_contractor_balances_cumulative cb
+        on a.advance_id = cb.advance_id
