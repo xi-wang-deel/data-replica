@@ -72,14 +72,16 @@ deduping_organization_profile as (
         ops.profile_id,
         ops.organization_id,
         ops.role,
-        bo.creator_profile_id,
-        bo.is_deel_hr_enabled,
-        bo.is_global_payroll_enabled
+        org.creator_profile_id,
+        pa.is_deel_hr_enabled,
+        pa.is_global_payroll_enabled
     from
         {{ ref('stg_deel_public__organization_profiles') }} as ops
-        left join {{ ref('base_organization') }} as bo
-            on ops.organization_id = bo.organization_id
-    qualify row_number() over (partition by ops.profile_id order by ops._fivetran_synced asc, bo.creator_profile_id asc) = 1
+        left join {{ ref('stg_deel_public__organizations') }} as org
+            on ops.organization_id = org.organization_id
+        left join {{ ref('int_product_activations') }} as pa
+            on org.organization_id = pa.organization_id
+    qualify row_number() over (partition by ops.profile_id order by ops._fivetran_synced asc, org.creator_profile_id asc) = 1
 ),
 
 last_client_org as (

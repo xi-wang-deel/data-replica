@@ -503,10 +503,6 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_industry") }}
 
-      - name: legal_entity_country_code
-        description: |
-          {{ doc("base_organization__legal_entity_country_code") }}
-
       - name: deel_hr_access_status_changed_at
         description: |
           {{ doc("base_organization__deel_hr_access_status_changed_at") }}

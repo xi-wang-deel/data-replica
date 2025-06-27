@@ -152,10 +152,6 @@ Email of the deel admin in the client side that manages this contract.
 The country of the deel admin in the client side that manages this contract.
 {% enddocs %}
 
-{% docs int_contract_activity_daily__hiring_country %}
-Derived field for where the hiring country of the contract is.
-{% enddocs %}
-
 {% docs int_contract_activity_daily__is_termination_addressable %}
 Boolean flag to identify if the termination that occurred on a given date was due to an addressable reason. 
 {% enddocs %}

@@ -53,7 +53,7 @@ contracts as (
             on c.team_id = base_team.team_id
         left join {{ ref('int_eor_contract_org_referential') }} as employee_org
             on c.contract_id = employee_org.employee_contract_id
-        left join {{ ref('base_organization') }} as org
+        left join {{ ref('stg_deel_public__organizations') }} as org
             on coalesce(base_team.organization_id, employee_org.organization_id) = org.organization_id
 
 ),

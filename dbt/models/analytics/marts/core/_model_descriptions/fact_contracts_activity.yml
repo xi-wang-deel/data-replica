@@ -421,11 +421,7 @@ models:
 
       - name: company_name
         description: |
-          {{ doc("base_organization__name") }}
-
-      - name: hiring_country
-        description: |
-          {{ doc("int_contract_activity_daily__hiring_country") }}          
+          {{ doc("base_organization__name") }}          
 
       - name: organization_country_code
         description: |

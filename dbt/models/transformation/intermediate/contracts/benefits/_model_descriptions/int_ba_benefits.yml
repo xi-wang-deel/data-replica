@@ -370,6 +370,10 @@ models:
       - name: is_benefit_exception
         description: |
           {{ doc("int_ba_benefits__is_benefit_exception") }}
+      
+      - name: legal_company_name_clean
+        description: |
+          {{ doc("deel_public_organization__legal_company_name_clean") }}
 
       - name: effective_from
         description: |

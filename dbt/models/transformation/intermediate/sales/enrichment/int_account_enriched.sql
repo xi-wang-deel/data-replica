@@ -78,6 +78,12 @@ final as (
         w.account_website_clean as website,
         e.segment_enriched,
         e.sub_segment_enriched,
+        case
+            when sub_segment_enriched = 'SMB1' then '1. Lower SMB: 1-20'
+            when sub_segment_enriched = 'SMB2' then '2. Upper SMB: 21-200'
+            when sub_segment_enriched = 'MM' then '3. MM: 201-2000'
+            when sub_segment_enriched in ('2000+', 'ENT') then '4. Ent: 2000+'
+        else 'No SF Data' end as company_size_segment,
         e.num_employees_enriched_source,
         e.num_employees_sources_list,
         c.hq_country_iso_2_enriched,
@@ -89,6 +95,8 @@ final as (
         ac.account_access_email_chain,
         f.industry_enriched,
         f.ownership_type_enriched,
+        a.cs_customer_tier,
+        a.account_csm_segment,
 
         --numeric
         e.num_employees_enriched,

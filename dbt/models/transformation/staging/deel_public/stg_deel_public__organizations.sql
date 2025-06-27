@@ -21,6 +21,13 @@ with final as (
         -- Strings
         name,
         extractedlegalcompanyname as extracted_legal_company_name,
+        replace(
+            replace(
+                coalesce(extracted_legal_company_name, name), ',', ''
+            ),
+            '.',
+            ''
+        ) as legal_company_name_clean,
         extracteddomain as extracted_domain,
         type,
         extractedname as extracted_name,

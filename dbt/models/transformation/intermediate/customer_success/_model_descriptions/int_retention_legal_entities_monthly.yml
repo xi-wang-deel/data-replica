@@ -61,3 +61,7 @@ models:
       - name: return_date
         description: |
             {{ doc("int_retention_legal_entities_monthly__return_date") }}
+      
+      - name: business_unit
+        description: |
+          {{ doc("business_units__business_unit") }}

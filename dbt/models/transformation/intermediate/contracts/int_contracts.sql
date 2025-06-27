@@ -500,7 +500,29 @@ abandoned_ic_contract as (
     group by all
 ),
 
--- Equity Tax Events
+base_invoices as (
+    {{ dbt_utils.union_relations([ ref('int_child_invoices'),ref('int_payment_statements') ]) }} --noqa
+),
+
+invoice_atts as (
+    select
+        organization_id,
+        min(
+            iff(is_paid = true and type = 'PAYMENT', paid_at, null)
+        )::date as org_first_payment_date,
+    from base_invoices
+    group by 1
+),
+
+product_admin_tags as (
+    select
+        organization_id,
+        boolor_agg(tag_id = 499) as has_reseller_tag,
+        boolor_agg(tag_id in ({{ paygroup_tag_ids() }})) as has_paygroup_tag
+    from {{ ref('product_admin_tags') }}
+    group by 1
+),
+
 client_submitted_equity_tax_events as (
     select
         contract_id,
@@ -560,7 +582,7 @@ final as (
         ct.termination_id,
         ct.termination_reason_id,
         ct.termination_impact_id,
-        org.account_id,
+        iae.account_id,
         sf_owner.account_owner_id,
         msa.msa_unique_key,
         msa.msa_contract_id,
@@ -870,27 +892,26 @@ final as (
         -- Fields related to the organization that the contract is arranged with.
         org.name as company_name,
         org.legal_company_name_clean,
-        org.company_size_segment,
-        org.company_segment,
-        org.industry,
-        org.billing_country_code,
-        org.legal_entity_country_code, -- TODO: remove as it is redundant with client_legal_entity_country
+        iae.company_size_segment,
+        iae.segment_enriched as company_segment,
+        iae.industry_enriched as industry,
+        iae.hq_country_iso_2_enriched as organization_hq_country_code,
         org_country.alpha_2 as organization_country_code,
         org_country.name as org_country_full_name,
         org_country.common_name as org_country_common_name,
         org_country.official_name as org_country_official_name,
         org_country.deel_region as org_country_deel_region,
         org_country.sub_region as org_country_sub_region,
-        org.has_paygroup_tag,
-        org.first_payment_date as org_first_payment_date,
+        iatts.org_first_payment_date,
+        product_admin_tags.has_paygroup_tag,
         org.deel_hr_access_status_changed_at,
         datediff('day', le.created_at, contracts.created_at) as time_from_client_entity_to_contract_creation_days,
 
         -- Salesforce Fields
         -- Fields that are coming from salesforce and related to the contract.
-        org.account_name,
-        org.account_csm_segment,
-        org.cs_customer_tier,
+        iae.account_name,
+        iae.account_csm_segment,
+        iae.cs_customer_tier,
         account_owner.name as account_owner_name,
         account_owner.is_currently_active as is_account_owner_active,
         account_owner.products as account_owner_products,
@@ -1004,8 +1025,12 @@ final as (
             on contracts.contract_id = peo_contracts.deel_contract_id
         left join {{ ref('int_eor_contract_org_referential') }} as employee_org
             on contracts.contract_id = employee_org.employee_contract_id
-        left join {{ ref('base_organization') }} as org
+        left join {{ ref('int_account_enriched') }} as iae
+            on coalesce(base_team.organization_id, employee_org.organization_id) = iae.organization_id
+        left join {{ ref('stg_deel_public__organizations') }} as org
             on coalesce(base_team.organization_id, employee_org.organization_id) = org.organization_id
+        left join invoice_atts as iatts
+            on base_team.organization_id = iatts.organization_id
         left join salesforce_owner as sf_owner
             on base_team.organization_id = sf_owner.organization_id
 
@@ -1031,7 +1056,7 @@ final as (
         left join {{ ref('stg_salesforce_deel__users') }} as mgr
             on account_owner.manager_id = mgr.user_id
         left join {{ ref('stg_salesforce_deel__users') }} as csm_user
-            on org.csm_id = csm_user.user_id
+            on iae.csm_id = csm_user.user_id
         left join {{ ref('stg_salesforce_deel__users') }} as csm_mgr
             on csm_user.manager_id = csm_mgr.user_id
         left join {{ ref('stg_salesforce_deel__users') }} as csm_smgr
@@ -1121,9 +1146,9 @@ final as (
         left join has_background_check as has_background_check
             on contracts.contract_oid = has_background_check.contract_oid
         left join cdd1_screenings as cdd1
-            on org.organization_id = cdd1.organization_id
+            on iae.organization_id = cdd1.organization_id
         left join cdd2_screenings as cdd2
-            on org.organization_id = cdd2.organization_id
+            on iae.organization_id = cdd2.organization_id
         left join last_status_change as last_stat_change
             on contracts.contract_id = last_stat_change.contract_id
         left join start_date_buffer as start_date_buffer
@@ -1175,13 +1200,15 @@ final as (
 
         -- Joins on Seeds
         left join {{ ref('stg_seeds_countries') }} as org_country
-            on org.billing_country_code = org_country.alpha_2
+            on iae.hq_country_name_enriched = org_country.alpha_2
         left join {{ ref('stg_seeds_countries') }} as client_country
             on ccm.client_legal_entity_country = client_country.alpha_2
         left join {{ ref('stg_seeds_countries') }} as worker_country
             on ccm.worker_residential_country = worker_country.alpha_2
         left join {{ ref('stg_seeds_countries') }} as employment_country
             on ccm.contract_country = employment_country.alpha_2
+        left join product_admin_tags
+            on org.organization_id = product_admin_tags.organization_id
 )
 
 select *

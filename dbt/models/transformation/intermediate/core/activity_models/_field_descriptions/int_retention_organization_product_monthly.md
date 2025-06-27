@@ -1,3 +1,5 @@
+# int_retention_organization_product_monthly
+
 {% docs int_retention_organization_product_monthly__unique_key %}
 This is a unique md5 hash on month, organization id, business unit and primary product.
 {% enddocs %}

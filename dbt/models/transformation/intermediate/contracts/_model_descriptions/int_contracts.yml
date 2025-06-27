@@ -482,7 +482,7 @@ models:
 
       - name: legal_company_name_clean
         description: |
-          {{ doc("int_golden_deel__legal_company_name_clean") }}
+          {{ doc("deel_public_organization__legal_company_name_clean") }}
 
       - name: company_size_segment
         description: |
@@ -495,10 +495,6 @@ models:
       - name: industry
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_industry") }}
-
-      - name: legal_entity_country_code
-        description: |
-          {{ doc("base_organization__legal_entity_country_code") }}
 
       - name: deel_hr_access_status_changed_at
         description: |
@@ -1331,6 +1327,10 @@ models:
       - name: rank_of_contract
         description: |
           {{ doc("int_contracts__rank_of_contract") }}
+      
+      - name: organization_hq_country_code
+        description: |
+          {{ doc("int_account_enriched_country__hq_country_name_enriched") }}
 
       - name: has_paygroup_tag
         description: |

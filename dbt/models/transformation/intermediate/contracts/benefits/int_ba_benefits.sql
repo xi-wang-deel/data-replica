@@ -152,7 +152,7 @@ contracts as (
             on eor_contract.eor_contract_id = termination.eor_contract_id and termination.status != 'CANCELLED'
         left join {{ ref('int_eor_contract_org_referential') }} as ref
             on eor_contract.eor_contract_id = ref.eor_contract_id
-        left join {{ ref('base_organization') }} as org
+        left join {{ ref('stg_deel_public__organizations') }} as org
             on ref.organization_id = org.organization_id
         left join time_tracking as tt
             on contract.contract_oid = tt.contract_oid

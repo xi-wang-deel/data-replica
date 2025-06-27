@@ -256,3 +256,7 @@ models:
       - name: current_onboarding_status_updated_at
         description: |
           {{ doc("deel_public_organization__current_onboarding_status_updated_at") }}
+      
+      - name: legal_company_name_clean
+        description: |
+          {{ doc("deel_public_organization__legal_company_name_clean") }}

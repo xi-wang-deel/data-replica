@@ -218,7 +218,6 @@ final as (
         -- Organizations
         -- Fields related to the organization that the contract is arranged with.
         contracts_activity.company_name,
-        contracts_activity.hiring_country,
         contracts_activity.organization_country_code,
         contracts_activity.company_size_segment,
         contracts_activity.company_segment,

@@ -245,3 +245,7 @@ This field reflects the current state of the onboarding process and helps track 
 Timestamp indicating the last time the `current_onboarding_status` field was updated.  
 Useful for understanding when the onboarding status last changed and for tracking recent activity or delays in the onboarding process.
 {% enddocs %}
+
+{% docs deel_public_organization__legal_company_name_clean %}
+Clean and standardised company name
+{% enddocs %}

@@ -332,11 +332,6 @@ final as (
 
         -- Organizations
         contracts.company_name,
-        coalesce(
-            iff(contracts.billing_country_code = 'Unknown', null, contracts.billing_country_code),
-            iff(contracts.legal_entity_country_code = 'Unknown', null, contracts.legal_entity_country_code),
-            contracts.contract_country
-        ) as hiring_country,
         contracts.organization_country_code,
         contracts.company_size_segment,
         contracts.company_segment,

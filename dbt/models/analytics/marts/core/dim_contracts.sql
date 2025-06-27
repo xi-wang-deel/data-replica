@@ -265,7 +265,6 @@ with final as (
         contracts.company_size_segment,
         contracts.company_segment,
         contracts.industry,
-        contracts.legal_entity_country_code,
         contracts.organization_country_code,
         contracts.org_country_full_name,
         contracts.org_country_common_name,

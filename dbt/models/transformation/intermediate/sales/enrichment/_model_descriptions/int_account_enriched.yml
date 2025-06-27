@@ -126,3 +126,7 @@ models:
       - name: sdr_owner_id
         description: |
           {{ doc("int_account_users__sdr_owner_id") }}
+      
+      - name: company_size_segment
+        description: |
+          {{ doc("int_account_enriched__company_size_segment") }}

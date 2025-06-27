@@ -16,10 +16,6 @@ EOR short name - used for analytical purposes.
 EOR termination type
 {% enddocs %}
 
-{% docs fact_contracts_activity__hiring_country %}
-Hiring country
-{% enddocs %}
-
 {% docs fact_contracts_activity__is_msa %}
 Boolean showing whether the contract type has msa
 {% enddocs %}

@@ -8,13 +8,8 @@
   )
 }}
 
-with date_base as ( -- import month values for date spine
-    select distinct date_trunc(month, date) as date
-    from {{ ref('int_date') }}
-    where date <= current_date()
-),
-
-revenues as ( -- get all revenues records -- todo: move the definitions and transformations upstream
+-- base inputs -----------------------------
+with revenues as ( -- get all revenues records -- todo: move the definitions and transformations upstream
     select
         date_trunc(month, revenue_date) as date,
         new_revenue_type,
@@ -42,19 +37,65 @@ revenues as ( -- get all revenues records -- todo: move the definitions and tran
         and organization_id is not null -- manual revenue streams cannot be reflected correctly in NRR
 ),
 
+core_contracts_monthly as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'organization_id', 'business_unit', 'primary_product_code']) }} as c_unique_key,
+        reporting_month,
+        organization_id,
+        primary_product_code,
+        business_unit,
+        boolor_agg(is_retained_start_of_month) as is_retained_start_of_month,
+        boolor_agg(is_retained_end_of_month) as is_retained_end_of_month
+    from {{ ref('int_retention_core_contracts_monthly') }}
+    group by 1, 2, 3, 4, 5
+),
+
+legal_entities_monthly as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'organization_id', 'business_unit', 'primary_product_code']) }} as c_unique_key,
+        reporting_month,
+        organization_id,
+        primary_product_code,
+        business_unit,
+        boolor_agg(is_retained_start_of_month) as is_retained_start_of_month,
+        boolor_agg(is_retained_end_of_month) as is_retained_end_of_month
+    from {{ ref('int_retention_legal_entities_monthly') }}
+    group by 1, 2, 3, 4, 5
+),
+
+-- aggregations -----------------------------
+tracked_ctes_unioned as (
+    select * from core_contracts_monthly
+    union all
+    select * from legal_entities_monthly
+),
+
 revenue_metrics_monthly as ( -- group by month and list key revenue KPIs at org level
     select
+        {{ dbt_utils.generate_surrogate_key(['date', 'organization_id', 'business_unit', 'primary_product_code']) }} as rmm_unique_key,
         organization_id,
-        business_unit,
         primary_product_code,
+        business_unit,
         date,
         sum(saas_revenue_usd) as saas_revenue_usd,
         sum(revenue_in_usd) as revenue_usd
     from revenues
-    group by all
+    group by 1, 2, 3, 4, 5
 ),
 
-revenue_org_ranges as ( -- get start and end dates
+-- spine ranges -----------------------------
+core_entities_range as (
+    select
+        organization_id,
+        primary_product_code,
+        business_unit,
+        min(reporting_month) as start_month,
+        date_trunc('month', current_date) as end_month
+    from tracked_ctes_unioned
+    group by 1, 2, 3
+),
+
+revenue_range as ( -- get start and end dates
     select
         organization_id,
         business_unit,
@@ -63,43 +104,95 @@ revenue_org_ranges as ( -- get start and end dates
         min(iff(new_revenue_type = 'SaaS Subscription', date, null)) as start_date_saas_product,
         max(iff(new_revenue_type = 'SaaS Subscription', date, null)) as end_date_saas_product
     from revenues
-    group by all
+    group by 1, 2, 3
 ),
 
-revenue_org_date_spine as ( -- create spine using start and end dates for each org
+-- combined spine -----------------------------
+date_base as ( -- import month values for date spine
     select
-        d.date,
-        min(ror.start_date_saas_product) over (partition by ror.organization_id) as start_date_saas_organization,
-        max(ror.end_date_saas_product) over (partition by ror.organization_id) as end_date_saas_organization,
-        ror.organization_id,
-        ror.business_unit,
-        ror.primary_product_code
-    from
-        date_base as d
-        inner join revenue_org_ranges as ror
-            on d.date between ror.start_date and date_trunc('month', current_date)
+        distinct date_trunc(month, date) as date
+    from {{ ref('int_date') }}
+    where date <= current_date()
 ),
 
-revenue_base as ( -- combine date spine and key revenue metrics at organization level
+core_entities_start_end_dates as (
     select
-        {{ dbt_utils.generate_surrogate_key(['rods.date', 'rods.organization_id', 'rods.business_unit', 'rods.primary_product_code']) }}
-            as unique_key,
-        rods.date,
-        rods.start_date_saas_organization,
-        rods.end_date_saas_organization,
-        rods.organization_id,
-        rods.business_unit,
-        rods.primary_product_code,
-        rmd.saas_revenue_usd as saas_revenue_usd,
-        rmd.revenue_usd as revenue_usd
-    from
-        revenue_org_date_spine as rods
-        left join revenue_metrics_monthly as rmd
-            on
-                rods.date = rmd.date
-                and rods.organization_id = rmd.organization_id
-                and rods.business_unit = rmd.business_unit
-                and rods.primary_product_code = rmd.primary_product_code
+        organization_id,
+        min(start_month) as start_date_saas_organization,
+        max(end_month) as end_date_saas_organization
+    from core_entities_range
+    group by organization_id
+),
+
+core_entities_spine as (
+    select
+        id.date as reporting_month,
+        start_end_dates.start_date_saas_organization,
+        start_end_dates.end_date_saas_organization,
+        cer.organization_id,
+        cer.primary_product_code,
+        cer.business_unit,
+        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'cer.organization_id', 'cer.business_unit', 'cer.primary_product_code']) }} as unique_key
+    from date_base as id
+    join core_entities_range as cer
+        on id.date between cer.start_month and cer.end_month
+    join core_entities_start_end_dates as start_end_dates
+        on start_end_dates.organization_id = cer.organization_id
+),
+
+revenue_start_end_dates as (
+    select
+        organization_id,
+        min(start_date_saas_product) as start_date_saas_organization,
+        max(end_date_saas_product) as end_date_saas_organization
+    from revenue_range
+    group by organization_id
+),
+
+revenue_spine as (
+    select
+        d.date as reporting_month,
+        start_end_dates.start_date_saas_organization,
+        start_end_dates.end_date_saas_organization,
+        rr.organization_id,
+        rr.primary_product_code,
+        rr.business_unit,
+        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'rr.organization_id', 'rr.business_unit', 'rr.primary_product_code']) }} as unique_key
+    from date_base as d
+    inner join revenue_range as rr
+        on d.date between rr.start_date and date_trunc('month', current_date)
+    inner join revenue_start_end_dates as start_end_dates
+        on rr.organization_id = start_end_dates.organization_id
+    where rr.primary_product_code not in ('ic', 'cor', 'eor', 'gp', 'peo', 'usp')
+),
+
+combined_spine as (
+    select *
+    from core_entities_spine
+    union all
+    select *
+    from revenue_spine
+),
+
+-- enrichment -----------------------------
+revenue_base as (
+    select
+        spine.unique_key,
+        spine.reporting_month as date,
+        spine.start_date_saas_organization,
+        spine.end_date_saas_organization,
+        spine.organization_id,
+        spine.primary_product_code,
+        spine.business_unit,
+        rm.saas_revenue_usd,
+        rm.revenue_usd,
+        coalesce(tcu.is_retained_start_of_month, false) as is_org_retained_start_of_month,
+        coalesce(tcu.is_retained_end_of_month, false) as is_org_retained_end_of_month
+    from combined_spine as spine
+    left join revenue_metrics_monthly as rm
+        on spine.unique_key = rm.rmm_unique_key
+    left join tracked_ctes_unioned as tcu
+        on spine.unique_key = tcu.c_unique_key
 ),
 
 activity_base_with_lag as ( -- create support fields for revenue activity
@@ -127,6 +220,8 @@ activity_base_with_lag as ( -- create support fields for revenue activity
 revenue_activity_status as ( -- create the revenue activity per product and revenue org status 
     select
         *,
+        primary_product_code in ('ic', 'usp', 'eor', 'gp', 'peo', 'cor') as is_tracked_by_activity,
+        -- Now that we have activity data (contracts + legal entities), we can detect churn earlier
         case
             when date < start_date_saas_organization then 'pre_saas'
             when date = start_date_saas_organization then 'new_business'
@@ -134,17 +229,23 @@ revenue_activity_status as ( -- create the revenue activity per product and reve
             else 'existing_business'
         end as organization_revenue_status, -- this definition is on org level -- todo: to be moved to revenue model as it has no relevance for retention
         case
-            when had_saas_revenue_usd = false and has_saas_revenue_usd = false then 'pre_saas' -- the organization has not generated saas revenue yet, but has other revenue
-            when had_saas_revenue_usd = false and has_saas_revenue_usd = true then 'new_business' -- first saas revenue for this product
+            when not is_tracked_by_activity and had_saas_revenue_usd = false and has_saas_revenue_usd = false then 'pre_saas' -- the organization has not generated saas revenue yet, but has other revenue
+            when not is_tracked_by_activity and had_saas_revenue_usd = false and has_saas_revenue_usd = true then 'new_business' -- first saas revenue for this product
             when has_saas_revenue_usd = false and has_prev_saas_revenue_usd_1mth = true then 'at_risk' -- first month without revenue for this product
             when has_saas_revenue_usd = false and has_prev_saas_revenue_usd_1mth = false and has_prev_saas_revenue_usd_2mth = true and is_current_month = true then 'at_risk' -- do not mark as churn yet until the month is not over
-            when has_saas_revenue_usd = false and has_prev_saas_revenue_usd_1mth = false and has_prev_saas_revenue_usd_2mth = true then 'churn' -- second month without revenue for this product
-            when has_saas_revenue_usd = false and has_prev_saas_revenue_usd_1mth = false and has_prev_saas_revenue_usd_2mth = false then 'churned' -- more than 2 months without revenue for this product
+            when (is_org_retained_start_of_month and not is_org_retained_end_of_month and primary_product_code in ('usp', 'eor', 'gp', 'peo') and date < date_trunc('month', current_date - interval '1 month')) then 'churn'
+            when (is_org_retained_start_of_month and not is_org_retained_end_of_month and primary_product_code in ('ic', 'cor') and date < date_trunc('month', current_date - interval '1 month')) then 'churn'
+            when (has_saas_revenue_usd = false and has_prev_saas_revenue_usd_1mth = false and has_prev_saas_revenue_usd_2mth = true 
+                and ((not is_tracked_by_activity) or (is_tracked_by_activity and date = date_trunc('month', current_date - interval '1 month')))
+            ) then 'churn' -- second month without revenue for this product
+            when (has_saas_revenue_usd = false and has_prev_saas_revenue_usd_1mth = false and has_prev_saas_revenue_usd_2mth = false and not is_tracked_by_activity) then 'churned' -- more than 2 months without revenue for this product
+            when (not is_org_retained_start_of_month and not is_org_retained_end_of_month and is_tracked_by_activity) then 'churned' -- more than 2 months without revenue for this product
             when saas_revenue_usd = prev_saas_revenue_usd_1mth then 'flat' -- no change in the amount of revenue from prev month for this product
             when saas_revenue_usd > prev_saas_revenue_usd_1mth then 'price_up' -- higher revenue than prev month for this product
             when saas_revenue_usd < prev_saas_revenue_usd_1mth then 'price_down' -- lower revenue than prev month for this product
             when has_saas_revenue_usd = true and has_prev_saas_revenue_usd_1mth = false and has_prev_saas_revenue_usd_2mth = false then 'win_back' -- the organization returns after being churned for that product
-            when has_saas_revenue_usd = true and has_prev_saas_revenue_usd_1mth = false and has_prev_saas_revenue_usd_2mth = true then 'return' -- the organization returns from 'at risk' for that product
+            when (has_saas_revenue_usd = true and has_prev_saas_revenue_usd_1mth = false and has_prev_saas_revenue_usd_2mth = true and not is_tracked_by_activity) then 'return' -- the organization returns from 'at risk' for that product
+            when (not is_org_retained_start_of_month and is_org_retained_end_of_month and is_tracked_by_activity) then 'return'
         end as saas_revenue_activity_type
     from activity_base_with_lag
 ),
@@ -163,9 +264,7 @@ enriched_revenue_product as ( -- create lags for nrr and churn
         lag(saas_revenue_activity_type, 12)
             over (partition by organization_id, business_unit, primary_product_code order by date asc)
             as prev_saas_revenue_activity_type_12m,
-
         abs(saas_revenue_usd_0m - coalesce(prev_saas_revenue_usd_1mth, prev_saas_revenue_usd_2mth, 0)) as saas_rev_diff,
-
         saas_revenue_activity_type = 'churn' as is_product_churning_end_of_month, -- churning at the end of the analyzed month
         saas_revenue_activity_type in ('churn', 'churned') as is_product_churned_end_of_month, -- churned at the end of the month
         saas_revenue_activity_type not in ('pre_saas', 'churned', 'win_back') as is_product_active_start_of_month, -- active at the start of the month

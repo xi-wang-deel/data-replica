@@ -17,7 +17,7 @@ with contract_activity_daily as (
         is_active_on_date
     from {{ ref('int_contract_activity_daily') }}
     where
-        primary_product_code = 'eor'
+        primary_product_code in ('ic', 'cor', 'eor')
         and contract_id > 0
 ),
 
@@ -34,7 +34,7 @@ contract_revenue_monthly as (
         on crm.contract_id = ic.contract_id::string
     where
         crm.saas_revenue_usd > 0
-        and crm.primary_product_code in ('ic', 'shd')
+        and crm.primary_product_code in ('ic', 'cor')
         and crm.contract_id != 'no_contract_attributed'
         and crm.contract_id > 0
     group by 1, 2, 3, 4
@@ -112,14 +112,14 @@ contracts_daily as (
         crm.saas_revenue_usd_m2,
         crm.first_saas_date_in_month,
         case
-            when ds.primary_product_code = 'eor' and cad.is_active_on_date then true
-            when ds.primary_product_code in ('ic', 'shd') then
-                case
-                when not cad.is_active_on_date then
-                    crm.saas_revenue_usd_m1 > 0 or crm.saas_revenue_usd_m2 > 0
-                    or (crm.saas_revenue_usd_m0 > 0 and ds.reporting_date >= crm.first_saas_date_in_month)
-                else false
-                end
+            when ds.primary_product_code = 'eor' and cad.is_active_on_date
+                then true
+            when ds.primary_product_code in ('ic', 'cor') and not cad.is_active_on_date
+                then false
+            when ds.primary_product_code in ('ic', 'cor') and (saas_revenue_usd_m1 > 0 or saas_revenue_usd_m2 > 0)
+                then true
+            when ds.primary_product_code in ('ic', 'cor') and crm.saas_revenue_usd_m0 > 0 and ds.reporting_date >= crm.first_saas_date_in_month
+                then true
             else false
         end as is_retained_on_date
     from daily_spine as ds
