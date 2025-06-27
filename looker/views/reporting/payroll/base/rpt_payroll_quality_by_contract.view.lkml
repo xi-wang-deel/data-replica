@@ -881,6 +881,26 @@ view: rpt_payroll_quality_by_contract {
     description: "TRUE if there is a payroll cycle approval timestamp, FALSE if cycle was never approved"
   }
 
+  dimension: has_payroll_component_enabled {
+    type: yesno
+    sql: ${TABLE}.has_payroll_component_enabled ;;
+    description: "The boolean flagged if the cycle has payroll component enabled or not"
+  }
+
+  dimension_group: first_payroll_component_enabled {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_payroll_component_enabled_at ;;
+    description: "The timestamp of the first time the entity is mapped to a payroll component"
+  }
 
   measure: count_payroll_cycles_drilldown {
     type: count_distinct
