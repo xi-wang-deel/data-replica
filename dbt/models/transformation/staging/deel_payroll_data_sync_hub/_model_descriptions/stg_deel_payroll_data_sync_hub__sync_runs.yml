@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: stg_deel_payroll_data_sync_hub__sync_runs
+    config:
+      group: payroll
+    description:  |
+
+      Defines an automated employment synchronization run triggered by certain inputs.
+      Dev owner: Anshul Jain
+
+    columns:
+      - name: sync_run_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_runs__sync_run_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_runs__legal_entity_id") }}
+
+      - name: is_full_sync
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_runs__is_full_sync") }}
+
+      - name: number_of_syncs
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_runs__number_of_syncs") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_runs__status") }}
+
+      - name: trigger_type
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_runs__trigger_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_runs__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_runs__updated_at") }}

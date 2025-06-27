@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: fact_sync_contracts
+    config:
+      group: payroll
+    description:  |
+
+      Analytics model with the resources and status a single employment synchronization (employee sync) with PAYSPACE vendor.
+      The metrics to be build with this model was originally designed in the Gsheets:
+        https://docs.google.com/spreadsheets/d/1ybHwOoa_0VMuxKTj_s4Xqf8NexIPlRiRmG7b030-x8Y/edit?gid=0#gid=0
+      Slack channel: #temp-native-engines-payroll-dashboard
+
+    columns:
+      - name: sync_entity_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_entities__sync_entity_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_entities__contract_oid") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_runs__legal_entity_id") }}
+
+      - name: sync_run_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_entities__sync_run_id") }}
+
+      - name: is_full_sync
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_runs__is_full_sync") }}
+
+      - name: sync_entity_status
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_entities__status") }}
+
+      - name: sync_run_status
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_runs__status") }}
+
+      - name: trigger_type
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_runs__trigger_type") }}
+
+      - name: sync_entity_created_at
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_entities__created_at") }}
+
+      - name: sync_entity_updated_at
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_entities__updated_at") }}

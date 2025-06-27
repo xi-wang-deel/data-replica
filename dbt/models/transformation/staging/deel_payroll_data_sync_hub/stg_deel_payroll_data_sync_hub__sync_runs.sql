@@ -1,0 +1,38 @@
+-- stg_deel_payroll_data_sync_hub__sync_runs.sql
+
+{{ config(
+    materialized = 'view',
+    schema = 'deel_payroll_data_sync_hub',
+    unique_key = 'sync_run_id',
+    tags = ['hourly']
+) }}
+
+with final as (
+    select
+
+        -- IDs
+        id::string as sync_run_id,
+        legal_entity_id::string as legal_entity_id,
+
+        -- Strings
+        trigger_type::string as trigger_type,
+        status::string as status,
+
+        -- Numerics
+        number_of_syncs,
+
+        -- Booleans
+        is_full_sync,
+
+        -- Timestamps
+        created_at,
+        updated_at
+
+        -- Semi-structured data
+
+    from {{ source('deel_payroll_data_sync_hub', 'sync_runs') }}
+    where _fivetran_deleted = false
+)
+
+select *
+from final

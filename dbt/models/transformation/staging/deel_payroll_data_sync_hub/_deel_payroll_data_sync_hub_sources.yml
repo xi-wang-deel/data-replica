@@ -10,3 +10,5 @@ sources:
       - name: payroll_integrations
       - name: history_log_records
       - name: payroll_entry_sync_results
+      - name: sync_entities
+      - name: sync_runs
