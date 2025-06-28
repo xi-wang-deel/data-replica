@@ -9,7 +9,7 @@ Coalesce of salesforce location code and gainsight country code
 {% enddocs %}
 
 {% docs rpt_product_pipeline_onboardings_forecast__coalesced_onboarding_quantity %}
-Coalesce of gainsight employees onboarded, salesforce first paycycle quantity and salesforce total paycycle quantity
+Coalesce of gainsight first paycycle quantity, salesforce first paycycle quantity and salesforce total paycycle quantity
 {% enddocs %}
 
 {% docs rpt_product_pipeline_onboardings_forecast__num_gp_active_contracts %}
@@ -21,7 +21,7 @@ GP and EOR onboarding pipeline defined active parallel payroll contracts at an o
 {% enddocs %}
 
 {% docs rpt_product_pipeline_onboardings_forecast__adjusted_quantity %}
-Total number of new onboardings expected for the onboarding project
+Total number of new onboardings expected for the onboarding project as of current date
 {% enddocs %}
 
 {% docs rpt_product_pipeline_onboardings_forecast__is_new_entity %}
@@ -29,5 +29,5 @@ Boolean of whether or not onboarding project is for a new entity
 {% enddocs %}
 
 {% docs rpt_product_pipeline_onboardings_forecast__coalesced_go_live_date %}
-Coalesce of gainsight actual go live date corrected, gainsight current expected go live date and salesforce go live date
+Coalesce of gainsight actual go live date, gainsight current expected go live date and order form expected go live date
 {% enddocs %}

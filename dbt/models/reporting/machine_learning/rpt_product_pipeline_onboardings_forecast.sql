@@ -49,6 +49,7 @@ cs_onboarding as (
         co.success_plan_type,
         co.success_plan_status,
         co.activated_contracts,
+        co.activated_contracts_project_duration,
         coalesce(co.success_plan_location, co.success_plan_country) as coalesced_success_plan_country,
         coalesce(co.location_code, co.country_code) as coalesced_country_code,
         -- estimated 95% winrate on quantities for onboarding projects
@@ -77,25 +78,17 @@ final as (
         co.coalesced_success_plan_country,
         co.coalesced_country_code,
         co.coalesced_onboarding_quantity,
+        co.activated_contracts_project_duration,
         co.coalesced_go_live_date,
-
         -- GP specific
         dc.payroll_region,
         dc.payroll_subregion,
         dc.payroll_region_tier,
+        -- Unused - only for comparing to current GP totals
         apm.num_active_contracts as num_gp_active_contracts,
         apm.num_active_contracts_parallel as num_gp_active_contracts_parallel,
-
-        case
-            when co.success_plan_type = 'GP' or co.success_plan_type = 'EOR'
-                then
-                    case
-                        when apm.num_active_contracts > 0 then 0
-                        else co.coalesced_onboarding_quantity
-                    end
-            when (co.coalesced_onboarding_quantity - co.activated_contracts) < 0 then 0
-            else co.coalesced_onboarding_quantity - co.activated_contracts
-        end as adjusted_quantity,
+        -- Business logic
+        greatest(co.coalesced_onboarding_quantity - co.activated_contracts_project_duration, 0) as adjusted_quantity,
         coalesce(co.success_plan_status in ('Not Started Yet', 'Planned', 'In Progress'), false) as is_new_entity
     from cs_onboarding as co
         left join {{ ref('dim_country') }} as dc

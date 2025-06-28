@@ -35,6 +35,9 @@ models:
       - name: coalesced_onboarding_quantity
         description: |
           {{ doc("rpt_product_pipeline_onboardings_forecast__coalesced_onboarding_quantity") }}
+      - name: activated_contracts_project_duration
+        description: |
+          {{ doc("cs_onboarding__activated_contracts_project_duration") }}
       - name: coalesced_go_live_date
         description: |
           {{ doc("rpt_product_pipeline_onboardings_forecast__coalesced_go_live_date") }}
