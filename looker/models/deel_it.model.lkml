@@ -58,6 +58,33 @@ explore: fact_deel_it_assignments {
   }
 }
 
+explore: dim_deelers_categorization {
+  view_label: "» Deelers & Equipment"
+  description: "Explore to check which items were assigned and delivered to Deelers"
+
+  join: dim_deel_it_users {
+    view_label: "Deel IT Users"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_deel_it_assignments.user_id} = ${dim_deel_it_users.user_id} ;;
+    fields: [
+      dim_deel_it_users.user_name,
+      dim_deel_it_users.work_email_address,
+      dim_deel_it_users.personal_email_address,
+      dim_deel_it_users.hardware_policy_name,
+      dim_deel_it_users.deel_hris_profile_uuid
+    ]
+  }
+
+  join: fact_deel_it_assignments {
+    view_label: "Deel IT Assignments and Deliveries"
+    type: left_outer
+    relationship: one_to_many
+    sql_on:  ${dim_deel_it_users.user_id} = ${fact_deel_it_assignments.user_id};;
+  }
+}
+
+
 explore: fact_deel_it_arr_contributions {
   view_label: "» Deel IT ARR Contributions"
 }
