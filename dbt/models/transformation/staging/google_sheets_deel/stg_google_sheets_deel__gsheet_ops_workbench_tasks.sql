@@ -13,7 +13,7 @@ with final as (
         -- Primary Key
 
         -- IDs
-        process_id as process_id,
+        process_id::number as process_id,
 
         -- Strings
         task_type_name,
@@ -28,17 +28,17 @@ with final as (
         assignee_required as is_assignee_required,
 
         -- Dates
-        coalesce(activated_at, '1970-01-01')::timestamp as activated_at, -- if no activated timestamp given, default to earliest possible date
-        coalesce(deactivated_at, '9099-12-31')::timestamp as deactivated_at, -- if no deactivate timestamp given, default to latest possible
+        coalesce(nullif(activated_at, ''), '1970-01-01')::timestamp as activated_at, -- if no activated timestamp given, default to earliest possible date
+        coalesce(nullif(deactivated_at, ''), '9099-12-31')::timestamp as deactivated_at, -- if no deactivate timestamp given, default to latest possible
 
         -- Timestamps
-        _fivetran_synced
+        inserted_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('google_sheets', 'gsheet_ops_workbench_tasks') }}
+    from {{ source('google_sheets_inhouse_ingestion', 'gsheet_ops_workbench_tasks') }}
 )
 
 select *
