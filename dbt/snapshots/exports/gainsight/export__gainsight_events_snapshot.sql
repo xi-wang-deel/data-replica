@@ -560,11 +560,13 @@
     gsc_churn_project as (
         select
             organization_id,
-            gsid,
             process_completed_at,
             is_all_tasks_completed,
-            is_churn_reason_completed
-        from {{ ref('int_workbench_gainsight_tasks') }}
+            is_churn_reason_completed,
+            f.value as gsid,
+            row_number() over (partition by organization_id order by process_completed_at) AS row_num
+        from {{ ref('int_workbench_gainsight_tasks') }},
+        lateral flatten(input => gsid) f
     ),
 
     payroll_cycle as (
@@ -1314,7 +1316,7 @@
             process_completed_at as timestamp,
             organization_id,
             null as profile_id,
-            (regexp_replace(to_time(process_completed_at), '[^0-9_]') || organization_id)::int as tech_id,
+            (regexp_replace(to_time(process_completed_at), '[^0-9_]') || organization_id || row_num)::int as tech_id,
             null as events_count,
             'https://admin.deel.network/organizations/' || organization_id as admin_link,
             object_construct(
@@ -1330,7 +1332,7 @@
             process_completed_at as timestamp,
             organization_id,
             null as profile_id,
-            (regexp_replace(to_time(process_completed_at), '[^0-9_]') || organization_id)::int as tech_id,
+            (regexp_replace(to_time(process_completed_at), '[^0-9_]') || organization_id || row_num)::int as tech_id,
             null as events_count,
             'https://admin.deel.network/organizations/' || organization_id as admin_link,
             object_construct(
