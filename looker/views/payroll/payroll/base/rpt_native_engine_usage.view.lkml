@@ -125,4 +125,9 @@ view: rpt_native_engine_usage {
     type: sum
     sql: ${TABLE}.cnt_dl_employee_sync ;;
   }
+
+  measure: cnt_dl_payslips {
+    type: sum
+    sql: ${TABLE}.cnt_dl_payslips ;;
+  }
 }

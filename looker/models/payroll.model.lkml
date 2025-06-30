@@ -2909,4 +2909,11 @@ explore: rpt_native_engine_usage {
     relationship: many_to_one
     sql_on: ${rpt_native_engine_usage.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
   }
+
+  join: dim_payroll_entities {
+    view_label: "Payroll Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_native_engine_usage.payroll_legal_entity_id} = ${dim_payroll_entities.payroll_legal_entity_id} ;;
+  }
 }
