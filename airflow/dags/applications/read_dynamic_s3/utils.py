@@ -28,7 +28,7 @@ def create_stage(s3_url: str, stage_name: str):
     """
     Create an s3 stage in Snowflake for the specific stage name
     """
-    conn = Snowflake(account="prod")
+    conn = Snowflake(snowflake_env="prod")
     create_stage = f"""
         create stage if not exists {raw_db}.{schema_name}.{stage_name}
         url = {s3_url}
@@ -43,7 +43,7 @@ def get_files_metadata(stage_name: str):
     """
     Returns the list of files in a given stage and their last modified date
     """
-    conn = Snowflake(account="prod")
+    conn = Snowflake(snowflake_env="prod")
     files_query = f"""
         select
             split_part(METADATA$FILENAME, '/', -1) as file_name,
@@ -68,7 +68,7 @@ def get_column_names_and_position(table_name: str):
     """
     Get the column names and their ordinal position in the table
     """
-    conn = Snowflake(account="prod")
+    conn = Snowflake(snowflake_env="prod")
     query = f"""
         SELECT
             ordinal_position,
@@ -88,7 +88,7 @@ def create_table_from_file(table_name: str, stage_name: str, is_delta: bool):
     """
     Create a table from a file in a stage and add metadata columns
     """
-    conn = Snowflake(account="prod")
+    conn = Snowflake(snowflake_env="prod")
     file_name = get_single_file_name(stage_name=stage_name)
     drop_first = False
     if is_delta:
@@ -148,7 +148,7 @@ def load_from_stage(table_name: str, stage_name: str, file_pattern: str = None, 
     """
     if is_delta:
         table_name = f"{table_name}_delta"
-    conn = Snowflake(account="prod")
+    conn = Snowflake(snowflake_env="prod")
     cols = get_column_names_and_position(table_name=table_name)
     cols_str = ", ".join(f'"{c["COLUMN_NAME"]}"' for c in cols)
     col_names_select = ", ".join(f'${c["ORDINAL_POSITION"]} as "{c["COLUMN_NAME"]}"' for c in cols)
@@ -175,7 +175,7 @@ def merge_data(table_name: str):
     """
     Run query to merge data from delta table to the main table
     """
-    conn = Snowflake(account="prod")
+    conn = Snowflake(snowflake_env="prod")
     merge_query = conn.insert_delta_data(
         db=raw_db,
         table_name=table_name,
@@ -191,7 +191,7 @@ def drop_table(table_name: str, is_delta: bool = True):
     """
     Drop the given table
     """
-    conn = Snowflake(account="prod")
+    conn = Snowflake(snowflake_env="prod")
     if is_delta:
         table_name = f"{table_name}_delta"
 

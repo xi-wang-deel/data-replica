@@ -21,23 +21,8 @@ class SnowflakeConnection:
     """
     Class to establish a connection to Snowflake.
     """
-    def __init__(self, account: str):
-        self.account = account
-
-    def _get_snowflake_config(self, get_extras: bool = False) -> Any:
-        """
-        Only local airflow should connect to Snowflake using the Airflow Connections.
-        The connection name in Airflow connections should be sf_<account>_conn where account is prod or dev.
-        """
-        try:
-            config = BaseHook.get_connection(f"sf_{self.account}_conn")
-        except AirflowNotFoundException:
-            config = None
-
-        if get_extras and config:
-            return json.loads(config.get_extra())
-
-        return config
+    def __init__(self, snowflake_env: str):
+        self.snowflake_env = snowflake_env
 
     def _get_private_key(
         self, key_path: str, passphrase: str, key_content: str = ""
@@ -76,7 +61,7 @@ class SnowflakeConnection:
     ) -> snowflake.connector.connection.SnowflakeConnection:
         """
         Connect from Airflow to Snowflake.
-        If connecting from local Airflow, use the Airflow Connections, the connection name should be sf_<account>_conn.
+        If connecting from local Airflow, set the SF_LOCAL_AIRFLOW_USER on your .env file.
         If connecting from dev or prod Airflow, use the secrets manager to get the credentials.
         The name of the secret should be SF_<account>_AIRFLOW_<airflow_env>_<user>. e.g SF_PROD_AIRFLOW_PROD_DBT_USER.
         The secret should be a JSON string with the following keys.\n
@@ -94,39 +79,32 @@ class SnowflakeConnection:
         - warehouse: Snowflake warehouse name
 
         """
-        airflow_env = Variable.get("airflow_env", "local")
+        airflow_env = os.getenv("AIRFLOW_ENV").lower()
+        airflow_user_secret = ""
         credentials = {}
+
         if airflow_env == "local":
-            """
-            Local Airflow connection to SF is set up using the Airflow Connections.
-            """
-            snowflake_config = self._get_snowflake_config()
-            snowflake_extra = self._get_snowflake_config(get_extras=True)
-            key_path = snowflake_extra.get("private_key_file")
-            passphrase = snowflake_config.password
-            pk = self._get_private_key(key_path=key_path, passphrase=passphrase)
-            config = {
-                "user": snowflake_config.login,
-                "account": snowflake_extra["account"] + "." + snowflake_extra["region"],
-                "password": snowflake_config.password,
-                "private_key": pk,
-                "role": snowflake_extra.get("role"),
-                "warehouse": snowflake_extra.get("warehouse"),
-            }
+            # Local Airflow connection to SF is set up using the local .env file.
+            airflow_user_secret = f"SF_{self.snowflake_env}_LOCAL_AIRFLOW_USER"
+
         elif airflow_env == "dev":
-            log.info(f"Connecting to Snowflake {self.account} from the Airflow dev env using DEV_AIRFLOW_USER")
-            credentials = Secrets.get_secret(f"SF_{self.account}_AIRFLOW_DEV_DEV_AIRFLOW_USER".upper())
+            airflow_user_secret = f"SF_{self.snowflake_env}_AIRFLOW_DEV_DEV_AIRFLOW_USER".upper()
 
         elif airflow_env == "prod" and user == "dbt":
-            log.info(f"Connecting to Snowflake {self.account} from the Airflow prod env using DBT_USER")
-            credentials = Secrets.get_secret(f"SF_{self.account}_AIRFLOW_PROD_DBT_USER".upper())
+            airflow_user_secret = f"SF_{self.snowflake_env}_AIRFLOW_PROD_DBT_USER".upper()
 
         elif airflow_env == "prod":
-            log.info(f"Connecting to Snowflake {self.account} from the Airflow prod env using AIRFLOW_UPGRADE_USER")
-            credentials = Secrets.get_secret(f"SF_{self.account}_AIRFLOW_PROD_AIRFLOW_UPGRADE_USER".upper())
+            airflow_user_secret = f"SF_{self.snowflake_env}_AIRFLOW_PROD_AIRFLOW_UPGRADE_USER".upper()
 
         else:
-            log.error("Could not set the airflow user config!")
+            log.error("Unrecognized Airflow environment. Cannot set up Snowflake connection.")
+            return
+
+        log.info(
+            f"Connecting to Snowflake {self.snowflake_env} from the Airflow {airflow_env} env "
+            f"using {airflow_user_secret}."
+        )
+        credentials = Secrets.get_secret(airflow_user_secret)
 
         if credentials:
             credential_json = json.loads(credentials)
@@ -139,7 +117,7 @@ class SnowflakeConnection:
                 "private_key": self._get_private_key(
                     key_content=credential_json.get("private_key"),
                     passphrase=credential_json.get("passphrase"),
-                    key_path=None,
+                    key_path=credential_json.get("private_key_file"),
                 ),
                 "role": credential_json.get("role"),
                 "database": credential_database or database,
@@ -156,19 +134,19 @@ class Snowflake:
     """
     Utility class to interact with Snowflake.
     """
-    def __init__(self, account: str):
+    def __init__(self, snowflake_env: str):
         self.file_type_map = {
             "JSON": "RAW.API.json_format_strip_array",
             "CSV": "RAW.API.csv_format_parse_header",
             "CSV_PIPE_SEPARATED": "RAW.API.csv_pipe_separated",
         }
-        self.account = account
+        self.snowflake_env = snowflake_env
 
     def _snowflake_connection(self) -> snowflake.connector.connection.SnowflakeConnection:
         """
         Returns a Snowflake connection object.
         """
-        snowflake_conn = SnowflakeConnection(account=self.account)
+        snowflake_conn = SnowflakeConnection(snowflake_env=self.snowflake_env)
         return snowflake_conn.connect()
 
     def get_last_updated_at(
@@ -1096,8 +1074,8 @@ class Snowflake:
         self.execute_query(query=query, role=role, warehouse=warehouse)
 
 
-sf_prod_conn = Snowflake(account="prod")
-sf_dev_conn = Snowflake(account="dev")
+sf_prod_conn = Snowflake(snowflake_env="prod")
+sf_dev_conn = Snowflake(snowflake_env="dev")
 
 # ---------------------------------------BEGINING OF LEGACY CODE, DO NOT CHANGE----------------------------------------#
 
@@ -1122,78 +1100,14 @@ FILE_TYPE_MAP = {
 
 
 def snowflake_connection(
-    user: str = None, database: str = None, warehouse: str = "AIRFLOW"
+    user: str = None, database: str = None, warehouse: str = "AIRFLOW", snowflake_env: str = "prod"
 ) -> snowflake.connector.connection.SnowflakeConnection:
     """
     Returns a Snowflake connector
     There are two user types dbt and airflow. airflow is the default user and it belogns to the cloner role by default.
     """
-
-    snowflake_config = get_snowflake_config()
-    snowflake_extra = get_snowflake_config(get_extras=True)
-    airflow_env = Variable.get("airflow_env", "local")
-
-    if airflow_env == "local" and snowflake_config:
-        key_path = snowflake_extra["private_key_file"]
-        passphrase = snowflake_config.password
-        pk = get_private_key(key_path=key_path, passphrase=passphrase)
-        config = {
-            "user": snowflake_config.login,
-            "account": snowflake_extra["account"] + "." + snowflake_extra["region"],
-            "private_key": pk,
-            "role": snowflake_extra["role"],
-            "warehouse": snowflake_extra["warehouse"],
-        }
-    # TODO: Take all parameters from the snowflake config once the connection Secrets back end is setup.
-    elif airflow_env == "dev":
-        logging.info("Using dev snowflake connection")
-        key_content = Secrets.get_secret("SNOWFLAKE_DEV_AIRFLOW_USER_PRIVATE_KEY")
-        key_passphrase = Secrets.get_secret(
-            "SNOWFLAKE_DEV_AIRFLOW_USER_PRIVATE_KEY_PASSPHRASE"
-        )
-        pk = get_private_key(
-            key_path="", key_content=key_content, passphrase=key_passphrase
-        )
-        snowflake_account = Secrets.get_secret("SNOWFLAKE_ACCOUNT")
-        snowflake_user = snowflake_config.login
-        config = {
-            "user": snowflake_user,
-            "account": snowflake_account,
-            "private_key": pk,
-            "role": "DEV_AIRFLOW_ROLE",
-            "warehouse": "DEV_AIRFLOW",
-        }
-    elif user == "dbt":
-        # pk_path = Secrets.get_secret("SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH")
-        key_content = Secrets.get_secret("SNOWFLAKE_DBT_USER_PRIVATE_KEY")
-        passphrase = Secrets.get_secret("SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE")
-        pk = get_private_key(
-            key_path="", passphrase=passphrase, key_content=key_content
-        )
-
-        config = {
-            "user": Secrets.get_secret("SNOWFLAKE_DBT_USER"),
-            "account": Secrets.get_secret("SNOWFLAKE_ACCOUNT"),
-            "private_key": pk,
-            "database": database,
-            "warehouse": warehouse,
-        }
-    elif airflow_env == "prod" and snowflake_config:
-        config = {
-            "user": snowflake_config.login,
-            "password": snowflake_config.password,
-            "account": snowflake_extra["account"] + "." + snowflake_extra["region"],
-            "database": database,
-            "warehouse": warehouse,
-        }
-    else:
-        log.error("Could not set the airflow user config!")
-        config = {}
-
-    if config:
-        return snowflake.connector.connect(**config)
-
-    return None
+    log.info("Legacy Snowflake connection.")
+    return SnowflakeConnection(snowflake_env=snowflake_env).connect(user=user, database=database, warehouse=warehouse)
 
 
 def get_private_key(key_path: str, passphrase: str, key_content: str = "") -> bytes:
