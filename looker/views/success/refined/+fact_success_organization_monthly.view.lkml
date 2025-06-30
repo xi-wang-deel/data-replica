@@ -993,6 +993,76 @@ view: +fact_success_organization_monthly {
     value_format_name: decimal_0
   }
 
+# ------------------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------------------
+# General Parameters
+# ------------------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------------------
+
+  parameter: grouping {
+    group_label: "Parameters"
+    label: "CS Grouping"
+    description: "Parameter utilized to switch beteen various dimensions based on CS use case."
+    type: unquoted
+    allowed_value: {label: "Aggregate" value: "none"}
+    allowed_value: {label: "Account CSM Segment" value: "account_csm_segment"}
+    allowed_value: {label: "Company Segment" value: "org_segment"}
+    allowed_value: {label: "Company Size" value: "org_size"}
+    allowed_value: {label: "CSM" value: "csm"}
+  }
+
+
+  parameter: date_grouping {
+    group_label: "Parameters"
+    description: "Parameter utilized to switch date granularity between month, quarter, and year."
+    type: unquoted
+    allowed_value: {label: "Month" value: "month"}
+    allowed_value: {label: "Quarter" value: "quarter"}
+    allowed_value: {label: "Year" value: "year"}
+  }
+
+# ------------------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------------------
+# General Dynamic Fields
+# ------------------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------------------
+
+  dimension: dynamic_date_field {
+    label: "Date Field Dynamic"
+    group_label: "Dynamic Fields"
+    description: "Date field that can be set to a specified aggregate level via parameter selection."
+    label_from_parameter: date_grouping
+    sql:
+          {% if date_grouping._parameter_value == 'month' %}
+            ${reporting_month}
+          {% elsif date_grouping._parameter_value == 'quarter' %}
+            ${reporting_quarter}
+          {% elsif date_grouping._parameter_value == 'year' %}
+            ${reporting_year}
+          {% else %}
+            ${reporting_month}
+          {% endif %} ;;
+  }
+
+  dimension: dynamic_grouping {
+    group_label: "Dynamic Fields"
+    label: "CS Grouping Dynamic"
+    description: "Dimension field used to change the grouping field by parameter selection."
+    label_from_parameter: grouping
+    sql:
+          {% if grouping._parameter_value == 'org_segment' %}
+            ${dim_organization.company_segment}
+          {% elsif grouping._parameter_value == 'org_size' %}
+            ${dim_organization.company_size}
+          {% elsif grouping._parameter_value == 'account_csm_segment' %}
+            ${dim_organization.account_csm_segment}
+          {% elsif grouping._parameter_value == 'none' %}
+            'Aggregate'
+          {% else %}
+            NULL
+          {% endif %} ;;
+  }
+
 #}
 
 }
