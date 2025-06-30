@@ -102,3 +102,7 @@ Total number of successful employee syncs
 {% docs rpt_native_engine_usage__has_employee_sync_integration_automation %}
 TRUE If the cycle has complete automation for employee sync through deel local (PAYSPACE)
 {% enddocs %}
+
+{% docs rpt_native_engine_usage__cnt_dl_payslips %}
+Number of payslips retrieved with deel local (PAYSPACE)
+{% enddocs %}

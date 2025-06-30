@@ -27,20 +27,6 @@ with fact_payroll_cycle as (
         and is_soft_gp_enabled = false -- no GP Payroll Connect
 ),
 
-entity_features_usage as (
-    select
-        pe.payroll_legal_entity_id,
-        iff(pee.payroll_legal_entity_id is null, false, true) as entity_has_onboarding_integration_usage,
-        iff(cl.legal_entity_id is null, false, true) as entity_has_data_change_integration_usage,
-        iff(sc.legal_entity_id is null, false, true) as entity_has_employee_sync_integration_usage
-    from {{ ref('dim_payroll_entities') }} as pe
-        left join {{ ref('dim_payroll_employments') }} as pee
-            on pe.payroll_legal_entity_id = pee.payroll_legal_entity_id and pee.vendor = 'PAYSPACE'
-        left join {{ ref('data_changes_management_logs') }} as cl
-            on pe.payroll_legal_entity_id = cl.legal_entity_id and cl.vendor = 'PAYSPACE'
-        left join {{ ref('fact_sync_contracts') }} as sc
-            on pe.payroll_legal_entity_id = sc.legal_entity_id
-),
 
 regular_cycle_lag_lead_cycles as (
     -- to use in the Data Updates logic
@@ -110,6 +96,7 @@ data_update_integration_prep as (
             on dcml.employee_contract_oid = pp.contract_oid
         left join regular_cycle_lag_lead_cycles as rc
             on pp.payroll_event_id = rc.payroll_event_id
+    where pp.payroll_event_type = 'REGULAR'
 
     group by all
 ),
@@ -147,6 +134,7 @@ employee_sync_integration_prep as (
             on sc.contract_oid = pp.contract_oid
         left join regular_cycle_lag_lead_cycles as rc
             on pp.payroll_event_id = rc.payroll_event_id
+    where pp.payroll_event_type = 'REGULAR'
 ),
 
 employee_sync_integration as (
@@ -161,10 +149,16 @@ employee_sync_integration as (
 
 
 payslip_retrieval as (
-    select payroll_event_id
-    from {{ ref('fact_payroll_cycles') }}
+    select
+        pc.payroll_event_id,
+        count(distinct pp.payslip_id) as cnt_payslips
+    from {{ ref('fact_payroll_cycles') }} as pc
+        left join {{ ref('fact_payslips') }} as pp
+            on pc.payroll_event_id = pp.payroll_event_external_id
     where
-        has_payslip_retrieval_dl = true
+        pc.has_payslip_retrieval_dl = true
+        and pp.payslip_status = 'published'
+    group by 1
 ),
 
 rtp_syncs as (
@@ -204,37 +198,35 @@ final as (
         pc.vendor,
 
         -- Numerics
-        oi.cnt_total_contracts_onboarded,
-        oi.cnt_dl_contracts_onboarded,
-        dui.cnt_total_data_logs,
-        dui.cnt_dl_data_logs,
-        g2n.cnt_dl_g2n_retrieved,
-        g2n.cnt_success_dl_g2n_retrieved,
-        rs.cnt_total_rtp_sync,
-        rs.cnt_success_rtp_sync,
-        esi.cnt_total_employee_sync,
-        esi.cnt_dl_employee_sync,
+        coalesce(oi.cnt_total_contracts_onboarded, 0) as cnt_total_contracts_onboarded,
+        coalesce(oi.cnt_dl_contracts_onboarded, 0) as cnt_dl_contracts_onboarded,
+        coalesce(dui.cnt_total_data_logs, 0) as cnt_total_data_logs,
+        coalesce(dui.cnt_dl_data_logs, 0) as cnt_dl_data_logs,
+        coalesce(g2n.cnt_dl_g2n_retrieved, 0) as cnt_dl_g2n_retrieved,
+        coalesce(g2n.cnt_success_dl_g2n_retrieved, 0) as cnt_success_dl_g2n_retrieved,
+        coalesce(rs.cnt_total_rtp_sync, 0) as cnt_total_rtp_sync,
+        coalesce(rs.cnt_success_rtp_sync, 0) as cnt_success_rtp_sync,
+        coalesce(esi.cnt_total_employee_sync, 0) as cnt_total_employee_sync,
+        coalesce(esi.cnt_dl_employee_sync, 0) as cnt_dl_employee_sync,
+        coalesce(pr.cnt_payslips, 0) as cnt_dl_payslips,
 
         -- Booleans
         iff(
-            coalesce(oi.cnt_total_contracts_onboarded, 0) = coalesce(oi.cnt_dl_contracts_onboarded, 0) and entity_has_onboarding_integration_usage,
+            coalesce(oi.cnt_total_contracts_onboarded, 0) = coalesce(oi.cnt_dl_contracts_onboarded, 0),
             true,
             false
         ) as has_contract_onboarded_dl_automation,
-        iff(coalesce(dui.cnt_total_data_logs, 0) = coalesce(dui.cnt_dl_data_logs, 0) and entity_has_data_change_integration_usage, true, false)
+        iff(coalesce(dui.cnt_total_data_logs, 0) = coalesce(dui.cnt_dl_data_logs, 0), true, false)
             as has_data_update_dl_automation,
-        iff(g2n.cnt_dl_g2n_retrieved = g2n.cnt_success_dl_g2n_retrieved, true, false) as has_g2n_retrieval_dl_automation,
+        iff(g2n.cnt_dl_g2n_retrieved = g2n.cnt_success_dl_g2n_retrieved and g2n.cnt_dl_g2n_retrieved > 0, true, false)
+            as has_g2n_retrieval_dl_automation,
         iff(rs.cnt_total_rtp_sync = rs.cnt_success_rtp_sync, true, false) as has_rtp_sync_dl_automation,
         iff(
-            coalesce(esi.cnt_total_employee_sync, 0) = coalesce(esi.cnt_dl_employee_sync, 0) and entity_has_employee_sync_integration_usage,
+            coalesce(esi.cnt_total_employee_sync, 0) = coalesce(esi.cnt_dl_employee_sync, 0),
             true,
             false
         ) as has_employee_sync_integration_automation,
-        iff(pr.payroll_event_id is not null, true, false) as has_payslip_retrieval_dl_automation,
-
-        entity_has_onboarding_integration_usage,
-        entity_has_data_change_integration_usage,
-        entity_has_employee_sync_integration_usage,
+        iff(pr.payroll_event_id is null, false, true) as has_payslip_retrieval_dl_automation,
 
 
         -- Dates
@@ -246,8 +238,6 @@ final as (
     from {{ ref('dim_date') }} as d
         left join fact_payroll_cycle as pc
             on d.date between pc.cycle_start_date and pc.cycle_end_date
-        left join entity_features_usage as efu
-            on pc.payroll_legal_entity_id = efu.payroll_legal_entity_id
         left join onboarding_integration as oi
             on pc.payroll_event_id = oi.payroll_event_id
         left join data_update_integration as dui

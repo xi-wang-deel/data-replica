@@ -111,3 +111,7 @@ models:
       - name: has_employee_sync_integration_automation
         description: |
           {{ doc("rpt_native_engine_usage__has_employee_sync_integration_automation") }}
+
+      - name: cnt_dl_payslips
+        description: |
+          {{ doc("rpt_native_engine_usage__cnt_dl_payslips") }}
