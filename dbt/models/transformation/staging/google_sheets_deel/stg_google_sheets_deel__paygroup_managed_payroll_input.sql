@@ -9,7 +9,7 @@
 with final as (
     select
         -- IDs
-        _row as unique_key,
+        _row::number as unique_key,
 
         -- Strings
         company_entity_name as legal_entity_name,
@@ -27,9 +27,9 @@ with final as (
         month,
 
         -- Timestamps
-        _fivetran_synced as fivetran_synced_at
+        inserted_at::timestamp_tz as fivetran_synced_at
 
-    from {{ source('google_sheets', 'paygroup_managed_payroll_input') }}
+    from {{ source('google_sheets_inhouse_ingestion', 'paygroup_managed_payroll_input') }}
 )
 
 select *
