@@ -190,7 +190,6 @@ view: fact_deel_it_storage_assignments {
   dimension_group: at_warehouse_on {
     type: time
     label: "At Warehouse "
-    group_label: "Stages"
     timeframes: [
       raw,
       time,
@@ -204,10 +203,17 @@ view: fact_deel_it_storage_assignments {
     description: "When the item arrived at the warehouse"
   }
 
-  dimension: collection_cancelled_at {
-    type: string
-    label: "Collection Cancelled "
-    group_label: "Stages"
+  dimension_group: collection_cancelled_at {
+    type: time
+    label: "Collection Cancelled At"
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.collection_cancelled_at ;;
     description: "When the collection of the item was cancelled, null if not cancelled"
   }
@@ -215,9 +221,7 @@ view: fact_deel_it_storage_assignments {
   dimension_group: collection_pending_at {
     type: time
     label: "Collection Pending "
-    group_label: "Stages"
     timeframes: [
-      raw,
       time,
       date,
       week,
@@ -232,10 +236,7 @@ view: fact_deel_it_storage_assignments {
   dimension_group: collection_with_courier_on {
     type: time
     label: "Collection With Courier "
-    group_label: "Stages"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -249,10 +250,8 @@ view: fact_deel_it_storage_assignments {
   dimension_group: delivered_on {
     type: time
     label: "Delivery "
-    group_label: "Stages"
     timeframes: [
-      raw,
-      time,
+
       date,
       week,
       month,
@@ -265,8 +264,7 @@ view: fact_deel_it_storage_assignments {
 
   dimension_group: delivery_pending_at {
     type: time
-    label: "Delivery Pending "
-    group_label: "Stages"
+    label: "Delivery Pending at "
     timeframes: [
       raw,
       time,
@@ -277,16 +275,13 @@ view: fact_deel_it_storage_assignments {
       year
     ]
     sql: ${TABLE}.delivery_pending_at ;;
-    description: "When the delivery was originall booked, but not when it was due to be picked up"
+    description: "When the delivery was originally booked, but not when it was due to be picked up"
   }
 
   dimension_group: delivery_with_courier_on {
     type: time
-    label: "Delivery With Courier "
-    group_label: "Stages"
+    label: "Delivery With Courier On"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,

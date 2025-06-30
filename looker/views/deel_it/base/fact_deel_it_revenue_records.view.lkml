@@ -169,7 +169,6 @@ view: fact_deel_it_revenue_records {
   dimension_group: cohort_start_date {
     type: time
     label: "Cohort Start "
-    group_label: "Organization"
     timeframes: [
       raw,
       time,
@@ -186,7 +185,6 @@ view: fact_deel_it_revenue_records {
   dimension_group: reporting_date {
     type: time
     label: "Revenue Recognition "
-    group_label: "Revenue"
     timeframes: [
       raw,
       time,

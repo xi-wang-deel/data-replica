@@ -82,7 +82,6 @@ view: fact_deel_it_saas_subscriptions {
   dimension_group: date_month {
     type: time
     label: "Reporting "
-    group_label: "Subscription"
     timeframes: [
       raw,
       time,
@@ -99,7 +98,6 @@ view: fact_deel_it_saas_subscriptions {
   dimension_group: latest_activation_date {
     type: time
     label: "Latest Activation "
-    group_label: "Subscription"
     timeframes: [
       raw,
       time,
@@ -116,7 +114,6 @@ view: fact_deel_it_saas_subscriptions {
   dimension_group: latest_churn_date {
     type: time
     label: "Latest Churn "
-    group_label: "Subscription"
     timeframes: [
       raw,
       time,

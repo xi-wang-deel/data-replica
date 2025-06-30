@@ -968,7 +968,6 @@ view: fact_deel_it_organizations {
 
   dimension_group: cohort_start_date {
     type: time
-    group_label: "Organization"
     timeframes: [
       date,
       week,
@@ -982,7 +981,6 @@ view: fact_deel_it_organizations {
 
   dimension_group: contract_signed_date {
     type: time
-    group_label: "Legacy Salesforce"
     timeframes: [
       date,
       week,
@@ -994,20 +992,8 @@ view: fact_deel_it_organizations {
     description: "The date the customer organization signed the contract. Not the same as the first  date they incurred revenue. In Hofy data model this means the same as the day the deal was Won. Useful for cohort bucketing."
   }
 
-  dimension_group: contract_signed_quarter {
-    type: time
-    group_label: "Legacy Salesforce"
-    timeframes: [
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.contract_signed_quarter ;;
-    description: "Calendar quarter in which the customer signed terms with Deel IT"
-  }
-
   dimension_group: created_date {
     type: time
-    group_label: "Organization"
     timeframes: [
       date,
       week,
@@ -1019,20 +1005,8 @@ view: fact_deel_it_organizations {
     description: "Date for when this organization was created in the system"
   }
 
-  dimension_group: created_quarter {
-    type: time
-    group_label: "Organization"
-    timeframes: [
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.created_quarter ;;
-    description: "Calendar quarter in which the organization was created"
-  }
-
   dimension_group: customer_since {
     type: time
-    group_label: "Legacy Salesforce"
     timeframes: [
       date,
       week,
@@ -1046,7 +1020,6 @@ view: fact_deel_it_organizations {
 
   dimension_group: first_order_date {
     type: time
-    group_label: "Organization"
     timeframes: [
       date,
       week,
@@ -1056,17 +1029,6 @@ view: fact_deel_it_organizations {
     ]
     sql: ${TABLE}.first_order_date ;;
     description: "Date this organization placed its first order"
-  }
-
-  dimension_group: first_order_quarter {
-    type: time
-    group_label: "Organization"
-    timeframes: [
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.first_order_quarter ;;
-    description: "Calendar quarter in which the organization placed its first order"
   }
 
   dimension_group: handover_date {
@@ -1124,7 +1086,6 @@ view: fact_deel_it_organizations {
 
   dimension_group: created_at {
     type: time
-    group_label: "Organization"
     timeframes: [
       raw,
       time,

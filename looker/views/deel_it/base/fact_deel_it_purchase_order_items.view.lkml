@@ -273,10 +273,7 @@ view: fact_deel_it_purchase_order_items {
   dimension_group: estimated_receive_on {
     type: time
     label: "Estimated Receive"
-    group_label: "Purchase Order"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -292,8 +289,6 @@ view: fact_deel_it_purchase_order_items {
     label: "Order"
     group_label: "Purchase Order"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,

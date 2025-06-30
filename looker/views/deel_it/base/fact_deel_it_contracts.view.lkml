@@ -861,7 +861,6 @@ view: fact_deel_it_contracts {
   dimension_group: active_on {
     type: time
     label: "Active "
-    group_label: "Contract"
     timeframes: [
       raw,
       time,
@@ -878,7 +877,6 @@ view: fact_deel_it_contracts {
   dimension_group: created_at {
     type: time
     label: "Created "
-    group_label: "Contract"
     timeframes: [
       raw,
       time,
@@ -910,7 +908,6 @@ view: fact_deel_it_contracts {
   dimension_group: first_invoice_date {
     type: time
     label: "First Invoice "
-    group_label: "Financial"
     timeframes: [
       raw,
       time,
@@ -943,7 +940,6 @@ view: fact_deel_it_contracts {
   dimension_group: rental_billing_end_date {
     type: time
     label: "Rental Billing End "
-    group_label: "Financial"
     timeframes: [
       raw,
       time,
@@ -960,7 +956,6 @@ view: fact_deel_it_contracts {
   dimension_group: rental_billing_start_date {
     type: time
     label: "Rental Billing Start "
-    group_label: "Financial"
     timeframes: [
       raw,
       time,
@@ -977,7 +972,6 @@ view: fact_deel_it_contracts {
   dimension_group: rental_contract_ended_on {
     type: time
     label: "Rental Contract Ended "
-    group_label: "Contract"
     timeframes: [
       raw,
       time,
@@ -994,7 +988,6 @@ view: fact_deel_it_contracts {
   dimension_group: rental_contract_started_on {
     type: time
     label: "Rental Contract Started "
-    group_label: "Contract"
     timeframes: [
       raw,
       time,
@@ -1011,7 +1004,6 @@ view: fact_deel_it_contracts {
   dimension_group: service_billing_end_date {
     type: time
     label: "Service Billing End "
-    group_label: "Financial"
     timeframes: [
       raw,
       time,
@@ -1028,7 +1020,6 @@ view: fact_deel_it_contracts {
   dimension_group: warranty_billing_end_date {
     type: time
     label: "Warranty Billing End "
-    group_label: "Financial"
     timeframes: [
       raw,
       time,

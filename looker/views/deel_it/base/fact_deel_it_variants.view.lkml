@@ -317,7 +317,6 @@ view: fact_deel_it_variants {
   dimension_group: created_at {
     type: time
     label: "Created "
-    group_label: "Variant"
     timeframes: [
       raw,
       time,
@@ -334,7 +333,6 @@ view: fact_deel_it_variants {
   dimension_group: updated_at {
     type: time
     label: "Updated "
-    group_label: "Variant"
     timeframes: [
       raw,
       time,

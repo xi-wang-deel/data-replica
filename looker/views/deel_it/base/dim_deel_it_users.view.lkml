@@ -243,10 +243,10 @@ view: dim_deel_it_users {
 
   dimension: seat_policy_type {
     type: string
-    label: "Is Offboarded"
+    label: "Seat Policy Type"
     group_label: "Hardware Policies"
-    sql: ${TABLE}.is_offboarded ;;
-    description: "Whether the user has been offboarded from the platform."
+    sql: ${TABLE}.seat_policy_type ;;
+    description: "What type of seat the worker was assigned (paid or free)"
   }
 
   dimension_group: created_date {

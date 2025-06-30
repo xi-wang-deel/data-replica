@@ -112,8 +112,7 @@ select distinct supplier_type from marts.dim_suppliers"
 
   dimension_group: created_at {
     type: time
-    label: "Created "
-    group_label: "Supplier"
+    label: "Supplier Created At"
     timeframes: [
       raw,
       time,

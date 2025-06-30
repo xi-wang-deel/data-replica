@@ -297,7 +297,6 @@ view: fact_deel_it_shipments {
   dimension_group: backorder_on {
     type: time
     label: "Backorder "
-    group_label: "Backorder"
     timeframes: [
       raw,
       time,
@@ -314,7 +313,6 @@ view: fact_deel_it_shipments {
   dimension_group: booked_on {
     type: time
     label: "Booked "
-    group_label: "Stages"
     timeframes: [
       raw,
       time,
@@ -331,7 +329,6 @@ view: fact_deel_it_shipments {
   dimension_group: completed_on {
     type: time
     label: "Completed "
-    group_label: "Stages"
     timeframes: [
       raw,
       time,
@@ -348,7 +345,6 @@ view: fact_deel_it_shipments {
   dimension_group: created_at {
     type: time
     label: "Created "
-    group_label: "Stages"
     timeframes: [
       raw,
       time,
@@ -365,10 +361,7 @@ view: fact_deel_it_shipments {
   dimension_group: estimate_end_on {
     type: time
     label: "Estimate End "
-    group_label: "Stages"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -382,10 +375,7 @@ view: fact_deel_it_shipments {
   dimension_group: estimate_start_on {
     type: time
     label: "Estimate Start "
-    group_label: "Stages"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -399,10 +389,7 @@ view: fact_deel_it_shipments {
   dimension_group: estimated_availability_end_on {
     type: time
     label: "Estimated Availability End "
-    group_label: "Backorder"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -416,10 +403,7 @@ view: fact_deel_it_shipments {
   dimension_group: estimated_availability_start_on {
     type: time
     label: "Estimated Availability Start "
-    group_label: "Backorder"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -433,7 +417,6 @@ view: fact_deel_it_shipments {
   dimension_group: last_shipment_tracking_update_estimated_date_of_arrival {
     type: time
     label: "Last Shipment Tracking Updated Estimated Arrival "
-    group_label: "Tracking"
     timeframes: [
       raw,
       time,
@@ -450,10 +433,7 @@ view: fact_deel_it_shipments {
   dimension_group: latest_with_courier_on {
     type: time
     label: "Latest With Courier "
-    group_label: "Stages"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -467,10 +447,7 @@ view: fact_deel_it_shipments {
   dimension_group: scheduled_on {
     type: time
     label: "Scheduled "
-    group_label: "Stages"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -484,7 +461,6 @@ view: fact_deel_it_shipments {
   dimension_group: shipment_tracking_created_at {
     type: time
     label: "Shipment Tracking Created "
-    group_label: "Tracking"
     timeframes: [
       raw,
       time,
@@ -501,7 +477,6 @@ view: fact_deel_it_shipments {
   dimension_group: shipment_tracking_updated_at {
     type: time
     label: "Shipment Tracking Updated "
-    group_label: "Tracking"
     timeframes: [
       raw,
       time,
@@ -518,10 +493,7 @@ view: fact_deel_it_shipments {
   dimension_group: updated_date {
     type: time
     label: "Updated "
-    group_label: "Stages"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -535,10 +507,7 @@ view: fact_deel_it_shipments {
   dimension_group: with_courier_on {
     type: time
     label: "With Courier "
-    group_label: "Stages"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,

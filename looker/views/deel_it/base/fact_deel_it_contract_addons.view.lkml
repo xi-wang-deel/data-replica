@@ -304,8 +304,6 @@ view: fact_deel_it_contract_addons {
     label: "Active On "
     group_label: "Addon"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -319,10 +317,7 @@ view: fact_deel_it_contract_addons {
   dimension_group: billing_end_date {
     type: time
     label: "Billing End "
-    group_label: "Financial"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -336,10 +331,7 @@ view: fact_deel_it_contract_addons {
   dimension_group: billing_start_date {
     type: time
     label: "Billing Start "
-    group_label: "Financial"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -355,8 +347,6 @@ view: fact_deel_it_contract_addons {
     label: "Created "
     group_label: "Addon"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,

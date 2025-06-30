@@ -120,7 +120,6 @@ view: fact_deel_it_orders {
   dimension_group: ordered_at {
     type: time
     label: "Order "
-    group_label: "Approval"
     timeframes: [
       raw,
       time,

@@ -321,7 +321,6 @@ view: fact_deel_it_order_items {
   dimension_group: created_at {
     type: time
     label: "Created "
-    group_label: "Approvals"
     timeframes: [
       raw,
       time,
@@ -338,7 +337,6 @@ view: fact_deel_it_order_items {
   dimension_group: decision_at {
     type: time
     label: "Decision "
-    group_label: "Approvals"
     timeframes: [
       raw,
       time,
@@ -355,10 +353,7 @@ view: fact_deel_it_order_items {
   dimension_group: delivered_on {
     type: time
     label: "Delivered "
-    group_label: "Shipment"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -372,10 +367,7 @@ view: fact_deel_it_order_items {
   dimension_group: with_courier_on {
     type: time
     label: "With Courier "
-    group_label: "Shipment"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,

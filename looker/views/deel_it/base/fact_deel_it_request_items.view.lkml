@@ -177,7 +177,6 @@ view: fact_deel_it_request_items {
   dimension_group: created_at {
     type: time
     label: "Created "
-    group_label: "Approval"
     timeframes: [
       raw,
       time,
@@ -194,7 +193,6 @@ view: fact_deel_it_request_items {
   dimension_group: status_updated_at {
     type: time
     label: "Status Updated "
-    group_label: "Request"
     timeframes: [
       raw,
       time,
@@ -211,7 +209,6 @@ view: fact_deel_it_request_items {
   dimension_group: updated_at {
     type: time
     label: "Updated "
-    group_label: "Request"
     timeframes: [
       raw,
       time,

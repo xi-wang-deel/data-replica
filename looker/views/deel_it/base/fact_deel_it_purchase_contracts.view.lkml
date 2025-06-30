@@ -183,10 +183,7 @@ view: fact_deel_it_purchase_contracts {
   dimension_group: purchased_on {
     type: time
     label: "Purchase "
-    group_label: "Contract"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,

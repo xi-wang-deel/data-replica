@@ -503,7 +503,6 @@ view: fact_deel_it_rental_contracts {
   dimension_group: active_on {
     type: time
     label: "Active "
-    group_label: "Contract"
     timeframes: [
       raw,
       time,
@@ -520,7 +519,6 @@ view: fact_deel_it_rental_contracts {
   dimension_group: billing_end_date {
     type: time
     label: "Billing End "
-    group_label: "Financial"
     timeframes: [
       raw,
       time,
@@ -537,7 +535,6 @@ view: fact_deel_it_rental_contracts {
   dimension_group: billing_start_date {
     type: time
     label: "Billing Start "
-    group_label: "Financial"
     timeframes: [
       raw,
       time,
@@ -554,7 +551,6 @@ view: fact_deel_it_rental_contracts {
   dimension_group: contract_created_at {
     type: time
     label: "Contract Created "
-    group_label: "Contract"
     timeframes: [
       raw,
       time,
@@ -571,7 +567,6 @@ view: fact_deel_it_rental_contracts {
   dimension_group: ended_on {
     type: time
     label: "Ended "
-    group_label: "Contract"
     timeframes: [
       raw,
       time,
@@ -588,7 +583,6 @@ view: fact_deel_it_rental_contracts {
   dimension_group: expected_ended_on {
     type: time
     label: "Expected End "
-    group_label: "Contract"
     timeframes: [
       raw,
       time,
@@ -605,7 +599,6 @@ view: fact_deel_it_rental_contracts {
   dimension_group: pending_on {
     type: time
     label: "Pending "
-    group_label: "Contract"
     timeframes: [
       raw,
       time,

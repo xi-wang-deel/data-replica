@@ -406,8 +406,6 @@ view: fact_deel_it_collections {
     label: "Shipment Booked "
     group_label: "Shipment"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -421,10 +419,7 @@ view: fact_deel_it_collections {
   dimension_group: shipment_completed_on {
     type: time
     label: "Shipment Completed "
-    group_label: "Shipment"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -438,10 +433,7 @@ view: fact_deel_it_collections {
   dimension_group: shipment_created_on {
     type: time
     label: "Shipment Created "
-    group_label: "Shipment"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -455,10 +447,7 @@ view: fact_deel_it_collections {
   dimension_group: shipment_updated_date {
     type: time
     label: "Shipment Updated "
-    group_label: "Shipment"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -472,7 +461,6 @@ view: fact_deel_it_collections {
   dimension_group: shipment_with_courier_on {
     type: time
     label: "Shipment with Courier "
-    group_label: "Shipment"
     timeframes: [
       raw,
       time,
@@ -489,7 +477,6 @@ view: fact_deel_it_collections {
   dimension_group: user_offboarded_at {
     type: time
     label: "User Offboarded "
-    group_label: "User"
     timeframes: [
       raw,
       time,

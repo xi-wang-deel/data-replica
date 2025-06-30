@@ -294,7 +294,6 @@ view: fact_deel_it_purchase_orders {
   dimension_group: estimated_receive_on {
     type: time
     label: "Estimated Receive "
-    group_label: "Shipment"
     timeframes: [
       raw,
       time,
@@ -311,7 +310,6 @@ view: fact_deel_it_purchase_orders {
   dimension_group: ordered_on {
     type: time
     label: "Order "
-    group_label: "Processing"
     timeframes: [
       raw,
       time,
@@ -328,7 +326,6 @@ view: fact_deel_it_purchase_orders {
   dimension_group: pending_receipt_on {
     type: time
     label: "Pending Receipt "
-    group_label: "Shipment"
     timeframes: [
       raw,
       time,
@@ -345,7 +342,6 @@ view: fact_deel_it_purchase_orders {
   dimension_group: shipment_booked_on {
     type: time
     label: "Shipment Booked "
-    group_label: "Shipment"
     timeframes: [
       raw,
       time,
@@ -362,7 +358,6 @@ view: fact_deel_it_purchase_orders {
   dimension_group: shipment_completed_on {
     type: time
     label: "Shipment Completed "
-    group_label: "Shipment"
     timeframes: [
       raw,
       time,
@@ -379,7 +374,6 @@ view: fact_deel_it_purchase_orders {
   dimension_group: shipment_with_courier_on {
     type: time
     label: "Shipment With Courier "
-    group_label: "Shipment"
     timeframes: [
       raw,
       time,

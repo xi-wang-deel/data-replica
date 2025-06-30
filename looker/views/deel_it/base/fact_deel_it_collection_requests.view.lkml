@@ -246,10 +246,7 @@ view: fact_deel_it_collection_requests {
   dimension_group: collection_shipment_booked_on {
     type: time
     label: "Collection Shipment Booked "
-    group_label: "Shipment"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -263,10 +260,7 @@ view: fact_deel_it_collection_requests {
   dimension_group: collection_shipment_completed_on {
     type: time
     label: "Collection Shipment Completed "
-    group_label: "Shipment"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -280,7 +274,6 @@ view: fact_deel_it_collection_requests {
   dimension_group: collection_shipment_created_at {
     type: time
     label: "Collection Shipment Created "
-    group_label: "Shipment"
     timeframes: [
       raw,
       time,
@@ -297,7 +290,6 @@ view: fact_deel_it_collection_requests {
   dimension_group: collection_shipment_scheduled_on {
     type: time
     label: "Collection Shipment Scheduled "
-    group_label: "Shipment"
     timeframes: [
       raw,
       time,
@@ -314,7 +306,6 @@ view: fact_deel_it_collection_requests {
   dimension_group: collection_shipment_with_courier_on {
     type: time
     label: "Collection Shipment With Courier "
-    group_label: "Shipment"
     timeframes: [
       raw,
       time,
@@ -331,7 +322,6 @@ view: fact_deel_it_collection_requests {
   dimension_group: created_at {
     type: time
     label: "Collection Request Created "
-    group_label: "Collection Request"
     timeframes: [
       raw,
       time,
@@ -348,7 +338,6 @@ view: fact_deel_it_collection_requests {
   dimension_group: first_active_at {
     type: time
     label: "Collection First Active "
-    group_label: "Collection Request"
     timeframes: [
       raw,
       time,
@@ -365,7 +354,6 @@ view: fact_deel_it_collection_requests {
   dimension_group: first_escalated_at {
     type: time
     label: "First Escalated "
-    group_label: "Form"
     timeframes: [
       raw,
       time,
@@ -382,7 +370,6 @@ view: fact_deel_it_collection_requests {
   dimension_group: form_first_sent_at {
     type: time
     label: "Form First Sent "
-    group_label: "Form"
     timeframes: [
       raw,
       time,
@@ -399,7 +386,6 @@ view: fact_deel_it_collection_requests {
   dimension_group: form_last_opened_by_user_at {
     type: time
     label: "Form Last Opened By User "
-    group_label: "Form"
     timeframes: [
       raw,
       time,
@@ -416,7 +402,6 @@ view: fact_deel_it_collection_requests {
   dimension_group: form_last_sent_at {
     type: time
     label: "Form Last Sent "
-    group_label: "Form"
     timeframes: [
       raw,
       time,
@@ -433,7 +418,6 @@ view: fact_deel_it_collection_requests {
   dimension_group: last_cancelled_at {
     type: time
     label: "Collection Last Cancelled "
-    group_label: "Collection Request"
     timeframes: [
       raw,
       time,
@@ -450,7 +434,6 @@ view: fact_deel_it_collection_requests {
   dimension_group: last_completed_at {
     type: time
     label: "Collection Last Completed "
-    group_label: "Collection Request"
     timeframes: [
       raw,
       time,
@@ -467,7 +450,6 @@ view: fact_deel_it_collection_requests {
   dimension_group: packaging_sent_to_user_date {
     type: time
     label: "Packaging Sent To User "
-    group_label: "Package"
     timeframes: [
       raw,
       time,
@@ -484,7 +466,6 @@ view: fact_deel_it_collection_requests {
   dimension_group: user_availability_1 {
     type: time
     label: "User Availability 1 "
-    group_label: "User"
     timeframes: [
       raw,
       time,
@@ -501,7 +482,6 @@ view: fact_deel_it_collection_requests {
   dimension_group: user_availability_2 {
     type: time
     label: "User Availability 2 "
-    group_label: "User"
     timeframes: [
       raw,
       time,
@@ -518,7 +498,6 @@ view: fact_deel_it_collection_requests {
   dimension_group: user_availability_3 {
     type: time
     label: "User Availability 3 "
-    group_label: "User"
     timeframes: [
       raw,
       time,
@@ -535,7 +514,6 @@ view: fact_deel_it_collection_requests {
   dimension_group: user_availability_4 {
     type: time
     label: "User Availability 4 "
-    group_label: "User"
     timeframes: [
       raw,
       time,

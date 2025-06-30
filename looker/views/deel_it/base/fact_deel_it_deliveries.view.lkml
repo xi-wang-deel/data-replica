@@ -413,7 +413,6 @@ view: fact_deel_it_deliveries {
   dimension_group: configured_at {
     type: time
     label: "Configured "
-    group_label: "Item"
     timeframes: [
       raw,
       time,
@@ -432,8 +431,6 @@ view: fact_deel_it_deliveries {
     label: "Delivered "
     group_label: "Shipment"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -447,10 +444,7 @@ view: fact_deel_it_deliveries {
   dimension_group: delivery_pending_at {
     type: time
     label: "Delivery Pending "
-    group_label: "Shipment"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -464,10 +458,7 @@ view: fact_deel_it_deliveries {
   dimension_group: employee_start_date {
     type: time
     label: "Employee Start "
-    group_label: "On Time Delivery"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -481,10 +472,7 @@ view: fact_deel_it_deliveries {
   dimension_group: latest_delivery_on {
     type: time
     label: "Latest Delivery "
-    group_label: "On Time Delivery"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -498,10 +486,7 @@ view: fact_deel_it_deliveries {
   dimension_group: order_date {
     type: time
     label: "Order "
-    group_label: "On Time Delivery"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -515,7 +500,6 @@ view: fact_deel_it_deliveries {
   dimension_group: sla_target_date {
     type: time
     label: "SLA Target "
-    group_label: "On Time Delivery"
     timeframes: [
       raw,
       time,
@@ -532,10 +516,7 @@ view: fact_deel_it_deliveries {
   dimension_group: with_courier_on {
     type: time
     label: "With Courier "
-    group_label: "On Time Delivery"
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
