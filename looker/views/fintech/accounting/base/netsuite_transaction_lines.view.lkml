@@ -46,6 +46,13 @@ view: netsuite_transaction_lines {
     description: "Netsuite account number"
   }
 
+  dimension: reversal_transaction_id {
+    type: string
+    group_label: " IDs"
+    sql: ${TABLE}.reversal_transaction_id ;;
+    description: "Netsuite transaction_id that pairs the reversal"
+  }
+
   dimension: account_description {
     type: string
     sql: ${TABLE}.account_description ;;
@@ -243,6 +250,12 @@ view: netsuite_transaction_lines {
     type: string
     sql: ${TABLE}.link_to_inv ;;
     description: "Link to invoice on platform"
+  }
+
+  dimension: is_ns_automated_creation {
+    type: yesno
+    sql: ${TABLE}.is_ns_automated_creation ;;
+    description: "Boolean, checks if transaction line was automated or manual"
   }
 
   dimension: transaction_id {

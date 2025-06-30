@@ -45,6 +45,13 @@ view: balance_sheet_transactions {
     description: "NetSuite journal entry id"
   }
 
+  dimension: reversal_transaction_id {
+    type: string
+    group_label: " IDs"
+    sql: ${TABLE}.reversal_transaction_id ;;
+    description: "Netsuite transaction_id that pairs the reversal"
+  }
+
   dimension: transaction_type {
     type: string
     sql: ${TABLE}.transaction_type ;;

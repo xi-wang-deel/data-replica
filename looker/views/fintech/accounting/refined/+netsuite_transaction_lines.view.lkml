@@ -37,10 +37,38 @@ view: +netsuite_transaction_lines {
 
 #{
     set: detail {
-      fields: [unique_key, transaction_id,
-                transaction_date, reversal_date,
-                account_number, account_name,
-                amount_lc, amount_usd, fx_rate, lc_fx_rate]
+      fields: [
+          unique_key,
+          transaction_id,
+          account_number,
+          reconciliation_id,
+          invoice_id,
+          journal_entry_id,
+          transaction_line_invoice_id,
+          profile_id,
+          organization_id,
+          internal_org_id,
+          entity_id,
+          account_name,
+          currency,
+          memo,
+          created_by_email,
+          account_subsidiary_name,
+          transaction_subsidiary_name,
+          transaction_entity_name,
+          vendor_entity_name,
+          amount_lc,
+          amount_usd,
+          fx_rate,
+          lc_fx_rate,
+          external_id,
+          external_id_prefix,
+          external_id_suffix,
+          is_ns_automated_creation,
+          transaction_date,
+          posting_date,
+          reversal_date
+      ]
     }
 #}
 
