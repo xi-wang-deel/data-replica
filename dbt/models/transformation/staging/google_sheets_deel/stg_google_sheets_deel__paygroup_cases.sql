@@ -9,7 +9,7 @@
 with final as (
     select
         -- IDs
-        serial_number as case_number,
+        nullif(serial_number, '')::number as case_number,
 
         -- Strings
         client_legal_name,
@@ -20,20 +20,20 @@ with final as (
         actual_project_phase as actual_implementation_phase,
         frequency as paying_frequency,
         client_billing_currency,
-        currency_ as currency,
+        currency,
         mrr_currency,
         module,
         contract_billing as contract_billing_type,
         current_implementation_status as implementation_status,
 
         -- Numbers
-        min_processing_fee_sgd as min_processing_fee_in_local_currency,
-        estimated_mrr_sgd as estimated_mrr_in_local_currency,
-        estimated_implementation_setup_fee_sgd as estimated_implementation_setup_fee_in_local_currency,
-        estimated_hc_mrr as estimated_hc_mrr_in_local_currency,
-        pepm_charge_sgd as charge_per_employee_per_month_in_local_currency,
-        headcount_per_month,
-        headcount_from_sales,
+        nullif(min_processing_fee_sgd, '')::float as min_processing_fee_in_local_currency,
+        nullif(estimated_mrr_sgd, '')::float as estimated_mrr_in_local_currency,
+        nullif(estimated_implementation_setup_fee_sgd, '')::float as estimated_implementation_setup_fee_in_local_currency,
+        nullif(estimated_hc_mrr, '')::float as estimated_hc_mrr_in_local_currency,
+        nullif(pepm_charge_sgd, '')::float as charge_per_employee_per_month_in_local_currency,
+        nullif(headcount_per_month, '')::number as headcount_per_month,
+        nullif(headcount_from_sales, '')::number as headcount_from_sales,
 
         -- Booleans
 
@@ -44,9 +44,9 @@ with final as (
         try_to_date(contract_date_sgtime) as contract_date,
 
         -- Timestamps
-        _fivetran_synced as fivetran_synced_at
+        inserted_at::timestamp_tz as fivetran_synced_at
 
-    from {{ source('google_sheets', 'paygroup_cases_input') }}
+    from {{ source('google_sheets_inhouse_ingestion', 'paygroup_cases_input') }}
 )
 
 select *
