@@ -14,30 +14,30 @@ with final as (
         -- Primary Key
 
         -- IDs
-        worker_id,
+        worker_id::number as worker_id,
 
         -- Strings
         work_email,
 
         -- Numerics
-        q_1_2024_performance_rating,
-        q_2_2024_performance_rating,
-        q_3_2024_performance_rating,
-        q_4_2024_performance_rating,
-        q_1_2025_performance_rating,
+        nullif(q1_2024_performance_rating, '')::number as q_1_2024_performance_rating,
+        nullif(q2_2024_performance_rating, '')::number as q_2_2024_performance_rating,
+        nullif(q3_2024_performance_rating, '')::number as q_3_2024_performance_rating,
+        nullif(q4_2024_performance_rating, '')::number as q_4_2024_performance_rating,
+        nullif(q1_2025_performance_rating, '')::number as q_1_2025_performance_rating,
 
         -- Booleans
 
         -- Dates
 
         -- Timestamps
-        _fivetran_synced
+        inserted_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('google_sheets', 'historical_pmc') }}
+    from {{ source('google_sheets_inhouse_ingestion', 'historical_pmc') }}
 )
 
 select *
