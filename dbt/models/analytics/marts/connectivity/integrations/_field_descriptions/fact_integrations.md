@@ -1,16 +1,15 @@
-
 # fact_integrations
 
 {% docs fact_integrations__is_gp_synced %}
 Flag whether the integration is synced any GP item. Note that only hris integrations can sync GP items.
 {% enddocs %}
 
-{% docs fact_integrations__is_invoice_synced_within_first_week_since_created %}
-Flag whether integration was synced an invoice within first week since it was created.
+{% docs fact_integrations__is_accounting_first_sync_within_first_week_since_connected %}
+True if the first invoice or GL sync occurred within 1 week of integration connection.
 {% enddocs %}
 
-{% docs fact_integrations__is_invoice_synced_within_first_month_since_created %}
-Flag whether integration was synced an invoice within first month since it was created.
+{% docs fact_integrations__is_accounting_first_sync_within_first_month_since_connected %}
+True if the first invoice or GL sync occurred within 1 month of integration connection.
 {% enddocs %}
 
 {% docs fact_integrations__integration_details %}

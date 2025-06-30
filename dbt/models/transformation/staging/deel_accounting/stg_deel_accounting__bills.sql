@@ -2,8 +2,7 @@
 
 {{ config(
     materialized = 'view',
-    schema = 'deel_accounting',
-    tags = ['bi_daily']
+    schema = 'deel_accounting'
 ) }}
 
 with renamed as (

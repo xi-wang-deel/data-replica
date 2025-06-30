@@ -3,8 +3,7 @@
 {{
   config(
     materialized = 'table',
-    schema = 'connectivity',
-    tags = ['bi_daily'],
+    schema = 'connectivity'
   )
 }}
 

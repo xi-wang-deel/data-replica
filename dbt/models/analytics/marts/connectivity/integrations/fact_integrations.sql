@@ -13,13 +13,20 @@ with integrations as (
 
 ),
 
-first_invoice as (
+accounting_first_sync as ( -- first sync of invoice or journal entry (GL)
 
     select
         integration_id,
-        min(invoice_synced_at) as first_invoice_synced_at
+        min(
+            case
+                when invoice_synced_at is not null then invoice_synced_at
+                when is_gl = true and is_synced = true then sync_created_at
+            end
+        ) as accounting_first_sync_at
     from {{ ref('int_accounting_integration_syncs') }}
-    where invoice_synced_at is not null
+    where
+        invoice_synced_at is not null
+        or (is_gl = true and is_synced = true)
     group by 1
 
 ),
@@ -61,10 +68,10 @@ final as (
         -- Booleans
         integrations.is_activated,
         iff(gp_legal_entities.integration_id is not null, true, false) as is_gp_synced,
-        iff(first_invoice.first_invoice_synced_at <= integrations.integration_created_at + interval '1 week', true, false)
-            as is_invoice_synced_within_first_week_since_created,
-        iff(first_invoice.first_invoice_synced_at <= integrations.integration_created_at + interval '1 month', true, false)
-            as is_invoice_synced_within_first_month_since_created,
+        iff(accounting_first_sync.accounting_first_sync_at <= integrations.integration_connected_at + interval '1 week', true, false)
+            as is_accounting_first_sync_within_first_week_since_connected,
+        iff(accounting_first_sync.accounting_first_sync_at <= integrations.integration_connected_at + interval '1 month', true, false)
+            as is_accounting_first_sync_within_first_month_since_connected,
 
         -- Timestamps
         integrations.integration_created_at,
@@ -74,11 +81,11 @@ final as (
         integrations.fivetran_synced_at,
 
         -- Semi-structured
-        object_construct('first_invoice_synced_at', first_invoice.first_invoice_synced_at) as integration_details
+        object_construct('accounting_first_sync_at', accounting_first_sync.accounting_first_sync_at) as integration_details
 
     from integrations
-        left join first_invoice
-            on integrations.integration_id = first_invoice.integration_id
+        left join accounting_first_sync
+            on integrations.integration_id = accounting_first_sync.integration_id
         left join gp_legal_entities
             on integrations.integration_id = gp_legal_entities.integration_id
 
