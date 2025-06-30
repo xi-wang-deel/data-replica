@@ -1,0 +1,52 @@
+qualifying_source_category_gtm,priority,marketing_qualified_reason_at_sqo,has_mql_to_sqo_within_90d,has_sdr_meaningful_connection,has_opportunity_sdr_owner_id_at_sqo,has_account_csm_manager_at_sqo,opportunity_created_by_role_group,has_other_mql_reason
+Marketing Influenced,1,In App Demo,TRUE,TRUE,TRUE,,,FALSE
+Marketing Influenced,1,LinkedIn Direct Demo,TRUE,TRUE,TRUE,,,FALSE
+Marketing Influenced,1,Website Direct Demo,TRUE,TRUE,TRUE,,,FALSE
+Marketing Influenced,1,WhatsApp Direct Website,TRUE,TRUE,TRUE,,,FALSE
+Marketing Influenced,1,Free Account Sign Up,TRUE,TRUE,TRUE,,,FALSE
+Marketing Influenced,1,Activated Product Sign Up,TRUE,TRUE,TRUE,,,FALSE
+Partner Influenced,2,Partner Demo,TRUE,TRUE,TRUE,,,FALSE
+Partner Influenced,3,Partner Tradeshow,TRUE,,TRUE,,,TRUE
+Partner Influenced,3,Partner Sponsored Event,TRUE,,TRUE,,,TRUE
+Partner Influenced,3,Partner Hosted Event,TRUE,,TRUE,,,TRUE
+Partner Influenced,3,Partner Hosted Webinar,TRUE,,TRUE,,,TRUE
+Partner Influenced,3,Partner Content Download,TRUE,,TRUE,,,TRUE
+Partner Influenced,4,Partner Tradeshow,TRUE,,FALSE,,SDR,TRUE
+Partner Influenced,4,Partner Sponsored Event,TRUE,,FALSE,,SDR,TRUE
+Partner Influenced,4,Partner Hosted Event,TRUE,,FALSE,,SDR,TRUE
+Partner Influenced,4,Partner Hosted Webinar,TRUE,,FALSE,,SDR,TRUE
+Partner Influenced,4,Partner Content Download,TRUE,,FALSE,,SDR,TRUE
+Partner Influenced,5,Partner Tradeshow,TRUE,,FALSE,,,TRUE
+Partner Influenced,5,Partner Sponsored Event,TRUE,,FALSE,,,TRUE
+Partner Influenced,5,Partner Hosted Event,TRUE,,FALSE,,,TRUE
+Partner Influenced,5,Partner Hosted Webinar,TRUE,,FALSE,,,TRUE
+Partner Influenced,5,Partner Content Download,TRUE,,FALSE,,,TRUE
+Partner Influenced,6,,FALSE,,TRUE,,Partner,FALSE
+Partner Influenced,6,PQL,FALSE,,TRUE,,Partner,FALSE
+Partner Demo,7,Partner Demo,TRUE,,,,,FALSE
+Partner Referral,8,,FALSE,,FALSE,,Partner,FALSE
+Partner Referral,8,PQL,FALSE,,FALSE,,Partner,FALSE
+In-App Demo,9,In App Demo,TRUE,,,,,FALSE
+Direct Website Demo,10,LinkedIn Direct Demo,TRUE,,,,,FALSE
+Direct Website Demo,10,Website Direct Demo,TRUE,,,,,FALSE
+Direct Website Demo,10,WhatsApp Direct Website,TRUE,,,,,FALSE
+Self Sign Up,11,Free Account Sign Up,TRUE,,,,,FALSE
+Self Sign Up,11,Activated Product Sign Up,TRUE,,,,,FALSE
+Marketing Influenced,12,,TRUE,,TRUE,,,TRUE
+Marketing Influenced,13,,TRUE,,FALSE,,SDR,TRUE
+SDR Outbound,14,,FALSE,,TRUE,,,
+SDR Outbound,15,,FALSE,,FALSE,,SDR,
+SDR Outbound,16,SDR Outbound Demo,TRUE,,,,,FALSE
+Marketing Influenced,17,,TRUE,,FALSE,,,TRUE
+CS Influenced,18,,FALSE,,TRUE,,CS,
+CS Influenced,18,PQL,TRUE,,TRUE,,CS,FALSE
+CS Influenced,19,,FALSE,,TRUE,TRUE,,
+CS Influenced,19,PQL,TRUE,,TRUE,TRUE,,FALSE
+CS Direct,20,,FALSE,,FALSE,,CS,
+CS Direct,20,PQL,TRUE,,FALSE,,CS,FALSE
+CS Direct,21,,FALSE,,FALSE,TRUE,,
+CS Direct,21,PQL,TRUE,,FALSE,TRUE,,FALSE
+Product Influenced,22,PQL,TRUE,,TRUE,,,FALSE
+Product Influenced,23,PQL,TRUE,,FALSE,,,FALSE
+AE Outbound,24,,FALSE,,,,AE,
+AE Outbound,25,,FALSE,,,,Sales Ops,

@@ -32,16 +32,25 @@
     'Legal Pad Solutions Consultant',
     'Country Leader',
     'Deel IT Solutions Consultant',
-    'Global Workforce Consultant'
+    'Global Workforce Consultant',
+    'PaySpace Solutions Consultant',
+    'Mobility Solutions Consultant'
 ) %}
 
 {% set cs_related_roles = (
-    'Gainsight',
     'Customer Success Manager',
     'Team Lead, Customer Success Manager',
     'Manager, CS',
     'Director, CS',
     'Head of CS'
+    )
+%}
+
+{% set partner_related_roles = (
+    'Partner Manager',
+    'Partnership Manager',
+    'Manager, Partnerships',
+    'Director, Partnerships',
     )
 %}
 
@@ -86,8 +95,9 @@ final as (
         case
             when u.role_c in {{ sdr_related_roles }} then 'SDR'
             when u.role_c in {{ ae_related_roles }} then 'AE'
-            when u.role_c in {{ cs_related_roles }} then 'CS'
-            when u.role_c in ('Partner Manager', 'Partnership Manager') then 'Partner Manager'
+            when u.role_c in {{ cs_related_roles }} or name = 'Gainsight Integration' then 'CS'
+            when u.role_c in {{ partner_related_roles }} then 'Partner'
+            when u.role_c = 'Sales Ops' then 'Sales Ops'
         end as role_group,
         case
             when u.role_c = 'Global Workforce Consultant' then 'Expansion'

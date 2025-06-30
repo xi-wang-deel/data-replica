@@ -1,0 +1,22 @@
+version: 2
+
+seeds:
+  - name: qualifying_source_category_reattribution_flow
+    config:
+      group: marketing
+    description: |
+      This seed contains the mapping of QSC reattiribution based on case system defined in sheet:
+      https://docs.google.com/spreadsheets/d/1KeBvhfpSQyNPYxyaeL0hnZQyOu3VX_H68q_z2XgMdWs/edit?gid=0#gid=0
+    
+    columns:
+      - name: qualifying_source_category_reattribution_case
+        description: |
+          {{ doc("base_salesforce_deel__cases__qsc_reattribution_case") }}
+
+      - name: qualifying_source_category_from
+        description: |
+          {{ doc("qualifying_source_category_reattribution_flow__qualifying_source_category_from") }}
+
+      - name: qualifying_source_category_to
+        description: |
+          {{ doc("qualifying_source_category_reattribution_flow__qualifying_source_category_to") }}

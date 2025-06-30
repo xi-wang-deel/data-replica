@@ -1,0 +1,48 @@
+version: 2
+
+seeds:
+  - name: qualifying_source_category_mapping
+    config:
+      group: marketing
+    description: |
+      This seed contains the mapping of qualifying source categories based on set of conditions defined by business in sheet:
+      https://docs.google.com/spreadsheets/d/1ZYJLrw-bWM0AoZVK3jx6F1_TTetMmJPTeb_P-VsGOW4/edit?gid=234425100#gid=234425100
+
+      Data team mapping sheet: https://docs.google.com/spreadsheets/d/17-EPFKK8ykPso4E1oHP24jMyCysKuvSlZJgvqGIPSG4/edit?gid=1648655285#gid=1648655285
+    
+    columns:
+      - name: qualifying_source_category_gtm
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__qualifying_source_category_gtm") }}
+
+      - name: priority
+        description: |
+          {{ doc("qualifying_source_category_mapping__priority") }}
+
+      - name: marketing_qualified_date_at_sqo
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__marketing_qualified_date_at_sqo") }}
+
+      - name: marketing_qualified_reason_at_sqo
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__marketing_qualified_reason_at_sqo") }}
+
+      - name: has_sdr_meaningful_connection
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_sdr_meaningful_connection") }}
+
+      - name: has_opportunity_sdr_owner_id_at_sqo
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_opportunity_sdr_owner_id_at_sqo") }}
+
+      - name: has_account_csm_manager_at_sqo
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_account_csm_manager_at_sqo") }}
+
+      - name: has_mql_to_sqo_within_90d
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_mql_to_sqo_within_90d") }}
+
+      - name: has_other_mql_reason
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_other_mql_reason") }}

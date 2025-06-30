@@ -21,6 +21,16 @@ models:
         description: |
           {{ doc("int_salesforce_opportunity_qualifying_source_category__qualifying_source_category_gtm") }}
 
+      - name: horseman_gtm
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__horseman_gtm") }}
+        data_tests:
+          - not_null:
+              config:
+                where: "qualifying_source_category_gtm is not null"
+          - accepted_values:
+                values: ['AE', 'SDR', 'CS', 'Marketing', 'Partner']
+
       - name: opportunity_main_poc_contact_id_at_sqo
         description: |
           {{ doc("stg_salesforce_deel_opportunities__opportunity_main_poc_contact_id") }}
@@ -41,10 +51,6 @@ models:
         description: |
           {{ doc("int_salesforce_opportunity_qualifying_source_category__has_sdr_meaningful_connection") }}
 
-      - name: has_meeting_booked_at_sqo
-        description: |
-          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_meeting_booked_at_sqo") }}
-
       - name: has_opportunity_sdr_owner_id_at_sqo
         description: |
           {{ doc("int_salesforce_opportunity_qualifying_source_category__has_opportunity_sdr_owner_id_at_sqo") }}
@@ -53,13 +59,13 @@ models:
         description: |
           {{ doc("int_salesforce_opportunity_qualifying_source_category__has_account_csm_manager_at_sqo") }}
 
-      - name: has_marketing_qualified_to_sqo_within_90d
+      - name: has_mql_to_sqo_within_90d
         description: |
-          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_marketing_qualified_to_sqo_within_90d") }}
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_mql_to_sqo_within_90d") }}
 
-      - name: has_srl_reason_null_or_pql_or_over_90d
+      - name: has_other_mql_reason
         description: |
-          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_srl_reason_null_or_pql_or_over_90d") }}
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_other_mql_reason") }}
 
       - name: opportunity_created_by_role_group
         description: |

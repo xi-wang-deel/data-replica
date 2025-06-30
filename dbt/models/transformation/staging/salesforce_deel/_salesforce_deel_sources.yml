@@ -29,6 +29,7 @@ sources:
       - name: deal_hub_deal_hub_quote_workflow_c
       - name: onboarding_project_c
       - name: enrichment_override_c
+      - name: case
 
     freshness:
       warn_after: { count: 24, period: hour }
