@@ -12,6 +12,7 @@ include: "/looker/views/contracts/eor/*/*dim_eor_contracts.view.lkml"
 
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_profile.view.lkml"
+include: "/looker/views/core/*/*fact_all_product_feedback.view.lkml"
 include: "/looker/views/core/invoices/*/*fact_invoices.view.lkml"
 include: "/looker/views/core/invoices/*/*dim_child_invoices.view.lkml"
 include: "/looker/views/core/*/*dim_contracts.view.lkml"
@@ -593,6 +594,7 @@ explore: immigration_charges {
   }
 }
 
+explore: fact_all_product_feedback {}
 
 
 # VALUE FORMATS

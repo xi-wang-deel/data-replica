@@ -33,4 +33,5 @@ sources:
       - name: credit_control_analytics_prediction
       - name: sales_product_recs
       - name: zendesk_ticket_summary
+      - name: immigration_ticket_categorisation
 
