@@ -620,6 +620,10 @@ models:
         description: |
           {{ doc("deel_public_organization__count_eor_overdue_invoices") }}
 
+      - name: gainsight_organizations__deel_it_churn_status
+        description: |
+          {{ doc("gainsight_organizations__deel_it_churn_status") }}
+
       - name: gsc_churn_reason
         description: |
           {{ doc("gainsight_organizations__gsc_churn_reason") }}
@@ -627,3 +631,4 @@ models:
       - name: gsc_churn_sub_reason
         description: |
           {{ doc("gainsight_organizations__gsc_churn_sub_reason") }}
+

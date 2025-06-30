@@ -646,6 +646,17 @@
         where reporting_month = date_trunc('month', current_date - interval '1 month')
     ),
 
+    deel_it_churn_status as (
+        select
+            organization_id,
+            max(case when products_churning_end_of_month = 1 then 1 else 0 end) as is_churned,
+            max(case when products_churning_end_of_month = 1 then reporting_month else null end) as latest_churn_month
+        from {{ ref('fact_organization_product_monthly') }}
+        where primary_product_code = 'it'
+            and organization_id != 'no_organization_attributed'
+        group by 1
+    ),
+
     gsc_churn_project as (
         select
             organization_id,
@@ -839,6 +850,7 @@
             sorg.is_churned_end_of_month,
             sorg.is_active_start_of_month,
             sorg.is_missing_churn_main_reason,
+            case when dcs.is_churned = 1 then 'Churned' else 'Not churned' end as deel_it_churn_status,
 
             -- Dates
             o.min_payment_date,
@@ -930,6 +942,8 @@
                 on o.organization_id = sms.organization_id
             left join success_organization as sorg
                 on o.organization_id = sorg.organization_id
+            left join deel_it_churn_status as dcs
+                on o.organization_id = dcs.organization_id
             left join gsc_churn_project as gsc
                 on o.organization_id::text = gsc.organization_id
     )

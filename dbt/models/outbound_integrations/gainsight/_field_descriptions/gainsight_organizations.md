@@ -319,6 +319,11 @@ Boolean flag to identify if the clients are sgp.
 The clients for which we will do payroll processing for but the front end is still SGP or the clients that have fully migrated on to Deel or the clients that include the sgp payment tag.
 {% enddocs %}
 
+{% docs gainsight_organizations__deel_it_churn_status %}
+Flag that indicates whether an organization churned from the 'it' product (deel_it) based on the products_churning_end_of_month signal.
+If the organization churned in any month, it's labeled 'Churned'; otherwise, 'Not churned'.
+{% enddocs %}
+
 {% docs gainsight_organizations__gsc_churn_reason %}
 Main churn reason. Retrieved from GSC project after workbench task created to reach out to POCs to obtain this information.
 {% enddocs %}

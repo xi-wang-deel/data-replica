@@ -202,7 +202,7 @@ final as (
         is_churned_end_of_month,
         is_active_start_of_month,
         is_missing_churn_main_reason,
-
+        deel_it_churn_status,
         -- Dates
         min_payment_date,
         max_payment_date,
