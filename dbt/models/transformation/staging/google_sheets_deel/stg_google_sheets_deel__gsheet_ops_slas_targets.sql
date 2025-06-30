@@ -13,7 +13,7 @@ with final as (
         -- Primary Key
 
         -- IDs
-        process_id,
+        process_id::number as process_id,
 
         -- Strings
         timestamp_target,
@@ -28,7 +28,7 @@ with final as (
         proposed_adherence_target,
         sla_value_target,
         sla_value_unit,
-        sla_in_business_hours::boolean as is_sla_in_business_hours,
+        nullif(sla_in_business_hours, '')::boolean as is_sla_in_business_hours,
         case
             when sla_value_unit = 'seconds' then sla_value_target
             when sla_value_unit = 'minutes' then sla_value_target * 60
@@ -41,13 +41,13 @@ with final as (
         -- Dates
 
         -- Timestamps
-        _fivetran_synced
+        inserted_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('google_sheets', 'gsheet_ops_slas_targets') }}
+    from {{ source('google_sheets_inhouse_ingestion', 'gsheet_ops_slas_targets') }}
 )
 
 select *
