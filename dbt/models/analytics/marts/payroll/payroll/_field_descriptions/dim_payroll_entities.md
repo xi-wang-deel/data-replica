@@ -67,3 +67,11 @@ TRUE if the entity's country support vendor integration
 {% docs dim_payroll_entities__has_contract_oid_conversion_enabled %}
 TRUE if the entity's contract oid conversion feature is enabled
 {% enddocs %}
+
+{% docs dim_payroll_entities__has_entity_payroll_component_enabled %}
+TRUE if the entity has payroll component enabled
+{% enddocs %}
+
+{% docs dim_payroll_entities__first_mapped_to_payroll_component_at %}
+The timestamp of when the entity has the their first payroll component mapped
+{% enddocs %}

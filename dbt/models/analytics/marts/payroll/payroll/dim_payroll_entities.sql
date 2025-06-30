@@ -38,6 +38,15 @@ active_entities as (
         and date = current_date - 1
 ),
 
+payroll_comp as (
+    select
+        payroll_legal_entity_id,
+        min(entity_mapped_at) as first_entity_mapped_at
+    from {{ ref('fact_payroll_components') }}
+    where entity_mapped_at is not null
+    group by payroll_legal_entity_id
+),
+
 final as (
     select
         -- IDs
@@ -77,6 +86,7 @@ final as (
             'SG', 'ZA', 'CA'
         ), false)
             as is_payroll_vendor_integration_supported,
+        case when payroll_comp.first_entity_mapped_at is not null then true else false end as has_entity_payroll_component_enabled,
 
         -- Dates
         payment_method_update.switched_to_deel_payment_date,
@@ -84,7 +94,8 @@ final as (
         -- Timestamps
         entities.created_at,
         entities.updated_at,
-        vm.vendor_entity_created_at
+        vm.vendor_entity_created_at,
+        payroll_comp.first_entity_mapped_at as first_mapped_to_payroll_component_at
 
     from entity_settings
         left join entities
@@ -100,8 +111,10 @@ final as (
         left join {{ ref('stg_seeds_countries') }} as countries
             on entities.country_code = countries.alpha_2
         left join {{ ref('stg_deel_payroll_g2n__g2n_settings') }} as gs
-            on entities.legal_entity_id = gs.legal_entity_id
+               on entities.legal_entity_id = gs.legal_entity_id
             and gs.g2n_setting_key = 'EMPLOYEE_ID_CONTRACT_OID_CONVERSION'
+        left join payroll_comp
+            on entity_settings.payroll_legal_entity_id = payroll_comp.payroll_legal_entity_id
 )
 
 select *

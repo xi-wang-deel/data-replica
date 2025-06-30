@@ -560,11 +560,9 @@ quality_join as (
         cre.count_rejection_events,
         coalesce(pc.first_payroll_approved_at is not null or pc.experience_type = 'EOR', false) as was_payroll_cycle_approved,
         rl.cycle_rerun_driver,
-        case
-            when com.first_entity_mapped_at is null then false
-            when com.first_entity_mapped_at > pp.cycle_end_date then false
-            when com.first_entity_mapped_at <= pp.cycle_end_date then true
-        end as has_payroll_component_enabled,
+        not coalesce (com.first_entity_mapped_at is null
+        or pc.expected_payroll_submission_date is null
+        or date_trunc('day', com.first_entity_mapped_at) > pc.expected_payroll_submission_date, false) as has_payroll_component_enabled,
         com.first_entity_mapped_at as first_payroll_component_enabled_at
 
     from
