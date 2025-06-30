@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: dim_wallets_provider_accounts
+    config:
+      group: payments
+    description: |
+      This file is for preparing the raw.deel_wallets.provider_accounts source for downstream data modeling.
+    columns:
+      - name: provider
+        description: |
+          {{ doc("stg_deel_wallets__provider_accounts__provider") }}
+
+      - name: provider_reference
+        description: |
+          {{ doc("stg_deel_wallets__provider_accounts__provider_reference") }}
+
+      - name: provider_beneficiary
+        description: |
+          {{ doc("stg_deel_wallets__provider_accounts__provider_beneficiary") }}
+
+      - name: wallet_provider_account_id
+        description: |
+          {{ doc("stg_deel_wallets__provider_accounts__wallet_provider_account_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_wallets__provider_accounts__currency") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_wallets__provider_accounts__status") }}
+
+      - name: storage_type
+        description: |
+          {{ doc("stg_deel_wallets__provider_accounts__storage_type") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_wallets__provider_accounts__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_wallets__provider_accounts___fivetran_synced") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_wallets__provider_accounts__created_at") }}
+      
