@@ -216,6 +216,29 @@ view: dim_payroll_entities {
     description: "TRUE if the entity has employee id to contract oid conversion enabled"
   }
 
+  dimension: has_entity_payroll_component_enabled {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.has_entity_payroll_component_enabled ;;
+    description: "TRUE if the entity has payroll component enabled"
+  }
+
+  dimension_group: first_mapped_to_payroll_component {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_mapped_to_payroll_component_at ;;
+    description: "The timestamp of the first time the entity is mapped to a payroll component"
+  }
+
+
 #}
 
 ##################
