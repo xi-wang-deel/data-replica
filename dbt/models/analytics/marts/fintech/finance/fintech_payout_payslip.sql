@@ -22,6 +22,7 @@ with final as (
         -- Strings
         payslip_type,
         reconciliation_deel_platform_type,
+        contract_country,
         tms_currency,
         g2n_currency,
         creator_type,

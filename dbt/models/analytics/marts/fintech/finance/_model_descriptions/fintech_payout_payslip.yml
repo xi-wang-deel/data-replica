@@ -45,6 +45,10 @@ models:
         description: |
           {{ doc("int_reconciliation_payslips__reconciliation_id") }}
 
+      - name: contract_country
+        description: |
+          {{ doc("int_contract_country_mapping__contract_country") }}
+
       - name: creator_type
         description: |
           {{ doc("int_reconciliation_payslips__creator_type") }}

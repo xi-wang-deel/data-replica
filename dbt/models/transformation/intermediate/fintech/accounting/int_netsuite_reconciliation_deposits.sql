@@ -596,13 +596,13 @@ final as ( /* add categorical fields and booleans descriptions */
                     source = 'deposit'
                     and is_credited_deposit_fixed = true
                     and (is_same_quarter_deposit_refund = true or is_same_quarter_deposit_refund is null)
-                    then '03.02 platform only | credited'
+                    then '03.03 platform only | credited'
                 when source = 'deposit' and is_credited_deposit_fixed = true and is_same_quarter_deposit_refund = false
-                    then '03.03 platform only | credited | diff quarters'
+                    then '03.04 platform only | credited | diff quarters'
                 when source = 'deposit' and is_refund_statement_with_positive_amount = true
-                    then '03.04 platform only | refunds with positive amount'
-
-                when source = 'deposit' then '03.00 platform only'
+                    then '03.05 platform only | refunds with positive amount'
+                when source = 'deposit' and transaction_type = 'refund' then '03.01 platform only | refund'
+                when source = 'deposit' and transaction_type = 'deposit' then '03.00 platform only | deposit'
                 when source = 'netsuite' and ns_invoice_id is null and transaction_type = 'refund'
                     then '04.02 netsuite only: refund without invoice_id'
                 when source = 'netsuite' and ns_invoice_id is null then '04.02 netsuite only: without invoice_id'

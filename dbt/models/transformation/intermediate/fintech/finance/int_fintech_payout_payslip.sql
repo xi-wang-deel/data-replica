@@ -11,28 +11,36 @@ with reconciliation_payslips as (
     from {{ ref('int_reconciliation_payslips')}}
 ),
 
+int_contracts as (
+    select *
+    from {{ ref('int_contracts')}}
+),
+
 reconciliation_status as (
     select
         case
-            when is_tms_reconciled and payslip_id is null then '0. reconciled; payslip not marked as paid'
-            when is_tms_reconciled and payslip_id is not null and unpaid_amount_lc < 1 then '1. reconciled; payslip ok; amount ok'
-            when is_tms_reconciled and payslip_id is not null and unpaid_amount_lc < 3 then '2. reconciled; payslip ok; amount ok (small diff)'
-            when is_tms_reconciled and payslip_id is not null and payslip_net_pay_lc is not null then '3. reconciled; payslip ok; amount not ok'
-            when
-                is_tms_reconciled and payslip_id is not null and payslip_net_pay_lc is null and payout_request_amount_lc is null
-                then '4. reconciled; payslip ok; netpay null; payout request null;'
-            when
-                is_tms_reconciled and payslip_id is not null and payslip_net_pay_lc is null and payout_request_amount_lc is not null
-                then '5. reconciled; payslip ok; netpay null; payout request not null;'
-            when
-                is_tms_reconciled and reconciliation_deel_platform_id is not null and payslip_net_pay_lc is null
-                then '6. reconciled; with deelplatform_id; without join with payslip'
-            when is_tms_reconciled and reconciliation_deel_platform_id is null then '7. reconciled; without deelplatform_id'
-            when is_tms_reconciled = false or is_tms_reconciled is null then '8. not reconciled'
-        end as payslip_reconciliation_status,
-        *
+            when rp.reconciliation_deel_platform_id is null and rp.payslip_id is not null then '03.01 Payslip only'
+            when rp.is_tms_reconciled and rp.reconciliation_deel_platform_id is null then '04.01 TMS Only | null deel_platform_id'
+            when rp.is_tms_reconciled and rp.payslip_id is null then '04.02 TMS Only | payslip_id not paid or does not exist'
 
-    from reconciliation_payslips
+            when rp.is_tms_reconciled and rp.payslip_id is not null and abs(rp.unpaid_amount_lc) < 1 then '01.01 Match without issues'
+            when rp.is_tms_reconciled and rp.payslip_id is not null and abs(rp.unpaid_amount_lc) < 3 then '01.02 Match without issues | small diff'
+            when rp.is_tms_reconciled and rp.payslip_id is not null and rp.payslip_net_pay_lc is not null then '02.01 Match with issues | amount not ok'
+            when
+                rp.is_tms_reconciled and rp.payslip_id is not null and rp.payslip_net_pay_lc is null and rp.payout_request_amount_lc is null
+                then '02.02 Match with issues | netpay null; payout request null;'
+            when
+                rp.is_tms_reconciled and rp.payslip_id is not null and rp.payslip_net_pay_lc is null and rp.payout_request_amount_lc is not null
+                then '02.03 Match with issues | netpay null; payout request not null;'
+            when rp.is_tms_reconciled = false or rp.is_tms_reconciled is null then '04.03. TMS Only | Not reconciled'
+        end as payslip_reconciliation_status,
+        iff(left(payslip_reconciliation_status, 2) = '01', true, false) as is_amount_consistent,
+        rp.*,
+        c.contract_country
+
+    from reconciliation_payslips as rp
+        left join int_contracts as c
+            on rp.contract_oid = c.contract_oid
 ),
 
 final as (
@@ -50,6 +58,7 @@ final as (
         -- Strings
         payslip_type,
         reconciliation_deel_platform_type,
+        contract_country,
         tms_currency,
         g2n_currency,
         creator_type,
@@ -70,6 +79,7 @@ final as (
         unpaid_amount_lc,
 
         -- Booleans
+        is_amount_consistent,
         is_tms_reconciled,
         is_payroll_test,
         is_duplicate_payslip,
