@@ -509,7 +509,7 @@ invoice_atts as (
         organization_id,
         min(
             iff(is_paid = true and type = 'PAYMENT', paid_at, null)
-        )::date as org_first_payment_date,
+        )::date as org_first_payment_date
     from base_invoices
     group by 1
 ),
@@ -1200,7 +1200,7 @@ final as (
 
         -- Joins on Seeds
         left join {{ ref('stg_seeds_countries') }} as org_country
-            on iae.hq_country_name_enriched = org_country.alpha_2
+            on iae.hq_country_iso_2_enriched = org_country.alpha_2
         left join {{ ref('stg_seeds_countries') }} as client_country
             on ccm.client_legal_entity_country = client_country.alpha_2
         left join {{ ref('stg_seeds_countries') }} as worker_country
