@@ -84,6 +84,6 @@ select
         end || ',\n' ||
     combined_text || '\n\n' ||
     'Consider reaching out to help them complete the setup. ' ||
-    'Feel free to loop in someone from the <@S0882R3L9GU> — or <@U05M68KB188>, <@U08C70ZFSL8> — if helpful.'
+    'Feel free to loop in someone from the <!subteam^S0882R3L9GU> — or <@U05M68KB188>, <@U08C70ZFSL8> — if helpful.'
     as message
 from combined_messages
