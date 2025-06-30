@@ -25,7 +25,7 @@ with final as (
         business_manager_full_name as business_manager_name,
 
         -- Numbers
-        (replace(mrr_local, ',', ''))::float as mrr_in_local_currency,
+        nullif(replace(mrr_local, ',', ''), '')::float as mrr_in_local_currency,
 
         -- Booleans
 
@@ -34,9 +34,9 @@ with final as (
         to_date(expected_go_live_date, 'mon dd, yyyy') as expected_go_live_date,
 
         -- Timestamps
-        _fivetran_synced as fivetran_synced_at
+        inserted_at::timestamp_tz as fivetran_synced_at
 
-    from {{ source('google_sheets', 'payspace_managed_payroll_input') }}
+    from {{ source('google_sheets_inhouse_ingestion', 'payspace_managed_payroll_input') }}
 )
 
 select *
