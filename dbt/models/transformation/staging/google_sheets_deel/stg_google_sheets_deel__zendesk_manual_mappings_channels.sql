@@ -22,7 +22,7 @@ with final as (
         ), 'and '), ')and', ') and') as sql_key
 
     from
-        {{ source('google_sheets', 'data_zendesk_manual_mappings_repository_channels') }}
+        {{ source('google_sheets_inhouse_ingestion', 'data_zendesk_manual_mappings_repository_channels') }}
 )
 
 select * from final
