@@ -19,12 +19,12 @@ with targets as (
         lower(product) as primary_product_code,
         -- Numerics
         coalesce(sqo_target, 0) as opportunities_new_logo_sales_qualified_target,
-        coalesce(mrr_target, 0) as expected_mrr_new_logo_target,
+        coalesce(mrr_target::float, 0) as expected_mrr_new_logo_target,
         null as opportunities_cross_sell_sales_qualified_target,
         null as expected_mrr_cross_sell_target
 
-    from {{ source('google_sheets', 'horseman_subregion_sqo_targets') }}
-    where plan_version = '2024-10-01'
+    from {{ source('google_sheets_inhouse_ingestion', 'horseman_subregion_sqo_targets') }}
+    where to_date(plan_version) = '2024-10-01'
 ),
 
 final as (
