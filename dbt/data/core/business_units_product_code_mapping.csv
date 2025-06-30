@@ -1,5 +1,4 @@
 domain_product_name,primary_product_code,business_unit,is_recurring,is_primary_recurring,product_category_comp,is_product_sor,is_product_credit_eligible
-DHR,,hris,TRUE,TRUE,OTHER,FALSE,TRUE
 EOR,eor,eor,TRUE,TRUE,EOR,FALSE,TRUE
 ESU-L,,expert_services,TRUE,FALSE,ENTITY_SETUP,FALSE,TRUE
 NZL-O-C-Employee enrollment in KiwiSaver,gp,payroll,FALSE,FALSE,,FALSE,FALSE
@@ -149,7 +148,7 @@ PSP-IMP,lp,payroll,FALSE,FALSE,PAYSPACE,FALSE,TRUE
 Implementation_Fees_One_Time,,,FALSE,FALSE,,FALSE,TRUE
 GP_Country_Fee,gp,payroll,TRUE,FALSE,GP,FALSE,TRUE
 GP_Software_Fee,gp,payroll,TRUE,FALSE,GP,FALSE,TRUE
-ATS,,,TRUE,FALSE,DEEL_ATS,TRUE,TRUE
+ATS,ats,hris,TRUE,FALSE,DEEL_ATS,TRUE,TRUE
 HRS_E2E,,,FALSE,FALSE,OTHER,FALSE,TRUE
 U-PLT-DEELIT,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
 U-TS_DEEL_IT,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
@@ -166,7 +165,7 @@ U-PLT-FLT-LAPTOPS,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
 U-PLT-FLT-PHONES,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
 U-PLT-ENTRY,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
 PRECONFIG,it,deel_it,FALSE,FALSE,DEEL_IT,FALSE,FALSE
-WFP,,,TRUE,FALSE,DEEL_WFP,TRUE,TRUE
+WFP,wfp,hris,TRUE,FALSE,DEEL_WFP,TRUE,TRUE
 Deel Compensation,,,TRUE,FALSE,DEEL_COMP,TRUE,TRUE
 U-EP-FP,it,deel_it,TRUE,FALSE,DEEL_IT,FALSE,TRUE
 Global Handware Management,it,deel_it,TRUE,FALSE,,FALSE,FALSE
@@ -440,3 +439,5 @@ PEO_Timeco_Fee,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
 PEO_401k_Establishment_Fee,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
 PEO_Early_Termination_Fee,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
 PEO_Global_rerun,peo,us_services,FALSE,FALSE,OTHER,FALSE,FALSE
+Deel_Talent_EOR,talent,hris,FALSE,FALSE,,FALSE,FALSE
+IC-Deel_Talent,talent,hris,FALSE,FALSE,,FALSE,FALSE
