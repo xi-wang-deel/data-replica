@@ -5380,6 +5380,39 @@ dimension_group: sla_starting_timer{
     Business Owner: jakub.lupa@deel.com"
   }
 
+  dimension: customfield_21069_root_cause {
+    type: string
+    label: "Onboarding - Root Cause"
+    group_label: "Issue Log - Onboarding"
+    sql: ${TABLE}.customfield_21069_root_cause ;;
+    description: "POST Project: -  Root Cause
+    label: Onboarding -Root Cause
+    Source: JIRA - customfield_21069 -
+    Business Owner: marina.lima@deel.com"
+  }
+
+  dimension: customfield_21071_solution_category {
+    type: string
+    label: "Onboarding - Solution Category"
+    group_label: "Issue Log - Onboarding"
+    sql: ${TABLE}.customfield_21071_solution_category ;;
+    description: "POST Project: -  Solution Category
+    label: Onboarding - Solution Category
+    Source: JIRA - customfield_21071_ -
+    Business Owner: marina.lima@deel.com"
+  }
+
+  dimension: customfield_21072_proposed_improvements {
+    type: string
+    label: "Onboarding - Proposed Improvements"
+    group_label: "Issue Log - Onboarding"
+    sql: ${TABLE}.customfield_21072_proposed_improvements ;;
+    description: "POST Project: -  Proposed Improvements
+    label:  Onboarding - Proposed Improvements
+    Source: JIRA - customfield_21072 -
+    Business Owner: marina.lima@deel.com"
+  }
+
   dimension: customfield_16944_onboarding_escalations_category {
     type: string
     label: "Onboarding - Escalations Category"
