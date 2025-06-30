@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: stg_payments__payment_request_activity_logs
+    config:
+      group: payments
+    description: |
+      This staging file is for preparing the raw.deel_payments.payment_request_activity_logs source for downstream data modeling.
+    columns:
+      - name: user_id
+        description: |
+          {{ doc("stg_payments__payment_request_activity_logs__user_id") }}
+      
+      - name: payment_request_id
+        description: |
+          {{ doc("stg_payments__payment_request_activity_logs__payment_request_id") }}
+      
+      - name: activity_log_id
+        description: |
+          {{ doc("stg_payments__payment_request_activity_logs__activity_log_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: message
+        description: |
+          {{ doc("stg_payments__payment_request_activity_logs__message") }}
+      
+      - name: user_name
+        description: |
+          {{ doc("stg_payments__payment_request_activity_logs__user_name") }}
+      
+      - name: action
+        description: |
+          {{ doc("stg_payments__payment_request_activity_logs__action") }}
+      
+      - name: occurrence
+        description: |
+          {{ doc("stg_payments__payment_request_activity_logs__occurrence") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_payments__payment_request_activity_logs__created_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_payments__payment_request_activity_logs___fivetran_synced") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_payments__payment_request_activity_logs__updated_at") }}
