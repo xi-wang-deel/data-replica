@@ -14,45 +14,45 @@ with final as (
         -- Primary Key
 
         -- IDs
-        eid as worker_id,
-        req_id,
+        nullif(eid, '')::number as worker_id,
+        nullif(req_id, '') as req_id,
 
         -- Strings
-        created as created_at,
-        status,
-        key,
-        job_title,
-        summary,
-        country,
-        type_of_change_to_existing_approved_headcount,
-        team_member_full_name,
-        linked_issues,
-        resolved as resolved_at,
-        updated_month,
-        current_department,
-        backfill_type,
-        hiring_manager,
-        region_tech_ as region,
-        reason_for_role,
-        finance_department,
+        nullif(created, '') as created_at,
+        nullif(status, '') as status,
+        nullif(key, '') as key,
+        nullif(job_title, '') as job_title,
+        nullif(summary, '') as summary,
+        nullif(country, '') as country,
+        nullif(type_of_change_to_existing_approved_headcount, '') as type_of_change_to_existing_approved_headcount,
+        nullif(team_member_full_name, '') as team_member_full_name,
+        nullif(linked_issues, '') as linked_issues,
+        nullif(resolved, '') as resolved_at,
+        nullif(updated_month, '') as updated_month,
+        nullif(current_department, '') as current_department,
+        nullif(backfill_type, '') as backfill_type,
+        nullif(hiring_manager, '') as hiring_manager,
+        nullif(region_tech, '') as region,
+        nullif(reason_for_role, '') as reason_for_role,
+        nullif(finance_department, '') as finance_department,
 
         -- Numerics
-        number_of_headcount_requested,
+        number_of_headcount_requested::number as number_of_headcount_requested,
         _row,
-        market_tier,
+        market_tier::number as market_tier,
 
         -- Booleans
 
         -- Dates
 
         -- Timestamps
-        _fivetran_synced
+        inserted_at::timestamp_tz as _fivetran_synced
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('google_sheets', 'ipo_requests') }}
+    from {{ source('google_sheets_inhouse_ingestion', 'ipo_requests') }}
 )
 
 select *
