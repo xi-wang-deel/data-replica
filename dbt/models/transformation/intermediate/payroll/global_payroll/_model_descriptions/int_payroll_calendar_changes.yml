@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: int_payroll_calendar_changes
+    config:
+      group: payroll
+    description:  |
+
+      Intermediate model that flattens the date fields changes from the payroll calendar
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_payroll_calendar_changes__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("int_payroll_calendar_changes__legal_entity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_payroll_calendar_changes__organization_id") }}
+
+      - name: payroll_calendar_change_id
+        description: |
+          {{ doc("int_payroll_calendar_changes__payroll_calendar_change_id") }}
+
+      - name: payroll_calendar_change_request_id
+        description: |
+          {{ doc("int_payroll_calendar_changes__payroll_calendar_change_request_id") }}
+
+      - name: payroll_calendar_id
+        description: |
+          {{ doc("int_payroll_calendar_changes__payroll_calendar_id") }}
+
+      - name: reviewed_by_user_id
+        description: |
+          {{ doc("int_payroll_calendar_changes__reviewed_by_user_id") }}
+
+      - name: change_status
+        description: |
+          {{ doc("int_payroll_calendar_changes__change_status") }}
+
+      - name: changed_field
+        description: |
+          {{ doc("int_payroll_calendar_changes__changed_field") }}
+
+      - name: new_value
+        description: |
+          {{ doc("int_payroll_calendar_changes__new_value") }}
+
+      - name: old_value
+        description: |
+          {{ doc("int_payroll_calendar_changes__old_value") }}
+
+      - name: version
+        description: |
+          {{ doc("int_payroll_calendar_changes__version") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_payroll_calendar_changes__created_at") }}
+
+      - name: reviewed_at
+        description: |
+          {{ doc("int_payroll_calendar_changes__reviewed_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("int_payroll_calendar_changes__updated_at") }}
