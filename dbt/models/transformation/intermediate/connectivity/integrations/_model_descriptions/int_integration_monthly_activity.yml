@@ -58,8 +58,8 @@ models:
               severity: warn
               meta: {'slack_channel_id': 'C089V7M657X'}
           - dbt_expectations.expect_column_unique_value_count_to_be_between:
-              min_value: 740
-              max_value: 1500
+              min_value: 950
+              max_value: 1900
               row_condition: "is_active = true
               and integration_built_by = 'partner'
               and activity_month = date_trunc('month', current_date - interval '1 month')"
