@@ -1090,28 +1090,28 @@ view: dim_ic_contracts {
   }
 
   dimension: compensation_rate {
-    type: string
+    type: number
     group_label: "Employment Terms"
     sql: ${TABLE}.compensation_rate ;;
     description: "The compensation rate (gross value) in contract payment currency"
   }
 
   dimension: compensation_rate_usd {
-    type: string
+    type: number
     group_label: "Employment Terms"
     sql: ${TABLE}.compensation_rate_usd ;;
     description: "The compensation rate (gross value) in USD. The FX rate used for conversion is the most recent value (current_date)"
   }
 
   dimension: annualized_compensation_estimated {
-    type: string
+    type: number
     group_label: "Employment Terms"
     sql: ${TABLE}.annualized_compensation_estimated ;;
     description: "Estimated annual gross compensation, based on compensation and salary scale. For conversion, a year has approximately 52,143 weeks, 12 months and 260 working days. Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based IC contract type and hourly EOR) and CUSTOM compensation scale"
   }
 
   dimension: annualized_compensation_estimated_usd {
-    type: string
+    type: number
     group_label: "Employment Terms"
     sql: ${TABLE}.annualized_compensation_estimated_usd ;;
     description: "The estimated annual gross compensation in USD. The FX rate used for conversion is the most recent value (current_date). Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based IC contract type and hourly EOR) and CUSTOM compensation scale          "
@@ -1170,7 +1170,7 @@ view: dim_ic_contracts {
   }
 
   dimension: paid_work_last_complete_month_amount_usd {
-    type: string
+    type: number
     group_label: "Payments and Invoices"
     sql: ${TABLE}.paid_work_last_complete_month_amount_usd ;;
     description: "Total amount, in USD, paid in the last completed month for each contract. Last completed month will be the month before the month for the current date"
