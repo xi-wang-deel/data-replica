@@ -66,7 +66,7 @@ explore: dim_deelers_categorization {
     view_label: "Deel IT Users"
     type: left_outer
     relationship: one_to_one
-    sql_on: ${fact_deel_it_assignments.user_id} = ${dim_deel_it_users.user_id} ;;
+    sql_on: ${dim_deelers_categorization.work_email} = ${dim_deel_it_users.work_email_address} ;;
     fields: [
       dim_deel_it_users.user_name,
       dim_deel_it_users.work_email_address,
