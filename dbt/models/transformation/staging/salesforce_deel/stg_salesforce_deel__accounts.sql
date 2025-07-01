@@ -117,6 +117,8 @@ with final as (
         bda_account_status_date_c as bda_account_status_date,
         crunchbase_latest_round_date_c as crunchbase_latest_round_date,
         overdue_eor_invoice_expected_payment_c as overdue_eor_invoice_expected_payment_date,
+        last_saa_s_revenue_date_c as last_saas_revenue_date,
+
         -- Timestamps
         created_date as account_created_at,
         -- Demandbase Fields

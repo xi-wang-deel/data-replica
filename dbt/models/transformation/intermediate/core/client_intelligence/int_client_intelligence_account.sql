@@ -78,7 +78,7 @@ revenue_streams as (
 account_last_revenue_date as (
     select
         r.account_id,
-        max(r.revenue_date) as last_revenue_date
+        max(r.revenue_date) as last_saas_revenue_date
     from revenue as r
         inner join revenue_streams as rs
             on r.revenue_stream_id = rs.revenue_stream_id
@@ -117,7 +117,7 @@ final as (
         ics.csm_segment,
         case
             when alrd.account_id is null then 'prospect'
-            when alrd.last_revenue_date >= current_date - interval '180 days' then 'customer'
+            when alrd.last_saas_revenue_date >= current_date - interval '180 days' then 'customer'
             else 'churned'
         end as account_type,
 
@@ -127,7 +127,7 @@ final as (
 
         -- Booleans
         coalesce(gd.is_organization_golden, false) as is_organization_golden,
-        alrd.last_revenue_date
+        alrd.last_saas_revenue_date
 
     from
         accounts as a

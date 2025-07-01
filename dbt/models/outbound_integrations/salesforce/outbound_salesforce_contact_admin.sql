@@ -40,7 +40,7 @@ profiles_deduped as (
         ip.profile_id,
         ip.first_name,
         ip.last_name,
-        ip.email,
+        lower(ip.email) as email,
         ip.phone_number,
         ip.job_title,
         ip.poc_type,
@@ -57,7 +57,7 @@ profiles_deduped as (
         inner join salesforce_accounts as sa
             on aoam.sf_account_id = sa.account_id
     where aoam.sf_account_id is not null
-    qualify row_number() over (partition by ip.email order by ip.profile_priority desc, ip.created_at asc) = 1
+    qualify row_number() over (partition by lower(ip.email) order by ip.profile_priority desc, ip.created_at asc) = 1
 ),
 
 final as (

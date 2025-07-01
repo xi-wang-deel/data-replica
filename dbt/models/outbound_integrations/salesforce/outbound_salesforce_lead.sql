@@ -23,18 +23,21 @@ with salesforce_leads as (
     select
         *,
         upper(mql_product_category) as mql_product_category_adjusted, -- make sure it aligns in the key
-        sales_ready_at::timestamp_ntz(0) as sales_ready_at_ntz,
+        sales_ready_at::date as sales_ready_date,
         {{ dbt_utils.generate_surrogate_key(
-            ['sales_ready_at_ntz', 'sales_accepted_date', 'mql_reason', 'mql_reason_details', 'mql_product_category_adjusted',
+            ['sales_ready_date', 'mql_reason', 'mql_reason_details', 'mql_product_category_adjusted',
             'vendor_department', 'vendor_education', 'vendor_hire_date', 'vendor_job_title', 'vendor_linkedin_url',
             'vendor_location', 'vendor_phone_number', 'vendor_previous_company', 'vendor_seniority', 'vendor_skills']
         ) }} as unique_key
     from {{ ref('stg_salesforce_deel__leads') }}
 ),
 
+-- Only include leads without a converted contact; those cannot be updated on Salesforce
 account_users as (
     select * from {{ ref('int_account_users') }}
-    where lead_id is not null
+    where
+        lead_id is not null
+        and contact_id is null
 ),
 
 primary_products as (
@@ -84,11 +87,11 @@ modified as (
         md.qualifying_event_category as last_marketing_qualified_reason_details,
         md.mql_product_category,
 
-        md.marketing_qualified_at::timestamp_ntz(0) as account_user_last_marketing_qualified_at_ntz,
+        md.marketing_qualified_at::date as account_user_last_marketing_qualified_at_ntz,
         to_varchar(md.marketing_qualified_at, 'yyyy-MM-ddTHH:mi:ss.000000Z') as last_marketing_qualified_at,
         iff(md.first_sales_activity_at >= md.marketing_qualified_at, md.first_sales_activity_at::date, null) as sales_accepted_date,
         {{ dbt_utils.generate_surrogate_key(
-            ['account_user_last_marketing_qualified_at_ntz', 'sales_accepted_date', 'md.marketing_qualified_reason', 'md.qualifying_event_category',
+            ['md.marketing_qualified_at::date', 'md.marketing_qualified_reason', 'md.qualifying_event_category',
             'mql_product_category', 'e.department_enriched', 'e.education_list_enriched', 'e.hire_date_enriched', 'e.job_title_enriched',
             'e.linkedin_profile_url_enriched', 'e.country_enriched', 'e.direct_phone_number_enriched', 'e.previous_accounts_list_enriched',
             'e.management_level_enriched', 'e.skills_list_enriched']

@@ -26,7 +26,7 @@ incoming_events as (
 final as (
     select
         ie.unique_key,
-        au.lead_id,
+        iff(au.contact_id is null, au.lead_id, null) as lead_id,
         au.contact_id,
         ie.event_action,
         ie.event_category,
