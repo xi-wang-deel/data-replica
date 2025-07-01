@@ -11,7 +11,7 @@ with mapping as (
         keyword as keyword,
         primary_product_code,
         business_unit
-    from {{ source('google_sheets', 'search_keywords_product_code_mapping') }}
+    from {{ source('google_sheets_inhouse_ingestion', 'search_keywords_product_code_mapping') }}
 )
 
 select * from mapping
