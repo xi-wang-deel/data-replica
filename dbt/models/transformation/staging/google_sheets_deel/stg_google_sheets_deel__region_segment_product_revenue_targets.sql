@@ -17,9 +17,9 @@ with final as (
         segment,
         product,
         -- Numerics
-        mrr_target as saas_revenue_target
+        nullif(mrr_target, '')::float as saas_revenue_target
     from
-        {{ source('google_sheets', 'region_segment_product_revenue_targets') }}
+        {{ source('google_sheets_inhouse_ingestion', 'region_segment_product_revenue_targets') }}
 )
 
 select *
