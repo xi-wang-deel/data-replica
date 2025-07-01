@@ -8,14 +8,14 @@
 
 with final as (
     select
-        _row as row_id,
+        _row::number as row_id,
         month,
         to_date(month || '-01', 'YYYY-MM-DD') as reporting_month,
         revenue_stream,
-        internal_target,
-        bod_target,
-        _fivetran_synced as data_ingested_at
-    from {{ source('google_sheets', 'revenue_forecast_input') }}
+        nullif(replace(replace(internal_target, '$', ''), ',', ''), '')::float as internal_target,
+        nullif(replace(replace(bod_target, '$', ''), ',', ''), '')::float as bod_target,
+        inserted_at::timestamp_tz as data_ingested_at
+    from {{ source('google_sheets_inhouse_ingestion', 'revenue_forecast_input') }}
 )
 
 select *
