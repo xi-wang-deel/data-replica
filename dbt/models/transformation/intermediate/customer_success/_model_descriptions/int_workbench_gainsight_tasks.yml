@@ -30,9 +30,9 @@ models:
         description: |
           {{ doc("int_workbench_gainsight_tasks__process_completed_at") }}
       
-      - name: is_all_tasks_completed
+      - name: is_all_tasks_completed_without_churn_reason
         description: |
-          {{ doc("int_workbench_gainsight_tasks__is_all_tasks_completed") }}
+          {{ doc("int_workbench_gainsight_tasks__is_all_tasks_completed_without_churn_reason") }}
 
       - name: is_churn_reason_completed
         description: |

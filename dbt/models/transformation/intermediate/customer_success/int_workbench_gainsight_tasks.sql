@@ -56,8 +56,10 @@ workbench_tasks as (
         replace(split(churn_reason, '-')[0], '"', '') as gsc_churn_reason,
         replace(split(churn_reason, '-')[1], '"', '') as gsc_churn_sub_reason,
         process_completed_at,
-        case when total_tasks_sent = 3 and num_completed = 3 then true end as is_all_tasks_completed,
-        case when num_completed = 1 and num_completed_with_churn_reason = 1 then true end as is_churn_reason_completed
+        -- Event for all tasks marked as closed or completed and churn reason not received
+        case when (total_tasks_sent = 3 and num_completed = 3 and churn_reason is null) then true else false end as is_all_tasks_completed_without_churn_reason,
+        -- Event for when churn reason is received in one task
+        case when num_completed_with_churn_reason >= 1 then true else false end as is_churn_reason_completed
     from task_flags
 ),
 
@@ -68,7 +70,7 @@ final as (
         max(gsc_churn_reason) as gsc_churn_reason,
         max(gsc_churn_sub_reason) as gsc_churn_sub_reason,
         max(process_completed_at) as process_completed_at,
-        max(is_all_tasks_completed) as is_all_tasks_completed,
+        max(is_all_tasks_completed_without_churn_reason) as is_all_tasks_completed_without_churn_reason,
         max(is_churn_reason_completed) as is_churn_reason_completed
     from workbench_tasks
     group by 1

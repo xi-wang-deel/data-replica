@@ -561,10 +561,10 @@
         select
             organization_id,
             process_completed_at,
-            is_all_tasks_completed,
+            is_all_tasks_completed_without_churn_reason,
             is_churn_reason_completed,
             f.value as gsid,
-            row_number() over (partition by organization_id order by process_completed_at) AS row_num
+            row_number() over (partition by organization_id order by process_completed_at) as row_num
         from {{ ref('int_workbench_gainsight_tasks') }},
         lateral flatten(input => gsid) f
     ),
@@ -1312,7 +1312,7 @@
         union all
 
         select
-            'GSC CTA GSID completed tasks' as event,
+            'GSC CTA GSID completed tasks without churn reason' as event,
             process_completed_at as timestamp,
             organization_id,
             null as profile_id,
@@ -1323,12 +1323,12 @@
                 'GSID', gsid
             ) as meta_data
         from gsc_churn_project
-        where is_all_tasks_completed = true
+        where is_all_tasks_completed_without_churn_reason = true
 
         union all
 
         select
-            'GSC CTA GSID churn reason' as event,
+            'GSC CTA GSID completed task with churn reason' as event,
             process_completed_at as timestamp,
             organization_id,
             null as profile_id,

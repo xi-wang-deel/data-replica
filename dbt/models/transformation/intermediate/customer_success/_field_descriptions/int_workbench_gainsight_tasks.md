@@ -20,8 +20,8 @@ This is some additional information the client gave for churning.
 This is the moment when the last task of the process was completed.
 {% enddocs %}
 
-{% docs int_workbench_gainsight_tasks__is_all_tasks_completed %}
-Flag to spot if the three tasks of the process have been completed.
+{% docs int_workbench_gainsight_tasks__is_all_tasks_completed_without_churn_reason %}
+Flag to spot if the three tasks of the process have been completed and no churn reason was given.
 {% enddocs %}
 
 {% docs int_workbench_gainsight_tasks__is_churn_reason_completed %}
