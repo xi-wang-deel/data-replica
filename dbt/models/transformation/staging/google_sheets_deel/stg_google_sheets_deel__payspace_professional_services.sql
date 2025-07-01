@@ -23,7 +23,7 @@ with final as (
         requested_consultant as case_owner,
 
         -- Numbers
-        (replace(replace(mrr_local, ')', ''), ',', ''))::float as mrr_in_local_currency,
+        nullif(replace(replace(mrr_local, ')', ''), ',', ''), '')::float as mrr_in_local_currency,
 
         -- Booleans
         case
@@ -32,14 +32,14 @@ with final as (
         end as is_case_closed,
 
         -- Dates
-        to_date(case_created_date_cest, 'mon dd, yyyy') as case_created_date,
-        to_date(start_date_cest, 'mon dd, yyyy') as start_date,
-        to_date(close_date_cest, 'mon dd, yyyy') as close_date,
+        to_date(nullif(case_created_date_cest, ''), 'mon dd, yyyy') as case_created_date,
+        to_date(nullif(start_date_cest, ''), 'mon dd, yyyy') as start_date,
+        to_date(nullif(close_date_cest, ''), 'mon dd, yyyy') as close_date,
 
         -- Timestamps
-        _fivetran_synced as fivetran_synced_at
+        inserted_at::timestamp_tz as fivetran_synced_at
 
-    from {{ source('google_sheets', 'payspace_professional_services_input') }}
+    from {{ source('google_sheets_inhouse_ingestion', 'payspace_professional_services_input') }}
 )
 
 select *
