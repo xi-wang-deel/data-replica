@@ -89,18 +89,41 @@ int_fintech_child_invoices_shield as (
         invoice_id not in (5256848) /*this 2022 invoice has the wrong recipient_legal_entity_id, causing an error in the uniques test*/
 ),
 
+int_child_invoices as (
+    select *
+    from {{ ref('int_child_invoices') }}
+),
+
 int_payment_statements as (
     select *
     from {{ ref('int_payment_statements') }}
+),
+
+int_credit_notes as (
+    select *
+    from {{ ref('int_credit_notes') }}
+),
+
+int_refund_statements as (
+    select *
+    from {{ ref('int_refund_statements') }}
 ),
 
 credit_notes_and_refunds_statements as ( --noqa
     {{ dbt_utils.union_relations([ ref('int_credit_notes'), ref('int_refund_statements') ]) }} --noqa
 ), --noqa
 
-int_refund_statements as (
-    select *
-    from {{ ref('int_refund_statements') }}
+credit_notes_without_refund_statements as (/* list of credit notes with valid child (paid or refunded) without refund statement; excluding shield credit notes*/
+    select cn.invoice_id
+    from int_credit_notes as cn
+        left join int_child_invoices as ci
+            on cn.refund_for = ci.invoice_id
+    where
+        true
+        and cn.status in ('paid', 'processed')
+        and ci.status in ('paid', 'refunded')
+        and cn.parent_invoice_id is null
+        and ci.type not in ('SHIELD_DEPOSIT')
 ),
 
 base_ns as (
@@ -521,10 +544,13 @@ unioned_data_with_invoice_categorization as ( /* bring invoice field to categori
         cb.contract_deposit_balance_lc,
         rf.is_paired as is_refund_tms_paired,
         iff(i.status = 'credited', true, ud.is_credited_deposit) as is_credited_deposit_fixed, /*shield cases where the invoice_id was replaced by the shield_invoice_id*/
-        i.contract_id in (-218) and i.amount > 0 as is_refund_statement_with_positive_amount
+        i.contract_id in (-218) and i.amount > 0 as is_refund_statement_with_positive_amount,
+        cnr.invoice_id is not null as is_credit_note_without_refund_statement
     from unioned_data as ud
         left join int_payment_statements as ps
             on ud.ns_invoice_id = ps.invoice_id
+        left join credit_notes_without_refund_statements as cnr
+            on ud.invoice_id = cnr.invoice_id
         left join stg_deel_public__invoice as i
             on coalesce(ud.invoice_id, ud.ns_invoice_id) = i.invoice_id
         left join deposits_contract_balance as cb
@@ -601,6 +627,8 @@ final as ( /* add categorical fields and booleans descriptions */
                     then '03.04 platform only | credited | diff quarters'
                 when source = 'deposit' and is_refund_statement_with_positive_amount = true
                     then '03.05 platform only | refunds with positive amount'
+                when source = 'deposit' and is_credit_note_without_refund_statement = true
+                    then '03.06 platform only | credit note without refund statement'
                 when source = 'deposit' and transaction_type = 'refund' then '03.01 platform only | refund'
                 when source = 'deposit' and transaction_type = 'deposit' then '03.00 platform only | deposit'
                 when source = 'netsuite' and ns_invoice_id is null and transaction_type = 'refund'
