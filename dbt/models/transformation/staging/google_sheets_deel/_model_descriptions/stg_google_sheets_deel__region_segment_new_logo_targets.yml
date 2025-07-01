@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_google_sheets_deel__region_segment_new_logo_targets
+    config:
+      group: marketing
     description: |
       Data Owner: Petter Premberg, Growth & Revenue
       Slack Channel ID: C04SEHYPA85

@@ -19,7 +19,7 @@ with final as (
         -- Numerics
         coalesce(try_to_numeric(target), 0) as target
     from
-        {{ source('google_sheets', 'region_segment_new_logo_targets') }}
+        {{ source('google_sheets_inhouse_ingestion', 'region_segment_new_logo_targets') }}
 )
 
 select *
