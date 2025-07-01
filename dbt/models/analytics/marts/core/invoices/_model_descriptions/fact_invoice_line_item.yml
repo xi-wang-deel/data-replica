@@ -85,3 +85,11 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("fact_invoice_line_item___fivetran_synced") }}
+
+      - name: conversion_rate
+        description: |
+          {{ doc("int_invoice_line_item__conversion_rate") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("int_invoice_line_item__amount_usd") }}
