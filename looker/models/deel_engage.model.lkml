@@ -254,6 +254,14 @@ explore: dim_deel_engage_companies {
     sql_on: ${hris_profiles.hris_profile_id} =  ${dim_contracts.hris_profile_id} ;;
   }
 
+  join: dim_organization_deel_academy {
+    from: dim_organization
+    view_label: "Organization Dimensions (for Deel Academy use-cases)"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${completions.user_organization_id} = ${dim_organization_deel_academy.organization_id};;
+  }
+
 }
 
 explore: dim_deel_engage_cs_onboarding_organizations {

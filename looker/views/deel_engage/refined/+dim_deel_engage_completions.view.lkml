@@ -68,6 +68,7 @@ view: +dim_deel_engage_completions {
     sql: CASE WHEN ${TABLE}.completable_type = 'Journey' THEN ${TABLE}.completion_id END ;;
     description: "Count of Journey completions"
   }
+
 #}
 
 

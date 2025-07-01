@@ -86,6 +86,25 @@ view: +fact_deel_engage_assignments {
     sql: ${hris_organization_user_id} ;;
     drill_fields: [detail*]
     description: "One user can have multiple worker ids attached to them. Every company id corresponds to a separate company the user might have an account to."
+    value_format_name: decimal_0
+  }
+
+  measure: count_distinct_user_id_with_completion {
+    type: number
+    label: "Count distinct - Users with Completions"
+    sql: count(distinct case when ${completions.percentage} = 100 then ${assignments.hris_organization_user_id} end);;
+    drill_fields: [detail*]
+    description: "Count of unique users with completed assignments."
+    value_format_name: decimal_0
+  }
+
+  measure: perc_user_id_with_completion {
+    type: number
+    label: "% Users with Completions"
+    sql: ${count_distinct_user_id_with_completion} / nullif(${count_distinct_user_id_with_assignment}, 0);;
+    drill_fields: [detail*]
+    description: "Percentage of users with completed assignments."
+    value_format_name: percent_0
   }
 
   measure: assignments_per_worker {
