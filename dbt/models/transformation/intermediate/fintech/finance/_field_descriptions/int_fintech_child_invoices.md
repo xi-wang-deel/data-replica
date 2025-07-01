@@ -427,6 +427,10 @@ Timestamp of when the record was synced via Fivetran, from base_invoices
 Timestamp of when the shield has been issued.
 {% enddocs %}
 
+{% docs int_fintech_child_invoices__service_period_at %}
+Timestamp indicating the service period associated.
+{% enddocs %}
+
 {% docs int_fintech_child_invoices__peo_payroll_cost_lc %}
 Invoice amount (LC) when invoice_line_item = 'PEO_PAYROLL_COST'
 {% enddocs %}

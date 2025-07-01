@@ -99,6 +99,10 @@ models:
       - name: paid_at
         description: |
           {{ doc("stg_deel_public__invoice__paid_at") }}
+        
+      - name: service_period_at
+        description: |
+          {{ doc("int_fintech_child_invoices__service_period_at") }}
 
       - name: _fivetran_synced
         description: |

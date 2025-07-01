@@ -161,6 +161,7 @@ with final as (
         issued_at,
         shield_issued_at,
         paid_at,
+        service_period_at,
         _fivetran_synced
         -- Semi-structured data
     from {{ ref('int_fintech_child_invoices') }}

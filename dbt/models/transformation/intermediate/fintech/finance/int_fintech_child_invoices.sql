@@ -27,7 +27,7 @@ int_contractor_balances_cumulative as (
     select *
     from {{ ref('int_contractor_balances_cumulative') }}
     where
-        transaction_type = 'pay_in'
+        transaction_type = 'pay_in' and contract_contractor_type = 'contractor'
 ),
 
 revenues_base as (
@@ -67,6 +67,14 @@ service_reports as (
     from {{ ref('stg_deel_public__service_reports') }}
     where type in ('global_hr_consulting_project_fee', 'global_hr_consulting_annual_subscription_fee', 'peo_payroll_cost', 'peo_fee')
     group by all
+),
+
+most_recent_service_reports as ( /* select the most recent service report period for each invoice and convert period_id to a date */
+    select
+        to_date(period_id || '-01') as service_period_at,
+        invoice_id
+    from {{ ref('stg_deel_public__service_reports') }}
+    qualify row_number() over (partition by invoice_id order by period_id desc) = 1
 ),
 
 int_contracts as ( /* union deleted contracts to capture contract_type*/
@@ -1049,6 +1057,7 @@ final as (
         i.issued_at,
         i.shield_issued_at,
         i.paid_at,
+        coalesce(sr.service_period_at, i.issued_at) as service_period_at,
         i._fivetran_synced
         -- Semi-structured data
 
@@ -1060,6 +1069,8 @@ final as (
             on i.invoice_id = er.invoice_id
         left join base_tms as tms
             on i.parent_invoice_id = tms.invoice_id
+        left join most_recent_service_reports as sr
+            on i.invoice_id = sr.invoice_id
 )
 
 select *
