@@ -84,9 +84,18 @@ view: rpt_product_pipeline_onboardings_forecast {
 
   dimension: coalesced_onboarding_quantity {
     group_label: "Product Pipeline"
-    description: "Coalesce of gainsight employees onboarded, salesforce first paycycle quantity and salesforce total paycycle quantity"
+    description: "Coalesce of gainsight first paycycle quantity, salesforce first paycycle quantity and salesforce total paycycle quantity"
     type: number
     sql: ${TABLE}.coalesced_onboarding_quantity ;;
+  }
+
+  dimension: activated_contracts_project_duration {
+    group_label: "Product Pipeline"
+    description: "Number of activated contracts within the duration of the success plan (by product):
+* GP, PEO, USP: First Contract Cycle Date (default to First Revenue Date / Activated Date / Created Date) is on the same month or before the month of Actual Go-Live Date (default to Current Expected Go-Live Date / OF Expected Go-Live Date) or Closed Date - whichever is greater.
+* Other: Start Date (default to First Contract Cycle Date / First Revenue Date) is between the first day of the month of Actual Go-Live Date or Closed Date - whichever is lesser - and the last day of the month of Actual Go-Live Date or Closed Date - whichever is greater."
+    type: number
+    sql: ${TABLE}.activated_contracts_project_duration ;;
   }
 
   dimension: num_gp_active_contracts {
@@ -105,7 +114,7 @@ view: rpt_product_pipeline_onboardings_forecast {
 
   dimension: adjusted_quantity {
     group_label: "Product Pipeline"
-    description: "Total number of new onboardings expected for the onboarding project"
+    description: "Total number of new onboardings expected for the onboarding project as of current date"
     type: number
     sql: ${TABLE}.adjusted_quantity ;;
   }
@@ -119,7 +128,7 @@ view: rpt_product_pipeline_onboardings_forecast {
 
   dimension_group: coalesced_go_live {
     group_label: "Product Pipeline"
-    description: "Coalesce of gainsight actual go live date, gainsight planned go live date and salesforce go live date"
+    description: "Coalesce of gainsight actual go live date, gainsight current expected go live date and order form expected go live date"
     type: time
     timeframes: [
       date,
