@@ -7,6 +7,7 @@
 
 with arr_comp as (
     select * from {{ ref('int_sales_my_sales_arrs') }}
+    where credit_status != 'specialist'
 ),
 
 products as (
@@ -28,7 +29,6 @@ first_cred_per_product as (
             on ac.revenue_stream_id = rs.revenue_stream_id
     where
         ac.is_credited
-        and ac.credit_status != 'specialist'
     group by all
 ),
 
@@ -70,14 +70,16 @@ final as ( -- the order here has been requested by the stakeholder
         dateadd(day, credit_window_length, crediting_window_end_) as expansion_crediting_window_end,
         ac.credit_status,
         ac.revenue_stream_id,
+        fcp.first_credit_date is not null as is_first_credit_for_product,
         case
-            when fcp.first_credit_date is not null then 'cross_sell'
+            when is_first_credit_for_product then 'cross_sell'
             else 'existing_product'
         end as revenue_type,
         ac.crediting_value_rule,
         p.primary_product_code,
         dp.partner_relationship_id,
         dp.partner_relationship_name,
+        dp.partner_account_id,
         dp.partner_account_name,
         dp.partner_account_owner_id,
         dp.partner_account_owner_name,
@@ -86,6 +88,7 @@ final as ( -- the order here has been requested by the stakeholder
         dp.partner_type,
         dp.partner_manager_attribution_value,
         ac.is_credited as is_sales_rep_credited,
+        a.segment_rev_ops,
         coalesce(
             p.primary_product_code in ('gp', 'peo', 'usp', 'eng')
             and (
@@ -105,7 +108,7 @@ final as ( -- the order here has been requested by the stakeholder
             when
                 (
                     ac.crediting_date > crediting_window_end_
-                    and fcp.first_credit_date is not null
+                    and is_first_credit_for_product
                     and dp.partner_type != 'Partner - Opportunity Support'
                     and ac.crediting_date <= expansion_crediting_window_end
                 )
@@ -114,8 +117,7 @@ final as ( -- the order here has been requested by the stakeholder
         end as is_partner_credit_due,
         ac.credited_arr,
         ac.credited_mrr,
-        iff(is_partner_credit_due, ac.credited_arr * dp.partner_manager_attribution_value, 0) as partner_crediting_arr,
-        dp.partner_account_id
+        iff(is_partner_credit_due, ac.credited_arr * dp.partner_manager_attribution_value, 0) as partner_crediting_arr
 
     from arr_comp as ac
 
@@ -136,8 +138,6 @@ final as ( -- the order here has been requested by the stakeholder
                 ac.account_id = dp.account_id
                 and ac.crediting_date >= dp.first_credit_from_date
                 and dp.rn_for_distinct_pro = 1
-
-    where ac.credit_status != 'specialist'
 )
 
 select * from final

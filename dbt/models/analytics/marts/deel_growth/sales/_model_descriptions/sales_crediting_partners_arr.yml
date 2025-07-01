@@ -100,9 +100,17 @@ models:
         description: |
           {{ doc("int_sales_crediting_arr__is_credited") }}
 
+      - name: segment_rev_ops
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__segment_rev_ops") }}
+
       - name: is_sor_extension
         description: |
           {{ doc("int_sales_crediting_partners_arr__is_sor_extension") }}
+
+      - name: is_product_first_credit
+        description: |
+          {{ doc("int_sales_crediting_partners_arr__is_first_credit_for_product") }}
 
       - name: is_partner_credit_due
         description: |

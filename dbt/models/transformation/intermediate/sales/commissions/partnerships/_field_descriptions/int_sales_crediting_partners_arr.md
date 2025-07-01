@@ -8,12 +8,16 @@ UID created from the comp arr uid and the pro id
 Look at the first credit date for each revenue_stream_id, if the crediting date for this credit is after that date then stamped with 'existing product' else 'cross sell'
 {% enddocs %}
 
+{% docs int_sales_crediting_partners_arr__is_first_credit_for_product %}
+True if this credit is on the same date as when the primary product was first credited on this account
+{% enddocs %}
+
 {% docs int_sales_crediting_partners_arr__is_partner_credit_due %}
 Boolean to determine if the partner is due credit:
 If is_reseller then true.
 If the credit is a new business credit then true.
 If is_sor_extension then true.
-If the credit is an expansion credit and it's a new product being sold and the partner was involved in sourcing the deal then true.
+If the credit is an expansion credit and it's a new product being sold (is_first_credit_for_product) and the partner was involved in sourcing the deal then true.
 Else false.
 {% enddocs %}
 
