@@ -164,6 +164,7 @@ airflow/dags/*/de_test_dag.py
 
 # dbt
 dbt/.user.yml
+dbt/dbt_internal_packages/
 dbt/logs/
 dbt/target/
 dbt/packages/
