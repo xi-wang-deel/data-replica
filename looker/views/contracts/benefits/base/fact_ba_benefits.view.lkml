@@ -231,7 +231,7 @@ view: fact_ba_benefits {
     description: "Either deleted_at of old benefit (when benefit is changed in admin) or timestamp when a contract is terminated or fixed contract ends. Otherwise null."
     type: time
     timeframes: [date]
-    sql: CAST(${TABLE}."END_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."OFFERING_ENDED_OR_CONTRACT_TERMINATED_AT" AS TIMESTAMP_NTZ) ;;
     hidden: no
   }
   dimension_group: ended_or_opted_out_at {
@@ -281,20 +281,9 @@ view: fact_ba_benefits {
   #   sql: CAST(${TABLE}.billing_ended_at AS TIMESTAMP_NTZ) ;;
   #   description: "The time when the employee benefit billing ended."
   # }
-  dimension: has_admin_benefit_change {
-    type: yesno
-    sql: ${TABLE}."HAS_ADMIN_BENEFIT_CHANGE" ;;
-    description: "Whether the contract have an admin benefit change. It means that benefit type or benefit name has changed at some point."
-    hidden: no
-  }
   dimension: has_employee_disability {
     type: yesno
     sql: ${TABLE}."HAS_EMPLOYEE_DISABILITY" ;;
-  }
-  dimension: is_admin_benefit_change_pre_contract_start_date {
-    description: "Wether this benefit has been changed in admin change and it happened before the employee actual start date"
-    type: yesno
-    sql: ${TABLE}."IS_ADMIN_BENEFIT_CHANGE_PRE_CONTRACT_START_DATE" ;;
   }
   dimension: is_benefit_exception {
     type: yesno
@@ -309,16 +298,6 @@ view: fact_ba_benefits {
   #   type: yesno
   #   sql: ${TABLE}."IS_HSA_COMPATIBLE" ;;
   # }
-  # dimension: is_insurer_list_3_months {
-  #   type: yesno
-  #   sql: ${TABLE}.is_insurer_list_3_months ;;
-  #   description: "Flag (T/F) - indicates if an employee benefits is currently active or was active in the last 3 months."
-  # }
-  dimension: is_insurer_list {
-    type: yesno
-    sql: ${TABLE}.is_insurer_list ;;
-    description: "Flag (T/F) - indicates if an employee benefits is currently active."
-  }
   dimension: provider_country {
     type: string
     sql: ${TABLE}."PROVIDER_COUNTRY" ;;
@@ -336,7 +315,7 @@ view: fact_ba_benefits {
     description: "Either actual start date for employee OR new offered Date (created_at) as a result of an admin benefit change"
     type: time
     timeframes: [date]
-    sql: CAST(${TABLE}."START_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."OFFERED_OR_CONTRACT_STARTED_AT" AS TIMESTAMP_NTZ) ;;
     hidden: no
   }
   dimension: status {
@@ -385,12 +364,6 @@ view: fact_ba_benefits {
     type:  number
     sql: ${TABLE}.total_annual_contribution ;;
     description: "Total annual contribution calculated as employee total contribution + client total contribution."
-  }
-  dimension: confirmed_end_date_dd_mm_yyyy {
-    group_label: "dd-mm-yyyy"
-    type: string
-    sql: concat(split_part(${end_at_date}, '-', 3), '-', split_part(${end_at_date}, '-', 2), '-', split_part(${end_at_date}, '-', 1));;
-    description: "End date of benefit in the form dd-mm-yyyy"
   }
   dimension: is_active_offering {
     type:  yesno

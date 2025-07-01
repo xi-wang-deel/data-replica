@@ -177,7 +177,10 @@
 {% enddocs %}
 
 {% docs int_ba_benefits__employee_period_contribution %}
-"Employee period contribution in local currency. Corresponds to Standard Monthly Cost of Plan in Deel Admin."
+Employee period contribution in local currency. Corresponds to Standard Monthly Cost of Plan in Deel Admin.
+
+Note that this column has a known issue where much of the time, it actually corresponds to the TOTAL added contribution by the employee plus the client.
+These cases are best evaluated on a case-by-case basis.
 {% enddocs %}
 
 {% docs int_ba_benefits__employee_selected_benefit_type %}
@@ -205,7 +208,12 @@
 {% enddocs %}
 
 {% docs int_ba_benefits__employee_total_contribution %}
-"This is the annual value the employee committed to pay for the benefit. This total is the result of adding all employee periodical contributions over a full year duration. Corresponds to Current Cycle Cost of Plan in Deel Admin."
+This is the annual value the employee committed to pay for the benefit. 
+This total is the result of adding all employee periodical contributions over a full year duration. 
+Corresponds to Current Cycle Cost of Plan in Deel Admin.
+
+Note that this column has a known issue where much of the time, it actually corresponds to the TOTAL added contribution by the employee plus the client.
+These cases are best evaluated on a case-by-case basis.
 {% enddocs %}
 
 {% docs int_ba_benefits__has_admin_benefit_change %}
@@ -245,11 +253,15 @@
 {% enddocs %}
 
 {% docs int_ba_benefits__status %}
-"Current termination status"
+Status of the benefit. 
 {% enddocs %}
 
 {% docs int_ba_benefits__total_period_contribution %}
-"Client period contribution + employee period contribution in local currency"
+Client period contribution + employee period contribution in local currency.
+
+Note that employee contribution columns have a known case wherein sometimes, they correspond to the TOTAL contribution of the employee plus client.
+Therefore, this column may sometimes double-count client contributions.
+These are best evaluated on a case-by-case basis.
 {% enddocs %}
 
 {% docs int_ba_benefits__benefit_enrollment_window_ends_at %}
@@ -273,10 +285,12 @@
 {% enddocs %}
 
 {% docs int_ba_benefits__deleted_at %}
-"Timestamp when record was deleted"
+Timestamp when record was deleted.
+This is only valid for records before January 20, 2025 (the date of the bitemporal refactor). 
+Nonetheless, the field is kept here as it may contain useful information.
 {% enddocs %}
 
-{% docs int_ba_benefits__end_at %}
+{% docs int_ba_benefits__offering_ended_or_contract_terminated_at %}
 End date of the client offering of the benefit. 
 This has a value when the client stops offering the benefit or the contract ends.
 This does NOT have a value when the employee opted out, but the benefit is still being offered by the client.
@@ -289,16 +303,15 @@ This has a value when the client stops offering the benefit, the contract ends, 
 {% enddocs %}
 
 {% docs int_ba_benefits__ended_at %}
-Timestamp when the employee opted-out of the benefit
+Timestamp when the employee opted-out of the benefit.
+Specifically, this is the date of the ingest that configured the employee as opted-out on the Deel platform. 
+It may be later than the actual opt-out date seen from the provider's / broker's side.
 {% enddocs %}
 
 {% docs int_ba_benefits__estimated_opted_out_at %}
-Last day of the previous month from opt-out date
-{% enddocs %}
-
-{% docs int_ba_benefits__enrolled_at %}
-The time from the moment the Employee enrolls into an offered benefit.
-This is missing for most records and is therefore not currently reliable.
+Last day of the previous month from opt-out date.
+Since there may be a delay between the real-life opted-out date and the ingest date (given by opted_out_at),
+this is our best guess at estimating the real-opted out date without crossing-over to the next month.
 {% enddocs %}
 
 {% docs int_ba_benefits__first_billing_at %}
@@ -309,8 +322,8 @@ This is missing for most records and is therefore not currently reliable.
 "Flag (T/F) - indicates if a benefit record was altered before contract start date."
 {% enddocs %}
 
-{% docs int_ba_benefits__start_at %}
-"Contract start date"
+{% docs int_ba_benefits__offered_or_contract_started_at %}
+Latest date between the benefit offering date and the contract start date.
 {% enddocs %}
 
 {% docs int_ba_benefits__updated_at %}
@@ -319,6 +332,10 @@ This is missing for most records and is therefore not currently reliable.
 
 {% docs int_ba_benefits__total_annual_contribution %}
 "Total annual contribution calculated as employee total contribution + client total contribution."
+
+Note that employee contribution columns have a known case wherein sometimes, they correspond to the TOTAL contribution of the employee plus client.
+Therefore, this column may sometimes double-count client contributions.
+These are best evaluated on a case-by-case basis.
 {% enddocs %}
 
 {% docs int_ba_benefits__is_ben_admin %}
@@ -344,12 +361,22 @@ Proxy surrogate key used to distinguish unique benefit enrollments.
 This is created using a combo of contract_id, benefit_id, and offered_at
 {% enddocs %}
 
-{% docs int_ba_benefits__estimated_enrolled_at %}
-More reliable estimate of when the contract enrolled to the benefit. 
-This is obtained by getting the first historical timestamp when the benefit had status = 'ENROLLED'
+{% docs int_ba_benefits__enrolled_at %}
+Estimate of when the contract enrolled to the benefit. 
+For GP contracts enrolled after October 2025, this is accurate to the actual enrollment date.
+For all other cases, this is obtained by getting the first historical timestamp when the benefit had status = 'ENROLLED'.
+In either case, this is a generally reliable timestamp.
 {% enddocs %}
 
 {% docs int_ba_benefits__is_benefit_exception %}
 Indicates if the benefit was offered by an org with discrimination on, i.e. an org that is not required to offer the 
 same benefit to all employees.
+{% enddocs %}
+
+{% docs int_ba_benefits__is_client_selected_provider_administered_by_deel %}
+Flag indicating if client-selected provider is administered by Deel in BenAdmin.
+{% enddocs %}
+
+{% docs int_ba_benefits__is_employee_selected_provider_administered_by_deel %}
+Flag indicating if employee-selected provider is administered by Deel in BenAdmin.
 {% enddocs %}

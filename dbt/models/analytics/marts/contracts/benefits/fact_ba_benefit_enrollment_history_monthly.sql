@@ -1,4 +1,4 @@
--- fact_ba_benefit_enrollment_history.sql
+-- fact_ba_benefit_enrollment_history_monthly.sql
 
 {{ config(
     materialized = 'view',
@@ -44,10 +44,10 @@ with final as (
         month,
 
         -- Timestamps
-        estimated_enrolled_at,
+        enrolled_at,
         contract_end_at
 
-    from {{ ref('int_ba_benefit_enrollment_history') }}
+    from {{ ref('int_ba_benefit_enrollment_history_monthly') }}
 )
 
 select *

@@ -32,8 +32,8 @@ select
     ec.company_name as organization_name,
     baben.client_selected_provider_name as health_provider,
     baben.client_selected_plan_name as health_plan,
-    baben.start_at as benefit_start_date,
-    baben.end_at as confirmed_benefit_end_date,
+    baben.offered_or_contract_started_at as benefit_start_date,
+    baben.offering_ended_or_contract_terminated_at as confirmed_benefit_end_date,
     baben.provider_custom_status as status,
 
     -- Personal details

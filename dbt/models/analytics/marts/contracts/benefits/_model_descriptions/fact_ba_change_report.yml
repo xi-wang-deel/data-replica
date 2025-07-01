@@ -6,7 +6,10 @@ models:
       group: contracts
     description:  |
 
-      This model model for Looker usage based on int_ba_benefits_change_report model
+      A modified version of fact_ba_benefits, which was originally created for some legacy reports and still has Looker use cases today.
+      Essentially take the data in int_ba_benefits, unions it with data on each benefit's dependents, and then applies custom logic
+      for specialized fields like change_type (JOINER, LEAVER, etc.) and change_event (NEW_HIRE, OPEN_ENROLLMENT, etc). 
+      Also surfaces some individual information on each employee and dependent.
 
     columns:
       - name: unique_key
@@ -136,9 +139,9 @@ models:
         description: |
           {{ doc("int_ba_benefits_change_report__enrollment_status") }}
 
-      - name: benefit_effective_date
+      - name: first_billing_at
         description: |
-          {{ doc("int_ba_benefits_change_report__benefit_effective_date") }}
+          {{ doc("int_ba_benefits_change_report__first_billing_at") }}
 
       - name: benefit_end_date
         description: |
@@ -230,8 +233,72 @@ models:
 
       - name: effective_from
         description: |
-          {{ doc("int_ba_contract_benefits_history_unified__effective_from") }}
+          {{ doc("int_ba_benefit_history_changelog__effective_from") }}
 
       - name: effective_to
         description: |
-          {{ doc("int_ba_contract_benefits_history_unified__effective_to") }}
+          {{ doc("int_ba_benefit_history_changelog__effective_to") }}
+
+      - name: union_table
+        description: |
+          {{ doc("int_ba_benefits_change_report__union_table") }}
+
+      - name: change_event
+        description: |
+          {{ doc("int_ba_benefits_change_report__change_event") }}
+
+      - name: relation_type
+        description: |
+          {{ doc("int_ba_benefits_change_report__relation_type") }}
+
+      - name: is_client_selected_provider_administered_by_deel
+        description: |
+          {{ doc("int_ba_benefits__is_client_selected_provider_administered_by_deel") }}
+
+      - name: employee_selected_provider_currency
+        description: |
+          {{ doc("int_ba_benefits__employee_selected_provider_currency") }}
+
+      - name: employee_selected_plan_name
+        description: |
+          {{ doc("int_ba_benefits__employee_selected_plan_name") }}
+
+      - name: client_total_contribution
+        description: |
+          {{ doc("int_ba_benefits__client_total_contribution") }}
+
+      - name: total_annual_contribution
+        description: |
+          {{ doc("int_ba_benefits__total_annual_contribution") }}
+
+      - name: beneficiary_amount
+        description: |
+          {{ doc("stg_deel_benefits__benefit_dependents__benefit_percent") }}
+
+      - name: dependent_benefit_amount
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefit_dependents__dependent_benefit_amount") }}
+
+      - name: employment_start
+        description: |
+          {{ doc("fact_ba_change_report__employment_start") }}
+
+      - name: employment_end
+        description: |
+          {{ doc("fact_ba_change_report__employment_end") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("int_ba_benefits__updated_at") }}
+
+      - name: enrolled_at
+        description: |
+          {{ doc("int_ba_benefits__enrolled_at") }}
+
+      - name: coverage_start_at
+        description: |
+          {{ doc("int_ba_benefits__coverage_start_at") }}
+
+      - name: billing_ended_at
+        description: |
+          {{ doc("int_ba_benefits__billing_ended_at") }}

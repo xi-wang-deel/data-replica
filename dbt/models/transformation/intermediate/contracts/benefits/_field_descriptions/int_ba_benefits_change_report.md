@@ -20,10 +20,6 @@ Employee profiel id
 Admin contract oid
 {% enddocs %}
 
-{% docs int_ba_benefits_change_report__relation_type %}
-Employee or Dependent
-{% enddocs %}
-
 {% docs int_ba_benefits_change_report__first_name %}
 First name of employee/dependent
 {% enddocs %}
@@ -116,8 +112,8 @@ Salary currency of employee/dependent
 Benefit enrollment status
 {% enddocs %}
 
-{% docs int_ba_benefits_change_report__benefit_effective_date %}
-Effective date of the benefit
+{% docs int_ba_benefits_change_report__first_billing_at %}
+Corresponds to the first billing date of the benefit
 {% enddocs %}
 
 {% docs int_ba_benefits_change_report__benefit_end_date %}
@@ -167,3 +163,14 @@ Client period contribution + employee period contribution
 Unique key made of benefit_contract_id, contract_id, social_security_number, relation_type
 {% enddocs %}
 
+{% docs int_ba_benefits_change_report__union_table %}
+Indicator of whether the row comes from the main benefits table (CONTRACT_BENEFIT) or the dependents table (DEPENDENT)
+{% enddocs %}
+
+{% docs int_ba_benefits_change_report__change_event %}
+The event corresponding to the change. Either NEW_HIRE, QLE, or OPEN_ENROLLMENT
+{% enddocs %}
+
+{% docs int_ba_benefits_change_report__relation_type %}
+EMPLOYEE if the row corresponds to the enrolled employee, otherwise one of the following dependent values: SPOUSE, CHILD, BENEFICIARY
+{% enddocs %}

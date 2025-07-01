@@ -24,8 +24,8 @@ with deel_invoice as (
 fact_ba_benefits as (
     select
         contract_id,
-        min(start_at) as benefits_start_at,
-        min(end_at) as benefits_end_at,
+        min(offered_or_contract_started_at) as benefits_start_at,
+        min(offering_ended_or_contract_terminated_at) as benefits_end_at,
         count(distinct client_selected_plan_name) > 1 as has_many_benefits_plans,
         array_agg(distinct client_selected_plan_name) as client_selected_plan_name_array,
         client_selected_plan_name_array[0]::string as client_selected_plan_name,

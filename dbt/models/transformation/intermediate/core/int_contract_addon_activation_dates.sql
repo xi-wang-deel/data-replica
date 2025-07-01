@@ -157,9 +157,9 @@ benefits as (
         benefits.ba_contract_benefit_id::string as product_id,
         'benefits' as product_type,
         'ongoing' as service_type,
-        coalesce(benefits.end_at is null and current_date > benefits.start_at, false) as is_active,
-        benefits.start_at::timestamp_ntz as activated_at,
-        benefits.end_at::timestamp_ntz as deactivated_at
+        coalesce(benefits.ended_or_opted_out_at is null and current_date > benefits.enrolled_at, false) as is_active,
+        benefits.enrolled_at::timestamp_ntz as activated_at,
+        benefits.ended_or_opted_out_at::timestamp_ntz as deactivated_at
     from
         {{ ref('int_ba_benefits') }} as benefits
         left join {{ ref('stg_deel_public__contract') }} as contract

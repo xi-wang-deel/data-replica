@@ -1,7 +1,16 @@
 # stg_deel_benefits__contract_benefits
 
 {% docs  stg_deel_benefits__contract_benefits__ba_contract_benefit_id %}
-Id of the ContractBenefit.
+Unique ID of the Contract Benefit. 
+
+For Contract Benefits created before January 20 2025, this is the true unique ID. 
+A single Contract Benefit changes over time.
+
+For Contract Benefits created after Jaunary 20 2025, this ID represents a "snapshot" of a contract's enrollment to a benefit.
+A single benefit enrollment is represented by multiple Contract Benefit ID's as it changes.
+
+Therefore, the "true" unique key for benefit enrollments is the enrollment_to_employee_selection_id.
+This field is present in int_ba_benefit_history_changelog, int_ba_benefits, and all other downstream models.
 {% enddocs %}
 
 {% docs  stg_deel_benefits__contract_benefits__selected_benefit_provider_id %}
@@ -21,11 +30,21 @@ The open enrollment through which the benefit was offered.
 {% enddocs %}
 
 {% docs  stg_deel_benefits__contract_benefits__rejection_reason %}
-The reason why the benefit was rejected.
+The reason why the benefit was rejected. Only applies to GP contracts
 {% enddocs %}
 
 {% docs  stg_deel_benefits__contract_benefits__status %}
-ContractBenefit status.
+Contract Benefit Status. Can take the following values: 
+
+AWAITING_ENROLLMENT - Enrollment is pending
+AWAITING_CONTRACT_ACTIVATION - Contract start/activation is pending
+OPTED_OUT - Employee opted-out of the benefit
+EXPIRED - Benefit offer has expired
+ENROLLED - Benefit is enrolled
+NOT_ENROLLED - Benefit is no longer enrolled. Note that this status doesn't exist in the RAW data. Rather, we give status this value
+when the raw status is ENROLLED but the benefit has been deleted or ended.
+TERMINATED - New status (confirm with Benefits tech team)
+
 {% enddocs %}
 
 {% docs  stg_deel_benefits__contract_benefits__client_contribution_type %}
@@ -37,11 +56,16 @@ This is the total value the client committed to pay for the employee benefit. Th
 {% enddocs %}
 
 {% docs  stg_deel_benefits__contract_benefits__employee_total_contribution %}
-This is the anual value the employee committed to pay for the benefit. This total is the result of adding all employee periodical contributions over a full year duration.
+This is the annual value the employee committed to pay for the benefit. 
+This total is the result of adding all employee periodical contributions over a full year duration. 
+Corresponds to Current Cycle Cost of Plan in Deel Admin.
+
+Note that this column has a known issue where much of the time, it actually corresponds to the TOTAL added contribution by the employee plus the client.
+These cases are best evaluated on a case-by-case basis.
 {% enddocs %}
 
 {% docs  stg_deel_benefits__contract_benefits__ended_at %}
-The time since the benefit completed its cycle and is no longer available for the user.
+Timestamp when the employee opted-out of the benefit.
 {% enddocs %}
 
 {% docs  stg_deel_benefits__contract_benefits__enrolled_at %}
@@ -86,4 +110,10 @@ ID indicating the type of benefit (Healthcare, Life Insurance, etc.)
 
 {% docs  stg_deel_benefits__contract_benefits__event_id %}
 ID indicating the event during which the benefit was offered
+{% enddocs %}
+
+{% docs stg_deel_benefits__contract_benefits__created_at %}
+Timestamp when the Contract Benefit was created. 
+Note that for benefits created after January 20 2025, this is when the current "snapshot" of the benefit's data was 
+created - not the creation of the benefit itself.
 {% enddocs %}

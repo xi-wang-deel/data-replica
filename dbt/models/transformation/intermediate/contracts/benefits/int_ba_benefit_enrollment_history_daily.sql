@@ -7,8 +7,8 @@
     tags = ['daily', 'eor']
 ) }}
 
--- General Logic of the model: 
--- Get the full history from int_ba_contract_benefits_history_unified, which acts as a changelog.
+-- General Logic of the model:
+-- Get the full history from int_ba_benefit_history_changelog, which acts as a changelog.
 -- Convert this changelog into a full date spine per benefit by getting the last available value in the changelog per date.
 -- For example: If the changelog has records on June 1 and July 15, all dates in between (June 2, June 3 and so on) will
 -- take the values from June 1.
@@ -45,13 +45,13 @@ benefits_history as (
         unique_key,
         contract_id,
         contract_oid,
-        estimated_enrolled_at,
+        enrolled_at,
         status,
         offered_at,
         employee_period_contribution,
         employee_total_contribution,
         client_total_contribution
-    from {{ ref('int_ba_contract_benefits_history_unified') }}
+    from {{ ref('int_ba_benefit_history_changelog') }}
     {% if is_incremental() %}
         where effective_from::date between (select max(date) from {{ this }}) and current_date
 
@@ -69,7 +69,7 @@ benefits_history as (
             unique_key,
             contract_id,
             contract_oid,
-            estimated_enrolled_at,
+            enrolled_at,
             status,
             offered_at,
             employee_period_contribution,
@@ -151,11 +151,11 @@ final as (
         hist.ba_contract_benefit_id,
         k.employee_selected_provider_id,
         hist.client_selected_provider_id,
-        hist.unique_key as history_unique_key, -- TO-DO: Rename (e.g. changelog_unique_key)
+        hist.unique_key as changelog_unique_key,
         k.contract_id,
         hist.contract_oid,
         c.organization_id,
-        hist.estimated_enrolled_at,
+        hist.enrolled_at,
         c.contract_type_main as contract_type,
         case -- Modifications to status
             when
@@ -207,7 +207,7 @@ select
     contract_id,
     contract_oid,
     organization_id,
-    history_unique_key,
+    changelog_unique_key,
 
     -- Strings
     contract_type,
@@ -225,7 +225,7 @@ select
     date,
 
     -- Timestamps
-    estimated_enrolled_at,
+    enrolled_at,
     offered_at,
     effective_from,
     effective_to

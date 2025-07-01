@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: int_ba_benefit_history_changelog
+    config:
+      group: eor
+    description:  |
+
+      Table containing unified history of all changes to Contract's enrollments to Benefits.
+      Each row represents a different state of a Contract Benefit.
+      
+      Records from before January 20, 2025 are taken from our historical snapshots maintained since August 2023.
+      Records from after January 20, 2025 are taken straight from the contract_benefits table on Postgres, which now serves
+      as a changelog table in itself.
+
+    columns:
+
+      - name: unique_key
+        description: |
+          {{ doc("int_ba_benefit_history_changelog__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: ba_contract_benefit_id
+        description: |
+          {{ doc("int_ba_benefit_history_changelog__ba_contract_benefit_id") }}
+
+      - name: enrollment_id
+        description: |
+          {{ doc("int_ba_benefit_history_changelog__enrollment_id") }}
+
+      - name: enrollment_to_employee_selection_id
+        description: |
+          {{ doc("int_ba_benefit_history_changelog__enrollment_to_employee_selection_id") }}
+
+      - name: effective_from
+        description: |
+          {{ doc("int_ba_benefit_history_changelog__effective_from") }}
+
+      - name: effective_to
+        description: |
+          {{ doc("int_ba_benefit_history_changelog__effective_to") }}
+
+      - name: source
+        description: |
+          {{ doc("int_ba_benefit_history_changelog__source") }}
+
+      - name: offering_ended_at
+        description: |
+          {{ doc("int_ba_benefit_history_changelog__offering_ended_at") }}
+
+      - name: benefit_id
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefits__benefit_id") }}
+
+      - name: employee_selected_provider_id
+        description: |
+          {{ doc("int_ba_benefits__employee_selected_provider_id") }}
+
+      - name: client_selected_provider_id
+        description: |
+          {{ doc("int_ba_benefits__client_selected_provider_id") }}

@@ -1,12 +1,10 @@
--- int_ba_contract_benefits_history_unified
+-- int_ba_benefit_history_changelog
 
 {{ config(
     materialized = 'table',
     schema = 'contracts',
     tags = ['hourly', 'eor']
 ) }}
-
--- TO-DO: Consider renaming this to changelog
 
 -- Table logic: Unify snapshots from before the bi-temporal re-factor on Jan 20, 2025
 -- with records from after the re-factor
@@ -101,10 +99,10 @@ main_union as (
         cb.cover_dependents,
         -- Dates
         -- Timestamps
-        cb.ended_at, -- TO-DO: Rename to opted_out_at or something to that effect
+        cb.ended_at as opted_out_at,
         cb.created_at,
         cb.updated_at,
-        cb.enrolled_at, -- TO-DO: Maybe consolidated with estimated_enrolled_at
+        cb.enrolled_at as enrolled_at_raw,
         cb.deleted_at,
         cb.benefit_enrollment_window_starts_at,
         cb.benefit_enrollment_window_ends_at,
@@ -295,13 +293,14 @@ final as (
         -- Dates
         -- Timestamps
         min_bitemporal.estimated_enrolled_at,
-        main_union.ended_at,
-        main_union.created_at,
-        main_union.updated_at,
+        main_union.enrolled_at_raw,
         case
-            when lower(main_union.contract_type) = 'gp' and main_union.created_at >= '2024-11-01' then main_union.enrolled_at
+            when lower(main_union.contract_type) = 'gp' and main_union.created_at >= '2024-11-01' then main_union.enrolled_at_raw
             else min_bitemporal.estimated_enrolled_at
         end as enrolled_at,
+        main_union.opted_out_at,
+        main_union.created_at,
+        main_union.updated_at,
         main_union.deleted_at,
         main_union.benefit_enrollment_window_starts_at,
         main_union.benefit_enrollment_window_ends_at,

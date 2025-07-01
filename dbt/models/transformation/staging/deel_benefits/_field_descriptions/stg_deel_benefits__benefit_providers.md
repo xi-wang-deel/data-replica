@@ -33,7 +33,7 @@ The value of the eligibility rule. For example, if the eligibility rule is NUMBE
 {% enddocs %}
 
 {% docs  stg_deel_benefits__benefit_providers__is_administered_by_deel %}
-Flag indicates if provider is administered by Deel in BanAdmin.
+Flag indicating if provider is administered by Deel in BenAdmin.
 {% enddocs %}
 
 {% docs  stg_deel_benefits__benefit_providers__is_active %}

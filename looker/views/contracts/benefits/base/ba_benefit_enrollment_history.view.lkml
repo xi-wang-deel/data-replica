@@ -1,7 +1,7 @@
 view: ba_benefit_enrollment_history {
   sql_table_name:
-    -- if dev -- dev_analytics.benefits.fact_ba_benefit_enrollment_history
-    -- if prod -- analytics.benefits.fact_ba_benefit_enrollment_history
+    -- if dev -- dev_analytics.benefits.fact_ba_benefit_enrollment_history_monthly
+    -- if prod -- analytics.benefits.fact_ba_benefit_enrollment_history_monthly
     ;;
 
 ##################
@@ -184,7 +184,7 @@ view: ba_benefit_enrollment_history {
       quarter,
       year
     ]
-    sql: ${TABLE}.estimated_enrolled_at ;;
+    sql: ${TABLE}.enrolled_at ;;
     description: "Estimated enrollment date of the benefit.
     Obtained by getting the datetime of the first snapshot in which the benefit was enrolled."
   }

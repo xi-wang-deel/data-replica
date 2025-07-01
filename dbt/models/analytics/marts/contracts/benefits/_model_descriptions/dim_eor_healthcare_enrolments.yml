@@ -7,7 +7,10 @@ models:
     description:  |
         Dev Owner: None
         
-        Table contains info about health enrollments per contract, personal info required by provider and unisure columns. Each new enrollment (followed by status change) and unenrollment is captured.
+        Specialized "legacy" report that is still used today to automate some send-outs via Airflow to several different providers.
+        Snapshot table that is essentially another variation of fact_ba_benefits.
+        It contains info about health enrollments per contract, personal info required by provider and unisure columns. 
+        Each new enrollment (followed by status change) and unenrollment is captured.
 
     columns:
       - name: primary_key

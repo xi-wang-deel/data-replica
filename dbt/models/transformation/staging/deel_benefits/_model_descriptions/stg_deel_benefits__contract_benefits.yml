@@ -99,3 +99,7 @@ models:
       - name: event_id
         description: |
           {{ doc("stg_deel_benefits__contract_benefits__event_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefits__created_at") }}

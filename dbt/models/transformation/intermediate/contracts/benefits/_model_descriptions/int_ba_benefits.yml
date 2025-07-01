@@ -5,20 +5,27 @@ models:
     config:
       group: contracts
     description:  |
-        Dev Owner: Diego Segovia
+      Main analytical table containing data on individual benefit enrollments.
+      Each row represents a contract's enrollment to a distinct benefit that was offered by the client and then confirmed/selected by the employee.
+      Thus, the unique key of this table is the enrollment_to_employee_selection_id, which accounts for all of these factors. 
+      
+      For example: If an employee is enrolled to a benefit, opts-out, then re-enrolls to the exact same benefit, this benefit only has 1 row.
+      But if an employee is enrolled to a benefit and then changes their plan selection to another plan, the 2 benefit plans will be on separate rows.
+      Similarly, the employee is re-offered a separate benefit by the client (even if it is the same benefit type or provider), the 2 benefits will be on separate rows.
+      
 
 
     columns:
       - name: ba_contract_benefit_id
         description: |
-          {{ doc("int_ba_benefits__ba_contract_benefit_id") }}
+          {{ doc("stg_deel_benefits__contract_benefits__ba_contract_benefit_id") }}
         data_tests:
           - unique
           - not_null
 
       - name: enrollment_to_employee_selection_id
         description: |
-          {{ doc("int_ba_contract_benefits_history_unified__enrollment_to_employee_selection_id") }}
+          {{ doc("int_ba_benefit_history_changelog__enrollment_to_employee_selection_id") }}
         data_tests:
           - unique
           - not_null
@@ -257,11 +264,11 @@ models:
 
       - name: rejection_reason
         description: |
-          {{ doc("int_ba_benefits__rejection_reason") }}
+          {{ doc("stg_deel_benefits__contract_benefits__rejection_reason") }}
 
       - name: status
         description: |
-          {{ doc("int_ba_benefits__status") }}
+          {{ doc("stg_deel_benefits__contract_benefits__status") }}
 
       - name: total_period_contribution
         description: |
@@ -285,27 +292,27 @@ models:
 
       - name: created_at
         description: |
-          {{ doc("int_ba_benefits__created_at") }}
+          {{ doc("stg_deel_benefits__contract_benefits__created_at") }}
 
       - name: deleted_at
         description: |
           {{ doc("int_ba_benefits__deleted_at") }}
 
-      - name: end_at
+      - name: ended_or_opted_out_at
         description: |
-          {{ doc("int_ba_benefits__end_at") }}
+          {{ doc("int_ba_benefits__ended_or_opted_out_at") }}
 
-      - name: ended_at
+      - name: offering_ended_or_contract_terminated_at
         description: |
-          {{ doc("int_ba_benefits__ended_at") }}
+          {{ doc("int_ba_benefits__offering_ended_or_contract_terminated_at") }}
+
+      - name: offering_ended_at
+        description: |
+          {{ doc("int_ba_benefit_history_changelog__offering_ended_at") }}
 
       - name: opted_out_at
         description: |
-          {{ doc("int_ba_benefits__ended_at") }}
-
-      - name: ended_at
-        description: |
-          {{ doc("int_ba_benefits__estimated_opted_out_at") }}
+          {{ doc("stg_deel_benefits__contract_benefits__ended_at") }}
 
       - name: enrolled_at
         description: |
@@ -319,9 +326,9 @@ models:
         description: |
           {{ doc("int_ba_benefits__is_admin_benefit_change_pre_contract_start_date") }}
 
-      - name: start_at
+      - name: offered_or_contract_started_at
         description: |
-          {{ doc("int_ba_benefits__start_at") }}
+          {{ doc("int_ba_benefits__offered_or_contract_started_at") }}
 
       - name: updated_at
         description: |
@@ -363,9 +370,9 @@ models:
         description: |
           {{ doc("stg_deel_benefits__contract_benefit_offerings__offered_at") }}
 
-      - name: estimated_enrolled_at
+      - name: estimated_opted_out_at
         description: |
-          {{ doc("int_ba_benefits__estimated_enrolled_at") }}
+          {{ doc("int_ba_benefits__estimated_opted_out_at") }}
 
       - name: is_benefit_exception
         description: |
@@ -375,10 +382,18 @@ models:
         description: |
           {{ doc("deel_public_organization__legal_company_name_clean") }}
 
+      - name: is_client_selected_provider_administered_by_deel
+        description: |
+          {{ doc("int_ba_benefits__is_client_selected_provider_administered_by_deel") }}
+
+      - name: is_employee_selected_provider_administered_by_deel
+        description: |
+          {{ doc("int_ba_benefits__is_employee_selected_provider_administered_by_deel") }}
+
       - name: effective_from
         description: |
-          {{ doc("int_ba_contract_benefits_history_unified__effective_from") }}
+          {{ doc("int_ba_benefit_history_changelog__effective_from") }}
 
       - name: effective_to
         description: |
-          {{ doc("int_ba_contract_benefits_history_unified__effective_to") }}
+          {{ doc("int_ba_benefit_history_changelog__effective_to") }}

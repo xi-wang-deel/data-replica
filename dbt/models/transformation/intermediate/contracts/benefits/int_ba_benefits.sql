@@ -23,7 +23,7 @@ ba_contract_benefits_pre_filter as (
             partition by enrollment_id
             order by source_custom_order asc, effective_from desc, effective_to desc nulls first
         ) as event_rn -- Row number when NOT considering employee-selected provider. This will be used to filter null cases before enrollment. (see next CTE)
-    from {{ ref('int_ba_contract_benefits_history_unified') }}
+    from {{ ref('int_ba_benefit_history_changelog') }}
     -- Use this qualify to obtain only the most recent row per enrollment
     qualify row_number() over (
         partition by
@@ -204,9 +204,9 @@ main_join as (
 
         -- Strings
 
-        -- end_at is not a string, but needed for other columns
-        -- TO-DO: Rename?
-        least_ignore_nulls(ba_contract_benefits.offering_ended_at, ba_contract_benefits.effective_to, contracts.contract_end_date) as end_at,
+        -- This is not a string, but needed for other columns
+        least_ignore_nulls(ba_contract_benefits.offering_ended_at, ba_contract_benefits.effective_to, contracts.contract_end_date)
+            as offering_ended_or_contract_terminated_at,
 
         iff(contracts.eor_contract_id is not null, 'EOR', ba_contract_benefits.contract_type) as contract_type,
         ba_contract_benefits.rejection_reason,
@@ -250,8 +250,8 @@ main_join as (
         ba_contract_benefits.contribution_period,
         ba_contract_benefits.client_contribution_type,
         case
-            when end_at is null or end_at > current_date() then 'Active'
-            when end_at <= current_date() then 'Terminated'
+            when offering_ended_or_contract_terminated_at is null or offering_ended_or_contract_terminated_at > current_date() then 'Active'
+            when offering_ended_or_contract_terminated_at <= current_date() then 'Terminated'
             else 'Inactive'
         end as provider_custom_status,
         concat(coalesce(contracts.legal_company_name_clean, ''), ' - ', coalesce(split_part(client_selected_plan_name, ' ', 1), ''))
@@ -282,41 +282,6 @@ main_join as (
         csp_plan.is_hsa_compatible,
         ba_contract_benefits.is_employee_tobacco_user,
         ba_contract_benefits.has_employee_disability,
-        iff(
-            max(ba_contract_benefits.deleted_at) over (
-                partition by ba_contract_benefits.contract_id, csp.benefit_type, csp.benefit_name
-                order by ba_contract_benefits.created_at asc
-            ) is not null, true, false
-        ) as has_admin_benefit_change, --TO-DO: Change logic and confirm usage with stakeholders
-        iff(
-            ba_contract_benefits.deleted_at < to_timestamp_ntz(contracts.start_date), true, false
-        ) as is_admin_benefit_change_pre_contract_start_date, --TO-DO: Check this after checking above field
-        (
-            end_at >= current_date() - interval '3 month'
-            or contracts.status in ('in_progress', 'processing_payment')
-            or (
-                contracts.status in ('completed', 'cancelled', 'user_cancelled')
-                and contracts.actual_end_date >= current_date() - interval '3 month'
-            )
-        )
-        and contracts.client_sign_sow_at is not null
-        and contracts.deel_sign_sow_at is not null
-        and contracts.deel_countersign_ea_at is not null
-        and contracts.employee_sign_ea_at is not null
-            as is_insurer_list_3_months, -- TO-DO: Check if we already attempted to use is_fully_countersigned before. Also, re-factor to just use is_insurer_list
-        (
-            end_at >= current_date()
-            or contracts.status in ('in_progress', 'processing_payment')
-            or (
-                contracts.status in ('completed', 'cancelled', 'user_cancelled')
-                and contracts.actual_end_date >= current_date()
-            )
-        )
-        and contracts.client_sign_sow_at is not null
-        and contracts.deel_sign_sow_at is not null
-        and contracts.deel_countersign_ea_at is not null
-        and contracts.employee_sign_ea_at is not null
-            as is_insurer_list, -- TO-DO: Check if we already attempted to use is_fully_countersigned before
         coalesce(
             ba_contract_benefits.contract_type != 'EOR'
             or csp.is_administered_by_deel = true
@@ -333,26 +298,16 @@ main_join as (
 
         -- Timestamps
         ba_contract_benefits.offered_at,
-        ba_contract_benefits.ended_at as opted_out_at, -- TO-DO: Re-factor to remove redundancy
-        dateadd(day, -1, date_trunc('month', ba_contract_benefits.ended_at)) as estimated_opted_out_at,
-        ba_contract_benefits.ended_at, -- TO-DO: Rename
+        ba_contract_benefits.opted_out_at,
+        dateadd(day, -1, date_trunc('month', ba_contract_benefits.opted_out_at)) as estimated_opted_out_at,
         ba_contract_benefits.created_at,
         ba_contract_benefits.updated_at,
         ba_contract_benefits.enrolled_at,
-        ba_contract_benefits.estimated_enrolled_at,
         ba_contract_benefits.deleted_at,
-        greatest_ignore_nulls(ba_contract_benefits.offered_at, contracts.start_date) as start_at,
-        --         iff(
-        --             ba_contract_benefits.estimated_enrolled_at is not null -- If the benefit has been enrolled
-        --             or ( -- Or the contract start date / offering date is in the future and the benefit has not been opted-out / expired
-        --                 greatest_ignore_nulls(ba_contract_benefits.offered_at, contracts.start_date)::date > current_date
-        --                 and ba_contract_benefits.status not in ('OPTED_OUT_PENDING_PROCESS', 'OPTED_OUT', 'EXPIRED')
-        --             ),
-        --             greatest_ignore_nulls(ba_contract_benefits.offered_at, contracts.start_date), -- Then return the greatest between offering / contract start date
-        --             null
-        --         ) as start_at, -- Name can be misleading because it implies enrollment. Name change in-progress in another re-factoring PR
+        greatest_ignore_nulls(ba_contract_benefits.offered_at, contracts.start_date) as offered_or_contract_started_at,
+        ba_contract_benefits.offering_ended_at,
         least_ignore_nulls(
-            ba_contract_benefits.offering_ended_at, ba_contract_benefits.effective_to, contracts.contract_end_date, ba_contract_benefits.ended_at
+            ba_contract_benefits.offering_ended_at, ba_contract_benefits.effective_to, contracts.contract_end_date, ba_contract_benefits.opted_out_at
         ) as ended_or_opted_out_at,
         ba_contract_benefits.benefit_enrollment_window_starts_at,
         ba_contract_benefits.benefit_enrollment_window_ends_at,
@@ -361,10 +316,9 @@ main_join as (
         ba_contract_benefits.billing_ended_at,
         ba_contract_benefits.effective_from,
         ba_contract_benefits.effective_to,
-        to_char(end_at, 'DD-MM-YYYY') as confirmed_end_date_dd_mm_yyyy, -- Double-check this; was incorrectly using start date
         case
-            when date_part(day, start_at) = 1 then start_at::date
-            else date_trunc(month, dateadd(month, 1, start_at))::date
+            when date_part(day, offered_or_contract_started_at) = 1 then offered_or_contract_started_at::date
+            else date_trunc(month, dateadd(month, 1, offered_or_contract_started_at))::date
         end as eligibility_start_date,
         last_day(least_ignore_nulls(ba_contract_benefits.offering_ended_at, contracts.contract_end_date), month)::date as eligibility_end_date,
 
@@ -421,6 +375,7 @@ final as (
         enrollment_id,
         enrollment_to_employee_selection_id,
         contract_id,
+        contract_oid,
         event_id,
         benefit_id,
         client_selected_provider_id,
@@ -453,11 +408,11 @@ final as (
         employee_contribution_type,
         contribution_period,
         client_contribution_type,
-        provider_custom_status,
         benefit_class,
         participation,
         employee_participation,
         rejection_reason,
+        provider_custom_status,
 
         -- Numerics
         client_contribution_value,
@@ -482,36 +437,30 @@ final as (
         is_hsa_compatible,
         is_employee_tobacco_user,
         has_employee_disability,
-        has_admin_benefit_change,
-        is_admin_benefit_change_pre_contract_start_date,
-        is_insurer_list_3_months,
-        is_insurer_list,
         is_ben_admin,
         is_benefit_mandatory,
-        does_allow_dependents, --Rename?
-        cover_all, --Rename?
-        cover_dependents, --Rename?
+        does_allow_dependents, -- TO-DO: Rename?
+        cover_all, -- TO-DO: Rename?
+        cover_dependents, -- TO-DO: Rename?
         is_benefit_exception,
 
         -- Timestamps
-        end_at,
+        offering_ended_or_contract_terminated_at,
         offered_at,
-        ended_at,
         opted_out_at,
         estimated_opted_out_at,
+        offering_ended_at,
         created_at,
         updated_at,
         enrolled_at,
-        estimated_enrolled_at,
         deleted_at,
-        start_at,
+        offered_or_contract_started_at,
         ended_or_opted_out_at,
         benefit_enrollment_window_starts_at,
         benefit_enrollment_window_ends_at,
         first_billing_at,
         coverage_start_at,
         billing_ended_at,
-        confirmed_end_date_dd_mm_yyyy,
         eligibility_start_date,
         eligibility_end_date,
         effective_from,

@@ -1,4 +1,4 @@
--- int_ba_benefit_enrollment_history
+-- int_ba_benefit_enrollment_history_monthly
 
 {{ config(
     materialized = 'table',
@@ -77,7 +77,7 @@ monthly_active_contracts as (
 final as (
 
     select distinct
-        month,
+        hist.month,
         hist.enrollment_to_employee_selection_id,
         hist.enrollment_id,
         hist.ba_contract_benefit_id,
@@ -96,7 +96,7 @@ final as (
                 then c.end_date
             else contract_end_at_estimated
         end as contract_end_at,
-        hist.estimated_enrolled_at,
+        hist.enrolled_at,
         hist.contract_type,
         hist.status,
         c_stg.country,
@@ -106,7 +106,7 @@ final as (
             b.benefit_name,
             b.benefit_type
         ) as benefit_type_final,
-        coalesce(hist.employee_selected_provider_id, hist.client_selected_provider_id) as ba_benefit_provider_id, -- TO-DO: Check if this is needed
+        coalesce(hist.employee_selected_provider_id, hist.client_selected_provider_id) as ba_benefit_provider_id,
         b.benefit_provider_name,
         hist.is_offered,
         act.contract_id is not null as is_active,
@@ -124,10 +124,10 @@ final as (
             hist.status = 'ENROLLED'
             and not (datediff(
                 month,
-                coalesce(int_b.estimated_enrolled_at, '2000-01-01'),
+                coalesce(int_b.enrolled_at, '2000-01-01'),
                 coalesce(int_b.ended_or_opted_out_at, '2100-01-01')
             ) = 1
-            and hist.month != date_trunc(month, int_b.estimated_enrolled_at)),
+            and hist.month != date_trunc(month, int_b.enrolled_at)),
             total_period_contribution_final * p.premium_percent,
             null
         ) as revenue_share_amount,
@@ -196,7 +196,7 @@ select
     month,
 
     -- Timestamps
-    estimated_enrolled_at,
+    enrolled_at,
     contract_end_at
 
 from final

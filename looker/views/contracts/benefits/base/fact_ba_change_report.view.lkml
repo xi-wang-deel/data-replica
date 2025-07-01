@@ -314,7 +314,7 @@ view: fact_ba_change_report {
       quarter,
       year
     ]
-    sql: ${TABLE}.benefit_end_date ;;
+    sql: ${TABLE}.ended_or_opted_out_at ;;
     description: "Benefit end date as per benefits admin table"
   }
 
@@ -330,7 +330,7 @@ view: fact_ba_change_report {
       quarter,
       year
     ]
-    sql: ${TABLE}.benefit_effective_date ;;
+    sql: ${TABLE}.first_billing_at ;;
     description: "The time when the employee benefit billing started."
   }
 

@@ -72,13 +72,12 @@ with final as (
 
         -- Dates
         coalesce(pii.dob, ben.birth_date) as birth_date,
-        ben.benefit_effective_date,
-        ben.benefit_end_date,
+        ben.first_billing_at,
         ben.qle_date,
 
         -- Timestamps
-        coalesce(pii.employment_start_date, ben.start_at) as employment_start,
-        coalesce(pii.employment_end_date, ben.end_at) as employment_end,
+        coalesce(pii.employment_start_date, ben.offered_or_contract_started_at) as employment_start,
+        coalesce(pii.employment_end_date, ben.offering_ended_or_contract_terminated_at) as employment_end, -- TO-DO: Double-check if this logic is correct
         ben.created_at,
         ben.updated_at,
         ben.enrolled_at,

@@ -1,0 +1,112 @@
+version: 2
+
+models:
+  - name: fact_ba_benefit_enrollment_history_monthly
+    config:
+      group: contracts
+    description:  |
+        Dev Owner: None
+        
+        Contains monthly history of enrolled benefits and their respective contributions and revenue shares. 
+        This revenue history is estimated based on existing snapshots of benefit enrollments. Some discrepancies/inaccuracies are expected.
+
+    columns:
+
+      - name: unique_key
+        description: |
+          {{ doc("int_ba_benefit_enrollment_history_monthly__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: ba_contract_benefit_id
+        description: |
+          {{ doc("int_ba_benefit_enrollment_history_monthly__ba_contract_benefit_id") }}
+        data_tests:
+          - not_null
+
+      - name: month
+        description: |
+          {{ doc("int_ba_benefit_enrollment_history_monthly__month") }}
+        data_tests:
+          - not_null
+
+      - name: ba_benefit_provider_id
+        description: |
+          {{ doc("int_ba_benefit_enrollment_history_monthly__ba_benefit_provider_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_ba_benefit_enrollment_history_monthly__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_ba_benefit_enrollment_history_monthly__contract_oid") }}
+
+      - name: benefit_provider_name
+        description: |
+          {{ doc("int_ba_benefit_enrollment_history_monthly__benefit_provider_name") }}
+
+      - name: benefit_type
+        description: |
+          {{ doc("int_ba_benefit_enrollment_history_monthly__benefit_type") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("int_ba_benefit_enrollment_history_monthly__contract_type") }}
+
+      - name: country
+        description: |
+          {{ doc("int_ba_benefit_enrollment_history_monthly__country") }}
+
+      - name: currency
+        description: |
+          {{ doc("int_ba_benefit_enrollment_history_monthly__currency") }}
+
+      - name: employee_period_contribution
+        description: |
+          {{ doc("int_ba_benefit_enrollment_history_monthly__employee_period_contribution") }}
+
+      - name: client_total_contribution
+        description: |
+          {{ doc("int_ba_benefit_enrollment_history_monthly__client_total_contribution") }}
+
+      - name: premium_percent
+        description: |
+          {{ doc("int_ba_benefit_enrollment_history_monthly__premium_percent") }}
+
+      - name: revenue_share_amount
+        description: |
+          {{ doc("int_ba_benefit_enrollment_history_monthly__revenue_share_amount") }}
+
+      - name: revenue_share_amount_usd
+        description: |
+          {{ doc("int_ba_benefit_enrollment_history_monthly__revenue_share_amount_usd") }}
+
+      - name: status
+        description: |
+          {{ doc("int_ba_benefit_enrollment_history_monthly__status") }}
+
+      - name: total_period_contribution
+        description: |
+          {{ doc("int_ba_benefit_enrollment_history_monthly__total_period_contribution") }}
+
+      - name: total_period_contribution_usd
+        description: |
+          {{ doc("int_ba_benefit_enrollment_history_monthly__total_period_contribution_usd") }}
+
+      - name: is_offered
+        description: |
+          {{ doc("int_ba_benefit_enrollment_history_monthly__is_offered") }}
+
+      - name: is_active
+        description: |
+          {{ doc("int_ba_benefit_enrollment_history_monthly__is_active") }}
+
+      - name: contract_end_at
+        description: |
+          {{ doc("int_ba_benefit_enrollment_history_monthly__contract_end_at") }}
+
+      - name: estimated_enrolled_at
+        description: |
+          {{ doc("int_ba_benefit_enrollment_history_monthly__estimated_enrolled_at") }}

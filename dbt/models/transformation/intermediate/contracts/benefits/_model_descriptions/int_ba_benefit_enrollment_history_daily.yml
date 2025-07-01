@@ -8,89 +8,135 @@ models:
         Dev Owner: None
         
         Contains daily history of enrolled benefits. 
-        This contains one row per day per benefit for every day, unlike int_ba_contract_benefits_history_unified which only acts as a "changelog"
+        This contains one row per day per benefit for every day, unlike int_ba_benefit_history_changelog which only contains rows corresponding to changes in each benefit.
+        For example, if a benefitfac is changed on June 1 and again on July 15, this table will contain one row per day from June 1 to July 15 and onward.
+        Meanwhile, int_ba_benefit_history_changelog will only contain rows on June 1 and July 15.
 
     columns:
 
       - name: unique_key
         description: |
-          {{ doc("fact_ba_benefit_enrollment_history__unique_key") }}
+          {{ doc("int_ba_benefit_enrollment_history_monthly__unique_key") }}
         data_tests:
           - unique
           - not_null
 
       - name: ba_contract_benefit_id
         description: |
-          {{ doc("fact_ba_benefit_enrollment_history__ba_contract_benefit_id") }}
+          {{ doc("int_ba_benefit_enrollment_history_monthly__ba_contract_benefit_id") }}
         data_tests:
           - not_null
 
       - name: date
         description: |
-          {{ doc("fact_ba_benefit_enrollment_history__month") }}
+          {{ doc("int_ba_benefit_enrollment_history_monthly__month") }}
         data_tests:
           - not_null
 
       - name: ba_benefit_provider_id
         description: |
-          {{ doc("fact_ba_benefit_enrollment_history__ba_benefit_provider_id") }}
+          {{ doc("int_ba_benefit_enrollment_history_monthly__ba_benefit_provider_id") }}
 
       - name: contract_id
         description: |
-          {{ doc("fact_ba_benefit_enrollment_history__contract_id") }}
+          {{ doc("int_ba_benefit_enrollment_history_monthly__contract_id") }}
 
       - name: contract_oid
         description: |
-          {{ doc("fact_ba_benefit_enrollment_history__contract_oid") }}
+          {{ doc("int_ba_benefit_enrollment_history_monthly__contract_oid") }}
 
       - name: benefit_provider_name
         description: |
-          {{ doc("fact_ba_benefit_enrollment_history__benefit_provider_name") }}
+          {{ doc("int_ba_benefit_enrollment_history_monthly__benefit_provider_name") }}
 
       - name: benefit_type
         description: |
-          {{ doc("fact_ba_benefit_enrollment_history__benefit_type") }}
+          {{ doc("int_ba_benefit_enrollment_history_monthly__benefit_type") }}
 
       - name: contract_type
         description: |
-          {{ doc("fact_ba_benefit_enrollment_history__contract_type") }}
+          {{ doc("int_ba_benefit_enrollment_history_monthly__contract_type") }}
 
       - name: country
         description: |
-          {{ doc("fact_ba_benefit_enrollment_history__country") }}
+          {{ doc("int_ba_benefit_enrollment_history_monthly__country") }}
 
       - name: currency
         description: |
-          {{ doc("fact_ba_benefit_enrollment_history__currency") }}
+          {{ doc("int_ba_benefit_enrollment_history_monthly__currency") }}
 
       - name: employee_period_contribution
         description: |
-          {{ doc("fact_ba_benefit_enrollment_history__employee_period_contribution") }}
+          {{ doc("int_ba_benefit_enrollment_history_monthly__employee_period_contribution") }}
 
       - name: client_total_contribution
         description: |
-          {{ doc("fact_ba_benefit_enrollment_history__client_total_contribution") }}
+          {{ doc("int_ba_benefit_enrollment_history_monthly__client_total_contribution") }}
 
       - name: status
         description: |
-          {{ doc("fact_ba_benefit_enrollment_history__status") }}
+          {{ doc("int_ba_benefit_enrollment_history_monthly__status") }}
 
       - name: total_period_contribution
         description: |
-          {{ doc("fact_ba_benefit_enrollment_history__total_period_contribution") }}
+          {{ doc("int_ba_benefit_enrollment_history_monthly__total_period_contribution") }}
 
       - name: is_offered
         description: |
-          {{ doc("fact_ba_benefit_enrollment_history__is_offered") }}
+          {{ doc("int_ba_benefit_enrollment_history_monthly__is_offered") }}
 
       - name: is_active
         description: |
-          {{ doc("fact_ba_benefit_enrollment_history__is_active") }}
+          {{ doc("int_ba_benefit_enrollment_history_monthly__is_active") }}
 
       - name: contract_end_at
         description: |
-          {{ doc("fact_ba_benefit_enrollment_history__contract_end_at") }}
+          {{ doc("int_ba_benefit_enrollment_history_monthly__contract_end_at") }}
 
       - name: estimated_enrolled_at
         description: |
-          {{ doc("fact_ba_benefit_enrollment_history__estimated_enrolled_at") }}
+          {{ doc("int_ba_benefit_enrollment_history_monthly__estimated_enrolled_at") }}
+
+      - name: enrollment_id
+        description: |
+          {{ doc("int_ba_benefit_history_changelog__enrollment_id") }}
+
+      - name: enrollment_to_employee_selection_id
+        description: |
+          {{ doc("int_ba_benefit_history_changelog__enrollment_to_employee_selection_id") }}
+
+      - name: benefit_id
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefits__benefit_id") }}
+
+      - name: employee_selected_provider_id
+        description: |
+          {{ doc("int_ba_benefits__employee_selected_provider_id") }}
+
+      - name: client_selected_provider_id
+        description: |
+          {{ doc("int_ba_benefits__client_selected_provider_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_hris_profiles__organization_id") }}
+
+      - name: changelog_unique_key
+        description: |
+          {{ doc("int_ba_benefit_enrollment_history_daily__changelog_unique_key") }}
+
+      - name: employee_total_contribution
+        description: |
+          {{ doc("int_ba_benefits__employee_total_contribution") }}
+
+      - name: offered_at
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefit_offerings__offered_at") }}
+
+      - name: effective_from
+        description: |
+          {{ doc("int_ba_benefit_history_changelog__effective_from") }}
+
+      - name: effective_to
+        description: |
+          {{ doc("int_ba_benefit_history_changelog__effective_to") }}
