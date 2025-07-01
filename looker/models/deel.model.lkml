@@ -132,6 +132,7 @@ include: "/looker/views/fintech/treasury/*/*fact_treasury_reconciliations.view.l
 include: "/looker/views/fintech/treasury/*/*fact_treasury_transactions.view.lkml"
 include: "/looker/views/fintech/treasury/*/*sardine_transaction_logs.view.lkml"
 include: "/looker/views/fintech/treasury/*/*dim_treasury_account.view.lkml"
+include: "/looker/views/fintech/payments/*/*dim_payment_request_activity_logs.view.lkml"
 
 include: "../views/ops/admin/*/*dim_country_assignments.view.lkml"
 include: "../views/ops/admin/*/*dim_entity_assignments.view.lkml"
@@ -594,6 +595,13 @@ explore: fact_payment_requests {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_payment_requests.package_id} = ${peo_packages_funding.payment_package_id} ;;
+  }
+  join: dim_payment_request_activity_logs {
+    from: dim_payment_request_activity_logs
+    view_label: "Payment Request Activity Logs"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payment_requests.request_id} = ${dim_payment_request_activity_logs.payment_request_id} ;;
   }
 }
 
