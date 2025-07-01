@@ -97,8 +97,12 @@ view: +reconciliation_account_receivable {
         adjusted_parent_fintech_invoice_payment_status,
         days_due_to_paid,
         aging_category,
+        source_platform_and_netsuite,
+        match_case_description,
         platform_amount_usd,
         platform_amount_lc,
+        platform_ar_amount_usd,
+        platform_ar_amount_lc,
         netsuite_amount_max_date_usd,
         netsuite_amount_max_date_lc,
         is_written_off,
@@ -110,6 +114,8 @@ view: +reconciliation_account_receivable {
         updated_raw,
         parent_transaction_created_raw,
         parent_paid_raw,
+        due_date,
+        parent_due_date,
         adjusted_parent_transaction_created_raw,
         adjusted_parent_paid_raw,
         credit_note_after_max_date_issued_raw
@@ -545,10 +551,10 @@ view: +reconciliation_account_receivable {
     type: number
     group_label: "Aging metrics"
     sql: case
-            when ${source_platform_ar} = 'platform_unpaid' then datediff('day', ${due_date}, least(coalesce(${paid_raw}, current_date()), {% parameter age_as_of_date_parameter %}))
-            when ${source_platform_ar} = 'tms_paid_after_date' then datediff('day', ${due_date}, least(coalesce(${parent_transaction_created_raw}, current_date()), {% parameter age_as_of_date_parameter %}))
-            when ${source_platform_ar} = 'tms_unpaid' then datediff('day', ${due_date}, least(coalesce(${adjusted_parent_paid_raw}, current_date()), {% parameter age_as_of_date_parameter %}))
-            when ${source_platform_ar} = 'tms_unpaid_shield' then datediff('day', ${due_date}, least(coalesce(${parent_paid_raw}, current_date()), {% parameter age_as_of_date_parameter %}))
+            when ${source_platform_ar} = 'platform_unpaid' then datediff('day', coalesce(${due_date}, ${parent_due_date}), least(coalesce(${paid_raw}, current_date()), {% parameter age_as_of_date_parameter %}))
+            when ${source_platform_ar} = 'tms_paid_after_date' then datediff('day', coalesce(${due_date}, ${parent_due_date}), least(coalesce(${parent_transaction_created_raw}, current_date()), {% parameter age_as_of_date_parameter %}))
+            when ${source_platform_ar} = 'tms_unpaid' then datediff('day', coalesce(${due_date}, ${parent_due_date}), least(coalesce(${adjusted_parent_paid_raw}, current_date()), {% parameter age_as_of_date_parameter %}))
+            when ${source_platform_ar} = 'tms_unpaid_shield' then datediff('day', coalesce(${due_date}, ${parent_due_date}), least(coalesce(${parent_paid_raw}, current_date()), {% parameter age_as_of_date_parameter %}))
          end ;;
     description: "Number of days between due date and payment."
     drill_fields: [detail*]
@@ -558,18 +564,13 @@ view: +reconciliation_account_receivable {
     type: string
     group_label: "Aging metrics"
     sql: case
-            when ${due_date} is null then '08. Missing due date'
-            when ${days_due_to_paid} < 0 then '01. < 0'
+            when coalesce(${due_date}, ${parent_due_date}) is null then '07. Missing due date'
+            when ${days_due_to_paid} < 0 then '01. < 0 - Current'
             when ${days_due_to_paid} <= 30 then '02. 0-30'
             when ${days_due_to_paid} <= 60 then '03. 31-60'
             when ${days_due_to_paid} <= 90 then '04. 61-90'
-            when ((${source_platform_ar} = 'platform_unpaid' and ${paid_raw} is null)
-                  or (${source_platform_ar} = 'tms_paid_after_date' and ${parent_transaction_created_raw} is null)
-                  or (${source_platform_ar} = 'tms_unpaid' and ${adjusted_parent_paid_raw} is null)
-                  or (${source_platform_ar} = 'tms_unpaid_shield' and ${parent_paid_raw} is null))
-              then '06. Unpaid as of date'
             when ${days_due_to_paid} > 90 then '05. 90+'
-            else '07. Others'
+            else '06. Others'
          end ;;
     description: "Agging categories based on days due to paid."
     drill_fields: [detail*]
