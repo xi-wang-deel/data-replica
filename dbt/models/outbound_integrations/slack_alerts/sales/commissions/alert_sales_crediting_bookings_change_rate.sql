@@ -14,15 +14,16 @@ with monitoring as (
 ),
 
 final as (
-    select 
-    
-        case
-            when is_mass_change then
-                ':rotating_light: *<!here> Bookings Change Rate Alert!* :rotating_light:  
-                The change rate has exceeded the ' || threshold*100 || '% threshold.
+    select
 
-                *Current rate:* ' || change_rate ||'  
-                *Last update timestamp:* ' || change_timestamp ||'
+        case
+            when is_mass_change
+                then
+                    ':rotating_light: *<!here> Bookings Change Rate Alert!* :rotating_light:  
+                The change rate has exceeded the ' || threshold * 100 || '% threshold.
+
+                *Current rate:* ' || change_rate * 100 || '%  
+                *Last update timestamp:* ' || change_timestamp || '
 
                 This likely indicates a mass insertion or deletion.  
                 :warning: As a precaution, the MySales pipeline has been *temporarily paused*.  
@@ -42,15 +43,16 @@ final as (
                 If you have any questions, feel free to reach out to <@U08P49XA66P>. :speech_balloon:
                 '
 
-            when change_rate >= 0.025 and day(current_date) <> 1 then -- Suppressing alert logic on the 1st day of the month because mass deletions are expected
-                ':warning: *Bookings Change Rate Warning - <@U08P49XA66P>* :warning:
+            when change_rate >= 0.025 and day(current_date) <> 1
+                then -- Suppressing alert logic on the 1st day of the month because mass deletions are expected
+                    ':warning: *Bookings Change Rate Warning - <@U08P49XA66P>* :warning:
 
                 The change rate is currently above 2.5%, which may indicate a mass update or deletion.
 
-                *Current rate:* ' || change_rate ||'  
-                *Last update timestamp:* ' || change_timestamp ||'
+                *Current rate:* ' || change_rate * 100 || '%  
+                *Last update timestamp:* ' || change_timestamp || '
 
-                Although it hasn’t reached the ' || threshold*100 || '% threshold (so the pipeline is still running as usual) we recommend investigating to ensure there’s no underlying bug or unexpected behavior.
+                Although it hasn’t reached the ' || threshold * 100 || '% threshold (so the pipeline is still running as usual) we recommend investigating to ensure there’s no underlying bug or unexpected behavior.
                 :mag: *To review the new/deleted records*, run the <https://app.snowflake.com/iawnckz/fk65371/w2gmunqYDvIb#query|this query> using the timestamp above as a filter.
                 '
 
@@ -58,25 +60,13 @@ final as (
                 ':information_source: *<!here> Bookings Change Rate Normalized* :information_source:
 
                 The pipeline has resumed as the change rate is now below the threshold.  
-                However, we noticed the current threshold is set to ' || threshold*100 || '% , which is different from the default 5%.
+                However, we noticed the current threshold is set to ' || threshold * 100 || '% , which is different from the default 5%.
 
                 :warning: *Reminder:* If this increase was temporary to accommodate a known change, please do not forget to revert the threshold in `mnt_sales_crediting_bookings_change_rate` back to *5%* as soon as the 24h window has passed.
 
                 Let us know if you need help with the update. :speech_balloon:'
 
-            else -- temporary to test the functionality   
-                'This is just a test to see if the results are right.
-                Check titles:
-                1. :rotating_light: *<!here> Bookings Change Rate Alert!* :rotating_light: 
-                2. :warning: *Bookings Change Rate Warning - <@U08P49XA66P>* :warning:
-                3. :information_source: *<!here> Bookings Change Rate Normalized* :information_source:
-                
-                Check values:
-                *Current rate:* ' || change_rate ||'  
-                *Last update timestamp:* ' || change_timestamp ||'
-                Threshold: ' || threshold*100 || '%
-                '
-            end as output
+        end as output
     from monitoring
 )
 
