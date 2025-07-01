@@ -12,15 +12,14 @@ models:
       Ingestion of this sheet, owned by ramazan.basaran@deel.com : 
       https://docs.google.com/spreadsheets/d/1iQkhh75TMBy5sH8YsaxEhw07y1vcNj7UDCqn8MQriWg/edit#gid=0
 
-    data_tests:
-      - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - utm_medium
-            - utm_source
-            - listicle_name
-            - campaign_name
-
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("google_sheets_deel__paid_platforms_campaign_name_mapping__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
       - name: utm_medium
         description: |
           {{ doc("google_sheets_deel__paid_platforms_campaign_name_mapping__utm_medium") }}

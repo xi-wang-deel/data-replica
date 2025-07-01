@@ -16,8 +16,10 @@ with final as (
         campaign_name,
         ad_name
     from
-        {{ source('google_sheets', 'paid_platforms_campaign_name_mapping') }}
+        {{ source('google_sheets_inhouse_ingestion', 'paid_platforms_campaign_name_mapping') }}
 )
 
-select *
+select
+    {{ dbt_utils.generate_surrogate_key(['utm_medium', 'utm_source', 'listicle_name', 'campaign_name']) }} as unique_key,
+    *
 from final
